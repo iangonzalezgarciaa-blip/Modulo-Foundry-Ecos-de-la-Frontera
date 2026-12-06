@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import { readCatalog } from './catalog.mjs';
+import { agregarReaccionesRango01 } from '../scripts/verbe-327.js';
 const D = readCatalog();
+agregarReaccionesRango01(D);
 const esc = s => String(s ?? '—').replaceAll('|', '\\|').replaceAll('\n', ' ');
 const version=JSON.parse(fs.readFileSync(new URL('../package.json',import.meta.url),'utf8')).version;
 const lines = [`# Cobertura declarada del catálogo ${version}`, '',
