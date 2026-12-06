@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalizarUnidades, asignarMiembros, quitarMiembro, resumenIniciativa, firmaActividadAtaque, buscarActividadAtaque, combatientesBloqueadosEnRonda, unidadesUsadasEnRonda, actorPuedeAtacar } from "../scripts/unidades-combate.js";
+import { normalizarUnidades, asignarMiembros, quitarMiembro, resumenIniciativa, firmaActividadAtaque, buscarActividadAtaque, combatientesBloqueadosEnRonda, unidadesUsadasEnRonda, actorPuedeAtacar, resolverImpactoAtaque } from "../scripts/unidades-combate.js";
 
 const a = "Scene.escena1.Token.a";
 const b = "Scene.escena1.Token.b";
@@ -87,6 +87,25 @@ test("los integrantes incapacitados, muertos o a 0 PG no reciben una orden de at
   assert.equal(actorPuedeAtacar({ ...vivo, statuses: { has: id => id === "stunned" } }), false);
   assert.equal(actorPuedeAtacar({ ...vivo, statuses: { has: id => id === "incapacitated" } }), false);
   assert.equal(actorPuedeAtacar({ ...vivo, type: "character" }), false);
+});
+
+
+test("la cobertura total impide que un ataque impacte incluso con 20 natural", () => {
+  assert.deepEqual(
+    resolverImpactoAtaque({ total: 30, natural: 20, ca: null, coberturaTotal: true }),
+    { ca: null, impacta: false, critico: false }
+  );
+});
+
+test("el ataque colectivo utiliza la CA del sistema cuando está disponible", () => {
+  assert.deepEqual(
+    resolverImpactoAtaque({ total: 17, natural: 12, ca: 16 }),
+    { ca: 16, impacta: true, critico: false }
+  );
+  assert.deepEqual(
+    resolverImpactoAtaque({ total: 17, natural: 12, ca: 18 }),
+    { ca: 18, impacta: false, critico: false }
+  );
 });
 
 test("los puntos de integración del gestor y de la tarjeta mantienen sintaxis JavaScript válida", async () => {
