@@ -252,6 +252,7 @@ export async function finalizarTurnoUnidad(id) {
   if (!game.user.isGM) return;
   const combat = game.combat, unidad = leerUnidades().find(u => u.id === id);
   if (!combat?.started || !unidad) return ui.notifications.warn("Necesitas un combate activo y una escuadra existente.");
+  const combateId = combat.id, ronda = combat.round, turnoActual = combat.combatant?.id;
   const combatientes = combatientesDe(unidad, combat);
   const plan = disponibilidadCierreUnidad(unidad, combatientes, combat);
   if (!plan.ok) return ui.notifications.warn(textoMotivoCierre(plan));
@@ -267,7 +268,7 @@ export async function finalizarTurnoUnidad(id) {
   });
   if (!r) return;
 
-  if (game.combat?.id !== combat.id || combat.round !== Number(combat.round)) {
+  if (game.combat?.id !== combateId || combat.round !== ronda || combat.combatant?.id !== turnoActual) {
     return ui.notifications.warn("El combate avanzó mientras confirmabas. No se modificó el turno.");
   }
   const actualizados = leerUnidades().find(u => u.id === id);
