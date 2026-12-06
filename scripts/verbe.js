@@ -52,7 +52,7 @@ import { configurarAtaque, configurarSalvacion, despuesAtaque, normalizarHielo,
   revisarEstados, consumirMetal, metrosEnHoja } from "./verbe-effects.js";
 import { pasoInicial, progresoHTML, estadoUsoHTML, tarjetaHTML, avisosJugadorHTML, ROLES_RAMA } from "./verbe-ui.js";
 import { FAMILIAS, esFamilia, familiaDeSangre, marcarFamilias, familiaDeTecnica, aPiesTexto, textosAPies, piesAMetros, planEstudio, practicar, naturalezaPorDado,
-  reservaPorCon, recuperacionLargaCon, golpeDeTexto, dadosGolpe, armaSirve, diasParaLlenar, gastoVerbe, economiaVerbe, TIEMPOS_EXPLICADOS } from "./verbe-327.js";
+  reservaPorCon, recuperacionLargaCon, golpeDeTexto, dadosGolpe, armaSirve, diasParaLlenar, gastoVerbe, economiaVerbe, TIEMPOS_EXPLICADOS, agregarReaccionesRango01 } from "./verbe-327.js";
 
 const MOD = "ecos-frontera";
 const F = "verbe";
@@ -181,6 +181,8 @@ async function cargarDatos() {
 /** 3.27: familias por nacimiento y todo en pies, antes de guardar la base del catálogo. */
 function prepararDatos327(datos) {
   if (!datos || datos.prep327) return datos;
+  // 3.89: Sello, Pulso, Umbral y Vasija reciben una reacción de grado 1 propia.
+  agregarReaccionesRango01(datos);
   marcarFamilias(datos); textosAPies(datos);
   // La recuperación es lenta (15 % + CON por cada dos niveles, 3.28): las dotes de reserva dicen su proporción nueva.
   const dote = id => datos.dotes?.find(d => d.id === id);
