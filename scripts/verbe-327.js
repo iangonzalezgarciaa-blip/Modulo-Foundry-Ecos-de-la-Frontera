@@ -282,14 +282,15 @@ export function agregarReaccionesRango01(datos) {
     item.system.range = { units: "self", value: null, special: "" };
     item.system.target = { affects: { choice: false, count: "1", type: "self", special: "" }, template: {} };
     item.system.description.value = `<div class="ev-lectura"><h3>Qué hace</h3><p>${escaparCatalogo(spec.texto)}</p><h3>Cómo se usa</h3><p>Se activa fuera de tu turno, cuando se cumple el disparador. Consume tu reacción Verbe de la ronda y no tu reacción de D&amp;D.</p><h3>Qué cuesta</h3><p>Aprenderla cuesta 2 Trazos. Usarla cuesta 2 Verbe.</p></div>`;
+    // Sello de resguardo usa el flujo nativo de defensas: el bono se aplica antes de la comprobación de impacto de Midi-QOL.
+    item.effects = [];
     if (spec.rama === "sello") {
-      const efecto = item.effects?.[0];
-      if (efecto) {
-        efecto.name = spec.nombre;
-        efecto.description = `<p>${escaparCatalogo(spec.texto)}</p>`;
-        efecto.changes = [{ key: "system.attributes.ac.bonus", mode: 2, value: "+2" }];
-      }
-    } else item.effects = [];
+      (datos.defensas ??= {})[spec.id] = {
+        tipo: "ca", ca: 2,
+        texto: "Obtienes +2 a la CA contra el ataque que activa la reacción.",
+        aviso: "Debes llevar Marca menor en la pieza de equipo antes de que se declare el ataque."
+      };
+    }
     const meta = item.flags?.["ecos-frontera"]?.verbe;
     if (meta) Object.assign(meta, {
       id: spec.id, rama: spec.rama, sec: spec.rama, g: 1, nat: null, rara: false,
