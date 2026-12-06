@@ -50,3 +50,11 @@ test("el resumen de iniciativa distingue pendiente, parcial, común y mixta", ()
   assert.deepEqual(resumenIniciativa([{ actor: {}, initiative: 15 }, { actor: {}, initiative: 15 }]), { estado: "comun", iniciativa: 15, total: 2 });
   assert.deepEqual(resumenIniciativa([{ actor: {}, initiative: 15 }, { actor: {}, initiative: 12 }]), { estado: "mixta", iniciativa: null, valores: [15, 12], total: 2 });
 });
+
+test("los puntos de integración del gestor y de la tarjeta mantienen sintaxis JavaScript válida", async () => {
+  const { execFileSync } = await import("node:child_process");
+  const { fileURLToPath } = await import("node:url");
+  for (const ruta of ["../scripts/unidades-combate.js", "../scripts/panel-acciones.js", "../scripts/main.js"]) {
+    execFileSync(process.execPath, ["--check", fileURLToPath(new URL(ruta, import.meta.url))], { stdio: "pipe" });
+  }
+});
