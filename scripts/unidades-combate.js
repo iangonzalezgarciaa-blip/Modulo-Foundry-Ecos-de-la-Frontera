@@ -218,7 +218,7 @@ function perfilesAtaque(unidad, combatientes) {
   const perfiles = new Map();
   for (const c of combatientes) {
     const token = tokenDoc(uuidCombatiente(c)), actor = token?.actor ?? c.actor;
-    if (!actor || actor.type !== "npc" || (Number(actor.system?.attributes?.hp?.value) || 0) <= 0) continue;
+    if (!actorPuedeAtacar(actor)) continue;
     for (const item of lista(actor.items)) {
       for (const activity of lista(item.system?.activities)) {
         if (activity?.type !== "attack" || activity.activation?.type !== "action" || activity.canUse === false) continue;
@@ -259,6 +259,37 @@ async function aplicarEfectosDeAtaque(actor, activity) {
 function pgDe(actor) {
   const h = actor?.system?.attributes?.hp ?? {};
   return { value: Number(h.value) || 0, temp: Number(h.temp) || 0 };
+}
+
+function inventarioAntes(actor) {
+  return new Map(lista(actor?.items).map(item => [item.id, item.toObject()]));
+}
+
+/** Solo conserva munición/armas cuyo inventario cambió durante la tirada nativa. */
+function cambiosInventario(actor, antes) {
+  const cambios = [];
+  for (const [id, original] of antes) {
+    const actual = actor.items.get(id);
+    if (!actual || Number(actual.system?.quantity) !== Number(original.system?.quantity)) cambios.push(original);
+  }
+  return cambios;
+}
+
+async function restaurarInventario(actor, snapshots) {
+  if (!actor || !snapshots?.length) return;
+  for (const original of snapshots) {
+    const actual = actor.items.get(original._id);
+    if (actual) await actual.update({ "system.quantity": original.system?.quantity }).catch(() => null);
+    else await actor.createEmbeddedDocuments("Item", [foundry.utils.deepClone(original)], { keepId: true }).catch(err => {
+      console.error(MOD + " | restaurar munición", err);
+    });
+  }
+}
+
+function actorPuedeAtacar(actor) {
+  if (!actor || actor.type !== "npc" || (Number(actor.system?.attributes?.hp?.value) || 0) <= 0) return false;
+  const bloqueos = ["incapacitated", "stunned", "paralyzed", "unconscious", "petrified", "dead", "acechado"];
+  return !bloqueos.some(estado => actor.statuses?.has?.(estado));
 }
 
 function htmlAtaqueUnidad(unidad, objetivo, resultados) {
@@ -345,7 +376,7 @@ export async function ataqueColectivo(id) {
   for (const c of disponibles) {
     const token = tokenDoc(uuidCombatiente(c)), actor = token?.actor ?? c.actor;
     const activity = buscarActividadAtaque(actor, perfil.referencia);
-    if (!activity || activity.canUse === false) continue;
+    if (!actorPuedeAtacar(actor) || !activity || activity.canUse === false) continue;
     const turno = datosTurno(combat, c.id);
     if (turno?.ronda === combat.round && turno.accion) continue;
 
@@ -364,6 +395,7 @@ export async function ataqueColectivo(id) {
     if (!mensajeUso?.id) continue;
     mensajesInternos.add(mensajeUso.id);
 
+    const inventario = inventarioAntes(actor);
     try {
       const ataque = await activity.rollAttack(
         { event: null },
@@ -376,6 +408,7 @@ export async function ataqueColectivo(id) {
       );
       const roll = Array.isArray(ataque) ? ataque[0] : ataque;
       if (!roll) {
+        await restaurarInventario(actor, cambiosInventario(actor, inventario));
         const deltas = mensajeUso.system?.deltas ?? mensajeUso.data?.system?.deltas;
         if (deltas && activity.refund) await activity.refund(foundry.utils.deepClone(deltas));
         continue;
@@ -402,11 +435,13 @@ export async function ataqueColectivo(id) {
         impacta: acierto.impacta,
         critico: acierto.critico,
         danos: descripcionesDano(tiradasDano),
+        inventarioConsumido: cambiosInventario(actor, inventario),
         efectos: [],
         dano: null
       });
     } catch (err) {
       console.warn(MOD + " | tirada de ataque colectivo", err);
+      await restaurarInventario(actor, cambiosInventario(actor, inventario));
       const deltas = mensajeUso.system?.deltas ?? mensajeUso.data?.system?.deltas;
       if (deltas && activity.refund) await activity.refund(foundry.utils.deepClone(deltas)).catch(() => null);
     }
@@ -416,6 +451,7 @@ export async function ataqueColectivo(id) {
     for (const t of tiradores) {
       const deltas = t.mensajeUso?.system?.deltas ?? t.mensajeUso?.data?.system?.deltas;
       if (deltas && t.activity.refund) await t.activity.refund(foundry.utils.deepClone(deltas)).catch(() => null);
+      await restaurarInventario(t.actor, t.inventarioConsumido);
     }
     const internas = lista(game.messages).filter(m => m.getFlag?.(MOD, "ataqueColectivoInterno") === operacion);
     await Promise.all(internas.map(m => m.delete().catch(() => null)));
@@ -426,6 +462,7 @@ export async function ataqueColectivo(id) {
   for (const t of tiradores) {
     const deltas = t.mensajeUso?.system?.deltas ?? t.mensajeUso?.data?.system?.deltas;
     if (deltas && t.activity.refund) deshacer.devolver.push({ actividad: t.activity.uuid, consumido: foundry.utils.deepClone(deltas) });
+    if (t.inventarioConsumido?.length) deshacer.restaurarItems = [...(deshacer.restaurarItems ?? []), { actor: t.actor.uuid, items: t.inventarioConsumido }];
     if (!t.impacta) continue;
 
     const antes = pgDe(objetivoActor);
@@ -452,8 +489,8 @@ export async function ataqueColectivo(id) {
 
   // Guarda una sola vez el estado previo de la economía de turno para poder deshacer también la orden.
   const turnoAntes = combat.getFlag(MOD, "turnoDnD") ?? {};
-  const accionesAntes = combat.getFlag(MOD, "unidadesAcciones");
-  const ordenesAntes = combat.getFlag(MOD, "unidadesOrdenes");
+  const accionesAntes = combat.getFlag(MOD, "unidadesAcciones") ?? {};
+  const ordenesAntes = combat.getFlag(MOD, "unidadesOrdenes") ?? {};
   const idsTiradores = tiradores.map(t => t.combatiente.id);
   const idsBloqueados = [...new Set([
     ...combatientesBloqueadosEnRonda(accionesAntes ?? {}, ronda),
@@ -471,9 +508,9 @@ export async function ataqueColectivo(id) {
 
   deshacer.unidad = {
     combate: combat.uuid,
-    turnoDnD: foundry.utils.deepClone(turnoAntes),
-    unidadesAcciones: accionesAntes === undefined ? null : foundry.utils.deepClone(accionesAntes),
-    unidadesOrdenes: ordenesAntes === undefined ? null : foundry.utils.deepClone(ordenesAntes)
+    turnosPrevios: Object.fromEntries(idsTiradores.map(cid => [cid, turnoAntes[cid] ?? null])),
+    bloqueadosPrevios: idsTiradores.filter(cid => bloqueados.has(cid)),
+    ordenYaUsada: usadas.has(id)
   };
   const filas = tiradores.map(t => ({
     nombre: t.nombre, total: t.total, natural: t.natural, ca: t.ca,
