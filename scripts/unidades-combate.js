@@ -503,8 +503,8 @@ export async function ataqueColectivo(id) {
     turnoDespues[t.combatiente.id] = { ...base, accion: true };
   }
   await combat.setFlag(MOD, "turnoDnD", turnoDespues);
-  await combat.setFlag(MOD, "unidadesAcciones", { [ronda]: idsBloqueados });
-  await combat.setFlag(MOD, "unidadesOrdenes", { [ronda]: [...new Set([...usadas, id])] });
+  await combat.setFlag(MOD, "unidadesAcciones", { ...accionesAntes, [ronda]: idsBloqueados });
+  await combat.setFlag(MOD, "unidadesOrdenes", { ...ordenesAntes, [ronda]: [...new Set([...usadas, id])] });
 
   deshacer.unidad = {
     combate: combat.uuid,
