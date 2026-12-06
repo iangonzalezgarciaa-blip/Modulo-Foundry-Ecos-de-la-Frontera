@@ -76,7 +76,8 @@ export async function deshacer(msg) {
   }
   if (d.unidad?.combate) {
     const combat = await fromUuid(d.unidad.combate).catch(() => null);
-    if (combat) {
+    const rondaOriginal = Number(msg.getFlag(MOD, "resolucionUnidad")?.ronda);
+    if (combat && combat.round === rondaOriginal) {
       const flags = d.unidad;
       const turnos = foundry.utils.deepClone(combat.getFlag(MOD, "turnoDnD") ?? {});
       for (const [cid, anterior] of Object.entries(flags.turnosPrevios ?? {})) {
