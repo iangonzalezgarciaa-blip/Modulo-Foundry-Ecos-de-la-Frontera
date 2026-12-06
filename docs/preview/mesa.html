@@ -1246,6 +1246,36 @@ a.ecos-estado-link:hover { color: #b8862b; text-decoration-style: solid; }
 /* 3.81.0 · Los controles añadidos por Ecos no bloquean el doble clic de restauración de una hoja minimizada. */
 .window-app.minimized .window-header .ecos-ae-boton,
 .window-app.minimized .window-header .ecos-estilo-boton { display:none !important; }
+
+
+/* Unidades de combate · escuadras y resumen compatible del Combat Tracker */
+.ecos-pa-unidad-nombre { flex: 1 1 100%; color: #d6c18a; font-size: .82em; }
+#ecos-panel-acciones [data-escuadra] { border: 1px solid #8e7848; background: rgba(142,120,72,.13); color: inherit; }
+.ecos-unidades-combate .window-content { overflow-y: auto; }
+.ecos-unidades-combate .ecos-uc-marco > p { color: var(--color-text-secondary, #aaa); line-height: 1.45; }
+.ecos-unidades-combate .ecos-uc-top,
+.ecos-unidades-combate .ecos-uc-unidad > header,
+.ecos-unidades-combate .ecos-uc-acciones,
+.ecos-unidades-combate .ecos-uc-miembro-acciones { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.ecos-unidades-combate .ecos-uc-top { justify-content: space-between; margin: 8px 0; padding-bottom: 8px; border-bottom: 1px solid rgba(180,155,98,.35); }
+.ecos-unidades-combate .ecos-uc-unidad { margin: 10px 0; padding: 10px; border: 1px solid rgba(180,155,98,.45); border-radius: 6px; background: rgba(35,35,35,.35); }
+.ecos-unidades-combate .ecos-uc-unidad > header { justify-content: space-between; }
+.ecos-unidades-combate .ecos-uc-unidad h3 { margin: 0 0 3px; color: #d6c18a; }
+.ecos-unidades-combate .ecos-uc-unidad small { display: block; color: var(--color-text-secondary, #aaa); }
+.ecos-unidades-combate .ecos-uc-unidad ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.ecos-unidades-combate .ecos-uc-unidad li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0; border-top: 1px solid rgba(180,155,98,.15); }
+.ecos-unidades-combate .ecos-uc-unidad button { min-height: 28px; }
+.ecos-unidad-mini { display: inline-block; margin: 2px 0 0 6px; padding: 1px 5px; border: 1px solid rgba(180,155,98,.6); border-radius: 4px; color: #d6c18a; font-size: .72em; white-space: nowrap; }
+.ecos-unidades-tracker { margin: 6px 0 10px; padding: 7px; border: 1px solid rgba(180,155,98,.55); border-radius: 5px; background: rgba(35,35,35,.45); }
+.ecos-unidades-tracker > header,
+.ecos-uc-tracker-fila { display: flex; align-items: center; justify-content: space-between; gap: 7px; flex-wrap: wrap; }
+.ecos-unidades-tracker > header { padding-bottom: 5px; border-bottom: 1px solid rgba(180,155,98,.3); }
+.ecos-uc-tracker-fila { padding: 5px 0; border-bottom: 1px solid rgba(180,155,98,.12); font-size: .9em; }
+.ecos-uc-tracker-fila:last-child { border-bottom: 0; }
+.ecos-uc-tracker-fila small { display: block; color: var(--color-text-secondary, #aaa); }
+.ecos-unidades-tracker button { min-height: 25px; padding: 2px 7px; font-size: .85em; }
+.ecos-unidades-form label { display: block; margin: 8px 0; }
+.ecos-unidades-form input, .ecos-unidades-form select { display: block; width: 100%; margin-top: 3px; }
 </style><p class="preview-nota">Vista de revisión · personajes ficticios · cambia de pestaña para revisar el HTML real. Las acciones se ejecutan dentro de Foundry.</p><label class="preview-nota">Vista de revisión <select data-preview-vista><option value="turno">Mi turno</option><option value="intenciones">Qué quiero hacer</option><option value="crear">Crear personaje</option><option value="buscar">Buscar información</option><option value="azar">Dados 1 y 20</option><option value="dm">Dirección</option><option value="npc">Taller de NPC</option><option value="encuentros">Encuentros</option><option value="diagnostico">Diagnóstico y pruebas</option><option value="memoria">Identidad de Nimerios</option><option value="recibo">Recibo de resolución</option></select></label><div class="ecos-mesa" data-vista="turno" ><div class="em-marco"><header class="em-cabecera"><div><h1>Tu mesa, a mano</h1><p>Elige una tarea. Cada herramienta explica qué hace y qué debes confirmar en mesa.</p></div><label>Ficha activa<select name="actor"><option value="">Sin ficha</option><option value="Actor.demo-pj" selected>Ari del Vado</option><option value="Actor.demo-npc" >Vigilante del paso</option></select></label></header><nav class="em-tabs" aria-label="Herramientas de campaña"><button type="button" data-em="tab" data-id="turno" aria-current="page">Mi turno</button><button type="button" data-em="tab" data-id="intenciones" >Qué quiero hacer</button><button type="button" data-em="tab" data-id="crear" >Crear personaje</button><button type="button" data-em="tab" data-id="buscar" >Buscar información</button><button type="button" data-em="tab" data-id="azar" >Dados 1 y 20</button><button type="button" data-em="tab" data-id="diagnostico" >Diagnóstico y pruebas</button><button type="button" data-em="tab" data-id="dm" >Dirección</button><button type="button" data-em="tab" data-id="npc" >Taller de NPC</button><button type="button" data-em="tab" data-id="encuentros" >Encuentros</button><button type="button" data-em="tab" data-id="memoria" >Identidad de Nimerios</button></nav><main class="em-contenido"><h2>Ari del Vado · lo esencial</h2><div class="em-resumen"><div><b>18 / 24</b><span>Puntos de vida</span></div><div><b>10</b><span>Clase de armadura</span></div><div><b>9 m</b><span>Movimiento</span></div><div><b>18 / 26</b><span>Verbe disponible</span></div></div><p><b>Estados:</b> Sin estados registrados. <b>Concentración:</b> Revisa los efectos de tu ficha si mantienes un poder.</p>
    <section><h3>Mi lista del turno</h3><p>Recordatorio personal; no concede ni consume acciones del sistema. Se renueva al comenzar tu turno propio; fuera de combate puedes limpiarlo.</p><div class="em-fila"><button type="button" data-em="marcar" data-id="accion" aria-pressed="false">Acción</button><button type="button" data-em="marcar" data-id="adicional" aria-pressed="false">Acción adicional</button><button type="button" data-em="marcar" data-id="reaccion" aria-pressed="false">Reacción</button><button type="button" data-em="marcar" data-id="movimiento" aria-pressed="false">Movimiento</button><button type="button" data-em="limpiar">Limpiar lista</button></div></section>
    <section><h3>Tus accesos frecuentes</h3><div class="em-fila"><button type="button" data-em="hoja">Abrir ficha</button><button type="button" data-em="verbe">Abrir Verbe</button><button type="button" data-em="compendios">Abrir compendios</button></div><p>Añade hasta ocho técnicas, conjuros, armas o rasgos para encontrarlos sin recorrer toda la ficha.</p><label>Añadir acceso<select name="favorito"><option value="0000000000000001" >Viajero</option><option value="0000000000000002" >Habitante del valle</option><option value="0000000000000003" >Guía de caminos</option><option value="0000000000000004" >Mochila de viaje</option></select></label><button type="button" data-em="favorito">Añadir a mis accesos</button></section>
