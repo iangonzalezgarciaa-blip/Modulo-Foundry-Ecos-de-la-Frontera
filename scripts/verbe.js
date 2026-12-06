@@ -1349,7 +1349,7 @@ async function aprenderInterno(actor, tec, { gratis = false, nota = null, aproba
     const texto0 = `Empieza a estudiar ${tec.n} (${costo0} Trazos)${nota ? ` · ${nota}` : ""}`;
     await guardar(actor, { gastados: (Number(e0.gastados) || 0) + costo0, estudios: { [tec.id]: est }, historial: hist(e0, texto0),
       compras: compra(e0, "tecnica", { id: tec.id }, costo0, texto0) });
-    aLaMesa(actor, "✦ Empieza a estudiar", `<p>${escH(actor.name)} paga ${costo0} Trazos y empieza a estudiar <b>${escH(tec.n)}</b>: necesita <b>${plan.exitos} día${plan.exitos === 1 ? "" : "s"} bueno${plan.exitos === 1 ? "" : "s"}</b> de práctica. Cada día del calendario puede tirar Control del Verbe CD ${plan.cd} desde su panel (Aprender). Un 20 natural cuenta doble; un 1 natural le hace perder un día de avance.</p>`, { soloDueno: true });
+    aLaMesa(actor, "✦ Empieza a estudiar", `<p>${escH(actor.name)} paga ${costo0} Trazos y empieza a estudiar <b>${escH(tec.n)}</b>: necesita <b>${plan.exitos} día${plan.exitos === 1 ? "" : "s"} bueno${plan.exitos === 1 ? "" : "s"}</b> de práctica. Solo puede practicar una vez por técnica cada día del calendario: tira Control del Verbe CD ${plan.cd} desde su panel (Aprender). Un fallo consume el día y no avanza; un 20 natural suma dos días buenos; un 1 natural resta un día de avance.</p>`, { soloDueno: true });
     return true;
   }
   const data = datosItem(actor, tec);
@@ -4662,7 +4662,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
         <li><b>Probar</b>: es de una naturaleza que no tienes. Si tu Verbe responde, la aprendes; si no, no pierdes nada.</li>
         <li><b>Pedir al DM</b>: pide un maestro; el DM la aprueba.</li></ul>`, "tecnicas-y-grados")}
       ${Object.keys(e.estudios ?? {}).length ? `<div class="ecos-verbe-estudios"><b>Estudiando ahora:</b> ${Object.values(e.estudios).map(x => `${escH(tecnicaPorId(x.id, a)?.n ?? x.id)} (${x.progreso}/${x.exitos})`).join(" · ")}. Busca cada una en la lista para practicar hoy.</div>` : ""}
-      ${aprenderPorDias(a) ? `<p class="ecos-nota"><b>Aprender lleva días (3.27).</b> Pagas los Trazos y empiezas a estudiar. Cada día del calendario tiras Control del Verbe (CD 10 + grado); necesitas tantos días buenos como su grado + 1. Un 20 natural cuenta doble; un 1 natural te hace perder un día de avance.</p>` : ""}
+      ${aprenderPorDias(a) ? `<p class="ecos-nota"><b>Aprender lleva tiempo (3.89).</b> Pagas los Trazos y empiezas a estudiar. Cada técnica requiere varias jornadas y una sola tirada diaria de Control del Verbe: grado 0 = 3 días buenos y CD 13; grado 1 = 5 días buenos y CD 14; la exigencia sigue creciendo con el grado hasta CD 20. Fallar consume el día sin avanzar; un 20 natural suma dos días buenos y un 1 natural resta uno.</p>` : ""}
       <div class="ev-contraste-recursos"><div><b>Aprender = pagar Trazos una vez</b><span>Lo aprendido pasa a «Mis técnicas».</span></div><div><b>Usar = gastar Verbe cada vez</b><span>El coste tiene en cuenta tus mejoras y el contexto actual.</span></div></div>
       <div class="ecos-verbe-filtros"><label class="ev-busqueda"><span>Buscar una técnica</span><input type="search" data-filtro="texto" placeholder="Nombre o efecto…" value="${escH(f.texto)}"></label>
       <label><input type="checkbox" data-filtro="solo" ${f.solo ? "checked" : ""}> Solo disponibles y aprendidas</label><label><input type="checkbox" data-filtro="estudiando" ${f.estudiando ? "checked" : ""}> Solo las que estoy entrenando</label><button type="button" data-action="limpiarFiltros">Restablecer</button></div>
@@ -5478,7 +5478,7 @@ Hooks.once("init", () => {
   game.settings.register(MOD, "selloSinChoque", { name: "Verbe: los sellos no chocan", hint: "Las técnicas de Sello no interceptan técnicas en un choque ni se las intercepta (pedido del autor, 3.67). Apagado: chocan como las demás.", scope: "world", config: true, type: Boolean, default: true });
   game.settings.register(MOD, "ramasCerradas", { name: "Verbe: las ramas no se abren solas", hint: "Además de la principal, una rama se abre entrenando («Abrir rama»: 2 Trazos y 2 días), con una dote, o la abre el DM o un maestro. Las que ya empezó siguen abiertas. Apagado: toda rama queda abierta en Novato.", scope: "world", config: true, type: Boolean, default: true });
   game.settings.register(MOD, "verbeAprenderDias", {
-    name: "Verbe · aprender por días", hint: "3.27: pagar los Trazos es el primer paso; después hay días de práctica con una tirada diaria de Control del Verbe (CD 10 + grado, tantos días buenos como grado + 1). Apagado: se aprende al pagar, como antes. El DM puede dar una técnica por aprendida o poner a un personaje «al instante» (creación de personajes de más nivel).",
+    name: "Verbe · aprender por días", hint: "3.89: pagar los Trazos es el primer paso; después cada técnica exige 3 + 2 × grado días buenos y una tirada diaria de Control del Verbe contra CD 13 + el grado (máximo CD 20). Fallar consume el día sin avanzar; un 20 natural suma dos días buenos y un 1 natural resta uno. Apagado: se aprende al pagar, como antes. El DM puede dar una técnica por aprendida o poner a un personaje «al instante» (creación de personajes de más nivel).",
     scope: "world", config: true, type: Boolean, default: true
   });
   game.settings.register(MOD, "verbeChoques", {
