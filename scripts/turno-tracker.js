@@ -326,12 +326,16 @@ async function llevarAgarrados(doc, arr, dx, dy) {
 async function inicioTurno(combat) {
   const c = combat.combatant, actor = c?.actor;
   if (!c || !actor) return;
-  await combat.setFlag(MOD, "turnoDnD", { [c.id]: turnoVacio(combat.round, combat.turn) });
+  const turnoInicial = turnoVacio(combat.round, combat.turn);
+  const accionesUnidad = combat.getFlag(MOD, "unidadesAcciones") ?? {};
+  const bloqueados = new Set(Array.isArray(accionesUnidad[String(combat.round)]) ? accionesUnidad[String(combat.round)] : []);
+  if (bloqueados.has(c.id)) turnoInicial.accion = true;
+  await combat.setFlag(MOD, "turnoDnD", { [c.id]: turnoInicial });
   for (const x of combat.combatants) if (x.actor?.statuses?.has?.(DESENGANCHE) && x.id !== c.id) await x.actor.toggleStatusEffect(DESENGANCHE, { active: false }).catch(() => null);
   if (actor.statuses?.has?.(DESENGANCHE)) await actor.toggleStatusEffect(DESENGANCHE, { active: false }).catch(() => null);
   if (actor.statuses?.has?.("dodging")) await actor.toggleStatusEffect("dodging", { active: false }).catch(() => null); // Esquivar dura hasta tu turno
   // 3.35: a 0 PG (Acechado) no se levanta: se arrastra; y no tiene reacción.
-  if (actor.statuses?.has?.("acechado")) await combat.setFlag(MOD, "turnoDnD", { [c.id]: { ...turnoVacio(combat.round, combat.turn), reaccion: true } });
+  if (actor.statuses?.has?.("acechado")) await combat.setFlag(MOD, "turnoDnD", { [c.id]: { ...turnoInicial, reaccion: true } });
   else if (derribado(actor) && leer("preguntarLevantarse", true)) {
     const u = duenoDe(actor);
     if (u?.isSelf) preguntarLevantarse(actor, c.id).catch(err => console.error(`${MOD} | levantarse`, err));
@@ -465,7 +469,7 @@ if (globalThis.Hooks) {
     if (!gmActivo()) return;
     // 3.56: en dnd5e 6 la actividad va en msg.system.activity (antes en flags.dnd5e.activity): por eso no se gastaba la acción.
     const combat = combateActivo(), uuid = actividadMensaje(msg);
-    if (!combat || !uuid || !esTarjetaUso(msg)) return;
+    if (!combat || !uuid || !esTarjetaUso(msg) || msg.getFlag?.(MOD, "ataqueColectivoInterno")) return;
     let act = null; try { act = msg.getAssociatedActivity?.() ?? fromUuidSync(uuid, { strict: false }); } catch { act = null; }
     if (!act || act.item?.flags?.[MOD]?.verbe || msg.getFlag?.(MOD, "ataqueOportunidad")) return;
     const k = tipoActivacion(act.activation?.type ?? act.item?.system?.activation?.type);
