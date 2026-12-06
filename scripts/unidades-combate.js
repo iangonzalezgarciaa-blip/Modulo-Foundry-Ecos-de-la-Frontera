@@ -286,6 +286,13 @@ async function restaurarInventario(actor, snapshots) {
   }
 }
 
+/** Aplica la CA que devolvió dnd5e y respeta la cobertura total, incluso ante un 20 natural. */
+export function resolverImpactoAtaque({ total, natural = null, ca = null, coberturaTotal = false } = {}) {
+  if (coberturaTotal) return { ca: null, impacta: false, critico: false };
+  const valor = ca !== null && ca !== undefined && Number.isFinite(Number(ca)) ? Number(ca) : 10;
+  return { ca: valor, ...acierta({ total, natural, ca: valor }) };
+}
+
 export function actorPuedeAtacar(actor) {
   if (!actor || actor.type !== "npc" || (Number(actor.system?.attributes?.hp?.value) || 0) <= 0) return false;
   const bloqueos = ["incapacitated", "stunned", "paralyzed", "unconscious", "petrified", "dead", "acechado"];
@@ -294,9 +301,10 @@ export function actorPuedeAtacar(actor) {
 
 function htmlAtaqueUnidad(unidad, objetivo, resultados) {
   const filas = resultados.map(r => {
+    const contra = r.ca === null ? "contra cobertura total" : "contra CA " + r.ca;
     const detalles = [
       "ataque " + r.total + (r.natural === 20 ? " (20 natural)" : r.natural === 1 ? " (1 natural)" : "")
-        + " contra CA " + r.ca + ": " + (r.impacta ? (r.critico ? "¡crítico!" : "impacta") : "falla")
+        + " " + contra + ": " + (r.impacta ? (r.critico ? "¡crítico!" : "impacta") : "falla")
     ];
     if (r.dano !== null) detalles.push(r.dano > 0 ? "aplica " + r.dano + " PG de daño" : "sin daño efectivo");
     if (r.pgAntes !== undefined) detalles.push("PG " + r.pgAntes + " → " + r.pgDespues);
@@ -413,9 +421,11 @@ export async function ataqueColectivo(id) {
         if (deltas && activity.refund) await activity.refund(foundry.utils.deepClone(deltas));
         continue;
       }
-      const ca = Number(objetivoActor.system?.attributes?.ac?.value) || 10;
       const natural = naturalDe(roll);
-      const acierto = acierta({ total: roll.total, natural, ca });
+      const coberturaTotal = !!objetivoActor.statuses?.has?.("coverTotal");
+      const ca = roll.options?.target !== undefined && roll.options?.target !== null
+        ? Number(roll.options.target) : objetivoActor.system?.attributes?.ac?.value;
+      const acierto = resolverImpactoAtaque({ total: roll.total, natural, ca, coberturaTotal });
       const tiradasDano = acierto.impacta && activity.damage?.parts?.length
         ? await activity.rollDamage(
             { isCritical: acierto.critico },
@@ -431,7 +441,7 @@ export async function ataqueColectivo(id) {
         nombre: token?.name ?? actor.name,
         total: Number(roll.total) || 0,
         natural,
-        ca,
+        ca: acierto.ca,
         impacta: acierto.impacta,
         critico: acierto.critico,
         danos: descripcionesDano(tiradasDano),
