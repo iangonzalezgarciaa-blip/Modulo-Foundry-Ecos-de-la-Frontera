@@ -105,8 +105,11 @@ export const piesAMetros = ft => Math.round(Number(ft) * 0.3 * 100) / 100;
 /* ---------- 3. Aprender por días ---------- */
 /** Días de práctica y CD de la tirada diaria para aprender una técnica de ese grado. */
 export function planEstudio(grado) {
-  const g = Math.max(0, Number(grado) || 0);
-  return { exitos: g + 1, cd: 10 + g };
+  // 3.89: el aprendizaje exige una inversión real y escala con el grado.
+  // Grado 0: 3 días buenos / CD 13. Grado 1: 5 / CD 14. Grado 7+: CD 20.
+  // La CD se limita a 20 para que la dificultad crezca sin volver imposible la práctica.
+  const g = Math.max(0, Math.floor(Number(grado) || 0));
+  return { exitos: 3 + (2 * g), cd: 13 + Math.min(g, 7) };
 }
 /**
  * Resultado de una práctica diaria. `natural` es el d20. Puro.
