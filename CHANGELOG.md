@@ -1,3 +1,10 @@
+## 3.88.1 — 2026-12-06
+
+- **Corrección de Deshacer en unidades:** conserva los registros de otras rondas y escuadras; solo revierte el estado de turno si el combate continúa en la misma ronda en que se ejecutó la orden.
+- **Inventario:** la tarjeta colectiva restaura la munición y las armas arrojadizas consumidas, además de los consumos propios de cada actividad.
+- **Seguridad de la orden:** excluye PNJ muertos, a 0 PG o incapacitados y conserva las banderas existentes al registrar la orden colectiva.
+- Las pruebas unitarias cubren la elegibilidad de atacantes, las actividades homólogas y el bloqueo por ronda.
+
 ## 3.88.0 — 2026-12-06
 
 - **Ataque colectivo de escuadra:** el DM puede ordenar, desde el gestor o el Combat Tracker, que dos o más PNJ con una actividad de ataque homóloga ataquen un único objetivo marcado.
