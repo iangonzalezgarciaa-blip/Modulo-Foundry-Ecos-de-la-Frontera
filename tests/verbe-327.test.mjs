@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { metrosAPies, aPiesTexto, piesAMetros, planEstudio, practicar, naturalezaPorDado, reservaPorCon, recuperacionLargaCon, diasParaLlenar,
-  gastoVerbe, economiaVerbe, esFamilia, familiaVisible, agregarReaccionesRango01 } from '../scripts/verbe-327.js';
+  gastoVerbe, economiaVerbe, esFamilia, familiaVisible, agregarReaccionesRango01, auditarTecnicasGrado01 } from '../scripts/verbe-327.js';
 import { resetEnvironment } from './helpers/foundry.mjs';
 
 test('3.27 · todo en pies: 1,5 m = 5 ft, el texto cambia y lo que ya decía pies queda solo en pies', async () => {
@@ -27,6 +27,24 @@ test('3.89 · el aprendizaje se endurece con el grado: más días buenos y CD pr
   r = practicar(e, { total: 13, natural: 9, dia: 2 }); assert.equal(r.exito, false); assert.equal(r.progreso, 1, 'fallar consume el día, pero no avanza'); e = r.estudio;
   r = practicar(e, { total: 3, natural: 1, dia: 3 }); assert.equal(r.progreso, 0, 'un 1 natural pierde un día de avance'); e = r.estudio;
   r = practicar(e, { total: 5, natural: 20, dia: 4 }); assert.equal(r.progreso, 2, 'un 20 natural cuenta doble'); assert.ok(!r.terminado, 'todavía faltan días buenos');
+});
+
+test('3.89 · auditoría de lectura reescribe efectos imprecisos sin tocar requisitos ni grado', () => {
+  const datos = { tecnicas: [
+    { id: 'agua-cortina', g: 1, rama: 'forma', req: null, texto: 'texto confuso', item: { system: { activation: { type: 'reaction', condition: '' } } } },
+    { id: 'sello-marca-grieta', g: 1, rama: 'sello', texto: 'Trazas sello. Pega poco a propósito: lo que importa es la debilidad que deja.', item: { system: { activation: {} } } },
+    { id: 'forma-mano', g: 1, rama: 'forma', texto: 'viejo', item: { system: { activation: {} } } },
+    { id: 'tecnica-grado-2', g: 2, rama: 'forma', texto: 'no tocar', item: { system: { activation: {} } } }
+  ] };
+  const r = auditarTecnicasGrado01(datos);
+  assert.equal(r.revisadas, 3);
+  assert.match(datos.tecnicas[0].texto, /resistencia al daño de fuego/);
+  assert.equal(datos.tecnicas[0].req, null, 'no inventa requisitos');
+  assert.match(datos.tecnicas[1].texto, /El daño es secundario/);
+  assert.match(datos.tecnicas[2].texto, /hasta 5 kg/);
+  assert.equal(datos.tecnicas[3].texto, 'no tocar', 'no cambia grado 2+');
+  assert.equal(datos.tecnicas[0].item.system.activation.condition, 'Cuando un ataque con tirada está a punto de impactarte o cuando recibes daño de fuego.');
+  assert.equal(auditarTecnicasGrado01(datos).revisadas, 0, 'la auditoría es idempotente');
 });
 
 test('3.89 · las ramas Sello, Pulso, Umbral y Vasija reciben reacciones de grado 1', () => {
