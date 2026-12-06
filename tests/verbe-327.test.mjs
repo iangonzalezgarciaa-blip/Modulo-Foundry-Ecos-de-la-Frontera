@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { metrosAPies, aPiesTexto, piesAMetros, planEstudio, practicar, naturalezaPorDado, reservaPorCon, recuperacionLargaCon, diasParaLlenar,
-  gastoVerbe, economiaVerbe, esFamilia, familiaVisible } from '../scripts/verbe-327.js';
+  gastoVerbe, economiaVerbe, esFamilia, familiaVisible, agregarReaccionesRango01 } from '../scripts/verbe-327.js';
 import { resetEnvironment } from './helpers/foundry.mjs';
 
 test('3.27 · todo en pies: 1,5 m = 5 ft, el texto cambia y lo que ya decía pies queda solo en pies', async () => {
@@ -27,6 +27,27 @@ test('3.89 · el aprendizaje se endurece con el grado: más días buenos y CD pr
   r = practicar(e, { total: 13, natural: 9, dia: 2 }); assert.equal(r.exito, false); assert.equal(r.progreso, 1, 'fallar consume el día, pero no avanza'); e = r.estudio;
   r = practicar(e, { total: 3, natural: 1, dia: 3 }); assert.equal(r.progreso, 0, 'un 1 natural pierde un día de avance'); e = r.estudio;
   r = practicar(e, { total: 5, natural: 20, dia: 4 }); assert.equal(r.progreso, 2, 'un 20 natural cuenta doble'); assert.ok(!r.terminado, 'todavía faltan días buenos');
+});
+
+test('3.89 · las ramas Sello, Pulso, Umbral y Vasija reciben reacciones de grado 1', () => {
+  const base = {
+    id: 'pacto-guardian', n: 'Guardián del pacto', rama: 'pacto', sec: 'pacto', g: 1, t: 'R', alc: 'yo',
+    item: { name: 'Guardián del pacto', effects: [{ name: 'Guardián del pacto', changes: [{ key: 'system.attributes.ac.bonus', value: '+2' }] }],
+      system: { identifier: 'pacto-guardian', level: 1, school: 'vpa', activation: { type: 'reaction' },
+        duration: { units: 'round', value: 1 }, range: { units: 'self' }, target: { affects: { type: 'self' }, template: {} },
+        description: { value: '' }, activities: { a: { name: 'Guardián del pacto', type: 'utility', effects: [] } } },
+      flags: { 'ecos-frontera': { verbe: { id: 'pacto-guardian', rama: 'pacto', sec: 'pacto', g: 1 } } } }
+  };
+  const datos = { tecnicas: [base] };
+  assert.equal(agregarReaccionesRango01(datos), 4);
+  assert.equal(agregarReaccionesRango01(datos), 0, 'no duplica las reacciones al preparar el catálogo dos veces');
+  const nuevas = datos.tecnicas.filter(t => t.id !== 'pacto-guardian');
+  assert.deepEqual(nuevas.map(t => t.rama).sort(), ['pulso', 'sello', 'umbral', 'vasija']);
+  assert.ok(nuevas.every(t => t.g === 1 && t.t === 'R' && t.item.system.activation.type === 'reaction'));
+  assert.equal(nuevas.find(t => t.rama === 'sello').req, 'Marca menor');
+  assert.equal(nuevas.find(t => t.rama === 'vasija').acceso.vasija, true);
+  assert.equal(nuevas.find(t => t.rama === 'sello').item.effects.length, 1);
+  assert.ok(nuevas.filter(t => t.rama !== 'sello').every(t => t.item.effects.length === 0));
 });
 
 test('3.27 · naturaleza por dado, reserva con Constitución y la acción Verbe', () => {
