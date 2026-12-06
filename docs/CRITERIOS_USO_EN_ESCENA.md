@@ -2,7 +2,7 @@
 
 ## Propósito
 
-Una técnica debe ser una elección interesante durante una escena de combate y conservar valor cuando el grupo explora, viaja, investiga, negocia, se infiltra, descansa o resuelve problemas cotidianos. «Útil en ambos contextos» no significa que todas deban infligir daño ni que cada ficha necesite dos poderes separados. Significa que el jugador puede reconocer cuándo elegirla y qué problema concreto resuelve.
+**Todas las técnicas deben tener al menos una aplicación clara y significativa en combate y otra fuera de combate.** No significa que todas deban infligir daño ni que cada ficha necesite dos poderes separados: una misma facultad puede resolver problemas distintos según el contexto. Sí significa que ningún jugador debería descubrir, después de entrenarla, que la técnica solo tiene un uso real en una de las dos situaciones. La segunda aplicación debe estar escrita o derivarse de una regla concreta; «el DM podría permitirlo» no basta.
 
 ## Dos formas de aportar valor
 
@@ -53,4 +53,15 @@ Antes de dar por aprobada una técnica, responder:
 - ¿Qué coste o riesgo impide que sustituya todas las demás opciones?
 - ¿Puede un jugador nuevo entender el objetivo, el disparador, el procedimiento y el resultado sin preguntar al DM?
 
-Si una ficha no supera estas preguntas, se revisa su efecto o su explicación antes de dar por terminada la auditoría.
+Si una ficha no supera estas preguntas, se revisa su efecto o su explicación antes de dar por terminada la auditoría. No se cierra como «especialista» ni se acepta una utilidad vaga: se diseña una modalidad secundaria segura, limitada y coherente con su identidad, o se modifica la técnica para que tenga una función en ambos contextos.
+
+
+## Cómo resolver el segundo contexto sin inflar el poder
+
+- **Ataques y daño elemental:** buscar un modo de baja intensidad que aproveche la misma propiedad para cortar una cuerda, encender o apagar algo, dar una señal, disipar humo, mover un objeto, romper material frágil o abrir un paso. Debe indicar coste, tiempo, alcance y material; no inflige daño de combate si se usa como herramienta.
+- **Movimiento y defensa:** convertir desplazamiento, anclaje, cobertura y resistencia en una ventaja concreta de exploración, viaje, rescate, acceso o protección de terceros; aclarar si puede transportar a alguien y qué obstáculos lo impiden.
+- **Percepción e información:** en combate debe cambiar una decisión inmediata (anticipar, localizar, reconocer una técnica, detectar una amenaza o coordinarse); fuera de combate debe ayudar a rastrear, investigar o reconocer algo concreto. No revela pensamientos ni secretos que el efecto no permita.
+- **Social, ilusiones y comunicación:** en combate puede distraer, ocultar, separar, negociar una rendición o coordinar aliados; fuera de combate puede facilitar engaño, infiltración, conversación o interrogatorio. Las salvaciones, duración y límites sociales siguen aplicando.
+- **Medicina, invocación y herramientas:** en combate deben permitir estabilizar, tratar, proteger, rescatar, obstruir o explorar de forma táctica; fuera de combate deben resolver un tratamiento, mensajería, reparación, transporte o preparación definido.
+
+La modalidad secundaria no concede una acción gratis ni evita requisitos, concentraciones, costes o riesgos de la técnica original.
