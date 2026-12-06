@@ -1,3 +1,12 @@
+## 3.88.0 — 2026-12-06
+
+- **Ataque colectivo de escuadra:** el DM puede ordenar, desde el gestor o el Combat Tracker, que dos o más PNJ con una actividad de ataque homóloga ataquen un único objetivo marcado.
+- Cada integrante tira su propio ataque y daño con las reglas y modificadores nativos de dnd5e. Los consumos de actividad se procesan por la API del sistema; la munición y las armas arrojadizas se consumen por el flujo nativo de tirada de ataque.
+- La orden solo aparece durante el primer turno de la unidad, exige iniciativa compartida y gasta la Acción de cada atacante. Se limita a una orden por escuadra y ronda; los Combatants y turnos originales se mantienen.
+- **Tarjeta única y Deshacer:** el daño y los efectos se aplican por atacante; la reversión devuelve PG, efectos, consumos, munición y Acciones de la orden sin sobrescribir las banderas de otras escuadras.
+- Solo incluye ataques simples, homogéneos y de un objetivo de PNJ no incapacitados. Multiataques, conjuros, áreas, curaciones y la adhesión voluntaria de PJ quedan fuera de esta primera entrega colectiva.
+- Pruebas nuevas para actividad homóloga, límites por ronda y exclusión de PNJ incapacitados. La validación automatizada no sustituye la prueba funcional dentro de Foundry y con los módulos de terceros habituales.
+
 ## 3.87.0 — 2026-12-06
 
 - **Unidades de combate:** gestor de escuadras por escena, accesible desde la pestaña «Combate» del Menú del DM y desde los controles de Tokens.
