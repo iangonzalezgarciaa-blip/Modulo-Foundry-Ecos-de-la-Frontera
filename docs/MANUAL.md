@@ -2,6 +2,12 @@
 
 *Referencia detallada de todas las reglas, ajustes, API y datos del módulo. Para empezar, lee el [README](../README.md).*
 
+**Novedades de 3.89.0:**
+- **Auditoría de técnicas de grado 0 y 1:** se revisaron las 235 técnicas existentes; las fichas de elección muestran ahora efectos completos, límites, escalado, requisitos y disparadores de reacción.
+- **Cuatro reacciones nuevas:** Sello de resguardo, Pulso amortiguador, Paso fugaz y Manto del huésped completan la cobertura de Sello, Pulso, Umbral y Vasija.
+- **Entrenamiento más exigente:** cada nueva técnica exige 3 + 2 × grado días buenos y CD 13 + grado (máximo 20). Un fallo consume el día, un 20 natural suma dos días y un 1 natural resta un día de progreso.
+- Informe: [Auditoría de técnicas de grado 0 y 1](AUDITORIA_TECNICAS_GRADO_0_1.md).
+
 **Novedades de 3.11:**
 - **Compendios del Verbe en los diarios:** uno para jugadores (ramas, naturalezas y todas las dotes, sin secretos) y otro solo para el DM. Inventario de diarios en docs/DIARIOS_INVENTARIO.md.
 - **Panteón:** Seyra y Dhoren ya son canon; vuelve a decir «Sangre Antigua» donde salía el nombre de una técnica.
@@ -59,7 +65,7 @@ Desde ahí Foundry avisa y actualiza solo (Módulos → Buscar actualizaciones).
   - las heridas graves piden reposo.
 
 **Novedades de 3.5:**
-- **Técnicas revisadas:** un validador revisa las 860 técnicas; 79 quedaron corregidas, como «Aliento de brasa», que ya no daña a quien la usa y se coloca bien en escenas en pies.
+- **Técnicas revisadas:** el validador revisa las 953 técnicas del catálogo actual; 79 quedaron corregidas en aquella revisión, como «Aliento de brasa», que ya no daña a quien la usa y se coloca bien en escenas en pies.
 - **Control en la tirada:**
   - ventana de ventaja en cada ataque;
   - pregunta antes de aplicar un estado;
