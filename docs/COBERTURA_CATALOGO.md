@@ -5,7 +5,6 @@ Generado con `npm run docs:catalog`. Inventario estático completo: no certifica
 Una actividad proporciona tiradas o una tarjeta; un efecto declarado aporta solo sus cambios y estados. La geometría, los objetivos válidos, las repeticiones de salvación, las decisiones narrativas y las reglas especiales requieren revisión en mesa salvo automatización explícita.
 
 El catálogo reúne **953 técnicas y 510 dotes**.
-
 La revisión editorial de grados 0–1 procesa **239 técnicas en 13 ramas** y ha reescrito **34 descripciones** con efectos o disparadores imprecisos. Hay **22 reacciones** de estos grados.
 
 | Rama | Técnicas | Solo utilidad, sin efectos | Reacciones de grado 0–1 |
@@ -978,7 +977,7 @@ La revisión editorial de grados 0–1 procesa **239 técnicas en 13 ramas** y h
 | `umbral-escape` | Puerta corta | 1 | umbral | utility | 0 |
 | `vasija-escape` | Lo que llevas dentro corre | 1 | vasija | utility | 0 |
 
-| `sello-resguardo` | Sello de resguardo | 1 | sello | utility | 1 |
+| `sello-resguardo` | Sello de resguardo | 1 | sello | utility | 0 |
 | `pulso-amortiguador` | Pulso amortiguador | 1 | pulso | utility | 0 |
 | `umbral-paso-fugaz` | Paso fugaz | 1 | umbral | utility | 0 |
 | `vasija-manto-huesped` | Manto del huésped | 1 | vasija | utility | 0 |
