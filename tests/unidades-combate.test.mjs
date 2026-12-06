@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalizarUnidades, asignarMiembros, quitarMiembro, resumenIniciativa } from "../scripts/unidades-combate.js";
+import { normalizarUnidades, asignarMiembros, quitarMiembro, resumenIniciativa, firmaActividadAtaque, buscarActividadAtaque, combatientesBloqueadosEnRonda, unidadesUsadasEnRonda } from "../scripts/unidades-combate.js";
 
 const a = "Scene.escena1.Token.a";
 const b = "Scene.escena1.Token.b";
@@ -49,6 +49,34 @@ test("el resumen de iniciativa distingue pendiente, parcial, común y mixta", ()
   assert.deepEqual(resumenIniciativa([{ actor: {}, initiative: 15 }, { actor: {}, initiative: null }]), { estado: "parcial", iniciativa: null, total: 2, tirados: 1 });
   assert.deepEqual(resumenIniciativa([{ actor: {}, initiative: 15 }, { actor: {}, initiative: 15 }]), { estado: "comun", iniciativa: 15, total: 2 });
   assert.deepEqual(resumenIniciativa([{ actor: {}, initiative: 15 }, { actor: {}, initiative: 12 }]), { estado: "mixta", iniciativa: null, valores: [15, 12], total: 2 });
+});
+
+
+test("la firma de ataque usa datos estables y no IDs internos que cambian entre copias", () => {
+  const a1 = { type: "weapon", name: "Arco largo" };
+  const a2 = { type: "weapon", name: "arco largo" };
+  const x1 = { type: "attack", name: "Disparo" };
+  const x2 = { type: "attack", name: "disparo" };
+  assert.equal(firmaActividadAtaque(a1, x1), firmaActividadAtaque(a2, x2));
+});
+
+test("la actividad homóloga se encuentra por tipo y nombre y rechaza duplicados ambiguos", () => {
+  const actividad = { type: "attack", name: "Disparo" };
+  const actor = { items: [
+    { type: "weapon", name: "Arco largo", system: { activities: [actividad] } },
+    { type: "equipment", name: "Flechas", system: { activities: [] } }
+  ] };
+  const ref = { tipoItem: "weapon", nombreItem: "Arco largo", nombreActividad: "Disparo" };
+  assert.equal(buscarActividadAtaque(actor, ref), actividad);
+  actor.items.push({ type: "weapon", name: "Arco largo", system: { activities: [{ type: "attack", name: "Disparo" }] } });
+  assert.equal(buscarActividadAtaque(actor, ref), null);
+});
+
+test("los bloqueos de orden colectiva son independientes por ronda", () => {
+  const flags = { "4": ["combatant-a", "combatant-b"], "5": ["combatant-c"] };
+  assert.deepEqual([...combatientesBloqueadosEnRonda(flags, 4)], ["combatant-a", "combatant-b"]);
+  assert.deepEqual([...unidadesUsadasEnRonda({ "4": ["A"], "5": ["B"] }, 5)], ["B"]);
+  assert.equal(combatientesBloqueadosEnRonda(flags, 6).size, 0);
 });
 
 test("los puntos de integración del gestor y de la tarjeta mantienen sintaxis JavaScript válida", async () => {
