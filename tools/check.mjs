@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { readCatalog, validateCatalog, decodeCatalog } from './catalog.mjs';
+import { agregarReaccionesRango01 } from '../scripts/verbe-327.js';
 const root = fileURLToPath(new URL('..', import.meta.url));
 let failed = false;
 const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => {
@@ -28,7 +29,9 @@ for (const f of walk(path.join(root, 'scripts')).filter(f => f.endsWith('.js')))
     if (!fs.existsSync(path.resolve(path.dirname(f), m[1]))) { failed = true; console.error('Import inexistente:', f, m[1]); }
   }
 }
-const catalog = readCatalog(), errors = validateCatalog(catalog);
+const catalog = readCatalog();
+agregarReaccionesRango01(catalog);
+const errors = validateCatalog(catalog);
 const reliquias=decodeCatalog(fs.readFileSync(path.join(root,'data/reliquias.txt'),'utf8'));
 const idsReliquia=new Set();for(const r of reliquias.reliquias){
  if(idsReliquia.has(r.id)||!r.item?.system?.activities||r.item?.flags?.['ecos-frontera']?.reliquia?.id!==r.id)errors.push('Reliquia inválida: '+r.id);
