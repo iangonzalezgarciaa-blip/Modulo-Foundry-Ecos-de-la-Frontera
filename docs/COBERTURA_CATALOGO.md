@@ -14,7 +14,7 @@ La revisión editorial de grados 0–1 procesa **239 técnicas en 13 ramas** y h
 | Velo | 59 | 25 | 3 |
 | Cuerpo | 71 | 25 | 2 |
 | Mirada | 60 | 31 | 1 |
-| Sello | 78 | 42 | 1 |
+| Sello | 78 | 43 | 1 |
 | Pacto | 63 | 33 | 1 |
 | Pulso | 55 | 31 | 1 |
 | Hilo | 71 | 17 | 1 |
