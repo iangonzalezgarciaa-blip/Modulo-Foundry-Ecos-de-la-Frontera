@@ -1,26 +1,28 @@
-# Cobertura declarada del catálogo 3.88.3
+# Cobertura declarada del catálogo 3.89.0
 
 Generado con `npm run docs:catalog`. Inventario estático completo: no certifica que el texto de cada poder esté automatizado.
 
 Una actividad proporciona tiradas o una tarjeta; un efecto declarado aporta solo sus cambios y estados. La geometría, los objetivos válidos, las repeticiones de salvación, las decisiones narrativas y las reglas especiales requieren revisión en mesa salvo automatización explícita.
 
-El catálogo reúne **949 técnicas y 510 dotes**.
+El catálogo reúne **953 técnicas y 510 dotes**.
 
-| Rama | Técnicas | Solo utilidad, sin efectos |
-|---|---:|---:|
-| Forma | 206 | 47 |
-| Velo | 59 | 25 |
-| Cuerpo | 71 | 25 |
-| Mirada | 60 | 31 |
-| Sello | 77 | 42 |
-| Pacto | 63 | 33 |
-| Pulso | 54 | 30 |
-| Hilo | 71 | 17 |
-| Quietud | 55 | 29 |
-| Rastro | 56 | 46 |
-| Sangre | 88 | 32 |
-| Umbral | 39 | 29 |
-| Vasija | 50 | 19 |
+La revisión editorial de grados 0–1 procesa **239 técnicas en 13 ramas** y ha reescrito **34 descripciones** con efectos o disparadores imprecisos. Hay **22 reacciones** de estos grados.
+
+| Rama | Técnicas | Solo utilidad, sin efectos | Reacciones de grado 0–1 |
+|---|---:|---:|---:|
+| Forma | 206 | 47 | 3 |
+| Velo | 59 | 25 | 3 |
+| Cuerpo | 71 | 25 | 2 |
+| Mirada | 60 | 31 | 1 |
+| Sello | 77 | 42 | 1 |
+| Pacto | 63 | 33 | 1 |
+| Pulso | 54 | 30 | 1 |
+| Hilo | 71 | 17 | 1 |
+| Quietud | 55 | 29 | 1 |
+| Rastro | 56 | 46 | 2 |
+| Sangre | 88 | 32 | 4 |
+| Umbral | 39 | 29 | 1 |
+| Vasija | 50 | 19 | 1 |
 
 ## Técnicas
 
@@ -975,6 +977,11 @@ El catálogo reúne **949 técnicas y 510 dotes**.
 | `sangre-escape` | La sangre que llama | 1 | sangre | utility | 0 |
 | `umbral-escape` | Puerta corta | 1 | umbral | utility | 0 |
 | `vasija-escape` | Lo que llevas dentro corre | 1 | vasija | utility | 0 |
+
+| `sello-resguardo` | Sello de resguardo | 1 | sello | utility | 1 |
+| `pulso-amortiguador` | Pulso amortiguador | 1 | pulso | utility | 0 |
+| `umbral-paso-fugaz` | Paso fugaz | 1 | umbral | utility | 0 |
+| `vasija-manto-huesped` | Manto del huésped | 1 | vasija | utility | 0 |
 
 ## Dotes
 
