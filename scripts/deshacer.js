@@ -61,6 +61,19 @@ export async function deshacer(msg) {
     await doc.update(updateSumar(actual, e.sumar, doc.system?.attributes?.hp?.max)).catch(err => console.error(`${MOD} | deshacer`, err));
   }
   for (const u of d.borrar ?? []) await (await fromUuid(u).catch(() => null))?.delete().catch(() => null);
+  for (const r of d.devolver ?? []) {
+    const activity = await fromUuid(r.actividad).catch(() => null);
+    if (activity?.refund && r.consumido) await activity.refund(r.consumido).catch(err => console.error(`${MOD} | devolver consumo`, err));
+  }
+  if (d.unidad?.combate) {
+    const combat = await fromUuid(d.unidad.combate).catch(() => null);
+    if (combat) {
+      for (const [clave, valor] of Object.entries({ turnoDnD: d.unidad.turnoDnD, unidadesAcciones: d.unidad.unidadesAcciones, unidadesOrdenes: d.unidad.unidadesOrdenes })) {
+        if (valor === null || valor === undefined) await combat.unsetFlag(MOD, clave).catch(() => null);
+        else await combat.setFlag(MOD, clave, valor).catch(() => null);
+      }
+    }
+  }
   await msg.update({ content: `${msg.content}<p><i>Deshecho por el DM.</i></p>`, [`flags.${MOD}.deshecho`]: true });
 }
 if (globalThis.Hooks) Hooks.on("renderChatMessageHTML", (msg, html) => {
