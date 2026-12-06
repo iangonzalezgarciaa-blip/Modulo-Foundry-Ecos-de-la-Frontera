@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { readCatalog, validateCatalog, decodeCatalog } from './catalog.mjs';
-import { agregarReaccionesRango01 } from '../scripts/verbe-327.js';
+import { agregarReaccionesRango01, auditarTecnicasGrado01 } from '../scripts/verbe-327.js';
 const root = fileURLToPath(new URL('..', import.meta.url));
 let failed = false;
 const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => {
@@ -30,6 +30,7 @@ for (const f of walk(path.join(root, 'scripts')).filter(f => f.endsWith('.js')))
   }
 }
 const catalog = readCatalog();
+auditarTecnicasGrado01(catalog);
 agregarReaccionesRango01(catalog);
 const errors = validateCatalog(catalog);
 const reliquias=decodeCatalog(fs.readFileSync(path.join(root,'data/reliquias.txt'),'utf8'));
