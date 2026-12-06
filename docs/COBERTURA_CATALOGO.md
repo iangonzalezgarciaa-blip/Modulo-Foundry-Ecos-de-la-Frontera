@@ -976,7 +976,6 @@ La revisión editorial de grados 0–1 procesa **239 técnicas en 13 ramas** y h
 | `sangre-escape` | La sangre que llama | 1 | sangre | utility | 0 |
 | `umbral-escape` | Puerta corta | 1 | umbral | utility | 0 |
 | `vasija-escape` | Lo que llevas dentro corre | 1 | vasija | utility | 0 |
-
 | `sello-resguardo` | Sello de resguardo | 1 | sello | utility | 0 |
 | `pulso-amortiguador` | Pulso amortiguador | 1 | pulso | utility | 0 |
 | `umbral-paso-fugaz` | Paso fugaz | 1 | umbral | utility | 0 |
