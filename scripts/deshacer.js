@@ -88,7 +88,7 @@ export async function deshacer(msg) {
       const acciones = foundry.utils.deepClone(combat.getFlag(MOD, "unidadesAcciones") ?? {});
       const ronda = String(msg.getFlag(MOD, "resolucionUnidad")?.ronda ?? combat.round);
       const actuales = new Set(Array.isArray(acciones[ronda]) ? acciones[ronda] : []);
-      for (const cid of flags.idsTiradores ?? []) actuales.delete(cid);
+      for (const cid of Object.keys(flags.turnosPrevios ?? {})) actuales.delete(cid);
       for (const cid of flags.bloqueadosPrevios ?? []) actuales.add(cid);
       acciones[ronda] = [...actuales];
       if (acciones[ronda].length) await combat.setFlag(MOD, "unidadesAcciones", acciones).catch(() => null);
@@ -97,8 +97,9 @@ export async function deshacer(msg) {
 
       const ordenes = foundry.utils.deepClone(combat.getFlag(MOD, "unidadesOrdenes") ?? {});
       const marcadas = new Set(Array.isArray(ordenes[ronda]) ? ordenes[ronda] : []);
-      if (flags.ordenYaUsada) marcadas.add(flags.id);
-      else marcadas.delete(flags.id);
+      const unidadId = msg.getFlag(MOD, "resolucionUnidad")?.id;
+      if (flags.ordenYaUsada && unidadId) marcadas.add(unidadId);
+      else if (unidadId) marcadas.delete(unidadId);
       ordenes[ronda] = [...marcadas];
       if (ordenes[ronda].length) await combat.setFlag(MOD, "unidadesOrdenes", ordenes).catch(() => null);
       else if (!Object.keys(ordenes).some(k => k !== ronda && ordenes[k]?.length)) await combat.unsetFlag(MOD, "unidadesOrdenes").catch(() => null);
