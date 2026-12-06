@@ -1,42 +1,16 @@
 import { writeFileSync, readFileSync } from "node:fs";
 import { readCatalog } from "./catalog.mjs";
+import { clasificarTecnica } from "./scene-use-rules.mjs";
 
 const D = readCatalog();
 const packageVersion = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
-const normalizar = value => String(value ?? "")
-  .normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-
-const COMBATE = /\b(ataque|atacar|impacta|impactar|dano|herida|golpe|combate|enemigo|blanco|salvacion|clase de armadura|\bca\b|\bpg\b|puntos de golpe|derrib|apresad|asustad|ciego|aturdid|reaccion|turno|iniciativa|resistencia|vulnerabilidad|curar|cura|sanar|reduc|velocidad|area|critico|desventaja|ventaja|estado|condicion|hostil|arma|ataque de oportunidad|protege|defiende|empuja|inmovil)/;
-const FUERA = /\b(fuera de combate|explor|rastre|huella|marca|hablar|mensaje|comunic|negoci|persuad|intimid|ocultar|esconder|infiltr|disfraz|engan|investig|detectar|descubrir|leer|sentir|percibir|ver|oir|escuchar|recordar|abrir|cerrar|guardar|recoger|mover un objeto|herramient|repar|fabric|constru|viajar|camino|puerta|trampa|mapa|orient|montar|transport|veneno|enfermedad|estabiliz|descans|recuper|bestia|invoc|ritual|campamento|oscuridad|luz|saltar|trepar|nadar|escalar|cuerda|marionet|material|inflamable|encender|apagar|fuego|agua|tierra suelta|cultivar|cosechar|cocinar|curacion|tratamiento|herida no tratada|medicina|supervivencia|perspicacia|sigilo|herrero|oficio|montura|mensajero|santuario|refugio|reconocer|orientarse|cargar|arrastrar|manipular|objeto suelto)/;
-
-function clasificar(t) {
-  const activities = Object.values(t.item?.system?.activities ?? {});
-  const texto = normalizar([
-    t.texto, t.textoJ, t.e,
-    t.item?.system?.description?.value
-  ].filter(Boolean).join(" "));
-  const explicitoCombate = /en combate\s*:/i.test(texto);
-  const explicitoFuera = /fuera de combate\s*:/i.test(texto);
-  const actividadCombate = activities.some(a =>
-    ["attack", "save", "damage", "heal"].includes(a.type) ||
-    (a.damage?.parts?.length ?? 0) > 0 ||
-    (a.healing?.parts?.length ?? 0) > 0
-  ) || t.t === "R";
-  return {
-    combate: explicitoCombate || actividadCombate || COMBATE.test(texto),
-    fuera: explicitoFuera || FUERA.test(texto),
-    explicitoCombate,
-    explicitoFuera,
-    actividades: [...new Set(activities.map(a => a.type).filter(Boolean))]
-  };
-}
 
 const activas = D.tecnicas.filter(t => !t.retirada);
 const grado01 = activas.filter(t => Number(t.g) === 0 || Number(t.g) === 1);
 const ramas = D.ramas ?? [];
 const filas = ramas.map(rama => {
   const propias = grado01.filter(t => t.rama === rama.id);
-  const clas = propias.map(t => ({ t, c: clasificar(t) }));
+  const clas = propias.map(t => ({ t, c: clasificarTecnica(t) }));
   return {
     rama,
     total: propias.length,
@@ -47,7 +21,7 @@ const filas = ramas.map(rama => {
   };
 });
 const candidatas = grado01
-  .map(t => ({ t, c: clasificar(t) }))
+  .map(t => ({ t, c: clasificarTecnica(t) }))
   .filter(x => !x.c.combate || !x.c.fuera)
   .sort((a, b) => String(a.t.rama).localeCompare(String(b.t.rama)) ||
     Number(a.t.g) - Number(b.t.g) || String(a.t.n).localeCompare(String(b.t.n)));
