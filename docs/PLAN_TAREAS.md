@@ -375,3 +375,25 @@ Respuestas del autor del 3 de noviembre de 2026 (ya no están abiertas):
 | 13-nov-2026 | Mejora | Claude | Arreglos de la prueba combinada: estados dobles, notas repetidas y aviso de ascensión. Release v3.78.0 | 3.78.0 |
 | 13-nov-2026 | Mejora | Claude | Derroche según el Control del Verbe y Ejercicio de control. Release v3.79.0 | 3.79.0 |
 | 13-nov-2026 | Mejora | Claude | Icono de las reliquias corregido; prueba combinada 450 de 450. Release v3.80.0 | 3.80.0 |
+
+## Pedidos futuros del autor · 6-dic-2026 (registrados; no iniciados)
+
+Estas tareas quedan en cola y **no forman parte de la implementación actual de Unidades de combate**. No cambiar reglas del Verbe ni crear dotes hasta abordar esta sección en una tarea propia.
+
+- [ ] **FUT-V1 · Revisar las acciones normales que recibe un personaje al Despertar el Verbe.** Auditar qué acciones/dones básicos se conceden actualmente al despertar, cómo se presentan en el tutorial y cómo se gastan por turno. Proponer el cambio al autor antes de alterar qué recibe cada personaje. Conservar las acciones especiales, de reacción y las reglas separadas de D&D si no se aprueba expresamente cambiarlas. (Dep.: auditoría de `scripts/verbe.js`, `scripts/verbe-progression.js`, `scripts/verbe-entreno.js` y `scripts/turno-tracker.js`).
+
+- [ ] **FUT-V2 · Recuperación primitiva de Verbe fuera de combate.** Diseñar una acción disponible fuera de combate para recuperar una cantidad modesta de Verbe mediante una actividad deliberada y muy lenta que consuma una parte importante del día de campaña. Debe ser una opción básica disponible sin feats; no debe competir con un Descanso Largo ni convertirse en recuperación instantánea o repetible sin límite. Definir duración, cantidad, interrupciones, agotamiento y condiciones de Santuario/intemperie antes de programarla. Integrarla con el tiempo de mundo y el historial de recursos.
+
+- [ ] **FUT-V3 · Feats que mejoran la recuperación de Verbe.** Crear una progresión de feats que mejore gradualmente la recuperación primitiva (por ejemplo, tiempo necesario, eficiencia o cantidad, según el balance que se apruebe). Los feats deben tener requisitos y niveles mínimos acordes a la progresión del personaje; no todos deben estar disponibles al despertar. Incorporarlos al catálogo de dotes del Verbe y a los flujos existentes de entrenamiento/compra con Trazos, sin concederlos automáticamente por nivel.
+
+- [ ] **FUT-V4 · Colocar los feats en la progresión de nivel y entrenamiento.** Revisar los huecos de dotes menores de `scripts/dotes-nivel.js`, la progresión de entrenamiento de `scripts/verbe-entreno.js` y `scripts/plan-sensei.js`. Asignar los nuevos feats a niveles y requisitos apropiados; mostrar cuándo se habilitan y qué entrenamiento necesitan. No alterar los huecos generales de dotes ni la progresión actual hasta tener la propuesta aprobada.
+
+### Criterios de aceptación de FUT-V2–V4
+
+- La recuperación primitiva consume tiempo real de la jornada y deja un resultado visible en la hoja y en el historial.
+- El presupuesto breve actual compartido por Respiro, Aliento y la recuperación a la intemperie sigue aplicándose, salvo que el autor apruebe cambiarlo.
+- Los pagos de deuda de Verbe (2 puntos de recuperación por cada punto de deuda, conservando el crédito impar) siguen siendo correctos.
+- Los feats respetan nivel, requisitos, Trazos y entrenamiento; no se duplican por subir de nivel ni crean recuperación infinita.
+- Pruebas cubren niveles bajos, intermedios y altos, y personajes con/sin cada feat.
+- Actualizar la explicación del panel y la guía para jugadores; probar el flujo dentro de Foundry antes de darlo por terminado.
+
