@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalizarUnidades, asignarMiembros, quitarMiembro, resumenIniciativa, firmaActividadAtaque, buscarActividadAtaque, combatientesBloqueadosEnRonda, unidadesUsadasEnRonda, actorPuedeAtacar, resolverImpactoAtaque } from "../scripts/unidades-combate.js";
+import { normalizarUnidades, asignarMiembros, quitarMiembro, resumenIniciativa, firmaActividadAtaque, buscarActividadAtaque, combatientesBloqueadosEnRonda, unidadesUsadasEnRonda, actorPuedeAtacar, resolverImpactoAtaque, planCierreTurnoUnidad } from "../scripts/unidades-combate.js";
 
 const a = "Scene.escena1.Token.a";
 const b = "Scene.escena1.Token.b";
@@ -105,6 +105,64 @@ test("el ataque colectivo utiliza la CA del sistema cuando está disponible", ()
   assert.deepEqual(
     resolverImpactoAtaque({ total: 17, natural: 12, ca: 18 }),
     { ca: 18, impacta: false, critico: false }
+  );
+});
+
+
+test("cerrar una escuadra salta solo sus turnos contiguos cuando todos gastaron la Acción", () => {
+  const c1 = { id: "c1", actor: { type: "npc", statuses: { has: () => false } } };
+  const c2 = { id: "c2", actor: { type: "npc", statuses: { has: () => false } } };
+  const otro = { id: "otro", actor: { type: "npc", statuses: { has: () => false } } };
+  const plan = planCierreTurnoUnidad({
+    turns: [c1, c2, otro], combatientes: [c1, c2], combatienteActual: "c1",
+    turnos: { c1: { ronda: 3, accion: true }, c2: { ronda: 3, accion: true } }, ronda: 3
+  });
+  assert.equal(plan.ok, true);
+  assert.equal(plan.siguienteTurno, 2);
+  assert.equal(plan.saltar, 1);
+});
+
+test("el cierre no salta criaturas ajenas intercaladas ni permite comenzar desde un miembro posterior", () => {
+  const c1 = { id: "c1", actor: { type: "npc", statuses: { has: () => false } } };
+  const c2 = { id: "c2", actor: { type: "npc", statuses: { has: () => false } } };
+  const otro = { id: "otro", actor: { type: "npc", statuses: { has: () => false } } };
+  const turnos = { c1: { ronda: 3, accion: true }, c2: { ronda: 3, accion: true } };
+  assert.deepEqual(
+    planCierreTurnoUnidad({ turns: [c1, otro, c2], combatientes: [c1, c2], combatienteActual: "c1", turnos, ronda: 3 }),
+    { ok: false, motivo: "intercalada" }
+  );
+  assert.equal(
+    planCierreTurnoUnidad({ turns: [c1, c2, otro], combatientes: [c1, c2], combatienteActual: "c2", turnos, ronda: 3 }).motivo,
+    "inicio"
+  );
+});
+
+test("el cierre exige Acciones gastadas o incapacitación; no puede saltar turnos pendientes", () => {
+  const c1 = { id: "c1", actor: { type: "npc", statuses: { has: () => false } } };
+  const c2 = { id: "c2", actor: { type: "npc", statuses: { has: () => false } } };
+  const otro = { id: "otro", actor: { type: "npc", statuses: { has: () => false } } };
+  const pendiente = planCierreTurnoUnidad({
+    turns: [c1, c2, otro], combatientes: [c1, c2], combatienteActual: "c1",
+    turnos: { c1: { ronda: 3, accion: true } }, ronda: 3
+  });
+  assert.deepEqual(pendiente, { ok: false, motivo: "acciones", pendientes: ["c2"] });
+  c2.actor.statuses.has = id => id === "stunned";
+  const incapacitado = planCierreTurnoUnidad({
+    turns: [c1, c2, otro], combatientes: [c1, c2], combatienteActual: "c1",
+    turnos: { c1: { ronda: 3, accion: true } }, ronda: 3
+  });
+  assert.equal(incapacitado.ok, true);
+});
+
+test("si la escuadra está al final del orden, el atajo no cambia de ronda por su cuenta", () => {
+  const c1 = { id: "c1", actor: { type: "npc", statuses: { has: () => false } } };
+  const c2 = { id: "c2", actor: { type: "npc", statuses: { has: () => false } } };
+  assert.deepEqual(
+    planCierreTurnoUnidad({
+      turns: [c1, c2], combatientes: [c1, c2], combatienteActual: "c1",
+      turnos: { c1: { ronda: 3, accion: true }, c2: { ronda: 3, accion: true } }, ronda: 3
+    }),
+    { ok: false, motivo: "final" }
   );
 });
 
