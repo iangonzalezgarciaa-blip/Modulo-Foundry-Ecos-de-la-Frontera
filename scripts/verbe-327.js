@@ -166,7 +166,7 @@ const IDS_REACCION_CONDICION_01 = {
   "mirada-aster-leer": "Cuando una criatura que puedes ver te ataca."
   "velo-romper": "Cuando un efecto del Velo te afecta o al empezar tu turno si ya estás bajo uno."
 };
-/** Reescribe los efectos confusos sin cambiar sus cifras, activaciones, objetivos ni requisitos de acceso. Idempotente. */
+/** Reescribe efectos confusos y explicita disparadores de reacción sin cambiar los requisitos de acceso. Idempotente. */
 export function auditarTecnicasGrado01(datos) {
   let revisadas = 0;
   const ramas = new Set();
