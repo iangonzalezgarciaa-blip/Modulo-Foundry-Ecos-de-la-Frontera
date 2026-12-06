@@ -4347,6 +4347,33 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
     let cif = null; try { cif = cifrasActividad(item ?? t.item, { estados: ESTADOS }); } catch (err) { console.warn(`${MOD} | cifras de ${t.id}`, err); }
     const tipoK = tipo ?? tipoUso(actividadDe(item ?? t.item), { defensa: !!D.defensas?.[t.id], cargada: !!cargaDe(meta) });
     const r = compra ? requisitos(a, t) : null;
+    const acceso = meta.acceso ?? {};
+    const indiceRango = D.rangos.findIndex(x => x.grado >= Number(t.g));
+    const reqOculto = t.req && t.sec === "sangre" && !dm() && D.linajes.some(l => l.req === t.req);
+    const etiquetasRequisito = [
+      "Despertar del Verbe",
+      `Nivel mínimo ${Math.max(nivelParaGrado(t.g), Number(t.nivelMin) || 1)}`,
+      Number(t.g) > 0 && indiceRango >= 0 ? `${nombreRango(indiceRango)} en ${nombreRama(t.rama)}` : null,
+      t.nat ? `Naturaleza: ${nombreNat(t.nat)}` : null,
+      t.req && !reqOculto ? (/maestro/i.test(t.req) ? `Maestro: ${t.req}` : `Requisito: ${t.req}`) : null,
+      t.previa ? `Técnica previa: ${tecnicaPorId(t.previa, a)?.n ?? t.previa}` : null,
+      acceso.fuerzas?.length ? `Fuerza de sangre: ${acceso.fuerzas.map(f => FUERZA[f]?.nombre ?? f).join(" o ")}` : null,
+      acceso.tradicion ? `Tradición o familia: ${D.tradicionesShinobi?.find(x => x.id === acceso.tradicion)?.nombre ?? acceso.tradicion}` : null,
+      acceso.herencia ? `Herencia: ${acceso.herencia}` : null,
+      acceso.ojo ? `Mirada: ${D.miradas.find(x => x.id === acceso.ojo.id)?.nombre ?? acceso.ojo.id}, etapa ${acceso.ojo.etapa}` : null,
+      acceso.hito ? `Hito de historia: ${D.hitosShinobi?.find(x => x.id === acceso.hito)?.nombre ?? acceso.hito}` : null,
+      acceso.vasija ? "Bestia vinculada por el DM" : null,
+      acceso.bestia ? `Bestia: ${D.bestiasShinobi?.find(x => x.id === acceso.bestia)?.nombre ?? acceso.bestia}` : null,
+      acceso.vinculo ? `Vínculo de bestia ${acceso.vinculo}` : null,
+      acceso.cerrojo ? `Cerrojo ${acceso.cerrojo}` : null,
+      acceso.artefacto ? `Artefacto equipado: ${D.artefactosShinobi?.find(x => x.id === acceso.artefacto)?.nombre ?? acceso.artefacto}` : null,
+      acceso.modo ? `Modo requerido al usarla: ${acceso.modo}` : null,
+      ...(acceso.modos ?? []).map(m => `Modo requerido al usarla: ${m}`)
+    ].filter(Boolean);
+    const requisitosVisibles = [...new Set(etiquetasRequisito)].join(" · ");
+    const disparadorReaccion = t.t === "R"
+      ? (item?.system?.activation?.condition || String(textoDe(t)).split(/[.;]/)[0])
+      : null;
     const defensa = !compra && !!D.defensas?.[t.id];
     const carga = !compra && cargaDe(meta), canal = carga ? efectoCanal(a) : null, flc = canal?.getFlag(MOD, F)?.canalizar;
     const mia = flc?.id === t.id, otraCanal = !!canal && !mia;
@@ -4354,6 +4381,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
       fav: compra ? null : !!fav, tipoUso: tipoK, tipoNombre: TIPOS_USO.find(([k]) => k === tipoK)?.[1] ?? null,
       chips: chipsCifras(cif), pasos: pasosUso(cif, compra ? { costo: uso.costo } : uso), estadosInfo: (cif?.estados ?? []).filter(x => x.texto),
       naturaleza: meta.infusion || t.nat ? nombreNat(meta.infusion || t.nat) : null,
+      requisitos: requisitosVisibles, disparador: disparadorReaccion,
       tiempo: TIEMPO_L[t.t] ?? t.t ?? "Ver ficha", alcance: t.alc ? alcanceL(t.alc, t.area) : "Ver ficha", area: t.area,
       referencia:t.divina&&!dm()?null:t.origen?.nombre,
       accionesExtra:!compra && Number(meta.g)<=capacidadReplicas(a) && efectoV(a,"replicas") && Object.values(t.item.system.activities).some(x=>["attack","save","damage","heal"].includes(x.type)) ? `<button type="button" data-action="usarReplica" data-id="${escH(t.id)}" ${Number(e.reservaReplicas)<uso.costo||e.accionReplicaUsada?"disabled":""}>Usar desde réplica</button>`:"",
