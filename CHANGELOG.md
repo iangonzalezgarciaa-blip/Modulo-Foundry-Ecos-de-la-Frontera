@@ -1,3 +1,10 @@
+## 3.88.3 — 2026-12-06
+
+- **Cierre opcional de turno de escuadra:** desde el gestor o el Combat Tracker, el DM puede avanzar al siguiente combatiente tras el bloque contiguo de una escuadra.
+- La acción solo se habilita al inicio de ese bloque y cuando todos sus miembros han gastado su Acción o están incapacitados. Requiere confirmación y advierte que se pierden movimiento, acción adicional e interacción no utilizados.
+- Nunca salta criaturas ajenas intercaladas ni cambia de ronda automáticamente; si no es seguro, se mantienen los controles nativos. Se añaden pruebas para orden contiguo, acciones pendientes, incapacitación y final del orden.
+- **Flujo de trabajo futuro:** se registra en `docs/PLAN_TAREAS.md` la auditoría de las acciones normales entregadas al Despertar del Verbe, una acción primitiva de recuperación lenta fuera de combate y sus feats integrados a entrenamiento y progresión por nivel. No se alteran todavía las reglas de recuperación.
+
 ## 3.88.2 — 2026-12-06
 
 - **Cobertura total en ataques colectivos:** el cálculo de impacto respeta la CA que comunica dnd5e y no permite impactar a través de cobertura total, ni siquiera con un 20 natural.
