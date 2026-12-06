@@ -41,6 +41,7 @@ import "./relojes-faccion.js";
 import "./token-vista.js";
 import "./viajes.js";
 import "./balance-encuentro.js";
+import "./unidades-combate.js";
 import "./panel-acciones.js";
 import "./ventaja-estados.js";
 import "./reacciones-verbe.js";
@@ -9246,6 +9247,7 @@ function textoEstadoPanel() {
 /** Las pestañas del Menú del DM: todo lo de Ecos, las hojas, la barra izquierda entera y los ajustes. */
 const PESTANAS_PANEL = [
   ["ecos", "Ecos", "fa-mountain-sun", "El día, el grupo, el mundo y la mesa."],
+  ["combate", "Combate", "fa-people-group", "Escuadras, unidades e iniciativa compartida de PNJ."],
   ["hojas", "Hojas", "fa-users", "Qué tiene encendido cada hoja (PJ y PNJ)."],
   ["jugar", "En la partida", "fa-chess-pawn", "Tokens, regiones y plantillas, y notas del mapa."],
   ["mapa", "Preparar el mapa", "fa-map", "Paredes, luces, teselas, dibujos, regiones y pisos."],
@@ -9265,7 +9267,8 @@ class PanelDM extends foundry.applications.api.ApplicationV2 {
       fnHoja: PanelDM.#fnHoja, funcionesHoja: PanelDM.#funcionesHoja, abrirHoja: PanelDM.#abrirHoja, filtroHojas: PanelDM.#filtroHojas,
       descansosMenu: () => new AjustesDescansos().render({ force: true }),
       editorVerbe: () => game.user.isGM && verbeApi()?.editorCatalogo?.(),
-      configFoundry: () => game.settings.sheet?.render(true)
+      configFoundry: () => game.settings.sheet?.render(true),
+      unidades: () => game.modules.get(MOD)?.api?.unidadesCombate?.abrir?.()
     }
   };
 
@@ -9328,6 +9331,7 @@ class PanelDM extends foundry.applications.api.ApplicationV2 {
         <div class="ecos-botones"><button type="button" data-action="configFoundry"><i class="fa-solid fa-gears"></i> Abrir la configuración de Foundry</button></div></section>`;
     const contenido = {
       ecos,
+      combate: `<section><h3>Unidades de combate</h3><p class="ecos-nota">Agrupa tokens PNJ sin borrar sus combatientes nativos. Desde la tarjeta de Acciones puedes asignar cada PNJ; aquí administras integrantes, líder y una iniciativa compartida por escuadra.</p><div class="ecos-botones"><button type="button" data-action="unidades"><i class="fa-solid fa-people-group"></i> Abrir gestor de unidades</button></div><p class="ecos-nota">La iniciativa se tira una vez con el líder y se copia a los miembros que ya están en el Combat Tracker. En esta primera etapa, los turnos de sus integrantes siguen siendo individuales.</p></section>`,
       hojas: `<section>${htmlHojas(this._filtroHojas ?? "personajes")}</section>`,
       jugar: htmlBarra("jugar"),
       mapa: htmlBarra("mapa"),
