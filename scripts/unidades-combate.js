@@ -3,6 +3,10 @@
  * Organiza tokens reales por escena. No sustituye Combatants ni altera el orden nativo.
  * Cada miembro conserva su Actor, token, turno, recursos y automatizaciones.
  */
+import { acierta, descripcionesDano, naturalDe } from "./resolucion-auto.js";
+import { botonDeshacer } from "./deshacer.js";
+import { datosTurno, turnoVacio } from "./turno-tracker.js";
+
 const MOD = "ecos-frontera";
 const FLAG = "unidadesCombate";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -177,6 +181,316 @@ async function tirarIniciativaUnidad(id) {
   ui.notifications.info(`${unidad.nombre}: iniciativa ${total} aplicada a ${miembros.length} combatientes.`);
 }
 
+
+/* ---------------- Ataque colectivo · Fase 2 ---------------- */
+/** Identifica una actividad sin asumir que los IDs de objetos coinciden entre copias de una ficha. */
+export function firmaActividadAtaque(item, activity) {
+  return [
+    String(item?.type ?? "").toLowerCase(),
+    String(item?.name ?? "").trim().toLocaleLowerCase(),
+    String(activity?.type ?? "").toLowerCase(),
+    String(activity?.name ?? "").trim().toLocaleLowerCase()
+  ].join("::");
+}
+
+/** Busca una actividad homóloga por tipo y nombre; devuelve null si hay duplicados ambiguos. */
+export function buscarActividadAtaque(actor, referencia) {
+  const items = lista(actor?.items).filter(i =>
+    String(i?.type ?? "").toLowerCase() === String(referencia?.tipoItem ?? "").toLowerCase()
+    && String(i?.name ?? "").trim().toLocaleLowerCase() === String(referencia?.nombreItem ?? "").trim().toLocaleLowerCase()
+  );
+  if (items.length !== 1) return null;
+  const activities = lista(items[0]?.system?.activities).filter(a =>
+    a?.type === "attack"
+    && String(a?.name ?? "").trim().toLocaleLowerCase() === String(referencia?.nombreActividad ?? "").trim().toLocaleLowerCase()
+  );
+  return activities.length === 1 ? activities[0] : null;
+}
+
+export function combatientesBloqueadosEnRonda(flags, ronda) {
+  return new Set(Array.isArray(flags?.[String(ronda)]) ? flags[String(ronda)] : []);
+}
+export function unidadesUsadasEnRonda(flags, ronda) {
+  return new Set(Array.isArray(flags?.[String(ronda)]) ? flags[String(ronda)] : []);
+}
+
+function perfilesAtaque(unidad, combatientes) {
+  const perfiles = new Map();
+  for (const c of combatientes) {
+    const token = tokenDoc(uuidCombatiente(c)), actor = token?.actor ?? c.actor;
+    if (!actor || actor.type !== "npc" || (Number(actor.system?.attributes?.hp?.value) || 0) <= 0) continue;
+    for (const item of lista(actor.items)) {
+      for (const activity of lista(item.system?.activities)) {
+        if (activity?.type !== "attack" || activity.activation?.type !== "action" || activity.canUse === false) continue;
+        const key = firmaActividadAtaque(item, activity);
+        const p = perfiles.get(key) ?? {
+          key,
+          referencia: {
+            tipoItem: item.type, nombreItem: item.name, nombreActividad: activity.name
+          },
+          nombre: item.name === activity.name ? item.name : item.name + " · " + activity.name,
+          uuids: new Set()
+        };
+        p.uuids.add(uuidCombatiente(c));
+        perfiles.set(key, p);
+      }
+    }
+  }
+  return [...perfiles.values()]
+    .filter(p => p.uuids.size >= 2)
+    .map(p => ({ ...p, cantidad: p.uuids.size }));
+}
+
+async function aplicarEfectosDeAtaque(actor, activity) {
+  const datos = (activity?.effects ?? [])
+    .filter(e => !e.onSave)
+    .map(e => e.effect ?? activity.item?.effects?.get?.(e._id))
+    .filter(Boolean)
+    .map(ef => {
+      const o = ef.toObject();
+      delete o._id;
+      o.origin = activity.item?.uuid ?? o.origin;
+      o.transfer = false;
+      return o;
+    });
+  return datos.length ? actor.createEmbeddedDocuments("ActiveEffect", datos) : [];
+}
+
+function pgDe(actor) {
+  const h = actor?.system?.attributes?.hp ?? {};
+  return { value: Number(h.value) || 0, temp: Number(h.temp) || 0 };
+}
+
+function htmlAtaqueUnidad(unidad, objetivo, resultados) {
+  const filas = resultados.map(r => {
+    const detalles = [
+      "ataque " + r.total + (r.natural === 20 ? " (20 natural)" : r.natural === 1 ? " (1 natural)" : "")
+        + " contra CA " + r.ca + ": " + (r.impacta ? (r.critico ? "¡crítico!" : "impacta") : "falla")
+    ];
+    if (r.dano !== null) detalles.push(r.dano > 0 ? "aplica " + r.dano + " PG de daño" : "sin daño efectivo");
+    if (r.pgAntes !== undefined) detalles.push("PG " + r.pgAntes + " → " + r.pgDespues);
+    if (r.efectos?.length) detalles.push("efectos: " + r.efectos.map(esc).join(", "));
+    if (r.aviso) detalles.push(esc(r.aviso));
+    return "<li><b>" + esc(r.nombre) + "</b> · " + detalles.join(" · ") + "</li>";
+  }).join("");
+  return "<section class=\"ecos-resolucion ecos-ataque-unidad\"><h3>Ataque colectivo · " + esc(unidad.nombre) + "</h3>"
+    + "<p>Objetivo: <b>" + esc(objetivo.name) + "</b></p><ul>" + filas + "</ul>"
+    + botonDeshacer() + "</section>";
+}
+
+/** Una orden de ataque por ronda: cada combatiente usa su propia actividad, tirada, recursos y munición. */
+export async function ataqueColectivo(id) {
+  if (!game.user.isGM) return;
+  const combat = game.combat, unidad = leerUnidades().find(u => u.id === id);
+  if (!combat?.started || !unidad) return ui.notifications.warn("Necesitas un combate activo y una escuadra existente.");
+  const combatientes = combatientesDe(unidad, combat).filter(c => c.actor && uuidCombatiente(c));
+  if (combatientes.length < 2) return ui.notifications.warn("La escuadra necesita al menos dos integrantes añadidos al combate.");
+  const iniciativa = resumenIniciativa(combatientes);
+  if (iniciativa.estado !== "comun") return ui.notifications.warn("Primero sincroniza la iniciativa de todos los integrantes de esta escuadra.");
+  const orden = lista(combat.turns ?? combat.combatants).filter(c => combatientes.some(x => x.id === c.id));
+  if (!orden.length || combat.combatant?.id !== orden[0].id) {
+    return ui.notifications.warn("La orden colectiva solo puede darse al comenzar el turno del primer integrante de la escuadra.");
+  }
+
+  const ronda = String(combat.round);
+  const usadas = unidadesUsadasEnRonda(combat.getFlag(MOD, "unidadesOrdenes") ?? {}, ronda);
+  if (usadas.has(id)) return ui.notifications.warn("Esta escuadra ya ejecutó su orden colectiva durante esta ronda.");
+  const bloqueados = combatientesBloqueadosEnRonda(combat.getFlag(MOD, "unidadesAcciones") ?? {}, ronda);
+  const disponibles = combatientes.filter(c => {
+    if (bloqueados.has(c.id)) return false;
+    const t = datosTurno(combat, c.id);
+    return !(t?.ronda === combat.round && t.accion);
+  });
+  if (disponibles.length < 2) return ui.notifications.warn("No hay dos integrantes con su acción disponible esta ronda.");
+
+  const objetivos = [...(game.user.targets ?? [])];
+  if (objetivos.length !== 1 || !objetivos[0]?.actor) {
+    return ui.notifications.warn("Marca exactamente un objetivo en el mapa antes de ordenar el ataque colectivo.");
+  }
+  const objetivo = objetivos[0], objetivoActor = objetivo.actor;
+  if (disponibles.some(c => c.actor === objetivoActor)) return ui.notifications.warn("La escuadra no puede atacarse a sí misma.");
+
+  const perfiles = perfilesAtaque(unidad, disponibles);
+  if (!perfiles.length) return ui.notifications.warn("No encontré dos fichas con la misma actividad de ataque disponible. Revisa que sus armas y actividades tengan el mismo nombre.");
+  const opciones = perfiles.map(p => "<option value=\"" + esc(p.key) + "\">" + esc(p.nombre)
+    + " · " + p.cantidad + "/" + disponibles.length + " integrantes</option>").join("");
+  const seleccion = await foundry.applications.api.DialogV2.wait({
+    window: { title: "Orden de ataque · " + unidad.nombre, icon: "fa-solid fa-crosshairs" },
+    content: "<div class=\"ecos-dialogo\"><p>Todos los integrantes elegibles atacarán al objetivo marcado una vez. Cada ficha usa su propia tirada, daño, munición y consumos.</p>"
+      + "<label>Arma o actividad<select name=\"perfil\">" + opciones + "</select></label>"
+      + "<p class=\"ecos-nota\">La orden ocupa la Acción de cada atacante y solo puede ejecutarse una vez por escuadra y ronda.</p></div>",
+    buttons: [
+      { action: "atacar", label: "Resolver ataque", icon: "fa-solid fa-crosshairs", default: true,
+        callback: (_ev, btn) => String(btn.form.elements.perfil?.value ?? "") },
+      { action: "cancelar", label: "Cancelar" }
+    ],
+    rejectClose: false
+  });
+  if (!seleccion || seleccion === "cancelar") return;
+  const perfil = perfiles.find(p => p.key === seleccion);
+  if (!perfil) return;
+
+  // Se revalida el estado después del diálogo para evitar gastar recursos si el combate avanzó.
+  if (game.combat?.id !== combat.id || combat.round !== Number(ronda) || combat.combatant?.id !== orden[0].id) {
+    return ui.notifications.warn("El turno cambió mientras elegías el ataque. No se gastó ninguna acción.");
+  }
+  if ([...(game.user.targets ?? [])].length !== 1 || [...(game.user.targets ?? [])][0]?.document?.uuid !== objetivo.document?.uuid) {
+    return ui.notifications.warn("El objetivo cambió durante la selección. No se gastó ninguna acción.");
+  }
+
+  const operacion = foundry.utils.randomID();
+  const whisper = game.users.filter(u => u.isGM).map(u => u.id);
+  const tiradores = [];
+  const mensajesInternos = new Set();
+  for (const c of disponibles) {
+    const token = tokenDoc(uuidCombatiente(c)), actor = token?.actor ?? c.actor;
+    const activity = buscarActividadAtaque(actor, perfil.referencia);
+    if (!activity || activity.canUse === false) continue;
+    const turno = datosTurno(combat, c.id);
+    if (turno?.ronda === combat.round && turno.accion) continue;
+
+    let uso;
+    try {
+      uso = await activity.use(
+        { subsequentActions: false },
+        { configure: false },
+        { create: true, data: { whisper, flags: { [MOD]: { ataqueColectivoInterno: operacion } } } }
+      );
+    } catch (err) {
+      console.warn(MOD + " | consumo de ataque colectivo", err);
+      continue;
+    }
+    const mensajeUso = uso?.message;
+    if (!mensajeUso?.id) continue;
+    mensajesInternos.add(mensajeUso.id);
+
+    try {
+      const ataque = await activity.rollAttack(
+        { event: null },
+        { configure: false },
+        { create: true, data: {
+          system: { origin: mensajeUso.id },
+          whisper,
+          flags: { [MOD]: { ataqueColectivoInterno: operacion } }
+        } }
+      );
+      const roll = Array.isArray(ataque) ? ataque[0] : ataque;
+      if (!roll) {
+        const deltas = mensajeUso.system?.deltas ?? mensajeUso.data?.system?.deltas;
+        if (deltas && activity.refund) await activity.refund(foundry.utils.deepClone(deltas));
+        continue;
+      }
+      const ca = Number(objetivoActor.system?.attributes?.ac?.value) || 10;
+      const natural = naturalDe(roll);
+      const acierto = acierta({ total: roll.total, natural, ca });
+      const tiradasDano = acierto.impacta && activity.damage?.parts?.length
+        ? await activity.rollDamage(
+            { isCritical: acierto.critico },
+            { configure: false },
+            { create: false }
+          )
+        : null;
+      tiradores.push({
+        combatiente: c,
+        actor,
+        activity,
+        mensajeUso,
+        nombre: token?.name ?? actor.name,
+        total: Number(roll.total) || 0,
+        natural,
+        ca,
+        impacta: acierto.impacta,
+        critico: acierto.critico,
+        danos: descripcionesDano(tiradasDano),
+        efectos: [],
+        dano: null
+      });
+    } catch (err) {
+      console.warn(MOD + " | tirada de ataque colectivo", err);
+      const deltas = mensajeUso.system?.deltas ?? mensajeUso.data?.system?.deltas;
+      if (deltas && activity.refund) await activity.refund(foundry.utils.deepClone(deltas)).catch(() => null);
+    }
+  }
+
+  if (tiradores.length < 2) {
+    for (const t of tiradores) {
+      const deltas = t.mensajeUso?.system?.deltas ?? t.mensajeUso?.data?.system?.deltas;
+      if (deltas && t.activity.refund) await t.activity.refund(foundry.utils.deepClone(deltas)).catch(() => null);
+    }
+    const internas = lista(game.messages).filter(m => m.getFlag?.(MOD, "ataqueColectivoInterno") === operacion);
+    await Promise.all(internas.map(m => m.delete().catch(() => null)));
+    return ui.notifications.warn("No se pudieron resolver al menos dos ataques. Se devolvieron los consumos que alcanzaron a realizarse.");
+  }
+
+  const deshacer = { cambios: [], sumar: [], borrar: [], devolver: [], unidad: null };
+  for (const t of tiradores) {
+    const deltas = t.mensajeUso?.system?.deltas ?? t.mensajeUso?.data?.system?.deltas;
+    if (deltas && t.activity.refund) deshacer.devolver.push({ actividad: t.activity.uuid, consumido: foundry.utils.deepClone(deltas) });
+    if (!t.impacta) continue;
+
+    const antes = pgDe(objetivoActor);
+    if (t.danos.length) await objetivoActor.applyDamage(t.danos);
+    const despues = pgDe(objetivoActor);
+    const delta = Math.max(0, antes.value - despues.value) + Math.max(0, antes.temp - despues.temp);
+    t.dano = delta;
+    t.pgAntes = antes.value;
+    t.pgDespues = despues.value;
+    if (delta) deshacer.sumar.push({
+      uuid: objetivoActor.uuid,
+      sumar: {
+        "system.attributes.hp.value": antes.value - despues.value,
+        "system.attributes.hp.temp": antes.temp - despues.temp
+      }
+    });
+    const efectos = await aplicarEfectosDeAtaque(objetivoActor, t.activity).catch(err => {
+      console.warn(MOD + " | efectos de ataque colectivo", err);
+      return [];
+    });
+    t.efectos = efectos.map(e => e.name);
+    deshacer.borrar.push(...efectos.map(e => e.uuid));
+  }
+
+  // Guarda una sola vez el estado previo de la economía de turno para poder deshacer también la orden.
+  const turnoAntes = combat.getFlag(MOD, "turnoDnD") ?? {};
+  const accionesAntes = combat.getFlag(MOD, "unidadesAcciones");
+  const ordenesAntes = combat.getFlag(MOD, "unidadesOrdenes");
+  const idsTiradores = tiradores.map(t => t.combatiente.id);
+  const idsBloqueados = [...new Set([
+    ...combatientesBloqueadosEnRonda(accionesAntes ?? {}, ronda),
+    ...idsTiradores
+  ])];
+  const turnoDespues = { ...turnoAntes };
+  for (const t of tiradores) {
+    const anterior = turnoAntes[t.combatiente.id];
+    const base = anterior?.ronda === combat.round ? anterior : turnoVacio(combat.round, combat.turn);
+    turnoDespues[t.combatiente.id] = { ...base, accion: true };
+  }
+  await combat.setFlag(MOD, "turnoDnD", turnoDespues);
+  await combat.setFlag(MOD, "unidadesAcciones", { [ronda]: idsBloqueados });
+  await combat.setFlag(MOD, "unidadesOrdenes", { [ronda]: [...new Set([...usadas, id])] });
+
+  deshacer.unidad = {
+    combate: combat.uuid,
+    turnoDnD: foundry.utils.deepClone(turnoAntes),
+    unidadesAcciones: accionesAntes === undefined ? null : foundry.utils.deepClone(accionesAntes),
+    unidadesOrdenes: ordenesAntes === undefined ? null : foundry.utils.deepClone(ordenesAntes)
+  };
+  const filas = tiradores.map(t => ({
+    nombre: t.nombre, total: t.total, natural: t.natural, ca: t.ca,
+    impacta: t.impacta, critico: t.critico, dano: t.dano,
+    pgAntes: t.pgAntes, pgDespues: t.pgDespues, efectos: t.efectos
+  }));
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ token: objetivo }),
+    whisper,
+    content: htmlAtaqueUnidad(unidad, objetivo, filas),
+    flags: { [MOD]: { deshacer, resolucionUnidad: { id, ronda: combat.round, objetivo: objetivo.document.uuid } } }
+  });
+  const internas = lista(game.messages).filter(m => m.getFlag?.(MOD, "ataqueColectivoInterno") === operacion);
+  await Promise.all(internas.map(m => m.delete().catch(() => null)));
+  ui.notifications.info(unidad.nombre + ": " + tiradores.length + " ataques resueltos sobre " + objetivo.name + ".");
+}
+
 let ClaseGestor = null;
 let instanciaGestor = null;
 function claseGestor() {
@@ -188,7 +502,7 @@ function claseGestor() {
       position: { width: 700, height: 620 },
       actions: {
         asignar: GestorUnidades.#asignar, quitar: GestorUnidades.#quitar, lider: GestorUnidades.#lider,
-        disolver: GestorUnidades.#disolver, iniciativa: GestorUnidades.#iniciativa, refrescar: GestorUnidades.#refrescar
+        disolver: GestorUnidades.#disolver, iniciativa: GestorUnidades.#iniciativa, ataque: GestorUnidades.#ataque, refrescar: GestorUnidades.#refrescar
       }
     };
     static #refrescar() { this.render(); }
@@ -217,6 +531,7 @@ function claseGestor() {
       await guardarUnidades(leerUnidades().filter(u => u.id !== unidad.id)); this.render();
     }
     static async #iniciativa(_ev, target) { await tirarIniciativaUnidad(target.dataset.id); this.render(); }
+    static async #ataque(_ev, target) { await ataqueColectivo(target.dataset.id); this.render(); }
     async _renderHTML() {
       if (!game.user.isGM) return "<p>Esta herramienta está disponible solo para el Director de Juego.</p>";
       const unidades = leerUnidades(), combat = game.combat;
@@ -235,6 +550,7 @@ function claseGestor() {
         return `<section class="ecos-uc-unidad" data-unidad="${esc(u.id)}"><header><div><h3>${esc(u.nombre)}</h3><small>${docs.length}/${u.miembros.length} token(s) en escena · ${combatientes.length} en combate · Iniciativa: ${esc(iniTexto)}</small></div>
           <div class="ecos-uc-acciones"><button type="button" data-action="asignar" data-id="${esc(u.id)}" title="Añadir tokens seleccionados"><i class="fa-solid fa-user-plus"></i> Añadir selección</button>
           <button type="button" data-action="iniciativa" data-id="${esc(u.id)}" ${combatientes.length ? "" : "disabled"} title="Una tirada nativa del líder, compartida por la unidad"><i class="fa-solid fa-dice-d20"></i> Tirar iniciativa</button>
+          <button type="button" data-action="ataque" data-id="${esc(u.id)}" ${combatientes.length > 1 && ini.estado === "comun" ? "" : "disabled"} title="Ordenar un ataque de todos los integrantes elegibles al objetivo marcado"><i class="fa-solid fa-crosshairs"></i> Ataque colectivo</button>
           <button type="button" data-action="disolver" data-id="${esc(u.id)}" title="Disolver unidad"><i class="fa-solid fa-trash"></i></button></div></header>
           <ul>${filas || "<li>Sin integrantes.</li>"}</ul></section>`;
       }).join("");
@@ -324,6 +640,6 @@ if (globalThis.Hooks) {
   });
   Hooks.once("ready", () => {
     const api = game.modules.get(MOD)?.api;
-    if (api) api.unidadesCombate = { abrir: abrirGestorUnidades, asignar: asignarTokenAUnidad, seleccionar: abrirSelectorUnidad, iniciativa: tirarIniciativaUnidad, listar: leerUnidades, refrescar: () => { if (instanciaGestor?.rendered) instanciaGestor.render(); } };
+    if (api) api.unidadesCombate = { abrir: abrirGestorUnidades, asignar: asignarTokenAUnidad, seleccionar: abrirSelectorUnidad, iniciativa: tirarIniciativaUnidad, ataque: ataqueColectivo, listar: leerUnidades, refrescar: () => { if (instanciaGestor?.rendered) instanciaGestor.render(); } };
   });
 }
