@@ -215,7 +215,7 @@ const REACCIONES_RANGO_01 = [
   },
   {
     id: "umbral-paso-fugaz", nombre: "Paso fugaz", rama: "umbral", requisito: null,
-    texto: "Cuando una criatura que ves falla un ataque contra ti, pliegas el espacio a tu alrededor y te desplazas hasta 1,5 m a un espacio libre que puedas ver. Este desplazamiento no gasta movimiento ni provoca ataques de oportunidad. No atraviesa paredes, criaturas ni espacios ocupados, y no cambia el resultado del ataque que ya falló. Consume tu reacción Verbe."
+    texto: "Cuando una criatura que ves va a impactarte con un ataque, después de conocer la tirada y antes de aplicar el daño, pliegas el espacio y te desplazas hasta 1,5 m a un espacio libre que puedas ver. El atacante debe repetir la tirada de ataque con desventaja y quedarse con el menor resultado. El movimiento no gasta tu movimiento ni provoca ataques de oportunidad. No atraviesas paredes, criaturas ni espacios ocupados. Si el nuevo lugar hace que el atacante ya no pueda alcanzarte o verte, el DM puede declarar que el ataque falla; de lo contrario, resuelve el ataque con la nueva tirada. Consume tu reacción Verbe."
   },
   {
     id: "vasija-manto-huesped", nombre: "Manto del huésped", rama: "vasija", requisito: "Una bestia vinculada",
@@ -275,7 +275,7 @@ export function agregarReaccionesRango01(datos) {
       type: "reaction", value: 1,
       condition: spec.rama === "sello" ? "Cuando un ataque que ves te va a impactar y llevas tu Marca menor en la pieza de equipo."
         : spec.rama === "pulso" ? "Cuando un ataque te impacta y vas a recibir daño."
-        : spec.rama === "umbral" ? "Cuando una criatura que ves falla un ataque contra ti."
+        : spec.rama === "umbral" ? "Cuando una criatura que ves va a impactarte con un ataque, después de la tirada y antes de aplicar el daño."
         : "Cuando un ataque te impacta."
     };
     item.system.duration = spec.rama === "vasija" ? { units: "round", value: 1 } : { units: "inst", value: null, special: "" };
