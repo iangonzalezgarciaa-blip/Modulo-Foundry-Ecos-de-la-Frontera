@@ -15,13 +15,18 @@ test('3.27 · todo en pies: 1,5 m = 5 ft, el texto cambia y lo que ya decía pie
   assert.equal(escenaAPies({ units: 'ft', distance: 5 }), null, 'una escena en pies no se toca');
 });
 
-test('3.27 · aprender por días: grado + 1 días buenos, CD 10 + grado, un día por vez', () => {
-  assert.deepEqual(planEstudio(1), { exitos: 2, cd: 11 });
+test('3.89 · el aprendizaje se endurece con el grado: más días buenos y CD progresiva', () => {
+  assert.deepEqual(planEstudio(0), { exitos: 3, cd: 13 });
+  assert.deepEqual(planEstudio(1), { exitos: 5, cd: 14 });
+  assert.deepEqual(planEstudio(3), { exitos: 9, cd: 16 });
+  assert.deepEqual(planEstudio(8), { exitos: 19, cd: 20 });
+  assert.deepEqual(planEstudio(11), { exitos: 25, cd: 20 }, 'la CD no supera 20');
   let e = { ...planEstudio(1), progreso: 0 };
-  let r = practicar(e, { total: 12, natural: 9, dia: 1 }); assert.ok(r.exito); assert.equal(r.progreso, 1); e = r.estudio;
-  assert.equal(practicar(e, { total: 20, natural: 15, dia: 1 }).ok, false, 'hoy ya practicó');
-  r = practicar(e, { total: 3, natural: 1, dia: 2 }); assert.equal(r.progreso, 0, 'un 1 natural pierde un día'); e = r.estudio;
-  r = practicar(e, { total: 5, natural: 20, dia: 3 }); assert.equal(r.progreso, 2, 'un 20 natural cuenta doble'); assert.ok(r.terminado);
+  let r = practicar(e, { total: 14, natural: 9, dia: 1 }); assert.ok(r.exito); assert.equal(r.progreso, 1); e = r.estudio;
+  assert.equal(practicar(e, { total: 20, natural: 15, dia: 1 }).ok, false, 'solo una práctica por técnica y día');
+  r = practicar(e, { total: 13, natural: 9, dia: 2 }); assert.equal(r.exito, false); assert.equal(r.progreso, 1, 'fallar consume el día, pero no avanza'); e = r.estudio;
+  r = practicar(e, { total: 3, natural: 1, dia: 3 }); assert.equal(r.progreso, 0, 'un 1 natural pierde un día de avance'); e = r.estudio;
+  r = practicar(e, { total: 5, natural: 20, dia: 4 }); assert.equal(r.progreso, 2, 'un 20 natural cuenta doble'); assert.ok(!r.terminado, 'todavía faltan días buenos');
 });
 
 test('3.27 · naturaleza por dado, reserva con Constitución y la acción Verbe', () => {
