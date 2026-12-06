@@ -1,3 +1,13 @@
+## 3.87.0 — 2026-12-06
+
+- **Unidades de combate:** gestor de escuadras por escena, accesible desde la pestaña «Combate» del Menú del DM y desde los controles de Tokens.
+- **Asignación rápida:** la tarjeta de Acciones de cada PNJ permite crear una escuadra o moverlo entre unidades. Los integrantes se identifican por UUID de TokenDocument; las copias del mismo Actor siguen siendo miembros independientes.
+- **Administración:** añadir tokens seleccionados, designar líder, retirar miembros y disolver unidades. Al borrar un token, su pertenencia se limpia sin tocar fichas ni combatientes.
+- **Iniciativa compartida:** una tirada nativa de Foundry con el líder puede sincronizar la iniciativa de los combatientes integrantes que ya están en el encuentro.
+- **Combat Tracker compatible:** resumen de unidades e iniciativa y marca de escuadra en cada fila nativa. Los Combatants originales se conservan y mantienen sus turnos individuales en esta primera fase.
+- Los personajes jugadores aún no se incorporan a la iniciativa compartida: se reservará su integración para un flujo de aceptación voluntaria. La resolución de ataques colectivos queda como siguiente fase.
+- Pruebas unitarias para pertenencia única, liderazgo y estados de iniciativa; pendiente prueba visual y funcional dentro de la instalación de Foundry con los módulos de terceros habituales.
+
 ## 3.86.0 — 2026-11-25
 
 - **Actitud y bando persistentes por Actor:** Aliado/Amistoso, Neutral/Indiferente y Enemigo/Hostil comparten una única clasificación canónica guardada en el Actor. El menú de acciones y el selector al colocar un token leen y actualizan el mismo dato.
