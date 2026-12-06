@@ -1,6 +1,13 @@
-# Preparar la primera prueba real · 3.88.3
+# Preparar la primera prueba real · 3.89.0
 
 Abre **Mesa Ecos → Diagnóstico y pruebas**. El módulo muestra versiones, integraciones disponibles y avisos. El informe técnico se descarga sin nombres, diarios, rutas locales o credenciales. El DM puede guardar cada resultado en un cuaderno privado; las notas no se incluyen en el informe técnico.
+
+### Comprobaciones nuevas de 3.89.0
+
+1. En el panel del Verbe, filtra las técnicas de grado 0 y 1. Comprueba que la tarjeta enseña el efecto completo, el requisito aplicable y, en las reacciones, su disparador.
+2. Revisa una técnica de cada una de estas ramas: Sello, Pulso, Umbral y Vasija. Confirma que aparecen las cuatro reacciones nuevas y que sus requisitos se muestran correctamente.
+3. Comienza estudios de grado 0 y 1: deben indicar respectivamente 3 días buenos/CD 13 y 5 días buenos/CD 14. Comprueba que un fallo consume el día, un 20 natural suma dos días y un 1 natural resta uno.
+4. Prueba las nuevas reacciones con las ventanas de Midi-QOL/DAE que tengas instaladas. Pulso, Umbral y Vasija requieren aplicar manualmente el efecto descrito; confirma con el DM el momento de resolución. No marques la prueba como superada solo porque aparezca la tarjeta.
 
 ## Antes de empezar
 
