@@ -64,12 +64,13 @@ test('3.89 · las ramas Sello, Pulso, Umbral y Vasija reciben reacciones de grad
   assert.ok(nuevas.every(t => t.g === 1 && t.t === 'R' && t.item.system.activation.type === 'reaction'));
   assert.equal(nuevas.find(t => t.rama === 'sello').req, 'Marca menor');
   assert.equal(nuevas.find(t => t.rama === 'vasija').acceso.vasija, true);
-  assert.equal(nuevas.find(t => t.rama === 'sello').item.effects.length, 1);
+  assert.equal(nuevas.find(t => t.rama === 'sello').item.effects.length, 0);
+  assert.deepEqual(datos.defensas['sello-resguardo'], { tipo: 'ca', ca: 2, texto: 'Obtienes +2 a la CA contra el ataque que activa la reacción.', aviso: 'Debes llevar Marca menor en la pieza de equipo antes de que se declare el ataque.' });
   assert.ok(nuevas.filter(t => t.rama !== 'sello').every(t => t.item.effects.length === 0));
   assert.equal(new Set(nuevas.map(t => t.item._id)).size, 4, 'cada ficha tiene un ID propio');
   assert.equal(new Set(nuevas.map(t => Object.keys(t.item.system.activities)[0])).size, 4, 'cada actividad tiene un ID propio');
   assert.ok(nuevas.every(t => Object.keys(t.item.system.activities)[0] === Object.values(t.item.system.activities)[0]._id));
-  assert.equal(new Set(nuevas.flatMap(t => t.item.effects.map(e => e._id))).size, 1, 'el único efecto nuevo tiene un ID propio');
+  assert.ok(nuevas.every(t => t.item.effects.length === 0), 'no copia efectos del Guardián del pacto');
 });
 
 test('3.27 · naturaleza por dado, reserva con Constitución y la acción Verbe', () => {
