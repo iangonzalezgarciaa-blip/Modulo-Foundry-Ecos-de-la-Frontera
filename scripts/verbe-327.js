@@ -130,6 +130,71 @@ export function practicar(estudio, { total, natural = null, dia }) {
 }
 
 
+
+/* ---------- 3.89 · Auditoría de lectura de grados 0–1 ---------- */
+const TEXTOS_CLAROS_01 = {
+  "viento-paso": "Aumentas tu velocidad de movimiento en 3 m hasta el final del turno actual. La técnica no te desplaza por sí sola: añade esos 3 m a la distancia que puedes recorrer durante ese turno.",
+  "viento-pies": "Aumentas tu velocidad de movimiento en 3 m hasta el final del turno actual y puedes saltar hasta el triple de tu distancia normal. La técnica no te desplaza por sí sola.",
+  "cuerpo-lluvia": "Realizas dos ataques cuerpo a cuerpo sin armas. Cada golpe se resuelve con su propia tirada de ataque y daño; ambos forman parte de la misma acción de la técnica.",
+  "pulso-sostener": "Como acción, toca a una criatura que esté a 0 puntos de golpe y estabilízala. La criatura deja de hacer salvaciones contra muerte mientras siga estable, salvo que vuelva a recibir daño. Esta técnica no le devuelve puntos de golpe.",
+  "pulso-quitar-dolor": "Tocas a una criatura y amortiguas temporalmente los efectos de su agotamiento. Durante 1 hora, trata su nivel de Agotamiento como si fuera uno menor al calcular sus penalizaciones. No elimina el nivel real de Agotamiento, no cuenta como descanso y no cura otros estados.",
+  "forma-mano": "Creas una mano de Verbe capaz de levantar, empujar, tirar o abrir objetos como lo haría una mano normal. Puede manipular un objeto suelto de hasta 5 kg situado a un máximo de 9 m de ti. La controlas con una acción adicional. No puede atacar, activar objetos mágicos ni realizar tareas que exijan más fuerza o precisión que una mano corriente.",
+  "forma-replica": "Creas una copia ilusoria de ti que aparece a tu lado. Cuando una criatura te ataca con una tirada de ataque, tira 1d20: con un resultado de 11 o más, el ataque se dirige a la copia en vez de a ti. La copia tiene CA 10 + tu modificador de Destreza y desaparece después de recibir ese ataque, impacte o no. No engaña a quien percibe el Verbe. Al mejorar la técnica puedes mantener copias adicionales, hasta el máximo indicado en su progresión.",
+  "forma-transformacion": "Cambias tu aspecto para parecer otra persona de tu tamaño o un objeto de tamaño semejante. La transformación altera tu apariencia, no tu cuerpo ni tus capacidades: no concede las propiedades físicas del objeto ni las habilidades de la persona imitada. Una criatura que te toque o que supere una prueba de Investigación contra tu CD descubre el engaño.",
+  "forma-tres-puntas": "Lanzas tres puntas de Verbe que alcanzan automáticamente a los objetivos elegidos dentro del alcance y que puedes ver; no haces tiradas de ataque. Cada punta causa 1d4 + 1 de daño de fuerza. Puedes repartir las tres puntas entre uno o varios objetivos válidos. Al aumentar el grado, obtienes una punta adicional por cada mejora indicada.",
+  "fuego-soplo": "Cada criatura alcanzada hace una salvación de Destreza contra la CD de tu Verbe. Si falla, recibe 1d6 de daño de fuego; si tiene éxito, evita ese daño. Los dados aumentan en los niveles 5, 11 y 17.",
+  "agua-cortina": "Cuando un ataque con tirada está a punto de impactarte, obtienes +3 a la CA contra ese ataque. Si la reacción se activa porque recibes daño de fuego, te mojas y obtienes resistencia al daño de fuego durante la duración de la técnica. El bono a la CA solo se aplica contra el ataque que activó la reacción; no reduce por sí mismo el daño de un área ni una salvación. Consume tu reacción Verbe.",
+  "tierra-escudo": "Cuando un ataque con tirada está a punto de impactarte, obtienes +5 a la CA contra ese ataque. A cambio, tu velocidad pasa a ser 0 hasta el inicio de tu próximo turno: no puedes desplazarte voluntariamente durante ese tiempo. El bono no se aplica a daño de áreas ni sustituye una salvación. Consume tu reacción Verbe.",
+  "tierra-pozo": "Eliges una criatura Grande o menor que puedas ver a 18 m o menos. Se abre bajo ella un pozo de 3 m y la criatura hace una salvación de Destreza contra tu CD. Si falla, cae al fondo, recibe 1d6 de daño contundente y queda Derribada. Para salir debe trepar los 3 m del pozo, gastando movimiento según corresponda. Si supera la salvación, evita caer.",
+  "rastro-leer": "Cuando una criatura a 18 m o menos que puedas ver utiliza una técnica del Verbe, puedes identificar su nombre, grado y naturaleza. Si durante este mismo turno participas en un choque contra esa técnica, tienes ventaja en la tirada de Control que resuelve el choque. Esta reacción no revela técnicas que no puedas ver.",
+  "cuerpo-aguantar": "Cuando recibes daño contundente, cortante o perforante, puedes reducir ese único daño en 2d8 + el mayor de tus modificadores de Fuerza o Destreza. Aplica la reducción antes de restar puntos de golpe; no reduce otros tipos de daño ni cancela estados o efectos secundarios. Al mejorar la técnica, añade 1d8 por cada grado adicional indicado. Consume tu reacción Verbe.",
+  "sangre-eco": "El Eco tiene dos formas de manifestarse. **Respuesta involuntaria:** cuando caes a 0 puntos de golpe o ves que alguien a quien quieres está a punto de morir, el Eco puede activarse como reacción: te desplaza hasta 9 m a un espacio que puedas ver y puede llevar consigo a una criatura que toques. Si estabas a 0 puntos de golpe, vuelves a 1. Esta manifestación espontánea cuesta 1 nivel de Agotamiento y el breve instante que dura el Eco. **Uso voluntario:** una vez Despierto, puedes invocar el mismo desplazamiento cuando decidas y pagar el coste de Verbe indicado por la técnica; no necesitas esperar a caer a 0 puntos de golpe. En ambos casos necesitas un espacio de llegada válido y poder tocar a la criatura que llevas contigo.",
+  "sello-alarma": "Dedicas 1 minuto a colocar un sello en un área de 6 m que puedas alcanzar desde un punto a 9 m o menos. Durante 8 horas, cuando una criatura que no hayas autorizado entra en el área, recibes una señal: te despierta si estás dormido o notas un pinchazo si estás despierto. Además, el intruso queda marcado por el sello y puedes conocer su dirección y distancia aproximada mientras permanezca dentro de 1,5 km, como ocurre con Marca menor.",
+  "sello-peso": "Tocas un objeto o una criatura y multiplicas por diez su peso durante 1 minuto. Una criatura puede hacer una salvación de Fuerza contra tu CD; si falla, su velocidad se reduce a la mitad y no puede saltar ni volar mientras dure el efecto. Puede repetir la salvación al final de cada uno de sus turnos y termina el efecto sobre ella si tiene éxito. Un objeto no hace salvación.",
+  "sello-cierre": "Tocas una puerta, un cofre o una ventana y la sellas durante 7 días. Tú y las personas que nombres al crear el sello podéis abrirla normalmente. Cualquier otra criatura debe superar una prueba de Control contra tu CD o romper físicamente el objeto para abrirlo. El sello no vuelve indestructible el objeto ni impide abrirlo por la fuerza.",
+  "quietud-respirar": "Dedicas 1 hora a meditar y absorber Verbe del entorno. Recuperas una cantidad de Verbe igual a dos veces tu bonificador de competencia más tu modificador de Sabiduría. Después haces una salvación de Sabiduría contra CD 10 + el número de veces que hayas usado esta técnica hoy. Si fallas, ganas un nivel de Adopción o una marca de lo salvaje, según determine el DM. Cada uso del mismo día aumenta la dificultad.",
+  "pulso-escuchar": "Durante 1 minuto, mientras mantengas la concentración, percibes a las criaturas que miras dentro de 9 m: conoces sus puntos de golpe actuales y sus estados exactos. Si además tocas a una criatura, sin gastar otra acción, conoces sus heridas persistentes (Malherido, Herida No Tratada y Secuelas), sus venenos y enfermedades, y si posee Verbe. No revela información que no pueda detectarse mediante el cuerpo o el Verbe.",
+  "rayo-arco": "Haz una tirada de ataque a distancia contra una criatura a 9 m o menos. Si impactas, causas 2d12 de daño de relámpago y mantienes un arco eléctrico conectado al objetivo durante 1 minuto, mientras conserves la concentración. En tus turnos posteriores puedes gastar una acción adicional para causarle 1d12 de daño de relámpago sin otra tirada de ataque, siempre que siga a 9 m o menos y el efecto continúe. El daño inicial aumenta en 1d12 por cada mejora indicada."
+};
+const IDS_REACCION_CONDICION_01 = {
+  "sangre-eco": "Cuando caes a 0 puntos de golpe o ves que alguien a quien quieres está a punto de morir delante de ti.",
+  "agua-cortina": "Cuando un ataque con tirada está a punto de impactarte o cuando recibes daño de fuego.",
+  "tierra-escudo": "Cuando un ataque con tirada está a punto de impactarte.",
+  "velo-paso-falso": "Cuando una criatura que te ve va a realizar un ataque contra ti.",
+  "rastro-leer": "Cuando una criatura que puedes ver a 18 m o menos usa una técnica del Verbe.",
+  "cuerpo-aguantar": "Cuando recibes daño contundente, cortante o perforante.",
+  "mirada-aster-leer": "Cuando una criatura que puedes ver te ataca."
+};
+/** Reescribe los efectos confusos sin cambiar sus cifras, activaciones, objetivos ni requisitos de acceso. Idempotente. */
+export function auditarTecnicasGrado01(datos) {
+  let revisadas = 0;
+  const ramas = new Set();
+  for (const t of datos?.tecnicas ?? []) {
+    if (Number(t.g) > 1 || Number(t.g) < 0) continue;
+    ramas.add(t.rama);
+    let texto = TEXTOS_CLAROS_01[t.id] ?? String(t.texto ?? "");
+    texto = texto.replaceAll(
+      "Pega poco a propósito: lo que importa es la debilidad que deja.",
+      "El daño es secundario: el efecto principal es la debilidad que deja, descrita a continuación."
+    );
+    if (texto !== t.texto) {
+      t.texto = texto;
+      t.e = texto;
+      if (Object.hasOwn(t, "textoJ")) t.textoJ = texto;
+      revisadas++;
+    }
+    const condicion = IDS_REACCION_CONDICION_01[t.id];
+    if (condicion && t.item?.system?.activation?.condition !== condicion) {
+      t.item.system.activation.condition = condicion;
+      t.item.system.activation.type = "reaction";
+      if (t.item?.flags?.["ecos-frontera"]?.verbe) {
+        t.item.flags["ecos-frontera"].verbe.t = "R";
+      }
+    }
+  }
+  return { revisadas, ramas: ramas.size };
+}
+
 /* ---------- 3.89 · Reacciones de las ramas sin defensa propia ---------- */
 const REACCIONES_RANGO_01 = [
   {
