@@ -9,16 +9,19 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const lista = x => Array.from(x?.contents ?? x ?? []);
 
 export function normalizarUnidades(valor) {
-  const ids = new Set();
+  const ids = new Set(), miembrosAsignados = new Set();
   return (Array.isArray(valor) ? valor : []).map((u, i) => {
     const id = String(u?.id ?? `unidad-${i + 1}`).slice(0, 64);
     const miembros = [...new Set((Array.isArray(u?.miembros) ? u.miembros : [])
-      .filter(x => typeof x === "string" && x.startsWith("Scene.") && x.includes(".Token.")))];
-    return {
-      id, nombre: String(u?.nombre ?? `Escuadra ${String.fromCharCode(65 + i)}`).trim().slice(0, 60) || `Escuadra ${i + 1}`,
-      lider: typeof u?.lider === "string" ? u.lider : (miembros[0] ?? ""),
-      miembros, activacion: "individual"
-    };
+      .filter(x => typeof x === "string" && x.startsWith("Scene.") && x.includes(".Token.")))]
+      .filter(uuid => {
+        if (miembrosAsignados.has(uuid)) return false;
+        miembrosAsignados.add(uuid);
+        return true;
+      });
+    const nombre = String(u?.nombre ?? `Escuadra ${String.fromCharCode(65 + i)}`).trim().slice(0, 60) || `Escuadra ${i + 1}`;
+    const lider = typeof u?.lider === "string" && miembros.includes(u.lider) ? u.lider : (miembros[0] ?? "");
+    return { id, nombre, lider, miembros, activacion: "individual" };
   }).filter(u => {
     if (ids.has(u.id)) return false;
     ids.add(u.id);
