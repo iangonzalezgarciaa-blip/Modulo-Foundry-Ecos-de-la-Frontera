@@ -7,6 +7,7 @@
 import { htmlAcciones, clicAcciones, filtroGuardado } from "./accion-estandar.js";
 import { saltar, dispararPreparada, ponerActitud, actitudDe, alternarInspiracion, NOMBRE_ACTITUD } from "./reglas-dnd.js";
 import { ACCIONES_DND, cambiarTurno, combateActivo, datosTurno, turnoVacio, movimientoRestante } from "./turno-tracker.js";
+import { abrirSelectorUnidad, unidadDeToken } from "./unidades-combate.js";
 const MOD = "ecos-frontera";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const ICONO = { atacar: "fa-hand-fist", magia: "fa-wand-sparkles", correr: "fa-person-running", desenganche: "fa-person-walking-arrow-right", esquivar: "fa-shield-halved",
@@ -30,6 +31,8 @@ function html(actor) {
   const pip = k => `<button type="button" class="ecos-pa-pip ${t?.[k] ? "gastada" : ""}" data-pip="${k}" ${c ? "" : "disabled"} data-tooltip="${esc(`${PIP_TEXTO[k] ?? ACCIONES_DND[k]}${c ? (t?.[k] ? " Gastada: clic para devolverla." : " Libre: se marca sola al usar algo que la gasta; clic para marcarla a mano.") : " Fuera de combate no se cuenta."}`)}">${ACCIONES_DND[k]}</button>`;
   const mov = t ? `${movimientoRestante(t, velocidad(actor))} / ${velocidad(actor) + (Number(t.extra) || 0)} ft` : `${velocidad(actor)} ft`;
   const plegado = leerLS("panelPlegado", false);
+  const tokenSeleccionado = tokenActual();
+  const unidad = tokenSeleccionado?.actor === actor ? unidadDeToken(tokenSeleccionado.document) : null;
   return `<header data-arrastre><img src="${esc(actor.img)}" alt=""><b>${esc(actor.name)}</b>${actor.isOwner ? `<button type="button" data-festejo data-tooltip="Tu frase del 20 y del 1 natural (festejo a pantalla completa)"><i class="fa-solid fa-star"></i></button>` : ""}<button type="button" data-plegar data-tooltip="${plegado ? "Desplegar" : "Plegar"}">${plegado ? "+" : "–"}</button></header>
     ${plegado ? "" : `<div class="ecos-pa-turno">${["accion", "adicional", "reaccion", "interaccion"].map(pip).join("")}<span class="ecos-pa-mov" data-tooltip="Movimiento que queda"><i class="fa-solid fa-shoe-prints"></i> ${mov}</span></div>
     ${t?.preparada ? `<div class="ecos-pa-preparada">⏳ <b>${esc(t.preparada.que)}</b>${t.preparada.cuando ? ` cuando ${esc(t.preparada.cuando)}` : ""}<br><button type="button" data-preparada="si" data-tooltip="Se cumplió: gasta tu Reacción">¡Ahora!</button><button type="button" data-preparada="no" data-tooltip="Soltar lo preparado">Soltar</button></div>` : ""}
@@ -51,6 +54,7 @@ function pintar() {
 }
 async function alClic(ev) {
   const actor = actorActual(); if (!actor) return;
+  if (ev.target.closest("[data-escuadra]")) return abrirSelectorUnidad(tokenActual()?.document).then(pintar);
   if (ev.target.closest("[data-festejo]")) return game.modules.get(MOD)?.api?.festejo?.frase?.(actor);
   const pl = ev.target.closest("[data-plegar]"); if (pl) { guardarLS("panelPlegado", !leerLS("panelPlegado", false)); return pintar(); }
   const p = ev.target.closest("[data-pip]");
