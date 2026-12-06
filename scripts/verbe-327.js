@@ -129,6 +129,94 @@ export function practicar(estudio, { total, natural = null, dia }) {
   return { ok: true, exito, natural, progreso: e.progreso, antes, terminado: e.progreso >= (Number(e.exitos) || 1), estudio: e };
 }
 
+
+/* ---------- 3.89 · Reacciones de las ramas sin defensa propia ---------- */
+const REACCIONES_RANGO_01 = [
+  {
+    id: "sello-resguardo", nombre: "Sello de resguardo", rama: "sello", requisito: "Marca menor",
+    texto: "Cuando un ataque con tirada que ves te va a impactar, el sello que grabaste con Marca menor en tu ropa o armadura desvía el golpe: obtienes +2 a la CA contra ese ataque. La pieza debe llevar tu marca antes de que se declare el ataque. Consume tu reacción Verbe; solo protege contra ese ataque y no se acumula con otra reacción defensiva."
+  },
+  {
+    id: "pulso-amortiguador", nombre: "Pulso amortiguador", rama: "pulso", requisito: "Control fino del Verbe",
+    texto: "Cuando un ataque te impacta y vas a recibir su daño, haces que tu cuerpo absorba parte del golpe: reduce ese daño en 1d8 + tu modificador de Constitución (mínimo 0). Aplica la reducción antes de restar puntos de vida. Solo reduce el daño del ataque que activó la reacción; no cura, no estabiliza y no elimina estados ni efectos adicionales. Consume tu reacción Verbe."
+  },
+  {
+    id: "umbral-paso-fugaz", nombre: "Paso fugaz", rama: "umbral", requisito: null,
+    texto: "Cuando una criatura que ves falla un ataque contra ti, pliegas el espacio a tu alrededor y te desplazas hasta 1,5 m a un espacio libre que puedas ver. Este desplazamiento no gasta movimiento ni provoca ataques de oportunidad. No atraviesa paredes, criaturas ni espacios ocupados, y no cambia el resultado del ataque que ya falló. Consume tu reacción Verbe."
+  },
+  {
+    id: "vasija-manto-huesped", nombre: "Manto del huésped", rama: "vasija", requisito: "Una bestia vinculada",
+    texto: "Cuando un ataque te impacta, tu huésped interior cubre tu cuerpo y te concede puntos de golpe temporales iguales a 1d6 + tu bonificador de competencia. Recíbelos antes de aplicar el daño del ataque. Los puntos temporales no se suman a otros: conserva los que ya tengas si son mayores. Duran hasta el inicio de tu próximo turno. Consume tu reacción Verbe y requiere que tu bestia vinculada coopere."
+  }
+];
+const copiarDato = valor => typeof structuredClone === "function" ? structuredClone(valor) : JSON.parse(JSON.stringify(valor));
+const escaparCatalogo = valor => String(valor ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+/** Añade en tiempo de carga las cuatro reacciones de grado 1 que completan las ramas sin una reacción propia. Es idempotente. */
+export function agregarReaccionesRango01(datos) {
+  if (!Array.isArray(datos?.tecnicas)) return 0;
+  const base = datos.tecnicas.find(t => t.id === "pacto-guardian") ?? datos.tecnicas.find(t => t.t === "R");
+  if (!base?.item?.system?.activities) return 0;
+  const ids = new Set(datos.tecnicas.map(t => t.id));
+  let agregadas = 0;
+  for (const spec of REACCIONES_RANGO_01) {
+    if (ids.has(spec.id)) continue;
+    const ramaBase = datos.tecnicas.find(t => t.rama === spec.rama);
+    const t = copiarDato(base);
+    const acceso = spec.rama === "vasija" ? { vasija: true } : {};
+    Object.assign(t, {
+      id: spec.id, n: spec.nombre, rama: spec.rama, sec: spec.rama, g: 1, t: "R", alc: "yo", dur: spec.rama === "vasija" ? "1 asalto" : "inst.",
+      comp: "G", nat: null, area: null, tir: null, dmg: null, mitad: false, sube: null, rara: false,
+      req: spec.requisito, previa: null, incl: false, grupo: null, trazos: 2, costo: 2, veces: 1,
+      texto: spec.texto, e: spec.texto, textoJ: spec.texto, alias: [spec.nombre], acceso, soloDM: false,
+      contra: false, nivelMin: 1, obtencion: { nivel: 1, etapa: 0, rama: spec.rama },
+      uso: "Reacción · sobre ti", usoL: "Reacción · sobre ti · consume tu reacción Verbe",
+      automatizacion: spec.rama === "sello"
+        ? "El módulo ofrece esta reacción al recibir un ataque. El bono de +2 a la CA se aplica durante la resolución de ese ataque."
+        : "El módulo ofrece esta reacción al recibir un ataque; el jugador y el DM aplican manualmente el efecto descrito antes de resolver el daño o después del fallo, según su disparador.",
+      intenciones: ["proteger"]
+    });
+    const item = t.item;
+    item.name = spec.nombre;
+    item.system.identifier = spec.id;
+    item.system.level = 1;
+    item.system.school = ramaBase?.item?.system?.school ?? item.system.school;
+    item.system.activation = {
+      type: "reaction", value: 1,
+      condition: spec.rama === "sello" ? "Cuando un ataque que ves te va a impactar y llevas tu Marca menor en la pieza de equipo."
+        : spec.rama === "pulso" ? "Cuando un ataque te impacta y vas a recibir daño."
+        : spec.rama === "umbral" ? "Cuando una criatura que ves falla un ataque contra ti."
+        : "Cuando un ataque te impacta."
+    };
+    item.system.duration = spec.rama === "vasija" ? { units: "round", value: 1 } : { units: "inst", value: null, special: "" };
+    item.system.range = { units: "self", value: null, special: "" };
+    item.system.target = { affects: { choice: false, count: "1", type: "self", special: "" }, template: {} };
+    for (const actividad of Object.values(item.system.activities)) {
+      actividad.name = spec.nombre;
+      actividad.type = "utility";
+      actividad.effects = [];
+    }
+    item.system.description.value = `<div class="ev-lectura"><h3>Qué hace</h3><p>${escaparCatalogo(spec.texto)}</p><h3>Cómo se usa</h3><p>Se activa fuera de tu turno, cuando se cumple el disparador. Consume tu reacción Verbe de la ronda y no tu reacción de D&amp;D.</p><h3>Qué cuesta</h3><p>Aprenderla cuesta 2 Trazos. Usarla cuesta 2 Verbe.</p></div>`;
+    if (spec.rama === "sello") {
+      const efecto = item.effects?.[0];
+      if (efecto) {
+        efecto.name = spec.nombre;
+        efecto.description = `<p>${escaparCatalogo(spec.texto)}</p>`;
+        efecto.changes = [{ key: "system.attributes.ac.bonus", mode: 2, value: "+2" }];
+      }
+    } else item.effects = [];
+    const meta = item.flags?.["ecos-frontera"]?.verbe;
+    if (meta) Object.assign(meta, {
+      id: spec.id, rama: spec.rama, sec: spec.rama, g: 1, nat: null, rara: false,
+      req: spec.requisito, incl: false, grupo: null, sube: null, veces: 1,
+      usa: "verbe", acceso, contra: false, obtencion: { nivel: 1, etapa: 0, rama: spec.rama }
+    });
+    ids.add(spec.id);
+    datos.tecnicas.push(t);
+    agregadas++;
+  }
+  return agregadas;
+}
+
 /* ---------- Naturaleza por dado ---------- */
 /** La naturaleza que sale con un dado sobre la lista de las que quedan. `tirada` va de 1 a lista.length. */
 export function naturalezaPorDado(lista, tirada) {
