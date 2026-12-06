@@ -26,7 +26,7 @@ Todas son técnicas de grado 1, cuestan 2 Verbe por uso y requieren 2 Trazos par
 | Umbral | Paso fugaz | Cuando una criatura que ves falla un ataque contra ti, te desplazas hasta 1,5 m a un espacio libre que veas, sin gastar movimiento ni provocar ataques de oportunidad. |
 | Vasija | Manto del huésped | Cuando un ataque te impacta, recibes puntos de golpe temporales iguales a 1d6 + tu bonificador de competencia. Requiere una bestia vinculada que coopere. |
 
-Las reacciones de efecto directo (Pulso, Umbral y Vasija) presentan su disparador y texto completo; su resolución se aplica manualmente por el jugador/DM. Sello de resguardo aplica el bono de CA mediante el efecto de la ficha.
+Las reacciones de efecto directo (Pulso, Umbral y Vasija) presentan su disparador y texto completo; su resolución se aplica manualmente por el jugador/DM. Sello de resguardo entra por el flujo nativo de defensas y aplica el bono de CA antes de la comprobación de impacto de Midi-QOL.
 
 ## Cobertura de reacciones en las 13 ramas
 
