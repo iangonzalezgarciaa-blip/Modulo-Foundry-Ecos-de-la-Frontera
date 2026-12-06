@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalizarUnidades, asignarMiembros, quitarMiembro, resumenIniciativa, firmaActividadAtaque, buscarActividadAtaque, combatientesBloqueadosEnRonda, unidadesUsadasEnRonda } from "../scripts/unidades-combate.js";
+import { normalizarUnidades, asignarMiembros, quitarMiembro, resumenIniciativa, firmaActividadAtaque, buscarActividadAtaque, combatientesBloqueadosEnRonda, unidadesUsadasEnRonda, actorPuedeAtacar } from "../scripts/unidades-combate.js";
 
 const a = "Scene.escena1.Token.a";
 const b = "Scene.escena1.Token.b";
@@ -77,6 +77,16 @@ test("los bloqueos de orden colectiva son independientes por ronda", () => {
   assert.deepEqual([...combatientesBloqueadosEnRonda(flags, 4)], ["combatant-a", "combatant-b"]);
   assert.deepEqual([...unidadesUsadasEnRonda({ "4": ["A"], "5": ["B"] }, 5)], ["B"]);
   assert.equal(combatientesBloqueadosEnRonda(flags, 6).size, 0);
+});
+
+
+test("los integrantes incapacitados, muertos o a 0 PG no reciben una orden de ataque", () => {
+  const vivo = { type: "npc", system: { attributes: { hp: { value: 8 } } }, statuses: { has: () => false } };
+  assert.equal(actorPuedeAtacar(vivo), true);
+  assert.equal(actorPuedeAtacar({ ...vivo, system: { attributes: { hp: { value: 0 } } } }), false);
+  assert.equal(actorPuedeAtacar({ ...vivo, statuses: { has: id => id === "stunned" } }), false);
+  assert.equal(actorPuedeAtacar({ ...vivo, statuses: { has: id => id === "incapacitated" } }), false);
+  assert.equal(actorPuedeAtacar({ ...vivo, type: "character" }), false);
 });
 
 test("los puntos de integración del gestor y de la tarjeta mantienen sintaxis JavaScript válida", async () => {
