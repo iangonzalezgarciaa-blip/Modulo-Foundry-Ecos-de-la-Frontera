@@ -66,6 +66,10 @@ test('3.89 · las ramas Sello, Pulso, Umbral y Vasija reciben reacciones de grad
   assert.equal(nuevas.find(t => t.rama === 'vasija').acceso.vasija, true);
   assert.equal(nuevas.find(t => t.rama === 'sello').item.effects.length, 1);
   assert.ok(nuevas.filter(t => t.rama !== 'sello').every(t => t.item.effects.length === 0));
+  assert.equal(new Set(nuevas.map(t => t.item._id)).size, 4, 'cada ficha tiene un ID propio');
+  assert.equal(new Set(nuevas.map(t => Object.keys(t.item.system.activities)[0])).size, 4, 'cada actividad tiene un ID propio');
+  assert.ok(nuevas.every(t => Object.keys(t.item.system.activities)[0] === Object.values(t.item.system.activities)[0]._id));
+  assert.equal(new Set(nuevas.flatMap(t => t.item.effects.map(e => e._id))).size, 1, 'el único efecto nuevo tiene un ID propio');
 });
 
 test('3.27 · naturaleza por dado, reserva con Constitución y la acción Verbe', () => {
