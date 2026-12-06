@@ -34,7 +34,7 @@ export function asignarMiembros(unidades, unidadId, uuids) {
   const base = normalizarUnidades(unidades), destino = base.find(u => u.id === unidadId);
   if (!destino) return base;
   const nuevos = [...new Set((uuids ?? []).filter(x => typeof x === "string" && x.startsWith("Scene.") && x.includes(".Token.")))];
-  for (const u of base) u.miembros = u.miembros.filter(uuid => !nuevos.includes(uuid));
+  for (const u of base) if (u.id !== unidadId) u.miembros = u.miembros.filter(uuid => !nuevos.includes(uuid));
   destino.miembros = [...new Set([...destino.miembros, ...nuevos])];
   if (!destino.lider && destino.miembros.length) destino.lider = destino.miembros[0];
   return base;
