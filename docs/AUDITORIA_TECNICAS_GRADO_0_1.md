@@ -23,7 +23,7 @@ Todas son técnicas de grado 1, cuestan 2 Verbe por uso y requieren 2 Trazos par
 |---|---|---|
 | Sello | Sello de resguardo | Cuando un ataque visible va a impactarte y llevas Marca menor en una pieza de equipo, obtienes +2 a la CA contra ese ataque. Requiere conocer Marca menor. |
 | Pulso | Pulso amortiguador | Cuando un ataque te impacta, reduces ese daño en 1d8 + tu modificador de Constitución, antes de restar puntos de golpe. No cura ni elimina efectos secundarios. |
-| Umbral | Paso fugaz | Cuando una criatura que ves falla un ataque contra ti, te desplazas hasta 1,5 m a un espacio libre que veas, sin gastar movimiento ni provocar ataques de oportunidad. |
+| Umbral | Paso fugaz | Cuando una criatura que ves va a impactarte, después de la tirada y antes del daño, te desplazas hasta 1,5 m y el atacante repite el ataque con desventaja; si tu nueva posición invalida el ataque, el DM puede declararlo fallido. |
 | Vasija | Manto del huésped | Cuando un ataque te impacta, recibes puntos de golpe temporales iguales a 1d6 + tu bonificador de competencia. Requiere una bestia vinculada que coopere. |
 
 Las reacciones de efecto directo (Pulso, Umbral y Vasija) presentan su disparador y texto completo; su resolución se aplica manualmente por el jugador/DM. Sello de resguardo entra por el flujo nativo de defensas y aplica el bono de CA antes de la comprobación de impacto de Midi-QOL.
