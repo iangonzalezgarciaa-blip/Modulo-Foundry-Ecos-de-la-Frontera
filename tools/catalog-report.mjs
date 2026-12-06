@@ -2,19 +2,23 @@ import fs from 'node:fs';
 import { readCatalog } from './catalog.mjs';
 import { agregarReaccionesRango01, auditarTecnicasGrado01 } from '../scripts/verbe-327.js';
 const D = readCatalog();
-auditarTecnicasGrado01(D);
+const resultadoEditorial = auditarTecnicasGrado01(D);
 agregarReaccionesRango01(D);
+const rango01 = D.tecnicas.filter(t => Number(t.g) <= 1);
+const reacciones01 = rango01.filter(t => t.t === 'R');
 const esc = s => String(s ?? '—').replaceAll('|', '\\|').replaceAll('\n', ' ');
 const version=JSON.parse(fs.readFileSync(new URL('../package.json',import.meta.url),'utf8')).version;
 const lines = [`# Cobertura declarada del catálogo ${version}`, '',
   'Generado con `npm run docs:catalog`. Inventario estático completo: no certifica que el texto de cada poder esté automatizado.', '',
   'Una actividad proporciona tiradas o una tarjeta; un efecto declarado aporta solo sus cambios y estados. La geometría, los objetivos válidos, las repeticiones de salvación, las decisiones narrativas y las reglas especiales requieren revisión en mesa salvo automatización explícita.', '',
-  `El catálogo reúne **${D.tecnicas.length} técnicas y ${D.dotes.length} dotes**.`, '',
-  '| Rama | Técnicas | Solo utilidad, sin efectos |', '|---|---:|---:|'];
+  `El catálogo reúne **${D.tecnicas.length} técnicas y ${D.dotes.length} dotes**.`,
+  `La revisión editorial de grados 0–1 procesa **${rango01.length} técnicas en ${resultadoEditorial.ramas} ramas** y ha reescrito **${resultadoEditorial.revisadas} descripciones** con efectos o disparadores imprecisos. Hay **${reacciones01.length} reacciones** de estos grados.`, '',
+  '| Rama | Técnicas | Solo utilidad, sin efectos | Reacciones de grado 0–1 |', '|---|---:|---:|---:|'];
 const utility = t => !t.item.effects?.length && Object.values(t.item.system.activities).every(a => a.type === 'utility');
 for (const r of D.ramas) {
   const ts = D.tecnicas.filter(t => t.rama === r.id);
-  lines.push(`| ${r.nombre} | ${ts.length} | ${ts.filter(utility).length} |`);
+  const r01 = rango01.filter(t => t.rama === r.id && t.t === 'R').length;
+  lines.push(`| ${r.nombre} | ${ts.length} | ${ts.filter(utility).length} | ${r01} |`);
 }
 lines.push('', '## Técnicas', '', '| ID | Nombre | Grado | Rama | Actividades nativas | Efectos declarados |', '|---|---|---:|---|---|---:|');
 for (const t of D.tecnicas) lines.push(`| \`${t.id}\` | ${esc(t.n)} | ${t.g} | ${t.rama} | ${[...new Set(Object.values(t.item.system.activities).map(a => a.type))].join(', ')} | ${t.item.effects?.length ?? 0} |`);
