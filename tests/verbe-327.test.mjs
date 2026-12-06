@@ -64,6 +64,8 @@ test('3.89 · las ramas Sello, Pulso, Umbral y Vasija reciben reacciones de grad
   assert.ok(nuevas.every(t => t.g === 1 && t.t === 'R' && t.item.system.activation.type === 'reaction'));
   assert.equal(nuevas.find(t => t.rama === 'sello').req, 'Marca menor');
   assert.equal(nuevas.find(t => t.rama === 'vasija').acceso.vasija, true);
+  assert.match(nuevas.find(t => t.rama === 'umbral').item.system.activation.condition, /va a impactarme|va a impactarte/i);
+  assert.match(nuevas.find(t => t.rama === 'umbral').texto, /desventaja/);
   assert.equal(nuevas.find(t => t.rama === 'sello').item.effects.length, 0);
   assert.deepEqual(datos.defensas['sello-resguardo'], { tipo: 'ca', ca: 2, texto: 'Obtienes +2 a la CA contra el ataque que activa la reacción.', aviso: 'Debes llevar Marca menor en la pieza de equipo antes de que se declare el ataque.' });
   assert.ok(nuevas.filter(t => t.rama !== 'sello').every(t => t.item.effects.length === 0));
