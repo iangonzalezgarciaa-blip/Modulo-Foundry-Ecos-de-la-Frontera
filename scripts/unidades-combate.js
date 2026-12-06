@@ -305,14 +305,26 @@ if (globalThis.Hooks) {
     };
   });
   Hooks.on("renderCombatTracker", renderTracker);
-  for (const hook of ["createCombatant", "updateCombatant", "deleteCombatant", "updateCombat", "createToken", "deleteToken", "controlToken"]) {
+  for (const hook of ["createCombatant", "updateCombatant", "deleteCombatant", "updateCombat", "createToken", "deleteToken", "updateToken", "updateScene", "controlToken"]) {
     Hooks.on(hook, () => {
       if (instanciaGestor?.rendered) instanciaGestor.render();
       ui.combat?.render?.();
     });
   }
+  Hooks.on("deleteToken", async doc => {
+    if (!game.user.isGM || game.users.activeGM?.isSelf === false || !doc?.parent) return;
+    const escena = doc.parent, base = leerUnidades(escena);
+    const actualizadas = base.map(u => {
+      if (!u.miembros.includes(doc.uuid)) return u;
+      const miembros = u.miembros.filter(uuid => uuid !== doc.uuid);
+      return { ...u, miembros, lider: u.lider === doc.uuid ? (miembros[0] ?? "") : u.lider };
+    });
+    if (actualizadas.some((u, i) => u.miembros.length !== base[i]?.miembros.length)) {
+      await guardarUnidades(actualizadas, escena);
+    }
+  });
   Hooks.once("ready", () => {
     const api = game.modules.get(MOD)?.api;
-    if (api) api.unidadesCombate = { abrir: abrirGestorUnidades, asignar: asignarTokenAUnidad, seleccionar: abrirSelectorUnidad, iniciativa: tirarIniciativaUnidad, listar: leerUnidades };
+    if (api) api.unidadesCombate = { abrir: abrirGestorUnidades, asignar: asignarTokenAUnidad, seleccionar: abrirSelectorUnidad, iniciativa: tirarIniciativaUnidad, listar: leerUnidades, refrescar: () => { if (instanciaGestor?.rendered) instanciaGestor.render(); } };
   });
 }
