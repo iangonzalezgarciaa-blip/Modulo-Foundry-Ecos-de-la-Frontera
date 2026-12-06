@@ -52,6 +52,48 @@ export function quitarMiembro(unidades, unidadId, uuid) {
   });
 }
 
+
+const ESTADOS_SIN_ACCION = ["incapacitated", "stunned", "paralyzed", "unconscious", "petrified", "dead"];
+
+/** Un actor con estas condiciones no puede consumir su Acción durante este turno. */
+export function actorImpedidoDeActuar(actor) {
+  return !actor || ESTADOS_SIN_ACCION.some(estado => actor.statuses?.has?.(estado));
+}
+
+/**
+ * Calcula si se puede cerrar de forma segura el bloque contiguo de una escuadra.
+ * Nunca salta combatientes ajenos; exige que todos los miembros hayan gastado Acción o estén incapacitados.
+ */
+export function planCierreTurnoUnidad({
+  turns = [], combatientes = [], combatienteActual = null, turnos = {}, ronda = 0
+} = {}) {
+  const orden = Array.from(turns ?? []);
+  const ids = new Set((combatientes ?? []).map(c => c?.id).filter(Boolean));
+  const posiciones = orden.map((c, i) => ids.has(c?.id) ? i : -1).filter(i => i >= 0);
+  if (ids.size < 2 || posiciones.length !== ids.size) return { ok: false, motivo: "combatientes" };
+  const primero = posiciones[0], ultimo = posiciones.at(-1);
+  const indiceActual = orden.findIndex(c => c?.id === combatienteActual);
+  if (indiceActual !== primero) return { ok: false, motivo: "inicio" };
+  if (ultimo - primero + 1 !== posiciones.length) return { ok: false, motivo: "intercalada" };
+  if (ultimo >= orden.length - 1) return { ok: false, motivo: "final" };
+
+  const pendientes = combatientes.filter(c => {
+    const t = turnos?.[c.id];
+    const accionGastada = t?.ronda === ronda && t.accion === true;
+    return !accionGastada && !actorImpedidoDeActuar(c.actor);
+  }).map(c => c.id);
+  if (pendientes.length) return { ok: false, motivo: "acciones", pendientes };
+
+  return {
+    ok: true,
+    primero,
+    ultimo,
+    siguienteTurno: ultimo + 1,
+    saltar: posiciones.length - 1,
+    total: posiciones.length
+  };
+}
+
 export function resumenIniciativa(combatants) {
   const presentes = (combatants ?? []).filter(c => c?.actor);
   if (!presentes.length) return { estado: "sin-combatientes", iniciativa: null, total: 0 };
@@ -181,6 +223,64 @@ async function tirarIniciativaUnidad(id) {
   ui.notifications.info(`${unidad.nombre}: iniciativa ${total} aplicada a ${miembros.length} combatientes.`);
 }
 
+
+
+function disponibilidadCierreUnidad(unidad, combatientes, combat = game.combat) {
+  if (!combat?.started || resumenIniciativa(combatientes).estado !== "comun") return { ok: false, motivo: "iniciativa" };
+  return planCierreTurnoUnidad({
+    turns: lista(combat.turns ?? combat.combatants),
+    combatientes,
+    combatienteActual: combat.combatant?.id,
+    turnos: combat.getFlag(MOD, "turnoDnD") ?? {},
+    ronda: combat.round
+  });
+}
+
+function textoMotivoCierre(plan) {
+  return ({
+    combatientes: "Faltan combatientes de la escuadra en el orden de iniciativa.",
+    inicio: "El cierre solo se ofrece al comenzar el bloque de iniciativa de la escuadra.",
+    intercalada: "Hay combatientes ajenos intercalados; no se saltará ningún turno de otra criatura.",
+    final: "La escuadra ocupa el final del orden; avanza la ronda con el control nativo.",
+    acciones: "Todos los miembros deben gastar su Acción o estar incapacitados antes de cerrar la escuadra.",
+    iniciativa: "La escuadra necesita iniciativa compartida y un combate activo."
+  })[plan?.motivo] ?? "No se puede cerrar el turno de esta escuadra ahora.";
+}
+
+/** Atajo voluntario del DM: cierra solo turnos contiguos de la escuadra, nunca los de terceros. */
+export async function finalizarTurnoUnidad(id) {
+  if (!game.user.isGM) return;
+  const combat = game.combat, unidad = leerUnidades().find(u => u.id === id);
+  if (!combat?.started || !unidad) return ui.notifications.warn("Necesitas un combate activo y una escuadra existente.");
+  const combatientes = combatientesDe(unidad, combat);
+  const plan = disponibilidadCierreUnidad(unidad, combatientes, combat);
+  if (!plan.ok) return ui.notifications.warn(textoMotivoCierre(plan));
+
+  const r = await foundry.applications.api.DialogV2.confirm({
+    window: { title: "Cerrar turno · " + unidad.nombre, icon: "fa-solid fa-forward-step" },
+    content: "<div class=\"ecos-dialogo\"><p>Los <b>" + plan.total + " integrantes</b> ya gastaron su Acción o no pueden actuar.</p>"
+      + "<p>Se avanzará directamente al siguiente combatiente después del bloque de la escuadra.</p>"
+      + "<p class=\"ecos-nota\"><b>Atención:</b> los integrantes perderán cualquier movimiento, acción adicional o interacción que todavía les quede. No se omite ningún turno ajeno y puedes cancelar para seguir actuando uno por uno.</p></div>",
+    yes: { label: "Cerrar turno de escuadra", icon: "fa-solid fa-forward-step" },
+    no: { label: "Seguir uno por uno" },
+    rejectClose: false
+  });
+  if (!r) return;
+
+  if (game.combat?.id !== combat.id || combat.round !== Number(combat.round)) {
+    return ui.notifications.warn("El combate avanzó mientras confirmabas. No se modificó el turno.");
+  }
+  const actualizados = leerUnidades().find(u => u.id === id);
+  if (!actualizados || actualizados.miembros.join("|") !== unidad.miembros.join("|")) {
+    return ui.notifications.warn("La composición de la escuadra cambió. Vuelve a revisar el turno.");
+  }
+  const revalidado = disponibilidadCierreUnidad(actualizados, combatientesDe(actualizados, combat), combat);
+  if (!revalidado.ok || revalidado.siguienteTurno !== plan.siguienteTurno) {
+    return ui.notifications.warn(textoMotivoCierre(revalidado));
+  }
+  await combat.update({ turn: revalidado.siguienteTurno });
+  ui.notifications.info(unidad.nombre + ": turno de escuadra cerrado.");
+}
 
 /* ---------------- Ataque colectivo · Fase 2 ---------------- */
 /** Identifica una actividad sin asumir que los IDs de objetos coinciden entre copias de una ficha. */
@@ -549,7 +649,7 @@ function claseGestor() {
       position: { width: 700, height: 620 },
       actions: {
         asignar: GestorUnidades.#asignar, quitar: GestorUnidades.#quitar, lider: GestorUnidades.#lider,
-        disolver: GestorUnidades.#disolver, iniciativa: GestorUnidades.#iniciativa, ataque: GestorUnidades.#ataque, refrescar: GestorUnidades.#refrescar
+        disolver: GestorUnidades.#disolver, iniciativa: GestorUnidades.#iniciativa, ataque: GestorUnidades.#ataque, finTurno: GestorUnidades.#finTurno, refrescar: GestorUnidades.#refrescar
       }
     };
     static #refrescar() { this.render(); }
@@ -579,6 +679,7 @@ function claseGestor() {
     }
     static async #iniciativa(_ev, target) { await tirarIniciativaUnidad(target.dataset.id); this.render(); }
     static async #ataque(_ev, target) { await ataqueColectivo(target.dataset.id); this.render(); }
+    static async #finTurno(_ev, target) { await finalizarTurnoUnidad(target.dataset.id); this.render(); }
     async _renderHTML() {
       if (!game.user.isGM) return "<p>Esta herramienta está disponible solo para el Director de Juego.</p>";
       const unidades = leerUnidades(), combat = game.combat;
@@ -598,6 +699,7 @@ function claseGestor() {
           <div class="ecos-uc-acciones"><button type="button" data-action="asignar" data-id="${esc(u.id)}" title="Añadir tokens seleccionados"><i class="fa-solid fa-user-plus"></i> Añadir selección</button>
           <button type="button" data-action="iniciativa" data-id="${esc(u.id)}" ${combatientes.length ? "" : "disabled"} title="Una tirada nativa del líder, compartida por la unidad"><i class="fa-solid fa-dice-d20"></i> Tirar iniciativa</button>
           <button type="button" data-action="ataque" data-id="${esc(u.id)}" ${combatientes.length > 1 && ini.estado === "comun" ? "" : "disabled"} title="Ordenar un ataque de todos los integrantes elegibles al objetivo marcado"><i class="fa-solid fa-crosshairs"></i> Ataque colectivo</button>
+          <button type="button" data-action="finTurno" data-id="${esc(u.id)}" ${disponibilidadCierreUnidad(u, combatientes, combat).ok ? "" : "disabled"} title="Cierra solo el bloque contiguo si todos gastaron su Acción"><i class="fa-solid fa-forward-step"></i> Cerrar turno</button>
           <button type="button" data-action="disolver" data-id="${esc(u.id)}" title="Disolver unidad"><i class="fa-solid fa-trash"></i></button></div></header>
           <ul>${filas || "<li>Sin integrantes.</li>"}</ul></section>`;
       }).join("");
@@ -640,7 +742,8 @@ function renderTracker(app, html) {
     bloque.innerHTML = `<header><b><i class="fa-solid fa-people-group"></i> Unidades del encuentro</b><button type="button" data-gestor>Administrar</button></header>${unidades.map(({ unidad, combatientes }) => {
       const ini = resumenIniciativa(combatientes);
       const valor = ini.estado === "comun" ? ini.iniciativa : ini.estado === "pendiente" ? "Pendiente" : ini.estado === "parcial" ? "Parcial" : "Mixta";
-      return `<div class="ecos-uc-tracker-fila"><span><b>${esc(unidad.nombre)}</b><small>${combatientes.length} combatiente(s)</small></span><span>Iniciativa <b>${esc(valor)}</b></span><button type="button" data-iniciativa="${esc(unidad.id)}" ${ini.estado === "comun" ? "disabled" : ""}>Tirar unidad</button><button type="button" data-ataque="${esc(unidad.id)}" ${combatientes.length > 1 && ini.estado === "comun" ? "" : "disabled"}>Ataque colectivo</button></div>`;
+      const cierre = disponibilidadCierreUnidad(unidad, combatientes, game.combat);
+      return `<div class="ecos-uc-tracker-fila"><span><b>${esc(unidad.nombre)}</b><small>${combatientes.length} combatiente(s)</small></span><span>Iniciativa <b>${esc(valor)}</b></span><button type="button" data-iniciativa="${esc(unidad.id)}" ${ini.estado === "comun" ? "disabled" : ""}>Tirar unidad</button><button type="button" data-ataque="${esc(unidad.id)}" ${combatientes.length > 1 && ini.estado === "comun" ? "" : "disabled"}>Ataque colectivo</button><button type="button" data-fin-unidad="${esc(unidad.id)}" ${cierre.ok ? "" : "disabled"} title="${esc(textoMotivoCierre(cierre))}">Cerrar turno</button></div>`;
     }).join("")}`;
     const listaTracker = raiz.querySelector(".directory-list, ol.combat-tracker, .combat-tracker li")?.closest("ol") ?? raiz.querySelector(".directory-list");
     if (listaTracker?.parentElement) listaTracker.parentElement.insertBefore(bloque, listaTracker);
@@ -656,6 +759,11 @@ function renderTracker(app, html) {
       if (ataque) ataqueColectivo(ataque.dataset.ataque).catch(err => {
         console.error(`${MOD} | ataque colectivo`, err);
         ui.notifications.error("No se pudo resolver el ataque colectivo de la escuadra.");
+      });
+      const fin = ev.target.closest("[data-fin-unidad]");
+      if (fin) finalizarTurnoUnidad(fin.dataset.finUnidad).catch(err => {
+        console.error(`${MOD} | cerrar turno de unidad`, err);
+        ui.notifications.error("No se pudo cerrar el turno de la escuadra.");
       });
     });
   } catch (err) { console.warn(`${MOD} | tracker de unidades`, err); }
@@ -692,6 +800,6 @@ if (globalThis.Hooks) {
   });
   Hooks.once("ready", () => {
     const api = game.modules.get(MOD)?.api;
-    if (api) api.unidadesCombate = { abrir: abrirGestorUnidades, asignar: asignarTokenAUnidad, seleccionar: abrirSelectorUnidad, iniciativa: tirarIniciativaUnidad, ataque: ataqueColectivo, listar: leerUnidades, refrescar: () => { if (instanciaGestor?.rendered) instanciaGestor.render(); } };
+    if (api) api.unidadesCombate = { abrir: abrirGestorUnidades, asignar: asignarTokenAUnidad, seleccionar: abrirSelectorUnidad, iniciativa: tirarIniciativaUnidad, ataque: ataqueColectivo, finalizarTurno: finalizarTurnoUnidad, listar: leerUnidades, refrescar: () => { if (instanciaGestor?.rendered) instanciaGestor.render(); } };
   });
 }
