@@ -82,7 +82,7 @@ test("los bloqueos de orden colectiva son independientes por ronda", () => {
 test("los puntos de integración del gestor y de la tarjeta mantienen sintaxis JavaScript válida", async () => {
   const { execFileSync } = await import("node:child_process");
   const { fileURLToPath } = await import("node:url");
-  for (const ruta of ["../scripts/unidades-combate.js", "../scripts/panel-acciones.js", "../scripts/main.js"]) {
+  for (const ruta of ["../scripts/unidades-combate.js", "../scripts/panel-acciones.js", "../scripts/deshacer.js", "../scripts/turno-tracker.js", "../scripts/main.js"]) {
     execFileSync(process.execPath, ["--check", fileURLToPath(new URL(ruta, import.meta.url))], { stdio: "pipe" });
   }
 });
