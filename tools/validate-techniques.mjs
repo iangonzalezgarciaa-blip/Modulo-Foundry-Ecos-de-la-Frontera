@@ -1,8 +1,9 @@
 /** Informe del validador de técnicas (tarea 1.1). Uso: node tools/validate-techniques.mjs [--json]. Sale con código 1 si hay errores. */
 import { readCatalog } from './catalog.mjs';
 import { validarTecnicas } from '../scripts/verbe-validate.js';
-import { agregarReaccionesRango01 } from '../scripts/verbe-327.js';
+import { agregarReaccionesRango01, auditarTecnicasGrado01 } from '../scripts/verbe-327.js';
 const D = readCatalog();
+auditarTecnicasGrado01(D);
 agregarReaccionesRango01(D);
 const r = validarTecnicas(D.tecnicas);
 if (process.argv.includes('--json')) console.log(JSON.stringify(r, null, 2));
