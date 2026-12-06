@@ -17,7 +17,7 @@ La revisión es editorial y mecánica: no convierte automáticamente cada efecto
 
 ## Cuatro reacciones incorporadas
 
-Todas son técnicas de grado 1, cuestan 2 Verbe por uso y requieren 2 Trazos para aprenderse. Se activan fuera de tu turno, dentro de la ventana concreta que describe cada ficha.
+Todas son técnicas de grado 1 y requieren 2 Trazos para aprenderse. El coste de Verbe se calcula en el panel según el grado y los ajustes del personaje. Se activan fuera de tu turno, dentro de la ventana concreta que describe cada ficha.
 
 | Rama | Técnica | Disparador y efecto |
 |---|---|---|
