@@ -40,7 +40,6 @@ export function duracionTexto(t){
 }
 export function resolucionTexto(t){
  const sistema=t.item?.system??{},actos=Object.values(sistema.activities??{}),a=actos[0];
- if(t.t==='R'||sistema.activation?.type==='reaction')return 'Se usa fuera de tu turno, únicamente cuando ocurre el disparador escrito en la ficha. Consume tu reacción del Verbe de esta ronda; es independiente de tu reacción normal de D&D. Elige usarla antes de resolver el daño o en el momento que indique su disparador. Si la condición no se cumple, no la uses.';
  if(actos.length>1)return 'Elige en la ficha cuál de sus actividades vas a usar.';
  if(a?.type==='attack')return 'Tú tiras un ataque contra la Clase de Armadura del objetivo. Acertar permite resolver el daño y el efecto.';
  if(a?.type==='save'){const ab=a.save?.ability,lista=typeof ab==='string'?[ab]:Array.from(ab??[]);return `El objetivo hace una salvación de ${lista.map(c=>CAR_NOMBRE[c]??c).join(' o ')||'la característica indicada'} contra la dificultad de la ficha.${a.damage?.parts?.length?(a.damage.onSave==='half'?' Si tiene éxito, recibe la mitad del daño.':' Si tiene éxito, no recibe ese daño.'):' La descripción explica qué ocurre con éxito o fallo.'}`;}
