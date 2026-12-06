@@ -286,7 +286,7 @@ async function restaurarInventario(actor, snapshots) {
   }
 }
 
-function actorPuedeAtacar(actor) {
+export function actorPuedeAtacar(actor) {
   if (!actor || actor.type !== "npc" || (Number(actor.system?.attributes?.hp?.value) || 0) <= 0) return false;
   const bloqueos = ["incapacitated", "stunned", "paralyzed", "unconscious", "petrified", "dead", "acechado"];
   return !bloqueos.some(estado => actor.statuses?.has?.(estado));
