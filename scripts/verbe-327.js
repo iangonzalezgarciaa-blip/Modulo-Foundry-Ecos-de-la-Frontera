@@ -139,7 +139,7 @@ const TEXTOS_CLAROS_01 = {
   "pulso-sostener": "Como acción, toca a una criatura que esté a 0 puntos de golpe y estabilízala. La criatura deja de hacer salvaciones contra muerte mientras siga estable, salvo que vuelva a recibir daño. Esta técnica no le devuelve puntos de golpe.",
   "pulso-quitar-dolor": "Tocas a una criatura y amortiguas temporalmente los efectos de su agotamiento. Durante 1 hora, trata su nivel de Agotamiento como si fuera uno menor al calcular sus penalizaciones. No elimina el nivel real de Agotamiento, no cuenta como descanso y no cura otros estados.",
   "forma-mano": "Creas una mano de Verbe capaz de levantar, empujar, tirar o abrir objetos como lo haría una mano normal. Puede manipular un objeto suelto de hasta 5 kg situado a un máximo de 9 m de ti. La controlas con una acción adicional. No puede atacar, activar objetos mágicos ni realizar tareas que exijan más fuerza o precisión que una mano corriente.",
-  "forma-replica": "Creas una copia ilusoria de ti que aparece a tu lado. Cuando una criatura te ataca con una tirada de ataque, tira 1d20: con un resultado de 11 o más, el ataque se dirige a la copia en vez de a ti. La copia tiene CA 10 + tu modificador de Destreza y desaparece después de recibir ese ataque, impacte o no. No engaña a quien percibe el Verbe. Al mejorar la técnica puedes mantener copias adicionales, hasta el máximo indicado en su progresión.",
+  "forma-replica": "Creas una copia ilusoria de ti que aparece a tu lado. Cuando una criatura te ataca con una tirada de ataque, tira 1d20: con un resultado de 11 o más, el ataque se dirige a la copia en vez de a ti. La copia tiene CA 10 + tu modificador de Destreza. Cuando el ataque se resuelve contra ella, la copia desaparece. No engaña a quien percibe el Verbe. Al mejorar la técnica puedes mantener copias adicionales, hasta el máximo indicado en su progresión.",
   "forma-transformacion": "Cambias tu aspecto para parecer otra persona de tu tamaño o un objeto de tamaño semejante. La transformación altera tu apariencia, no tu cuerpo ni tus capacidades: no concede las propiedades físicas del objeto ni las habilidades de la persona imitada. Una criatura que te toque o que supere una prueba de Investigación contra tu CD descubre el engaño.",
   "forma-tres-puntas": "Lanzas tres puntas de Verbe que alcanzan automáticamente a los objetivos elegidos dentro del alcance y que puedes ver; no haces tiradas de ataque. Cada punta causa 1d4 + 1 de daño de fuerza. Puedes repartir las tres puntas entre uno o varios objetivos válidos. Al aumentar el grado, obtienes una punta adicional por cada mejora indicada.",
   "fuego-soplo": "Cada criatura alcanzada hace una salvación de Destreza contra la CD de tu Verbe. Si falla, recibe 1d6 de daño de fuego; si tiene éxito, evita ese daño. Los dados aumentan en los niveles 5, 11 y 17.",
@@ -163,7 +163,7 @@ const IDS_REACCION_CONDICION_01 = {
   "velo-paso-falso": "Cuando una criatura que te ve va a realizar un ataque contra ti.",
   "rastro-leer": "Cuando una criatura que puedes ver a 18 m o menos usa una técnica del Verbe.",
   "cuerpo-aguantar": "Cuando recibes daño contundente, cortante o perforante.",
-  "mirada-aster-leer": "Cuando una criatura que puedes ver te ataca."
+  "mirada-aster-leer": "Cuando una criatura que puedes ver te ataca.",
   "velo-romper": "Cuando un efecto del Velo te afecta o al empezar tu turno si ya estás bajo uno."
 };
 /** Reescribe efectos confusos y explicita disparadores de reacción sin cambiar los requisitos de acceso. Idempotente. */
