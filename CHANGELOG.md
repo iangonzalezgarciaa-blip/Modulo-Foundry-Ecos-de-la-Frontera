@@ -2,7 +2,7 @@
 
 - **Auditoría completa de las 235 técnicas originales de grado 0 y 1:** se reescribieron efectos confusos, se aclararon disparadores, salvaciones, alcance, duración, límites, concentración y mejoras. Las tarjetas de elección muestran ahora el efecto completo y las etiquetas de requisitos visibles para el jugador.
 - **Cuatro reacciones nuevas de grado 1:** Sello de resguardo (Sello), Pulso amortiguador (Pulso), Paso fugaz (Umbral) y Manto del huésped (Vasija). Las 13 ramas cuentan ahora con al menos una reacción en los grados 0–1.
-- **Reacciones y fichas:** se detallan disparadores y economía de reacción Verbe; las nuevas fichas, efectos y actividades usan identificadores propios. Los efectos de Pulso, Umbral y Vasija requieren resolución manual por el DM/jugador; Sello aplica su bono de CA desde la ficha.
+- **Reacciones y fichas:** se detallan disparadores y economía de reacción Verbe; las nuevas fichas, efectos y actividades usan identificadores propios. Los efectos de Pulso, Umbral y Vasija requieren resolución manual por el DM/jugador; Sello se integra en el flujo nativo de defensas y aplica su bono de CA antes de comprobar el impacto con Midi-QOL.
 - **Entrenamiento más difícil para todos los grados:** 3 + 2 × grado días buenos y CD 13 + grado, con máximo CD 20. Solo una práctica por técnica y día; el fallo consume el día, el 20 natural suma dos días buenos y el 1 natural resta uno de progreso. Los estudios ya iniciados conservan el plan que tenían guardado.
 - Se añaden pruebas de progresión, idempotencia, requisitos, disparadores y unicidad de IDs, más una comprobación automática de cobertura de reacciones en las 13 ramas. Informe: `docs/AUDITORIA_TECNICAS_GRADO_0_1.md`.
 
