@@ -1,3 +1,8 @@
+## 3.88.2 — 2026-12-06
+
+- **Cobertura total en ataques colectivos:** el cálculo de impacto respeta la CA que comunica dnd5e y no permite impactar a través de cobertura total, ni siquiera con un 20 natural.
+- La tarjeta identifica claramente los ataques detenidos por cobertura total. Se añaden pruebas para cobertura total y comparación contra la CA devuelta por el sistema.
+
 ## 3.88.1 — 2026-12-06
 
 - **Corrección de Deshacer en unidades:** conserva los registros de otras rondas y escuadras; solo revierte el estado de turno si el combate continúa en la misma ronda en que se ejecutó la orden.
