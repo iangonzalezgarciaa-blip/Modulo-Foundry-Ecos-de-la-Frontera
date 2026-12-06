@@ -593,7 +593,7 @@ function renderTracker(app, html) {
     bloque.innerHTML = `<header><b><i class="fa-solid fa-people-group"></i> Unidades del encuentro</b><button type="button" data-gestor>Administrar</button></header>${unidades.map(({ unidad, combatientes }) => {
       const ini = resumenIniciativa(combatientes);
       const valor = ini.estado === "comun" ? ini.iniciativa : ini.estado === "pendiente" ? "Pendiente" : ini.estado === "parcial" ? "Parcial" : "Mixta";
-      return `<div class="ecos-uc-tracker-fila"><span><b>${esc(unidad.nombre)}</b><small>${combatientes.length} combatiente(s)</small></span><span>Iniciativa <b>${esc(valor)}</b></span><button type="button" data-iniciativa="${esc(unidad.id)}" ${ini.estado === "comun" ? "disabled" : ""}>Tirar unidad</button></div>`;
+      return `<div class="ecos-uc-tracker-fila"><span><b>${esc(unidad.nombre)}</b><small>${combatientes.length} combatiente(s)</small></span><span>Iniciativa <b>${esc(valor)}</b></span><button type="button" data-iniciativa="${esc(unidad.id)}" ${ini.estado === "comun" ? "disabled" : ""}>Tirar unidad</button><button type="button" data-ataque="${esc(unidad.id)}" ${combatientes.length > 1 && ini.estado === "comun" ? "" : "disabled"}>Ataque colectivo</button></div>`;
     }).join("")}`;
     const listaTracker = raiz.querySelector(".directory-list, ol.combat-tracker, .combat-tracker li")?.closest("ol") ?? raiz.querySelector(".directory-list");
     if (listaTracker?.parentElement) listaTracker.parentElement.insertBefore(bloque, listaTracker);
@@ -604,6 +604,11 @@ function renderTracker(app, html) {
       if (btn) tirarIniciativaUnidad(btn.dataset.iniciativa).catch(err => {
         console.error(`${MOD} | iniciativa de unidad`, err);
         ui.notifications.error("No se pudo resolver la iniciativa de la escuadra.");
+      });
+      const ataque = ev.target.closest("[data-ataque]");
+      if (ataque) ataqueColectivo(ataque.dataset.ataque).catch(err => {
+        console.error(`${MOD} | ataque colectivo`, err);
+        ui.notifications.error("No se pudo resolver el ataque colectivo de la escuadra.");
       });
     });
   } catch (err) { console.warn(`${MOD} | tracker de unidades`, err); }
