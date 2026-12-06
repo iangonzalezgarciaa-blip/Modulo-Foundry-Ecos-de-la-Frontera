@@ -104,6 +104,7 @@ export async function abrirSelectorUnidad(token) {
   if (!doc?.uuid || doc.parent?.id !== escenaActual()?.id) {
     return ui.notifications.warn("Selecciona un token de la escena actual.");
   }
+  if (doc.actor?.type !== "npc") return ui.notifications.warn("En esta primera etapa, las escuadras automáticas admiten PNJ. Los personajes jugadores se incorporarán mediante aceptación voluntaria.");
   const unidades = leerUnidades();
   const actual = unidades.find(u => u.miembros.includes(doc.uuid));
   const opciones = unidades.map(u => `<option value="${esc(u.id)}" ${actual?.id === u.id ? "selected" : ""}>${esc(u.nombre)} (${u.miembros.length})</option>`).join("");
@@ -174,10 +175,11 @@ async function tirarIniciativaUnidad(id) {
   ui.notifications.info(`${unidad.nombre}: iniciativa ${total} aplicada a ${miembros.length} combatientes.`);
 }
 
-let gestor = null;
+let ClaseGestor = null;
+let instanciaGestor = null;
 function claseGestor() {
-  if (gestor) return gestor;
-  gestor = class GestorUnidades extends foundry.applications.api.ApplicationV2 {
+  if (ClaseGestor) return ClaseGestor;
+  ClaseGestor = class GestorUnidades extends foundry.applications.api.ApplicationV2 {
     static DEFAULT_OPTIONS = {
       id: "ecos-unidades-combate", classes: ["ecos-unidades-combate"],
       window: { title: "Unidades de combate · Ecos", icon: "fa-solid fa-people-group", resizable: true },
@@ -189,8 +191,8 @@ function claseGestor() {
     };
     static #refrescar() { this.render(); }
     static async #asignar(_ev, target) {
-      const docs = (canvas.tokens?.controlled ?? []).map(t => t.document).filter(t => t?.uuid);
-      if (!docs.length) return ui.notifications.warn("Selecciona primero uno o más tokens en la escena.");
+      const docs = (canvas.tokens?.controlled ?? []).map(t => t.document).filter(t => t?.uuid && t.actor?.type === "npc");
+      if (!docs.length) return ui.notifications.warn("Selecciona uno o más tokens de PNJ. Los personajes jugadores requieren su incorporación voluntaria.");
       const base = asignarMiembros(leerUnidades(), target.dataset.id, docs.map(t => t.uuid));
       await guardarUnidades(base); this.render();
       ui.notifications.info(`${docs.length} token(s) asignados a ${base.find(u => u.id === target.dataset.id)?.nombre ?? "la escuadra"}.`);
@@ -241,13 +243,13 @@ function claseGestor() {
     }
     _replaceHTML(html, content) { content.innerHTML = html; }
   };
-  return gestor;
+  return ClaseGestor;
 }
 export function abrirGestorUnidades() {
   if (!game.user.isGM) return;
   const C = claseGestor();
-  gestor ??= new C();
-  return gestor.render({ force: true });
+  instanciaGestor ??= new C();
+  return instanciaGestor.render({ force: true });
 }
 
 function renderTracker(app, html) {
@@ -302,7 +304,7 @@ if (globalThis.Hooks) {
   Hooks.on("renderCombatTracker", renderTracker);
   for (const hook of ["createCombatant", "updateCombatant", "deleteCombatant", "updateCombat", "createToken", "deleteToken", "controlToken"]) {
     Hooks.on(hook, () => {
-      if (gestor?.rendered) gestor.render();
+      if (instanciaGestor?.rendered) instanciaGestor.render();
       ui.combat?.render?.();
     });
   }
