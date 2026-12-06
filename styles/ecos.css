@@ -1246,3 +1246,33 @@ a.ecos-estado-link:hover { color: #b8862b; text-decoration-style: solid; }
 /* 3.81.0 · Los controles añadidos por Ecos no bloquean el doble clic de restauración de una hoja minimizada. */
 .window-app.minimized .window-header .ecos-ae-boton,
 .window-app.minimized .window-header .ecos-estilo-boton { display:none !important; }
+
+
+/* Unidades de combate · escuadras y resumen compatible del Combat Tracker */
+.ecos-pa-unidad-nombre { flex: 1 1 100%; color: #d6c18a; font-size: .82em; }
+#ecos-panel-acciones [data-escuadra] { border: 1px solid #8e7848; background: rgba(142,120,72,.13); color: inherit; }
+.ecos-unidades-combate .window-content { overflow-y: auto; }
+.ecos-unidades-combate .ecos-uc-marco > p { color: var(--color-text-secondary, #aaa); line-height: 1.45; }
+.ecos-unidades-combate .ecos-uc-top,
+.ecos-unidades-combate .ecos-uc-unidad > header,
+.ecos-unidades-combate .ecos-uc-acciones,
+.ecos-unidades-combate .ecos-uc-miembro-acciones { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.ecos-unidades-combate .ecos-uc-top { justify-content: space-between; margin: 8px 0; padding-bottom: 8px; border-bottom: 1px solid rgba(180,155,98,.35); }
+.ecos-unidades-combate .ecos-uc-unidad { margin: 10px 0; padding: 10px; border: 1px solid rgba(180,155,98,.45); border-radius: 6px; background: rgba(35,35,35,.35); }
+.ecos-unidades-combate .ecos-uc-unidad > header { justify-content: space-between; }
+.ecos-unidades-combate .ecos-uc-unidad h3 { margin: 0 0 3px; color: #d6c18a; }
+.ecos-unidades-combate .ecos-uc-unidad small { display: block; color: var(--color-text-secondary, #aaa); }
+.ecos-unidades-combate .ecos-uc-unidad ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.ecos-unidades-combate .ecos-uc-unidad li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0; border-top: 1px solid rgba(180,155,98,.15); }
+.ecos-unidades-combate .ecos-uc-unidad button { min-height: 28px; }
+.ecos-unidad-mini { display: inline-block; margin: 2px 0 0 6px; padding: 1px 5px; border: 1px solid rgba(180,155,98,.6); border-radius: 4px; color: #d6c18a; font-size: .72em; white-space: nowrap; }
+.ecos-unidades-tracker { margin: 6px 0 10px; padding: 7px; border: 1px solid rgba(180,155,98,.55); border-radius: 5px; background: rgba(35,35,35,.45); }
+.ecos-unidades-tracker > header,
+.ecos-uc-tracker-fila { display: flex; align-items: center; justify-content: space-between; gap: 7px; flex-wrap: wrap; }
+.ecos-unidades-tracker > header { padding-bottom: 5px; border-bottom: 1px solid rgba(180,155,98,.3); }
+.ecos-uc-tracker-fila { padding: 5px 0; border-bottom: 1px solid rgba(180,155,98,.12); font-size: .9em; }
+.ecos-uc-tracker-fila:last-child { border-bottom: 0; }
+.ecos-uc-tracker-fila small { display: block; color: var(--color-text-secondary, #aaa); }
+.ecos-unidades-tracker button { min-height: 25px; padding: 2px 7px; font-size: .85em; }
+.ecos-unidades-form label { display: block; margin: 8px 0; }
+.ecos-unidades-form input, .ecos-unidades-form select { display: block; width: 100%; margin-top: 3px; }
