@@ -66,7 +66,7 @@ ${lista || "No hay candidatas según los indicadores actuales."}
 2. No añadir una ventaja genérica fuera de combate a cada ataque. El uso secundario debe derivarse del elemento, herramienta, movimiento o efecto que ya tiene la técnica y respetar materiales, tiempo y obstáculos.
 3. Toda mejora debe indicar quién puede ser objetivo, alcance, acción o reacción, coste de Verbe, duración, salvación o prueba, límite de frecuencia y qué resuelve manualmente el DM.
 4. Mantener la identidad de cada rama y evitar que una técnica de grado 0 reemplace las especialidades de grados superiores.
-5. Cuando el segundo uso no sea razonable, conservar la técnica como especialista, pero darle un contexto claro donde sea una elección valiosa; no inventar una utilidad forzada.
+5. Toda técnica debe superar ambos contextos. Si el segundo uso no es razonable, revisar el efecto y construir una modalidad secundaria segura y limitada, coherente con la identidad de la rama; no cerrar la auditoría como especialista de un solo contexto.
 
 Generado con el comando npm run audit:scene-use. No modifica data/verbe.txt.
 `;
