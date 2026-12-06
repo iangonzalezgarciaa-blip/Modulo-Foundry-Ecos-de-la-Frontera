@@ -148,9 +148,9 @@ const TEXTOS_CLAROS_01 = {
   "tierra-pozo": "Eliges una criatura Grande o menor que puedas ver a 18 m o menos. Se abre bajo ella un pozo de 3 m y la criatura hace una salvación de Destreza contra tu CD. Si falla, cae al fondo, recibe 1d6 de daño contundente y queda Derribada. Para salir debe trepar los 3 m del pozo, gastando movimiento según corresponda. Si supera la salvación, evita caer.",
   "rastro-leer": "Cuando una criatura a 18 m o menos que puedas ver utiliza una técnica del Verbe, puedes identificar su nombre, grado y naturaleza. Si durante este mismo turno participas en un choque contra esa técnica, tienes ventaja en la tirada de Control que resuelve el choque. Esta reacción no revela técnicas que no puedas ver.",
   "cuerpo-aguantar": "Cuando recibes daño contundente, cortante o perforante, puedes reducir ese único daño en 2d8 + el mayor de tus modificadores de Fuerza o Destreza. Aplica la reducción antes de restar puntos de golpe; no reduce otros tipos de daño ni cancela estados o efectos secundarios. Al mejorar la técnica, añade 1d8 por cada grado adicional indicado. Consume tu reacción Verbe.",
-  "sangre-eco": "El Eco tiene dos formas de manifestarse. **Respuesta involuntaria:** cuando caes a 0 puntos de golpe o ves que alguien a quien quieres está a punto de morir, el Eco puede activarse como reacción: te desplaza hasta 9 m a un espacio que puedas ver y puede llevar consigo a una criatura que toques. Si estabas a 0 puntos de golpe, vuelves a 1. Esta manifestación espontánea cuesta 1 nivel de Agotamiento y el breve instante que dura el Eco. **Uso voluntario:** una vez Despierto, puedes invocar el mismo desplazamiento cuando decidas y pagar el coste de Verbe indicado por la técnica; no necesitas esperar a caer a 0 puntos de golpe. En ambos casos necesitas un espacio de llegada válido y poder tocar a la criatura que llevas contigo.",
-  "sello-alarma": "Dedicas 1 minuto a colocar un sello en un área de 6 m que puedas alcanzar desde un punto a 9 m o menos. Durante 8 horas, cuando una criatura que no hayas autorizado entra en el área, recibes una señal: te despierta si estás dormido o notas un pinchazo si estás despierto. Además, el intruso queda marcado por el sello y puedes conocer su dirección y distancia aproximada mientras permanezca dentro de 1,5 km, como ocurre con Marca menor.",
-  "sello-peso": "Tocas un objeto o una criatura y multiplicas por diez su peso durante 1 minuto. Una criatura puede hacer una salvación de Fuerza contra tu CD; si falla, su velocidad se reduce a la mitad y no puede saltar ni volar mientras dure el efecto. Puede repetir la salvación al final de cada uno de sus turnos y termina el efecto sobre ella si tiene éxito. Un objeto no hace salvación.",
+  "sangre-eco": "El Eco tiene dos formas de manifestarse. Respuesta involuntaria: cuando caes a 0 puntos de golpe o ves que alguien a quien quieres está a punto de morir, el Eco puede activarse como reacción: te desplaza hasta 9 m a un espacio que puedas ver y puede llevar consigo a una criatura que toques. Si estabas a 0 puntos de golpe, vuelves a 1. Esta manifestación espontánea cuesta 1 nivel de Agotamiento y el breve instante que dura el Eco. Uso voluntario: una vez Despierto, puedes invocar el mismo desplazamiento cuando decidas y pagar el coste de Verbe indicado por la técnica; no necesitas esperar a caer a 0 puntos de golpe. En ambos casos necesitas un espacio de llegada válido y poder tocar a la criatura que llevas contigo.",
+  "sello-alarma": "Dedicas 1 minuto a colocar un sello en un cubo de 6 m de lado, cuyo punto de origen esté a 9 m o menos de ti. Durante 8 horas, cuando una criatura que no hayas autorizado entra en el área, recibes una señal: te despierta si estás dormido o notas un pinchazo si estás despierto. Además, el intruso queda marcado por el sello y puedes conocer su dirección y distancia aproximada mientras permanezca dentro de 1,5 km, como ocurre con Marca menor.",
+  "sello-peso": "Tocas un objeto o una criatura y multiplicas por diez su peso durante 1 minuto. Un objeto no hace salvación y queda afectado automáticamente. Una criatura hace una salvación de Fuerza contra tu CD; si falla, su peso se multiplica por diez, su velocidad se reduce a la mitad y no puede saltar ni volar. Puede repetir la salvación al final de cada uno de sus turnos; si tiene éxito, el efecto termina sobre ella. Si supera la primera salvación, evita el efecto.",
   "sello-cierre": "Tocas una puerta, un cofre o una ventana y la sellas durante 7 días. Tú y las personas que nombres al crear el sello podéis abrirla normalmente. Cualquier otra criatura debe superar una prueba de Control contra tu CD o romper físicamente el objeto para abrirlo. El sello no vuelve indestructible el objeto ni impide abrirlo por la fuerza.",
   "quietud-respirar": "Dedicas 1 hora a meditar y absorber Verbe del entorno. Recuperas una cantidad de Verbe igual a dos veces tu bonificador de competencia más tu modificador de Sabiduría. Después haces una salvación de Sabiduría contra CD 10 + el número de veces que hayas usado esta técnica hoy. Si fallas, ganas un nivel de Adopción o una marca de lo salvaje, según determine el DM. Cada uso del mismo día aumenta la dificultad.",
   "pulso-escuchar": "Durante 1 minuto, mientras mantengas la concentración, percibes a las criaturas que miras dentro de 9 m: conoces sus puntos de golpe actuales y sus estados exactos. Si además tocas a una criatura, sin gastar otra acción, conoces sus heridas persistentes (Malherido, Herida No Tratada y Secuelas), sus venenos y enfermedades, y si posee Verbe. No revela información que no pueda detectarse mediante el cuerpo o el Verbe.",
@@ -163,7 +163,7 @@ const IDS_REACCION_CONDICION_01 = {
   "velo-paso-falso": "Cuando una criatura que te ve va a realizar un ataque contra ti.",
   "rastro-leer": "Cuando una criatura que puedes ver a 18 m o menos usa una técnica del Verbe.",
   "cuerpo-aguantar": "Cuando recibes daño contundente, cortante o perforante.",
-  "mirada-aster-leer": "Cuando una criatura que puedes ver te ataca."
+  "mirada-aster-leer": "Cuando una criatura que puedes ver te ataca.",\n  "velo-romper": "Cuando un efecto del Velo te afecta o al empezar tu turno si ya estás bajo uno."
 };
 /** Reescribe los efectos confusos sin cambiar sus cifras, activaciones, objetivos ni requisitos de acceso. Idempotente. */
 export function auditarTecnicasGrado01(datos) {
@@ -184,12 +184,19 @@ export function auditarTecnicasGrado01(datos) {
       revisadas++;
     }
     const condicion = IDS_REACCION_CONDICION_01[t.id];
-    if (condicion && t.item?.system?.activation?.condition !== condicion) {
-      t.item.system.activation.condition = condicion;
-      t.item.system.activation.type = "reaction";
-      if (t.item?.flags?.["ecos-frontera"]?.verbe) {
-        t.item.flags["ecos-frontera"].verbe.t = "R";
+    if (t.t === "R" || t.item?.system?.activation?.type === "reaction") {
+      const sistema = t.item?.system;
+      if (sistema?.activation) {
+        sistema.activation.type = "reaction";
+        const actual = String(sistema.activation.condition ?? "").trim();
+        const clara = condicion ?? (/^(?:Reacción\.?\s*)?Cuando\b/i.test(actual) ? actual.replace(/^Reacción\.?\s*/i, "") : null);
+        if (clara) sistema.activation.condition = clara;
+        else if (!actual || /^Reacción\.?$/i.test(actual)) {
+          const inicio = String(t.texto ?? "").match(/(?:^|\s)(Cuando|Al)\s+[^.!?]+[.!?]?/i)?.[0]?.trim();
+          sistema.activation.condition = inicio ?? "Cuando se cumpla el disparador descrito en el efecto de esta técnica.";
+        }
       }
+      if (t.item?.flags?.["ecos-frontera"]?.verbe) t.item.flags["ecos-frontera"].verbe.t = "R";
     }
   }
   return { revisadas, ramas: ramas.size };
