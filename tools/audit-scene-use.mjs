@@ -68,7 +68,7 @@ ${lista || "No hay candidatas según los indicadores actuales."}
 4. Mantener la identidad de cada rama y evitar que una técnica de grado 0 reemplace las especialidades de grados superiores.
 5. Cuando el segundo uso no sea razonable, conservar la técnica como especialista, pero darle un contexto claro donde sea una elección valiosa; no inventar una utilidad forzada.
 
-Generado con `npm run audit:scene-use`. No modifica `data/verbe.txt`.
+Generado con el comando npm run audit:scene-use. No modifica data/verbe.txt.
 `;
 
 writeFileSync(new URL("../docs/AUDITORIA_USOS_EN_ESCENA.md", import.meta.url), informe, "utf8");
