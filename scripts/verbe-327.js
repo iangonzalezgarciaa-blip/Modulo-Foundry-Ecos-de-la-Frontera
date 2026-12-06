@@ -163,7 +163,8 @@ const IDS_REACCION_CONDICION_01 = {
   "velo-paso-falso": "Cuando una criatura que te ve va a realizar un ataque contra ti.",
   "rastro-leer": "Cuando una criatura que puedes ver a 18 m o menos usa una técnica del Verbe.",
   "cuerpo-aguantar": "Cuando recibes daño contundente, cortante o perforante.",
-  "mirada-aster-leer": "Cuando una criatura que puedes ver te ataca.",\n  "velo-romper": "Cuando un efecto del Velo te afecta o al empezar tu turno si ya estás bajo uno."
+  "mirada-aster-leer": "Cuando una criatura que puedes ver te ataca."
+  "velo-romper": "Cuando un efecto del Velo te afecta o al empezar tu turno si ya estás bajo uno."
 };
 /** Reescribe los efectos confusos sin cambiar sus cifras, activaciones, objetivos ni requisitos de acceso. Idempotente. */
 export function auditarTecnicasGrado01(datos) {
