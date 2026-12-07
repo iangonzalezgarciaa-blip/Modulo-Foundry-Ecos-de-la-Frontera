@@ -4,8 +4,9 @@
  *    si dices que sí, un susurro (solo para ti y el DM) explica qué haces, qué arriesgas y cómo recuperarte.
  *  - Manos y movimiento ocupados: mientras canalizas una técnica (las de recarga de más de un turno), lo de D&D que usa
  *    las manos o moverte se frena con un aviso: «¿Cancelas la canalización y recuperas tu Verbe?».
- *  - Movimiento libre: Sustitución te deja en una casilla adyacente que eliges (más lejos con mejoras) y «Sombra bajo
- *    el salto» te mueve sin gastar movimiento y ofrece Golpe hondo.
+ *  - Movimiento y sustitución: Sustitución intercambia las posiciones del usuario y un token de escenografía
+ *    marcado por el DM; la distancia y la cuadrícula se validan en verbe-sustitucion.js. «Sombra bajo el salto»
+ *    conserva su desplazamiento propio y ofrece Golpe hondo.
  *  - Escapes: una técnica básica de escape por rama: te mueves, te pierden de vista si fallan su prueba.
  *  - Monedas Antiguas: botón junto a la barra del Verbe; en combate gasta tu acción Verbe.
  */
