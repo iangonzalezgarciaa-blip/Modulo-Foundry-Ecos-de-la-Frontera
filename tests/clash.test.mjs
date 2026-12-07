@@ -1,7 +1,7 @@
 import test,{beforeEach} from 'node:test';
 import assert from 'node:assert/strict';
 import {readCatalog} from '../tools/catalog.mjs';
-import {tecnicaChocable} from '../scripts/verbe-clash.js';
+import {tecnicaChocable, actividadControlHostil, conjuroChocable} from '../scripts/verbe-clash.js';
 import {MockActor,MockItem,resetEnvironment} from './helpers/foundry.mjs';
 import * as V from '../scripts/verbe.js';
 const D=readCatalog();
@@ -159,4 +159,38 @@ test('3.12: solo choca lo que cuesta Verbe; una técnica de coste 0 no abre el c
   const wf={actor:a,item:brasa,activity:Object.values(brasa.system.activities)[0],targets:new Set([{actor:b,name:b.name}])};
   await V._prueba.choqueAutomatico(wf);assert.equal(preguntas,0,'contra una técnica de coste 0 no hay choque');
   const wf2=flujo(a,b);await V._prueba.choqueAutomatico(wf2);assert.equal(preguntas,1,'contra una que cuesta, sí');
+});
+
+test('3.90: el control hostil sin daño puede chocar; utilidades, mejoras propias y efectos beneficiosos no',()=>{
+  const make=(id,statuses,{tipo='save',self=false,refs=true,damage=[]}={})=>{
+    const efecto={_id:'ef-control',statuses,flags:{'ecos-frontera':{verbe:{...(self?{aplicarUsuario:true}:{})}}}};
+    const actividad={type:tipo,damage:{parts:damage},effects:refs?[{_id:'ef-control',onSave:false}]:[]};
+    return {name:id,type:'spell',system:{activation:{type:'action'},activities:{a:actividad}},
+      flags:{'ecos-frontera':{verbe:{id}}},effects:[efecto]};
+  };
+  const apresar=make('control-apresar',['restrained']);
+  assert.equal(actividadControlHostil(apresar,Object.values(apresar.system.activities)[0]),true);
+  assert.equal(tecnicaChocable(apresar),true,'una salvación que aplica Apresado es una amenaza hostil aunque no cause daño');
+  const cegado=make('control-cegar',new Set(['blinded']));
+  assert.equal(tecnicaChocable(cegado),true,'acepta estados almacenados en Set');
+  const utilidad=make('utilidad',[],{tipo:'utility'});
+  assert.equal(tecnicaChocable(utilidad),false);
+  const sinEstado=make('salvacion-vacia',[]);
+  assert.equal(tecnicaChocable(sinEstado),false);
+  const buffPropio=make('mejora-propia',['invisible'],{self:true});
+  assert.equal(tecnicaChocable(buffPropio),false);
+  const efectoBeneficioso=make('mejora-objetivo',['invisible']);
+  assert.equal(tecnicaChocable(efectoBeneficioso),false,'invisibilidad no se confunde con control hostil');
+  const soloTexto=make('control-sin-vinculo',['restrained'],{refs:false});
+  assert.equal(tecnicaChocable(soloTexto),false,'no basta tener un ActiveEffect desconectado de la actividad');
+  const cura={...make('cura',['poisoned']),system:{activation:{type:'action'},activities:{a:{type:'save',effects:[{_id:'ef-control'}],damage:{parts:[{types:['healing']}]}}}}};
+  assert.equal(tecnicaChocable(cura),false);
+  const sello=make('sello-apresar',['restrained']);
+  sello.flags['ecos-frontera'].verbe.sinChoque=true;
+  assert.equal(tecnicaChocable(sello),false,'se conserva la regla Sello no choca');
+  const ritual=make('ritual-apresar',['restrained']);
+  ritual.flags['ecos-frontera'].verbe.ritual=true;
+  assert.equal(tecnicaChocable(ritual),false);
+  const spell={...make('spell-control',['frightened']),type:'spell',flags:{}};
+  assert.equal(conjuroChocable(spell),true,'un conjuro de control hostil también puede chocar');
 });
