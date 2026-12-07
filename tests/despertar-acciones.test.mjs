@@ -7,7 +7,7 @@ import { accionesVerbePorTurno, permisoTurno } from '../scripts/verbe-progressio
 import { ETAPAS_JUGADOR } from '../scripts/verbe-ayuda.js';
 import { pasoInicial, progresoHTML } from '../scripts/verbe-ui.js';
 
-test('el único don universal de despertar del catálogo actual es Moneda al Verbe',()=>{
+test('los cinco dones universales del despertar forman parte de D.innatos y son dones, no dotes entrenadas',()=>{
   const D=readCatalog();
   const innatos=['innato-sentido','innato-cuerpo','innato-aliento','innato-paso','moneda-al-verbe'];
   assert.deepEqual(D.innatos,innatos);
