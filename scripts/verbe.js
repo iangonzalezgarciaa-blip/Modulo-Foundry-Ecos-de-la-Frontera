@@ -1851,7 +1851,7 @@ export function alConsumir(activity, usageConfig, messageConfig, updates) {
   }
 }
 
-async function aplicarPrecioImparable(actor, meta) {
+async async function aplicarPrecioImparable(actor, meta) {
   const precio = meta?.precioImparable ?? { agotamiento: 1 };
   const cantidad = Math.max(1, Math.trunc(Number(precio.agotamiento) || 1));
   const antes = sistema.agotamiento(actor);
