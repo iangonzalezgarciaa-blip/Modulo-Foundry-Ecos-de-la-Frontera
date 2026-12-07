@@ -7,6 +7,7 @@ import { accionesVerbePorTurno, permisoTurno } from '../scripts/verbe-progressio
 import { ETAPAS_JUGADOR } from '../scripts/verbe-ayuda.js';
 import { pasoInicial, progresoHTML } from '../scripts/verbe-ui.js';
 import { planSenseiHTML } from '../scripts/plan-sensei.js';
+import { HUECOS_DOTE } from '../scripts/dotes-nivel.js';
 
 test('los cinco dones universales del despertar forman parte de D.innatos y son dones, no dotes entrenadas',()=>{
   const D=readCatalog();
@@ -62,4 +63,13 @@ test('la guía inicial muestra progreso, pero no explica todavía la economía s
   assert.match(sensei,/El despertar los concede automáticamente/);
   assert.match(sensei,/Gratis · 0 Trazos\. No hay que comprarlos ni entrenarlos/);
   assert.doesNotMatch(sensei,/se tienen al comprarlos/);
+});
+
+test('FUT-V4 · los tres huecos candidatos ya existen y no se crean ni desplazan espacios',()=>{
+  assert.deepEqual(HUECOS_DOTE.filter(h=>[3,7,15].includes(h.nivel)),[
+    {nivel:3,cat:'general'},
+    {nivel:7,cat:'skill'},
+    {nivel:15,cat:'skill'}
+  ]);
+  assert.equal(HUECOS_DOTE.length,14,'la propuesta no añade un hueco general ni cambia el total');
 });
