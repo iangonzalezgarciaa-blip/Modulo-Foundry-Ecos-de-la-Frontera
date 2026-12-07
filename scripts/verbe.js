@@ -227,7 +227,9 @@ function aplicarExcepcionesCatalogo(datos) {
     }
     if (t.id === "forma-sustitucion") {
       const actualizar = texto => {
-        let n = String(texto ?? "").replace("un objeto de tu tamaño o menor que esté a 3 m o menos", "un objeto inanimado, visible, de tu tamaño o menor que esté a 1,5 m o menos");
+        let n = String(texto ?? "")
+          .replace(/si hay un objeto físico, visible y de tu tamaño o menor a 3 m/i, "si hay un objeto inanimado, visible, de tu tamaño o menor a 1,5 m")
+          .replace("un objeto de tu tamaño o menor que esté a 3 m o menos", "un objeto inanimado, visible, de tu tamaño o menor que esté a 1,5 m o menos");
         if (!n.includes("Base 5 ft.")) n = [n, TEXTO_SUSTITUCION_90].filter(Boolean).join(" ");
         return n;
       };
