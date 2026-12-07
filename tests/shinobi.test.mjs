@@ -5,6 +5,7 @@ import {readCatalog,validateCatalog} from '../tools/catalog.mjs';
 import {accesoShinobi,dividirReserva,depositoReserva} from '../scripts/verbe-shinobi.js';
 import {MockActor,MockItem,MockEffect,resetEnvironment} from './helpers/foundry.mjs';
 import * as V from '../scripts/verbe.js';
+import { VERSION_PROGRESION } from '../scripts/verbe-progression.js';
 const D=readCatalog(), tec=id=>D.tecnicas.find(t=>t.id===id);
 beforeEach(()=>{resetEnvironment();V.usarDatos(D,'activo');});
 const actor=(patch={})=>new MockActor(20,{valor:80,principal:'umbral',rangos:Object.fromEntries(D.ramas.map(r=>[r.id,5])),...patch});
@@ -96,6 +97,26 @@ test('irrefutable: ni una omisión de consumo del DM puede saltarse el precio',(
   assert.equal(updates.actor,undefined);
 });
 
+test('Voluntad que no se reconoce cobra un ojo por uso, se limita a una vez por largo y no vuelve tras perder ambos',async()=>{
+  const a=actor({
+    linaje:'aster',fuerza:'plena',miradas:{aster:4},hitosShinobi:['voluntad-sutil'],
+    progresionVersion:VERSION_PROGRESION,poderesLegados:['mirada-aster-voluntad'],
+    ojosSacrificados:{aster:0}
+  });
+  a.effects.push(new MockEffect({name:'Mirada Aster abierta',statuses:[],flags:{'ecos-frontera':{verbe:{ojo:'aster'}}}},a));
+  const primero=await usar(a,'mirada-aster-voluntad');
+  assert.ok(primero,'la técnica puede liberarse con la Mirada y el hito correctos');
+  assert.equal(V.estado(a).ojosSacrificados.aster,1,'se sacrifica un ojo de forma persistente');
+  assert.equal(V.estado(a).desgasteOcular?.aster??0,0,'el sacrificio permanente sustituye el desgaste temporal');
+  assert.equal(V.estado(a).usosFamilia['ilusion-ocular-suprema'],true,'comparte el uso largo con otras ilusiones supremas');
+  assert.equal(await usar(a,'mirada-aster-voluntad'),false,'no se repite antes del Descanso Largo');
+  await V.alDescansar(a,{}, {type:'long'});
+  const segundo=await usar(a,'mirada-aster-voluntad');
+  assert.ok(segundo,'un Descanso Largo repone el uso compartido mientras queda un ojo');
+  assert.equal(V.estado(a).ojosSacrificados.aster,2);
+  await V.alDescansar(a,{}, {type:'long'});
+  assert.equal(await usar(a,'mirada-aster-voluntad'),false,'el sacrificio de ambos ojos bloquea definitivamente nuevas activaciones');
+});
 test('no hay ciclos entre técnicas previas',()=>{
   const visitar=(id,camino=[])=>{assert.ok(!camino.includes(id),camino.join(' > '));const t=tec(id);if(t?.previa)visitar(t.previa,[...camino,id]);};
   for(const t of D.tecnicas)visitar(t.id);
