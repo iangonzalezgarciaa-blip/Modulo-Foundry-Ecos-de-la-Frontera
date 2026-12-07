@@ -8,6 +8,21 @@ import { tipoCuracionVerbe, tratarHeridaConPulso } from '../scripts/verbe-medici
 const D = readCatalog();
 beforeEach(() => { resetEnvironment(); V.usarDatos(D, 'activo'); });
 const tec = id => D.tecnicas.find(t => t.id === id);
+function ponerSenuelo(actor) {
+  const scene={id:'scene-test',grid:{distance:5},updateEmbeddedDocuments:async(_type,updates)=>{
+    for(const u of updates){const token=canvas.tokens.placeables.find(t=>t.id===u._id);if(!token)continue;
+      Object.assign(token.document,{x:u.x,y:u.y});token.center={x:u.x+50,y:u.y+50};}
+    return updates;
+  }};
+  const token={id:'pj-token',name:actor.name,actor,center:{x:50,y:50},document:{id:'pj-token',parent:scene,x:0,y:0,width:1,height:1}};
+  const propActor={type:'npc',hasPlayerOwner:false,system:{attributes:{hp:{value:12}}}};
+  const prop={id:'decoy-token',name:'Poste de madera',actor:propActor,center:{x:150,y:50},
+    document:{id:'decoy-token',parent:scene,x:100,y:0,width:1,height:1,getFlag:(_m,k)=>k==='senueloSustitucion'}};
+  globalThis.canvas={scene,grid:{size:100},tokens:{placeables:[token,prop]},templates:{placeables:[]}};
+  actor.getActiveTokens=()=>[token];
+  return {token,prop,scene};
+}
+
 const dote = id => D.dotes.find(d => d.id === id);
 function activity(a, id) {
   const item = new MockItem(V.datosItem(a, tec(id)), a);
@@ -131,8 +146,9 @@ test('una reacción se consume una vez y vuelve al comienzo del turno', async ()
   const a = new MockActor(3, { valor: 18 });
   game.combat = { started: true, combatants: [{ actor: a }] };
   a.items.push(new MockItem(V.datosItem(a, tec('forma-sustitucion')), a));
-  assert.equal(await V.usarDefensa(a, 'forma-sustitucion'), true);
-  assert.equal(await V.usarDefensa(a, 'forma-sustitucion'), false);
+  const {token}=ponerSenuelo(a);
+  assert.equal(await V.usarDefensa(a, 'forma-sustitucion|decoy-token', {targetTokenId:token.id}), true);
+  assert.equal(await V.usarDefensa(a, 'forma-sustitucion|decoy-token', {targetTokenId:token.id}), false);
   await V._prueba.inicioDeTurno({ combatant: { actor: a } });
   assert.ok(V.defensasDisponibles(a).length);
 });
@@ -306,8 +322,9 @@ test('si falla guardar un Cerrojo, no queda su efecto ni se cobra Verbe', async 
 });
 test('si falla guardar una defensa, no queda protección gratuita ni reacción gastada', async () => {
   const a = new MockActor(3, { valor: 10 });
-  a.items.push(new MockItem(V.datosItem(a, tec('forma-sustitucion')), a)); a.failNextUpdate = true;
-  await assert.rejects(V.usarDefensa(a, 'forma-sustitucion', { grado: 1 }));
+  a.items.push(new MockItem(V.datosItem(a, tec('forma-sustitucion')), a));
+  const {token}=ponerSenuelo(a); a.failNextUpdate = true;
+  await assert.rejects(V.usarDefensa(a, 'forma-sustitucion|decoy-token', { grado: 1, targetTokenId:token.id }));
   assert.equal(a.effects.length, 0); assert.equal(V.estado(a).valor, 10); assert.ok(!V.estado(a).reaccionUsada);
 });
 test('las excepciones de balance no permiten formularios malformados', () => {

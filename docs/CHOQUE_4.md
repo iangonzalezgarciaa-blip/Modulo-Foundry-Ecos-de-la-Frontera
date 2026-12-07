@@ -25,4 +25,4 @@ Con la regla clásica del ciclo (ajuste del mundo), el ciclo decide primero como
 
 ## Lo demás no cambia
 
-Primero se ofrecen Sustitución y las defensas; el choque no gasta reacción ni la acción normal; la contratécnica paga su Verbe; ganar protege solo a quien se defiende y no da otro ataque.
+Primero se ofrecen Sustitución y las defensas (estas sí consumen reacción Verbe). Si la amenaza sigue, el choque puede resolverse aunque el defensor ya haya gastado esa reacción: el choque no consume reacción Verbe, reacción de D&D ni acción normal. La contratécnica paga su Verbe y sus usos propios; ganar protege solo a quien se defiende y no da otro ataque.

@@ -5035,7 +5035,7 @@ export async function gastarAccionVerbe(actor) {
 export function turnoVerbeHTML(actor) {
   const t = turnoVerbe(actor);
   if (!t.enCombate) return `<div class="ecos-turno-verbe fuera"><span><i class="fa-solid fa-bolt"></i> Acción Verbe</span><span><i class="fa-solid fa-forward"></i> Acción adicional Verbe</span><span><i class="fa-solid fa-shield-halved"></i> Reacción Verbe</span><small>Fuera de combate no se gastan. En combate tienes ${t.max === 1 ? "una acción Verbe" : `${t.max} acciones Verbe`} y una acción adicional Verbe por turno, y una reacción Verbe por ronda, aparte de las de D&D.</small></div>`;
-  return `<div class="ecos-turno-verbe"><span class="${t.accionLibre ? "libre" : "gastada"}" data-tooltip="No gasta tu Acción de D&D"><i class="fa-solid fa-bolt"></i> Acción Verbe: <b>${t.accionLibre ? (t.max > 1 ? `${t.max - t.usadas} libre${t.max - t.usadas === 1 ? "" : "s"}` : "libre") : "gastada"}</b></span><span class="${t.adicionalLibre ? "libre" : "gastada"}" data-tooltip="Técnicas de Acción adicional. No gasta tu Acción adicional de D&D"><i class="fa-solid fa-forward"></i> Acción adicional Verbe: <b>${t.adicionalLibre ? "libre" : "gastada"}</b></span><span class="${t.reaccionLibre ? "libre" : "gastada"}" data-tooltip="Sustitución, defensas y Choque. No gasta tu Reacción de D&D"><i class="fa-solid fa-shield-halved"></i> Reacción Verbe: <b>${t.reaccionLibre ? "libre" : "gastada"}</b></span><small>Se renuevan al empezar tu turno.</small></div>`;
+  return `<div class="ecos-turno-verbe"><span class="${t.accionLibre ? "libre" : "gastada"}" data-tooltip="No gasta tu Acción de D&D"><i class="fa-solid fa-bolt"></i> Acción Verbe: <b>${t.accionLibre ? (t.max > 1 ? `${t.max - t.usadas} libre${t.max - t.usadas === 1 ? "" : "s"}` : "libre") : "gastada"}</b></span><span class="${t.adicionalLibre ? "libre" : "gastada"}" data-tooltip="Técnicas de Acción adicional. No gasta tu Acción adicional de D&D"><i class="fa-solid fa-forward"></i> Acción adicional Verbe: <b>${t.adicionalLibre ? "libre" : "gastada"}</b></span><span class="${t.reaccionLibre ? "libre" : "gastada"}" data-tooltip="Sustitución y defensas gastan reacción Verbe; el choque es independiente. Nada gasta tu Reacción de D&D"><i class="fa-solid fa-shield-halved"></i> Reacción Verbe: <b>${t.reaccionLibre ? "libre" : "gastada"}</b></span><small>La reacción Verbe se renueva al empezar tu turno; el choque no la consume.</small></div>`;
 }
 
 /** Grado de un ataque: el de su técnica o conjuro; si es un arma o una criatura, la mitad de su nivel o VD. */
@@ -5380,7 +5380,7 @@ export function cuestaVerbe(actor, meta, grado) {
 }
 
 function opcionesChoque(actor) {
-  if (!reaccionDisponible(actor)) return []; // 3.27: el choque gasta la reacción Verbe
+  // El choque es una interceptación independiente; no consume reacciones.
   return itemsTecnica(actor).filter(i=>tecnicaChocable(i)).flatMap(item=>{
     const meta=item.getFlag(MOD,F),lista=[];
     for(let grado=meta.g;grado<=gradoUsable(actor,meta);grado++){
@@ -5427,7 +5427,7 @@ async function choqueAutomatico(wf) {
   const trabajo=(async()=>{
     const vistos=new Set();
     for(const tok of [...(wf.targets??[])]){
-      const actor=tok?.actor;if(!actor||actor===wf.actor||!despierto(actor)||vistos.has(actor.uuid??actor.id)||noPuedeActuar(actor)||actor.statuses?.has("canalizando")||!reaccionDisponible(actor))continue;
+      const actor=tok?.actor;if(!actor||actor===wf.actor||!despierto(actor)||vistos.has(actor.uuid??actor.id)||noPuedeActuar(actor)||actor.statuses?.has("canalizando") )continue;
       vistos.add(actor.uuid??actor.id);
       const respuesta=await preguntarDefensa(actor,{choque:true,quien:wf.actor.name,con:wf.item.name,grado:gradoAtaque(wf)});
       if(!respuesta)continue;
