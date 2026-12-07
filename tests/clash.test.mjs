@@ -36,6 +36,17 @@ test('la contratécnica paga sin usar reacción ni la cuota de acciones ordinari
   const r=await V._prueba.pagarContraTecnica(a,'fuego-aliento',1);assert.ok(r);assert.equal(V.estado(a).valor,antes-r.costo);
   assert.equal(V.estado(a).reaccionUsada,true);assert.equal(V.estado(a).turnoTecnicas.usos,2);
 });
+test('el choque se ofrece aunque la reacción Verbe ya esté gastada',async()=>{
+  const atacante=actor(),defensor=actor();agregar(defensor,'fuego-aliento');
+  V.estado(defensor).reaccionUsada=true;
+  const wf=flujo(atacante,defensor);
+  let preguntas=0;
+  foundry.applications.api.DialogV2.wait=async cfg=>{preguntas++;return cfg.window.title.includes('Choque de técnicas')?'fuego-aliento|1':'recibir';};
+  await V._prueba.choqueAutomatico(wf);
+  assert.equal(preguntas,1);
+  assert.equal(V.estado(defensor).reaccionUsada,true);
+  assert.equal(V.estado(defensor).valor,99);
+});
 test('se ofrece una sola vez por workflow aunque varios hooks coincidan y el empate protege solo al defensor',async()=>{
   const a=actor(),b=actor(),c=actor();agregar(b,'fuego-aliento');const wf=flujo(a,b);wf.targets.add({actor:c});
   let preguntas=0;foundry.applications.api.DialogV2.wait=async cfg=>{preguntas++;return cfg.window.title.includes(b.name)&&preguntas===1?'fuego-aliento|1':'recibir';};
