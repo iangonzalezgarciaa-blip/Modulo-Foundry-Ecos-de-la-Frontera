@@ -163,6 +163,19 @@ test('Sustitución no vende dados o CD y sí distancia y reducción del recargo,
   assert.equal(V.estado(a).gastados,4);
   assert.equal(disponible().costo,antes-1);
 });
+test('Sustitución con trampa solo se ofrece con dote y uso disponible; se renueva en Descanso Corto',async()=>{
+  const a=new MockActor(5,{valor:34,dotes:['sustitucion-trampa']});
+  await aprenderGratis(a,'forma-sustitucion');
+  const {token}=ponerSenueloRevision(a);
+  const opcion=()=>V.defensasDisponibles(a,{grado:2,targetTokenId:token.id}).find(o=>o.id==='forma-sustitucion');
+  assert.equal(opcion()?.trampaDisponible,true,'el dueño puede preparar la trampa');
+  assert.equal(V.defensasDisponibles(a,{grado:2,targetTokenId:token.id,nativo:true}).find(o=>o.id==='forma-sustitucion')?.trampaDisponible,false,'el flujo nativo no ofrece automatización que no puede observar');
+  await a.update({'flags.ecos-frontera.verbe.sustitucionTrampaUsada':true});
+  assert.equal(opcion()?.trampaDisponible,false,'no se ofrece una segunda activación antes del descanso');
+  await V.alDescansar(a,{}, {type:'short'});
+  assert.equal(V.estado(a).sustitucionTrampaUsada,false,'un Descanso Corto renueva el uso');
+  assert.equal(opcion()?.trampaDisponible,true);
+});
 test('la mejora válida se refleja en la actividad y no permite exceder sus topes',async()=>{
   const a=new MockActor(11);await aprenderGratis(a,'fuego-aliento');
   const base=V.datosItem(a,tec('fuego-aliento'));
