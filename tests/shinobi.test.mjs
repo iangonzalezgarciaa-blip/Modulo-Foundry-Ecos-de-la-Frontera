@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {readCatalog,validateCatalog} from '../tools/catalog.mjs';
 import {accesoShinobi,dividirReserva,depositoReserva} from '../scripts/verbe-shinobi.js';
-import {MockActor,MockItem,resetEnvironment} from './helpers/foundry.mjs';
+import {MockActor,MockItem,MockEffect,resetEnvironment} from './helpers/foundry.mjs';
 import * as V from '../scripts/verbe.js';
 const D=readCatalog(), tec=id=>D.tecnicas.find(t=>t.id===id);
 beforeEach(()=>{resetEnvironment();V.usarDatos(D,'activo');});
@@ -43,7 +43,7 @@ test('precio irrefutable: PG directos se pagan antes de resolver, no los absorbe
   meta.irrefutable=true;
   meta.precioForzoso={tipo:'pg',cantidad:5,descripcion:'La técnica consume cinco puntos de tu propia vitalidad.'};
   a.system.attributes.hp.value=20;a.system.attributes.hp.temp=40;
-  a.effects.push({costoPGMenos:5});
+  a.effects.push(new MockEffect({costoPGMenos:5,flags:{'ecos-frontera':{verbe:{costoPGMenos:5}}}},a));
   const vista=V.previsualizarUso(a,meta);
   assert.equal(vista.ok,true);
   assert.equal(vista.precioForzoso.antes,20);
