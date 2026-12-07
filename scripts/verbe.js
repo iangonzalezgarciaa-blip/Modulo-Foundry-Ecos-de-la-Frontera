@@ -210,7 +210,7 @@ const EXCEPCIONES_IMPARABLES = Object.freeze({
   "umbral-puerta-colapso": { agotamiento: 1 },
   "sangre-latido-antiguo": { agotamiento: 1 }
 });
-const TEXTO_IMPARABLE = "Imparable en el choque: no puede interceptarse mediante una contratécnica y tampoco puede usarse como contratécnica. Las defensas previas normales, las salvaciones, la cobertura y las inmunidades siguen funcionando. Al liberarla, ganas obligatoriamente 1 nivel de Agotamiento; no hay salvación, resistencia, reducción ni transferencia.";
+const TEXTO_IMPARABLE = "Imparable en el choque: no puede interceptarse mediante una contratécnica y tampoco puede usarse como contratécnica. Las defensas previas normales, las salvaciones, la cobertura y las inmunidades siguen funcionando. Al liberarla, pagas obligatoriamente 1 nivel de Agotamiento aunque el ataque falle o el objetivo supere su salvación. Ninguna defensa, resistencia, reducción ni técnica puede evitar ese precio; se recupera según las reglas normales del sistema.";
 const TEXTO_SUSTITUCION_90 = "Base 5 ft. El objeto debe ser inanimado, visible, de tu tamaño o menor y estar físicamente presente en la casilla elegida. Cada mejora Sustitución: distancia añade 5 ft; Sustitución lejana fija el alcance en 30 ft. Una casilla vacía o una criatura no sirve. El módulo te mueve a la casilla del objeto sin gastar movimiento. Cancelar, no tener token activo o elegir un destino inválido no consume Verbe ni reacción. Con Sustitución amplia, el objeto debe estar completamente fuera del área.";
 function aplicarExcepcionesCatalogo(datos) {
   if (!datos?.tecnicas) return datos;
@@ -223,7 +223,7 @@ function aplicarExcepcionesCatalogo(datos) {
       if (!String(t.texto ?? "").includes("Imparable en el choque:")) t.texto = [t.texto, TEXTO_IMPARABLE].filter(Boolean).join(" ");
       if (t.textoJ && !t.textoJ.includes("Imparable en el choque:")) t.textoJ = [t.textoJ, TEXTO_IMPARABLE].filter(Boolean).join(" ");
       const html = String(t.item?.system?.description?.value ?? "");
-      if (!html.includes("Imparable en el choque:")) t.item.system.description.value = html + `<p><b>Imparable en el choque:</b> no puede interceptarse mediante una contratécnica ni usarse como contratécnica. Las defensas normales y las salvaciones siguen aplicando. Al liberarla, el usuario gana obligatoriamente ${precio.agotamiento} nivel de Agotamiento, sin salvación, resistencia, reducción ni transferencia.</p>`;
+      if (!html.includes("Imparable en el choque:")) t.item.system.description.value = html + `<p><b>Imparable en el choque:</b> no puede interceptarse mediante una contratécnica ni usarse como contratécnica. Las defensas previas normales, las salvaciones, la cobertura y las inmunidades siguen aplicando. Al liberarla, el usuario paga obligatoriamente ${precio.agotamiento} nivel(es) de Agotamiento aunque el ataque falle o el objetivo supere su salvación. Ninguna defensa, resistencia, reducción ni técnica puede evitar ese precio; se recupera según las reglas normales del sistema.</p>`;
     }
     if (t.id === "forma-sustitucion") {
       const actualizar = texto => {
