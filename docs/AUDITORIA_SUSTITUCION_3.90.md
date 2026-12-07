@@ -21,6 +21,8 @@ La regla actual de movimiento de 3.34 establece 5 ft de base, +5 ft por cada mej
 
 ## Límites que continúan siendo decisión de mesa
 
+El módulo mueve el token y excluye al personaje de la aplicación del ataque. **No crea un token para el objeto, no transfiere el ataque al objeto y no aplica automáticamente daño ni destrucción a la escenografía.** El DM resuelve manualmente el daño que corresponda según material, tamaño y tipo de ataque.
+
 El módulo no puede deducir de una casilla que el objeto ilustrado sea realmente un objeto utilizable, que tenga el tamaño correcto o que el DM lo considere un sustituto válido. La confirmación de la interfaz registra esa decisión, pero no analiza la imagen de la escena ni convierte automáticamente un decorado en un objeto con tamaño y propiedades físicas. El DM sigue validando el objeto.
 
 Para áreas, la interfaz solicita que el objeto esté completamente fuera del área, pero no calcula por sí sola la geometría de cada plantilla, cobertura o intersección con objetos. Ese punto se debe comprobar en la escena real.
