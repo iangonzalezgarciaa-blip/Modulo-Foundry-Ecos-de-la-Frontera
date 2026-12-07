@@ -1700,8 +1700,8 @@ async function rasgoDote(actor, dote) {
     const act={_id:aid,name:dote.nombre,type:p.curacion?'heal':'utility',activation:{type:p.tiempo??'bonus',value:1,override:true},duration:{units:p.duracion?'round':'inst',value:p.duracion?p.duracion/6:null,override:true},range:{units:'self',override:true},target:{affects:{type:'self',count:'1'},template:{},override:true},effects:[],uses:{spent:0,recovery:[]},consumption:{targets:[{type:'itemUses',target:'',value:'1',scaling:{mode:'',formula:''}}],scaling:{allowed:false},spellSlot:false}};
     if(p.curacion)act.healing={number:1,denomination:6,bonus:'',types:['healing'],custom:{enabled:false,formula:''},scaling:{mode:'',number:0,formula:''}};
     else act.roll={formula:'',name:'',prompt:false,visible:false};
-    Object.assign(data.system,{uses:{max:'1',spent:Number(actual?.system.uses?.spent)||0,recovery:[{period:'lr',type:'recoverAll'}]},activities:{[aid]:act}});
-    if(p.ae?.length)data.effects=[{_id:eid,name:dote.nombre,transfer:false,disabled:false,duration:{seconds:p.duracion,rounds:p.duracion/6},changes:p.ae.map(([key,mode,value])=>({key,mode,value:String(value)})),flags:{[MOD]:{[F]:{shinobi:true,aplicarUsuario:true,grupoModo:`dote:${dote.id}`}}}}];
+    Object.assign(data.system,{uses:{max:'1',spent:Number(actual?.system.uses?.spent)||0,recovery:[{period:p.descansoCorto?'sr':'lr',type:'recoverAll'}]},activities:{[aid]:act}});
+    if(p.ae?.length)data.effects=[{_id:eid,name:dote.nombre,description:`<p>${escH(dote.textoJ??dote.texto)}</p>`,transfer:false,disabled:false,duration:{seconds:p.duracion,rounds:p.duracion/6},changes:p.ae.map(([key,mode,value])=>({key,mode,value:String(value)})),flags:{[MOD]:{[F]:{shinobi:true,aplicarUsuario:true,grupoModo:`dote:${dote.id}`}}}}];
     if(sistema.velocidad(actor).pies)for(const ef of data.effects)for(const c of ef.changes)if(/^system\.attributes\.movement\./.test(c.key))c.value=String(Number(c.value)/.3);
   }
   const sig=firma(JSON.stringify([data.name,data.system.description,data.effects,dote.poder]));data.flags[MOD][F].firma=sig;
@@ -1726,8 +1726,9 @@ function consumirDote(activity,usage,message,updates){
   if(!d?.poder)return;
   if(!editarActor(actor)||!e?.despierto||!tieneDote(actor,id)||!doteActiva(actor,d)||noPuedeActuar(actor))return false;
   if(enSerie.ocupada(claveActor(actor))||(consumoPendiente(actor)&&consumoPendiente(actor).config!==usage))return false;
-  if(e.usosDote?.[id])return rechazar('Esa dote ya se usó desde el último Descanso Largo.','warn');
-  const p=d.poder,costo=Number(p.costo)||0;
+  const p=d.poder;
+  if(e.usosDote?.[id])return rechazar(`Esa dote ya se usó desde el último Descanso ${p.descansoCorto?'Corto':'Largo'}.`,'warn');
+  const costo=Number(p.costo)||0;
   if((p.soloVacio&&e.valor>0)||(p.combate&&!game.combat?.started)||(p.mitad&&e.valor>=maxVerbe(actor)/2))return rechazar('Todavía no se cumple el disparador de esa dote.','warn');
   if(costo>0&&costo>Number(e.valor))return rechazar('La dote necesita energía positiva para pagar su coste.','warn');
   if(usage.consume===false)return rechazar('Las dotes activables requieren registrar su consumo.','warn');
@@ -2146,7 +2147,14 @@ async function alDescansarInterno(actor, result, config) {
     const intemperie = config?.type === "short" && config?.ecos?.intemperie;
     const e = estado(actor), max = maxVerbe(actor);
     // No se renuevan los poderes diarios ni los usos altos mediante una pausa corta.
-    if (config?.type === "short" || largo) await guardar(actor, { reflejaUsada: false, reaccionUsada: false });
+    if (config?.type === "short" || largo) {
+      const cambiosDescanso = { reflejaUsada: false, reaccionUsada: false };
+      if (config?.type === "short") {
+        cambiosDescanso.usosDote = { ...(e.usosDote ?? {}) };
+        for (const d of D.dotes) if (d.poder?.descansoCorto) cambiosDescanso.usosDote[d.id] = false;
+      }
+      await guardar(actor, cambiosDescanso);
+    }
     if (!largo && !intemperie) {
       if (config?.type === "short" && efectosDotes(actor).some(ef => ef.corto) && !e.respiroUsado) {
         const { cantidad, limite, ...cambios } = recuperacionBreve(actor, competencia(actor));
@@ -4921,7 +4929,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
           const faltan = Math.max(0, d.trazos - trazos(a).libres);
           const ent = estado(a)?.entrenosDote?.[d.id], esEnt = tipoDoteDe(d) === "entrenada" && ajuste("dotesEntrenadas", true);
           const marcar = dm() ? ` <button type="button" class="ev-mini" data-action="tipoDote" data-id="${escH(d.id)}" data-tipo="${tipoDoteDe(d) === "don" ? "entrenada" : "don"}" data-tooltip="DM: pasarla a ${tipoDoteDe(d) === "don" ? "entrenada" : "don"}">↔</button>` : "";
-          const btn = tiene ? `<span class='ecos-verbe-pill'>${d.innato ? "de nacimiento" : "la tienes"}</span>${d.poder?`<button type="button" data-action="usarDote" data-id="${escH(d.id)}" ${estado(a).usosDote?.[d.id]||!doteActiva(a,d)?"disabled":""}>${estado(a).usosDote?.[d.id]?"Usada hasta el largo":"Activar"}</button>`:""}`
+          const btn = tiene ? `<span class='ecos-verbe-pill'>${d.innato ? "de nacimiento" : "la tienes"}</span>${d.poder?`<button type="button" data-action="usarDote" data-id="${escH(d.id)}" ${estado(a).usosDote?.[d.id]||!doteActiva(a,d)?"disabled":""}>${estado(a).usosDote?.[d.id]?(d.poder.descansoCorto?"Usada hasta el corto":"Usada hasta el largo"):"Activar"}</button>`:""}`
             : ent ? `<span class='ecos-verbe-pill'>Entrenando ${ent.progreso}/${ent.exitos}</span><button type="button" data-action="entrenarDote" data-id="${escH(d.id)}">Entrenar</button>`
             : r.ok ? `<button type="button" data-action="dote" data-id="${d.id}" ${faltan ? "disabled" : ""}>${r.pideDM && !game.user.isGM ? "Pedir al DM" : esEnt ? "Entrenar" : "Comprar"} · ${d.trazos} Trazos</button><small>${faltan ? `Te faltan ${faltan} Trazos` : esEnt ? escH(textoPlan(planDote(d.trazos))) : `Te quedarían ${trazos(a).libres - d.trazos} Trazos`}</small>`
               : `<span class="ecos-verbe-no">${escH(textoClaro(r.motivo))}</span>`;
@@ -4944,7 +4952,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
     if (!d) return "";
     const r = cumpleReqDote(a, d);
     const cat = (D.categoriasDote ?? []).find(x => x.id === d.cat);
-    return `${queEsDoteHTML(d)}<h3>Qué ganas</h3>${efectoHTML(dotTexto(d))}${d.poder?`<p><b>Uso activo:</b> ${d.poder.costo??0} Verbe. ${estado(a).usosDote?.[d.id]?"Ya lo usaste; vuelve tras un Descanso Largo.":"Actívalo desde su botón cuando cumplas las condiciones."} Comprar esta dote y activar su poder son pasos distintos.</p>`:"<p>La dote queda aprendida. Su beneficio se aplica solo en las condiciones descritas; no siempre está activo.</p>"}<p class="ecos-nota"><b>Cómo se usa:</b> ${escH(d.automatizacion??"Revisa con el DM las condiciones del beneficio.")}</p>
+    return `${queEsDoteHTML(d)}<h3>Qué ganas</h3>${efectoHTML(dotTexto(d))}${d.poder?`<p><b>Uso activo:</b> ${d.poder.costo??0} Verbe. ${estado(a).usosDote?.[d.id]?`Ya lo usaste; vuelve tras un Descanso ${d.poder.descansoCorto?"Corto":"Largo"}.`:"Actívalo desde su botón cuando cumplas las condiciones."} Comprar esta dote y activar su poder son pasos distintos.</p>`:"<p>La dote queda aprendida. Su beneficio se aplica solo en las condiciones descritas; no siempre está activo.</p>"}<p class="ecos-nota"><b>Cómo se usa:</b> ${escH(d.automatizacion??"Revisa con el DM las condiciones del beneficio.")}</p>
       <table class="ecos-verbe-ficha"><tr><th>Precio</th><td>${d.trazos} Trazos</td><th>Pide</th><td>${escH(textoClaro(requisitosDoteTexto(d)))}</td></tr>
         <tr><th>Tipo</th><td>${escH(cat?.nombre ?? "—")}</td><th>Puedes</th><td>${tieneDote(a, d.id) ? (d.innato ? "la tienes desde que despertaste" : "ya la tienes") : r.ok ? (r.pideDM ? "pedirla al DM" : "sí") : escH(r.motivo)}</td></tr></table>
       ${d.mejora?.length ? `<div class="ecos-verbe-mejora"><b>Se mejora con</b><ul>${d.mejora.map(x => `<li>${escH(x)}</li>`).join("")}</ul></div>` : ""}`;
