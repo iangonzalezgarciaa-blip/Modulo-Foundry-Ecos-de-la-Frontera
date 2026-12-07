@@ -350,3 +350,20 @@ La ficha también debe declarar qué sí puede evitar la consecuencia ofensiva: 
 `arcilla-cero` ya demuestra una idea correcta de sacrificio real: es un desenlace ritual de grado 11, ligado a Detonación y a un hito, y la muerte del usuario no puede pagarse con un clon ni con otra reserva. Sin embargo, al ser ritual y de resolución de historia, no sirve todavía como ejemplo de un ataque ofensivo que el choque no pueda anular.
 
 No debe marcarse una técnica ofensiva existente como irrefutable solo porque sea de sangre, divina o rara. Primero hay que escoger las facultades concretas, escribir su coste inevitable y añadir pruebas que demuestren que ese coste ocurre incluso cuando la técnica no alcanza al blanco.
+
+
+---
+
+## 9. Infraestructura implementada para técnicas irrefutables
+
+La regla ya tiene soporte de catálogo y de resolución:
+- `meta.irrefutable` identifica el poder que no admite contratécnica ni anulación por choque.
+- `meta.precioForzoso` es obligatorio; el validador del catálogo y el generador rechazan una técnica irrefutable sin un precio explícito.
+- Los precios admitidos son PG actuales, Agotamiento y sacrificio ocular persistente.
+- El coste se prepara antes de liberar y se añade a la actualización transaccional del Actor junto al gasto de Verbe. Se paga antes de que se resuelva el objetivo; los PG se descuentan directamente, sin usar daño, PG temporales ni mitigaciones. La pérdida ocular se registra en el mismo campo persistente que las demás pérdidas de Mirada.
+- El flujo de choque no abre ventana contra una técnica irrefutable y no ofrece otra técnica irrefutable como respuesta. Las defensas previas siguen ejecutándose antes de ese filtro.
+- Los precios hacen que el recibo se clasifique como complejo y queden bloqueadas las correcciones automáticas que solo devuelven Verbe, para no borrar accidentalmente una pérdida ya pagada.
+
+**No se ha designado todavía una técnica concreta**: hacerlo exige elegir una facultad hereditaria cuya consecuencia, frecuencia, condiciones y precio sean coherentes. La infraestructura no convierte automáticamente en irrefutables todas las técnicas raras, de linaje o de grado alto.
+
+La CI debe confirmar el flujo completo de generador, validación, consumo, recibo y choque; la prueba visual e interactiva dentro de Foundry corresponde al autor.
