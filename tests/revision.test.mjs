@@ -22,7 +22,7 @@ test('Sustitución tiene 3 m de base y solo sust-distancia amplía el alcance',(
   assert.equal(alcanceSustitucion({mejoras:['sust-control'],lejana:true}),30);
 });
 
-import { validarSustituto, medirDistanciaSustitucion, puntoFueraDeArea, coordenadasIntercambio } from '../scripts/verbe-sustitucion.js';
+import { validarSustituto, medirDistanciaSustitucion, puntoFueraDeArea, coordenadasIntercambio, validarIntercambioEspacial } from '../scripts/verbe-sustitucion.js';
 test('Sustitución exige señuelo marcado, inerte, de tamaño compatible y área afectada',()=>{
   const escena={id:'escena-a'};
   const usuario={id:'pj',center:{x:50,y:50},document:{id:'pj',parent:escena,width:1,height:1},actor:{type:'character'}};
@@ -46,8 +46,15 @@ test('Sustitución mide centro a centro e intercambia coordenadas',()=>{
   assert.equal(medirDistanciaSustitucion(a,b,{tamanoCuadricula:100,distanciaCuadricula:5}),10);
   assert.deepEqual(coordenadasIntercambio(a,b,100),[{_id:'a',x:200,y:0},{_id:'b',x:0,y:0}]);
   const shape={contains:(x,y)=>x<200};
-  assert.equal(puntoFueraDeArea({shape},b),true);
-  assert.equal(puntoFueraDeArea({shape},a),false);
+  assert.equal(puntoFueraDeArea({shape},b,100),true);
+  assert.equal(puntoFueraDeArea({shape},a,100),false);
+  const intercambio=coordenadasIntercambio(a,b,100);
+  assert.equal(validarIntercambioEspacial(a,b,intercambio,{otrosTokens:[a,b],tamanoCuadricula:100}).ok,true);
+  const ocupado={id:'ocupado',document:{id:'ocupado',x:200,y:0,width:1,height:1}};
+  assert.match(validarIntercambioEspacial(a,b,intercambio,{otrosTokens:[a,b,ocupado],tamanoCuadricula:100}).motivo,/ocupado/);
+  assert.match(validarIntercambioEspacial(a,b,intercambio,{otrosTokens:[a,b],sceneRect:{x:0,y:0,width:150,height:150},tamanoCuadricula:100}).motivo,/límites/);
+  const plantillaPequena={shape:{contains:(x,y)=>x>100&&x<125&&y>20&&y<80}};
+  assert.equal(puntoFueraDeArea(plantillaPequena,b,100),false);
 });
 test('ni un corto ni una cadena de cortos regenera más dados que un largo, en todos los niveles y ajustes',()=>{
   for(let n=1;n<=20;n++)for(const modo of ['cuarto','mitad','todos']) {

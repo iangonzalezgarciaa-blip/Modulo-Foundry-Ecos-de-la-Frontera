@@ -42,7 +42,7 @@ import { comoSubirHTML } from "./plan-sensei.js";
 import { tirarControl, textoCostoControl, dadoDerroche, diaEjercicio, CD_EJERCICIO, diasEjercicio, TOPE_EJERCICIO, tipoDote as tipoDotePuro, planDote, textoPlan, practicarDote, ACTIVIDADES_CRECIMIENTO, CD_CRECIMIENTO, puntosPorTrazo, diaCrecimiento, TOPE_CRECIMIENTO_NIVEL } from "./verbe-entreno.js";
 import { presupuestoCorto } from "./rest-core.js";
 import { sistema } from "./sistema/index.js";
-import { alcanceSustitucion, validarSustituto, medirDistanciaSustitucion, puntoFueraDeArea, coordenadasIntercambio } from "./verbe-sustitucion.js";
+import { alcanceSustitucion, validarSustituto, medirDistanciaSustitucion, puntoFueraDeArea, coordenadasIntercambio, validarIntercambioEspacial } from "./verbe-sustitucion.js";
 import { aplicarEnUsuario } from "./mesa-propio.js";
 import { ESTADO_DESENGANCHE } from "./turno-tracker.js";
 import { ayudaCampoHTML, ayudaSeccionHTML, explicarOpcion, etapaJugadorHTML, familiaSugerida, RAMAS_PRIMERO } from "./verbe-ayuda.js";
@@ -5080,9 +5080,14 @@ function sustitutosSustitucion(actor, { targetTokenId = null, templateId = null,
     const distancia = medirDistanciaSustitucion(objetivo, objeto, {
       tamanoCuadricula: canvas.grid.size, distanciaCuadricula: canvas.scene?.grid?.distance || 5
     });
-    return validarSustituto({
+    const valido = validarSustituto({
       usuario: objetivo, objeto, distanciaFt: distancia, alcanceFt: alcance,
-      fueraArea: !area || puntoFueraDeArea(plantilla, objeto), enCombate: tokenEnCombate(objeto)
+      fueraArea: !area || puntoFueraDeArea(plantilla, objeto, canvas.grid.size), enCombate: tokenEnCombate(objeto)
+    });
+    if (!valido.ok) return false;
+    const intercambio = coordenadasIntercambio(objetivo, objeto, canvas.grid.size);
+    return validarIntercambioEspacial(objetivo, objeto, intercambio, {
+      otrosTokens: canvas.tokens.placeables, sceneRect: canvas.dimensions?.sceneRect, tamanoCuadricula: canvas.grid.size
     }).ok;
   }).map(token => ({ id: token.id, nombre: token.name ?? token.document?.name ?? "Objeto señuelo" }));
 }
@@ -5217,7 +5222,10 @@ async function usarDefensaInterno(actor, eleccion, info = {}) {
   const tokenUsuario = id === "forma-sustitucion" ? tokenPorIdEscena(info.targetTokenId) ?? actor.getActiveTokens?.()[0] : null;
   const tokenObjeto = sustituto ? tokenPorIdEscena(sustituto.id) : null;
   const intercambio = id === "forma-sustitucion" ? coordenadasIntercambio(tokenUsuario, tokenObjeto, canvas?.grid?.size) : null;
-  if (id === "forma-sustitucion" && (!tokenUsuario || !tokenObjeto || !intercambio?.length)) return false;
+  if (id === "forma-sustitucion" && (!tokenUsuario || !tokenObjeto || !intercambio?.length
+    || !validarIntercambioEspacial(tokenUsuario, tokenObjeto, intercambio, {
+      otrosTokens: canvas.tokens?.placeables ?? [], sceneRect: canvas.dimensions?.sceneRect, tamanoCuadricula: canvas?.grid?.size
+    }).ok)) return false;
   const def = D.defensas[id];
   if (op.generica) {
     // Reacción del catálogo sin automatización propia: se paga, gasta la reacción y la tarjeta dice qué hace; el DM la resuelve.

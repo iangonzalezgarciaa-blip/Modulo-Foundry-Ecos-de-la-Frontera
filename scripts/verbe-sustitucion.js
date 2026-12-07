@@ -74,9 +74,58 @@ export function coordenadasIntercambio(usuario, objeto, tamanoCuadricula = 100) 
 }
 
 /** Comprueba si el centro del objeto cae fuera de la geometría real de la plantilla. */
-export function puntoFueraDeArea(plantilla, objeto) {
+export function puntoFueraDeArea(plantilla, objeto, tamanoCuadricula = 100) {
   const shape = plantilla?.object?.shape ?? plantilla?.shape ?? plantilla?.document?.object?.shape;
-  const c = objeto?.center;
-  if (!shape || typeof shape.contains !== "function" || !c) return false;
-  return !shape.contains(c.x, c.y);
+  const d = documento(objeto);
+  if (!shape || typeof shape.contains !== "function" || !d || !(tamanoCuadricula > 0)) return false;
+  const x0 = Number(d.x), y0 = Number(d.y), w = num(d.width) * tamanoCuadricula, h = num(d.height) * tamanoCuadricula;
+  if (![x0, y0, w, h].every(Number.isFinite)) return false;
+  // Sample the full footprint, not merely the token centre. This fails closed for large props
+  // whose edge still intersects the template.
+  const paso = Math.max(2, Math.min(12, tamanoCuadricula / 8));
+  for (let y = y0; y <= y0 + h + 0.01; y += paso) {
+    for (let x = x0; x <= x0 + w + 0.01; x += paso) {
+      if (shape.contains(x, y)) return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * Comprueba que los dos tokens puedan intercambiarse sin salirse de la escena
+ * ni solaparse con otros tokens. Las dos piezas se consideran como rectángulos.
+ */
+export function validarIntercambioEspacial(usuario, objeto, coordenadas, {
+  otrosTokens = [], sceneRect = null, tamanoCuadricula = 100
+} = {}) {
+  const u = documento(usuario), o = documento(objeto);
+  if (!u || !o || !Array.isArray(coordenadas) || coordenadas.length !== 2 || !(tamanoCuadricula > 0)) {
+    return { ok: false, motivo: "No se pudo calcular el intercambio." };
+  }
+  const posicion = doc => coordenadas.find(p => p._id === doc.id);
+  const rect = (doc, pos = null) => {
+    const p = pos ?? doc;
+    return {
+      x: Number(p.x), y: Number(p.y),
+      w: num(doc.width) * tamanoCuadricula, h: num(doc.height) * tamanoCuadricula
+    };
+  };
+  const ru = rect(u, posicion(u)), ro = rect(o, posicion(o));
+  if (![ru.x, ru.y, ro.x, ro.y].every(Number.isFinite)) return { ok: false, motivo: "La posición del señuelo no es válida." };
+  const dentro = r => !sceneRect || ![sceneRect.x, sceneRect.y, sceneRect.width, sceneRect.height].every(Number.isFinite)
+    || (r.x >= sceneRect.x && r.y >= sceneRect.y
+      && r.x + r.w <= sceneRect.x + sceneRect.width
+      && r.y + r.h <= sceneRect.y + sceneRect.height);
+  if (!dentro(ru) || !dentro(ro)) return { ok: false, motivo: "El intercambio dejaría un token fuera de los límites de la escena." };
+  const solapa = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+  if (solapa(ru, ro)) return { ok: false, motivo: "Los dos tokens quedarían superpuestos tras el intercambio." };
+  for (const token of otrosTokens) {
+    const d = documento(token);
+    if (!d || d.id === u.id || d.id === o.id) continue;
+    const rt = rect(d);
+    if (solapa(ru, rt) || solapa(ro, rt)) {
+      return { ok: false, motivo: `El espacio de llegada está ocupado por ${token?.name ?? d.name ?? "otro token"}.` };
+    }
+  }
+  return { ok: true, motivo: "" };
 }
