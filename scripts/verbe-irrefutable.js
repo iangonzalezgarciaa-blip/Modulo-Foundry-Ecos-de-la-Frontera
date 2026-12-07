@@ -36,7 +36,7 @@ export function aplicarReglasIrrefutables(datos) {
     if (!regla || !t.item?.flags?.["ecos-frontera"]?.verbe) continue;
     Object.assign(t.item.flags["ecos-frontera"].verbe, metaConReglaIrrefutable({ id: t.id }));
     const texto = " [IRREFUTABLE] No puede anularse mediante choque. El objetivo conserva su salvación de Sabiduría y repite la tirada según la ficha. Al liberarla sacrificas permanentemente uno de tus ojos de Aster, incluso si el objetivo resiste.";
-    if (!String(t.texto ?? "").includes("Irrefutable:")) t.texto = `${t.texto ?? ""}${texto}`;
+    if (!String(t.texto ?? "").includes("[IRREFUTABLE]")) t.texto = `${t.texto ?? ""}${texto}`;
     const html = t.item.system?.description?.value ?? "";
     if (!html.includes("IRREFUTABLE · PRECIO OBLIGATORIO")) {
       t.item.system.description.value = html + `<p><b>IRREFUTABLE · PRECIO OBLIGATORIO:</b> No puede anularse mediante choque, pero el objetivo conserva su salvación de Sabiduría y las repeticiones indicadas. Al liberar la técnica sacrificas permanentemente uno de tus ojos de Aster, incluso si el objetivo resiste. No se restaura con curación, descanso ni reducción de costes; solo mediante una intervención de historia aprobada por el DM.</p>`;
