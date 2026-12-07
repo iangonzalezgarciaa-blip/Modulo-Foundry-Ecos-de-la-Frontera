@@ -68,7 +68,7 @@ La lógica de Sustitución ya consume dos dotes:
 
 La dote `sustitucion-trampa` está registrada como «Texto/mesa» en la cobertura del catálogo. No encontré una lectura mecánica de esa dote en el flujo actual de sustitución; no voy a inventar qué debe hacer. Antes de automatizarla, hay que recuperar su descripción canónica del catálogo y concretar disparador, resultado, coste, límites y contrajuego.
 
-La mejora `sust-distancia` es la única que amplía el alcance: +5 ft por mejora, con el tope de 30 ft. `sust-control` reduce el recargo por diferencia de grado, no añade distancia. La función y su prueba de regresión ya separan ambas mejoras.
+La mejora `sust-distancia` es la única que amplía el alcance por entrenamiento: admite como máximo dos mejoras de +5 ft cada una (10 ft base hasta 20 ft). La dote `sustitucion-lejana` fija el alcance en 30 ft. El cálculo ahora aplica también el tope de dos a datos históricos o alterados, para que no aparezca un alcance que el panel de cultivo no permite adquirir. `sust-control` reduce el recargo por diferencia de grado, no añade distancia.
 
 ---
 
