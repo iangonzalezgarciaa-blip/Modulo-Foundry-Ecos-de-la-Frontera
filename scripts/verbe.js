@@ -47,6 +47,7 @@ import { aplicarEnUsuario } from "./mesa-propio.js";
 import { prepararPrecioForzoso, metaConReglaIrrefutable, aplicarReglasIrrefutables } from "./verbe-irrefutable.js";
 import { aplicarDobleUso } from "./verbe-doble-uso.js";
 import { aplicarMejorasHereditarias } from "./verbe-herencias.js";
+import { disponibilidadTrampaSustitucion, evaluarDisparoTrampaSustitucion, resultadoTrampaSustitucion, FORMULA_TRAMPA_SUSTITUCION } from "./verbe-sustitucion-trampa.js";
 import { ESTADO_DESENGANCHE } from "./turno-tracker.js";
 import { ayudaCampoHTML, ayudaSeccionHTML, explicarOpcion, etapaJugadorHTML, familiaSugerida, RAMAS_PRIMERO } from "./verbe-ayuda.js";
 import { MONEDAS_POR_TRAZO, TRAZOS_POR_NIVEL } from "./mercader.js";
@@ -2094,7 +2095,7 @@ async function alDescansarInterno(actor, result, config) {
     const intemperie = config?.type === "short" && config?.ecos?.intemperie;
     const e = estado(actor), max = maxVerbe(actor);
     // No se renuevan los poderes diarios ni los usos altos mediante una pausa corta.
-    if (config?.type === "short" || largo) await guardar(actor, { reflejaUsada: false, reaccionUsada: false });
+    if (config?.type === "short" || largo) await guardar(actor, { reflejaUsada: false, reaccionUsada: false, sustitucionTrampaUsada: false });
     if (!largo && !intemperie) {
       if (config?.type === "short" && efectosDotes(actor).some(ef => ef.corto) && !e.respiroUsado) {
         const { cantidad, limite, ...cambios } = recuperacionBreve(actor, competencia(actor));
@@ -5154,7 +5155,11 @@ export function defensasDisponibles(actor, { grado = 0, area = false, bloqueadas
       ? alcanceSustitucion({ mejoras: e.cultivos?.[id]?.mejoras ?? [], lejana: tieneDote(actor, "sustitucion-lejana") }) : 0;
     const aviso = id === "forma-sustitucion"
       ? `intercambias posiciones con un señuelo marcado por el DM (máximo ${alcance} ft)` : (def.aviso ?? "");
+    const trampa = id === "forma-sustitucion" ? disponibilidadTrampaSustitucion({
+      tieneDote: tieneDote(actor, "sustitucion-trampa"), usada: !!e.sustitucionTrampaUsada, area
+    }) : { ok: false };
     lista.push({ id, nombre: itemsDe(actor, id)[0]?.name ?? tec.n, costo, extra, refleja, area, sustitutos,
+      trampaDisponible: trampa.ok,
       texto: id === "forma-sustitucion"
         ? (area ? "intercambias posiciones con un señuelo fuera del área; el objeto recibe el efecto si puede afectarlo" : "intercambias posiciones con el señuelo; el objeto recibe el impacto")
         : (area ? "sales del área con una defensa válida" : def.texto), aviso, g: tec.g });
@@ -5219,7 +5224,10 @@ async function elegirDefensa(actor, info) {
   const selectorSenuelo = opcionSustitucion?.sustitutos?.length
     ? `<p class="ecos-nota"><label>Objeto señuelo <select name="senuelo">${opcionSustitucion.sustitutos.map(t => `<option value="${escH(t.id)}">${escH(t.nombre)}</option>`).join("")}</select></label></p>`
     : "";
-  const html = `<div class="ecos-verbe-form">${cab}${selectorSenuelo}
+  const selectorTrampa = opcionSustitucion?.trampaDisponible
+    ? `<p class="ecos-nota"><label><input type="checkbox" name="trampa"> Preparar Sustitución con trampa (una activación por Descanso Corto)</label><br><small>Solo se dispara si el ataque impacta al señuelo y el atacante está a 5 ft o menos: salvación de Destreza contra tu CD de Verbe; 2d6 de fuerza, mitad si tiene éxito, y Derribado si falla.</small></p>`
+    : "";
+  const html = `<div class="ecos-verbe-form">${cab}${selectorSenuelo}${selectorTrampa}
     ${opciones.some(o => (Number(e.valor) || 0) - o.costo < 0) ? `<p class="ecos-aviso">⚠ Algunas defensas te dejan en Verbe negativo: puedes usarlas, pero te fuerzas (salvación de CON o 1 nivel de Agotamiento). Con Agotamiento 4 no puedes.</p>` : ""}
     <p class="ecos-nota">Tienes ${Number(e.valor) || 0} de Verbe y tu <b>reacción Verbe</b> libre (defenderte la gasta; tu Reacción de D&D no se toca). Grado del ataque: ${info.grado}; el tuyo: ${gradoMax(actor)}.</p>
     <ul class="ecos-verbe-lista">${opciones.map(o => `<li><b>${escH(o.nombre)}</b> · ${o.costo} Verbe${o.extra ? ` (incluye ${o.extra} por ser un ataque más grande que tú)` : ""}${o.refleja ? " · gratis por Sustitución refleja" : ""}: ${escH(o.texto)}${o.aviso ? ` <i>(${escH(o.aviso)})</i>` : ""}.</li>`).join("")}</ul></div>`;
@@ -5229,7 +5237,7 @@ async function elegirDefensa(actor, info) {
     content: html,
     // 3.34: también se puede reaccionar forzándose; el botón lo avisa.
     buttons: [...opciones.map((o, i) => ({ action: o.id, label: `${o.nombre} · ${o.costo} Verbe${(Number(e.valor) || 0) - o.costo < 0 ? " ⚠ te fuerzas (CON o Agotamiento)" : ""}`, default: i === 0,
-      ...(o.id === "forma-sustitucion" ? { callback: (_e, b) => `forma-sustitucion|${b.form.elements.senuelo.value}` } : {}) })), { action: "no", label: "No hacer nada" }],
+      ...(o.id === "forma-sustitucion" ? { callback: (_e, b) => `forma-sustitucion|${b.form.elements.senuelo.value}${b.form.elements.trampa?.checked ? "|trampa" : ""}` } : {}) })), { action: "no", label: "No hacer nada" }],
     render: (ev, d) => { dlg = d ?? ev?.target; setTimeout(() => { try { dlg?.close?.(); } catch { /* ya cerró */ } }, 28000); },
     rejectClose: false
   });
@@ -5240,9 +5248,10 @@ async function elegirDefensa(actor, info) {
 /** Paga la defensa y pone su efecto (en el actor de quien se defiende). */
 export function usarDefensa(actor, ...args) { return serializarActor(actor, () => usarDefensaInterno(actor, ...args)); }
 async function usarDefensaInterno(actor, eleccion, info = {}) {
-  const [id, senueloId] = String(eleccion ?? "").split("|");
+  const [id, senueloId, modoTrampa] = String(eleccion ?? "").split("|");
   const op = defensasDisponibles(actor, { ...info, grado: info.grado ?? 0, area: !!info.area }).find(o => o.id === id);
   if (!op) return false;
+  const armarTrampa = id === "forma-sustitucion" && modoTrampa === "trampa" && !!op.trampaDisponible;
   const sustituto = id === "forma-sustitucion" ? op.sustitutos?.find(t => t.id === senueloId) : null;
   const tokenUsuario = id === "forma-sustitucion" ? tokenPorIdEscena(info.targetTokenId) ?? actor.getActiveTokens?.()[0] : null;
   const tokenObjeto = sustituto ? tokenPorIdEscena(sustituto.id) : null;
@@ -5307,7 +5316,7 @@ async function usarDefensaInterno(actor, eleccion, info = {}) {
     throw error;
   }
   const que = id === "forma-sustitucion"
-    ? `intercambia posiciones con ${escH(sustituto?.nombre ?? "el señuelo")}; el señuelo recibe el efecto si puede afectarlo`
+    ? `intercambia posiciones con ${escH(sustituto?.nombre ?? "el señuelo")}; el señuelo recibe el efecto si puede afectarlo${armarTrampa ? " y prepara una trampa de fuerza sobre el señuelo" : ""}`
     : (info.area ? "sale del área con una defensa válida" : ({ falla: "evita el ataque", ca: "levanta la guardia", desventaja: "se corre justo a tiempo" }[def.tipo] ?? "se defiende"));
   const nativo = info.nativo && id !== "forma-sustitucion" ? ({ falla: " <b>El ataque no le hace nada: no apliques su daño.</b>", ca: ` Su CA sube +${def.ca} contra este ataque${Number.isFinite(Number(info.total)) ? `: ${Number(info.total) >= Number(info.ca) + Number(def.ca) ? `${info.total} sigue impactando` : `${info.total} ya no alcanza (CA ${Number(info.ca) + Number(def.ca)}), no apliques el daño`}` : ""}.`, desventaja: " El atacante repite el d20 y se queda con el menor." }[def.tipo] ?? "") : "";
   aLaMesa(actor, `✦ ${escH(op.nombre)}`, `<p>${escH(actor.name)} ${que} (${op.costo} Verbe${op.refleja ? ", gratis por Sustitución refleja" : ""}).${nativo}</p>${enCombate(actor) ? `<p class="ecos-gasto-verbe">✦ Se gastó la <b>reacción Verbe</b>. Su Reacción de D&D sigue libre.</p>` : ""}`);
@@ -5349,10 +5358,10 @@ async function defenderAtaque(wf) {
     const bloqueadas = [];
     if (!defensasDisponibles(actor, { ...info, bloqueadas }).length) { avisarDefensaBloqueada(actor, wf, grado, bloqueadas); continue; }
     const v = await preguntarDefensa(actor, info);
-    const [defensaId, senueloId] = String(v ?? "").split("|");
+    const [defensaId, senueloId, modoTrampa] = String(v ?? "").split("|");
     if (defensaId === "forma-sustitucion" && senueloId) {
       const senuelo = tokenPorIdEscena(senueloId);
-      if (senuelo) redirigirBlanco(wf, tok, senuelo);
+      if (senuelo) redirigirBlanco(wf, tok, senuelo, { trampa: modoTrampa === "trampa", defensor: actor });
       continue;
     }
     if (v && D.defensas[defensaId]?.tipo === "desventaja") await aplicarDesventaja(wf, roll);
@@ -5396,9 +5405,9 @@ function excluirBlanco(wf,tok) {
   for(const k of ['targets','hitTargets','hitTargetsEC','failedSaves','saves','applicationTargets'])wf[k]?.delete?.(tok);
 }
 /** El señuelo sustituye al token en los objetivos del mismo lanzamiento. */
-function redirigirBlanco(wf, original, senuelo) {
+function redirigirBlanco(wf, original, senuelo, { trampa = false, defensor = null } = {}) {
   if (!wf || !original || !senuelo) return false;
-  (wf.ecosSustituidos ??= []).push({ original, senuelo });
+  (wf.ecosSustituidos ??= []).push({ original, senuelo, trampa: !!trampa, defensor });
   (wf.ecosExcluidos ??= new Set()).add(original);
   for (const k of ["targets", "hitTargets", "hitTargetsEC", "failedSaves", "saves", "applicationTargets"]) {
     const set = wf[k];
@@ -5407,6 +5416,66 @@ function redirigirBlanco(wf, original, senuelo) {
   return true;
 }
 
+/**
+ * La trampa solo se resuelve si el ataque directo impactó realmente al señuelo.
+ * El daño afecta únicamente al atacante; el estado Derribado dura un asalto.
+ */
+async function procesarTrampasSustitucion(wf) {
+  if (!wf || wf.activity?.type !== "attack" || !wf.ecosSustituidos?.length) return;
+  for (const registro of wf.ecosSustituidos) {
+    if (!registro.trampa || registro.trampaProcesada) continue;
+    const impacto = !!(wf.hitTargets?.has?.(registro.senuelo) || wf.hitTargetsEC?.has?.(registro.senuelo));
+    if (!impacto) continue;
+    registro.trampaProcesada = true;
+    const defensor = registro.defensor;
+    const atacante = wf.actor;
+    const atacanteToken = wf.token ?? atacante?.getActiveTokens?.()[0] ?? null;
+    const distancia = medirDistanciaSustitucion(registro.senuelo, atacanteToken, {
+      tamanoCuadricula: canvas?.grid?.size,
+      distanciaCuadricula: canvas?.scene?.grid?.distance || 5,
+      grid: canvas?.grid
+    });
+    const estadoDefensor = estado(defensor) ?? {};
+    const condicion = evaluarDisparoTrampaSustitucion({
+      armada: true, tieneDote: tieneDote(defensor, "sustitucion-trampa"),
+      usada: !!estadoDefensor.sustitucionTrampaUsada, tipoActividad: wf.activity?.type,
+      impactoSenualo: impacto, distanciaFt: distancia
+    });
+    if (!condicion.dispara) {
+      aLaMesa(defensor, "Trampa de Sustitución", `<p>El señuelo recibió el impacto, pero la trampa no se activó: ${escH(condicion.motivo)}. No se consume su uso.</p>`);
+      continue;
+    }
+    const reservada = await serializarActor(defensor, async () => {
+      if (estado(defensor)?.sustitucionTrampaUsada || !tieneDote(defensor, "sustitucion-trampa")) return false;
+      await guardar(defensor, { sustitucionTrampaUsada: true });
+      return true;
+    });
+    if (!reservada || !atacante) continue;
+    try {
+      const dc = sistema.cdCaracteristica(defensor, estado(defensor)?.car || "wis");
+      const tiradas = await sistema.tirarSalvacion(atacante, "dex", { target: dc }, { configure: false },
+        { data: { flavor: `Sustitución con trampa · salvación de Destreza CD ${dc}` } });
+      const salvacion = Array.isArray(tiradas) ? tiradas[0] : tiradas;
+      if (!salvacion || !Number.isFinite(Number(salvacion.total))) {
+        await serializarActor(defensor, () => guardar(defensor, { sustitucionTrampaUsada: false }));
+        registro.trampaProcesada = false;
+        continue;
+      }
+      const tiradaDano = await new Roll(FORMULA_TRAMPA_SUSTITUCION).evaluate();
+      const efecto = resultadoTrampaSustitucion({ salvacion: salvacion.total, cd, dano: tiradaDano.total });
+      if (!efecto.ok) throw new Error(efecto.motivo);
+      if (efecto.dano > 0) await sistema.danar(atacante, efecto.dano, "force");
+      if (efecto.derribado && !atacante.statuses?.has?.("prone")) {
+        await atacante.createEmbeddedDocuments("ActiveEffect", [efectoEstado("prone", foundry.utils.randomID())]);
+      }
+      await tiradaDano.toMessage({ speaker: ChatMessage.getSpeaker({ actor: defensor }), flavor: "Sustitución con trampa · 2d6 de fuerza" });
+      await aLaMesa(defensor, "✦ Sustitución con trampa", `<p>El atacante ${escH(atacante.name)} estaba a 5 ft o menos del señuelo. Salvación de Destreza: <b>${Number(salvacion.total)}</b> contra CD <b>${dc}</b>. Recibe <b>${efecto.dano}</b> de fuerza${efecto.derribado ? " y queda Derribado hasta el final de su próximo turno" : " (mitad por éxito)"}. El uso se consume hasta el próximo Descanso Corto.</p>`);
+    } catch (error) {
+      console.error(`${MOD} | trampa de Sustitución`, error);
+      await aLaMesa(defensor, "Trampa de Sustitución", `<p>No se pudo completar la trampa automáticamente: ${escH(error?.message ?? error)}. El uso se conserva para evitar repetir un daño parcialmente aplicado.</p>`);
+    }
+  }
+}
 /** 3.12: solo choca lo que cuesta Verbe. Una técnica de coste 0 es demasiado débil para un choque, en los dos lados. */
 export function cuestaVerbe(actor, meta, grado) {
   try { return costoUso(actor, meta, Number(grado ?? meta?.g) || 0) > 0; } catch { return true; }
@@ -5489,8 +5558,8 @@ async function choqueNativo(activity,usage,results){
       templateId:area?(activity.templateUuid??activity.template?.document?.uuid??activity.template?.document?.id??activity.template?.id??null):null};
     if(!defensasDisponibles(tok.actor,info).length)continue;
     const defensa=await preguntarDefensa(tok.actor,info);
-    const [defensaId,senueloId]=String(defensa??"").split("|");
-    if(defensaId==="forma-sustitucion"&&senueloId){const senuelo=tokenPorIdEscena(senueloId);if(senuelo)redirigirBlanco(wf,tok,senuelo);}
+    const [defensaId,senueloId,modoTrampa]=String(defensa??"").split("|");
+    if(defensaId==="forma-sustitucion"&&senueloId){const senuelo=tokenPorIdEscena(senueloId);if(senuelo)redirigirBlanco(wf,tok,senuelo,{trampa:modoTrampa==="trampa"&&!area,defensor:tok.actor});}
     else if(defensa&&(area||D.defensas[defensaId]?.tipo==='falla'))excluirBlanco(wf,tok);
   }
   await registrarPaso(wf,'defensas','Defensas previas resueltas',`${wf.ecosExcluidos?.size??0} objetivo(s) protegido(s) antes del choque.`);
@@ -5740,7 +5809,11 @@ sistema.gancho("antesDePlantilla", (activity, data) => {
 // Defensas antes de resolver (midi-qol): las espera la tirada.
 Hooks.on("midi-qol.preCheckHits", async wf => { if (activo()) await enfrentamientoAutomatico(wf).catch(err => console.error(`${MOD} | capa V: defensas`, err)); });
 Hooks.on("midi-qol.preCheckSaves", async wf => { if (activo()) await enfrentamientoAutomatico(wf).catch(err => console.error(`${MOD} | capa V: defensas`, err)); });
-Hooks.on("midi-qol.preDamageRoll", async wf => { if(activo())await enfrentamientoAutomatico(wf); });
+Hooks.on("midi-qol.preDamageRoll", async wf => {
+  if (!activo()) return;
+  await enfrentamientoAutomatico(wf);
+  await procesarTrampasSustitucion(wf).catch(err => console.error(`${MOD} | trampa de Sustitución`, err));
+});
 Hooks.on("midi-qol.RollComplete", wf => { if (activo()) limpiarDefensas(wf).catch(() => null); });
 sistema.gancho("alTerminarDescanso", (actor, result, config) => { if (activo()) alDescansar(actor, result, config); });
 sistema.gancho("antesDadoDeGolpe", config => {
