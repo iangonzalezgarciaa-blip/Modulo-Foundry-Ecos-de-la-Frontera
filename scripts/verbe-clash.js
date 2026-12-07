@@ -6,6 +6,9 @@ const ESTADOS_CONTROL_HOSTIL = new Set([
   'blinded','charmed','deafened','frightened','grappled','incapacitated',
   'paralyzed','petrified','poisoned','prone','restrained','stunned','unconscious'
 ]);
+// Única excepción heredada resuelta en mesa y sin ActiveEffect: los cuervos ocultan la silueta
+// del usuario; no aplican Cegado global al objetivo.
+const CONTROL_HOSTIL_MANUAL = new Set(['velo-cuervos-sonados']);
 function valoresEstado(efecto) {
   const raw=efecto?.statuses;
   if(raw instanceof Set)return [...raw];
@@ -20,9 +23,10 @@ export function actividadControlHostil(item, actividad) {
   const danoOfensivo=partes.some(p=>!Array.from(p.types??[]).includes('healing'));
   // Una salvación que solo cura no es un control ofensivo, aunque una ficha arrastre estados.
   if(partes.length&&!danoOfensivo)return false;
-  // Las técnicas shinobi de salvación sin daño son controles hostiles; algunas se resuelven en mesa
-  // y no generan ActiveEffect (p. ej., ceguera ilusoria relativa al usuario).
-  if(metaItem?.controlHostil===true || (metaItem?.shinobi && partes.length===0))return true;
+  // Los controles manuales deben declararse de forma explícita. No basta con ser shinobi:
+  // una salvación sin daño también puede ser útil, beneficiosa o puramente narrativa.
+  if(metaItem?.aplicarUsuario)return false;
+  if(metaItem?.controlHostil===true || CONTROL_HOSTIL_MANUAL.has(metaItem?.id))return true;
   const refs=Array.isArray(actividad.effects)?actividad.effects:[];
   if(!refs.length)return false;
   const efectos=Array.isArray(item?.effects)?item.effects:[];
