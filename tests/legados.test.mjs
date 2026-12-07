@@ -4,6 +4,7 @@ import { readCatalog } from '../tools/catalog.mjs';
 import { requisitoDote } from '../scripts/verbe-progression.js';
 import { FAMILIAS, familiaDeSangre } from '../scripts/verbe-327.js';
 import { explicarOpcion, familiaSugerida, etapaJugadorHTML, AYUDA_CAMPO, AYUDA_SECCION, ETAPAS_JUGADOR } from '../scripts/verbe-ayuda.js';
+import { aplicarMejorasHereditarias, IDS_MEJORAS_HEREDITARIAS } from '../scripts/verbe-herencias.js';
 const D = readCatalog();
 
 test('3.31 · cada dios del catálogo tiene su legado: Marca, tres ramas de tres escalones y Destino', () => {
@@ -59,4 +60,24 @@ test('3.31 · los desplegables nuevos se explican y avisan si la familia no es d
   assert.doesNotMatch(explicarOpcion('familia', 'sombra', { ...ctx, linaje: 'nocta' }), /Ojo:/);
   for (const k of ['car', 'etapa', 'linaje', 'familia', 'fuerza', 'principal', 'reservaModo']) assert.ok(AYUDA_CAMPO[k]);
   assert.ok(Object.keys(AYUDA_SECCION).length >= 12);
+});
+
+test('Dhoren: Dios de los guardianes protege una salvación de un aliado con coste, reacción y límite claros',()=>{
+  assert.deepEqual(IDS_MEJORAS_HEREDITARIAS,['legado-dhoren-3-3']);
+  const datos={dotes:structuredClone(D.dotes)};
+  aplicarMejorasHereditarias(datos);
+  const d=datos.dotes.find(x=>x.id==='legado-dhoren-3-3');
+  assert.ok(d);
+  assert.match(d.texto,/una vez por Descanso Corto/);
+  assert.match(d.texto,/reacción de D&D/);
+  assert.match(d.texto,/pagar 2 Verbe/);
+  assert.match(d.texto,/9 m o menos/);
+  assert.match(d.texto,/debe usar el nuevo resultado/);
+  assert.match(d.texto,/trampas, derrumbes, venenos/);
+  const original=D.dotes.find(x=>x.id==='legado-dhoren-3-3');
+  assert.doesNotMatch(original.texto,/GUARDIÁN IRREFUTABLE/,'el overlay no altera el catálogo base');
+  const texto=d.texto;
+  aplicarMejorasHereditarias(datos);
+  assert.equal(d.texto,texto,'el overlay es idempotente');
+  assert.equal(datos.dotes.filter(x=>x.legado==='dhoren').length,11,'no se crean dotes nuevas ni se altera la progresión');
 });
