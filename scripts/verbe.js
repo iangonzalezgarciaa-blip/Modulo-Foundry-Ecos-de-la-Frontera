@@ -229,7 +229,7 @@ function aplicarExcepcionesCatalogo(datos) {
       t.texto = TEXTO_SUSTITUCION_90;
       if (t.textoJ) t.textoJ = TEXTO_SUSTITUCION_90;
       const html = String(t.item?.system?.description?.value ?? "");
-      t.item.system.description.value = html + `<p><b>Objeto requerido:</b> visible, inanimado, de tamaño válido y presente en la casilla elegida. Base 5 ft; +5 ft por mejora Sustitución: distancia; 30 ft con Sustitución lejana. Cancelar o no encontrar destino válido no consume la defensa. Sustitución amplia exige objeto completamente fuera del área.</p>`;
+      if (!html.includes("Objeto requerido:")) t.item.system.description.value = html + `<p><b>Objeto requerido:</b> visible, inanimado, de tamaño válido y presente en la casilla elegida. Base 5 ft; +5 ft por mejora Sustitución: distancia; 30 ft con Sustitución lejana. Cancelar o no encontrar destino válido no consume la defensa. Sustitución amplia exige objeto completamente fuera del área.</p>`;
     }
   }
   return datos;
