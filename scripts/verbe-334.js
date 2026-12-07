@@ -70,7 +70,7 @@ export function elegirCasilla(token, maxPies, titulo = "Elige a dónde vas") {
  * Antes de pagar Sustitución, exige que quien la usa confirme la existencia de un objeto real, visible e inanimado
  * en la casilla elegida. El DM conserva la decisión de si el objeto tiene tamaño y condiciones válidas.
  */
-export async function seleccionarDestinoSustitucion(actor, maxPies) {
+export async function seleccionarDestinoSustitucion(actor, maxPies, { area = false } = {}) {
   const token = actor?.getActiveTokens?.()[0];
   if (typeof canvas === "undefined" || !canvas?.ready || !token) {
     ui.notifications.warn("Sustitución requiere un token activo en una escena y un objeto físico válido.");
@@ -78,7 +78,7 @@ export async function seleccionarDestinoSustitucion(actor, maxPies) {
   }
   const valido = await foundry.applications.api.DialogV2.confirm({
     window: { title: "Comprobar objeto de Sustitución", icon: "fa-solid fa-box" },
-    content: "<p>Antes de gastar Verbe, confirma que el DM admite un <b>objeto inanimado, visible y de tu tamaño o menor</b> en la casilla que vas a elegir. No sirve una casilla vacía ni otra criatura. Si no existe un sustituto válido, cancela: el ataque seguirá contra ti.</p>",
+    content: area ? "<p>Antes de gastar Verbe, confirma que el DM admite un <b>objeto inanimado, visible, de tu tamaño o menor y completamente fuera del área</b> en la casilla que vas a elegir. No sirve una casilla vacía ni otra criatura. Si no existe un sustituto válido, cancela: el área seguirá afectándote.</p>" : "<p>Antes de gastar Verbe, confirma que el DM admite un <b>objeto inanimado, visible y de tu tamaño o menor</b> en la casilla que vas a elegir. No sirve una casilla vacía ni otra criatura. Si no existe un sustituto válido, cancela: el ataque seguirá contra ti.</p>",
     yes: { label: "Sí, hay un objeto válido" }, no: { label: "Cancelar" }, rejectClose: false
   });
   if (!valido) return null;
