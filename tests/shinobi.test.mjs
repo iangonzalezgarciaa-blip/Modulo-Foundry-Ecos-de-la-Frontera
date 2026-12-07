@@ -72,6 +72,48 @@ test('el DM tampoco puede omitir el precio forzoso de una técnica irrefutable',
   assert.equal(updates.actor,undefined);
 });
 
+test('irrefutable: precio obligatorio se cobra antes del efecto y no se mitiga con PG temporales o reducciones',async()=>{
+  const a=actor({valor:80}),it=agregar(a,'fuego-aliento'),meta=it.getFlag('ecos-frontera','verbe');
+  meta.irrefutable=true;
+  meta.precioForzoso={tipo:'pg',cantidad:5,descripcion:'La técnica consume cinco puntos de tu propia vitalidad.'};
+  a.system.attributes.hp.value=20;a.system.attributes.hp.temp=40;
+  a.effects.push({costoPGMenos:5});
+  const vista=V.previsualizarUso(a,meta);
+  assert.equal(vista.ok,true);
+  assert.equal(vista.precioForzoso.antes,20);
+  const usage={},updates={};
+  assert.notEqual(V.alConsumir({actor:a,item:it},usage,{},updates),false);
+  assert.equal(updates.actor['system.attributes.hp.value'],15,'el precio se descuenta de PG actuales, no de temporales');
+  assert.equal(usage.ecosVerbe.precioForzoso.despues,15);
+  assert.equal(a.system.attributes.hp.value,20,'la vista previa y el cálculo no mutan la ficha antes de confirmar la actualización');
+  await a.update(updates.actor);
+  assert.equal(a.system.attributes.hp.value,15);
+});
+
+test('irrefutable: precio insuficiente o ausente bloquea el lanzamiento sin gastar Verbe',()=>{
+  const a=actor({valor:80}),it=agregar(a,'fuego-aliento'),meta=it.getFlag('ecos-frontera','verbe');
+  meta.irrefutable=true;
+  meta.precioForzoso={tipo:'pg',cantidad:5,descripcion:'La técnica consume vitalidad.'};
+  a.system.attributes.hp.value=5;
+  assert.equal(V.previsualizarUso(a,meta).ok,false);
+  const usage={},updates={};
+  assert.equal(V.alConsumir({actor:a,item:it},usage,{},updates),false);
+  assert.equal(updates.actor,undefined);
+  assert.equal(V.estado(a).valor,80);
+  delete meta.precioForzoso;
+  assert.equal(V.alConsumir({actor:a,item:it},{},{},{}),false);
+});
+
+test('irrefutable: ni una omisión de consumo del DM puede saltarse el precio',()=>{
+  game.user.isGM=true;
+  const a=actor({valor:80}),it=agregar(a,'fuego-aliento'),meta=it.getFlag('ecos-frontera','verbe');
+  meta.irrefutable=true;
+  meta.precioForzoso={tipo:'agotamiento',cantidad:1,descripcion:'Tu sangre se agota.'};
+  const updates={};
+  assert.equal(V.alConsumir({actor:a,item:it},{consume:false},{},updates),false);
+  assert.equal(updates.actor,undefined);
+});
+
 test('no hay ciclos entre técnicas previas',()=>{
   const visitar=(id,camino=[])=>{assert.ok(!camino.includes(id),camino.join(' > '));const t=tec(id);if(t?.previa)visitar(t.previa,[...camino,id]);};
   for(const t of D.tecnicas)visitar(t.id);
