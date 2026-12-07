@@ -13,6 +13,22 @@ import { fichaLecturaHTML } from '../scripts/verbe-reading.js';
 
 const D = readCatalog();
 
+// 3.90 · Cuerpo de agua: uso activo propio, una vez por Descanso Corto.
+const cuerpoDeAgua = D.dotes.find(d => d.id === 'legado-thalos-1-2');
+if (cuerpoDeAgua) {
+  cuerpoDeAgua.poder = {
+    costo: 0,
+    tiempo: 'action',
+    duracion: 6,
+    descansoCorto: true,
+    ae: [
+      ['system.traits.dr.value', 2, 'bludgeoning'],
+      ['system.traits.dr.value', 2, 'piercing'],
+      ['system.traits.dr.value', 2, 'slashing']
+    ]
+  };
+}
+
 /* ---------- 1. Fichas de técnica con su Aspecto ---------- */
 const CIERRE = '</details></div>';
 let fichas = 0;
@@ -30,11 +46,12 @@ const VAGAS = [
   'Beneficio de mesa salvo integración específica indicada en el panel.',
   'Requisitos y beneficio registrados en el módulo.',
   'Beneficios registrados; confirma en mesa las condiciones descritas.',
-  'Actividad nativa, coste, uso diario y efecto registrados. La recuperación consume el presupuesto breve cuando lo indica.'
+  'Actividad nativa, coste, uso diario y efecto registrados. La recuperación consume el presupuesto breve cuando lo indica.',
+  'Uso activo: tiene su botón en el panel del Verbe y en los rasgos de tu hoja; lo gastas cuando se cumpla lo que dice y vuelve con un Descanso Largo.'
 ];
 export const COMO = {
   auto: 'Automática: el módulo la aplica sola en tu hoja, en tus tiradas o al usar tus técnicas; no tienes que hacer nada.',
-  poder: 'Uso activo: tiene su botón en el panel del Verbe y en los rasgos de tu hoja; lo gastas cuando se cumpla lo que dice y vuelve con un Descanso Largo.',
+  poder: 'Uso activo: tiene su botón en el panel del Verbe y en los rasgos de tu hoja. El módulo registra su gasto y aplica el efecto descrito; revisa en esta ficha el disparador y el descanso que lo recupera.',
   mesa: 'En la mesa: el módulo no lo puede ver solo. Cuando se cumpla lo que dice, avísale al DM y él lo aplica.'
 };
 const codigo = readdirSync('scripts').filter(f => f.endsWith('.js')).map(f => readFileSync(`scripts/${f}`, 'utf8')).join('\n');
