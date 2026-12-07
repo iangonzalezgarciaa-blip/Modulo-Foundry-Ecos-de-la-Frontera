@@ -4,11 +4,20 @@ import {readCatalog} from '../tools/catalog.mjs';
 import {tecnicaChocable} from '../scripts/verbe-clash.js';
 import {MockActor,MockItem,resetEnvironment} from './helpers/foundry.mjs';
 import * as V from '../scripts/verbe.js';
+import { construirShinobi } from '../tools/build-shinobi.mjs';
 const D=readCatalog();
-beforeEach(()=>{resetEnvironment();game.users.get('player').active=false;V.usarDatos(D,'activo');});
+beforeEach(()=>{resetEnvironment();delete globalThis.canvas;delete globalThis.window;game.users.get('player').active=false;V.usarDatos(D,'activo');});
 function agregar(a,id){const t=D.tecnicas.find(t=>t.id===id),i=new MockItem(V.datosItem(a,t),a);a.items.push(i);return i;}
 const actor=()=>new MockActor(11,{valor:100,nats:['fuego','agua','viento'],principal:'forma',rangos:{forma:3}});
 function flujo(a,b,id='fuego-aliento') {const item=agregar(a,id);return {actor:a,item,activity:Object.values(item.system.activities)[0],targets:new Set([{actor:b,name:b.name}])};}
+function prepararEscenaSustitucion(actor,{primera=100,segunda=null}={}){
+  const token={id:actor.id+'-token',document:{x:0,y:0,async update(data){Object.assign(this,data);}}};
+  actor.getActiveTokens=()=>[token];
+  globalThis.window={addEventListener(){},removeEventListener(){}};
+  const stage={activo:false,manejador:null,on(_tipo,fn){this.activo=true;this.manejador=fn;queueMicrotask(()=>{if(this.activo)this.manejador({getLocalPosition:()=>({x:primera,y:0})});if(segunda!==null)setTimeout(()=>{if(this.activo)this.manejador({getLocalPosition:()=>({x:segunda,y:0})});},0);});},off(){this.activo=false;}};
+  globalThis.canvas={ready:true,grid:{size:100,getTopLeftPoint:p=>({x:Math.floor(p.x/100)*100,y:Math.floor(p.y/100)*100})},scene:{grid:{distance:5}},stage};
+  return token;
+}
 test('marcar una hoja despierta basta; curación, utilidad y actores dormidos no son choques',async()=>{
   const a=actor(),b=actor();const wf=flujo(a,b);assert.equal(tecnicaChocable(wf.item,wf.activity),true);
   assert.equal(tecnicaChocable(agregar(b,'forma-andar')),false);assert.equal(tecnicaChocable(agregar(b,'pulso-cerrar')),false);
@@ -34,10 +43,31 @@ test('recibir, técnica inexistente y grado manipulado no gastan energía ni can
     foundry.applications.api.DialogV2.wait=async()=>eleccion;const wf=flujo(a,b);await V._prueba.choqueAutomatico(wf);assert.equal(wf.targets.size,1);
   }assert.equal(V.estado(b).valor,antes);
 });
-test('Sustitución se resuelve primero y evita tanto el choque como el daño contra ese token',async()=>{
-  const a=actor(),b=actor();agregar(b,'forma-sustitucion');agregar(b,'fuego-aliento');const wf=flujo(a,b);wf.attackRoll={total:99,isCritical:false};
+test('Sustitución se resuelve primero, confirma objeto, mueve al token y evita el daño contra ese objetivo',async()=>{
+  const a=actor(),b=actor();agregar(b,'forma-sustitucion');agregar(b,'fuego-aliento');const token=prepararEscenaSustitucion(b);const wf=flujo(a,b);wf.attackRoll={total:99,isCritical:false};
   const pasos=[];foundry.applications.api.DialogV2.wait=async cfg=>{pasos.push(cfg.window.title);return 'forma-sustitucion';};
-  await V._prueba.enfrentamientoAutomatico(wf);assert.equal(wf.targets.size,0);assert.equal(pasos.length,1);assert.match(pasos[0],/defiendes/);
+  await V._prueba.enfrentamientoAutomatico(wf);assert.equal(wf.targets.size,0);assert.equal(pasos.length,1);assert.match(pasos[0],/defiendes/);assert.equal(token.document.x,100);
+});
+test('Sustitución cancelada o sin token activo no consume Verbe ni reacción',async()=>{
+  const b=actor();agregar(b,'forma-sustitucion');const antes=V.estado(b).valor;
+  assert.equal(await V.usarDefensa(b,'forma-sustitucion',{grado:1}),false);
+  assert.equal(V.estado(b).valor,antes);assert.equal(V.estado(b).reaccionUsada,false);
+});
+test('Sustitución: Sustitución con trampa/control no aumenta distancia; solo la mejora de distancia lo hace',async()=>{
+  const b=actor();agregar(b,'forma-sustitucion');
+  V.estado(b).cultivos={'forma-sustitucion':{mejoras:['sust-control']}};
+  const token=prepararEscenaSustitucion(b,{primera:200,segunda:100});
+  assert.equal(await V.usarDefensa(b,'forma-sustitucion',{grado:1}),true);
+  assert.equal(token.document.x,100);
+});
+test('las técnicas Imparables no se interceptan ni se ofrecen como contratécnicas, y su precio es inevitable',async()=>{
+  const built=construirShinobi({id:'prueba-imparable',nombre:'Pulso imparable',rama:'sangre',g:4,tipo:'attack',alcance:18,dano:'force',texto:'Prueba de una técnica que no puede detenerse mediante choque.',origen:'prueba local',pagina:7,imparable:true,precioImparable:{agotamiento:1}},D);
+  const meta=built.item.flags['ecos-frontera'].verbe;assert.equal(meta.imparable,true);assert.equal(meta.precioImparable.agotamiento,1);
+  const a=new MockActor(11,{valor:100,principal:'sangre',rangos:{sangre:3}}),b=actor();const item=new MockItem(built.item,a);a.items.push(item);
+  assert.equal(tecnicaChocable(item),true);assert.equal(V._prueba.opcionesChoque(a).some(o=>o.id==='prueba-imparable'),false);
+  let preguntas=0;foundry.applications.api.DialogV2.wait=async()=>{preguntas++;return 'recibir';};
+  await V._prueba.choqueAutomatico({actor:a,item,activity:Object.values(item.system.activities)[0],targets:new Set([{actor:b,name:b.name}])});assert.equal(preguntas,0);
+  await V._prueba.aplicarPrecioImparable(a,meta);assert.equal(a.system.attributes.exhaustion,1);
 });
 test('flujo nativo pausa su continuación y conserva el coste ya pagado cuando el choque anula',async()=>{
   const a=actor(),b=actor();agregar(b,'fuego-aliento');const wf=flujo(a,b);game.user.targets=wf.targets;
