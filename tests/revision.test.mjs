@@ -44,6 +44,12 @@ test('Sustitución mide centro a centro e intercambia coordenadas',()=>{
   const a={center:{x:50,y:50},document:{id:'a',parent:escena,x:0,y:0,width:1,height:1}};
   const b={center:{x:250,y:50},document:{id:'b',parent:escena,x:200,y:0,width:1,height:1}};
   assert.equal(medirDistanciaSustitucion(a,b,{tamanoCuadricula:100,distanciaCuadricula:5}),10);
+  // Foundry aplica la regla diagonal de la escena (equidistante, alternante, etc.).
+  let puntosMedidos;
+  const grid={measurePath:puntos=>{puntosMedidos=puntos;return {distance:5,euclidean:Math.sqrt(50)};}};
+  const diagonal={center:{x:150,y:150},document:{id:'diag',parent:escena,x:100,y:100,width:1,height:1}};
+  assert.equal(medirDistanciaSustitucion(a,diagonal,{tamanoCuadricula:100,distanciaCuadricula:5,grid}),5);
+  assert.deepEqual(puntosMedidos,[{x:50,y:50},{x:150,y:150}]);
   assert.deepEqual(coordenadasIntercambio(a,b,100),[{_id:'a',x:200,y:0},{_id:'b',x:0,y:0}]);
   const shape={contains:(x,y)=>x<200};
   assert.equal(puntoFueraDeArea({shape},b,100),true);
@@ -57,6 +63,10 @@ test('Sustitución mide centro a centro e intercambia coordenadas',()=>{
   assert.equal(puntoFueraDeArea(plantillaPequena,b,100),false);
   const plantillaApi={testPoint:p=>p.x>225&&p.x<275&&p.y>20&&p.y<80};
   assert.equal(puntoFueraDeArea(plantillaApi,b,100),false);
+  const solapeFino={testPoint:p=>p.x>=99.2&&p.x<=100&&p.y>=45&&p.y<=55};
+  const tokenAlBorde={document:{id:'edge',x:0,y:0,width:1,height:1}};
+  assert.equal(puntoFueraDeArea(solapeFino,tokenAlBorde,100),false,'incluye los extremos del rectángulo y detecta solapes estrechos');
+  assert.equal(puntoFueraDeArea({},tokenAlBorde,100),false,'sin API geométrica no se asume que el objeto esté fuera del área');
 });
 test('ni un corto ni una cadena de cortos regenera más dados que un largo, en todos los niveles y ajustes',()=>{
   for(let n=1;n<=20;n++)for(const modo of ['cuarto','mitad','todos']) {
