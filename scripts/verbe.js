@@ -1084,13 +1084,18 @@ export function previsualizarUso(actor, meta, grado = Number(meta?.g) || 0, {rep
   const costo = costoUso(actor, meta, grado, { infusion: meta.infusion }) + extra;
   const acceso = accesoShinobi(meta, contextoShinobi(actor), true);
   if (!acceso.ok) return { ...acceso, costo };
-  const precioForzoso = prepararPrecioForzoso(meta, actor, e);
+  const pgBase = meta.costoPG?Math.max(1,Number(meta.costoPG)-sumaEf(actor,ef=>ef.costoPGMenos)):0;
+  const hpActual = sistema.pg(actor).valor;
+  if (pgBase && hpActual <= pgBase) return { ok:false, costo, motivo:`Necesita más de ${pgBase} PG para pagar este esfuerzo sin caer.` };
+  const actorPrecio = { ...actor, system: { ...actor.system, attributes: { ...actor.system?.attributes,
+    hp: { ...actor.system?.attributes?.hp, value: hpActual - pgBase } } } };
+  const precioForzoso = prepararPrecioForzoso(meta, actorPrecio, e);
   if (!precioForzoso.ok) return { ...precioForzoso, costo };
   const aprendido=permisoAprendido(actor,meta);if(!aprendido.ok)return {...aprendido,costo};
   if(grado>meta.g){const accesoElevado=accesoObtencion({...meta,g:grado},{nivel:nivelDe(actor),dotes:dotesActivas(actor)});if(!accesoElevado.ok)return {...accesoElevado,costo};}
   const cuota=permisoCuota(grado,{nivel:nivelDe(actor),dotes:dotesActivas(actor),usados:e.cuotasPoder});
   if(!cuota.ok)return {...cuota,costo};
-  if (replica && (grado>capacidadReplicas(actor) || !efectoV(actor,"replicas") || e.accionReplicaUsada)) return {ok:false,costo,motivo:"No hay acción de réplicas disponible o supera el grado permitido."};
+  if (replica && (meta.irrefutable || grado>capacidadReplicas(actor) || !efectoV(actor,"replicas") || e.accionReplicaUsada)) return {ok:false,costo,motivo:"No hay acción de réplicas disponible o supera el grado permitido."};
   const item = itemsDe(actor, meta.id)[0];
   const turno=choque?{ok:true}:permisoTurno(grado,{combate:game.combat?.started?(game.combat.id??"combate"):null,estado:e.turnoTecnicas,reaccion:item?.system.activation?.type==="reaction",replica,maximo:maxAccionesVerbe(actor),adicional:gastoVerbe(tecnicaPorId(meta.id,actor)?.t??item?.system?.activation?.type)==="adicional"});if(!turno.ok)return {...turno,costo};
   const permiso = evaluarGasto({ valor: Number(replica?e.reservaReplicas:e.valor) || 0, costo, limite: replica?0:limiteNegativo(actor), grado,
