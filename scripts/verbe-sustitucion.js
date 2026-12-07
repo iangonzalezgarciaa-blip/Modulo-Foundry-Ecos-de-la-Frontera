@@ -16,9 +16,18 @@ const idEscena = doc => doc?.parent?.id ?? doc?.sceneId ?? null;
 const num = (v, fallback = 1) => Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : fallback;
 
 /** Mide distancia centro a centro en las unidades de la cuadrícula. */
-export function medirDistanciaSustitucion(usuario, objeto, { tamanoCuadricula = 100, distanciaCuadricula = 5 } = {}) {
-  const a = usuario?.center, b = objeto?.center;
+export function medirDistanciaSustitucion(usuario, objeto, { tamanoCuadricula = 100, distanciaCuadricula = 5, grid = null } = {}) {
+  const a = usuario?.center ?? centroToken(usuario, tamanoCuadricula);
+  const b = objeto?.center ?? centroToken(objeto, tamanoCuadricula);
   if (!a || !b || !(tamanoCuadricula > 0) || !(distanciaCuadricula > 0)) return Infinity;
+  // Foundry calcula la distancia de acuerdo con la cuadrícula y su regla diagonal activa.
+  // Esto también respeta cuadrículas hexagonales y cuadrículas sin casillas.
+  if (typeof grid?.measurePath === "function") {
+    try {
+      const medida = Number(grid.measurePath([{ x: a.x, y: a.y }, { x: b.x, y: b.y }])?.distance);
+      if (Number.isFinite(medida)) return medida;
+    } catch { /* Usa la medición geométrica de respaldo en entornos sin cuadrícula funcional. */ }
+  }
   return Math.hypot(b.x - a.x, b.y - a.y) / tamanoCuadricula * distanciaCuadricula;
 }
 
@@ -91,11 +100,15 @@ export function puntoFueraDeArea(plantilla, objeto, tamanoCuadricula = 100) {
     const p = typeof area?.toLocal === "function" ? area.toLocal({ x, y }) : { x, y };
     return shape.contains(p.x, p.y);
   };
-  // Sample the full footprint, not merely the token centre. This fails closed if the
-  // object edge still intersects the area (including a small overlap at one side).
-  const paso = Math.max(2, Math.min(12, tamanoCuadricula / 8));
-  for (let y = y0; y <= y0 + h + 0.01; y += paso) {
-    for (let x = x0; x <= x0 + w + 0.01; x += paso) {
+  // Sample the full footprint, not merely the token centre. Calculate the divisions
+  // first so the last sample always touches the right and bottom edges. A 4 px maximum
+  // interval prevents a narrow overlap at an edge from slipping between samples.
+  const paso = Math.max(1, Math.min(4, tamanoCuadricula / 25));
+  const nx = Math.max(1, Math.ceil(w / paso)), ny = Math.max(1, Math.ceil(h / paso));
+  for (let iy = 0; iy <= ny; iy++) {
+    const y = y0 + h * iy / ny;
+    for (let ix = 0; ix <= nx; ix++) {
+      const x = x0 + w * ix / nx;
       if (contiene(x, y)) return false;
     }
   }
