@@ -68,6 +68,44 @@ test('las técnicas Imparables del catálogo no se interceptan ni se ofrecen com
   await V._prueba.choqueAutomatico({actor:a,item,activity:Object.values(item.system.activities)[0],targets:new Set([{actor:b,name:b.name}])});assert.equal(preguntas,0);
   await V._prueba.aplicarPrecioImparable(a,meta);assert.equal(a.system.attributes.exhaustion,1);
 });
+
+test('Imparable cobra su precio completo dentro del consumo, antes de resolver el ataque',()=>{
+  const a=actor(),item=agregar(a,'forma-sustitucion');
+  const meta=item.getFlag('ecos-frontera','verbe');
+  Object.assign(meta,{imparable:true,precioImparable:{agotamiento:2}});
+  const usageConfig={},updates={};
+  assert.notEqual(V.alConsumir({item,actor:a},usageConfig,{},updates),false);
+  assert.equal(updates.actor['system.attributes.exhaustion'],2);
+  assert.deepEqual(usageConfig.ecosVerbe.precioImparable,{antes:0,cantidad:2,despues:2});
+  assert.equal(a.system.attributes.exhaustion,0,'Foundry aplica el paquete de cambios devuelto por el hook');
+});
+
+test('Imparable no trunca el precio para caber en Agotamiento ni permite que el GM lo omita',()=>{
+  const a=actor(),item=agregar(a,'forma-sustitucion');
+  const meta=item.getFlag('ecos-frontera','verbe');
+  Object.assign(meta,{imparable:true,precioImparable:{agotamiento:2}});
+  a.system.attributes.exhaustion=5;
+  const updates={};
+  assert.equal(V.alConsumir({item,actor:a},{},{},updates),false);
+  assert.equal(updates.actor,undefined,'rechaza el uso sin cobrar una parte del precio');
+
+  a.system.attributes.exhaustion=0;
+  const originalGM=game.user.isGM;
+  game.user.isGM=true;
+  try {
+    assert.equal(V.alConsumir({item,actor:a},{consume:false},{},{}),false);
+  } finally {
+    game.user.isGM=originalGM;
+  }
+});
+
+test('el ayudante Imparable tampoco recorta un precio que excedería el máximo',async()=>{
+  const a=actor(),meta={precioImparable:{agotamiento:2}};
+  a.system.attributes.exhaustion=5;
+  assert.equal(await V._prueba.aplicarPrecioImparable(a,meta),false);
+  assert.equal(a.system.attributes.exhaustion,5);
+});
+
 test('flujo nativo pausa su continuación y conserva el coste ya pagado cuando el choque anula',async()=>{
   const a=actor(),b=actor();agregar(b,'fuego-aliento');const wf=flujo(a,b);game.user.targets=wf.targets;
   let continuaciones=0;const ac={...wf.activity,item:wf.item,actor:a,_triggerSubsequentActions:async()=>continuaciones++};
