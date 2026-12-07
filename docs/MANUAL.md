@@ -367,7 +367,7 @@ No se marcan Tiles, dibujos ni imágenes del fondo: el objeto debe tener un toke
 
 La dote **Sustitución amplia** permite responder a un área dañina si el señuelo queda completamente fuera de la plantilla. El coste añade 2 Verbe. Si cualquier parte de la huella del señuelo sigue dentro del área, no aparecerá como opción válida. El señuelo pasa a ser el objetivo del lanzamiento y recibe el efecto solo si el tipo de efecto puede afectarlo.
 
-**Sustitución con trampa** sigue pendiente de una definición mecánica precisa; no presupongas un daño, explosión ni efecto automático por haber aprendido esa dote.
+**Sustitución con trampa** (nivel 5, 3 Trazos) se puede preparar al elegir el señuelo contra un ataque directo. En el flujo con Midi-QOL, si ese ataque impacta al señuelo y el atacante está a 5 ft o menos, la trampa se dispara: salvación de Destreza contra la CD del Verbe del defensor; recibe 2d6 de fuerza, mitad si tiene éxito, y queda Derribado hasta el final de su próximo turno si falla. Solo afecta al atacante, nunca a los demás objetivos. El uso se consume al dispararse y se renueva con un Descanso Corto; si el ataque falla o el atacante está fuera del radio, no se consume. El flujo nativo de dnd5e sin Midi-QOL no ofrece el selector automático: el DM aplica la misma regla manualmente y registra el uso.
 
 
 ## 5 ter. Técnicas irrefutables y sacrificios
