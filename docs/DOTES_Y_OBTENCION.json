@@ -4283,7 +4283,7 @@
         "tecnicas": [],
         "dm": false
       },
-      "automatizacion": "Beneficio de mesa salvo integración específica indicada en el panel."
+      "automatizacion": "Actividad nativa, coste, uso diario y efecto registrados. La recuperación consume el presupuesto breve cuando lo indica."
     },
     {
       "id": "legado-thalos-1-3",
