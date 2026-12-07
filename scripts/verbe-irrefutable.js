@@ -35,7 +35,7 @@ export function validarPrecioForzoso(meta = {}) {
 export function prepararPrecioForzoso(meta, actor, estadoVerbe = {}) {
   const validacion = validarPrecioForzoso(meta);
   if (!validacion.ok) return validacion;
-  if (!validacion.aplica) return { ok: true, cambios: {}, registro: null };
+  if (!validacion.aplica) return { ok: true, aplica: false, cambios: {}, registro: null };
   const p = validacion.precio;
   const cantidad = Number(p.cantidad ?? 1);
   if (p.tipo === "pg") {
