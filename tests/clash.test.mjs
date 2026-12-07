@@ -205,10 +205,14 @@ test('3.90: el control hostil sin daño puede chocar; utilidades, mejoras propia
   const controlManual=make('control-manual',[],{refs:false});
   controlManual.flags['ecos-frontera'].verbe.controlHostil=true;
   assert.equal(tecnicaChocable(controlManual),true,'puede declararse un control hostil resuelto en mesa sin ActiveEffect');
+  const shinobiSinMarca=make('shinobi-sin-control',[],{refs:false});
+  shinobiSinMarca.flags['ecos-frontera'].verbe.shinobi=true;
+  assert.equal(tecnicaChocable(shinobiSinMarca),false,'ser shinobi no convierte toda salvación sin daño en ofensiva');
   const controlIlusorio=D.tecnicas.find(t=>t.id==='velo-cuervos-sonados');
   if(controlIlusorio){
     assert.equal(controlIlusorio.item.flags['ecos-frontera'].verbe.shinobi,true);
-    assert.equal(tecnicaChocable(agregar(actor(),controlIlusorio.id)),true,'las técnicas shinobi de salvación sin daño incluyen el control resuelto en mesa');
+    assert.equal(actividadControlHostil(controlIlusorio.item,Object.values(controlIlusorio.item.system.activities)[0]),true);
+    assert.equal(tecnicaChocable(agregar(actor(),controlIlusorio.id)),true,'la ceguera ilusoria relativa al usuario sigue siendo un control hostil manual');
   }
   const buffPropio=make('mejora-propia',['invisible'],{self:true});
   assert.equal(tecnicaChocable(buffPropio),false);
