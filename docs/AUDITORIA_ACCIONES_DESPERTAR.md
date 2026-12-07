@@ -7,7 +7,7 @@
 
 Despertar el Verbe **no concede una Acción de D&D adicional ni una acción de combate universal nueva**. Las acciones normales siguen siendo las del sistema D&D5e y las que el personaje ya obtiene por clase, rasgos, equipo y conjuros.
 
-El despertar instala una economía de uso propia del Verbe, añade el rasgo explicativo **El Verbe** y concede la dote innata universal **Moneda al Verbe**. El linaje y su fuerza pueden añadir pasivos específicos, pero no son acciones normales comunes a todos los personajes.
+El despertar instala una economía de uso propia del Verbe, añade el rasgo explicativo **El Verbe** y entrega cinco dones innatos universales: **Sentido del Verbe**, **Cuerpo despierto**, **Aliento del Verbe**, **Paso del Verbe** y **Moneda al Verbe**. Los cuatro primeros ya están en la lista base `D.innatos`; la expansión 3.34 añade Moneda al Verbe. Los cinco cuestan 0 Trazos y se clasifican como Don. El linaje y su fuerza pueden añadir pasivos específicos aparte de esos dones comunes.
 
 ## 2. Qué recibe el personaje al despertar
 
@@ -18,9 +18,17 @@ En `despertar(actor, opciones)`, el módulo:
 - inicializa la reserva en cero y tira los dados que falten según nivel; solo queda llena si el DM marca expresamente `lleno`;
 - crea o actualiza **El Verbe**, el rasgo de hoja que explica la reserva, su recuperación y dónde consultar técnicas y panel.
 
-La expansión actual del catálogo agrega a `D.innatos` únicamente `moneda-al-verbe`. Su dote cuesta 0 Trazos y se entrega al despertar; `asegurarRasgos` también la repone sin coste a personajes de versiones anteriores que ya habían despertado. No encontré otra asignación de `D.innatos` en los generadores actuales.
+La lista base `D.innatos` contiene `innato-sentido`, `innato-cuerpo`, `innato-aliento` e `innato-paso`; `tools/expand-334.mjs` añade `moneda-al-verbe`. `asegurarRasgos` concede todos los IDs de esa lista sin coste y también los repone a personajes de versiones anteriores que ya habían despertado.
 
-**Moneda al Verbe** permite romper una Moneda Antigua para recuperar Verbe: la ficha define 2 × competencia, o 3 × con **Mano para las monedas**. El botón está junto a la barra de Verbe. En combate, la recarga gasta una **Acción Verbe** además de la Moneda; fuera de combate no consume esa acción. No crea una Acción de D&D ni una actividad de ataque gratuita.
+| Don innato | Integración visible en la cobertura | Qué debe entenderse |
+|---|---|---|
+| Sentido del Verbe | Texto/mesa | Es un don de base; la dote posterior **Sentir el Verbe** lo exige como requisito y se compra aparte. |
+| Cuerpo despierto | `sobreCD` | Su efecto modifica el umbral/CD del sobreesfuerzo según el catálogo. Cuerpo despierto II y III son mejoras entrenables de nivel 3 y 7. |
+| Aliento del Verbe | `aliento` | Hook de recuperación al gastar realmente un Dado de Golpe; comparte el presupuesto breve. Los niveles II/III son mejoras, no dones automáticos. |
+| Paso del Verbe | Texto/mesa | Don de base; las versiones II/III son mejoras entrenables. Su efecto de partida se explica en la dote y se resuelve en mesa. |
+| Moneda al Verbe | Botón de recurso | Rompe una Moneda Antigua para recuperar Verbe (2 × competencia; 3 × con Mano para las monedas). En combate consume una Acción Verbe; fuera de combate no. |
+
+Los cinco cuestan 0 Trazos y se clasifican como Don. **Moneda al Verbe** no crea una Acción de D&D ni una actividad de ataque gratuita; consume el recurso separado de acción Verbe cuando se usa en combate.
 
 ## 3. Linaje, familia y dones: no confundir con acciones universales
 
