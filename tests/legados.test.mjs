@@ -74,8 +74,9 @@ test('Dhoren: Dios de los guardianes protege una salvación de un aliado con cos
   assert.match(d.texto,/9 m o menos/);
   assert.match(d.texto,/debe usar el nuevo resultado/);
   assert.match(d.texto,/trampas, derrumbes, venenos/);
+  assert.match(d.automatizacion,/Beneficio de mesa|En la mesa/i,'la mejora sigue confirmada por el DM, no se etiqueta como automática');
   const original=D.dotes.find(x=>x.id==='legado-dhoren-3-3');
-  assert.doesNotMatch(original.texto,/GUARDIÁN IRREFUTABLE/,'el overlay no altera el catálogo base');
+  assert.doesNotMatch(original.texto,/GUARDIÁN DEL UMBRAL/,'el overlay no altera el catálogo base');
   const texto=d.texto;
   aplicarMejorasHereditarias(datos);
   assert.equal(d.texto,texto,'el overlay es idempotente');
