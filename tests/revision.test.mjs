@@ -18,7 +18,9 @@ test('Sustitución tiene 3 m de base y solo sust-distancia amplía el alcance',(
   assert.equal(alcanceSustitucion({mejoras:['sust-distancia']}),15);
   assert.equal(alcanceSustitucion({mejoras:['sust-distancia','sust-control']}),15);
   assert.equal(alcanceSustitucion({mejoras:['sust-distancia','sust-distancia','sust-control']}),20);
-  assert.equal(alcanceSustitucion({mejoras:['sust-distancia','sust-distancia','sust-distancia']}),25);
+  assert.equal(alcanceSustitucion({mejoras:['sust-distancia','sust-distancia','sust-distancia']}),20,'ignora mejoras históricas o alteradas por encima del tope entrenable de dos');
+  assert.equal(alcanceSustitucion({mejoras:4}),20,'la compatibilidad con el contador numérico antiguo también respeta el tope');
+  assert.equal(alcanceSustitucion({mejoras:['sust-distancia','sust-distancia','sust-control'],lejana:true}),30,'Sustitución lejana conserva su alcance propio');
   assert.equal(alcanceSustitucion({mejoras:['sust-control'],lejana:true}),30);
 });
 
