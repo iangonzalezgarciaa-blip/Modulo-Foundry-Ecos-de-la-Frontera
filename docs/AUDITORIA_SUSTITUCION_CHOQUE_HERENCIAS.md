@@ -380,3 +380,14 @@ El árbol Dhoren era uno de los candidatos menos transformadores en su rama de G
 La protección también aplica fuera de combate a trampas, derrumbes, venenos y otros peligros que exigen salvación. No concede inmunidad, no evita el daño si la nueva salvación falla, no modifica una salvación que ya se resolvió y no puede usarse varias veces en el mismo efecto. La reacción de D&D y el coste de Verbe impiden que se convierta en una protección de grupo permanente.
 
 Se aplica como capa de catálogo en memoria a `legado-dhoren-3-3` para no modificar manualmente `data/verbe.txt` cifrado. El número y los requisitos de las once dotes de Dhoren se conservan. La dote sigue siendo una facultad de mesa que el DM confirma al concederla; el módulo no ejecuta la repetición de salvación automáticamente.
+
+
+---
+
+## 11. Refuerzo puntual del legado Cazador
+
+El último escalón **Rostro devuelto** (`legado-cazador-3-3`) conserva su vínculo con el rostro cosechado y gana una función de persecución sobrenatural clara: una vez por Descanso Largo, el heredero puede vincular durante una hora a una criatura cuyo rostro haya visto de cerca o a quien porte el rostro cosechado que haya reconocido. Mientras la presa permanezca en el mismo plano, conoce su dirección y una distancia aproximada, aunque cambie de forma, apariencia o identidad.
+
+El vínculo no revela coordenadas exactas, no concede visión ni permite atacar a través de cobertura. No atraviesa viajes planares ni defensas que bloqueen expresamente la adivinación o el rastreo sobrenatural; el cazador sí sabe que el rastro quedó bloqueado. De ese modo, el don es útil en persecución, infiltración y búsqueda narrativa, pero no convierte al cazador en un radar que localiza cualquier criatura.
+
+La mejora se aplica en la capa de catálogo en memoria. Se conservan coste de 4 Trazos, nivel 13, sangre Plena, requisito del escalón anterior y concesión manual del DM. No se crean efectos ni rastreo automático en Foundry: el DM confirma el vínculo, su objetivo y su duración. La prueba comprueba límites, requisitos e idempotencia del texto.
