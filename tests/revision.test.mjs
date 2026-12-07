@@ -4,12 +4,22 @@ import { MockActor, MockItem, resetEnvironment, events, settings } from './helpe
 import { readCatalog } from '../tools/catalog.mjs';
 import { presupuestoCorto, recuperacionDGLarga, ajustarRecuperacionDG } from '../scripts/rest-core.js';
 import { opcionesCultivo } from '../scripts/verbe-training.js';
+import { alcanceSustitucion } from '../scripts/verbe-334.js';
 import { FORMULARIO_UNIVERSAL } from '../scripts/verbe-authoring.js';
 import * as V from '../scripts/verbe.js';
 const D = readCatalog(), tec = id => D.tecnicas.find(t=>t.id===id);
 beforeEach(()=>{resetEnvironment();V.usarDatos(D,'activo');});
 const aprenderGratis = async (a,id)=>{await V.aprender(a,tec(id),{gratis:true});return a.items.find(i=>i.getFlag('ecos-frontera','verbe')?.id===id);};
 const formulario = patch=>({...FORMULARIO_UNIVERSAL,nombre:'Hilo de prueba',efecto:'Una técnica de prueba con resolución concreta.',dadosN:0,tirada:'ninguna',...patch});
+
+test('Sustitución solo gana distancia con la mejora sust-distancia',()=>{
+  assert.equal(alcanceSustitucion({mejoras:[]}),5);
+  assert.equal(alcanceSustitucion({mejoras:['sust-control']}),5);
+  assert.equal(alcanceSustitucion({mejoras:['sust-distancia']}),10);
+  assert.equal(alcanceSustitucion({mejoras:['sust-distancia','sust-control']}),10);
+  assert.equal(alcanceSustitucion({mejoras:['sust-distancia','sust-distancia','sust-control']}),15);
+  assert.equal(alcanceSustitucion({mejoras:['sust-control'],lejana:true}),30);
+});
 
 test('ni un corto ni una cadena de cortos regenera más dados que un largo, en todos los niveles y ajustes',()=>{
   for(let n=1;n<=20;n++)for(const modo of ['cuarto','mitad','todos']) {
