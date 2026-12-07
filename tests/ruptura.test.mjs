@@ -1,8 +1,58 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { tramoVD, bonoDefensa, bonoDefensaNPC, defensaSugerida, defensaDe, defensasActivasDe, fichaPuedeTenerDefensas, npcPuedeTenerDefensas, efectosDefensaNPC, efectoDefensa, efectoBrechaManual, efectoRuptura, brechaSeProlonga, cabeRuptura, ESTADOS_RUPTURA, BRECHA, GRIETA, QUEBRADO } from '../scripts/ruptura.js';
+import { tramoVD, bonoDefensa, bonoDefensaNPC, defensaSugerida, defensaDe, defensasActivasDe, fichaPuedeTenerDefensas, npcPuedeTenerDefensas, efectosDefensaNPC, efectoDefensa, efectoBrechaManual, efectoRuptura, brechaSeProlonga, cabeRuptura, ESTADOS_RUPTURA, BRECHA, GRIETA, QUEBRADO, claveTurnoPresion, puedePresionThalos, reservarPresionThalos, aplicarPresionThalos } from '../scripts/ruptura.js';
 import { pideDefensa, esAccionBasica, textoAmenaza, seSalva } from '../scripts/defensa-pedida.js';
 import { ACCIONES_PLANAS, datosRasgosComunes } from '../scripts/acciones-comunes.js';
+
+test('3.90 · Presión solo puede activarse una vez en el turno del usuario y con Agua', async () => {
+  const combate = {
+    id: 'combate-presion',
+    started: true,
+    round: 2,
+    combatant: { id: 'combatant-thalos', actor: { id: 'thalos-presion' } }
+  };
+  const turno = claveTurnoPresion(combate, 'thalos-presion');
+  assert.equal(turno, 'combate-presion:2:combatant-thalos');
+  assert.equal(claveTurnoPresion(combate, 'otro-actor'), null, 'no se activa en el turno de otra criatura');
+  assert.equal(claveTurnoPresion({ ...combate, started: false }, 'thalos-presion'), null, 'no se activa fuera de combate');
+
+  const requisitos = { dotes: ['legado-thalos-2-2'], naturaleza: 'agua', hayDano: true, turno };
+  assert.equal(puedePresionThalos(requisitos), true);
+  assert.equal(puedePresionThalos({ ...requisitos, ultimoTurno: turno }), false, 'no se repite en el mismo turno');
+  assert.equal(puedePresionThalos({ ...requisitos, naturaleza: 'fuego' }), false, 'no mejora una técnica de otro elemento');
+  assert.equal(puedePresionThalos({ ...requisitos, hayDano: false }), false, 'no se activa si no hay impacto con daño');
+  assert.equal(puedePresionThalos({ ...requisitos, dotes: [] }), false, 'requiere el legado de Presión');
+  assert.equal(puedePresionThalos({ ...requisitos, turno: null }), false, 'requiere un turno activo');
+
+  const actor = {
+    id: 'thalos-presion-reserva',
+    uuid: 'Actor.thalos-presion-reserva',
+    isOwner: true,
+    flags: {},
+    getFlag(scope, key) { return this.flags[scope]?.[key]; },
+    async setFlag(scope, key, value) {
+      this.flags[scope] ??= {};
+      this.flags[scope][key] = value;
+    }
+  };
+  assert.equal(reservarPresionThalos({ actor, ...requisitos }), true, 'el primer impacto reserva el turno');
+  assert.equal(reservarPresionThalos({ actor, ...requisitos }), false, 'un segundo objetivo del mismo golpe no consume otra activación');
+  const siguiente = { ...requisitos, turno: 'combate-presion:2:combatant-thalos-siguiente' };
+  assert.equal(reservarPresionThalos({ actor, ...siguiente }), true, 'se renueva cuando llega el siguiente turno del actor');
+});
+
+test('3.90 · Presión aplica Desequilibrado al blanco y respeta la propiedad del actor', async () => {
+  const llamadas = [];
+  const objetivo = {
+    isOwner: true,
+    async toggleStatusEffect(id, opciones) { llamadas.push([id, opciones]); }
+  };
+  assert.equal(await aplicarPresionThalos(objetivo), true);
+  assert.deepEqual(llamadas, [['desequilibrado', { active: true }]]);
+
+  const ajeno = { isOwner: false, async toggleStatusEffect() { throw new Error('no debe ejecutarse'); } };
+  assert.equal(await aplicarPresionThalos(ajeno), false);
+});
 
 test('3.28 · las defensas suben por tramo de VD y no existen bajo VD ½', () => {
   assert.equal(tramoVD(0.25), -1); assert.equal(tramoVD(0.5), 0); assert.equal(tramoVD(4), 0); assert.equal(tramoVD(5), 1); assert.equal(tramoVD(16), 2); assert.equal(tramoVD(20), 3);
