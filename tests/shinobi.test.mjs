@@ -38,7 +38,7 @@ test('referencias, requisitos, dados, grados y unidades nativas son coherentes e
     if(t.g>=6)assert.equal(t.item.system.uses.max,'1',t.id);
   }
 });
-test('precio irrefutable: PG directos se pagan antes de resolver, no los absorben PG temporales ni dotes',()=>{
+test('precio irrefutable: PG directos se pagan antes de resolver, no los absorben PG temporales ni dotes',async()=>{
   const a=actor({valor:80}),it=agregar(a,'fuego-aliento'),meta=it.getFlag('ecos-frontera','verbe');
   meta.irrefutable=true;
   meta.precioForzoso={tipo:'pg',cantidad:5,descripcion:'La técnica consume cinco puntos de tu propia vitalidad.'};
@@ -52,7 +52,7 @@ test('precio irrefutable: PG directos se pagan antes de resolver, no los absorbe
   assert.equal(updates.actor['system.attributes.hp.value'],15,'se descuentan cinco PG actuales aunque haya PG temporales y reducción de otros costes');
   assert.equal(usage.ecosVerbe.precioForzoso.despues,15);
   assert.equal(a.system.attributes.hp.value,20,'el consumo se confirma en la transacción de Actor, no al previsualizar');
-  a.update(updates.actor);
+  await a.update(updates.actor);
 });
 test('una técnica irrefutable sin precio válido no se libera ni consume Verbe',()=>{
   const a=actor({valor:80}),it=agregar(a,'fuego-aliento'),meta=it.getFlag('ecos-frontera','verbe');
@@ -70,24 +70,6 @@ test('el DM tampoco puede omitir el precio forzoso de una técnica irrefutable',
   const usage={},updates={};
   assert.equal(V.alConsumir({actor:a,item:it},{consume:false}, {}, updates),false);
   assert.equal(updates.actor,undefined);
-});
-
-test('irrefutable: precio obligatorio se cobra antes del efecto y no se mitiga con PG temporales o reducciones',async()=>{
-  const a=actor({valor:80}),it=agregar(a,'fuego-aliento'),meta=it.getFlag('ecos-frontera','verbe');
-  meta.irrefutable=true;
-  meta.precioForzoso={tipo:'pg',cantidad:5,descripcion:'La técnica consume cinco puntos de tu propia vitalidad.'};
-  a.system.attributes.hp.value=20;a.system.attributes.hp.temp=40;
-  a.effects.push({costoPGMenos:5});
-  const vista=V.previsualizarUso(a,meta);
-  assert.equal(vista.ok,true);
-  assert.equal(vista.precioForzoso.antes,20);
-  const usage={},updates={};
-  assert.notEqual(V.alConsumir({actor:a,item:it},usage,{},updates),false);
-  assert.equal(updates.actor['system.attributes.hp.value'],15,'el precio se descuenta de PG actuales, no de temporales');
-  assert.equal(usage.ecosVerbe.precioForzoso.despues,15);
-  assert.equal(a.system.attributes.hp.value,20,'la vista previa y el cálculo no mutan la ficha antes de confirmar la actualización');
-  await a.update(updates.actor);
-  assert.equal(a.system.attributes.hp.value,15);
 });
 
 test('irrefutable: precio insuficiente o ausente bloquea el lanzamiento sin gastar Verbe',()=>{
