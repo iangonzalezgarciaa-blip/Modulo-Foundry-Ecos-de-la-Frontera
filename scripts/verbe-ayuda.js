@@ -8,7 +8,7 @@ export const ETAPAS_JUGADOR = {
       "Aprende técnicas de una sola rama, de grado 0 y 1 (las más simples: un golpe reforzado, un salto, un sentido).",
       "Gasta Trazos para aprender y Verbe para usar. Su reserva al despertar es su dado más su modificador de CON."],
     noPuede: ["Abrir una segunda rama.", "Descubrir su naturaleza (fuego, agua, viento, tierra o rayo): eso empieza en Practicante.", "Técnicas de grado 2 o más."],
-    mesa: "En combate tiene 1 o 2 trucos por pelea; el resto lo hace con D&D. Es la etapa para un personaje que recién empieza a entrenar." },
+    mesa: "Como su reserva aún es pequeña, suele reservarla para 1 o 2 técnicas importantes por combate; el resto lo resuelve con las acciones normales de D&D. Es una orientación de uso, no un límite de 1 o 2 técnicas por encuentro: mandan la reserva disponible, los costes y las acciones Verbe por turno." },
   2: { titulo: "Practicante", resumen: "Entrena con guía y empieza a encontrar su forma.",
     puede: ["Hasta dos ramas.", "Técnicas hasta grado 3.", "Entrenar para descubrir su naturaleza (desde nivel 5, o nivel 3 con rango Entrenado en Forma): cuesta Trazos, días y una prueba de Control."],
     noPuede: ["Una tercera rama.", "Técnicas de grado 4 o más."],
