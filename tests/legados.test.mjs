@@ -63,7 +63,7 @@ test('3.31 · los desplegables nuevos se explican y avisan si la familia no es d
 });
 
 test('Dhoren: Dios de los guardianes protege una salvación de un aliado con coste, reacción y límite claros',()=>{
-  assert.deepEqual(IDS_MEJORAS_HEREDITARIAS,['legado-dhoren-3-3']);
+  assert.deepEqual([...IDS_MEJORAS_HEREDITARIAS].sort(),['legado-cazador-3-3','legado-dhoren-3-3']);
   const datos={dotes:structuredClone(D.dotes)};
   aplicarMejorasHereditarias(datos);
   const d=datos.dotes.find(x=>x.id==='legado-dhoren-3-3');
