@@ -22,42 +22,53 @@ Archivos inspeccionados:
 
 ---
 
-## 1. Sustitución: defectos comprobados
+## 1. Estado real de Sustitución y puntos pendientes
 
-### 1.1 No se intercambia con un objeto
+La primera inspección de esta auditoría describió incorrectamente tres defectos (intercambio, geometría de área y validación del señuelo). Al volver al código actual de la rama, confirmé que **esas tres partes ya están implementadas**. Quedan aquí documentadas para no duplicar trabajo.
 
-La ficha de lectura de `forma-sustitucion` dice que el personaje cambia su posición por un objeto válido y que el ataque golpea al objeto. En la implementación, después de pagar, `usarDefensaInterno` llama a `moverLibre`. Esta función abre la elección de una casilla libre dentro de un radio; no selecciona un objeto, no comprueba que exista y no intercambia la posición del personaje con él.
+### 1.1 El intercambio físico ya está implementado
 
-Consecuencia: el texto narra una sustitución física, pero la mecánica implementada se comporta como un desplazamiento gratuito de reacción.
+`usarDefensaInterno` resuelve el señuelo elegido, valida las dos posiciones y usa `scene.updateEmbeddedDocuments("Token", intercambio)` para intercambiar la posición del personaje con la del objeto. Si falla el guardado del coste o del uso de la reacción, intenta restaurar las posiciones originales y elimina los efectos temporales creados durante ese proceso.
 
-### 1.2 Sustitución amplia no comprueba que se salga del área
+En los flujos Midi-QOL y nativo, `redirigirBlanco` reemplaza al token original por el token señuelo en las listas de objetivos del lanzamiento. Así, la técnica puede continuar contra los demás objetivos y el impacto se dirige al señuelo.
 
-`defenderArea` detecta una plantilla de área con salvación de Destreza y ofrece la dote `sustitucion-amplia`. Si el personaje acepta, se le excluye de la resolución del área. No se comprueba la geometría del área, la posición del objeto sustituto ni que el punto de llegada quede fuera de la plantilla.
+### 1.2 Sustitución amplia ya comprueba la geometría de la plantilla
 
-Consecuencia: la dote puede evitar por completo el efecto aunque el desplazamiento disponible no permita abandonar la zona. También restringe la detección a áreas con salvación de Destreza, lo cual confunde la lógica de una sustitución espacial con una salvación de Destreza.
+`defenderArea` exige una plantilla de área y una actividad con daño no curativo. Con la dote `sustitucion-amplia`, el selector solo muestra señuelos cuya huella completa queda fuera del área; después intercambia los tokens y redirige el objetivo al objeto.
 
-### 1.3 El objeto no se valida
+No se limita a áreas con salvación de Destreza. La dote añade un recargo de 2 Verbe al coste de la Sustitución. Si el señuelo permanece dentro de la plantilla, no aparece como opción válida.
 
-La comprobación actual calcula un alcance y lo muestra en el aviso, pero no valida:
-- que el objeto exista en la escena;
-- que esté dentro de alcance;
-- que sea inerte y no una criatura;
-- que no esté sostenido, equipado o siendo transportado;
-- que su tamaño sea igual o menor al del usuario;
-- que la posición intercambiada sea legal y esté libre;
-- que el objeto pueda recibir el efecto que se dirige contra el usuario.
+### 1.3 Validación del señuelo y herramienta del DM ya existen
 
-### 1.4 Las mejoras de cultivo se mezclan
+La función `validarSustituto` exige:
+- un token distinto del usuario y marcado por el DM con `ecos-frontera.senueloSustitucion`;
+- una ficha NPC sin propietario jugador y con puntos de golpe;
+- que no sea un token incorporado al combate;
+- que ambos tokens estén en la misma escena;
+- tamaño igual o menor que el del usuario;
+- distancia dentro del alcance y un intercambio espacial posible, sin superposición ni salida de los límites de la escena.
 
-En `usarDefensaInterno`, el valor enviado a `alcanceSustitucion` es el número total de mejoras cultivadas. Eso incluye `sust-control`, cuya descripción reduce el recargo de Verbe, no aumenta el alcance. El aviso de alcance sí cuenta solamente `sust-distancia`.
+La herramienta del DM ya está en la barra de Tokens: **«Marcar/desmarcar objeto señuelo para Sustitución»** (`ecosSenuelo`, registrada en `scripts/main.js`). El DM selecciona exactamente un token de escenografía; el botón comprueba que tenga ficha NPC y PG, y alterna la marca. Por tanto, no hace falta crear otra herramienta para marcar objetos.
 
-Consecuencia: la mejora de control puede conceder por error +5 ft de movimiento. Debe pasarse exclusivamente el número de mejoras `sust-distancia`.
+Limitación deliberada actual: el señuelo debe ser un token con ficha NPC y PG; una imagen del mapa, Tile, dibujo o pieza de escenografía sin ficha no puede recibir un impacto de dnd5e y no se admite como sustituto.
 
-### 1.5 Dotes existentes y automatización
+### 1.4 Defectos reales corregidos en esta continuación
 
-Existen tres dotes específicas: `sustitucion-amplia`, `sustitucion-lejana` y `sustitucion-trampa`. También existen mejoras de cultivo `sust-distancia` y `sust-control`.
+**Medición de distancia:** antes se calculaba una distancia euclidiana simple y se ignoraban las reglas diagonales de la escena. Ahora se utiliza `canvas.grid.measurePath` cuando está disponible y se convierten las unidades de la escena a pies, que es la unidad del alcance de Sustitución. Se admiten pies, metros, kilómetros, centímetros, milímetros, pulgadas, yardas y millas. Las etiquetas de unidades personalizadas se interpretan como pies.
 
-Las tres dotes se documentan como beneficios de mesa sin una implementación específica suficiente para verificar sus efectos completos. La lógica actual sí reconoce la dote amplia para habilitar el flujo de áreas y la lejana para aumentar el alcance, pero no verifica el objeto ni el destino. La dote con trampa no tiene una consecuencia operacional comprobable en este flujo.
+**Bordes de áreas:** antes el muestreo de la huella podía dejar espacios entre puntos, en especial en un borde estrecho. Ahora divide cada lado de la huella en intervalos de hasta 4 píxeles e incluye siempre los cuatro extremos. Si no hay una API geométrica válida para conocer el área, la función falla de forma segura y no considera al objeto fuera de ella.
+
+Se añadieron regresiones para las reglas de medición de Foundry, escenas métricas, escenas en pies, diagonales y solapes estrechos en el límite del área.
+
+### 1.5 Dotes y automatización aún por definir
+
+La lógica de Sustitución ya consume dos dotes:
+- `sustitucion-amplia`: habilita la sustitución para áreas compatibles, después de comprobar que el señuelo esté completamente fuera de la plantilla.
+- `sustitucion-lejana`: extiende el alcance máximo a 30 ft (unos 9 m).
+
+La dote `sustitucion-trampa` está registrada como «Texto/mesa» en la cobertura del catálogo. No encontré una lectura mecánica de esa dote en el flujo actual de sustitución; no voy a inventar qué debe hacer. Antes de automatizarla, hay que recuperar su descripción canónica del catálogo y concretar disparador, resultado, coste, límites y contrajuego.
+
+La mejora `sust-distancia` es la única que amplía el alcance: +5 ft por mejora, con el tope de 30 ft. `sust-control` reduce el recargo por diferencia de grado, no añade distancia. La función y su prueba de regresión ya separan ambas mejoras.
 
 ---
 
