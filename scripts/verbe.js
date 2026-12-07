@@ -5078,7 +5078,7 @@ function sustitutosSustitucion(actor, { targetTokenId = null, templateId = null,
   return canvas.tokens.placeables.filter(objeto => {
     if (objeto === objetivo || objeto.id === objetivo.id) return false;
     const distancia = medirDistanciaSustitucion(objetivo, objeto, {
-      tamanoCuadricula: canvas.grid.size, distanciaCuadricula: canvas.scene?.grid?.distance || 5
+      tamanoCuadricula: canvas.grid.size, distanciaCuadricula: canvas.scene?.grid?.distance || 5, grid: canvas.grid
     });
     const valido = validarSustituto({
       usuario: objetivo, objeto, distanciaFt: distancia, alcanceFt: alcance,
