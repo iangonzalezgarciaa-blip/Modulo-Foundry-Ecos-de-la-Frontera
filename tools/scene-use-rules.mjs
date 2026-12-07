@@ -14,6 +14,8 @@ export function clasificarTecnica(t) {
 
   const explicitoCombate = /en combate\s*:/i.test(texto);
   const explicitoFuera = /fuera de combate\s*:/i.test(texto);
+  // La auditoría debe reconocer la misma segunda lectura que el jugador ve en la ficha.
+  const aplicacionTactica = texto.includes("[aplicacion tactica]");
   const actividadCombate = activities.some(a =>
     ["attack", "save", "damage", "heal"].includes(a.type) ||
     (a.damage?.parts?.length ?? 0) > 0 ||
@@ -22,9 +24,10 @@ export function clasificarTecnica(t) {
 
   return {
     combate: explicitoCombate || actividadCombate || COMBATE.test(texto),
-    fuera: explicitoFuera || FUERA.test(texto),
+    fuera: explicitoFuera || aplicacionTactica || FUERA.test(texto),
     explicitoCombate,
     explicitoFuera,
+    aplicacionTactica,
     actividades: [...new Set(activities.map(a => a.type).filter(Boolean))]
   };
 }
