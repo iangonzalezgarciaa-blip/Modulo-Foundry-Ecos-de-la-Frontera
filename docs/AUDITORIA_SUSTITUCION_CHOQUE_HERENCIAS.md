@@ -279,3 +279,57 @@ En la rama `audit/sustitucion-choque-herencias-2026-12-06` se corrigió un error
 **GitHub Actions — Validación completa aprobada** en el commit `cf2c24d9139740f826f03fd12ae02c8e3ff0f5dd`. El flujo terminó con éxito: expansión del catálogo, tests, `npm run check`, documentación, balance, vista previa UI, auditorías textual y de progresión/escena, y empaquetado.
 
 La CI no prueba el uso interactivo en una mesa Foundry real. El intercambio con objetos y la geometría de Sustitución amplia siguen pendientes de prueba real.
+
+
+---
+
+## 8. Choque: implementación actual y huecos para los poderes irrefutables
+
+### 8.1 Qué permite chocar hoy
+
+`scripts/verbe-clash.js` exige que la actividad sea `attack`, `save` o `damage` y que declare partes de daño no curativo. También exige acción o acción adicional, que el poder no sea ritual ni una división de Verbe y que la técnica no esté marcada como Sello sin choque.
+
+La misma exigencia aparece para los conjuros de D&D en `conjuroChocable`.
+
+**Hueco:** una técnica hostil de control que solo pide salvación y aplica Apresado, Cegado, Hechizado, Derribado, Incapacitado u otra condición, pero no causa daño, no puede entrar al choque. El texto general de «choque entre técnicas ofensivas» no comunica esta exclusión. La futura regla debe decidir que los efectos hostiles de control también puedan chocar, sin abrir esa ventana a curaciones, utilidades, rituales ni mejoras sobre uno mismo.
+
+### 8.2 Qué compara el choque hoy
+
+`resolverChoque(A, B)` recibe nombre, naturaleza y grado. La comparación solo considera:
+- ventaja del ciclo elemental;
+- ajuste clásico o regla de potencia;
+- Control del Verbe como desempate.
+
+No recibe una marca de herencia, un atributo de penetración, una categoría irrefutable ni un coste corporal obligatorio. `opcionesChoque` enumera todas las técnicas que pasan el filtro común; no distingue linajes o facultades únicas.
+
+Por tanto, **hoy no existe una técnica que el sistema clasifique como irrefutable**. Una ficha puede describir un efecto extraordinario, pero el código no le da prioridad en la ventana de choque.
+
+### 8.3 Ventanas que deben mantenerse separadas
+
+El orden de la implementación es:
+1. defensa contra ataque directo;
+2. Sustitución amplia en áreas compatibles con la comprobación actual;
+3. choque de técnicas.
+
+La futura propiedad «irrefutable» debe saltarse exclusivamente el punto 3, no borrar las defensas espaciales, la cobertura, la línea de visión, el alcance, la inmunidad pertinente o la posibilidad de salir de un área antes de que se resuelva. En especial, no debe convertir un efecto de área en un impacto garantizado contra quien ya está fuera de su geometría.
+
+### 8.4 Regla propuesta para irrefutable
+
+Añadir una propiedad declarada en los metadatos de la técnica, independiente del grado, el daño y el campo `rara`:
+- `normal`: usa el choque ordinario;
+- `irrefutable`: no admite una contratécnica ni una anulación por choque.
+
+Una técnica irrefutable debe contener un **precio forzoso y cerrado**, declarado en la propia ficha. Ese precio:
+- se cobra cuando el usuario libera la técnica, antes de preguntar por el choque;
+- ocurre aunque el blanco evite legalmente el efecto, esté fuera de alcance o el efecto falle;
+- no puede reducirse, transferirse, sustituirse por otra reserva ni evitarse con otra técnica;
+- no se cura ni se borra antes de que se aplique;
+- debe ser proporcional a la magnitud, grado, alcance y frecuencia de la facultad.
+
+La ficha también debe declarar qué sí puede evitar la consecuencia ofensiva: distancia, cobertura, ruptura previa de Concentración, salir del área, inmunidad concreta o condición física que impida que alcance al objetivo. «Irrefutable» significa que no se puede cancelar con el choque; no significa que el objetivo no pueda estar fuera de su alcance.
+
+### 8.5 Ejemplo de precedente, no de implementación nueva
+
+`arcilla-cero` ya demuestra una idea correcta de sacrificio real: es un desenlace ritual de grado 11, ligado a Detonación y a un hito, y la muerte del usuario no puede pagarse con un clon ni con otra reserva. Sin embargo, al ser ritual y de resolución de historia, no sirve todavía como ejemplo de un ataque ofensivo que el choque no pueda anular.
+
+No debe marcarse una técnica ofensiva existente como irrefutable solo porque sea de sangre, divina o rara. Primero hay que escoger las facultades concretas, escribir su coste inevitable y añadir pruebas que demuestren que ese coste ocurre incluso cuando la técnica no alcanza al blanco.
