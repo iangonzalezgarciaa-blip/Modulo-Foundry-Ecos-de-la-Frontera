@@ -60,9 +60,9 @@ test('Sustitución: Sustitución con trampa/control no aumenta distancia; solo l
   assert.equal(token.document.x,100);
 });
 test('las técnicas Imparables sobreviven a hojas antiguas, no se interceptan y cobran el precio en la transacción',async()=>{
-  const tec=V.tecnicaPorId('umbral-puerta-colapso'),meta=tec.item.flags['ecos-frontera'].verbe;
+  const tec=V.tecnicaPorId('forma-tierra-puno-montana'),meta=tec.item.flags['ecos-frontera'].verbe;
   assert.equal(meta.imparable,true);assert.equal(meta.precioImparable.agotamiento,1);
-  const a=actor(),b=actor();Object.assign(V.estado(a),{principal:'umbral',rangos:{umbral:3},nats:['fuego']});
+  const a=actor(),b=actor();Object.assign(V.estado(a),{nats:['tierra'],canalizada:{id:tec.id,lista:true}});
   const legacyData=V.datosItem(a,tec);delete legacyData.flags['ecos-frontera'].verbe.imparable;delete legacyData.flags['ecos-frontera'].verbe.precioImparable;
   const item=new MockItem(legacyData,a);a.items.push(item);
   assert.equal(V._prueba.esImparable(item),true,'la ficha antigua se reconoce por su ID canónico');
