@@ -14,6 +14,10 @@ function valoresEstado(efecto) {
 /** Solo cuenta los efectos que la actividad declara aplicar a su objetivo, nunca un efecto propio. */
 export function actividadControlHostil(item, actividad) {
   if(actividad?.type!=='save')return false;
+  const metaItem=item?.getFlag?.('ecos-frontera','verbe') ?? item?.flags?.['ecos-frontera']?.verbe;
+  // El generador marca de forma explícita los controles cuya consecuencia se resuelve en mesa
+  // y por ello no necesita ActiveEffect (p. ej., ceguera ilusoria relativa al usuario).
+  if(metaItem?.controlHostil===true)return true;
   const refs=Array.isArray(actividad.effects)?actividad.effects:[];
   if(!refs.length)return false;
   const efectos=Array.isArray(item?.effects)?item.effects:[];
