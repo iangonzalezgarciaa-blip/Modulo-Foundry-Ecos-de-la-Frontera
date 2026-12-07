@@ -43,6 +43,12 @@ No basta con decir «puede servir para otras cosas». La ficha debe dar uno o va
 7. **Relevancia en más de un nivel.** El escalado debe mejorar números o alcance conforme a las reglas existentes, sin conceder facultades nuevas por elevar una técnica salvo que su progresión lo indique.
 8. **No obligar a usarla.** La técnica debe ser atractiva en su contexto sin hacer que todas las demás opciones de la rama parezcan inferiores.
 
+## Lectura de la etiqueta «Aplicación táctica»
+
+La etiqueta `[APLICACIÓN TÁCTICA]` significa que el catálogo en ejecución ya muestra una segunda lectura para la ficha. La auditoría automática la cuenta como señal de uso fuera de combate para no volver a marcar la misma técnica por una limitación del analizador de vocabulario.
+
+La etiqueta **no certifica por sí sola** que la aplicación esté bien equilibrada ni que resuelva cualquier escena. La revisión humana sigue comprobando si el ejemplo es concreto, si deriva del efecto principal y si conserva objetivo, alcance, acción, coste, duración, materiales y riesgos. Si la nota es vaga o contradice la ficha, la técnica permanece pendiente aunque tenga la etiqueta.
+
 ## Prueba editorial para cada ficha
 
 Antes de dar por aprobada una técnica, responder:
