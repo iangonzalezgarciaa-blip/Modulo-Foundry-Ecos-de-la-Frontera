@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readCatalog } from '../tools/catalog.mjs';
-import './helpers/foundry.mjs';
-import { textoForzarse, alcanceSustitucion, piesEscape, pruebaEscape, usaManos } from '../scripts/verbe-334.js';
+import { MockActor, resetEnvironment } from './helpers/foundry.mjs';
+import * as V from '../scripts/verbe.js';
+import { textoForzarse, alcanceSustitucion, piesEscape, pruebaEscape, usaManos, recargarConMoneda } from '../scripts/verbe-334.js';
 const D = readCatalog();
+test.beforeEach(() => { resetEnvironment(); V.usarDatos(D, 'activo'); });
 
 test('3.34 · forzarse explica la CD, el Agotamiento y cómo recuperarse', () => {
   const t = textoForzarse({ nombre: 'Golpe hondo', valor: 1, despues: -2, limite: -6, grado: 2, agotamiento: 1, recDia: 4 });
@@ -27,4 +29,31 @@ test('3.34 · catálogo: un escape por rama, la Moneda al Verbe es innata, lo qu
   assert.ok(D.innatos.includes('moneda-al-verbe'));
   assert.equal(D.dotes.find(d => d.id === 'moneda-al-verbe').trazos, 0);
   assert.match(D.tecnicas.find(t => t.id === 'cuerpo-sombra-danzante').texto, /no gasta tu movimiento/);
+});
+
+test('3.34 · recargar con Moneda aborta si la Acción Verbe deja de estar libre antes del cobro', async () => {
+  const actor = new MockActor(5, { dotes: ['moneda-al-verbe'], valor: 5 });
+  game.combat = { started: true, id: 'combate', combatants: [{ actor, actorId: actor.id }] };
+
+  // Simula que otra operación consume la Acción Verbe entre la vista previa del botón
+  // y el gasto transaccional. turnoVerbe lee el contador dos veces; gastarAccionVerbe lo lee después.
+  const getFlag = actor.getFlag.bind(actor);
+  let lecturas = 0;
+  actor.getFlag = (mod, key) => {
+    const actual = getFlag(mod, key);
+    if (mod !== 'ecos-frontera' || key !== 'verbe' || !actual) return actual;
+    return {
+      ...actual,
+      get turnoTecnicas() {
+        lecturas += 1;
+        return { combate: 'combate', acciones: lecturas <= 2 ? 0 : 1, adicionales: 0, mayores: 0 };
+      }
+    };
+  };
+
+  const resultado = await recargarConMoneda(actor);
+  assert.equal(resultado, false, 'la recarga se cancela cuando no se pudo pagar la Acción Verbe');
+  assert.equal(actor.system.currency.soul, 1, 'no se consume la Moneda Antigua');
+  assert.equal(V.estado(actor).valor, 5, 'no se recupera Verbe sin pagar');
+  assert.equal(lecturas, 3, 'la tercera lectura representa la comprobación transaccional');
 });
