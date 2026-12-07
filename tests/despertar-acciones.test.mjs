@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readCatalog } from '../tools/catalog.mjs';
+import { tipoDote } from '../scripts/verbe-entreno.js';
 import { ACCIONES_BASICAS } from '../scripts/accion-estandar.js';
 import { accionesVerbePorTurno, permisoTurno } from '../scripts/verbe-progression.js';
 import { ETAPAS_JUGADOR } from '../scripts/verbe-ayuda.js';
@@ -8,15 +9,18 @@ import { pasoInicial, progresoHTML } from '../scripts/verbe-ui.js';
 
 test('el único don universal de despertar del catálogo actual es Moneda al Verbe',()=>{
   const D=readCatalog();
-  assert.deepEqual(D.innatos,['moneda-al-verbe']);
-  const d=D.dotes.find(x=>x.id==='moneda-al-verbe');
-  assert.ok(d);
-  assert.equal(d.innato,true);
-  assert.equal(d.cat,'innatos');
-  assert.equal(d.trazos,0);
-  assert.match(d.texto,/2 × tu competencia/);
-  assert.match(d.texto,/3 × con Mano para las monedas/);
-  assert.match(d.texto,/en combate gasta tu acción Verbe/);
+  const innatos=['innato-sentido','innato-cuerpo','innato-aliento','innato-paso','moneda-al-verbe'];
+  assert.deepEqual(D.innatos,innatos);
+  for(const id of innatos){
+    const d=D.dotes.find(x=>x.id===id);
+    assert.ok(d, `existe el don universal ${id}`);
+    assert.equal(d.trazos,0,`${id}: no cuesta Trazos al despertar`);
+    assert.equal(tipoDote(d),'don',`${id}: se clasifica como don, no como dote entrenada`);
+  }
+  const moneda=D.dotes.find(x=>x.id==='moneda-al-verbe');
+  assert.match(moneda.texto,/2 × tu competencia/);
+  assert.match(moneda.texto,/3 × con Mano para las monedas/);
+  assert.match(moneda.texto,/en combate gasta tu acción Verbe/);
 });
 
 test('las acciones universales de D&D son un menú aparte, no dones del Verbe',()=>{
