@@ -333,3 +333,10 @@ La capa se aplica tanto al cargar el catálogo como después de reconstruirlo co
 ### Prueba y cobertura de las 169 notas tácticas
 
 El módulo aplica una segunda lectura a 82 técnicas `vida-` y a 87 técnicas ofensivas/de control (169 en total). La capa es idempotente y las pruebas comprueban que las notas no modifiquen Actividades, ActiveEffects, grado, alcance, activación o metadatos de uso. La nota no es una nueva autorización para cambiar objetivos ni una regla para dañar cualquier objeto.
+
+
+## Auditoría cruzada del catálogo efectivo
+
+El generador de `AUDITORIA_USOS_EN_ESCENA.md` aplica ahora `aplicarDobleUso` antes de clasificar. Por tanto, la señal «fuera de combate» reconoce la etiqueta `[APLICACIÓN TÁCTICA]` que ya recibe el jugador, en lugar de inspeccionar solo el texto base cifrado. Esto evita volver a marcar como ausente una segunda lectura que sí existe en ejecución.
+
+La etiqueta se cuenta como **señal editorial**, no como aprobación automática: el criterio humano sigue verificando que el uso sea concreto, coherente con la técnica y limitado por objetivo, alcance, acción, coste, duración, materiales y riesgos. Las técnicas anotadas que aún sean vagas o contradigan su ficha deben seguir revisándose individualmente.
