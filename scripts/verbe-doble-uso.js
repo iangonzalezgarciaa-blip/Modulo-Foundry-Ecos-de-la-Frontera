@@ -87,12 +87,109 @@ const USOS_TACTICOS = Object.freeze({
   "vida-sello-etiqueta-almacen":"Identifica botiquines, bultos o suministros propios para evitar confusiones durante una evacuación."
 });
 
+/**
+ * Segunda función contextual para ataques y controles sin efecto persistente.
+ * El uso fuera del combate se limita al blanco, objeto, materia o situación que describe cada técnica.
+ * No cambia su actividad nativa ni concede una bonificación.
+ */
+const USOS_TACTICOS_OFENSIVOS = Object.freeze({
+ "forma-punta":"En entrenamiento, permite practicar precisión con una punta de energía sobre un blanco preparado. Contra un objeto real, el DM comprueba antes si puede ser alcanzado y dañado por esa fuerza.",
+ "fuego-brasa":"Puede encender un combustible ordinario expuesto o servir para practicar el control de una llama. No prende cualquier material, no atraviesa recipientes y conserva el daño y los riesgos de fuego.",
+ "fuego-soplo":"Puede despejar humo ligero o probar la dirección de una corriente caliente durante una preparación. No ventila habitaciones cerradas ni sustituye una prueba para apagar un incendio.",
+ "viento-filo":"Puede cortar una cuerda o tela expuesta si el material y el ataque permiten dañarla. No atraviesa una puerta ni corta cualquier material automáticamente.",
+ "tierra-guijarro":"Puede probar la fragilidad de una piedra suelta o retirar un pequeño obstáculo cuando el DM confirme que puede recibir ese impacto.",
+ "rayo-chispazo":"Sirve para practicar precisión eléctrica o descargar un blanco de entrenamiento preparado. No abre cerraduras electrónicas ni desactiva máquinas automáticamente.",
+ "rayo-aguja":"Puede perforar un material blando y expuesto si el ataque y las reglas de objetos lo permiten. No atraviesa armaduras, muros o cerraduras por defecto.",
+ "velo-punzada":"Puede formar parte de un ejercicio supervisado de defensa mental o de una distracción ilusoria en una escena de infiltración. El objetivo conserva la salvación y el límite de la técnica.",
+ "velo-revuelta":"Puede distraer brevemente a un guardia o interrumpir una tarea no peligrosa si la salvación y el efecto descrito se aplican; no obtiene confesiones ni obediencia.",
+ "velo-espejos":"Puede ocultar una ruta de retirada o proteger una maniobra de rescate mediante la ilusión ya descrita. No vuelve invisibles a los aliados ni altera sus posiciones reales.",
+ "mirada-madre-mandar":"Puede resolver una escena onírica o una comunicación con un soñador cuando la ficción ya lo permita. No convierte la técnica en control social ni sustituye el consentimiento.",
+ "sello-cauce":"Puede contener o desviar un flujo concreto que cumpla el tipo de fenómeno descrito. No sella cualquier magia, criatura o puerta solo por tocarla.",
+ "sello-circulo":"Puede delimitar un área de custodia o preparación cuando el círculo y sus anclas se puedan colocar físicamente. No crea una barrera universal ni encierra objetivos que no cumplan sus requisitos.",
+ "sello-encierro":"Puede mantener contenido un objetivo o una manifestación dentro de los requisitos del sello mientras el grupo evacua el lugar. No funciona como prisión permanente ni ignora la ruptura del ancla.",
+ "sello-peso":"Puede inmovilizar un objeto o una pieza de equipo solo si el texto de la técnica permite afectar ese tipo de blanco. No aumenta la gravedad de una zona ni deja a alguien atrapado sin salvación.",
+ "sello-traba":"Puede bloquear temporalmente un mecanismo o cierre que coincida con el objetivo descrito. No convierte el sello en una llave maestra ni supera cerraduras mágicas ajenas.",
+ "sello-encierro-menor":"Puede asegurar por poco tiempo una zona de almacenaje o mantener contenida una amenaza menor que cumpla sus requisitos. El DM determina el anclaje y las vías de ruptura.",
+ "pulso-gris":"Puede servir como práctica de precisión anatómica sobre un blanco de entrenamiento. No se usa como tratamiento ni como una forma segura de detener el pulso de un paciente.",
+ "hilo-viva":"Puede controlar una marioneta o mecanismo preparado en una demostración, reparación o tarea escénica. No concede una segunda acción ni control permanente de una criatura.",
+ "quietud-bosque":"Puede crear una ventana segura para acercarse o examinar a una criatura dormida cuando el efecto y la salvación se apliquen. No impone el sueño ni autoriza manipular a alguien sin consecuencias.",
+ "rastro-esconde":"Puede ayudar a localizar una voz o una señal oculta durante una búsqueda o vigilancia. No revela automáticamente la identidad ni atraviesa cualquier barrera.",
+ "rastro-traves":"Puede investigar un recinto o una ruta escuchando a través de un límite físico dentro de las condiciones de la técnica. No revela criaturas silenciosas ni lo que la barrera aísla por completo.",
+ "familia-mente-saltar":"Puede obtener información perceptiva o hablar desde la perspectiva de un objetivo durante una escena de investigación si se cumplen contacto, salvación y riesgo de la técnica. No borra consecuencias ni permite actuar sin límite.",
+ "forma-esfera":"Sirve para practicar concentración y control de energía sobre un blanco de entrenamiento. No se convierte en explosión de área ni daña automáticamente estructuras grandes.",
+ "forma-cuerda":"Puede ayudar a sujetar o tensar un objeto que pueda ser alcanzado por la cuerda. No ata criaturas sin la salvación, prueba o condición que indique la ficha.",
+ "fuego-dedos":"Puede encender un combustible expuesto o demostrar precisión de llama. No funde cerraduras, metales o barreras sin resolver antes su resistencia.",
+ "agua-gota":"Puede golpear o desplazar una pieza ligera y expuesta cuando el DM determine que el impacto puede afectarla. No crea agua potable ni llena recipientes por sí sola.",
+ "agua-burbuja":"Puede aislar o contener una pequeña muestra o un objeto compatible durante una tarea de campo, si su objetivo coincide con la ficha. No protege a una criatura de cualquier ambiente.",
+ "viento-silbido":"Puede emitir una señal audible para coordinar una guardia o probar la respuesta acústica de un paso. No transmite mensajes secretos ni obliga a seguir el sonido.",
+ "rayo-estatica":"Puede comprobar si un objeto conductor está cargado o demostrar control eléctrico sobre un blanco preparado. No identifica circuitos ni altera tecnología automáticamente.",
+ "velo-cansancio":"Puede distraer a un centinela o facilitar una retirada al producir el cansancio descrito si falla la salvación. No convence automáticamente ni obliga a abandonar el puesto.",
+ "velo-tiempo-lento":"Puede crear una percepción ralentizada para una demostración o una escena de negociación tensa, conservando exactamente su duración y su salvación. No concede tiempo real adicional.",
+ "velo-hacia-dentro":"Puede abrir una escena de introspección o entrenamiento mental pactado con un voluntario. No revela recuerdos privados que la técnica no describa ni obliga a compartirlos.",
+ "sello-ancla":"Puede fijar una pieza o un punto de referencia cuando el blanco cumpla la condición de anclaje. No inmoviliza a cualquier criatura ni evita que se rompa el soporte.",
+ "sello-grilletes":"Puede contener una amenaza capturada durante una evacuación o custodia si el blanco falla la salvación y el sello tiene anclaje. No sustituye vigilancia ni tratamiento de una presa.",
+ "sello-pulso-detenido":"Puede detener la manifestación concreta que indica la técnica durante su duración. No es anestesia, estabilización médica ni permiso para realizar cirugía sin riesgo.",
+ "pulso-nervio":"Puede interrumpir una función motora concreta durante una intervención de contención si el objetivo falla la salvación. No cura, anestesia ni inmoviliza de forma permanente.",
+ "hilo-dardo":"Puede practicar puntería o cortar un hilo/cordón expuesto si el blanco material es válido. No añade una segunda tirada ni manipula mecanismos delicados automáticamente.",
+ "hilo-en-el-otro":"Puede ayudar a controlar una marioneta o un cuerpo preparado durante una demostración bajo sus condiciones. No permite dominar a una persona fuera de la salvación o del límite escrito.",
+ "familia-sombra-imita":"Puede distraer a un guardia o simular un movimiento para proteger una retirada. No genera una copia física ni engaña a todos los sentidos automáticamente.",
+ "mirada-moneta-equilibrar":"Puede ayudar a resolver una escena de deuda o balance entre fuerzas cuando el efecto ya identifique a sus objetivos. No crea riqueza ni elimina contratos por conveniencia.",
+ "sello-nombre":"Puede formar parte de un procedimiento de custodia o identificación espiritual si el objetivo cumple los requisitos del sello. No revela nombres verdaderos ni información privada sin la resolución de la técnica.",
+ "hilo-ultimo-titiritero":"Puede ejecutar una demostración avanzada de marionetismo o mantener un cuerpo preparado en una escena de historia. No concede acciones, recursos o voluntades adicionales.",
+ "velo-cuervos-sonados":"Puede ocultar tu silueta a un observador durante una retirada o una infiltración individual. La ceguera sigue siendo relativa a ti; los demás conservan sus sentidos.",
+ "velo-desorden-mental":"Puede forzar a un objetivo hostil a desperdiciar o desviar una acción durante una custodia peligrosa, respetando la salvación y la prohibición de órdenes suicidas. No obliga a atacar a un aliado en una escena social.",
+ "cuerpo-noche-ultima":"Es una técnica de remate y sacrificio: fuera del combate su lugar razonable es una demostración ritual o un último recurso contra un blanco de entrenamiento bajo supervisión. La consecuencia mortal de la Octava Puerta no se elimina.",
+ "cuerpo-ciento-veintiocho":"Puede servir para enseñar anatomía energética y precisión sobre un blanco de práctica. El recargo de Verbe solo se aplica al objetivo válido descrito; no se convierte en diagnóstico ni tratamiento.",
+ "cuerpo-palma-rompe":"Puede impactar una losa o un obstáculo frágil si el DM confirma que el material puede recibir el golpe. No ignora armadura ni destruye una estructura completa automáticamente.",
+ "cuerpo-bombardeo-mariposa":"Puede probar la potencia del modo de mariposa contra un blanco preparado. Conserva sus requisitos, coste y riesgos corporales; no se convierte en una herramienta de demolición segura.",
+ "quietud-golpe-sapo":"Puede emplearse en un ejercicio de alcance de energía natural o contra un obstáculo frágil que pueda recibir el impacto. No aumenta su alcance ni concede daño de área.",
+ "quietud-esfera-sabia":"Puede practicar la forma de energía natural o golpear un blanco inerte válido. Mantiene el contacto, el modo sabio y el coste de la ficha.",
+ "quietud-esfera-sabia-mayor":"Puede usarse para entrenar una forma ampliada o retirar un obstáculo material que resista ese impacto. No afecta una zona ni multiplica los blancos.",
+ "quietud-esfera-sabia-colosal":"Es adecuada para una demostración supervisada de fuerza o para despejar una obstrucción material de tamaño compatible. Su radio de daño no aumenta por el tamaño aparente.",
+ "hilo-decapitadora":"Puede cortar una pieza de hierro o una estructura metálica expuesta si el DM resuelve su dureza y puntos de golpe. La reparación de la espada sigue limitada al efecto de la técnica.",
+ "hilo-espada-gemela":"Puede adoptar forma de martillo o filo para golpear una pieza de prueba o un obstáculo vulnerable. La energía almacenada y la acción se pagan según la ficha.",
+ "hilo-colmillos-rayo":"Puede cortar o probar un material conductor expuesto si el DM considera que el blanco puede recibir ese tipo de ataque. Las dos hojas siguen siendo un solo ataque.",
+ "hilo-rompedefensas":"Puede evaluar una defensa física o romper un muro vulnerable si la escena y la materia lo permiten. No ignora CA, resistencias o armaduras mágicas por defecto.",
+ "sello-torii":"Puede reforzar un sello de huésped durante una escena de contención o traslado. Solo actúa sobre el vínculo energético, no paraliza físicamente al huésped.",
+ "sello-cuerda-palabra":"Puede apoyar el inicio de un sellado mostrando la palabra vinculada al blanco bajo la resolución del DM. No revela contraseñas, almas verdaderas ni información privada.",
+ "mirada-orbe-atraer":"Puede sacar a una criatura de una zona peligrosa o acercarla a una posición de custodia si hay un espacio libre. La salvación y los obstáculos siguen importando; no arrastra a través de paredes.",
+ "sangre-varro-sauce":"Puede servir como práctica del control óseo o para cortar un material compatible en un ejercicio supervisado. No crea armas permanentes ni recursos gratuitos.",
+ "sangre-detonacion-contacto":"Puede detonar sobre un blanco de entrenamiento o una superficie frágil al contacto si el DM confirma que puede dañarla. Conserva el riesgo de la herencia y no se activa a distancia.",
+ "umbral-kamui-corte":"Puede abrir una costura en un objeto o barrera solo cuando el objetivo y la trayectoria permitan el corte descrito. No atraviesa cualquier muro ni evita defensas espaciales.",
+ "vasija-bomba":"Es una descarga de gran riesgo; su uso fuera de combate se limita a un blanco de entrenamiento o una obstrucción aislada con zona evacuada y autorización del DM. Se aplican daño, área y peligro completos.",
+ "vasija-gudodama-golpe":"Puede moldear la esfera en bastón o cuchilla para una demostración o contra un objeto material compatible. No añade ataques por esfera ni ignora defensas especiales.",
+ "vasija-esfera-magnetica":"Puede dejar su fórmula sobre una pieza metálica u objeto compatible si la actividad permite ese objetivo. No sella automáticamente una entidad ni altera cualquier mecanismo.",
+ "forma-esfera-viento":"Puede practicar una forma cortante o seccionar un material expuesto susceptible al daño. No convierte la esfera en un área ni permite cortar obstáculos fuera de alcance.",
+ "cuerpo-dos-esferas":"Sirve como ejercicio coordinado de ambas manos o para impactar un blanco de práctica grande. Sigue siendo una sola acción y una tirada.",
+ "hilo-esferas-orbitales":"Puede demostrar control de varias esferas como una única formación o golpear una pieza de prueba. No concede a cada esfera acciones independientes.",
+ "cuerpo-chidori":"Puede perforar un blanco de práctica o una obstrucción puntual después de recorrer la trayectoria requerida. No elimina el riesgo de la carga ni ignora CA.",
+ "cuerpo-raikiri":"Puede probar un corte eléctrico de precisión contra un blanco de entrenamiento u objeto compatible. Mantiene la necesidad de alcanzar el objetivo y sus requisitos de acceso.",
+ "forma-colmillo-tormenta":"Puede demostrar alcance y precisión en un blanco de práctica distante. No atraviesa paredes ni convierte el ataque en una descarga sobre varios objetivos.",
+ "forma-esfera-colosal":"Puede servir para entrenar un impacto de gran potencia o golpear una obstrucción material compatible. El tamaño visual no crea área de daño gratuita.",
+ "vasija-esfera-bestia":"Puede entrenar el uso compartido de energía del huésped sobre un blanco preparado. No crea una reserva extra ni permite que el huésped actúe por separado.",
+ "cuerpo-peso-extremo":"Puede romper un objeto pesado o probar una estructura debilitada si el DM aplica las reglas de daño a objetos. El aumento de masa solo dura para el golpe descrito.",
+ "vasija-zarpazo":"Puede probar la fuerza física de la forma del huésped contra un blanco de práctica. No concede acciones adicionales ni permite atacar una estructura sin resolver su resistencia.",
+ "forma-fuego-sol-cautivo":"Puede servir como ejercicio de control térmico o para afectar un material inflamable expuesto si la actividad y el DM lo permiten. Se conservan el área y la salvación.",
+ "forma-agua-ola-contenida":"Puede mover material suelto o apartar obstáculos ligeros con agua si el blanco está expuesto. No arrastra personas u objetos protegidos sin la salvación indicada.",
+ "forma-tierra-puno-montana":"Puede fracturar una roca o muro debilitado si el DM confirma que el material puede recibir el golpe. No abre automáticamente túneles o edificios.",
+ "forma-rayo-lanza-tormenta":"Puede usarse para una demostración de alcance eléctrico o contra una pieza conductora expuesta. No alimenta maquinaria ni evita inmunidad al rayo.",
+ "umbral-puerta-colapso":"Puede derrumbar o desestabilizar el obstáculo concreto que la técnica alcance si su geometría y material lo permiten. No abre un paso entre planos ni ignora sellos.",
+ "velo-pesadilla-lenta":"Puede ayudar a contener una amenaza dormida o resolver una escena onírica bajo sus salvaciones y límites. No obtiene información privada ni impone un recuerdo permanente.",
+ "pacto-llamada-larga":"Puede emplearse en una cacería, rescate o apertura de camino cuando la criatura del pacto está presente y cumple la acción compartida. No crea un turno independiente.",
+ "rastro-tiro-paciente":"Puede practicar puntería o golpear un objeto expuesto con el ataque normal si es un blanco válido. No concede ventaja ni daño adicional por usarlo fuera de combate.",
+ "sangre-latido-antiguo":"Puede revelar la manifestación descrita en una escena médica o de investigación solo bajo la salvación y límites de la técnica. No sustituye un diagnóstico ni permite alterar cuerpos sin riesgo.",
+ "forma-pura-chispa":"Sirve para una práctica de precisión energética o para impactar un blanco inerte que pueda recibir ese tipo de daño. No activa mecanismos automáticamente.",
+ "forma-pura-empujon":"Puede apartar un objeto suelto o liberar un paso estrecho si el blanco y el espacio permiten el desplazamiento. No empuja criaturas sin resolver la salvación y el efecto de la ficha."
+});
+export const IDS_DOBLE_USO_OFENSIVAS = Object.freeze(Object.keys(USOS_TACTICOS_OFENSIVOS));
+
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const IDS_DOBLE_USO = Object.freeze(Object.keys(USOS_TACTICOS));
+export const IDS_DOBLE_USO_OFENSIVAS = Object.freeze(Object.keys(USOS_TACTICOS_OFENSIVOS));
 
 export function aplicarDobleUso(datos) {
   for (const t of datos?.tecnicas ?? []) {
-    const uso=USOS_TACTICOS[t.id];
+    const uso=USOS_TACTICOS[t.id] ?? USOS_TACTICOS_OFENSIVOS[t.id];
     if(!uso || !t.item?.system?.description)continue;
     const nota='[APLICACIÓN TÁCTICA]';
     const html=t.item.system.description.value??'';
