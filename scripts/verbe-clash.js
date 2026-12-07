@@ -15,9 +15,12 @@ function valoresEstado(efecto) {
 export function actividadControlHostil(item, actividad) {
   if(actividad?.type!=='save')return false;
   const metaItem=item?.getFlag?.('ecos-frontera','verbe') ?? item?.flags?.['ecos-frontera']?.verbe;
-  // Las técnicas del repertorio shinobi que usan una salvación sin daño son controles hostiles;
-  // algunas se resuelven en mesa y no generan ActiveEffect (p. ej., ceguera ilusoria relativa al usuario).
   const partes=actividad.damage?.parts??[];
+  const danoOfensivo=partes.some(p=>!Array.from(p.types??[]).includes('healing'));
+  // Una salvación que solo cura no es un control ofensivo, aunque una ficha arrastre estados.
+  if(partes.length&&!danoOfensivo)return false;
+  // Las técnicas shinobi de salvación sin daño son controles hostiles; algunas se resuelven en mesa
+  // y no generan ActiveEffect (p. ej., ceguera ilusoria relativa al usuario).
   if(metaItem?.controlHostil===true || (metaItem?.shinobi && partes.length===0))return true;
   const refs=Array.isArray(actividad.effects)?actividad.effects:[];
   if(!refs.length)return false;
