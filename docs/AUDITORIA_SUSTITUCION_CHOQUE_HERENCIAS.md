@@ -364,6 +364,8 @@ La regla ya tiene soporte de catálogo y de resolución:
 - El flujo de choque no abre ventana contra una técnica irrefutable y no ofrece otra técnica irrefutable como respuesta. Las defensas previas siguen ejecutándose antes de ese filtro.
 - Los precios hacen que el recibo se clasifique como complejo y queden bloqueadas las correcciones automáticas que solo devuelven Verbe, para no borrar accidentalmente una pérdida ya pagada.
 
-**No se ha designado todavía una técnica concreta**: hacerlo exige elegir una facultad hereditaria cuya consecuencia, frecuencia, condiciones y precio sean coherentes. La infraestructura no convierte automáticamente en irrefutables todas las técnicas raras, de linaje o de grado alto.
+**Primera designación aplicada:** `mirada-aster-voluntad` (Voluntad que no se reconoce). La regla se incorpora como una capa de catálogo en memoria para no modificar a mano el archivo cifrado `data/verbe.txt`; también se normaliza al usar fichas antiguas ya aprendidas. La técnica no admite choque, conserva la salvación de Sabiduría y sus repeticiones, y sacrifica permanentemente un ojo Aster al liberarse. El límite compartido `ilusion-ocular-suprema` conserva una activación por Descanso Largo y el contador de ojos impide superar dos sacrificios. La pérdida se registra incluso cuando el blanco resiste la salvación.
+
+No se designa como irrefutable `Izanagi`, `Izanami` o `Última forma de la arcilla`: ya son rituales/escenas con sacrificio narrativo y no participan del choque normal. La decisión evita dar a todas las facultades raras una prioridad automática en el enfrentamiento.
 
 La CI debe confirmar el flujo completo de generador, validación, consumo, recibo y choque; la prueba visual e interactiva dentro de Foundry corresponde al autor.
