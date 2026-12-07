@@ -6,7 +6,7 @@ import * as V from '../scripts/verbe.js';
 import * as FX from '../scripts/verbe-effects.js';
 import { tipoCuracionVerbe, tratarHeridaConPulso } from '../scripts/verbe-medicina.js';
 const D = readCatalog();
-beforeEach(() => { resetEnvironment(); V.usarDatos(D, 'activo'); });
+beforeEach(() => { resetEnvironment(); delete globalThis.canvas; delete globalThis.window; V.usarDatos(D, 'activo'); });
 const tec = id => D.tecnicas.find(t => t.id === id);
 const dote = id => D.dotes.find(d => d.id === id);
 function activity(a, id) {
@@ -20,6 +20,14 @@ async function usar(a, id, scaling = 0) {
   await a.update(updates.actor);
   await V._prueba.despuesDeUsar(act, usage);
   return usage.ecosVerbe;
+}
+function prepararDestinoSustitucion(actor) {
+  const token={id:actor.id+'-token',document:{x:0,y:0,async update(data){Object.assign(this,data);}}};
+  actor.getActiveTokens=()=>[token];
+  globalThis.window={addEventListener(){},removeEventListener(){}};
+  const stage={on(_tipo,fn){queueMicrotask(()=>fn({getLocalPosition:()=>({x:100,y:0})}));},off(){}};
+  globalThis.canvas={ready:true,grid:{size:100,getTopLeftPoint:p=>({x:Math.floor(p.x/100)*100,y:Math.floor(p.y/100)*100})},scene:{grid:{distance:5}},stage};
+  return token;
 }
 
 test('ningún corazón se compra sin su naturaleza, ni por aprobación obsoleta', async () => {
@@ -115,6 +123,7 @@ test('Cargado impide ofrecer y usar reacciones', async () => {
 });
 test('una reacción se consume una vez y vuelve al comienzo del turno', async () => {
   const a = new MockActor(3, { valor: 18 });
+  prepararDestinoSustitucion(a);
   game.combat = { started: true, combatants: [{ actor: a }] };
   a.items.push(new MockItem(V.datosItem(a, tec('forma-sustitucion')), a));
   assert.equal(await V.usarDefensa(a, 'forma-sustitucion'), true);
@@ -292,6 +301,7 @@ test('si falla guardar un Cerrojo, no queda su efecto ni se cobra Verbe', async 
 });
 test('si falla guardar una defensa, no queda protección gratuita ni reacción gastada', async () => {
   const a = new MockActor(3, { valor: 10 });
+  prepararDestinoSustitucion(a);
   a.items.push(new MockItem(V.datosItem(a, tec('forma-sustitucion')), a)); a.failNextUpdate = true;
   await assert.rejects(V.usarDefensa(a, 'forma-sustitucion', { grado: 1 }));
   assert.equal(a.effects.length, 0); assert.equal(V.estado(a).valor, 10); assert.ok(!V.estado(a).reaccionUsada);
@@ -357,6 +367,7 @@ test('la naturaleza de nacimiento cuesta 1 Verbe menos (mínimo 1); la segunda n
 test('fuera de combate la reacción no se agota: Sustitución se ofrece cada vez', async () => {
   game.combat = null;
   const a = new MockActor(3, { valor: 18 });
+  prepararDestinoSustitucion(a);
   a.items.push(new MockItem(V.datosItem(a, tec('forma-sustitucion')), a));
   assert.equal(await V.usarDefensa(a, 'forma-sustitucion'), true);
   assert.ok(V.defensasDisponibles(a).length);
