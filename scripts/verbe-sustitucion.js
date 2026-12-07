@@ -2,12 +2,13 @@
 const MOD = "ecos-frontera";
 const FLAG = "senueloSustitucion";
 
-/** Alcance en pies: base de 10 ft (3 m), +5 ft por cada mejora de distancia, tope 30 ft. */
+/** Alcance en pies: base 10 ft; máximo dos mejoras (+5 ft cada una). Sustitución lejana fija 30 ft. */
 export function alcanceSustitucion({ mejoras = 0, lejana = false } = {}) {
   const distancia = Array.isArray(mejoras)
     ? mejoras.filter(m => m === "sust-distancia").length
     : Math.max(0, Math.trunc(Number(mejoras) || 0));
-  return lejana ? 30 : Math.min(30, 10 + 5 * distancia);
+  const mejorasValidas = Math.min(2, distancia);
+  return lejana ? 30 : 10 + 5 * mejorasValidas;
 }
 
 const documento = token => token?.document ?? token;
