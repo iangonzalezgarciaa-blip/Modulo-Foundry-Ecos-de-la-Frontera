@@ -161,6 +161,14 @@ test('3.12: solo choca lo que cuesta Verbe; una técnica de coste 0 no abre el c
   const wf2=flujo(a,b);await V._prueba.choqueAutomatico(wf2);assert.equal(preguntas,1,'contra una que cuesta, sí');
 });
 
+test('Voluntad que no se reconoce no puede ser anulada ni ofrecida como contratécnica',()=>{
+  const a=actor(),t=agregar(a,'mirada-aster-voluntad');
+  const meta=t.getFlag('ecos-frontera','verbe');
+  assert.equal(meta.irrefutable,true);
+  assert.equal(meta.sacrificarOjo,'aster');
+  assert.equal(tecnicaChocable(t),false);
+  assert.equal(V._prueba.opcionesChoque(a).some(o=>o.id==='mirada-aster-voluntad'),false);
+});
 test('una técnica irrefutable no puede ser contrarrestada, pero conserva la ventana de defensas previas',async()=>{
   const atacante=actor(),defensor=actor();
   const item=agregar(atacante,'fuego-aliento'),meta=item.getFlag('ecos-frontera','verbe');
