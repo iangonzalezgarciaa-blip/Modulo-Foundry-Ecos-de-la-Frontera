@@ -179,11 +179,11 @@ test('3.90: el control hostil sin daño puede chocar; utilidades, mejoras propia
   assert.equal(tecnicaChocable(sinEstado),false);
   const controlManual=make('control-manual',[],{refs:false});
   controlManual.flags['ecos-frontera'].verbe.controlHostil=true;
-  assert.equal(tecnicaChocable(controlManual),true,'el catálogo puede declarar controles hostiles resueltos en mesa sin ActiveEffect');
+  assert.equal(tecnicaChocable(controlManual),true,'puede declararse un control hostil resuelto en mesa sin ActiveEffect');
   const controlIlusorio=D.tecnicas.find(t=>t.id==='velo-cuervos-sonados');
   if(controlIlusorio){
-    assert.equal(controlIlusorio.item.flags['ecos-frontera'].verbe.controlHostil,true);
-    assert.equal(tecnicaChocable(agregar(actor(),controlIlusorio.id)),true);
+    assert.equal(controlIlusorio.item.flags['ecos-frontera'].verbe.shinobi,true);
+    assert.equal(tecnicaChocable(agregar(actor(),controlIlusorio.id)),true,'las técnicas shinobi de salvación sin daño incluyen el control resuelto en mesa');
   }
   const buffPropio=make('mejora-propia',['invisible'],{self:true});
   assert.equal(tecnicaChocable(buffPropio),false);
