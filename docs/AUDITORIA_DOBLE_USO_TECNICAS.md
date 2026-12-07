@@ -319,3 +319,12 @@ Cada una de las 87 debe terminar en uno de estos grupos al hacer la revisión fi
 No se cambiarán las 87 a la vez. Se priorizarán primero las que permiten una aplicación no destructiva o de baja consecuencia (control, desvío, atadura, lectura sensorial), después las físicas o elementales con interacción natural sobre objetos, y por último los remates, sacrificios y efectos de gran escala.
 
 **Estado:** clasificación inicial y criterios de redacción. No se han cambiado estas 87 fichas ni sus costes. La próxima modificación de catálogo debe ser una revisión individual y verificable, realizada en los archivos fuente correspondientes.
+
+
+---
+
+## Aplicación al catálogo en ejecución
+
+La continuación añade un bloque `[APLICACIÓN TÁCTICA]` a las **82 técnicas `vida-`** de forma y ramas de oficio. Se muestra en el catálogo en memoria y en las fichas nuevas que se generan desde él. Es una segunda lectura de la misma técnica: conserva activación, coste, alcance, tiradas y límites originales; no añade daño, CA, movimiento, acciones ni ventajas fuera de lo ya descrito.
+
+La capa se aplica tanto al cargar el catálogo como después de reconstruirlo con las ediciones del mundo. Es idempotente: reconstruir la ficha no duplica la nota ni cambia las actividades o ActiveEffects.
