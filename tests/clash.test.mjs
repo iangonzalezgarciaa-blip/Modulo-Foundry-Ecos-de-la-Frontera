@@ -77,6 +77,15 @@ test('las técnicas Imparables sobreviven a hojas antiguas, no se interceptan y 
   assert.equal(a.savingThrows,0,'el precio no permite salvación para evitar Agotamiento');
 });
 
+test('Sustitución normaliza la ficha heredada con objeto físico y alcance de 5 ft',()=>{
+  const datos=JSON.parse(JSON.stringify(D));
+  V._prueba.aplicarExcepcionesCatalogo(datos);
+  const t=datos.tecnicas.find(x=>x.id==='forma-sustitucion');
+  assert.match(t.texto,/objeto inanimado, visible/);
+  assert.match(t.texto,/Base 5 ft/);
+  assert.match(t.texto,/Cada mejora Sustitución: distancia añade 5 ft/);
+  assert.doesNotMatch(t.texto,/objeto físico, visible y de tu tamaño o menor a 3 m/);
+});
 test('Imparable cobra su precio completo dentro del consumo, antes de resolver el ataque',()=>{
   const a=actor(),item=agregar(a,'forma-sustitucion');
   const meta=item.getFlag('ecos-frontera','verbe');
