@@ -17,6 +17,11 @@ jobs:
       - run: npm run docs:catalog
       - run: npm run balance
       - run: npm run ui:preview
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vista-previa-mesa-ecos
+          path: docs/preview/mesa.html
+          if-no-files-found: error
       - run: npm run audit:text
       - run: npm run audit:balance
       - run: npm run audit:scene-use
