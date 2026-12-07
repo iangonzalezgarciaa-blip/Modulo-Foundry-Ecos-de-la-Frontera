@@ -27,14 +27,8 @@ export function textoForzarse({ nombre, valor, despues, limite, grado, agotamien
     recuperar: `Mientras estés en negativo, cada punto que recuperas paga solo la mitad de la deuda. Descansa en un Santuario${recDia ? ` (un Descanso Largo te devuelve unos ${recDia})` : ""}; las Monedas Antiguas ayudan. Hasta volver a 0 estás al límite: otro golpe de Verbe puede tumbarte.`
   };
 }
-/** Hasta dónde mueve la Sustitución: 5 ft, +5 por mejora cultivada, 30 ft con Sustitución lejana. */
-export function alcanceSustitucion({ mejoras = 0, lejana = false } = {}) {
-  // Acepta el número histórico o la lista real de mejoras. Solo «sust-distancia» amplía el movimiento.
-  const distancia = Array.isArray(mejoras)
-    ? mejoras.filter(m => m === "sust-distancia").length
-    : Math.max(0, Number(mejoras) || 0);
-  return lejana ? 30 : 5 + 5 * distancia;
-}
+import { alcanceSustitucion } from "./verbe-sustitucion.js";
+export { alcanceSustitucion };
 /** Distancia del escape según el grado al que se usa: 10 ft y 5 más por grado sobre 1. */
 export const piesEscape = grado => 10 + 5 * Math.max(0, (Number(grado) || 1) - 1);
 /** ¿Qué prueba hacen los que te buscan? Las ramas de engaño y sello se ven con Arcanos; el resto, con Percepción. */
