@@ -8,6 +8,20 @@ const D=readCatalog();
 beforeEach(()=>{resetEnvironment();game.users.get('player').active=false;V.usarDatos(D,'activo');});
 function agregar(a,id){const t=D.tecnicas.find(t=>t.id===id),i=new MockItem(V.datosItem(a,t),a);a.items.push(i);return i;}
 const actor=()=>new MockActor(11,{valor:100,nats:['fuego','agua','viento'],principal:'forma',rangos:{forma:3}});
+function ponerSenuelo(a) {
+  const scene={id:'scene-test',grid:{distance:5},updateEmbeddedDocuments:async(_type,updates)=>{
+    for(const u of updates){const token=canvas.tokens.placeables.find(t=>t.id===u._id);if(!token)continue;
+      Object.assign(token.document,{x:u.x,y:u.y});token.center={x:u.x+50,y:u.y+50};}
+    return updates;
+  }};
+  const token={id:'pj-token',name:a.name,actor:a,center:{x:50,y:50},document:{id:'pj-token',parent:scene,x:0,y:0,width:1,height:1}};
+  const propActor={type:'npc',hasPlayerOwner:false,system:{attributes:{hp:{value:12}}}};
+  const prop={id:'decoy-token',name:'Poste de madera',actor:propActor,center:{x:150,y:50},
+    document:{id:'decoy-token',parent:scene,x:100,y:0,width:1,height:1,getFlag:(_m,k)=>k==='senueloSustitucion'}};
+  globalThis.canvas={scene,grid:{size:100},tokens:{placeables:[token,prop]},templates:{placeables:[]}};
+  a.getActiveTokens=()=>[token];
+  return {token,prop,scene};
+}
 function flujo(a,b,id='fuego-aliento') {const item=agregar(a,id);return {actor:a,item,activity:Object.values(item.system.activities)[0],targets:new Set([{actor:b,name:b.name}])};}
 test('marcar una hoja despierta basta; curación, utilidad y actores dormidos no son choques',async()=>{
   const a=actor(),b=actor();const wf=flujo(a,b);assert.equal(tecnicaChocable(wf.item,wf.activity),true);
@@ -34,10 +48,14 @@ test('recibir, técnica inexistente y grado manipulado no gastan energía ni can
     foundry.applications.api.DialogV2.wait=async()=>eleccion;const wf=flujo(a,b);await V._prueba.choqueAutomatico(wf);assert.equal(wf.targets.size,1);
   }assert.equal(V.estado(b).valor,antes);
 });
-test('Sustitución se resuelve primero y evita tanto el choque como el daño contra ese token',async()=>{
-  const a=actor(),b=actor();agregar(b,'forma-sustitucion');agregar(b,'fuego-aliento');const wf=flujo(a,b);wf.attackRoll={total:99,isCritical:false};
-  const pasos=[];foundry.applications.api.DialogV2.wait=async cfg=>{pasos.push(cfg.window.title);return 'forma-sustitucion';};
-  await V._prueba.enfrentamientoAutomatico(wf);assert.equal(wf.targets.size,0);assert.equal(pasos.length,1);assert.match(pasos[0],/defiendes/);
+test('Sustitución se resuelve primero, intercambia posiciones y redirige el golpe al señuelo',async()=>{
+  const a=actor(),b=actor();agregar(b,'forma-sustitucion');agregar(b,'fuego-aliento');
+  const {token,prop}=ponerSenuelo(b),wf=flujo(a,b);wf.targets=new Set([token]);wf.attackRoll={total:99,isCritical:false};
+  const pasos=[];foundry.applications.api.DialogV2.wait=async cfg=>{pasos.push(cfg.window.title);return 'forma-sustitucion|decoy-token';};
+  await V._prueba.enfrentamientoAutomatico(wf);
+  assert.equal(wf.targets.size,1);assert.equal([...wf.targets][0],prop);
+  assert.equal(token.document.x,100);assert.equal(prop.document.x,0);
+  assert.equal(V.estado(b).valor<100,true);assert.equal(pasos.length,1);assert.match(pasos[0],/defiendes/);
 });
 test('flujo nativo pausa su continuación y conserva el coste ya pagado cuando el choque anula',async()=>{
   const a=actor(),b=actor();agregar(b,'fuego-aliento');const wf=flujo(a,b);game.user.targets=wf.targets;
@@ -65,13 +83,21 @@ test('3.7: cualquier rama ofensiva choca; sin ventaja elemental deciden Control 
   assert.equal(desempateChoque({ ta: 14, tb: 12, ga: 2, gb: 4, dados: false }), 1);
 });
 
+test('Sustitución no aparece si no hay un señuelo marcado y válido',()=>{
+  const a=actor();agregar(a,'forma-sustitucion');
+  globalThis.canvas={grid:{size:100},tokens:{placeables:[]},templates:{placeables:[]}};
+  const bloqueadas=[];
+  assert.equal(V.defensasDisponibles(a,{grado:1,bloqueadas}).some(o=>o.id==='forma-sustitucion'),false);
+  assert.match(bloqueadas.find(x=>x.id==='forma-sustitucion')?.motivo??'',/señuelo/);
+});
 test('3.1c: la ventana de defensa ofrece cualquier reacción defensiva del catálogo, no solo Sustitución', async () => {
   const { reaccionDefensiva } = await import('../scripts/verbe-clash.js');
   const defensivas = D.tecnicas.filter(reaccionDefensiva);
   assert.ok(defensivas.length >= 10, `${defensivas.length}`);
   const t = defensivas.find(x => !D.defensas[x.id] && x.g <= 3 && !x.req && x.rama === 'cuerpo') ?? defensivas.find(x => !D.defensas[x.id] && x.g <= 3);
   const a = actor(); agregar(a, t.id); agregar(a, 'forma-sustitucion');
-  const ops = V.defensasDisponibles(a, { grado: 1 });
+  const {token}=ponerSenuelo(a);
+  const ops = V.defensasDisponibles(a, { grado: 1, targetTokenId: token.id });
   assert.ok(ops.some(o => o.id === 'forma-sustitucion'));
   const g = ops.find(o => o.id === t.id);
   assert.ok(g?.generica, t.id);

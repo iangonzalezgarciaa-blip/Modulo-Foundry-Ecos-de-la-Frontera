@@ -5304,7 +5304,7 @@ async function defenderAtaque(wf) {
   const roll = wf?.attackRoll;
   if (!roll) return;
   const grado = gradoAtaque(wf);
-  for (const tok of wf.targets ?? []) {
+  for (const tok of [...(wf.targets ?? [])]) {
     const actor = tok?.actor;
     if (!actor || !despierto(actor) || actor === wf.actor) continue;
     // La reacción (dentro o fuera de combate) la revisa defensasDisponibles.
@@ -5338,7 +5338,7 @@ function avisarDefensaBloqueada(actor, wf, grado, bloqueadas) {
 /** Midi-QOL: Sustitución amplia solo evade un área física si el señuelo queda fuera de la plantilla. */
 async function defenderArea(wf) {
   const partes = wf?.activity?.damage?.parts ?? [];
-  const areaFisica = partes.some(p => [...(p.types ?? [])].some(t => !["healing", "psychic", "poison", "necrotic"].includes(String(t).toLowerCase())));
+  const areaFisica = partes.some(p => [...(p.types ?? [])].some(t => !["healing", "temphp"].includes(String(t).toLowerCase())));
   const templateId = idPlantillaWorkflow(wf);
   if (!areaFisica || !templateId || !(wf?.activity?.target?.template?.type || wf.templateUuid || wf.template)) return;
   const grado = gradoAtaque(wf);
@@ -5845,7 +5845,10 @@ async function defensaNativa(rolls, activity) {
     if (!impacta || !defensasDisponibles(actor, info).length) continue;
     const defensa=await preguntarDefensa(actor,info);
     const [defensaId,senueloId]=String(defensa??"").split("|");
-    if(defensaId==="forma-sustitucion"&&senueloId){const senuelo=tokenPorIdEscena(senueloId);if(senuelo){game.user.targets?.delete?.(tok);game.user.targets?.add?.(senuelo);}}
+    if(defensaId==="forma-sustitucion"&&senueloId){
+      const senuelo=tokenPorIdEscena(senueloId);
+      if(senuelo){game.user.targets?.delete?.(tok);game.user.targets?.add?.(senuelo);aLaMesa(actor,"✦ Sustitución",`<p>${escH(actor.name)} intercambia su posición con ${escH(senuelo.name??"el señuelo")}. El siguiente efecto se dirige al objeto.</p>`);}
+    }
   }
 }
 Hooks.on("dnd5e.rollAttackV2", (rolls, datos) => { if (activo()) defensaNativa(rolls, datos?.subject).catch(err => console.error(`${MOD} | defensa`, err)); });
