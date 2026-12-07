@@ -5118,7 +5118,7 @@ function sustitutosSustitucion(actor, { targetTokenId = null, templateId = null,
   }).map(token => ({ id: token.id, nombre: token.name ?? token.document?.name ?? "Objeto señuelo" }));
 }
 /** Las defensas que puede usar ahora contra un ataque de ese grado (con su costo exacto). */
-export function defensasDisponibles(actor, { grado = 0, area = false, bloqueadas = null, targetTokenId = null, templateId = null } = {}) {
+export function defensasDisponibles(actor, { grado = 0, area = false, nativo = false, bloqueadas = null, targetTokenId = null, templateId = null } = {}) {
   if (!despierto(actor) || !D?.defensas) return [];
   if (!reaccionDisponible(actor)) {
     if (bloqueadas) for (const id of Object.keys(D.defensas)) if (conoce(actor, id)) bloqueadas.push({ id, nombre: itemsDe(actor, id)[0]?.name ?? tecnicaPorId(id, actor)?.n ?? id, motivo: noPuedeActuar(actor) ? "Su estado no le permite reaccionar." : "Ya usó su reacción en esta ronda." });
@@ -5156,7 +5156,7 @@ export function defensasDisponibles(actor, { grado = 0, area = false, bloqueadas
     const aviso = id === "forma-sustitucion"
       ? `intercambias posiciones con un señuelo marcado por el DM (máximo ${alcance} ft)` : (def.aviso ?? "");
     const trampa = id === "forma-sustitucion" ? disponibilidadTrampaSustitucion({
-      tieneDote: tieneDote(actor, "sustitucion-trampa"), usada: !!e.sustitucionTrampaUsada, area
+      tieneDote: tieneDote(actor, "sustitucion-trampa"), usada: !!e.sustitucionTrampaUsada, area: area || nativo
     }) : { ok: false };
     lista.push({ id, nombre: itemsDe(actor, id)[0]?.name ?? tec.n, costo, extra, refleja, area, sustitutos,
       trampaDisponible: trampa.ok,
@@ -5554,7 +5554,7 @@ async function choqueNativo(activity,usage,results){
   for(const tok of [...wf.targets]){
     if(!despierto(tok.actor)||tok.actor===wf.actor)continue;
     const area=!!activity.target?.template?.type;
-    const info={quien:wf.actor.name,con:wf.item.name,grado:gradoAtaque(wf),previo:true,area,targetTokenId:tok.id,
+    const info={quien:wf.actor.name,con:wf.item.name,grado:gradoAtaque(wf),previo:true,area,nativo:true,targetTokenId:tok.id,
       templateId:area?(activity.templateUuid??activity.template?.document?.uuid??activity.template?.document?.id??activity.template?.id??null):null};
     if(!defensasDisponibles(tok.actor,info).length)continue;
     const defensa=await preguntarDefensa(tok.actor,info);
