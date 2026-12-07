@@ -368,6 +368,28 @@ La dote **Sustitución amplia** permite responder a un área dañina si el señu
 
 **Sustitución con trampa** sigue pendiente de una definición mecánica precisa; no presupongas un daño, explosión ni efecto automático por haber aprendido esa dote.
 
+
+## 5 ter. Técnicas irrefutables y sacrificios
+
+Una técnica marcada **Irrefutable** no puede cancelarse mediante un choque de técnicas y no puede elegirse como contratécnica. Eso no la convierte en un impacto automático ni en una garantía de afectar a todos los objetivos.
+
+### Qué todavía puede evitarla
+
+Primero se ofrecen las defensas previas que correspondan. Siguen importando el alcance, línea de efecto, cobertura, inmunidades pertinentes, interrupción previa, posición y geometría del área. Sustitución amplia puede sacar al personaje de un área si el señuelo válido queda completamente fuera. Un objetivo fuera del alcance o de la zona afectada no recibe el efecto.
+
+### Qué cuesta
+
+La ficha debe declarar un precio obligatorio antes de que pueda considerarse Irrefutable. El precio se cobra al liberar la técnica, en la misma actualización que consume Verbe y antes de resolver ataques o salvaciones. Por tanto, también se paga si el objetivo esquiva, resiste, está fuera de la zona o evita legítimamente el efecto después de que la técnica haya sido liberada.
+
+El módulo admite tres clases de precio:
+- **PG actuales:** resta directamente PG actuales. No usa daño de dnd5e, por lo que no lo absorben los PG temporales, las resistencias ni las reducciones de daño. Por defecto no permite quedar a 0 PG; la ficha debe declarar expresamente si puede ser letal.
+- **Agotamiento:** añade directamente los niveles indicados. Para alcanzar Agotamiento 6, la ficha debe declarar que el sacrificio puede ser letal.
+- **Sacrificio ocular:** registra la pérdida persistente del ojo indicado. Requiere que la misma técnica declare ese ojo como sacrificado; no puede pagarse con clones y solo una intervención de historia del DM restaura la pérdida.
+
+El precio obligatorio no se reduce mediante dotes de reducción de PG, no se paga desde un clon y no se omite con el modo de consumo del DM. El recibo de la técnica registra el sacrificio aparte del coste de Verbe.
+
+**Importante:** el soporte ya está implementado y validado por código; no se ha marcado todavía ninguna técnica concreta del catálogo como Irrefutable. La selección debe limitarse a facultades hereditarias cuya importancia justifique el sacrificio y cuya ficha pueda declarar un precio claro. No se marca un poder solo por tener grado alto, rareza o mucho daño.
+
 ## 6. Ajustes del módulo
 
 | Ajuste | Por defecto | Qué hace |
