@@ -88,3 +88,20 @@ test('los objetos de técnica ya aprendidos reciben la regla Aster aunque sus fl
   assert.equal(actual.desgasteOjo,null);
   assert.equal(antigua.irrefutable,undefined,'la normalización no muta la ficha antigua en memoria');
 });
+
+test('Llama negra del foco es irrefutable a cambio de Agotamiento obligatorio, sin eliminar su salvación ni desgaste ocular',()=>{
+  const D=readCatalog();
+  aplicarReglasIrrefutables(D);
+  const t=D.tecnicas.find(x=>x.id==='mirada-aster-llama-negra');
+  assert.ok(t,'la facultad hereditaria existe');
+  const m=t.item.flags['ecos-frontera'].verbe;
+  assert.equal(m.irrefutable,true);
+  assert.equal(m.precioForzoso.tipo,'agotamiento');
+  assert.equal(m.precioForzoso.cantidad,1);
+  assert.equal(m.desgasteOjo,'aster','mantiene el desgaste ocular propio de la técnica');
+  assert.equal(m.familiaUso,'ilusion-ocular-suprema','comparte el uso diario con las demás facultades supremas Aster');
+  assert.equal(prepararPrecioForzoso(m,actor({agotamiento:2})).cambios['system.attributes.exhaustion'],3);
+  assert.equal(prepararPrecioForzoso(m,actor({agotamiento:5})).ok,false,'no permite alcanzar Agotamiento 6 sin declarar un precio letal');
+  assert.match(t.item.system.description.value,/1 nivel\(es\) de Agotamiento/);
+  assert.match(t.texto,/incluso si el objetivo supera su salvación/);
+});
