@@ -300,6 +300,10 @@ El uso interactivo dentro de Foundry queda para la prueba real del autor. La val
 
 ### 8.1 Qué permite chocar hoy
 
+**Corrección implementada en la continuación:** además de ataques y salvaciones con daño, el filtro reconoce una actividad de salvación que aplique al objetivo una condición hostil mediante un ActiveEffect enlazado a esa actividad. Se contemplan Cegado, Hechizado, Ensordecido, Asustado, Agarrado, Incapacitado, Paralizado, Petrificado, Envenenado, Derribado, Apresado, Aturdido e Inconsciente.
+
+No basta que el objeto tenga un ActiveEffect en su ficha: la actividad debe referenciarlo, y el efecto no puede estar marcado como aplicable al usuario. Las utilidades sin daño, los efectos beneficiosos (por ejemplo, Invisibilidad), las mejoras propias, los rituales, las divisiones de Verbe y los Sellos con la regla activa siguen excluidos. El mismo criterio se aplica a conjuros de D&D con control hostil. Las pruebas de regresión cubren estos casos.
+
 `scripts/verbe-clash.js` exige que la actividad sea `attack`, `save` o `damage` y que declare partes de daño no curativo. También exige acción o acción adicional, que el poder no sea ritual ni una división de Verbe y que la técnica no esté marcada como Sello sin choque.
 
 La misma exigencia aparece para los conjuros de D&D en `conjuroChocable`.
