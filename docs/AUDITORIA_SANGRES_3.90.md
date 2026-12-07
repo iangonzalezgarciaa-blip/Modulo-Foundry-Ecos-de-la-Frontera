@@ -36,6 +36,12 @@ Un don hereditario no se convierte automáticamente en una técnica de Verbe. Su
 
 La tabla identifica facultades existentes; no afirma que cada una esté automatizada en Foundry. Muchas siguen siendo beneficios de mesa confirmados por el DM.
 
+## Excepción hereditaria implementada en esta revisión
+
+**Dos océanos · Thalos, rama Marea, escalón Plena (`legado-thalos-1-3`).** El legado autoriza mantener una segunda Concentración aunque su grado supere el máximo ordinario que permite Dos hilos. Para activar esta excepción, el personaje debe tener exactamente una Concentración previa activa y esa técnica previa y la nueva deben ser de Agua. No permite una tercera Concentración y no se aplica a técnicas de otras naturalezas. La regla está integrada en `scripts/verbe-progression.js` y en el consumo nativo de `scripts/verbe.js`; las pruebas de progresión verifican tanto las condiciones positivas como las negativas.
+
+Esta es una mejora de sangre más allá de una técnica ordinaria: rompe de forma selectiva un límite general del sistema, pero restringe esa excepción a la especialidad hereditaria de Thalos. Se mantiene separada de la dote general Dos hilos.
+
 ## Criterio de superioridad hereditaria
 
 1. **Marca:** identidad de nacimiento, percepción, resistencia o acceso único. No tiene que ganar un combate por sí sola.
