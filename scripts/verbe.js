@@ -44,7 +44,7 @@ import { presupuestoCorto } from "./rest-core.js";
 import { sistema } from "./sistema/index.js";
 import { alcanceSustitucion, validarSustituto, medirDistanciaSustitucion, puntoFueraDeArea, coordenadasIntercambio, validarIntercambioEspacial } from "./verbe-sustitucion.js";
 import { aplicarEnUsuario } from "./mesa-propio.js";
-import { prepararPrecioForzoso } from "./verbe-irrefutable.js";
+import { prepararPrecioForzoso, metaConReglaIrrefutable, aplicarReglasIrrefutables } from "./verbe-irrefutable.js";
 import { ESTADO_DESENGANCHE } from "./turno-tracker.js";
 import { ayudaCampoHTML, ayudaSeccionHTML, explicarOpcion, etapaJugadorHTML, familiaSugerida, RAMAS_PRIMERO } from "./verbe-ayuda.js";
 import { MONEDAS_POR_TRAZO, TRAZOS_POR_NIVEL } from "./mercader.js";
@@ -207,7 +207,7 @@ function prepararDatos327(datos) {
   datos.prep327 = true;
   return datos;
 }
-export function usarDatos(datos, modo = null) { prepararDatos327(datos); D = datos; BASE = datos ? { tecnicas: datos.tecnicas, dotes: datos.dotes } : null; if (modo) MODO = modo; }
+export function usarDatos(datos, modo = null) { prepararDatos327(datos); aplicarReglasIrrefutables(datos); D = datos; BASE = datos ? { tecnicas: datos.tecnicas, dotes: datos.dotes } : null; if (modo) MODO = modo; }
 const edicionesMundo = () => { try { return game.settings.get(MOD, AJ.ediciones) ?? {}; } catch { return {}; } };
 /** Vuelve a montar técnicas y dotes desde el módulo con las diferencias que guardó el DM en el mundo. */
 export function aplicarEdicionesMundo(ediciones = edicionesMundo()) {
@@ -215,6 +215,7 @@ export function aplicarEdicionesMundo(ediciones = edicionesMundo()) {
   const r = catalogoConEdiciones(BASE, ediciones);
   D.tecnicas = r.tecnicas;
   D.dotes = r.dotes;
+  aplicarReglasIrrefutables(D);
 }
 export const tecnicaOriginal = id => BASE?.tecnicas?.find(t => t.id === id) ?? null;
 export const doteOriginal = id => BASE?.dotes?.find(d => d.id === id) ?? null;
@@ -1079,6 +1080,7 @@ export function costoUso(actor, meta, grado, { infusion = null } = {}) {
 
 /** La interfaz consulta exactamente los costes y bloqueos del uso nativo, sin gastar nada. */
 export function previsualizarUso(actor, meta, grado = Number(meta?.g) || 0, {replica=false,choque=false} = {}) {
+  meta = metaConReglaIrrefutable(meta);
   const e = estado(actor) ?? {};
   const extra = meta?.fuerte ? extraContraFuerte(actor).extra : 0;
   const costo = costoUso(actor, meta, grado, { infusion: meta.infusion }) + extra;
@@ -1775,7 +1777,7 @@ export function extraContraFuerte(actor, objetivos = null) {
 export function alConsumir(activity, usageConfig, messageConfig, updates) {
   try {
     const item = activity?.item;
-    const meta = item?.getFlag?.(MOD, F);
+    const meta = metaConReglaIrrefutable(item?.getFlag?.(MOD, F) ?? {});
     if(meta?.dote)return consumirDote(activity,usageConfig,messageConfig,updates);
     if (!meta?.id) return;
     const actor = item.actor;
