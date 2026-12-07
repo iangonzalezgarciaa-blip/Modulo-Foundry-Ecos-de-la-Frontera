@@ -296,60 +296,58 @@ El uso interactivo dentro de Foundry queda para la prueba real del autor. La val
 
 ---
 
-## 8. Choque: implementación actual y huecos para los poderes irrefutables
+## 8. Choque: implementación actual y poderes irrefutables
 
-### 8.1 Qué permite chocar hoy
+### 8.1 Qué puede entrar al choque
 
-**Corrección implementada en la continuación:** además de ataques y salvaciones con daño, el filtro reconoce controles hostiles sin daño. Las técnicas del repertorio shinobi ya llevan metadatos `shinobi`; cuando una de ellas usa una salvación sin partes de daño, se trata como control hostil aunque su consecuencia se resuelva manualmente y no genere ActiveEffect (por ejemplo, la ceguera ilusoria relativa al usuario). Para las demás técnicas y conjuros se reconocen los estados hostiles enlazados a la actividad: Cegado, Hechizado, Ensordecido, Asustado, Agarrado, Incapacitado, Paralizado, Petrificado, Envenenado, Derribado, Apresado, Aturdido e Inconsciente.
+**Implementado:** una técnica puede entrar al choque si su actividad es un ataque, daño ofensivo o control hostil. El control hostil incluye:
+- una actividad de salvación que enlaza un ActiveEffect con estados adversos como Apresado, Cegado, Hechizado, Derribado, Incapacitado, Paralizado, Petrificado, Envenenado, Aturdido o Inconsciente;
+- una técnica que declare expresamente `controlHostil: true` para un control manual que no cree ActiveEffect;
+- la excepción manual concreta `velo-cuervos-sonados`, cuya ceguera es relativa al usuario y se resuelve en mesa.
 
-No basta que el objeto tenga un ActiveEffect en su ficha: la actividad debe referenciarlo, y el efecto no puede estar marcado como aplicable al usuario. Las utilidades sin daño, los efectos beneficiosos (por ejemplo, Invisibilidad), las mejoras propias, los rituales, las divisiones de Verbe y los Sellos con la regla activa siguen excluidos. El mismo filtro admite conjuros de D&D con condiciones hostiles. Las pruebas cubren estados automáticos, controles manuales, beneficios, utilidades y exclusiones.
+Ser de la rama shinobi no basta por sí solo para volver hostil una salvación sin daño. Esta restricción evita que técnicas útiles, narrativas o beneficiosas entren al choque solo por tener `shinobi: true`.
 
-`scripts/verbe-clash.js` exige que la actividad sea `attack`, `save` o `damage` y que declare partes de daño no curativo. También exige acción o acción adicional, que el poder no sea ritual ni una división de Verbe y que la técnica no esté marcada como Sello sin choque.
+Se excluyen curaciones, beneficios propios, estados favorables, utilidades, rituales, divisiones de Verbe y sellos mientras esté activa la regla «Sello no choca». Una actividad debe referenciar el ActiveEffect que aplica al objetivo; no basta con que el objeto tenga un efecto desconectado. Los conjuros de D&D pueden entrar si son ataques, daño o controles hostiles verificables.
 
-La misma exigencia aparece para los conjuros de D&D en `conjuroChocable`.
+### 8.2 Qué compara el choque
 
-**Hueco:** una técnica hostil de control que solo pide salvación y aplica Apresado, Cegado, Hechizado, Derribado, Incapacitado u otra condición, pero no causa daño, no puede entrar al choque. El texto general de «choque entre técnicas ofensivas» no comunica esta exclusión. La futura regla debe decidir que los efectos hostiles de control también puedan chocar, sin abrir esa ventana a curaciones, utilidades, rituales ni mejoras sobre uno mismo.
-
-### 8.2 Qué compara el choque hoy
-
-`resolverChoque(A, B)` recibe nombre, naturaleza y grado. La comparación solo considera:
+El choque ordinario conserva:
 - ventaja del ciclo elemental;
-- ajuste clásico o regla de potencia;
+- potencia por grado y la regla clásica o alternativa elegida por el DM;
 - Control del Verbe como desempate.
 
-No recibe una marca de herencia, un atributo de penetración, una categoría irrefutable ni un coste corporal obligatorio. `opcionesChoque` enumera todas las técnicas que pasan el filtro común; no distingue linajes o facultades únicas.
+Una contratécnica intercepta únicamente el lanzamiento dirigido contra su defensor; no otorga un ataque adicional, no consume una reacción y no cancela otros objetivos de un área. El defensor puede aceptar el efecto. Se conserva el requisito de que la técnica usada para contrarrestar tenga coste positivo de Verbe.
 
-Por tanto, **hoy no existe una técnica que el sistema clasifique como irrefutable**. Una ficha puede describir un efecto extraordinario, pero el código no le da prioridad en la ventana de choque.
+### 8.3 Tres resultados distintos
 
-### 8.3 Ventanas que deben mantenerse separadas
+No deben confundirse estas propiedades:
+- **Normal:** se resuelve mediante el choque ordinario y las defensas válidas.
+- **Penetrante:** supera una clase concreta de choque o defensa indicada por su ficha, pero todavía puede fallar por alcance, cobertura, posición, inmunidad o una defensa específica que no esté superada.
+- **Irrefutable:** no ofrece ventana de choque, ni se puede escoger como contratécnica. No significa que el objetivo pierda sus salvaciones, que el efecto alcance a quien está fuera de rango o que ignore cobertura, inmunidades, áreas, interrupciones previas o defensas previas válidas.
 
-El orden de la implementación es:
-1. defensa contra ataque directo;
-2. Sustitución amplia en áreas compatibles con la comprobación actual;
-3. choque de técnicas.
+La infraestructura actual implementa **normal e irrefutable**. La propiedad genérica «penetrante» todavía no se ha incorporado; no se debe simular con una descripción libre ni inferirse del grado, rareza o linaje.
 
-La futura propiedad «irrefutable» debe saltarse exclusivamente el punto 3, no borrar las defensas espaciales, la cobertura, la línea de visión, el alcance, la inmunidad pertinente o la posibilidad de salir de un área antes de que se resuelva. En especial, no debe convertir un efecto de área en un impacto garantizado contra quien ya está fuera de su geometría.
+### 8.4 Precio forzoso de una técnica irrefutable
 
-### 8.4 Regla propuesta para irrefutable
+El precio se cobra cuando el usuario libera la técnica, antes de resolver los objetivos y sin depender del resultado. Los tipos admitidos son:
+- pérdida directa de PG actuales, no absorbible por PG temporales ni mitigación;
+- Agotamiento, con bloqueo al llegar al umbral 6 salvo que la ficha declare explícitamente que puede ser letal;
+- sacrificio ocular persistente, registrado en el estado del Verbe.
 
-Añadir una propiedad declarada en los metadatos de la técnica, independiente del grado, el daño y el campo `rara`:
-- `normal`: usa el choque ordinario;
-- `irrefutable`: no admite una contratécnica ni una anulación por choque.
+El precio no puede reducirse, transferirse ni sustituirse por otra reserva. Si el blanco está fuera de alcance, resiste su salvación o es inmune al efecto, el usuario paga igualmente porque eligió liberar la facultad. La técnica sigue respetando sus límites de objetivo, alcance, área y las defensas que se resuelven antes del choque.
 
-Una técnica irrefutable debe contener un **precio forzoso y cerrado**, declarado en la propia ficha. Ese precio:
-- se cobra cuando el usuario libera la técnica, antes de preguntar por el choque;
-- ocurre aunque el blanco evite legalmente el efecto, esté fuera de alcance o el efecto falle;
-- no puede reducirse, transferirse, sustituirse por otra reserva ni evitarse con otra técnica;
-- no se cura ni se borra antes de que se aplique;
-- debe ser proporcional a la magnitud, grado, alcance y frecuencia de la facultad.
+### 8.5 Facultades hereditarias designadas
 
-La ficha también debe declarar qué sí puede evitar la consecuencia ofensiva: distancia, cobertura, ruptura previa de Concentración, salir del área, inmunidad concreta o condición física que impida que alcance al objetivo. «Irrefutable» significa que no se puede cancelar con el choque; no significa que el objetivo no pueda estar fuera de su alcance.
+La capa de catálogo aplica ahora dos reglas excepcionales Aster:
 
-### 8.5 Ejemplo de precedente, no de implementación nueva
+| Técnica | Propiedad | Precio inevitable | Lo que conserva el objetivo |
+|---|---|---|---|
+| **Voluntad que no se reconoce** (`mirada-aster-voluntad`) | Irrefutable | Sacrifica permanentemente un ojo Aster al liberarla | Salvación de Sabiduría, repeticiones y límites de la ficha |
+| **Llama negra del foco** (`mirada-aster-llama-negra`) | Irrefutable | +1 nivel de Agotamiento al liberarla | Salvación de Destreza, inmunidad/resistencia al fuego, cobertura y posibilidad de quedar fuera de alcance |
 
-`arcilla-cero` ya demuestra una idea correcta de sacrificio real: es un desenlace ritual de grado 11, ligado a Detonación y a un hito, y la muerte del usuario no puede pagarse con un clon ni con otra reserva. Sin embargo, al ser ritual y de resolución de historia, no sirve todavía como ejemplo de un ataque ofensivo que el choque no pueda anular.
+Llama Negra mantiene además el desgaste de Aster y comparte `ilusion-ocular-suprema` con Voluntad: solo una de las facultades de esa familia puede usarse por Descanso Largo. Así el coste de Agotamiento no se convierte en una segunda activación gratuita del mismo recurso hereditario.
 
-No debe marcarse una técnica ofensiva existente como irrefutable solo porque sea de sangre, divina o rara. Primero hay que escoger las facultades concretas, escribir su coste inevitable y añadir pruebas que demuestren que ese coste ocurre incluso cuando la técnica no alcanza al blanco.
+Estas dos designaciones son una selección deliberadamente limitada. No se marca como irrefutable toda técnica de sangre, divina o rara. `Izanagi`, `Izanami` y `Última forma de la arcilla` siguen siendo rituales/escenas con sacrificios narrativos y no participan del choque normal.
 
 
 ---
@@ -357,18 +355,20 @@ No debe marcarse una técnica ofensiva existente como irrefutable solo porque se
 ## 9. Infraestructura implementada para técnicas irrefutables
 
 La regla ya tiene soporte de catálogo y de resolución:
-- `meta.irrefutable` identifica el poder que no admite contratécnica ni anulación por choque.
+- `meta.irrefutable` identifica la facultad que no admite contratécnica ni anulación por choque.
 - `meta.precioForzoso` es obligatorio; el validador del catálogo y el generador rechazan una técnica irrefutable sin un precio explícito.
 - Los precios admitidos son PG actuales, Agotamiento y sacrificio ocular persistente.
-- El coste se prepara antes de liberar y se añade a la actualización transaccional del Actor junto al gasto de Verbe. Se paga antes de que se resuelva el objetivo; los PG se descuentan directamente, sin usar daño, PG temporales ni mitigaciones. La pérdida ocular se registra en el mismo campo persistente que las demás pérdidas de Mirada.
-- El flujo de choque no abre ventana contra una técnica irrefutable y no ofrece otra técnica irrefutable como respuesta. Las defensas previas siguen ejecutándose antes de ese filtro.
-- Los precios hacen que el recibo se clasifique como complejo y queden bloqueadas las correcciones automáticas que solo devuelven Verbe, para no borrar accidentalmente una pérdida ya pagada.
+- El coste se prepara antes de liberar y se añade a la actualización transaccional del Actor junto al gasto de Verbe. Se paga antes de resolver el objetivo; los PG se descuentan directamente, sin usar daño, PG temporales ni mitigaciones.
+- El flujo de choque no abre ventana contra una técnica irrefutable y no ofrece otra irrefutable como contratécnica. Las defensas previas siguen ejecutándose antes de ese filtro.
+- Los precios hacen que el recibo se clasifique como complejo y quedan bloqueadas las correcciones automáticas que solo devuelven Verbe, para no borrar accidentalmente un sacrificio ya pagado.
 
-**Primera designación aplicada:** `mirada-aster-voluntad` (Voluntad que no se reconoce). La regla se incorpora como una capa de catálogo en memoria para no modificar a mano el archivo cifrado `data/verbe.txt`; también se normaliza al usar fichas antiguas ya aprendidas. La técnica no admite choque, conserva la salvación de Sabiduría y sus repeticiones, y sacrifica permanentemente un ojo Aster al liberarse. El límite compartido `ilusion-ocular-suprema` conserva una activación por Descanso Largo y el contador de ojos impide superar dos sacrificios. La pérdida se registra incluso cuando el blanco resiste la salvación.
+**Designaciones aplicadas en la capa de catálogo en memoria:**
+1. `mirada-aster-voluntad`: sacrifica permanentemente un ojo Aster. Conserva la salvación de Sabiduría y sus repeticiones. El registro persiste aunque el blanco resista.
+2. `mirada-aster-llama-negra`: añade 1 Agotamiento al liberarla. Conserva la salvación de Destreza, resistencias e inmunidades al fuego. Mantiene el desgaste ocular y comparte el uso diario `ilusion-ocular-suprema` con Voluntad.
 
-No se designa como irrefutable `Izanagi`, `Izanami` o `Última forma de la arcilla`: ya son rituales/escenas con sacrificio narrativo y no participan del choque normal. La decisión evita dar a todas las facultades raras una prioridad automática en el enfrentamiento.
+Las reglas se aplican a fichas nuevas y normalizan metadatos de técnicas antiguas ya aprendidas. No se modifica directamente el archivo cifrado `data/verbe.txt`.
 
-La CI debe confirmar el flujo completo de generador, validación, consumo, recibo y choque; la prueba visual e interactiva dentro de Foundry corresponde al autor.
+**Validación automatizada:** la suite nueva cubre el precio forzoso de ambos poderes, el límite de Agotamiento, el sacrificio ocular, la exclusión del choque y el control hostil manual. La prueba interactiva en Foundry sigue correspondiendo al autor.
 
 
 ---
