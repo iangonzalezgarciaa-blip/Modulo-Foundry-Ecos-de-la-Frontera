@@ -367,6 +367,33 @@ export async function aplicarPresionThalos(actor) {
 }
 
 const PRESION_TURNOS = new Map();
+
+/** Reserva la activación para el primer impacto de Agua del actor en su turno. */
+export function reservarPresionThalos({ actor, dotes = [], naturaleza = null, hayDano = false, turno = null } = {}) {
+  const claveActor = actor?.uuid ?? actor?.id;
+  if (!claveActor) return false;
+  const ultimoPersistido = actor.getFlag?.(MOD, "presionThalosTurno")
+    ?? actor.flags?.[MOD]?.presionThalosTurno
+    ?? null;
+  const ultimoLocal = PRESION_TURNOS.get(claveActor) ?? null;
+  const yaUsada = ultimoPersistido === turno || ultimoLocal === turno;
+  if (!puedePresionThalos({
+    dotes,
+    naturaleza,
+    hayDano,
+    turno,
+    ultimoTurno: yaUsada ? turno : null
+  })) return false;
+
+  // Reserva sincrónica antes de solicitar la escritura a Foundry: evita dos objetivos en AoE.
+  PRESION_TURNOS.set(claveActor, turno);
+  if (actor.isOwner && typeof actor.setFlag === "function") {
+    Promise.resolve(actor.setFlag(MOD, "presionThalosTurno", turno))
+      .catch(err => console.warn(`${MOD} | no se pudo persistir el uso de Presión`, err));
+  }
+  return true;
+}
+
 const dotesDe = actor => actor?.getFlag?.(MOD, "verbe")?.dotes ?? actor?.flags?.[MOD]?.verbe?.dotes ?? [];
 const autorDe = options => { const m = options?.originatingMessage; return m?.getAssociatedActor?.() ?? (m?.speaker?.actor ? game.actors?.get(m.speaker.actor) : null); };
 
@@ -390,18 +417,8 @@ function prepararSinergias(actor, damages, options) {
   let presion = false;
   if (autor && naturaleza === "agua" && tipos.length > 0) {
     const turno = claveTurnoPresion(game.combat, autor.id);
-    const claveActor = autor.uuid ?? autor.id;
-    const ultimo = autor.getFlag?.(MOD, "presionThalosTurno") ?? autor.flags?.[MOD]?.presionThalosTurno ?? null;
-    const anteriorLocal = PRESION_TURNOS.get(claveActor) ?? null;
-    presion = puedePresionThalos({ dotes, naturaleza, hayDano: true, turno, ultimoTurno: ultimo ?? anteriorLocal });
-    if (presion) {
-      PRESION_TURNOS.set(claveActor, turno);
-      if (autor.isOwner && typeof autor.setFlag === "function") {
-        Promise.resolve(autor.setFlag(MOD, "presionThalosTurno", turno))
-          .catch(err => console.warn(`${MOD} | no se pudo persistir el uso de Presión`, err));
-      }
-      extra.textos.push("Presión: la técnica de Agua que impacta deja al objetivo Desequilibrado (una vez por turno).");
-    }
+    presion = reservarPresionThalos({ actor: autor, dotes, naturaleza, hayDano: true, turno });
+    if (presion) extra.textos.push("Presión: la técnica de Agua que impacta deja al objetivo Desequilibrado (una vez por turno).");
   }
 
   if (!hay.length && !extra.ids.length && !presion) return;
