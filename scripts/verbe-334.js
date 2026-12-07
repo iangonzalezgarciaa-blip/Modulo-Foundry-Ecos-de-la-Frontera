@@ -29,7 +29,11 @@ export function textoForzarse({ nombre, valor, despues, limite, grado, agotamien
 }
 /** Hasta dónde mueve la Sustitución: 5 ft, +5 por mejora cultivada, 30 ft con Sustitución lejana. */
 export function alcanceSustitucion({ mejoras = 0, lejana = false } = {}) {
-  return lejana ? 30 : 5 + 5 * Math.max(0, Number(mejoras) || 0);
+  // Acepta el número histórico o la lista real de mejoras. Solo «sust-distancia» amplía el movimiento.
+  const distancia = Array.isArray(mejoras)
+    ? mejoras.filter(m => m === "sust-distancia").length
+    : Math.max(0, Number(mejoras) || 0);
+  return lejana ? 30 : 5 + 5 * distancia;
 }
 /** Distancia del escape según el grado al que se usa: 10 ft y 5 más por grado sobre 1. */
 export const piesEscape = grado => 10 + 5 * Math.max(0, (Number(grado) || 1) - 1);
