@@ -52,7 +52,7 @@ Catálogo de datos versión ${D.version}; ${D.tecnicas.length} técnicas registr
 
 Cada técnica debe aportar una decisión atractiva en combate y una aplicación significativa fuera de combate, pero no necesita convertirse en un ataque. En combate cuentan el daño, la defensa, la curación, el control, la posición, la información, el rescate y la coordinación. Fuera de combate cuentan la exploración, el viaje, la interacción social, la investigación, la medicina, el trabajo con objetos, la supervivencia, la infiltración y la preparación.
 
-Este informe es un **filtro editorial, no una sentencia automática**. Antes de clasificar aplica la misma capa `[APLICACIÓN TÁCTICA]` que se muestra en las fichas al cargar el catálogo. Reconoce esa segunda lectura, etiquetas explícitas, actividades de D&D y vocabulario de las descripciones. Puede marcar falsos positivos y falsos negativos; el DM debe leer cada técnica antes de cambiar su mecánica. No añade efectos ni altera costes.
+Este informe es un **filtro editorial, no una sentencia automática**. Antes de clasificar aplica la misma capa etiquetada APLICACIÓN TÁCTICA que se muestra en las fichas al cargar el catálogo. Reconoce esa segunda lectura, etiquetas explícitas, actividades de D&D y vocabulario de las descripciones. Puede marcar falsos positivos y falsos negativos; el DM debe leer cada técnica antes de cambiar su mecánica. No añade efectos ni altera costes.
 
 ## Resumen por rama
 
