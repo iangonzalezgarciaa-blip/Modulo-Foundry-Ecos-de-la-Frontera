@@ -196,3 +196,86 @@ No se aplicará una bonificación global a todas las técnicas de Sangre: eso in
 7. Actualizar documentación, inventario de automatización y pruebas.
 
 **Pendiente de validación en Foundry real:** intercambio con objetos en escena, áreas de Midi-QOL, 20 natural, objetivos múltiples, efectos persistentes y aplicación/registro del perjuicio obligatorio. Las pruebas unitarias no sustituyen estas pruebas de mesa.
+
+
+---
+
+## 6. Auditoría de los legados de sangre (21 árboles)
+
+### 6.1 Estructura real
+
+El sistema ya contiene **21 árboles de linaje**, no solo las seis familias shinobi. Cada uno tiene:
+- una Marca;
+- tres ramas, cada una con tres escalones;
+- un Destino;
+- acceso escalonado por fuerza de sangre: Rastro, Débil (nivel 3), Media (nivel 7), Plena (nivel 13), Destino (nivel 17).
+
+El generador `tools/expand-legados.mjs` crea 11 dotes por árbol: una Marca, nueve escalones y un Destino. En total son **231 dotes de legado**. El acceso es concedido por el DM y las dotes requieren la sangre del linaje y la fuerza correspondiente.
+
+### 6.2 Hallazgo de implementación
+
+Las dotes se generan con el metadato:
+
+`automatizacion: "Beneficio de mesa: el DM lo confirma al concederla."`
+
+La cobertura del catálogo las registra como «Texto/mesa». Esto significa que los árboles sí describen poderes muy superiores a las técnicas ordinarias, pero muchos de esos poderes no están representados como ActiveEffects ni automatizados por una actividad nativa. No debe confundirse que la prueba de catálogo pase con que el poder esté aplicado en Foundry: el DM todavía tiene que conceder, interpretar y resolver el beneficio.
+
+### 6.3 Revisión comparada de los 21 legados
+
+| Linaje | Identidad del legado | Picos de poder o utilidad ya escritos | Observación de auditoría |
+|---|---|---|---|
+| Maethra | Raíz, bestia y sueño | Evitar caer a 0 PG y volver con PG iguales al nivel; transformación en bestia; aliados curados por un jardín | Muy potente; precisar disparador, duración y límites de la recuperación al caer |
+| Ikkra | Vidrio, colonia y vigilia | Ver invisibles y a través de piedra; enjambre ofensivo; doble enjambre y técnicas de colonia más baratas; desventaja a ataques sin gastar reacción | Excelente identidad táctica y sensorial; falta integración automatizada de visión, enjambres y usos |
+| Thalos | Marea, profundidad y ahogados | Volverse agua con resistencias físicas; mantener dos Concentraciones de Agua; arrastrar y Quebrar enemigos; hablar con muertos del agua | Una de las herencias más fuertes; la segunda Concentración necesita prueba de límites y compatibilidad |
+| Ignis | Ley, forja y ciudad | Ignorar resistencia al fuego durante una ventana; añadir Brecha; detonar metal tocado; daño preparado de 6d6 | Muy fuerte en especialidad; definir exactamente «técnicas pesadas» y el estado de los materiales preparados |
+| Orun | Estrellas, rutas y tiempo | Técnicas sin línea de visión sobre blancos conocidos; repetición de tiradas; salir del tiempo; deshacer lo ocurrido en el último asalto | Poder temporal excepcional; «el DM narra el precio» no constituye todavía un perjuicio fijo e inevitable |
+| Nerys | Hielo, juramento y aurora | Congelar con técnicas de Agua; muro de hielo; 6d8 y Quebrado por romper un juramento; PG temporales de nivel para aliados | Poder alto y condicionado; definir juramento válido, aviso, radio y contrajuego sin volverlo una maldición universal |
+| Ashka | Viento, mensaje y aves | Escucha a través del viento; voz a cualquier criatura que veas; vuelo; tormenta persistente y control | Excelente exploración y coordinación; delimitar qué significa «cualquier lugar» y cómo se bloquea la escucha |
+| Varro | Oficio, hueso e imán | CA natural y reducción física; armas o armaduras mejoradas; negar armas metálicas y arrancar metal de armaduras | Especialidad mecánica buena; falta precisar interacción con armaduras mágicas, objetos portados y resistencias |
+| Vhaeros | Escama, calor seco y juramento | Resistencia a todo daño por un asalto; forma de dragón con aliento 8d6; Agotamiento por calor seco | Muy fuerte; la resistencia universal debe tener frecuencia y condiciones exactas |
+| Aster | Registro, tinta y testimonio | Copiar técnicas y conservar dos; libro que materializa lo escrito; testimonio compartido | Una de las identidades más versátiles; el coste de copia y los límites de la invocación deben ser mecánicos y cerrados |
+| Nocta | Sombra, sueño y amparo | Invisibilidad en oscuridad; dormir a criaturas; dar cuerpo a un sueño; las técnicas de Velo añaden Grieta | Muy fuerte; la invisibilidad no debe saltarse sentidos alternativos ni la revelación por efectos adecuados |
+| Bastio | Guardia, aguante y plegaria | Dejar a 1 PG al caer a 0; impedir desplazamiento/derribo; aliados resistentes al primer golpe de cada asalto | Potencia defensiva excepcional; comprobar acumulación en grupos y distinguir daño reducido de daño anulado |
+| Verde | Cultivo, savia y fieles | Enredaderas de área; curación; PG temporales; forma de árbol invulnerable a armas durante una hora | Poder de supervivencia muy alto; definir si conserva percepción, acciones, movilidad y vulnerabilidad a efectos no armados |
+| Cendra | Hogar, crecimiento y humo | Santuario al dormir; crecimiento con PG temporales y empuje; forma de humo con vuelo y paso por rendijas | Buena integración combate/vida; precisar límites de la protección del santuario y del humo frente a corrientes y barreras |
+| Ennia | Aguja, parto y costuras | Quitar Malherido o secuela temporal; devolver a alguien muerto hace menos de un minuto con 1 PG; abrir un paso de 1,5 km | Poder extraordinario; la resurrección y el paso deben tener condiciones, coste y límites de uso explícitos |
+| Moneta | Balanza, deuda y comercio | Repartir daño con quien lo causó; Quebrar a quien rompe un trato; hablar cualquier idioma para comerciar; descuento del 20 % | Versátil y muy útil fuera de combate; «trato», «deuda» y «recurso de igual valor» necesitan definiciones para evitar abuso |
+| Ahnkree | Dinastía, cuerpo mutable y sueño | Devolver a alguien a su posición de hace un día; cambiar el cuerpo; copiar apariencia humanoide; obtener técnica de grado 9 | Poder temporal y de identidad muy alto; la restauración de estado debe listar qué se revierte y qué no |
+| Gracefeel | Almas, viajeros y despedidas | Viajar por el camino de los muertos; escuchar al muerto reciente; permitir a un aliado a 0 PG actuar un turno más | Fuerte soporte y exploración; aclarar qué puede hacer quien actúa a 0 PG y qué consecuencias no se posponen |
+| Cazador | Caza, manada y sin rostro | Rastrear una semana; marcar presa; sumar Brecha contra criaturas de VD 10+; compañero mejorado | Identidad muy adecuada, pero menos transformadora que los picos de otros legados; revisar su escalón Pleno para que altere de verdad la cacería |
+| Seyra | Nudos, rescate y gemelos | Salvar de caída/ahogo/arrastre; traer junto a ti a un aliado visible desde cualquier lugar; dividirse en dos cuerpos | Excelente identidad de rescate; la llegada desde cualquier lugar necesita excepciones por planos, sellos y destinos imposibles |
+| Dhoren | Puertas, refugio y guardianes | Sellar puerta; consagrar santuario; abrir una puerta al refugio de las Luces; protección de guardianes | Útil y coherente, pero su escalón de combate es más discreto que el de otros legados; reforzar la defensa de umbrales sin volverla universal |
+
+### 6.4 Qué implica para el choque
+
+No se debe asignar la propiedad irrefutable a todo un linaje. El árbol de sangre debe conceder el acceso a una facultad, y la técnica concreta determina si atraviesa el choque.
+
+Candidatos para revisión especial:
+- **Orun / Ahnkree:** efectos temporales que alteran un resultado o una posición anterior. Su precio no puede quedar en «el DM decide» si queremos que el jugador sepa que es inevitable.
+- **Ignis / Vhaeros / Thalos:** técnicas de especialidad elemental que podrían tener una propiedad penetrante en su dominio, sin ignorar inmunidades absolutas ni permitir impactos sobre blancos fuera de alcance.
+- **Aster / Nocta:** facultades de ojo y mente que pueden ser imposibles de detener mediante choque físico, pero necesitan condiciones de visión, objetivo, voluntad y un coste claro si se declaran irrefutables.
+- **Ennia / Seyra / Bastio:** poderes de rescate y preservación que no deberían chocar como ataques, pero pueden tener prioridad especial contra una consecuencia concreta (caída, muerte reciente, arrastre o derribo).
+
+**Regla de precio:** cuando una técnica tenga un coste irrefutable, se cobra al declararla o liberarla, y el perjuicio ocurre aunque el objetivo la evite legítimamente. No se reduce, transfiere, cancela, cura ni sustituye por una segunda tirada. El objetivo todavía puede evitar entrar en el área, salir de ella antes de la resolución o cumplir una defensa específica que no sea un choque.
+
+### 6.5 Prioridad de balance
+
+La primera revisión no debe añadir potencia a los 21 legados completos: muchos ya tienen capacidades superiores a técnicas normales. Debe:
+1. Clarificar efectos temporales, recuperación de 0 PG, resurrección, doble Concentración, formas invulnerables y restauración temporal.
+2. Identificar los legados con escalones Plenos que se limitan a una ventaja narrativa o una mejora pequeña frente a otros del mismo nivel.
+3. Mejorar especialmente las facultades de Cazador y Dhoren, y comparar las de Moneta, Seyra y Gracefeel con los picos de Maethra, Ikkra, Thalos, Orun, Ennia y Ahnkree.
+4. Pasar los beneficios manuales a reglas de ficha legibles, aunque no todos necesiten automatización completa.
+
+---
+
+## 7. Corrección aplicada y validación
+
+En la rama `audit/sustitucion-choque-herencias-2026-12-06` se corrigió un error aislado:
+- `alcanceSustitucion` ahora distingue la lista de mejoras y solo cuenta `sust-distancia`.
+- `sust-control` ya no puede aumentar el desplazamiento.
+- `scripts/verbe.js` pasa los identificadores reales de las mejoras a esa función.
+- Se añadió una prueba de regresión para distancia básica, distancia cultivada, mezcla con control y Sustitución lejana.
+
+**GitHub Actions — Validación completa aprobada** en el commit `cf2c24d9139740f826f03fd12ae02c8e3ff0f5dd`. El flujo terminó con éxito: expansión del catálogo, tests, `npm run check`, documentación, balance, vista previa UI, auditorías textual y de progresión/escena, y empaquetado.
+
+La CI no prueba el uso interactivo en una mesa Foundry real. El intercambio con objetos y la geometría de Sustitución amplia siguen pendientes de prueba real.
