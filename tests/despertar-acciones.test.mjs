@@ -6,6 +6,7 @@ import { ACCIONES_BASICAS } from '../scripts/accion-estandar.js';
 import { accionesVerbePorTurno, permisoTurno } from '../scripts/verbe-progression.js';
 import { ETAPAS_JUGADOR } from '../scripts/verbe-ayuda.js';
 import { pasoInicial, progresoHTML } from '../scripts/verbe-ui.js';
+import { planSenseiHTML } from '../scripts/plan-sensei.js';
 
 test('los cinco dones universales del despertar forman parte de D.innatos y son dones, no dotes entrenadas',()=>{
   const D=readCatalog();
@@ -55,5 +56,10 @@ test('la guía inicial muestra progreso, pero no explica todavía la economía s
   assert.match(html,/Elige especialidad/);
   assert.match(html,/Aprende una técnica/);
   assert.match(html,/Listo para jugar/);
-  assert.match(ETAPAS_JUGADOR[1].mesa,/1 o 2 trucos por pelea/);
+  assert.match(ETAPAS_JUGADOR[1].mesa,/1 o 2 técnicas importantes por combate/);
+  assert.match(ETAPAS_JUGADOR[1].mesa,/no un límite de 1 o 2 técnicas por encuentro/);
+  const sensei=planSenseiHTML();
+  assert.match(sensei,/El despertar los concede automáticamente/);
+  assert.match(sensei,/Gratis · 0 Trazos\. No hay que comprarlos ni entrenarlos/);
+  assert.doesNotMatch(sensei,/se tienen al comprarlos/);
 });
