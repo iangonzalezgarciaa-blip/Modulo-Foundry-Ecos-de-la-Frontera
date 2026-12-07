@@ -75,17 +75,28 @@ export function coordenadasIntercambio(usuario, objeto, tamanoCuadricula = 100) 
 
 /** Comprueba si el centro del objeto cae fuera de la geometría real de la plantilla. */
 export function puntoFueraDeArea(plantilla, objeto, tamanoCuadricula = 100) {
-  const shape = plantilla?.object?.shape ?? plantilla?.shape ?? plantilla?.document?.object?.shape;
+  const area = plantilla?.object ?? plantilla;
+  const shape = area?.shape ?? plantilla?.shape ?? plantilla?.document?.object?.shape;
   const d = documento(objeto);
-  if (!shape || typeof shape.contains !== "function" || !d || !(tamanoCuadricula > 0)) return false;
+  if (!d || !(tamanoCuadricula > 0)) return false;
   const x0 = Number(d.x), y0 = Number(d.y), w = num(d.width) * tamanoCuadricula, h = num(d.height) * tamanoCuadricula;
   if (![x0, y0, w, h].every(Number.isFinite)) return false;
-  // Sample the full footprint, not merely the token centre. This fails closed for large props
-  // whose edge still intersects the template.
+  const contiene = (x, y) => {
+    // Foundry v13.338+ exposes testPoint in world coordinates; prefer this public API.
+    if (typeof area?.testPoint === "function") return area.testPoint({ x, y });
+    if (typeof plantilla?.testPoint === "function") return plantilla.testPoint({ x, y });
+    // Older v13 builds expose only the geometry shape. Convert scene coordinates to the
+    // template's local coordinate space when the placeable supports that transform.
+    if (!shape || typeof shape.contains !== "function") return true;
+    const p = typeof area?.toLocal === "function" ? area.toLocal({ x, y }) : { x, y };
+    return shape.contains(p.x, p.y);
+  };
+  // Sample the full footprint, not merely the token centre. This fails closed if the
+  // object edge still intersects the area (including a small overlap at one side).
   const paso = Math.max(2, Math.min(12, tamanoCuadricula / 8));
   for (let y = y0; y <= y0 + h + 0.01; y += paso) {
     for (let x = x0; x <= x0 + w + 0.01; x += paso) {
-      if (shape.contains(x, y)) return false;
+      if (contiene(x, y)) return false;
     }
   }
   return true;
