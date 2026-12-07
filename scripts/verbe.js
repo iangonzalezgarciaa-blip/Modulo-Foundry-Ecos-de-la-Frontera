@@ -5401,8 +5401,7 @@ async function pagarContraTecnica(actor,id,grado) {
     // Los efectos de objetivo no se aplican: la energía se emplea en interceptar.
     if(config.ecosVerbe.despues<0)await sobreesfuerzo(actor,grado,config.ecosVerbe.despues);
     if(op.item.system?.uses?.max && grado>=6)await op.item.update({'system.uses.spent':(Number(op.item.system.uses.spent)||0)+1});
-    if(enCombate(actor))await guardar(actor,{reaccionUsada:true});
-    await aLaMesa(actor,'Contratécnica',`<p>${escH(actor.name)} enfrenta ${escH(op.item.name)} a grado ${grado} y paga ${config.ecosVerbe.costo} Verbe. No concede un ataque adicional.</p>${enCombate(actor)?'<p class="ecos-gasto-verbe">✦ Se gastó la <b>reacción Verbe</b> (choque). Su Reacción de D&D sigue libre.</p>':''}`);
+    await aLaMesa(actor,'Contratécnica',`<p>${escH(actor.name)} enfrenta ${escH(op.item.name)} a grado ${grado} y paga ${config.ecosVerbe.costo} Verbe. No concede un ataque adicional ni consume reacciones o acciones normales.</p>`);
     return {id,grado,nonce:config.ecosVerbe.nonce,nombre:op.item.name,nat:op.item.getFlag(MOD,F).infusion||op.item.getFlag(MOD,F).nat,costo:config.ecosVerbe.costo};
   } finally {consumosChoque.delete(config);if(consumoPendiente(actor)?.nonce===config.ecosVerbe?.nonce)consumosPendientes.delete(claveActor(actor));}
 }
