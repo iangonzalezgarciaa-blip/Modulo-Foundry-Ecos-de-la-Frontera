@@ -403,6 +403,8 @@ Por ejemplo, Baliza del campamento puede servir como punto de reunión tras una 
 
 La aplicación táctica tampoco permite forzar a un voluntario, saltarse una prueba de oficio, alterar un objeto más allá de lo que describe la técnica o resolver automáticamente una tarea compleja. Cuando la situación no cumple las condiciones descritas, se usa la técnica con su funcionamiento normal o no resulta aplicable.
 
+
+La misma nota también aparece en **87 técnicas ofensivas y de control** cuya actividad se resuelve por ataque o salvación sin un efecto persistente declarado. Allí el ejemplo se limita a la materia, criatura, situación o blanco que la técnica realmente permite afectar: práctica con blancos de entrenamiento, corte de materiales expuestos, contención, vigilancia, señales o despeje de obstáculos. No transforma una actividad de criatura en una actividad universal contra objetos ni permite atravesar paredes, sellos o inmunidades.
 ## 6. Ajustes del módulo
 
 | Ajuste | Por defecto | Qué hace |
