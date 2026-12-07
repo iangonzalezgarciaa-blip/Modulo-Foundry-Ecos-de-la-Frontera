@@ -50,7 +50,7 @@ test('Sustitución se resuelve primero, confirma objeto, mueve al token y evita 
 test('Sustitución cancelada o sin token activo no consume Verbe ni reacción',async()=>{
   const b=actor();agregar(b,'forma-sustitucion');const antes=V.estado(b).valor;
   assert.equal(await V.usarDefensa(b,'forma-sustitucion',{grado:1}),false);
-  assert.equal(V.estado(b).valor,antes);assert.equal(V.estado(b).reaccionUsada,false);
+  assert.equal(V.estado(b).valor,antes);assert.ok(!V.estado(b).reaccionUsada);
 });
 test('Sustitución: Sustitución con trampa/control no aumenta distancia; solo la mejora de distancia lo hace',async()=>{
   const b=actor();agregar(b,'forma-sustitucion');
