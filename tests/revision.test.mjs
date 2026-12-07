@@ -53,7 +53,7 @@ test('Sustitución mide centro a centro e intercambia coordenadas',()=>{
   const ocupado={id:'ocupado',document:{id:'ocupado',x:200,y:0,width:1,height:1}};
   assert.match(validarIntercambioEspacial(a,b,intercambio,{otrosTokens:[a,b,ocupado],tamanoCuadricula:100}).motivo,/ocupado/);
   assert.match(validarIntercambioEspacial(a,b,intercambio,{otrosTokens:[a,b],sceneRect:{x:0,y:0,width:150,height:150},tamanoCuadricula:100}).motivo,/límites/);
-  const plantillaPequena={shape:{contains:(x,y)=>x>100&&x<125&&y>20&&y<80}};
+  const plantillaPequena={shape:{contains:(x,y)=>x>225&&x<275&&y>20&&y<80}};
   assert.equal(puntoFueraDeArea(plantillaPequena,b,100),false);
 });
 test('ni un corto ni una cadena de cortos regenera más dados que un largo, en todos los niveles y ajustes',()=>{
