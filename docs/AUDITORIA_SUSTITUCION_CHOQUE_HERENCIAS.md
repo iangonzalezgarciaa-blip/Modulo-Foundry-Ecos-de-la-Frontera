@@ -369,3 +369,14 @@ La regla ya tiene soporte de catálogo y de resolución:
 No se designa como irrefutable `Izanagi`, `Izanami` o `Última forma de la arcilla`: ya son rituales/escenas con sacrificio narrativo y no participan del choque normal. La decisión evita dar a todas las facultades raras una prioridad automática en el enfrentamiento.
 
 La CI debe confirmar el flujo completo de generador, validación, consumo, recibo y choque; la prueba visual e interactiva dentro de Foundry corresponde al autor.
+
+
+---
+
+## 10. Refuerzo puntual del legado Dhoren
+
+El árbol Dhoren era uno de los candidatos menos transformadores en su rama de Guardianes. Se refuerza exclusivamente el último escalón **Dios de los guardianes**: además del reconocimiento social de los guardias, una vez por Descanso Corto permite que el heredero use su reacción de D&D y pague 2 Verbe para que un aliado voluntario que vea a 9 m o menos repita una salvación fallida contra un efecto hostil. Debe usar el nuevo resultado. La decisión se toma antes de conocer el daño o las consecuencias, y la misma salvación no se puede repetir más de una vez.
+
+La protección también aplica fuera de combate a trampas, derrumbes, venenos y otros peligros que exigen salvación. No concede inmunidad, no evita el daño si la nueva salvación falla, no modifica una salvación que ya se resolvió y no puede usarse varias veces en el mismo efecto. La reacción de D&D y el coste de Verbe impiden que se convierta en una protección de grupo permanente.
+
+Se aplica como capa de catálogo en memoria a `legado-dhoren-3-3` para no modificar manualmente `data/verbe.txt` cifrado. El número y los requisitos de las once dotes de Dhoren se conservan. La dote sigue siendo una facultad de mesa que el DM confirma al concederla; el módulo no ejecuta la repetición de salvación automáticamente.
