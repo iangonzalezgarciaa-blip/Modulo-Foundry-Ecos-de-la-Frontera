@@ -5206,7 +5206,7 @@ async function usarDefensaInterno(actor, id, info = {}) {
   if (valor < 0) await sobreesfuerzo(actor, op.g, valor);
   // 3.34: la Sustitución te deja en la casilla que eliges (adyacente; más lejos con mejoras o Sustitución lejana).
   if (id === "forma-sustitucion") {
-    const pies = (await import("./verbe-334.js")).alcanceSustitucion({ mejoras: (estado(actor)?.cultivos?.[id]?.mejoras ?? []).length, lejana: tieneDote(actor, "sustitucion-lejana") });
+    const pies = (await import("./verbe-334.js")).alcanceSustitucion({ mejoras: estado(actor)?.cultivos?.[id]?.mejoras ?? [], lejana: tieneDote(actor, "sustitucion-lejana") });
     import("./verbe-334.js").then(m => m.moverLibre(actor, pies, "Sustitución")).catch(err => console.warn(`${MOD} | sustitución`, err));
   }
   return true;
