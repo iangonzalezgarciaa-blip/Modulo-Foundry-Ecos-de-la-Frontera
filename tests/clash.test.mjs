@@ -4,7 +4,6 @@ import {readCatalog} from '../tools/catalog.mjs';
 import {tecnicaChocable} from '../scripts/verbe-clash.js';
 import {MockActor,MockItem,resetEnvironment} from './helpers/foundry.mjs';
 import * as V from '../scripts/verbe.js';
-import { construirShinobi } from '../tools/build-shinobi.mjs';
 const D=readCatalog();
 beforeEach(()=>{resetEnvironment();delete globalThis.canvas;delete globalThis.window;game.users.get('player').active=false;V.usarDatos(D,'activo');});
 function agregar(a,id){const t=D.tecnicas.find(t=>t.id===id),i=new MockItem(V.datosItem(a,t),a);a.items.push(i);return i;}
@@ -60,11 +59,11 @@ test('Sustitución: Sustitución con trampa/control no aumenta distancia; solo l
   assert.equal(await V.usarDefensa(b,'forma-sustitucion',{grado:1}),true);
   assert.equal(token.document.x,100);
 });
-test('las técnicas Imparables no se interceptan ni se ofrecen como contratécnicas, y su precio es inevitable',async()=>{
-  const built=construirShinobi({id:'prueba-imparable',nombre:'Pulso imparable',rama:'sangre',g:4,tipo:'attack',alcance:18,dano:'force',texto:'Prueba de una técnica que no puede detenerse mediante choque.',origen:'prueba local',pagina:7,imparable:true,precioImparable:{agotamiento:1}},D);
-  const meta=built.item.flags['ecos-frontera'].verbe;assert.equal(meta.imparable,true);assert.equal(meta.precioImparable.agotamiento,1);
-  const a=new MockActor(11,{valor:100,principal:'sangre',rangos:{sangre:3}}),b=actor();const item=new MockItem(built.item,a);a.items.push(item);
-  assert.equal(tecnicaChocable(item),true);assert.equal(V._prueba.opcionesChoque(a).some(o=>o.id==='prueba-imparable'),false);
+test('las técnicas Imparables del catálogo no se interceptan ni se ofrecen como contratécnicas, y su precio es inevitable',async()=>{
+  const tec=V.tecnicaPorId('umbral-puerta-colapso'),meta=tec.item.flags['ecos-frontera'].verbe;
+  assert.equal(meta.imparable,true);assert.equal(meta.precioImparable.agotamiento,1);
+  const a=actor(),b=actor(),item=new MockItem(V.datosItem(a,tec),a);a.items.push(item);
+  assert.equal(tecnicaChocable(item),true);assert.equal(V._prueba.opcionesChoque(a).some(o=>o.id===tec.id),false);
   let preguntas=0;foundry.applications.api.DialogV2.wait=async()=>{preguntas++;return 'recibir';};
   await V._prueba.choqueAutomatico({actor:a,item,activity:Object.values(item.system.activities)[0],targets:new Set([{actor:b,name:b.name}])});assert.equal(preguntas,0);
   await V._prueba.aplicarPrecioImparable(a,meta);assert.equal(a.system.attributes.exhaustion,1);
