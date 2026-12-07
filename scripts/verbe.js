@@ -1777,6 +1777,10 @@ export function alConsumir(activity, usageConfig, messageConfig, updates) {
     }
     const e = estado(actor);
     if (!e?.despierto) { avisoUso(`${actor?.name ?? "Este actor"} no tiene el Verbe despierto.`); return false; }
+    if (meta.imparable && sistema.agotamiento(actor) >= (sistema.agotamientoMax?.() ?? 6)) {
+      avisoUso("No puedes liberar una técnica Imparable: su precio obligatorio te llevaría más allá del Agotamiento máximo.");
+      return false;
+    }
     if (usageConfig?.consume === false) {
       if (game.user.isGM) return;
       avisoUso("Solo el DM puede omitir el gasto de una técnica.");
@@ -1847,6 +1851,20 @@ export function alConsumir(activity, usageConfig, messageConfig, updates) {
   }
 }
 
+async function aplicarPrecioImparable(actor, meta) {
+  const precio = meta?.precioImparable ?? { agotamiento: 1 };
+  const cantidad = Math.max(1, Math.trunc(Number(precio.agotamiento) || 1));
+  const antes = sistema.agotamiento(actor);
+  const maximo = sistema.agotamientoMax?.() ?? 6;
+  if (antes >= maximo) return false;
+  const despues = Math.min(maximo, antes + cantidad);
+  // El coste se aplica directamente: no admite salvación, resistencia, reducción ni transferencia.
+  await actor.update(sistema.datosAgotamiento(despues));
+  aLaMesa(actor, "Precio inevitable · técnica Imparable",
+    `<p>${escH(actor.name)} libera una técnica Imparable y sufre obligatoriamente <b>+${despues - antes} Agotamiento</b> (${antes} → ${despues}). No hay salvación, resistencia, reducción ni transferencia.</p>`);
+  return true;
+}
+
 async function despuesDeUsar(activity, usageConfig) {
   if(usageConfig?.ecosDote)return despuesDeDote(activity,usageConfig);
   const v = usageConfig?.ecosVerbe;
@@ -1869,6 +1887,7 @@ async function despuesDeUsar(activity, usageConfig) {
       `<p class="ecos-gasto-verbe">✦ Se gastó la <b>${nombre}</b> de ${escH(actor.name)}${tipo === "accion" && t.max > 1 ? ` (${t.usadas}/${t.max} este turno)` : ""}. ${dnd}.</p>`);
   }
   await efectosShinobi(actor,item,v);
+  if (meta.imparable) await aplicarPrecioImparable(actor, meta);
   // 3.32: lo que es solo sobre ti se pone en ti, aunque tengas a otro marcado (sin midi-qol; con midi lo hace midi).
   if (!v.replica) await aplicarEnUsuario(activity).catch(err => console.warn(`${MOD} | efectos propios`, err));
   if (meta.golpe327 && !v.replica) await golpeConArma(actor, item, meta, v).catch(err => console.error(`${MOD} | golpe con arma`, err));
@@ -5075,7 +5094,7 @@ export function defensasDisponibles(actor, { grado = 0, area = false, bloqueadas
     const permiso = evaluarGasto({ valor: Number(e.valor) || 0, costo, limite: limiteNegativo(actor), grado: tec.g,
       agotamiento: sistema.agotamiento(actor), reaccion: true, puedeReaccionar: reaccionDisponible(actor) });
     if (!permiso.ok) { bloqueadas?.push({ id, nombre: itemsDe(actor, id)[0]?.name ?? tec.n, costo, extra, motivo: permiso.motivo }); continue; }
-    const aviso = def.aviso ?? (id === "forma-sustitucion" ? `si hay un objeto de tu tamaño o menor a ${Math.max(tieneDote(actor, "sustitucion-lejana") ? 9 : 3, 3 + 1.5 * (e.cultivos?.[id]?.mejoras ?? []).filter(m=>m === "sust-distancia").length)} m` : "");
+    const aviso = def.aviso ?? (id === "forma-sustitucion" ? `si hay un objeto físico, visible y de tu tamaño o menor a ${Math.max(tieneDote(actor, "sustitucion-lejana") ? 9 : 3, 3 + 1.5 * (e.cultivos?.[id]?.mejoras ?? []).filter(m=>m === "sust-distancia").length)} m` : "");
     lista.push({ id, nombre: itemsDe(actor, id)[0]?.name ?? tec.n, costo, extra, refleja, area, texto: area ? "sales del área a un objeto fuera de ella y no recibes nada" : def.texto, aviso, g: tec.g });
   }
   // 3.1c: cualquier otra reacción defensiva que sepa (por su disparador en el catálogo), no solo las de la lista fija.
@@ -5157,6 +5176,16 @@ async function usarDefensaInterno(actor, id, info = {}) {
   const op = defensasDisponibles(actor, { grado: info.grado ?? 0, area: !!info.area }).find(o => o.id === id);
   if (!op) return false;
   const def = D.defensas[id];
+  const e = estado(actor);
+  let moduloMovimiento = null, destinoSustitucion = null, piesSustitucion = 0;
+  if (id === "forma-sustitucion") {
+    moduloMovimiento = await import("./verbe-334.js");
+    const mejoras = (e?.cultivos?.[id]?.mejoras ?? []).filter(m => m === "sust-distancia").length;
+    const lejana = tieneDote(actor, "sustitucion-lejana");
+    piesSustitucion = moduloMovimiento.alcanceSustitucion({ mejoras, lejana });
+    destinoSustitucion = await moduloMovimiento.seleccionarDestinoSustitucion(actor, piesSustitucion);
+    if (!destinoSustitucion) return false;
+  }
   if (op.generica) {
     // Reacción del catálogo sin automatización propia: se paga, gasta la reacción y la tarjeta dice qué hace; el DM la resuelve.
     const e0 = estado(actor), valor0 = (Number(e0.valor) || 0) - op.costo;
@@ -5173,7 +5202,6 @@ async function usarDefensaInterno(actor, id, info = {}) {
     if (valor0 < 0) await sobreesfuerzo(actor, op.g, valor0);
     return true;
   }
-  const e = estado(actor);
   const valor = (Number(e.valor) || 0) - op.costo;
   const changes = [];
   const efectos = [];
@@ -5194,9 +5222,22 @@ async function usarDefensaInterno(actor, id, info = {}) {
   }
   if (def.estado && ESTADOS[def.estado]) efectos.push(efectoEstado(def.estado, foundry.utils.randomID()));
   const creados = efectos.length ? await actor.createEmbeddedDocuments("ActiveEffect", efectos) : [];
+  const valorOriginal = Number(e.valor) || 0;
+  const reaccionOriginal = !!e.reaccionUsada;
+  const reflejaOriginal = !!e.reflejaUsada;
   try {
     await guardar(actor, { valor, ...(enCombate(actor) ? { reaccionUsada: true } : {}), ...(op.refleja ? { reflejaUsada: true } : {}) });
+    if (destinoSustitucion) {
+      const movido = await moduloMovimiento.moverLibreA(actor, destinoSustitucion, piesSustitucion, "Sustitución");
+      if (!movido) {
+        await guardar(actor, { valor: valorOriginal, ...(enCombate(actor) ? { reaccionUsada: reaccionOriginal } : {}), ...(op.refleja ? { reflejaUsada: reflejaOriginal } : {}) });
+        for (const ef of creados) await ef.delete();
+        aviso("La Sustitución no se completó: el token o la casilla dejó de ser válida. No se gastó la defensa.", "warn");
+        return false;
+      }
+    }
   } catch (error) {
+    await guardar(actor, { valor: valorOriginal, ...(enCombate(actor) ? { reaccionUsada: reaccionOriginal } : {}), ...(op.refleja ? { reflejaUsada: reflejaOriginal } : {}) }).catch(() => null);
     for (const ef of creados) await ef.delete();
     throw error;
   }
@@ -5204,11 +5245,6 @@ async function usarDefensaInterno(actor, id, info = {}) {
   const nativo = info.nativo ? ({ falla: " <b>El ataque no le hace nada: no apliques su daño.</b>", ca: ` Su CA sube +${def.ca} contra este ataque${Number.isFinite(Number(info.total)) ? `: ${Number(info.total) >= Number(info.ca) + Number(def.ca) ? `${info.total} sigue impactando` : `${info.total} ya no alcanza (CA ${Number(info.ca) + Number(def.ca)}), no apliques el daño`}` : ""}.`, desventaja: " El atacante repite el d20 y se queda con el menor." }[def.tipo] ?? "") : "";
   aLaMesa(actor, `✦ ${escH(op.nombre)}`, `<p>${escH(actor.name)} ${que} (${op.costo} Verbe${op.refleja ? ", gratis por Sustitución refleja" : ""}).${nativo}</p>${enCombate(actor) ? `<p class="ecos-gasto-verbe">✦ Se gastó la <b>reacción Verbe</b>. Su Reacción de D&D sigue libre.</p>` : ""}`);
   if (valor < 0) await sobreesfuerzo(actor, op.g, valor);
-  // 3.34: la Sustitución te deja en la casilla que eliges (adyacente; más lejos con mejoras o Sustitución lejana).
-  if (id === "forma-sustitucion") {
-    const pies = (await import("./verbe-334.js")).alcanceSustitucion({ mejoras: (estado(actor)?.cultivos?.[id]?.mejoras ?? []).length, lejana: tieneDote(actor, "sustitucion-lejana") });
-    import("./verbe-334.js").then(m => m.moverLibre(actor, pies, "Sustitución")).catch(err => console.warn(`${MOD} | sustitución`, err));
-  }
   return true;
 }
 
@@ -5287,7 +5323,7 @@ export function cuestaVerbe(actor, meta, grado) {
 
 function opcionesChoque(actor) {
   if (!reaccionDisponible(actor)) return []; // 3.27: el choque gasta la reacción Verbe
-  return itemsTecnica(actor).filter(i=>tecnicaChocable(i)).flatMap(item=>{
+  return itemsTecnica(actor).filter(i=>tecnicaChocable(i) && !i.getFlag(MOD,F)?.imparable).flatMap(item=>{
     const meta=item.getFlag(MOD,F),lista=[];
     for(let grado=meta.g;grado<=gradoUsable(actor,meta);grado++){
       const r=previsualizarUso(actor,meta,grado,{choque:true});
@@ -5299,7 +5335,7 @@ function opcionesChoque(actor) {
 
 async function pagarContraTecnica(actor,id,grado) {
   const op=opcionesChoque(actor).find(o=>o.id===id&&o.grado===grado);
-  if(!op || !editarActor(actor))return null;
+  if(!op || op.item.getFlag(MOD,F)?.imparable || !editarActor(actor))return null;
   const config={scaling:grado-op.item.getFlag(MOD,F).g},updates={};consumosChoque.add(config);
   try {
     if(alConsumir({item:op.item,actor},config,{},updates)===false)return null;
@@ -5331,6 +5367,11 @@ async function choqueAutomatico(wf) {
   if(!conjuro){const metaAtaque=wf.item?.getFlag?.(MOD,F);if(metaAtaque?.id&&!cuestaVerbe(wf.actor,metaAtaque,gradoAtaque(wf)))return;}
   if(choquesWorkflow.has(wf))return choquesWorkflow.get(wf);
   const trabajo=(async()=>{
+    const metaAtaque=wf.item?.getFlag?.(MOD,F);
+    if(metaAtaque?.imparable){
+      await registrarPaso(wf,'choque-imparable','Técnica Imparable',`${wf.item.name} no puede interceptarse mediante choque. Las defensas previas normales sí pueden detener o mitigar sus efectos.`);
+      return;
+    }
     const vistos=new Set();
     for(const tok of [...(wf.targets??[])]){
       const actor=tok?.actor;if(!actor||actor===wf.actor||!despierto(actor)||vistos.has(actor.uuid??actor.id)||noPuedeActuar(actor)||actor.statuses?.has("canalizando")||!reaccionDisponible(actor))continue;
@@ -5338,7 +5379,7 @@ async function choqueAutomatico(wf) {
       const respuesta=await preguntarDefensa(actor,{choque:true,quien:wf.actor.name,con:wf.item.name,grado:gradoAtaque(wf)});
       if(!respuesta)continue;
       const item=itemsDe(actor,respuesta.id)[0],m=item?.getFlag(MOD,F);
-      if(respuesta.nonce!==estado(actor)?.ultimoUso||!tecnicaChocable(item)||!Number.isInteger(respuesta.grado)||respuesta.grado<m.g||respuesta.grado>gradoUsable(actor,m))continue;
+      if(respuesta.nonce!==estado(actor)?.ultimoUso||m?.imparable||!tecnicaChocable(item)||!Number.isInteger(respuesta.grado)||respuesta.grado<m.g||respuesta.grado>gradoUsable(actor,m))continue;
       const mA=wf.item.getFlag?.(MOD,F),natA=conjuro?naturalezaConjuro(wf.item):(mA?.infusion||mA?.nat);
       const ganador=await resolverChoque({actor:wf.actor,nombre:wf.item.name,nat:natA,g:gradoAtaque(wf)},
         {actor,nombre:item.name,nat:m.infusion||m.nat,g:respuesta.grado},{automatico:true});
