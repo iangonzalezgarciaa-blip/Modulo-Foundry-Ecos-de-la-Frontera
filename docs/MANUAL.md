@@ -388,7 +388,9 @@ El módulo admite tres clases de precio:
 
 El precio obligatorio no se reduce mediante dotes de reducción de PG, no se paga desde un clon y no se omite con el modo de consumo del DM. El recibo de la técnica registra el sacrificio aparte del coste de Verbe.
 
-**Importante:** el soporte ya está implementado y validado por código; no se ha marcado todavía ninguna técnica concreta del catálogo como Irrefutable. La selección debe limitarse a facultades hereditarias cuya importancia justifique el sacrificio y cuya ficha pueda declarar un precio claro. No se marca un poder solo por tener grado alto, rareza o mucho daño.
+**Primera facultad designada:** **Voluntad que no se reconoce** (Aster, `mirada-aster-voluntad`). No puede anularse mediante choque, pero el objetivo conserva la salvación de Sabiduría, la duración limitada y las repeticiones de su ficha. Se paga sacrificando permanentemente un ojo Aster al liberar la técnica, aunque el objetivo resista. Comparte el límite de una vez por Descanso Largo con las otras ilusiones oculares supremas; como máximo podrás pagar dos usos en toda la vida, uno por cada ojo. Un ojo perdido no se recupera con descanso, curación, reducción de costes o mediante un clon. Solo una intervención de historia aprobada por el DM puede restaurarlo.
+
+El módulo aplica esta regla tanto al catálogo base en memoria como a una ficha antigua ya aprendida; no depende de que el jugador vuelva a aprender la técnica. No se ha extendido la categoría a todas las técnicas de Aster ni a todas las herencias. No se marca un poder solo por tener grado alto, rareza o mucho daño.
 
 ## 6. Ajustes del módulo
 
