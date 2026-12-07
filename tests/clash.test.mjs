@@ -59,14 +59,22 @@ test('Sustitución: Sustitución con trampa/control no aumenta distancia; solo l
   assert.equal(await V.usarDefensa(b,'forma-sustitucion',{grado:1}),true);
   assert.equal(token.document.x,100);
 });
-test('las técnicas Imparables del catálogo no se interceptan ni se ofrecen como contratécnicas, y su precio es inevitable',async()=>{
+test('las técnicas Imparables sobreviven a hojas antiguas, no se interceptan y cobran el precio en la transacción',async()=>{
   const tec=V.tecnicaPorId('umbral-puerta-colapso'),meta=tec.item.flags['ecos-frontera'].verbe;
   assert.equal(meta.imparable,true);assert.equal(meta.precioImparable.agotamiento,1);
-  const a=actor(),b=actor(),item=new MockItem(V.datosItem(a,tec),a);a.items.push(item);
+  const a=actor(),b=actor();Object.assign(V.estado(a),{principal:'umbral',rangos:{umbral:3},nats:['fuego']});
+  const legacyData=V.datosItem(a,tec);delete legacyData.flags['ecos-frontera'].verbe.imparable;delete legacyData.flags['ecos-frontera'].verbe.precioImparable;
+  const item=new MockItem(legacyData,a);a.items.push(item);
+  assert.equal(V._prueba.esImparable(item),true,'la ficha antigua se reconoce por su ID canónico');
   assert.equal(tecnicaChocable(item),true);assert.equal(V._prueba.opcionesChoque(a).some(o=>o.id===tec.id),false);
   let preguntas=0;foundry.applications.api.DialogV2.wait=async()=>{preguntas++;return 'recibir';};
   await V._prueba.choqueAutomatico({actor:a,item,activity:Object.values(item.system.activities)[0],targets:new Set([{actor:b,name:b.name}])});assert.equal(preguntas,0);
-  await V._prueba.aplicarPrecioImparable(a,meta);assert.equal(a.system.attributes.exhaustion,1);
+  const usage={},updates={};assert.notEqual(V.alConsumir({actor:a,item},usage,{},updates),false);
+  assert.equal(updates.actor['system.attributes.exhaustion'],1);
+  assert.deepEqual(usage.ecosVerbe.precioImparable,{antes:0,cantidad:1,despues:1});
+  await a.update(updates.actor);await V._prueba.despuesDeUsar({actor:a,item},usage);
+  assert.equal(a.system.attributes.exhaustion,1,'la ejecución posterior no vuelve a cobrar el precio');
+  assert.equal(a.savingThrows,0,'el precio no permite salvación para evitar Agotamiento');
 });
 
 test('Imparable cobra su precio completo dentro del consumo, antes de resolver el ataque',()=>{
@@ -97,13 +105,6 @@ test('Imparable no trunca el precio para caber en Agotamiento ni permite que el 
   } finally {
     game.user.isGM=originalGM;
   }
-});
-
-test('el ayudante Imparable tampoco recorta un precio que excedería el máximo',async()=>{
-  const a=actor(),meta={precioImparable:{agotamiento:2}};
-  a.system.attributes.exhaustion=5;
-  assert.equal(await V._prueba.aplicarPrecioImparable(a,meta),false);
-  assert.equal(a.system.attributes.exhaustion,5);
 });
 
 test('flujo nativo pausa su continuación y conserva el coste ya pagado cuando el choque anula',async()=>{
