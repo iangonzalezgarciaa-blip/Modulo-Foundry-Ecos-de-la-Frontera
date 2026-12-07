@@ -38,6 +38,40 @@ test('referencias, requisitos, dados, grados y unidades nativas son coherentes e
     if(t.g>=6)assert.equal(t.item.system.uses.max,'1',t.id);
   }
 });
+test('precio irrefutable: PG directos se pagan antes de resolver, no los absorben PG temporales ni dotes',()=>{
+  const a=actor({valor:80}),it=agregar(a,'fuego-aliento'),meta=it.getFlag('ecos-frontera','verbe');
+  meta.irrefutable=true;
+  meta.precioForzoso={tipo:'pg',cantidad:5,descripcion:'La técnica consume cinco puntos de tu propia vitalidad.'};
+  a.system.attributes.hp.value=20;a.system.attributes.hp.temp=40;
+  a.effects.push({costoPGMenos:5});
+  const vista=V.previsualizarUso(a,meta);
+  assert.equal(vista.ok,true);
+  assert.equal(vista.precioForzoso.antes,20);
+  const usage={},updates={};
+  assert.notEqual(V.alConsumir({actor:a,item:it},usage,{},updates),false);
+  assert.equal(updates.actor['system.attributes.hp.value'],15,'se descuentan cinco PG actuales aunque haya PG temporales y reducción de otros costes');
+  assert.equal(usage.ecosVerbe.precioForzoso.despues,15);
+  assert.equal(a.system.attributes.hp.value,20,'el consumo se confirma en la transacción de Actor, no al previsualizar');
+  a.update(updates.actor);
+});
+test('una técnica irrefutable sin precio válido no se libera ni consume Verbe',()=>{
+  const a=actor({valor:80}),it=agregar(a,'fuego-aliento'),meta=it.getFlag('ecos-frontera','verbe');
+  meta.irrefutable=true;
+  const usage={},updates={};
+  assert.equal(V.previsualizarUso(a,meta).ok,false);
+  assert.equal(V.alConsumir({actor:a,item:it},usage,{},updates),false);
+  assert.equal(updates.actor,undefined);
+  assert.equal(V.estado(a).valor,80);
+});
+test('el DM tampoco puede omitir el precio forzoso de una técnica irrefutable',()=>{
+  game.user.isGM=true;
+  const a=actor({valor:80}),it=agregar(a,'fuego-aliento'),meta=it.getFlag('ecos-frontera','verbe');
+  meta.irrefutable=true;meta.precioForzoso={tipo:'agotamiento',cantidad:1,descripcion:'La sangre se agota.'};
+  const usage={},updates={};
+  assert.equal(V.alConsumir({actor:a,item:it},{consume:false}, {}, updates),false);
+  assert.equal(updates.actor,undefined);
+});
+
 test('no hay ciclos entre técnicas previas',()=>{
   const visitar=(id,camino=[])=>{assert.ok(!camino.includes(id),camino.join(' > '));const t=tec(id);if(t?.previa)visitar(t.previa,[...camino,id]);};
   for(const t of D.tecnicas)visitar(t.id);
