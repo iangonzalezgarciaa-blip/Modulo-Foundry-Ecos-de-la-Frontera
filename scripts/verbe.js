@@ -211,7 +211,7 @@ const EXCEPCIONES_IMPARABLES = Object.freeze({
   "sangre-latido-antiguo": { agotamiento: 1 }
 });
 const TEXTO_IMPARABLE = "Imparable en el choque: no puede interceptarse mediante una contratécnica y tampoco puede usarse como contratécnica. Las defensas previas normales, las salvaciones, la cobertura y las inmunidades siguen funcionando. Al liberarla, ganas obligatoriamente 1 nivel de Agotamiento; no hay salvación, resistencia, reducción ni transferencia.";
-const TEXTO_SUSTITUCION_90 = "Sustitución: cambias tu posición por la de un objeto inanimado, visible y de tu tamaño o menor que esté a 1,5 m (5 ft). El ataque golpea al objeto y falla contra ti. Cada mejora Sustitución: distancia añade 1,5 m (5 ft); Sustitución lejana fija el alcance en 9 m (30 ft). Debe existir un objeto físico válido; una casilla vacía o una criatura no sirve. Eliges la casilla ocupada por el objeto y el módulo te mueve allí sin gastar movimiento. Si cancelas, no tienes token activo o el destino deja de ser válido, no gastas Verbe ni reacción. Con Sustitución amplia, el objeto debe estar completamente fuera del área.";
+const TEXTO_SUSTITUCION_90 = "Base 5 ft. El objeto debe ser inanimado, visible, de tu tamaño o menor y estar físicamente presente en la casilla elegida. Cada mejora Sustitución: distancia añade 5 ft; Sustitución lejana fija el alcance en 30 ft. Una casilla vacía o una criatura no sirve. El módulo te mueve a la casilla del objeto sin gastar movimiento. Cancelar, no tener token activo o elegir un destino inválido no consume Verbe ni reacción. Con Sustitución amplia, el objeto debe estar completamente fuera del área.";
 function aplicarExcepcionesCatalogo(datos) {
   if (!datos?.tecnicas) return datos;
   for (const t of datos.tecnicas) {
@@ -226,8 +226,13 @@ function aplicarExcepcionesCatalogo(datos) {
       if (!html.includes("Imparable en el choque:")) t.item.system.description.value = html + `<p><b>Imparable en el choque:</b> no puede interceptarse mediante una contratécnica ni usarse como contratécnica. Las defensas normales y las salvaciones siguen aplicando. Al liberarla, el usuario gana obligatoriamente ${precio.agotamiento} nivel de Agotamiento, sin salvación, resistencia, reducción ni transferencia.</p>`;
     }
     if (t.id === "forma-sustitucion") {
-      t.texto = TEXTO_SUSTITUCION_90;
-      if (t.textoJ) t.textoJ = TEXTO_SUSTITUCION_90;
+      const actualizar = texto => {
+        let n = String(texto ?? "").replace("un objeto de tu tamaño o menor que esté a 3 m o menos", "un objeto inanimado, visible, de tu tamaño o menor que esté a 1,5 m o menos");
+        if (!n.includes("Base 5 ft.")) n = [n, TEXTO_SUSTITUCION_90].filter(Boolean).join(" ");
+        return n;
+      };
+      t.texto = actualizar(t.texto);
+      if (t.textoJ) t.textoJ = actualizar(t.textoJ);
       const html = String(t.item?.system?.description?.value ?? "");
       if (!html.includes("Objeto requerido:")) t.item.system.description.value = html + `<p><b>Objeto requerido:</b> visible, inanimado, de tamaño válido y presente en la casilla elegida. Base 5 ft; +5 ft por mejora Sustitución: distancia; 30 ft con Sustitución lejana. Cancelar o no encontrar destino válido no consume la defensa. Sustitución amplia exige objeto completamente fuera del área.</p>`;
     }
@@ -1814,9 +1819,12 @@ export function alConsumir(activity, usageConfig, messageConfig, updates) {
     }
     const e = estado(actor);
     if (!e?.despierto) { avisoUso(`${actor?.name ?? "Este actor"} no tiene el Verbe despierto.`); return false; }
-    if (meta.imparable && sistema.agotamiento(actor) >= (sistema.agotamientoMax?.() ?? 6)) {
-      avisoUso("No puedes liberar una técnica Imparable: su precio obligatorio te llevaría más allá del Agotamiento máximo.");
-      return false;
+    if (meta.imparable) {
+      const precio = Math.max(1, Math.trunc(Number(meta.precioImparable?.agotamiento) || 1));
+      if (sistema.agotamiento(actor) + precio > (sistema.agotamientoMax?.() ?? 6)) {
+        avisoUso(`No puedes liberar esta técnica Imparable: exige ${precio} nivel de Agotamiento obligatorio y superarías el máximo.`);
+        return false;
+      }
     }
     if (usageConfig?.consume === false) {
       if (game.user.isGM) return;
@@ -1893,8 +1901,8 @@ async async function aplicarPrecioImparable(actor, meta) {
   const cantidad = Math.max(1, Math.trunc(Number(precio.agotamiento) || 1));
   const antes = sistema.agotamiento(actor);
   const maximo = sistema.agotamientoMax?.() ?? 6;
-  if (antes >= maximo) return false;
-  const despues = Math.min(maximo, antes + cantidad);
+  if (antes + cantidad > maximo) return false;
+  const despues = antes + cantidad;
   // El coste se aplica directamente: no admite salvación, resistencia, reducción ni transferencia.
   await actor.update(sistema.datosAgotamiento(despues));
   aLaMesa(actor, "Precio inevitable · técnica Imparable",
