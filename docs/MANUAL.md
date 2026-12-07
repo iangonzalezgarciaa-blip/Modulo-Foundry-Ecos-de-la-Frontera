@@ -358,7 +358,8 @@ No se marcan Tiles, dibujos ni imágenes del fondo: el objeto debe tener un toke
 ### Alcance y uso
 
 - La técnica base admite un señuelo hasta **10 ft (aprox. 3 m)**.
-- Cada mejora `sust-distancia` añade **5 ft**, hasta un máximo de 30 ft. La dote **Sustitución lejana** habilita ese máximo de 30 ft.
+- El entrenamiento permite como máximo **dos** mejoras `sust-distancia`: cada una añade **5 ft**, por lo que el alcance llega de 10 ft base a **20 ft (unos 6 m)**.
+- La dote **Sustitución lejana** fija el alcance en **30 ft (unos 9 m)**. Las mejoras de distancia no se acumulan por encima de ese máximo.
 - `sust-control` reduce el recargo de Verbe por diferencia de grado; no aumenta el alcance.
 - Para usarla, el personaje debe tener la reacción Verbe disponible y el token señuelo debe estar en la misma escena, dentro del alcance, ser de tamaño igual o menor y permitir un intercambio sin superposición ni salida del mapa.
 
