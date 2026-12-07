@@ -392,6 +392,17 @@ El precio obligatorio no se reduce mediante dotes de reducción de PG, no se pag
 
 El módulo aplica esta regla tanto al catálogo base en memoria como a una ficha antigua ya aprendida; no depende de que el jugador vuelva a aprender la técnica. No se ha extendido la categoría a todas las técnicas de Aster ni a todas las herencias. No se marca un poder solo por tener grado alto, rareza o mucho daño.
 
+
+## 5 quater. Aplicación táctica de las técnicas de vida y oficio
+
+Las técnicas de viaje, cuidados, vigilancia, comunicación, cocina, reparación y logística muestran una nota **[APLICACIÓN TÁCTICA]** cuando tienen un uso razonable en una escena peligrosa. Es una sugerencia sobre cómo aprovechar la misma facultad en una retirada, rescate, guardia, infiltración, reparación de campo o protección de suministros.
+
+La nota no crea una regla adicional. No concede daño, CA, movimiento, acciones, ventaja, objetos ni información que la técnica no ofrezca ya. Se mantienen exactamente su activación, coste de Verbe, alcance, duración, tirada, materiales, concentración y límites.
+
+Por ejemplo, Baliza del campamento puede servir como punto de reunión tras una retirada porque ya permite reconocer la dirección de una marca; no revela amenazas ni ofrece una ruta segura. Guardia de la camilla ayuda a trasladar a un herido porque ya coordina el transporte; no cura ni reduce heridas. Mesa desplegada puede ayudar a improvisar un obstáculo, pero solo concede cobertura si el DM confirma que la pieza y su posición cumplen las reglas de cobertura.
+
+La aplicación táctica tampoco permite forzar a un voluntario, saltarse una prueba de oficio, alterar un objeto más allá de lo que describe la técnica o resolver automáticamente una tarea compleja. Cuando la situación no cumple las condiciones descritas, se usa la técnica con su funcionamiento normal o no resulta aplicable.
+
 ## 6. Ajustes del módulo
 
 | Ajuste | Por defecto | Qué hace |
