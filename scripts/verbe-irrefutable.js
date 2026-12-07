@@ -6,6 +6,44 @@
  * Los sacrificios de ojos reutilizan el registro persistente que ya emplea el linaje de Miradas.
  */
 const TIPOS = new Set(["pg", "agotamiento", "ojo"]);
+
+/**
+ * Selección deliberadamente corta de facultades hereditarias que justifican el precio.
+ * Voluntad que no se reconoce (Aster) ya tiene salvación, repetición y un uso compartido
+ * por Descanso Largo con las ilusiones oculares supremas. La regla solo le quita la
+ * posibilidad de ser anulada por choque; no elimina la salvación ni el límite de uso.
+ */
+export const REGLAS_IRREFUTABLES = Object.freeze({
+  "mirada-aster-voluntad": Object.freeze({
+    irrefutable: true,
+    sacrificarOjo: "aster",
+    desgasteOjo: null,
+    precioForzoso: Object.freeze({
+      tipo: "ojo", ojo: "aster", cantidad: 1,
+      descripcion: "Al liberar esta facultad sacrificas permanentemente uno de tus ojos de Aster. La pérdida se registra aunque el objetivo resista la salvación; no se restaura con curación, descanso ni reducción de costes. Solo una intervención de historia aprobada por el DM puede restaurarlo."
+    })
+  })
+});
+
+const escapeHTML = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+export function metaConReglaIrrefutable(meta = {}) {
+  const regla = REGLAS_IRREFUTABLES[meta.id];
+  return regla ? { ...meta, ...regla, precioForzoso: { ...regla.precioForzoso } } : meta;
+}
+export function aplicarReglasIrrefutables(datos) {
+  for (const t of datos?.tecnicas ?? []) {
+    const regla = REGLAS_IRREFUTABLES[t.id];
+    if (!regla || !t.item?.flags?.["ecos-frontera"]?.verbe) continue;
+    Object.assign(t.item.flags["ecos-frontera"].verbe, metaConReglaIrrefutable({ id: t.id }));
+    const texto = " **Irrefutable:** no puede anularse mediante choque. El objetivo conserva su salvación de Sabiduría y repite la tirada según la ficha. Al liberarla sacrificas permanentemente uno de tus ojos de Aster, incluso si el objetivo resiste.";
+    if (!String(t.texto ?? "").includes("Irrefutable:")) t.texto = `${t.texto ?? ""}${texto}`;
+    const html = t.item.system?.description?.value ?? "";
+    if (!html.includes("IRREFUTABLE · PRECIO OBLIGATORIO")) {
+      t.item.system.description.value = html + `<p><b>IRREFUTABLE · PRECIO OBLIGATORIO:</b> No puede anularse mediante choque, pero el objetivo conserva su salvación de Sabiduría y las repeticiones indicadas. Al liberar la técnica sacrificas permanentemente uno de tus ojos de Aster, incluso si el objetivo resiste. No se restaura con curación, descanso ni reducción de costes; solo mediante una intervención de historia aprobada por el DM.</p>`;
+    }
+  }
+  return datos;
+}
 const enteroPositivo = n => Number.isSafeInteger(Number(n)) && Number(n) > 0;
 
 export function validarPrecioForzoso(meta = {}) {
