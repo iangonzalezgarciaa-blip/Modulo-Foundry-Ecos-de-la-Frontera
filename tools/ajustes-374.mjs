@@ -7,7 +7,7 @@
  *     registrados…») dicen ahora cómo se usa de verdad: automática (el módulo la aplica: tiene efecto o el código la
  *     mira), uso activo (tiene botón) o en la mesa (el DM la aplica cuando se cumple).
  */
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { readCatalog, writeCatalog, validateCatalog } from './catalog.mjs';
 import { fichaLecturaHTML } from '../scripts/verbe-reading.js';
 
@@ -70,4 +70,12 @@ const cuenta = Object.fromEntries(Object.entries(COMO).map(([k, v]) => [k, D.dot
 D.ajustes374 = { aspectos: D.tecnicas.filter(t => !t.retirada).length, dotes: cuenta };
 const errores = validateCatalog(D); if (errores.length) throw Error(errores.join('\n'));
 writeCatalog(D);
+// Mantén el índice de consulta sincronizado con la clasificación final de automatización.
+const obtencionURL = new URL('../docs/DOTES_Y_OBTENCION.json', import.meta.url);
+const obtencion = JSON.parse(readFileSync(obtencionURL, 'utf8'));
+const detalleCuerpoDeAgua = obtencion.dotesDetalle?.find(d => d.id === 'legado-thalos-1-2');
+if (detalleCuerpoDeAgua && cuerpoDeAgua?.automatizacion) {
+  detalleCuerpoDeAgua.automatizacion = cuerpoDeAgua.automatizacion;
+  writeFileSync(obtencionURL, JSON.stringify(obtencion, null, 2) + '\n');
+}
 console.log(`3.74: ${fichas} fichas con su Aspecto rehechas; ${dotes} notas de dote reescritas ahora (${JSON.stringify(cuenta)}).`);
