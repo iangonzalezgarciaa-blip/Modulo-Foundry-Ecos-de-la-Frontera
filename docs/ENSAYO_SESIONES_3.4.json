@@ -172,8 +172,8 @@
       0
     ],
     "acciones": 0,
-    "contratecnicas": 3,
-    "sustituciones": 1,
+    "contratecnicas": 5,
+    "sustituciones": 0,
     "mediaDados": 0,
     "gasto": 5,
     "corto": 0,
@@ -192,8 +192,8 @@
       0
     ],
     "acciones": 0,
-    "contratecnicas": 3,
-    "sustituciones": 1,
+    "contratecnicas": 5,
+    "sustituciones": 0,
     "mediaDados": 0,
     "gasto": 5,
     "corto": 0,
@@ -212,8 +212,8 @@
       0
     ],
     "acciones": 0,
-    "contratecnicas": 3,
-    "sustituciones": 1,
+    "contratecnicas": 5,
+    "sustituciones": 0,
     "mediaDados": 0,
     "gasto": 5,
     "corto": 0,
@@ -232,8 +232,8 @@
       0
     ],
     "acciones": 0,
-    "contratecnicas": 2,
-    "sustituciones": 2,
+    "contratecnicas": 6,
+    "sustituciones": 0,
     "mediaDados": 0,
     "gasto": 6,
     "corto": 0,
@@ -487,15 +487,15 @@
     "libres": 5,
     "tecnicaAlta": "Sol cautivo",
     "encuentros": [
-      22,
-      12,
-      0
+      28,
+      24,
+      18
     ],
     "acciones": 0,
     "contratecnicas": 18,
-    "sustituciones": 9,
+    "sustituciones": 0,
     "mediaDados": 0,
-    "gasto": 36,
+    "gasto": 18,
     "corto": 2,
     "largo": 5
   },
@@ -507,15 +507,15 @@
     "libres": 5,
     "tecnicaAlta": "Sol cautivo",
     "encuentros": [
-      22,
-      12,
-      0
+      28,
+      24,
+      18
     ],
     "acciones": 0,
     "contratecnicas": 18,
-    "sustituciones": 9,
+    "sustituciones": 0,
     "mediaDados": 0,
-    "gasto": 36,
+    "gasto": 18,
     "corto": 2,
     "largo": 5
   },
@@ -527,15 +527,15 @@
     "libres": 5,
     "tecnicaAlta": "Sol cautivo",
     "encuentros": [
-      26,
-      16,
-      4
+      32,
+      28,
+      22
     ],
     "acciones": 0,
     "contratecnicas": 18,
-    "sustituciones": 9,
+    "sustituciones": 0,
     "mediaDados": 0,
-    "gasto": 36,
+    "gasto": 18,
     "corto": 2,
     "largo": 5
   },
@@ -547,15 +547,15 @@
     "libres": 5,
     "tecnicaAlta": "Sol cautivo",
     "encuentros": [
-      39,
-      30,
-      18
+      45,
+      42,
+      36
     ],
     "acciones": 0,
     "contratecnicas": 18,
-    "sustituciones": 9,
+    "sustituciones": 0,
     "mediaDados": 0,
-    "gasto": 36,
+    "gasto": 18,
     "corto": 3,
     "largo": 7
   },
@@ -807,15 +807,15 @@
     "libres": 13,
     "tecnicaAlta": "Humo negro",
     "encuentros": [
-      80,
-      72,
-      60
+      86,
+      84,
+      78
     ],
     "acciones": 0,
     "contratecnicas": 18,
-    "sustituciones": 9,
+    "sustituciones": 0,
     "mediaDados": 0,
-    "gasto": 36,
+    "gasto": 18,
     "corto": 4,
     "largo": 13
   },
@@ -827,15 +827,15 @@
     "libres": 13,
     "tecnicaAlta": "Humo negro",
     "encuentros": [
-      80,
-      72,
-      60
+      86,
+      84,
+      78
     ],
     "acciones": 0,
     "contratecnicas": 18,
-    "sustituciones": 9,
+    "sustituciones": 0,
     "mediaDados": 0,
-    "gasto": 36,
+    "gasto": 18,
     "corto": 4,
     "largo": 13
   },
@@ -847,17 +847,17 @@
     "libres": 13,
     "tecnicaAlta": "Humo negro",
     "encuentros": [
-      93,
-      85,
-      73
+      99,
+      97,
+      91
     ],
     "acciones": 0,
     "contratecnicas": 18,
-    "sustituciones": 9,
+    "sustituciones": 0,
     "mediaDados": 0,
-    "gasto": 36,
+    "gasto": 18,
     "corto": 4,
-    "largo": 15
+    "largo": 14
   },
   {
     "nivel": 11,
@@ -867,17 +867,17 @@
     "libres": 13,
     "tecnicaAlta": "Humo negro",
     "encuentros": [
-      139,
-      131,
-      119
+      145,
+      143,
+      137
     ],
     "acciones": 0,
     "contratecnicas": 18,
-    "sustituciones": 9,
+    "sustituciones": 0,
     "mediaDados": 0,
-    "gasto": 36,
+    "gasto": 18,
     "corto": 4,
-    "largo": 22
+    "largo": 14
   },
   {
     "nivel": 11,
@@ -1127,17 +1127,17 @@
     "libres": 33,
     "tecnicaAlta": "Humo negro",
     "encuentros": [
-      106,
-      99,
-      87
+      112,
+      111,
+      105
     ],
     "acciones": 0,
     "contratecnicas": 18,
-    "sustituciones": 9,
+    "sustituciones": 0,
     "mediaDados": 0,
-    "gasto": 36,
+    "gasto": 18,
     "corto": 5,
-    "largo": 17
+    "largo": 13
   },
   {
     "nivel": 16,
@@ -1147,17 +1147,17 @@
     "libres": 33,
     "tecnicaAlta": "Humo negro",
     "encuentros": [
-      106,
-      99,
-      87
+      112,
+      111,
+      105
     ],
     "acciones": 0,
     "contratecnicas": 18,
-    "sustituciones": 9,
+    "sustituciones": 0,
     "mediaDados": 0,
-    "gasto": 36,
+    "gasto": 18,
     "corto": 5,
-    "largo": 17
+    "largo": 13
   },
   {
     "nivel": 16,
@@ -1167,17 +1167,17 @@
     "libres": 33,
     "tecnicaAlta": "Humo negro",
     "encuentros": [
-      127,
-      120,
-      108
+      133,
+      132,
+      126
     ],
     "acciones": 0,
     "contratecnicas": 18,
-    "sustituciones": 9,
+    "sustituciones": 0,
     "mediaDados": 0,
-    "gasto": 36,
+    "gasto": 18,
     "corto": 5,
-    "largo": 20
+    "largo": 13
   },
   {
     "nivel": 16,
@@ -1187,17 +1187,17 @@
     "libres": 33,
     "tecnicaAlta": "Humo negro",
     "encuentros": [
-      200,
-      193,
-      181
+      206,
+      205,
+      199
     ],
     "acciones": 0,
     "contratecnicas": 18,
-    "sustituciones": 9,
+    "sustituciones": 0,
     "mediaDados": 0,
-    "gasto": 36,
+    "gasto": 18,
     "corto": 5,
-    "largo": 31
+    "largo": 13
   },
   {
     "nivel": 16,
@@ -1447,17 +1447,17 @@
     "libres": 29,
     "tecnicaAlta": "Humo negro",
     "encuentros": [
-      131,
-      125,
-      113
+      137,
+      137,
+      131
     ],
     "acciones": 0,
     "contratecnicas": 18,
-    "sustituciones": 9,
+    "sustituciones": 0,
     "mediaDados": 0,
-    "gasto": 36,
+    "gasto": 18,
     "corto": 6,
-    "largo": 21
+    "largo": 12
   },
   {
     "nivel": 18,
@@ -1467,17 +1467,17 @@
     "libres": 29,
     "tecnicaAlta": "Humo negro",
     "encuentros": [
-      131,
-      125,
-      113
+      137,
+      137,
+      131
     ],
     "acciones": 0,
     "contratecnicas": 18,
-    "sustituciones": 9,
+    "sustituciones": 0,
     "mediaDados": 0,
-    "gasto": 36,
+    "gasto": 18,
     "corto": 6,
-    "largo": 21
+    "largo": 12
   },
   {
     "nivel": 18,
@@ -1487,17 +1487,17 @@
     "libres": 29,
     "tecnicaAlta": "Humo negro",
     "encuentros": [
-      159,
-      153,
-      141
+      165,
+      165,
+      159
     ],
     "acciones": 0,
     "contratecnicas": 18,
-    "sustituciones": 9,
+    "sustituciones": 0,
     "mediaDados": 0,
-    "gasto": 36,
+    "gasto": 18,
     "corto": 6,
-    "largo": 25
+    "largo": 12
   },
   {
     "nivel": 18,
@@ -1507,17 +1507,17 @@
     "libres": 29,
     "tecnicaAlta": "Humo negro",
     "encuentros": [
-      259,
-      253,
-      241
+      265,
+      265,
+      259
     ],
     "acciones": 0,
     "contratecnicas": 18,
-    "sustituciones": 9,
+    "sustituciones": 0,
     "mediaDados": 0,
-    "gasto": 36,
+    "gasto": 18,
     "corto": 6,
-    "largo": 30
+    "largo": 12
   },
   {
     "nivel": 18,
@@ -1767,17 +1767,17 @@
     "libres": 19,
     "tecnicaAlta": "Humo negro",
     "encuentros": [
-      155,
-      149,
-      137
+      161,
+      161,
+      155
     ],
     "acciones": 0,
     "contratecnicas": 18,
-    "sustituciones": 9,
+    "sustituciones": 0,
     "mediaDados": 0,
-    "gasto": 36,
+    "gasto": 18,
     "corto": 6,
-    "largo": 25
+    "largo": 12
   },
   {
     "nivel": 20,
@@ -1787,17 +1787,17 @@
     "libres": 19,
     "tecnicaAlta": "Humo negro",
     "encuentros": [
-      155,
-      149,
-      137
+      161,
+      161,
+      155
     ],
     "acciones": 0,
     "contratecnicas": 18,
-    "sustituciones": 9,
+    "sustituciones": 0,
     "mediaDados": 0,
-    "gasto": 36,
+    "gasto": 18,
     "corto": 6,
-    "largo": 25
+    "largo": 12
   },
   {
     "nivel": 20,
@@ -1807,17 +1807,17 @@
     "libres": 19,
     "tecnicaAlta": "Humo negro",
     "encuentros": [
-      196,
-      190,
-      178
+      202,
+      202,
+      196
     ],
     "acciones": 0,
     "contratecnicas": 18,
-    "sustituciones": 9,
+    "sustituciones": 0,
     "mediaDados": 0,
-    "gasto": 36,
+    "gasto": 18,
     "corto": 6,
-    "largo": 30
+    "largo": 12
   },
   {
     "nivel": 20,
@@ -1827,17 +1827,17 @@
     "libres": 19,
     "tecnicaAlta": "Humo negro",
     "encuentros": [
-      322,
-      316,
-      304
+      328,
+      328,
+      322
     ],
     "acciones": 0,
     "contratecnicas": 18,
-    "sustituciones": 9,
+    "sustituciones": 0,
     "mediaDados": 0,
-    "gasto": 36,
+    "gasto": 18,
     "corto": 6,
-    "largo": 30
+    "largo": 12
   },
   {
     "nivel": 20,
