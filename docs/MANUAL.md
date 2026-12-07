@@ -2,6 +2,8 @@
 
 *Referencia detallada de todas las reglas, ajustes, API y datos del módulo. Para empezar, lee el [README](../README.md).*
 
+**Propuesta 3.90 en revisión — todavía no publicada:** se audita Sustitución (objeto y casilla válidos antes de gastar) y se añaden tres técnicas Imparables cuyo precio de Agotamiento se cobra en la misma transacción que el Verbe. Las Imparables evitan el choque, no las defensas normales ni las salvaciones. Consulta [Auditoría de Sustitución](AUDITORIA_SUSTITUCION_3.90.md) y [Auditoría de legados de sangre](AUDITORIA_SANGRES_3.90.md). La validación automatizada no sustituye la prueba de escena en Foundry; la rama sigue en revisión y no hay una release 3.90 publicada.
+
 **Novedades de 3.89.0:**
 - **Auditoría de técnicas de grado 0 y 1:** se revisaron las 235 técnicas existentes; las fichas de elección muestran ahora efectos completos, límites, escalado, requisitos y disparadores de reacción.
 - **Cuatro reacciones nuevas:** Sello de resguardo, Pulso amortiguador, Paso fugaz y Manto del huésped completan la cobertura de Sello, Pulso, Umbral y Vasija.
