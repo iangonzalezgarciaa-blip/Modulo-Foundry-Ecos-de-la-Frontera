@@ -1,0 +1,67 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { validarPrecioForzoso, prepararPrecioForzoso } from '../scripts/verbe-irrefutable.js';
+
+const meta = precioForzoso => ({ id:'prueba-irrefutable', irrefutable:true, precioForzoso });
+const actor = ({pg=20,temp=50,agotamiento=0}={}) => ({
+  system:{attributes:{hp:{value:pg,temp},exhaustion:agotamiento}}
+});
+
+test('una técnica ordinaria no paga un precio ni necesita declararlo',()=>{
+  assert.deepEqual(prepararPrecioForzoso({id:'ordinaria'},actor()),{
+    ok:true,aplica:false,cambios:{},registro:null
+  });
+  assert.equal(validarPrecioForzoso({id:'ordinaria',precioForzoso:{tipo:'pg',cantidad:2,descripcion:'oculto'}}).ok,false);
+});
+
+test('el precio directo de PG ignora PG temporales y no puede reducirse con mitigaciones',()=>{
+  const m=meta({tipo:'pg',cantidad:4,descripcion:'La técnica consume tu propia vitalidad.'});
+  const r=prepararPrecioForzoso(m,actor({pg:12,temp:90}));
+  assert.equal(r.ok,true);
+  assert.deepEqual(r.cambios,{'system.attributes.hp.value':8});
+  assert.equal(r.registro.antes,12);
+  assert.equal(r.registro.despues,8);
+  assert.equal(r.registro.cantidad,4);
+});
+
+test('un precio de PG no letal bloquea el lanzamiento si no puede pagarse sin caer a 0',()=>{
+  const r=prepararPrecioForzoso(meta({tipo:'pg',cantidad:4,descripcion:'Paga sangre.'}),actor({pg:4}));
+  assert.equal(r.ok,false);
+  assert.match(r.motivo,/más de 4 PG/);
+});
+
+test('un sacrificio de PG declarado letal puede llevar al usuario a 0',()=>{
+  const r=prepararPrecioForzoso(meta({tipo:'pg',cantidad:4,letal:true,descripcion:'Consume la vida restante.'}),actor({pg:4}));
+  assert.equal(r.ok,true);
+  assert.equal(r.cambios['system.attributes.hp.value'],0);
+  assert.equal(r.registro.letal,true);
+});
+
+test('el Agotamiento obligatorio se aplica directamente y no cruza 6 sin precio letal expreso',()=>{
+  const m=meta({tipo:'agotamiento',cantidad:2,descripcion:'La sangre queda exhausta.'});
+  const r=prepararPrecioForzoso(m,actor({agotamiento:2}));
+  assert.equal(r.ok,true);
+  assert.equal(r.cambios['system.attributes.exhaustion'],4);
+  const fatal=prepararPrecioForzoso(meta({tipo:'agotamiento',cantidad:2,descripcion:'La sangre se consume.'}),actor({agotamiento:5}));
+  assert.equal(fatal.ok,false);
+  const fatalAutorizado=prepararPrecioForzoso(meta({tipo:'agotamiento',cantidad:2,letal:true,descripcion:'La sangre se consume por completo.'}),actor({agotamiento:5}));
+  assert.equal(fatalAutorizado.ok,true);
+  assert.equal(fatalAutorizado.cambios['system.attributes.exhaustion'],6);
+});
+
+test('el sacrificio ocular usa la marca persistente y no se repite cuando el par ya fue perdido',()=>{
+  const m=meta({tipo:'ojo',ojo:'aster',cantidad:1,descripcion:'Sacrificas permanentemente uno de tus ojos.'});
+  assert.equal(validarPrecioForzoso({...m,sacrificarOjo:'aster'}).ok,true);
+  const r=prepararPrecioForzoso({...m,sacrificarOjo:'aster'},actor(),{ojosSacrificados:{aster:1}});
+  assert.equal(r.ok,true);
+  assert.equal(r.registro.irreversible,true);
+  assert.deepEqual(r.cambios,{});
+  const agotado=prepararPrecioForzoso({...m,sacrificarOjo:'aster'},actor(),{ojosSacrificados:{aster:2}});
+  assert.equal(agotado.ok,false);
+});
+
+test('una técnica irrefutable sin precio obligatorio, o con precio ocular desincronizado, queda inválida',()=>{
+  assert.equal(validarPrecioForzoso({id:'sin-precio',irrefutable:true}).ok,false);
+  assert.equal(validarPrecioForzoso(meta({tipo:'ojo',ojo:'aster',cantidad:1,descripcion:'Un ojo.'})).ok,false);
+  assert.equal(validarPrecioForzoso(meta({tipo:'pg',cantidad:0,descripcion:'Nada.'})).ok,false);
+});
