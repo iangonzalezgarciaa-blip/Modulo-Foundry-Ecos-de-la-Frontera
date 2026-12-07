@@ -32,7 +32,7 @@ Resultado inicial: **Pendiente**. Registra Correcto, Fallo o No aplica en el pan
 
 ### 4. Defensa antes del choque
 
-Con dos hojas despiertas prueba Sustitución frente a un ataque. Después prueba un ataque que siga siendo válido: el choque debe ofrecerse después de las defensas y respetar sus costes.
+Con dos hojas despiertas, prueba Sustitución frente a un ataque con un objeto real, visible y de tamaño válido a 5 ft; confirma que el token termina en la casilla del objeto y que no gasta movimiento. Cancela la selección y repite sin token activo: en ambos casos el ataque debe continuar y no se gastan Verbe ni reacción. Comprueba una mejora de distancia y Sustitución lejana por separado. Con Sustitución amplia, el objeto debe quedar fuera de toda el área. Después prueba un ataque normal que siga siendo válido: el choque se ofrece después de las defensas. Por último, libera una técnica Imparable: no abre la ventana de choque, no puede usarse como contratécnica y aplica su Agotamiento obligatorio.
 
 Resultado inicial: **Pendiente**. Registra Correcto, Fallo o No aplica en el panel.
 
