@@ -9,7 +9,7 @@
  * Las fichas y el panteón vienen de los datos; las reglas de crecimiento se calculan con sus identificadores.
  */
 
-import { VERSION_PROGRESION, NIVEL_GRADO, limiteEscalado, accesoObtencion, permisoCuota, cuotasPoder, pisoCosto, limiteDadosExtra, requisitoDote, validarConcentraciones, accionesVerbePorTurno, permisoTurno, gradoReplicas } from "./verbe-progression.js";
+import { VERSION_PROGRESION, NIVEL_GRADO, limiteEscalado, accesoObtencion, permisoCuota, cuotasPoder, pisoCosto, limiteDadosExtra, requisitoDote, validarConcentraciones, accionesVerbePorTurno, permisoTurno, gradoReplicas, permiteDosOceanos } from "./verbe-progression.js";
 import { abrirReliquias } from "./relics.js";
 import { actoresPresentes } from './mesa-actores.js';
 import { prepararRecibo, registrarPaso } from "./mesa-resolucion.js";
@@ -1754,9 +1754,25 @@ function permisoConcentracion(actor,item,usage,grado){
   const terminar=Array.isArray(usage.concentration?.end)?usage.concentration.end:usage.concentration?.end?[usage.concentration.end]:[];
   const existentes=actor.effects.filter(e=>!e.disabled&&e.statuses?.has('concentrating')).map(e=>{
     const data=e.getFlag('dnd5e','item'),it=actor.items.get(data?.id),scaling=Number(e.getFlag('dnd5e','scaling'))||0;
-    return {id:e.id,grado:Number(it?.getFlag(MOD,F)?.g??it?.system.level??data?.data?.system?.level??11)+scaling};
+    const metaExistente=metaConExcepcion(it?.getFlag?.(MOD,F));
+    return {
+      id:e.id,
+      grado:Number(metaExistente?.g??it?.system.level??data?.data?.system?.level??11)+scaling,
+      nat:metaExistente?.nat??null
+    };
   });
-  return validarConcentraciones({existentes,terminar,grado,nivel:nivelDe(actor),doble:tieneDote(actor,'dos-hilos')});
+  const activas=existentes.filter(x=>!terminar.includes(x.id));
+  const metaActual=metaConExcepcion(item.getFlag(MOD,F));
+  const dosOceanos=permiteDosOceanos({
+    herencia:tieneDote(actor,'legado-thalos-1-3'),
+    naturaleza:metaActual?.nat,
+    existentes:activas
+  });
+  return validarConcentraciones({
+    existentes,terminar,grado,nivel:nivelDe(actor),
+    doble:tieneDote(actor,'dos-hilos')||dosOceanos,
+    dobleSinLimite:dosOceanos
+  });
 }
 
 /* ------------------------------------------------------------------ */
