@@ -205,7 +205,43 @@ function prepararDatos327(datos) {
   datos.prep327 = true;
   return datos;
 }
-export function usarDatos(datos, modo = null) { prepararDatos327(datos); D = datos; BASE = datos ? { tecnicas: datos.tecnicas, dotes: datos.dotes } : null; if (modo) MODO = modo; }
+const EXCEPCIONES_IMPARABLES = Object.freeze({
+  "forma-tierra-puno-montana": { agotamiento: 1 },
+  "umbral-puerta-colapso": { agotamiento: 1 },
+  "sangre-latido-antiguo": { agotamiento: 1 }
+});
+const TEXTO_IMPARABLE = "Imparable en el choque: no puede interceptarse mediante una contratécnica y tampoco puede usarse como contratécnica. Las defensas previas normales, las salvaciones, la cobertura y las inmunidades siguen funcionando. Al liberarla, ganas obligatoriamente 1 nivel de Agotamiento; no hay salvación, resistencia, reducción ni transferencia.";
+const TEXTO_SUSTITUCION_90 = "Sustitución: cambias tu posición por la de un objeto inanimado, visible y de tu tamaño o menor que esté a 1,5 m (5 ft). El ataque golpea al objeto y falla contra ti. Cada mejora Sustitución: distancia añade 1,5 m (5 ft); Sustitución lejana fija el alcance en 9 m (30 ft). Debe existir un objeto físico válido; una casilla vacía o una criatura no sirve. Eliges la casilla ocupada por el objeto y el módulo te mueve allí sin gastar movimiento. Si cancelas, no tienes token activo o el destino deja de ser válido, no gastas Verbe ni reacción. Con Sustitución amplia, el objeto debe estar completamente fuera del área.";
+function aplicarExcepcionesCatalogo(datos) {
+  if (!datos?.tecnicas) return datos;
+  for (const t of datos.tecnicas) {
+    const precio = EXCEPCIONES_IMPARABLES[t.id];
+    if (precio) {
+      const meta = t.item?.flags?.[MOD]?.[F];
+      if (meta) { meta.imparable = true; meta.precioImparable = { agotamiento: precio.agotamiento }; }
+      t.imparable = true;
+      if (!String(t.texto ?? "").includes("Imparable en el choque:")) t.texto = [t.texto, TEXTO_IMPARABLE].filter(Boolean).join(" ");
+      if (t.textoJ && !t.textoJ.includes("Imparable en el choque:")) t.textoJ = [t.textoJ, TEXTO_IMPARABLE].filter(Boolean).join(" ");
+      const html = String(t.item?.system?.description?.value ?? "");
+      if (!html.includes("Imparable en el choque:")) t.item.system.description.value = html + `<p><b>Imparable en el choque:</b> no puede interceptarse mediante una contratécnica ni usarse como contratécnica. Las defensas normales y las salvaciones siguen aplicando. Al liberarla, el usuario gana obligatoriamente ${precio.agotamiento} nivel de Agotamiento, sin salvación, resistencia, reducción ni transferencia.</p>`;
+    }
+    if (t.id === "forma-sustitucion") {
+      t.texto = TEXTO_SUSTITUCION_90;
+      if (t.textoJ) t.textoJ = TEXTO_SUSTITUCION_90;
+      const html = String(t.item?.system?.description?.value ?? "");
+      t.item.system.description.value = html + `<p><b>Objeto requerido:</b> visible, inanimado, de tamaño válido y presente en la casilla elegida. Base 5 ft; +5 ft por mejora Sustitución: distancia; 30 ft con Sustitución lejana. Cancelar o no encontrar destino válido no consume la defensa. Sustitución amplia exige objeto completamente fuera del área.</p>`;
+    }
+  }
+  return datos;
+}
+const metaConExcepcion = meta => {
+  if (!meta?.id) return meta;
+  const precio = EXCEPCIONES_IMPARABLES[meta.id];
+  return precio ? { ...meta, imparable: true, precioImparable: { agotamiento: precio.agotamiento } } : meta;
+};
+const esImparable = item => !!metaConExcepcion(item?.getFlag?.(MOD, F))?.imparable;
+
+export function usarDatos(datos, modo = null) { prepararDatos327(datos); aplicarExcepcionesCatalogo(datos); D = datos; BASE = datos ? { tecnicas: datos.tecnicas, dotes: datos.dotes } : null; if (modo) MODO = modo; }
 const edicionesMundo = () => { try { return game.settings.get(MOD, AJ.ediciones) ?? {}; } catch { return {}; } };
 /** Vuelve a montar técnicas y dotes desde el módulo con las diferencias que guardó el DM en el mundo. */
 export function aplicarEdicionesMundo(ediciones = edicionesMundo()) {
@@ -213,6 +249,7 @@ export function aplicarEdicionesMundo(ediciones = edicionesMundo()) {
   const r = catalogoConEdiciones(BASE, ediciones);
   D.tecnicas = r.tecnicas;
   D.dotes = r.dotes;
+  aplicarExcepcionesCatalogo(D);
 }
 export const tecnicaOriginal = id => BASE?.tecnicas?.find(t => t.id === id) ?? null;
 export const doteOriginal = id => BASE?.dotes?.find(d => d.id === id) ?? null;
@@ -1766,7 +1803,7 @@ export function extraContraFuerte(actor, objetivos = null) {
 export function alConsumir(activity, usageConfig, messageConfig, updates) {
   try {
     const item = activity?.item;
-    const meta = item?.getFlag?.(MOD, F);
+    const meta = metaConExcepcion(item?.getFlag?.(MOD, F));
     if(meta?.dote)return consumirDote(activity,usageConfig,messageConfig,updates);
     if (!meta?.id) return;
     const actor = item.actor;
@@ -1873,7 +1910,7 @@ async function despuesDeUsar(activity, usageConfig) {
   const actor = item.actor;
   if (estado(actor)?.canalizada?.id === item.getFlag(MOD, F)?.id) await guardar(actor, { canalizada: null });
   if (consumoPendiente(actor)?.nonce === v.nonce) consumosPendientes.delete(claveActor(actor));
-  const meta = item.getFlag(MOD, F);
+  const meta = metaConExcepcion(item.getFlag(MOD, F));
   if (v.fuerte?.extra) aLaMesa(actor, "Contra alguien más fuerte", `<p>${escH(actor.name)} paga <b>${v.fuerte.extra} Verbe más</b>: ${escH(v.fuerte.quien ?? "su objetivo")} es más fuerte que su grado.</p>`, { soloDueno: true });
   if (!v.replica && v.despues < 0) await sobreesfuerzo(actor, v.grado, v.despues);
   // 3.27: cada uso en combate dice qué gastó de la economía del Verbe, aparte de la de D&D.
@@ -5323,7 +5360,7 @@ export function cuestaVerbe(actor, meta, grado) {
 
 function opcionesChoque(actor) {
   if (!reaccionDisponible(actor)) return []; // 3.27: el choque gasta la reacción Verbe
-  return itemsTecnica(actor).filter(i=>tecnicaChocable(i) && !i.getFlag(MOD,F)?.imparable).flatMap(item=>{
+  return itemsTecnica(actor).filter(i=>tecnicaChocable(i) && !esImparable(i)).flatMap(item=>{
     const meta=item.getFlag(MOD,F),lista=[];
     for(let grado=meta.g;grado<=gradoUsable(actor,meta);grado++){
       const r=previsualizarUso(actor,meta,grado,{choque:true});
@@ -5335,7 +5372,7 @@ function opcionesChoque(actor) {
 
 async function pagarContraTecnica(actor,id,grado) {
   const op=opcionesChoque(actor).find(o=>o.id===id&&o.grado===grado);
-  if(!op || op.item.getFlag(MOD,F)?.imparable || !editarActor(actor))return null;
+  if(!op || esImparable(op.item) || !editarActor(actor))return null;
   const config={scaling:grado-op.item.getFlag(MOD,F).g},updates={};consumosChoque.add(config);
   try {
     if(alConsumir({item:op.item,actor},config,{},updates)===false)return null;
@@ -5367,7 +5404,7 @@ async function choqueAutomatico(wf) {
   if(!conjuro){const metaAtaque=wf.item?.getFlag?.(MOD,F);if(metaAtaque?.id&&!cuestaVerbe(wf.actor,metaAtaque,gradoAtaque(wf)))return;}
   if(choquesWorkflow.has(wf))return choquesWorkflow.get(wf);
   const trabajo=(async()=>{
-    const metaAtaque=wf.item?.getFlag?.(MOD,F);
+    const metaAtaque=metaConExcepcion(wf.item?.getFlag?.(MOD,F));
     if(metaAtaque?.imparable){
       await registrarPaso(wf,'choque-imparable','Técnica Imparable',`${wf.item.name} no puede interceptarse mediante choque. Las defensas previas normales sí pueden detener o mitigar sus efectos.`);
       return;
@@ -5378,7 +5415,7 @@ async function choqueAutomatico(wf) {
       vistos.add(actor.uuid??actor.id);
       const respuesta=await preguntarDefensa(actor,{choque:true,quien:wf.actor.name,con:wf.item.name,grado:gradoAtaque(wf)});
       if(!respuesta)continue;
-      const item=itemsDe(actor,respuesta.id)[0],m=item?.getFlag(MOD,F);
+      const item=itemsDe(actor,respuesta.id)[0],m=metaConExcepcion(item?.getFlag(MOD,F));
       if(respuesta.nonce!==estado(actor)?.ultimoUso||m?.imparable||!tecnicaChocable(item)||!Number.isInteger(respuesta.grado)||respuesta.grado<m.g||respuesta.grado>gradoUsable(actor,m))continue;
       const mA=wf.item.getFlag?.(MOD,F),natA=conjuro?naturalezaConjuro(wf.item):(mA?.infusion||mA?.nat);
       const ganador=await resolverChoque({actor:wf.actor,nombre:wf.item.name,nat:natA,g:gradoAtaque(wf)},
@@ -5791,4 +5828,4 @@ async function defensaNativa(rolls, activity) {
 Hooks.on("dnd5e.rollAttackV2", (rolls, datos) => { if (activo()) defensaNativa(rolls, datos?.subject).catch(err => console.error(`${MOD} | defensa`, err)); });
 
 /** Para las pruebas fuera de Foundry. */
-export const _prueba = { crearClones, pedirClones, subirCarga, golpeCanalizando, revolver, resolverEntreno, iniciarEntrenoNaturaleza, aplicarDesventaja, aplicarPrecioImparable, defenderAtaque, despuesDeUsar, ponerDespertar, ponerOjo, alQuitarEfecto, inicioDeTurno, manejar, crearAprobada, asegurarRasgos, choqueAutomatico, choqueNativo, elegirContraTecnica, pagarContraTecnica, opcionesChoque, excluirBlanco, enfrentamientoAutomatico };
+export const _prueba = { crearClones, pedirClones, subirCarga, golpeCanalizando, revolver, resolverEntreno, iniciarEntrenoNaturaleza, aplicarDesventaja, aplicarPrecioImparable, aplicarExcepcionesCatalogo, metaConExcepcion, esImparable, defenderAtaque, despuesDeUsar, ponerDespertar, ponerOjo, alQuitarEfecto, inicioDeTurno, manejar, crearAprobada, asegurarRasgos, choqueAutomatico, choqueNativo, elegirContraTecnica, pagarContraTecnica, opcionesChoque, excluirBlanco, enfrentamientoAutomatico };
