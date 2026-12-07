@@ -1288,7 +1288,7 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 | `legado-ikkra-destino` | Ala que vuelve | 6 | nivel 17; sangre Plena; el último escalón de una rama; lo concede el DM | Texto/mesa |
 | `legado-thalos-marca` | Pulmón de marea | 1 | sangre Rastro o más de este legado; lo concede el DM | Texto/mesa |
 | `legado-thalos-1-1` | Marea que sube | 2 | nivel 3; sangre Débil o más; la Marca del legado; lo concede el DM | Texto/mesa |
-| `legado-thalos-1-2` | Cuerpo de agua | 3 | nivel 7; sangre Media o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
+| `legado-thalos-1-2` | Cuerpo de agua | 3 | nivel 7; sangre Media o más; el escalón anterior de la rama; lo concede el DM | actividad propia |
 | `legado-thalos-1-3` | Dos océanos | 4 | nivel 13; sangre Plena o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
 | `legado-thalos-2-1` | Peso del fondo | 2 | nivel 3; sangre Débil o más; la Marca del legado; lo concede el DM | Texto/mesa |
 | `legado-thalos-2-2` | Presión | 3 | nivel 7; sangre Media o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
