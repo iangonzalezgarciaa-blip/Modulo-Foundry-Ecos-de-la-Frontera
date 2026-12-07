@@ -185,7 +185,6 @@ export const IDS_DOBLE_USO_OFENSIVAS = Object.freeze(Object.keys(USOS_TACTICOS_O
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const IDS_DOBLE_USO = Object.freeze(Object.keys(USOS_TACTICOS));
-export const IDS_DOBLE_USO_OFENSIVAS = Object.freeze(Object.keys(USOS_TACTICOS_OFENSIVOS));
 
 export function aplicarDobleUso(datos) {
   for (const t of datos?.tecnicas ?? []) {
