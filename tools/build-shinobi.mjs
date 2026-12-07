@@ -7,6 +7,15 @@ const formas={cono:'cone',esfera:'sphere',cubo:'cube','línea':'line',cilindro:'
 const estados={prone:'Derribado',restrained:'Apresado',frightened:'Asustado',blinded:'Cegado',deafened:'Ensordecido',poisoned:'Envenenado',stunned:'Aturdido',incapacitated:'Incapacitado',charmed:'Hechizado',unconscious:'Inconsciente',invisible:'Invisible'};
 export function construirShinobi(s,D) {
   const g=s.g, rama=D.ramas.find(r=>r.id===s.rama);if(!rama)throw Error(`Rama inválida: ${s.id}`);
+  if(s.irrefutable){
+    const p=s.precioForzoso;
+    if(!['attack','save','control','damage'].includes(s.tipo)||!p||p.obligatorio===false||!['pg','agotamiento','ojo'].includes(p.tipo)||!String(p.descripcion??'').trim())
+      throw Error(`Técnica irrefutable sin ataque/control o precio obligatorio válido: ${s.id}`);
+    if(['pg','agotamiento'].includes(p.tipo)&&(!Number.isSafeInteger(Number(p.cantidad))||Number(p.cantidad)<1))
+      throw Error(`Precio forzoso con cantidad inválida: ${s.id}`);
+    if(p.tipo==='ojo'&&(s.sacrificarOjo!==p.ojo||!p.ojo))
+      throw Error(`El sacrificio ocular de ${s.id} debe coincidir con el ojo consumido por la técnica.`);
+  }else if(s.precioForzoso)throw Error(`Precio forzoso sin declarar la técnica irrefutable: ${s.id}`);
   const t=s.t??(s.tipo==='buff'?'AA':s.tipo==='ritual'?'1 h':'A'), [at,av]=tiempos[t];
   const dur=s.duracion??(s.tipo==='control'||s.tipo==='buff'||s.tipo==='summon'?60:0);
   const conc=s.conc??(['control','summon'].includes(s.tipo));
@@ -38,12 +47,13 @@ export function construirShinobi(s,D) {
   const limites=s.limite??(s.tipo==='control'?'El objetivo repite la salvación al final de cada turno; el éxito termina el efecto. No impone conductas suicidas.':s.tipo==='summon'?'Una sola formación activa; dar órdenes cuesta tu acción adicional. La formación comparte una acción ofensiva y reacción en conjunto, nunca una por cada figura. Sus técnicas se pagan desde el original.':s.tipo==='buff'?'No se acumula con otra transformación de su mismo grupo. No concede turnos, descansos ni reservas adicionales.':'Afecta solo al objetivo o área indicados; no ignora cobertura total, inmunidades ni requisitos de la técnica.');
   const manual=s.manual??(['utility','ritual','summon'].includes(s.tipo)?'El DM resuelve desplazamientos, información, cuerpos o preparativos; la tarjeta no crea tokens ni cambia el escenario automáticamente.':'Ataque/salvación y dados nativos; confirma los estados en los objetivos. Repeticiones de salvación, empujes y condiciones del terreno se resuelven con el DM.');
   const texto=`${s.texto} Límites: ${limites}${s.fin?' Final: '+s.fin:''}`;
-  const html=`<p><em>Grado ${g} · ${esc(rama.nombre)} · ${esc(s.origen)}${s.anime?' · exclusivo/ampliado en anime':''}</em></p><p>${esc(s.texto)}</p><p><b>Uso:</b> ${activacion} · ${alcance?alcance+' m':'sobre ti'} · ${dur?dur+' s':'instantánea'}${conc?' · Concentración':''} · ${D.costo[g]} Verbe.</p><p><b>Límites:</b> ${esc(limites)}</p>${s.fin?`<p><b>Final:</b> ${esc(s.fin)}</p>`:''}<p><b>En Foundry:</b> ${esc(manual)}</p><p><b>Referencia:</b> ${s.fuente?esc(s.fuente):`${esc(s.origen)} · estudio, p. ${s.pagina}. Adaptación de reglas de mesa; el grado no es el rango E–S.`}</p>`;
+  const precioHTML=s.irrefutable?`<p><b>IRREFUTABLE:</b> no admite una contratécnica ni se anula mediante choque. El precio se paga al liberar, aunque el objetivo evite el efecto: <b>${esc(s.precioForzoso.descripcion)}</b>. No evita defensas previas válidas, cobertura, alcance, inmunidades o quedar fuera de un área.</p>`:'';
+  const html=`<p><em>Grado ${g} · ${esc(rama.nombre)} · ${esc(s.origen)}${s.anime?' · exclusivo/ampliado en anime':''}</em></p><p>${esc(s.texto)}</p>${precioHTML}<p><b>Uso:</b> ${activacion} · ${alcance?alcance+' m':'sobre ti'} · ${dur?dur+' s':'instantánea'}${conc?' · Concentración':''} · ${D.costo[g]} Verbe.</p><p><b>Límites:</b> ${esc(limites)}</p>${s.fin?`<p><b>Final:</b> ${esc(s.fin)}</p>`:''}<p><b>En Foundry:</b> ${esc(manual)}</p><p><b>Referencia:</b> ${s.fuente?esc(s.fuente):`${esc(s.origen)} · estudio, p. ${s.pagina}. Adaptación de reglas de mesa; el grado no es el rango E–S.`}</p>`;
   if (['totsuka','yata'].includes(s.acceso?.artefacto)) s.acceso.modo='susanoo';
   const sec=s.rama==='forma'?(s.nat?(D.combos[s.nat]?'combo':s.nat):'pura'):s.rama;
   const req=s.previa?(D.tecnicas.find(t=>t.id===s.previa)?.n??s.previa):null;
   const meta={id:s.id,rama:s.rama,sec,g,nat:s.nat??null,rara:!!s.rara,req,incl:!!s.incl,grupo:null,sube:['attack','save','damage','heal'].includes(s.tipo)&&s.escalado!==0?`+${s.escalado??1}d${dados[1]}`:null,veces:1,usa:rama.usa,
-    shinobi:true,acceso:s.acceso??{},...(s.rama==='mirada'&&s.id.endsWith('-abrir')?{abrirOjo:true}:{}),...(divisor>1?{divisorDados:divisor}:{}),...(s.desgasteOjo?{desgasteOjo:s.desgasteOjo}:{}),...(s.sacrificarOjo?{sacrificarOjo:s.sacrificarOjo}:{}),...(s.ritual||s.tipo==='ritual'?{ritual:true}:{}),...(s.familiaUso?{familiaUso:s.familiaUso}:{}),
+    shinobi:true,...(s.irrefutable?{irrefutable:true,precioForzoso:{...s.precioForzoso}}:{}),acceso:s.acceso??{},...(s.rama==='mirada'&&s.id.endsWith('-abrir')?{abrirOjo:true}:{}),...(divisor>1?{divisorDados:divisor}:{}),...(s.desgasteOjo?{desgasteOjo:s.desgasteOjo}:{}),...(s.sacrificarOjo?{sacrificarOjo:s.sacrificarOjo}:{}),...(s.ritual||s.tipo==='ritual'?{ritual:true}:{}),...(s.familiaUso?{familiaUso:s.familiaUso}:{}),
     ...(s.dividirVerbe?{dividirVerbe:true,copias:s.cantidad??1}:{}),...(s.liberarReserva?{liberarReserva:true}:{}),...(s.prestamo?{prestamo:true}:{}),
     ...(s.costoPG?{costoPG:s.costoPG}:{}),...(s.curacionCasa?{curacionCasa:s.curacionCasa}:{}),...(s.soloDM?{soloDM:true}:{})};
   const item={name:s.nombre,type:'spell',img:`systems/dnd5e/icons/svg/schools/${({velo:'illusion',sello:'abjuration',pulso:'necromancy',pacto:'conjuration',umbral:'conjuration',rastro:'divination',mirada:'divination',cuerpo:'transmutation',sangre:'transmutation',vasija:'evocation'})[s.rama]??'evocation'}.svg`,effects:efectos,
