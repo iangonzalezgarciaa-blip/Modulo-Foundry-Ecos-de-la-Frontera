@@ -202,3 +202,120 @@ El filtro de 409 utilidades también incluye técnicas de movilidad, defensas, e
 4. Las que no encajan con una segunda función deben conservar su especialidad y no recibir un bonus artificial.
 
 **Estado:** auditoría y propuestas de texto. No se ha cambiado todavía el contenido de las 82 técnicas. Los cambios de descripción, si se aprueban, se harán en `tools/nimerios/vida.mjs` y se regenerarán con `npm run catalog:expand`, no editando `data/verbe.txt` a mano.
+
+
+---
+
+## Revisión de las 87 actividades ofensivas sin ActiveEffects declarados
+
+El segundo filtro contiene **87 técnicas** clasificadas como `attack` o `save` sin objetos `ActiveEffect` en la ficha: 44 actividades de ataque y 43 de salvación/control. No significa que no hagan nada ni que estén mal implementadas: la actividad puede resolver ataque, daño, salvación o una tarjeta de mesa sin un efecto persistente. Antes de cambiar una de ellas hay que leer su descripción y el flujo que la ejecuta.
+
+| Rama | Candidatas ofensivas | Decisión inicial de doble uso |
+|---|---:|---|
+| Forma | 24 | Principalmente aplicación física o elemental sobre obstáculos y objetos, si el tipo de daño y la actividad lo permiten |
+| Velo | 10 | Contención, distracción, demostración y escenas consensuadas; conservar las salvaciones y los límites mentales |
+| Mirada | 3 | Control de una criatura, movimiento de un blanco o lectura onírica; no convertirlo en persuasión o verdad automática |
+| Sello | 12 | Cerrar, sujetar, delimitar o contener amenazas y objetos peligrosos |
+| Pulso | 2 | Interrumpir regeneración o contener una función motora en una escena de riesgo; no presentarlo como curación |
+| Hilo | 9 | Herramienta, corte, sujeción, control de una marioneta y resolución de obstáculos materiales |
+| Quietud | 5 | Golpes de energía natural, práctica y retirada de obstáculos; sin multiplicar acciones o daño |
+| Rastro | 3 | Sensor, seguimiento y localización de sonido; la técnica de ataque sigue usando su ataque normal |
+| Cuerpo | 8 | Fuerza física contra objetos, práctica y despeje de rutas; mantener costes y secuelas corporales |
+| Sangre | 3 | Hueso y detonación sobre materiales o entrenamiento cuando el blanco sea válido |
+| Umbral | 2 | Corte o colapso de estructuras concretas si la ficha y el DM permiten afectar materia |
+| Vasija | 5 | Uso controlado de una facultad del huésped y despeje de obstáculos; conservar el riesgo y el alcance |
+| Pacto | 1 | Ataque conjunto del pacto, distracción o despeje de un obstáculo en los límites de su acción compartida |
+| **Total** | **87** | |
+
+### 1. Forma · 24 candidatas
+
+Los ataques de Verbe y las formas elementales tienen una ruta de uso fuera de combate clara: romper escombros que bloquean una salida, cortar un cabo, apartar material suelto, calentar un cierre, abrir una grieta en un obstáculo frágil o probar la resistencia de un material. La aplicación debe limitarse a los objetos que realmente pueden ser afectados por esa fuerza, calor, presión o elemento.
+
+No se debe conceder un bonificador universal a pruebas de oficio ni declarar que un ataque atraviesa puertas, muros, cerraduras o armaduras por defecto. Si la actividad solo admite criaturas, el cambio de objetivo a objeto necesita una regla explícita y una prueba de daño contra objetos; no se debe fingir que la actividad ya lo automatiza.
+
+La cuerda o el empujón pueden ayudar a desplazar o tensar objetos durante una tarea física; no deben convertirse en una mano adicional ni en un éxito automático para una prueba de herramientas.
+
+### 2. Velo · 10 candidatas
+
+Las técnicas de Velo que imponen una sensación, alteran la percepción o afectan la acción de una criatura tienen utilidad en situaciones de custodia, contención, interrogatorio permitido por la ficción, escape, protección de un testigo y entrenamiento mental supervisado. En todas ellas se conserva la salvación, el objetivo legal, la duración, la repetición de salvación y la interrupción ya escrita.
+
+**No** se convertirán en ventajas genéricas para Persuasión, Engaño o Intimidación; tampoco se usará una orden que fuerce a revelar secretos, cometer suicidio, dañar a alguien querido o realizar acciones que el texto prohíbe. Una técnica de control no es por sí misma una forma de obtener consentimiento.
+
+Cuando la descripción solo permita afectar una acción hostil en combate (por ejemplo, una orden motora cuyo único resultado sea atacar a alguien), esa limitación debe permanecer visible. Su aplicación fuera del combate será específica y no debe ampliar el tipo de orden por conveniencia.
+
+### 3. Mirada · 3 candidatas
+
+Las facultades de Mandar sobre lo soñado, Equilibrar y Mano de la atracción tienen contextos fuera del combate, pero no deben transformarse en detectores universales ni en control social gratuito. Pueden ser útiles al contener una amenaza, desplazar una criatura fuera de una zona peligrosa o resolver una escena de sueño cuya condición ya permita la técnica. La salvación, contacto, objetivo y duración que contiene cada ficha siguen siendo obligatorios.
+
+Para Mano de la atracción, no se debe asumir que también mueve objetos: esa variante requeriría añadirla de forma expresa, definir tamaño/masa y comprobar que no permite desarmar o extraer objetos equipados.
+
+### 4. Sello · 12 candidatas
+
+Es el conjunto con la segunda aplicación más natural: sellar una salida para que no pase una criatura peligrosa, sujetar un bulto inestable, contener a un espécimen, reforzar un cierre, mantener aislada una manifestación o colocar una cuerda/sello sobre un objeto peligroso. El valor fuera del combate debe depender de que el objeto, criatura o vínculo cumpla el tipo de objetivo descrito.
+
+La ficha debe decir si el sello afecta una puerta, un contenedor, una criatura, un vínculo de Verbe o un objeto portado. No se deben tratar todos los sellos como una «cerradura universal». Los sellos de nombre o de huésped conservan sus requisitos y decisiones del DM; no revelan automáticamente información privada ni dominan al objetivo.
+
+### 5. Pulso · 2 candidatas
+
+Toque gris y Cortar el nervio no son técnicas médicas por el mero hecho de pertenecer a Pulso. La segunda puede tener valor al inmovilizar a una criatura peligrosa o al interrumpir una acción que depende del miembro afectado; la primera puede frenar temporalmente una regeneración ya presente. Sus límites y salvaciones deben quedar explícitos.
+
+No se añadirá una opción de anestesia, cirugía o tratamiento sin definir el riesgo fisiológico, duración, posibilidad de daño y consentimiento. La rama ya dispone de técnicas médicas para esos fines.
+
+### 6. Hilo · 9 candidatas
+
+Las marionetas y los hilos pueden sujetar una carga, mantener una pieza en posición, cortar un material compatible o trabajar sobre un objeto que está bloqueando la ruta. Las armas de reliquia tienen, además, interacciones propias con metal, defensa física o materiales.
+
+La aplicación a objetos no debe conceder un ataque adicional ni permitir atacar mecanismos delicados sin riesgo. Las marionetas comparten la acción ofensiva de la formación y no reciben una segunda economía de turnos por usarse fuera del combate.
+
+### 7. Quietud · 5 candidatas
+
+Golpe del sapo y las esferas de energía natural son impactos de contacto: pueden emplearse en entrenamiento o contra una obstrucción material si la escena permite dañarla. Dormir con el bosque se presta a una escena de contención o de acceso seguro a una criatura dormida, pero mantiene su requisito y salvación.
+
+No se convierte una esfera de contacto en daño de área, no se multiplican ataques y no se otorga ventaja automática a pruebas físicas por haberla aprendido.
+
+### 8. Rastro · 3 candidatas
+
+Oír lo que esconde y Oír a través ya son herramientas de investigación, vigilancia y búsqueda. Su valor aparece al localizar voces tras una pared, comprobar si una habitación está ocupada o verificar una sospecha, dentro de los límites de alcance y barreras definidos por cada ficha.
+
+Tiro paciente puede resolver un objetivo físico preciso a distancia (una cuerda, un mecanismo expuesto o un objeto) solo si la actividad acepta ese tipo de blanco y el DM puede aplicar las reglas de objeto. No añade daño ni ventaja a una prueba de puntería.
+
+### 9. Cuerpo · 8 candidatas
+
+Los golpes y cargas físicas pueden servir para despejar escombros, romper una pieza deteriorada, abrir paso por una barrera frágil o demostrar una técnica durante entrenamiento. La posibilidad depende de tamaño, material, espacio para tomar impulso y reglas de daño a objetos.
+
+Ciento veintiocho cauces, los remates de cerrojo y las técnicas de alto coste no necesitan una utilidad civil artificial: su valor reside en su efecto táctico excepcional. Deben conservar sus requisitos, riesgos y consecuencias corporales.
+
+### 10. Sangre · 3 candidatas
+
+Las técnicas de hueso y detonación pueden afectar materiales compatibles cuando el texto las presenta como una forma física o una descarga de contacto. No se debe asumir que el hueso creado permanece como material gratuito, que la detonación no afecta el entorno o que la técnica de sangre altera a un paciente sin riesgo.
+
+Si no hay un blanco no vivo apropiado, la técnica puede seguir siendo de uso principalmente ofensivo; no necesita una bonificación añadida para superar esa limitación.
+
+### 11. Umbral · 2 candidatas
+
+Un corte o colapso espacial puede despejar un obstáculo, siempre que la descripción incluya materia y exista un área de llegada segura. No es una autorización para atravesar cualquier muro, saltarse un sello, teletransportarse a través de un plano o dañar una estructura sin resolver sus materiales.
+
+### 12. Vasija · 5 candidatas
+
+Las formas del huésped pueden usarse contra un blanco de entrenamiento, una criatura hostil o una obstrucción que la fuerza descrita permita afectar. Las esferas de área no se vuelven una herramienta segura de demolición: siguen siendo descargas peligrosas, y su coste, alcance, salvación y daño se aplican completos.
+
+El huésped no obtiene una segunda acción, no actúa como criatura separada por defecto y no entrega una reserva adicional.
+
+### 13. Pacto · 1 candidata
+
+Llamada larga conserva la regla de acción conjunta y presencia del pacto. Fuera del combate puede formar parte de una maniobra de rescate o apertura de camino si el blanco y el objetivo de la llamada lo permiten. No añade una invocación extra ni un turno independiente a la criatura.
+
+---
+
+## Clasificación de decisiones editoriales
+
+Cada una de las 87 debe terminar en uno de estos grupos al hacer la revisión ficha por ficha:
+
+1. **Segundo uso ya existe:** aclarar el texto; no tocar cifras ni automatización.
+2. **Segundo uso contextual sencillo:** añadir una frase con condiciones de objetivo, material y riesgo, sin nuevo bono.
+3. **Necesita variante explícita:** cambiar el tipo de objetivo o añadir una actividad específica con coste y prueba propia; no simularla en texto libre.
+4. **Combatiente por identidad:** conservar como técnica ofensiva especializada cuando una segunda función resulte forzada o incoherente; su atracción depende de su poder y su identidad, no de una bonificación artificial.
+
+No se cambiarán las 87 a la vez. Se priorizarán primero las que permiten una aplicación no destructiva o de baja consecuencia (control, desvío, atadura, lectura sensorial), después las físicas o elementales con interacción natural sobre objetos, y por último los remates, sacrificios y efectos de gran escala.
+
+**Estado:** clasificación inicial y criterios de redacción. No se han cambiado estas 87 fichas ni sus costes. La próxima modificación de catálogo debe ser una revisión individual y verificable, realizada en los archivos fuente correspondientes.
