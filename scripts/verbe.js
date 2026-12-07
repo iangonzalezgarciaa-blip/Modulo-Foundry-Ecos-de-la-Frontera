@@ -1903,20 +1903,6 @@ export function alConsumir(activity, usageConfig, messageConfig, updates) {
   }
 }
 
-async function aplicarPrecioImparable(actor, meta) {
-  const precio = meta?.precioImparable ?? { agotamiento: 1 };
-  const cantidad = Math.max(1, Math.trunc(Number(precio.agotamiento) || 1));
-  const antes = sistema.agotamiento(actor);
-  const maximo = sistema.agotamientoMax?.() ?? 6;
-  if (antes + cantidad > maximo) return false;
-  const despues = antes + cantidad;
-  // El coste se aplica directamente: no admite salvación, resistencia, reducción ni transferencia.
-  await actor.update(sistema.datosAgotamiento(despues));
-  aLaMesa(actor, "Precio inevitable · técnica Imparable",
-    `<p>${escH(actor.name)} libera una técnica Imparable y sufre obligatoriamente <b>+${despues - antes} Agotamiento</b> (${antes} → ${despues}). No hay salvación, resistencia, reducción ni transferencia.</p>`);
-  return true;
-}
-
 async function despuesDeUsar(activity, usageConfig) {
   if(usageConfig?.ecosDote)return despuesDeDote(activity,usageConfig);
   const v = usageConfig?.ecosVerbe;
@@ -1941,7 +1927,7 @@ async function despuesDeUsar(activity, usageConfig) {
   if (v.precioImparable) {
     const p = v.precioImparable;
     aLaMesa(actor, "Precio inevitable · técnica Imparable",
-      `<p>${escH(actor.name)} paga <b>+${p.cantidad} nivel(es) de Agotamiento</b> al liberar (${p.antes} → ${p.despues}). El coste se aplica aunque el ataque falle o el objetivo supere su salvación; ninguna defensa, resistencia, reducción o técnica puede evitarlo. El Agotamiento se recupera según las reglas normales del sistema.</p>`);
+      `<p>${escH(actor.name)} paga <b>+${p.cantidad} nivel(es) de Agotamiento</b> al liberar (${p.antes} → ${p.despues}). El coste se paga aunque el ataque falle o el objetivo supere su salvación; una vez activada, ninguna regla puede evitar ese Agotamiento. Las defensas normales todavía pueden detener el efecto de la técnica. El Agotamiento se recupera según las reglas normales del sistema.</p>`);
   }
   await efectosShinobi(actor,item,v);
   // 3.32: lo que es solo sobre ti se pone en ti, aunque tengas a otro marcado (sin midi-qol; con midi lo hace midi).
@@ -5847,4 +5833,4 @@ async function defensaNativa(rolls, activity) {
 Hooks.on("dnd5e.rollAttackV2", (rolls, datos) => { if (activo()) defensaNativa(rolls, datos?.subject).catch(err => console.error(`${MOD} | defensa`, err)); });
 
 /** Para las pruebas fuera de Foundry. */
-export const _prueba = { crearClones, pedirClones, subirCarga, golpeCanalizando, revolver, resolverEntreno, iniciarEntrenoNaturaleza, aplicarDesventaja, aplicarPrecioImparable, aplicarExcepcionesCatalogo, metaConExcepcion, esImparable, defenderAtaque, despuesDeUsar, ponerDespertar, ponerOjo, alQuitarEfecto, inicioDeTurno, manejar, crearAprobada, asegurarRasgos, choqueAutomatico, choqueNativo, elegirContraTecnica, pagarContraTecnica, opcionesChoque, excluirBlanco, enfrentamientoAutomatico };
+export const _prueba = { crearClones, pedirClones, subirCarga, golpeCanalizando, revolver, resolverEntreno, iniciarEntrenoNaturaleza, aplicarDesventaja, aplicarExcepcionesCatalogo, metaConExcepcion, esImparable, defenderAtaque, despuesDeUsar, ponerDespertar, ponerOjo, alQuitarEfecto, inicioDeTurno, manejar, crearAprobada, asegurarRasgos, choqueAutomatico, choqueNativo, elegirContraTecnica, pagarContraTecnica, opcionesChoque, excluirBlanco, enfrentamientoAutomatico };
