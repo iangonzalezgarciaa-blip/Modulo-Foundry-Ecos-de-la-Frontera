@@ -20,7 +20,7 @@ test('el último escalón Cazador convierte el rastro en persecución sobrenatur
   aplicarMejorasHereditarias(D);
   assert.match(d.texto,/una vez por Descanso Largo/);
   assert.match(d.texto,/dirección y la distancia aproximada/);
-  assert.match(d.texto,/aunque cambie de aspecto/);
+  assert.match(d.texto,/incluso si cambia de aspecto/);
   assert.match(d.texto,/mismo plano/);
   assert.match(d.texto,/no revela su posición exacta/);
   assert.match(d.texto,/protecciones que bloqueen expresamente/);
@@ -41,7 +41,7 @@ test('el último escalón Guardián protege también ante peligros fuera de comb
   assert.match(d.texto,/reacción de D&D y pagar 2 Verbe/);
   assert.match(d.texto,/antes de conocer el daño o las consecuencias/);
   assert.match(d.texto,/trampas, derrumbes, venenos/);
-  assert.match(d.texto,/no puede repetirse la misma salvación/);
+  assert.match(d.texto,/No puede repetirse la misma salvación más de una vez/);
   assert.equal(d.texto.includes('[GUARDIÁN DEL UMBRAL]'),true);
   assert.deepEqual(snapshot(d),original,'mantiene costes, requisitos y confirmación manual');
   const texto=d.texto;
