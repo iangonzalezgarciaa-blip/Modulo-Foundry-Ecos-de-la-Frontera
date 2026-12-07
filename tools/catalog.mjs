@@ -22,6 +22,13 @@ export function validateCatalog(D) {
     ids.add(t.id);
     const meta = t.item?.flags?.['ecos-frontera']?.verbe;
     if (meta?.id !== t.id || meta?.g !== t.g || t.item?.system?.level !== t.g) errors.push(`${t.id}: metadatos desincronizados`);
+    const precio=meta?.precioForzoso;
+    if(meta?.irrefutable && (!precio || precio.obligatorio===false || !['pg','agotamiento','ojo'].includes(precio.tipo) || !String(precio.descripcion??'').trim()))errors.push(`${t.id}: técnica irrefutable sin precio forzoso válido`);
+    if(meta?.irrefutable && !Object.values(t.item?.system?.activities??{}).some(a=>['attack','save','damage'].includes(a.type)))errors.push(`${t.id}: técnica irrefutable sin actividad ofensiva o de control`);
+    if(precio && !meta?.irrefutable)errors.push(`${t.id}: precio forzoso sin marca irrefutable`);
+    if(precio?.tipo==='pg' && (!Number.isSafeInteger(Number(precio.cantidad))||Number(precio.cantidad)<1))errors.push(`${t.id}: precio irrefutable de PG inválido`);
+    if(precio?.tipo==='agotamiento' && (!Number.isSafeInteger(Number(precio.cantidad))||Number(precio.cantidad)<1||Number(precio.cantidad)>6))errors.push(`${t.id}: precio irrefutable de Agotamiento inválido`);
+    if(precio?.tipo==='ojo' && (!precio.ojo || meta?.sacrificarOjo!==precio.ojo))errors.push(`${t.id}: precio irrefutable ocular no coincide con el ojo sacrificado`);
     if (!ramas.has(t.rama) || !Number.isInteger(t.g) || t.g < 0 || t.g > 11) errors.push(`${t.id}: rama o grado inválidos`);
     if (!Number.isInteger(t.trazos) || t.trazos < 0) errors.push(`${t.id}: coste de aprendizaje inválido`);
     const activities = Object.values(t.item?.system?.activities ?? {});
