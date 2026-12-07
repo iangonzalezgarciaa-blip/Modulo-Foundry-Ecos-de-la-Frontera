@@ -1,3 +1,4 @@
+import { metaConReglaIrrefutable } from './verbe-irrefutable.js';
 /** ¿Está activa la regla «Sello no choca»? Por defecto sí; el DM la apaga en los ajustes. */
 export function sinChoqueActivo(){try{return globalThis.game?.settings?.get?.('ecos-frontera','selloSinChoque')!==false;}catch{return true;}}
 /** Condiciones hostiles que convierten una salvación sin daño en una manifestación ofensiva de control. */
@@ -37,7 +38,7 @@ export function actividadControlHostil(item, actividad) {
 }
 /** Una técnica enfrentada necesita ataque, daño o control hostil real; una etiqueta sola no basta. */
 export function tecnicaChocable(item, actividad = null) {
-  const m=item?.getFlag?.('ecos-frontera','verbe') ?? item?.flags?.['ecos-frontera']?.verbe;
+  const m=metaConReglaIrrefutable(item?.getFlag?.('ecos-frontera','verbe') ?? item?.flags?.['ecos-frontera']?.verbe ?? {});
   // Cualquier rama ofensiva puede chocar, también el control hostil que solo exige salvación.
   if(!m?.id || m.ritual || m.dividirVerbe || m.irrefutable) return false;
   // Los sellos no chocan, ni para interceptar ni para ser interceptados.
