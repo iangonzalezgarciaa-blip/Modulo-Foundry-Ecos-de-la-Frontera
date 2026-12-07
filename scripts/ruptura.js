@@ -326,12 +326,17 @@ export function brechaSeProlonga(dotes = []) {
  * Lo que suman las dotes de quien hace el daño (3.28). Puro.
  * @returns {{ids:string[], textos:string[]}} rupturas extra y por qué.
  */
-export function extrasPorDotes({ dotes, estadosBlanco, sinergias, pesada, hayDano }) {
+export function extrasPorDotes({ dotes, estadosBlanco, sinergias, pesada, hayDano, naturaleza = null }) {
   const d = new Set(dotes ?? []), e = new Set(estadosBlanco ?? []), ids = [], textos = [];
   if (!hayDano) return { ids, textos };
   if (d.has("miedo-que-agrieta") && (e.has("frightened") || e.has("charmed"))) { ids.push(GRIETA); textos.push("Miedo que agrieta: el miedo abre una Grieta."); }
   if (d.has("sangre-que-hiende") && (sinergias ?? []).some(s => s.pone === QUEBRADO)) { ids.push(BRECHA, GRIETA); textos.push("Sangre que hiende: además, una Brecha y una Grieta."); }
   if (d.has("peso-del-huesped") && pesada) { ids.push(BRECHA, BRECHA); textos.push("Peso del huésped: la técnica pesada deja dos Brechas."); }
+  // Marea que sube: exige que Empapado existiera antes del daño y que el ataque venga de una técnica de Agua.
+  if (d.has("legado-thalos-1-1") && naturaleza === "agua" && e.has("empapado")) {
+    ids.push(GRIETA);
+    textos.push("Marea que sube: la técnica de Agua alcanza a un blanco ya Empapado y abre una Grieta.");
+  }
   return { ids, textos };
 }
 const dotesDe = actor => actor?.getFlag?.(MOD, "verbe")?.dotes ?? actor?.flags?.[MOD]?.verbe?.dotes ?? [];
@@ -341,7 +346,17 @@ function prepararSinergias(actor, damages, options) {
   const tipos = (damages ?? []).filter(d => Number(d.value) > 0).map(d => d.type);
   const hay = sinergiasDe([...(actor?.statuses ?? [])], tipos);
   const autor = autorDe(options);
-  const extra = autor ? extrasPorDotes({ dotes: dotesDe(autor), estadosBlanco: [...(actor?.statuses ?? [])], sinergias: hay, pesada: esPesada(options?.originatingMessage?.getAssociatedItem?.()), hayDano: tipos.length > 0 }) : { ids: [], textos: [] };
+  const item = options?.originatingMessage?.getAssociatedItem?.();
+  const meta = item?.getFlag?.(MOD, "verbe") ?? item?.flags?.[MOD]?.verbe ?? null;
+  const naturaleza = meta?.id && meta.nat === "agua" ? "agua" : null;
+  const extra = autor ? extrasPorDotes({
+    dotes: dotesDe(autor),
+    estadosBlanco: [...(actor?.statuses ?? [])],
+    sinergias: hay,
+    pesada: esPesada(item),
+    hayDano: tipos.length > 0,
+    naturaleza
+  }) : { ids: [], textos: [] };
   if (!hay.length && !extra.ids.length) return;
   options.ecosSinergias = hay.map(s => SINERGIAS.indexOf(s));
   options.ecosExtras = extra;
