@@ -15,20 +15,41 @@ const bandera = doc => doc?.getFlag?.(MOD, FLAG) ?? doc?.flags?.[MOD]?.[FLAG] ??
 const idEscena = doc => doc?.parent?.id ?? doc?.sceneId ?? null;
 const num = (v, fallback = 1) => Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : fallback;
 
-/** Mide distancia centro a centro en las unidades de la cuadrícula. */
-export function medirDistanciaSustitucion(usuario, objeto, { tamanoCuadricula = 100, distanciaCuadricula = 5, grid = null } = {}) {
+/** Convierte las unidades habituales de cuadrícula de Foundry a pies. */
+export function factorDistanciaAPies(unidad = "ft") {
+  const clave = String(unidad ?? "").trim().toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const factores = {
+    "": 1, ft: 1, "ft.": 1, foot: 1, feet: 1, pie: 1, pies: 1,
+    m: 3.280839895, meter: 3.280839895, meters: 3.280839895, metro: 3.280839895, metros: 3.280839895,
+    km: 3280.839895, kilometer: 3280.839895, kilometers: 3280.839895, kilometro: 3280.839895, kilometros: 3280.839895,
+    cm: 1 / 30.48, centimeter: 1 / 30.48, centimeters: 1 / 30.48, centimetro: 1 / 30.48, centimetros: 1 / 30.48,
+    mm: 1 / 304.8, millimeter: 1 / 304.8, millimeters: 1 / 304.8, milimetro: 1 / 304.8, milimetros: 1 / 304.8,
+    in: 1 / 12, inch: 1 / 12, inches: 1 / 12, pulgada: 1 / 12, pulgadas: 1 / 12,
+    yd: 3, yard: 3, yards: 3, yarda: 3, yardas: 3,
+    mi: 5280, mile: 5280, miles: 5280, milla: 5280, millas: 5280
+  };
+  // Etiquetas personalizadas sin equivalencia conocida se tratan como pies, coherente con la unidad del sistema.
+  return factores[clave] ?? 1;
+}
+
+/** Mide centro a centro en pies, siguiendo la regla de distancia y diagonales de la cuadrícula. */
+export function medirDistanciaSustitucion(usuario, objeto, {
+  tamanoCuadricula = 100, distanciaCuadricula = 5, grid = null
+} = {}) {
   const a = usuario?.center ?? centroToken(usuario, tamanoCuadricula);
   const b = objeto?.center ?? centroToken(objeto, tamanoCuadricula);
   if (!a || !b || !(tamanoCuadricula > 0) || !(distanciaCuadricula > 0)) return Infinity;
-  // Foundry calcula la distancia de acuerdo con la cuadrícula y su regla diagonal activa.
-  // Esto también respeta cuadrículas hexagonales y cuadrículas sin casillas.
+  const factor = factorDistanciaAPies(grid?.units ?? "ft");
+  // Foundry devuelve la distancia en las unidades de la cuadrícula; usarla evita ignorar
+  // las reglas diagonales y la topología de cuadrículas hexagonales.
   if (typeof grid?.measurePath === "function") {
     try {
       const medida = Number(grid.measurePath([{ x: a.x, y: a.y }, { x: b.x, y: b.y }])?.distance);
-      if (Number.isFinite(medida)) return medida;
+      if (Number.isFinite(medida)) return medida * factor;
     } catch { /* Usa la medición geométrica de respaldo en entornos sin cuadrícula funcional. */ }
   }
-  return Math.hypot(b.x - a.x, b.y - a.y) / tamanoCuadricula * distanciaCuadricula;
+  return Math.hypot(b.x - a.x, b.y - a.y) / tamanoCuadricula * distanciaCuadricula * factor;
 }
 
 /**
