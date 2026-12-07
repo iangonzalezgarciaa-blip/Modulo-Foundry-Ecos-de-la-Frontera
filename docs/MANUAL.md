@@ -341,6 +341,33 @@ Una moneda más en la pestaña de inventario de la hoja, junto al platino, el or
 
 **Cualquier 1 natural (v1.7).** Cualquier d20 con 1 natural de un PJ (ataque, salvación, prueba, iniciativa) abre el mismo aviso en el cliente de su jugador (o del DM si el jugador no está). La repetición se publica como tirada nueva (`flags.ecos-frontera.soulDe`); la iniciativa se corrige sola. **Con midi-qol (v1.8.1)** el 1 natural de un ataque se ofrece en `midi-qol.preCheckHits` y el de una salvación pedida por un workflow dentro de `Workflow#processTargetSaveResult` (envuelto), antes de resolver: la tirada nueva es la que usa midi. Si el que tira no es el dueño del PJ, la pregunta le llega por socket (`preguntaSoul`/`respuestaSoul`, 60 s). Las tiradas ya ofrecidas llevan `options.ecos-frontera.soulVisto`. Las salvaciones de muerte con 1 natural lo ofrecen en la tarjeta de Acechado (botón *Soul coin* y aviso); las tiradas internas del módulo (tratamiento, intemperie, estabilizar, jornada) lo gestionan ellas mismas (`flags.ecos-frontera.sinSoul`). Al gastarse, la moneda vibra: el módulo susurra al jugador y al DM una visión al azar (`api.visionSoul(actor)`).
 
+
+## 5 bis. Sustitución y objetos señuelo
+
+Sustitución no permite elegir una casilla vacía: intercambia tu token con un token de escenografía que el DM haya marcado como señuelo.
+
+### Preparación del DM
+
+1. En la escena, selecciona un único token que represente un objeto de escenografía.
+2. En la barra de controles de Tokens, pulsa **«Marcar/desmarcar objeto señuelo para Sustitución»** (icono de árbol).
+3. El token necesita una ficha de tipo NPC, sin propietario jugador y con puntos de golpe. No puede ser un personaje ni estar incorporado al combate.
+4. Para quitar la marca, selecciona el mismo token y vuelve a pulsar el botón.
+
+No se marcan Tiles, dibujos ni imágenes del fondo: el objeto debe tener un token y una ficha con PG para poder recibir el impacto de dnd5e.
+
+### Alcance y uso
+
+- La técnica base admite un señuelo hasta **10 ft (aprox. 3 m)**.
+- Cada mejora `sust-distancia` añade **5 ft**, hasta un máximo de 30 ft. La dote **Sustitución lejana** habilita ese máximo de 30 ft.
+- `sust-control` reduce el recargo de Verbe por diferencia de grado; no aumenta el alcance.
+- Para usarla, el personaje debe tener la reacción Verbe disponible y el token señuelo debe estar en la misma escena, dentro del alcance, ser de tamaño igual o menor y permitir un intercambio sin superposición ni salida del mapa.
+
+### Contra áreas
+
+La dote **Sustitución amplia** permite responder a un área dañina si el señuelo queda completamente fuera de la plantilla. El coste añade 2 Verbe. Si cualquier parte de la huella del señuelo sigue dentro del área, no aparecerá como opción válida. El señuelo pasa a ser el objetivo del lanzamiento y recibe el efecto solo si el tipo de efecto puede afectarlo.
+
+**Sustitución con trampa** sigue pendiente de una definición mecánica precisa; no presupongas un daño, explosión ni efecto automático por haber aprendido esa dote.
+
 ## 6. Ajustes del módulo
 
 | Ajuste | Por defecto | Qué hace |
