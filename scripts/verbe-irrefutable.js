@@ -35,7 +35,7 @@ export function aplicarReglasIrrefutables(datos) {
     const regla = REGLAS_IRREFUTABLES[t.id];
     if (!regla || !t.item?.flags?.["ecos-frontera"]?.verbe) continue;
     Object.assign(t.item.flags["ecos-frontera"].verbe, metaConReglaIrrefutable({ id: t.id }));
-    const texto = " **Irrefutable:** no puede anularse mediante choque. El objetivo conserva su salvación de Sabiduría y repite la tirada según la ficha. Al liberarla sacrificas permanentemente uno de tus ojos de Aster, incluso si el objetivo resiste.";
+    const texto = " [IRREFUTABLE] No puede anularse mediante choque. El objetivo conserva su salvación de Sabiduría y repite la tirada según la ficha. Al liberarla sacrificas permanentemente uno de tus ojos de Aster, incluso si el objetivo resiste.";
     if (!String(t.texto ?? "").includes("Irrefutable:")) t.texto = `${t.texto ?? ""}${texto}`;
     const html = t.item.system?.description?.value ?? "";
     if (!html.includes("IRREFUTABLE · PRECIO OBLIGATORIO")) {
