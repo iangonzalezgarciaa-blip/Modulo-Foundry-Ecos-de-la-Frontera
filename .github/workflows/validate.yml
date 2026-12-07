@@ -16,6 +16,16 @@ jobs:
       - run: npm run check
       - run: npm run docs:catalog
       - run: npm run balance
+      - name: Upload regenerated resource-sequence reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: regenerated-resource-sequence
+          path: |
+            docs/ENSAYO_SESIONES_3.4.md
+            docs/ENSAYO_SESIONES_3.4.json
+          if-no-files-found: error
+          retention-days: 1
       - run: npm run ui:preview
       - run: npm run audit:text
       - run: npm run audit:balance

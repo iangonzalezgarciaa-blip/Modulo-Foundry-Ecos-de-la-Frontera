@@ -12,6 +12,23 @@ async function comprarCamino(a,t,vistos=new Set()){
  if(previa&&!await comprarCamino(a,previa,vistos))return false;
  return await V.aprender(a,t,{aprobado:true,instantaneo:true})===true;
 }
+function prepararEscenografia(actor) {
+ const scene={id:'ensayo-scene',grid:{distance:5},updateEmbeddedDocuments:async(_type,updates)=>{
+  for(const u of updates){const token=globalThis.canvas.tokens.placeables.find(t=>t.id===u._id);if(!token)continue;
+   Object.assign(token.document,{x:u.x,y:u.y});token.center={x:u.x+50,y:u.y+50};}
+  return updates;
+ }};
+ const token={id:`pj-${actor.id}`,name:actor.name,actor,center:{x:50,y:50},
+  document:{id:`pj-${actor.id}`,parent:scene,x:0,y:0,width:1,height:1}};
+ const actorObjeto={type:'npc',hasPlayerOwner:false,system:{attributes:{hp:{value:20}}}};
+ const prop={id:`senuelo-${actor.id}`,name:'Poste de entrenamiento',actor:actorObjeto,center:{x:150,y:50},
+  document:{id:`senuelo-${actor.id}`,parent:scene,x:100,y:0,width:1,height:1,
+   getFlag:(_mod,key)=>key==='senueloSustitucion'}};
+ globalThis.canvas={scene,grid:{size:100},tokens:{placeables:[token,prop]},templates:{placeables:[]}};
+ actor.getActiveTokens=()=>[token];
+ actor._ensayoSustitucion={token,prop};
+ return actor._ensayoSustitucion;
+}
 async function preparar(nivel,linaje){
  resetEnvironment();V.usarDatos(D,'activo');
  const a=new MockActor(nivel,{progresionVersion:1,shinobiVersion:1,nats:['fuego'],principal:'forma',rangos:{forma:1},ordenRamas:['forma'],linaje:linaje==='ninguna'?null:linaje,fuerza:linaje==='ninguna'?'ninguna':'plena'});
@@ -48,7 +65,12 @@ for(const nivel of [1,5,11,16,18,20])for(const estilo of ['ofensiva','mixta','de
     const elegida=estilo==='ofensiva'?alta:porId('fuego-aliento');let u=await usar(a,elegida);if(!u&&elegida.g>1)u=await usar(a,porId('fuego-aliento'));
     if(u){row.acciones++;row.gasto+=u.costo;row.mediaDados+=u.media;}
    }
-   if(estilo==='defensiva'){const u=await usar(a,porId('forma-sustitucion'));if(u){row.sustituciones++;row.gasto+=u.costo;}}
+   if(estilo==='defensiva'){
+    const token=a._ensayoSustitucion?.token,prop=a._ensayoSustitucion?.prop;
+    const opcion=V.defensasDisponibles(a,{targetTokenId:token?.id}).find(o=>o.id==='forma-sustitucion');
+    const usada=opcion&&token&&prop?await V.usarDefensa(a,`forma-sustitucion|${prop.id}`,{targetTokenId:token.id}):false;
+    if(usada){row.sustituciones++;row.gasto+=opcion.costo;}
+   }
    if(estilo==='defensiva'||estilo==='mixta')for(let amenaza=0;amenaza<(estilo==='defensiva'?2:1);amenaza++){
     const base=porId('fuego-aliento');if(V.costoUso(a,base,base.g)>V.estado(a).valor)break;
     const u=await V._prueba.pagarContraTecnica(a,base.id,base.g);if(u){row.contratecnicas++;row.gasto+=u.costo;}
