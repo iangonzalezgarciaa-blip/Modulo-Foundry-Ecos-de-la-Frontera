@@ -82,3 +82,12 @@ La información existe, pero está repartida. El tutorial de cuatro pasos no exp
 La regresión existente `tests/progression.test.mjs` cubre el límite de una técnica de grado 6+ por turno, el contador de acciones y las excepciones de reacción/réplicas. `tests/verbe334.test.mjs` comprueba que Moneda al Verbe es innata y cuesta 0 Trazos. La auditoría no sustituye una prueba de mesa de la barra, del diálogo de despertar ni del Despertar del linaje en Foundry.
 
 **Pendiente de decisión:** FUT-V1 sigue abierto hasta que el autor apruebe o descarte la propuesta. No se ha modificado qué recibe un personaje al despertar.
+
+
+## 9. Correcciones editoriales ya aplicadas
+
+Se corrigieron dos frases que podían inducir a error sin alterar ninguna concesión ni regla:
+- El plan del sensei ahora dice que los cinco dones universales se conceden automáticamente al despertar; aparecen en **Mejorar → Dotes → Dones** para consulta, pero no hay que comprarlos ni entrenarlos.
+- La guía de Aprendiz explica que «1 o 2 técnicas importantes por combate» es una orientación para administrar una reserva pequeña, no un límite de encuentros. El límite real depende de Verbe disponible, coste, acciones Verbe por turno y activación de cada técnica.
+
+La prueba FUT-V1 verifica ambas explicaciones para evitar que vuelvan a divergir del flujo real de Despertar.
