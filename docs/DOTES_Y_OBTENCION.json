@@ -1421,7 +1421,7 @@
         ],
         "dm": false
       },
-      "automatizacion": "Beneficio de mesa salvo integración específica indicada en el panel."
+      "automatizacion": "Automática con Midi-QOL: al impactar el señuelo con atacante a 5 ft o menos, salvación de Destreza contra CD de Verbe; 2d6 de fuerza, mitad si supera y Derribado si falla. Una vez por Descanso Corto. En el flujo nativo sin Midi-QOL, resolución y registro manual del DM."
     },
     {
       "id": "guardia-alta",
