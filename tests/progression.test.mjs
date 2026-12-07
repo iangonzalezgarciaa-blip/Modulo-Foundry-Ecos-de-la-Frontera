@@ -133,6 +133,49 @@ test('las dotes activables pagan una vez, no aceptan deuda y duran lo anunciado'
   assert.equal(await poder(a,'guardia-concentrada'),false);await V.alDescansar(a,{}, {type:'short'});assert.equal(await poder(a,'guardia-concentrada'),false);
   await V.alDescansar(a,{}, {type:'long'});V.estado(a).valor=-1;assert.equal(await poder(a,'guardia-concentrada'),false);
 });
+test('Cuerpo de agua crea una actividad de acción y aplica resistencia a los tres daños físicos durante un asalto',async()=>{
+  const id='legado-thalos-1-2', d=dote(id);
+  assert.ok(d?.poder,'el catálogo debe declarar el poder activo del legado');
+  assert.equal(d.poder.descansoCorto,true);
+  assert.equal(d.poder.tiempo,'action');
+  assert.equal(d.poder.duracion,6);
+  assert.deepEqual(d.poder.ae.map(([key,mode,value])=>[key,mode,value]),[
+    ['system.traits.dr.value',2,'bludgeoning'],
+    ['system.traits.dr.value',2,'piercing'],
+    ['system.traits.dr.value',2,'slashing']
+  ]);
+  const a=actor(7,{linaje:'thalos',fuerza:'media',linajeVisible:true,dotes:['legado-thalos-marca','legado-thalos-1-1',id]});
+  await V._prueba.asegurarRasgos(a);
+  const item=a.items.find(i=>i.getFlag('ecos-frontera','verbe')?.dote===id);
+  assert.ok(item,'la dote debe generar su rasgo en la hoja');
+  assert.equal(item.system.uses.recovery[0].period,'sr','Foundry también debe mostrar la recuperación en descanso corto');
+  const activity=Object.values(item.system.activities)[0];
+  assert.equal(activity.activation.type,'action');
+  assert.equal(activity.duration.units,'round');
+  assert.equal(activity.duration.value,1);
+  assert.deepEqual(item.effects[0].changes.map(c=>[c.key,Number(c.mode),c.value]),d.poder.ae.map(([key,mode,value])=>[key,mode,String(value)]));
+  assert.ok(await poder(a,id),'el legado activo debe poder liberarse');
+  const effect=a.effects.find(e=>e.getFlag('ecos-frontera','verbe')?.grupoModo===`dote:${id}`);
+  assert.ok(effect,'la activación debe crear el efecto sobre el usuario');
+  assert.equal(effect.duration.seconds,6);
+  assert.deepEqual(effect.changes.map(c=>[c.key,Number(c.mode),c.value]),d.poder.ae.map(([key,mode,value])=>[key,mode,String(value)]));
+});
+test('Cuerpo de agua se recupera en Descanso Corto sin renovar los poderes diarios',async()=>{
+  const id='legado-thalos-1-2';
+  const a=actor(7,{linaje:'thalos',fuerza:'media',linajeVisible:true,dotes:['legado-thalos-marca','legado-thalos-1-1',id,'segundo-aliento']});
+  await V._prueba.asegurarRasgos(a);
+  assert.ok(await poder(a,id));
+  assert.equal(V.estado(a).usosDote[id],true);
+  assert.equal(await poder(a,id),false,'no puede activarse dos veces antes del descanso');
+  V.estado(a).usosDote['segundo-aliento']=true;
+  await V.alDescansar(a,{}, {type:'short'});
+  assert.equal(V.estado(a).usosDote[id],false,'el descanso corto restaura Cuerpo de agua');
+  assert.equal(V.estado(a).usosDote['segundo-aliento'],true,'el descanso corto no renueva poderes diarios');
+  assert.ok(await poder(a,id),'se puede volver a activar después del descanso corto');
+  await V.alDescansar(a,{}, {type:'long'});
+  assert.equal(V.estado(a).usosDote[id],false);
+  assert.equal(V.estado(a).usosDote['segundo-aliento'],false,'el descanso largo restaura también los poderes diarios');
+});
 test('Renovación del centenar exige dieciséis puntos y los consume sin devolverlos',async()=>{
   const a=actor(16,{valor:50,reservaSellada:15,dotes:[...todas,'control-fino']});
   assert.equal(await usar(a,'pulso-renovacion-centenar'),false);assert.equal(V.estado(a).valor,50);
