@@ -110,7 +110,7 @@ El DM puede autorizar escenografía que no sea un token si su posición, tamaño
 | Técnica base | Intercambio con objeto válido a 3 m | Una reacción y un objeto por uso |
 | Sustitución lejana | Aumenta el alcance máximo a 9 m | No permite cruzar planos ni sustituir criaturas |
 | Sustitución amplia | Habilita intercambios para abandonar áreas | El objeto debe quedar fuera del área real |
-| Sustitución con trampa | El objeto preparado deja un señuelo o efecto secundario limitado | No añade una segunda defensa ni daño automático gratuito |
+| Sustitución con trampa | Una vez por Descanso Corto, el impacto al señuelo a 5 ft o menos dispara una trampa: salvación de DES contra CD de Verbe, 2d6 de fuerza (mitad con éxito) y Derribado si falla | Solo afecta al atacante; no dispara si falla el ataque o está fuera del radio; nativa sin Midi-QOL queda a resolución del DM |
 | Cultivo `sust-distancia` | +1,5 m por mejora | Máximo dos mejoras; respeta el tope de Sustitución lejana |
 | Cultivo `sust-control` | Reduce en 1 el recargo por diferencia de grado | No modifica el alcance |
 | Forma o naturaleza compatible | Cambia la naturaleza del sustituto o su secuela | No amplía por sí sola las categorías de efectos evitables |
@@ -391,3 +391,23 @@ El último escalón **Rostro devuelto** (`legado-cazador-3-3`) conserva su vínc
 El vínculo no revela coordenadas exactas, no concede visión ni permite atacar a través de cobertura. No atraviesa viajes planares ni defensas que bloqueen expresamente la adivinación o el rastreo sobrenatural; el cazador sí sabe que el rastro quedó bloqueado. De ese modo, el don es útil en persecución, infiltración y búsqueda narrativa, pero no convierte al cazador en un radar que localiza cualquier criatura.
 
 La mejora se aplica en la capa de catálogo en memoria. Se conservan coste de 4 Trazos, nivel 13, sangre Plena, requisito del escalón anterior y concesión manual del DM. No se crean efectos ni rastreo automático en Foundry: el DM confirma el vínculo, su objetivo y su duración. La prueba comprueba límites, requisitos e idempotencia del texto.
+
+
+---
+
+## 12. Sustitución con trampa: disparador y límites
+
+La dote `sustitucion-trampa` deja de ser una promesa de mesa sin parámetros. En la elección de Sustitución contra un ataque directo, quien se defiende puede marcar **Preparar Sustitución con trampa**. No añade otra reacción, no permite elegir un segundo señuelo y no se cobra al preparar: queda armada para el impacto del mismo lanzamiento.
+
+Con Midi-QOL, la resolución requiere simultáneamente:
+1. La sustitución intercambió al personaje por un señuelo válido.
+2. El ataque era una actividad directa de tipo `attack`.
+3. `hitTargets` confirma que el señuelo recibió el impacto (un fallo no activa la trampa).
+4. El atacante está a 5 ft o menos del señuelo después del intercambio.
+5. El defensor conoce la dote y no la había usado desde su último Descanso Corto.
+
+Al activarse, el atacante hace salvación de Destreza contra la CD de técnica del defensor (`8 + modificador de característica de Verbe + competencia)). La trampa causa 2d6 de daño de fuerza; una salvación exitosa reduce el daño a la mitad, y si falla queda Derribado hasta el final de su próximo turno. No afecta a otros objetivos, no modifica el daño del ataque original contra el objeto y no atraviesa barreras ni aumenta su radio.
+
+El uso se registra al dispararse, no al prepararse. Si no hubo impacto o el atacante estaba más lejos de 5 ft, no se consume. Un Descanso Corto lo renueva. El flujo nativo sin Midi-QOL no ofrece el selector automático porque no expone una confirmación fiable del impacto sobre el señuelo; allí el DM puede aplicar la misma regla en mesa y anotar el uso.
+
+**Cobertura automatizada:** las pruebas puras verifican prerrequisitos, impacto, radio y resultado de la salvación; la prueba de integración verifica que el panel solo ofrezca la preparación al dueño de la dote, que la oculte cuando el uso esté gastado y que el Descanso Corto lo renueve. El disparo contra un workflow real de Midi-QOL queda pendiente de la prueba interactiva del autor en Foundry.
