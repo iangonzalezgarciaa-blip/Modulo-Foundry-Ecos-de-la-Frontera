@@ -1,7 +1,7 @@
 name: Validar módulo
 on: [push, pull_request]
 permissions:
-  contents: write
+  contents: read
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -16,27 +16,6 @@ jobs:
       - run: npm run check
       - run: npm run docs:catalog
       - run: npm run balance
-      - name: Commit regenerated resource-sequence reports
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/ENSAYO_SESIONES_3.4.md docs/ENSAYO_SESIONES_3.4.json
-          if git diff --cached --quiet; then
-            echo "Resource-sequence reports are already current."
-          else
-            git commit -m "docs: refresh resource-sequence report"
-            git push
-          fi
-      - name: Upload regenerated resource-sequence reports
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: regenerated-resource-sequence
-          path: |
-            docs/ENSAYO_SESIONES_3.4.md
-            docs/ENSAYO_SESIONES_3.4.json
-          if-no-files-found: error
-          retention-days: 1
       - run: npm run ui:preview
       - run: npm run audit:text
       - run: npm run audit:balance
