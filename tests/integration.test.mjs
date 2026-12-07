@@ -36,21 +36,6 @@ async function usar(a, id, scaling = 0) {
   await V._prueba.despuesDeUsar(act, usage);
   return usage.ecosVerbe;
 }
-function ponerSenuelo(actor) {
-  const scene={id:'scene-test',grid:{distance:5},updateEmbeddedDocuments:async(_type,updates)=>{
-    for(const u of updates){const token=canvas.tokens.placeables.find(t=>t.id===u._id);if(!token)continue;
-      Object.assign(token.document,{x:u.x,y:u.y});token.center={x:u.x+50,y:u.y+50};}
-    return updates;
-  }};
-  const token={id:'pj-token',name:actor.name,actor,center:{x:50,y:50},document:{id:'pj-token',parent:scene,x:0,y:0,width:1,height:1}};
-  const propActor={type:'npc',hasPlayerOwner:false,system:{attributes:{hp:{value:12}}}};
-  const prop={id:'decoy-token',name:'Poste de madera',actor:propActor,center:{x:150,y:50},
-    document:{id:'decoy-token',parent:scene,x:100,y:0,width:1,height:1,getFlag:(_m,k)=>k==='senueloSustitucion'}};
-  globalThis.canvas={scene,grid:{size:100},tokens:{placeables:[token,prop]},templates:{placeables:[]}};
-  actor.getActiveTokens=()=>[token];
-  return {token,prop,scene};
-}
-
 test('ningún corazón se compra sin su naturaleza, ni por aprobación obsoleta', async () => {
   const a = new MockActor(5, { nats: ['agua'] });
   assert.equal(V.cumpleReqDote(a, dote('corazon-fuego')).ok, false);

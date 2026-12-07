@@ -76,7 +76,7 @@ test('flujo nativo pausa su continuación y conserva el coste ya pagado cuando e
 });
 test('Ayuda rápida explica disparador, reacción, coste y orden sin mostrar controles del DM',async()=>{
   game.user=game.users.get('player');const a=actor(),p=new V.PanelVerbe(a);p.pestana='guia';const html=await p._renderHTML();
-  assert.match(html,/¿Cómo chocan dos técnicas/);assert.match(html,/Basta una marca/);assert.match(html,/aunque ya haya gastado su reacción/);assert.doesNotMatch(html,/panteonDM/);
+  assert.match(html,/¿Cómo chocan dos técnicas/);assert.match(html,/Basta una marca/);assert.match(html,/aunque ya haya gastado su reacción Verbe/);assert.doesNotMatch(html,/panteonDM/);
 });
 
 test('3.7: cualquier rama ofensiva choca; sin ventaja elemental deciden Control + grado', async () => {
