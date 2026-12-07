@@ -52,6 +52,14 @@ test('Sustitución cancelada o sin token activo no consume Verbe ni reacción',a
   assert.equal(await V.usarDefensa(b,'forma-sustitucion',{grado:1}),false);
   assert.equal(V.estado(b).valor,antes);assert.ok(!V.estado(b).reaccionUsada);
 });
+test('Sustitución revierte Verbe, reacción y efectos si falla el movimiento',async()=>{
+  const b=actor();agregar(b,'forma-sustitucion');const token=prepararEscenaSustitucion(b);
+  game.combat={started:true,combatants:[{actor:b}]};
+  token.document.update=async()=>{throw new Error('fallo al mover el token');};
+  const antes=V.estado(b).valor;
+  await assert.rejects(V.usarDefensa(b,'forma-sustitucion',{grado:1}));
+  assert.equal(V.estado(b).valor,antes);assert.ok(!V.estado(b).reaccionUsada);assert.equal(b.effects.length,0);
+});
 test('Sustitución: Sustitución con trampa/control no aumenta distancia; solo la mejora de distancia lo hace',async()=>{
   const b=actor();agregar(b,'forma-sustitucion');
   V.estado(b).cultivos={'forma-sustitucion':{mejoras:['sust-control']}};
