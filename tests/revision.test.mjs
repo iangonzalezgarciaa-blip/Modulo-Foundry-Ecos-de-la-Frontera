@@ -23,7 +23,7 @@ test('Sustitución tiene 3 m de base y solo sust-distancia amplía el alcance',(
 });
 
 import { validarSustituto, medirDistanciaSustitucion, puntoFueraDeArea, coordenadasIntercambio } from '../scripts/verbe-sustitucion.js';
-test('Sustitución exige señuelo marcado, inerte, de tamaño compatible y fuera del área',()=>{
+test('Sustitución exige señuelo marcado, inerte, de tamaño compatible y área afectada',()=>{
   const escena={id:'escena-a'};
   const usuario={id:'pj',center:{x:50,y:50},document:{id:'pj',parent:escena,width:1,height:1},actor:{type:'character'}};
   const crear=(id,patch={})=>({id,center:{x:150,y:50},actor:{type:'npc',hasPlayerOwner:false,system:{attributes:{hp:{value:8}}}},
@@ -33,7 +33,7 @@ test('Sustitución exige señuelo marcado, inerte, de tamaño compatible y fuera
   assert.match(validarSustituto({usuario,objeto:crear('sinmarca',{getFlag:()=>false}),distanciaFt:5}).motivo,/marcado/);
   assert.match(validarSustituto({usuario,objeto:crear('grande',{width:2}),distanciaFt:5}).motivo,/tamaño/);
   assert.match(validarSustituto({usuario,objeto,distanciaFt:15,alcanceFt:10}).motivo,/fuera de alcance/);
-  assert.match(validarSustituto({usuario,objeto,distanciaFt:5,fueraArea:false}).motivo,/fuera del área/);
+  assert.match(validarSustituto({usuario,objeto,distanciaFt:5,fueraArea:false}).motivo,/área afectada/);
   assert.match(validarSustituto({usuario,objeto,distanciaFt:5,enCombate:true}).motivo,/combate/);
   assert.match(validarSustituto({usuario,objeto:crear('otra-escena',{parent:{id:'escena-b'}}),distanciaFt:5}).motivo,/misma escena/);
   const vivo=crear('vivo');vivo.actor.hasPlayerOwner=true;
@@ -112,6 +112,16 @@ test('las naturalezas de linaje adicionales no se eliminan ni se sustituyen',()=
   const a=new MockActor(11,{linaje:'ignis',fuerza:'plena',nats:['agua']});
   assert.deepEqual([...V.natsDe(a)].sort(),['agua','fuego','tierra','viento']);
 });
+function ponerSenueloRevision(actor) {
+  const scene={id:'scene-test',grid:{distance:5},updateEmbeddedDocuments:async()=>[]};
+  const token={id:'pj-token',name:actor.name,actor,center:{x:50,y:50},document:{id:'pj-token',parent:scene,x:0,y:0,width:1,height:1}};
+  const propActor={type:'npc',hasPlayerOwner:false,system:{attributes:{hp:{value:12}}}};
+  const prop={id:'decoy-token',name:'Poste',actor:propActor,center:{x:150,y:50},
+    document:{id:'decoy-token',parent:scene,x:100,y:0,width:1,height:1,getFlag:(_m,k)=>k==='senueloSustitucion'}};
+  globalThis.canvas={scene,grid:{size:100},tokens:{placeables:[token,prop]},templates:{placeables:[]}};
+  actor.getActiveTokens=()=>[token];
+  return {token,prop};
+}
 test('Sustitución no vende dados o CD y sí distancia y reducción del recargo, con costes efectivos',async()=>{
   const a=new MockActor(5,{valor:34});await aprenderGratis(a,'forma-sustitucion');
   const opts=opcionesCultivo(tec('forma-sustitucion'),{},2);
@@ -119,11 +129,13 @@ test('Sustitución no vende dados o CD y sí distancia y reducción del recargo,
   assert.equal(await V.cultivar(a,'forma-sustitucion','dado'),false);
   await V.cultivar(a,'forma-sustitucion','sust-distancia');
   assert.equal(V.estado(a).gastados,1);
-  assert.match(V.defensasDisponibles(a,{grado:5})[0].aviso,/4,?\.?5 m/);
-  const antes=V.defensasDisponibles(a,{grado:5})[0].costo;
+  const {token}=ponerSenueloRevision(a);
+  const disponible=()=>V.defensasDisponibles(a,{grado:5,targetTokenId:token.id})[0];
+  assert.match(disponible().aviso,/15 ft/);
+  const antes=disponible().costo;
   await V.cultivar(a,'forma-sustitucion','sust-control');
-  assert.equal(V.estado(a).gastados,4); // 1 + (segundo nivel 2 + recargo 1)
-  assert.equal(V.defensasDisponibles(a,{grado:5})[0].costo,antes-1);
+  assert.equal(V.estado(a).gastados,4);
+  assert.equal(disponible().costo,antes-1);
 });
 test('la mejora válida se refleja en la actividad y no permite exceder sus topes',async()=>{
   const a=new MockActor(11);await aprenderGratis(a,'fuego-aliento');

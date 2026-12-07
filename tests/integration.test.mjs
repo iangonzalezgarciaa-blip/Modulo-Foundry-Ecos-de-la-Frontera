@@ -21,6 +21,20 @@ async function usar(a, id, scaling = 0) {
   await V._prueba.despuesDeUsar(act, usage);
   return usage.ecosVerbe;
 }
+function ponerSenuelo(actor) {
+  const scene={id:'scene-test',grid:{distance:5},updateEmbeddedDocuments:async(_type,updates)=>{
+    for(const u of updates){const token=canvas.tokens.placeables.find(t=>t.id===u._id);if(!token)continue;
+      Object.assign(token.document,{x:u.x,y:u.y});token.center={x:u.x+50,y:u.y+50};}
+    return updates;
+  }};
+  const token={id:'pj-token',name:actor.name,actor,center:{x:50,y:50},document:{id:'pj-token',parent:scene,x:0,y:0,width:1,height:1}};
+  const propActor={type:'npc',hasPlayerOwner:false,system:{attributes:{hp:{value:12}}}};
+  const prop={id:'decoy-token',name:'Poste de madera',actor:propActor,center:{x:150,y:50},
+    document:{id:'decoy-token',parent:scene,x:100,y:0,width:1,height:1,getFlag:(_m,k)=>k==='senueloSustitucion'}};
+  globalThis.canvas={scene,grid:{size:100},tokens:{placeables:[token,prop]},templates:{placeables:[]}};
+  actor.getActiveTokens=()=>[token];
+  return {token,prop,scene};
+}
 
 test('ningún corazón se compra sin su naturaleza, ni por aprobación obsoleta', async () => {
   const a = new MockActor(5, { nats: ['agua'] });
@@ -354,12 +368,13 @@ test('la naturaleza de nacimiento cuesta 1 Verbe menos (mínimo 1); la segunda n
   assert.equal(V.costoUso(b, fuego, 3), 5);
 });
 
-test('fuera de combate la reacción no se agota: Sustitución se ofrece cada vez', async () => {
+test('fuera de combate Sustitución sigue siendo defensiva y exige un señuelo válido', async () => {
   game.combat = null;
   const a = new MockActor(3, { valor: 18 });
   a.items.push(new MockItem(V.datosItem(a, tec('forma-sustitucion')), a));
-  assert.equal(await V.usarDefensa(a, 'forma-sustitucion'), true);
-  assert.ok(V.defensasDisponibles(a).length);
+  const {token}=ponerSenuelo(a);
+  assert.equal(await V.usarDefensa(a, 'forma-sustitucion|decoy-token', {targetTokenId:token.id}), true);
+  assert.ok(V.defensasDisponibles(a,{targetTokenId:token.id}).some(o=>o.id==='forma-sustitucion'));
 });
 
 test('si conoce la defensa pero no le alcanza, se explica el coste en vez de callar', () => {
@@ -367,8 +382,8 @@ test('si conoce la defensa pero no le alcanza, se explica el coste en vez de cal
   const a = new MockActor(1, { valor: 0 });
   a.system.attributes.exhaustion = 4;
   a.items.push(new MockItem(V.datosItem(a, tec('forma-sustitucion')), a));
-  const bloqueadas = [];
-  assert.equal(V.defensasDisponibles(a, { grado: 4, bloqueadas }).length, 0);
+  const {token}=ponerSenuelo(a), bloqueadas = [];
+  assert.equal(V.defensasDisponibles(a, { grado: 4, targetTokenId:token.id, bloqueadas }).length, 0);
   assert.equal(bloqueadas[0].id, 'forma-sustitucion');
   assert.ok(bloqueadas[0].extra > 0);
   assert.match(bloqueadas[0].motivo, /Agotamiento 4|Verbe/);
