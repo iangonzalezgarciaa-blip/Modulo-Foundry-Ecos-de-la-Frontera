@@ -32,7 +32,7 @@ export function planSenseiHTML() {
 <h2>Fase 0 · El despertar (Dormido → Aprendiz)</h2>
 ${tabla([
   fila("0.1", "Sentir el propio Verbe: respirar, escuchar el pulso.", "DM: «Despertar» en el panel del Verbe. Elige característica, etapa Aprendiz y modo de naturaleza (por dado).", "Gratis. Recibe 4 × nivel + 4 Trazos."),
-  fila("0.2", "Los dones con los que nació.", "Mejorar → Dotes → <b>Dones</b> (Sentido del Verbe, Cuerpo despierto, Aliento del Verbe… son de 0 Trazos).", "0 Trazos: se tienen al comprarlos.")
+  fila("0.2", "Los dones con los que nació.", "El despertar los concede automáticamente. Comprueba en Mejorar → Dotes → <b>Dones</b> los cinco dones universales: Sentido del Verbe, Cuerpo despierto, Aliento del Verbe, Paso del Verbe y Moneda al Verbe.", "Gratis · 0 Trazos. No hay que comprarlos ni entrenarlos.")
 ])}
 <h2>Fase 1 · Aprendiz (primer mes)</h2>
 ${tabla([
