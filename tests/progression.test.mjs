@@ -2,7 +2,7 @@ import test,{beforeEach} from 'node:test';
 import assert from 'node:assert/strict';
 import {MockActor,MockItem,MockEffect,resetEnvironment,notices} from './helpers/foundry.mjs';
 import {readCatalog,validateCatalog} from '../tools/catalog.mjs';
-import {NIVEL_GRADO,maximoPorNivel,limiteEscalado,limiteDadosExtra,cuotasPoder,permisoCuota,permisoTurno,validarConcentraciones,pisoCosto} from '../scripts/verbe-progression.js';
+import {NIVEL_GRADO,maximoPorNivel,limiteEscalado,limiteDadosExtra,cuotasPoder,permisoCuota,permisoTurno,validarConcentraciones,permiteDosOceanos,pisoCosto} from '../scripts/verbe-progression.js';
 import * as V from '../scripts/verbe.js';
 import {accesoShinobi} from '../scripts/verbe-shinobi.js';
 const D=readCatalog(),tec=id=>D.tecnicas.find(t=>t.id===id),dote=id=>D.dotes.find(d=>d.id===id);
@@ -94,6 +94,24 @@ test('Dos hilos permite dos concentraciones con una menor y bloquea dos altas o 
   assert.equal(validarConcentraciones({existentes:[{id:'a',grado:7}],grado:3,nivel:16,doble:true}).ok,true);
   assert.equal(validarConcentraciones({existentes:[{id:'a',grado:7}],grado:5,nivel:17,doble:true}).ok,true);
   assert.equal(validarConcentraciones({existentes:[{id:'a',grado:1},{id:'b',grado:2}],grado:1,nivel:20,doble:true}).ok,false);
+});
+test('Dos océanos permite una segunda concentración de grado alto solo si ambas técnicas son de Agua',()=>{
+  const agua=[{id:'efecto-agua',grado:9,nat:'agua'}];
+  assert.equal(permiteDosOceanos({herencia:true,naturaleza:'agua',existentes:agua}),true);
+  assert.equal(permiteDosOceanos({herencia:false,naturaleza:'agua',existentes:agua}),false);
+  assert.equal(permiteDosOceanos({herencia:true,naturaleza:'fuego',existentes:agua}),false);
+  assert.equal(permiteDosOceanos({herencia:true,naturaleza:'agua',existentes:[{id:'efecto-fuego',grado:2,nat:'fuego'}]}),false);
+  assert.equal(permiteDosOceanos({herencia:true,naturaleza:'agua',existentes:[...agua,{id:'otro',grado:2,nat:'agua'}]}),false);
+  assert.equal(validarConcentraciones({existentes:agua,grado:9,nivel:16,doble:true,dobleSinLimite:true}).ok,true,'no aplica el tope de Dos hilos');
+  assert.equal(validarConcentraciones({existentes:[...agua,{id:'otro',grado:2,nat:'agua'}],grado:9,nivel:20,doble:true,dobleSinLimite:true}).ok,false,'nunca permite una tercera concentración');
+});
+test('Dos océanos aplica en el consumo nativo a dos técnicas de Agua',()=>{
+  const a=actor(16,{dotes:[...todas,'legado-thalos-1-3'],tradiciones:['sabio-sapo']});
+  const anterior=agregar(a,'quietud-modo-sapo');anterior.getFlag('ecos-frontera','verbe').nat='agua';
+  const actual=agregar(a,'quietud-modo-sapo');actual.getFlag('ecos-frontera','verbe').nat='agua';
+  a.effects.push(new MockEffect({statuses:['concentrating'],flags:{dnd5e:{item:{id:anterior.id}}}},a));
+  const usage={},updates={};
+  assert.notEqual(V.alConsumir({actor:a,item:actual},usage,{},updates),false,'el legado debe autorizar la segunda concentración de Agua');
 });
 test('el consumo nativo rechaza una concentración incompatible y conserva la reserva',async()=>{
   const a=actor(16,{dotes:[...todas,'dos-hilos'],tradiciones:['sabio-sapo']});const it=new MockItem({type:'spell',system:{level:7}},a);a.items.push(it);
