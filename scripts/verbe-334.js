@@ -66,15 +66,39 @@ export function elegirCasilla(token, maxPies, titulo = "Elige a dónde vas") {
     window.addEventListener("keydown", tecla);
   });
 }
-/** Mueve sin gastar movimiento ni provocar ataques de oportunidad. */
-export async function moverLibre(actor, maxPies, motivo) {
+/**
+ * Antes de pagar Sustitución, exige que quien la usa confirme la existencia de un objeto real, visible e inanimado
+ * en la casilla elegida. El DM conserva la decisión de si el objeto tiene tamaño y condiciones válidas.
+ */
+export async function seleccionarDestinoSustitucion(actor, maxPies) {
   const token = actor?.getActiveTokens?.()[0];
-  if (!token) return false;
-  const dest = await elegirCasilla(token, maxPies, motivo);
-  if (!dest) return false;
+  if (typeof canvas === "undefined" || !canvas?.ready || !token) {
+    ui.notifications.warn("Sustitución requiere un token activo en una escena y un objeto físico válido.");
+    return null;
+  }
+  const valido = await foundry.applications.api.DialogV2.confirm({
+    window: { title: "Comprobar objeto de Sustitución", icon: "fa-solid fa-box" },
+    content: "<p>Antes de gastar Verbe, confirma que el DM admite un <b>objeto inanimado, visible y de tu tamaño o menor</b> en la casilla que vas a elegir. No sirve una casilla vacía ni otra criatura. Si no existe un sustituto válido, cancela: el ataque seguirá contra ti.</p>",
+    yes: { label: "Sí, hay un objeto válido" }, no: { label: "Cancelar" }, rejectClose: false
+  });
+  if (!valido) return null;
+  const dest = await elegirCasilla(token, maxPies, "Elige la casilla ocupada por el objeto de Sustitución");
+  return dest ? { ...dest, tokenId: token.id } : null;
+}
+
+/** Aplica un destino ya elegido; revalida token y distancia antes de mover. */
+export async function moverLibreA(actor, destino, maxPies, motivo) {
+  const token = actor?.getActiveTokens?.().find(t => t.id === destino?.tokenId);
+  if (typeof canvas === "undefined" || !canvas?.ready || !token || !Number.isFinite(destino?.x) || !Number.isFinite(destino?.y)) return false;
   const g = canvas.grid.size, porPie = g / (canvas.scene?.grid?.distance || 5);
-  const pies = Math.round(Math.max(Math.abs(dest.x - token.document.x), Math.abs(dest.y - token.document.y)) / porPie);
-  await token.document.update({ x: dest.x, y: dest.y }, { ecosMovOk: true });
+  const top = canvas.grid.getTopLeftPoint?.({ x: destino.x, y: destino.y }) ?? { x: destino.x, y: destino.y };
+  const dx = Math.abs(top.x - token.document.x), dy = Math.abs(top.y - token.document.y);
+  const pies = Math.round(Math.max(dx, dy) / porPie);
+  if (pies > maxPies) {
+    ui.notifications.warn("La casilla dejó de ser válida: está a " + pies + " ft y el máximo es " + maxPies + " ft.");
+    return false;
+  }
+  await token.document.update({ x: top.x, y: top.y }, { ecosMovOk: true });
   // El turno lo cuenta solo si es el combatiente activo: se lo devuelvo para que no gaste movimiento.
   const combat = game.combat?.started ? game.combat : null, c = combat?.combatant;
   if (c && c.tokenId === token.id) {
@@ -82,6 +106,15 @@ export async function moverLibre(actor, maxPies, motivo) {
     await cambiarTurno(c.id, { op: "mas", pies });
   }
   return true;
+}
+
+/** Mueve sin gastar movimiento ni provocar ataques de oportunidad. */
+export async function moverLibre(actor, maxPies, motivo) {
+  const token = actor?.getActiveTokens?.()[0];
+  if (typeof canvas === "undefined" || !canvas?.ready || !token) return false;
+  const dest = await elegirCasilla(token, maxPies, motivo);
+  if (!dest) return false;
+  return moverLibreA(actor, { ...dest, tokenId: token.id }, maxPies, motivo);
 }
 
 /** El aviso de forzarse. */
