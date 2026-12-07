@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { validarPrecioForzoso, prepararPrecioForzoso } from '../scripts/verbe-irrefutable.js';
+import { validarPrecioForzoso, prepararPrecioForzoso, metaConReglaIrrefutable, aplicarReglasIrrefutables } from '../scripts/verbe-irrefutable.js';
+import { readCatalog } from '../tools/catalog.mjs';
 
 const meta = precioForzoso => ({ id:'prueba-irrefutable', irrefutable:true, precioForzoso });
 const actor = ({pg=20,temp=50,agotamiento=0}={}) => ({
@@ -64,4 +65,26 @@ test('una técnica irrefutable sin precio obligatorio, o con precio ocular desin
   assert.equal(validarPrecioForzoso({id:'sin-precio',irrefutable:true}).ok,false);
   assert.equal(validarPrecioForzoso(meta({tipo:'ojo',ojo:'aster',cantidad:1,descripcion:'Un ojo.'})).ok,false);
   assert.equal(validarPrecioForzoso(meta({tipo:'pg',cantidad:0,descripcion:'Nada.'})).ok,false);
+});
+
+test('Voluntad que no se reconoce es la primera facultad hereditaria irrefutable y exige sacrificar un ojo Aster',()=>{
+  const D=readCatalog();
+  aplicarReglasIrrefutables(D);
+  const t=D.tecnicas.find(x=>x.id==='mirada-aster-voluntad');
+  assert.ok(t,'la técnica Aster existe en el catálogo base');
+  const m=t.item.flags['ecos-frontera'].verbe;
+  assert.equal(m.irrefutable,true);
+  assert.equal(m.sacrificarOjo,'aster');
+  assert.equal(m.desgasteOjo,null,'el sacrificio permanente sustituye el desgaste temporal de ese uso');
+  assert.deepEqual(m.precioForzoso,{tipo:'ojo',ojo:'aster',cantidad:1,descripcion:m.precioForzoso.descripcion});
+  assert.match(t.item.system.description.value,/IRREFUTABLE · PRECIO OBLIGATORIO/);
+  assert.match(t.texto,/sacrificas permanentemente uno de tus ojos de Aster/);
+});
+test('los objetos de técnica ya aprendidos reciben la regla Aster aunque sus flags sean antiguos',()=>{
+  const antigua={id:'mirada-aster-voluntad',g:9,desgasteOjo:'aster'};
+  const actual=metaConReglaIrrefutable(antigua);
+  assert.equal(actual.irrefutable,true);
+  assert.equal(actual.sacrificarOjo,'aster');
+  assert.equal(actual.desgasteOjo,null);
+  assert.equal(antigua.irrefutable,undefined,'la normalización no muta la ficha antigua en memoria');
 });
