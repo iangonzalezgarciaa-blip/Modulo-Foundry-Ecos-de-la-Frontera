@@ -11,8 +11,8 @@ test('3.34 · forzarse explica la CD, el Agotamiento y cómo recuperarse', () =>
   assert.match(t.riesgo, /CD 12/); assert.match(t.riesgo, /irías a 2/);
   assert.match(t.recuperar, /mitad de la deuda/); assert.match(t.recuperar, /unos 4/);
 });
-test('3.34 · Sustitución: adyacente, +5 ft por mejora, 30 ft con Sustitución lejana; escapes crecen con el grado', () => {
-  assert.equal(alcanceSustitucion(), 5); assert.equal(alcanceSustitucion({ mejoras: 2 }), 15); assert.equal(alcanceSustitucion({ lejana: true }), 30);
+test('3.34 · Sustitución: 3 m base, +5 ft por mejora, 30 ft con Sustitución lejana; escapes crecen con el grado', () => {
+  assert.equal(alcanceSustitucion(), 10); assert.equal(alcanceSustitucion({ mejoras: 2 }), 20); assert.equal(alcanceSustitucion({ lejana: true }), 30);
   assert.equal(piesEscape(1), 10); assert.equal(piesEscape(3), 20);
   assert.equal(pruebaEscape('velo'), 'arc'); assert.equal(pruebaEscape('cuerpo'), 'prc');
 });

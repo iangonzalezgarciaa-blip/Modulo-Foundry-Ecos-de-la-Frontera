@@ -12,15 +12,43 @@ beforeEach(()=>{resetEnvironment();V.usarDatos(D,'activo');});
 const aprenderGratis = async (a,id)=>{await V.aprender(a,tec(id),{gratis:true});return a.items.find(i=>i.getFlag('ecos-frontera','verbe')?.id===id);};
 const formulario = patch=>({...FORMULARIO_UNIVERSAL,nombre:'Hilo de prueba',efecto:'Una técnica de prueba con resolución concreta.',dadosN:0,tirada:'ninguna',...patch});
 
-test('Sustitución solo gana distancia con la mejora sust-distancia',()=>{
-  assert.equal(alcanceSustitucion({mejoras:[]}),5);
-  assert.equal(alcanceSustitucion({mejoras:['sust-control']}),5);
-  assert.equal(alcanceSustitucion({mejoras:['sust-distancia']}),10);
-  assert.equal(alcanceSustitucion({mejoras:['sust-distancia','sust-control']}),10);
-  assert.equal(alcanceSustitucion({mejoras:['sust-distancia','sust-distancia','sust-control']}),15);
+test('Sustitución tiene 3 m de base y solo sust-distancia amplía el alcance',()=>{
+  assert.equal(alcanceSustitucion({mejoras:[]}),10);
+  assert.equal(alcanceSustitucion({mejoras:['sust-control']}),10);
+  assert.equal(alcanceSustitucion({mejoras:['sust-distancia']}),15);
+  assert.equal(alcanceSustitucion({mejoras:['sust-distancia','sust-control']}),15);
+  assert.equal(alcanceSustitucion({mejoras:['sust-distancia','sust-distancia','sust-control']}),20);
+  assert.equal(alcanceSustitucion({mejoras:['sust-distancia','sust-distancia','sust-distancia']}),25);
   assert.equal(alcanceSustitucion({mejoras:['sust-control'],lejana:true}),30);
 });
 
+import { validarSustituto, medirDistanciaSustitucion, puntoFueraDeArea, coordenadasIntercambio } from '../scripts/verbe-sustitucion.js';
+test('Sustitución exige señuelo marcado, inerte, de tamaño compatible y fuera del área',()=>{
+  const escena={id:'escena-a'};
+  const usuario={id:'pj',center:{x:50,y:50},document:{id:'pj',parent:escena,width:1,height:1},actor:{type:'character'}};
+  const crear=(id,patch={})=>({id,center:{x:150,y:50},actor:{type:'npc',hasPlayerOwner:false,system:{attributes:{hp:{value:8}}}},
+    document:{id,parent:escena,width:1,height:1,getFlag:()=>true,...patch}});
+  const objeto=crear('obj');
+  assert.equal(validarSustituto({usuario,objeto,distanciaFt:5,alcanceFt:10}).ok,true);
+  assert.match(validarSustituto({usuario,objeto:crear('sinmarca',{getFlag:()=>false}),distanciaFt:5}).motivo,/marcado/);
+  assert.match(validarSustituto({usuario,objeto:crear('grande',{width:2}),distanciaFt:5}).motivo,/tamaño/);
+  assert.match(validarSustituto({usuario,objeto,distanciaFt:15,alcanceFt:10}).motivo,/fuera de alcance/);
+  assert.match(validarSustituto({usuario,objeto,distanciaFt:5,fueraArea:false}).motivo,/fuera del área/);
+  assert.match(validarSustituto({usuario,objeto,distanciaFt:5,enCombate:true}).motivo,/combate/);
+  assert.match(validarSustituto({usuario,objeto:crear('otra-escena',{parent:{id:'escena-b'}}),distanciaFt:5}).motivo,/misma escena/);
+  const vivo=crear('vivo');vivo.actor.hasPlayerOwner=true;
+  assert.match(validarSustituto({usuario,objeto:vivo,distanciaFt:5}).motivo,/escenografía inerte/);
+});
+test('Sustitución mide centro a centro e intercambia coordenadas',()=>{
+  const escena={id:'escena-a'};
+  const a={center:{x:50,y:50},document:{id:'a',parent:escena,x:0,y:0,width:1,height:1}};
+  const b={center:{x:250,y:50},document:{id:'b',parent:escena,x:200,y:0,width:1,height:1}};
+  assert.equal(medirDistanciaSustitucion(a,b,{tamanoCuadricula:100,distanciaCuadricula:5}),10);
+  assert.deepEqual(coordenadasIntercambio(a,b,100),[{_id:'a',x:200,y:0},{_id:'b',x:0,y:0}]);
+  const shape={contains:(x,y)=>x<200};
+  assert.equal(puntoFueraDeArea({shape},b),true);
+  assert.equal(puntoFueraDeArea({shape},a),false);
+});
 test('ni un corto ni una cadena de cortos regenera más dados que un largo, en todos los niveles y ajustes',()=>{
   for(let n=1;n<=20;n++)for(const modo of ['cuarto','mitad','todos']) {
     const largo=recuperacionDGLarga(n,modo);let usados=0;
