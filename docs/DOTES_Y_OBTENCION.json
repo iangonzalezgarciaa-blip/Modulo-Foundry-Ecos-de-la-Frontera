@@ -4283,7 +4283,7 @@
         "tecnicas": [],
         "dm": false
       },
-      "automatizacion": "Actividad nativa, coste, uso diario y efecto registrados. La recuperación consume el presupuesto breve cuando lo indica."
+      "automatizacion": "Uso activo: tiene su botón en el panel del Verbe y en los rasgos de tu hoja. El módulo registra su gasto y aplica el efecto descrito; revisa en esta ficha el disparador y el descanso que lo recupera."
     },
     {
       "id": "legado-thalos-1-3",
