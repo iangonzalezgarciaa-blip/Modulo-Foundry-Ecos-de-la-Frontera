@@ -22,6 +22,13 @@ export const REGLAS_IRREFUTABLES = Object.freeze({
       tipo: "ojo", ojo: "aster", cantidad: 1,
       descripcion: "Al liberar esta facultad sacrificas permanentemente uno de tus ojos de Aster. La pérdida se registra aunque el objetivo resista la salvación; no se restaura con curación, descanso ni reducción de costes. Solo una intervención de historia aprobada por el DM puede restaurarlo."
     })
+  }),
+  "mirada-aster-llama-negra": Object.freeze({
+    irrefutable: true,
+    precioForzoso: Object.freeze({
+      tipo: "agotamiento", cantidad: 1,
+      descripcion: "Al liberar la llama negra sufres inmediatamente 1 nivel de Agotamiento, incluso si el objetivo supera su salvación o es inmune al fuego. Este nivel no puede reducirse, transferirse, evitarse ni pagarse con otra reserva antes de resolverse."
+    })
   })
 });
 
@@ -35,11 +42,15 @@ export function aplicarReglasIrrefutables(datos) {
     const regla = REGLAS_IRREFUTABLES[t.id];
     if (!regla || !t.item?.flags?.["ecos-frontera"]?.verbe) continue;
     Object.assign(t.item.flags["ecos-frontera"].verbe, metaConReglaIrrefutable({ id: t.id }));
-    const texto = " [IRREFUTABLE] No puede anularse mediante choque. El objetivo conserva su salvación de Sabiduría y repite la tirada según la ficha. Al liberarla sacrificas permanentemente uno de tus ojos de Aster, incluso si el objetivo resiste.";
-    if (!String(t.texto ?? "").includes("[IRREFUTABLE]")) t.texto = `${t.texto ?? ""}${texto}`;
+    const p = regla.precioForzoso;
+    const etiqueta = p.tipo === "ojo" ? "sacrificio permanente de un ojo de " + p.ojo
+      : p.tipo === "agotamiento" ? p.cantidad + " nivel(es) de Agotamiento"
+      : p.cantidad + " PG actuales";
+    const texto = " [IRREFUTABLE] No puede anularse mediante choque. Conserva las salvaciones, inmunidades y defensas previas válidas. Precio obligatorio al liberar: " + etiqueta + ". " + p.descripcion;
+    if (!String(t.texto ?? "").includes("[IRREFUTABLE]")) t.texto = String(t.texto ?? "") + texto;
     const html = t.item.system?.description?.value ?? "";
     if (!html.includes("IRREFUTABLE · PRECIO OBLIGATORIO")) {
-      t.item.system.description.value = html + `<p><b>IRREFUTABLE · PRECIO OBLIGATORIO:</b> No puede anularse mediante choque, pero el objetivo conserva su salvación de Sabiduría y las repeticiones indicadas. Al liberar la técnica sacrificas permanentemente uno de tus ojos de Aster, incluso si el objetivo resiste. No se restaura con curación, descanso ni reducción de costes; solo mediante una intervención de historia aprobada por el DM.</p>`;
+      t.item.system.description.value = html + '<p><b>IRREFUTABLE · PRECIO OBLIGATORIO (' + escapeHTML(etiqueta) + '):</b> No puede anularse mediante choque, pero conserva las salvaciones, inmunidades y defensas previas válidas. ' + escapeHTML(p.descripcion) + '</p>';
     }
   }
   return datos;
