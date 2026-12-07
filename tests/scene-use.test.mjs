@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readCatalog } from "../tools/catalog.mjs";
+import { aplicarDobleUso, IDS_DOBLE_USO, IDS_DOBLE_USO_OFENSIVAS } from "../scripts/verbe-doble-uso.js";
 import { clasificarTecnica } from "../tools/scene-use-rules.mjs";
 
 test("la auditoría distingue ataques, utilidades y técnicas con doble uso", () => {
@@ -55,4 +56,17 @@ test("el catálogo tiene técnicas activas de grado 0–1 en las trece ramas", (
   const clasificacion = clasificarTecnica(mano);
   assert.equal(clasificacion.combate, true);
   assert.equal(clasificacion.fuera, true);
+});
+
+test("la auditoría reconoce la segunda lectura táctica aplicada al catálogo efectivo",()=>{
+  const D=readCatalog();
+  aplicarDobleUso(D);
+  const ids=new Set([...IDS_DOBLE_USO,...IDS_DOBLE_USO_OFENSIVAS]);
+  const revisables=D.tecnicas.filter(x=>!x.retirada&&(Number(x.g)===0||Number(x.g)===1)&&ids.has(x.id));
+  assert.ok(revisables.length>0);
+  for(const tecnica of revisables){
+    const c=clasificarTecnica(tecnica);
+    assert.equal(c.aplicacionTactica,true,tecnica.id);
+    assert.equal(c.fuera,true,tecnica.id);
+  }
 });
