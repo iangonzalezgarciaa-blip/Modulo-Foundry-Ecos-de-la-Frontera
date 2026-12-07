@@ -168,9 +168,8 @@ test('una técnica irrefutable no puede ser contrarrestada, pero conserva la ven
   assert.equal(tecnicaChocable(item),false,'no puede ser una fuente de choque ni una contratécnica');
   const itemDef=agregar(defensor,'fuego-aliento');
   assert.equal(V._prueba.opcionesChoque(defensor).some(o=>o.id==='fuego-aliento'),true);
-  const counter=agregar(defensor,'fuego-aliento');
-  counter.getFlag('ecos-frontera','verbe').irrefutable=true;
-  counter.getFlag('ecos-frontera','verbe').precioForzoso={tipo:'agotamiento',cantidad:1,descripcion:'Sacrificas vigor.'};
+  itemDef.getFlag('ecos-frontera','verbe').irrefutable=true;
+  itemDef.getFlag('ecos-frontera','verbe').precioForzoso={tipo:'agotamiento',cantidad:1,descripcion:'Sacrificas vigor.'};
   assert.equal(V._prueba.opcionesChoque(defensor).some(o=>o.id==='fuego-aliento'),false,'no se ofrece como contratécnica');
   let preguntas=0;
   foundry.applications.api.DialogV2.wait=async()=>{preguntas++;return 'recibir';};
