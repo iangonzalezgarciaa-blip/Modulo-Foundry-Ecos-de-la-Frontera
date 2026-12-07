@@ -161,6 +161,24 @@ test('3.12: solo choca lo que cuesta Verbe; una técnica de coste 0 no abre el c
   const wf2=flujo(a,b);await V._prueba.choqueAutomatico(wf2);assert.equal(preguntas,1,'contra una que cuesta, sí');
 });
 
+test('una técnica irrefutable no puede ser contrarrestada, pero conserva la ventana de defensas previas',async()=>{
+  const atacante=actor(),defensor=actor();
+  const item=agregar(atacante,'fuego-aliento'),meta=item.getFlag('ecos-frontera','verbe');
+  meta.irrefutable=true;meta.precioForzoso={tipo:'pg',cantidad:3,descripcion:'Sacrificas tres PG actuales al liberar el poder.'};
+  assert.equal(tecnicaChocable(item),false,'no puede ser una fuente de choque ni una contratécnica');
+  const itemDef=agregar(defensor,'fuego-aliento');
+  assert.equal(V._prueba.opcionesChoque(defensor).some(o=>o.id==='fuego-aliento'),true);
+  const counter=agregar(defensor,'fuego-aliento');
+  counter.getFlag('ecos-frontera','verbe').irrefutable=true;
+  counter.getFlag('ecos-frontera','verbe').precioForzoso={tipo:'agotamiento',cantidad:1,descripcion:'Sacrificas vigor.'};
+  assert.equal(V._prueba.opcionesChoque(defensor).some(o=>o.id==='fuego-aliento'),false,'no se ofrece como contratécnica');
+  let preguntas=0;
+  foundry.applications.api.DialogV2.wait=async()=>{preguntas++;return 'recibir';};
+  const wf={actor:atacante,item,activity:Object.values(item.system.activities)[0],targets:new Set([{actor:defensor,name:defensor.name}])};
+  await V._prueba.choqueAutomatico(wf);
+  assert.equal(preguntas,0,'no aparece la ventana de choque frente a una técnica irrefutable');
+});
+
 test('3.90: el control hostil sin daño puede chocar; utilidades, mejoras propias y efectos beneficiosos no',()=>{
   const make=(id,statuses,{tipo='save',self=false,refs=true,damage=[]}={})=>{
     const efecto={_id:'ef-control',statuses,flags:{'ecos-frontera':{verbe:{...(self?{aplicarUsuario:true}:{})}}}};
