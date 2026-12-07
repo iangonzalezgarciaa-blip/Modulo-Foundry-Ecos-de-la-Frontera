@@ -22,7 +22,7 @@ test('Sustitución tiene 3 m de base y solo sust-distancia amplía el alcance',(
   assert.equal(alcanceSustitucion({mejoras:['sust-control'],lejana:true}),30);
 });
 
-import { validarSustituto, medirDistanciaSustitucion, puntoFueraDeArea, coordenadasIntercambio, validarIntercambioEspacial } from '../scripts/verbe-sustitucion.js';
+import { validarSustituto, medirDistanciaSustitucion, factorDistanciaAPies, puntoFueraDeArea, coordenadasIntercambio, validarIntercambioEspacial } from '../scripts/verbe-sustitucion.js';
 test('Sustitución exige señuelo marcado, inerte, de tamaño compatible y área afectada',()=>{
   const escena={id:'escena-a'};
   const usuario={id:'pj',center:{x:50,y:50},document:{id:'pj',parent:escena,width:1,height:1},actor:{type:'character'}};
@@ -44,12 +44,17 @@ test('Sustitución mide centro a centro e intercambia coordenadas',()=>{
   const a={center:{x:50,y:50},document:{id:'a',parent:escena,x:0,y:0,width:1,height:1}};
   const b={center:{x:250,y:50},document:{id:'b',parent:escena,x:200,y:0,width:1,height:1}};
   assert.equal(medirDistanciaSustitucion(a,b,{tamanoCuadricula:100,distanciaCuadricula:5}),10);
-  // Foundry aplica la regla diagonal de la escena (equidistante, alternante, etc.).
+  // Foundry aplica la regla diagonal configurada y devuelve la distancia en unidades de la escena.
   let puntosMedidos;
-  const grid={measurePath:puntos=>{puntosMedidos=puntos;return {distance:5,euclidean:Math.sqrt(50)};}};
+  const gridFt={units:'ft',measurePath:puntos=>{puntosMedidos=puntos;return {distance:5,euclidean:Math.sqrt(50)};}};
   const diagonal={center:{x:150,y:150},document:{id:'diag',parent:escena,x:100,y:100,width:1,height:1}};
-  assert.equal(medirDistanciaSustitucion(a,diagonal,{tamanoCuadricula:100,distanciaCuadricula:5,grid}),5);
+  assert.equal(medirDistanciaSustitucion(a,diagonal,{tamanoCuadricula:100,distanciaCuadricula:5,grid:gridFt}),5);
   assert.deepEqual(puntosMedidos,[{x:50,y:50},{x:150,y:150}]);
+  const gridM={units:'m',measurePath:()=>({distance:3})};
+  assert.equal(medirDistanciaSustitucion(a,b,{tamanoCuadricula:100,distanciaCuadricula:5,grid:gridM}),3*3.280839895);
+  assert.equal(factorDistanciaAPies('metros'),3.280839895);
+  assert.equal(factorDistanciaAPies('pies'),1);
+  assert.equal(factorDistanciaAPies('yd'),3);
   assert.deepEqual(coordenadasIntercambio(a,b,100),[{_id:'a',x:200,y:0},{_id:'b',x:0,y:0}]);
   const shape={contains:(x,y)=>x<200};
   assert.equal(puntoFueraDeArea({shape},b,100),true);
