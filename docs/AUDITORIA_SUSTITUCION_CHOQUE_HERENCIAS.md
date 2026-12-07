@@ -281,15 +281,17 @@ La primera revisión no debe añadir potencia a los 21 legados completos: muchos
 
 ## 7. Corrección aplicada y validación
 
-En la rama `audit/sustitucion-choque-herencias-2026-12-06` se corrigió un error aislado:
-- `alcanceSustitucion` ahora distingue la lista de mejoras y solo cuenta `sust-distancia`.
-- `sust-control` ya no puede aumentar el desplazamiento.
-- `scripts/verbe.js` pasa los identificadores reales de las mejoras a esa función.
-- Se añadió una prueba de regresión para distancia básica, distancia cultivada, mezcla con control y Sustitución lejana.
+En la rama `audit/sustitucion-choque-herencias-2026-12-06` se corrigieron y cubrieron con pruebas automatizadas estos puntos:
+- Solo `sust-distancia` amplía el alcance; `sust-control` no concede distancia.
+- La medición usa `canvas.grid.measurePath` cuando está disponible, sigue la regla diagonal de la escena y convierte las unidades a pies antes de comparar el alcance.
+- La prueba cubre pies, metros, yardas, diagonales configuradas y solapes estrechos en el borde de una plantilla.
+- Los límites de la huella del señuelo se muestrean de forma más densa y la comprobación falla de forma segura si no se puede evaluar la geometría.
 
-**GitHub Actions — Validación completa aprobada** en el commit `cf2c24d9139740f826f03fd12ae02c8e3ff0f5dd`. El flujo terminó con éxito: expansión del catálogo, tests, `npm run check`, documentación, balance, vista previa UI, auditorías textual y de progresión/escena, y empaquetado.
+El intercambio verdadero con un token señuelo, la redirección de objetivos y la geometría de Sustitución amplia ya estaban implementados en la rama; la auditoría se corrigió para reflejarlo. Se actualizó también el manual con los pasos de preparación del señuelo para el DM.
 
-La CI no prueba el uso interactivo en una mesa Foundry real. El intercambio con objetos y la geometría de Sustitución amplia siguen pendientes de prueba real.
+**GitHub Actions — Validación completa aprobada** para el commit `6280539c1843e25bdf44c5be730bb25eb31eb1a7` (ejecución 369): expansión de catálogo, `npm test`, `npm run check`, informe de catálogo, balance, vista previa, auditorías textual/progresión/uso de escenas y empaquetado.
+
+El uso interactivo dentro de Foundry queda para la prueba real del autor. La validación automática no afirma que una escena o integración concreta funcione correctamente en la mesa instalada.
 
 
 ---
