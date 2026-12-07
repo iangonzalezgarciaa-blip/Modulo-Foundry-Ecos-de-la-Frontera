@@ -1819,15 +1819,20 @@ export function alConsumir(activity, usageConfig, messageConfig, updates) {
     }
     const e = estado(actor);
     if (!e?.despierto) { avisoUso(`${actor?.name ?? "Este actor"} no tiene el Verbe despierto.`); return false; }
-    if (meta.imparable) {
-      const precio = Math.max(1, Math.trunc(Number(meta.precioImparable?.agotamiento) || 1));
-      if (sistema.agotamiento(actor) + precio > (sistema.agotamientoMax?.() ?? 6)) {
-        avisoUso(`No puedes liberar esta técnica Imparable: exige ${precio} nivel de Agotamiento obligatorio y superarías el máximo.`);
-        return false;
-      }
+    const precioImparable = meta.imparable ? Math.max(1, Math.trunc(Number(meta.precioImparable?.agotamiento) || 1)) : 0;
+    const agotamientoAntes = sistema.agotamiento(actor);
+    const agotamientoDespues = agotamientoAntes + precioImparable;
+    const agotamientoMaximo = sistema.agotamientoMax?.() ?? 6;
+    if (meta.imparable && (agotamientoAntes >= agotamientoMaximo || agotamientoDespues > agotamientoMaximo)) {
+      avisoUso(`No puedes liberar esta técnica Imparable: exige pagar su precio completo de ${precioImparable} nivel(es) de Agotamiento y superarías el máximo.`);
+      return false;
     }
     if (usageConfig?.consume === false) {
-      if (game.user.isGM) return;
+      if (game.user.isGM && !meta.imparable) return;
+      if (meta.imparable) {
+        avisoUso("El DM tampoco puede omitir el coste obligatorio de una técnica Imparable.");
+        return false;
+      }
       avisoUso("Solo el DM puede omitir el gasto de una técnica.");
       return false;
     }
@@ -1847,7 +1852,7 @@ export function alConsumir(activity, usageConfig, messageConfig, updates) {
     const control = ajuste("dadoControl", true) ? tirarControl(derrocheDe(actor), () => (CONFIG.Dice?.randomUniform ?? Math.random)()) : null;
     let costo = costoBase + (control?.valor ?? 0);
     const replica = usageConfig?.ecosReplica === true;
-    if (replica && (grado > capacidadReplicas(actor) || meta.dividirVerbe || meta.ritual || meta.liberarReserva || meta.prestamo || e.accionReplicaUsada || !efectoV(actor,"replicas") || Object.values(item.system.activities ?? {}).some(a=>a.type === "utility"))) { avisoUso("Las réplicas comparten una acción ofensiva, respetan su límite de grado y no duplican poderes o recursos especiales."); return false; }
+    if (replica && (grado > capacidadReplicas(actor) || meta.imparable || meta.dividirVerbe || meta.ritual || meta.liberarReserva || meta.prestamo || e.accionReplicaUsada || !efectoV(actor,"replicas") || Object.values(item.system.activities ?? {}).some(a=>a.type === "utility"))) { avisoUso("Las réplicas comparten una acción ofensiva, respetan su límite de grado y no duplican poderes o recursos especiales."); return false; }
     const valor = Number(replica ? e.reservaReplicas : e.valor) || 0;
     const reaccion = item.system?.activation?.type === "reaction" || tecnicaPorId(meta.id, actor)?.t === "R";
     const turno=consumosChoque.has(usageConfig)?{ok:true}:permisoTurno(grado,{combate:game.combat?.started?(game.combat.id??"combate"):null,estado:e.turnoTecnicas,reaccion,maximo:maxAccionesVerbe(actor),adicional:gastoVerbe(tecnicaPorId(meta.id,actor)?.t??item.system?.activation?.type)==="adicional",replica});if(!turno.ok){avisoUso(turno.motivo);return false;}
@@ -1880,12 +1885,14 @@ export function alConsumir(activity, usageConfig, messageConfig, updates) {
     if (meta.desgasteOjo && (Number(e.miradas?.[meta.desgasteOjo]) || 0) < 5) updates.actor[`flags.${MOD}.${F}.desgasteOcular.${meta.desgasteOjo}`] = (Number(e.desgasteOcular?.[meta.desgasteOjo]) || 0) + 1;
     if (meta.sacrificarOjo) updates.actor[`flags.${MOD}.${F}.ojosSacrificados.${meta.sacrificarOjo}`] = (Number(e.ojosSacrificados?.[meta.sacrificarOjo]) || 0) + 1;
     if (pg) Object.assign(updates.actor, sistema.datosPg(sistema.pg(actor).valor - pg));
+    if (meta.imparable) Object.assign(updates.actor, sistema.datosAgotamiento(agotamientoDespues));
     updates.actor[`flags.${MOD}.${F}.ultimoUso`] = nonce;
     if (grado >= 6) updates.actor[`flags.${MOD}.${F}.usosAltos.${meta.id}`] = true;
     if (reaccion && game.combat?.started) updates.actor[`flags.${MOD}.${F}.reaccionUsada`] = true;
     if (e.reserva === meta.id && !e.reservaUsada && grado === meta.g) updates.actor[`flags.${MOD}.${F}.reservaUsada`] = true;
-    usageConfig.ecosVerbe = { grado, costo, antes: valor, despues: nuevo, nonce, fuerte: fuerte.extra ? fuerte : null, replica, reparto, control };
-    foundry.utils.setProperty(messageConfig, `data.flags.${MOD}.${F}`, { grado, costo, despues: nuevo, extraFuerte: fuerte.extra || 0, control });
+    const reciboPrecio = meta.imparable ? { antes: agotamientoAntes, cantidad: precioImparable, despues: agotamientoDespues } : null;
+    usageConfig.ecosVerbe = { grado, costo, antes: valor, despues: nuevo, nonce, fuerte: fuerte.extra ? fuerte : null, replica, reparto, control, precioImparable: reciboPrecio };
+    foundry.utils.setProperty(messageConfig, `data.flags.${MOD}.${F}`, { grado, costo, despues: nuevo, extraFuerte: fuerte.extra || 0, control, precioImparable: reciboPrecio });
     const recibo=prepararRecibo(actor,item,usageConfig.ecosVerbe,e,meta);
     updates.actor[`flags.${MOD}.${F}.ultimoRecibo`]=recibo;
     foundry.utils.setProperty(messageConfig, `data.flags.${MOD}.resolucion`, recibo);
@@ -1896,7 +1903,7 @@ export function alConsumir(activity, usageConfig, messageConfig, updates) {
   }
 }
 
-async async function aplicarPrecioImparable(actor, meta) {
+async function aplicarPrecioImparable(actor, meta) {
   const precio = meta?.precioImparable ?? { agotamiento: 1 };
   const cantidad = Math.max(1, Math.trunc(Number(precio.agotamiento) || 1));
   const antes = sistema.agotamiento(actor);
@@ -1931,8 +1938,12 @@ async function despuesDeUsar(activity, usageConfig) {
     if (nombre) aLaMesa(actor, nombre.charAt(0).toUpperCase() + nombre.slice(1),
       `<p class="ecos-gasto-verbe">✦ Se gastó la <b>${nombre}</b> de ${escH(actor.name)}${tipo === "accion" && t.max > 1 ? ` (${t.usadas}/${t.max} este turno)` : ""}. ${dnd}.</p>`);
   }
+  if (v.precioImparable) {
+    const p = v.precioImparable;
+    aLaMesa(actor, "Precio inevitable · técnica Imparable",
+      `<p>${escH(actor.name)} paga <b>+${p.cantidad} nivel(es) de Agotamiento</b> al liberar (${p.antes} → ${p.despues}). El coste se aplica aunque el ataque falle o el objetivo supere su salvación; ninguna defensa, resistencia, reducción o técnica puede evitarlo. El Agotamiento se recupera según las reglas normales del sistema.</p>`);
+  }
   await efectosShinobi(actor,item,v);
-  if (meta.imparable) await aplicarPrecioImparable(actor, meta);
   // 3.32: lo que es solo sobre ti se pone en ti, aunque tengas a otro marcado (sin midi-qol; con midi lo hace midi).
   if (!v.replica) await aplicarEnUsuario(activity).catch(err => console.warn(`${MOD} | efectos propios`, err));
   if (meta.golpe327 && !v.replica) await golpeConArma(actor, item, meta, v).catch(err => console.error(`${MOD} | golpe con arma`, err));
