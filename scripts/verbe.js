@@ -211,7 +211,7 @@ const EXCEPCIONES_IMPARABLES = Object.freeze({
   "sangre-latido-antiguo": { agotamiento: 1 }
 });
 const TEXTO_IMPARABLE = "Imparable en el choque: no puede interceptarse mediante una contratécnica y tampoco puede usarse como contratécnica. Las defensas previas normales, las salvaciones, la cobertura y las inmunidades siguen funcionando. Al liberarla, pagas obligatoriamente 1 nivel de Agotamiento aunque el ataque falle o el objetivo supere su salvación. Ninguna defensa, resistencia, reducción ni técnica puede evitar ese precio; se recupera según las reglas normales del sistema.";
-const TEXTO_SUSTITUCION_90 = "Base 5 ft. El objeto debe ser inanimado, visible, de tu tamaño o menor y estar físicamente presente en la casilla elegida. Cada mejora Sustitución: distancia añade 5 ft; Sustitución lejana fija el alcance en 30 ft. Una casilla vacía o una criatura no sirve. El módulo te mueve a la casilla del objeto sin gastar movimiento. Cancelar, no tener token activo o elegir un destino inválido no consume Verbe ni reacción. Con Sustitución amplia, el objeto debe estar completamente fuera del área.";
+const TEXTO_SUSTITUCION_90 = "Base 5 ft. Exige un objeto inanimado, visible, de tu tamaño o menor y físicamente presente en la casilla elegida. Cada mejora Sustitución: distancia añade 5 ft; Sustitución lejana fija el alcance en 30 ft. Una casilla vacía o una criatura no sirve. El módulo te mueve a la casilla del objeto sin gastar movimiento. Cancelar, no tener token activo o elegir un destino inválido no consume Verbe ni reacción. Con Sustitución amplia, el objeto debe estar completamente fuera del área.";
 function aplicarExcepcionesCatalogo(datos) {
   if (!datos?.tecnicas) return datos;
   for (const t of datos.tecnicas) {
@@ -228,8 +228,8 @@ function aplicarExcepcionesCatalogo(datos) {
     if (t.id === "forma-sustitucion") {
       const actualizar = texto => {
         let n = String(texto ?? "")
-          .replace(/si hay un objeto físico, visible y de tu tamaño o menor a 3 m/i, "si hay un objeto inanimado, visible, de tu tamaño o menor a 1,5 m")
-          .replace("un objeto de tu tamaño o menor que esté a 3 m o menos", "un objeto inanimado, visible, de tu tamaño o menor que esté a 1,5 m o menos");
+          .replace(/si hay un objeto físico, visible y de tu tamaño o menor a (?:3 m|10 ft)/i, "si hay un objeto inanimado, visible, de tu tamaño o menor a 1,5 m (5 ft)")
+          .replace(/un objeto de tu tamaño o menor que esté a (?:3 m|10 ft) o menos/i, "un objeto inanimado, visible, de tu tamaño o menor que esté a 1,5 m (5 ft) o menos");
         if (!n.includes("Base 5 ft.")) n = [n, TEXTO_SUSTITUCION_90].filter(Boolean).join(" ");
         return n;
       };
