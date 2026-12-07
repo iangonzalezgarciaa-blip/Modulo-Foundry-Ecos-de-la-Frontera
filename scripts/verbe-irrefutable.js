@@ -25,6 +25,7 @@ export const REGLAS_IRREFUTABLES = Object.freeze({
   }),
   "mirada-aster-llama-negra": Object.freeze({
     irrefutable: true,
+    familiaUso: "ilusion-ocular-suprema",
     precioForzoso: Object.freeze({
       tipo: "agotamiento", cantidad: 1,
       descripcion: "Al liberar la llama negra sufres inmediatamente 1 nivel de Agotamiento, incluso si el objetivo supera su salvación o es inmune al fuego. Este nivel no puede reducirse, transferirse, evitarse ni pagarse con otra reserva antes de resolverse."
