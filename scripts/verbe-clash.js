@@ -15,9 +15,10 @@ function valoresEstado(efecto) {
 export function actividadControlHostil(item, actividad) {
   if(actividad?.type!=='save')return false;
   const metaItem=item?.getFlag?.('ecos-frontera','verbe') ?? item?.flags?.['ecos-frontera']?.verbe;
-  // El generador marca de forma explícita los controles cuya consecuencia se resuelve en mesa
-  // y por ello no necesita ActiveEffect (p. ej., ceguera ilusoria relativa al usuario).
-  if(metaItem?.controlHostil===true)return true;
+  // Las técnicas del repertorio shinobi que usan una salvación sin daño son controles hostiles;
+  // algunas se resuelven en mesa y no generan ActiveEffect (p. ej., ceguera ilusoria relativa al usuario).
+  const partes=actividad.damage?.parts??[];
+  if(metaItem?.controlHostil===true || (metaItem?.shinobi && partes.length===0))return true;
   const refs=Array.isArray(actividad.effects)?actividad.effects:[];
   if(!refs.length)return false;
   const efectos=Array.isArray(item?.effects)?item.effects:[];
