@@ -137,6 +137,24 @@ test('3.28 · dotes de ruptura: magnitud, duración, estados que muerden y daño
   assert.deepEqual(R.extrasPorDotes({ dotes: ['miedo-que-agrieta'], estadosBlanco: ['frightened'], hayDano: false }).ids, [], 'sin daño no');
 });
 
+test('3.90 · Marea que sube: las técnicas de Agua abren Grieta a un blanco ya Empapado', async () => {
+  const R = await import('../scripts/ruptura.js');
+  const base = {
+    dotes: ['legado-thalos-1-1'],
+    estadosBlanco: ['empapado'],
+    sinergias: [],
+    pesada: false,
+    hayDano: true
+  };
+  const agua = R.extrasPorDotes({ ...base, naturaleza: 'agua' });
+  assert.deepEqual(agua.ids, [R.GRIETA]);
+  assert.match(agua.textos[0], /Marea que sube/);
+  assert.deepEqual(R.extrasPorDotes({ ...base, naturaleza: 'fuego' }).ids, [], 'no mejora técnicas de otra naturaleza');
+  assert.deepEqual(R.extrasPorDotes({ ...base, estadosBlanco: [] , naturaleza: 'agua' }).ids, [], 'no se activa si Empapado aparece por primera vez con el mismo golpe');
+  assert.deepEqual(R.extrasPorDotes({ ...base, hayDano: false, naturaleza: 'agua' }).ids, [], 'no se activa si la técnica no llega a causar daño');
+  assert.deepEqual(R.extrasPorDotes({ ...base, dotes: [], naturaleza: 'agua' }).ids, [], 'no se activa sin el legado de Thalos');
+});
+
 test('3.28 · el catálogo trae 24 técnicas de ruptura (todas las ramas salvo Mirada y Vasija, que tienen dote) y 15 dotes', async () => {
   const { readCatalog } = await import('../tools/catalog.mjs');
   const D = readCatalog(), t = D.tecnicas.filter(x => x.ruptura?.length), d = D.dotes.filter(x => x.cat === 'ruptura');
