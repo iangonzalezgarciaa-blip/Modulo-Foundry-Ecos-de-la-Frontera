@@ -45,6 +45,7 @@ import { sistema } from "./sistema/index.js";
 import { alcanceSustitucion, validarSustituto, medirDistanciaSustitucion, puntoFueraDeArea, coordenadasIntercambio, validarIntercambioEspacial } from "./verbe-sustitucion.js";
 import { aplicarEnUsuario } from "./mesa-propio.js";
 import { prepararPrecioForzoso, metaConReglaIrrefutable, aplicarReglasIrrefutables } from "./verbe-irrefutable.js";
+import { aplicarDobleUso } from "./verbe-doble-uso.js";
 import { ESTADO_DESENGANCHE } from "./turno-tracker.js";
 import { ayudaCampoHTML, ayudaSeccionHTML, explicarOpcion, etapaJugadorHTML, familiaSugerida, RAMAS_PRIMERO } from "./verbe-ayuda.js";
 import { MONEDAS_POR_TRAZO, TRAZOS_POR_NIVEL } from "./mercader.js";
@@ -207,7 +208,7 @@ function prepararDatos327(datos) {
   datos.prep327 = true;
   return datos;
 }
-export function usarDatos(datos, modo = null) { prepararDatos327(datos); aplicarReglasIrrefutables(datos); D = datos; BASE = datos ? { tecnicas: datos.tecnicas, dotes: datos.dotes } : null; if (modo) MODO = modo; }
+export function usarDatos(datos, modo = null) { prepararDatos327(datos); aplicarReglasIrrefutables(datos); aplicarDobleUso(datos); D = datos; BASE = datos ? { tecnicas: datos.tecnicas, dotes: datos.dotes } : null; if (modo) MODO = modo; }
 const edicionesMundo = () => { try { return game.settings.get(MOD, AJ.ediciones) ?? {}; } catch { return {}; } };
 /** Vuelve a montar técnicas y dotes desde el módulo con las diferencias que guardó el DM en el mundo. */
 export function aplicarEdicionesMundo(ediciones = edicionesMundo()) {
@@ -216,6 +217,7 @@ export function aplicarEdicionesMundo(ediciones = edicionesMundo()) {
   D.tecnicas = r.tecnicas;
   D.dotes = r.dotes;
   aplicarReglasIrrefutables(D);
+  aplicarDobleUso(D);
 }
 export const tecnicaOriginal = id => BASE?.tecnicas?.find(t => t.id === id) ?? null;
 export const doteOriginal = id => BASE?.dotes?.find(d => d.id === id) ?? null;
