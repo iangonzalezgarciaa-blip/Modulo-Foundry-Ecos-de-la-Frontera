@@ -14,7 +14,7 @@ export function aplicarMejorasHereditarias(datos) {
   for(const d of datos?.dotes??[]){
     const extra=MEJORAS[d.id];
     if(!extra)continue;
-    const marca="[GUARDIÁN IRREFUTABLE]";
+    const marca="[GUARDIÁN DEL UMBRAL]";
     if(!String(d.texto??"").includes(marca))d.texto=`${d.texto??""}${extra} ${marca}`;
   }
   return datos;
