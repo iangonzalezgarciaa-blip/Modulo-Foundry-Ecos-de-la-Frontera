@@ -96,6 +96,7 @@ test('Dos hilos permite dos concentraciones con una menor y bloquea dos altas o 
   assert.equal(validarConcentraciones({existentes:[{id:'a',grado:1},{id:'b',grado:2}],grado:1,nivel:20,doble:true}).ok,false);
 });
 test('Dos océanos permite una segunda concentración de grado alto solo si ambas técnicas son de Agua',()=>{
+  assert.match(dote('legado-thalos-1-3').automatizacion,/^Automática:/,'la dote hereditaria debe estar registrada como efecto automatizado');
   const agua=[{id:'efecto-agua',grado:9,nat:'agua'}];
   assert.equal(permiteDosOceanos({herencia:true,naturaleza:'agua',existentes:agua}),true);
   assert.equal(permiteDosOceanos({herencia:false,naturaleza:'agua',existentes:agua}),false);
