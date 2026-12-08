@@ -34,6 +34,7 @@ jobs:
           path: docs/preview/mesa.html
           if-no-files-found: error
       - run: npm run audit:text
+      - run: npm run audit:writing
       - run: npm run audit:balance
       - run: npm run audit:scene-use
       - uses: actions/upload-artifact@v4
@@ -62,5 +63,5 @@ jobs:
             git commit -m "docs: sync generated Mesa preview"
             git push
           fi
-      - run: git diff --exit-code -- docs/COBERTURA_CATALOGO.md docs/ESCENARIOS_BALANCE.md docs/PROGRESION_2.10.md docs/PROGRESION_3.1.md docs/AUDITORIA_3.1.md docs/AUDITORIA_TEXTUAL_3.2.1.md docs/AUDITORIA_TEXTUAL_3.3.0.md docs/AUDITORIA_TEXTUAL_3.4.0.md docs/ENSAYO_SESIONES_3.4.md docs/ENSAYO_SESIONES_3.4.json docs/PRUEBAS_REALES_3.4.md
+      - run: git diff --exit-code -- docs/COBERTURA_CATALOGO.md docs/ESCENARIOS_BALANCE.md docs/PROGRESION_2.10.md docs/PROGRESION_3.1.md docs/AUDITORIA_3.1.md docs/AUDITORIA_TEXTUAL_3.2.1.md docs/AUDITORIA_TEXTUAL_3.3.0.md docs/AUDITORIA_TEXTUAL_3.4.0.md docs/AUDITORIA_REDACCION_TECNICAS.md docs/ENSAYO_SESIONES_3.4.md docs/ENSAYO_SESIONES_3.4.json docs/PRUEBAS_REALES_3.4.md
       - run: npm run package
