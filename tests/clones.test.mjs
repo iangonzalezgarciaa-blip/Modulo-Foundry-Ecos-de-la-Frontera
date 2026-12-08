@@ -27,6 +27,9 @@ test('copias y Verbe por clon: límites por dotes y por la reserva', () => {
   assert.equal(limitesClones(masivos, { etapa: 3 }).copias, 2);
   assert.equal(limitesClones(masivos, { etapa: 4, dotes: ['clon-legion'], competencia: 5 }).copias, 2);
   assert.equal(limitesClones(masivos, { etapa: 5, dotes: ['clon-legion'], competencia: 5 }).copias, 3);
+  const limVerdadero = limitesClones(c, { dotes: ['clon-economico','clon-multiple'], etapa: 5 });
+  assert.equal(limVerdadero.minimo, 2); assert.equal(limVerdadero.descuento, 0);
+  assert.match(repartoClones({ copias: 1, verbe: 1 }, { disponible: 10, limites: limVerdadero }).motivo, /al menos 2/);
   const lim = limitesClones(c, { dotes: ['clon-multiple'] });
   assert.deepEqual(repartoClones({ copias: 2, verbe: 5 }, { disponible: 10, limites: lim }), { ok: true, copias: 2, verbe: 5, total: 10 });
   assert.match(repartoClones({ copias: 2, verbe: 6 }, { disponible: 10, limites: lim }).motivo, /pide 12/);
