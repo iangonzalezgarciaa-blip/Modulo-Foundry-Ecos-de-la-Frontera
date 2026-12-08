@@ -431,7 +431,11 @@ const esClon = a => !!a?.getFlag?.(MOD, F)?.clon;
 async function pedirClones(actor, item, meta) {
   if (!actor?.isOwner) return;
   if (esClon(actor)) return rechazar("Un clon no puede generar otra generación de clones.");
-  const c = clonDe(meta), lim = limitesClones(c, { dotes: dotesActivas(actor), competencia: competencia(actor) });
+  const c = clonDe(meta), dotes = dotesActivas(actor);
+  const perfil = c?.tipo === "sombra" ? progresionClon({ nivel: nivelDe(actor), rango: rangoDe(actor, "forma"), dotes,
+    pgMax: Number(actor.system?.attributes?.hp?.max) || 1, ca: Number(actor.system?.attributes?.ac?.value) || 10,
+    gradoMax: Number(D.gradoMax?.[nivelDe(actor)]) || 0 }) : null;
+  const lim = limitesClones(c, { dotes, competencia: competencia(actor), etapa: perfil?.etapa ?? 4 });
   const disp = Math.max(0, Number(estado(actor)?.valor) || 0);
   const sugerido = Math.max(lim.minimo, Math.min(disp, Math.floor(disp / (lim.copias + 1)) || lim.minimo));
   const r = await foundry.applications.api.DialogV2.wait({
@@ -459,7 +463,7 @@ async function crearClones(creador, d) {
     pgMax: Number(creador.system?.attributes?.hp?.max) || 1, ca: Number(creador.system?.attributes?.ac?.value) || 10, gradoMax: Number(D.gradoMax?.[nivelDe(creador)]) || 0
   }) : null;
   const c = progresion ? { ...baseClon, pg: progresion.pg, ca: progresion.ca } : baseClon;
-  const lim = limitesClones(c, { dotes: dotesCreador, competencia: competencia(creador) }), e = estado(creador);
+  const lim = limitesClones(c, { dotes: dotesCreador, competencia: competencia(creador), etapa: progresion?.etapa ?? 4 }), e = estado(creador);
   const ok = repartoClones(d, { disponible: Math.max(0, Number(e.valor) || 0), limites: lim });
   if (!ok.ok) { await susurrarDM("Clones", `<p>${escH(creador.name)}: ${escH(ok.motivo)}</p>`); return false; }
   await guardar(creador, { valor: (Number(e.valor) || 0) - ok.total, historial: hist(e, `Crea ${ok.copias} clon${ok.copias > 1 ? "es" : ""} (${ok.verbe} Verbe cada uno)`) });
