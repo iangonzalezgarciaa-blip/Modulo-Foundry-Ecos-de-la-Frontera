@@ -5006,7 +5006,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
             : r.ok ? `<button type="button" data-action="dote" data-id="${d.id}" ${faltan ? "disabled" : ""}>${r.pideDM && !game.user.isGM ? "Pedir al DM" : esEnt ? "Entrenar" : "Comprar"} · ${d.trazos} Trazos</button><small>${faltan ? `Te faltan ${faltan} Trazos` : esEnt ? escH(textoPlan(planDote(d.trazos))) : `Te quedarían ${trazos(a).libres - d.trazos} Trazos`}</small>`
               : `<span class="ecos-verbe-no">${escH(textoClaro(r.motivo))}</span>`;
           return `<details class="ecos-verbe-tec ${tiene ? "sabe" : r.ok ? "puede" : "no"}" data-id="${d.id}" data-tipo="dote"><summary>
-            <span class="gr" data-tooltip="Coste de compra en Trazos">${d.trazos}<small>Trazos</small></span><span class="nom"><b>${escH(d.nombre)}</b><small>${escH(avanceTexto(dotTexto(d),120))}</small></span>
+            <span class="gr" data-tooltip="Coste de compra en Trazos">${d.trazos}<small>Trazos</small></span><span class="nom"><b>${escH(d.nombre)}</b><small>${escH(avanceTexto(dotTexto(d),120))}</small>${d.clonDote && !tiene ? `<small class="ecos-verbe-requisito">Para acceder: ${escH(textoClaro(requisitosDoteTexto(d)))}</small>` : ""}</span>
             <span class="acc">${btn}${marcar}</span></summary><div class="ecos-verbe-ficha-cont"></div></details>`;
         }).join("")}</details>`;
     }).join("");
