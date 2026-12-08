@@ -4546,7 +4546,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
       requisitos: requisitosVisibles, disparador: disparadorReaccion,
       tiempo: TIEMPO_L[t.t] ?? t.t ?? "Ver ficha", alcance: t.alc ? alcanceL(t.alc, t.area) : "Ver ficha", area: t.area,
       referencia:t.divina&&!dm()?null:t.origen?.nombre,
-      accionesExtra:(!compra && Number(meta.g)<=capacidadReplicas(a) && efectoV(a,"replicas") && Object.values(t.item.system.activities).some(x=>["attack","save","damage","heal"].includes(x.type)) ? `<button type="button" data-action="usarReplica" data-id="${escH(t.id)}" ${Number(e.reservaReplicas)<uso.costo||e.accionReplicaUsada?"disabled":""}>Usar desde réplica</button>`:"") + (t.id === "forma-clon-sombra" ? `<button type="button" data-action="irDotesClon">Ver mejoras del clon y requisitos</button>` : ""),
+      accionesExtra:(!compra && Number(meta.g)<=capacidadReplicas(a) && efectoV(a,"replicas") && Object.values(t.item.system.activities).some(x=>["attack","save","damage","heal"].includes(x.type)) ? `<button type="button" data-action="usarReplica" data-id="${escH(t.id)}" ${Number(e.reservaReplicas)<uso.costo||e.accionReplicaUsada?"disabled":""}>Usar desde réplica</button>`:"") + (["forma-clon-sombra", "forma-clones-masivos"].includes(t.id) ? `<button type="button" data-action="irDotesClon">Ver mejoras del clon y requisitos</button>` : ""),
       costo: uso.costo, trazos: compra ? t.trazos : null,
       accion: compra ? "aprender" : defensa ? "ficha" : carga ? (mia ? "liberar" : "canalizar") : "usar", boton: compra ? `${r.pideDM && !game.user.isGM ? "Pedir al DM" : "Aprender"} · ${t.trazos} ${t.trazos === 1 ? "Trazo" : "Trazos"}` : defensa ? "Cómo usar esta defensa"
         : carga ? (mia ? `Liberar · carga ${flc.carga}/${flc.max}` : "Canalizar (empieza a cargar)") : "Usar técnica",
@@ -4555,7 +4555,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
       estado: compra ? `<p class="ev-disponibilidad">${r.ok ? `Te quedarán ${trazos(a).libres - t.trazos} Trazos después de aprenderla.` : escH(r.motivo)}</p>` : estadoUsoHTML(uso),
       nota: compra ? (r.pideDM ? "Requiere aprobación del DM antes de aprenderla." : "Aprender no gasta Verbe. Lo gastarás al usarla.")
         : defensa ? (game.modules?.get?.("midi-qol")?.active ? "Se ofrece sola al recibir un ataque. El coste final depende del ataque." : "Se ofrece sola cuando te atacan con una técnica del Verbe. Contra un arma o un conjuro, avísale al DM y pulsa «Cómo usar esta defensa». El coste final depende del ataque.")
-          : (uso.extra ? `Incluye ${uso.extra} Verbe extra por el objetivo marcado.` : t.g > 0 && gradoUsable(a, meta) > t.g ? "Puedes elevar el grado en la ventana de uso; el coste aumentará." : "Marca el objetivo si afecta a otra criatura.") + (t.id === "forma-clon-sombra" ? " Su mejora se compra en Dotes: allí verás también las opciones bloqueadas y qué requisito te falta." : "") });
+          : (uso.extra ? `Incluye ${uso.extra} Verbe extra por el objetivo marcado.` : t.g > 0 && gradoUsable(a, meta) > t.g ? "Puedes elevar el grado en la ventana de uso; el coste aumentará." : "Marca el objetivo si afecta a otra criatura.") + (["forma-clon-sombra", "forma-clones-masivos"].includes(t.id) ? " Su mejora se compra en Dotes: allí verás también las opciones bloqueadas y qué requisito te falta." : "") });
   }
 
   /** Etapa del Verbe y descubrimiento de la naturaleza, explicado para el jugador (2.1). */
