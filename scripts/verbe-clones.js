@@ -25,7 +25,7 @@ export const PROGRESION_SOMBRA = [
   { etapa: 1, dote: "clon-cuerpo-firme", nombre: "Sombra corpórea", nivel: 12, rango: 3, fraccionPG: 0.25, penalizacionCA: 5, grado: -1, clase: false, permanencia: "Puede permanecer hasta el final de la ronda y ejecutar acciones físicas." },
   { etapa: 2, dote: "clon-canalizador", nombre: "Sombra canalizadora", nivel: 13, rango: 3, fraccionPG: 0.4, penalizacionCA: 4, grado: 2, clase: false, permanencia: "Puede gastar su propio Verbe en técnicas de grado 0–2." },
   { etapa: 3, dote: "clon-combatiente", nombre: "Sombra combatiente", nivel: 14, rango: 3, fraccionPG: 0.6, penalizacionCA: 3, grado: 4, clase: false, permanencia: "Puede usar técnicas hasta grado 4 y sostener un combate breve." },
-  { etapa: 4, dote: "clon-verdadero", nombre: "Clon verdadero", nivel: 15, rango: 3, fraccionPG: 0.75, penalizacionCA: 2, grado: 11, clase: true, permanencia: "Cuerpo autónomo ligeramente inferior al original; usa técnicas de Verbe y rasgos de clase con su propia reserva." }
+  { etapa: 4, dote: "clon-verdadero", nombre: "Clon verdadero", nivel: 15, rango: 3, fraccionPG: 0.8, penalizacionCA: 1, grado: 11, clase: true, permanencia: "Cuerpo autónomo ligeramente inferior al original; usa técnicas de Verbe y rasgos de clase con su propia reserva." }
 ];
 export const DOTES_CLON = ["clon-cuerpo-firme", "clon-canalizador", "clon-combatiente", "clon-verdadero", "clon-economico", "clon-multiple", "clon-legion"];
 /** Calcula el escalón real del clon: nivel, rango y dote deben coincidir. */
