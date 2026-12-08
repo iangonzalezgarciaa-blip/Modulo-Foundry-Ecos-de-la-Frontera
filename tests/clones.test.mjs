@@ -78,6 +78,7 @@ test('los recursos de clones verdaderos comparten el saldo menor y solo el cread
   assert.equal(valorRecursoCompartido([0, 2, 3]), 0);
   assert.equal(valorRecursoCompartido([1, 0], { reponer: true, maximo: 5 }), 5);
   assert.equal(valorRecursoCompartido([1, 0], { reponer: false, maximo: 5 }), 0);
+  assert.equal(valorRecursoCompartido([1, 0], { reponer: true }), 0);
   assert.deepEqual(usosCompartidos([{ a: true, b: false }, { a: false, c: true }]), { a: true, b: false, c: true });
   assert.deepEqual(usosCompartidos([{ a: true }, { a: true, b: true }], { reponer: true }), { a: false, b: false });
 });
