@@ -4680,7 +4680,10 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
       requisitos: requisitosVisibles, disparador: disparadorReaccion,
       tiempo: TIEMPO_L[t.t] ?? t.t ?? "Ver ficha", alcance: t.alc ? alcanceL(t.alc, t.area) : "Ver ficha", area: t.area,
       referencia:t.divina&&!dm()?null:t.origen?.nombre,
-      accionesExtra:(!compra && Number(meta.g)<=capacidadReplicas(a) && efectoV(a,"replicas") && Object.values(t.item.system.activities).some(x=>["attack","save","damage","heal"].includes(x.type)) ? `<button type="button" data-action="usarReplica" data-id="${escH(t.id)}" ${Number(e.reservaReplicas)<uso.costo||e.accionReplicaUsada?"disabled":""}>Usar desde réplica</button>`:"") + (["forma-clon-sombra", "forma-clones-masivos"].includes(t.id) ? `<button type="button" data-action="irDotesClon">Ver mejoras del clon y requisitos</button>` : ""),
+      accionesExtra:(!compra && Number(meta.g)<=capacidadReplicas(a) && efectoV(a,"replicas") && Object.values(t.item.system.activities).some(x=>["attack","save","damage","heal"].includes(x.type)) ? `<button type="button" data-action="usarReplica" data-id="${escH(t.id)}" ${Number(e.reservaReplicas)<uso.costo||e.accionReplicaUsada?"disabled":""}>Usar desde réplica</button>`:"")
+        + (!compra ? `<button type="button" data-action="irCultivoTec" data-id="${escH(t.id)}">Mejorar esta técnica</button><button type="button" data-action="irRamasTecnica" data-rama="${escH(t.rama)}">Subir ${escH(nombreRama(t.rama))}</button>` : "")
+        + (dotesRelacionadasTecnica(t).length ? `<button type="button" data-action="irDotesTecnica" data-ids="${escH(dotesRelacionadasTecnica(t).map(d=>d.id).join(","))}">Dotes relacionadas</button>` : "")
+        + (["forma-clon-sombra", "forma-clones-masivos"].includes(t.id) ? `<button type="button" data-action="irDotesClon">Ver mejoras del clon y requisitos</button>` : ""),
       costo: uso.costo, trazos: compra ? t.trazos : null,
       accion: compra ? "aprender" : defensa ? "ficha" : carga ? (mia ? "liberar" : "canalizar") : "usar", boton: compra ? `${r.pideDM && !game.user.isGM ? "Pedir al DM" : "Aprender"} · ${t.trazos} ${t.trazos === 1 ? "Trazo" : "Trazos"}` : defensa ? "Cómo usar esta defensa"
         : carga ? (mia ? `Liberar · carga ${flc.carga}/${flc.max}` : "Canalizar (empieza a cargar)") : "Usar técnica",
