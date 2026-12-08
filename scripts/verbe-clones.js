@@ -19,8 +19,26 @@ export const CLONES = {
   "forma-clon-arena": { copias: 1, pg: 10, ca: 13, tipo: "solido" },
   "forma-clon-madera": { copias: 1, pg: 15, ca: 14, tipo: "solido", nat: "madera" }
 };
-/** Dotes que abaratan los clones (3.5d), en cadena. */
-export const DOTES_CLON = ["clon-economico", "clon-multiple", "clon-legion"];
+/** Progresión de clon de sombra. Los umbrales se comprueban además de la dote: una dote nunca adelanta nivel ni rango. */
+export const PROGRESION_SOMBRA = [
+  { etapa: 0, nombre: "Sombra efímera", nivel: 9, rango: 3, pg: 1, penalizacionCA: 8, grado: -1, clase: false, permanencia: "Un único golpe con arma; desaparece inmediatamente." },
+  { etapa: 1, dote: "clon-cuerpo-firme", nombre: "Sombra corpórea", nivel: 11, rango: 4, fraccionPG: 0.25, penalizacionCA: 5, grado: -1, clase: false, permanencia: "Puede permanecer hasta el final de la ronda y ejecutar acciones físicas." },
+  { etapa: 2, dote: "clon-canalizador", nombre: "Sombra canalizadora", nivel: 13, rango: 4, fraccionPG: 0.4, penalizacionCA: 4, grado: 2, clase: false, permanencia: "Puede gastar su propio Verbe en técnicas de grado 0–2." },
+  { etapa: 3, dote: "clon-combatiente", nombre: "Sombra combatiente", nivel: 14, rango: 5, fraccionPG: 0.6, penalizacionCA: 3, grado: 4, clase: false, permanencia: "Puede usar técnicas hasta grado 4 y sostener un combate breve." },
+  { etapa: 4, dote: "clon-verdadero", nombre: "Clon verdadero", nivel: 15, rango: 5, fraccionPG: 0.75, penalizacionCA: 2, grado: 11, clase: true, permanencia: "Cuerpo autónomo ligeramente inferior al original; usa técnicas de Verbe y rasgos de clase con su propia reserva." }
+];
+export const DOTES_CLON = ["clon-cuerpo-firme", "clon-canalizador", "clon-combatiente", "clon-verdadero", "clon-economico", "clon-multiple", "clon-legion"];
+/** Calcula el escalón real del clon: nivel, rango y dote deben coincidir. */
+export function progresionClon({ nivel = 1, rango = 0, dotes = [], pgMax = 1, ca = 10 } = {}) {
+  const posee = new Set(dotes);
+  let etapa = PROGRESION_SOMBRA[0];
+  for (const x of PROGRESION_SOMBRA.slice(1)) {
+    if (nivel >= x.nivel && rango >= x.rango && posee.has(x.dote)) etapa = x;
+  }
+  const pg = etapa.fraccionPG ? Math.max(1, Math.ceil(Math.max(1, Number(pgMax) || 1) * etapa.fraccionPG)) : etapa.pg;
+  const clase = Math.max(8, (Number(ca) || 10) - etapa.penalizacionCA);
+  return { etapa: etapa.etapa, nombre: etapa.nombre, pg, ca: clase, grado: etapa.grado, clase: etapa.clase, permanencia: etapa.permanencia };
+}
 export const clonDe = meta => CLONES[meta?.id] ?? (meta?.clon ? { copias: 1, pg: 1, tipo: "solido", ...meta.clon } : null);
 
 /** Cuántas copias puede crear como mucho y el Verbe mínimo por copia, según sus dotes y su competencia. */
