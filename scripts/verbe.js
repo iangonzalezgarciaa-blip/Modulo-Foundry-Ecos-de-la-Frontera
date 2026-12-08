@@ -575,6 +575,57 @@ function grupoClonVerdadero(actor) {
     && estado(x)?.clon?.de === creador.uuid && estado(x)?.clon?.progresion?.clase === true);
   return clones.length ? [creador, ...clones] : [];
 }
+
+const USOS_ACCION_CLON = new Map();
+function contextoAccionCompartidaClon(activity) {
+  const actor = activity?.actor ?? activity?.item?.actor ?? activity?.item?.parent;
+  if (!(actor instanceof Actor)) return null;
+  const grupo = grupoClonVerdadero(actor);
+  if (grupo.length < 2) return null;
+  const activation = activity?.activation?.type ?? activity?.system?.activation?.type
+    ?? activity?.item?.system?.activities?.[activity?.id]?.activation?.type
+    ?? activity?.item?.system?.activation?.type;
+  const tipo = ({ action: "accion", bonus: "adicional", reaction: "reaccion" })[activation];
+  return tipo ? { actor, creador: grupo[0], tipo } : null;
+}
+function estadoAccionCompartidaActual(creador) {
+  const combate = game.combat;
+  return estadoAccionesCompartidasClon(estado(creador)?.accionesClon, {
+    combate: combate?.id ?? null, ronda: Number(combate?.round) || 0
+  });
+}
+function avisarAccionClonAgotada(tipo) {
+  const nombre = ({ accion: "la Acción", adicional: "la Acción adicional", reaccion: "la Reacción" })[tipo] ?? "esa acción";
+  avisoUso(`El creador y sus clones verdaderos comparten ${nombre} durante la ronda. Ya se gastó con otro cuerpo; puedes mover este clon, pero no volver a usar esa categoría hasta la próxima ronda.`);
+}
+/** Rechaza el segundo uso de Acción, Acción adicional o Reacción del grupo en una misma ronda. */
+Hooks.on("dnd5e.preUseActivity", activity => {
+  if (!activo() || !game.combat?.started) return;
+  const ctx = contextoAccionCompartidaClon(activity);
+  if (!ctx) return;
+  const { creador, tipo } = ctx;
+  const guardado = estadoAccionCompartidaActual(creador);
+  const memoria = USOS_ACCION_CLON.get(creador.uuid);
+  const actual = memoria?.combate === guardado.combate && memoria?.ronda === guardado.ronda ? memoria : guardado;
+  if (!puedeUsarAccionCompartidaClon(actual, tipo)) {
+    avisarAccionClonAgotada(tipo);
+    return false;
+  }
+});
+/** El consumo confirmado marca el presupuesto compartido y lo persiste en el actor original vía el DM. */
+Hooks.on("dnd5e.postUseActivity", activity => {
+  if (!activo() || !game.combat?.started) return;
+  const ctx = contextoAccionCompartidaClon(activity);
+  if (!ctx) return;
+  const { actor, creador, tipo } = ctx;
+  const guardado = estadoAccionCompartidaActual(creador);
+  const memoria = USOS_ACCION_CLON.get(creador.uuid);
+  const actual = memoria?.combate === guardado.combate && memoria?.ronda === guardado.ronda ? memoria : guardado;
+  const r = consumirAccionCompartidaClon(actual, tipo, actor.name);
+  if (!r.ok) return;
+  USOS_ACCION_CLON.set(creador.uuid, r.estado);
+  alDM({ accion: "capaVAccionClon", actorId: creador.id, tipo, combate: r.estado.combate, ronda: r.estado.ronda, cuerpo: actor.name });
+});
 const cambioRutaRecurso = (cambios, ruta) => Object.keys(cambios ?? {}).some(k => k === ruta || k.startsWith(`${ruta}.`))
   || foundry.utils.getProperty(cambios, ruta) !== undefined;
 const cambioRecursoActor = cambios => cambioRutaRecurso(cambios, "system.spells") || cambioRutaRecurso(cambios, "system.resources");
