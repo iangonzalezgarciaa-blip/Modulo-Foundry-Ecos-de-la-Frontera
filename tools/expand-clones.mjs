@@ -32,7 +32,7 @@ const dotes = [
     texto: 'El clon se convierte en un segundo cuerpo autónomo, ligeramente inferior al original. Puede usar técnicas de Verbe y rasgos de clase, con el Verbe que le hayas transferido; conserva una fracción de tus PG y una CA inferior. Los espacios de conjuro, recursos de clase y usos limitados de objetos se sincronizan con el creador y los demás clones verdaderos.' },
   { id: 'clon-economico', nombre: 'Clones económicos', trazos: 3, cat: 'clones', req: 'Clon de sombra o una técnica de clones', requisitos: { nivel: 11, ramas: { forma: 3 }, dotes: [], tecnicas: ['forma-clon-sombra'], dm: false },
     texto: 'Tus técnicas de clones cuestan 1 Verbe menos y cada clon se conforma con 1 de Verbe (en vez de 2).' },
-  { id: 'clon-multiple', nombre: 'Clones múltiples', trazos: 4, cat: 'clones', req: 'Clones económicos', requisitos: { nivel: 13, ramas: { forma: 3 }, dotes: ['clon-economico'], tecnicas: [], dm: false },
+  { id: 'clon-multiple', nombre: 'Clones múltiples', trazos: 4, cat: 'clones', req: 'Clones económicos y Canalizador umbrío', requisitos: { nivel: 13, ramas: { forma: 3 }, dotes: ['clon-economico','clon-canalizador'], tecnicas: [], dm: false },
     texto: 'Creas una copia más de las que permite tu técnica de clones.' },
   { id: 'clon-legion', nombre: 'Legión', trazos: 6, cat: 'clones', req: 'Clones múltiples y Clon de sombra', requisitos: { nivel: 15, ramas: { forma: 3 }, dotes: ['clon-multiple'], tecnicas: ['forma-clon-sombra'], dm: false },
     texto: 'Con los clones de sombra puedes crear hasta tres clones de sombra, cada uno con al menos 1 de Verbe. La cantidad máxima no elimina los límites de acciones ni el coste de mantener cuerpos reales.' }
