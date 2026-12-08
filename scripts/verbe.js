@@ -5047,7 +5047,27 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
       t.req && !(t.sec === "sangre" && !dm()) ? escH(t.req) : null].filter(Boolean).join(" · ") || "—";
     const f = (k, v) => `<th>${k}</th><td>${v}</td>`;
     const conocida=conoce(a,t.id),uso=previsualizarUso(a,meta);
+    const planAcceso = diagnosticoRequisitosTecnica(a, t, r);
+    const dotesRelacionadas = dotesRelacionadasTecnica(t);
+    const cultivoActual = estado(a)?.cultivos?.[id] ?? { nivel: 0, mejoras: [] };
+    const opcionesMejora = opcionesCultivo(t, cultivoActual, costoUso(a, meta, t.g), {
+      dados: dadosExtra(a, meta), tope: limiteDadosExtra(t.g), minimo: pisoCosto(t.g, D.costo), cdUsada: cdCultivo(a, t, cultivoActual)
+    });
+    const disponiblesMejora = opcionesMejora.filter(x => x.ok);
+    const cultivoHTML = conocida ? `<details class="ecos-verbe-mejora" open><summary>Mejoras personales recomendadas para esta técnica</summary>
+      <p>Estas mejoras se evalúan según sus actividades reales, sus límites y lo que ya has entrenado. Solo las opciones marcadas como disponibles pueden comprarse ahora.</p>
+      ${disponiblesMejora.length ? `<ul>${disponiblesMejora.map(x => `<li><b>${escH(x.nombre)}</b> · ${x.costo} Trazos. Puedes entrenarla desde Cultivo.</li>`).join("")}</ul>` : "<p>No quedan mejoras de cultivo compatibles disponibles para esta técnica. Revisa su progresión, variantes o evolución si corresponde.</p>"}
+      <details><summary>Ver opciones no disponibles y el motivo</summary><ul>${opcionesMejora.filter(x => !x.ok).map(x => `<li><b>${escH(x.nombre)}</b>: ${escH(x.motivo)} ${/límite/i.test(x.motivo) ? "El límite ya se alcanzó; no hay otro requisito que desbloquear." : "Su actividad, alcance, duración o propiedades no permiten esta mejora; no se desbloquea con una dote."}</li>`).join("")}</ul></details>
+      <button type="button" data-action="irCultivoTec" data-id="${escH(id)}">Abrir el entrenamiento de esta técnica</button>
+      ${dotesRelacionadas.length ? `<button type="button" data-action="irDotesTecnica" data-ids="${escH(dotesRelacionadas.map(d => d.id).join(","))}">Ver dotes vinculadas (${dotesRelacionadas.length})</button>` : ""}
+      <button type="button" data-action="irRamasTecnica" data-rama="${escH(t.rama)}">Mejorar ${escH(nombreRama(t.rama))}</button>
+      </details>` : `<section class="ecos-verbe-mejora"><h3>Qué puedes mejorar después</h3><p>Primero debes aprender esta técnica. Cuando esté en tu repertorio, podrás consultar aquí qué mejoras de cultivo son compatibles y qué límites tienen.</p>${dotesRelacionadas.length ? `<button type="button" data-action="irDotesTecnica" data-ids="${escH(dotesRelacionadas.map(d => d.id).join(","))}">Ver dotes que requieren esta técnica (${dotesRelacionadas.length})</button>` : ""}<button type="button" data-action="irRamasTecnica" data-rama="${escH(t.rama)}">Ver cómo subir ${escH(nombreRama(t.rama))}</button></section>`;
+    const bloqueoHTML = !conocida && !r.ok ? guiaBloqueosTecnicaHTML(planAcceso) : "";
+    const dotesHTML = dotesRelacionadas.length ? `<details class="ecos-verbe-mejora"><summary>Dotes que requieren o se vinculan expresamente a esta técnica</summary><ul>${dotesRelacionadas.map(d => `<li><b>${escH(d.nombre)}</b> · ${escH(textoClaro(d.req ?? "Requisitos detallados en su ficha."))}</li>`).join("")}</ul><button type="button" data-action="irDotesTecnica" data-ids="${escH(dotesRelacionadas.map(d => d.id).join(","))}">Abrir estas dotes</button></details>` : "";
     return `<div class="ev-contraste-recursos"><div><b>${t.incl?"Incluida con su Mirada":`Aprender · ${t.trazos} Trazos`}</b><p>${conocida?"Ya está en tu repertorio.":r.ok?(r.probar?"Primero prueba si tu elemento responde.":r.pideDM?"Necesita aprobación del DM.":"Cumples los requisitos de aprendizaje."):escH(textoClaro(r.motivo))}</p></div><div><b>Usar · ${textoCostoControl(uso.costo, derrocheDe(a), ajuste("dadoControl", true))} Verbe al grado base</b>${!conocida?'<p>Primero debes aprenderla. Este precio corresponde a su uso posterior.</p>':D.defensas?.[id]?'<p>Es una defensa: espera su disparador. El coste definitivo depende del ataque recibido.</p>':estadoUsoHTML(uso)}</div></div>
+      ${bloqueoHTML}
+      ${cultivoHTML}
+      ${dotesHTML}
       <h3>Qué hace</h3>${efectoHTML(textoDe(t))}
       <h3>Cómo se usa</h3><p>${escH(resolucionTexto(t))}</p>${D.defensas?.[id]?'<p><b>Defensa reactiva:</b> se elige cuando se ofrece contra una amenaza válida, antes del choque. Conserva los requisitos de objeto, visibilidad y reacción de su ficha. El DM resuelve las posiciones que no se muevan automáticamente.</p>':""}
       <details class="ev-datos-avanzados" open><summary>Qué cuesta y qué necesitas</summary>
