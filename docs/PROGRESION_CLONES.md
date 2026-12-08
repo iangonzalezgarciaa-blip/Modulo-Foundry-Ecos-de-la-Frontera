@@ -4,21 +4,25 @@ Esta progresión sustituye la idea de que el clon de sombra sea una copia comple
 
 | Escalón | Acceso | Perfil | Capacidades |
 |---|---|---|---|
-| Sombra efímera | Nivel 11, Forma Maestro | 1 PG, CA del creador −8 (mínimo 8) | Un único ataque con arma; se disipa al resolverlo. No puede usar técnicas de Verbe ni rasgos de clase. |
-| Sombra corpórea | Nivel 12, Forma Maestro + Cuerpo de sombra | 25 % de los PG máximos del creador, CA −5 | Permanece hasta el final de la ronda y puede realizar acciones físicas. |
-| Sombra canalizadora | Nivel 13 + Canalizador umbrío | 40 % de PG, CA −4 | Puede usar técnicas de Verbe de grado 0–2 con la reserva transferida a su ficha. |
-| Sombra combatiente | Nivel 14 + Combatiente de sombra | 60 % de PG, CA −3 | Puede usar técnicas de Verbe hasta grado 4. |
-| Clon verdadero | Nivel 15 + Clon verdadero | 75 % de PG, CA −2 | Cuerpo autónomo; puede usar técnicas de Verbe y rasgos de clase. El grado máximo sigue limitado por el nivel real del creador. |
+| Sombra efímera | Nivel 11, Forma Maestro (rango 3) | 1 PG, CA del creador −8 (mínimo 8) | Un único ataque con arma; se disipa al resolverlo. No puede usar técnicas de Verbe ni rasgos de clase. |
+| Sombra corpórea | Nivel 12, Forma Maestro + Cuerpo de sombra | 25 % de los PG máximos, CA −5 | Permanece hasta el final de la ronda y puede realizar acciones físicas. |
+| Sombra canalizadora | Nivel 13 + Canalizador umbrío | 40 % de PG, CA −4 | Puede usar técnicas de Verbe de grado 0–2 con el Verbe transferido. |
+| Sombra combatiente | Nivel 15 + Combatiente de sombra | 60 % de PG, CA −3 | Puede usar técnicas de Verbe hasta grado 4. |
+| Sombra veterana | Nivel 16 + Veterano de sombra | 70 % de PG, CA −2 | Puede usar técnicas de Verbe hasta grado 8, pero todavía no copia rasgos de clase. |
+| Clon verdadero | Nivel 18, Forma Legendario (rango 4) + Clon verdadero | 80 % de PG, CA −1 | Segundo cuerpo autónomo; copia técnicas de Verbe y rasgos de clase. Los recursos se comparten. |
+| Clon trascendente | Nivel 20, Forma Mítico (rango 5) + Clon trascendente | 90 % de PG, CA −1 | Casi una copia completa; puede usar técnicas hasta grado 11 y rasgos de clase, sin duplicar recursos. |
 
 ## Dotes asociadas
 
 - **Cuerpo de sombra**: abre el cuerpo persistente.
 - **Canalizador umbrío**: habilita técnicas de Verbe hasta grado 2.
-- **Combatiente de sombra**: amplía el repertorio hasta grado 4.
-- **Clon verdadero**: culminación de la progresión a nivel 15.
+- **Combatiente de sombra**: amplía el repertorio hasta grado 4 en nivel 15.
+- **Veterano de sombra**: abre técnicas hasta grado 8 en nivel 16.
+- **Clon verdadero**: culminación de cuerpo autónomo en nivel 18 y rango Legendario.
+- **Clon trascendente**: culminación Mítica en nivel 20, con acceso a grado 11.
 - **Clones económicos**: reduce el coste de creación y el mínimo de Verbe por copia.
 - **Clones múltiples**: añade una copia al máximo.
-- **Legión**: permite hasta tres clones de sombra. No concede por sí sola acciones ilimitadas.
+- **Legión**: desde nivel 18 y rango Legendario permite hasta tres clones de sombra. No concede por sí sola acciones ilimitadas.
 
 La tarjeta de «Clon de sombra» incluye un acceso directo a Dotes con el filtro «clon». La lista conserva las mejoras que el personaje aún no puede comprar; al abrir cada una, la ficha muestra los requisitos y el motivo del bloqueo.
 
@@ -39,4 +43,4 @@ La tarjeta de «Clon de sombra» incluye un acceso directo a Dotes con el filtro
 3. Verificar dentro de Foundry 13 que los usos de objetos, recursos de clase y espacios de conjuro se sincronizan en ambos sentidos y se reponen correctamente tras descanso.
 4. Ejecutar las pruebas completas de nuevo tras cerrar los cambios y probar creación, uso y disipación en mesa. La validación automatizada no sustituye la prueba manual.
 
-La intención de diseño es que el escalón de nivel 15 se sienta como un segundo combatiente real, ligeramente inferior al original, no como una invocación frágil ni como una copia que duplica gratuitamente todos los recursos.
+La intención de diseño es que el nivel 15 ya tenga un clon combatiente avanzado, que el nivel 18 desbloquee el segundo cuerpo real ligeramente inferior al original y que el nivel 20 alcance la culminación Mítica, sin duplicar gratuitamente recursos.
