@@ -31,7 +31,7 @@ export const PROGRESION_SOMBRA = [
 ];
 /** Valor común de un recurso: el menor saldo evita duplicarlo; solo el descanso del creador repone el grupo. */
 export function valorRecursoCompartido(valores, { reponer = false, maximo = null } = {}) {
-  if (reponer && Number.isFinite(Number(maximo))) return Math.max(0, Number(maximo));
+  if (reponer && maximo != null && Number.isFinite(Number(maximo))) return Math.max(0, Number(maximo));
   const validos = (valores ?? []).map(Number).filter(n => Number.isFinite(n) && n >= 0);
   return validos.length ? Math.min(...validos) : null;
 }
