@@ -4607,7 +4607,8 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
       verTodasTecnicasCultivo() { this.tecnicaSeleccionadaCultivo = null; this.render(); },
       irDotesTecnica(ev, t) { this.filtroDote = { texto: "", solo: false, tipo: "", tecnicas: String(t.dataset.ids ?? "").split(",").filter(Boolean) }; this.pestana = "dotes"; this.abiertos = null; this.render(); },
       quitarFiltroDotes() { this.filtroDote = { texto: "", solo: false, tipo: "", tecnicas: [] }; this.abiertos = null; this.render(); },
-      irRamasTecnica() { this.pestana = "ramas"; this.render(); },
+      irRamasTecnica(ev, t) { this.ramaFoco = String(t.dataset.rama ?? ""); this.pestana = "ramas"; this.render(); },
+      verTodasRamasTecnica() { this.ramaFoco = ""; this.render(); },
       canalizar(ev, t) { correr(this, canalizar(this.actor, t.dataset.id)); },
       liberar() { correr(this, liberarCanalizada(this.actor)); },
       interrumpirCanal() { correr(this, interrumpirCanal(this.actor, game.user.isGM ? "el DM la interrumpe (movimiento forzado u otra causa)" : "la deja")); },
@@ -4977,11 +4978,13 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
     const a = this.actor;
     const e = estado(a);
     const ultimo = ultimoRango();
+    const ramasFiltradas = this.ramaFoco ? D.ramas.filter(r => r.id === this.ramaFoco) : D.ramas;
+    const avisoRamaFoco = this.ramaFoco ? `<p class="ecos-nota">Estás viendo la especialidad vinculada a la técnica que elegiste. <button type="button" data-action="verTodasRamasTecnica">Ver todas las especialidades</button></p>` : "";
     const tabla = `<table class="ecos-verbe-tabla"><tr><th>Rango</th><th>Aprendes técnicas de la rama hasta</th><th>Pide</th><th>Cuesta</th><th>Te da</th></tr>
       ${D.rangos.map((r, i) => `<tr><td><b>${r.nombre}</b></td><td>grado ${r.grado}</td><td>${r.nivel > 1 ? `nivel ${r.nivel}` : "—"}</td>
         <td>${i ? `${r.trazos} Trazo${r.trazos === 1 ? "" : "s"} (${Math.max(0, r.trazos - 1)} en tu rama principal)` : "gratis: toda rama abierta empieza aquí"}</td>
         <td>${i >= 2 ? `${i - 1} dado${i > 2 ? "s" : ""} más en sus técnicas que dañan o curan, y su ${ORD_DON[i - 2].toLowerCase()} don` : "—"}</td></tr>`).join("")}</table>`;
-    const filas = D.ramas.map(r => {
+    const filas = ramasFiltradas.map(r => {
       const vePropia = r.id !== "sangre" || veLinaje(a);
       const abierta = vePropia && ramaAbierta(a, r.id);
       const rg = rangoDe(a, r.id);
@@ -5026,6 +5029,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
     const sigC = D.cerrojos[cerr];
     return `${intro("Cada rama es un tipo de técnica (Forma, Velo, Cuerpo…).", "Tu rango en una rama dice hasta qué grado puedes aprender técnicas de ella. Se sube con Trazos; desde Experto, sus técnicas que dañan o curan tiran dados de más y ganas los dones de la rama.",
       `<p>Tu <b>rama principal</b> empieza en Entrenado gratis, cada rango le cuesta 1 Trazo menos y sus dones llegan un rango antes. Desde la <b>tercera rama</b> que entrenes, cada rango cuesta 1 Trazo más, y desde la <b>quinta</b>, 2 más: conviene especializarse.</p>${tabla}`, "ramas-y-rangos")}
+      ${avisoRamaFoco}
       ${filas}
       ${this.#etapaYNaturaleza()}
       <section class="ev-naturalezas"><h3>Tus elementos</h3><p>${[...natsDe(a)].map(nombreNat).join(", ") || (modoNaturaleza(e) === "visible" ? "Elige tu primera naturaleza en Inicio" : "Aún no descubriste tu naturaleza")}. ${natsDe(a).size >= 2 ? "Las otras naturalezas se cierran en Aprender." : "Tu naturaleza (y la segunda) se descubre entrenando: mira arriba qué te pide."}</p>
