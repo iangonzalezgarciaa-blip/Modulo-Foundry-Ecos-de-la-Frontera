@@ -33,16 +33,19 @@ La tarjeta de «Clon de sombra» incluye un acceso directo a Dotes con el filtro
 - El perfil de cada clon se calcula al crearlo con el nivel, rango Forma, dotes, PG y CA del creador.
 - Antes de Clon verdadero, las fichas solo conservan armas y armaduras: no reciben consumibles, herramientas, conjuros ni rasgos de clase. Ningún clon recibe moneda duplicada.
 - Desde el escalón canalizador se copian las técnicas de Verbe, pero el uso se bloquea por encima del grado permitido.
-- El clon efímero se disipa al completar un ataque con arma cuando está activo midi-qol.
+- El clon efímero se disipa al resolver un ataque con arma, impacte o falle. Midi-QOL usa RollComplete; sin Midi-QOL se usa el hook nativo de ataque de D&D5e. La solicitud de eliminación pasa por el DM y un ataque cancelado no dispara la disipación.
 - Los clones de sombra no reciben más de tres cuerpos por la dote Legión.
-- Clon verdadero copia el repertorio y el equipo del creador, pero no su moneda. Los espacios de conjuro, recursos de clase, cargas y cantidades de consumibles y activaciones de dotes/familia se sincronizan entre el creador y todos sus clones verdaderos: gastar desde cualquier cuerpo reduce el saldo compartido. Un descanso largo del creador repone los usos compartidos.
+- Clon verdadero copia el repertorio y el equipo del creador, pero no su moneda. Cada objeto copiado queda marcado con un identificador único del cuerpo; el sistema rechaza las transferencias por hoja o arrastre para que no se duplique al pasar a otra ficha.\n- Los espacios de conjuro, recursos de clase, cargas y cantidades de consumibles y activaciones de dotes/familia se sincronizan entre el creador y todos sus clones verdaderos: gastar desde cualquier cuerpo reduce el saldo compartido. Un descanso del creador repone los usos compartidos.\n- El creador y sus clones verdaderos comparten por ronda una Acción, una Acción adicional y una Reacción. El primer cuerpo que usa cada categoría la consume para el grupo. El movimiento sigue siendo individual; fuera de combate no se aplica este límite.
 - Los clones elementales y las réplicas sólidas siguen sus reglas anteriores.
 
-## Pendiente antes de dar esta progresión por cerrada
+## Estado de cierre y comprobación manual
 
-1. Resolver la economía de acciones cuando varios clones verdaderos entren en combate, para que la cantidad de fichas no genere acciones gratuitas.
-2. Completar la desaparición automática del clon efímero en mesas sin midi-qol y comprobar el comportamiento de ataques interrumpidos/cancelados.
-3. Verificar dentro de Foundry 13 que los usos de objetos, recursos de clase y espacios de conjuro se sincronizan en ambos sentidos y se reponen correctamente tras descanso.
-4. Ejecutar las pruebas completas de nuevo tras cerrar los cambios y probar creación, uso y disipación en mesa. La validación automatizada no sustituye la prueba manual.
+Los cuatro pendientes de implementación de la revisión anterior tienen ya una solución de código:
+- La economía de acción se comparte entre creador y clones verdaderos por ronda, con un límite para Acción, Acción adicional y Reacción.
+- La sombra efímera se disipa al resolver un ataque con arma tanto con Midi-QOL como con los hooks nativos de ataque de D&D5e; la solicitud de eliminación se delega al DM.
+- El equipo de cada clon lleva un identificador por cuerpo que bloquea su transferencia y evita duplicarlo.
+- La sincronización bidireccional de espacios, recursos, cargas, consumibles y usos de dotes/familia conserva el menor saldo; el descanso del creador es el que repone el grupo.
+
+La batería automatizada cubre la progresión, el coste/cantidad de clones, el presupuesto compartido de acciones y los diagnósticos de acceso. **La validación visual y de mesa en Foundry 13 sigue siendo una comprobación manual**, no un defecto de implementación que pueda certificarse desde CI: requiere abrir el mundo, crear los clones, gastar recursos desde cada cuerpo, avanzar rondas, descansar y comprobar la disipación en los dos modos. No afirmo que esa prueba manual ya se haya ejecutado.
 
 La intención de diseño es que el nivel 15 ya tenga un clon combatiente avanzado, que el nivel 18 desbloquee el segundo cuerpo real ligeramente inferior al original y que el nivel 20 alcance la culminación Mítica, sin duplicar gratuitamente recursos.
