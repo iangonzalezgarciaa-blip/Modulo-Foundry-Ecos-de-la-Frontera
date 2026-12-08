@@ -11,6 +11,8 @@ test('las técnicas de clones existen y los cuerpos elementales pasan al sistema
   assert.equal(clonDe(sombra.item.flags['ecos-frontera'].verbe).tipo, 'sombra');
   assert.equal(clonDe({ id: 'forma-replica-solida' }), null);
   assert.deepEqual(D.dotes.filter(d => d.clonDote).map(d => d.id), ['clon-cuerpo-firme', 'clon-canalizador', 'clon-combatiente', 'clon-verdadero', 'clon-economico', 'clon-multiple', 'clon-legion']);
+  assert.ok(D.categoriasDote.some(c => c.id === 'clones' && c.nombre === 'Clones del Verbe'));
+  assert.ok(D.dotes.filter(d => d.clonDote).every(d => d.cat === 'clones'));
 });
 
 test('copias y Verbe por clon: límites por dotes y por la reserva', () => {
