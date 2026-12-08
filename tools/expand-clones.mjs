@@ -35,7 +35,7 @@ const dotes = [
   { id: 'clon-trascendente', nombre: 'Clon trascendente', trazos: 8, cat: 'clones', req: 'Clon verdadero · Ascensión trascendente · nivel 20 · Forma Mítico', requisitos: { nivel: 20, ramas: { forma: 5 }, dotes: ['clon-verdadero','ascension-trascendente'], tecnicas: ['forma-clon-sombra'], dm: false },
     texto: 'El clon alcanza el 90 % de tus PG y CA −1. Puede usar técnicas de Verbe hasta grado 11 y rasgos de clase; mantiene los recursos compartidos y no crea usos adicionales.' },
   { id: 'clon-economico', nombre: 'Clones económicos', trazos: 3, cat: 'clones', req: 'Clon de sombra · nivel 11 · Forma Maestro', requisitos: { nivel: 11, ramas: { forma: 3 }, dotes: [], tecnicas: ['forma-clon-sombra'], dm: false },
-    texto: 'Tus técnicas de clones cuestan 1 Verbe menos y cada clon se conforma con 1 de Verbe (en vez de 2).' },
+    texto: 'Tus técnicas de clones hasta Sombra veterana cuestan 1 Verbe menos y cada copia puede conformarse con 1 de Verbe (en vez de 2). No reduce el coste de los clones verdaderos o trascendentes.' },
   { id: 'clon-multiple', nombre: 'Clones múltiples', trazos: 4, cat: 'clones', req: 'Clones económicos y Canalizador umbrío · nivel 13 · Forma Maestro', requisitos: { nivel: 13, ramas: { forma: 3 }, dotes: ['clon-economico','clon-canalizador'], tecnicas: [], dm: false },
     texto: 'Creas una copia más de las que permite tu técnica de clones. El límite de cuerpos sigue dependiendo de tu etapa de dominio.' },
   { id: 'clon-legion', nombre: 'Legión', trazos: 6, cat: 'clones', req: 'Clones múltiples y Clon verdadero · nivel 18 · Forma Legendario', requisitos: { nivel: 18, ramas: { forma: 4 }, dotes: ['clon-multiple','clon-verdadero'], tecnicas: ['forma-clon-sombra'], dm: false },
