@@ -3096,9 +3096,7 @@
       "requisitos": {
         "nivel": 1,
         "ramas": {},
-        "dotes": [
-          "clon-economico"
-        ],
+        "dotes": [],
         "tecnicas": [],
         "dm": false
       },
