@@ -12,6 +12,8 @@ Esta progresión sustituye la idea de que el clon de sombra sea una copia comple
 | Clon verdadero | Nivel 18, Forma Legendario (rango 4) + Clon verdadero | 80 % de PG, CA −1 | Segundo cuerpo autónomo; copia técnicas de Verbe y rasgos de clase. Los recursos se comparten. |
 | Clon trascendente | Nivel 20, Forma Mítico (rango 5) + Clon trascendente | 90 % de PG, CA −1 | Casi una copia completa; puede usar técnicas hasta grado 11 y rasgos de clase, sin duplicar recursos. |
 
+**Límite de cuerpos:** las dos primeras etapas permiten 1 clon. Desde Canalizador umbrío, **Clones múltiples** permite 2; la técnica masiva también llega a 2 desde la etapa Combatiente. Solo **Legión**, disponible con Clon verdadero desde nivel 18, eleva el máximo a 3.
+
 ## Dotes asociadas
 
 - **Cuerpo de sombra**: abre el cuerpo persistente.
