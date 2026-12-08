@@ -27,6 +27,12 @@ export const PROGRESION_SOMBRA = [
   { etapa: 3, dote: "clon-combatiente", nombre: "Sombra combatiente", nivel: 14, rango: 3, fraccionPG: 0.6, penalizacionCA: 3, grado: 4, clase: false, permanencia: "Puede usar técnicas hasta grado 4 y sostener un combate breve." },
   { etapa: 4, dote: "clon-verdadero", nombre: "Clon verdadero", nivel: 15, rango: 3, fraccionPG: 0.8, penalizacionCA: 1, grado: 11, clase: true, permanencia: "Cuerpo autónomo ligeramente inferior al original; usa técnicas de Verbe y rasgos de clase con su propia reserva." }
 ];
+/** Valor común de un recurso: el menor saldo evita duplicarlo; solo el descanso del creador repone el grupo. */
+export function valorRecursoCompartido(valores, { reponer = false, maximo = null } = {}) {
+  if (reponer && Number.isFinite(Number(maximo))) return Math.max(0, Number(maximo));
+  const validos = (valores ?? []).map(Number).filter(n => Number.isFinite(n) && n >= 0);
+  return validos.length ? Math.min(...validos) : null;
+}
 export const DOTES_CLON = ["clon-cuerpo-firme", "clon-canalizador", "clon-combatiente", "clon-verdadero", "clon-economico", "clon-multiple", "clon-legion"];
 /** Calcula el escalón real del clon: nivel, rango y dote deben coincidir. */
 export function progresionClon({ nivel = 1, rango = 0, dotes = [], pgMax = 1, ca = 10, gradoMax = 11 } = {}) {
