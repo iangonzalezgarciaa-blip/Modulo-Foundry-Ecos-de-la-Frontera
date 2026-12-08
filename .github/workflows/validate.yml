@@ -41,6 +41,17 @@ jobs:
           name: auditoria-usos-en-escena
           path: docs/AUDITORIA_USOS_EN_ESCENA.md
           if-no-files-found: error
+      - name: Sincronizar informes generados
+        if: github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A docs
+          if ! git diff --cached --quiet; then
+            git commit -m "docs: sync generated audit reports"
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push
+          fi
       - name: Sincronizar vista previa generada
         if: github.event_name == 'push'
         run: |
