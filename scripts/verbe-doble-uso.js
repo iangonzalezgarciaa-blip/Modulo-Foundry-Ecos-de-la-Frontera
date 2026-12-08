@@ -188,7 +188,7 @@ export const IDS_DOBLE_USO = Object.freeze(Object.keys(USOS_TACTICOS));
 
 export function aplicarDobleUso(datos) {
   for (const t of datos?.tecnicas ?? []) {
-    const uso=USOS_TACTICOS[t.id] ?? USOS_TACTICOS_OFENSIVOS[t.id];
+    const uso=t.usoTactico ?? USOS_TACTICOS[t.id] ?? USOS_TACTICOS_OFENSIVOS[t.id];
     if(!uso || !t.item?.system?.description)continue;
     const nota='[APLICACIÓN TÁCTICA]';
     const html=t.item.system.description.value??'';
