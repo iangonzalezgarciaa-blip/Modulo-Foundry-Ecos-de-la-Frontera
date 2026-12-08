@@ -20,20 +20,21 @@ for (const s of tecnicas) {
   const i = D.tecnicas.findIndex(x => x.id === t.id);
   if (i < 0) D.tecnicas.push(t); else D.tecnicas[i] = t;
 }
+if (!D.categoriasDote.some(x => x.id === 'clones')) D.categoriasDote.push({ id: 'clones', nombre: 'Clones del Verbe', texto: 'Mejoras de creación, resistencia, combate y autonomía de tus clones de sombra.' });
 const dotes = [
-  { id: 'clon-cuerpo-firme', nombre: 'Cuerpo de sombra', trazos: 3, cat: 'defensa', req: 'Clon de sombra · nivel 12 · Forma Maestro', requisitos: { nivel: 12, ramas: { forma: 3 }, dotes: [], tecnicas: ['forma-clon-sombra'], dm: false },
+  { id: 'clon-cuerpo-firme', nombre: 'Cuerpo de sombra', trazos: 3, cat: 'clones', req: 'Clon de sombra · nivel 12 · Forma Maestro', requisitos: { nivel: 12, ramas: { forma: 3 }, dotes: [], tecnicas: ['forma-clon-sombra'], dm: false },
     texto: 'Tu clon deja de ser una figura de un solo impacto: soporta una fracción de tu vitalidad y puede permanecer hasta el final de la ronda. Su CA sigue siendo inferior a la tuya.' },
-  { id: 'clon-canalizador', nombre: 'Canalizador umbrío', trazos: 4, cat: 'tecnicas', req: 'Cuerpo de sombra · nivel 13 · Forma Maestro', requisitos: { nivel: 13, ramas: { forma: 3 }, dotes: ['clon-cuerpo-firme'], tecnicas: ['forma-clon-sombra'], dm: false },
+  { id: 'clon-canalizador', nombre: 'Canalizador umbrío', trazos: 4, cat: 'clones', req: 'Cuerpo de sombra · nivel 13 · Forma Maestro', requisitos: { nivel: 13, ramas: { forma: 3 }, dotes: ['clon-cuerpo-firme'], tecnicas: ['forma-clon-sombra'], dm: false },
     texto: 'El clon puede gastar su propia reserva para usar técnicas de Verbe de grado 0–2. No comparte tu reserva ni duplica usos diarios.' },
-  { id: 'clon-combatiente', nombre: 'Combatiente de sombra', trazos: 5, cat: 'tecnicas', req: 'Canalizador umbrío · nivel 14 · Forma Maestro', requisitos: { nivel: 14, ramas: { forma: 3 }, dotes: ['clon-canalizador'], tecnicas: ['forma-clon-sombra'], dm: false },
+  { id: 'clon-combatiente', nombre: 'Combatiente de sombra', trazos: 5, cat: 'clones', req: 'Canalizador umbrío · nivel 14 · Forma Maestro', requisitos: { nivel: 14, ramas: { forma: 3 }, dotes: ['clon-canalizador'], tecnicas: ['forma-clon-sombra'], dm: false },
     texto: 'El clon puede usar técnicas de Verbe hasta grado 4 y mantener un combate breve. Sigue teniendo menos PG y CA que tú.' },
-  { id: 'clon-verdadero', nombre: 'Clon verdadero', trazos: 7, cat: 'culminacion', req: 'Combatiente de sombra · nivel 15 · Forma Maestro', requisitos: { nivel: 15, ramas: { forma: 3 }, dotes: ['clon-combatiente'], tecnicas: ['forma-clon-sombra'], dm: false },
-    texto: 'El clon se convierte en un segundo cuerpo autónomo, ligeramente inferior al original. Puede usar técnicas de Verbe y rasgos de clase, con su propia reserva y límites compartidos de recursos; conserva una fracción de tus PG y una CA inferior.' },
-  { id: 'clon-economico', nombre: 'Clones económicos', trazos: 3, cat: 'tecnicas', req: 'Clon de sombra o una técnica de clones', requisitos: { nivel: 11, ramas: { forma: 3 }, dotes: [], tecnicas: ['forma-clon-sombra'], dm: false },
+  { id: 'clon-verdadero', nombre: 'Clon verdadero', trazos: 7, cat: 'clones', req: 'Combatiente de sombra · nivel 15 · Forma Maestro', requisitos: { nivel: 15, ramas: { forma: 3 }, dotes: ['clon-combatiente'], tecnicas: ['forma-clon-sombra'], dm: false },
+    texto: 'El clon se convierte en un segundo cuerpo autónomo, ligeramente inferior al original. Puede usar técnicas de Verbe y rasgos de clase, con el Verbe que le hayas transferido; conserva una fracción de tus PG y una CA inferior. Los usos limitados de clase siguen siendo compartidos con el creador y el DM debe descontarlos también de su ficha.' },
+  { id: 'clon-economico', nombre: 'Clones económicos', trazos: 3, cat: 'clones', req: 'Clon de sombra o una técnica de clones', requisitos: { nivel: 11, ramas: { forma: 3 }, dotes: [], tecnicas: ['forma-clon-sombra'], dm: false },
     texto: 'Tus técnicas de clones cuestan 1 Verbe menos y cada clon se conforma con 1 de Verbe (en vez de 2).' },
-  { id: 'clon-multiple', nombre: 'Clones múltiples', trazos: 4, cat: 'tecnicas', req: 'Clones económicos', requisitos: { nivel: 13, ramas: { forma: 3 }, dotes: ['clon-economico'], tecnicas: [], dm: false },
+  { id: 'clon-multiple', nombre: 'Clones múltiples', trazos: 4, cat: 'clones', req: 'Clones económicos', requisitos: { nivel: 13, ramas: { forma: 3 }, dotes: ['clon-economico'], tecnicas: [], dm: false },
     texto: 'Creas una copia más de las que permite tu técnica de clones.' },
-  { id: 'clon-legion', nombre: 'Legión', trazos: 6, cat: 'culminacion', req: 'Clones múltiples y Clon de sombra', requisitos: { nivel: 15, ramas: { forma: 3 }, dotes: ['clon-multiple'], tecnicas: ['forma-clon-sombra'], dm: false },
+  { id: 'clon-legion', nombre: 'Legión', trazos: 6, cat: 'clones', req: 'Clones múltiples y Clon de sombra', requisitos: { nivel: 15, ramas: { forma: 3 }, dotes: ['clon-multiple'], tecnicas: ['forma-clon-sombra'], dm: false },
     texto: 'Con los clones de sombra puedes crear hasta tres clones de sombra, cada uno con al menos 1 de Verbe. La cantidad máxima no elimina los límites de acciones ni el coste de mantener cuerpos reales.' }
 ];
 for (const d of dotes) {
