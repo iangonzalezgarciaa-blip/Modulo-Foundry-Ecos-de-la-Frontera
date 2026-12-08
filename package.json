@@ -16,7 +16,8 @@
     "audit:text": "node tools/text-audit.mjs",
     "audit:balance": "node tools/audit-progression.mjs",
     "audit:scene-use": "node tools/audit-scene-use.mjs",
-    "validate:techniques": "node tools/validate-techniques.mjs"
+    "validate:techniques": "node tools/validate-techniques.mjs",
+    "audit:writing": "node tools/audit-redaccion-tecnicas.mjs"
   },
   "engines": {
     "node": ">=22"
