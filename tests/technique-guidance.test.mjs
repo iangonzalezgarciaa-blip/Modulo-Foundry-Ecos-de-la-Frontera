@@ -51,3 +51,15 @@ test('la descripción guiada de Foundry se prepara para cada técnica del catál
     assert.match(html, /Qué cuesta/);
   }
 });
+
+test('el botón de rama lleva a la especialidad concreta y permite volver a todas', async () => {
+  const a = new MockActor(5);
+  const p = panel(a); p.pestana = 'ramas'; p.ramaFoco = 'forma';
+  const concreta = await p._renderHTML();
+  assert.equal((concreta.match(/class="ecos-verbe-rama /g) ?? []).length, 1);
+  assert.match(concreta, /Estás viendo la especialidad vinculada/);
+  assert.match(concreta, /data-action="verTodasRamasTecnica"/);
+  p.ramaFoco = '';
+  const todas = await p._renderHTML();
+  assert.ok((todas.match(/class="ecos-verbe-rama /g) ?? []).length > 1);
+});
