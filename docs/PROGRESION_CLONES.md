@@ -25,11 +25,11 @@ La tarjeta de «Clon de sombra» incluye un acceso directo a Dotes con el filtro
 ## Automatización ya conectada
 
 - El perfil de cada clon se calcula al crearlo con el nivel, rango Forma, dotes, PG y CA del creador.
-- Las fichas iniciales solo conservan equipo; no reciben gratuitamente conjuros, técnicas de Verbe ni rasgos de clase.
+- Antes de Clon verdadero, las fichas solo conservan armas y armaduras: no reciben consumibles, herramientas, conjuros ni rasgos de clase. Ningún clon recibe moneda duplicada.
 - Desde el escalón canalizador se copian las técnicas de Verbe, pero el uso se bloquea por encima del grado permitido.
 - El clon efímero se disipa al completar un ataque con arma cuando está activo midi-qol.
 - Los clones de sombra no reciben más de tres cuerpos por la dote Legión.
-- Los espacios de conjuro, recursos de clase, cargas y cantidades de consumibles y activaciones de dotes/familia se sincronizan entre el creador y todos sus clones verdaderos: gastar desde cualquier cuerpo reduce el saldo compartido. Un descanso largo del creador repone los usos compartidos.
+- Clon verdadero copia el repertorio y el equipo del creador, pero no su moneda. Los espacios de conjuro, recursos de clase, cargas y cantidades de consumibles y activaciones de dotes/familia se sincronizan entre el creador y todos sus clones verdaderos: gastar desde cualquier cuerpo reduce el saldo compartido. Un descanso largo del creador repone los usos compartidos.
 - Los clones elementales y las réplicas sólidas siguen sus reglas anteriores.
 
 ## Pendiente antes de dar esta progresión por cerrada
