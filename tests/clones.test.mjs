@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readCatalog } from '../tools/catalog.mjs';
-import { CLONES, clonDe, limitesClones, repartoClones } from '../scripts/verbe-clones.js';
+import { CLONES, clonDe, limitesClones, repartoClones, PROGRESION_SOMBRA, progresionClon } from '../scripts/verbe-clones.js';
 const D = readCatalog();
 
 test('las técnicas de clones existen y los cuerpos elementales pasan al sistema de fichas propias', () => {
@@ -10,7 +10,7 @@ test('las técnicas de clones existen y los cuerpos elementales pasan al sistema
   assert.equal(sombra.rara, true); assert.equal(sombra.g, 5);
   assert.equal(clonDe(sombra.item.flags['ecos-frontera'].verbe).tipo, 'sombra');
   assert.equal(clonDe({ id: 'forma-replica-solida' }), null);
-  assert.deepEqual(D.dotes.filter(d => d.clonDote).map(d => d.id), ['clon-economico', 'clon-multiple', 'clon-legion']);
+  assert.deepEqual(D.dotes.filter(d => d.clonDote).map(d => d.id), ['clon-cuerpo-firme', 'clon-canalizador', 'clon-combatiente', 'clon-verdadero', 'clon-economico', 'clon-multiple', 'clon-legion']);
 });
 
 test('copias y Verbe por clon: límites por dotes y por la reserva', () => {
@@ -62,4 +62,16 @@ test("3.39 · el entrenamiento de los clones cuenta días con tope diario", asyn
   assert.deepEqual(usarBancoClones(3, 2), { usa: 2, queda: 1, faltan: 0 });
   assert.deepEqual(usarBancoClones(1, 2.5), { usa: 1, queda: 0, faltan: 1.5 });
   assert.equal(usarBancoClones(0, 4).usa, 0);
+});
+
+test('progresión de clones: nivel, rango y dote deben coincidir', () => {
+  assert.equal(PROGRESION_SOMBRA.at(-1).nivel, 15);
+  const base = progresionClon({ nivel: 15, rango: 5, dotes: [], pgMax: 80, ca: 18 });
+  assert.deepEqual(base, { etapa: 0, nombre: 'Sombra efímera', pg: 1, ca: 8, grado: -1, clase: false, permanencia: 'Un único golpe con arma; desaparece inmediatamente.' });
+  const sinRango = progresionClon({ nivel: 15, rango: 3, dotes: ['clon-cuerpo-firme','clon-canalizador','clon-combatiente','clon-verdadero'], pgMax: 80, ca: 18 });
+  assert.equal(sinRango.etapa, 0);
+  const medio = progresionClon({ nivel: 13, rango: 4, dotes: ['clon-cuerpo-firme','clon-canalizador'], pgMax: 80, ca: 18 });
+  assert.equal(medio.etapa, 2); assert.equal(medio.pg, 32); assert.equal(medio.ca, 14); assert.equal(medio.grado, 2);
+  const maximo = progresionClon({ nivel: 15, rango: 5, dotes: ['clon-cuerpo-firme','clon-canalizador','clon-combatiente','clon-verdadero'], pgMax: 80, ca: 18 });
+  assert.equal(maximo.etapa, 4); assert.equal(maximo.pg, 60); assert.equal(maximo.ca, 16); assert.equal(maximo.clase, true);
 });
