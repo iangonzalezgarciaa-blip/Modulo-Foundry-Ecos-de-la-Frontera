@@ -38,3 +38,16 @@ test('cada técnica aprendida ofrece un acceso directo a cultivar o mejorar su p
   assert.match(html, /data-action="irCultivoTec" data-id="fuego-aliento"/);
   assert.match(html, /data-action="irRamasTecnica"/);
 });
+
+test('la descripción guiada de Foundry se prepara para cada técnica del catálogo, no solo grado 0–1', () => {
+  assert.equal(D.tecnicas.filter(t => t.item?.system).length, D.tecnicas.length,
+    'Cada entrada del catálogo debe tener una ficha de item.');
+  for (const t of D.tecnicas) {
+    const html = t.item.system.description.value;
+    assert.match(html, /Qué es/);
+    assert.match(html, /Aspecto/);
+    assert.match(html, /Qué hace/);
+    assert.match(html, /Cómo se usa/);
+    assert.match(html, /Qué cuesta/);
+  }
+});
