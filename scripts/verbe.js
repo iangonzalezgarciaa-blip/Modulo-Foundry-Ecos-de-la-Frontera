@@ -28,7 +28,7 @@ import { aplicarNombresMundo, nombresDelMundo } from "./nombres-mundo.js";
 import { tramoReserva, tramoFuerza, tramoVida, queVe } from "./verbe-lectura.js";
 import { cargaDe, bonoCarga, cdInterrupcion, textoCarga } from "./verbe-canalizar.js";
 import { botonDeshacer } from "./deshacer.js";
-import { clonDe, limitesClones, repartoClones, progresionClon, valorRecursoCompartido, usosCompartidos, creditoEntrenamiento, usarBancoClones, HORAS_DIA_ENTRENO } from "./verbe-clones.js";
+import { clonDe, limitesClones, repartoClones, progresionClon, valorRecursoCompartido, usosCompartidos, creditoEntrenamiento, usarBancoClones, HORAS_DIA_ENTRENO, estadoAccionesCompartidasClon, puedeUsarAccionCompartidaClon, consumirAccionCompartidaClon } from "./verbe-clones.js";
 import { iconoTecnica, iconoDote, esGenerico } from "./verbe-iconos.js";
 import { ventanaLinaje, linajeDeEleccion, pasosOjo } from "./linaje-diario.js";
 import { linajePortador, LINAJE_ALA } from "./sangre-sosten.js";
