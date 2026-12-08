@@ -4,13 +4,13 @@ import { construirShinobi } from './build-shinobi.mjs';
 import { NIVEL_GRADO, etapaGrado } from '../scripts/verbe-progression.js';
 const D = readCatalog();
 const tecnicas = [
-  { id: 'forma-clon-sombra', nombre: 'Clon de sombra', g: 5, rara: true, texto: 'Partes tu Verbe y lo haces cuerpo: aparece una copia tuya de 1 PG, de Verbe puro, que piensa como tú y puede usar tus técnicas con el Verbe que le das. Si la destruyen, ese Verbe se pierde; si la disipas, te vuelve lo que le quede y recuerdas lo que vivió. Es una técnica rara: pocos la aprenden.' },
-  { id: 'forma-clones-masivos', nombre: 'Legión de sombras', g: 8, rara: true, previa: 'forma-clon-sombra', texto: 'Igual que Clon de sombra, pero partes tu Verbe en muchas copias a la vez (hasta cinco; muchas más con la dote Legión). Cada una tiene 1 PG y el Verbe que le das. Al disiparse todas, sus recuerdos llegan juntos y pesan.' }
+  { id: 'forma-clon-sombra', nombre: 'Clon de sombra', g: 5, rara: true, texto: 'Partes tu Verbe y lo haces cuerpo: aparece una copia tuya de 1 PG y CA baja. En su forma inicial solo puede ejecutar un ataque con arma y se disipa al resolverlo. Las dotes Cuerpo de sombra, Canalizador umbrío, Combatiente de sombra y Clon verdadero desarrollan su resistencia, autonomía y acceso progresivo a tus técnicas y rasgos de clase. Si la destruyen, el Verbe que le diste se pierde; si la disipas, te vuelve lo que le quede y recuerdas lo que vivió. Es una técnica rara: pocos la aprenden.' },
+  { id: 'forma-clones-masivos', nombre: 'Legión de sombras', g: 8, rara: true, previa: 'forma-clon-sombra', texto: 'Igual que Clon de sombra, pero divides tu Verbe en varias copias a la vez. El máximo depende de tu etapa de dominio y de las dotes de clones; cada copia usa el perfil que hayas desbloqueado. Al disiparse, sus recuerdos llegan juntos y pesan.' }
 ];
 for (const s of tecnicas) {
   const t = construirShinobi({ ...s, rama: 'forma', t: 'A', tipo: 'utility', alcance: 0, duracion: 600, conc: false, gestos: true,
     origen: 'Clones del Verbe', fuente: 'Creación original de la campaña.',
-    limite: 'Al usarla eliges cuántas copias y cuánto Verbe le das a cada una (lo que le das sale de tu reserva). Cada copia es una ficha con 1 PG. No da experiencia: solo recuerdos.',
+    limite: 'Al usarla eliges cuántas copias y cuánto Verbe le das a cada una (lo que le das sale de tu reserva). Cada copia es una ficha con el perfil que permitan tu nivel, rango y dotes (la forma inicial tiene 1 PG y CA baja). No da experiencia: solo recuerdos.',
     manual: 'Al usarla se abre una ventana para elegir copias y Verbe; el DM crea las fichas y los tokens junto a ti.' }, D);
   const m = t.item.flags['ecos-frontera'].verbe;
   delete m.shinobi; m.clon = { tipo: 'sombra' }; t.clonNuevo = true;
