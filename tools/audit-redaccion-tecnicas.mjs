@@ -2,15 +2,16 @@
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { readCatalog } from './catalog.mjs';
+import { textoClaro, resolucionTexto, queEsTexto, aspectoTexto } from '../scripts/verbe-reading.js';
 
 const AMBIGUAS = [
   ['referente-vago', /\b(?:lo anterior|lo mismo|dicho efecto|esa cosa|esto(?: último)?|aquello|como antes|igual que arriba)\b/i,
     'Referencia que puede depender de otro párrafo o de una ficha distinta. Nombra el objetivo o el efecto por su nombre.'],
-  ['cantidad-imprecisa', /\b(?:varios|varias|algunos|algunas|muchos|muchas|pocos|pocas|cerca|cercano|cercana|lejos|un rato|un momento|durante un tiempo|suficiente|adecuado|adecuada|normal|habitual)\b/i,
+  ['cantidad-imprecisa', /\b(?:varios|varias|algunos|algunas|muchos|muchas|pocos|pocas|cerca|lejos|un rato|un momento|durante un tiempo|suficiente|adecuado|adecuada)\b/i,
     'Cantidad, distancia o duración imprecisa. Comprueba si la ficha fija una cifra, unidad o condición verificable.'],
   ['expresion-abierta', /\b(?:etc\.?|y demás|lo que sea|cuando corresponda|según convenga|a discreción)\b/i,
     'Expresión abierta que puede dejar el alcance a interpretación. Especifica quién decide y qué límites tiene.'],
-  ['marcador-pendiente', /\b(?:TODO|TBD|PENDIENTE|POR DEFINIR|A DEFINIR|PLACEHOLDER)\b/i,
+  ['marcador-pendiente', /\b(?:TODO|TBD|PENDIENTE|POR DEFINIR|A DEFINIR|PLACEHOLDER)\b/,
     'Hay un marcador de trabajo o una frase pendiente de definición.']
 ];
 const limpiar = x => String(x ?? '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
@@ -20,7 +21,9 @@ const idTecnica = t => t.id ?? t.item?._id ?? '(sin-id)';
 
 export function auditarRedaccionTecnica(t) {
   const issues = [];
-  const raw = limpiar(t?.textoJ ?? t?.texto ?? t?.e ?? '');
+  const raw = limpiar(textoClaro(t?.textoJ ?? t?.texto ?? t?.e ?? ''));
+  const guia = limpiar([resolucionTexto(t), queEsTexto(t), aspectoTexto(t)].join(' '));
+  const legible = `${raw} ${guia}`;
   const desc = limpiar(t?.item?.system?.description?.value ?? '');
   const sys = t?.item?.system ?? {};
   const acts = Object.values(sys.activities ?? {});
@@ -41,16 +44,16 @@ export function auditarRedaccionTecnica(t) {
 
   const esReaccion = t?.t === 'R' || sys.activation?.type === 'reaction';
   const disparador = String(sys.activation?.condition ?? t?.disparador ?? t?.trigger ?? '');
-  if (esReaccion && !disparador.trim() && !/\b(cuando|siempre que|al recibir|al ser|antes de|en respuesta a|cuando alguien)\b/i.test(raw))
+  if (esReaccion && !disparador.trim() && !/\b(cuando|siempre que|al recibir|al ser|antes de|en respuesta a|cuando alguien)\b/i.test(legible))
     add('reaccion-sin-disparador', 'La técnica se activa como reacción, pero el texto no declara claramente qué evento permite usarla.');
 
-  if (acts.length > 1 && !/elige|escoge|selecciona|actividad/i.test(raw))
+  if (acts.length > 1 && !/elige|escoge|selecciona|actividad/i.test(legible))
     add('varias-actividades-no-explicadas', 'La ficha tiene varias actividades y el texto no guía al jugador para elegir cuál resolver.');
 
-  if (acts.some(a => a.type === 'save') && !/\b(salvaci[oó]n|salva|CD|dificultad|supera|falla|fallo)\b/i.test(raw))
+  if (acts.some(a => a.type === 'save') && !/\b(salvaci[oó]n|salva|CD|dificultad|supera|falla|fallo)\b/i.test(legible))
     add('salvacion-no-explicada', 'Hay una actividad de salvación, pero la descripción base no explica qué se tira ni qué distingue el éxito del fallo.');
 
-  if (acts.some(a => a.type === 'attack') && !/\b(ataque|impact|CA|armadura|acierta|acertar|golpea)\b/i.test(raw))
+  if (acts.some(a => a.type === 'attack') && !/\b(ataque|impact|CA|armadura|acierta|acertar|golpea)\b/i.test(legible))
     add('ataque-no-explicado', 'Hay una actividad de ataque, pero la descripción base no explica cómo se determina si alcanza al objetivo.');
 
   if (acts.some(a => a.type === 'heal') && !/\b(cura|curaci[oó]n|recupera|puntos de vida|PG)\b/i.test(raw))
@@ -104,7 +107,7 @@ export function generarInformeRedaccion(D, version) {
     `- Sin alertas heurísticas detectadas: **${r.sinAlertas}**.`,
     `- Errores estructurales detectados por este informe: **${r.errores}**; avisos para lectura editorial: **${r.alertas}**.`,
     '',
-    'Este informe revisa las 953 (o el total vigente del catálogo) con las mismas reglas automáticas: texto base, cierres de frase, referencias imprecisas, expresiones abiertas, reacción y disparador, lenguaje de ataque/salvación/curación, varias actividades y coherencia de los datos de alcance, activación, duración y área. No altera el texto ni las reglas.',
+    `Este informe revisa las ${r.total} técnicas del catálogo con las mismas reglas automáticas: texto base, cierres de frase, referencias imprecisas, expresiones abiertas, reacción y disparador, lenguaje de ataque/salvación/curación, varias actividades y coherencia de los datos de alcance, activación, duración y área. La lectura de ataque y salvación tiene en cuenta también la explicación que se muestra al jugador. No altera reglas ni valores mecánicos.`,
     '',
     '**Límite importante:** «Sin alertas heurísticas» no significa «aprobada por una persona». Una auditoría semántica final debe comprobar que cada descripción identifica sujeto, objetivo, disparador, acción, tirada, resultado, duración y límites en el contexto de campaña. Este informe deja una fila por técnica para que esa lectura se pueda realizar sin omitir entradas.',
     '',
