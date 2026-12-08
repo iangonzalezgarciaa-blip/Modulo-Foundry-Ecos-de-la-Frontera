@@ -472,6 +472,15 @@ async function crearClones(creador, d) {
   const datos = Array.from({ length: ok.copias }, (_, i) => {
     const x = foundry.utils.deepClone(base);
     x.name = `Clon de ${creador.name}${ok.copias > 1 ? ` ${i + 1}` : ""}`;
+    // Hasta la culminación, un clon no hereda gratuitamente conjuros, dotes ni rasgos de clase.
+    // En el escalón canalizador solo conserva las técnicas del Verbe; el cuerpo verdadero sí copia la ficha completa.
+    if (progresion && progresion.etapa < 4) {
+      x.items = (x.items ?? []).filter(item => {
+        const equipo = ["weapon", "equipment", "loot", "container", "backpack"].includes(item.type);
+        const tecnicaVerbe = !!item.flags?.[MOD]?.[F];
+        return equipo || (progresion.etapa >= 2 && tecnicaVerbe);
+      });
+    }
     for (const [k, v] of Object.entries({ ...sistema.datosPg(c.pg, { max: c.pg, temp: 0 }), ...(c.ca ? sistema.datosCaFija(c.ca) : {}) })) foundry.utils.setProperty(x, k, v);
     const v = foundry.utils.deepClone(x.flags?.[MOD]?.[F] ?? {});
     Object.assign(v, { valor: ok.verbe, compras: [], historial: [`Clon de ${creador.name}`], clon: { de: creador.uuid, deNombre: creador.name, tecnica: d.tecnica, verbe: ok.verbe, nonce, creado: Date.now(), creadoMundo: Number(game.time?.worldTime) || 0, registro: [], ...(progresion ? { progresion } : {}) } });
@@ -545,6 +554,15 @@ export async function disiparClon(clon, { destruido = false } = {}) {
   await clon.delete();
   return true;
 }
+// Un clon efímero se disipa después de resolver su único ataque con arma.
+Hooks.on("midi-qol.RollComplete", async workflow => {
+  const actor = workflow?.actor;
+  if (!esClon(actor) || Number(estado(actor)?.clon?.progresion?.etapa) !== 0) return;
+  if (!workflow.attackRoll || workflow.item?.type !== "weapon") return;
+  try { await disiparClon(actor, { destruido: false }); }
+  catch (err) { console.error(`${MOD} | disipar clon efímero`, err); }
+});
+
 export async function revisarSangres() {
   if (!soyGM() || !D) return [];
   const conflictos = [];
@@ -1125,6 +1143,11 @@ export async function usarTecnica(actor, id, { replica = false } = {}) {
   if (!item) return rechazar("Primero debes aprender esa técnica.");
   if (D.defensas?.[id]) return rechazar("Esta defensa se ofrece cuando recibes un ataque con midi-qol. Sin esa integración, acuerda el uso y el coste con el DM antes de resolver el golpe.");
   const meta = item.getFlag(MOD, F);
+  if (esClon(actor)) {
+    const perfil = estado(actor)?.clon?.progresion;
+    const maxGrado = Number(perfil?.grado ?? -1);
+    if (Number(meta.g) > maxGrado) return rechazar("Este clon aún no ha desarrollado la capacidad para canalizar una técnica de ese grado.");
+  }
   const estadoUso = previsualizarUso(actor, meta,Number(meta.g)||0,{replica});
   if (!estadoUso.ok) return rechazar(estadoUso.motivo);
   const fuente = item.system?.activities;
@@ -4496,7 +4519,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
     const cupos=cuotasPoder(nivelDe(a),dotesActivas(a)),gastados=estado(a).cuotasPoder??{};
     return `${cupos.mayores?`<details class="ev-limites-poder"><summary>Usos altos que te quedan hasta el próximo Descanso Largo</summary><ul><li>Grados 6–8: <b>${Math.max(0,cupos.mayores-(gastados.mayores||0))} de ${cupos.mayores}</b> usos compartidos.</li><li>Grados 9–11: <b>${Math.max(0,cupos.culminaciones-(gastados.culminaciones||0))} de ${cupos.culminaciones}</b> usos compartidos.</li>${cupos.trascendentes?`<li>Dentro de los anteriores, grado 11: <b>${Math.max(0,cupos.trascendentes-(gastados.trascendentes||0))} de ${cupos.trascendentes}</b>.</li>`:""}</ul><p>También cuenta el grado elegido al elevar una técnica. Cada técnica alta conserva su propio uso por Largo. Cambiar de técnica no devuelve usos compartidos.</p></details>`:""}${efectoV(a,"replicas")?`<div class="ev-instruccion"><span><b>Reserva repartida en réplicas: ${Number(estado(a).reservaReplicas)||0} Verbe</b>Una acción ofensiva conjunta por turno. «Usar desde réplica» gasta ese saldo y solo admite grado 0–${capacidadReplicas(a)}. Al disipar, se pierde el saldo restante.</span><button type="button" data-action="cerrarReplicas">Disipar réplicas</button></div>`:""}${avisosJugadorHTML(a)}<div class="ev-titulo-pagina"><div><span class="ev-kicker">TU REPERTORIO</span><h2>¿Qué quieres hacer?</h2><p>Usa una técnica desde aquí. Se abrirá la ventana de uso. Comprueba el grado y el gasto antes de confirmar.</p></div><span class="ev-contador">${conocidas.length} conocidas</span></div>
       <div class="ev-instruccion"><i class="fa-solid fa-crosshairs" aria-hidden="true"></i><span><b>Si afecta a otro, marca su token antes de usarla.</b> El alcance y las condiciones de cada técnica siguen contando.</span></div>
-      ${esClon(a) ? `<p class="ev-aviso">Eres <b>un clon de ${escH(estado(a).clon.deNombre)}</b>: ${sistema.pg(a).valor} PG y ${estado(a).valor} Verbe. Si te destruyen, ese Verbe se pierde. <button type="button" data-action="disiparClon">Disiparme (vuelve mi Verbe)</button></p>` : ""}
+      ${esClon(a) ? `<p class="ev-aviso">Eres <b>${escH(estado(a).clon.progresion?.nombre ?? "un clon")} de ${escH(estado(a).clon.deNombre)}</b>: ${sistema.pg(a).valor} PG y ${estado(a).valor} Verbe. ${escH(estado(a).clon.progresion?.permanencia ?? "Tu capacidad depende de las dotes de tu creador.")} Si te destruyen, ese Verbe se pierde. <button type="button" data-action="disiparClon">Disiparme (vuelve mi Verbe)</button></p>` : ""}
       ${(() => { const mios = (game.actors ?? []).filter(x => esClon(x) && estado(x).clon.de === a.uuid); return mios.length ? `<p class="ev-aviso">Tienes ${mios.length} clon${mios.length > 1 ? "es" : ""}: ${mios.map(x => `${escH(x.name)} (${estado(x).valor} Verbe) <button type="button" data-action="disiparClon" data-uuid="${x.uuid}">Disipar</button>`).join(" · ")}</p>` : ""; })()}
       ${(() => { const ec = estado(a)?.entrenoClon; return ec?.banco || ec?.horas ? `<p class="ecos-nota">Entrenamiento de tus clones: <b>${Number(ec.banco) || 0} día${Number(ec.banco) === 1 ? "" : "s"}</b> guardados${ec.horas ? ` y ${ec.horas} h sueltas` : ""}. Se gastan solos en tu próxima técnica o cultivo.</p>` : ""; })()}
       ${efectoCanal(a) ? `<p class="ev-aviso"><b>Canalizando ${escH(itemsDe(a, efectoCanal(a).getFlag(MOD, F).canalizar.id)[0]?.name ?? "")}</b> · carga ${efectoCanal(a).getFlag(MOD, F).canalizar.carga}/${efectoCanal(a).getFlag(MOD, F).canalizar.max}. Velocidad 0, sin reacciones ni choques. <button type="button" data-action="interrumpirCanal">Dejar de canalizar</button></p>` : ""}
