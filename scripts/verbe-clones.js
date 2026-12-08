@@ -29,7 +29,7 @@ export const PROGRESION_SOMBRA = [
 ];
 export const DOTES_CLON = ["clon-cuerpo-firme", "clon-canalizador", "clon-combatiente", "clon-verdadero", "clon-economico", "clon-multiple", "clon-legion"];
 /** Calcula el escalón real del clon: nivel, rango y dote deben coincidir. */
-export function progresionClon({ nivel = 1, rango = 0, dotes = [], pgMax = 1, ca = 10 } = {}) {
+export function progresionClon({ nivel = 1, rango = 0, dotes = [], pgMax = 1, ca = 10, gradoMax = 11 } = {}) {
   const posee = new Set(dotes);
   let etapa = PROGRESION_SOMBRA[0];
   for (const x of PROGRESION_SOMBRA.slice(1)) {
@@ -37,7 +37,7 @@ export function progresionClon({ nivel = 1, rango = 0, dotes = [], pgMax = 1, ca
   }
   const pg = etapa.fraccionPG ? Math.max(1, Math.ceil(Math.max(1, Number(pgMax) || 1) * etapa.fraccionPG)) : etapa.pg;
   const clase = Math.max(8, (Number(ca) || 10) - etapa.penalizacionCA);
-  return { etapa: etapa.etapa, nombre: etapa.nombre, pg, ca: clase, grado: etapa.grado, clase: etapa.clase, permanencia: etapa.permanencia };
+  return { etapa: etapa.etapa, nombre: etapa.nombre, pg, ca: clase, grado: etapa.grado < 0 ? -1 : Math.min(etapa.grado, Number(gradoMax) || 0), clase: etapa.clase, permanencia: etapa.permanencia };
 }
 export const clonDe = meta => CLONES[meta?.id] ?? (meta?.clon ? { copias: 1, pg: 1, tipo: "solido", ...meta.clon } : null);
 
