@@ -19,6 +19,7 @@ jobs:
           git add data/verbe.txt data/reliquias.txt docs/REPERTORIO_SHINOBI.json docs/REPERTORIO_3.0.md docs/DOTES_Y_OBTENCION.json docs/PANTEON_3.2.md docs/RELIQUIAS_3.2.md docs/IDENTIDAD_NIMERIOS_3.3.md docs/MEMORIA_NIMERIOS_3.4.md
           if ! git diff --cached --quiet; then
             git commit -m "build: sync generated catalog"
+            git pull --rebase origin "$GITHUB_REF_NAME"
             git push
           fi
       - run: git diff --exit-code -- data/verbe.txt data/reliquias.txt docs/REPERTORIO_SHINOBI.json docs/REPERTORIO_3.0.md docs/DOTES_Y_OBTENCION.json docs/PANTEON_3.2.md docs/RELIQUIAS_3.2.md docs/IDENTIDAD_NIMERIOS_3.3.md docs/MEMORIA_NIMERIOS_3.4.md
