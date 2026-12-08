@@ -72,11 +72,13 @@ test("3.39 · el entrenamiento de los clones cuenta días con tope diario", asyn
 });
 
 test('los recursos de clones verdaderos comparten el saldo menor y solo el creador los repone', async () => {
-  const { valorRecursoCompartido } = await import('../scripts/verbe-clones.js');
+  const { valorRecursoCompartido, usosCompartidos } = await import('../scripts/verbe-clones.js');
   assert.equal(valorRecursoCompartido([4, 2, 3]), 2);
   assert.equal(valorRecursoCompartido([0, 2, 3]), 0);
   assert.equal(valorRecursoCompartido([1, 0], { reponer: true, maximo: 5 }), 5);
   assert.equal(valorRecursoCompartido([1, 0], { reponer: false, maximo: 5 }), 0);
+  assert.deepEqual(usosCompartidos([{ a: true, b: false }, { a: false, c: true }]), { a: true, b: false, c: true });
+  assert.deepEqual(usosCompartidos([{ a: true }, { a: true, b: true }], { reponer: true }), { a: false, b: false });
 });
 test('progresión de clones: nivel, rango y dote deben coincidir', () => {
   assert.equal(PROGRESION_SOMBRA.at(-1).nivel, 15);
