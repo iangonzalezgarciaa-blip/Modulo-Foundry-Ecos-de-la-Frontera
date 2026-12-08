@@ -4,7 +4,7 @@ import { construirShinobi } from './build-shinobi.mjs';
 import { NIVEL_GRADO, etapaGrado } from '../scripts/verbe-progression.js';
 const D = readCatalog();
 const tecnicas = [
-  { id: 'forma-clon-sombra', nombre: 'Clon de sombra', g: 5, rara: true, texto: 'Partes tu Verbe y lo haces cuerpo: aparece una copia tuya de 1 PG y CA baja. En su forma inicial solo puede ejecutar un ataque con arma y se disipa al resolverlo. Las dotes Cuerpo de sombra, Canalizador umbrío, Combatiente de sombra y Clon verdadero desarrollan su resistencia, autonomía y acceso progresivo a tus técnicas y rasgos de clase. Si la destruyen, el Verbe que le diste se pierde; si la disipas, te vuelve lo que le quede y recuerdas lo que vivió. Es una técnica rara: pocos la aprenden.' },
+  { id: 'forma-clon-sombra', nombre: 'Clon de sombra', g: 5, rara: true, texto: 'Partes tu Verbe y lo haces cuerpo: aparece una copia tuya de 1 PG y CA baja. En su forma inicial solo puede ejecutar un ataque con arma y se disipa al resolverlo. Las dotes Cuerpo de sombra, Canalizador umbrío, Combatiente de sombra, Veterano de sombra, Clon verdadero y Clon trascendente desarrollan su resistencia, autonomía y acceso progresivo a tus técnicas y rasgos de clase. Si la destruyen, el Verbe que le diste se pierde; si la disipas, te vuelve lo que le quede y recuerdas lo que vivió. Es una técnica rara: pocos la aprenden.' },
   { id: 'forma-clones-masivos', nombre: 'Legión de sombras', g: 8, rara: true, previa: 'forma-clon-sombra', texto: 'Igual que Clon de sombra, pero divides tu Verbe en varias copias a la vez. El máximo depende de tu etapa de dominio y de las dotes de clones; cada copia usa el perfil que hayas desbloqueado. Al disiparse, sus recuerdos llegan juntos y pesan.' }
 ];
 for (const s of tecnicas) {
