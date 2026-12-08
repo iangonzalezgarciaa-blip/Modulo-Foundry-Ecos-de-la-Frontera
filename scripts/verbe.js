@@ -1120,6 +1120,105 @@ export function requisitos(actor, tec) {
   return { ok: true, probar, pideDM };
 }
 
+/** Convierte cada bloqueo de una técnica en una explicación accionable para el jugador. */
+function comoConseguirRequisitoTecnica(actor, tec, motivo, tipo = "") {
+  const m = String(motivo ?? "").toLowerCase();
+  if (tipo === "nivel" || /pide nivel|grado .*pide nivel/.test(m))
+    return "Sube de nivel mediante la experiencia y el avance normal de la campaña. El grado de la técnica también exige cumplir su nivel mínimo.";
+  if (tipo === "rango" || /pide .* en .*|rango/.test(m))
+    return "Abre Mejorar → Especialidades y entrena el rango de esta rama. Necesitas el nivel y los Trazos del siguiente rango; el panel indica el coste.";
+  if (tipo === "rama" || /rama .*pide|rama .*cerrada/.test(m))
+    return "Abre Mejorar → Especialidades. Si es una rama de herencia, Mirada, pacto o sangre, el DM debe conceder primero el origen que permite abrirla.";
+  if (tipo === "naturaleza" || /naturaleza|elemento/.test(m))
+    return "Ve a Mejorar → Tus elementos y completa el entrenamiento de descubrimiento con las tiradas de Control del Verbe que indica esa sección.";
+  if (tipo === "combinacion" || /combinaci[oó]n/.test(m))
+    return "Domina primero las naturalezas que forman la combinación y consigue la dote que permite combinar elementos. Después elige la combinación en Mejorar → Tus elementos.";
+  if (tipo === "dote" || /senda|ascensi[oó]n|dote/.test(m))
+    return "Abre Mejorar → Dotes. Busca la dote indicada y revisa sus propios requisitos. Las Sendas se avanzan por etapas; las Ascensiones requieren la prueba y concesión del DM.";
+  if (tipo === "tecnica" || /primero aprende|pide saber/.test(m))
+    return "Abre Aprender técnicas, busca la técnica previa indicada y aprende o estudia esa técnica antes de volver a esta.";
+  if (tipo === "trazos" || /trazos/.test(m))
+    return "Obtén Trazos en Entrenando → Entrenar o meditar; también puedes avanzar con un compañero o sensei. Luego vuelve a Aprender técnicas.";
+  if (tipo === "dm" || /dm|maestro|historia|hito|tradici[oó]n|linaje|herencia|sangre|familia|mirada|bestia|vasija|cerrojo|artefacto|pacto|trasplant/.test(m))
+    return "Este requisito depende del origen del personaje, un hito de historia, un maestro o una concesión del DM. No se compra ni se desbloquea automáticamente: habla con el DM para que lo conceda cuando corresponda en la campaña.";
+  if (tipo === "retirada" || /retir[oó]|retirada/.test(m))
+    return "El DM retiró esta técnica del aprendizaje nuevo. Solo el DM puede devolverla al catálogo disponible.";
+  if (tipo === "despertar" || /despert/.test(m))
+    return "Pide al DM que resuelva el despertar del Verbe para este personaje.";
+  if (tipo === "previa" || /ya sabe|ya la sabe/.test(m))
+    return "La técnica ya está en tu repertorio. Ve a Mis técnicas para usarla o a Mejorar para entrenarla.";
+  return "Abre la sección Mejorar correspondiente y revisa este requisito con el DM. Si depende de una elección o hito de campaña, solo el DM puede concederlo.";
+}
+
+/** Reúne los requisitos faltantes conocidos, no solo el primero que detiene el aprendizaje. */
+export function diagnosticoRequisitosTecnica(actor, tec) {
+  if (!tec?.id) return { faltan: [], dotes: [], ok: false };
+  const e = estado(actor) ?? {}, faltan = [], dotes = [];
+  const agregar = (clave, motivo, tipo, dote = null) => {
+    if (faltan.some(x => x.clave === clave)) return;
+    faltan.push({ clave, motivo, tipo, como: comoConseguirRequisitoTecnica(actor, tec, motivo, tipo) });
+    if (dote && !dotes.includes(dote)) dotes.push(dote);
+  };
+  if (!e.despierto) agregar("despertar", "El personaje todavía no ha despertado el Verbe.", "despertar");
+  if (tec.retirada) agregar("retirada", "El DM retiró esta técnica del aprendizaje nuevo.", "retirada");
+  const nivelNecesario = Math.max(Number(tec.nivelMin) || 1, nivelParaGrado(Number(tec.g) || 0));
+  if (nivelDe(actor) < nivelNecesario) agregar("nivel", `Pide nivel ${nivelNecesario}; el personaje está en nivel ${nivelDe(actor)}.`, "nivel");
+  if (tec.previa && !conoce(actor, tec.previa)) agregar("previa", `Primero aprende ${tecnicaPorId(tec.previa, actor)?.n ?? tec.previa}.`, "tecnica");
+  if (tec.incl && !conoce(actor, tec.id)) agregar("incluida", "Esta técnica viene con una etapa de Mirada; no se aprende por separado.", "dm");
+  if (tec.soloDM && !dm()) agregar("solo-dm", "Esta técnica solo la concede el DM.", "dm");
+  const etapa = permisoEtapa(e, { rama: tec.rama, grado: Number(tec.g) || 0, ramasDeTecnicas: itemsTecnica(actor).map(i => i.getFlag(MOD, F)?.rama) });
+  if (!etapa.ok) agregar("etapa", etapa.motivo ?? "Todavía no cumple la etapa necesaria del Verbe.", "nivel");
+  if (!ramaAbierta(actor, tec.rama)) {
+    const por = { pulso: "la dote Control fino del Verbe", mirada: "una Mirada", sangre: "una herencia", pacto: "un pacto" }[tec.rama] ?? "la apertura de esta rama por el DM";
+    agregar("rama", `La rama ${nombreRama(tec.rama)} está cerrada: pide ${por}.`, /herencia|Mirada|pacto/.test(por) ? "dm" : "rama");
+    if (tec.rama === "pulso") dotes.push("control-fino");
+  }
+  const rangoNecesario = D.rangos.findIndex(x => x.grado >= Number(tec.g));
+  if (rangoNecesario > 0 && rangoDe(actor, tec.rama) < rangoNecesario)
+    agregar("rango", `Pide ${nombreRango(rangoNecesario)} en ${nombreRama(tec.rama)}; actualmente tiene ${nombreRango(rangoDe(actor, tec.rama))}.`, "rango");
+  if (Number(tec.g) > gradoMax(actor))
+    agregar("grado", `Su grado máximo actual es ${gradoMax(actor)}; esta técnica es de grado ${tec.g}.`, "nivel");
+  const meta = tec.item?.flags?.[MOD]?.[F] ?? tec;
+  const dotesNecesarias = [];
+  if (Number(tec.g) >= 6) dotesNecesarias.push(`senda-${tec.rama}-3`);
+  if (Number(tec.g) >= 9) dotesNecesarias.push(`senda-${tec.rama}-4`);
+  if (Number(tec.g) >= 10) dotesNecesarias.push("ascension-mitica");
+  if (Number(tec.g) >= 11) dotesNecesarias.push("ascension-trascendente");
+  for (const id of dotesNecesarias) if (!dotesActivas(actor).includes(id)) {
+    const d = D.dotes.find(x => x.id === id);
+    agregar(`dote:${id}`, `Falta la dote ${d?.nombre ?? id.replaceAll("-", " ")}.`, "dote", id);
+  }
+  const acceso = accesoShinobi(meta, contextoShinobi(actor), false);
+  if (!acceso.ok) {
+    const razon = acceso.motivo ?? "Falta un requisito del repertorio especial.";
+    const tipo = /familia|sangre|herencia|bestia|vasija|hito|tradici[oó]n|mirada|cerrojo|artefacto|pacto|maestro|historia/i.test(razon) ? "dm" : "dote";
+    agregar("acceso-especial", razon, tipo);
+  }
+  const reqHerencia = D.linajes.some(l => l.req && l.req === tec.req);
+  const her = herenciaDe(actor);
+  if (reqHerencia && her?.req !== tec.req) agregar("herencia", "Esta técnica pertenece a otra sangre o herencia de nacimiento.", "dm");
+  else if (tec.req === "una herencia" && !her) agregar("herencia", "Pide una herencia de nacimiento.", "dm");
+  if (/^pacto con /.test(tec.req ?? "")) {
+    const p = tec.req.replace(/^pacto con (las |los |el |la )?/, "").split(" ")[0].toLowerCase();
+    if (!(e.pactos ?? []).some(x => x.toLowerCase().includes(p))) agregar("pacto", `Pide ${tec.req}.`, "dm");
+  }
+  const previaNombre = tec.req ? porNombre(tec.req) : null;
+  if (previaNombre && !conoce(actor, previaNombre.id)) agregar("previa-nombre", `Pide saber ${previaNombre.n}.`, "tecnica");
+  if (tec.nat && NATS[tec.nat] && !natsDe(actor).has(tec.nat)) {
+    agregar("naturaleza", natsDe(actor).size
+      ? `Pide la naturaleza ${nombreNat(tec.nat)}; el personaje todavía no la domina.`
+      : "Todavía no ha descubierto su primera naturaleza.", "naturaleza");
+  }
+  if (D.combos?.[tec.nat] && !combosDe(actor).has(tec.nat))
+    agregar("combinacion", `Pide la combinación ${nombreNat(tec.nat)}.`, "combinacion");
+  const t = trazos(actor);
+  if (Number(t.libres) < Number(tec.trazos))
+    agregar("trazos", `Cuesta ${tec.trazos} Trazos y tiene ${t.libres} disponibles.`, "trazos");
+  const r = requisitos(actor, tec);
+  if (!r.ok && !faltan.length) agregar("otro", r.motivo ?? "No cumple los requisitos de acceso.", "dm");
+  return { ok: faltan.length === 0, faltan, dotes: [...new Set(dotes)], requisitos: r };
+}
+
 export function habilidadTecnica(actor, meta) {
   const e = estado(actor) ?? {};
   if (meta.usa === "fisica") return modDe(actor, "dex") > modDe(actor, "str") ? "dex" : "str";
