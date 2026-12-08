@@ -13,7 +13,7 @@ import { VERSION_PROGRESION, NIVEL_GRADO, limiteEscalado, accesoObtencion, permi
 import { abrirReliquias } from "./relics.js";
 import { actoresPresentes } from './mesa-actores.js';
 import { prepararRecibo, registrarPaso } from "./mesa-resolucion.js";
-import {avanceTexto,efectoHTML,textoClaro,resolucionTexto,duracionTexto,referenciaHTML,glosarioHTML,escTexto,tablaSangreHTML,huellaTexto,queEsTexto,fichaLecturaHTML} from "./verbe-reading.js";
+import {avanceTexto,efectoHTML,textoClaro,resolucionTexto,duracionTexto,referenciaHTML,glosarioHTML,escTexto,tablaSangreHTML,huellaTexto,queEsTexto,aspectoTexto,fichaLecturaHTML} from "./verbe-reading.js";
 import {datosTarjeta,tarjetaHTML as tarjetaAccionHTML,frases} from "./accion-estandar.js";
 import { tecnicaChocable, AYUDA_CHOQUE, PASOS_CHOQUE, reaccionDefensiva, conjuroChocable, naturalezaConjuro } from "./verbe-clash.js";
 import { donDivino, asegurarNotaPanteon } from "./verbe-divinity.js";
@@ -5071,6 +5071,8 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
       ${bloqueoHTML}
       ${cultivoHTML}
       ${dotesHTML}
+      <h3>Qué es</h3><p>${escH(queEsTexto(t))}</p>
+      <h3>Aspecto</h3><p>${escH(aspectoTexto(t))}</p>
       <h3>Qué hace</h3>${efectoHTML(textoDe(t))}
       <h3>Cómo se usa</h3><p>${escH(resolucionTexto(t))}</p>${D.defensas?.[id]?'<p><b>Defensa reactiva:</b> se elige cuando se ofrece contra una amenaza válida, antes del choque. Conserva los requisitos de objeto, visibilidad y reacción de su ficha. El DM resuelve las posiciones que no se muevan automáticamente.</p>':""}
       <details class="ev-datos-avanzados" open><summary>Qué cuesta y qué necesitas</summary>
