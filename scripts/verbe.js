@@ -480,7 +480,7 @@ async function crearClones(creador, d) {
     x.name = `Clon de ${creador.name}${ok.copias > 1 ? ` ${i + 1}` : ""}`;
     // Hasta la culminación, un clon no hereda gratuitamente conjuros, dotes ni rasgos de clase.
     // En el escalón canalizador solo conserva las técnicas del Verbe; el cuerpo verdadero sí copia la ficha completa.
-    if (progresion && progresion.etapa < 4) {
+    if (progresion && progresion.etapa < 5) {
       x.items = (x.items ?? []).filter(item => {
         const equipo = item.type === "weapon" || (item.type === "equipment" && !!item.system?.armor);
         const tecnicaVerbe = !!item.flags?.[MOD]?.[F];
