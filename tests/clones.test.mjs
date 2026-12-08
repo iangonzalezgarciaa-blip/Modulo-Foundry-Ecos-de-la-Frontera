@@ -66,12 +66,12 @@ test("3.39 · el entrenamiento de los clones cuenta días con tope diario", asyn
 
 test('progresión de clones: nivel, rango y dote deben coincidir', () => {
   assert.equal(PROGRESION_SOMBRA.at(-1).nivel, 15);
-  const base = progresionClon({ nivel: 15, rango: 5, dotes: [], pgMax: 80, ca: 18 });
+  const base = progresionClon({ nivel: 15, rango: 3, dotes: [], pgMax: 80, ca: 18 });
   assert.deepEqual(base, { etapa: 0, nombre: 'Sombra efímera', pg: 1, ca: 8, grado: -1, clase: false, permanencia: 'Un único golpe con arma; desaparece inmediatamente.' });
-  const sinRango = progresionClon({ nivel: 15, rango: 3, dotes: ['clon-cuerpo-firme','clon-canalizador','clon-combatiente','clon-verdadero'], pgMax: 80, ca: 18 });
+  const sinRango = progresionClon({ nivel: 15, rango: 2, dotes: ['clon-cuerpo-firme','clon-canalizador','clon-combatiente','clon-verdadero'], pgMax: 80, ca: 18 });
   assert.equal(sinRango.etapa, 0);
-  const medio = progresionClon({ nivel: 13, rango: 4, dotes: ['clon-cuerpo-firme','clon-canalizador'], pgMax: 80, ca: 18 });
+  const medio = progresionClon({ nivel: 13, rango: 3, dotes: ['clon-cuerpo-firme','clon-canalizador'], pgMax: 80, ca: 18 });
   assert.equal(medio.etapa, 2); assert.equal(medio.pg, 32); assert.equal(medio.ca, 14); assert.equal(medio.grado, 2);
-  const maximo = progresionClon({ nivel: 15, rango: 5, dotes: ['clon-cuerpo-firme','clon-canalizador','clon-combatiente','clon-verdadero'], pgMax: 80, ca: 18 });
+  const maximo = progresionClon({ nivel: 15, rango: 3, dotes: ['clon-cuerpo-firme','clon-canalizador','clon-combatiente','clon-verdadero'], pgMax: 80, ca: 18 });
   assert.equal(maximo.etapa, 4); assert.equal(maximo.pg, 60); assert.equal(maximo.ca, 16); assert.equal(maximo.clase, true);
 });
