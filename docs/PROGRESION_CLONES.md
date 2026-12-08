@@ -1,0 +1,41 @@
+# Progresión de clones de sombra
+
+Esta progresión sustituye la idea de que el clon de sombra sea una copia completa desde el primer nivel. La técnica se aprende a nivel 11 con Forma en rango Maestro (rango 3); las mejoras se compran por separado con Trazos y exigen nivel, rango y dotes previas. Una dote nunca adelanta por sí sola el nivel ni el rango.
+
+| Escalón | Acceso | Perfil | Capacidades |
+|---|---|---|---|
+| Sombra efímera | Nivel 11, Forma Maestro | 1 PG, CA del creador −8 (mínimo 8) | Un único ataque con arma; se disipa al resolverlo. No puede usar técnicas de Verbe ni rasgos de clase. |
+| Sombra corpórea | Nivel 12, Forma Maestro + Cuerpo de sombra | 25 % de los PG máximos del creador, CA −5 | Permanece hasta el final de la ronda y puede realizar acciones físicas. |
+| Sombra canalizadora | Nivel 13 + Canalizador umbrío | 40 % de PG, CA −4 | Puede usar técnicas de Verbe de grado 0–2 con la reserva transferida a su ficha. |
+| Sombra combatiente | Nivel 14 + Combatiente de sombra | 60 % de PG, CA −3 | Puede usar técnicas de Verbe hasta grado 4. |
+| Clon verdadero | Nivel 15 + Clon verdadero | 75 % de PG, CA −2 | Cuerpo autónomo; puede usar técnicas de Verbe y rasgos de clase. El grado máximo sigue limitado por el nivel real del creador. |
+
+## Dotes asociadas
+
+- **Cuerpo de sombra**: abre el cuerpo persistente.
+- **Canalizador umbrío**: habilita técnicas de Verbe hasta grado 2.
+- **Combatiente de sombra**: amplía el repertorio hasta grado 4.
+- **Clon verdadero**: culminación de la progresión a nivel 15.
+- **Clones económicos**: reduce el coste de creación y el mínimo de Verbe por copia.
+- **Clones múltiples**: añade una copia al máximo.
+- **Legión**: permite hasta tres clones de sombra. No concede por sí sola acciones ilimitadas.
+
+La tarjeta de «Clon de sombra» incluye un acceso directo a Dotes con el filtro «clon». La lista conserva las mejoras que el personaje aún no puede comprar; al abrir cada una, la ficha muestra los requisitos y el motivo del bloqueo.
+
+## Automatización ya conectada
+
+- El perfil de cada clon se calcula al crearlo con el nivel, rango Forma, dotes, PG y CA del creador.
+- Las fichas iniciales solo conservan equipo; no reciben gratuitamente conjuros, técnicas de Verbe ni rasgos de clase.
+- Desde el escalón canalizador se copian las técnicas de Verbe, pero el uso se bloquea por encima del grado permitido.
+- El clon efímero se disipa al completar un ataque con arma cuando está activo midi-qol.
+- Los clones de sombra no reciben más de tres cuerpos por la dote Legión.
+- Los clones elementales y las réplicas sólidas siguen sus reglas anteriores.
+
+## Pendiente antes de dar esta progresión por cerrada
+
+1. Sincronizar los recursos limitados de clase entre creador y clones verdaderos. La ficha clonada todavía puede copiar contadores de recursos; no debe considerarse cerrada esa parte hasta implementar y probar el gasto compartido.
+2. Resolver la economía de acciones cuando varios clones verdaderos entren en combate, para que la cantidad de fichas no genere acciones gratuitas.
+3. Completar la desaparición automática del clon efímero en mesas sin midi-qol y comprobar el comportamiento de ataques interrumpidos/cancelados.
+4. Ejecutar `npm run catalog:expand`, `npm test` y `npm run check`; después probar la creación y el combate en Foundry v13. La escritura de los generadores y las pruebas no equivale a haber ejecutado esos comandos ni a una prueba manual.
+
+La intención de diseño es que el escalón de nivel 15 se sienta como un segundo combatiente real, ligeramente inferior al original, no como una invocación frágil ni como una copia que duplica gratuitamente todos los recursos.
