@@ -570,16 +570,23 @@ const SINCRONIZANDO_RECURSOS_CLON = new Set();
 Hooks.on("preCreateItem", (item, _data, _options, _userId) => {
   if (!activo()) return;
   const nonce = item?.getFlag?.(MOD, F)?.clonEquipo ?? foundry.utils.getProperty(item, `flags.${MOD}.${F}.clonEquipo`);
-  if (!nonce) return;
   const destino = item.parent ?? item.actor ?? null;
   const clonDestino = estado(destino)?.clon;
-  if (esClon(destino) && clonDestino?.equipoNonce === nonce) return;
-  avisoUso("El equipo de un clon no puede transferirse a otro cuerpo ni al creador: ya está representado en su ficha y moverlo duplicaría el equipo.");
+  if (esClon(destino) && clonDestino?.equipoNonce) {
+    if (nonce && clonDestino.equipoNonce !== nonce) {
+      avisoUso("No puedes mover equipo de un clon a otro: cada objeto está vinculado a un único cuerpo.");
+      return false;
+    }
+    if (!nonce) foundry.utils.setProperty(item, `flags.${MOD}.${F}.clonEquipo`, clonDestino.equipoNonce);
+    return;
+  }
+  if (!nonce) return;
+  avisoUso("El equipo de un clon no puede transferirse al creador ni a otra ficha: ya está representado en su inventario y moverlo duplicaría el equipo.");
   return false;
 });
 Hooks.on("dnd5e.dropCreateItems", (_sheet, items) => {
   if (!activo() || !Array.isArray(items)) return;
-  if (!items.some(item => item?.getFlag?.(MOD, F)?.clonEquipo ?? foundry.utils.getProperty(item, `flags.${MOD}.${F}.clonEquipo`))) return;
+  if (!items.some(item => esClon(item?.parent) || item?.getFlag?.(MOD, F)?.clonEquipo ?? foundry.utils.getProperty(item, `flags.${MOD}.${F}.clonEquipo`))) return;
   avisoUso("No puedes transferir equipo desde una ficha de clon. Sus objetos son copias de combate vinculadas a ese cuerpo.");
   return false;
 });
