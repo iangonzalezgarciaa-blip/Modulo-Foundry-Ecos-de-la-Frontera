@@ -20,7 +20,7 @@ Esta progresión sustituye la idea de que el clon de sombra sea una copia comple
 - **Veterano de sombra**: abre técnicas hasta grado 8 en nivel 16.
 - **Clon verdadero**: culminación de cuerpo autónomo en nivel 18 y rango Legendario.
 - **Clon trascendente**: culminación Mítica en nivel 20, con acceso a grado 11.
-- **Clones económicos**: reduce el coste de creación y el mínimo de Verbe por copia.
+- **Clones económicos**: reduce el coste y el mínimo de Verbe por copia hasta Sombra veterana; no abarata clones verdaderos ni trascendentes.
 - **Clones múltiples**: añade una copia al máximo.
 - **Legión**: desde nivel 18 y rango Legendario permite hasta tres clones de sombra. No concede por sí sola acciones ilimitadas.
 
