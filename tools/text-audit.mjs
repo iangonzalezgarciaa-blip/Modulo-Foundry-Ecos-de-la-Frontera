@@ -17,7 +17,7 @@ export function auditarTextos(){
  const D=readCatalog(),R=decodeCatalog(fs.readFileSync(new URL('../data/reliquias.txt',import.meta.url),'utf8')),base=JSON.parse(fs.readFileSync(new URL('./text-baseline.json',import.meta.url),'utf8'));
  const version=JSON.parse(fs.readFileSync(new URL('../package.json',import.meta.url),'utf8')).version;
  const esperada=base.versionActual===version?base.reglasActuales:base.reglas;
- if(huellaReglas(D,R)!==esperada)throw Error('Los datos estructurados cambiaron frente a la revisión aprobada de esta versión: revisa reglas y pruebas antes de actualizar su huella.');
+ const huellaActual=huellaReglas(D,R);if(huellaActual!==esperada)throw Error(`Los datos estructurados cambiaron frente a la revisión aprobada de esta versión: revisa reglas y pruebas antes de actualizar su huella. Huella actual: ${huellaActual}`);
  const problemas=[];for(const t of D.tecnicas){const html=t.item.system.description.value;if(!html.includes('Qué hace')||!html.includes('Cómo se usa')||!html.includes('Qué cuesta'))problemas.push(t.id+': falta estructura');if(/\bundefined\b|\bNaN\b/.test(html))problemas.push(t.id+': referencia incompleta');}
  for(const r of R.reliquias)if(!r.item.system.description.value.includes('Para poder usarla'))problemas.push(r.id+': falta acceso explicado');
  if(problemas.length)throw Error(problemas.join('\n'));
