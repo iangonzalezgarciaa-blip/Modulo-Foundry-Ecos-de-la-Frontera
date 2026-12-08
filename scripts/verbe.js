@@ -724,14 +724,29 @@ async function sincronizarUsosItemClon(item, cambios) {
   } finally { SINCRONIZANDO_RECURSOS_CLON.delete(clave); }
 }
 
-// Un clon efímero se disipa después de resolver su único ataque con arma.
-Hooks.on("midi-qol.RollComplete", async workflow => {
-  const actor = workflow?.actor;
-  if (!esClon(actor) || Number(estado(actor)?.clon?.progresion?.etapa) !== 0) return;
-  if (!workflow.attackRoll || workflow.item?.type !== "weapon") return;
-  try { await disiparClon(actor, { destruido: false }); }
-  catch (err) { console.error(`${MOD} | disipar clon efímero`, err); }
+// Un clon efímero se disipa al terminar su único ataque con arma. El DM ejecuta la eliminación.
+const SOLICITUDES_DISIPACION_CLON = new Set();
+function pedirDisipacionTrasAtaque(actor, item) {
+  if (!activo() || !esClon(actor) || Number(estado(actor)?.clon?.progresion?.etapa) !== 0 || item?.type !== "weapon") return;
+  if (!soyGM() && !game.users?.activeGM) return;
+  if (SOLICITUDES_DISIPACION_CLON.has(actor.uuid)) return;
+  SOLICITUDES_DISIPACION_CLON.add(actor.uuid);
+  alDM({ accion: "capaVDisipar", actorUuid: actor.uuid });
+}
+Hooks.on("midi-qol.RollComplete", workflow => {
+  if (!workflow?.attackRoll) return;
+  pedirDisipacionTrasAtaque(workflow.actor, workflow.item);
 });
+// Respaldo nativo: funciona sin Midi-QOL y se dispara al resolver el ataque, incluso si falla.
+function disiparClonTrasAtaqueNativo(_rolls, datos) {
+  if (game.modules.get("midi-qol")?.active) return;
+  const actividad = datos?.subject ?? datos?.activity;
+  const item = actividad?.item ?? datos?.item;
+  const actor = actividad?.actor ?? item?.actor ?? actividad?.parent;
+  pedirDisipacionTrasAtaque(actor, item);
+}
+Hooks.on("dnd5e.rollAttackV2", disiparClonTrasAtaqueNativo);
+Hooks.on("dnd5e.rollAttack", disiparClonTrasAtaqueNativo);
 
 export async function revisarSangres() {
   if (!soyGM() || !D) return [];
@@ -2440,8 +2455,8 @@ async function manejarInterno(d, { interno = false } = {}) {
     const actor = d.actorId ? game.actors.get(d.actorId) : null;
     const remitente = game.users.get?.(d.de) ?? game.users.find(u => u.id === d.de);
     const propio = remitente && actor?.testUserPermission(remitente, "OWNER");
-    if (!interno && !["capaVPedir", "capaVMetal", "capaVClones", "capaVDisipar"].includes(d.accion)) return;
-    if (!interno && d.accion === "capaVPedir" && !propio) return;
+    if (!interno && !["capaVPedir", "capaVMetal", "capaVClones", "capaVDisipar", "capaVAccionClon"].includes(d.accion)) return;
+    if (!interno && ["capaVPedir", "capaVAccionClon"].includes(d.accion) && !propio) return;
     const api = game.modules.get(MOD)?.api;
     if (d.accion === "capaVBarrera" && actor) {
       if (!herenciaDe(actor)?.barrera || Number(estado(actor)?.valor) >= 0) return;
@@ -2457,6 +2472,14 @@ async function manejarInterno(d, { interno = false } = {}) {
       const atacante = game.actors.get(d.atacanteId);
       if (!remitente || !atacante?.testUserPermission(remitente, "OWNER")) return;
       await consumirMetal(actor, Array.isArray(d.efectoIds) ? d.efectoIds.slice(0, 20).map(String) : []);
+    } else if (d.accion === "capaVAccionClon" && actor) {
+      const tipo = String(d.tipo ?? "");
+      const combate = String(d.combate ?? "").slice(0, 120), ronda = Number(d.ronda);
+      if (!["accion", "adicional", "reaccion"].includes(tipo) || !combate || !Number.isInteger(ronda) || ronda < 0) return;
+      const actual = estadoAccionesCompartidasClon(estado(actor)?.accionesClon, { combate, ronda });
+      const r = consumirAccionCompartidaClon(actual, tipo, String(d.cuerpo ?? "").slice(0, 100));
+      if (r.ok) await guardar(actor, { accionesClon: r.estado,
+        historial: hist(estado(actor), "El grupo de clones gasta " + (tipo === "accion" ? "Acción" : tipo === "adicional" ? "Acción adicional" : "Reacción") + " en " + String(d.cuerpo ?? "un cuerpo").slice(0, 100)) });
     } else if (d.accion === "capaVClones" || d.accion === "capaVDisipar") {
       // El que pide debe ser dueño del creador (o del clon que disipa).
       let doc = null; try { doc = fromUuidSync(String(d.actorUuid ?? "")); } catch { doc = null; }
