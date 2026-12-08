@@ -488,9 +488,11 @@ async function crearClones(creador, d) {
       });
     }
     if (x.system?.currency) for (const moneda of Object.keys(x.system.currency)) x.system.currency[moneda] = 0;
+    const equipoNonce = foundry.utils.randomID();
+    for (const item of x.items ?? []) foundry.utils.setProperty(item, `flags.${MOD}.${F}.clonEquipo`, equipoNonce);
     for (const [k, v] of Object.entries({ ...sistema.datosPg(c.pg, { max: c.pg, temp: 0 }), ...(c.ca ? sistema.datosCaFija(c.ca) : {}) })) foundry.utils.setProperty(x, k, v);
     const v = foundry.utils.deepClone(x.flags?.[MOD]?.[F] ?? {});
-    Object.assign(v, { valor: ok.verbe, compras: [], historial: [`Clon de ${creador.name}`], clon: { de: creador.uuid, deNombre: creador.name, tecnica: d.tecnica, verbe: ok.verbe, nonce, creado: Date.now(), creadoMundo: Number(game.time?.worldTime) || 0, creadoCombate: game.combat?.started ? game.combat.id : null, creadoRonda: game.combat?.started ? Number(game.combat.round) || 0 : null, registro: [], ...(progresion ? { progresion } : {}) } });
+    Object.assign(v, { valor: ok.verbe, compras: [], historial: [`Clon de ${creador.name}`], clon: { de: creador.uuid, deNombre: creador.name, tecnica: d.tecnica, verbe: ok.verbe, nonce, equipoNonce, creado: Date.now(), creadoMundo: Number(game.time?.worldTime) || 0, creadoCombate: game.combat?.started ? game.combat.id : null, creadoRonda: game.combat?.started ? Number(game.combat.round) || 0 : null, registro: [], ...(progresion ? { progresion } : {}) } });
     foundry.utils.setProperty(x, `flags.${MOD}.${F}`, v);
     foundry.utils.setProperty(x, `flags.${MOD}.pj`, false);
     if (x.prototypeToken) { x.prototypeToken.name = x.name; x.prototypeToken.actorLink = true; delete x.prototypeToken.actorId; }
@@ -563,6 +565,23 @@ export async function disiparClon(clon, { destruido = false } = {}) {
   return true;
 }
 const SINCRONIZANDO_RECURSOS_CLON = new Set();
+// Equipo de los clones: puede usarse en combate, pero no transferirse para duplicarlo.
+Hooks.on("preCreateItem", (item, _data, _options, _userId) => {
+  if (!activo()) return;
+  const nonce = item?.getFlag?.(MOD, F)?.clonEquipo ?? foundry.utils.getProperty(item, `flags.${MOD}.${F}.clonEquipo`);
+  if (!nonce) return;
+  const destino = item.parent ?? item.actor ?? null;
+  const clonDestino = estado(destino)?.clon;
+  if (esClon(destino) && clonDestino?.equipoNonce === nonce) return;
+  avisoUso("El equipo de un clon no puede transferirse a otro cuerpo ni al creador: ya está representado en su ficha y moverlo duplicaría el equipo.");
+  return false;
+});
+Hooks.on("dnd5e.dropCreateItems", (_sheet, items) => {
+  if (!activo() || !Array.isArray(items)) return;
+  if (!items.some(item => item?.getFlag?.(MOD, F)?.clonEquipo ?? foundry.utils.getProperty(item, `flags.${MOD}.${F}.clonEquipo`))) return;
+  avisoUso("No puedes transferir equipo desde una ficha de clon. Sus objetos son copias de combate vinculadas a ese cuerpo.");
+  return false;
+});
 function grupoClonVerdadero(actor) {
   let creador = actor;
   if (esClon(actor)) {
