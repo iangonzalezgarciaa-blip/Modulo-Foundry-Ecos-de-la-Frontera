@@ -41,3 +41,12 @@ test('el inventario evalúa todas las técnicas y marca descripciones duplicadas
   ]);
   assert.ok(duplicadas.filas.every(x => x.issues.some(i => i.codigo === 'texto-duplicado')));
 });
+
+test('el detector no confunde «todo el daño» ni «alcance normal» con marcadores o ambigüedades', () => {
+  const texto = auditarRedaccionTecnica({ ...ficha, texto: 'El objetivo recibe todo el daño y queda a alcance normal hasta el final de tu turno.' });
+  const codigos = new Set(texto.issues.map(x => x.codigo));
+  assert.equal(codigos.has('marcador-pendiente'), false);
+  assert.equal(codigos.has('cantidad-imprecisa'), false);
+  const pendiente = auditarRedaccionTecnica({ ...ficha, texto: '[TODO] definir el alcance de la técnica.' });
+  assert.ok(pendiente.issues.some(x => x.codigo === 'marcador-pendiente'));
+});
