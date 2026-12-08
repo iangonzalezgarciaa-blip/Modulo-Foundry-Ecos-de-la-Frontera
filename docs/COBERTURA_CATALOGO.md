@@ -4,7 +4,7 @@ Generado con `npm run docs:catalog`. Inventario estático completo: no certifica
 
 Una actividad proporciona tiradas o una tarjeta; un efecto declarado aporta solo sus cambios y estados. La geometría, los objetivos válidos, las repeticiones de salvación, las decisiones narrativas y las reglas especiales requieren revisión en mesa salvo automatización explícita.
 
-El catálogo reúne **953 técnicas y 510 dotes**.
+El catálogo reúne **953 técnicas y 514 dotes**.
 La revisión editorial de grados 0–1 procesa **239 técnicas en 13 ramas** y ha reescrito **34 descripciones** con efectos o disparadores imprecisos. Hay **22 reacciones** de estos grados.
 
 | Rama | Técnicas | Solo utilidad, sin efectos | Reacciones de grado 0–1 |
@@ -1207,7 +1207,7 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 | `coordinacion-consciente` | Coordinación consciente | 3 | nivel 11 | actividad propia |
 | `pulso-compasivo` | Pulso compasivo | 2 | nivel 5 | actividad propia |
 | `clon-economico` | Clones económicos | 3 | Clon de sombra o una técnica de clones | Texto/mesa |
-| `clon-multiple` | Clones múltiples | 4 | Clones económicos | Texto/mesa |
+| `clon-multiple` | Clones múltiples | 4 | Clones económicos y Canalizador umbrío | Texto/mesa |
 | `clon-legion` | Legión | 6 | Clones múltiples y Clon de sombra | Texto/mesa |
 | `muerde-elemento` | Elemento que muerde | 2 | rama Forma | Texto/mesa |
 | `golpe-al-quiebre` | Golpe al quiebre | 2 | rama Cuerpo | Texto/mesa |
@@ -1264,6 +1264,10 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 | `estilo-vasija` | Furia de la bestia | 2 | rama Vasija, Entrenado | Texto/mesa |
 | `estilo-vasija-2` | Aguante de la bestia | 3 | Furia de la bestia; nivel 5; rama Vasija, Experto | Texto/mesa |
 | `oficio-vasija` | Sentidos de la bestia | 2 | rama Vasija, Entrenado | Texto/mesa |
+| `clon-cuerpo-firme` | Cuerpo de sombra | 3 | Clon de sombra · nivel 12 · Forma Maestro | Texto/mesa |
+| `clon-canalizador` | Canalizador umbrío | 4 | Cuerpo de sombra · nivel 13 · Forma Maestro | Texto/mesa |
+| `clon-combatiente` | Combatiente de sombra | 5 | Canalizador umbrío · nivel 14 · Forma Maestro | Texto/mesa |
+| `clon-verdadero` | Clon verdadero | 7 | Combatiente de sombra · nivel 15 · Forma Maestro | Texto/mesa |
 | `legado-maethra-marca` | Hija del primer sueño | 1 | sangre Rastro o más de este legado; lo concede el DM | Texto/mesa |
 | `legado-maethra-1-1` | Raíz que sostiene | 2 | nivel 3; sangre Débil o más; la Marca del legado; lo concede el DM | Texto/mesa |
 | `legado-maethra-1-2` | Bosque en la sangre | 3 | nivel 7; sangre Media o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
