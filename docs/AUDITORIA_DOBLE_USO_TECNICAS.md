@@ -10,7 +10,7 @@ Una aplicación táctica no debe inventar una bonificación numérica. Puede ser
 
 El inventario actual tiene **953 técnicas** en 13 ramas. La cobertura estática clasifica **409** como actividad de utilidad sin ActiveEffects declarados. Esa cifra es un filtro para leerlas, no una lista de 409 defectos: contiene teletransporte, ocultación, control del campo, defensas, exploración, invocaciones, curación y otras técnicas cuyo efecto se resuelve por actividad o en mesa.
 
-De esas 409, **82** tienen identificador `vida-` y proceden de `tools/nimerios/vida.mjs`. Son las candidatas más claras para comprobar que una sesión centrada en encuentros hostiles no las convierta en elecciones inútiles. Este documento revisa esas 82 de forma individual y propone contexto táctico sin cambiar todavía sus cifras.
+De esas 409, **82** tienen identificador `vida-` y proceden de `tools/nimerios/vida.mjs`. Son las candidatas más claras para comprobar que una sesión centrada en encuentros hostiles no las convierta en elecciones inútiles. Este documento revisa esas 82 de forma individual y alimenta sus tarjetas con un contexto táctico y otro cotidiano, sin cambiar sus cifras, costes, duraciones ni requisitos. La tabla es la fuente de esos dos campos: al editarla se regenera el catálogo con `npm run catalog:expand`.
 
 | Rama | Candidatas utilidad sin efectos | Técnicas `vida-` |
 |---|---:|---:|
