@@ -9,7 +9,10 @@ test('las 82 técnicas vida reciben una aplicación táctica y ninguna queda fue
   assert.equal(ids.length,82);
   assert.equal(IDS_DOBLE_USO.length,82);
   assert.deepEqual([...IDS_DOBLE_USO].sort(),ids);
+  const bolsillo = D.tecnicas.find(t => t.id === 'vida-umbral-bolsillo-mensajero');
+  assert.ok(bolsillo?.usoTactico && bolsillo?.usoCotidiano);
   aplicarDobleUso(D);
+  assert.ok(bolsillo.texto.includes(bolsillo.usoTactico), 'la tabla de auditoría alimenta la aplicación táctica');
   for(const id of ids){
     const t=D.tecnicas.find(x=>x.id===id);
     assert.match(t.item.system.description.value,/\[APLICACIÓN TÁCTICA\]/,id);
