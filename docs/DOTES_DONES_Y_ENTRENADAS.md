@@ -2,7 +2,7 @@
 
 Regla del autor (12-nov-2026): las dotes que son **dones** (de nacimiento, de la sangre, de la naturaleza o concedidos por el DM) se tienen al comprarlas; las que son **técnicas o entrenamientos** pasan a **dotes entrenadas**: después de pagar los Trazos se entrenan en bloques de horas o en días, con una tirada por bloque (Control del Verbe, Sabiduría por instinto o, con guía, la característica que elija). Un 20 natural la aprende al instante; un 1 pierde un bloque.
 
-**260 dones · 254 entrenadas** (de 514). Los 231 dones de los legados de sangre no se listan uno a uno: todos son dones.
+**260 dones · 256 entrenadas** (de 516). Los 231 dones de los legados de sangre no se listan uno a uno: todos son dones.
 
 ## Tiempo de entrenamiento según los Trazos
 
@@ -55,12 +55,14 @@ Regla del autor (12-nov-2026): las dotes que son **dones** (de nacimiento, de la
 | Titiritero | Títeres y medicina | 2 | Entrenada · 1 bloque bueno de 4 h (unas 4 h) · CD 12 |
 | Titiritero de oficio | Títeres y medicina | 3 | Entrenada · 2 bloques buenos de 4 h (unas 8 h) · CD 13 |
 | Canalizador umbrío | Clones del Verbe | 4 | Entrenada · 2 días buenos · CD 14 |
+| Clon trascendente | Clones del Verbe | 8 | Entrenada · 4 días buenos · CD 16 |
 | Clon verdadero | Clones del Verbe | 7 | Entrenada · 4 días buenos · CD 16 |
 | Clones económicos | Clones del Verbe | 3 | Entrenada · 2 bloques buenos de 4 h (unas 8 h) · CD 13 |
 | Clones múltiples | Clones del Verbe | 4 | Entrenada · 2 días buenos · CD 14 |
 | Combatiente de sombra | Clones del Verbe | 5 | Entrenada · 3 días buenos · CD 15 |
 | Cuerpo de sombra | Clones del Verbe | 3 | Entrenada · 2 bloques buenos de 4 h (unas 8 h) · CD 13 |
 | Legión | Clones del Verbe | 6 | Entrenada · 4 días buenos · CD 16 |
+| Veterano de sombra | Clones del Verbe | 6 | Entrenada · 4 días buenos · CD 16 |
 | Arma y técnica | Combate | 3 | Entrenada · 2 bloques buenos de 4 h (unas 8 h) · CD 13 |
 | Castigo del Verbe | Combate | 3 | Entrenada · 2 bloques buenos de 4 h (unas 8 h) · CD 13 |
 | Cazador de usuarios | Combate | 2 | Entrenada · 1 bloque bueno de 4 h (unas 4 h) · CD 12 |
