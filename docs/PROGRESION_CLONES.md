@@ -29,7 +29,7 @@ La tarjeta de «Clon de sombra» incluye un acceso directo a Dotes con el filtro
 - Desde el escalón canalizador se copian las técnicas de Verbe, pero el uso se bloquea por encima del grado permitido.
 - El clon efímero se disipa al completar un ataque con arma cuando está activo midi-qol.
 - Los clones de sombra no reciben más de tres cuerpos por la dote Legión.
-- Los espacios de conjuro, recursos de clase y usos limitados de objetos se sincronizan entre el creador y todos sus clones verdaderos: gastar desde cualquier cuerpo reduce el saldo compartido. Un descanso del creador repone el grupo.
+- Los espacios de conjuro, recursos de clase, usos limitados de objetos y activaciones de dotes/familia se sincronizan entre el creador y todos sus clones verdaderos: gastar desde cualquier cuerpo reduce el saldo compartido. Un descanso largo del creador repone los usos compartidos.
 - Los clones elementales y las réplicas sólidas siguen sus reglas anteriores.
 
 ## Pendiente antes de dar esta progresión por cerrada
