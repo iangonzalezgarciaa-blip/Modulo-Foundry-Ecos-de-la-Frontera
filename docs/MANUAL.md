@@ -396,7 +396,7 @@ El módulo aplica esta regla tanto al catálogo base en memoria como a una ficha
 
 ## 5 quater. Aplicación táctica de las técnicas de vida y oficio
 
-Las técnicas de viaje, cuidados, vigilancia, comunicación, cocina, reparación y logística muestran una nota **[APLICACIÓN TÁCTICA]** cuando tienen un uso razonable en una escena peligrosa. Es una sugerencia sobre cómo aprovechar la misma facultad en una retirada, rescate, guardia, infiltración, reparación de campo o protección de suministros.
+Las técnicas de viaje, cuidados, vigilancia, comunicación, cocina, reparación y logística muestran una nota **[APLICACIÓN TÁCTICA]** cuando tienen un uso razonable en una escena peligrosa. Las 82 técnicas de vida muestran además un apartado **Fuera de combate** con su aplicación cotidiana y sus límites. Es una sugerencia sobre cómo aprovechar la misma facultad en una retirada, rescate, guardia, infiltración, reparación de campo o protección de suministros.
 
 La nota no crea una regla adicional. No concede daño, CA, movimiento, acciones, ventaja, objetos ni información que la técnica no ofrezca ya. Se mantienen exactamente su activación, coste de Verbe, alcance, duración, tirada, materiales, concentración y límites.
 
@@ -406,6 +406,22 @@ La aplicación táctica tampoco permite forzar a un voluntario, saltarse una pru
 
 
 La misma nota también aparece en **87 técnicas ofensivas y de control** cuya actividad se resuelve por ataque o salvación sin un efecto persistente declarado. Allí el ejemplo se limita a la materia, criatura, situación o blanco que la técnica realmente permite afectar: práctica con blancos de entrenamiento, corte de materiales expuestos, contención, vigilancia, señales o despeje de obstáculos. No transforma una actividad de criatura en una actividad universal contra objetos ni permite atravesar paredes, sellos o inmunidades.
+## 5 quinquies. Clones de sombra
+
+La técnica **Clon de sombra** comienza como una sombra efímera: 1 PG, CA muy baja, un único ataque con arma y desaparición inmediata al resolverlo (automática con Midi-QOL). No hereda técnicas de Verbe ni rasgos de clase en esa etapa.
+
+La progresión se compra con dotes y exige nivel y rango de Forma:
+- Nivel 12, Maestro: **Cuerpo de sombra**, aguanta hasta el final de la ronda.
+- Nivel 13, Maestro: **Canalizador umbrío**, usa Verbe hasta grado 2.
+- Nivel 15, Maestro: **Combatiente de sombra**, usa Verbe hasta grado 4.
+- Nivel 16, Maestro: **Veterano de sombra**, usa Verbe hasta grado 8.
+- Nivel 18, Legendario: **Clon verdadero**, cuerpo autónomo que puede usar rasgos de clase y técnicas de Verbe; sus recursos se comparten con el creador.
+- Nivel 20, Mítico: **Clon trascendente**, alcanza el 90 % de los PG del creador y puede usar técnicas hasta grado 11.
+
+La dote **Legión** permite hasta tres clones desde el escalón Legendario. No elimina el coste de Verbe ni crea usos extra de recursos de clase. Los espacios de conjuro, recursos de clase, activaciones de dotes, cargas y cantidades de consumibles se sincronizan entre el creador y los clones verdaderos; el dinero no se duplica.
+
+En la tarjeta de las técnicas de clon de sombra aparece **«Ver mejoras del clon y requisitos»**. Abre la categoría «Clones del Verbe», donde se muestran tanto las dotes disponibles como las bloqueadas y los requisitos que faltan. La tabla completa de PG, CA, grado y duración está en `docs/PROGRESION_CLONES.md`.
+
 ## 6. Ajustes del módulo
 
 | Ajuste | Por defecto | Qué hace |
