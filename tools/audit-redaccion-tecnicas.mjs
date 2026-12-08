@@ -50,7 +50,7 @@ export function auditarRedaccionTecnica(t) {
   if (acts.length > 1 && !/elige|escoge|selecciona|actividad/i.test(legible))
     add('varias-actividades-no-explicadas', 'La ficha tiene varias actividades y el texto no guía al jugador para elegir cuál resolver.');
 
-  if (acts.some(a => a.type === 'save') && !/\b(salvaci[oó]n|salva|CD|dificultad|supera|falla|fallo)\b/i.test(legible))
+  if (acts.some(a => a.type === 'save') && !/\b(salvaci[oó]n|salva|CD|dificultad|supera|falla|fallo)\b/i.test(raw))
     add('salvacion-no-explicada', 'Hay una actividad de salvación, pero la descripción base no explica qué se tira ni qué distingue el éxito del fallo.');
 
   if (acts.some(a => a.type === 'attack') && !/\b(ataque|impact|CA|armadura|acierta|acertar|golpea)\b/i.test(legible))
