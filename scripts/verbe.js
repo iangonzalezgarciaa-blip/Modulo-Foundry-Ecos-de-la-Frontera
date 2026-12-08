@@ -482,11 +482,12 @@ async function crearClones(creador, d) {
     // En el escalón canalizador solo conserva las técnicas del Verbe; el cuerpo verdadero sí copia la ficha completa.
     if (progresion && progresion.etapa < 4) {
       x.items = (x.items ?? []).filter(item => {
-        const equipo = ["weapon", "equipment", "loot", "container", "backpack"].includes(item.type);
+        const equipo = item.type === "weapon" || (item.type === "equipment" && !!item.system?.armor);
         const tecnicaVerbe = !!item.flags?.[MOD]?.[F];
         return equipo || (progresion.etapa >= 2 && tecnicaVerbe);
       });
     }
+    if (x.system?.currency) for (const moneda of Object.keys(x.system.currency)) x.system.currency[moneda] = 0;
     for (const [k, v] of Object.entries({ ...sistema.datosPg(c.pg, { max: c.pg, temp: 0 }), ...(c.ca ? sistema.datosCaFija(c.ca) : {}) })) foundry.utils.setProperty(x, k, v);
     const v = foundry.utils.deepClone(x.flags?.[MOD]?.[F] ?? {});
     Object.assign(v, { valor: ok.verbe, compras: [], historial: [`Clon de ${creador.name}`], clon: { de: creador.uuid, deNombre: creador.name, tecnica: d.tecnica, verbe: ok.verbe, nonce, creado: Date.now(), creadoMundo: Number(game.time?.worldTime) || 0, creadoCombate: game.combat?.started ? game.combat.id : null, creadoRonda: game.combat?.started ? Number(game.combat.round) || 0 : null, registro: [], ...(progresion ? { progresion } : {}) } });
