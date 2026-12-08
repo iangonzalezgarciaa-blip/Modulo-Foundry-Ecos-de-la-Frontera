@@ -5003,6 +5003,13 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
     const chocaTec = x => { try { return tecnicaChocable({ getFlag: (m, k) => x.item?.flags?.[m]?.[k], flags: x.item?.flags, system: x.item?.system, name: x.n, type: x.item?.type, actor: this.actor }); } catch { return false; } };
     const est = r.estudio ? estudioDe(this.actor, t.id) : null;
     const hoy = diaMundo();
+    const planAcceso = diagnosticoRequisitosTecnica(this.actor, t, r);
+    const relacionados = dotesRelacionadasTecnica(t);
+    const ayudaAcceso = !r.ok ? guiaBloqueosTecnicaHTML(planAcceso) : "";
+    const botonesMejora = (sabe ? `<button type="button" data-action="irCultivoTec" data-id="${escH(t.id)}">Entrenar o mejorar esta técnica</button>` : "")
+      + `<button type="button" data-action="irRamasTecnica" data-rama="${escH(t.rama)}">Mejorar ${escH(nombreRama(t.rama))}</button>`
+      + (relacionados.length ? `<button type="button" data-action="irDotesTecnica" data-ids="${escH(relacionados.map(d => d.id).join(","))}">Ver ${relacionados.length} dote(s) relacionada(s)</button>` : "")
+      + (t.mejora?.length || t.prog?.length ? `<button type="button" data-action="pestana" data-p="dotes">Ver mejoras personales</button>` : "");
     const btn = est ? `<span class="ecos-verbe-estudio"><b>Estudiando:</b> ${est.progreso}/${est.exitos} días buenos · CD ${est.cd}</span>
         ${est.ultimoDia === hoy ? `<small>Hoy ya practicó: mañana sigue.</small>` : `<button type="button" data-action="practicar" data-id="${t.id}" data-tooltip="Una tirada de Control del Verbe por día del calendario"><i class="fa-solid fa-dice-d20"></i> Practicar hoy</button>`}
         ${dm() ? `<button type="button" data-action="aprenderYa" data-id="${t.id}" data-tooltip="DM: darla por aprendida ya">DM: aprender ya</button>` : ""}`
@@ -5015,7 +5022,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
     const costo = previsualizarUso(this.actor, meta).costo;
     return `<details class="ecos-verbe-tec ${sabe ? "sabe" : est ? "puede estudia" : r.ok ? "puede" : "no"}" data-id="${t.id}" data-tipo="tec"><summary>
       <span class="gr">Grado ${t.g}</span><span class="nom"><b>${escH(t.n)}</b><small>${escH((t.alias??[]).slice(0,2).join(" · "))}</small><small>${escH([tiempo, t.alc ? alcanceL(t.alc, t.area) : null, t.area].filter(Boolean).join(" · "))}</small><small class="ev-efecto-breve">${escH(avanceTexto(textoDe(t)))}</small><small>${chocaTec(t) ? '<span class="ev-choca" data-tooltip="Si otra técnica la enfrenta, se puede abrir un choque de técnicas (Ayuda rápida → Tutorial: choques).">⚔ Choca</span>' : '<span class="ev-nochoca" data-tooltip="No abre choques de técnicas: no cuesta Verbe o no se dirige contra otra técnica.">No choca</span>'} · Abre la ficha para leer todas sus condiciones.</small></span>
-      <span class="vb"><b>${costo} Verbe</b><small>por uso base</small></span><span class="acc">${btn}${!sabe && r.ok && !r.probar ? `<small>Te quedarían ${trazos(this.actor).libres - t.trazos} Trazos</small>` : ""}</span></summary><div class="ecos-verbe-ficha-cont"></div></details>`;
+      <span class="vb"><b>${costo} Verbe</b><small>por uso base</small></span><span class="acc">${btn}${!sabe && r.ok && !r.probar ? `<small>Te quedarían ${trazos(this.actor).libres - t.trazos} Trazos</small>` : ""}</span></summary><div class="ecos-verbe-ficha-cont"></div>${ayudaAcceso}${botonesMejora ? `<div class="ev-acciones">${botonesMejora}</div>` : ""}</details>`;
   }
 
   #fichaTec(id) {
