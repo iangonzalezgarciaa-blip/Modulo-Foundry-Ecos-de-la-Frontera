@@ -568,8 +568,9 @@ function grupoClonVerdadero(actor) {
     && estado(x)?.clon?.de === creador.uuid && estado(x)?.clon?.progresion?.clase === true);
   return clones.length ? [creador, ...clones] : [];
 }
-const cambioRecursoActor = cambios => Object.keys(cambios ?? {}).some(k =>
-  /^(?:system\.)?(?:spells|resources)(?:\.|$)/.test(k)) || !!(cambios?.system?.spells || cambios?.system?.resources);
+const cambioRutaRecurso = (cambios, ruta) => Object.keys(cambios ?? {}).some(k => k === ruta || k.startsWith(`${ruta}.`))
+  || foundry.utils.getProperty(cambios, ruta) !== undefined;
+const cambioRecursoActor = cambios => cambioRutaRecurso(cambios, "system.spells") || cambioRutaRecurso(cambios, "system.resources");
 async function sincronizarRecursosClon(actor, cambios) {
   if (!activo() || !cambioRecursoActor(cambios)) return;
   const grupo = grupoClonVerdadero(actor);
@@ -587,8 +588,9 @@ async function sincronizarRecursosClon(actor, cambios) {
     for (const ruta of rutas) {
       const valores = grupo.map(a => Number(foundry.utils.getProperty(a, ruta)));
       const fuente = Number(foundry.utils.getProperty(actor, ruta));
-      const maximo = Number(foundry.utils.getProperty(actor, ruta.replace(/\.value$/, ".max")));
-      const recarga = actor === creador && Number.isFinite(maximo) && Number.isFinite(fuente) && fuente >= maximo;
+      const maxBruto = foundry.utils.getProperty(actor, ruta.replace(/\.value$/, ".max"));
+      const maximo = maxBruto == null ? NaN : Number(maxBruto);
+      const recarga = actor === creador && cambioRutaRecurso(cambios, ruta) && Number.isFinite(maximo) && Number.isFinite(fuente) && fuente >= maximo;
       const comun = valorRecursoCompartido(valores, { reponer: recarga, maximo });
       if (comun == null) continue;
       for (const a of grupo) {
@@ -604,7 +606,7 @@ async function sincronizarRecursosClon(actor, cambios) {
   } finally { SINCRONIZANDO_RECURSOS_CLON.delete(clave); }
 }
 async function sincronizarUsosItemClon(item, cambios) {
-  if (!activo() || !item?.system?.uses || !Object.keys(cambios ?? {}).some(k => k.includes("system.uses") || k === "system")) return;
+  if (!activo() || !item?.system?.uses || !cambioRutaRecurso(cambios, "system.uses.value")) return;
   const grupo = grupoClonVerdadero(item.actor);
   if (grupo.length < 2) return;
   const creador = grupo[0], clave = creador.uuid;
@@ -614,8 +616,8 @@ async function sincronizarUsosItemClon(item, cambios) {
   SINCRONIZANDO_RECURSOS_CLON.add(clave);
   try {
     const valores = docs.map(x => Number(x.system.uses.value));
-    const fuente = Number(item.system.uses.value), maximo = Number(item.system.uses.max);
-    const recarga = item.actor === creador && Number.isFinite(maximo) && Number.isFinite(fuente) && fuente >= maximo;
+    const fuente = Number(item.system.uses.value), maximo = item.system.uses.max == null ? NaN : Number(item.system.uses.max);
+    const recarga = item.actor === creador && cambioRutaRecurso(cambios, "system.uses.value") && Number.isFinite(maximo) && Number.isFinite(fuente) && fuente >= maximo;
     const comun = valorRecursoCompartido(valores, { reponer: recarga, maximo });
     if (comun == null) return;
     for (const doc of docs) if (Number(doc.system.uses.value) !== comun) await doc.update({ "system.uses.value": comun });
