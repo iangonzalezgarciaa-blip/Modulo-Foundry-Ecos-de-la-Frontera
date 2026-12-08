@@ -455,7 +455,7 @@ async function crearClones(creador, d) {
   const dotesCreador = dotesActivas(creador);
   const progresion = baseClon.tipo === "sombra" ? progresionClon({
     nivel: nivelDe(creador), rango: rangoDe(creador, "forma"), dotes: dotesCreador,
-    pgMax: Number(creador.system?.attributes?.hp?.max) || 1, ca: Number(creador.system?.attributes?.ac?.value) || 10
+    pgMax: Number(creador.system?.attributes?.hp?.max) || 1, ca: Number(creador.system?.attributes?.ac?.value) || 10, gradoMax: Number(D.gradoMax?.[nivelDe(creador)]) || 0
   }) : null;
   const c = progresion ? { ...baseClon, pg: progresion.pg, ca: progresion.ca } : baseClon;
   const lim = limitesClones(c, { dotes: dotesCreador, competencia: competencia(creador) }), e = estado(creador);
