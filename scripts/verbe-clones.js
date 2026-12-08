@@ -33,6 +33,11 @@ export function valorRecursoCompartido(valores, { reponer = false, maximo = null
   const validos = (valores ?? []).map(Number).filter(n => Number.isFinite(n) && n >= 0);
   return validos.length ? Math.min(...validos) : null;
 }
+/** Un uso activado por cualquier cuerpo queda gastado en todos; el descanso del creador limpia el grupo. */
+export function usosCompartidos(mapas, { reponer = false } = {}) {
+  const ids = new Set((mapas ?? []).flatMap(m => Object.keys(m ?? {})));
+  return Object.fromEntries([...ids].map(id => [id, reponer ? false : (mapas ?? []).some(m => !!m?.[id])]));
+}
 export const DOTES_CLON = ["clon-cuerpo-firme", "clon-canalizador", "clon-combatiente", "clon-verdadero", "clon-economico", "clon-multiple", "clon-legion"];
 /** Calcula el escalón real del clon: nivel, rango y dote deben coincidir. */
 export function progresionClon({ nivel = 1, rango = 0, dotes = [], pgMax = 1, ca = 10, gradoMax = 11 } = {}) {
