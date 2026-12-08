@@ -6080,7 +6080,14 @@ Hooks.on("updateItem", (item, cambios) => {
   if (foundry.utils.hasProperty(cambios, "system.equipped")) asegurarAEDotes(item.actor).catch(err => console.error(`${MOD} | beneficios`, err));
 });
 Hooks.on("updateCombat", (combat, cambios) => {
-  if (!activo() || !soyGM() || !combat.started || !("turn" in cambios || "round" in cambios)) return;
+  const inicio = cambios?.started === true;
+  if (!activo() || !soyGM() || !combat.started || !("turn" in cambios || "round" in cambios || inicio)) return;
+  if (inicio) for (const a of game.actors ?? []) {
+    const cl = estado(a)?.clon;
+    if (cl?.progresion?.etapa === 1 && !cl.creadoCombate)
+      a.update({ [`flags.${MOD}.${F}.clon.creadoCombate`]: combat.id, [`flags.${MOD}.${F}.clon.creadoRonda`]: Number(combat.round) || 0 })
+        .catch(err => console.error(`${MOD} | vincular sombra a combate`, err));
+  }
   if ("round" in cambios) for (const a of game.actors ?? []) {
     const cl = estado(a)?.clon;
     if (cl?.progresion?.etapa === 1 && cl.creadoCombate === combat.id && Number(cl.creadoRonda) < Number(combat.round))
