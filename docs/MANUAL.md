@@ -408,20 +408,34 @@ La aplicación táctica tampoco permite forzar a un voluntario, saltarse una pru
 La misma nota también aparece en **87 técnicas ofensivas y de control** cuya actividad se resuelve por ataque o salvación sin un efecto persistente declarado. Allí el ejemplo se limita a la materia, criatura, situación o blanco que la técnica realmente permite afectar: práctica con blancos de entrenamiento, corte de materiales expuestos, contención, vigilancia, señales o despeje de obstáculos. No transforma una actividad de criatura en una actividad universal contra objetos ni permite atravesar paredes, sellos o inmunidades.
 ## 5 quinquies. Clones de sombra
 
-La técnica **Clon de sombra** comienza como una sombra efímera: 1 PG, CA muy baja, un único ataque con arma y desaparición inmediata al resolverlo (automática con Midi-QOL). No hereda técnicas de Verbe ni rasgos de clase en esa etapa.
+La técnica **Clon de sombra** comienza como una sombra efímera: 1 PG, CA muy baja, un único ataque con arma y desaparición al resolverse la tirada de ataque, impacte o falle. La disipación automática funciona con Midi-QOL y con el evento nativo de ataque de D&D5e; se solicita al DM que elimine la ficha del clon. Un ataque cancelado antes de resolverse no consume ese único ataque ni disipa al clon. No hereda técnicas de Verbe ni rasgos de clase en esa etapa.
 
 La progresión se compra con dotes y exige nivel y rango de Forma:
 - Nivel 12, Maestro: **Cuerpo de sombra**, aguanta hasta el final de la ronda.
 - Nivel 13, Maestro: **Canalizador umbrío**, usa Verbe hasta grado 2.
 - Nivel 15, Maestro: **Combatiente de sombra**, usa Verbe hasta grado 4.
 - Nivel 16, Maestro: **Veterano de sombra**, usa Verbe hasta grado 8.
-- Nivel 18, Legendario: **Clon verdadero**, cuerpo autónomo que puede usar rasgos de clase y técnicas de Verbe; sus recursos se comparten con el creador.
+- Nivel 18, Legendario: **Clon verdadero**, cuerpo autónomo que puede usar rasgos de clase y técnicas de Verbe.
 - Nivel 20, Mítico: **Clon trascendente**, alcanza el 90 % de los PG del creador y puede usar técnicas hasta grado 11.
 
-La dote **Legión** permite hasta tres clones desde el escalón Legendario. No elimina el coste de Verbe ni crea usos extra de recursos de clase. Los espacios de conjuro, recursos de clase, activaciones de dotes, cargas y cantidades de consumibles se sincronizan entre el creador y los clones verdaderos; el dinero no se duplica.
+La dote **Legión** permite hasta tres clones desde el escalón Legendario. No elimina el coste de Verbe ni duplica los recursos de clase. Los espacios de conjuro, recursos de clase, activaciones de dotes, cargas y cantidades de consumibles se sincronizan entre el creador y los clones verdaderos: gastar desde cualquier cuerpo reduce el saldo compartido. El descanso del creador es el único que repone el presupuesto común. El dinero no se duplica.
+
+**Economía de acciones en combate:** el creador y todos sus clones verdaderos comparten por ronda una Acción, una Acción adicional y una Reacción. Gastar cualquiera de ellas desde un cuerpo impide volver a gastarla desde los demás durante esa misma ronda. Cada cuerpo conserva su propio movimiento; fuera del combate no se aplica este límite. Así, una tercera ficha no se convierte en un turno de acciones gratis.
+
+**Equipo:** el inventario del clon es utilizable por ese cuerpo, pero cada objeto queda vinculado a la ficha que lo contiene. Foundry bloquea su traslado a otra ficha por hoja o arrastre; moverlo duplicaría el equipo porque la copia ya existe en el actor del clon.
 
 En la tarjeta de las técnicas de clon de sombra aparece **«Ver mejoras del clon y requisitos»**. Abre la categoría «Clones del Verbe», donde se muestran tanto las dotes disponibles como las bloqueadas y los requisitos que faltan. La tabla completa de PG, CA, grado y duración está en `docs/PROGRESION_CLONES.md`.
+ 
+## 5 sexies. Guía contextual y mejora de las técnicas
 
+Cada técnica del catálogo puede abrir su ficha ampliada. La ficha separa **Qué es**, **Aspecto**, **Qué hace**, **Cómo se usa**, **Cómo se resuelve** y **Qué cuesta**, para que el nombre o una referencia a otra técnica no sustituyan la explicación de su efecto.
+
+Cuando el personaje no puede aprender o acceder a una técnica, la ficha y su tarjeta muestran todos los bloqueos que el sistema puede detectar, no solo el primero: nivel, etapa, rama y rango, naturaleza o combinación, técnica previa, Trazos, senda, ascensión, herencia, pacto y requisitos especiales. Cada bloqueo explica qué falta y cómo conseguirlo. Los requisitos de linaje, historia, hito, maestro o decisión del DM se identifican como tales; no se presentan como mejoras comprables por el jugador.
+
+Las técnicas ya aprendidas ofrecen accesos directos a **Entrenar o mejorar esta técnica**, **Subir su rama** y, cuando la técnica está vinculada explícitamente a dotes en los datos, **Ver dotes relacionadas**. La ficha también muestra las mejoras de cultivo que sí son compatibles con las actividades y propiedades de la técnica, sus costes en Trazos y las que no aplican o ya alcanzaron su límite. Esto evita sugerir que una mejora puede conseguirse con una dote cuando la técnica no tiene un ataque, área, duración u otra propiedad que admita esa mejora.
+
+El informe `docs/AUDITORIA_REDACCION_TECNICAS.md` procesa una fila por cada técnica del catálogo y señala referencias vagas, cantidades imprecisas, expresiones abiertas, reacciones sin disparador, actividades que no se explican y datos estructurados incompletos. Es una auditoría automática de cobertura total: «sin alerta heurística» no equivale a aprobación editorial humana ni sustituye una prueba de mesa. Las alertas sirven para priorizar las correcciones sin cambiar mecánicas por intuición.
+ 
 ## 6. Ajustes del módulo
 
 | Ajuste | Por defecto | Qué hace |
