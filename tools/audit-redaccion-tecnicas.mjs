@@ -141,7 +141,7 @@ export function generarInformeRedaccion(D, version) {
     '',
     'La revisión automatizada es completa en cobertura de catálogo; la certificación semántica y la validación manual dentro de Foundry no se dan por realizadas por este informe.',
     '');
-  return { ...r, markdown: lineas.join('\\n') };
+  return { ...r, markdown: lineas.join('\n') };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -150,4 +150,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const r = generarInformeRedaccion(D, version);
   fs.writeFileSync(new URL('../docs/AUDITORIA_REDACCION_TECNICAS.md', import.meta.url), r.markdown);
   console.log(`Auditoría editorial: ${r.total} técnicas; ${r.conAlertas} con alertas heurísticas; ${r.sinAlertas} sin alertas. No modifica datos.`);
+  if (r.errores) process.exitCode = 1;
 }
