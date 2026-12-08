@@ -5108,6 +5108,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
       // 3.38: las dotes de un elemento no aparecen hasta descubrir ese elemento (el DM las ve igual).
       if (d.requisitos?.naturaleza && !natsConocidas.has(d.requisitos.naturaleza) && !dm() && !(estado(a)?.dotes ?? []).includes(d.id)) { ocultasElemento++; continue; } // 3.31: solo el legado de su sangre, y solo si la conoce
       if (f.texto && !`${d.nombre} ${dotTexto(d)}`.toLowerCase().includes(f.texto.toLowerCase())) continue;
+      if (f.tecnicas?.length && !f.tecnicas.includes(d.id)) continue;
       const tiene = tieneDote(a, d.id);
       const r = cumpleReqDote(a, d);
       if (f.solo && !tiene && !(r.ok && trazos(a).libres >= d.trazos)) continue;
@@ -5144,7 +5145,8 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
             <span class="acc">${btn}${marcar}</span></summary><div class="ecos-verbe-ficha-cont"></div></details>`;
         }).join("")}</details>`;
     }).join("");
-    return `${intro("Mejoras permanentes del Verbe.", "Abre una categoría según el beneficio que buscas o usa el buscador. Cada dote se paga una vez con Trazos y queda como rasgo en tu hoja; las que piden un maestro requieren al DM.", "", "dotes")}${ocultasElemento ? `<p class="ecos-nota">Hay ${ocultasElemento} dotes de elemento más: aparecen cuando descubras tu naturaleza (fuego, agua, viento, tierra o rayo).</p>` : ""}
+    const filtroTecnicas = f.tecnicas?.length ? `<p class="ecos-nota">Mostrando las dotes relacionadas con una técnica concreta. <button type="button" data-action="quitarFiltroDotes">Ver todas las dotes</button></p>` : "";
+    return `${intro("Mejoras permanentes del Verbe.", "Abre una categoría según el beneficio que buscas o usa el buscador. Cada dote se paga una vez con Trazos y queda como rasgo en tu hoja; las que piden un maestro requieren al DM.", "", "dotes")}${filtroTecnicas}${ocultasElemento ? `<p class="ecos-nota">Hay ${ocultasElemento} dotes de elemento más: aparecen cuando descubras tu naturaleza (fuego, agua, viento, tierra o rayo).</p>` : ""}
       <div class="ev-instruccion"><span><b>Sendas:</b> Disciplina (nivel 3) → Especialista (nivel 7) → Maestría (nivel 11) → Leyenda (nivel 18). Son dotes que se compran por orden; Maestro es un rango distinto. Grado 10 pide Ascensión mítica y 11 Ascensión trascendente; el DM concede sus pruebas de historia.</span></div>
       <div class="ecos-verbe-filtros"><label class="ev-busqueda"><span>Buscar una mejora</span><input type="search" data-filtro-dote="texto" placeholder="Nombre o beneficio…" value="${escH(f.texto)}"></label>
         <label><input type="checkbox" data-filtro-dote="solo" ${f.solo ? "checked" : ""}> Solo las que puedo comprar ahora</label>
@@ -5169,7 +5171,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
     const e = estado(a);
     const nats = [...natsDe(a)];
     const usadas = Object.entries(e.cultivos ?? {}).filter(([id, c]) => c.nivel > 0 && !esDerivada(a, id)).length;
-    const filas = itemsTecnica(a).map(it => {
+    const filas = itemsTecnica(a).filter(it => !this.tecnicaSeleccionadaCultivo || it.getFlag(MOD, F)?.id === this.tecnicaSeleccionadaCultivo).map(it => {
       const meta = it.getFlag(MOD, F);
       const tec = tecnicaPorId(meta.id, a);
       if (!tec) return "";
@@ -5188,7 +5190,12 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
       return `<tr><td><b>${escH(it.name)}</b><br><small>Grado ${tec.g} · ${NIVEL_CULTIVO[cul.nivel]}${cul.mejoras.length ? ` · ${cul.mejoras.map(m => MEJORAS[m] ?? "infusión fija").join(", ")}` : ""}${tec.base ? " · derivada" : ""}</small></td>
         <td>${acc}${der ? `<br>${der}` : ""}</td><td>${infSel}</td></tr>`;
     }).join("");
-    return `${intro("Entrena una técnica que ya sabes para que crezca.", `Este entrenamiento se llama cultivo. Elige una técnica, selecciona una mejora y revisa sus Trazos antes de pulsar Entrenar. Cada opción muestra su coste completo. Has entrenado ${usadas} de las ${competencia(a)+sumaEf(a,ef=>ef.cultivosExtra)} técnicas distintas que puedes tener en cultivo.`,
+    const seleccionada = this.tecnicaSeleccionadaCultivo ? tecnicaPorId(this.tecnicaSeleccionadaCultivo, a) : null;
+    const cabeceraSeleccion = this.tecnicaSeleccionadaCultivo ? `<p class="ecos-nota">Mejoras de: <b>${escH(seleccionada?.n ?? this.tecnicaSeleccionadaCultivo)}</b>. <button type="button" data-action="verTodasTecnicasCultivo">Ver todas mis técnicas</button></p>` : "";
+    const vacio = this.tecnicaSeleccionadaCultivo
+      ? `<tr><td colspan="3">No tienes aprendida esta técnica. Primero apréndela desde Aprender técnicas; después podrás entrenarla aquí.</td></tr>`
+      : `<tr><td colspan="3">Todavía no sabes técnicas: apréndelas en Aprender.</td></tr>`;
+    return `${cabeceraSeleccion}${intro("Entrena una técnica que ya sabes para que crezca.", `Este entrenamiento se llama cultivo. Elige una técnica, selecciona una mejora y revisa sus Trazos antes de pulsar Entrenar. Cada opción muestra su coste completo. Has entrenado ${usadas} de las ${competencia(a)+sumaEf(a,ef=>ef.cultivosExtra)} técnicas distintas que puedes tener en cultivo.`,
       `<p>El entrenamiento avanza por Pulida → Dominada → Propia. El menú oculta mejoras que no afectan a esa técnica o que ya alcanzaron su tope. El coste combina el paso nuevo (1, 2 o 3 Trazos) y el recargo de la mejora; el precio de la opción ya incluye ambas cosas.</p><ul class="ecos-verbe-lista">${D.mejoras.map(m => `<li>${escH(m)}</li>`).join("")}</ul>
       <p>Desde Dominada puedes proponer una variante; desde Propia puedes proponer una evolución. Crear esas técnicas requiere aprobación del DM y su propio coste.</p><p><b>Infundir es otra elección:</b> añade tu elemento a una técnica compatible. No cuesta Trazos; añade 2 Verbe por uso, o 4 si es una combinación, antes de los descuentos que procedan. Una infusión fija comprada como mejora tiene sus propias condiciones.</p>`, "cultivo")}
       <table class="ecos-verbe-tabla"><thead><tr><th>Técnica</th><th>Elegir mejora y entrenar</th><th>Infusión</th></tr></thead><tbody>${filas || "<tr><td colspan=\"3\">Todavía no sabes técnicas: apréndelas en Aprender.</td></tr>"}</tbody></table>
