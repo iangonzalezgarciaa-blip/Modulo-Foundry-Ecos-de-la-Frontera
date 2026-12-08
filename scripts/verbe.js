@@ -435,12 +435,13 @@ async function pedirClones(actor, item, meta) {
   const perfil = c?.tipo === "sombra" ? progresionClon({ nivel: nivelDe(actor), rango: rangoDe(actor, "forma"), dotes,
     pgMax: Number(actor.system?.attributes?.hp?.max) || 1, ca: Number(actor.system?.attributes?.ac?.value) || 10,
     gradoMax: Number(D.gradoMax?.[nivelDe(actor)]) || 0 }) : null;
+  const fichaClon = perfil ? { ...c, pg: perfil.pg, ca: perfil.ca } : c;
   const lim = limitesClones(c, { dotes, competencia: competencia(actor), etapa: perfil?.etapa ?? 4 });
   const disp = Math.max(0, Number(estado(actor)?.valor) || 0);
   const sugerido = Math.max(lim.minimo, Math.min(disp, Math.floor(disp / (lim.copias + 1)) || lim.minimo));
   const r = await foundry.applications.api.DialogV2.wait({
     window: { title: `${item.name} · clones`, icon: "fa-solid fa-people-group" },
-    content: `<div class="ecos-dialogo"><p>Cada copia es una ficha nueva <b>«Clon de ${escH(actor.name)}»</b> junto a ti, con ${c.pg} PG${c.ca ? ` y CA ${c.ca}` : ""} y el Verbe que le des (sale de tu reserva: tienes ${disp}). Puede usar tus técnicas. Si la destruyen, ese Verbe se pierde; si la disipas, te vuelve lo que le quede y recuerdas lo que vivió (sin experiencia).</p>
+    content: `<div class="ecos-dialogo"><p>Cada copia es una ficha nueva <b>«Clon de ${escH(actor.name)}»</b> junto a ti, con ${fichaClon.pg} PG${fichaClon.ca ? ` y CA ${fichaClon.ca}` : ""} y el Verbe que le des (sale de tu reserva: tienes ${disp}). ${escH(perfil?.permanencia ?? "Este clon conserva las capacidades indicadas por su técnica.")} Si la destruyen, ese Verbe se pierde; si la disipas, te vuelve lo que le quede y recuerdas lo que vivió (sin experiencia).</p>
       <label>Copias (1 a ${lim.copias}) <input name="copias" type="number" min="1" max="${lim.copias}" value="1"></label>
       <label>Verbe para cada una (mínimo ${lim.minimo}) <input name="verbe" type="number" min="${lim.minimo}" value="${sugerido}"></label></div>`,
     rejectClose: false,
@@ -488,7 +489,7 @@ async function crearClones(creador, d) {
     }
     for (const [k, v] of Object.entries({ ...sistema.datosPg(c.pg, { max: c.pg, temp: 0 }), ...(c.ca ? sistema.datosCaFija(c.ca) : {}) })) foundry.utils.setProperty(x, k, v);
     const v = foundry.utils.deepClone(x.flags?.[MOD]?.[F] ?? {});
-    Object.assign(v, { valor: ok.verbe, compras: [], historial: [`Clon de ${creador.name}`], clon: { de: creador.uuid, deNombre: creador.name, tecnica: d.tecnica, verbe: ok.verbe, nonce, creado: Date.now(), creadoMundo: Number(game.time?.worldTime) || 0, registro: [], ...(progresion ? { progresion } : {}) } });
+    Object.assign(v, { valor: ok.verbe, compras: [], historial: [`Clon de ${creador.name}`], clon: { de: creador.uuid, deNombre: creador.name, tecnica: d.tecnica, verbe: ok.verbe, nonce, creado: Date.now(), creadoMundo: Number(game.time?.worldTime) || 0, creadoCombate: game.combat?.started ? game.combat.id : null, creadoRonda: game.combat?.started ? Number(game.combat.round) || 0 : null, registro: [], ...(progresion ? { progresion } : {}) } });
     foundry.utils.setProperty(x, `flags.${MOD}.${F}`, v);
     foundry.utils.setProperty(x, `flags.${MOD}.pj`, false);
     if (x.prototypeToken) { x.prototypeToken.name = x.name; x.prototypeToken.actorLink = true; delete x.prototypeToken.actorId; }
@@ -6035,6 +6036,11 @@ Hooks.on("updateItem", (item, cambios) => {
 });
 Hooks.on("updateCombat", (combat, cambios) => {
   if (!activo() || !soyGM() || !combat.started || !("turn" in cambios || "round" in cambios)) return;
+  if ("round" in cambios) for (const a of game.actors ?? []) {
+    const cl = estado(a)?.clon;
+    if (cl?.progresion?.etapa === 1 && cl.creadoCombate === combat.id && Number(cl.creadoRonda) < Number(combat.round))
+      disiparClon(a, { destruido: false }).catch(err => console.error(`${MOD} | disipar sombra corpórea`, err));
+  }
   inicioDeTurno(combat).catch(err => console.error(`${MOD} | capa V`, err));
 });
 /**
