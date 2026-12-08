@@ -508,7 +508,8 @@ async function crearClones(creador, d) {
     }
     await escena.createEmbeddedDocuments("Token", tokens);
   }
-  aLaMesa(creador, "✦ Clones", `<p>${escH(creador.name)} crea <b>${ok.copias}</b> clon${ok.copias > 1 ? "es" : ""} con <b>${ok.verbe} Verbe</b> cada uno (${ok.total} en total). Cada uno tiene ${c.pg} PG. Si los destruyen, ese Verbe se pierde.</p>`);
+  const perfilAviso = progresion ? `<p><b>${escH(progresion.nombre)}</b> · ${c.pg} PG · CA ${c.ca}. ${escH(progresion.permanencia)}</p>` : `<p>Cada copia tiene ${c.pg} PG.</p>`;
+  aLaMesa(creador, "✦ Clones", `<p>${escH(creador.name)} crea <b>${ok.copias}</b> clon${ok.copias > 1 ? "es" : ""} con <b>${ok.verbe} Verbe</b> cada uno (${ok.total} en total).</p>${perfilAviso}<p>Si los destruyen, ese Verbe se pierde; si los disipas, recuperas el resto.</p>`);
   return creados;
 }
 /** 3.39: usa los días que entrenaron sus clones para cubrir un entrenamiento. */
