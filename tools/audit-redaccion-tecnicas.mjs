@@ -4,7 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { readCatalog } from './catalog.mjs';
 
 const AMBIGUAS = [
-  ['referente-vago', /\b(?:lo anterior|lo mismo|dicho efecto|esa cosa|esto último|aquello|como antes|igual que arriba)\b/i,
+  ['referente-vago', /\b(?:lo anterior|lo mismo|dicho efecto|esa cosa|esto(?: último)?|aquello|como antes|igual que arriba)\b/i,
     'Referencia que puede depender de otro párrafo o de una ficha distinta. Nombra el objetivo o el efecto por su nombre.'],
   ['cantidad-imprecisa', /\b(?:varios|varias|algunos|algunas|muchos|muchas|pocos|pocas|cerca|cercano|cercana|lejos|un rato|un momento|durante un tiempo|suficiente|adecuado|adecuada|normal|habitual)\b/i,
     'Cantidad, distancia o duración imprecisa. Comprueba si la ficha fija una cifra, unidad o condición verificable.'],
