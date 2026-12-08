@@ -4541,6 +4541,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
     const mia = flc?.id === t.id, otraCanal = !!canal && !mia;
     return tarjetaHTML({ id: t.id, nombre: item?.name ?? t.n, texto: textoDe(t), resolucion: t.t === 'R' || item?.system?.activation?.type === 'reaction' ? 'Se usa fuera de tu turno, únicamente cuando ocurre el disparador indicado. Consume tu reacción del Verbe de esta ronda; es independiente de tu reacción normal de D&D. Declara que la usas antes de resolver el daño o en el momento que indique su disparador.' : resolucionTexto(t), grado: t.g, rama: nombreRama(t.rama),
       fav: compra ? null : !!fav, tipoUso: tipoK, tipoNombre: TIPOS_USO.find(([k]) => k === tipoK)?.[1] ?? null,
+      contextoTactico: t.usoTactico, contextoCotidiano: t.usoCotidiano,
       chips: chipsCifras(cif), pasos: pasosUso(cif, compra ? { costo: uso.costo } : uso), estadosInfo: (cif?.estados ?? []).filter(x => x.texto),
       naturaleza: meta.infusion || t.nat ? nombreNat(meta.infusion || t.nat) : null,
       requisitos: requisitosVisibles, disparador: disparadorReaccion,
