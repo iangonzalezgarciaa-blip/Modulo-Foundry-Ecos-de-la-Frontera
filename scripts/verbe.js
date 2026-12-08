@@ -28,7 +28,7 @@ import { aplicarNombresMundo, nombresDelMundo } from "./nombres-mundo.js";
 import { tramoReserva, tramoFuerza, tramoVida, queVe } from "./verbe-lectura.js";
 import { cargaDe, bonoCarga, cdInterrupcion, textoCarga } from "./verbe-canalizar.js";
 import { botonDeshacer } from "./deshacer.js";
-import { clonDe, limitesClones, repartoClones, progresionClon, valorRecursoCompartido, creditoEntrenamiento, usarBancoClones, HORAS_DIA_ENTRENO } from "./verbe-clones.js";
+import { clonDe, limitesClones, repartoClones, progresionClon, valorRecursoCompartido, usosCompartidos, creditoEntrenamiento, usarBancoClones, HORAS_DIA_ENTRENO } from "./verbe-clones.js";
 import { iconoTecnica, iconoDote, esGenerico } from "./verbe-iconos.js";
 import { ventanaLinaje, linajeDeEleccion, pasosOjo } from "./linaje-diario.js";
 import { linajePortador, LINAJE_ALA } from "./sangre-sosten.js";
@@ -577,7 +577,7 @@ const cambioRutaRecurso = (cambios, ruta) => Object.keys(cambios ?? {}).some(k =
   || foundry.utils.getProperty(cambios, ruta) !== undefined;
 const cambioRecursoActor = cambios => cambioRutaRecurso(cambios, "system.spells") || cambioRutaRecurso(cambios, "system.resources");
 async function sincronizarRecursosClon(actor, cambios) {
-  if (!activo() || !cambioRecursoActor(cambios)) return;
+  if (!activo() || !cambioRecursoActor(cambios) || !sincronizadorClones(actor)) return;
   const grupo = grupoClonVerdadero(actor);
   if (grupo.length < 2) return;
   const creador = grupo[0], clave = creador.uuid;
@@ -610,8 +610,34 @@ async function sincronizarRecursosClon(actor, cambios) {
     for (const p of pendientes) await p.actor.update(p.datos);
   } finally { SINCRONIZANDO_RECURSOS_CLON.delete(clave); }
 }
+function sincronizadorClones(actor) {
+  const gmActivo = (game.users ?? []).some(u => u.isGM && u.active);
+  return gmActivo ? soyGM() : !!actor?.isOwner;
+}
+async function sincronizarUsosLimitadosClon(actor, cambios) {
+  const campos = ["usosDote", "usosFamilia"].filter(k => cambioRutaRecurso(cambios, `flags.${MOD}.${F}.${k}`));
+  if (!activo() || !campos.length || !sincronizadorClones(actor)) return;
+  const grupo = grupoClonVerdadero(actor);
+  if (grupo.length < 2) return;
+  const creador = grupo[0], clave = creador.uuid;
+  if (SINCRONIZANDO_RECURSOS_CLON.has(clave)) return;
+  SINCRONIZANDO_RECURSOS_CLON.add(clave);
+  try {
+    for (const campo of campos) {
+      const mapas = grupo.map(a => estado(a)?.[campo] ?? {});
+      const origen = estado(actor)?.[campo] ?? {};
+      const reponer = actor === creador && Object.values(origen).every(v => !v);
+      const comun = usosCompartidos(mapas, { reponer });
+      for (const a of grupo) {
+        const actual = estado(a)?.[campo] ?? {};
+        if (JSON.stringify(actual) !== JSON.stringify(comun))
+          await a.update({ [`flags.${MOD}.${F}.${campo}`]: comun });
+      }
+    }
+  } finally { SINCRONIZANDO_RECURSOS_CLON.delete(clave); }
+}
 async function sincronizarUsosItemClon(item, cambios) {
-  if (!activo() || !item?.system?.uses || !cambioRutaRecurso(cambios, "system.uses.value")) return;
+  if (!activo() || !item?.system?.uses || !cambioRutaRecurso(cambios, "system.uses.value") || !sincronizadorClones(item.actor)) return;
   const grupo = grupoClonVerdadero(item.actor);
   if (grupo.length < 2) return;
   const creador = grupo[0], clave = creador.uuid;
@@ -5973,6 +5999,7 @@ Hooks.on("preUpdateActor", (actor, cambios, opciones) => {
 Hooks.on("updateActor", (actor, cambios, opciones) => {
   if (!activo()) return;
   sincronizarRecursosClon(actor, cambios).catch(err => console.error(`${MOD} | recursos de clones`, err));
+  sincronizarUsosLimitadosClon(actor, cambios).catch(err => console.error(`${MOD} | usos de dotes de clones`, err));
   if (soyGM() && esClon(actor) && Number(foundry.utils.getProperty(cambios, sistema.RUTAS.pg)) <= 0) disiparClon(actor, { destruido: true }).catch(err => console.error(`${MOD} | clon`, err));
   if (soyGM() && opciones?.ecosDanoCanal > 0) golpeCanalizando(actor, opciones.ecosDanoCanal).catch(err => console.error(`${MOD} | canalizar`, err));
   if (soyGM() && modoReserva(estado(actor)) === "dados" && (foundry.utils.hasProperty(cambios, sistema.RUTAS.nivel) || foundry.utils.hasProperty(cambios, `flags.${MOD}.${F}.nivel`)))
