@@ -1,6 +1,6 @@
 {
   "tecnicas": 949,
-  "dotes": 514,
+  "dotes": 516,
   "nuevas": 64,
   "dotesDetalle": [
     {
@@ -3081,7 +3081,7 @@
       "nombre": "Clones económicos",
       "trazos": 3,
       "requisitos": {
-        "nivel": 1,
+        "nivel": 11,
         "ramas": {},
         "dotes": [],
         "tecnicas": [],
@@ -3094,7 +3094,7 @@
       "nombre": "Clones múltiples",
       "trazos": 4,
       "requisitos": {
-        "nivel": 1,
+        "nivel": 13,
         "ramas": {},
         "dotes": [],
         "tecnicas": [],
@@ -3107,7 +3107,7 @@
       "nombre": "Legión",
       "trazos": 6,
       "requisitos": {
-        "nivel": 1,
+        "nivel": 18,
         "ramas": {},
         "dotes": [],
         "tecnicas": [],
@@ -3989,7 +3989,7 @@
       "nombre": "Combatiente de sombra",
       "trazos": 5,
       "requisitos": {
-        "nivel": 14,
+        "nivel": 15,
         "ramas": {},
         "dotes": [],
         "tecnicas": [],
@@ -4002,7 +4002,33 @@
       "nombre": "Clon verdadero",
       "trazos": 7,
       "requisitos": {
-        "nivel": 15,
+        "nivel": 18,
+        "ramas": {},
+        "dotes": [],
+        "tecnicas": [],
+        "dm": false
+      },
+      "automatizacion": "Beneficio de mesa salvo integración específica indicada en el panel."
+    },
+    {
+      "id": "clon-veterano",
+      "nombre": "Veterano de sombra",
+      "trazos": 6,
+      "requisitos": {
+        "nivel": 16,
+        "ramas": {},
+        "dotes": [],
+        "tecnicas": [],
+        "dm": false
+      },
+      "automatizacion": "Beneficio de mesa salvo integración específica indicada en el panel."
+    },
+    {
+      "id": "clon-trascendente",
+      "nombre": "Clon trascendente",
+      "trazos": 8,
+      "requisitos": {
+        "nivel": 20,
         "ramas": {},
         "dotes": [],
         "tecnicas": [],
