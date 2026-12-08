@@ -66,7 +66,8 @@ export function limitesClones(c, { dotes = [], competencia = 2, etapa = 4 } = {}
     const tope = etapa >= 5 ? (d.has("clon-legion") ? 3 : 2) : etapa >= 3 ? 2 : etapa >= 2 && d.has("clon-multiple") ? 2 : 1;
     copias = Math.min(copias, tope);
   }
-  return { copias: Math.max(1, copias), minimo: d.has("clon-economico") ? 1 : 2, descuento: d.has("clon-economico") ? 1 : 0 };
+  const economico = d.has("clon-economico") && etapa < 5;
+  return { copias: Math.max(1, copias), minimo: economico ? 1 : 2, descuento: economico ? 1 : 0 };
 }
 /** Valida el reparto pedido. */
 export function repartoClones({ copias, verbe }, { disponible, limites }) {
