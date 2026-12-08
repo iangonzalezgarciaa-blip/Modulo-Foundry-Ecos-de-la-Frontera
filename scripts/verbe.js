@@ -28,7 +28,7 @@ import { aplicarNombresMundo, nombresDelMundo } from "./nombres-mundo.js";
 import { tramoReserva, tramoFuerza, tramoVida, queVe } from "./verbe-lectura.js";
 import { cargaDe, bonoCarga, cdInterrupcion, textoCarga } from "./verbe-canalizar.js";
 import { botonDeshacer } from "./deshacer.js";
-import { clonDe, limitesClones, repartoClones, progresionClon, creditoEntrenamiento, usarBancoClones, HORAS_DIA_ENTRENO } from "./verbe-clones.js";
+import { clonDe, limitesClones, repartoClones, progresionClon, valorRecursoCompartido, creditoEntrenamiento, usarBancoClones, HORAS_DIA_ENTRENO } from "./verbe-clones.js";
 import { iconoTecnica, iconoDote, esGenerico } from "./verbe-iconos.js";
 import { ventanaLinaje, linajeDeEleccion, pasosOjo } from "./linaje-diario.js";
 import { linajePortador, LINAJE_ALA } from "./sangre-sosten.js";
@@ -430,6 +430,7 @@ const esClon = a => !!a?.getFlag?.(MOD, F)?.clon;
 /** Al usar una técnica de clones: pregunta (si quiere) cuántas copias y cuánto Verbe le da a cada una. */
 async function pedirClones(actor, item, meta) {
   if (!actor?.isOwner) return;
+  if (esClon(actor)) return rechazar("Un clon no puede generar otra generación de clones.");
   const c = clonDe(meta), lim = limitesClones(c, { dotes: dotesActivas(actor), competencia: competencia(actor) });
   const disp = Math.max(0, Number(estado(actor)?.valor) || 0);
   const sugerido = Math.max(lim.minimo, Math.min(disp, Math.floor(disp / (lim.copias + 1)) || lim.minimo));
@@ -449,7 +450,7 @@ async function pedirClones(actor, item, meta) {
 }
 /** Lo hace el DM: descuenta el Verbe y crea las fichas y los tokens junto al creador. */
 async function crearClones(creador, d) {
-  if (!soyGM()) return false;
+  if (!soyGM() || esClon(creador)) return false;
   const meta = itemsDe(creador, d.tecnica)[0]?.getFlag(MOD, F) ?? tecnicaPorId(d.tecnica, creador)?.item?.flags?.[MOD]?.[F];
   const baseClon = clonDe(meta); if (!baseClon) return false;
   const dotesCreador = dotesActivas(creador);
@@ -554,6 +555,73 @@ export async function disiparClon(clon, { destruido = false } = {}) {
   await clon.delete();
   return true;
 }
+const SINCRONIZANDO_RECURSOS_CLON = new Set();
+function grupoClonVerdadero(actor) {
+  let creador = actor;
+  if (esClon(actor)) {
+    let doc = null;
+    try { doc = fromUuidSync(String(estado(actor)?.clon?.de ?? "")); } catch { doc = null; }
+    creador = doc instanceof Actor ? doc : doc?.actor ?? null;
+  }
+  if (!(creador instanceof Actor)) return [];
+  const clones = (game.actors ?? []).filter(x => esClon(x)
+    && estado(x)?.clon?.de === creador.uuid && estado(x)?.clon?.progresion?.clase === true);
+  return clones.length ? [creador, ...clones] : [];
+}
+const cambioRecursoActor = cambios => Object.keys(cambios ?? {}).some(k =>
+  /^(?:system\.)?(?:spells|resources)(?:\.|$)/.test(k)) || !!(cambios?.system?.spells || cambios?.system?.resources);
+async function sincronizarRecursosClon(actor, cambios) {
+  if (!activo() || !cambioRecursoActor(cambios)) return;
+  const grupo = grupoClonVerdadero(actor);
+  if (grupo.length < 2) return;
+  const creador = grupo[0], clave = creador.uuid;
+  if (SINCRONIZANDO_RECURSOS_CLON.has(clave)) return;
+  SINCRONIZANDO_RECURSOS_CLON.add(clave);
+  try {
+    const rutas = new Set();
+    for (const a of grupo) {
+      for (const [id, x] of Object.entries(a.system?.spells ?? {})) if (x && x.value != null) rutas.add(`system.spells.${id}.value`);
+      for (const [id, x] of Object.entries(a.system?.resources ?? {})) if (x && x.value != null) rutas.add(`system.resources.${id}.value`);
+    }
+    const pendientes = [];
+    for (const ruta of rutas) {
+      const valores = grupo.map(a => Number(foundry.utils.getProperty(a, ruta)));
+      const fuente = Number(foundry.utils.getProperty(actor, ruta));
+      const maximo = Number(foundry.utils.getProperty(actor, ruta.replace(/\.value$/, ".max")));
+      const recarga = actor === creador && Number.isFinite(maximo) && Number.isFinite(fuente) && fuente >= maximo;
+      const comun = valorRecursoCompartido(valores, { reponer: recarga, maximo });
+      if (comun == null) continue;
+      for (const a of grupo) {
+        const actual = Number(foundry.utils.getProperty(a, ruta));
+        if (Number.isFinite(actual) && actual !== comun) {
+          let cambio = pendientes.find(x => x.actor === a);
+          if (!cambio) { cambio = { actor: a, datos: {} }; pendientes.push(cambio); }
+          foundry.utils.setProperty(cambio.datos, ruta, comun);
+        }
+      }
+    }
+    for (const p of pendientes) await p.actor.update(p.datos);
+  } finally { SINCRONIZANDO_RECURSOS_CLON.delete(clave); }
+}
+async function sincronizarUsosItemClon(item, cambios) {
+  if (!activo() || !item?.system?.uses || !Object.keys(cambios ?? {}).some(k => k.includes("system.uses") || k === "system")) return;
+  const grupo = grupoClonVerdadero(item.actor);
+  if (grupo.length < 2) return;
+  const creador = grupo[0], clave = creador.uuid;
+  if (SINCRONIZANDO_RECURSOS_CLON.has(clave)) return;
+  const id = item.id, docs = grupo.map(a => a.items?.get?.(id) ?? a.items?.find?.(x => x.name === item.name && x.type === item.type)).filter(x => x?.system?.uses?.value != null);
+  if (docs.length < 2) return;
+  SINCRONIZANDO_RECURSOS_CLON.add(clave);
+  try {
+    const valores = docs.map(x => Number(x.system.uses.value));
+    const fuente = Number(item.system.uses.value), maximo = Number(item.system.uses.max);
+    const recarga = item.actor === creador && Number.isFinite(maximo) && Number.isFinite(fuente) && fuente >= maximo;
+    const comun = valorRecursoCompartido(valores, { reponer: recarga, maximo });
+    if (comun == null) return;
+    for (const doc of docs) if (Number(doc.system.uses.value) !== comun) await doc.update({ "system.uses.value": comun });
+  } finally { SINCRONIZANDO_RECURSOS_CLON.delete(clave); }
+}
+
 // Un clon efímero se disipa después de resolver su único ataque con arma.
 Hooks.on("midi-qol.RollComplete", async workflow => {
   const actor = workflow?.actor;
@@ -5897,6 +5965,7 @@ Hooks.on("preUpdateActor", (actor, cambios, opciones) => {
 });
 Hooks.on("updateActor", (actor, cambios, opciones) => {
   if (!activo()) return;
+  sincronizarRecursosClon(actor, cambios).catch(err => console.error(`${MOD} | recursos de clones`, err));
   if (soyGM() && esClon(actor) && Number(foundry.utils.getProperty(cambios, sistema.RUTAS.pg)) <= 0) disiparClon(actor, { destruido: true }).catch(err => console.error(`${MOD} | clon`, err));
   if (soyGM() && opciones?.ecosDanoCanal > 0) golpeCanalizando(actor, opciones.ecosDanoCanal).catch(err => console.error(`${MOD} | canalizar`, err));
   if (soyGM() && modoReserva(estado(actor)) === "dados" && (foundry.utils.hasProperty(cambios, sistema.RUTAS.nivel) || foundry.utils.hasProperty(cambios, `flags.${MOD}.${F}.nivel`)))
@@ -5912,6 +5981,7 @@ Hooks.on("updateActor", (actor, cambios, opciones) => {
   }
 });
 Hooks.on("updateItem", (item, cambios) => {
+  sincronizarUsosItemClon(item, cambios).catch(err => console.error(`${MOD} | usos de clones`, err));
   if (!activo() || item.type !== "class" || !foundry.utils.hasProperty(cambios, "system.levels")) return;
   const actor = item.actor;
   if (!despierto(actor) || !actor.isOwner) return;
