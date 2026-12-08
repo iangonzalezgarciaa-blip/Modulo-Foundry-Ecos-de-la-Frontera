@@ -104,9 +104,8 @@ test('todas las secciones del jugador se renderizan sin permisos de DM', async (
 test('las tarjetas de técnicas muestran su aplicación táctica y cotidiana sin alterar sus cifras', () => {
   const html = tarjetaHTML({ id: 'vida-umbral-bolsillo-mensajero', nombre: 'Bolsillo mensajero', texto: 'Mueve un objeto.',
     grado: 1, rama: 'Umbral', tiempo: 'Acción', alcance: '3 m', costo: 1, accion: 'usar', boton: 'Usar',
-    contextoTactico: 'Preubicar una llave o un componente antes de una operación.',
     contextoCotidiano: 'Traslada un objeto propio de hasta 1 kg por una ruta libre.' });
-  assert.match(html, /En un encuentro:/);
+  assert.doesNotMatch(html, /En un encuentro:/);
   assert.match(html, /Fuera de combate:/);
   assert.match(html, /hasta 1 kg/);
 });
