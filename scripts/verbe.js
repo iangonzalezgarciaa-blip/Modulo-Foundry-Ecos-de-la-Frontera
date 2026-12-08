@@ -1151,7 +1151,7 @@ function comoConseguirRequisitoTecnica(actor, tec, motivo, tipo = "") {
 }
 
 /** Reúne los requisitos faltantes conocidos, no solo el primero que detiene el aprendizaje. */
-export function diagnosticoRequisitosTecnica(actor, tec) {
+export function diagnosticoRequisitosTecnica(actor, tec, resultado = null) {
   if (!tec?.id) return { faltan: [], dotes: [], ok: false };
   const e = estado(actor) ?? {}, faltan = [], dotes = [];
   const agregar = (clave, motivo, tipo, dote = null) => {
@@ -1214,11 +1214,22 @@ export function diagnosticoRequisitosTecnica(actor, tec) {
   const t = trazos(actor);
   if (Number(t.libres) < Number(tec.trazos))
     agregar("trazos", `Cuesta ${tec.trazos} Trazos y tiene ${t.libres} disponibles.`, "trazos");
-  const r = requisitos(actor, tec);
+  const r = resultado ?? requisitos(actor, tec);
   if (!r.ok && !faltan.length) agregar("otro", r.motivo ?? "No cumple los requisitos de acceso.", "dm");
   return { ok: faltan.length === 0, faltan, dotes: [...new Set(dotes)], requisitos: r };
 }
 
+function dotesRelacionadasTecnica(tec) {
+  if (!tec?.id || !D?.dotes) return [];
+  return D.dotes.filter(d => (d.requisitos?.tecnicas ?? []).includes(tec.id) || (d.tecnicas ?? []).includes(tec.id));
+}
+
+function guiaBloqueosTecnicaHTML(plan) {
+  if (!plan?.faltan?.length) return '';
+  const filas = plan.faltan.map(x => '<li><b>' + escH(x.motivo) + '</b><br>' + escH(x.como) + '</li>').join('');
+  const boton = plan.dotes.length ? '<button type="button" data-action="irDotesTecnica" data-ids="' + escH(plan.dotes.join(',')) + '">Ver las dotes necesarias</button>' : '';
+  return '<details class="ecos-verbe-requisitos"><summary>Por qué no puedes acceder todavía y cómo conseguirlo (' + plan.faltan.length + ')</summary><ol>' + filas + '</ol>' + boton + '</details>';
+}
 export function habilidadTecnica(actor, meta) {
   const e = estado(actor) ?? {};
   if (meta.usa === "fisica") return modDe(actor, "dex") > modDe(actor, "str") ? "dex" : "str";
