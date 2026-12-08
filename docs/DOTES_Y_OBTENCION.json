@@ -1,6 +1,6 @@
 {
   "tecnicas": 949,
-  "dotes": 510,
+  "dotes": 514,
   "nuevas": 64,
   "dotesDetalle": [
     {
@@ -3954,6 +3954,58 @@
         "ramas": {
           "vasija": 1
         },
+        "dotes": [],
+        "tecnicas": [],
+        "dm": false
+      },
+      "automatizacion": "Beneficio de mesa salvo integración específica indicada en el panel."
+    },
+    {
+      "id": "clon-cuerpo-firme",
+      "nombre": "Cuerpo de sombra",
+      "trazos": 3,
+      "requisitos": {
+        "nivel": 12,
+        "ramas": {},
+        "dotes": [],
+        "tecnicas": [],
+        "dm": false
+      },
+      "automatizacion": "Beneficio de mesa salvo integración específica indicada en el panel."
+    },
+    {
+      "id": "clon-canalizador",
+      "nombre": "Canalizador umbrío",
+      "trazos": 4,
+      "requisitos": {
+        "nivel": 13,
+        "ramas": {},
+        "dotes": [],
+        "tecnicas": [],
+        "dm": false
+      },
+      "automatizacion": "Beneficio de mesa salvo integración específica indicada en el panel."
+    },
+    {
+      "id": "clon-combatiente",
+      "nombre": "Combatiente de sombra",
+      "trazos": 5,
+      "requisitos": {
+        "nivel": 14,
+        "ramas": {},
+        "dotes": [],
+        "tecnicas": [],
+        "dm": false
+      },
+      "automatizacion": "Beneficio de mesa salvo integración específica indicada en el panel."
+    },
+    {
+      "id": "clon-verdadero",
+      "nombre": "Clon verdadero",
+      "trazos": 7,
+      "requisitos": {
+        "nivel": 15,
+        "ramas": {},
         "dotes": [],
         "tecnicas": [],
         "dm": false
