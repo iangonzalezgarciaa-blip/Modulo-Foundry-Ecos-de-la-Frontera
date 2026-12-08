@@ -104,3 +104,25 @@ test('progresión de clones: nivel, rango y dote deben coincidir', () => {
   const maximo = progresionClon({ nivel: 20, rango: 5, dotes: ['clon-cuerpo-firme','clon-canalizador','clon-combatiente','clon-veterano','clon-verdadero','clon-trascendente'], pgMax: 80, ca: 18, gradoMax: 11 });
   assert.equal(maximo.etapa, 6); assert.equal(maximo.pg, 72); assert.equal(maximo.ca, 17); assert.equal(maximo.grado, 11); assert.equal(maximo.clase, true);
 });
+
+test('clones verdaderos y creador comparten una Acción, una Acción adicional y una Reacción por ronda', async () => {
+  const {
+    estadoAccionesCompartidasClon, puedeUsarAccionCompartidaClon, consumirAccionCompartidaClon
+  } = await import('../scripts/verbe-clones.js');
+  let e = estadoAccionesCompartidasClon(null, { combate: 'combate-a', ronda: 1 });
+  assert.equal(puedeUsarAccionCompartidaClon(e, 'accion'), true);
+  let r = consumirAccionCompartidaClon(e, 'accion', 'creador');
+  assert.equal(r.ok, true); e = r.estado;
+  assert.equal(puedeUsarAccionCompartidaClon(e, 'accion'), false);
+  assert.equal(puedeUsarAccionCompartidaClon(e, 'adicional'), true);
+  r = consumirAccionCompartidaClon(e, 'adicional', 'clon-1');
+  assert.equal(r.ok, true); e = r.estado;
+  assert.equal(puedeUsarAccionCompartidaClon(e, 'adicional'), false);
+  r = consumirAccionCompartidaClon(e, 'reaccion', 'clon-2');
+  assert.equal(r.ok, true); e = r.estado;
+  assert.equal(puedeUsarAccionCompartidaClon(e, 'reaccion'), false);
+  assert.equal(estadoAccionesCompartidasClon(e, { combate: 'combate-a', ronda: 2 }).accion, false);
+  assert.equal(estadoAccionesCompartidasClon(e, { combate: 'combate-b', ronda: 1 }).accion, false);
+  assert.equal(estadoAccionesCompartidasClon(e, {}).accion, false);
+  assert.equal(consumirAccionCompartidaClon(e, 'accion', 'clon-3').ok, false);
+});
