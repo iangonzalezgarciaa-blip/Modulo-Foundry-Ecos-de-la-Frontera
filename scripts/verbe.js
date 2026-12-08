@@ -189,8 +189,9 @@ function prepararDatos327(datos) {
   // 3.89: Sello, Pulso, Umbral y Vasija reciben una reacción de grado 1 propia.
   auditarTecnicasGrado01(datos);
   agregarReaccionesRango01(datos);
-  // La ficha de Foundry conserva el efecto corregido, no solo la tarjeta del selector.
-  for (const t of datos.tecnicas ?? []) if (Number(t.g) <= 1 && t.item?.system) t.item.system.description.value = fichaLecturaHTML(t);
+  // La ficha de Foundry lleva la misma lectura guiada en todos los grados, no solo en los iniciales.
+  // El generador presenta los textos y cifras existentes; no modifica costes, tiradas ni efectos.
+  for (const t of datos.tecnicas ?? []) if (t.item?.system) t.item.system.description.value = fichaLecturaHTML(t);
   marcarFamilias(datos); textosAPies(datos);
   // La recuperación es lenta (15 % + CON por cada dos niveles, 3.28): las dotes de reserva dicen su proporción nueva.
   const dote = id => datos.dotes?.find(d => d.id === id);
