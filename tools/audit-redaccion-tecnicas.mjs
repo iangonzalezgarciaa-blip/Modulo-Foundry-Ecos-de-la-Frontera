@@ -26,7 +26,7 @@ export function auditarRedaccionTecnica(t) {
   const acts = Object.values(sys.activities ?? {});
   const add = (codigo, mensaje, nivel = 'aviso') => issues.push({ codigo, mensaje, nivel });
 
-  if (!raw) add('sin-texto-base', 'No hay una descripción narrativa base legible; redacta el propósito y el efecto antes de mostrar la técnica.');
+  if (!raw) add('sin-texto-base', 'No hay una descripción narrativa base legible; redacta el propósito y el efecto antes de mostrar la técnica.', 'error');
   else if (raw.length < 35) add('texto-muy-breve', 'La descripción base es muy breve. Comprueba que identifica objetivo, acción, resolución y resultado sin depender solo del nombre.');
 
   if (raw && !/[.!?…»”)]$/.test(raw)) add('cierre-de-frase', 'El texto no termina con puntuación clara. Revisa si la última instrucción o condición quedó incompleta.');
