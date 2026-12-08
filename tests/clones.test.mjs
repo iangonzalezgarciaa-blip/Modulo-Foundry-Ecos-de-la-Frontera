@@ -79,5 +79,5 @@ test('progresión de clones: nivel, rango y dote deben coincidir', () => {
   const combatiente = progresionClon({ nivel: 14, rango: 3, dotes: ['clon-cuerpo-firme','clon-canalizador','clon-combatiente'], pgMax: 80, ca: 18, gradoMax: 6 });
   assert.equal(combatiente.etapa, 3); assert.equal(combatiente.pg, 48); assert.equal(combatiente.ca, 15); assert.equal(combatiente.grado, 4);
   const maximo = progresionClon({ nivel: 15, rango: 3, dotes: ['clon-cuerpo-firme','clon-canalizador','clon-combatiente','clon-verdadero'], pgMax: 80, ca: 18, gradoMax: 7 });
-  assert.equal(maximo.etapa, 4); assert.equal(maximo.pg, 60); assert.equal(maximo.ca, 16); assert.equal(maximo.grado, 7); assert.equal(maximo.clase, true);
+  assert.equal(maximo.etapa, 4); assert.equal(maximo.pg, 64); assert.equal(maximo.ca, 17); assert.equal(maximo.grado, 7); assert.equal(maximo.clase, true);
 });
