@@ -99,3 +99,21 @@ export function usarBancoClones(banco, dias) {
   const usa = Math.min(b, Math.floor(d));
   return { usa, queda: b - usa, faltan: d - usa };
 }
+
+/** Acciones D&D compartidas por el creador y sus clones verdaderos durante una ronda. */
+export const ACCIONES_COMPARTIDAS_CLON = Object.freeze(["accion", "adicional", "reaccion"]);
+export function estadoAccionesCompartidasClon(actual, { combate, ronda } = {}) {
+  if (!combate) return { combate: null, ronda: null, accion: false, adicional: false, reaccion: false, registro: [] };
+  if (actual?.combate === combate && Number(actual.ronda) === Number(ronda))
+    return { combate, ronda: Number(ronda) || 0, accion: !!actual.accion, adicional: !!actual.adicional,
+      reaccion: !!actual.reaccion, registro: [...(actual.registro ?? [])] };
+  return { combate, ronda: Number(ronda) || 0, accion: false, adicional: false, reaccion: false, registro: [] };
+}
+export function puedeUsarAccionCompartidaClon(actual, tipo) {
+  return ACCIONES_COMPARTIDAS_CLON.includes(tipo) && !actual?.[tipo];
+}
+export function consumirAccionCompartidaClon(actual, tipo, actor = "") {
+  if (!puedeUsarAccionCompartidaClon(actual, tipo)) return { ok: false, estado: actual };
+  return { ok: true, estado: { ...actual, [tipo]: true,
+    registro: [...(actual.registro ?? []), { tipo, actor: String(actor || "") }].slice(-12) } };
+}
