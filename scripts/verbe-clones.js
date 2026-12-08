@@ -48,12 +48,17 @@ export function progresionClon({ nivel = 1, rango = 0, dotes = [], pgMax = 1, ca
 export const clonDe = meta => CLONES[meta?.id] ?? (meta?.clon ? { copias: 1, pg: 1, tipo: "solido", ...meta.clon } : null);
 
 /** Cuántas copias puede crear como mucho y el Verbe mínimo por copia, según sus dotes y su competencia. */
-export function limitesClones(c, { dotes = [], competencia = 2 } = {}) {
+export function limitesClones(c, { dotes = [], competencia = 2, etapa = 4 } = {}) {
   if (!c) return null;
   const d = new Set(dotes);
   let copias = c.copias;
   if (d.has("clon-multiple")) copias += 1;
   if (d.has("clon-legion") && c.tipo === "sombra") copias = Math.max(copias, Math.min(3, competencia));
+  // La cantidad de cuerpos también progresa: la técnica masiva no entrega cinco turnos adicionales al nivel 13.
+  if (c.tipo === "sombra") {
+    const tope = etapa >= 4 ? (d.has("clon-legion") ? 3 : 2) : etapa >= 3 ? 2 : etapa >= 2 && d.has("clon-multiple") ? 2 : 1;
+    copias = Math.min(copias, tope);
+  }
   return { copias: Math.max(1, copias), minimo: d.has("clon-economico") ? 1 : 2, descuento: d.has("clon-economico") ? 1 : 0 };
 }
 /** Valida el reparto pedido. */
