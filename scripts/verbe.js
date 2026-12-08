@@ -637,21 +637,37 @@ async function sincronizarUsosLimitadosClon(actor, cambios) {
   } finally { SINCRONIZANDO_RECURSOS_CLON.delete(clave); }
 }
 async function sincronizarUsosItemClon(item, cambios) {
-  if (!activo() || !item?.system?.uses || !cambioRutaRecurso(cambios, "system.uses.value") || !sincronizadorClones(item.actor)) return;
+  if (!activo() || !item?.actor || !sincronizadorClones(item.actor)) return;
+  const campos = [];
+  if (item.system?.uses?.value != null && cambioRutaRecurso(cambios, "system.uses.value"))
+    campos.push({ ruta: "system.uses.value", max: "system.uses.max", recarga: true });
+  if (item.system?.quantity != null && cambioRutaRecurso(cambios, "system.quantity"))
+    campos.push({ ruta: "system.quantity", max: null, recarga: false });
+  if (!campos.length) return;
   const grupo = grupoClonVerdadero(item.actor);
   if (grupo.length < 2) return;
   const creador = grupo[0], clave = creador.uuid;
   if (SINCRONIZANDO_RECURSOS_CLON.has(clave)) return;
-  const id = item.id, docs = grupo.map(a => a.items?.get?.(id) ?? a.items?.find?.(x => x.name === item.name && x.type === item.type)).filter(x => x?.system?.uses?.value != null);
+  const id = item.id, docs = grupo.map(a => a.items?.get?.(id) ?? a.items?.find?.(x => x.name === item.name && x.type === item.type)).filter(Boolean);
   if (docs.length < 2) return;
   SINCRONIZANDO_RECURSOS_CLON.add(clave);
   try {
-    const valores = docs.map(x => Number(x.system.uses.value));
-    const fuente = Number(item.system.uses.value), maximo = item.system.uses.max == null ? NaN : Number(item.system.uses.max);
-    const recarga = item.actor === creador && cambioRutaRecurso(cambios, "system.uses.value") && Number.isFinite(maximo) && Number.isFinite(fuente) && fuente >= maximo;
-    const comun = valorRecursoCompartido(valores, { reponer: recarga, maximo });
-    if (comun == null) return;
-    for (const doc of docs) if (Number(doc.system.uses.value) !== comun) await doc.update({ "system.uses.value": comun });
+    for (const campo of campos) {
+      const valores = docs.map(x => Number(foundry.utils.getProperty(x, campo.ruta)));
+      const fuente = Number(foundry.utils.getProperty(item, campo.ruta));
+      const maxBruto = campo.max ? foundry.utils.getProperty(item, campo.max) : null;
+      const maximo = maxBruto == null ? NaN : Number(maxBruto);
+      const recarga = campo.recarga && item.actor === creador && cambioRutaRecurso(cambios, campo.ruta)
+        && Number.isFinite(maximo) && Number.isFinite(fuente) && fuente >= maximo;
+      const comun = valorRecursoCompartido(valores, { reponer: recarga, maximo });
+      if (comun == null) continue;
+      for (const doc of docs) {
+        const actual = Number(foundry.utils.getProperty(doc, campo.ruta));
+        if (Number.isFinite(actual) && actual !== comun) {
+          const cambio = {}; foundry.utils.setProperty(cambio, campo.ruta, comun); await doc.update(cambio);
+        }
+      }
+    }
   } finally { SINCRONIZANDO_RECURSOS_CLON.delete(clave); }
 }
 
