@@ -28,7 +28,7 @@ import { aplicarNombresMundo, nombresDelMundo } from "./nombres-mundo.js";
 import { tramoReserva, tramoFuerza, tramoVida, queVe } from "./verbe-lectura.js";
 import { cargaDe, bonoCarga, cdInterrupcion, textoCarga } from "./verbe-canalizar.js";
 import { botonDeshacer } from "./deshacer.js";
-import { clonDe, limitesClones, repartoClones, creditoEntrenamiento, usarBancoClones, HORAS_DIA_ENTRENO } from "./verbe-clones.js";
+import { clonDe, limitesClones, repartoClones, progresionClon, creditoEntrenamiento, usarBancoClones, HORAS_DIA_ENTRENO } from "./verbe-clones.js";
 import { iconoTecnica, iconoDote, esGenerico } from "./verbe-iconos.js";
 import { ventanaLinaje, linajeDeEleccion, pasosOjo } from "./linaje-diario.js";
 import { linajePortador, LINAJE_ALA } from "./sangre-sosten.js";
@@ -451,8 +451,14 @@ async function pedirClones(actor, item, meta) {
 async function crearClones(creador, d) {
   if (!soyGM()) return false;
   const meta = itemsDe(creador, d.tecnica)[0]?.getFlag(MOD, F) ?? tecnicaPorId(d.tecnica, creador)?.item?.flags?.[MOD]?.[F];
-  const c = clonDe(meta); if (!c) return false;
-  const lim = limitesClones(c, { dotes: dotesActivas(creador), competencia: competencia(creador) }), e = estado(creador);
+  const baseClon = clonDe(meta); if (!baseClon) return false;
+  const dotesCreador = dotesActivas(creador);
+  const progresion = baseClon.tipo === "sombra" ? progresionClon({
+    nivel: nivelDe(creador), rango: rangoDe(creador, "forma"), dotes: dotesCreador,
+    pgMax: Number(creador.system?.attributes?.hp?.max) || 1, ca: Number(creador.system?.attributes?.ac?.value) || 10
+  }) : null;
+  const c = progresion ? { ...baseClon, pg: progresion.pg, ca: progresion.ca } : baseClon;
+  const lim = limitesClones(c, { dotes: dotesCreador, competencia: competencia(creador) }), e = estado(creador);
   const ok = repartoClones(d, { disponible: Math.max(0, Number(e.valor) || 0), limites: lim });
   if (!ok.ok) { await susurrarDM("Clones", `<p>${escH(creador.name)}: ${escH(ok.motivo)}</p>`); return false; }
   await guardar(creador, { valor: (Number(e.valor) || 0) - ok.total, historial: hist(e, `Crea ${ok.copias} clon${ok.copias > 1 ? "es" : ""} (${ok.verbe} Verbe cada uno)`) });
@@ -468,7 +474,7 @@ async function crearClones(creador, d) {
     x.name = `Clon de ${creador.name}${ok.copias > 1 ? ` ${i + 1}` : ""}`;
     for (const [k, v] of Object.entries({ ...sistema.datosPg(c.pg, { max: c.pg, temp: 0 }), ...(c.ca ? sistema.datosCaFija(c.ca) : {}) })) foundry.utils.setProperty(x, k, v);
     const v = foundry.utils.deepClone(x.flags?.[MOD]?.[F] ?? {});
-    Object.assign(v, { valor: ok.verbe, compras: [], historial: [`Clon de ${creador.name}`], clon: { de: creador.uuid, deNombre: creador.name, tecnica: d.tecnica, verbe: ok.verbe, nonce, creado: Date.now(), creadoMundo: Number(game.time?.worldTime) || 0, registro: [] } });
+    Object.assign(v, { valor: ok.verbe, compras: [], historial: [`Clon de ${creador.name}`], clon: { de: creador.uuid, deNombre: creador.name, tecnica: d.tecnica, verbe: ok.verbe, nonce, creado: Date.now(), creadoMundo: Number(game.time?.worldTime) || 0, registro: [], ...(progresion ? { progresion } : {}) } });
     foundry.utils.setProperty(x, `flags.${MOD}.${F}`, v);
     foundry.utils.setProperty(x, `flags.${MOD}.pj`, false);
     if (x.prototypeToken) { x.prototypeToken.name = x.name; x.prototypeToken.actorLink = true; delete x.prototypeToken.actorId; }
@@ -4243,6 +4249,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
       activarFamilia() { correr(this, activarFamilia(this.actor, valorDe(this, "notaFamilia"))); },
       leerObjetivos() { correr(this, leerObjetivos(this.actor)); },
       disiparClon(ev, t) { const id = t.dataset.uuid || this.actor.uuid; alDM({ accion: "capaVDisipar", actorUuid: id }); },
+      irDotesClon() { this.filtroDote = { ...(this.filtroDote ?? {}), texto: "clon", solo: false }; this.pestana = "dotes"; this.abiertos = null; this.render(); },
       canalizar(ev, t) { correr(this, canalizar(this.actor, t.dataset.id)); },
       liberar() { correr(this, liberarCanalizada(this.actor)); },
       interrumpirCanal() { correr(this, interrumpirCanal(this.actor, game.user.isGM ? "el DM la interrumpe (movimiento forzado u otra causa)" : "la deja")); },
@@ -4416,6 +4423,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
       tiempo: TIEMPO_L[t.t] ?? t.t ?? "Ver ficha", alcance: t.alc ? alcanceL(t.alc, t.area) : "Ver ficha", area: t.area,
       referencia:t.divina&&!dm()?null:t.origen?.nombre,
       accionesExtra:!compra && Number(meta.g)<=capacidadReplicas(a) && efectoV(a,"replicas") && Object.values(t.item.system.activities).some(x=>["attack","save","damage","heal"].includes(x.type)) ? `<button type="button" data-action="usarReplica" data-id="${escH(t.id)}" ${Number(e.reservaReplicas)<uso.costo||e.accionReplicaUsada?"disabled":""}>Usar desde réplica</button>`:"",
+       ...(t.id === "forma-clon-sombra" ? { notaMejoras: `<p class="ecos-nota">Esta técnica tiene una progresión propia. Consulta las dotes de clon para ver las mejoras disponibles y los requisitos que aún te faltan. <button type="button" data-action="irDotesClon">Ver mejoras del clon</button></p>` } : {}),
       costo: uso.costo, trazos: compra ? t.trazos : null,
       accion: compra ? "aprender" : defensa ? "ficha" : carga ? (mia ? "liberar" : "canalizar") : "usar", boton: compra ? `${r.pideDM && !game.user.isGM ? "Pedir al DM" : "Aprender"} · ${t.trazos} ${t.trazos === 1 ? "Trazo" : "Trazos"}` : defensa ? "Cómo usar esta defensa"
         : carga ? (mia ? `Liberar · carga ${flc.carga}/${flc.max}` : "Canalizar (empieza a cargar)") : "Usar técnica",
