@@ -23,9 +23,11 @@ export const CLONES = {
 export const PROGRESION_SOMBRA = [
   { etapa: 0, nombre: "Sombra efímera", nivel: 11, rango: 3, pg: 1, penalizacionCA: 8, grado: -1, clase: false, permanencia: "Un único golpe con arma; desaparece inmediatamente." },
   { etapa: 1, dote: "clon-cuerpo-firme", nombre: "Sombra corpórea", nivel: 12, rango: 3, fraccionPG: 0.25, penalizacionCA: 5, grado: -1, clase: false, permanencia: "Puede permanecer hasta el final de la ronda y ejecutar acciones físicas." },
-  { etapa: 2, dote: "clon-canalizador", nombre: "Sombra canalizadora", nivel: 13, rango: 3, fraccionPG: 0.4, penalizacionCA: 4, grado: 2, clase: false, permanencia: "Puede gastar su propio Verbe en técnicas de grado 0–2." },
-  { etapa: 3, dote: "clon-combatiente", nombre: "Sombra combatiente", nivel: 14, rango: 3, fraccionPG: 0.6, penalizacionCA: 3, grado: 4, clase: false, permanencia: "Puede usar técnicas hasta grado 4 y sostener un combate breve." },
-  { etapa: 4, dote: "clon-verdadero", nombre: "Clon verdadero", nivel: 15, rango: 3, fraccionPG: 0.8, penalizacionCA: 1, grado: 11, clase: true, permanencia: "Cuerpo autónomo ligeramente inferior al original; usa técnicas de Verbe y rasgos de clase con su propia reserva." }
+  { etapa: 2, dote: "clon-canalizador", nombre: "Sombra canalizadora", nivel: 13, rango: 3, fraccionPG: 0.4, penalizacionCA: 4, grado: 2, clase: false, permanencia: "Puede gastar el Verbe que recibe en técnicas de grado 0–2." },
+  { etapa: 3, dote: "clon-combatiente", nombre: "Sombra combatiente", nivel: 15, rango: 3, fraccionPG: 0.6, penalizacionCA: 3, grado: 4, clase: false, permanencia: "Puede usar técnicas hasta grado 4 y sostener un combate breve." },
+  { etapa: 4, dote: "clon-veterano", nombre: "Sombra veterana", nivel: 16, rango: 3, fraccionPG: 0.7, penalizacionCA: 2, grado: 8, clase: false, permanencia: "Puede usar técnicas de Verbe hasta grado 8, respetando el presupuesto compartido de poderes mayores." },
+  { etapa: 5, dote: "clon-verdadero", nombre: "Clon verdadero", nivel: 18, rango: 4, fraccionPG: 0.8, penalizacionCA: 1, grado: 9, clase: true, permanencia: "Cuerpo autónomo ligeramente inferior al original; usa técnicas de Verbe y rasgos de clase con recursos compartidos." },
+  { etapa: 6, dote: "clon-trascendente", nombre: "Clon trascendente", nivel: 20, rango: 5, fraccionPG: 0.9, penalizacionCA: 1, grado: 11, clase: true, permanencia: "Copia casi completa del creador; puede usar técnicas de grado 11 y rasgos de clase con recursos compartidos." }
 ];
 /** Valor común de un recurso: el menor saldo evita duplicarlo; solo el descanso del creador repone el grupo. */
 export function valorRecursoCompartido(valores, { reponer = false, maximo = null } = {}) {
@@ -38,7 +40,7 @@ export function usosCompartidos(mapas, { reponer = false } = {}) {
   const ids = new Set((mapas ?? []).flatMap(m => Object.keys(m ?? {})));
   return Object.fromEntries([...ids].map(id => [id, reponer ? false : (mapas ?? []).some(m => !!m?.[id])]));
 }
-export const DOTES_CLON = ["clon-cuerpo-firme", "clon-canalizador", "clon-combatiente", "clon-verdadero", "clon-economico", "clon-multiple", "clon-legion"];
+export const DOTES_CLON = ["clon-cuerpo-firme", "clon-canalizador", "clon-combatiente", "clon-veterano", "clon-verdadero", "clon-trascendente", "clon-economico", "clon-multiple", "clon-legion"];
 /** Calcula el escalón real del clon: nivel, rango y dote deben coincidir. */
 export function progresionClon({ nivel = 1, rango = 0, dotes = [], pgMax = 1, ca = 10, gradoMax = 11 } = {}) {
   const posee = new Set(dotes);
@@ -61,7 +63,7 @@ export function limitesClones(c, { dotes = [], competencia = 2, etapa = 4 } = {}
   if (d.has("clon-legion") && c.tipo === "sombra") copias = Math.max(copias, Math.min(3, competencia));
   // La cantidad de cuerpos también progresa: la técnica masiva no entrega cinco turnos adicionales al nivel 13.
   if (c.tipo === "sombra") {
-    const tope = etapa >= 4 ? (d.has("clon-legion") ? 3 : 2) : etapa >= 3 ? 2 : etapa >= 2 && d.has("clon-multiple") ? 2 : 1;
+    const tope = etapa >= 5 ? (d.has("clon-legion") ? 3 : 2) : etapa >= 3 ? 2 : etapa >= 2 && d.has("clon-multiple") ? 2 : 1;
     copias = Math.min(copias, tope);
   }
   return { copias: Math.max(1, copias), minimo: d.has("clon-economico") ? 1 : 2, descuento: d.has("clon-economico") ? 1 : 0 };
