@@ -4373,7 +4373,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
       activarFamilia() { correr(this, activarFamilia(this.actor, valorDe(this, "notaFamilia"))); },
       leerObjetivos() { correr(this, leerObjetivos(this.actor)); },
       disiparClon(ev, t) { const id = t.dataset.uuid || this.actor.uuid; alDM({ accion: "capaVDisipar", actorUuid: id }); },
-      irDotesClon() { this.filtroDote = { ...(this.filtroDote ?? {}), texto: "clon", solo: false }; this.pestana = "dotes"; this.abiertos = null; this.render(); },
+      irDotesClon() { this.filtroDote = { texto: "clon", solo: false, tipo: "" }; this.pestana = "dotes"; this.abiertos = null; this.render(); },
       canalizar(ev, t) { correr(this, canalizar(this.actor, t.dataset.id)); },
       liberar() { correr(this, liberarCanalizada(this.actor)); },
       interrumpirCanal() { correr(this, interrumpirCanal(this.actor, game.user.isGM ? "el DM la interrumpe (movimiento forzado u otra causa)" : "la deja")); },
