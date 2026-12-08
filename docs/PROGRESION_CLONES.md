@@ -29,13 +29,14 @@ La tarjeta de «Clon de sombra» incluye un acceso directo a Dotes con el filtro
 - Desde el escalón canalizador se copian las técnicas de Verbe, pero el uso se bloquea por encima del grado permitido.
 - El clon efímero se disipa al completar un ataque con arma cuando está activo midi-qol.
 - Los clones de sombra no reciben más de tres cuerpos por la dote Legión.
+- Los espacios de conjuro, recursos de clase y usos limitados de objetos se sincronizan entre el creador y todos sus clones verdaderos: gastar desde cualquier cuerpo reduce el saldo compartido. Un descanso del creador repone el grupo.
 - Los clones elementales y las réplicas sólidas siguen sus reglas anteriores.
 
 ## Pendiente antes de dar esta progresión por cerrada
 
-1. Sincronizar los recursos limitados de clase entre creador y clones verdaderos. La ficha clonada todavía puede copiar contadores de recursos; no debe considerarse cerrada esa parte hasta implementar y probar el gasto compartido.
-2. Resolver la economía de acciones cuando varios clones verdaderos entren en combate, para que la cantidad de fichas no genere acciones gratuitas.
-3. Completar la desaparición automática del clon efímero en mesas sin midi-qol y comprobar el comportamiento de ataques interrumpidos/cancelados.
-4. Ejecutar `npm run catalog:expand`, `npm test` y `npm run check`; después probar la creación y el combate en Foundry v13. La escritura de los generadores y las pruebas no equivale a haber ejecutado esos comandos ni a una prueba manual.
+1. Resolver la economía de acciones cuando varios clones verdaderos entren en combate, para que la cantidad de fichas no genere acciones gratuitas.
+2. Completar la desaparición automática del clon efímero en mesas sin midi-qol y comprobar el comportamiento de ataques interrumpidos/cancelados.
+3. Verificar dentro de Foundry 13 que los usos de objetos, recursos de clase y espacios de conjuro se sincronizan en ambos sentidos y se reponen correctamente tras descanso.
+4. Ejecutar las pruebas completas de nuevo tras cerrar los cambios y probar creación, uso y disipación en mesa. La validación automatizada no sustituye la prueba manual.
 
 La intención de diseño es que el escalón de nivel 15 se sienta como un segundo combatiente real, ligeramente inferior al original, no como una invocación frágil ni como una copia que duplica gratuitamente todos los recursos.
