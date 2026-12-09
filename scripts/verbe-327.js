@@ -77,13 +77,34 @@ export function metrosAPies(m) {
   const ft = v / 0.3, de5 = Math.round(ft / 5) * 5;
   return (ft >= 5 && Math.abs(ft - de5) <= 0.5) ? de5 : Math.max(1, Math.round(ft));
 }
-const RE_CON_PIES = new RegExp(`${NUM}\\s?(?:m|metros?)\\s*\\(\\s*${NUM}\\s*(?:pies|ft)\\s*\\)`, "g");
-const RE_M = new RegExp(`(^|[^\\w.,])${NUM}\\s?(?:m|metros?)(?![\\wáéíóúñ²³])`, "g");
-/** Cambia las distancias de un texto de metros a pies. Lo que ya decía pies entre paréntesis queda solo en pies. */
+/** Kilómetros → pies con la misma escala interna del módulo (1,5 m = 5 ft). */
+export function kilometrosAPies(km) {
+  const v = Number(String(km).replace(",", "."));
+  return Number.isFinite(v) ? metrosAPies(v * 1000) : km;
+}
+/** Centímetros → pies a una décima: conserva grosores pequeños sin convertirlos en un pie entero. */
+export function centimetrosAPies(cm) {
+  const v = Number(String(cm).replace(",", "."));
+  return Number.isFinite(v) ? Math.round((v / 100 / 0.3) * 10) / 10 : cm;
+}
+/** Metros cuadrados → pies cuadrados usando la misma equivalencia lineal del módulo. */
+export function metrosCuadradosAPiesCuadrados(m2) {
+  const v = Number(String(m2).replace(",", "."));
+  return Number.isFinite(v) ? Math.round((v / (0.3 * 0.3)) * 10) / 10 : m2;
+}
+const RE_CON_PIES = new RegExp("(^|[^\\\\w.,])" + NUM + "\\\\s?(?:km|kil[oó]metros?|m|metros?)\\\\s*\\\\(\\\\s*" + NUM + "\\\\s*(?:pies|ft)\\\\s*\\\\)", "gi");
+const RE_KM = new RegExp("(^|[^\\\\w.,])" + NUM + "\\\\s?(?:km|kil[oó]metros?)(?![\\\\wáéíóúñ])", "gi");
+const RE_M2 = new RegExp("(^|[^\\\\w.,])" + NUM + "\\\\s?(?:m²|m2|metros?\\\\s+cuadrados?)(?![\\\\wáéíóúñ])", "gi");
+const RE_CM = new RegExp("(^|[^\\\\w.,])" + NUM + "\\\\s?(?:cm|cent[ií]metros?)(?![\\\\wáéíóúñ])", "gi");
+const RE_M = new RegExp("(^|[^\\\\w.,])" + NUM + "\\\\s?(?:m|metros?)(?![\\\\wáéíóúñ²³])", "gi");
+/** Distancias y dimensiones métricas → pies. Respeta las equivalencias ya escritas entre paréntesis. */
 export function aPiesTexto(s) {
-  if (typeof s !== "string" || !/\d\s?(?:m|metros?)(?![\wáéíóúñ²³])/.test(s)) return s;
-  return s.replace(RE_CON_PIES, (_, __, pies) => `${pies} ft`)
-    .replace(RE_M, (_, antes, n) => `${antes}${metrosAPies(n)} ft`);
+  if (typeof s !== "string" || !/\\d\\s?(?:km|kil[oó]metros?|m|metros?|cm|cent[ií]metros?)(?![\\wáéíóúñ²³])|\\d\\s?(?:m²|m2|metros?\\s+cuadrados?)/i.test(s)) return s;
+  return s.replace(RE_CON_PIES, (_, antes, __, pies) => antes + pies + " ft")
+    .replace(RE_M2, (_, antes, n) => antes + metrosCuadradosAPiesCuadrados(n) + " ft²")
+    .replace(RE_KM, (_, antes, n) => antes + kilometrosAPies(n) + " ft")
+    .replace(RE_CM, (_, antes, n) => antes + centimetrosAPies(n) + " ft")
+    .replace(RE_M, (_, antes, n) => antes + metrosAPies(n) + " ft");
 }
 /** Recorre un objeto y pasa a pies todos los textos (no toca números, unidades ni claves). Devuelve cuántos cambió. */
 export function textosAPies(obj, vistos = new WeakSet()) {
