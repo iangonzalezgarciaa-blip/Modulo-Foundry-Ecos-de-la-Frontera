@@ -2,8 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readCatalog } from '../tools/catalog.mjs';
 import { fichaLecturaHTML } from '../scripts/verbe-reading.js';
+import { agregarReaccionesRango01 } from '../scripts/verbe-327.js';
 
 const D = readCatalog();
+
+const tecFrom = (datos, id) => {
+  const found = datos.tecnicas.find(t => t.id === id);
+  assert.ok(found, `existe la técnica ${id}`);
+  return found;
+};
+
 const tec = id => {
   const found = D.tecnicas.find(t => t.id === id);
   assert.ok(found, `existe la técnica ${id}`);
@@ -57,5 +65,20 @@ test('las fichas completas muestran el disparador estructurado de las reacciones
   for (const t of reaccionesConDisparador) {
     assert.ok(fichaLecturaHTML(t).includes('<dt>Se activa cuando</dt>'), t.id);
     assert.ok(fichaLecturaHTML(t).includes(t.item.system.activation.condition), t.id);
+  }
+});
+
+test('las cuatro reacciones dinámicas también reciben ficha completa y su disparador', () => {
+  const datos = readCatalog();
+  assert.equal(agregarReaccionesRango01(datos), 4);
+  for (const id of ['sello-resguardo', 'pulso-amortiguador', 'umbral-paso-fugaz', 'vasija-manto-huesped']) {
+    const t = tecFrom(datos, id);
+    const condition = t.item.system.activation.condition;
+    const html = t.item.system.description.value;
+    assert.ok(condition, id);
+    assert.ok(html.includes('<h3>Qué es</h3>'), id);
+    assert.ok(html.includes('<h3>Cómo se usa</h3>'), id);
+    assert.ok(html.includes('<dt>Se activa cuando</dt>'), id);
+    assert.ok(html.includes(condition), id);
   }
 });
