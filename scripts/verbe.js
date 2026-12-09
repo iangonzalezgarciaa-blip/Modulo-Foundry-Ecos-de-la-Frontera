@@ -1312,7 +1312,9 @@ export function diagnosticoRequisitosTecnica(actor, tec, resultado = null) {
   if (!r.ok && r.motivo) {
     const normalizar = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
     const m = normalizar(r.motivo);
-    const yaRepresentado = faltan.some(x => {
+    const esEstudio = !!r.estudio || /la esta estudiando|esta estudiando/.test(m);
+    if (esEstudio && !faltan.some(x => x.clave === "estudio")) agregar("estudio", r.motivo, "estudio");
+    const yaRepresentado = esEstudio || faltan.some(x => {
       const n = normalizar(x.motivo);
       if (n === m || n.includes(m) || m.includes(n)) return true;
       if (/despert/.test(m) && x.clave === "despertar") return true;
@@ -1339,7 +1341,7 @@ export function diagnosticoRequisitosTecnica(actor, tec, resultado = null) {
         : /tecnica previa|primero aprende|pide saber/.test(m) ? "tecnica"
         : /trazos/.test(m) ? "trazos"
         : /familia|sangre|herencia|bestia|vasija|hito|tradicion|mirada|cerrojo|artefacto|pacto|maestro|historia/.test(m) ? "dm" : "dm";
-      agregar("resultado", r.motivo, tipo);
+      agregar("resultado:" + tipo, r.motivo, tipo);
     }
   } else if (!r.ok && !faltan.length) agregar("otro", "No cumple los requisitos de acceso.", "dm");
   return { ok: faltan.length === 0, faltan, dotes: [...new Set(dotes)], requisitos: r };
@@ -4819,6 +4821,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
       accionesExtra:(!compra && Number(meta.g)<=capacidadReplicas(a) && efectoV(a,"replicas") && Object.values(t.item.system.activities).some(x=>["attack","save","damage","heal"].includes(x.type)) ? `<button type="button" data-action="usarReplica" data-id="${escH(t.id)}" ${Number(e.reservaReplicas)<uso.costo||e.accionReplicaUsada?"disabled":""}>Usar desde réplica</button>`:"")
         + (!compra ? `<button type="button" data-action="irCultivoTec" data-id="${escH(t.id)}">Mejorar esta técnica</button><button type="button" data-action="irRamasTecnica" data-rama="${escH(t.rama)}">Subir ${escH(nombreRama(t.rama))}</button>` : "")
         + (dotesRelacionadasTecnica(t).length ? `<button type="button" data-action="irDotesTecnica" data-ids="${escH(dotesRelacionadasTecnica(t).map(d=>d.id).join(","))}">Dotes relacionadas</button>` : "")
+        + (!compra ? `<button type="button" data-action="irMejorasPersonalesTec">Explorar dotes y mejoras personales</button>` : "")
         + (["forma-clon-sombra", "forma-clones-masivos"].includes(t.id) ? `<button type="button" data-action="irDotesClon">Ver mejoras del clon y requisitos</button>` : ""),
       costo: uso.costo, trazos: compra ? t.trazos : null,
       accion: compra ? "aprender" : defensa ? "ficha" : carga ? (mia ? "liberar" : "canalizar") : "usar", boton: compra ? `${r.pideDM && !game.user.isGM ? "Pedir al DM" : "Aprender"} · ${t.trazos} ${t.trazos === 1 ? "Trazo" : "Trazos"}` : defensa ? "Cómo usar esta defensa"
