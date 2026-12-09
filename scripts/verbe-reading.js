@@ -43,11 +43,17 @@ export function resolucionTexto(t){
  const narracion=textoClaro(t.textoJ??t.texto??t.e??'');
  const salvacionSecundaria=/\bsalvaci[oó]n\s+de\s+(?:Fuerza|Destreza|Constitución|Inteligencia|Sabiduría|Carisma)\b/i.test(narracion)
    && !actos.some(x=>x.type==='save');
- const hayRepeticionPeriodica=/\b(?:repite|repetir)\b[^.!?]{0,120}\b(?:salvaci[oó]n|Fuerza|Destreza|Constitución|Sabiduría|Carisma|turno|daño|24 horas)\b|\b(?:al final|al inicio|al empezar)\s+de\s+(?:cada|su|tu)\s+turno\b|\bcada turno\b|\bcada vez que recibe daño\b|\bal recibir daño\b|\bcada 24 horas\b|\ben cada turno\b|\bcon una acción en cada turno\b/i.test(narracion)
-   && /\b(?:salvaci[oó]n|repite|daño|d\d+|acción|ataque)\b/i.test(narracion);
+ const frecuencia=/\b(?:al final|al inicio|al empezar)\s+de\s+(?:cada|su|tu)\s+turno\b|\bcada turno\b|\bcada vez que recibe daño\b|\bal recibir daño\b|\bcada 24 horas\b|\ben cada turno\b|\bturno siguiente\b|\bturnos siguientes\b|\bpor turno\b/i.test(narracion);
+ const salvacionesRepetidas=/\b(?:repite|repetir)\b/i.test(narracion)&&/\bsalvaci[oó]n\b/i.test(narracion);
+ const danoRecurrente=/\b(?:al inicio|al final|al empezar)\s+de\s+(?:cada|su)\s+turno\b[^.!?]{0,100}\b(?:daño|d\d+)\b|\b(?:daño|d\d+)[^.!?]{0,100}\b(?:al inicio|al final|al empezar)\s+de\s+(?:cada|su)\s+turno\b|\b(?:recibe|sufre)\b[^.!?]{0,60}\b\d+d\d+\b[^.!?]{0,60}\bpor turno\b|\b\d+(?:\s+de)?\s+daño por turno\b/i.test(narracion);
+ const accionesPorTurno=frecuencia&&/\b(?:con una acción|con una acción adicional|usa una acción|usa su acción|acciones posteriores)\b/i.test(narracion);
+ const pasosPeriodicos=[];
+ if(salvacionesRepetidas)pasosPeriodicos.push('salvaciones repetidas');
+ if(danoRecurrente)pasosPeriodicos.push('daño recurrente');
+ if(accionesPorTurno)pasosPeriodicos.push('acciones de turnos posteriores');
  const notas=[];
  if(salvacionSecundaria)notas.push('La descripción incluye una salvación adicional que esta actividad no lanza por sí sola: el DM la solicita cuando se cumpla la condición indicada en «Qué hace».');
- if(hayRepeticionPeriodica)notas.push('Las salvaciones repetidas, el daño por turno y las acciones de turnos posteriores que indique la descripción no se resuelven con esta tirada inicial: el DM los solicita o aplica en el momento señalado en «Qué hace» o «Límites».');
+ if(pasosPeriodicos.length)notas.push('La ficha no ejecuta automáticamente '+pasosPeriodicos.join(', ')+' que describa «Qué hace» o «Límites»: el DM solicita o aplica cada paso en el momento indicado.');
  const completar=s=>s+(notas.length?' '+notas.join(' '):'');
  if(actos.length>1)return completar('Elige en la ficha cuál de sus actividades vas a usar.');
  if(a?.type==='attack')return completar('Tú tiras un ataque contra la Clase de Armadura del objetivo. Acertar permite resolver el daño y el efecto.');
