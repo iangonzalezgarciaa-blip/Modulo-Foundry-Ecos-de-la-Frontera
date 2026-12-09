@@ -34,6 +34,17 @@ test('el diagnóstico enumera todos los bloqueos detectables y cómo obtener cad
   assert.ok(plan.dotes.length > 0, 'Los grados altos deben identificar las dotes de senda o ascensión que faltan.');
 });
 
+test('el bloqueo de Pulso dirige a la dote exacta que abre la rama', () => {
+  const a = new MockActor(5, { rangos: {}, nats: [] });
+  const t = D.tecnicas.find(x => !x.retirada && x.rama === 'pulso');
+  const plan = V.diagnosticoRequisitosTecnica(a, t);
+  const bloqueo = plan.faltan.find(x => x.clave === 'rama');
+  assert.ok(bloqueo);
+  assert.match(bloqueo.motivo, /Control fino del Verbe/);
+  assert.match(bloqueo.como, /Mejorar → Dotes/);
+  assert.match(bloqueo.como, /Control fino del Verbe/);
+});
+
 test('la tienda explica por qué no se accede y ofrece navegación de mejora por técnica', async () => {
   const a = new MockActor(5, { rangos: { forma: 1 }, nats: [] });
   const p = panel(a); p.pestana = 'tienda';
