@@ -131,7 +131,7 @@ export function datosMesaHTML(t){
  const filas=[];
  if(t.area)filas.push(['Área',t.area]);
  const reaccion=t.t==='R'||t.item?.system?.activation?.type==='reaction';
- const disparador=String(t.disparador??t.item?.system?.activation?.condition??'').replace(/^Reacción\\.?\\s*/i,'').trim();
+ const disparador=String(t.disparador??t.item?.system?.activation?.condition??'').trim();
  if(reaccion&&disparador)filas.push(['Se activa cuando',disparador]);
  if(t.tir)filas.push(['Tirada',t.tir==='ataque'?`Ataque${t.veces>1?` (${t.veces} ataques)`:''}`:`Salvación de ${textoClaro(t.tir)}${t.dmg&&t.mitad?', mitad del daño si la supera':''}`]);
  if(t.dmg){const d=String(t.dmg),cura=/^cura/i.test(d),tipo=!cura&&!/[a-záéíóú]{4,}/i.test(d.replace(/\d+d\d+/g,''))?[...new Set(tiposDano(t).map(x=>DANO_ES[x]).filter(Boolean))].join(' o '):'';
