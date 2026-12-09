@@ -22,7 +22,9 @@ const idTecnica = t => t.id ?? t.item?._id ?? '(sin-id)';
 export function auditarRedaccionTecnica(t) {
   const issues = [];
   const raw = limpiar(textoClaro(t?.textoJ ?? t?.texto ?? t?.e ?? ''));
-  const guia = limpiar([resolucionTexto(t), queEsTexto(t), aspectoTexto(t)].join(' '));
+  const resolucion = resolucionTexto(t);
+  const resolucionUtil = resolucion === 'La descripción explica qué ocurre con éxito o fallo.' ? '' : resolucion;
+  const guia = limpiar([resolucionUtil, queEsTexto(t), aspectoTexto(t)].join(' '));
   const legible = `${raw} ${guia}`;
   const desc = limpiar(t?.item?.system?.description?.value ?? '');
   const sys = t?.item?.system ?? {};
