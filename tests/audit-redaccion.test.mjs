@@ -20,6 +20,11 @@ test('la auditoría editorial cubre las 953 técnicas reales, incluidas las cuat
   const quiebre = D.tecnicas.find(t => t.id === 'tierra-quiebre');
   assert.match(quiebre.texto, /cae 20 ft/i, 'el texto original de la técnica se muestra en pies');
   assert.match(quiebre.item.system.description.value, /20 ft/i, 'la ficha guiada exportada refleja la unidad del cliente');
+  assert.match(D.tecnicas.find(t => t.id === 'pacto-mensajero').texto, /166667 ft/);
+  assert.match(D.tecnicas.find(t => t.id === 'rastro-hilo-vida').texto, /100000 ft/);
+  assert.match(D.tecnicas.find(t => t.id === 'tierra-muro-barro').texto, /1 ft de grosor/);
+  assert.match(D.tecnicas.find(t => t.id === 'tierra-muralla').texto, /0.5 ft/);
+  assert.match(D.tecnicas.find(t => t.id === 'vida-rastro-lectura-polvo').texto, /11.1 ft²/);
   const disparadoresNoVisibles = informe.filas
     .filter(f => f.issues.some(x => x.codigo === 'disparador-no-visible-en-ficha'))
     .map(f => f.id);
