@@ -81,3 +81,20 @@ Se corrigió `scripts/verbe-reading.js`: al generar «Cómo se usa», las técni
 
 La regresión comprueba el caso «Dintel de guardia» y recorre las reacciones con condición estructurada para verificar que la ficha completa la muestre. El selector de técnicas ya mostraba ese campo; el defecto estaba en la ficha larga, no en el selector ni en el consumo de la reacción.
 
+
+
+## 8. Controles con salvación inicial y vía de escape posterior
+
+La comparación detectó un grupo de técnicas en las que la característica de la salvación inicial no coincide con la característica usada para salir del control, o donde el texto dice «repite» sin precisar si es una salvación, una prueba o una acción. No se han cambiado: puede ser intencional que evitar el efecto y liberarse de él sean desafíos distintos.
+
+| Técnica | Entrada al efecto | Salida / repetición | Pregunta pendiente |
+|---|---|---|---|
+| `forma-agua-adhesiva` · Suelo de la marea adhesiva | Destreza para evitar quedar Apresado por el fluido. | Fuerza cada turno; también puede evitarse tocar el suelo o abrir paso con agua/corte. | ¿La repetición de Fuerza es salvación o prueba de característica? ¿Se hace al final del turno y requiere acción? |
+| `sangre-cristal-prision` · Prisión del cristal vivo | Constitución para evitar el apresamiento. | Fuerza cada turno o cortar el cristal; el cristal tiene PG propios. | ¿La repetición es salvación o prueba? ¿Cortar el cristal consume acción y qué tirada usa? |
+| `sello-madera-prision` · Casa de los cuatro pilares | Destreza para evitar quedar encerrado. | Fuerza cada turno o atacar una pared de CA 15 y 30 PG. | ¿La repetición de Fuerza es salvación o prueba y cuándo se puede elegir atacar la pared? |
+| `vasija-isobu-coral` · Coral de las tres colas | Constitución para evitar quedar Apresado por el coral. | Fuerza cada turno o cortar el coral. | ¿La repetición de Fuerza es salvación o prueba? ¿Cortar el coral requiere una acción y qué ataque puede hacerlo? |
+| `forma-tierra-prision-absorbe` · Prisión del cuenco de tierra | Fuerza para resistir la cúpula y evitar quedar Apresado. | Fuerza cada turno; además puede romper un muro de CA 16 y 40 PG. | Confirmar si la repetición es salvación o prueba y si romper el muro es una alternativa de acción. |
+| `forma-tierra-rocas-cierre` · Dos montañas que se cierran | Fuerza para evitar que las paredes encierren al blanco. | Fuerza cada turno o destruir una pared de 40 PG para abrir salida. | Confirmar tipo y momento de la repetición; precisar el coste de atacar la pared solo si la regla lo define. |
+| `sello-cinco-elementos` · Nudo de los cinco cauces | Constitución para resistir el sello de contacto. | Constitución cada turno mientras esté Apresado. | Confirmar si el intento recurrente es salvación al final del turno y qué condición termina el bloqueo del depósito. |
+
+**Criterio aplicado:** el sistema conserva la característica y el texto ya definidos. No se sustituye Fuerza por Constitución, ni una salvación por una prueba de habilidad, hasta que la regla de campaña confirme el tipo, el momento y el coste de cada intento. La ficha guiada debe mostrar esos datos cuando se aprueben; la prueba funcional verificará además que el usuario puede escoger una vía de escape y que el estado no se elimina por una repetición gratuita o fuera de turno.
