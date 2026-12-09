@@ -1228,8 +1228,11 @@ function comoConseguirRequisitoTecnica(actor, tec, motivo, tipo = "") {
     return "Sube de nivel mediante la experiencia y el avance normal de la campaña. El grado de la técnica también exige cumplir su nivel mínimo."; 
   if (tipo === "rango" || /pide .* en .*|rango/.test(m))
     return "Abre Mejorar → Especialidades y entrena el rango de esta rama. Necesitas el nivel y los Trazos del siguiente rango; el panel indica el coste."; 
-  if (tipo === "rama" || /rama .*pide|rama .*cerrada/.test(m))
-    return "Abre Mejorar → Especialidades. Si es una rama de herencia, Mirada, pacto o sangre, el DM debe conceder primero el origen que permite abrirla."; 
+  if (tipo === "rama" || /rama .*pide|rama .*cerrada/.test(m)) {
+    if (tec?.rama === "pulso" || /control fino del verbe/.test(m))
+      return "Abre Mejorar → Dotes, busca «Control fino del Verbe» y cumple sus requisitos. Al obtenerla se abre la rama Pulso; después vuelve a Aprender técnicas para elegir sus técnicas.";
+    return "Abre Mejorar → Especialidades y revisa el requisito de apertura. Si es una rama de herencia, Mirada, pacto o sangre, el DM debe conceder primero el origen que permite abrirla.";
+  } 
   if (tipo === "naturaleza" || /naturaleza|elemento/.test(m))
     return "Ve a Mejorar → Tus elementos y completa el entrenamiento de descubrimiento con las tiradas de Control del Verbe que indica esa sección."; 
   if (tipo === "combinacion" || /combinaci[oó]n/.test(m))
