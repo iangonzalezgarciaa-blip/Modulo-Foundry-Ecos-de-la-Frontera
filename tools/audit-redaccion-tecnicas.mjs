@@ -52,6 +52,7 @@ export function auditarRedaccionTecnica(t) {
       if (/no\s+(?:cuenta|suma)[^.!?]{0,55}\bvarios\b/.test(contexto)) return false;
       if (/3\s*(?:m|metros|ft|pies)\s+mas\s+lejos/.test(contexto)) return false;
       if (/pide:\s*sentir (?:cerca|lejos)/.test(contexto)) return false;
+      if (/cerca del vorrh/.test(contexto)) return false;
       if (/mas cerca/.test(contexto)) return false;
       if (/tres puntas[^.!?]{0,100}(?:uno o varios|varios blancos)/.test(contexto) && /3\s*[x×]/.test(normalizado)) return false;
       if (/tres brasas[^.!?]{0,110}un ataque por cada una/.test(contexto)) return false;

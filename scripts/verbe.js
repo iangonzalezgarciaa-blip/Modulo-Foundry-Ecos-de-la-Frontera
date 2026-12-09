@@ -1347,9 +1347,61 @@ export function diagnosticoRequisitosTecnica(actor, tec, resultado = null) {
   return { ok: faltan.length === 0, faltan, dotes: [...new Set(dotes)], requisitos: r };
 }
 
-function dotesRelacionadasTecnica(tec) {
+function recomendacionDoteTecnica(d, tec, actor = null) {
+  const razones = [], efecto = d?.efecto ?? {}, meta = tec?.item?.flags?.[MOD]?.[F] ?? tec ?? {};
+  const rama = tec?.rama ?? meta.rama, sistema = tec?.item?.system ?? {};
+  const actividades = Object.values(sistema.activities ?? {});
+  const directa = (d?.requisitos?.tecnicas ?? []).includes(tec?.id) || (d?.tecnicas ?? []).includes(tec?.id);
+  if (directa) razones.push("Esta dote exige conocer esta técnica; su efecto propio se describe en la ficha de la dote.");
+  const sanacion = actividades.some(x => x.type === "heal") || /^cura/i.test(String(tec?.dmg ?? ""));
+  const salvacion = actividades.some(x => x.type === "save");
+  const alcance = sistema.range ?? {};
+  const alcanceMedible = alcance.units === "m" && Number(alcance.value) >= 9;
+  const duracion = sistema.duration ?? {};
+  const segundosUnidad = { round: 6, minute: 60, hour: 3600, day: 86400 };
+  const segundosDuracion = Number(duracion.value) * (segundosUnidad[duracion.units] ?? 0);
+  const puedeEscalar = !!(meta.sube || tec?.sube)
+    || actividades.some(x => (x.damage?.parts ?? []).some(p => p.scaling?.mode) || x.healing?.scaling?.mode);
+  const numero = valor => Number(valor) || 0;
+  if (numero(efecto.dados?.[meta.sec]) > 0 || numero(efecto.dados?.[rama]) > 0)
+    razones.push("Añade dados a las técnicas de esta rama o especialidad.");
+  if (salvacion && (numero(efecto.cd?.[rama]) > 0 || (actor && estado(actor)?.principal === rama && numero(efecto.cd?.principal) > 0)))
+    razones.push("Aumenta la dificultad de las salvaciones de esta técnica.");
+  if (alcanceMedible && (numero(efecto.alcanceRama?.[rama]) > 0 || numero(efecto.alcanceFactorRama?.[rama]) > 1 || numero(efecto.alcance) > 1))
+    razones.push("Amplía el alcance de esta técnica, respetando el límite de alcance entrenado.");
+  if (segundosDuracion >= 60 && numero(efecto.duracionRama?.[rama]) > 0)
+    razones.push("Prolonga la duración de esta técnica un asalto si dura al menos un minuto.");
+  if (sanacion && numero(efecto.cura?.[rama]) > 0)
+    razones.push("Aumenta la curación que realiza esta técnica.");
+  if (sistema.target?.template?.size && numero(efecto.area) > 0)
+    razones.push("Amplía el tamaño del área de esta técnica.");
+  if (numero(meta.costoPG) > 0 && numero(efecto.costoPGMenos) > 0)
+    razones.push("Reduce el coste fijo de puntos de vida de esta técnica, respetando el mínimo.");
+  if (numero(efecto.costo?.[rama]) < 0 || numero(efecto.costo?.tec?.[tec?.id]) < 0)
+    razones.push("Reduce el coste de Verbe de esta técnica.");
+  if (puedeEscalar && (numero(efecto.escaladoRama?.[rama]) > 0 || numero(efecto.escaladoExtra) > 0))
+    razones.push("Permite elevar más el grado de técnicas que ya tienen escalado, sin superar nivel, rango ni límites diarios.");
+  if (efecto.accesoMayor === rama && Number(tec?.g) >= 6 && Number(tec?.g) <= 8)
+    razones.push("Desbloquea el acceso de la rama a técnicas de grado 6–8, si cumples sus demás requisitos.");
+  if (efecto.accesoLeyenda === rama && Number(tec?.g) >= 9)
+    razones.push("Desbloquea el acceso de la rama a técnicas de grado 9 o superior, sujeto a las ascensiones que correspondan.");
+  if (efecto.accesoMitico && Number(tec?.g) >= 10)
+    razones.push("Es requisito para acceder a técnicas de grado 10, junto con la prueba mítica y los demás requisitos.");
+  if (efecto.accesoTrascendente && Number(tec?.g) >= 11)
+    razones.push("Es requisito para acceder a técnicas de grado 11, junto con la prueba trascendente y los demás requisitos.");
+  if (numero(efecto.mayorExtra) > 0 && Number(tec?.g) >= 6 && Number(tec?.g) <= 8)
+    razones.push("Aumenta en uno el presupuesto diario compartido de técnicas mayores de esta franja.");
+  if (numero(efecto.ojoMinutos) > 0 && rama === "mirada")
+    razones.push("Prolonga el tiempo que puedes mantener abierta tu Mirada al usar esta rama.");
+  if (directa && !razones.length)
+    razones.push("Es un requisito de esta técnica, pero no añade por sí sola un beneficio mecánico directo.");
+  return [...new Set(razones)];
+}
+export function dotesRelacionadasTecnica(tec, actor = null) {
   if (!tec?.id || !D?.dotes) return [];
-  return D.dotes.filter(d => (d.requisitos?.tecnicas ?? []).includes(tec.id) || (d.tecnicas ?? []).includes(tec.id));
+  return D.dotes.map(d => ({ d, razones: recomendacionDoteTecnica(d, tec, actor) }))
+    .filter(x => x.razones.length)
+    .map(x => ({ ...x.d, recomendacion: x.razones.join(" ") }));
 }
 
 function guiaBloqueosTecnicaHTML(plan) {
@@ -4820,7 +4872,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
       referencia:t.divina&&!dm()?null:t.origen?.nombre,
       accionesExtra:(!compra && Number(meta.g)<=capacidadReplicas(a) && efectoV(a,"replicas") && Object.values(t.item.system.activities).some(x=>["attack","save","damage","heal"].includes(x.type)) ? `<button type="button" data-action="usarReplica" data-id="${escH(t.id)}" ${Number(e.reservaReplicas)<uso.costo||e.accionReplicaUsada?"disabled":""}>Usar desde réplica</button>`:"")
         + (!compra ? `<button type="button" data-action="irCultivoTec" data-id="${escH(t.id)}">Mejorar esta técnica</button><button type="button" data-action="irRamasTecnica" data-rama="${escH(t.rama)}">Subir ${escH(nombreRama(t.rama))}</button>` : "")
-        + (dotesRelacionadasTecnica(t).length ? `<button type="button" data-action="irDotesTecnica" data-ids="${escH(dotesRelacionadasTecnica(t).map(d=>d.id).join(","))}">Dotes relacionadas</button>` : "")
+        + (dotesRelacionadasTecnica(t, a).length ? `<button type="button" data-action="irDotesTecnica" data-ids="${escH(dotesRelacionadasTecnica(t, a).map(d=>d.id).join(","))}">Dotes y mejoras relacionadas</button>` : "")
         + (!compra ? `<button type="button" data-action="irMejorasPersonalesTec">Explorar dotes y mejoras personales</button>` : "")
         + (["forma-clon-sombra", "forma-clones-masivos"].includes(t.id) ? `<button type="button" data-action="irDotesClon">Ver mejoras del clon y requisitos</button>` : ""),
       costo: uso.costo, trazos: compra ? t.trazos : null,
@@ -5149,7 +5201,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
     const est = r.estudio ? estudioDe(this.actor, t.id) : null;
     const hoy = diaMundo();
     const planAcceso = diagnosticoRequisitosTecnica(this.actor, t, r);
-    const relacionados = dotesRelacionadasTecnica(t);
+    const relacionados = dotesRelacionadasTecnica(t, this.actor);
     const ayudaAcceso = !r.ok ? guiaBloqueosTecnicaHTML(planAcceso) : "";
     const botonesMejora = (sabe ? `<button type="button" data-action="irCultivoTec" data-id="${escH(t.id)}">Entrenar o mejorar esta técnica</button>` : "")
       + `<button type="button" data-action="irRamasTecnica" data-rama="${escH(t.rama)}">Mejorar ${escH(nombreRama(t.rama))}</button>`
@@ -5193,7 +5245,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
     const f = (k, v) => `<th>${k}</th><td>${v}</td>`;
     const conocida=conoce(a,t.id),uso=previsualizarUso(a,meta);
     const planAcceso = diagnosticoRequisitosTecnica(a, t, r);
-    const dotesRelacionadas = dotesRelacionadasTecnica(t);
+    const dotesRelacionadas = dotesRelacionadasTecnica(t, a);
     const estadoCultivo = estado(a) ?? {}, cultivoActual = estadoCultivo.cultivos?.[id] ?? { nivel: 0, mejoras: [] };
     const opcionesMejora = opcionesCultivo(t, cultivoActual, costoUso(a, meta, t.g), {
       dados: dadosExtra(a, meta), tope: limiteDadosExtra(t.g), minimo: pisoCosto(t.g, D.costo), cdUsada: cdCultivo(a, t, cultivoActual)
@@ -5225,13 +5277,13 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
       <button type="button" data-action="irRamasTecnica" data-rama="${escH(t.rama)}">Mejorar ${escH(nombreRama(t.rama))}</button>
       </details>` : `<section class="ecos-verbe-mejora"><h3>Qué puedes mejorar después</h3><p>Primero debes aprender esta técnica. Cuando esté en tu repertorio, podrás consultar aquí qué mejoras de cultivo son compatibles y qué límites tienen.</p>${dotesRelacionadas.length ? `<button type="button" data-action="irDotesTecnica" data-ids="${escH(dotesRelacionadas.map(d => d.id).join(","))}">Ver dotes que requieren esta técnica (${dotesRelacionadas.length})</button>` : ""}<button type="button" data-action="irMejorasPersonalesTec">Explorar dotes y mejoras personales</button><button type="button" data-action="irRamasTecnica" data-rama="${escH(t.rama)}">Ver cómo subir ${escH(nombreRama(t.rama))}</button></section>`;
     const bloqueoHTML = !conocida && !r.ok ? guiaBloqueosTecnicaHTML(planAcceso) : "";
-    const dotesHTML = dotesRelacionadas.length ? `<details class="ecos-verbe-mejora"><summary>Dotes que requieren o se vinculan expresamente a esta técnica</summary><ul>${dotesRelacionadas.map(d => {
+    const dotesHTML = dotesRelacionadas.length ? `<details class="ecos-verbe-mejora"><summary>Dotes vinculadas y mejoras personales que pueden potenciar esta técnica</summary><ul>${dotesRelacionadas.map(d => {
       const accesoDote = cumpleReqDote(a, d), faltanTrazosDote = Math.max(0, Number(d.trazos) - trazos(a).libres);
       const motivo = accesoDote.motivo ?? "";
       const normalizado = motivo.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
       const tipo = /nivel/.test(normalizado) ? "nivel" : /rango|especialidad/.test(normalizado) ? "rango" : /naturaleza|elemento/.test(normalizado) ? "naturaleza" : /combinacion/.test(normalizado) ? "combinacion" : /trazos/.test(normalizado) ? "trazos" : /tecnica|sustitucion|muros|cerrojo/.test(normalizado) ? "tecnica" : /dote|senda|ascension|control fino|maestria/.test(normalizado) ? "dote" : /herencia|sangre|linaje|mirada|pacto|hito|maestro|familia|bestia|dm|trasplant/.test(normalizado) ? "dm" : "dm";
       const estadoDote = tieneDote(a, d.id) ? "Ya tienes esta dote." : !accesoDote.ok ? "No puedes acceder todavía: " + motivo + " " + comoConseguirRequisitoTecnica(a, t, motivo, tipo) : faltanTrazosDote > 0 ? "Cumples los requisitos previos, pero te faltan " + faltanTrazosDote + " Trazos. Consíguelos en Entrenando → Entrenar o meditar; con compañero o sensei avanzas más rápido." : accesoDote.pideDM ? "Cumples los requisitos previos; falta la aprobación del DM. Solicítala desde la pestaña Dotes." : "Cumples los requisitos y tienes Trazos para comprarla o comenzar su entrenamiento.";
-      return `<li><b>${escH(d.nombre)}</b> · Pide: ${escH(textoClaro(d.req ?? requisitosDoteTexto(d)))}. ${escH(estadoDote)}</li>`;
+      return `<li><b>${escH(d.nombre)}</b> · Aporta: ${escH(d.recomendacion ?? "Mejora vinculada")}. Pide: ${escH(textoClaro(d.req ?? requisitosDoteTexto(d)))}. ${escH(estadoDote)}</li>`;
     }).join("")}</ul><button type="button" data-action="irDotesTecnica" data-ids="${escH(dotesRelacionadas.map(d => d.id).join(","))}">Abrir estas dotes</button></details>` : "";
     return `<div class="ev-contraste-recursos"><div><b>${t.incl?"Incluida con su Mirada":`Aprender · ${t.trazos} Trazos`}</b><p>${conocida?"Ya está en tu repertorio.":r.ok?(r.probar?"Primero prueba si tu elemento responde.":r.pideDM?"Necesita aprobación del DM.":"Cumples los requisitos de aprendizaje."):escH(textoClaro(r.motivo))}</p></div><div><b>Usar · ${textoCostoControl(uso.costo, derrocheDe(a), ajuste("dadoControl", true))} Verbe al grado base</b>${!conocida?'<p>Primero debes aprenderla. Este precio corresponde a su uso posterior.</p>':D.defensas?.[id]?'<p>Es una defensa: espera su disparador. El coste definitivo depende del ataque recibido.</p>':estadoUsoHTML(uso)}</div></div>
       ${bloqueoHTML}

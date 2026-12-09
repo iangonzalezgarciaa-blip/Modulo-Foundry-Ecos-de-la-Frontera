@@ -66,6 +66,32 @@ test('el diagnóstico conserva un bloqueo adicional aunque ya haya detectado otr
   assert.match(estudio.como, /práctica diaria válida/);
 });
 
+test('las recomendaciones por técnica incluyen las dotes que realmente mejoran su rama y su función', () => {
+  const actor = new MockActor(5);
+  const curativa = {
+    id: 'prueba-pulso-curativa', rama: 'pulso', sec: 'pulso', g: 1,
+    item: { flags: { 'ecos-frontera': { verbe: { sec: 'pulso', rama: 'pulso' } } },
+      system: { activities: { curar: { type: 'heal' } }, duration: { units: 'inst', value: 0 }, range: { units: 'touch', value: 0 } } }
+  };
+  const dano = {
+    ...curativa, id: 'prueba-pulso-dano',
+    item: { ...curativa.item, system: { ...curativa.item.system, activities: { golpear: { type: 'damage' } } } }
+  };
+  const sugeridas = V.dotesRelacionadasTecnica(curativa, actor);
+  const senda = sugeridas.find(d => d.id === 'senda-pulso-2');
+  assert.ok(senda, 'La mejora que aumenta la curación de Pulso debe sugerirse en técnicas curativas.');
+  assert.match(senda.recomendacion, /Aumenta la curación/);
+  assert.ok(!V.dotesRelacionadasTecnica(dano, actor).some(d => d.id === 'senda-pulso-2'),
+    'La mejora de curación no debe recomendarse para una técnica que solo hace daño.');
+});
+
+test('el texto corregido se refleja en la ficha visible del jugador y en la auditoría', () => {
+  assert.match(tec('pulso-pudrir').texto, /sus puntos de vida máximos no pueden bajar de 1/);
+  assert.match(tec('viento-filo-creciente').texto, /línea recta hasta 36 m/);
+  assert.match(tec('rastro-entero').texto, /entorno del Vorrh/);
+  assert.match(tec('pulso-pudrir').item.system.description.value, /sus puntos de vida máximos no pueden bajar de 1/);
+});
+
 test('la guía de dotes está disponible aunque una técnica no tenga una dote exclusiva enlazada', async () => {
   const a = new MockActor(5); agregar(a, 'fuego-aliento');
   const p = panel(a); p.pestana = 'jugar';
