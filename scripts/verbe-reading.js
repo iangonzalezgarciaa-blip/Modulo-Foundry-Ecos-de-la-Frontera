@@ -41,7 +41,7 @@ export function duracionTexto(t){
 export function resolucionTexto(t){
  const sistema=t.item?.system??{},actos=Object.values(sistema.activities??{}),a=actos[0];
  const narracion=textoClaro(t.textoJ??t.texto??t.e??'');
- const salvacionSecundaria=/\\bsalvaci[oó]n\\s+de\\s+(?:Fuerza|Destreza|Constitución|Inteligencia|Sabiduría|Carisma)\\b/i.test(narracion)
+ const salvacionSecundaria=/\bsalvaci[oó]n\s+de\s+(?:Fuerza|Destreza|Constitución|Inteligencia|Sabiduría|Carisma)\b/i.test(narracion)
    && !actos.some(x=>x.type==='save');
  const notaSecundaria=salvacionSecundaria
    ? ' La descripción incluye una salvación adicional que esta actividad no lanza por sí sola: el DM la solicita cuando se cumpla la condición indicada en «Qué hace».'
