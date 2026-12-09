@@ -35,7 +35,7 @@ test('Empujón de Verbe no inventa una distancia y conserva salvación y daño d
   assert.match(t.texto, /la ficha no fija la distancia del empuje: el DM resuelve el desplazamiento/i);
   const actividad = Object.values(t.item.system.activities ?? {})[0];
   assert.equal(actividad.type, 'save');
-  assert.equal(actividad.save.ability, 'str');
+  assert.deepEqual(actividad.save.ability, ['str']);
   assert.equal(Number(actividad.damage.parts[0].number), 1);
   assert.equal(Number(actividad.damage.parts[0].denomination), 10);
 });
