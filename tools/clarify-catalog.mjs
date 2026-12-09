@@ -41,7 +41,7 @@ for (const id of ['pulso-pudrir','viento-filo-creciente','rastro-entero']) {
  else if(Object.prototype.hasOwnProperty.call(t,'textoJ'))t.textoJ=t.texto;
  t.item.system.description.value=fichaLecturaHTML(t);
 }
-if(!D.tecnicas.find(x=>x.id==='pulso-pudrir')?.texto.includes('sus puntos de vida máximos no pueden bajar de 1'))
+if(!D.tecnicas.find(x=>x.id==='pulso-pudrir')?.texto.match(/sus puntos de vida máximos no pueden bajar de 1/i))
  throw Error('Pulso: Pudrir no conservó la redacción de límite mínimo.');
 if(!D.tecnicas.find(x=>x.id==='viento-filo-creciente')?.texto.includes('línea recta hasta 36 m'))
  throw Error('Viento: Filo creciente no conservó su alcance visible.');

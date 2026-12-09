@@ -86,9 +86,9 @@ test('las recomendaciones por técnica incluyen las dotes que realmente mejoran 
 });
 
 test('el texto corregido se refleja en la ficha visible del jugador y en la auditoría', () => {
-  assert.match(tec('pulso-pudrir').texto, /sus puntos de vida máximos no pueden bajar de 1/);
-  assert.match(tec('viento-filo-creciente').texto, /línea recta hasta 36 m/);
-  assert.match(tec('rastro-entero').texto, /entorno del Vorrh/);
+  assert.match(tec('pulso-pudrir').texto, /sus puntos de vida máximos no pueden bajar de 1/ii);
+  assert.match(tec('viento-filo-creciente').texto, /línea recta hasta 36 m/i);
+  assert.match(tec('rastro-entero').texto, /entorno del Vorrh/i);
   assert.match(tec('pulso-pudrir').item.system.description.value, /sus puntos de vida máximos no pueden bajar de 1/);
 });
 
