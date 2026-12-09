@@ -29,7 +29,7 @@ for(const t of D.tecnicas){
  if(t.id==='forma-clon-sombra')t.texto=t.texto.replace('Es una técnica rara: pocos la aprenden.','Es una técnica poco común; su dominio depende de las dotes y etapas de clon que consigas.');
  if(t.id==='forma-clones-masivos')t.texto=t.texto.replace('Igual que Clon de sombra, pero divides tu Verbe en varias copias a la vez. El máximo depende de tu etapa de dominio y de las dotes de clones; cada copia usa el perfil que hayas desbloqueado.','Igual que Clon de sombra, pero divides tu Verbe en más de una copia a la vez. Clones múltiples permite hasta dos copias; Legión permite hasta tres en las etapas que la habilitan. La etapa, el nivel y las dotes determinan el perfil de cada copia.');
  if(t.divina){const lin=D.linajes.find(l=>l.id===t.acceso?.linaje);if(lin)t.textoJ=t.texto.replaceAll(lin.real,lin.id==='maethra'?'la Madre':'la deidad de este linaje');}
- else if(Object.prototype.hasOwnProperty.call(t,'textoJ')) t.textoJ=t.texto;
+ else if((textos[t.id] || ['forma-rayo-lanza-tormenta','forma-clon-sombra','forma-clones-masivos'].includes(t.id)) && Object.prototype.hasOwnProperty.call(t,'textoJ')) t.textoJ=t.texto;
  t.item.system.description.value=fichaLecturaHTML(t);
 }
 D.lectura={version:1,tecnicas:D.tecnicas.length};
