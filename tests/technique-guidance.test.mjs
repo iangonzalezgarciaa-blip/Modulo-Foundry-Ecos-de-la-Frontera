@@ -2,6 +2,7 @@ import test, { beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { MockActor, MockItem, resetEnvironment } from './helpers/foundry.mjs';
 import { readCatalog } from '../tools/catalog.mjs';
+import { auditarRedaccionTecnica } from '../tools/audit-redaccion-tecnicas.mjs';
 import * as V from '../scripts/verbe.js';
 
 const D = readCatalog();
@@ -37,6 +38,41 @@ test('cada técnica aprendida ofrece un acceso directo a cultivar o mejorar su p
   assert.match(html, /Mejorar esta técnica/);
   assert.match(html, /data-action="irCultivoTec" data-id="fuego-aliento"/);
   assert.match(html, /data-action="irRamasTecnica"/);
+  assert.match(html, /data-action="irMejorasPersonalesTec"/);
+  assert.match(html, /Explorar dotes y mejoras personales/);
+});
+
+test('el diagnóstico conserva un bloqueo adicional aunque ya haya detectado otros requisitos', () => {
+  const a = new MockActor(5, { rangos: { forma: 1 }, nats: [] });
+  const t = D.tecnicas.find(x => !x.retirada && x.rama === 'forma' && Number(x.g) >= 6);
+  const plan = V.diagnosticoRequisitosTecnica(a, t, {
+    ok: false, estudio: true, motivo: 'La está estudiando: practica un día más desde Aprender.'
+  });
+  assert.ok(plan.faltan.some(x => x.clave === 'estudio'));
+  const estudio = plan.faltan.find(x => x.clave === 'estudio');
+  assert.match(estudio.como, /práctica diaria válida/);
+});
+
+test('la guía de dotes está disponible aunque una técnica no tenga una dote exclusiva enlazada', async () => {
+  const a = new MockActor(5); agregar(a, 'fuego-aliento');
+  const p = panel(a); p.pestana = 'jugar';
+  const html = await p._renderHTML();
+  assert.match(html, /Explorar dotes y mejoras personales/);
+  assert.match(html, /data-action="irMejorasPersonalesTec"/);
+});
+
+test('la auditoría reconoce la explicación de salvación generada para el jugador', () => {
+  const t = {
+    id: 'prueba-salvacion-guiada', n: 'Prueba', g: 1, rama: 'forma',
+    texto: 'Una descarga alcanza al objetivo.',
+    item: { system: {
+      activation: { type: 'action' }, range: { units: 'm', value: 9 }, duration: { units: 'inst' },
+      activities: { test: { type: 'save', save: { ability: 'dex' }, damage: { parts: [{ number: 1, denomination: 6 }] } } },
+      description: { value: '<p>Qué hace</p><p>Cómo se usa</p><p>Qué cuesta</p>' }
+    } }
+  };
+  const r = auditarRedaccionTecnica(t);
+  assert.ok(!r.issues.some(x => x.codigo === 'salvacion-no-explicada'));
 });
 
 test('la descripción guiada de Foundry se prepara para cada técnica del catálogo, no solo grado 0–1', () => {
