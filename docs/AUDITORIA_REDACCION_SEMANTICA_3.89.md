@@ -118,3 +118,40 @@ Las cuatro reacciones añadidas en tiempo de carga —`sello-resguardo`, `pulso-
 
 **Resultado CI 769:** `catalog:expand`, `npm test`, `npm run check`, documentación del catálogo, balance, vistas previas, auditorías de texto/escritura/progresión/uso en escena y `npm run package` terminaron correctamente.
 
+
+
+## 11. Salvaciones secundarias que la actividad principal no tira
+
+La comparación aisló 18 técnicas donde la descripción narrativa exige una salvación, pero la actividad principal de Foundry es un ataque, una utilidad o una activación sostenida. No son discrepancias de característica del campo principal: son pasos posteriores o riesgos adicionales que el DM resuelve desde la descripción. Para evitar que el jugador suponga que la tarjeta principal lanza automáticamente esa segunda tirada, la ficha guiada indica ahora que el DM debe solicitarla cuando se cumpla la condición de «Qué hace».
+
+| ID · Técnica | Paso secundario descrito | Momento en que se resuelve |
+|---|---|---|
+| `cuerpo-martillo` · Golpe de martillo | Salvación de Fuerza para evitar Derribado. | Después de que el siguiente golpe cuerpo a cuerpo impacte. |
+| `cuerpo-patada` · Patada que eleva | Salvación de Fuerza para evitar el lanzamiento. | Después de que el siguiente golpe impacte. |
+| `forma-lanza` · Lanza de Verbe | Salvación de Destreza de la primera criatura situada detrás del objetivo. | Tras impactar al primer objetivo; la lanza continúa en línea. |
+| `tierra-quiebre` · La tierra se abre | Destreza por turno, Constitución para mantener Concentración y Destreza sobre grietas. | Mientras la zona y sus grietas sigan activas. |
+| `hilo-ata` · Hilo que ata | Salvación de Fuerza para evitar Apresado y daño recurrente. | Cuando el siguiente ataque con arma impacta; repetición al final de cada turno. |
+| `hilo-hormiga` · Hormiga de la prisión | Destreza para evitar la captura y Fuerza para liberarse. | Al intentar la marioneta capturar; repetición al final del turno de la víctima. |
+| `familia-colmillo-doble` · Colmillo doble | Salvación de Fuerza para evitar Derribado. | Si impactan tanto el ataque del usuario como los dos ataques del compañero. |
+| `pulso-amarga` · Palma amarga | Salvación de Constitución para evitar Envenenada. | Después de que el ataque impacte; repetición al final del turno mientras dure el veneno. |
+| `pulso-filo` · Filo interior | Salvación de Constitución para evitar que la velocidad se reduzca a la mitad. | Después de que el ataque interno impacte. |
+| `quietud-respirar` · Respirar con el mundo | Salvación de Sabiduría del propio usuario; riesgo de Adopción/marca. | Tras recuperar Verbe con la meditación. |
+| `quietud-dar` · Aliento compartido | Salvación de Sabiduría del propio usuario; riesgo de Adopción/marca. | Al transferir Verbe a otra criatura. |
+| `quietud-estado` · Estado de Quietud | Salvación de Sabiduría del propio usuario; riesgo de Adopción/marca. | Cada minuto después del primero mientras mantiene el estado. |
+| `quietud-puno-mundo` · Puño que lleva el mundo | Salvación de Sabiduría del propio usuario; riesgo de Adopción. | Después de resolver el golpe. |
+| `quietud-uno` · Uno con el mundo | Salvación de Sabiduría del propio usuario; riesgo de dos niveles de Adopción. | Cada minuto mientras mantiene el estado. |
+| `quietud-mundo-presta` · El mundo presta | Salvación de Sabiduría del propio usuario; riesgo de una marca salvaje. | Cada minuto mientras mantiene el estado. |
+| `quietud-ser-valle` · Ser el valle | Salvación de Sabiduría del propio usuario; riesgo de pérdida permanente. | Al terminar el efecto de una hora. |
+| `rastro-entero` · El valle entero | Salvación de Sabiduría del usuario; riesgo de Adopción. | Al leer el Verbe en el entorno del Vorrh. |
+| `sangre-voz` · La Voz | Salvación de Sabiduría del usuario; riesgo de Adopción. | En cada uso. |
+
+**Límite preservado:** el aviso no convierte esas salvaciones en actividades de Foundry ni las ejecuta automáticamente. Señala quién debe pedirlas, y remite al momento y al resultado que ya están escritos en «Qué hace». No cambia características, CD, daño, duración ni coste.
+
+## 12. La auditoría refleja las unidades que ve el jugador
+
+La carga normal del módulo ejecuta `prepararDatos327`: genera las fichas completas, añade las cuatro reacciones dinámicas y después aplica `textosAPies` a las cadenas de presentación. El informe editorial anteriormente generaba la ficha antes de ese último paso; podía mostrar metros aunque el cliente del módulo mostrara pies.
+
+Se corrigió `tools/audit-redaccion-tecnicas.mjs` para aplicar la misma normalización de pies al catálogo antes de auditarlo y exportar las fichas. La prueba ahora comprueba que «La tierra se abre» muestre `20 ft` tanto en el texto como en la ficha guiada, y que una distancia explícita convertida de `3 m` a `10 ft` no sea clasificada como imprecisa.
+
+La excepción del auditor ya no depende de un único valor («3 m»): admite cualquier medida numérica explícita en metros o pies antes de «más lejos». Las siete alertas aparecidas después de normalizar unidades eran de esta única forma de distancia en técnicas de Hilo; no representaban distancias vagas.
+
