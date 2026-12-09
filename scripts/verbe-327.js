@@ -1,3 +1,4 @@
+import { fichaLecturaHTML } from "./verbe-reading.js";
 /**
  * Ajustes de 3.27 (pedidos del autor). Reglas puras, sin Foundry: se prueban con node.
  *
@@ -281,7 +282,7 @@ export function agregarReaccionesRango01(datos) {
     item.system.duration = spec.rama === "vasija" ? { units: "round", value: 1 } : { units: "inst", value: null, special: "" };
     item.system.range = { units: "self", value: null, special: "" };
     item.system.target = { affects: { choice: false, count: "1", type: "self", special: "" }, template: {} };
-    item.system.description.value = `<div class="ev-lectura"><h3>Qué hace</h3><p>${escaparCatalogo(spec.texto)}</p><h3>Cómo se usa</h3><p>Se activa fuera de tu turno, cuando se cumple el disparador. Consume tu reacción Verbe de la ronda y no tu reacción de D&amp;D.</p><h3>Qué cuesta</h3><p>Aprenderla cuesta 2 Trazos. El panel calcula el coste de Verbe al usarla según el grado y los ajustes de tu personaje.</p></div>`;
+    item.system.description.value = fichaLecturaHTML(t);
     // Sello de resguardo usa el flujo nativo de defensas: el bono se aplica antes de la comprobación de impacto de Midi-QOL.
     item.effects = [];
     if (spec.rama === "sello") {
