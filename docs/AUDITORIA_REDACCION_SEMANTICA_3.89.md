@@ -155,3 +155,27 @@ Se corrigió `tools/audit-redaccion-tecnicas.mjs` para aplicar la misma normaliz
 
 La excepción del auditor ya no depende de un único valor («3 m»): admite cualquier medida numérica explícita en metros o pies antes de «más lejos». Las siete alertas aparecidas después de normalizar unidades eran de esta única forma de distancia en técnicas de Hilo; no representaban distancias vagas.
 
+
+
+## 13. Alcance de activación frente a viaje, percepción, rastreo y área
+
+Al comparar las cifras del texto con «Cómo se usa» aparecían dos clases de distancia juntas en una misma técnica: el alcance de la actividad (dónde puede colocarse o activarse) y una distancia secundaria del efecto (hasta dónde viaja una criatura, qué puede percibir o rastrear, o cuánto cubre una zona). Son magnitudes distintas; no deben forzarse a coincidir con el campo `system.range`.
+
+Se corrigieron las descripciones que podían hacerlas parecer un solo alcance:
+
+| Técnica | Alcance de la actividad | Distancia secundaria aclarada |
+|---|---|---|
+| `pacto-mensajero` · Pequeño mensajero | Aparición del animal hasta 9 m (30 ft) del usuario. | El animal lleva el mensaje hasta 50 km (166.667 ft) y regresa. |
+| `rastro-marcar` · Marcar la firma | La criatura debe estar a 18 m (60 ft) para aplicar la marca. | Mientras dure, se puede rastrear si sigue a 1,5 km (5.000 ft) o menos. |
+| `rastro-hallar` · Hallar | Activación sobre el usuario. | Percepción/localización dentro de un radio de 1,5 km (5.000 ft); agua corriente y Barreras lo ocultan. |
+| `rastro-ver-todo` · Ver todo el Verbe | Activación sobre el usuario. | Lectura de Verbe dentro de un radio de 1,5 km (5.000 ft). |
+| `sello-marca` · Marca menor | Se aplica tocando el objeto o superficie. | Rastreo de la marca hasta 15 km (50.000 ft). |
+| `sello-alarma` · Sello que avisa | Origen del cubo de vigilancia a no más de 9 m (30 ft); cubo de 6 m (20 ft) de lado. | La señal llega al usuario hasta 1,5 km (5.000 ft) del sello. El intruso queda marcado 8 h y puede rastrearse como con Marca menor. |
+| `sello-vuelta` · Marca de vuelta | Se marca el lugar tocándolo. | El usuario puede regresar desde una distancia de hasta 1,5 km (5.000 ft). |
+| `sangre-vhaeros-amanecer` · Amanecer | Esfera de 18 m (60 ft) donde se resuelven salvación, daño y Cegado. | El cielo se aclara visualmente hasta 1,5 km (5.000 ft); ese resplandor no amplía el área mecánica. |
+| `divino-madre-caminos` · Caminos sin frontera | Punto de origen del umbral a no más de 18 m (60 ft). | El grupo viaja hasta 1 km (3.333 ft) desde el umbral. |
+
+También se ajustó la frase automática del aspecto de las técnicas con alcance numérico: ahora dice «Puedes usarla a una distancia de hasta…» y no «Viaja hasta…». Esto evita que el jugador confunda el alcance de lanzamiento con el desplazamiento de un mensajero o del grupo.
+
+**No se cambiaron los rangos estructurados de las actividades**, los radios, las duraciones, el número de objetivos ni el destino de ninguna técnica. Solo se diferenciaron los conceptos y se preservaron las cifras existentes. La nueva regresión verifica las nueve descripciones y la forma textual del alcance numérico.
+
