@@ -50,13 +50,13 @@ export function auditarRedaccionTecnica(t) {
   if (acts.length > 1 && !/elige|escoge|selecciona|actividad/i.test(legible))
     add('varias-actividades-no-explicadas', 'La ficha tiene varias actividades y el texto no guía al jugador para elegir cuál resolver.');
 
-  if (acts.some(a => a.type === 'save') && !/\b(salvaci[oó]n|salva|CD|dificultad|supera|falla|fallo)\b/i.test(raw))
+  if (acts.some(a => a.type === 'save') && !/\b(salvaci[oó]n|salva|CD|dificultad|supera|falla|fallo)\b/i.test(legible))
     add('salvacion-no-explicada', 'Hay una actividad de salvación, pero la descripción base no explica qué se tira ni qué distingue el éxito del fallo.');
 
   if (acts.some(a => a.type === 'attack') && !/\b(ataque|impact|CA|armadura|acierta|acertar|golpea)\b/i.test(legible))
     add('ataque-no-explicado', 'Hay una actividad de ataque, pero la descripción base no explica cómo se determina si alcanza al objetivo.');
 
-  if (acts.some(a => a.type === 'heal') && !/\b(cura|curaci[oó]n|recupera|puntos de vida|PG)\b/i.test(raw))
+  if (acts.some(a => a.type === 'heal') && !/\b(cura|curaci[oó]n|recupera|puntos de vida|PG)\b/i.test(legible))
     add('curacion-no-explicada', 'Hay una actividad de curación, pero la descripción base no identifica qué recupera.');
 
   if (sys.target?.template?.type && !(Number(sys.target.template.size) > 0))
@@ -121,12 +121,12 @@ export function generarInformeRedaccion(D, version) {
     lineas.push(`| ${celda(rama)} | ${fs.length} | ${fs.filter(f=>!f.issues.length).length} | ${fs.filter(f=>f.issues.length).length} |`);
   }
   lineas.push('', '## Revisión individual de todas las técnicas', '',
-    '| ID | Técnica | Grado | Rama | Resultado automático | Alertas / motivos | Texto base (extracto) |',
-    '|---|---|---:|---|---|---|---|');
+    '| ID | Técnica | Grado | Rama | Resultado automático | Alertas / motivos | Texto original completo | Ficha guiada completa que ve el jugador |',
+    '|---|---|---:|---|---|---|---|---|');
   for (const f of r.filas.sort((a,b)=>a.rama.localeCompare(b.rama,'es')||a.grado-b.grado||a.nombre.localeCompare(b.nombre,'es'))) {
     const estado = f.issues.length ? 'Revisar' : 'Sin alerta heurística';
     const issues = f.issues.length ? f.issues.map(x=>`${x.codigo}: ${x.mensaje}`).join(' / ') : 'No disparó reglas automáticas; requiere lectura humana para certificar claridad.';
-    lineas.push(`| \`${celda(f.id)}\` | ${celda(f.nombre)} | ${f.grado} | ${celda(f.rama)} | ${estado} | ${celda(issues)} | ${celda(f.texto.slice(0,180))} |`);
+    lineas.push(`| \`${celda(f.id)}\` | ${celda(f.nombre)} | ${f.grado} | ${celda(f.rama)} | ${estado} | ${celda(issues)} | ${celda(f.texto)} | ${celda(f.descripcionGuiada)} |`);
   }
   lineas.push('', '## Cómo cerrar cada observación', '',
     '- Si el jugador no puede identificar quién ejecuta la acción, nombra explícitamente al usuario de la técnica y al objetivo.',
