@@ -294,7 +294,7 @@ Respuestas del autor del 3 de noviembre de 2026 (ya no están abiertas):
 
 | Fecha | Tarea | IA o persona | Resultado | Versión |
 |-------|-------|--------------|-----------|---------|
-| 9-dic-2026 | Auditoría semántica 3.89 | ChatGPT | Comparación dirigida de las 953 fichas; aclaraciones para Patada que eleva, La tierra se abre y Empujón de Verbe; la ficha completa ahora expone el disparador estructurado de las reacciones. Regresiones nuevas. CI 762 terminó correctamente (pruebas, validadores, auditorías y paquete). Siguen pendientes lectura humana fila a fila y validación funcional en Foundry. | Sin publicar (3.89.0) |
+| 9-dic-2026 | Auditoría semántica 3.89 | ChatGPT | Comparación dirigida de 953 fichas; 3 aclaraciones narrativas sin cambio mecánico; las 44 reacciones se muestran con su disparador estructurado cuando existe; las cuatro reacciones dinámicas ahora regeneran la ficha completa. 217 salvaciones principales comparadas sin discrepancia de característica; 18 efectos secundarios quedan identificados para revisión. CI 769 pasó (pruebas, validadores, auditorías y paquete). Siguen pendientes lectura humana fila a fila y validación funcional en Foundry. | Sin publicar (3.89.0) |
 | 3-nov-2026 | 0.2, 0.3 | Claude | Línea base y guía del catálogo; decisiones 1–4, 7 y 8 respondidas | 3.4.1 (sin versión nueva) |
 | 3-nov-2026 | 1.1, 1.2 | Claude | Validador (860 técnicas, 0 errores, 0 avisos tras corregir 79) y plantillas convertidas a la escena | Sin publicar (3.5.0) |
 | 3-nov-2026 | 1.3–1.8 y pendientes de 2.7 | Claude | Editor del DM y capa de ediciones; ventaja, estados, moneda, devolver Verbe; descanso corto, naturaleza −1, defensas fuera de combate. Getsuga localizada (la borra el autor) | Sin publicar (3.5.0) |
