@@ -630,6 +630,54 @@ Abre una ficha PJ existente: en Efectos aparecen Coraza, Fortaleza y Cuerpo sord
 
 Resultado inicial: **Pendiente**. Registra Correcto, Fallo o No aplica en el panel.
 
+### 104. 3.89 · Bloqueos y progresión guiada de técnicas
+
+Con un PJ de prueba que pueda ver técnicas todavía no disponibles, abre Aprender técnicas y despliega una técnica cuyo nivel, rama, dote o naturaleza no cumpla. «Por qué no puedes acceder todavía y cómo conseguirlo» debe enumerar todos los requisitos faltantes y explicar dónde conseguir cada uno. Si hay dotes necesarias, «Ver las dotes necesarias» debe abrirlas; los botones de rama y mejoras personales deben llevar a la sección correspondiente. No debe revelar linajes o datos que la ficha no tenga permiso para conocer.
+
+Resultado inicial: **Pendiente**. Registra Correcto, Fallo o No aplica en el panel.
+
+### 105. 3.89 · Mejoras de cultivo y bloqueos
+
+Con una técnica aprendida, abre su ficha y consulta las mejoras de cultivo. Prueba una opción disponible y otra bloqueada por incompatibilidad, tope, cupo o falta de Trazos. Cada bloqueo debe decir por qué no está disponible y qué acción real lo resolvería; los botones deben abrir el cultivo de esa técnica, su rama o las dotes relacionadas. No debe sugerir una dote que no pueda habilitar esa mejora.
+
+Resultado inicial: **Pendiente**. Registra Correcto, Fallo o No aplica en el panel.
+
+### 106. 3.89 · Sustitución física y validación del señuelo
+
+En una escena de prueba, como DM marca un token de escenografía con ficha NPC y PG como señuelo. Con un PJ que conozca Sustitución, prueba un ataque directo dentro del alcance: se intercambian las posiciones y el ataque se redirige al señuelo, no al PJ. Repite con un señuelo demasiado grande, fuera de alcance, incorporado al combate, de otra escena o que solape el destino: no debe ofrecerse. Comprueba alcance base, mejoras de distancia, Sustitución lejana, diagonales y escena en pies y metros. Registra costes y posiciones antes/después.
+
+Resultado inicial: **Pendiente**. Registra Correcto, Fallo o No aplica en el panel.
+
+### 107. 3.89 · Sustitución amplia contra áreas
+
+Con la dote Sustitución amplia en un PJ de prueba, crea un área con plantilla y marca dos objetivos. El selector solo debe ofrecer señuelos cuya huella completa quede fuera de la plantilla. Un señuelo que toque o se solape con el área no debe aparecer. El intercambio protege al PJ y redirige su objetivo al señuelo sin cancelar la resolución de los demás objetivos. Repite con un área de daño y una actividad hostil de salvación; revisa el recargo de Verbe de la dote.
+
+Resultado inicial: **Pendiente**. Registra Correcto, Fallo o No aplica en el panel.
+
+### 108. 3.89 · Sustitución con trampa
+
+En un actor descartable con la dote Sustitución con trampa, prepara la opción durante la misma reacción de Sustitución ante un ataque directo. Con Midi-QOL, confirma que solo dispara si el ataque impacta al señuelo y el atacante queda a 5 ft o menos. El atacante hace salvación de Destreza contra la CD del defensor: éxito, mitad de 2d6 de fuerza y sin Derribado; fallo, 2d6 y Derribado hasta el final de su próximo turno. Un fallo de ataque, un atacante a más de 5 ft o un área no consume el uso. El Descanso Corto lo renueva. Sin Midi-QOL, registra que el DM lo resuelve manualmente; no marques automatización nativa.
+
+Resultado inicial: **Pendiente**. Registra Correcto, Fallo o No aplica en el panel.
+
+### 109. 3.89 · Choque normal e irrefutabilidad Aster
+
+Usa dos actores descartables despiertos para comparar una técnica chocable normal con una facultad irrefutable. La técnica normal debe abrir el flujo de defensas y después el choque; una irrefutable no debe abrir ventana de choque ni poder elegirse como contratécnica. Prueba Llama negra del foco: paga 1 Agotamiento al liberarla y conserva su salvación de Destreza y las defensas válidas. Prueba Voluntad que no se reconoce solo con un actor desechable: el precio es sacrificar permanentemente un ojo Aster aunque el blanco resista. Nunca realices este sacrificio en un personaje de campaña. Comprueba que alcance, cobertura, inmunidades y defensas previas siguen funcionando.
+
+Resultado inicial: **Pendiente**. Registra Correcto, Fallo o No aplica en el panel.
+
+### 110. 3.89 · Legados Dhoren y Cazador
+
+Con actores descartables y concesión del DM, prueba Dios de los guardianes: una vez por Descanso Corto, un aliado voluntario visible a 9 m o menos que falla una salvación hostil puede repetirla usando el nuevo resultado; consume la reacción de D&D y 2 Verbe, y se decide antes del daño. No permite repetir dos veces la misma salvación. Prueba Rostro devuelto: una vez por Descanso Largo vincula durante una hora a una presa cuyo rostro reconoció; el DM confirma dirección y distancia aproximada mientras siga en el mismo plano. No revela coordenadas, visión ni atraviesa planos o defensas de rastreo. Ambos beneficios siguen siendo de concesión y resolución manual del DM, no botones que apliquen todo automáticamente.
+
+Resultado inicial: **Pendiente**. Registra Correcto, Fallo o No aplica en el panel.
+
+### 111. 3.89 · Diagnóstico técnico y cobertura de técnicas
+
+En Mesa Ecos → Diagnóstico y pruebas, comprueba las versiones de Foundry, dnd5e y módulos recomendados, y pulsa «Descargar informe técnico». En la misma pestaña revisa «Técnicas mal configuradas»: anota total revisado, errores y avisos. El informe editorial del repositorio cubre 953 técnicas, incluidas cuatro reacciones dinámicas; cero alertas heurísticas no significa lectura humana completa. Pega el JSON de diagnóstico y las cifras del validador para revisar la instalación real, sin adjuntar diarios privados ni nombres de jugadores.
+
+Resultado inicial: **Pendiente**. Registra Correcto, Fallo o No aplica en el panel.
+
 
 ## Qué registrar si algo falla
 
