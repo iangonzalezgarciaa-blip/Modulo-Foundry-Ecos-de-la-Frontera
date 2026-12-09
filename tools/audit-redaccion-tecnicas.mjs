@@ -51,7 +51,7 @@ export function auditarRedaccionTecnica(t) {
       if (/pocos la aprenden|tecnica rara/.test(contexto)) return false;
       if (/no\s+(?:suma|mueve|crea|genera|multiplica|anade)[^.!?]{0,70}\b(?:varios|varias|muchos|muchas)\b/.test(contexto)) return false;
       if (/no\s+(?:cuenta|suma)[^.!?]{0,55}\bvarios\b/.test(contexto)) return false;
-      if (/3\s*(?:m|metros|ft|pies)\s+mas\s+lejos/.test(contexto)) return false;
+      if (/\d+(?:[.,]\d+)?\s*(?:m|metros|ft|pies)\s+mas\s+lejos/.test(contexto)) return false;
       if (/pide:\s*sentir (?:cerca|lejos)/.test(contexto)) return false;
       if (/cerca del vorrh/.test(contexto)) return false;
       if (/mas cerca/.test(contexto)) return false;
