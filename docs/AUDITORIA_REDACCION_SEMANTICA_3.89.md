@@ -187,3 +187,39 @@ También se ajustó la frase automática del aspecto de las técnicas con alcanc
 
 **No se cambiaron los rangos estructurados de las actividades**, los radios, las duraciones, el número de objetivos ni el destino de ninguna técnica. Solo se diferenciaron los conceptos y se preservaron las cifras existentes. La nueva regresión verifica las nueve descripciones y la forma textual del alcance numérico.
 
+
+
+## 14. Salvaciones repetidas, daño recurrente y acciones de turnos posteriores
+
+La comparación de las 953 fichas generadas después de la normalización a pies arroja estos grupos:
+
+| Paso posterior descrito en la regla | Técnicas |
+|---|---:|
+| Salvaciones repetidas (por turno, al recibir daño o cada 24 horas) | 82 |
+| Daño recurrente durante el efecto | 17 |
+| Acciones del usuario en turnos posteriores | 6 |
+| Salvación secundaria que no corresponde a la actividad principal | 18 |
+
+**Los grupos se solapan.** Una misma técnica puede exigir que la víctima repita una salvación y además reciba daño en cada turno, por lo que las cifras no se suman para formar un total de técnicas únicas.
+
+Se mejoró `resolucionTexto(t)` en `scripts/verbe-reading.js` para que la ficha guiada identifique estos pasos cuando están descritos en «Qué hace» o «Límites». El mensaje diferencia:
+- salvaciones repetidas;
+- daño recurrente;
+- acciones de turnos posteriores;
+- una salvación secundaria que la actividad principal no lanza.
+
+La ficha deja claro que la primera tarjeta/actividad no programa por sí sola una salvación al final de cada turno, un dado de daño recurrente ni una nueva acción. El DM solicita o aplica ese paso en el momento descrito. No se crean actividades automáticas, efectos temporizados ni daño programado: la modificación es explicativa y conserva la resolución de campaña existente.
+
+**Casos usados en las regresiones:**
+
+| Técnica | Paso posterior cubierto |
+|---|---|
+| Prisión de agua; Sello del pulso detenido; Rostro del miedo | Salvación repetida. |
+| Red eléctrica; Sombra que aprieta; Fragua del mundo | Daño recurrente. |
+| El cielo responde; Gran tormenta | Acción en turnos posteriores. |
+| Burbuja; Ceniza que arde; La habitación sin puertas; Mano en la mente; El sueño que no termina; Hilos en el otro; Hilo que ata | Salvaciones repetidas en variantes de condición y momento. |
+
+La expresión reconoce distintas formas de redactar el tiempo («al inicio de cada turno», «al empezar cada turno», «cada vez que recibe daño», etc.) y fórmulas de dados pegadas (`3d8`). La prueba que detectó la omisión de «Sombra que aprieta» y «Fragua del mundo» queda incluida en la suite.
+
+**CI 796:** 638 pruebas superadas y 0 fallidas. `catalog:expand`, `check`, documentación, balance, vistas previas, auditorías de texto/escritura/progresión/uso en escena y empaquetado terminaron correctamente.
+
