@@ -22,6 +22,7 @@ test('la auditoría editorial cubre las 953 técnicas reales, incluidas las cuat
   const disparadoresNoVisibles = informe.filas
     .filter(f => f.issues.some(x => x.codigo === 'disparador-no-visible-en-ficha'))
     .map(f => f.id);
-  assert.equal(informe.conAlertas, 0, `disparadores ausentes: ${disparadoresNoVisibles.join(', ')}`);
+  const detalleAlertas = informe.filas.filter(f => f.issues.length).map(f => ({ id: f.id, issues: f.issues.map(x => x.codigo) }));
+  assert.equal(informe.conAlertas, 0, `disparadores ausentes: ${disparadoresNoVisibles.join(', ')}; alertas: ${JSON.stringify(detalleAlertas)}`);
   assert.equal(informe.sinAlertas, 953);
 });
