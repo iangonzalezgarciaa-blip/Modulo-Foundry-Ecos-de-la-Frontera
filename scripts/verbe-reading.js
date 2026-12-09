@@ -43,15 +43,22 @@ export function resolucionTexto(t){
  const narracion=textoClaro(t.textoJ??t.texto??t.e??'');
  const salvacionSecundaria=/\bsalvaci[oó]n\s+de\s+(?:Fuerza|Destreza|Constitución|Inteligencia|Sabiduría|Carisma)\b/i.test(narracion)
    && !actos.some(x=>x.type==='save');
- const notaSecundaria=salvacionSecundaria
-   ? ' La descripción incluye una salvación adicional que esta actividad no lanza por sí sola: el DM la solicita cuando se cumpla la condición indicada en «Qué hace».'
-   : '';
- if(actos.length>1)return 'Elige en la ficha cuál de sus actividades vas a usar.'+notaSecundaria;
- if(a?.type==='attack')return 'Tú tiras un ataque contra la Clase de Armadura del objetivo. Acertar permite resolver el daño y el efecto.'+notaSecundaria;
- if(a?.type==='save'){const ab=a.save?.ability,lista=typeof ab==='string'?[ab]:Array.from(ab??[]);return `El objetivo hace una salvación de ${lista.map(c=>CAR_NOMBRE[c]??c).join(' o ')||'la característica indicada'} contra la dificultad de la ficha.${a.damage?.parts?.length?(a.damage.onSave==='half'?' Si tiene éxito, recibe la mitad del daño.':' Si tiene éxito, no recibe ese daño.'):' La descripción explica qué ocurre con éxito o fallo.'}`;}
- if(a?.type==='heal')return 'Tira la curación de la ficha. Las heridas y otros estados pueden limitar los puntos de vida que recupera el objetivo.'+notaSecundaria;
- if(a?.type==='damage')return 'Tira los dados de daño de la ficha. Revisa las condiciones del efecto antes de aplicarlo.'+notaSecundaria;
- return 'Sigue el efecto escrito. Esta actividad muestra una tarjeta; el DM resuelve lo que no se aplique automáticamente.'+notaSecundaria;
+ const hayRepeticionPeriodica=/\b(?:repite|repetir)\b[^.!?]{0,120}\b(?:salvaci[oó]n|Fuerza|Destreza|Constitución|Sabiduría|Carisma|turno|daño|24 horas)\b|\b(?:al final|al inicio|al empezar)\s+de\s+(?:cada|su|tu)\s+turno\b|\bcada turno\b|\bcada vez que recibe daño\b|\bal recibir daño\b|\bcada 24 horas\b|\ben cada turno\b|\bcon una acción en cada turno\b/i.test(narracion)
+   && /\b(?:salvaci[oó]n|repite|daño|d\d+|acción|ataque)\b/i.test(narracion);
+ const notas=[];
+ if(salvacionSecundaria)notas.push('La descripción incluye una salvación adicional que esta actividad no lanza por sí sola: el DM la solicita cuando se cumpla la condición indicada en «Qué hace».');
+ if(hayRepeticionPeriodica)notas.push('Las salvaciones repetidas, el daño por turno y las acciones de turnos posteriores que indique la descripción no se resuelven con esta tirada inicial: el DM los solicita o aplica en el momento señalado en «Qué hace» o «Límites».');
+ const completar=s=>s+(notas.length?' '+notas.join(' '):'');
+ if(actos.length>1)return completar('Elige en la ficha cuál de sus actividades vas a usar.');
+ if(a?.type==='attack')return completar('Tú tiras un ataque contra la Clase de Armadura del objetivo. Acertar permite resolver el daño y el efecto.');
+ if(a?.type==='save'){
+  const ab=a.save?.ability,lista=typeof ab==='string'?[ab]:Array.from(ab??[]);
+  const mitad=a.damage?.parts?.length?(a.damage.onSave==='half'?' Si tiene éxito, recibe la mitad del daño.':' Si tiene éxito, no recibe ese daño.'):' La descripción explica qué ocurre con éxito o fallo.';
+  return completar('El objetivo hace una salvación de '+(lista.map(c=>CAR_NOMBRE[c]??c).join(' o ')||'la característica indicada')+' contra la dificultad de la ficha.'+mitad);
+ }
+ if(a?.type==='heal')return completar('Tira la curación de la ficha. Las heridas y otros estados pueden limitar los puntos de vida que recupera el objetivo.');
+ if(a?.type==='damage')return completar('Tira los dados de daño de la ficha. Revisa las condiciones del efecto antes de aplicarlo.');
+ return completar('Sigue el efecto escrito. Esta actividad muestra una tarjeta; el DM resuelve lo que no se aplique automáticamente.');
 }
 export function referenciaHTML(t,{dm=false}={}){
  const o=t.origen;if(!o)return '';
