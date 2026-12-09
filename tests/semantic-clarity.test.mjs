@@ -168,3 +168,40 @@ test('las repeticiones de salvación, el daño recurrente y las acciones posteri
     assert.ok(html.includes(tipo), id);
   }
 });
+
+test('auditoría diagnóstica de cantidades explícitas de blancos frente a la ficha estructurada', () => {
+  const datos = readCatalog();
+  agregarReaccionesRango01(datos);
+  const palabras = {
+    un:1, una:1, uno:1, dos:2, tres:3, cuatro:4, cinco:5,
+    seis:6, siete:7, ocho:8, nueve:9, diez:10, once:11, doce:12
+  };
+  const re = /\\bhasta\\s+(\\d+|un|una|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce)\\s+(criaturas?|objetivos?|blancos?|aliados?|enemigos?|personas?|seres?|objetos?)\\b/gi;
+  const casos = [];
+  for (const t of datos.tecnicas) {
+    const texto = String(t.textoJ ?? t.texto ?? t.e ?? '');
+    for (const m of texto.matchAll(re)) {
+      const declarado = Number(m[1]) || palabras[m[1].toLowerCase()];
+      const sys = t.item?.system ?? {};
+      const estructurado = Number(sys.target?.affects?.count ?? t.blancos ?? 0) || null;
+      const actividad = Object.values(sys.activities ?? {}).map(a => Number(a.target?.affects?.count ?? 0) || null).filter(Boolean);
+      casos.push({
+        id: t.id,
+        nombre: t.n,
+        declarado,
+        estructurado,
+        actividad,
+        tienePlantilla: !!sys.target?.template?.type,
+        tipoPlantilla: sys.target?.template?.type ?? null,
+        fragmento: m[0]
+      });
+    }
+  }
+  console.log('AUDITORIA_CANTIDADES_BLANCOS', JSON.stringify({
+    totalTecnicas: datos.tecnicas.length,
+    menciones: casos.length,
+    sinCantidadEstructurada: casos.filter(x => !x.estructurado && !x.actividad.length && !x.tienePlantilla),
+    discordancias: casos.filter(x => x.estructurado && x.estructurado !== x.declarado && !x.tienePlantilla),
+    casos
+  }));
+});
