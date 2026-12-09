@@ -32,6 +32,21 @@ for(const t of D.tecnicas){
  else if((textos[t.id] || ['forma-rayo-lanza-tormenta','forma-clon-sombra','forma-clones-masivos'].includes(t.id)) && Object.prototype.hasOwnProperty.call(t,'textoJ')) t.textoJ=t.texto;
  t.item.system.description.value=fichaLecturaHTML(t);
 }
+// Verificación explícita de las tres fichas corregidas: debe ganar a los textos históricos de los datos.
+for (const id of ['pulso-pudrir','viento-filo-creciente','rastro-entero']) {
+ const t=D.tecnicas.find(x=>x.id===id), nuevo=textos[id];
+ if(!t || !nuevo)throw Error(`No se pudo aplicar la corrección de redacción de ${id}.`);
+ t.texto=nuevo;
+ if(t.divina){const lin=D.linajes.find(l=>l.id===t.acceso?.linaje);t.textoJ=lin?t.texto.replaceAll(lin.real,lin.id==='maethra'?'la Madre':'la deidad de este linaje'):t.texto;}
+ else if(Object.prototype.hasOwnProperty.call(t,'textoJ'))t.textoJ=t.texto;
+ t.item.system.description.value=fichaLecturaHTML(t);
+}
+if(!D.tecnicas.find(x=>x.id==='pulso-pudrir')?.texto.includes('sus puntos de vida máximos no pueden bajar de 1'))
+ throw Error('Pulso: Pudrir no conservó la redacción de límite mínimo.');
+if(!D.tecnicas.find(x=>x.id==='viento-filo-creciente')?.texto.includes('línea recta hasta 36 m'))
+ throw Error('Viento: Filo creciente no conservó su alcance visible.');
+if(!D.tecnicas.find(x=>x.id==='rastro-entero')?.texto.includes('entorno del Vorrh'))
+ throw Error('Rastro: Entero no conservó su condición contextual.');
 D.lectura={version:1,tecnicas:D.tecnicas.length};
 const errores=validateCatalog(D);if(errores.length)throw Error(errores.join('\n'));writeCatalog(D);
 console.log(`Lectura guiada aplicada a ${D.tecnicas.length} técnicas.`);
