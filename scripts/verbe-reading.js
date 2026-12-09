@@ -45,7 +45,7 @@ export function resolucionTexto(t){
    && !actos.some(x=>x.type==='save');
  const frecuencia=/\b(?:al final|al inicio|al empezar)\s+de\s+(?:cada|su|tu)\s+turno\b|\bcada turno\b|\bcada vez que recibe daño\b|\bal recibir daño\b|\bcada 24 horas\b|\ben cada turno\b|\bturno siguiente\b|\bturnos siguientes\b|\bpor turno\b/i.test(narracion);
  const salvacionesRepetidas=/\b(?:repite|repetir)\b/i.test(narracion)&&/\bsalvaci[oó]n\b/i.test(narracion);
- const danoRecurrente=/\b(?:al inicio|al final|al empezar)\s+de\s+(?:cada|su)\s+turno\b[^.!?]{0,100}\b(?:daño|\d+d\d+)\b|\b(?:daño|\d+d\d+)[^.!?]{0,100}\b(?:al inicio|al final|al empezar)\s+de\s+(?:cada|su)\s+turno\b|\b(?:recibe|reciben|sufre|sufren)\b[^.!?]{0,60}\b\d+d\d+\b[^.!?]{0,60}\bpor turno\b|\b\d+(?:\s+de)?\s+daño por turno\b/i.test(narracion);
+ const danoRecurrente=/\b(?:al inicio|al final|al empezar)\s+(?:de\s+)?(?:cada|su|el|tu)\s+turno\b[^.!?]{0,100}\b(?:daño|\d+d\d+)\b|\b(?:daño|\d+d\d+)[^.!?]{0,100}\b(?:al inicio|al final|al empezar)\s+(?:de\s+)?(?:cada|su|el|tu)\s+turno\b|\b(?:recibe|reciben|sufre|sufren)\b[^.!?]{0,60}\b\d+d\d+\b[^.!?]{0,60}\bpor turno\b|\b\d+(?:\s+de)?\s+daño por turno\b/i.test(narracion);
  const accionesPorTurno=frecuencia&&/\b(?:con una acción|con una acción adicional|usa una acción|usa su acción|acciones posteriores)\b/i.test(narracion);
  const pasosPeriodicos=[];
  if(salvacionesRepetidas)pasosPeriodicos.push('salvaciones repetidas');
