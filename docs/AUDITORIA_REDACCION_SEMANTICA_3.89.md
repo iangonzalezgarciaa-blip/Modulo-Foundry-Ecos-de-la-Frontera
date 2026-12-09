@@ -1,0 +1,73 @@
+# Auditoría semántica dirigida de técnicas · 3.89
+
+**Rama de trabajo:** `audit/sustitucion-choque-herencias-2026-12-06`  
+**Alcance:** 953 técnicas jugables, incluidas las cuatro reacciones dinámicas que se añaden al catálogo en ejecución.  
+**Estado:** pasada de consistencia completa sobre las 953 fichas y correcciones textuales específicas; la lectura humana individual de cada párrafo y la prueba funcional en Foundry siguen abiertas.
+
+## 1. Método y alcance
+
+Se tomó la fila de cada técnica del informe editorial 3.89, que conserva el identificador, el texto de reglas original y la ficha guiada completa que ve el jugador. Se compararon sistemáticamente:
+
+- fórmulas de daño citadas en el texto frente a los dados que presenta la ficha;
+- número de ataques citado frente al que muestra la actividad;
+- límites de usos por Descanso Corto/Largo frente al estado de usos mostrado;
+- duraciones expresas frente a la duración de la actividad;
+- ataques que además disparan una salvación secundaria;
+- alcance, áreas, salvaciones, reacciones y condiciones recurrentes para localizar lenguaje que el jugador pueda interpretar de más de una manera.
+
+Los grupos se solapan: una técnica puede pertenecer a varias categorías. Sus cifras son filtros de búsqueda, no una medida de complejidad ni una puntuación de calidad.
+
+## 2. Cobertura de los filtros
+
+| Señal encontrada en el texto original | Técnicas |
+|---|---:|
+| Área, zona, radio, cono, línea, cubo, esfera, etc. | 136 |
+| Duración, repetición o condición temporal | 520 |
+| Salvación, prueba o resultado de éxito/fallo | 379 |
+| Reacción o evento que la dispara | 45 |
+| Excepción, límite o condición restrictiva | 115 |
+| Coste, gasto o recuperación de recurso | 248 |
+| Estados o efectos de control | 279 |
+| **Total de técnicas procesadas** | **953** |
+
+## 3. Consistencias comprobadas
+
+En esta pasada automatizada de comparación de texto y ficha guiada:
+
+- **0 discrepancias** entre las fórmulas de dados expresas en el texto original y las fórmulas que aparecen en la ficha guiada.
+- **0 discrepancias** entre el número de ataques descrito y el número de ataques presentado por la actividad.
+- **0 discrepancias** entre los límites expresos de uso por descanso y los usos limitados expuestos en la ficha.
+- **0 casos** con una duración numérica expresa en el texto y sin campo de duración en la ficha guiada.
+- Se localizaron cuatro técnicas cuyo ataque incluye además una salvación secundaria. Se clasificaron como resolución de dos pasos descrita en el texto, no como contradicción del tipo de actividad: Lanza de Verbe, Palma amarga, Filo interior y Puño que lleva el mundo. Su secuencia debe quedar presente en la lectura guiada y confirmarse en una prueba de mesa.
+
+Estos resultados verifican consistencia entre lo escrito y lo expuesto por los datos que utiliza el informe; no garantizan que el motor de Foundry automatice todos los pasos secundarios.
+
+## 4. Correcciones textuales aplicadas
+
+Las tres correcciones se incorporaron a `tools/clarify-catalog.mjs`, después de la generación de las entradas y antes de construir la ficha guiada. No cambian dados, costes, tiempos, alcance, duración, tipo de actividad, salvaciones ni efectos.
+
+| ID | Hallazgo | Corrección |
+|---|---|---|
+| `cuerpo-patada` · Patada que eleva | «Fuerza para evitarlo» no identificaba explícitamente una salvación ni el resultado de superarla. | La ficha dice ahora que el blanco hace una salvación de Fuerza contra la dificultad del Verbe; superar evita el lanzamiento y fallarla conserva el efecto descrito. |
+| `tierra-quiebre` · La tierra se abre | «Hace Destreza cada turno» no identificaba la tirada. La explicación mezclaba tres consecuencias distintas. | Se explicitan las salvaciones de Destreza, la salvación de Constitución para mantener Concentración y qué sucede al fallar cada una. Se conservan las cifras y el área de la ficha. |
+| `forma-pura-empujon` · Empujón de Verbe | El texto solo decía «salvación de Fuerza» y no explicaba qué pasaba con éxito o fallo. | Se explicita que el éxito evita daño y empuje y el fallo aplica el daño que ya contiene la ficha y el desplazamiento. La distancia no figura en los datos; se deja expresamente a resolución del DM, sin inventar una cifra. |
+
+Las regresiones de `tests/semantic-clarity.test.mjs` comprueban estas tres explicaciones. Para Empujón de Verbe, el test también comprueba que la actividad sigue siendo una salvación de Fuerza con 1d10 de fuerza. Para La tierra se abre, comprueba que se conserva la esfera de 30 m y el alcance de 150 m.
+
+## 5. Casos revisados que no se reescribieron
+
+- En técnicas como Lanza de Verbe, Palma amarga, Filo interior y Puño que lleva el mundo, la salvación ocurre **después** de impactar con el ataque. No se debe convertir toda la actividad en una salvación ni borrar el ataque inicial.
+- En controles como Suelo de la marea adhesiva, Prisión del cristal vivo, Nudo de los cinco cauces o Bosque de las flores dormidas, la salvación inicial y el intento de liberarse/repetir después pueden usar características diferentes. No se debe igualar una a la otra por una coincidencia de términos.
+- Las expresiones «Fuerza o Destreza» usadas para soltarse de una presa pueden describir una prueba de escape, no una salvación. Se conservan hasta confirmar el tipo de prueba y el momento exacto que quiere la regla.
+- Las condiciones recurrentes de técnicas como Red eléctrica, Río de magma, Beber el Verbe o Herida soñada están descritas en texto; que exista una actividad de daño inicial no implica que el motor aplique automáticamente el daño de cada turno.
+- Las acciones narrativas sin medida mecánica explícita —por ejemplo el desplazamiento de Empujón de Verbe— quedan señaladas para arbitraje, no reciben una cifra inventada.
+
+## 6. Validación pendiente
+
+1. Ejecutar la nueva suite en CI y comprobar que `catalog:expand`, las pruebas, `check`, las auditorías y el empaquetado siguen en verde.
+2. Completar lectura editorial humana de las filas restantes, prestando especial atención a referencias de historia, alcance narrativo y límites que dependan del contexto.
+3. Probar en Foundry las actividades con salvación secundaria, daño recurrente, áreas y reacciones. La ficha guiada no demuestra por sí sola que Midi-QOL o el flujo nativo aplique todos esos pasos.
+4. Confirmar con el autor si Empujón de Verbe necesita una distancia fija de empuje o si el DM debe decidirla en cada escena.
+5. Confirmar si las expresiones de escape «Fuerza o Destreza» son pruebas de característica, pruebas de habilidad o salvaciones, y en qué momento se pueden repetir.
+
+**Conclusión:** la pasada encuentra y corrige tres ambigüedades textuales concretas y no encuentra divergencias en las comparaciones numéricas enumeradas. No certifica todavía la lectura humana final de las 953 técnicas ni su funcionamiento real dentro de Foundry.
