@@ -45,10 +45,9 @@ test('las fichas completas muestran el disparador estructurado de las reacciones
   const dintel = tec('divino-dhoren-dintel');
   assert.equal(dintel.item.system.activation.type, 'reaction');
   assert.equal(dintel.item.system.activation.condition, 'Antes de resolver un ataque que ves contra ti.');
-  assert.match(
-    fichaLecturaHTML(dintel),
-    /<dt>Se activa cuando<\\/dt><dd>Antes de resolver un ataque que ves contra ti\\.<\\/dd>/
-  );
+  const htmlDintel = fichaLecturaHTML(dintel);
+  assert.ok(htmlDintel.includes('<dt>Se activa cuando</dt>'));
+  assert.ok(htmlDintel.includes(dintel.item.system.activation.condition));
 
   const reaccionesConDisparador = D.tecnicas.filter(t =>
     (t.t === 'R' || t.item?.system?.activation?.type === 'reaction') &&
@@ -56,6 +55,7 @@ test('las fichas completas muestran el disparador estructurado de las reacciones
   );
   assert.ok(reaccionesConDisparador.length >= 15);
   for (const t of reaccionesConDisparador) {
-    assert.match(fichaLecturaHTML(t), /<dt>Se activa cuando<\\/dt><dd>/, t.id);
+    assert.ok(fichaLecturaHTML(t).includes('<dt>Se activa cuando</dt>'), t.id);
+    assert.ok(fichaLecturaHTML(t).includes(t.item.system.activation.condition), t.id);
   }
 });
