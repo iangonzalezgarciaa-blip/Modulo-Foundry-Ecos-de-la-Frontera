@@ -30,6 +30,30 @@ test('la auditoría detecta referencias imprecisas, reacción sin disparador y c
   assert.ok(codigos.has('duracion-no-estructurada'));
 });
 
+test('la auditoría omite expresiones acotadas por la misma frase y conserva las cantidades sin límite', () => {
+  const acotadas = [
+    'La secuencia cuenta como una acción y un ataque, no suma varios ataques de clase.',
+    'Con el rollo de 15 m, llega 3 m más lejos.',
+    'Pide: Sentir cerca.',
+    'Tres brasas: un ataque por cada una, al mismo blanco o a varios.',
+    'Pocos la aprenden por su rareza.'
+  ];
+  for (const texto of acotadas) {
+    const r = auditarRedaccionTecnica({ ...ficha, texto });
+    assert.ok(!r.issues.some(x => x.codigo === 'cantidad-imprecisa'), texto);
+  }
+  const abierta = auditarRedaccionTecnica({ ...ficha, texto: 'Varios participantes realizan el ritual con un recipiente adecuado.' });
+  assert.ok(abierta.issues.some(x => x.codigo === 'cantidad-imprecisa'));
+});
+
+test('la auditoría reconoce «salvo que supere Carisma» como una regla explícita', () => {
+  const r = auditarRedaccionTecnica({
+    ...ficha, texto: 'Sabes cuándo miente una criatura dentro, salvo que supere Carisma.',
+    item: { system: { ...ficha.item.system, activities: { save: { type: 'save' } } } }
+  });
+  assert.ok(!r.issues.some(x => x.codigo === 'salvacion-no-explicada'));
+});
+
 test('el inventario evalúa todas las técnicas y marca descripciones duplicadas', () => {
   const D = readCatalog();
   const informe = auditarCatalogoRedaccion(D.tecnicas);
