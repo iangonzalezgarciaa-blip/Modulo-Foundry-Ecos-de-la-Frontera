@@ -82,3 +82,23 @@ test('las cuatro reacciones dinámicas también reciben ficha completa y su disp
     assert.ok(html.includes(condition), id);
   }
 });
+
+test('las salvaciones secundarias no estructuradas se identifican como resolución manual del DM', () => {
+  const ids = [
+    'cuerpo-martillo','cuerpo-patada','forma-lanza','tierra-quiebre',
+    'hilo-ata','hilo-hormiga','familia-colmillo-doble','pulso-amarga',
+    'pulso-filo','quietud-respirar','quietud-dar','quietud-estado',
+    'quietud-puno-mundo','quietud-uno','quietud-mundo-presta',
+    'quietud-ser-valle','rastro-entero','sangre-voz'
+  ];
+  assert.equal(ids.length, 18);
+  for (const id of ids) {
+    const t = tec(id);
+    const acts = Object.values(t.item.system.activities ?? {});
+    assert.equal(acts.some(a => a.type === 'save'), false, id);
+    assert.ok(
+      fichaLecturaHTML(t).includes('el DM la solicita cuando se cumpla la condición indicada en «Qué hace»'),
+      id
+    );
+  }
+});
