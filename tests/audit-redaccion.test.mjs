@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readCatalog } from '../tools/catalog.mjs';
 import { agregarReaccionesRango01, textosAPies } from '../scripts/verbe-327.js';
-import { auditarCatalogoRedaccion } from '../tools/audit-redaccion-tecnicas.mjs';
+import { auditarCatalogoRedaccion, auditarRedaccionTecnica } from '../tools/audit-redaccion-tecnicas.mjs';
+import { aPiesTexto } from '../scripts/verbe-327.js';
 
 test('la auditoría editorial cubre las 953 técnicas reales, incluidas las cuatro reacciones dinámicas', () => {
   const D = readCatalog();
@@ -25,4 +26,25 @@ test('la auditoría editorial cubre las 953 técnicas reales, incluidas las cuat
   const detalleAlertas = informe.filas.filter(f => f.issues.length).map(f => ({ id: f.id, issues: f.issues.map(x => x.codigo) }));
   assert.equal(informe.conAlertas, 0, `disparadores ausentes: ${disparadoresNoVisibles.join(', ')}; alertas: ${JSON.stringify(detalleAlertas)}`);
   assert.equal(informe.sinAlertas, 953);
+});
+
+test('una distancia explícita en pies sigue siendo precisa tras convertir 3 m a 10 ft', () => {
+  const texto = aPiesTexto('Con el rollo, llega 3 m más lejos y la dificultad para soltarse sube 1.');
+  assert.equal(texto, 'Con el rollo, llega 10 ft más lejos y la dificultad para soltarse sube 1.');
+  const resultado = auditarRedaccionTecnica({
+    id: 'distancia-pies-prueba',
+    n: 'Prueba de alcance',
+    texto,
+    textoJ: texto,
+    t: 'A',
+    item: { system: {
+      activation: { type: 'action' },
+      range: { units: 'ft', value: 10 },
+      duration: { units: 'inst', value: null },
+      target: { template: {} },
+      activities: { test: { type: 'utility' } },
+      description: { value: '<h3>Qué hace</h3><p>Con el rollo, llega 10 ft más lejos.</p><h3>Cómo se usa</h3><h3>Qué cuesta</h3>' }
+    } }
+  });
+  assert.equal(resultado.issues.some(x => x.codigo === 'cantidad-imprecisa'), false);
 });
