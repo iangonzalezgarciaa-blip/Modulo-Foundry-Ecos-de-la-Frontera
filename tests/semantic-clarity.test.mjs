@@ -145,19 +145,26 @@ test('las distancias secundarias distinguen alcance de activación, radio de per
   assert.match(caminos.texto, /El kilómetro es la distancia del viaje desde el umbral, no el alcance para prepararlo/i);
 });
 
-test('las repeticiones de salvación y los efectos por turno se señalan como pasos posteriores', () => {
-  const ids = [
-    'agua-prision','sello-pulso-detenido','rayo-red','familia-sombra-aprieta',
-    'rayo-cielo','tormenta-gran','fuego-fragua-mundo','velo-miedo',
-    'ceniza-estallido','velo-mano','velo-sueno-sin-fin','velo-habitacion',
-    'hilo-en-el-otro','hilo-ata'
+test('las repeticiones de salvación, el daño recurrente y las acciones posteriores se distinguen', () => {
+  const casos = [
+    ['agua-prision', 'salvaciones repetidas'],
+    ['sello-pulso-detenido', 'salvaciones repetidas'],
+    ['rayo-red', 'daño recurrente'],
+    ['familia-sombra-aprieta', 'daño recurrente'],
+    ['rayo-cielo', 'acciones de turnos posteriores'],
+    ['tormenta-gran', 'acciones de turnos posteriores'],
+    ['fuego-fragua-mundo', 'daño recurrente'],
+    ['velo-miedo', 'salvaciones repetidas'],
+    ['ceniza-estallido', 'salvaciones repetidas'],
+    ['velo-mano', 'salvaciones repetidas'],
+    ['velo-sueno-sin-fin', 'salvaciones repetidas'],
+    ['velo-habitacion', 'salvaciones repetidas'],
+    ['hilo-en-el-otro', 'salvaciones repetidas'],
+    ['hilo-ata', 'salvaciones repetidas']
   ];
-  for (const id of ids) {
-    const t = tec(id);
-    const html = fichaLecturaHTML(t);
-    assert.ok(
-      html.includes('Las salvaciones repetidas, el daño por turno y las acciones de turnos posteriores'),
-      id
-    );
+  for (const [id, tipo] of casos) {
+    const html = fichaLecturaHTML(tec(id));
+    assert.ok(html.includes('La ficha no ejecuta automáticamente'), id);
+    assert.ok(html.includes(tipo), id);
   }
 });
