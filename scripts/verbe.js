@@ -5194,22 +5194,45 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
     const conocida=conoce(a,t.id),uso=previsualizarUso(a,meta);
     const planAcceso = diagnosticoRequisitosTecnica(a, t, r);
     const dotesRelacionadas = dotesRelacionadasTecnica(t);
-    const cultivoActual = estado(a)?.cultivos?.[id] ?? { nivel: 0, mejoras: [] };
+    const estadoCultivo = estado(a) ?? {}, cultivoActual = estadoCultivo.cultivos?.[id] ?? { nivel: 0, mejoras: [] };
     const opcionesMejora = opcionesCultivo(t, cultivoActual, costoUso(a, meta, t.g), {
       dados: dadosExtra(a, meta), tope: limiteDadosExtra(t.g), minimo: pisoCosto(t.g, D.costo), cdUsada: cdCultivo(a, t, cultivoActual)
     });
-    const disponiblesMejora = opcionesMejora.filter(x => x.ok);
+    const trazosLibresMejora = trazos(a).libres;
+    const cultivosOcupados = Object.entries(estadoCultivo.cultivos ?? {}).filter(([tecId, c]) => c.nivel > 0 && !esDerivada(a, tecId)).length;
+    const limiteCultivos = competencia(a) + sumaEf(a, ef => ef.cultivosExtra);
+    const tieneCupoCultivo = Number(cultivoActual.nivel) > 0 || Number(cultivoActual.pendiente) > 0 || esDerivada(a, id) || cultivosOcupados < limiteCultivos;
+    const cultivoPropio = Number(cultivoActual.nivel) >= 3 && !(Number(cultivoActual.pendiente) > 0);
+    const disponiblesMejora = opcionesMejora.filter(x => x.ok && !cultivoPropio && tieneCupoCultivo && Number(x.costo) <= trazosLibresMejora);
+    const bloqueadasMejora = opcionesMejora.filter(x => !disponiblesMejora.includes(x));
+    const explicarBloqueoMejora = x => {
+      const causas = [];
+      if (!x.ok) causas.push(x.motivo + (/límite/i.test(x.motivo) ? " El límite ya se alcanzó; no hay otro requisito que desbloquear." : " La actividad, el alcance, la duración o las propiedades de esta técnica no admiten esa mejora; ninguna dote puede volverla compatible."));
+      if (cultivoPropio) causas.push("Esta técnica ya llegó a Propia: no admite más mejoras de cultivo. Desde Cultivo puedes proponer una evolución o una variante según sus requisitos.");
+      else if (!tieneCupoCultivo) causas.push("No tienes un cupo libre de Cultivo: ocupas " + cultivosOcupados + " de " + limiteCultivos + ". El límite aumenta con tu bonificador de competencia y con efectos de dotes que concedan cupos adicionales.");
+      if (x.ok && Number(x.costo) > trazosLibresMejora) causas.push("Cuesta " + x.costo + " Trazos y tienes " + trazosLibresMejora + ". Consigue más en Entrenando → Entrenar o meditar; también puedes hacerlo con un compañero o sensei.");
+      return causas.join(" ");
+    };
     const cultivoHTML = conocida ? `<details class="ecos-verbe-mejora" open><summary>Mejoras personales recomendadas para esta técnica</summary>
-      <p>Estas mejoras se evalúan según sus actividades reales, sus límites y lo que ya has entrenado. Solo las opciones marcadas como disponibles pueden comprarse ahora.</p>
-      ${disponiblesMejora.length ? `<ul>${disponiblesMejora.map(x => `<li><b>${escH(x.nombre)}</b> · ${x.costo} Trazos. Puedes entrenarla desde Cultivo.</li>`).join("")}</ul>` : "<p>No quedan mejoras de cultivo compatibles disponibles para esta técnica. Revisa su progresión, variantes o evolución si corresponde.</p>"}
-      <details><summary>Ver opciones no disponibles y el motivo</summary><ul>${opcionesMejora.filter(x => !x.ok).map(x => `<li><b>${escH(x.nombre)}</b>: ${escH(x.motivo)} ${/límite/i.test(x.motivo) ? "El límite ya se alcanzó; no hay otro requisito que desbloquear." : "Su actividad, alcance, duración o propiedades no permiten esta mejora; no se desbloquea con una dote."}</li>`).join("")}</ul></details>
+      <p>Estas mejoras se evalúan según la actividad, los límites de esta técnica y tu personaje. Una opción solo aparece disponible ahora si es compatible, tienes Trazos suficientes y dispones de un cupo de Cultivo.</p>
+      ${disponiblesMejora.length ? `<ul>${disponiblesMejora.map(x => `<li><b>${escH(x.nombre)}</b> · ${x.costo} Trazos. Cumples los requisitos actuales; puedes entrenarla desde Cultivo.</li>`).join("")}</ul>` : "<p>No hay mejoras de cultivo disponibles ahora. Abre «Ver opciones no disponibles y el motivo» para saber qué falta o por qué no son compatibles.</p>"}
+      <details><summary>Ver opciones no disponibles y el motivo</summary>
+        ${bloqueadasMejora.length ? `<ul>${bloqueadasMejora.map(x => `<li><b>${escH(x.nombre)}</b> · ${x.costo} Trazos: ${escH(explicarBloqueoMejora(x))}</li>`).join("")}</ul>` : "<p>No hay opciones bloqueadas para esta técnica.</p>"}
+      </details>
       <button type="button" data-action="irCultivoTec" data-id="${escH(id)}">Abrir el entrenamiento de esta técnica</button>
       ${dotesRelacionadas.length ? `<button type="button" data-action="irDotesTecnica" data-ids="${escH(dotesRelacionadas.map(d => d.id).join(","))}">Ver dotes vinculadas (${dotesRelacionadas.length})</button>` : ""}
       <button type="button" data-action="irMejorasPersonalesTec">Explorar dotes y mejoras personales</button>
       <button type="button" data-action="irRamasTecnica" data-rama="${escH(t.rama)}">Mejorar ${escH(nombreRama(t.rama))}</button>
       </details>` : `<section class="ecos-verbe-mejora"><h3>Qué puedes mejorar después</h3><p>Primero debes aprender esta técnica. Cuando esté en tu repertorio, podrás consultar aquí qué mejoras de cultivo son compatibles y qué límites tienen.</p>${dotesRelacionadas.length ? `<button type="button" data-action="irDotesTecnica" data-ids="${escH(dotesRelacionadas.map(d => d.id).join(","))}">Ver dotes que requieren esta técnica (${dotesRelacionadas.length})</button>` : ""}<button type="button" data-action="irMejorasPersonalesTec">Explorar dotes y mejoras personales</button><button type="button" data-action="irRamasTecnica" data-rama="${escH(t.rama)}">Ver cómo subir ${escH(nombreRama(t.rama))}</button></section>`;
     const bloqueoHTML = !conocida && !r.ok ? guiaBloqueosTecnicaHTML(planAcceso) : "";
-    const dotesHTML = dotesRelacionadas.length ? `<details class="ecos-verbe-mejora"><summary>Dotes que requieren o se vinculan expresamente a esta técnica</summary><ul>${dotesRelacionadas.map(d => `<li><b>${escH(d.nombre)}</b> · ${escH(textoClaro(d.req ?? "Requisitos detallados en su ficha."))}</li>`).join("")}</ul><button type="button" data-action="irDotesTecnica" data-ids="${escH(dotesRelacionadas.map(d => d.id).join(","))}">Abrir estas dotes</button></details>` : "";
+    const dotesHTML = dotesRelacionadas.length ? `<details class="ecos-verbe-mejora"><summary>Dotes que requieren o se vinculan expresamente a esta técnica</summary><ul>${dotesRelacionadas.map(d => {
+      const accesoDote = cumpleReqDote(a, d), faltanTrazosDote = Math.max(0, Number(d.trazos) - trazos(a).libres);
+      const motivo = accesoDote.motivo ?? "";
+      const normalizado = motivo.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+      const tipo = /nivel/.test(normalizado) ? "nivel" : /rango|especialidad/.test(normalizado) ? "rango" : /naturaleza|elemento/.test(normalizado) ? "naturaleza" : /combinacion/.test(normalizado) ? "combinacion" : /trazos/.test(normalizado) ? "trazos" : /tecnica|sustitucion|muros|cerrojo/.test(normalizado) ? "tecnica" : /dote|senda|ascension|control fino|maestria/.test(normalizado) ? "dote" : /herencia|sangre|linaje|mirada|pacto|hito|maestro|familia|bestia|dm|trasplant/.test(normalizado) ? "dm" : "dm";
+      const estadoDote = tieneDote(a, d.id) ? "Ya tienes esta dote." : !accesoDote.ok ? "No puedes acceder todavía: " + motivo + " " + comoConseguirRequisitoTecnica(a, t, motivo, tipo) : faltanTrazosDote > 0 ? "Cumples los requisitos previos, pero te faltan " + faltanTrazosDote + " Trazos. Consíguelos en Entrenando → Entrenar o meditar; con compañero o sensei avanzas más rápido." : accesoDote.pideDM ? "Cumples los requisitos previos; falta la aprobación del DM. Solicítala desde la pestaña Dotes." : "Cumples los requisitos y tienes Trazos para comprarla o comenzar su entrenamiento.";
+      return `<li><b>${escH(d.nombre)}</b> · Pide: ${escH(textoClaro(d.req ?? requisitosDoteTexto(d)))}. ${escH(estadoDote)}</li>`;
+    }).join("")}</ul><button type="button" data-action="irDotesTecnica" data-ids="${escH(dotesRelacionadas.map(d => d.id).join(","))}">Abrir estas dotes</button></details>` : "";
     return `<div class="ev-contraste-recursos"><div><b>${t.incl?"Incluida con su Mirada":`Aprender · ${t.trazos} Trazos`}</b><p>${conocida?"Ya está en tu repertorio.":r.ok?(r.probar?"Primero prueba si tu elemento responde.":r.pideDM?"Necesita aprobación del DM.":"Cumples los requisitos de aprendizaje."):escH(textoClaro(r.motivo))}</p></div><div><b>Usar · ${textoCostoControl(uso.costo, derrocheDe(a), ajuste("dadoControl", true))} Verbe al grado base</b>${!conocida?'<p>Primero debes aprenderla. Este precio corresponde a su uso posterior.</p>':D.defensas?.[id]?'<p>Es una defensa: espera su disparador. El coste definitivo depende del ataque recibido.</p>':estadoUsoHTML(uso)}</div></div>
       ${bloqueoHTML}
       ${cultivoHTML}
