@@ -412,3 +412,123 @@ Al activarse, el atacante hace salvación de Destreza contra la CD de técnica d
 El uso se registra al dispararse, no al prepararse. Si no hubo impacto o el atacante estaba más lejos de 5 ft, no se consume. Un Descanso Corto lo renueva. El flujo nativo sin Midi-QOL no ofrece el selector automático porque no expone una confirmación fiable del impacto sobre el señuelo; allí el DM puede aplicar la misma regla en mesa y anotar el uso.
 
 **Cobertura automatizada:** las pruebas puras verifican prerrequisitos, impacto, radio y resultado de la salvación; la prueba de integración verifica que el panel solo ofrezca la preparación al dueño de la dote, que la oculte cuando el uso esté gastado y que el Descanso Corto lo renueve. El disparo contra un workflow real de Midi-QOL queda pendiente de la prueba interactiva del autor en Foundry.
+
+
+---
+
+## 13. Nota al margen · Paquete de diagnóstico en Foundry para la próxima sesión
+
+**Objetivo:** cuando el autor retome las pruebas, entregar un único JSON de la instalación real, el catálogo cargado y la revisión de una ficha seleccionada. Esto no simula combate ni modifica recursos. Las acciones de combate, Sustitución, costes y sacrificios siguen requiriendo las pruebas guiadas de la pestaña.
+
+### Preparación
+
+1. Utiliza un mundo de pruebas respaldado y entra como GM. Espera a que Foundry termine de cargar el mundo y el módulo.
+2. Abre **Mesa Ecos → Diagnóstico y pruebas**. Comprueba la versión que aparece arriba.
+3. Para revisar un PJ, selecciona su token. Para revisar un PNJ, selecciónalo como GM.
+4. Pulsa **Descargar informe técnico** en esa misma pestaña: genera `Ecos-Diagnostico.json`. También se puede obtener un informe ampliado desde la consola.
+
+### Comando principal de consola
+
+Abre la consola del navegador dentro de Foundry (F12 → Console), pega el bloque completo y ejecútalo. Usa la API pública de la versión cargada; no importa módulos internos ni escribe datos.
+
+```js
+(async () => {
+  const mod = game.modules.get("ecos-frontera");
+  const mesa = mod?.api?.mesa;
+  if (!mod?.active || typeof mesa?.diagnostico !== "function") {
+    throw new Error("Ecos no está activo o su API de Mesa todavía no está disponible. Espera a que termine ready y vuelve a ejecutar.");
+  }
+
+  const token = canvas?.tokens?.controlled?.find(t => t.actor);
+  const actor = token?.actor ?? game.user.character ?? null;
+  const catalogo = mod.api?.verbe?.datos?.() ?? null;
+
+  let revision = null;
+  if (actor?.type === "character" && typeof mesa.auditarPersonaje === "function") {
+    const r = mesa.auditarPersonaje(actor);
+    revision = {
+      tipo: "character",
+      errores: r.errores,
+      avisos: r.avisos,
+      aprobable: r.lista,
+      filas: (r.filas ?? []).map(f => ({
+        id: f.id, estado: f.estado, comprobacion: f.titulo
+      }))
+    };
+  } else if (actor?.type === "npc" && game.user.isGM &&
+             typeof mesa.inspeccionarNpc === "function") {
+    const r = mesa.inspeccionarNpc(actor);
+    revision = {
+      tipo: "npc",
+      acciones: r.acciones?.length ?? 0,
+      alertas: r.alertas?.length ?? 0,
+      tiposAlerta: [...new Set((r.alertas ?? []).map(x => x.tipo))],
+      incertidumbre: r.incertidumbre,
+      danoRonda: r.danoRonda,
+      maximoIndividual: r.maximoIndividual
+    };
+  }
+
+  const informe = {
+    generado: new Date().toISOString(),
+    modulo: { id: mod.id, version: mod.version, activo: mod.active },
+    diagnostico: mesa.diagnostico(),
+    catalogo: catalogo ? {
+      tecnicas: catalogo.tecnicas?.length ?? null,
+      dotes: catalogo.dotes?.length ?? null,
+      ramas: catalogo.ramas?.length ?? null
+    } : null,
+    fichaSeleccionada: actor ? { tipo: actor.type, revision } : null
+  };
+
+  const texto = JSON.stringify(informe, null, 2);
+  console.log("=== ECOS_DIAGNOSTICO_BEGIN ===\n" + texto + "\n=== ECOS_DIAGNOSTICO_END ===");
+  if (typeof copy === "function") copy(texto);
+  return informe;
+})();
+```
+
+**Qué pegar en el chat:** el JSON completo que queda en el portapapeles. Si el navegador no ofrece `copy()`, copia el objeto entre `ECOS_DIAGNOSTICO_BEGIN` y `ECOS_DIAGNOSTICO_END`. El comando resume la ficha seleccionada sin incluir su nombre ni el contenido de sus diarios. El diagnóstico también incluye versiones, módulos, avisos, incidencias recientes y estados de las pruebas registradas.
+
+### Guardar un resultado desde consola (opcional)
+
+La pestaña permite registrar cada prueba en el diario privado del DM. También se puede guardar el mismo resultado con esta API, **solo después de ejecutar la prueba real**:
+
+```js
+await game.modules.get("ecos-frontera").api.mesa.prueba(
+  "sustitucionTrampa389",
+  "correcto",
+  "Midi-QOL activo: el impacto al señuelo disparó 2d6; éxito en DES aplicó mitad y no derribó."
+);
+```
+
+Cambia el identificador por el caso correspondiente y usa exactamente uno de estos estados: `pendiente`, `correcto`, `fallo` o `no-aplica`. El registro está limitado al GM y se guarda en el cuaderno privado **Ecos · Pruebas reales de mesa (DM)**. No marques «correcto» por leer la ficha o ejecutar este comando.
+
+### Casos añadidos al recorrido para esta entrega
+
+En **Mesa Ecos → Diagnóstico y pruebas**, el DM encontrará ocho casos nuevos:
+
+| ID | Caso | Qué comprueba |
+|---|---|---|
+| `guiaTecnica389` | Bloqueos y progresión guiada | Requisitos faltantes, explicación de cómo obtenerlos y navegación a dotes/rama/mejoras personales. |
+| `cultivo389` | Mejoras de cultivo y bloqueos | Compatibilidad, topes, cupos, Trazos y explicación de cada opción bloqueada. |
+| `sustitucion389` | Sustitución física | Señuelo válido, intercambio, redirección del ataque, unidades y límites espaciales. |
+| `sustitucionArea389` | Sustitución amplia | Huella completa fuera del área y conservación de los demás objetivos. |
+| `sustitucionTrampa389` | Sustitución con trampa | Impacto real, radio de 5 ft, salvación, daño, Derribado y renovación. |
+| `choqueIrrefutable389` | Choque e irrefutabilidad Aster | Ausencia de ventana de choque y cobro previo del precio forzoso. |
+| `herencias389` | Legados Dhoren y Cazador | Repetición de salvación con sus costes y rastreo narrativo limitado. |
+| `auditoriaTecnicas389` | Diagnóstico y cobertura | Versiones, validador de técnicas y revisión de las 953 entradas. |
+
+### Qué resultados necesito recibir
+
+1. El archivo `Ecos-Diagnostico.json` o el JSON del comando principal.
+2. Los resultados de los ocho casos nuevos, con las notas de cada uno que haya fallado o se haya comportado distinto.
+3. Si falló una acción en pantalla, el mensaje exacto de consola y una captura de la tarjeta/ventana implicada. No hace falta enviar diarios privados, credenciales ni nombres reales.
+
+### Límites y seguridad de la prueba
+
+- El comando principal es de lectura: no crea actores, no consume Verbe, no modifica fichas y no simula un choque.
+- El validador de técnicas de la pestaña muestra sus propios recuentos; el JSON principal no lo sustituye.
+- Los tests `npm test`, `npm run check` y las auditorías de GitHub Actions se ejecutan en CI/Node, no dentro de la consola del navegador de Foundry.
+- **Voluntad que no se reconoce** sacrifica permanentemente un ojo Aster. Prueba ese precio únicamente con un personaje desechable del mundo de pruebas; nunca con un personaje de campaña.
+- Sin Midi-QOL, la trampa de Sustitución requiere resolución manual del DM. No se debe marcar como automatizada en ese modo.
