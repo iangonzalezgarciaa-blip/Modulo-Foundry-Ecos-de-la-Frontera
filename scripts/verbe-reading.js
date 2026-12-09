@@ -112,7 +112,7 @@ export function formaAlcance(alc,fn=''){
  if(alc==='yo')return ['ataque','ataque con salvación','control'].includes(fn)?'Sale de tu propio cuerpo, a quemarropa.':'Nace y se queda en tu cuerpo.';
  if(alc==='toque')return 'Pasa de tu mano al objetivo por contacto.';
  if(alc==='vista')return 'Llega hasta donde alcanza tu vista.';
- if(/^[\d.,]+\s*k?m$/.test(alc))return `Viaja hasta ${alc} de ti.`;
+ if(/^[\d.,]+\s*k?m$/.test(alc))return `Puedes usarla a una distancia de hasta ${alc} de ti.`;
  return null;
 }
 /** «Aspecto»: cómo se ve al usarla (el de la ficha si lo tiene; si no, el de su rama y su elemento). Puro. */
