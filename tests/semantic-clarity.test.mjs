@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readCatalog } from '../tools/catalog.mjs';
-import { fichaLecturaHTML } from '../scripts/verbe-reading.js';
+import { fichaLecturaHTML, aspectoTexto } from '../scripts/verbe-reading.js';
 import { agregarReaccionesRango01 } from '../scripts/verbe-327.js';
 
 const D = readCatalog();
@@ -101,4 +101,46 @@ test('las salvaciones secundarias no estructuradas se identifican como resoluci�
       id
     );
   }
+});
+
+test('las distancias secundarias distinguen alcance de activación, radio de percepción y viaje', () => {
+  const mensajero = tec('pacto-mensajero');
+  assert.match(mensajero.texto, /aparece a una distancia de hasta 9 m de ti/i);
+  assert.match(mensajero.texto, /destino esté a 50 km o menos/i);
+  assert.match(aspectoTexto(mensajero), /Puedes usarla a una distancia de hasta 9 m de ti/i);
+
+  const marcar = tec('rastro-marcar');
+  assert.match(marcar.texto, /criatura que esté a 18 m o menos/i);
+  assert.match(marcar.texto, /permanece a 1,5 km o menos/i);
+
+  const hallar = tec('rastro-hallar');
+  assert.match(hallar.texto, /dentro de un radio de 1,5 km/i);
+  assert.match(hallar.texto, /agua corriente y las Barreras/i);
+
+  const ver = tec('rastro-ver-todo');
+  assert.match(ver.texto, /dentro de un radio de 1,5 km a tu alrededor/i);
+
+  const marca = tec('sello-marca');
+  assert.match(marca.texto, /Tocas un objeto o una superficie/i);
+  assert.match(marca.texto, /mientras permanezca dentro de 15 km/i);
+
+  const alarma = tec('sello-alarma');
+  assert.match(alarma.texto, /cubo de 6 m de lado/i);
+  assert.match(alarma.texto, /punto de origen esté a 9 m o menos/i);
+  assert.match(alarma.texto, /señal si estás a 1,5 km o menos del sello/i);
+  assert.match(alarma.texto, /el sello se pega al intruso durante 8 h/i);
+
+  const vuelta = tec('sello-vuelta');
+  assert.match(vuelta.texto, /Tocas un lugar para dejar allí una marca/i);
+  assert.match(vuelta.texto, /volver a ese lugar si estás a 1,5 km o menos/i);
+
+  const amanecer = tec('sangre-vhaeros-amanecer');
+  assert.match(amanecer.texto, /esfera de 18 m/i);
+  assert.match(amanecer.texto, /cielo clarea visualmente hasta un radio de 1,5 km/i);
+  assert.match(amanecer.texto, /esa claridad no amplía la esfera/i);
+
+  const caminos = tec('divino-madre-caminos');
+  assert.match(caminos.texto, /punto de origen esté a 18 m o menos/i);
+  assert.match(caminos.texto, /recorrer hasta 1 km/i);
+  assert.match(caminos.texto, /El kilómetro es la distancia del viaje desde el umbral, no el alcance para prepararlo/i);
 });
