@@ -11,6 +11,19 @@ beforeEach(() => { resetEnvironment(); V.usarDatos(D, 'activo'); game.user = gam
 const panel = a => new V.PanelVerbe(a);
 const agregar = (a, id) => { const item = new MockItem(V.datosItem(a, tec(id)), a); a.items.push(item); return item; };
 
+test('las fichas con requisitos narrativos o dependientes del DM explican quién determina el requisito', () => {
+  assert.match(tec('sello-cosecha-espiritus').texto, /el DM establece el número de participantes/);
+  assert.match(tec('sello-cuatro-simbolos').texto, /el DM determina si el recipiente sirve/);
+  assert.match(tec('pacto-perro-divisible').texto, /el DM considere capaz/);
+  assert.match(tec('mirada-aster-indra').texto, /requisito de historia con el DM/);
+});
+
+test('la técnica de clones masivos declara los topes habilitados por sus dotes', () => {
+  const texto = tec('forma-clones-masivos').texto;
+  assert.match(texto, /hasta dos copias/);
+  assert.match(texto, /hasta tres/);
+});
+
 test('el diagnóstico enumera todos los bloqueos detectables y cómo obtener cada requisito', () => {
   const a = new MockActor(5, { rangos: { forma: 1 }, nats: [] });
   const t = D.tecnicas.find(x => !x.retirada && x.rama === 'forma' && Number(x.g) >= 6);
