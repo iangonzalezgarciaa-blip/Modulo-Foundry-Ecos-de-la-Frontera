@@ -71,3 +71,13 @@ Las regresiones de `tests/semantic-clarity.test.mjs` comprueban estas tres expli
 5. Confirmar si las expresiones de escape «Fuerza o Destreza» son pruebas de característica, pruebas de habilidad o salvaciones, y en qué momento se pueden repetir.
 
 **Conclusión:** la pasada encuentra y corrige tres ambigüedades textuales concretas y no encuentra divergencias en las comparaciones numéricas enumeradas. No certifica todavía la lectura humana final de las 953 técnicas ni su funcionamiento real dentro de Foundry.
+
+
+## 7. Disparadores de las reacciones en la ficha del jugador
+
+La lectura de las 953 fichas detectó **44 técnicas** presentadas como reacción. En **16**, la frase de «Qué hace» no incluía por sí misma una formulación explícita del tipo «cuando…» o «antes de…». Algunas describían la defensa o contratécnica de forma comprensible, pero el campo de activación ya guardaba el disparador exacto.
+
+Se corrigió `scripts/verbe-reading.js`: al generar «Cómo se usa», las técnicas de reacción muestran ahora **«Se activa cuando»** si `system.activation.condition` contiene un disparador. Se conserva literalmente el dato de la actividad; no se deduce ni inventa un evento a partir del nombre o de la categoría.
+
+La regresión comprueba el caso «Dintel de guardia» y recorre las reacciones con condición estructurada para verificar que la ficha completa la muestre. El selector de técnicas ya mostraba ese campo; el defecto estaba en la ficha larga, no en el selector ni en el consumo de la reacción.
+
