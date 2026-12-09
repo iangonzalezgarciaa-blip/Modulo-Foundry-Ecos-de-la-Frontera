@@ -98,3 +98,23 @@ La comparación detectó un grupo de técnicas en las que la característica de 
 | `sello-cinco-elementos` · Nudo de los cinco cauces | Constitución para resistir el sello de contacto. | Constitución cada turno mientras esté Apresado. | Confirmar si el intento recurrente es salvación al final del turno y qué condición termina el bloqueo del depósito. |
 
 **Criterio aplicado:** el sistema conserva la característica y el texto ya definidos. No se sustituye Fuerza por Constitución, ni una salvación por una prueba de habilidad, hasta que la regla de campaña confirme el tipo, el momento y el coste de cada intento. La ficha guiada debe mostrar esos datos cuando se aprueben; la prueba funcional verificará además que el usuario puede escoger una vía de escape y que el estado no se elimina por una repetición gratuita o fuera de turno.
+
+
+## 9. Consistencia entre salvación narrada y actividad principal
+
+Se comparó la primera salvación explícita que aparece en el texto de cada técnica con el campo «Tirada» de la ficha guiada:
+
+- **217 técnicas** exponen una salvación como actividad principal y la característica coincide con la primera salvación narrada.
+- **0 discrepancias** de característica entre esos dos campos.
+- **18 técnicas** mencionan una salvación en el texto, pero su actividad principal no es una salvación: el efecto se produce después de un ataque, durante una utilidad, al activar un estado sostenido o como riesgo secundario. Están individualizadas en la sección 8 o en la fila de la técnica. No se contaron como contradicciones porque la ficha principal describe otro paso de la resolución.
+
+El criterio no compara una salvación inicial con una repetición de escape de característica diferente. Tampoco convierte automáticamente los efectos secundarios narrados en otra actividad de Foundry: eso requiere confirmar si el DM debe resolverlos en mesa o si la campaña quiere una segunda actividad explícita.
+
+## 10. Regresión de la visibilidad del disparador
+
+La suite ahora comprueba que el campo estructurado `system.activation.condition` se vea en la ficha larga. La regla nueva del auditor `disparador-no-visible-en-ficha` avisa si una reacción guarda una condición pero la descripción generada no la presenta.
+
+Las cuatro reacciones añadidas en tiempo de carga —`sello-resguardo`, `pulso-amortiguador`, `umbral-paso-fugaz` y `vasija-manto-huesped`— se construyen ahora mediante `fichaLecturaHTML`, no mediante una ficha HTML abreviada independiente. Sus pruebas verifican que las cuatro incluyen «Qué es», «Cómo se usa» y la condición exacta.
+
+**Resultado CI 769:** `catalog:expand`, `npm test`, `npm run check`, documentación del catálogo, balance, vistas previas, auditorías de texto/escritura/progresión/uso en escena y `npm run package` terminaron correctamente.
+
