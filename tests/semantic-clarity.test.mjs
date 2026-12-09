@@ -144,3 +144,20 @@ test('las distancias secundarias distinguen alcance de activación, radio de per
   assert.match(caminos.texto, /recorrer hasta 1 km/i);
   assert.match(caminos.texto, /El kilómetro es la distancia del viaje desde el umbral, no el alcance para prepararlo/i);
 });
+
+test('las repeticiones de salvación y los efectos por turno se señalan como pasos posteriores', () => {
+  const ids = [
+    'agua-prision','sello-pulso-detenido','rayo-red','familia-sombra-aprieta',
+    'rayo-cielo','tormenta-gran','fuego-fragua-mundo','velo-miedo',
+    'ceniza-estallido','velo-mano','velo-sueno-sin-fin','velo-habitacion',
+    'hilo-en-el-otro','hilo-ata'
+  ];
+  for (const id of ids) {
+    const t = tec(id);
+    const html = fichaLecturaHTML(t);
+    assert.ok(
+      html.includes('Las salvaciones repetidas, el daño por turno y las acciones de turnos posteriores'),
+      id
+    );
+  }
+});
