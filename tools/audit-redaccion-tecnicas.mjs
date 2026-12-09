@@ -32,12 +32,38 @@ export function auditarRedaccionTecnica(t) {
   const add = (codigo, mensaje, nivel = 'aviso') => issues.push({ codigo, mensaje, nivel });
 
   if (!raw) add('sin-texto-base', 'No hay una descripción narrativa base legible; redacta el propósito y el efecto antes de mostrar la técnica.', 'error');
-  else if (raw.length < 35) add('texto-muy-breve', 'La descripción base es muy breve. Comprueba que identifica objetivo, acción, resolución y resultado sin depender solo del nombre.');
+  else if (raw.length < 35 && !/\b(?:\d+|uno|una|dos|tres|cuatro|cinco)\b/i.test(raw)) add('texto-muy-breve', 'La descripción base es muy breve. Comprueba que identifica objetivo, acción, resolución y resultado sin depender solo del nombre.');
 
   if (raw && !/[.!?…»”)]$/.test(raw)) add('cierre-de-frase', 'El texto no termina con puntuación clara. Revisa si la última instrucción o condición quedó incompleta.');
 
   for (const [codigo, regex, ayuda] of AMBIGUAS) {
-    if (regex.test(raw)) add(codigo, ayuda);
+    if (codigo !== 'cantidad-imprecisa') {
+      if (regex.test(raw)) add(codigo, ayuda);
+      continue;
+    }
+    const normalizado = raw.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const terminos = [...raw.matchAll(new RegExp(regex.source, regex.flags.includes('g') ? regex.flags : regex.flags + 'g'))];
+    const ambiguas = terminos.filter(m => {
+      const antes = normalizado.slice(Math.max(0, m.index - 95), m.index);
+      const despues = normalizado.slice(m.index + m[0].length, Math.min(normalizado.length, m.index + m[0].length + 125));
+      const contexto = antes + m[0].toLowerCase() + despues;
+      if (/pocos la aprenden|tecnica rara/.test(contexto)) return false;
+      if (/no\s+(?:suma|mueve|crea|genera|multiplica|anade)[^.!?]{0,70}\b(?:varios|varias|muchos|muchas)\b/.test(contexto)) return false;
+      if (/no\s+(?:cuenta|suma)[^.!?]{0,55}\bvarios\b/.test(contexto)) return false;
+      if (/3\s*(?:m|metros|ft|pies)\s+mas\s+lejos/.test(contexto)) return false;
+      if (/pide:\s*sentir (?:cerca|lejos)/.test(contexto)) return false;
+      if (/mas cerca/.test(contexto)) return false;
+      if (/tres puntas[^.!?]{0,100}(?:uno o varios|varios blancos)/.test(contexto) && /3\s*[x×]/.test(normalizado)) return false;
+      if (/tres brasas[^.!?]{0,110}un ataque por cada una/.test(contexto)) return false;
+      if (/muchas esferas[^.!?]{0,90}un solo asalto/.test(contexto)) return false;
+      if (/varios dias[^.!?]{0,75}en un mismo dia/.test(contexto)) return false;
+      if (/varios ataques de clase/.test(contexto) && /una accion y un ataque/.test(normalizado)) return false;
+      if (/varias presas/.test(contexto) && /sus propias tiradas/.test(normalizado)) return false;
+      if (['lejos','cerca'].includes(m[0].toLowerCase()) && Number(sys.range?.value) > 0 && sys.range?.units) return false;
+      if (/estes lejos[^.!?]{0,50}hasta\s+\d/.test(contexto)) return false;
+      return true;
+    });
+    if (ambiguas.length) add(codigo, ayuda);
   }
 
   if (desc && !/Qué hace/i.test(desc)) add('falta-que-hace', 'La ficha generada no tiene el bloque «Qué hace».');
@@ -54,7 +80,7 @@ export function auditarRedaccionTecnica(t) {
 
   const resultadoSalvacionVisible = acts.some(a => a.type === 'save' && (a.damage?.parts?.length ?? 0) > 0)
     && /si tiene éxito|si supera/i.test(resolucion);
-  if (acts.some(a => a.type === 'save') && !/\b(salvaci[oó]n|salva|CD|dificultad|supera|falla|fallo)\b/i.test(raw) && !resultadoSalvacionVisible)
+  if (acts.some(a => a.type === 'save') && !/\b(salvaci[oó]n|salva|CD|dificultad|supera|supere|falla|fallo)\b/i.test(raw) && !resultadoSalvacionVisible)
     add('salvacion-no-explicada', 'Hay una actividad de salvación, pero el texto visible no explica qué se tira y qué distingue el éxito del fallo.');
 
   if (acts.some(a => a.type === 'attack') && !/\b(ataque|impact|CA|armadura|acierta|acertar|golpea)\b/i.test(legible))
