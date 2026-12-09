@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readCatalog } from '../tools/catalog.mjs';
+import { fichaLecturaHTML } from '../scripts/verbe-reading.js';
 
 const D = readCatalog();
 const tec = id => {
@@ -38,4 +39,23 @@ test('Empujón de Verbe no inventa una distancia y conserva salvación y daño d
   assert.deepEqual(actividad.save.ability, ['str']);
   assert.equal(Number(actividad.damage.parts[0].number), 1);
   assert.equal(Number(actividad.damage.parts[0].denomination), 10);
+});
+
+test('las fichas completas muestran el disparador estructurado de las reacciones', () => {
+  const dintel = tec('divino-dhoren-dintel');
+  assert.equal(dintel.item.system.activation.type, 'reaction');
+  assert.equal(dintel.item.system.activation.condition, 'Antes de resolver un ataque que ves contra ti.');
+  assert.match(
+    fichaLecturaHTML(dintel),
+    /<dt>Se activa cuando<\\/dt><dd>Antes de resolver un ataque que ves contra ti\\.<\\/dd>/
+  );
+
+  const reaccionesConDisparador = D.tecnicas.filter(t =>
+    (t.t === 'R' || t.item?.system?.activation?.type === 'reaction') &&
+    String(t.item?.system?.activation?.condition ?? '').trim()
+  );
+  assert.ok(reaccionesConDisparador.length >= 15);
+  for (const t of reaccionesConDisparador) {
+    assert.match(fichaLecturaHTML(t), /<dt>Se activa cuando<\\/dt><dd>/, t.id);
+  }
 });
