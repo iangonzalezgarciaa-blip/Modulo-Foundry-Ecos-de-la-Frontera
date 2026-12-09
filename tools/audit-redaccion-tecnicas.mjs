@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { readCatalog } from './catalog.mjs';
+import { agregarReaccionesRango01 } from '../scripts/verbe-327.js';
 import { textoClaro, resolucionTexto, queEsTexto, aspectoTexto } from '../scripts/verbe-reading.js';
 
 const AMBIGUAS = [
@@ -180,6 +181,8 @@ export function generarInformeRedaccion(D, version) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const D = readCatalog();
+  // El catálogo de juego añade cuatro reacciones en memoria; deben entrar también en la auditoría.
+  agregarReaccionesRango01(D);
   const version = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
   const r = generarInformeRedaccion(D, version);
   fs.writeFileSync(new URL('../docs/AUDITORIA_REDACCION_TECNICAS.md', import.meta.url), r.markdown);
