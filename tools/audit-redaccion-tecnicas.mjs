@@ -52,8 +52,10 @@ export function auditarRedaccionTecnica(t) {
   if (acts.length > 1 && !/elige|escoge|selecciona|actividad/i.test(legible))
     add('varias-actividades-no-explicadas', 'La ficha tiene varias actividades y el texto no guía al jugador para elegir cuál resolver.');
 
-  if (acts.some(a => a.type === 'save') && !/\b(salvaci[oó]n|salva|CD|dificultad|supera|falla|fallo)\b/i.test(legible))
-    add('salvacion-no-explicada', 'Hay una actividad de salvación, pero la descripción base no explica qué se tira ni qué distingue el éxito del fallo.');
+  const resultadoSalvacionVisible = acts.some(a => a.type === 'save' && (a.damage?.parts?.length ?? 0) > 0)
+    && /si tiene éxito|si supera/i.test(resolucion);
+  if (acts.some(a => a.type === 'save') && !/\b(salvaci[oó]n|salva|CD|dificultad|supera|falla|fallo)\b/i.test(raw) && !resultadoSalvacionVisible)
+    add('salvacion-no-explicada', 'Hay una actividad de salvación, pero el texto visible no explica qué se tira y qué distingue el éxito del fallo.');
 
   if (acts.some(a => a.type === 'attack') && !/\b(ataque|impact|CA|armadura|acierta|acertar|golpea)\b/i.test(legible))
     add('ataque-no-explicado', 'Hay una actividad de ataque, pero la descripción base no explica cómo se determina si alcanza al objetivo.');
@@ -72,7 +74,7 @@ export function auditarRedaccionTecnica(t) {
   if (t?.manual && !String(t.manual).trim()) add('resolucion-manual-vacia', 'Existe un campo de resolución manual vacío.');
 
   return { id: idTecnica(t), nombre: t?.n ?? t?.item?.name ?? idTecnica(t), grado: Number(t?.g) || 0,
-    rama: t?.rama ?? '(sin rama)', texto: raw, descripcionGuiada: desc, issues };
+    rama: t?.rama ?? '(sin rama)', texto: raw, descripcionGuiada: limpiar(desc), issues };
 }
 
 export function auditarCatalogoRedaccion(tecnicas = []) {
