@@ -155,6 +155,14 @@ Se corrigió `tools/audit-redaccion-tecnicas.mjs` para aplicar la misma normaliz
 
 La excepción del auditor ya no depende de un único valor («3 m»): admite cualquier medida numérica explícita en metros o pies antes de «más lejos». Las siete alertas aparecidas después de normalizar unidades eran de esta única forma de distancia en técnicas de Hilo; no representaban distancias vagas.
 
+La conversión se amplió para que la ficha del jugador no mezcle unidades métricas con pies:
+- kilómetros a pies, conservando la equivalencia interna de 1,5 m = 5 ft (por ejemplo, 1,5 km = 5.000 ft y 50 km = 166.667 ft);
+- centímetros a décimas de pie (15 cm = 0,5 ft; 30 cm = 1 ft);
+- metros cuadrados a pies cuadrados (1 m² = 11,1 ft²).
+
+Se mantiene la regla de redondeo que utiliza el módulo: los alcances de 5 ft o más se aproximan a múltiplos de 5 ft cuando quedan a medio pie o menos; las medidas pequeñas se redondean al pie o a la décima de pie según la unidad. El área se calcula con el cuadrado de la equivalencia lineal. Las pruebas confirman los ejemplos del catálogo y evitan convertir superficies como si fueran longitudes.
+
+
 
 
 ## 13. Alcance de activación frente a viaje, percepción, rastreo y área
