@@ -2,7 +2,9 @@
 
 ## Estado
 
-Primera auditoría de implementación sobre la rama `main` revisada el 6 de diciembre de 2026. Este documento registra defectos comprobados y criterios de rediseño; **no afirma que las reglas propuestas estén implementadas ni probadas dentro de Foundry**.
+Auditoría iniciada en `main` el 6 de diciembre y actualizada en la rama `audit/sustitucion-choque-herencias-2026-12-06` el 9 de diciembre de 2026. Los apartados 1–6 conservan el diagnóstico y las propuestas iniciales; los apartados 7–12 registran la implementación real y sus pruebas. La validación interactiva dentro de Foundry sigue siendo responsabilidad del autor.
+
+**Estado actual del bloque:** Sustitución física, Sustitución amplia, Sustitución lejana y Sustitución con trampa implementadas; choque de técnicas ofensivas y controles hostiles; dos facultades irrefutables con precio obligatorio; comparación de los 21 árboles hereditarios y refuerzo de Dhoren y Cazador. La suite automatizada cubre estos flujos; no se confunde esa cobertura con una prueba de mesa.
 
 Archivos inspeccionados:
 - `scripts/verbe-clash.js`
@@ -60,15 +62,16 @@ Limitación deliberada actual: el señuelo debe ser un token con ficha NPC y PG;
 
 Se añadieron regresiones para las reglas de medición de Foundry, escenas métricas, escenas en pies, diagonales y solapes estrechos en el límite del área.
 
-### 1.5 Dotes y automatización aún por definir
+### 1.5 Dotes y automatización: estado actualizado
 
-La lógica de Sustitución ya consume dos dotes:
-- `sustitucion-amplia`: habilita la sustitución para áreas compatibles, después de comprobar que el señuelo esté completamente fuera de la plantilla.
-- `sustitucion-lejana`: extiende el alcance máximo a 30 ft (unos 9 m).
+Las tres dotes de Sustitución ya tienen una función definida:
+- `sustitucion-amplia`: habilita la sustitución frente a áreas compatibles, siempre que la huella completa del señuelo quede fuera de la plantilla.
+- `sustitucion-lejana`: fija el alcance máximo en 30 ft.
+- `sustitucion-trampa`: permite preparar la trampa durante la misma reacción de Sustitución. Solo se dispara si el ataque directo impacta al señuelo y el atacante queda a 5 ft o menos; causa 2d6 de fuerza, salvación de Destreza para mitad y Derribado solo si falla. El uso se consume al dispararse y se renueva con Descanso Corto. La integración con Midi-QOL y el límite del flujo nativo están descritos en el apartado 12.
 
-La dote `sustitucion-trampa` está registrada como «Texto/mesa» en la cobertura del catálogo. No encontré una lectura mecánica de esa dote en el flujo actual de sustitución; no voy a inventar qué debe hacer. Antes de automatizarla, hay que recuperar su descripción canónica del catálogo y concretar disparador, resultado, coste, límites y contrajuego.
+La mejora `sust-distancia` admite como máximo dos mejoras de +5 ft cada una (10 ft base hasta 20 ft); `sustitucion-lejana` fija el alcance en 30 ft. El cálculo aplica el tope también a datos históricos o alterados. `sust-control` reduce el recargo por diferencia de grado, no añade distancia.
 
-La mejora `sust-distancia` es la única que amplía el alcance por entrenamiento: admite como máximo dos mejoras de +5 ft cada una (10 ft base hasta 20 ft). La dote `sustitucion-lejana` fija el alcance en 30 ft. El cálculo ahora aplica también el tope de dos a datos históricos o alterados, para que no aparezca un alcance que el panel de cultivo no permite adquirir. `sust-control` reduce el recargo por diferencia de grado, no añade distancia.
+No queda ninguna de estas tres dotes como promesa sin parámetros. Sin Midi-QOL, el disparo de la trampa se resuelve manualmente por el DM porque el flujo nativo no confirma de forma fiable que el señuelo recibió el impacto.
 
 ---
 
@@ -196,17 +199,17 @@ No se aplicará una bonificación global a todas las técnicas de Sangre: eso in
 
 ---
 
-## 5. Orden de implementación
+## 5. Orden de implementación y cierre
 
-1. Corregir el recuento de mejoras de distancia de Sustitución y añadir prueba de regresión.
-2. Diseñar una representación verificable del objeto sustituto y una validación del punto de llegada.
-3. Cambiar Sustitución amplia para evaluar la geometría real de la plantilla, no solo su tipo.
-4. Definir la consecuencia y los límites concretos de las tres dotes existentes.
-5. Añadir los metadatos de choque normal, penetrante e irrefutable y las pruebas para el perjuicio obligatorio.
-6. Comparar las familias y herencias con técnicas ordinarias de su mismo grado; modificar solo las fichas que realmente estén por debajo.
-7. Actualizar documentación, inventario de automatización y pruebas.
+1. **Completado:** corrección de la medición de distancia, unidades de escena y límite de mejoras; pruebas de regresión.
+2. **Completado:** validación del señuelo, posición de llegada, tamaño, escena y límites del mapa.
+3. **Completado:** Sustitución amplia comprueba la huella completa contra la geometría de la plantilla.
+4. **Completado:** las tres dotes tienen disparador, coste, límites y contrajuego definidos; Sustitución con trampa tiene pruebas de prerrequisitos, impacto y resultado.
+5. **Completado para el requisito solicitado:** choque normal y control hostil, además de técnicas irrefutables con precio forzoso. No se añadió una categoría genérica «penetrante»: no hay una facultad concreta aprobada para recibirla y no se infiere por pertenecer a un linaje.
+6. **Completado en primera pasada:** comparación de los 21 árboles; se reforzaron los dos escalones identificados como menos transformadores, Dhoren y Cazador. No se aplicó una bonificación global a todas las herencias.
+7. **Completado:** documentación, pruebas automatizadas e informes de cobertura actualizados.
 
-**Pendiente de validación en Foundry real:** intercambio con objetos en escena, áreas de Midi-QOL, 20 natural, objetivos múltiples, efectos persistentes y aplicación/registro del perjuicio obligatorio. Las pruebas unitarias no sustituyen estas pruebas de mesa.
+**Única validación que queda para este bloque:** prueba interactiva en Foundry real (intercambio, áreas Midi-QOL, 20 natural, múltiples objetivos, efectos persistentes y registro del precio irrefutable). El autor indicó que se encargará personalmente de estas pruebas; no se presentan como realizadas por la suite unitaria.
 
 
 ---
@@ -269,13 +272,11 @@ Candidatos para revisión especial:
 
 **Regla de precio:** cuando una técnica tenga un coste irrefutable, se cobra al declararla o liberarla, y el perjuicio ocurre aunque el objetivo la evite legítimamente. No se reduce, transfiere, cancela, cura ni sustituye por una segunda tirada. El objetivo todavía puede evitar entrar en el área, salir de ella antes de la resolución o cumplir una defensa específica que no sea un choque.
 
-### 6.5 Prioridad de balance
+### 6.5 Resultado de la comparación inicial
 
-La primera revisión no debe añadir potencia a los 21 legados completos: muchos ya tienen capacidades superiores a técnicas normales. Debe:
-1. Clarificar efectos temporales, recuperación de 0 PG, resurrección, doble Concentración, formas invulnerables y restauración temporal.
-2. Identificar los legados con escalones Plenos que se limitan a una ventaja narrativa o una mejora pequeña frente a otros del mismo nivel.
-3. Mejorar especialmente las facultades de Cazador y Dhoren, y comparar las de Moneta, Seyra y Gracefeel con los picos de Maethra, Ikkra, Thalos, Orun, Ennia y Ahnkree.
-4. Pasar los beneficios manuales a reglas de ficha legibles, aunque no todos necesiten automatización completa.
+La comparación de los 21 árboles ya se realizó. Los picos de poder de Maethra, Ikkra, Thalos, Ignis, Orun, Nerys, Vhaeros, Aster, Nocta, Bastio, Verde, Ennia, Ahnkree, Gracefeel y Seyra justifican conservar sus identidades fuertes; no necesitan un aumento global por el mero hecho de ser herencias. Los escalones de Dhoren y Cazador eran los menos transformadores y recibieron los refuerzos descritos en los apartados 10 y 11.
+
+Las observaciones de 6.3 sobre condiciones narrativas que requieren una decisión del DM no son una autorización para que el módulo invente límites nuevos. Se conservan como criterios de mesa: cualquier cambio adicional de coste, frecuencia, inmunidad o alcance debe aprobarlo el autor antes de incorporarse.
 
 ---
 
