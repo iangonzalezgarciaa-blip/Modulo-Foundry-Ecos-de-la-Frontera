@@ -74,7 +74,7 @@ export function auditarRedaccionTecnica(t) {
 
   const esReaccion = t?.t === 'R' || sys.activation?.type === 'reaction';
   const disparador = String(sys.activation?.condition ?? t?.disparador ?? t?.trigger ?? '').trim();
-  if (esReaccion && !disparador && !/\\b(cuando|siempre que|al recibir|al ser|antes de|en respuesta a|cuando alguien)\\b/i.test(raw))
+  if (esReaccion && !disparador && !/\b(cuando|siempre que|al recibir|al ser|antes de|en respuesta a|cuando alguien)\b/i.test(raw))
     add('reaccion-sin-disparador', 'La técnica se activa como reacción, pero el texto no declara claramente qué evento permite usarla.');
   if (esReaccion && disparador && !desc.includes(disparador))
     add('disparador-no-visible-en-ficha', 'La reacción tiene un disparador estructurado, pero la ficha guiada no lo muestra en «Cómo se usa».');
