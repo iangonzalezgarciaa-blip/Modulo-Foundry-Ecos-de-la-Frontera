@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { metrosAPies, aPiesTexto, piesAMetros, planEstudio, practicar, naturalezaPorDado, reservaPorCon, recuperacionLargaCon, diasParaLlenar,
+import { metrosAPies, kilometrosAPies, centimetrosAPies, metrosCuadradosAPiesCuadrados, aPiesTexto, piesAMetros, planEstudio, practicar, naturalezaPorDado, reservaPorCon, recuperacionLargaCon, diasParaLlenar,
   gastoVerbe, economiaVerbe, esFamilia, familiaVisible, agregarReaccionesRango01, auditarTecnicasGrado01 } from '../scripts/verbe-327.js';
 import { resetEnvironment } from './helpers/foundry.mjs';
 
@@ -9,6 +9,12 @@ test('3.27 · todo en pies: 1,5 m = 5 ft, el texto cambia y lo que ya decía pie
   assert.equal(metrosAPies(1.5), 5); assert.equal(metrosAPies('18'), 60); assert.equal(metrosAPies('4,5'), 15); assert.equal(metrosAPies(6), 20);
   assert.equal(aPiesTexto('Alcance 18 m, cono de 4,5 m.'), 'Alcance 60 ft, cono de 15 ft.');
   assert.equal(aPiesTexto('a 9 m (30 pies)'), 'a 30 ft');
+  assert.equal(kilometrosAPies(1.5), 5000);
+  assert.equal(kilometrosAPies(30), 100000);
+  assert.equal(centimetrosAPies(15), 0.5);
+  assert.equal(metrosCuadradosAPiesCuadrados(1), 11.1);
+  assert.equal(aPiesTexto('Alcance 1 km, 1,5 km y 30 km.'), 'Alcance 3333 ft, 5000 ft y 100000 ft.');
+  assert.equal(aPiesTexto('Grosor 15 cm, 20 cm y 30 cm; área 1 m².'), 'Grosor 0.5 ft, 0.7 ft y 1 ft; área 11.1 ft².');
   assert.equal(aPiesTexto('3 monedas y 2 manos'), '3 monedas y 2 manos', 'no toca palabras que empiezan con m');
   assert.equal(piesAMetros(5), 1.5);
   assert.deepEqual(escenaAPies({ units: 'm', distance: 1.5 }), { 'grid.units': 'ft', 'grid.distance': 5 });
