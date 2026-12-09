@@ -92,14 +92,14 @@ export function metrosCuadradosAPiesCuadrados(m2) {
   const v = Number(String(m2).replace(",", "."));
   return Number.isFinite(v) ? Math.round((v / (0.3 * 0.3)) * 10) / 10 : m2;
 }
-const RE_CON_PIES = new RegExp("(^|[^\\\\w.,])" + NUM + "\\\\s?(?:km|kil[oó]metros?|m|metros?)\\\\s*\\\\(\\\\s*" + NUM + "\\\\s*(?:pies|ft)\\\\s*\\\\)", "gi");
-const RE_KM = new RegExp("(^|[^\\\\w.,])" + NUM + "\\\\s?(?:km|kil[oó]metros?)(?![\\\\wáéíóúñ])", "gi");
-const RE_M2 = new RegExp("(^|[^\\\\w.,])" + NUM + "\\\\s?(?:m²|m2|metros?\\\\s+cuadrados?)(?![\\\\wáéíóúñ])", "gi");
-const RE_CM = new RegExp("(^|[^\\\\w.,])" + NUM + "\\\\s?(?:cm|cent[ií]metros?)(?![\\\\wáéíóúñ])", "gi");
-const RE_M = new RegExp("(^|[^\\\\w.,])" + NUM + "\\\\s?(?:m|metros?)(?![\\\\wáéíóúñ²³])", "gi");
+const RE_CON_PIES = new RegExp("(^|[^\\w.,])" + NUM + "\\s?(?:km|kil[oó]metros?|m|metros?)\\s*\\(\\s*" + NUM + "\\s*(?:pies|ft)\\s*\\)", "gi");
+const RE_KM = new RegExp("(^|[^\\w.,])" + NUM + "\\s?(?:km|kil[oó]metros?)(?![\\wáéíóúñ])", "gi");
+const RE_M2 = new RegExp("(^|[^\\w.,])" + NUM + "\\s?(?:m²|m2|metros?\\s+cuadrados?)(?![\\wáéíóúñ])", "gi");
+const RE_CM = new RegExp("(^|[^\\w.,])" + NUM + "\\s?(?:cm|cent[ií]metros?)(?![\\wáéíóúñ])", "gi");
+const RE_M = new RegExp("(^|[^\\w.,])" + NUM + "\\s?(?:m|metros?)(?![\\wáéíóúñ²³])", "gi");
 /** Distancias y dimensiones métricas → pies. Respeta las equivalencias ya escritas entre paréntesis. */
 export function aPiesTexto(s) {
-  if (typeof s !== "string" || !/\\d\\s?(?:km|kil[oó]metros?|m|metros?|cm|cent[ií]metros?)(?![\\wáéíóúñ²³])|\\d\\s?(?:m²|m2|metros?\\s+cuadrados?)/i.test(s)) return s;
+  if (typeof s !== "string" || !/\d\s?(?:km|kil[oó]metros?|m|metros?|cm|cent[ií]metros?)(?![\wáéíóúñ²³])|\d\s?(?:m²|m2|metros?\s+cuadrados?)/i.test(s)) return s;
   return s.replace(RE_CON_PIES, (_, antes, __, pies) => antes + pies + " ft")
     .replace(RE_M2, (_, antes, n) => antes + metrosCuadradosAPiesCuadrados(n) + " ft²")
     .replace(RE_KM, (_, antes, n) => antes + kilometrosAPies(n) + " ft")
