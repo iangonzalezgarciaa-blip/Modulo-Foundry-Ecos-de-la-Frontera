@@ -1216,31 +1216,32 @@ export function requisitos(actor, tec) {
 /** Convierte cada bloqueo de una técnica en una explicación accionable para el jugador. */
 function comoConseguirRequisitoTecnica(actor, tec, motivo, tipo = "") {
   const m = String(motivo ?? "").toLowerCase();
-  if (tipo === "nivel" || /pide nivel|grado .*pide nivel/.test(m))
-    return "Sube de nivel mediante la experiencia y el avance normal de la campaña. El grado de la técnica también exige cumplir su nivel mínimo.";
-  if (tipo === "rango" || /pide .* en .*|rango/.test(m))
-    return "Abre Mejorar → Especialidades y entrena el rango de esta rama. Necesitas el nivel y los Trazos del siguiente rango; el panel indica el coste.";
-  if (tipo === "rama" || /rama .*pide|rama .*cerrada/.test(m))
-    return "Abre Mejorar → Especialidades. Si es una rama de herencia, Mirada, pacto o sangre, el DM debe conceder primero el origen que permite abrirla.";
-  if (tipo === "naturaleza" || /naturaleza|elemento/.test(m))
-    return "Ve a Mejorar → Tus elementos y completa el entrenamiento de descubrimiento con las tiradas de Control del Verbe que indica esa sección.";
-  if (tipo === "combinacion" || /combinaci[oó]n/.test(m))
-    return "Domina primero las naturalezas que forman la combinación y consigue la dote que permite combinar elementos. Después elige la combinación en Mejorar → Tus elementos.";
-  if (tipo === "dote" || /senda|ascensi[oó]n|dote/.test(m))
-    return "Abre Mejorar → Dotes. Busca la dote indicada y revisa sus propios requisitos. Las Sendas se avanzan por etapas; las Ascensiones requieren la prueba y concesión del DM.";
-  if (tipo === "tecnica" || /primero aprende|pide saber/.test(m))
-    return "Abre Aprender técnicas, busca la técnica previa indicada y aprende o estudia esa técnica antes de volver a esta.";
-  if (tipo === "trazos" || /trazos/.test(m))
-    return "Obtén Trazos en Entrenando → Entrenar o meditar; también puedes avanzar con un compañero o sensei. Luego vuelve a Aprender técnicas.";
-  if (tipo === "dm" || /dm|maestro|historia|hito|tradici[oó]n|linaje|herencia|sangre|familia|mirada|bestia|vasija|cerrojo|artefacto|pacto|trasplant/.test(m))
-    return "Este requisito depende del origen del personaje, un hito de historia, un maestro o una concesión del DM. No se compra ni se desbloquea automáticamente: habla con el DM para que lo conceda cuando corresponda en la campaña.";
   if (tipo === "retirada" || /retir[oó]|retirada/.test(m))
-    return "El DM retiró esta técnica del aprendizaje nuevo. Solo el DM puede devolverla al catálogo disponible.";
+    return "El DM retiró esta técnica del aprendizaje nuevo. Solo el DM puede devolverla al catálogo disponible."; 
+  if (tipo === "estudio" || /la está estudiando|esta estudiando/.test(m))
+    return "Abre Aprender técnicas, busca esta técnica en «Estudiando ahora» y completa una práctica diaria válida. Cuando termine el estudio, vuelve a la ficha para aprenderla."; 
   if (tipo === "despertar" || /despert/.test(m))
-    return "Pide al DM que resuelva el despertar del Verbe para este personaje.";
+    return "Pide al DM que resuelva el despertar del Verbe para este personaje."; 
   if (tipo === "previa" || /ya sabe|ya la sabe/.test(m))
-    return "La técnica ya está en tu repertorio. Ve a Mis técnicas para usarla o a Mejorar para entrenarla.";
-  return "Abre la sección Mejorar correspondiente y revisa este requisito con el DM. Si depende de una elección o hito de campaña, solo el DM puede concederlo.";
+    return "La técnica ya está en tu repertorio. Ve a Mis técnicas para usarla o a Mejorar para entrenarla."; 
+  if (tipo === "nivel" || /pide nivel|grado .*pide nivel/.test(m))
+    return "Sube de nivel mediante la experiencia y el avance normal de la campaña. El grado de la técnica también exige cumplir su nivel mínimo."; 
+  if (tipo === "rango" || /pide .* en .*|rango/.test(m))
+    return "Abre Mejorar → Especialidades y entrena el rango de esta rama. Necesitas el nivel y los Trazos del siguiente rango; el panel indica el coste."; 
+  if (tipo === "rama" || /rama .*pide|rama .*cerrada/.test(m))
+    return "Abre Mejorar → Especialidades. Si es una rama de herencia, Mirada, pacto o sangre, el DM debe conceder primero el origen que permite abrirla."; 
+  if (tipo === "naturaleza" || /naturaleza|elemento/.test(m))
+    return "Ve a Mejorar → Tus elementos y completa el entrenamiento de descubrimiento con las tiradas de Control del Verbe que indica esa sección."; 
+  if (tipo === "combinacion" || /combinaci[oó]n/.test(m))
+    return "Domina primero las naturalezas que forman la combinación y consigue la dote que permite combinar elementos. Después elige la combinación en Mejorar → Tus elementos."; 
+  if (tipo === "dote" || /senda|ascensi[oó]n|dote/.test(m))
+    return "Abre Mejorar → Dotes. Busca la dote indicada y revisa sus propios requisitos. Las Sendas se avanzan por etapas; las Ascensiones requieren la prueba y concesión del DM."; 
+  if (tipo === "tecnica" || /primero aprende|pide saber/.test(m))
+    return "Abre Aprender técnicas, busca la técnica previa indicada y aprende o estudia esa técnica antes de volver a esta."; 
+  if (tipo === "trazos" || /trazos/.test(m))
+    return "Obtén Trazos en Entrenando → Entrenar o meditar; también puedes avanzar con un compañero o sensei. Luego vuelve a Aprender técnicas."; 
+  if (tipo === "dm" || /dm|maestro|historia|hito|tradici[oó]n|linaje|herencia|sangre|familia|mirada|bestia|vasija|cerrojo|artefacto|pacto|trasplant/.test(m))
+    return "Este requisito depende del origen del personaje, un hito de historia, un maestro o una concesión del DM. No se compra ni se desbloquea automáticamente: habla con el DM para que lo conceda cuando corresponda en la campaña.";  return "Abre la sección Mejorar correspondiente y revisa este requisito con el DM. Si depende de una elección o hito de campaña, solo el DM puede concederlo.";
 }
 
 /** Reúne los requisitos faltantes conocidos, no solo el primero que detiene el aprendizaje. */
@@ -1308,7 +1309,39 @@ export function diagnosticoRequisitosTecnica(actor, tec, resultado = null) {
   if (Number(t.libres) < Number(tec.trazos))
     agregar("trazos", `Cuesta ${tec.trazos} Trazos y tiene ${t.libres} disponibles.`, "trazos");
   const r = resultado ?? requisitos(actor, tec);
-  if (!r.ok && !faltan.length) agregar("otro", r.motivo ?? "No cumple los requisitos de acceso.", "dm");
+  if (!r.ok && r.motivo) {
+    const normalizar = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+    const m = normalizar(r.motivo);
+    const yaRepresentado = faltan.some(x => {
+      const n = normalizar(x.motivo);
+      if (n === m || n.includes(m) || m.includes(n)) return true;
+      if (/despert/.test(m) && x.clave === "despertar") return true;
+      if (/retirad/.test(m) && x.clave === "retirada") return true;
+      if (/estudiando/.test(m) && x.clave === "estudio") return true;
+      const nivel = m.match(/nivel\s+(\d+)/), otroNivel = n.match(/nivel\s+(\d+)/);
+      if (nivel && otroNivel && nivel[1] === otroNivel[1]) return true;
+      if (/rama/.test(m) && x.clave === "rama") return true;
+      if (/naturaleza/.test(m) && x.clave === "naturaleza") return true;
+      if (/combinacion/.test(m) && x.clave === "combinacion") return true;
+      if (/trazos/.test(m) && x.clave === "trazos") return true;
+      return false;
+    });
+    if (!yaRepresentado) {
+      const tipo = r.estudio || /la esta estudiando|esta estudiando/.test(m) ? "estudio"
+        : /retirad/.test(m) ? "retirada"
+        : /despert/.test(m) ? "despertar"
+        : /pide nivel|nivel minimo|grado .*nivel|etapa/.test(m) ? "nivel"
+        : /rango/.test(m) ? "rango"
+        : /rama/.test(m) ? "rama"
+        : /naturaleza|elemento/.test(m) ? "naturaleza"
+        : /combinacion/.test(m) ? "combinacion"
+        : /dote|senda|ascension/.test(m) ? "dote"
+        : /tecnica previa|primero aprende|pide saber/.test(m) ? "tecnica"
+        : /trazos/.test(m) ? "trazos"
+        : /familia|sangre|herencia|bestia|vasija|hito|tradicion|mirada|cerrojo|artefacto|pacto|maestro|historia/.test(m) ? "dm" : "dm";
+      agregar("resultado", r.motivo, tipo);
+    }
+  } else if (!r.ok && !faltan.length) agregar("otro", "No cumple los requisitos de acceso.", "dm");
   return { ok: faltan.length === 0, faltan, dotes: [...new Set(dotes)], requisitos: r };
 }
 
@@ -4606,6 +4639,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
       irCultivoTec(ev, t) { this.tecnicaSeleccionadaCultivo = t.dataset.id; this.pestana = "cultivo"; this.render(); },
       verTodasTecnicasCultivo() { this.tecnicaSeleccionadaCultivo = null; this.render(); },
       irDotesTecnica(ev, t) { this.filtroDote = { texto: "", solo: false, tipo: "", tecnicas: String(t.dataset.ids ?? "").split(",").filter(Boolean) }; this.pestana = "dotes"; this.abiertos = null; this.render(); },
+      irMejorasPersonalesTec() { this.filtroDote = { texto: "", solo: false, tipo: "", tecnicas: [] }; this.pestana = "dotes"; this.abiertos = null; this.render(); },
       quitarFiltroDotes() { this.filtroDote = { texto: "", solo: false, tipo: "", tecnicas: [] }; this.abiertos = null; this.render(); },
       irRamasTecnica(ev, t) { this.ramaFoco = String(t.dataset.rama ?? ""); this.pestana = "ramas"; this.render(); },
       verTodasRamasTecnica() { this.ramaFoco = ""; this.render(); },
@@ -5117,7 +5151,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
     const botonesMejora = (sabe ? `<button type="button" data-action="irCultivoTec" data-id="${escH(t.id)}">Entrenar o mejorar esta técnica</button>` : "")
       + `<button type="button" data-action="irRamasTecnica" data-rama="${escH(t.rama)}">Mejorar ${escH(nombreRama(t.rama))}</button>`
       + (relacionados.length ? `<button type="button" data-action="irDotesTecnica" data-ids="${escH(relacionados.map(d => d.id).join(","))}">Ver ${relacionados.length} dote(s) relacionada(s)</button>` : "")
-      + (t.mejora?.length || t.prog?.length ? `<button type="button" data-action="pestana" data-p="dotes">Ver mejoras personales</button>` : "");
+      + `<button type="button" data-action="irMejorasPersonalesTec">Explorar dotes y mejoras personales</button>`;
     const btn = est ? `<span class="ecos-verbe-estudio"><b>Estudiando:</b> ${est.progreso}/${est.exitos} días buenos · CD ${est.cd}</span>
         ${est.ultimoDia === hoy ? `<small>Hoy ya practicó: mañana sigue.</small>` : `<button type="button" data-action="practicar" data-id="${t.id}" data-tooltip="Una tirada de Control del Verbe por día del calendario"><i class="fa-solid fa-dice-d20"></i> Practicar hoy</button>`}
         ${dm() ? `<button type="button" data-action="aprenderYa" data-id="${t.id}" data-tooltip="DM: darla por aprendida ya">DM: aprender ya</button>` : ""}`
@@ -5168,8 +5202,9 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
       <details><summary>Ver opciones no disponibles y el motivo</summary><ul>${opcionesMejora.filter(x => !x.ok).map(x => `<li><b>${escH(x.nombre)}</b>: ${escH(x.motivo)} ${/límite/i.test(x.motivo) ? "El límite ya se alcanzó; no hay otro requisito que desbloquear." : "Su actividad, alcance, duración o propiedades no permiten esta mejora; no se desbloquea con una dote."}</li>`).join("")}</ul></details>
       <button type="button" data-action="irCultivoTec" data-id="${escH(id)}">Abrir el entrenamiento de esta técnica</button>
       ${dotesRelacionadas.length ? `<button type="button" data-action="irDotesTecnica" data-ids="${escH(dotesRelacionadas.map(d => d.id).join(","))}">Ver dotes vinculadas (${dotesRelacionadas.length})</button>` : ""}
+      <button type="button" data-action="irMejorasPersonalesTec">Explorar dotes y mejoras personales</button>
       <button type="button" data-action="irRamasTecnica" data-rama="${escH(t.rama)}">Mejorar ${escH(nombreRama(t.rama))}</button>
-      </details>` : `<section class="ecos-verbe-mejora"><h3>Qué puedes mejorar después</h3><p>Primero debes aprender esta técnica. Cuando esté en tu repertorio, podrás consultar aquí qué mejoras de cultivo son compatibles y qué límites tienen.</p>${dotesRelacionadas.length ? `<button type="button" data-action="irDotesTecnica" data-ids="${escH(dotesRelacionadas.map(d => d.id).join(","))}">Ver dotes que requieren esta técnica (${dotesRelacionadas.length})</button>` : ""}<button type="button" data-action="irRamasTecnica" data-rama="${escH(t.rama)}">Ver cómo subir ${escH(nombreRama(t.rama))}</button></section>`;
+      </details>` : `<section class="ecos-verbe-mejora"><h3>Qué puedes mejorar después</h3><p>Primero debes aprender esta técnica. Cuando esté en tu repertorio, podrás consultar aquí qué mejoras de cultivo son compatibles y qué límites tienen.</p>${dotesRelacionadas.length ? `<button type="button" data-action="irDotesTecnica" data-ids="${escH(dotesRelacionadas.map(d => d.id).join(","))}">Ver dotes que requieren esta técnica (${dotesRelacionadas.length})</button>` : ""}<button type="button" data-action="irMejorasPersonalesTec">Explorar dotes y mejoras personales</button><button type="button" data-action="irRamasTecnica" data-rama="${escH(t.rama)}">Ver cómo subir ${escH(nombreRama(t.rama))}</button></section>`;
     const bloqueoHTML = !conocida && !r.ok ? guiaBloqueosTecnicaHTML(planAcceso) : "";
     const dotesHTML = dotesRelacionadas.length ? `<details class="ecos-verbe-mejora"><summary>Dotes que requieren o se vinculan expresamente a esta técnica</summary><ul>${dotesRelacionadas.map(d => `<li><b>${escH(d.nombre)}</b> · ${escH(textoClaro(d.req ?? "Requisitos detallados en su ficha."))}</li>`).join("")}</ul><button type="button" data-action="irDotesTecnica" data-ids="${escH(dotesRelacionadas.map(d => d.id).join(","))}">Abrir estas dotes</button></details>` : "";
     return `<div class="ev-contraste-recursos"><div><b>${t.incl?"Incluida con su Mirada":`Aprender · ${t.trazos} Trazos`}</b><p>${conocida?"Ya está en tu repertorio.":r.ok?(r.probar?"Primero prueba si tu elemento responde.":r.pideDM?"Necesita aprobación del DM.":"Cumples los requisitos de aprendizaje."):escH(textoClaro(r.motivo))}</p></div><div><b>Usar · ${textoCostoControl(uso.costo, derrocheDe(a), ajuste("dadoControl", true))} Verbe al grado base</b>${!conocida?'<p>Primero debes aprenderla. Este precio corresponde a su uso posterior.</p>':D.defensas?.[id]?'<p>Es una defensa: espera su disparador. El coste definitivo depende del ataque recibido.</p>':estadoUsoHTML(uso)}</div></div>
