@@ -58,7 +58,16 @@ test('informe técnico omite actores, diarios, rutas y credenciales aunque exist
  const r=diagnosticoMesa(),s=JSON.stringify(r);assert.doesNotMatch(s,/SECRETO_DEL_PERSONAJE|SECRETO_DIARIO/);assert.equal(r.core,'13.350');assert.ok(r.incidencias.some(x=>x.codigo==='mesa:revision'));
 });
 test('un jugador no registra pruebas privadas ni adopta lore',async()=>{
- game.user=game.users.get('player');assert.equal(await registrarPrueba('creacion','correcto','nota'),false);assert.equal(await adoptarMemoria('rama:forma','adoptado'),false);assert.equal(await cuadernoMemoria(),null);assert.equal(PRUEBAS_REALES.length,103);
+ game.user=game.users.get('player');assert.equal(await registrarPrueba('creacion','correcto','nota'),false);assert.equal(await adoptarMemoria('rama:forma','adoptado'),false);assert.equal(await cuadernoMemoria(),null);assert.equal(PRUEBAS_REALES.length,111);
+});
+test('el recorrido real incorpora las ocho pruebas específicas de la entrega 3.89', () => {
+ const ids = PRUEBAS_REALES.map(p => p.id);
+ assert.equal(ids.length, 111);
+ assert.equal(new Set(ids).size, ids.length, 'no hay IDs repetidos en el diario de pruebas');
+ for (const id of [
+  'guiaTecnica389','cultivo389','sustitucion389','sustitucionArea389',
+  'sustitucionTrampa389','choqueIrrefutable389','herencias389','auditoriaTecnicas389'
+ ]) assert.ok(ids.includes(id), `falta la prueba real ${id}`);
 });
 test('174 entradas de memoria mantienen el panteón y distinguen propuestas de referencia',()=>{
  const es=D.memoriaNimerios?.entradas;assert.equal(es?.length,174);assert.equal(es.filter(e=>e.tipo==='Panteón').length,22);assert.equal(es.filter(e=>e.tipo==='Reliquias').length,78);
