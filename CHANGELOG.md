@@ -1,3 +1,9 @@
+## 3.91.4 — 2026-12-10
+
+- **Cobertura manual de Sustitución:** se incorporan dos casos registrables en Mesa Ecos: Sustitución física con señuelo y Sustitución con trampa. Cubren objetivos válidos e inválidos, escena, espacio, alcance, áreas, redirección, impacto, salvación de Destreza, Derribado y límite por Descanso Corto.
+- **Guía y registro:** los dos escenarios quedan incluidos en el recorrido de pruebas reales y en el cuaderno privado del DM. Los comandos F12 de diagnóstico y auditoría se conservan desde la plantilla fuente.
+- No se modifican las reglas ni la automatización del combate. Los dos escenarios siguen pendientes de ejecución manual dentro de Foundry; las pruebas de CI no se presentan como playtest real.
+
 ## 3.91.3 — 2026-12-10
 
 - Actualización automática de Ecos desde main (f1f8eee): fix(ci): preservar comandos F12 al regenerar la guía de pruebas. Consulta los commits incluidos para el detalle de los cambios.

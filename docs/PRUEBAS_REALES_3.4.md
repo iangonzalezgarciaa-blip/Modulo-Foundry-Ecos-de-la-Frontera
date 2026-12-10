@@ -1,4 +1,4 @@
-# Preparar la primera prueba real · 3.91.3
+# Preparar la primera prueba real · 3.91.4
 
 Abre **Mesa Ecos → Diagnóstico y pruebas**. El módulo muestra versiones, integraciones disponibles y avisos. El informe técnico se descarga sin nombres, diarios, rutas locales o credenciales. El DM puede guardar cada resultado en un cuaderno privado; las notas no se incluyen en el informe técnico.
 
@@ -682,6 +682,18 @@ Resultado inicial: **Pendiente**. Registra Correcto, Fallo o No aplica en el pan
 ### 103. 3.82 · Defensas activables en PJ y PNJ
 
 Abre una ficha PJ existente: en Efectos aparecen Coraza, Fortaleza y Cuerpo sordo, los tres apagados y sin modificar CA, salvaciones ni resistencias. Activa Coraza y comprueba el bono de CA; activa Fortaleza y comprueba el bono a salvaciones; activa Cuerpo sordo y comprueba las resistencias a contundente, perforante y cortante. Los interruptores son independientes: apagar uno no apaga los otros. Repite en un PNJ existente y crea una ficha nueva de cada tipo. Ningún PJ recibe una defensa activa automáticamente. En una ficha con defensas activas, aplica Quebrado: las mecánicas se suspenden sin apagar los interruptores; al terminar Quebrado, las defensas elegidas vuelven a funcionar.
+
+Resultado inicial: **Pendiente**. Registra Correcto, Fallo o No aplica en el panel.
+
+### 104. 3.91.2 · Sustitución física con señuelo
+
+En una copia del mundo, como DM marca un PNJ señuelo visible, sin propietario, con PG y fuera del combate. Con un PJ despierto y Sustitución, provoca un ataque válido dentro del alcance: el PJ y el señuelo deben intercambiar posiciones y el ataque debe redirigirse al señuelo. Comprueba el coste de Verbe y reacción. Repite con señuelo oculto, con propietario, en otra escena, sin espacio libre y fuera de alcance: debe rechazarse sin gastar recursos. Prueba Sustitución amplia con un área: el señuelo debe quedar completamente fuera de la plantilla.
+
+Resultado inicial: **Pendiente**. Registra Correcto, Fallo o No aplica en el panel.
+
+### 105. 3.91.2 · Sustitución con trampa
+
+Con un señuelo marcado que tenga la trampa disponible, recibe un ataque directo que impacte desde un atacante a 5 ft o menos: debe resolver 2d6 de fuerza y una salvación de Destreza para mitad; si falla, aplica Derribado un asalto. Un ataque fallido, indirecto o desde más de 5 ft no dispara la trampa. Confirma que solo se activa una vez por Descanso Corto y que el descanso la renueva. Repite con Midi-QOL activo y, si la mesa lo permite, con resolución nativa sin Midi-QOL.
 
 Resultado inicial: **Pendiente**. Registra Correcto, Fallo o No aplica en el panel.
 

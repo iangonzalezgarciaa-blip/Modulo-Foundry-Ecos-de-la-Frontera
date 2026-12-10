@@ -58,7 +58,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/AUDITORIA_3.1.md docs/COBERTURA_CATALOGO.md docs/PRUEBAS_REALES_3.4.md docs/preview/mesa.html docs/AUDITORIA_TEXTUAL_3.91.0.md
+          git add docs/AUDITORIA_3.1.md docs/COBERTURA_CATALOGO.md docs/PRUEBAS_REALES_3.4.md docs/preview/mesa.html docs/AUDITORIA_TEXTUAL_*.md
           if ! git diff --cached --quiet; then
             git commit -m "chore: regenerate audit reports and mesa preview"
             git push
