@@ -6,6 +6,7 @@
   "description": "Herramientas de validación del módulo de Foundry VTT",
   "scripts": {
     "test": "node --test",
+    "test:pf2e": "python3 -m unittest discover -s tests -p 'test_pf2e_*.py'",
     "check": "node tools/check.mjs && node tools/validate-techniques.mjs",
     "catalog:audit": "node tools/audit-catalog.mjs",
     "docs:catalog": "node tools/catalog-report.mjs",
