@@ -117,3 +117,10 @@ La rama asociada corrige los patrones de origen y añade pruebas de regresión p
 Hay **151 dotes pasivas de categoría general o habilidad sin Rule Elements** (14 generales y 137 de habilidad). Es un grupo manejable para una primera revisión individual del texto, pero no se presupone que todas sean simples ni que puedan automatizarse: cada beneficio y requisito debe decidirse por separado.
 
 La siguiente etapa debe producir adaptaciones D&D explícitas y pruebas por dote o por familia mecánica, conservando como manual todo aquello que no tenga una equivalencia fiel.
+
+
+## Adaptación individual añadida después del análisis
+
+La exportación contiene una regla `FastHealing` pasiva, numérica y sin predicado: 20 PG en la dote de nivel 20 **Cuerpo dorado** (monje). El runtime v15 aplica esa curación al comienzo de cada turno de combate del actor, si conserva al menos 1 PG, y limita el resultado a sus PG máximos. La ejecución usa el evento de Foundry `combatTurnChange`, que se produce después de actualizar el turno del combate.
+
+La misma dote también altera el rasgo de sus ataques desarmados a `deadly-d12`. Esa `ItemAlteration` no se presenta como una regla crítica equivalente de D&D y permanece pendiente; por eso la dote se etiqueta como **automatización parcial**, no como automática. El código y las pruebas sintéticas están en la PR 16; la validación final dentro de una partida real requiere importar la actualización y probar un combate.
