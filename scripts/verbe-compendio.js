@@ -39,10 +39,7 @@ function dotesPorCategoria(D, texto, incluir = () => true) {
 
 /** Página para jugadores: sin secretos de campaña. */
 export function compendioJugadoresHTML(D) {
-  const ramas = lista(D.ramas), nats = lista(D.naturalezas);
-  // No revelar en el compendio público una combinación que comparte nombre con una tradición secreta.
-  const tradicionesSecretas = new Set(lista(D.tradicionesShinobi).map(t => String(t.nombre ?? "").trim()).filter(Boolean));
-  const combos = Object.values(D.combos ?? {}).filter(c => !tradicionesSecretas.has(String(c.nombre ?? "").trim()));
+  const ramas = lista(D.ramas), nats = lista(D.naturalezas), combos = Object.values(D.combos ?? {});
   const nombreNat = id => nats.find(n => n.id === id)?.nombre ?? id;
   return `<section class="ecos-compendio"><h1>Compendio del Verbe</h1>
 <p><em>Para consultar fuera de la mesa. El panel del Verbe manda: lo que dice tu panel es lo que vale para tu personaje. Lo que todavía no sabes no aparece aquí.</em></p>
