@@ -8,6 +8,12 @@ import {
   totalCuracionRapidaPF2e,
   calcularCuracionRapidaPF2e,
   claveTurnoCuracionRapidaPF2e,
+  tieneDoteImprovisacionNoEntrenada,
+  bonoImprovisacionNoEntrenadaPorNivel,
+  bonoSkillImprovisacionNoEntrenada,
+  sumarBonoExtraHabilidad,
+  aplicarBonoImprovisacionAConfig,
+  ID_DOTE_IMPROVISACION_NO_ENTRENADA_PF2E,
   VERSION_DATOS_PF2E,
   VERSION_IMPORTADOR_PF2E
 } from "../scripts/pf2e-dotes.js";
@@ -37,7 +43,7 @@ const crearDote = (reglas, accionFuente = "passive") => ({
 
 test("formato local y motor tienen versiones independientes", () => {
   assert.equal(VERSION_DATOS_PF2E, 3);
-  assert.equal(VERSION_IMPORTADOR_PF2E, 15);
+  assert.equal(VERSION_IMPORTADOR_PF2E, 16);
 });
 
 test("adapta colecciones usando la versión dnd5e y no el índice de Array.map", () => {
@@ -77,6 +83,184 @@ test("resume los estados, Active Effects y ataques naturales que se importarán"
     ataquesNaturales: 2,
     dotesConCuracionRapida: 0
   });
+});
+
+test("Improvisación no entrenada sigue los tramos exactos de Player Core", () => {
+  assert.equal(bonoImprovisacionNoEntrenadaPorNivel(2), 0);
+  assert.equal(bonoImprovisacionNoEntrenadaPorNivel(3), 1);
+  assert.equal(bonoImprovisacionNoEntrenadaPorNivel(4), 2);
+  assert.equal(bonoImprovisacionNoEntrenadaPorNivel(5), 4);
+  assert.equal(bonoImprovisacionNoEntrenadaPorNivel(6), 5);
+  assert.equal(bonoImprovisacionNoEntrenadaPorNivel(7), 7);
+  assert.equal(bonoImprovisacionNoEntrenadaPorNivel(10), 10);
+});
+
+test("reconoce la dote directa y las dotes de ascendencia que la conceden", () => {
+  const directa = {
+    type: "feat",
+    flags: { "ecos-frontera": { pf2e: {
+      id: ID_DOTE_IMPROVISACION_NO_ENTRENADA_PF2E,
+      adaptacion: {}
+    } } }
+  };
+  const concedida = {
+    type: "feat",
+    flags: { "ecos-frontera": { pf2e: {
+      id: "KcbSxOPYC5CUqbZQ",
+      adaptacion: { reglasFuente: [{
+        key: "GrantItem",
+        uuid: "Compendium.pf2e.feats-srd.Item." + ID_DOTE_IMPROVISACION_NO_ENTRENADA_PF2E
+      }] }
+    } } }
+  };
+  const cualquiera = {
+    type: "feat",
+    flags: { "ecos-frontera": { pf2e: { id: "otra", adaptacion: {} } } }
+  };
+  assert.equal(tieneDoteImprovisacionNoEntrenada([directa]), true);
+  assert.equal(tieneDoteImprovisacionNoEntrenada([concedida]), true);
+  assert.equal(tieneDoteImprovisacionNoEntrenada([cualquiera]), false);
+  assert.equal(tieneDoteImprovisacionNoEntrenada([{ ...directa, type: "weapon" }]), false);
+});
+
+test("el bono se aplica a toda skill sin competencia y se actualiza con el nivel", () => {
+  const feat = {
+    type: "feat",
+    flags: { "ecos-frontera": { pf2e: {
+      id: ID_DOTE_IMPROVISACION_NO_ENTRENADA_PF2E,
+      adaptacion: {}
+    } } }
+  };
+  const actor = {
+    items: [feat],
+    system: {
+      details: { level: 3 },
+      skills: {
+        arc: { effectValue: 0, ability: "int" },
+        ath: { effectValue: 0, ability: "str" },
+        ste: { effectValue: 1, ability: "dex" }
+      }
+    }
+  };
+  assert.equal(bonoSkillImprovisacionNoEntrenada(actor, "arc"), 1);
+  assert.equal(bonoSkillImprovisacionNoEntrenada(actor, "ath"), 1);
+  assert.equal(bonoSkillImprovisacionNoEntrenada(actor, "ste"), 0, "una skill competente no recibe el bono");
+
+  actor.system.details.level = 5;
+  assert.equal(bonoSkillImprovisacionNoEntrenada(actor, "arc"), 4, "se actualiza al subir de nivel");
+  actor.system.details.level = 7;
+  assert.equal(bonoSkillImprovisacionNoEntrenada(actor, "ath"), 7);
+
+  actor.items = [];
+  assert.equal(bonoSkillImprovisacionNoEntrenada(actor, "arc"), 0, "al retirar la dote desaparece el bono");
+});
+
+test("si no se puede verificar el rango de una skill, no inventa el bono", () => {
+  const feat = {
+    type: "feat",
+    flags: { "ecos-frontera": { pf2e: {
+      id: ID_DOTE_IMPROVISACION_NO_ENTRENADA_PF2E,
+      adaptacion: {}
+    } } }
+  };
+  const actor = {
+    items: [feat],
+    system: { details: { level: 4 }, skills: {
+      arc: { effectValue: 0, ability: "int" },
+      ath: { ability: "str" }
+    } }
+  };
+  assert.equal(bonoSkillImprovisacionNoEntrenada(actor, "arc"), 2);
+  assert.equal(bonoSkillImprovisacionNoEntrenada(actor, "ath"), 0);
+  assert.equal(bonoSkillImprovisacionNoEntrenada(actor, "missing"), 0);
+});
+
+test("el cálculo oficial de competencia distingue pericia, competencia y media competencia", () => {
+  const old = globalThis.dnd5e;
+  try {
+    globalThis.dnd5e = {
+      dataModels: { actor: { CommonTemplate: {
+        calculateSkillToolProficiency: (_actor, _ability, options) => ({
+          multiplier: options.skill === "arc" ? 0 : options.skill === "ath" ? 1 : 0.5
+        })
+      } } }
+    };
+    const feat = {
+      type: "feat",
+      flags: { "ecos-frontera": { pf2e: {
+        id: ID_DOTE_IMPROVISACION_NO_ENTRENADA_PF2E,
+        adaptacion: {}
+      } } }
+    };
+    const actor = {
+      items: [feat],
+      system: {
+        details: { level: 6 },
+        skills: {
+          arc: { ability: "int" },
+          ath: { ability: "str" },
+          ste: { ability: "dex" }
+        }
+      }
+    };
+    assert.equal(bonoSkillImprovisacionNoEntrenada(actor, "arc"), 5);
+    assert.equal(bonoSkillImprovisacionNoEntrenada(actor, "ath"), 0);
+    assert.equal(bonoSkillImprovisacionNoEntrenada(actor, "ste"), 5);
+  } finally {
+    if (old === undefined) delete globalThis.dnd5e;
+    else globalThis.dnd5e = old;
+  }
+});
+
+test("el bono se suma al bono actual de la tirada y no se duplica entre hooks V1/V2", () => {
+  const config = { bonus: 2 };
+  assert.equal(aplicarBonoImprovisacionAConfig(config, 4), true);
+  assert.equal(config.bonus, 6);
+  assert.equal(aplicarBonoImprovisacionAConfig(config, 4), false);
+  assert.equal(config.bonus, 6);
+
+  const formula = { bonus: "@prof + @mod" };
+  assert.equal(aplicarBonoImprovisacionAConfig(formula, 2), true);
+  assert.equal(formula.bonus, "(@prof + @mod) + (2)");
+  assert.equal(sumarBonoExtraHabilidad("", 3), 3);
+  assert.equal(sumarBonoExtraHabilidad(1, 2), 3);
+});
+
+test("la regla fuente de Improvisación no entrenada se convierte sin Active Effect fijo", () => {
+  const documento = crearDote([{
+    key: "FlatModifier",
+    selector: "skill-check",
+    type: "proficiency",
+    value: "@actor.level + clamp(-2,floor((@actor.level - 7) / 2),0)"
+  }]);
+  documento.flags["ecos-frontera"].pf2e.id = ID_DOTE_IMPROVISACION_NO_ENTRENADA_PF2E;
+  documento.name = "Improvisación no entrenada";
+  documento.system.description.value =
+    '<p>Tu bonificador por competencia para las pruebas de habilidades no entrenadas es igual a la mitad de tu nivel -2.</p>' +
+    '<p class="ecos-pf2e-nota"><em>Foundry no aplica automáticamente el beneficio mecánico de esta dote. La automatización indicada no certifica la compatibilidad completa.</em></p>';
+
+  const adaptada = adaptarDotePF2e(documento, "6.0.6");
+  const meta = adaptada.flags["ecos-frontera"].pf2e.adaptacion;
+  assert.equal(meta.improvisacionNoEntrenada, true);
+  assert.equal(meta.estado, "automatica");
+  assert.equal(meta.versionMotor, VERSION_IMPORTADOR_PF2E);
+  assert.ok(meta.automaticos.some(t => t.includes("Improvisación no entrenada")));
+  assert.ok(adaptada.system.description.value.includes("igual a tu nivel menos 2"));
+  assert.ok(adaptada.system.description.value.includes("Foundry aplica automáticamente"));
+  assert.equal(adaptada.effects.length, 0, "se calcula en cada tirada y no se escribe en todas las skills");
+});
+
+test("una dote de ascendencia que concede Improvisación no entrenada queda reconocida", () => {
+  const documento = crearDote([{
+    key: "GrantItem",
+    uuid: "Compendium.pf2e.feats-srd.Item." + ID_DOTE_IMPROVISACION_NO_ENTRENADA_PF2E
+  }]);
+  const adaptada = adaptarDotePF2e(documento, "6.0.6");
+  const meta = adaptada.flags["ecos-frontera"].pf2e.adaptacion;
+  assert.equal(meta.improvisacionNoEntrenada, true);
+  assert.equal(meta.estado, "parcial");
+  assert.ok(meta.automaticos.some(x => x.includes("Improvisación no entrenada")));
+  assert.ok(meta.pendientes.some(x => x.includes("acciones de habilidad que exigen entrenamiento")));
 });
 
 test("convierte FastHealing pasivo, numérico y positivo sin inventar otras reglas", () => {

@@ -15,13 +15,14 @@ export const PACKS = {
 };
 // Incrementar VERSION_IMPORTADOR_PF2E para forzar la reimportación en la siguiente actualización del módulo.
 export const VERSION_DATOS_PF2E = 3;
-export const VERSION_IMPORTADOR_PF2E = 15;
+export const VERSION_IMPORTADOR_PF2E = 16;
 const VERSION_IMPORTADOR = VERSION_IMPORTADOR_PF2E;
 const VERSION_DATOS = VERSION_DATOS_PF2E;
 const CATEGORIA = { general: "Generales", skill: "De habilidad", ancestry: "De ascendencia", class: "De clase" };
 const CLASE_ES = { barbarian: "Bárbaro", bard: "Bardo", paladin: "Paladín", cleric: "Clérigo", druid: "Druida", fighter: "Guerrero", monk: "Monje",
   ranger: "Explorador", rogue: "Pícaro", sorcerer: "Hechicero", wizard: "Mago", warlock: "Brujo" };
 const lista = x => Array.from(x?.contents ?? x ?? []);
+export const ID_DOTE_IMPROVISACION_NO_ENTRENADA_PF2E = "9jGaBxLUtevZYcZO";
 
 /**
  * Motor de adaptación D&D ejecutado al importar.
@@ -61,6 +62,21 @@ function tienePredicadoPF2e(regla) {
 function selectoresPF2e(regla) {
   const raw = regla?.selector ?? regla?.selectors ?? [];
   return Array.isArray(raw) ? raw : [raw];
+}
+
+/** Regla fuente específica de Improvisación no entrenada (Player Core remaster). */
+function esFlatImprovisacionNoEntrenada(regla) {
+  const formula = String(regla?.value ?? "").replace(/\s+/g, "").toLowerCase();
+  return regla?.key === "FlatModifier"
+    && regla?.type === "proficiency"
+    && selectoresPF2e(regla).some(selector => selector === "skill-check")
+    && formula === "@actor.level+clamp(-2,floor((@actor.level-7)/2),0)";
+}
+
+/** Una dote de ascendencia que concede la dote general. */
+function esGrantImprovisacionNoEntrenada(regla) {
+  return regla?.key === "GrantItem"
+    && String(regla?.uuid ?? "").endsWith(".Item." + ID_DOTE_IMPROVISACION_NO_ENTRENADA_PF2E);
 }
 function versionSistemaDnd5e(version) {
   const m = String(version ?? "6.0.6").match(/^(\d+)\.(\d+)/);
@@ -150,6 +166,7 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
   const pendientes = [];
   const strikes = [];
   let curacionRapida = 0;
+  let improvisacionNoEntrenada = false;
   const sumar = (key, mode, value) => {
     const id = key + "|" + mode;
     const previo = cambios.get(id);
@@ -164,7 +181,7 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
   const pendiente = mensaje => pendientes.push(mensaje);
 
   if (!Array.isArray(reglas) || reglas.length === 0) {
-    return { cambios: [], automaticos, pendientes: ["La fuente no contiene Rule Elements que se puedan automatizar con seguridad."], strikes, curacionRapida };
+    return { cambios: [], automaticos, pendientes: ["La fuente no contiene Rule Elements que se puedan automatizar con seguridad."], strikes, curacionRapida, improvisacionNoEntrenada };
   }
 
   for (const regla of reglas) {
@@ -195,6 +212,19 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
       }
       curacionRapida += valor;
       automaticos.push("Curación rápida " + valor + " PG al comienzo de cada turno (solo si tienes al menos 1 PG)");
+      continue;
+    }
+
+    if (esFlatImprovisacionNoEntrenada(regla)) {
+      improvisacionNoEntrenada = true;
+      automaticos.push("Improvisación no entrenada: bonificador dinámico a todas las pruebas de habilidad sin competencia");
+      continue;
+    }
+
+    if (esGrantImprovisacionNoEntrenada(regla)) {
+      improvisacionNoEntrenada = true;
+      automaticos.push("Concede Improvisación no entrenada: bonificador dinámico a las pruebas de habilidad sin competencia");
+      pendiente("Las acciones de habilidad que exigen entrenamiento en PF2e requieren revisar cada acción concreta; D&D no tiene una equivalencia general por rango de habilidad.");
       continue;
     }
 
@@ -362,7 +392,8 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
     automaticos: [...new Set(automaticos)],
     pendientes: [...new Set(pendientes)],
     strikes,
-    curacionRapida
+    curacionRapida,
+    improvisacionNoEntrenada
   };
 }
 
@@ -496,12 +527,20 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
         automaticos: [...motorBase.automaticos, ...recetaTexto.automaticos],
         strikes: motorBase.strikes,
         curacionRapida: motorBase.curacionRapida,
+        improvisacionNoEntrenada: motorBase.improvisacionNoEntrenada,
         pendientes: [
           ...motorBase.pendientes.filter(p => !p.startsWith("La fuente no contiene Rule Elements")),
           ...recetaTexto.pendientes
         ]
       }
     : motorBase;
+
+  // Reconoce también exportaciones anteriores por el identificador PF2e de la dote.
+  if (meta.id === ID_DOTE_IMPROVISACION_NO_ENTRENADA_PF2E) {
+    motor.improvisacionNoEntrenada = true;
+    const textoAutomatico = "Improvisación no entrenada: bonificador dinámico a todas las pruebas de habilidad sin competencia";
+    if (!motor.automaticos.includes(textoAutomatico)) motor.automaticos.push(textoAutomatico);
+  }
 
   // Reemplaza solo las actividades generadas por el motor anterior; no duplica ataques al reimportar.
   const actividades = { ...(clon.system?.activities ?? {}) };
@@ -539,19 +578,26 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
     && !/^Bonificador PF2e tipado/.test(p)
     && !/^Modificador PF2e/.test(p)
     && !/^La fuente no contiene Rule Elements/.test(p)
+    && !(motor.improvisacionNoEntrenada && /^Regla PF2e GrantItem: sin conversión automática\.?$/.test(p))
   );
   adaptacion.automaticos = motor.automaticos;
   adaptacion.curacionRapida = Number(motor.curacionRapida) || 0;
+  adaptacion.improvisacionNoEntrenada = motor.improvisacionNoEntrenada === true;
   adaptacion.pendientes = [...new Set([...antiguasPendientes, ...motor.pendientes])];
   adaptacion.versionMotor = VERSION_IMPORTADOR_PF2E;
   const tieneEfectosAutomaticos = motor.cambios.length > 0
     || (motor.strikes?.length ?? 0) > 0
-    || adaptacion.curacionRapida > 0;
+    || adaptacion.curacionRapida > 0
+    || adaptacion.improvisacionNoEntrenada;
   adaptacion.estado = tieneEfectosAutomaticos
     ? (adaptacion.pendientes.length ? "parcial" : "automatica")
     : "manual";
 
-  const descripcion = clon.system?.description?.value;
+  let descripcion = clon.system?.description?.value;
+  if (typeof descripcion === "string" && adaptacion.improvisacionNoEntrenada) {
+    // En Player Core la fórmula es nivel−2, nivel−1 desde nivel 5 y nivel completo desde nivel 7.
+    descripcion = descripcion.replace(/igual a la mitad de tu nivel\s*-\s*2/i, "igual a tu nivel menos 2");
+  }
   if (typeof descripcion === "string") {
     const estado = tieneEfectosAutomaticos
       ? (adaptacion.pendientes.length
@@ -559,7 +605,7 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
         : "Foundry aplica automáticamente: " + motor.automaticos.join("; ") + ". ")
       : "Foundry no aplica automáticamente el beneficio mecánico de esta dote. El DM debe resolverla según la descripción adaptada. ";
     clon.system.description.value = descripcion.replace(
-      /Foundry (?:aplica automáticamente(?::| solo:)[\s\S]*?\. ?|no aplica automáticamente el beneficio mecánico de esta dote\.[\s\S]*?\. ?)(?=La automatización indicada)/,
+      /Foundry (?:aplica automáticamente(?::| solo:)[\s\S]*?\. ?|no aplica automáticamente el beneficio mecánico de esta dote\.[\s\S]*?)(?=La automatización indicada)/,
       estado
     );
   }
@@ -604,6 +650,80 @@ export function resumenAdaptacionDotesPF2e(documentos) {
 }
 
 const soyDM = () => game.users.activeGM ? game.users.activeGM.isSelf : game.user.isGM;
+
+/** Detecta la dote directa y las dotes de ascendencia que la conceden. */
+export function tieneDoteImprovisacionNoEntrenada(items) {
+  return lista(items).some(item => {
+    if (item?.type !== "feat") return false;
+    const meta = item.flags?.[MOD]?.pf2e;
+    const adaptacion = meta?.adaptacion ?? {};
+    if (adaptacion.improvisacionNoEntrenada === true
+        || meta?.id === ID_DOTE_IMPROVISACION_NO_ENTRENADA_PF2E) return true;
+    const reglas = Array.isArray(adaptacion.reglasFuente) ? adaptacion.reglasFuente : [];
+    return reglas.some(regla =>
+      esGrantImprovisacionNoEntrenada(regla) || esFlatImprovisacionNoEntrenada(regla)
+    );
+  });
+}
+
+/** Player Core: nivel−2; nivel−1 desde nivel 5; nivel completo desde nivel 7. */
+export function bonoImprovisacionNoEntrenadaPorNivel(nivel) {
+  const n = Number(nivel);
+  if (!Number.isFinite(n) || n < 3) return 0;
+  const nivelEntero = Math.floor(n);
+  return nivelEntero + Math.max(-2, Math.min(0, Math.floor((nivelEntero - 7) / 2)));
+}
+
+/** Devuelve el bono solo si la skill no cuenta como competente en D&D. */
+export function bonoSkillImprovisacionNoEntrenada(actor, skillId) {
+  if (!actor || !skillId || !tieneDoteImprovisacionNoEntrenada(actor.items)) return 0;
+  const skill = actor.system?.skills?.[skillId];
+  if (!skill) return 0;
+
+  const habilidad = skill.ability ?? globalThis.CONFIG?.DND5E?.skills?.[skillId]?.ability;
+  const calcularCompetencia = globalThis.dnd5e?.dataModels?.actor?.CommonTemplate?.calculateSkillToolProficiency;
+  let multiplicador = null;
+  if (typeof calcularCompetencia === "function") {
+    try {
+      const proficiencia = calcularCompetencia(actor, habilidad, { skill: skillId });
+      const valor = Number(proficiencia?.multiplier);
+      if (Number.isFinite(valor)) multiplicador = valor;
+    } catch (error) {
+      console.warn("ecos-frontera | no se pudo consultar la competencia de " + skillId, error);
+    }
+  }
+
+  // Respaldo para versiones de dnd5e que no expongan el cálculo público.
+  if (multiplicador === null) {
+    const rangoFuente = skill.effectValue ?? skill.value ?? skill.proficient;
+    if (rangoFuente === undefined || rangoFuente === null) return 0;
+    multiplicador = Number(rangoFuente);
+    if (!Number.isFinite(multiplicador)) return 0;
+  }
+
+  if (multiplicador >= 1) return 0;
+  return bonoImprovisacionNoEntrenadaPorNivel(actor.system?.details?.level);
+}
+
+/** Suma el bono sin borrar el bono adicional que ya llevara la tirada. */
+export function sumarBonoExtraHabilidad(actual, adicional) {
+  const extra = Number(adicional);
+  if (!Number.isFinite(extra) || extra === 0) return actual;
+  if (actual === undefined || actual === null || actual === "") return extra;
+  const anterior = Number(actual);
+  if (Number.isFinite(anterior)) return anterior + extra;
+  return "(" + String(actual) + ") + (" + extra + ")";
+}
+
+/** Impide sumar dos veces el mismo bono cuando dnd5e llama a los hooks V1 y V2. */
+export function aplicarBonoImprovisacionAConfig(config, adicional) {
+  if (!config || config.ecosImprovisacionNoEntrenadaAplicada) return false;
+  const extra = Number(adicional);
+  if (!Number.isFinite(extra) || extra <= 0) return false;
+  config.bonus = sumarBonoExtraHabilidad(config.bonus, extra);
+  config.ecosImprovisacionNoEntrenadaAplicada = extra;
+  return true;
+}
 
 const ULTIMAS_CURACIONES_RAPIDAS = new Map();
 
@@ -758,6 +878,28 @@ export async function importarTodoPF2e(opciones = {}) {
   return r;
 }
 if (globalThis.Hooks) {
+  const aplicarImprovisacionEnTirada = (config, _dialog, message) => {
+    const actor = config?.subject?.actor ?? config?.subject;
+    const skillId = String(config?.skill ?? "");
+    const adicional = bonoSkillImprovisacionNoEntrenada(actor, skillId);
+    if (!aplicarBonoImprovisacionAConfig(config, adicional)) return;
+
+    const nombreSkill = globalThis.CONFIG?.DND5E?.skills?.[skillId]?.label ?? skillId;
+    const escapar = globalThis.foundry?.utils?.escapeHTML
+      ?? (valor => String(valor).replace(/[&<>"']/g, caracter => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[caracter]));
+    if (message && typeof message === "object") {
+      message.data ??= {};
+      const nota = "<p><b>Improvisación no entrenada:</b> +" + adicional + " a " + escapar(nombreSkill) + " (sin competencia).</p>";
+      message.data.flavor = [message.data.flavor, nota].filter(Boolean).join(" ");
+    }
+  };
+
+  // V1 cubre dnd5e 5.2; V2 cubre 6.x. En 6.x ambos pueden ejecutarse, pero el bono se añade una vez.
+  Hooks.on("dnd5e.preRollSkill", aplicarImprovisacionEnTirada);
+  Hooks.on("dnd5e.preRollSkillV2", aplicarImprovisacionEnTirada);
+
   Hooks.on("combatTurnChange", combate => {
     procesarCuracionRapidaPF2e(combate).catch(error => console.error(`${MOD} | curación rápida PF2e`, error));
   });
