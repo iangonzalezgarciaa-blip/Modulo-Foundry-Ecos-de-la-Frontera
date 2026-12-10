@@ -215,9 +215,16 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
       continue;
     }
 
-    if (esFlatImprovisacionNoEntrenada(regla) || esGrantImprovisacionNoEntrenada(regla)) {
+    if (esFlatImprovisacionNoEntrenada(regla)) {
       improvisacionNoEntrenada = true;
       automaticos.push("Improvisación no entrenada: bonificador dinámico a todas las pruebas de habilidad sin competencia");
+      continue;
+    }
+
+    if (esGrantImprovisacionNoEntrenada(regla)) {
+      improvisacionNoEntrenada = true;
+      automaticos.push("Concede Improvisación no entrenada: bonificador dinámico a las pruebas de habilidad sin competencia");
+      pendiente("Las acciones de habilidad que exigen entrenamiento en PF2e requieren revisar cada acción concreta; D&D no tiene una equivalencia general por rango de habilidad.");
       continue;
     }
 
