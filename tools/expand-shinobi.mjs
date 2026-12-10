@@ -7,6 +7,7 @@ import thresholds from './shinobi/threshold-hosts.mjs';
 import addenda from './shinobi/addenda.mjs';
 import elements from './shinobi/elements.mjs';
 import senju from './shinobi/senju.mjs';
+import { registrarKekkeiNaruto, vincularTecnicasKekkei, TECS_KEKKEI } from './shinobi/kekkei.mjs';
 import { asegurarHerenciaSenju } from '../scripts/linajes-shinobi.js';
 import { construirShinobi } from './build-shinobi.mjs';
 import { readCatalog,writeCatalog,validateCatalog } from './catalog.mjs';
@@ -22,7 +23,7 @@ D.tradicionesShinobi=[
  ...['sapo','serpiente','babosa','perro','mono','halcon','tortuga','comadreja','salamandra','almeja','abeja'].map(id=>[id,`Contrato: ${id}`,`Contrato de ${id}`])
 ].map(([id,nombre,pacto])=>({id,nombre,...(pacto?{pacto}:{})}));
 for(const t of D.tradicionesShinobi)if(t.pacto&&!D.pactos.some(p=>p.linaje===t.pacto))D.pactos.push({linaje:t.pacto,tamano:"Variable",mov:"Según técnica",dano:"Según técnica",rasgo:"Contrato o simbiosis de historia. Una formación comparte acciones y no crea reservas."});
-const hitos=[...new Set([...arts,...crafts,...eyesBlood,...thresholds,...addenda,...elements].map(t=>t.acceso?.hito).filter(Boolean))];
+const hitos=[...new Set([...arts,...crafts,...eyesBlood,...thresholds,...addenda,...elements,...TECS_KEKKEI].map(t=>t.acceso?.hito).filter(Boolean))];
 D.hitosShinobi=hitos.map(id=>({id,nombre:id.replaceAll('-',' '),abreSangre:['corazones-vinculados','ritual-jashin','transferencia-corporal','cuerpo-esporas','division-corporal','meteorito','organismo-acuatico'].includes(id)}));
 D.bestiasShinobi=[['shukaku','Shukaku · una cola'],['matatabi','Matatabi · dos colas'],['isobu','Isobu · tres colas'],['son-goku','Son Gokū · cuatro colas'],['kokuo','Kokuō · cinco colas'],['saiken','Saiken · seis colas'],['chomei','Chōmei · siete colas'],['gyuki','Gyūki · ocho colas'],['kurama','Kurama · nueve colas'],['juubi','Jūbi · receptáculo mayor'],['sora','Pseudohuésped residual (anime)']].map(([id,nombre])=>({id,nombre}));
 const herencias=[['fluyente','Cuerpo fluyente','Hidratación corporal; rayo especialmente peligroso.'],['mutable','Cuerpo mutable','Anatomía alterada por energía natural; requiere equilibrio y conlleva inestabilidad.'],['gemela','Gemelos de la misma carne','Dos cuerpos compatibles pueden integrarse sin crear turnos extra.'],['humo','Humo vivo','Transformación en humo, vulnerable a dispersión; exclusivo del anime.'],['detonacion','Detonación','Energía explosiva sin composición elemental canónica confirmada.'],['calorseco','Calor seco','Facultad de quemadura y deshidratación; no equivale a Ceniza de campaña.'],['magnetica','Magnetismo','Control de material preparado; no se impone una combinación de elementos no confirmada.'],['cristal','Cristal vivo','Cristalización y construcciones; exclusivo del anime.'],['onirica','Sueño corpóreo','Ilusiones hereditarias excepcionalmente peligrosas; exclusivo del anime.']];
@@ -36,12 +37,13 @@ for(const[id,nombre,etapas,trazos,niveles]of[
  if(!D.miradas.some(m=>m.id===id))D.miradas.push({id,nombre,real:nombre,linaje:id,etapas,trazos,niveles});
  if(!D.linajes.some(l=>l.id===id))D.linajes.push({id,nombre,alias:`Linaje del ${nombre.toLowerCase()}`,mirada:id,real:nombre,shinobi:true});
 }
+registrarKekkeiNaruto(D);
 // Ocho puertas: el antiguo séptimo era la puerta fatal. La migración conserva a quien ya la conocía.
 if(D.cerrojos.length===7){D.cerrojos[6]={n:7,nombre:'La conmoción',grado:9,da:'+4d6 al daño y crítico con 18 a 20; requiere un cuerpo capaz de soportarlo.',pg:16,cierre:'3 Agotamiento'};D.cerrojos.push({n:8,nombre:'La muerte',grado:11,da:'+4d6 adicionales al daño; no caes por daño ordinario mientras dure. No es inmunidad a efectos letales.',pg:0,cierre:'El usuario original muere al terminar salvo una intervención excepcional del DM.'});}
 for(const r of D.ramas)for(const k of ['lead','jugador'])if(r[k])r[k]=r[k].replaceAll('Siete Cerrojos','Ocho Cerrojos');
 const artefactos = {samehada:'Samehada',kubikiribocho:'Kubikiribōchō',hiramekarei:'Hiramekarei',kiba:'Kiba',shibuki:'Shibuki',nuibari:'Nuibari',kabutowari:'Kabutowari',kusanagi:'Kusanagi',gunbai:'Gunbai',bashosen:'Bashōsen',totsuka:'Espada de Totsuka',yata:'Espejo de Yata',benihisago:'Benihisago',kokinjo:'Kōkinjō',shichiseiken:'Shichiseiken',kohaku:'Kohaku no Jōhei','marioneta-kazekage':'Marioneta del Tercer Kazekage'};
 D.artefactosShinobi=Object.entries(artefactos).map(([id,nombre])=>({id,nombre,texto:'Artefacto excepcional del estudio, pp. 24, 32–33. Su adquisición, voluntad y conservación pertenecen a la historia. Sus acciones especiales exigen aprender las técnicas de la reliquia y pagar sus costes.'}));
-const definiciones=[...arts,...crafts,...eyesBlood,...thresholds,...addenda,...elements,...senju];
+const definiciones=[...arts,...crafts,...eyesBlood,...thresholds,...addenda,...elements,...senju,...TECS_KEKKEI];
 const ids=new Set();for(const s of definiciones){if(ids.has(s.id))throw Error(`Duplicada ${s.id}`);ids.add(s.id);}
 for(const s of definiciones){
  if(s.id==='cuerpo-mariposa')s.modo='mariposa';
@@ -89,6 +91,7 @@ for(const t of D.tecnicas){
   reparaciones.push(`${t.id}: división real de energía y límite conjunto de acciones`);
  }
 }
+vincularTecnicasKekkei(D);
 D.shinobi={version:1,nuevas:definiciones.length,base:401,estudio:'Enciclopedia_de_Jutsus_Naruto_y_Shippuden_Ilustrada.pdf',paginas:47,reparaciones:[...new Set([...(D.shinobi?.reparaciones??[]),...reparaciones])]};
 D.version=Math.max(7,Number(D.version)||0);
 const errores=validateCatalog(D);if(errores.length)throw Error(errores.join('\n'));writeCatalog(D);
@@ -117,7 +120,7 @@ const informe=[
  '- Cambio de mente deja de aplicar al objetivo el Aturdido que corresponde al fallo del usuario. Se sincronizan reacciones y mitad del daño con las actividades nativas. Las antiguas réplicas reciben reglas coherentes y reparto real; su número ya no aumenta gratuitamente al elevar el grado.','',
  '- El cultivo usa unidades de duración válidas de dnd5e. La regeneración de Verbe de un despertar consume el presupuesto limitado de recuperación breve; no permite energía infinita por turnos o descansos cortos. Se mantiene la progresión de Trazos de 2.10.','',
  '## Alcance del estudio y de la automatización','',
- 'Fuente principal: **Enciclopedia de Jutsus Naruto y Shippuden Ilustrada**, 47 páginas, junto al Atlas y manuales de Nimerios. Cada incorporación registra origen y página en su ficha y en REPERTORIO_SHINOBI.json. El estudio agrupa variantes y no es una transcripción exhaustiva verificada de los 720 episodios. Esta versión tampoco afirma contener cada variante de toda la franquicia. Los poderes exclusivos o ampliados por el anime se identifican en sus referencias. Tenseigan aparece en el estudio como contexto de The Last; no se inventa un árbol completo de facultades no documentadas allí. No se incorpora un catálogo de Boruto ni de videojuegos.','',
+ 'Fuente principal: **Enciclopedia de Jutsus Naruto y Shippuden Ilustrada**, 47 páginas, junto al Atlas y manuales de Nimerios. Cada incorporación registra origen y página en su ficha y en REPERTORIO_SHINOBI.json. El estudio agrupa variantes y no es una transcripción exhaustiva verificada de los 720 episodios. El estudio de 47 páginas es la referencia principal para Naruto/Shippuden, no un catálogo completo de toda la franquicia. Las entradas adicionales de Boruto, anime, películas, novelas y videojuegos se documentan por separado en docs/INVENTARIO_KEKKE_NARUTO.md y cada una conserva su medio y grado de certeza. No se presentan como manga-canon las facultades que proceden de material ampliado.','',
  'Los hiden son tradiciones enseñadas, no herencia biológica por defecto. Ojos, cuerpos modificados, sangre, contratos y reliquias tienen requisitos separados. Los rituales narrativos conservan una ficha útil y límites de mesa en lugar de prometer una automatización que no existe.','',
  'Las actividades nativas proporcionan ataques, salvaciones, daño o curación cuando corresponde; los efectos contienen sus cambios declarados. El DM confirma repeticiones de salvación, posiciones, cobertura, destrucción de escenarios, marcas, información, sacrificios y perfiles de aliados invocados. No se crean ejércitos, NPC, tokens, escenarios, turnos independientes ni material vendible ilimitado automáticamente. Las 17 reliquias se entregan como equipo identificado: sus capacidades se aprenden y pagan aparte; no sustituyen por sí solas toda la ficha de un arma.','',
  'Se requiere comprobación en **Foundry v13 y dnd5e 5.2.5** con los módulos de la campaña. Las pruebas locales y las de Windows cubren reglas, migraciones, presentación generada, estructura y actualizador; no equivalen a una partida real ni a instalación en el PC del autor.','',
