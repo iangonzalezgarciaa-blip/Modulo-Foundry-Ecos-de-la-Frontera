@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { asegurarHerenciaSenju } from "../scripts/linajes-shinobi.js";
+import { asegurarHerenciaSenju, tecnicaSanguineaVisible } from "../scripts/linajes-shinobi.js";
 import { SENJU_PROGRESION, SENJU_TECNICAS } from "../scripts/senju-kekkei.js";
 import { debePreguntarDadoVida, debePreguntarTiradaD20 } from "../scripts/soul-hit-die.js";
 import { accesoShinobi } from "../scripts/verbe-shinobi.js";
@@ -86,4 +86,13 @@ test("cada grado de Mokuton apunta a una técnica de catálogo funcional y acces
       assert.ok(Object.keys(t.item.system.activities ?? {}).length > 0, `${id} no tiene actividad nativa`);
     }
   }
+});
+
+
+test("las técnicas de sangre solo se muestran a quien cumple una de sus herencias", () => {
+  const tecnica = { id: "senju-demo", acceso: { herencias: ["Senju", "Savia en las venas"] } };
+  assert.equal(tecnicaSanguineaVisible(tecnica, "Senju"), true);
+  assert.equal(tecnicaSanguineaVisible(tecnica, "Savia en las venas"), true);
+  assert.equal(tecnicaSanguineaVisible(tecnica, "Sangre Antigua"), false);
+  assert.equal(tecnicaSanguineaVisible(tecnica, null), false);
 });
