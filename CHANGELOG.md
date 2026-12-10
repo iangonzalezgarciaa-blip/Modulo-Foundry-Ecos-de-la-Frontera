@@ -1,16 +1,32 @@
+## 3.90.4 — 2026-12-10
+
+- **Motor PF2e runtime v9:** añade adaptación individual de Trepador de árboles (Goblin): aplica velocidad de trepar de 10 pies como beneficio pasivo. La sinergia adicional con Trepador de cueva queda señalada para revisión porque depende de que ambas dotes estén en la ficha y de trepar árboles.
+- Prueba positiva de la velocidad base y prueba de que la parte condicional no se aplica automáticamente.
+- Formato local v3 sin cambios; la siguiente actualización fuerza la reimportación de compendios sin editar los JSON locales.
+## 3.90.3 — 2026-12-10
+
+- **Motor PF2e runtime v8:** las reglas Sense.darkvision que no incluyen una distancia explícita reciben una adaptación estándar de 60 pies en D&D 5e y quedan marcadas como parciales. Se mantiene la advertencia para que el DM confirme el alcance y la visión de los tokens.
+- Se conservan las exclusiones de sentidos distintos de visión en la oscuridad y de reglas condicionadas por predicados PF2e.
+- Los JSON locales continúan en formato v3; la actualización fuerza reimportación del compendio sin regenerar los archivos ni editarlos a mano.
+## 3.90.2 — 2026-12-10
+
+- **Motor PF2e runtime v7:** incorpora una receta conservadora para dotes pasivas sin Rule Elements que conceden explícitamente visión en la oscuridad permanente. Aplica visión oscura estándar de 60 pies en D&D 5e y deja constancia de la adaptación como parcial.
+- Excluye visión mayor, temporal o condicionada. Se añaden pruebas para los casos admitidos y rechazados.
+- El formato local JSON sigue en v3: la actualización fuerza la reimportación al cambiar el runtime, sin editar ni regenerar los archivos locales.
+
 ## 3.90.1 — 2026-12-10
 
-- **Moneda Antigua visible en la hoja:** se registra como denominación dnd5e «soul» para que el campo exista junto a las demás monedas y el interruptor «Repetir PG» pueda colocarse a su lado. No participa en conversiones.
-- **Repetición segura:** si el sistema no logra generar o publicar la nueva tirada después de aceptar el gasto, Ecos devuelve la Moneda Antigua y conserva el resultado original.
-- **Pruebas de integración ampliadas:** se cubren el método nativo de subida de nivel, aceptación y rechazo, guardas por tipo de actor, ausencia de saldo, instalación idempotente, reembolso y comportamiento del interruptor en la hoja.
+- **Corrección de compatibilidad con dnd5e 6.0.6:** el motor usa las rutas modernas `.roll.bonus`, `movement.speeds` y `senses.ranges` desde D&D5e 6.0, no solo desde 6.1. Las rutas anteriores se mantienen para dnd5e 5.2.x.
+- Se agregan pruebas específicas de 6.0.6 para bonificadores de habilidades, salvaciones globales y por característica, iniciativa, velocidad y visión en la oscuridad. El motor runtime se incrementa a 6 y fuerza la reimportación de compendios al actualizar el módulo.
+- El formato de exportación local permanece en v3: no hace falta regenerar los JSON de PF2e que ya están en la carpeta Data.
 
 ## 3.90.0 — 2026-12-10
 
-- **Herencia Senju:** se incorpora como linaje shinobi no divino, separado de «Savia en las venas». Su concesión no regala Mokuton, Modo Sabio de Hashirama ni técnicas específicas.
-- **Moneda Antigua al subir de nivel:** cada PJ puede activar «Repetir PG» junto al saldo de monedas. Al subir de nivel, la tirada de PG pregunta si se quiere gastar una moneda y repetirla, incluso cuando el resultado original ya era bueno. El nuevo resultado sustituye al anterior; rechazar conserva la tirada original.
-- El interruptor comienza apagado y la moneda solo se consume tras confirmar. Se permite un único intento adicional por tirada y no se altera el uso de Dados de Golpe durante descansos.
-- Validación automatizada: 565 pruebas Node superadas y flujo de CI completo. Sigue pendiente la comprobación funcional dentro de una partida real de Foundry.
-
+- **Adaptador PF2e→D&D 5e, exportación local v3 y motor runtime v4:** las reglas de adaptación se recalculan al importar los compendios. Una nueva versión del módulo puede mejorar dotes ya exportadas sin editar ni regenerar los JSON locales.
+- Se automatizan solo reglas pasivas inequívocas: bonificadores no tipados, competencia/pericia de habilidades, velocidades, vuelo igual a la velocidad a pie, PG adicionales por nivel, sentidos con alcance explícito, tamaño e inmunidades de condición compatibles. Las aproximaciones se marcan como parciales; las reglas contextuales o no equivalentes siguen pendientes.
+- El motor selecciona rutas Active Effect compatibles con dnd5e 5.2.x, 6.0.x y 6.1+. Se separan la versión del formato JSON local y la versión del motor runtime para forzar reimportaciones sin reconvertir los packs.
+- **Auditoría local real:** snapshot de 2.874 dotes generado desde la instalación PF2e del autor y resumen de mecánicas detectadas. Los textos originales de Paizo permanecen fuera del repositorio; `.gitignore` protege las exportaciones locales.
+- Se añaden pruebas unitarias JavaScript para las reglas runtime, la idempotencia, las rutas por versión y las mecánicas que deben quedar manuales. La automatización parcial no certifica compatibilidad completa: sigue pendiente la revisión individual y la prueba dentro de Foundry.
 ## 3.89.0 — 2026-12-06
 
 - **Auditoría completa de las 235 técnicas originales de grado 0 y 1:** se reescribieron efectos confusos, se aclararon disparadores, salvaciones, alcance, duración, límites, concentración y mejoras. Las tarjetas de elección muestran ahora el efecto completo y las etiquetas de requisitos visibles para el jugador.

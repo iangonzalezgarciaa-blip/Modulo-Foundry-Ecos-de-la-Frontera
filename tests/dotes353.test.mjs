@@ -30,7 +30,9 @@ test('3.53 · requisitos: competencia, pericia, nivel, característica y dotes p
     conocidas: new Map([['lesser enhance venom', 'Veneno mejorado menor']]), dotesTomadas: new Set() };
   assert.deepEqual(D.revisarRequisitos({ pericias: [{ skill: 'ath', rango: 1 }] }, ctx).faltan, []);
   assert.match(D.revisarRequisitos({ pericias: [{ skill: 'ath', rango: 2 }] }, ctx).faltan[0], /pericia en Atletismo/);
-  assert.match(D.revisarRequisitos({ pericias: [{ skill: 'ste', rango: 3 }] }, ctx).faltan[0], /nivel 7/);
+  const maestro = D.revisarRequisitos({ pericias: [{ skill: 'ste', rango: 3 }] }, ctx);
+  assert.deepEqual(maestro.faltan, []); // Maestro PF2e no inventa un requisito de nivel 7 en D&D.
+  assert.match(maestro.dudas[0], /maestro/); // La equivalencia con Pericia se confirma con el DM.
   assert.deepEqual(D.revisarRequisitos({ pericias: [{ skill: 'crafting', rango: 1 }] }, ctx).faltan, []);
   assert.match(D.revisarRequisitos({ car: { str: 16 } }, ctx).faltan[0], /Fuerza 16/);
   assert.match(D.revisarRequisitos({ otros: ['Lesser Enhance Venom'] }, ctx).faltan[0], /Veneno mejorado menor/);

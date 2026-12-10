@@ -5,8 +5,16 @@ on:
     branches: [main]
     paths:
       - module.json
+      - package.json
+      - CHANGELOG.md
+      - scripts/**
+      - styles/**
+      - data/**
+      - assets/**
+      - templates/**
+      - lang/**
+      - tools/**
       - .github/workflows/release.yml
-      - tools/publish-release.cjs
   workflow_dispatch:
 
 permissions:
@@ -21,24 +29,70 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Preparar versión y manifiestos
+        id: prepare
+        run: |
+          git fetch origin main --tags --force
+          git checkout -B main origin/main
+          node tools/prepare-release-version.cjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add module.json package.json tools/text-baseline.json CHANGELOG.md docs/COBERTURA_CATALOGO.md docs/PRUEBAS_REALES_3.4.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(release): preparar versión automática para Foundry [skip ci]"
+            git push origin HEAD:main
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - run: npm run catalog:expand
+        if: steps.prepare.outputs.release == 'true'
+      - run: npm run test:pf2e
+        if: steps.prepare.outputs.release == 'true'
       - run: npm test
+        if: steps.prepare.outputs.release == 'true'
       - run: npm run check
+        if: steps.prepare.outputs.release == 'true'
       - run: npm run docs:catalog
+        if: steps.prepare.outputs.release == 'true'
       - run: npm run balance
+        if: steps.prepare.outputs.release == 'true'
       - run: npm run ui:preview
+        if: steps.prepare.outputs.release == 'true'
       - run: npm run audit:text
+        if: steps.prepare.outputs.release == 'true'
       - run: npm run audit:balance
+        if: steps.prepare.outputs.release == 'true'
       - run: git diff --exit-code -- data/verbe.txt data/reliquias.txt docs/ ':(exclude)docs/preview/interfaz.html'
+        if: steps.prepare.outputs.release == 'true'
       - run: npm run package
+        if: steps.prepare.outputs.release == 'true'
+      - name: Guardar el paquete versionado en main
+        id: package
+        if: steps.prepare.outputs.release == 'true'
+        env:
+          RELEASE_VERSION: ${{ steps.prepare.outputs.version }}
+        run: |
+          git add "releases/ecos-frontera-${RELEASE_VERSION}.zip"
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(release): adjuntar paquete v${RELEASE_VERSION} [skip ci]"
+            git push origin HEAD:main
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Comprobar el paquete versionado
+        if: steps.prepare.outputs.release == 'true'
         run: git diff --exit-code -- releases/
       - name: Publicar notas y ZIP
+        if: steps.prepare.outputs.release == 'true'
         uses: actions/github-script@v7
+        env:
+          RELEASE_COMMIT_SHA: ${{ steps.package.outputs.sha }}
         with:
           script: |
             const publicar = require('./tools/publish-release.cjs');
-            await publicar({ github, context, core });
+            const releaseContext = { ...context, sha: process.env.RELEASE_COMMIT_SHA || context.sha };
+            await publicar({ github, context: releaseContext, core });

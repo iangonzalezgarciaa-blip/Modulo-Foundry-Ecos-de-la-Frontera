@@ -13,11 +13,577 @@ export const PACKS = {
   razas: { name: "ecos-razas-pf2e", label: "Especies y herencias de PF2e (Ecos)", ruta: "ecos-pf2e/razas-dnd5e.json", clave: "razas" },
   objetos: { name: "ecos-objetos-pf2e", label: "Objetos de PF2e (Ecos)", ruta: "ecos-pf2e/objetos-dnd5e.json", clave: "objetos" }
 };
-const VERSION_IMPORTADOR = 1;
+// Incrementar VERSION_IMPORTADOR_PF2E para forzar la reimportación en la siguiente actualización del módulo.
+export const VERSION_DATOS_PF2E = 3;
+export const VERSION_IMPORTADOR_PF2E = 14;
+const VERSION_IMPORTADOR = VERSION_IMPORTADOR_PF2E;
+const VERSION_DATOS = VERSION_DATOS_PF2E;
 const CATEGORIA = { general: "Generales", skill: "De habilidad", ancestry: "De ascendencia", class: "De clase" };
 const CLASE_ES = { barbarian: "Bárbaro", bard: "Bardo", paladin: "Paladín", cleric: "Clérigo", druid: "Druida", fighter: "Guerrero", monk: "Monje",
   ranger: "Explorador", rogue: "Pícaro", sorcerer: "Hechicero", wizard: "Mago", warlock: "Brujo" };
 const lista = x => Array.from(x?.contents ?? x ?? []);
+
+/**
+ * Motor de adaptación D&D ejecutado al importar.
+ * Separa el formato de exportación local de la versión del motor: una actualización
+ * del módulo puede recalcular las dotes exportadas sin editar ni regenerar los JSON.
+ */
+const HABILIDADES_PF2E_DND = {
+  acrobatics: "acr", arcana: "arc", athletics: "ath", deception: "dec",
+  intimidation: "itm", medicine: "med", nature: "nat",
+  performance: "prf", religion: "rel", stealth: "ste", survival: "sur",
+  perception: "prc"
+};
+const HABILIDADES_PF2E_AMBIGUAS = {
+  diplomacy: "Diplomacia", society: "Sociedad",
+  occultism: "Ocultismo", thievery: "Latrocinio"
+};
+const SALVACIONES_PF2E_DND = { fortitude: "con", reflex: "dex", will: "wis" };
+const INMUNIDADES_CONDICION_DND = {
+  paralyzed: "paralyzed", blinded: "blinded", deafened: "deafened",
+  frightened: "frightened", stunned: "stunned", restrained: "restrained",
+  grabbed: "grappled", grappled: "grappled", prone: "prone",
+  unconscious: "unconscious", petrified: "petrified"
+};
+const TAMANOS_PF2E_DND = {
+  tiny: "tiny", small: "sm", sm: "sm", medium: "med", med: "med",
+  large: "lg", lg: "lg", huge: "huge", gargantuan: "grg", grg: "grg"
+};
+
+function numeroPF2e(valor) {
+  if (typeof valor === "number" && Number.isFinite(valor)) return valor;
+  if (typeof valor === "string" && /^-?\d+(?:\.\d+)?$/.test(valor.trim())) return Number(valor);
+  return null;
+}
+function tienePredicadoPF2e(regla) {
+  return Array.isArray(regla?.predicate) ? regla.predicate.length > 0 : Boolean(regla?.predicate);
+}
+function selectoresPF2e(regla) {
+  const raw = regla?.selector ?? regla?.selectors ?? [];
+  return Array.isArray(raw) ? raw : [raw];
+}
+function versionSistemaDnd5e(version) {
+  const m = String(version ?? "6.0.6").match(/^(\d+)\.(\d+)/);
+  return { mayor: m ? Number(m[1]) : 6, menor: m ? Number(m[2]) : 0 };
+}
+function claveFlatModifierPF2e(selector, versionDnd5e) {
+  const { mayor, menor } = versionSistemaDnd5e(versionDnd5e);
+  const dnd6 = mayor >= 6;
+  const rollFields = mayor >= 6;
+  if (HABILIDADES_PF2E_DND[selector]) {
+    const abbr = HABILIDADES_PF2E_DND[selector];
+    return rollFields
+      ? "system.skills." + abbr + ".roll.bonus"
+      : "system.skills." + abbr + ".bonuses.check";
+  }
+  if (selector === "skill-check") return rollFields
+    ? "system.rolls.ability.skill.bonus" : "system.bonuses.abilities.skill";
+  if (selector === "check") return rollFields
+    ? "system.rolls.ability.check.bonus" : "system.bonuses.abilities.check";
+  if (selector === "saving-throw") return rollFields
+    ? "system.rolls.ability.save.bonus" : "system.bonuses.abilities.save";
+  if (SALVACIONES_PF2E_DND[selector]) {
+    const abbr = SALVACIONES_PF2E_DND[selector];
+    return rollFields
+      ? "system.abilities." + abbr + ".save.roll.bonus"
+      : "system.abilities." + abbr + ".bonuses.save";
+  }
+  if (selector === "ac") return "system.attributes.ac.bonus";
+  if (selector === "initiative") return rollFields
+    ? "system.attributes.init.roll.bonus" : "system.attributes.init.bonus";
+  const movimiento = {
+    "land-speed": "walk", "fly-speed": "fly", "swim-speed": "swim",
+    "climb-speed": "climb", "burrow-speed": "burrow"
+  }[selector];
+  if (movimiento) return dnd6
+    ? "system.attributes.movement.speeds." + movimiento
+    : "system.attributes.movement." + movimiento;
+  return null;
+}
+const DANOS_STRIKE_PF2E_DND = Object.freeze({
+  acid: "acid", bludgeoning: "bludgeoning", piercing: "piercing", slashing: "slashing",
+  cold: "cold", fire: "fire", electricity: "lightning", sonic: "thunder",
+  vitality: "radiant", positive: "radiant", void: "necrotic", negative: "necrotic",
+  spirit: "force", force: "force", mental: "psychic", poison: "poison"
+});
+const NOMBRES_STRIKE_PF2E = Object.freeze({
+  tail: "Cola", jaws: "Mordisco", bite: "Mordisco", claw: "Garras",
+  fangs: "Colmillos", horn: "Cuerno", nectar: "Néctar", thorns: "Espinas"
+});
+function convertirStrikePF2e(regla) {
+  if (regla.fist === true) {
+    return { ok: false, mensaje: "Strike PF2e de puño: se conserva el Golpe desarmado nativo de D&D; no se crea un segundo ataque." };
+  }
+  if (regla.category !== "unarmed") {
+    return { ok: false, mensaje: "Strike PF2e: solo se automatizan ataques desarmados simples; las categorías de arma requieren una conversión de arma D&D." };
+  }
+  if (regla.range || regla.options || regla.alternate || regla.variants) {
+    return { ok: false, mensaje: "Strike PF2e con alcance, opción o variante: requiere una actividad de ataque D&D configurada específicamente." };
+  }
+  const rasgos = Array.isArray(regla.traits) ? regla.traits.map(x => String(x).toLowerCase()) : [];
+  const extras = rasgos.filter(x => x !== "unarmed");
+  if (extras.length) {
+    return { ok: false, mensaje: "Strike PF2e contiene rasgos especiales (" + extras.join(", ") + ") sin equivalencia automática fiel en D&D." };
+  }
+  const base = regla.damage?.base;
+  const dados = numeroPF2e(base?.dice);
+  const denominacion = Number.parseInt(String(base?.die ?? "").replace(/^d/i, ""), 10);
+  const tipo = DANOS_STRIKE_PF2E_DND[String(base?.damageType ?? "").toLowerCase()];
+  if (!Number.isInteger(dados) || dados < 1 || dados > 20 ||
+      ![4, 6, 8, 10, 12].includes(denominacion) || !tipo) {
+    return { ok: false, mensaje: "Strike PF2e: fórmula o tipo de daño sin una equivalencia estática segura en D&D." };
+  }
+  const slug = String(regla.slug ?? regla.baseType ?? "").toLowerCase();
+  return {
+    ok: true, slug,
+    nombre: NOMBRES_STRIKE_PF2E[slug] ?? "Ataque natural",
+    dados, denominacion, tipo,
+    automatico: "Ataque desarmado: " + (NOMBRES_STRIKE_PF2E[slug] ?? "ataque natural") +
+      " · " + dados + "d" + denominacion + " " + tipo + " + modificador de Fuerza"
+  };
+}
+
+/** Traduce únicamente reglas pasivas cuyo significado se puede conservar en D&D. */
+export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e = globalThis.game?.system?.version ?? "6.0.6") {
+  const cambios = new Map();
+  const automaticos = [];
+  const pendientes = [];
+  const strikes = [];
+  const sumar = (key, mode, value) => {
+    const id = key + "|" + mode;
+    const previo = cambios.get(id);
+    if (!previo) {
+      cambios.set(id, { key, mode, value, priority: 20 });
+      return;
+    }
+    if (mode === 2 && typeof value === "number" && typeof previo.value === "number") previo.value += value;
+    else if (mode === 4 && typeof value === "number" && typeof previo.value === "number") previo.value = Math.max(previo.value, value);
+    else if (mode === 5) previo.value = value;
+  };
+  const pendiente = mensaje => pendientes.push(mensaje);
+
+  if (!Array.isArray(reglas) || reglas.length === 0) {
+    return { cambios: [], automaticos, pendientes: ["La fuente no contiene Rule Elements que se puedan automatizar con seguridad."], strikes };
+  }
+
+  for (const regla of reglas) {
+    if (!regla || typeof regla !== "object" || Array.isArray(regla)) {
+      pendiente("Rule Element PF2e no reconocido.");
+      continue;
+    }
+    const key = String(regla.key ?? "sin clave");
+
+    if (accionFuente !== "passive") {
+      pendiente("Regla PF2e " + key + " vinculada a una activación: no se aplica como efecto permanente.");
+      continue;
+    }
+    if (tienePredicadoPF2e(regla)) {
+      if (key === "Strike") {
+        pendiente("Strike PF2e condicionado por predicados: el ataque solo existe bajo una condición PF2e que debe rediseñarse expresamente para D&D.");
+      } else {
+        pendiente("Regla PF2e " + key + " condicionada por predicados PF2e: requiere una adaptación contextual.");
+      }
+      continue;
+    }
+
+    if (key === "Strike") {
+      const resultadoStrike = convertirStrikePF2e(regla);
+      if (resultadoStrike.ok) {
+        strikes.push(resultadoStrike);
+        automaticos.push(resultadoStrike.automatico);
+      } else {
+        pendiente(resultadoStrike.mensaje);
+      }
+      continue;
+    }
+
+    if (key === "FlatModifier") {
+      if (regla.type && regla.type !== "untyped") {
+        pendiente("Bonificador PF2e tipado (" + regla.type + "): su acumulación no equivale a un bonificador plano de D&D.");
+        continue;
+      }
+      if (regla.critical || regla.damageType || regla.damageCategory) {
+        pendiente("FlatModifier ligado a daño crítico o daño especial: requiere una actividad D&D específica.");
+        continue;
+      }
+      const ss = selectoresPF2e(regla).map(x => String(x ?? ""));
+      const ambiguos = ss.filter(s => HABILIDADES_PF2E_AMBIGUAS[s]);
+      if (ambiguos.length) {
+        pendiente("Habilidad PF2e sin equivalencia directa para automatización D&D: " +
+          ambiguos.map(s => HABILIDADES_PF2E_AMBIGUAS[s]).join(", ") +
+          ". Requiere adaptación individual; no se aplica ningún bonificador automático.");
+        continue;
+      }
+      const selectorHPNivel = ss.length === 1 && ss[0] === "hp" && String(regla.value).replace(/\s+/g, "") === "@actor.level";
+      if (selectorHPNivel) {
+        sumar("system.attributes.hp.bonuses.level", 2, 1);
+        automaticos.push("+1 PG máximo por nivel de personaje");
+        continue;
+      }
+      const valor = numeroPF2e(regla.value);
+      if (valor === null) {
+        pendiente("FlatModifier PF2e dinámico o no numérico: requiere una fórmula D&D revisada.");
+        continue;
+      }
+      const destinos = ss.map(selector => ({ selector, key: claveFlatModifierPF2e(selector, versionDnd5e) }));
+      const validos = destinos.filter(x => x.key);
+      const desconocidos = destinos.filter(x => !x.key).map(x => x.selector);
+      if (!validos.length) {
+        pendiente("Selector FlatModifier PF2e sin equivalencia inequívoca en D&D: " + ss.join(", "));
+        continue;
+      }
+      for (const destino of validos) {
+        sumar(destino.key, 2, valor);
+        automaticos.push((valor >= 0 ? "+" : "") + valor + " en " + destino.selector);
+      }
+      if (desconocidos.length) {
+        pendiente("Se omitieron selectores FlatModifier PF2e sin equivalencia D&D: " + desconocidos.join(", "));
+      }
+      continue;
+    }
+
+    if (key === "ActiveEffectLike") {
+      const m = String(regla.path ?? "").match(/^system\.skills\.([a-z-]+)\.rank$/);
+      const rango = numeroPF2e(regla.value);
+      const nombreAmbiguo = m ? HABILIDADES_PF2E_AMBIGUAS[m[1]] : null;
+      const habilidad = m ? HABILIDADES_PF2E_DND[m[1]] : null;
+      if (nombreAmbiguo) {
+        pendiente("Habilidad PF2e sin equivalencia directa para automatización D&D: " + nombreAmbiguo +
+          ". Requiere adaptación individual; no se concede competencia ni pericia automática.");
+        continue;
+      }
+      if (regla.mode !== "upgrade" || !habilidad || rango === null || rango < 1 || rango > 4) {
+        pendiente("ActiveEffectLike PF2e no corresponde a una mejora simple de competencia en una habilidad D&D.");
+        continue;
+      }
+      // PF2e: entrenado=1, experto=2, maestro=3, legendario=4.
+      // D&D: competente=1, pericia=2. Los rangos superiores se reducen a pericia.
+      const competencia = rango === 1 ? 1 : 2;
+      sumar("system.skills." + habilidad + ".value", 4, competencia);
+      automaticos.push((competencia === 1 ? "Competencia en " : "Pericia en ") + m[1]);
+      continue;
+    }
+
+    if (key === "BaseSpeed") {
+      const { mayor } = versionSistemaDnd5e(versionDnd5e);
+      const selector = String(regla.selector ?? "");
+      const tipo = ({
+        land: "walk", walk: "walk", "land-speed": "walk",
+        fly: "fly", "fly-speed": "fly",
+        swim: "swim", "swim-speed": "swim",
+        climb: "climb", "climb-speed": "climb",
+        burrow: "burrow", "burrow-speed": "burrow"
+      })[selector];
+      const ruta = mayor >= 6 ? "system.attributes.movement.speeds." : "system.attributes.movement.";
+      const valor = numeroPF2e(regla.value);
+      const dinamicoEsVelocidadPie = String(regla.value ?? "").replace(/\s+/g, "") === "@actor.system.movement.speeds.land.value";
+      if (!tipo || (valor === null && !dinamicoEsVelocidadPie) || (valor !== null && valor < 0)) {
+        pendiente("BaseSpeed PF2e con tipo o valor dinámico no reconocido: definir la velocidad D&D manualmente.");
+        continue;
+      }
+      const valorDnd = dinamicoEsVelocidadPie
+        ? (mayor >= 6 ? "@attributes.movement.speed" : "@attributes.movement.walk")
+        : valor;
+      sumar(ruta + tipo, 4, valorDnd);
+      automaticos.push(dinamicoEsVelocidadPie
+        ? "Velocidad " + tipo + " igual a la velocidad a pie"
+        : "Velocidad " + ({ walk: "a pie", fly: "de vuelo", swim: "de nado", climb: "de trepar", burrow: "de excavación" })[tipo] + " " + valor + " pies");
+      continue;
+    }
+
+    if (key === "Sense") {
+      if (regla.selector !== "darkvision") {
+        pendiente("Sentido PF2e (" + String(regla.selector ?? "sin selector") + "): no tiene equivalencia exacta automatizable en D&D.");
+        continue;
+      }
+      const rango = numeroPF2e(regla.range);
+      const rangoExplicito = rango !== null && rango > 0;
+      const pies = rangoExplicito ? rango : 60;
+      const { mayor } = versionSistemaDnd5e(versionDnd5e);
+      const ruta = mayor >= 6
+        ? "system.attributes.senses.ranges.darkvision"
+        : "system.attributes.senses.darkvision";
+      sumar(ruta, 4, pies);
+      automaticos.push("Visión en la oscuridad " + pies + " pies" + (rangoExplicito ? "" : " (adaptación estándar D&D)"));
+      if (!rangoExplicito) {
+        pendiente("PF2e no indica un alcance numérico para esta visión en la oscuridad; Ecos adopta 60 pies como estándar D&D 5e. El DM puede ajustar el alcance según la especie y la campaña.");
+      }
+      pendiente("La ficha registra la visión en la oscuridad, pero la configuración de visión del token debe comprobarse en Foundry.");
+      continue;
+    }
+
+    if (key === "CreatureSize") {
+      const tamano = TAMANOS_PF2E_DND[String(regla.value ?? "").toLowerCase()];
+      if (!tamano) {
+        pendiente("CreatureSize PF2e sin tamaño equivalente reconocido en D&D.");
+        continue;
+      }
+      sumar("system.traits.size", 5, tamano);
+      automaticos.push("Tamaño " + ({ tiny: "Diminuto", sm: "Pequeño", med: "Mediano", lg: "Grande", huge: "Enorme", grg: "Gargantuesco" })[tamano]);
+      if (regla.reach?.override !== undefined) {
+        pendiente("La dote PF2e también modifica el alcance de las criaturas; el alcance D&D requiere una regla específica.");
+      }
+      if (regla.resizeEquipment) {
+        pendiente("La dote PF2e redimensiona equipo; D&D no tiene una conversión automática equivalente.");
+      }
+      continue;
+    }
+
+    if (key === "Immunity") {
+      const tipos = Array.isArray(regla.type) ? regla.type : [regla.type];
+      const reconocidos = tipos.map(x => INMUNIDADES_CONDICION_DND[String(x ?? "").toLowerCase()]);
+      if (!tipos.length || reconocidos.some(x => !x)) {
+        pendiente("Inmunidad PF2e incluye estados sin equivalencia exacta en D&D: " + tipos.join(", "));
+      }
+      for (const estado of [...new Set(reconocidos.filter(Boolean))]) {
+        sumar("system.traits.ci.value", 2, estado);
+        automaticos.push("Inmunidad a " + estado);
+      }
+      continue;
+    }
+
+    pendiente("Regla PF2e " + key + ": requiere una adaptación D&D específica.");
+  }
+
+  return {
+    cambios: [...cambios.values()].filter(c => c.value !== 0),
+    automaticos: [...new Set(automaticos)],
+    pendientes: [...new Set(pendientes)],
+    strikes
+  };
+}
+
+function actividadStrikeDnd5e(strike, documento, indice) {
+  const fuente = documento.flags?.["ecos-frontera"]?.pf2e?.id ?? documento._id ?? documento.name;
+  const idBase = String(fuente).replace(/[^a-z0-9]/gi, "").toLowerCase().slice(-10);
+  const id = ("stk" + idBase + Number(indice + 1).toString(16).padStart(3, "0")).slice(0, 16).padEnd(16, "0");
+  return {
+    _id: id,
+    type: "attack",
+    sort: 0,
+    name: "Ataque natural · " + strike.nombre,
+    activation: { type: "action", value: 1, override: false, condition: "" },
+    consumption: { targets: [], scaling: { allowed: false, max: "" }, spellSlot: false },
+    description: {
+      chatFlavor: "Ataque desarmado adaptado de un Strike pasivo de PF2e. Usa el modificador de Fuerza para el daño; aplica las reglas de ataque desarmado de D&D."
+    },
+    duration: { units: "inst", override: false },
+    effects: [],
+    range: { override: false },
+    target: {
+      prompt: false,
+      template: { contiguous: false, units: "ft" },
+      affects: { choice: false },
+      override: false
+    },
+    uses: { spent: 0, recovery: [], max: "" },
+    attack: {
+      critical: { threshold: null },
+      flat: false,
+      type: { value: "melee", classification: "unarmed" },
+      ability: "str",
+      bonus: ""
+    },
+    damage: {
+      critical: { bonus: "" },
+      includeBase: false,
+      parts: [{
+        number: strike.dados,
+        denomination: strike.denominacion,
+        bonus: "@mod",
+        types: [strike.tipo],
+        custom: { enabled: false, formula: "" },
+        scaling: { mode: "", number: null, formula: "" }
+      }]
+    }
+  };
+}
+
+/**
+ * Recalcula la adaptación justo antes de importar.
+ * Los documentos locales conservan las reglas originales de PF2e como metadatos,
+ * por lo que las mejoras publicadas del motor sirven sin editar los JSON locales.
+ */
+function textoPlanoPF2e(html) {
+  return String(html ?? "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&amp;/gi, "&").replace(/&nbsp;/gi, " ").replace(/&quot;/gi, '"')
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/\s+/g, " ").trim();
+}
+
+/**
+ * Recetas conservadoras para beneficios pasivos de dotes que no tienen Rule Elements.
+ * No se deduce la mecánica de una similitud vaga: cada patrón debe expresar el beneficio.
+ */
+function recetaTextoSinReglasPF2e(documento, adaptacion, versionDnd5e) {
+  if (adaptacion?.accionFuente !== "passive") return null;
+  if (Array.isArray(adaptacion?.reglasFuente) && adaptacion.reglasFuente.length) return null;
+
+  const texto = textoPlanoPF2e(documento.system?.description?.value);
+  const requisitos = textoPlanoPF2e(documento.system?.requirements);
+  const idFuente = documento.flags?.["ecos-frontera"]?.pf2e?.id;
+  if (idFuente === "XYtnVNKt6uPcRrdH"
+      && /obtienes una velocidad de ascenso de 10 pies/.test(texto)) {
+    const { mayor } = versionSistemaDnd5e(versionDnd5e);
+    const ruta = mayor >= 6
+      ? "system.attributes.movement.speeds.climb"
+      : "system.attributes.movement.climb";
+    return {
+      cambios: [{ key: ruta, mode: 4, value: 10, priority: 20 }],
+      automaticos: ["Velocidad de trepar 10 pies (Trepador de árboles goblin)"],
+      pendientes: [
+        "La mejora adicional de Trepador de árboles cuando también posees Trepador de cueva —velocidad terrestre al trepar árboles— depende de otra dote y de la situación concreta; no se aplica automáticamente."
+      ]
+    };
+  }
+  if (!/\bobtienes vision en(?: la)? oscuridad\b/.test(texto)) return null;
+
+  // No convertir visión mayor, temporal o condicionada como si fuera una aptitud permanente.
+  const condicionada = [
+    /\bvision en la oscuridad mayor\b/,
+    /\bmayor vision en la oscuridad\b/,
+    /\bdurante (?:1|un) minuto\b/,
+    /\bhasta (?:el|tu) (?:proximo|siguiente|proximo turno|comienzo|final)\b/,
+    /\bsi (?:ya|aun|todavia)\b/,
+    /\bsi tu ascendencia\b/,
+    /\bsi no tienes\b/,
+    /\bpuedes obtener vision en la oscuridad\b/
+  ].some(p => p.test(texto));
+  if (condicionada || /\bvision en la oscuridad\b/.test(requisitos)) return null;
+
+  const { mayor } = versionSistemaDnd5e(versionDnd5e);
+  const key = mayor >= 6
+    ? "system.attributes.senses.ranges.darkvision"
+    : "system.attributes.senses.darkvision";
+  return {
+    cambios: [{ key, mode: 4, value: 60, priority: 20 }],
+    automaticos: ["Visión en la oscuridad permanente · adaptación estándar de 60 pies"],
+    pendientes: [
+      "PF2e concede visión en la oscuridad sin indicar alcance numérico; Ecos adopta 60 pies como estándar D&D 5e. El DM puede ajustar el alcance según la especie y la campaña.",
+      "Comprobar la visión del token en Foundry tras importar la dote."
+    ]
+  };
+}
+
+export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.system?.version ?? "6.0.6") {
+  if (!documento || documento.type !== "feat") return documento;
+  const clonar = globalThis.foundry?.utils?.deepClone ?? (x => JSON.parse(JSON.stringify(x)));
+  const clon = clonar(documento);
+  const meta = clon.flags?.["ecos-frontera"]?.pf2e;
+  if (!meta?.adaptacion) return clon;
+
+  const adaptacion = meta.adaptacion;
+  const reglas = Array.isArray(adaptacion.reglasFuente) ? adaptacion.reglasFuente : [];
+  const motorBase = cambiosReglasPF2e(reglas, adaptacion.accionFuente ?? "passive", versionDnd5e);
+  const recetaTexto = recetaTextoSinReglasPF2e(clon, adaptacion, versionDnd5e);
+  const motor = recetaTexto
+    ? {
+        cambios: [...motorBase.cambios, ...recetaTexto.cambios],
+        automaticos: [...motorBase.automaticos, ...recetaTexto.automaticos],
+        strikes: motorBase.strikes,
+        pendientes: [
+          ...motorBase.pendientes.filter(p => !p.startsWith("La fuente no contiene Rule Elements")),
+          ...recetaTexto.pendientes
+        ]
+      }
+    : motorBase;
+
+  // Reemplaza solo las actividades generadas por el motor anterior; no duplica ataques al reimportar.
+  const actividades = { ...(clon.system?.activities ?? {}) };
+  for (const id of adaptacion.runtimeActivityIds ?? []) delete actividades[id];
+  const runtimeActivityIds = [];
+  for (const [i, strike] of (motor.strikes ?? []).entries()) {
+    const actividad = actividadStrikeDnd5e(strike, clon, i);
+    actividades[actividad._id] = actividad;
+    runtimeActivityIds.push(actividad._id);
+  }
+  clon.system.activities = actividades;
+  adaptacion.runtimeActivityIds = runtimeActivityIds;
+
+  // Sustituye únicamente los Active Effects que generó este adaptador.
+  clon.effects = (clon.effects ?? []).filter(e =>
+    !e.flags?.["ecos-frontera"]?.pf2e?.adaptacion && !e.flags?.["ecos-frontera"]?.pf2e?.adaptadorRuntime
+  );
+  if (motor.cambios.length) {
+    const eid = ("pf2e" + String(clon._id ?? clon.name).replace(/[^a-z0-9]/gi, "").toLowerCase()).slice(0, 16).padEnd(16, "0");
+    clon.effects.push({
+      _id: eid,
+      name: "Adaptación D&D · " + clon.name,
+      img: clon.img ?? "icons/svg/aura.svg",
+      disabled: false,
+      transfer: true,
+      changes: motor.cambios,
+      duration: {},
+      description: "<p>Efectos pasivos traducidos por el motor de compatibilidad PF2e→D&D de Ecos.</p>",
+      flags: { "ecos-frontera": { pf2e: { adaptadorRuntime: VERSION_IMPORTADOR_PF2E, automaticos: motor.automaticos } } }
+    });
+  }
+
+  const antiguasPendientes = (adaptacion.pendientes ?? []).filter(p =>
+    !/^Regla PF2e (ActiveEffectLike|BaseSpeed|Sense|CreatureSize|Immunity|FlatModifier|Strike): sin conversión automática\.?$/.test(p)
+    && !/^Bonificador PF2e tipado/.test(p)
+    && !/^Modificador PF2e/.test(p)
+    && !/^La fuente no contiene Rule Elements/.test(p)
+  );
+  adaptacion.automaticos = motor.automaticos;
+  adaptacion.pendientes = [...new Set([...antiguasPendientes, ...motor.pendientes])];
+  adaptacion.versionMotor = VERSION_IMPORTADOR_PF2E;
+  const tieneEfectosAutomaticos = motor.cambios.length > 0 || (motor.strikes?.length ?? 0) > 0;
+  adaptacion.estado = tieneEfectosAutomaticos
+    ? (adaptacion.pendientes.length ? "parcial" : "automatica")
+    : "manual";
+
+  const descripcion = clon.system?.description?.value;
+  if (typeof descripcion === "string") {
+    const estado = tieneEfectosAutomaticos
+      ? (adaptacion.pendientes.length
+        ? "Foundry aplica automáticamente solo: " + motor.automaticos.join("; ") + ". El DM todavía debe resolver: " + adaptacion.pendientes.join("; ") + ". "
+        : "Foundry aplica automáticamente: " + motor.automaticos.join("; ") + ". ")
+      : "Foundry no aplica automáticamente el beneficio mecánico de esta dote. El DM debe resolverla según la descripción adaptada. ";
+    clon.system.description.value = descripcion.replace(
+      /Foundry (?:aplica automáticamente(?::| solo:)[\s\S]*?\. ?|no aplica automáticamente el beneficio mecánico de esta dote\.[\s\S]*?\. ?)(?=La automatización indicada)/,
+      estado
+    );
+  }
+  return clon;
+}
+
+
+/**
+ * Adapta una colección completa usando explícitamente la versión instalada de dnd5e.
+ * Evita que Array.map entregue el índice como segundo argumento al adaptador.
+ */
+export function adaptarDotesPF2e(documentos, versionDnd5e = globalThis.game?.system?.version ?? "6.0.6") {
+  return lista(documentos).map(documento => adaptarDotePF2e(documento, versionDnd5e));
+}
+
+/** Conteo reproducible de lo que realmente se va a importar a los compendios. */
+export function resumenAdaptacionDotesPF2e(documentos) {
+  const resumen = {
+    total: 0,
+    automatica: 0,
+    parcial: 0,
+    manual: 0,
+    sinMarca: 0,
+    efectosTransferibles: 0,
+    ataquesNaturales: 0
+  };
+  for (const documento of lista(documentos)) {
+    if (documento?.type !== "feat") continue;
+    resumen.total++;
+    const adaptacion = documento.flags?.[MOD]?.pf2e?.adaptacion;
+    const estado = adaptacion?.estado;
+    if (estado === "automatica") resumen.automatica++;
+    else if (estado === "parcial") resumen.parcial++;
+    else if (estado === "manual") resumen.manual++;
+    else resumen.sinMarca++;
+    resumen.efectosTransferibles += (documento.effects ?? []).filter(e => e.transfer && !e.disabled).length;
+    resumen.ataquesNaturales += lista(adaptacion?.runtimeActivityIds).length;
+  }
+  return resumen;
+}
+
 const soyDM = () => game.users.activeGM ? game.users.activeGM.isSelf : game.user.isGM;
 
 /** La carpeta de cada documento dentro de su compendio. Puro. */
@@ -54,6 +620,9 @@ export async function importarPF2e(tipo, { forzar = false, avisar = true } = {})
     const r = await fetch(foundry.utils.getRoute(P.ruta), { cache: "no-store" });
     if (!r.ok) return { ok: false, motivo: `No está ${P.ruta} en tu carpeta de datos.` };
     datos = await r.json();
+    if (Number(datos.version) !== VERSION_DATOS) {
+      return { ok: false, motivo: `${P.ruta} usa el formato ${datos.version ?? "desconocido"}; este módulo necesita el formato local ${VERSION_DATOS}. Vuelve a ejecutar el conversor local solo si cambió el formato de exportación.` };
+    }
   } catch { return { ok: false, motivo: `No se pudo leer ${P.ruta}.` }; }
   const previo = (game.settings.get(MOD, "pf2eImportado") ?? {})[tipo] ?? {};
   if (!forzar && previo.huella === datos.huella && previo.version === VERSION_IMPORTADOR && game.packs.get(`world.${P.name}`)) return { ok: true, ya: true, total: previo.total };
@@ -61,7 +630,9 @@ export async function importarPF2e(tipo, { forzar = false, avisar = true } = {})
   if (avisar) ui.notifications.info(`Ecos: llevando ${datos.total} ${P.label.toLowerCase()} al compendio. Tarda unos minutos; no cierres Foundry.`);
   const pack = game.packs.get(`world.${P.name}`) ?? await CC.createCompendium({ type: "Item", label: P.label, name: P.name });
   if (pack.locked) await pack.configure({ locked: false });
-  const docs = datos[P.clave] ?? [];
+  const docsOrigen = datos[P.clave] ?? [];
+  const docs = tipo === "dotes" ? adaptarDotesPF2e(docsOrigen, game.system.version) : docsOrigen;
+  const resumenAdaptacion = tipo === "dotes" ? resumenAdaptacionDotesPF2e(docs) : null;
   const nuestros = new Set(docs.map(d => d._id));
   const borrar = lista(await pack.getIndex()).map(e => e._id).filter(id => nuestros.has(id));
   for (let i = 0; i < borrar.length; i += 250) await Item.implementation.deleteDocuments(borrar.slice(i, i + 250), { pack: pack.collection });
@@ -69,10 +640,23 @@ export async function importarPF2e(tipo, { forzar = false, avisar = true } = {})
   for (const d of docs) listos.push({ ...d, folder: await carpeta(pack, carpetaDe(tipo, d), cache) });
   for (let i = 0; i < listos.length; i += 100) await Item.implementation.createDocuments(listos.slice(i, i + 100), { pack: pack.collection, keepId: true });
   const todo = foundry.utils.deepClone(game.settings.get(MOD, "pf2eImportado") ?? {});
-  todo[tipo] = { huella: datos.huella, version: VERSION_IMPORTADOR, total: datos.total, fecha: new Date().toISOString() };
+  todo[tipo] = {
+    huella: datos.huella,
+    version: VERSION_IMPORTADOR,
+    total: datos.total,
+    fecha: new Date().toISOString(),
+    ...(resumenAdaptacion ? { resumenAdaptacion } : {})
+  };
   await game.settings.set(MOD, "pf2eImportado", todo);
+  if (resumenAdaptacion) {
+    console.table(resumenAdaptacion);
+    console.info(`${MOD} | PF2e: dotes ${resumenAdaptacion.total} · automáticas ${resumenAdaptacion.automatica} · parciales ${resumenAdaptacion.parcial} · manuales ${resumenAdaptacion.manual} · ataques naturales ${resumenAdaptacion.ataquesNaturales}`);
+    if (avisar) ui.notifications.info(
+      `PF2e: ${resumenAdaptacion.automatica} dotes automáticas, ${resumenAdaptacion.parcial} parciales y ${resumenAdaptacion.manual} manuales; ${resumenAdaptacion.ataquesNaturales} ataques naturales adaptados.`
+    );
+  }
   if (avisar) ui.notifications.info(`Ecos: ${datos.total} en «${P.label}».`);
-  return { ok: true, total: datos.total };
+  return { ok: true, total: datos.total, ...(resumenAdaptacion ? { resumenAdaptacion } : {}) };
 }
 export async function importarTodoPF2e(opciones = {}) {
   const r = {};

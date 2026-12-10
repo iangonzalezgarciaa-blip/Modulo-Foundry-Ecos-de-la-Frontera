@@ -1,1 +1,10 @@
 __pycache__/
+
+# Exportaciones locales de packs PF2e: incluyen texto de Paizo (ORC/OGL).
+# Se generan dentro de Data/ecos-pf2e y no deben subirse al repositorio.
+**/dotes-dnd5e.json
+**/razas-dnd5e.json
+**/objetos-dnd5e.json
+**/conjuros-dnd5e.json
+**/hechizos-pf2e.json
+**/filtro-pf2e.json
