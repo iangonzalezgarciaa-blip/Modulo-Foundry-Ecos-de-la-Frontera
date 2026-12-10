@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { readCatalog } from '../tools/catalog.mjs';
 import './helpers/foundry.mjs';
 import { textoForzarse, alcanceSustitucion, piesEscape, pruebaEscape, usaManos } from '../scripts/verbe-334.js';
@@ -27,4 +28,16 @@ test('3.34 · catálogo: un escape por rama, la Moneda al Verbe es innata, lo qu
   assert.ok(D.innatos.includes('moneda-al-verbe'));
   assert.equal(D.dotes.find(d => d.id === 'moneda-al-verbe').trazos, 0);
   assert.match(D.tecnicas.find(t => t.id === 'cuerpo-sombra-danzante').texto, /no gasta tu movimiento/);
+});
+
+
+test('el tutorial distingue los dones automáticos de los dones opcionales de coste cero', () => {
+  const opcionales = ['innato-sentido', 'innato-cuerpo', 'innato-aliento', 'innato-paso'];
+  assert.ok(D.innatos.includes('moneda-al-verbe'), 'Moneda al Verbe debe concederse al despertar');
+  assert.deepEqual(opcionales.filter(id => D.innatos.includes(id)), [], 'los cuatro dones opcionales no se auto-conceden');
+  const guia = fs.readFileSync(new URL('../scripts/verbe.js', import.meta.url), 'utf8');
+  assert.match(guia, /Al despertar se concede automáticamente <b>Moneda al Verbe<\\/b>/);
+  assert.match(guia, /no se conceden automáticamente/);
+  assert.match(guia, /<b>Moneda al Verbe<\\/b>:/);
+  assert.doesNotMatch(guia, /Todo el que despierta tiene cuatro dones/);
 });
