@@ -67,6 +67,16 @@ jobs:
         if: steps.prepare.outputs.release == 'true'
       - run: npm run audit:balance
         if: steps.prepare.outputs.release == 'true'
+      - name: Guardar la vista de Mesa regenerada en main
+        if: steps.prepare.outputs.release == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/preview/mesa.html
+          if ! git diff --cached --quiet; then
+            git commit -m "docs: refrescar vista de Mesa generada [skip ci]"
+            git push origin HEAD:main
+          fi
       - run: git diff --exit-code -- data/verbe.txt data/reliquias.txt docs/ ':(exclude)docs/preview/interfaz.html'
         if: steps.prepare.outputs.release == 'true'
       - run: npm run package
