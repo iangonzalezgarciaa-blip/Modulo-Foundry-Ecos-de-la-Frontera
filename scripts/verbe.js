@@ -1467,7 +1467,7 @@ function abrirSangre(campo, valor, actor = null) {
   if (!id) return;
   const l = D.linajes.find(x => x.id === id);
   const ojo = campo === "mirada" ? D.miradas.find(m => m.id === valor) : (l?.mirada ? D.miradas.find(m => m.id === l.mirada) : null);
-  const pasos = ojo ? pasosOjo(nombreLinaje(l), ojo.nombre)
+  const pasos = ojo ? pasosOjo(nombreLinaje(l), ojo.alias ?? ojo.nombre)
     : [`En «Naturalezas y linaje», elige <b>${escH(nombreLinaje(l))}</b> y la fuerza de la sangre. Marca «el jugador lo sabe» solo cuando lo descubra. Pulsa <b>Guardar</b>.`,
        "Sus técnicas de sangre aparecen en Aprender cuando la sangre está activa y el jugador la conoce; sus etapas llegan con la historia."];
   return ventanaLinaje(id, { D, resumen: describir("linaje", id, actor), pasos, actor });
@@ -3353,7 +3353,7 @@ export async function despertarOjo(actor, ojo, etapa, trasplante = false) {
   if (!trasplante && !yaTrasplante) { const c = conflictoSangre(actor, { ojo }); if (c) return rechazar(c, "warn"); }
   const sangreOjo = !trasplante && !yaTrasplante && !linajeDe(actor) && m.linaje && D.linajes.some(l => l.id === m.linaje) ? { linaje: m.linaje } : {};
   const costo = (m?.trazos ?? [3, 5, 8]).slice(antes, etapa).reduce((t, n) => t + n, 0);
-  const texto = `${m?.nombre ?? ojo}: etapa ${etapa} (${costo} Trazos)`;
+  const texto = `${m?.alias ?? m?.nombre ?? ojo}: etapa ${etapa} (${costo} Trazos)`;
   await guardar(actor, { ...sangreOjo, miradas: { [ojo]: etapa }, trasplantes: trasplante ? [...new Set([...(e.trasplantes ?? []), ojo])] : (e.trasplantes ?? []),
     gastados: (Number(e.gastados) || 0) + costo, historial: hist(e, texto), compras: compra(e, "ojo", { ojo, antes, etapa }, costo, texto) });
   for (const t of D.tecnicas.filter(x => x.rama === "mirada" && x.incl && x.id.startsWith(`mirada-${ojo}-`))) {
@@ -5128,7 +5128,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
         <p class="ecos-nota">3.65 (pedido del autor): familia y linaje son lo mismo. La familia sale del linaje: cámbialo arriba. Las familias dadas antes por historia se conservan.</p>
         <p><b>Control del Verbe</b> se tira con <b>${escH(CARS[a.system?.skills?.cvb?.ability] ?? "Inteligencia")}</b> (3.65: Inteligencia; Sabiduría con «Control por instinto», Carisma con «Control por presencia»). A mano: ${[["int", "INT"], ["wis", "SAB"], ["cha", "CAR"]].map(([k, n]) => `<button type="button" data-action="ctlCar" data-car="${k}">${n}</button>`).join(" ")}</p>`)}
       ${sec("Ramas, ojos, pactos y escuela", `${cerradas.length ? `<p>Abrir una rama: <select name="abiertas">${opciones(cerradas, "")}</select> <button type="button" data-action="lista" data-campo="abiertas" data-texto="rama">Abrir</button></p>` : ""}
-        <p>Despertar un ojo: <select name="mirada">${opciones(D.miradas.map(m => [m.id, `${m.alias??m.nombre}`]), "")}</select> <select name="etapa">${opciones([[1, "Etapa 1 · 3 Trazos"], [2, "Etapa 2 · 5"], [3, "Etapa 3 · 8"]], 1)}</select>
+        <p>Despertar un ojo: <select name="mirada">${opciones(D.miradas.map(m => [m.id, `${m.alias??m.nombre}`]), "")}</select> <select name="etapa">${opciones(Array.from({length:Math.max(3,...D.miradas.map(m=>m.etapas?.length??0))},(_,i)=>[i+1,`Etapa ${i+1} · coste y requisitos según el ojo elegido`]), 1)}</select>
           <label><input type="checkbox" name="trasplante"> trasplantado</label> <button type="button" data-action="mirada">Despertar o subir</button></p>
         <p>Pacto: <select name="pactos">${opciones(D.pactos.map(p => [p.linaje, p.linaje]), "")}</select> <button type="button" data-action="lista" data-campo="pactos" data-texto="pacto">Dar</button>
           · escuela: <select name="escuela"><option value="">Ninguna</option>${opciones(D.escuelas.map(s => [s.nombre, `${s.nombre} (${s.rama})`]), e.escuela ?? "")}</select> <button type="button" data-action="escuela">Guardar</button></p>`)}
