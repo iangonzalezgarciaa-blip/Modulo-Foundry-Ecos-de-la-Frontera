@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalizarUnidades, asignarMiembros, validarSeleccionEscuadra, quitarMiembros, quitarMiembro, resumenIniciativa, firmaActividadAtaque, buscarActividadAtaque, combatientesBloqueadosEnRonda, unidadesUsadasEnRonda, actorPuedeAtacar, resolverImpactoAtaque, planCierreTurnoUnidad } from "../scripts/unidades-combate.js";
+import { normalizarUnidades, datosLiderToken, asignarMiembros, validarSeleccionEscuadra, quitarMiembros, quitarMiembro, resumenIniciativa, firmaActividadAtaque, buscarActividadAtaque, combatientesBloqueadosEnRonda, unidadesUsadasEnRonda, actorPuedeAtacar, resolverImpactoAtaque, planCierreTurnoUnidad } from "../scripts/unidades-combate.js";
 
 const a = "Scene.escena1.Token.a";
 const b = "Scene.escena1.Token.b";
@@ -33,6 +33,26 @@ test("la normalización corrige una pertenencia duplicada entre escuadras y un l
   assert.deepEqual(r[1].miembros, [c]);
 });
 
+
+
+test("la marca de líder identifica solo al token nombrado líder de su escuadra", () => {
+  const unidades = [
+    { id: "A", nombre: "Vanguardia", lider: a, miembros: [a, b] },
+    { id: "B", nombre: "Retaguardia", lider: c, miembros: [c] }
+  ];
+  assert.deepEqual(datosLiderToken(unidades, a), { id: "A", nombre: "Vanguardia" });
+  assert.equal(datosLiderToken(unidades, b), null);
+  assert.deepEqual(datosLiderToken(unidades, c), { id: "B", nombre: "Retaguardia" });
+  assert.equal(datosLiderToken(unidades, "Scene.escena1.Token.inexistente"), null);
+});
+
+test("la marca de líder se traslada al nuevo líder y desaparece del anterior", () => {
+  const unidades = [{ id: "A", nombre: "Vanguardia", lider: a, miembros: [a, b] }];
+  assert.equal(datosLiderToken(unidades, a)?.id, "A");
+  const modificadas = unidades.map(u => ({ ...u, lider: b }));
+  assert.equal(datosLiderToken(modificadas, a), null);
+  assert.deepEqual(datosLiderToken(modificadas, b), { id: "A", nombre: "Vanguardia" });
+});
 
 test("la selección múltiple valida todos los tokens, elimina duplicados y rechaza una selección mixta", () => {
   const npcA = { uuid: a, name: "Guardia A", parent: { id: "escena1" }, actor: { type: "npc" } };

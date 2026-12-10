@@ -1304,3 +1304,24 @@ a.ecos-estado-link:hover { color: #b8862b; text-decoration-style: solid; }
   outline-offset: 2px;
 }
 .ecos-soul-hitdice-toggle:disabled { opacity: .6; cursor: progress; }
+
+
+/* Unidades de combate · identificación visual del líder de escuadra */
+.ecos-uc-lider-etiqueta,
+.ecos-unidad-lider-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 5px;
+  padding: 1px 5px;
+  border: 1px solid rgba(214, 180, 95, .8);
+  border-radius: 4px;
+  background: rgba(49, 36, 12, .72);
+  color: #f4d36f;
+  font-size: .78em;
+  font-weight: 800;
+  letter-spacing: .035em;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px #17120a;
+}
+.ecos-unidad-lider-mini { font-size: .7em; }
