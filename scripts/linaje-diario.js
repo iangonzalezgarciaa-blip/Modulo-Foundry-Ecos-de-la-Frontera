@@ -55,7 +55,7 @@ export async function ventanaLinaje(id, { D, resumen = "", pasos = [], actor = n
   const l = D?.linajes?.find(x => x.id === id);
   if (!l) return;
   const pagina = paginaDeLinaje(id), indice = paginaDeLinaje(INDICE);
-  const ojos = (D?.miradas ?? []).filter(m => m.linaje === id).map(m => m.nombre);
+  const ojos = (D?.miradas ?? []).filter(m => m.linaje === id).map(m => m.alias ?? m.nombre);
   const { DialogV2 } = foundry.applications.api;
   const previa = foundry.applications.instances?.get?.("ecos-linaje-diario");
   if (previa) await previa.close({ animate: false });
