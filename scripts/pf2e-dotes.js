@@ -15,7 +15,7 @@ export const PACKS = {
 };
 // Incrementar VERSION_IMPORTADOR_PF2E para forzar la reimportación en la siguiente actualización del módulo.
 export const VERSION_DATOS_PF2E = 3;
-export const VERSION_IMPORTADOR_PF2E = 5;
+export const VERSION_IMPORTADOR_PF2E = 6;
 const VERSION_IMPORTADOR = VERSION_IMPORTADOR_PF2E;
 const VERSION_DATOS = VERSION_DATOS_PF2E;
 const CATEGORIA = { general: "Generales", skill: "De habilidad", ancestry: "De ascendencia", class: "De clase" };
@@ -69,7 +69,7 @@ function versionSistemaDnd5e(version) {
 function claveFlatModifierPF2e(selector, versionDnd5e) {
   const { mayor, menor } = versionSistemaDnd5e(versionDnd5e);
   const dnd6 = mayor >= 6;
-  const rollFields = mayor > 6 || (mayor === 6 && menor >= 1);
+  const rollFields = mayor >= 6;
   if (HABILIDADES_PF2E_DND[selector]) {
     const abbr = HABILIDADES_PF2E_DND[selector];
     return rollFields

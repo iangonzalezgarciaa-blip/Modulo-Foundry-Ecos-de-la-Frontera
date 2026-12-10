@@ -32,7 +32,7 @@ const crearDote = (reglas, accionFuente = "passive") => ({
 
 test("formato local y motor tienen versiones independientes", () => {
   assert.equal(VERSION_DATOS_PF2E, 3);
-  assert.equal(VERSION_IMPORTADOR_PF2E, 5);
+  assert.equal(VERSION_IMPORTADOR_PF2E, 6);
 });
 
 test("convierte bonificadores pasivos numéricos y sin predicados", () => {
@@ -112,22 +112,49 @@ test("convierte un aumento de PG por nivel cuando la fórmula PF2e es exactament
   assert.deepEqual(r.pendientes, []);
 });
 
-test("conserva los campos de efectos de D&D según la versión del sistema", () => {
+test("usa las rutas antiguas en dnd5e 5.2.5", () => {
   const viejo = cambiosReglasPF2e([
     { key: "FlatModifier", selector: "athletics", value: 2 },
-    { key: "BaseSpeed", selector: "climb", value: 15 }
+    { key: "FlatModifier", selector: "initiative", value: 1 },
+    { key: "FlatModifier", selector: "saving-throw", value: 1 },
+    { key: "BaseSpeed", selector: "climb", value: 15 },
+    { key: "Sense", selector: "darkvision", range: 60 }
   ], "passive", "5.2.5");
   assert.ok(viejo.cambios.some(c => c.key === "system.skills.ath.bonuses.check"));
+  assert.ok(viejo.cambios.some(c => c.key === "system.attributes.init.bonus"));
+  assert.ok(viejo.cambios.some(c => c.key === "system.bonuses.abilities.save"));
   assert.ok(viejo.cambios.some(c => c.key === "system.attributes.movement.climb"));
+  assert.ok(viejo.cambios.some(c => c.key === "system.attributes.senses.darkvision"));
+});
 
+test("usa las rutas reales de dnd5e 6.0.6 para habilidades, salvaciones, iniciativa, movimiento y sentidos", () => {
+  const actual = cambiosReglasPF2e([
+    { key: "FlatModifier", selector: "athletics", value: 2 },
+    { key: "FlatModifier", selector: "initiative", value: 1 },
+    { key: "FlatModifier", selector: "saving-throw", value: 1 },
+    { key: "FlatModifier", selector: "fortitude", value: 2 },
+    { key: "BaseSpeed", selector: "climb", value: 15 },
+    { key: "Sense", selector: "darkvision", range: 60 }
+  ], "passive", "6.0.6");
+  assert.ok(actual.cambios.some(c => c.key === "system.skills.ath.roll.bonus"));
+  assert.ok(actual.cambios.some(c => c.key === "system.attributes.init.roll.bonus"));
+  assert.ok(actual.cambios.some(c => c.key === "system.rolls.ability.save.bonus"));
+  assert.ok(actual.cambios.some(c => c.key === "system.abilities.con.save.roll.bonus"));
+  assert.ok(actual.cambios.some(c => c.key === "system.attributes.movement.speeds.climb"));
+  assert.ok(actual.cambios.some(c => c.key === "system.attributes.senses.ranges.darkvision"));
+});
+
+test("dnd5e 6.1+ conserva el mismo esquema de Active Effects moderno", () => {
   const nuevo = cambiosReglasPF2e([
     { key: "FlatModifier", selector: "athletics", value: 2 },
     { key: "FlatModifier", selector: "initiative", value: 1 },
-    { key: "BaseSpeed", selector: "climb", value: 15 }
+    { key: "BaseSpeed", selector: "climb", value: 15 },
+    { key: "Sense", selector: "darkvision", range: 60 }
   ], "passive", "6.1.0");
   assert.ok(nuevo.cambios.some(c => c.key === "system.skills.ath.roll.bonus"));
   assert.ok(nuevo.cambios.some(c => c.key === "system.attributes.init.roll.bonus"));
   assert.ok(nuevo.cambios.some(c => c.key === "system.attributes.movement.speeds.climb"));
+  assert.ok(nuevo.cambios.some(c => c.key === "system.attributes.senses.ranges.darkvision"));
 });
 
 test("convierte velocidad de vuelo igual a la velocidad terrestre sin fijarla a un número", () => {
