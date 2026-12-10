@@ -1,3 +1,6 @@
+## 3.91.5 — 2026-12-10
+
+- Actualización automática de Ecos desde main (f105a30): Corregir duplicaciones de texto en dotes PF2e. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.91.4 — 2026-12-10
 
 - **Cobertura manual de Sustitución:** se incorporan dos casos registrables en Mesa Ecos: Sustitución física con señuelo y Sustitución con trampa. Cubren objetivos válidos e inválidos, escena, espacio, alcance, áreas, redirección, impacto, salvación de Destreza, Derribado y límite por Descanso Corto.
