@@ -34,6 +34,15 @@ test("una salvación curativa o un efecto aplicado al propio usuario no se consi
   assert.equal(actividadControlHostil(self, self.system.activities.save), false);
 });
 
+test("el detector admite Collections de Foundry en efectos y referencias de actividad", () => {
+  const effect = { _id: "fx1", statuses: new Set(["restrained"]) };
+  const item = makeItem({ effects: [] });
+  item.effects = new Map([["fx1", effect]]);
+  const activity = { type: "save", effects: new Map([["fx1", "fx1"]]) };
+  assert.equal(actividadControlHostil(item, activity), true);
+  assert.equal(tecnicaChocable(item, activity), true);
+});
+
 test("las facultades irrefutables no se ofrecen en el choque", () => {
   const item = makeItem({ meta: { id: "mirada-aster-voluntad", irrefutable: true }, effects: [] });
   assert.equal(tecnicaChocable(item, item.system.activities.save), false);
