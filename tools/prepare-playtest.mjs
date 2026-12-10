@@ -5,6 +5,57 @@ const texto=`# Preparar la primera prueba real · ${version}
 
 Abre **Mesa Ecos → Diagnóstico y pruebas**. El módulo muestra versiones, integraciones disponibles y avisos. El informe técnico se descarga sin nombres, diarios, rutas locales o credenciales. El DM puede guardar cada resultado en un cuaderno privado; las notas no se incluyen en el informe técnico.
 
+## Comandos de consola para la auditoría local
+
+Ejecuta estos comandos en la consola de desarrollo de Foundry (F12), dentro del mundo cargado y como DM. Diagnostican la instalación y la ficha; no simulan una partida.
+
+**Abrir diagnóstico y obtener el estado técnico:**
+
+```js
+(() => {
+  const mesa = game.modules.get("ecos-frontera")?.api?.mesa;
+  if (!game.user.isGM || !mesa) throw new Error("Ecos no está listo o esta sesión no es DM.");
+  mesa.abrir(null, "diagnostico");
+  console.log(JSON.stringify(mesa.diagnostico(), null, 2));
+})();
+```
+
+En Diagnóstico y pruebas, revisa también «Técnicas mal configuradas»: incluye el catálogo, técnicas adicionales del mundo y técnicas propias de fichas. Pulsa **Descargar informe técnico** para guardar `Ecos-Diagnostico.json`.
+
+**Auditar la ficha del token seleccionado:**
+
+```js
+(() => {
+  const mesa = game.modules.get("ecos-frontera")?.api?.mesa;
+  const actor = canvas.tokens.controlled[0]?.actor ?? game.user.character;
+  if (!mesa || !actor) throw new Error("Selecciona un token o asigna una ficha al usuario.");
+  console.log(JSON.stringify(mesa.auditarPersonaje(actor), null, 2));
+})();
+```
+
+**Auditar un PNJ seleccionado:**
+
+```js
+(() => {
+  const mesa = game.modules.get("ecos-frontera")?.api?.mesa;
+  const actor = canvas.tokens.controlled[0]?.actor;
+  if (!game.user.isGM || actor?.type !== "npc") throw new Error("Como DM, selecciona un token PNJ.");
+  console.log(JSON.stringify(mesa.inspeccionarNpc(actor), null, 2));
+})();
+```
+
+**Registrar un resultado real** (usa un ID de los casos de esta guía y no marques correcto por leer el código o ejecutar pruebas Node):
+
+```js
+(async () => {
+  const mesa = game.modules.get("ecos-frontera")?.api?.mesa;
+  if (!game.user.isGM || !mesa) throw new Error("Ecos no está listo o esta sesión no es DM.");
+  await mesa.prueba("trampaSustitucion3912", "fallo", "Anota pasos, resultado esperado y resultado real.");
+})();
+```
+
+Estados permitidos: `correcto`, `fallo`, `no-aplica` o `pendiente`. Los resultados se guardan en el diario privado del DM. Adjunta el JSON de diagnóstico y las salidas de consola de la ficha al solicitar una auditoría. No incluyas contraseñas ni credenciales.
+
 ## Antes de empezar
 
 1. Actualiza el módulo desde Foundry (Configuración → Módulos → Buscar actualizaciones) antes de abrir el mundo de prueba. Conviene un respaldo del mundo.
