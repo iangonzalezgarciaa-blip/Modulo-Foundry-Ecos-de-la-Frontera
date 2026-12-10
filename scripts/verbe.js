@@ -9,7 +9,7 @@
  * Las fichas y el panteón vienen de los datos; las reglas de crecimiento se calculan con sus identificadores.
  */
 
-import { VERSION_PROGRESION, NIVEL_GRADO, limiteEscalado, accesoObtencion, permisoCuota, cuotasPoder, pisoCosto, limiteDadosExtra, requisitoDote, validarConcentraciones, accionesVerbePorTurno, permisoTurno, gradoReplicas } from "./verbe-progression.js";
+import { VERSION_PROGRESION, NIVEL_GRADO, limiteEscalado, accesoObtencion, permisoCuota, cuotasPoder, pisoCosto, limiteDadosExtra, requisitoDote, validarConcentraciones, accionesVerbePorTurno, permisoTurno, gradoReplicas, permiteDosOceanos } from "./verbe-progression.js";
 import { abrirReliquias } from "./relics.js";
 import { actoresPresentes } from './mesa-actores.js';
 import { prepararRecibo, registrarPaso } from "./mesa-resolucion.js";
@@ -206,7 +206,50 @@ function prepararDatos327(datos) {
   datos.prep327 = true;
   return datos;
 }
-export function usarDatos(datos, modo = null) { prepararDatos327(datos); D = datos; BASE = datos ? { tecnicas: datos.tecnicas, dotes: datos.dotes } : null; if (modo) MODO = modo; }
+const EXCEPCIONES_IMPARABLES = Object.freeze({
+  "forma-tierra-puno-montana": { agotamiento: 1 },
+  "umbral-puerta-colapso": { agotamiento: 1 },
+  "sangre-latido-antiguo": { agotamiento: 1 }
+});
+const TEXTO_IMPARABLE = "Imparable en el choque: no puede interceptarse mediante una contratécnica y tampoco puede usarse como contratécnica. Las defensas previas normales, las salvaciones, la cobertura y las inmunidades siguen funcionando. Al liberarla, pagas obligatoriamente 1 nivel de Agotamiento aunque el ataque falle o el objetivo supere su salvación. Ninguna defensa, resistencia, reducción ni técnica puede evitar ese precio; se recupera según las reglas normales del sistema.";
+const TEXTO_SUSTITUCION_90 = "Base 5 ft. Exige un objeto inanimado, visible, de tu tamaño o menor y físicamente presente en la casilla elegida. Cada mejora Sustitución: distancia añade 5 ft; Sustitución lejana fija el alcance en 30 ft. Una casilla vacía o una criatura no sirve. El módulo te mueve a la casilla del objeto sin gastar movimiento. Cancelar, no tener token activo o elegir un destino inválido no consume Verbe ni reacción. Con Sustitución amplia, el objeto debe estar completamente fuera del área.";
+function aplicarExcepcionesCatalogo(datos) {
+  if (!datos?.tecnicas) return datos;
+  for (const t of datos.tecnicas) {
+    const precio = EXCEPCIONES_IMPARABLES[t.id];
+    if (precio) {
+      const meta = t.item?.flags?.[MOD]?.[F];
+      if (meta) { meta.imparable = true; meta.precioImparable = { agotamiento: precio.agotamiento }; }
+      t.imparable = true;
+      if (!String(t.texto ?? "").includes("Imparable en el choque:")) t.texto = [t.texto, TEXTO_IMPARABLE].filter(Boolean).join(" ");
+      if (t.textoJ && !t.textoJ.includes("Imparable en el choque:")) t.textoJ = [t.textoJ, TEXTO_IMPARABLE].filter(Boolean).join(" ");
+      const html = String(t.item?.system?.description?.value ?? "");
+      if (!html.includes("Imparable en el choque:")) t.item.system.description.value = html + `<p><b>Imparable en el choque:</b> no puede interceptarse mediante una contratécnica ni usarse como contratécnica. Las defensas previas normales, las salvaciones, la cobertura y las inmunidades siguen aplicando. Al liberarla, el usuario paga obligatoriamente ${precio.agotamiento} nivel(es) de Agotamiento aunque el ataque falle o el objetivo supere su salvación. Ninguna defensa, resistencia, reducción ni técnica puede evitar ese precio; se recupera según las reglas normales del sistema.</p>`;
+    }
+    if (t.id === "forma-sustitucion") {
+      const actualizar = texto => {
+        let n = String(texto ?? "")
+          .replace(/si hay un objeto físico, visible y de tu tamaño o menor a (?:3 m|10 ft)/i, "si hay un objeto inanimado, visible, de tu tamaño o menor a 1,5 m (5 ft)")
+          .replace(/un objeto de tu tamaño o menor que esté a (?:3 m|10 ft) o menos/i, "un objeto inanimado, visible, de tu tamaño o menor que esté a 1,5 m (5 ft) o menos");
+        if (!n.includes("Base 5 ft.")) n = [n, TEXTO_SUSTITUCION_90].filter(Boolean).join(" ");
+        return n;
+      };
+      t.texto = actualizar(t.texto);
+      if (t.textoJ) t.textoJ = actualizar(t.textoJ);
+      const html = String(t.item?.system?.description?.value ?? "");
+      if (!html.includes("Objeto requerido:")) t.item.system.description.value = html + `<p><b>Objeto requerido:</b> visible, inanimado, de tamaño válido y presente en la casilla elegida. Base 5 ft; +5 ft por mejora Sustitución: distancia; 30 ft con Sustitución lejana. Cancelar o no encontrar destino válido no consume la defensa. Sustitución amplia exige objeto completamente fuera del área.</p>`;
+    }
+  }
+  return datos;
+}
+const metaConExcepcion = meta => {
+  if (!meta?.id) return meta;
+  const precio = EXCEPCIONES_IMPARABLES[meta.id];
+  return precio ? { ...meta, imparable: true, precioImparable: { agotamiento: precio.agotamiento } } : meta;
+};
+const esImparable = item => !!metaConExcepcion(item?.getFlag?.(MOD, F))?.imparable;
+
+export function usarDatos(datos, modo = null) { prepararDatos327(datos); aplicarExcepcionesCatalogo(datos); D = datos; BASE = datos ? { tecnicas: datos.tecnicas, dotes: datos.dotes } : null; if (modo) MODO = modo; }
 const edicionesMundo = () => { try { return game.settings.get(MOD, AJ.ediciones) ?? {}; } catch { return {}; } };
 /** Vuelve a montar técnicas y dotes desde el módulo con las diferencias que guardó el DM en el mundo. */
 export function aplicarEdicionesMundo(ediciones = edicionesMundo()) {
@@ -214,6 +257,7 @@ export function aplicarEdicionesMundo(ediciones = edicionesMundo()) {
   const r = catalogoConEdiciones(BASE, ediciones);
   D.tecnicas = r.tecnicas;
   D.dotes = r.dotes;
+  aplicarExcepcionesCatalogo(D);
 }
 export const tecnicaOriginal = id => BASE?.tecnicas?.find(t => t.id === id) ?? null;
 export const doteOriginal = id => BASE?.dotes?.find(d => d.id === id) ?? null;
@@ -1657,8 +1701,8 @@ async function rasgoDote(actor, dote) {
     const act={_id:aid,name:dote.nombre,type:p.curacion?'heal':'utility',activation:{type:p.tiempo??'bonus',value:1,override:true},duration:{units:p.duracion?'round':'inst',value:p.duracion?p.duracion/6:null,override:true},range:{units:'self',override:true},target:{affects:{type:'self',count:'1'},template:{},override:true},effects:[],uses:{spent:0,recovery:[]},consumption:{targets:[{type:'itemUses',target:'',value:'1',scaling:{mode:'',formula:''}}],scaling:{allowed:false},spellSlot:false}};
     if(p.curacion)act.healing={number:1,denomination:6,bonus:'',types:['healing'],custom:{enabled:false,formula:''},scaling:{mode:'',number:0,formula:''}};
     else act.roll={formula:'',name:'',prompt:false,visible:false};
-    Object.assign(data.system,{uses:{max:'1',spent:Number(actual?.system.uses?.spent)||0,recovery:[{period:'lr',type:'recoverAll'}]},activities:{[aid]:act}});
-    if(p.ae?.length)data.effects=[{_id:eid,name:dote.nombre,transfer:false,disabled:false,duration:{seconds:p.duracion,rounds:p.duracion/6},changes:p.ae.map(([key,mode,value])=>({key,mode,value:String(value)})),flags:{[MOD]:{[F]:{shinobi:true,aplicarUsuario:true,grupoModo:`dote:${dote.id}`}}}}];
+    Object.assign(data.system,{uses:{max:'1',spent:Number(actual?.system.uses?.spent)||0,recovery:[{period:p.descansoCorto?'sr':'lr',type:'recoverAll'}]},activities:{[aid]:act}});
+    if(p.ae?.length)data.effects=[{_id:eid,name:dote.nombre,description:`<p>${escH(dote.textoJ??dote.texto)}</p>`,transfer:false,disabled:false,duration:{seconds:p.duracion,rounds:p.duracion/6},changes:p.ae.map(([key,mode,value])=>({key,mode,value:String(value)})),flags:{[MOD]:{[F]:{shinobi:true,aplicarUsuario:true,grupoModo:`dote:${dote.id}`}}}}];
     if(sistema.velocidad(actor).pies)for(const ef of data.effects)for(const c of ef.changes)if(/^system\.attributes\.movement\./.test(c.key))c.value=String(Number(c.value)/.3);
   }
   const sig=firma(JSON.stringify([data.name,data.system.description,data.effects,dote.poder]));data.flags[MOD][F].firma=sig;
@@ -1683,8 +1727,9 @@ function consumirDote(activity,usage,message,updates){
   if(!d?.poder)return;
   if(!editarActor(actor)||!e?.despierto||!tieneDote(actor,id)||!doteActiva(actor,d)||noPuedeActuar(actor))return false;
   if(enSerie.ocupada(claveActor(actor))||(consumoPendiente(actor)&&consumoPendiente(actor).config!==usage))return false;
-  if(e.usosDote?.[id])return rechazar('Esa dote ya se usó desde el último Descanso Largo.','warn');
-  const p=d.poder,costo=Number(p.costo)||0;
+  const p=d.poder;
+  if(e.usosDote?.[id])return rechazar(`Esa dote ya se usó desde el último Descanso ${p.descansoCorto?'Corto':'Largo'}.`,'warn');
+  const costo=Number(p.costo)||0;
   if((p.soloVacio&&e.valor>0)||(p.combate&&!game.combat?.started)||(p.mitad&&e.valor>=maxVerbe(actor)/2))return rechazar('Todavía no se cumple el disparador de esa dote.','warn');
   if(costo>0&&costo>Number(e.valor))return rechazar('La dote necesita energía positiva para pagar su coste.','warn');
   if(usage.consume===false)return rechazar('Las dotes activables requieren registrar su consumo.','warn');
@@ -1711,9 +1756,25 @@ function permisoConcentracion(actor,item,usage,grado){
   const terminar=Array.isArray(usage.concentration?.end)?usage.concentration.end:usage.concentration?.end?[usage.concentration.end]:[];
   const existentes=actor.effects.filter(e=>!e.disabled&&e.statuses?.has('concentrating')).map(e=>{
     const data=e.getFlag('dnd5e','item'),it=actor.items.get(data?.id),scaling=Number(e.getFlag('dnd5e','scaling'))||0;
-    return {id:e.id,grado:Number(it?.getFlag(MOD,F)?.g??it?.system.level??data?.data?.system?.level??11)+scaling};
+    const metaExistente=metaConExcepcion(it?.getFlag?.(MOD,F));
+    return {
+      id:e.id,
+      grado:Number(metaExistente?.g??it?.system.level??data?.data?.system?.level??11)+scaling,
+      nat:metaExistente?.nat??null
+    };
   });
-  return validarConcentraciones({existentes,terminar,grado,nivel:nivelDe(actor),doble:tieneDote(actor,'dos-hilos')});
+  const activas=existentes.filter(x=>!terminar.includes(x.id));
+  const metaActual=metaConExcepcion(item.getFlag(MOD,F));
+  const dosOceanos=permiteDosOceanos({
+    herencia:tieneDote(actor,'legado-thalos-1-3'),
+    naturaleza:metaActual?.nat,
+    existentes:activas
+  });
+  return validarConcentraciones({
+    existentes,terminar,grado,nivel:nivelDe(actor),
+    doble:tieneDote(actor,'dos-hilos')||dosOceanos,
+    dobleSinLimite:dosOceanos
+  });
 }
 
 /* ------------------------------------------------------------------ */
@@ -1767,7 +1828,7 @@ export function extraContraFuerte(actor, objetivos = null) {
 export function alConsumir(activity, usageConfig, messageConfig, updates) {
   try {
     const item = activity?.item;
-    const meta = item?.getFlag?.(MOD, F);
+    const meta = metaConExcepcion(item?.getFlag?.(MOD, F));
     if(meta?.dote)return consumirDote(activity,usageConfig,messageConfig,updates);
     if (!meta?.id) return;
     const actor = item.actor;
@@ -1778,8 +1839,20 @@ export function alConsumir(activity, usageConfig, messageConfig, updates) {
     }
     const e = estado(actor);
     if (!e?.despierto) { avisoUso(`${actor?.name ?? "Este actor"} no tiene el Verbe despierto.`); return false; }
+    const precioImparable = meta.imparable ? Math.max(1, Math.trunc(Number(meta.precioImparable?.agotamiento) || 1)) : 0;
+    const agotamientoAntes = sistema.agotamiento(actor);
+    const agotamientoDespues = agotamientoAntes + precioImparable;
+    const agotamientoMaximo = sistema.agotamientoMax?.() ?? 6;
+    if (meta.imparable && (agotamientoAntes >= agotamientoMaximo || agotamientoDespues > agotamientoMaximo)) {
+      avisoUso(`No puedes liberar esta técnica Imparable: exige pagar su precio completo de ${precioImparable} nivel(es) de Agotamiento y superarías el máximo.`);
+      return false;
+    }
     if (usageConfig?.consume === false) {
-      if (game.user.isGM) return;
+      if (game.user.isGM && !meta.imparable) return;
+      if (meta.imparable) {
+        avisoUso("El DM tampoco puede omitir el coste obligatorio de una técnica Imparable.");
+        return false;
+      }
       avisoUso("Solo el DM puede omitir el gasto de una técnica.");
       return false;
     }
@@ -1799,7 +1872,7 @@ export function alConsumir(activity, usageConfig, messageConfig, updates) {
     const control = ajuste("dadoControl", true) ? tirarControl(derrocheDe(actor), () => (CONFIG.Dice?.randomUniform ?? Math.random)()) : null;
     let costo = costoBase + (control?.valor ?? 0);
     const replica = usageConfig?.ecosReplica === true;
-    if (replica && (grado > capacidadReplicas(actor) || meta.dividirVerbe || meta.ritual || meta.liberarReserva || meta.prestamo || e.accionReplicaUsada || !efectoV(actor,"replicas") || Object.values(item.system.activities ?? {}).some(a=>a.type === "utility"))) { avisoUso("Las réplicas comparten una acción ofensiva, respetan su límite de grado y no duplican poderes o recursos especiales."); return false; }
+    if (replica && (grado > capacidadReplicas(actor) || meta.imparable || meta.dividirVerbe || meta.ritual || meta.liberarReserva || meta.prestamo || e.accionReplicaUsada || !efectoV(actor,"replicas") || Object.values(item.system.activities ?? {}).some(a=>a.type === "utility"))) { avisoUso("Las réplicas comparten una acción ofensiva, respetan su límite de grado y no duplican poderes o recursos especiales."); return false; }
     const valor = Number(replica ? e.reservaReplicas : e.valor) || 0;
     const reaccion = item.system?.activation?.type === "reaction" || tecnicaPorId(meta.id, actor)?.t === "R";
     const turno=consumosChoque.has(usageConfig)?{ok:true}:permisoTurno(grado,{combate:game.combat?.started?(game.combat.id??"combate"):null,estado:e.turnoTecnicas,reaccion,maximo:maxAccionesVerbe(actor),adicional:gastoVerbe(tecnicaPorId(meta.id,actor)?.t??item.system?.activation?.type)==="adicional",replica});if(!turno.ok){avisoUso(turno.motivo);return false;}
@@ -1832,12 +1905,14 @@ export function alConsumir(activity, usageConfig, messageConfig, updates) {
     if (meta.desgasteOjo && (Number(e.miradas?.[meta.desgasteOjo]) || 0) < 5) updates.actor[`flags.${MOD}.${F}.desgasteOcular.${meta.desgasteOjo}`] = (Number(e.desgasteOcular?.[meta.desgasteOjo]) || 0) + 1;
     if (meta.sacrificarOjo) updates.actor[`flags.${MOD}.${F}.ojosSacrificados.${meta.sacrificarOjo}`] = (Number(e.ojosSacrificados?.[meta.sacrificarOjo]) || 0) + 1;
     if (pg) Object.assign(updates.actor, sistema.datosPg(sistema.pg(actor).valor - pg));
+    if (meta.imparable) Object.assign(updates.actor, sistema.datosAgotamiento(agotamientoDespues));
     updates.actor[`flags.${MOD}.${F}.ultimoUso`] = nonce;
     if (grado >= 6) updates.actor[`flags.${MOD}.${F}.usosAltos.${meta.id}`] = true;
     if (reaccion && game.combat?.started) updates.actor[`flags.${MOD}.${F}.reaccionUsada`] = true;
     if (e.reserva === meta.id && !e.reservaUsada && grado === meta.g) updates.actor[`flags.${MOD}.${F}.reservaUsada`] = true;
-    usageConfig.ecosVerbe = { grado, costo, antes: valor, despues: nuevo, nonce, fuerte: fuerte.extra ? fuerte : null, replica, reparto, control };
-    foundry.utils.setProperty(messageConfig, `data.flags.${MOD}.${F}`, { grado, costo, despues: nuevo, extraFuerte: fuerte.extra || 0, control });
+    const reciboPrecio = meta.imparable ? { antes: agotamientoAntes, cantidad: precioImparable, despues: agotamientoDespues } : null;
+    usageConfig.ecosVerbe = { grado, costo, antes: valor, despues: nuevo, nonce, fuerte: fuerte.extra ? fuerte : null, replica, reparto, control, precioImparable: reciboPrecio };
+    foundry.utils.setProperty(messageConfig, `data.flags.${MOD}.${F}`, { grado, costo, despues: nuevo, extraFuerte: fuerte.extra || 0, control, precioImparable: reciboPrecio });
     const recibo=prepararRecibo(actor,item,usageConfig.ecosVerbe,e,meta);
     updates.actor[`flags.${MOD}.${F}.ultimoRecibo`]=recibo;
     foundry.utils.setProperty(messageConfig, `data.flags.${MOD}.resolucion`, recibo);
@@ -1856,7 +1931,7 @@ async function despuesDeUsar(activity, usageConfig) {
   const actor = item.actor;
   if (estado(actor)?.canalizada?.id === item.getFlag(MOD, F)?.id) await guardar(actor, { canalizada: null });
   if (consumoPendiente(actor)?.nonce === v.nonce) consumosPendientes.delete(claveActor(actor));
-  const meta = item.getFlag(MOD, F);
+  const meta = metaConExcepcion(item.getFlag(MOD, F));
   if (v.fuerte?.extra) aLaMesa(actor, "Contra alguien más fuerte", `<p>${escH(actor.name)} paga <b>${v.fuerte.extra} Verbe más</b>: ${escH(v.fuerte.quien ?? "su objetivo")} es más fuerte que su grado.</p>`, { soloDueno: true });
   if (!v.replica && v.despues < 0) await sobreesfuerzo(actor, v.grado, v.despues);
   // 3.27: cada uso en combate dice qué gastó de la economía del Verbe, aparte de la de D&D.
@@ -1868,6 +1943,11 @@ async function despuesDeUsar(activity, usageConfig) {
     const dnd = { accion: "Su Acción de D&D sigue libre", adicional: "Su Acción adicional de D&D sigue libre", reaccion: "Su Reacción de D&D sigue libre" }[tipo];
     if (nombre) aLaMesa(actor, nombre.charAt(0).toUpperCase() + nombre.slice(1),
       `<p class="ecos-gasto-verbe">✦ Se gastó la <b>${nombre}</b> de ${escH(actor.name)}${tipo === "accion" && t.max > 1 ? ` (${t.usadas}/${t.max} este turno)` : ""}. ${dnd}.</p>`);
+  }
+  if (v.precioImparable) {
+    const p = v.precioImparable;
+    aLaMesa(actor, "Precio inevitable · técnica Imparable",
+      `<p>${escH(actor.name)} paga <b>+${p.cantidad} nivel(es) de Agotamiento</b> al liberar (${p.antes} → ${p.despues}). El coste se paga aunque el ataque falle o el objetivo supere su salvación; una vez activada, ninguna regla puede evitar ese Agotamiento. Las defensas normales todavía pueden detener el efecto de la técnica. El Agotamiento se recupera según las reglas normales del sistema.</p>`);
   }
   await efectosShinobi(actor,item,v);
   // 3.32: lo que es solo sobre ti se pone en ti, aunque tengas a otro marcado (sin midi-qol; con midi lo hace midi).
@@ -2068,7 +2148,14 @@ async function alDescansarInterno(actor, result, config) {
     const intemperie = config?.type === "short" && config?.ecos?.intemperie;
     const e = estado(actor), max = maxVerbe(actor);
     // No se renuevan los poderes diarios ni los usos altos mediante una pausa corta.
-    if (config?.type === "short" || largo) await guardar(actor, { reflejaUsada: false, reaccionUsada: false });
+    if (config?.type === "short" || largo) {
+      const cambiosDescanso = { reflejaUsada: false, reaccionUsada: false };
+      if (config?.type === "short") {
+        cambiosDescanso.usosDote = { ...(e.usosDote ?? {}) };
+        for (const d of D.dotes) if (d.poder?.descansoCorto) cambiosDescanso.usosDote[d.id] = false;
+      }
+      await guardar(actor, cambiosDescanso);
+    }
     if (!largo && !intemperie) {
       if (config?.type === "short" && efectosDotes(actor).some(ef => ef.corto) && !e.respiroUsado) {
         const { cantidad, limite, ...cambios } = recuperacionBreve(actor, competencia(actor));
@@ -4847,7 +4934,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
           const faltan = Math.max(0, d.trazos - trazos(a).libres);
           const ent = estado(a)?.entrenosDote?.[d.id], esEnt = tipoDoteDe(d) === "entrenada" && ajuste("dotesEntrenadas", true);
           const marcar = dm() ? ` <button type="button" class="ev-mini" data-action="tipoDote" data-id="${escH(d.id)}" data-tipo="${tipoDoteDe(d) === "don" ? "entrenada" : "don"}" data-tooltip="DM: pasarla a ${tipoDoteDe(d) === "don" ? "entrenada" : "don"}">↔</button>` : "";
-          const btn = tiene ? `<span class='ecos-verbe-pill'>${d.innato ? "de nacimiento" : "la tienes"}</span>${d.poder?`<button type="button" data-action="usarDote" data-id="${escH(d.id)}" ${estado(a).usosDote?.[d.id]||!doteActiva(a,d)?"disabled":""}>${estado(a).usosDote?.[d.id]?"Usada hasta el largo":"Activar"}</button>`:""}`
+          const btn = tiene ? `<span class='ecos-verbe-pill'>${d.innato ? "de nacimiento" : "la tienes"}</span>${d.poder?`<button type="button" data-action="usarDote" data-id="${escH(d.id)}" ${estado(a).usosDote?.[d.id]||!doteActiva(a,d)?"disabled":""}>${estado(a).usosDote?.[d.id]?(d.poder.descansoCorto?"Usada hasta el corto":"Usada hasta el largo"):"Activar"}</button>`:""}`
             : ent ? `<span class='ecos-verbe-pill'>Entrenando ${ent.progreso}/${ent.exitos}</span><button type="button" data-action="entrenarDote" data-id="${escH(d.id)}">Entrenar</button>`
             : r.ok ? `<button type="button" data-action="dote" data-id="${d.id}" ${faltan ? "disabled" : ""}>${r.pideDM && !game.user.isGM ? "Pedir al DM" : esEnt ? "Entrenar" : "Comprar"} · ${d.trazos} Trazos</button><small>${faltan ? `Te faltan ${faltan} Trazos` : esEnt ? escH(textoPlan(planDote(d.trazos))) : `Te quedarían ${trazos(a).libres - d.trazos} Trazos`}</small>`
               : `<span class="ecos-verbe-no">${escH(textoClaro(r.motivo))}</span>`;
@@ -4870,7 +4957,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
     if (!d) return "";
     const r = cumpleReqDote(a, d);
     const cat = (D.categoriasDote ?? []).find(x => x.id === d.cat);
-    return `${queEsDoteHTML(d)}<h3>Qué ganas</h3>${efectoHTML(dotTexto(d))}${d.poder?`<p><b>Uso activo:</b> ${d.poder.costo??0} Verbe. ${estado(a).usosDote?.[d.id]?"Ya lo usaste; vuelve tras un Descanso Largo.":"Actívalo desde su botón cuando cumplas las condiciones."} Comprar esta dote y activar su poder son pasos distintos.</p>`:"<p>La dote queda aprendida. Su beneficio se aplica solo en las condiciones descritas; no siempre está activo.</p>"}<p class="ecos-nota"><b>Cómo se usa:</b> ${escH(d.automatizacion??"Revisa con el DM las condiciones del beneficio.")}</p>
+    return `${queEsDoteHTML(d)}<h3>Qué ganas</h3>${efectoHTML(dotTexto(d))}${d.poder?`<p><b>Uso activo:</b> ${d.poder.costo??0} Verbe. ${estado(a).usosDote?.[d.id]?`Ya lo usaste; vuelve tras un Descanso ${d.poder.descansoCorto?"Corto":"Largo"}.`:"Actívalo desde su botón cuando cumplas las condiciones."} Comprar esta dote y activar su poder son pasos distintos.</p>`:"<p>La dote queda aprendida. Su beneficio se aplica solo en las condiciones descritas; no siempre está activo.</p>"}<p class="ecos-nota"><b>Cómo se usa:</b> ${escH(d.automatizacion??"Revisa con el DM las condiciones del beneficio.")}</p>
       <table class="ecos-verbe-ficha"><tr><th>Precio</th><td>${d.trazos} Trazos</td><th>Pide</th><td>${escH(textoClaro(requisitosDoteTexto(d)))}</td></tr>
         <tr><th>Tipo</th><td>${escH(cat?.nombre ?? "—")}</td><th>Puedes</th><td>${tieneDote(a, d.id) ? (d.innato ? "la tienes desde que despertaste" : "ya la tienes") : r.ok ? (r.pideDM ? "pedirla al DM" : "sí") : escH(r.motivo)}</td></tr></table>
       ${d.mejora?.length ? `<div class="ecos-verbe-mejora"><b>Se mejora con</b><ul>${d.mejora.map(x => `<li>${escH(x)}</li>`).join("")}</ul></div>` : ""}`;
@@ -5080,7 +5167,7 @@ export function defensasDisponibles(actor, { grado = 0, area = false, bloqueadas
     const permiso = evaluarGasto({ valor: Number(e.valor) || 0, costo, limite: limiteNegativo(actor), grado: tec.g,
       agotamiento: sistema.agotamiento(actor), reaccion: true, puedeReaccionar: reaccionDisponible(actor) });
     if (!permiso.ok) { bloqueadas?.push({ id, nombre: itemsDe(actor, id)[0]?.name ?? tec.n, costo, extra, motivo: permiso.motivo }); continue; }
-    const aviso = def.aviso ?? (id === "forma-sustitucion" ? `si hay un objeto de tu tamaño o menor a ${Math.max(tieneDote(actor, "sustitucion-lejana") ? 9 : 3, 3 + 1.5 * (e.cultivos?.[id]?.mejoras ?? []).filter(m=>m === "sust-distancia").length)} m` : "");
+    const aviso = id === "forma-sustitucion" ? `si hay un objeto físico, visible y de tu tamaño o menor a ${Math.max(tieneDote(actor, "sustitucion-lejana") ? 9 : 1.5, 1.5 + 1.5 * (e.cultivos?.[id]?.mejoras ?? []).filter(m=>m === "sust-distancia").length)} m` : (def.aviso ?? "");
     lista.push({ id, nombre: itemsDe(actor, id)[0]?.name ?? tec.n, costo, extra, refleja, area, texto: area ? "sales del área a un objeto fuera de ella y no recibes nada" : def.texto, aviso, g: tec.g });
   }
   // 3.1c: cualquier otra reacción defensiva que sepa (por su disparador en el catálogo), no solo las de la lista fija.
@@ -5162,6 +5249,16 @@ async function usarDefensaInterno(actor, id, info = {}) {
   const op = defensasDisponibles(actor, { grado: info.grado ?? 0, area: !!info.area }).find(o => o.id === id);
   if (!op) return false;
   const def = D.defensas[id];
+  const e = estado(actor);
+  let moduloMovimiento = null, destinoSustitucion = null, piesSustitucion = 0;
+  if (id === "forma-sustitucion") {
+    moduloMovimiento = await import("./verbe-334.js");
+    const mejoras = (e?.cultivos?.[id]?.mejoras ?? []).filter(m => m === "sust-distancia").length;
+    const lejana = tieneDote(actor, "sustitucion-lejana");
+    piesSustitucion = moduloMovimiento.alcanceSustitucion({ mejoras, lejana });
+    destinoSustitucion = await moduloMovimiento.seleccionarDestinoSustitucion(actor, piesSustitucion, { area: !!info.area });
+    if (!destinoSustitucion) return false;
+  }
   if (op.generica) {
     // Reacción del catálogo sin automatización propia: se paga, gasta la reacción y la tarjeta dice qué hace; el DM la resuelve.
     const e0 = estado(actor), valor0 = (Number(e0.valor) || 0) - op.costo;
@@ -5178,7 +5275,6 @@ async function usarDefensaInterno(actor, id, info = {}) {
     if (valor0 < 0) await sobreesfuerzo(actor, op.g, valor0);
     return true;
   }
-  const e = estado(actor);
   const valor = (Number(e.valor) || 0) - op.costo;
   const changes = [];
   const efectos = [];
@@ -5199,21 +5295,29 @@ async function usarDefensaInterno(actor, id, info = {}) {
   }
   if (def.estado && ESTADOS[def.estado]) efectos.push(efectoEstado(def.estado, foundry.utils.randomID()));
   const creados = efectos.length ? await actor.createEmbeddedDocuments("ActiveEffect", efectos) : [];
+  const valorOriginal = Number(e.valor) || 0;
+  const reaccionOriginal = !!e.reaccionUsada;
+  const reflejaOriginal = !!e.reflejaUsada;
   try {
     await guardar(actor, { valor, ...(enCombate(actor) ? { reaccionUsada: true } : {}), ...(op.refleja ? { reflejaUsada: true } : {}) });
+    if (destinoSustitucion) {
+      const movido = await moduloMovimiento.moverLibreA(actor, destinoSustitucion, piesSustitucion, "Sustitución");
+      if (!movido) {
+        await guardar(actor, { valor: valorOriginal, ...(enCombate(actor) ? { reaccionUsada: reaccionOriginal } : {}), ...(op.refleja ? { reflejaUsada: reflejaOriginal } : {}) });
+        for (const ef of creados) await ef.delete();
+        aviso("La Sustitución no se completó: el token o la casilla dejó de ser válida. No se gastó la defensa.", "warn");
+        return false;
+      }
+    }
   } catch (error) {
+    await guardar(actor, { valor: valorOriginal, ...(enCombate(actor) ? { reaccionUsada: reaccionOriginal } : {}), ...(op.refleja ? { reflejaUsada: reflejaOriginal } : {}) }).catch(() => null);
     for (const ef of creados) await ef.delete();
     throw error;
   }
   const que = info.area ? "sale del área a un objeto fuera de ella" : ({ falla: "se cambia por un objeto: el ataque golpea eso", ca: "levanta la guardia", desventaja: "se corre justo a tiempo" }[def.tipo] ?? "se defiende");
   const nativo = info.nativo ? ({ falla: " <b>El ataque no le hace nada: no apliques su daño.</b>", ca: ` Su CA sube +${def.ca} contra este ataque${Number.isFinite(Number(info.total)) ? `: ${Number(info.total) >= Number(info.ca) + Number(def.ca) ? `${info.total} sigue impactando` : `${info.total} ya no alcanza (CA ${Number(info.ca) + Number(def.ca)}), no apliques el daño`}` : ""}.`, desventaja: " El atacante repite el d20 y se queda con el menor." }[def.tipo] ?? "") : "";
-  aLaMesa(actor, `✦ ${escH(op.nombre)}`, `<p>${escH(actor.name)} ${que} (${op.costo} Verbe${op.refleja ? ", gratis por Sustitución refleja" : ""}).${nativo}</p>${enCombate(actor) ? `<p class="ecos-gasto-verbe">✦ Se gastó la <b>reacción Verbe</b>. Su Reacción de D&D sigue libre.</p>` : ""}`);
+  aLaMesa(actor, `✦ ${escH(op.nombre)}`, `<p>${escH(actor.name)} ${que} (${op.costo} Verbe${op.refleja ? ", gratis por Sustitución refleja" : ""}).${nativo}</p>${id === "forma-sustitucion" ? `<p class="ecos-nota">El personaje queda excluido de este ataque y su token se mueve a la casilla elegida. El módulo no aplica daño ni destrucción al objeto: el DM resuelve sus consecuencias según el material y el ataque.</p>` : ""}${enCombate(actor) ? `<p class="ecos-gasto-verbe">✦ Se gastó la <b>reacción Verbe</b>. Su Reacción de D&D sigue libre.</p>` : ""}`);
   if (valor < 0) await sobreesfuerzo(actor, op.g, valor);
-  // 3.34: la Sustitución te deja en la casilla que eliges (adyacente; más lejos con mejoras o Sustitución lejana).
-  if (id === "forma-sustitucion") {
-    const pies = (await import("./verbe-334.js")).alcanceSustitucion({ mejoras: (estado(actor)?.cultivos?.[id]?.mejoras ?? []).length, lejana: tieneDote(actor, "sustitucion-lejana") });
-    import("./verbe-334.js").then(m => m.moverLibre(actor, pies, "Sustitución")).catch(err => console.warn(`${MOD} | sustitución`, err));
-  }
   return true;
 }
 
@@ -5292,7 +5396,7 @@ export function cuestaVerbe(actor, meta, grado) {
 
 function opcionesChoque(actor) {
   if (!reaccionDisponible(actor)) return []; // 3.27: el choque gasta la reacción Verbe
-  return itemsTecnica(actor).filter(i=>tecnicaChocable(i)).flatMap(item=>{
+  return itemsTecnica(actor).filter(i=>tecnicaChocable(i) && !esImparable(i)).flatMap(item=>{
     const meta=item.getFlag(MOD,F),lista=[];
     for(let grado=meta.g;grado<=gradoUsable(actor,meta);grado++){
       const r=previsualizarUso(actor,meta,grado,{choque:true});
@@ -5304,7 +5408,7 @@ function opcionesChoque(actor) {
 
 async function pagarContraTecnica(actor,id,grado) {
   const op=opcionesChoque(actor).find(o=>o.id===id&&o.grado===grado);
-  if(!op || !editarActor(actor))return null;
+  if(!op || esImparable(op.item) || !editarActor(actor))return null;
   const config={scaling:grado-op.item.getFlag(MOD,F).g},updates={};consumosChoque.add(config);
   try {
     if(alConsumir({item:op.item,actor},config,{},updates)===false)return null;
@@ -5336,14 +5440,19 @@ async function choqueAutomatico(wf) {
   if(!conjuro){const metaAtaque=wf.item?.getFlag?.(MOD,F);if(metaAtaque?.id&&!cuestaVerbe(wf.actor,metaAtaque,gradoAtaque(wf)))return;}
   if(choquesWorkflow.has(wf))return choquesWorkflow.get(wf);
   const trabajo=(async()=>{
+    const metaAtaque=metaConExcepcion(wf.item?.getFlag?.(MOD,F));
+    if(metaAtaque?.imparable){
+      await registrarPaso(wf,'choque-imparable','Técnica Imparable',`${wf.item.name} no puede interceptarse mediante choque. Las defensas previas normales sí pueden detener o mitigar sus efectos.`);
+      return;
+    }
     const vistos=new Set();
     for(const tok of [...(wf.targets??[])]){
       const actor=tok?.actor;if(!actor||actor===wf.actor||!despierto(actor)||vistos.has(actor.uuid??actor.id)||noPuedeActuar(actor)||actor.statuses?.has("canalizando")||!reaccionDisponible(actor))continue;
       vistos.add(actor.uuid??actor.id);
       const respuesta=await preguntarDefensa(actor,{choque:true,quien:wf.actor.name,con:wf.item.name,grado:gradoAtaque(wf)});
       if(!respuesta)continue;
-      const item=itemsDe(actor,respuesta.id)[0],m=item?.getFlag(MOD,F);
-      if(respuesta.nonce!==estado(actor)?.ultimoUso||!tecnicaChocable(item)||!Number.isInteger(respuesta.grado)||respuesta.grado<m.g||respuesta.grado>gradoUsable(actor,m))continue;
+      const item=itemsDe(actor,respuesta.id)[0],m=metaConExcepcion(item?.getFlag(MOD,F));
+      if(respuesta.nonce!==estado(actor)?.ultimoUso||m?.imparable||!tecnicaChocable(item)||!Number.isInteger(respuesta.grado)||respuesta.grado<m.g||respuesta.grado>gradoUsable(actor,m))continue;
       const mA=wf.item.getFlag?.(MOD,F),natA=conjuro?naturalezaConjuro(wf.item):(mA?.infusion||mA?.nat);
       const ganador=await resolverChoque({actor:wf.actor,nombre:wf.item.name,nat:natA,g:gradoAtaque(wf)},
         {actor,nombre:item.name,nat:m.infusion||m.nat,g:respuesta.grado},{automatico:true});
@@ -5756,4 +5865,4 @@ async function defensaNativa(rolls, activity) {
 Hooks.on("dnd5e.rollAttackV2", (rolls, datos) => { if (activo()) defensaNativa(rolls, datos?.subject).catch(err => console.error(`${MOD} | defensa`, err)); });
 
 /** Para las pruebas fuera de Foundry. */
-export const _prueba = { crearClones, pedirClones, subirCarga, golpeCanalizando, revolver, resolverEntreno, iniciarEntrenoNaturaleza, aplicarDesventaja, defenderAtaque, despuesDeUsar, ponerDespertar, ponerOjo, alQuitarEfecto, inicioDeTurno, manejar, crearAprobada, asegurarRasgos, choqueAutomatico, choqueNativo, elegirContraTecnica, pagarContraTecnica, opcionesChoque, excluirBlanco, enfrentamientoAutomatico };
+export const _prueba = { crearClones, pedirClones, subirCarga, golpeCanalizando, revolver, resolverEntreno, iniciarEntrenoNaturaleza, aplicarDesventaja, aplicarExcepcionesCatalogo, metaConExcepcion, esImparable, defenderAtaque, despuesDeUsar, ponerDespertar, ponerOjo, alQuitarEfecto, inicioDeTurno, manejar, crearAprobada, asegurarRasgos, choqueAutomatico, choqueNativo, elegirContraTecnica, pagarContraTecnica, opcionesChoque, excluirBlanco, enfrentamientoAutomatico };

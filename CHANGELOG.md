@@ -1,3 +1,12 @@
+## 3.91.1 — 2026-12-10
+
+- **Sustitución validada:** exige un objeto inanimado, visible, físicamente presente y de tamaño válido antes de gastar Verbe o reacción. Alcance base de 5 ft, +5 ft por mejora Sustitución: distancia y 30 ft con Sustitución lejana. Cancelar, carecer de token o elegir un destino inválido no consume recursos; los fallos de movimiento revierten el coste. Sustitución amplia exige que el objeto esté completamente fuera del área. El DM sigue resolviendo el daño o destrucción del objeto y la geometría de mesa.
+- **Técnicas Imparables:** Puño de la montaña, Puerta que colapsa y Latido de la sangre no pueden interceptarse mediante choque ni usarse como contratécnica. Liberarlas cobra un nivel obligatorio de Agotamiento dentro de la misma transacción que el Verbe, incluso si fallan o el objetivo supera su salvación; si no cabe el precio completo, se bloquea la activación. Las salvaciones, coberturas, inmunidades y defensas normales siguen aplicando.
+- **Legado Thalos · Cuerpo de agua:** una vez por Descanso Corto, como acción se transforma en agua hasta el comienzo del siguiente turno; obtiene resistencia a daño contundente, perforante y cortante y puede fluir por aberturas por las que quepa el agua, no a través de barreras sólidas.
+- **Dos océanos:** permite mantener una segunda Concentración de Agua de cualquier grado junto a otra técnica de Agua, sin habilitar una tercera Concentración ni permitir mezclar naturalezas.
+- **Auditoría hereditaria:** se incorpora una matriz de 21 legados con facultades y ambigüedades. La revisión individual y el reequilibrio de los 231 beneficios hereditarios quedan expresamente pendientes; no se declaran completados.
+- Se agregan regresiones de Sustitución, rollback, cancelación, alcance, técnicas antiguas, pago atómico de Agotamiento, límites de Concentración y recuperación del poder en Descanso Corto.
+
 ## 3.91.0 — 2026-12-10
 
 - **Kekkei Genkai Senju · Mokuton:** se incorpora «Sangre Senju» como herencia de clan mortal, distinta de las sangres divinas y de «Savia en las venas». Su naturaleza Madera combina Agua y Tierra; Maethra es su deidad asociada y el Señor Verde queda como eco espiritual de la savia, no como ancestro divino.
