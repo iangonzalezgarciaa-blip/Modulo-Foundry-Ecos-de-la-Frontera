@@ -95,6 +95,9 @@ class RuleElements(unittest.TestCase):
         self.assertEqual(len(item["effects"]), 1)
         self.assertTrue(item["effects"][0]["transfer"])
         self.assertEqual(item["effects"][0]["changes"][0]["key"], "system.skills.ath.bonuses.check")
+        audit = item["flags"]["ecos-frontera"]["pf2e"]["adaptacion"]
+        self.assertEqual(audit["accionFuente"], "passive")
+        self.assertEqual(audit["reglasFuente"], source["system"]["rules"])
 
     def test_rasgo_flourish_se_marca_pendiente_y_no_se_anuncia_como_auto(self):
         source = {
