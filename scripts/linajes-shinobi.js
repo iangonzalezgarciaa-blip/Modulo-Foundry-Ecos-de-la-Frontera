@@ -63,7 +63,7 @@ export function asegurarHerenciaSenju(catalogo) {
   for (const t of catalogo.tecnicas ?? []) {
     const meta = t.item?.flags?.[MOD]?.verbe;
     if (!meta) continue;
-    const esMadera = meta.nat === "madera" || ["modo-bosque","puertas-dios","mil-brazos","brazos-corona"].includes(t.id);
+    const esMadera = meta.nat === "madera" || ["quietud-modo-bosque","quietud-puertas-dios","quietud-mil-brazos","quietud-brazos-corona"].includes(t.id);
     if (!esMadera) continue;
     sumarHerencia(meta);
     t.acceso = meta.acceso;
