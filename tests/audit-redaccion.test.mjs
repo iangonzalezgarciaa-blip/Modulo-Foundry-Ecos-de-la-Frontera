@@ -2,17 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readCatalog } from '../tools/catalog.mjs';
 import { agregarReaccionesRango01, auditarTecnicasGrado01, textosAPies } from '../scripts/verbe-327.js';
-import { auditarCatalogoRedaccion, auditarRedaccionTecnica } from '../tools/audit-redaccion-tecnicas.mjs';
+import { auditarCatalogoRedaccion, auditarRedaccionTecnica, prepararCatalogoRedaccion } from '../tools/audit-redaccion-tecnicas.mjs';
 import { aPiesTexto } from '../scripts/verbe-327.js';
 
 test('la auditoría editorial cubre las 953 técnicas reales, incluidas las cuatro reacciones dinámicas', () => {
   const D = readCatalog();
   const base = D.tecnicas.length;
   assert.equal(base, 949, 'el archivo base conserva 949 técnicas');
-  auditarTecnicasGrado01(D);
+  prepararCatalogoRedaccion(D);
   assert.match(D.tecnicas.find(t => t.id === 'cuerpo-lluvia').texto, /cada golpe se resuelve con su propia tirada de ataque y daño/i);
-  assert.equal(agregarReaccionesRango01(D), 4, 'se agregan las cuatro reacciones del catálogo jugable');
-  textosAPies(D);
+  assert.equal(D.tecnicas.filter(t => ['sello-resguardo','pulso-amortiguador','umbral-paso-fugaz','vasija-manto-huesped'].includes(t.id)).length, 4, 'se incorporan las cuatro reacciones del catálogo jugable');
   const ids = new Set(D.tecnicas.map(t => t.id));
   for (const id of ['sello-resguardo', 'pulso-amortiguador', 'umbral-paso-fugaz', 'vasija-manto-huesped']) {
     assert.ok(ids.has(id), `la auditoría incluye ${id}`);
