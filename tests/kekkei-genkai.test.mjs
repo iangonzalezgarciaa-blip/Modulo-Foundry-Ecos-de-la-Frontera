@@ -62,7 +62,8 @@ test("las etiquetas se añaden entre paréntesis sin renombrar IDs o borrar el a
   assert.match(D.linajes.find(x=>x.id==="aster").alias,/Ojo que registra \(/);
   assert.match(D.linajes.find(x=>x.id==="orbe").alias,/Ojo de los umbrales \(Rinnegan/);
   assert.match(D.linajes.find(x=>x.id==="senju").alias,/Sangre Senju \(Wood Release · Mokuton/);
-  assert.match(D.linajes.find(x=>x.id==="fluyente").alias,/Cuerpo fluyente \(Hōzuki · Suika no Jutsu/);
+  assert.equal(D.linajes.find(x=>x.id==="fluyente").alias,"Cuerpo fluyente");
+  assert.equal(KEKKEI_GENKAI.some(x=>x.lineageId==="fluyente"),false,"Hōzuki/Suika no Jutsu no se etiqueta como KKG formal sin prueba confirmatoria");
   assert.match(D.linajes.find(x=>x.id==="varro").alias,/Shikotsumyaku/);
   assert.equal(D.linajes.filter(x=>x.id==="aster").length,1);
   assert.equal(D.linajes.filter(x=>x.id==="ikkra").length,1);
@@ -101,7 +102,7 @@ test("las técnicas de legado preexistentes se vinculan a herencias sin cambiar 
   };
   vincularKekkeiTecnicas(D);
   const get=id=>D.tecnicas.find(x=>x.id===id).item.flags["ecos-frontera"].verbe;
-  assert.ok(get("sangre-humo-cuerpo").acceso.herencias.includes("Humo vivo"));
+  assert.ok(tiene("sangre-humo-cuerpo","Humo vivo"));
   assert.ok(tiene("forma-magma-corrosivo","Fusión (Yōton)"));
   assert.ok(tiene("cuerpo-magma-coraza","Fusión (Yōton)"));
   assert.ok(tiene("escarcha-espejos","Hielo (Hyōton)"));
@@ -140,7 +141,7 @@ test("la arcilla de Deidara es Hiden y no concede por sí sola la herencia Bakut
   const bakuton=D.tecnicas[1].item.flags["ecos-frontera"].verbe;
   assert.equal(clay.acceso.tradicion,"arcilla");
   assert.equal(clay.acceso.herencia,undefined);
-  assert.equal(bakuton.acceso.herencia,undefined);
+  assert.equal(bakuton.acceso.herencia,"Detonación","la técnica Bakuton conserva su acceso hereditario; la arcilla sigue siendo Hiden");
   assert.ok(bakuton.acceso.herencia==="Detonación"||(bakuton.acceso.herencias??[]).includes("Detonación"));
 });
 
