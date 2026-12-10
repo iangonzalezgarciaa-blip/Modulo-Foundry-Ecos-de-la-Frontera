@@ -12,6 +12,12 @@ const FLAG = "unidadesCombate";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const lista = x => Array.from(x?.contents ?? x ?? []);
 
+export function datosLiderToken(unidades, uuid) {
+  if (typeof uuid !== "string" || !uuid) return null;
+  const unidad = normalizarUnidades(unidades).find(u => u.lider === uuid && u.miembros.includes(uuid));
+  return unidad ? { id: unidad.id, nombre: unidad.nombre } : null;
+}
+
 export function normalizarUnidades(valor) {
   const ids = new Set(), miembrosAsignados = new Set(), resultado = [];
   for (const [i, u] of (Array.isArray(valor) ? valor : []).entries()) {
@@ -138,6 +144,7 @@ function leerUnidades(escena = escenaActual()) {
 async function guardarUnidades(unidades, escena = escenaActual()) {
   if (!escena || !game.user.isGM) return false;
   await escena.setFlag(MOD, FLAG, normalizarUnidades(unidades));
+  if (escena.id === escenaActual()?.id) refrescarMarcasLider();
   return true;
 }
 function uuidCombatiente(c) {
@@ -158,6 +165,67 @@ export function unidadDeToken(token) {
   const doc = token?.document ?? token;
   if (!doc?.uuid) return null;
   return leerUnidades().find(u => u.miembros.includes(doc.uuid)) ?? null;
+}
+
+/** Dibuja una corona dorada en la esquina superior izquierda del token que lidera su escuadra. */
+function dibujarMarcaLider(token) {
+  try {
+    const doc = token?.document ?? token;
+    const datos = token?.visible && doc?.uuid ? datosLiderToken(leerUnidades(), doc.uuid) : null;
+    let contenedor = token?.ecosMarcaLider;
+    if (!datos) {
+      if (contenedor && !contenedor.destroyed) contenedor.visible = false;
+      return;
+    }
+    if (!contenedor || contenedor.destroyed) {
+      contenedor = new PIXI.Container();
+      contenedor.interactive = false;
+      if ("eventMode" in contenedor) contenedor.eventMode = "none";
+      contenedor.name = "Ecos · Líder de escuadra";
+      const fondo = new PIXI.Graphics();
+      contenedor.addChild(fondo);
+      const corona = new PIXI.Text("♛", {
+        fontFamily: "Arial",
+        fontSize: 17,
+        fontWeight: "bold",
+        fill: "#f4d36f",
+        align: "center"
+      });
+      corona.anchor.set(0.5);
+      corona.position.set(0, -1);
+      corona.name = "Marca de líder";
+      contenedor.addChild(corona);
+      token.ecosMarcaLiderFondo = fondo;
+      token.ecosMarcaLiderTexto = corona;
+      token.ecosMarcaLider = contenedor;
+      token.addChild(contenedor);
+    }
+    const diametro = Math.max(18, Math.min(26, (Number(token.w) || 80) * 0.27));
+    const radio = diametro / 2;
+    const fondo = token.ecosMarcaLiderFondo;
+    fondo.clear();
+    if (typeof fondo.beginFill === "function") {
+      fondo.lineStyle(1.5, 0xd6b45f, 1);
+      fondo.beginFill(0x211a0e, 0.96);
+      fondo.drawCircle(0, 0, radio);
+      fondo.endFill();
+    } else if (typeof fondo.circle === "function") {
+      fondo.circle(0, 0, radio)
+        .fill({ color: 0x211a0e, alpha: 0.96 })
+        .stroke({ color: 0xd6b45f, width: 1.5 });
+    }
+    const corona = token.ecosMarcaLiderTexto;
+    corona.style.fontSize = Math.max(12, Math.round(diametro * 0.68));
+    corona.position.set(0, -1);
+    contenedor.position.set(radio + 2, radio + 2);
+    contenedor.visible = true;
+  } catch (err) {
+    console.debug(`${MOD} | marca de líder`, err);
+  }
+}
+
+function refrescarMarcasLider() {
+  for (const token of canvas?.tokens?.placeables ?? []) dibujarMarcaLider(token);
 }
 
 export async function asignarTokenAUnidad(token, unidadId) {
@@ -738,8 +806,8 @@ function claseGestor() {
           const doc = tokenDoc(uuid), c = combatientes.find(x => uuidCombatiente(x) === uuid), actor = doc?.actor;
           const pg = actor?.system?.attributes?.hp;
           const salud = pg ? `${Number(pg.value) || 0}/${Number(pg.max) || 0} PG` : "Sin ficha";
-          return `<li><span><b>${esc(doc?.name ?? "Token no disponible")}</b><small>${esc(salud)} · ${c ? (c.initiative ?? "Sin iniciativa") : "Fuera del combate"}${uuid === u.lider ? " · Líder" : ""}</small></span>
-            <span class="ecos-uc-miembro-acciones">${uuid !== u.lider ? `<button type="button" data-action="lider" data-id="${esc(u.id)}" data-uuid="${esc(uuid)}" title="Nombrar líder">Líder</button>` : ""}
+          return `<li><span><b>${esc(doc?.name ?? "Token no disponible")}</b><small>${esc(salud)} · ${c ? (c.initiative ?? "Sin iniciativa") : "Fuera del combate"}${uuid === u.lider ? ' · <span class="ecos-uc-lider-etiqueta">♛ LÍDER</span>' : ""}</small></span>
+            <span class="ecos-uc-miembro-acciones">${uuid !== u.lider ? `<button type="button" data-action="lider" data-id="${esc(u.id)}" data-uuid="${esc(uuid)}" title="Nombrar líder">Hacer líder</button>` : ""}
             <button type="button" data-action="quitar" data-id="${esc(u.id)}" data-uuid="${esc(uuid)}" title="Quitar integrante"><i class="fa-solid fa-xmark"></i></button></span></li>`;
         }).join("");
         const iniTexto = ini.estado === "comun" ? String(ini.iniciativa) : ini.estado === "pendiente" ? "Pendiente" : ini.estado === "parcial" ? `${ini.tirados}/${ini.total} tirados` : ini.estado === "mixta" ? "Individual" : "—";
@@ -777,10 +845,17 @@ function renderTracker(app, html) {
       const c = game.combat?.combatants?.get(li.dataset.combatantId);
       const u = c && leerUnidades().find(x => x.miembros.includes(uuidCombatiente(c)));
       if (!u) continue;
+      const nombreToken = li.querySelector(".token-name, .name, h4") ?? li;
       const marca = document.createElement("span");
       marca.className = "ecos-unidad-mini";
       marca.textContent = u.nombre;
-      (li.querySelector(".token-name, .name, h4") ?? li).append(marca);
+      nombreToken.append(marca);
+      if (u.lider === uuidCombatiente(c)) {
+        const lider = document.createElement("span");
+        lider.className = "ecos-unidad-lider-mini";
+        lider.textContent = "♛ LÍDER";
+        nombreToken.append(lider);
+      }
     }
     if (!game.user.isGM || !game.combat) return;
     const unidades = leerUnidades().map(u => ({ unidad: u, combatientes: combatientesDe(u) })).filter(x => x.combatientes.length);
@@ -828,8 +903,11 @@ if (globalThis.Hooks) {
     };
   });
   Hooks.on("renderCombatTracker", renderTracker);
+  Hooks.on("refreshToken", dibujarMarcaLider);
+  Hooks.on("canvasReady", refrescarMarcasLider);
   for (const hook of ["createCombatant", "updateCombatant", "deleteCombatant", "updateCombat", "createToken", "deleteToken", "updateToken", "updateScene", "controlToken"]) {
     Hooks.on(hook, () => {
+      if (hook === "updateScene") refrescarMarcasLider();
       if (instanciaGestor?.rendered) instanciaGestor.render();
       ui.combat?.render?.();
     });
