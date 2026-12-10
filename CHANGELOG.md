@@ -1,3 +1,8 @@
+## 3.91.7 — 2026-12-10
+
+- **Auditoría del despertar:** la ayuda ahora muestra los cinco dones innatos que el código ya concede: Sentido, Cuerpo despierto, Aliento, Paso y Moneda al Verbe. Explica el uso de la Moneda y mantiene separadas las acciones normales de D&D y los contadores propios del Verbe. No cambia costes, beneficios ni reglas de turno.
+- **Documentación:** se registra la auditoría FUT-V1 y se añade HER-V1 para la futura revisión individual de los 231 beneficios de los 21 legados hereditarios. No se alteran esos beneficios sin una revisión de balance y aprobación.
+
 ## 3.91.6 — 2026-12-10
 
 - **Facultades Aster Irrefutables:** Voluntad que no se reconoce exige sacrificar permanentemente un ojo Aster; Llama negra exige 1 nivel de Agotamiento. El precio se valida antes de liberar, se aplica en la transacción y no se omite con la opción del GM ni mediante choque o mitigación. Se conservan las salvaciones y defensas ordinarias.
