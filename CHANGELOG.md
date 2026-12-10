@@ -1,7 +1,7 @@
 ## 3.92.8 — 2026-12-10
 
 - **Kekkei:** registro de 32 entradas Genkai, una Tōta y referencia Mōra separada; conserva linajes e IDs de Nimerios y añade etiquetas canónicas.
-- **Progresión:** rangos de fuerza y grados Verbe diferenciados, etapas oculares con requisitos previos/hitos DM y validación de naturalezas cuando la composición está confirmada.
+- **Progresión:** rangos alineados con las etapas del mundo: Rastro 1, Débil 5, Media 11, Plena/Sannin 16 y maestría trascendente 20; topes de grado 1/3/5/8/11. Los grados Verbe se diferencian de los rangos de fuerza. Etapas oculares exigen requisitos previos/hitos DM y las naturalezas solo bloquean cuando la composición está confirmada.
 - **Compatibilidad:** enlaces de técnicas preexistentes idempotentes; Magnetismo no aparece como tradición Hiden; Swift Release Jinton (迅遁) y Dust Release Jinton (塵遁) se distinguen.
 - **Auditoría:** inventario con medios de aparición y límites de canon; nuevas pruebas contra duplicados y regresiones.
 
