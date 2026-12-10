@@ -128,10 +128,13 @@ export function funcionTecnica(t){
  if(acts.some(a=>a.type==='heal')||/^cura/i.test(String(t.dmg??''))||(/\b(?:recuperas?|cura(?:s|n)?|restauras?)\b/i.test(narracion)&&/\b(?:PG|puntos de vida|puntos de golpe)\b/i.test(narracion)))return 'curación';
  if(acts.some(a=>a.type==='attack')||t.tir==='ataque'||ataqueNarrativo)return 'ataque';
  if(acts.some(a=>a.type!=='heal'&&a.damage?.parts?.length))return 'ataque con salvación';
+ if(s.activation?.type==='reaction'){
+  const defensiva=/\\b(?:Clase de Armadura|CA|resistencia al daño|resistencia a ese daño|reduce (?:ese )?daño|reduces? el daño|te va a impactar|va a impactarte|cuando te impacta|cuando recibes daño|se interpone|evita el daño|desventaja[^.!?]{0,55}ataque|ventaja[^.!?]{0,55}salvación|antes de aplicar el daño|puntos de golpe temporales|te cambias por|redirige el ataque|desvía el golpe|absorbe[^.!?]{0,35}daño|absorción)\\b/i.test(narracion);
+  return defensiva?'defensa':'reacción';
+ }
  if(acts.some(a=>a.type==='save')||t.tir&&t.tir!=='ataque')return 'control';
- if(/te mueves|teletransport|\bvuelas\b|vuelo \d|vuelves a él/i.test(narracion))return 'movimiento';
+ if(/te mueves|teletransport|\\bvuelas\\b|vuelo \\d|vuelves a él/i.test(narracion))return 'movimiento';
  if(t.alc==='yo'&&s.duration?.units&&s.duration.units!=='inst')return 'refuerzo';
- if(s.activation?.type==='reaction')return 'reacción';
  return 'utilidad';
 }
 const FRASE_FUNCION={contratécnica:'una contratécnica: sirve para enfrentar otra técnica',defensa:'una defensa: se usa como reacción para protegerte o proteger a un aliado',reacción:'una reacción: se activa cuando ocurre el disparador descrito en la ficha',curación:'una curación',ataque:'un ataque: tiras contra la Clase de Armadura del objetivo',
