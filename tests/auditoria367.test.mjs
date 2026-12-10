@@ -58,6 +58,16 @@ test('3.89 · la función visible distingue los ataques manuales, las curaciones
   assert.equal(funcionTecnica(tid('rastro-leer')), 'reacción', 'leer una técnica no es una defensa');
   assert.equal(funcionTecnica(tid('tierra-escudo')), 'defensa');
   assert.equal(funcionTecnica(tid('forma-sustitucion')), 'defensa');
+  for (const id of [
+    'agua-mar','agua-niebla','raiz-bosque','tierra-puas','tierra-quiebre',
+    'madera-muro','tierra-muralla','velo-ciudad'
+  ]) {
+    assert.equal(funcionTecnica(tid(id)), 'zona', id);
+    assert.match(queEsTexto(tid(id)), /una alteración del entorno/, id);
+    assert.match(aspectoTexto(tid(id)), /El entorno cambia/, id);
+  }
+  assert.equal(funcionTecnica(tid('forma-pura-coraza')), 'refuerzo', 'una coraza sobre el cuerpo sí es un refuerzo');
+  assert.equal(funcionTecnica(tid('forma-pura-guardia')), 'refuerzo', 'la defensa personal sí es un refuerzo');
 });
 test('3.67 · Sello no choca y lo que no hace daño se sostiene solo', () => {
   const sellos = activas.filter(t => t.rama === 'sello');
