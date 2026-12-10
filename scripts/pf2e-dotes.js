@@ -15,7 +15,7 @@ export const PACKS = {
 };
 // Incrementar VERSION_IMPORTADOR_PF2E para forzar la reimportación en la siguiente actualización del módulo.
 export const VERSION_DATOS_PF2E = 3;
-export const VERSION_IMPORTADOR_PF2E = 19;
+export const VERSION_IMPORTADOR_PF2E = 20;
 const VERSION_IMPORTADOR = VERSION_IMPORTADOR_PF2E;
 const VERSION_DATOS = VERSION_DATOS_PF2E;
 const CATEGORIA = { general: "Generales", skill: "De habilidad", ancestry: "De ascendencia", class: "De clase" };
@@ -80,6 +80,108 @@ function tienePredicadoPF2e(regla) {
 function selectoresPF2e(regla) {
   const raw = regla?.selector ?? regla?.selectors ?? [];
   return Array.isArray(raw) ? raw : [raw];
+}
+
+/**
+ * Adapta modificadores PF2e estáticos de tipo circunstancia, estado u objeto
+ * cuando afectan a todas las pruebas de habilidad o a una habilidad con mapeo directo.
+ * Competencia, potencia, habilidad, predicados y otros selectores requieren otra regla.
+ */
+const TIPOS_BONO_TIPADO_HABILIDAD_PF2E = new Set(["circumstance", "status", "item"]);
+const NOMBRES_TIPO_BONO_PF2E = Object.freeze({
+  circumstance: "circunstancia",
+  status: "estado",
+  item: "objeto"
+});
+function prepararModificadorTipadoHabilidadPF2e(regla) {
+  const tipo = String(regla?.type ?? "").toLowerCase();
+  if (!TIPOS_BONO_TIPADO_HABILIDAD_PF2E.has(tipo)) {
+    return {
+      modificadores: [],
+      pendientes: ["FlatModifier PF2e de tipo " + (tipo || "(vacío)") + ": solo se automatizan circunstancia, estado u objeto en pruebas de habilidad directas."]
+    };
+  }
+  const valor = numeroPF2e(regla?.value);
+  if (valor === null || valor === 0) {
+    return {
+      modificadores: [],
+      pendientes: ["FlatModifier PF2e tipado (" + tipo + ") con valor dinámico, no numérico o cero: requiere adaptación específica."]
+    };
+  }
+
+  const habilidades = new Set();
+  const pendientes = [];
+  for (const selector of selectoresPF2e(regla).map(x => String(x ?? "").toLowerCase()).filter(Boolean)) {
+    if (selector === "skill-check") habilidades.add("*");
+    else if (HABILIDADES_PF2E_DND[selector]) habilidades.add(HABILIDADES_PF2E_DND[selector]);
+    else {
+      const nombre = HABILIDADES_PF2E_AMBIGUAS[selector] ?? selector;
+      pendientes.push("FlatModifier PF2e tipado (" + tipo + ") para " + nombre + ": no tiene equivalencia directa de habilidad D&D.");
+    }
+  }
+  if (!habilidades.size) {
+    if (!pendientes.length) pendientes.push("FlatModifier PF2e tipado (" + tipo + ") sin selector de habilidad compatible.");
+    return { modificadores: [], pendientes };
+  }
+  return {
+    modificadores: [{ type: tipo, value: valor, skills: [...habilidades] }],
+    pendientes
+  };
+}
+
+/** Lee los modificadores tipados de las dotes que el actor conserva en la ficha. */
+export function modificadoresTipadosHabilidadPF2eDeItems(items, skillId) {
+  if (!skillId) return [];
+  const resultado = [];
+  for (const item of lista(items)) {
+    if (item?.type !== "feat") continue;
+    const adaptacion = item.flags?.[MOD]?.pf2e?.adaptacion;
+    const reglas = Array.isArray(adaptacion?.modificadoresTipadosHabilidadPF2e)
+      ? adaptacion.modificadoresTipadosHabilidadPF2e : [];
+    for (const modificador of reglas) {
+      const habilidades = Array.isArray(modificador?.skills) ? modificador.skills : [];
+      if (habilidades.includes("*") || habilidades.includes(skillId)) resultado.push(modificador);
+    }
+  }
+  return resultado;
+}
+
+/**
+ * PF2e: dentro del mismo tipo no se suman bonos; tampoco se suman penalizaciones.
+ * Se conserva el bono positivo más alto y la penalización más baja (más negativa).
+ * Los tipos distintos sí se acumulan.
+ */
+export function calcularBonoTipadoHabilidadPF2e(modificadores) {
+  const grupos = new Map();
+  for (const modificador of (Array.isArray(modificadores) ? modificadores : [])) {
+    const type = String(modificador?.type ?? "").toLowerCase();
+    const value = Number(modificador?.value);
+    if (!TIPOS_BONO_TIPADO_HABILIDAD_PF2E.has(type) || !Number.isFinite(value) || value === 0) continue;
+    const grupo = grupos.get(type) ?? { bono: null, penalizacion: null };
+    if (value > 0) grupo.bono = grupo.bono === null ? value : Math.max(grupo.bono, value);
+    else grupo.penalizacion = grupo.penalizacion === null ? value : Math.min(grupo.penalizacion, value);
+    grupos.set(type, grupo);
+  }
+  let total = 0;
+  for (const grupo of grupos.values()) total += (grupo.bono ?? 0) + (grupo.penalizacion ?? 0);
+  return total;
+}
+
+export function bonoTipadoHabilidadPF2e(actor, skillId) {
+  if (!actor || !skillId) return 0;
+  return calcularBonoTipadoHabilidadPF2e(
+    modificadoresTipadosHabilidadPF2eDeItems(actor.items, skillId)
+  );
+}
+
+/** Añade el total una sola vez aunque dnd5e dispare ambos hooks de skill. */
+export function aplicarBonoTipadoHabilidadAConfig(config, adicional) {
+  if (!config || config.ecosBonosTipadosHabilidadAplicados !== undefined) return false;
+  const extra = Number(adicional);
+  if (!Number.isFinite(extra) || extra === 0) return false;
+  config.bonus = sumarBonoExtraHabilidad(config.bonus, extra);
+  config.ecosBonosTipadosHabilidadAplicados = extra;
+  return true;
 }
 
 /**
@@ -427,6 +529,7 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
   const resistenciasPF2e = [];
   const debilidadesPF2e = [];
   const inmunidadesPF2e = [];
+  const modificadoresTipadosHabilidadPF2e = [];
   const sumar = (key, mode, value) => {
     const id = key + "|" + mode;
     const previo = cambios.get(id);
@@ -441,7 +544,7 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
   const pendiente = mensaje => pendientes.push(mensaje);
 
   if (!Array.isArray(reglas) || reglas.length === 0) {
-    return { cambios: [], automaticos, pendientes: ["La fuente no contiene Rule Elements que se puedan automatizar con seguridad."], strikes, curacionRapida, improvisacionNoEntrenada, resistenciasPF2e, debilidadesPF2e, inmunidadesPF2e };
+    return { cambios: [], automaticos, pendientes: ["La fuente no contiene Rule Elements que se puedan automatizar con seguridad."], strikes, curacionRapida, improvisacionNoEntrenada, resistenciasPF2e, debilidadesPF2e, inmunidadesPF2e, modificadoresTipadosHabilidadPF2e };
   }
 
   for (const regla of reglas) {
@@ -527,7 +630,15 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
 
     if (key === "FlatModifier") {
       if (regla.type && regla.type !== "untyped") {
-        pendiente("Bonificador PF2e tipado (" + regla.type + "): su acumulación no equivale a un bonificador plano de D&D.");
+        const resultadoTipado = prepararModificadorTipadoHabilidadPF2e(regla);
+        for (const mensaje of resultadoTipado.pendientes) pendiente(mensaje);
+        if (resultadoTipado.modificadores.length) {
+          modificadoresTipadosHabilidadPF2e.push(...resultadoTipado.modificadores);
+          automaticos.push(...resultadoTipado.modificadores.map(m =>
+            "Bonificador " + NOMBRES_TIPO_BONO_PF2E[m.type] + " " +
+            (m.value > 0 ? "+" : "") + m.value + " a habilidades D&D equivalentes"
+          ));
+        }
         continue;
       }
       if (regla.critical || regla.damageType || regla.damageCategory) {
@@ -688,7 +799,8 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
     improvisacionNoEntrenada,
     resistenciasPF2e: [...new Map(resistenciasPF2e.map(r => [r.type, r])).values()],
     debilidadesPF2e: [...new Map(debilidadesPF2e.map(d => [d.type, d])).values()],
-    inmunidadesPF2e: [...new Map(inmunidadesPF2e.map(i => [i.type, i])).values()]
+    inmunidadesPF2e: [...new Map(inmunidadesPF2e.map(i => [i.type, i])).values()],
+    modificadoresTipadosHabilidadPF2e
   };
 }
 
@@ -826,6 +938,7 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
         resistenciasPF2e: motorBase.resistenciasPF2e,
         debilidadesPF2e: motorBase.debilidadesPF2e,
         inmunidadesPF2e: motorBase.inmunidadesPF2e,
+        modificadoresTipadosHabilidadPF2e: motorBase.modificadoresTipadosHabilidadPF2e,
         pendientes: [
           ...motorBase.pendientes.filter(p => !p.startsWith("La fuente no contiene Rule Elements")),
           ...recetaTexto.pendientes
@@ -884,6 +997,7 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
   adaptacion.resistenciasPF2e = motor.resistenciasPF2e ?? [];
   adaptacion.debilidadesPF2e = motor.debilidadesPF2e ?? [];
   adaptacion.inmunidadesPF2e = motor.inmunidadesPF2e ?? [];
+  adaptacion.modificadoresTipadosHabilidadPF2e = motor.modificadoresTipadosHabilidadPF2e ?? [];
   adaptacion.pendientes = [...new Set([...antiguasPendientes, ...motor.pendientes])];
   adaptacion.versionMotor = VERSION_IMPORTADOR_PF2E;
   const tieneEfectosAutomaticos = motor.cambios.length > 0
@@ -892,7 +1006,8 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
     || adaptacion.improvisacionNoEntrenada
     || adaptacion.resistenciasPF2e.length > 0
     || adaptacion.debilidadesPF2e.length > 0
-    || adaptacion.inmunidadesPF2e.length > 0;
+    || adaptacion.inmunidadesPF2e.length > 0
+    || adaptacion.modificadoresTipadosHabilidadPF2e.length > 0;
   adaptacion.estado = tieneEfectosAutomaticos
     ? (adaptacion.pendientes.length ? "parcial" : "automatica")
     : "manual";
@@ -938,7 +1053,8 @@ export function resumenAdaptacionDotesPF2e(documentos) {
     dotesConCuracionRapida: 0,
     dotesConResistenciaPlana: 0,
     dotesConDebilidadPlana: 0,
-    dotesConInmunidadDano: 0
+    dotesConInmunidadDano: 0,
+    dotesConBonosTipadosHabilidad: 0
   };
   for (const documento of lista(documentos)) {
     if (documento?.type !== "feat") continue;
@@ -955,6 +1071,7 @@ export function resumenAdaptacionDotesPF2e(documentos) {
     if (Array.isArray(adaptacion?.resistenciasPF2e) && adaptacion.resistenciasPF2e.length) resumen.dotesConResistenciaPlana++;
     if (Array.isArray(adaptacion?.debilidadesPF2e) && adaptacion.debilidadesPF2e.length) resumen.dotesConDebilidadPlana++;
     if (Array.isArray(adaptacion?.inmunidadesPF2e) && adaptacion.inmunidadesPF2e.length) resumen.dotesConInmunidadDano++;
+    if (Array.isArray(adaptacion?.modificadoresTipadosHabilidadPF2e) && adaptacion.modificadoresTipadosHabilidadPF2e.length) resumen.dotesConBonosTipadosHabilidad++;
   }
   return resumen;
 }
@@ -1206,9 +1323,27 @@ if (globalThis.Hooks) {
     }
   };
 
-  // V1 cubre dnd5e 5.2; V2 cubre 6.x. En 6.x ambos pueden ejecutarse, pero el bono se añade una vez.
+  const aplicarBonosTipadosEnTirada = (config, _dialog, message) => {
+    const actor = config?.subject?.actor ?? config?.subject;
+    const skillId = String(config?.skill ?? "");
+    const adicional = bonoTipadoHabilidadPF2e(actor, skillId);
+    if (!aplicarBonoTipadoHabilidadAConfig(config, adicional)) return;
+
+    const nombreSkill = globalThis.CONFIG?.DND5E?.skills?.[skillId]?.label ?? skillId;
+    const nota = "<p><b>Bonificadores PF2e tipados:</b> " +
+      (adicional > 0 ? "+" : "") + adicional + " a " + nombreSkill +
+      " (acumulación por tipo).</p>";
+    if (message && typeof message === "object") {
+      message.data ??= {};
+      message.data.flavor = [message.data.flavor, nota].filter(Boolean).join(" ");
+    }
+  };
+
+  // V1 cubre dnd5e 5.2; V2 cubre 6.x. Ambos hooks son idempotentes por tirada.
   Hooks.on("dnd5e.preRollSkill", aplicarImprovisacionEnTirada);
   Hooks.on("dnd5e.preRollSkillV2", aplicarImprovisacionEnTirada);
+  Hooks.on("dnd5e.preRollSkill", aplicarBonosTipadosEnTirada);
+  Hooks.on("dnd5e.preRollSkillV2", aplicarBonosTipadosEnTirada);
 
   // PF2e resuelve inmunidad → debilidad → resistencia en cada instancia tipada.
   Hooks.on("dnd5e.preCalculateDamage", (actor, damages, options) => {
