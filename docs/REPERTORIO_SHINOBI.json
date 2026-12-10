@@ -1,7 +1,7 @@
 {
   "base": 401,
-  "total": 930,
-  "nuevas": 358,
+  "total": 966,
+  "nuevas": 394,
   "ramas": [
     {
       "id": "forma",
@@ -24,8 +24,8 @@
     {
       "id": "mirada",
       "nombre": "Mirada",
-      "total": 60,
-      "nuevas": 33
+      "total": 68,
+      "nuevas": 41
     },
     {
       "id": "sello",
@@ -66,8 +66,8 @@
     {
       "id": "sangre",
       "nombre": "Sangre",
-      "total": 69,
-      "nuevas": 39
+      "total": 97,
+      "nuevas": 67
     },
     {
       "id": "umbral",
@@ -2598,6 +2598,258 @@
       "id": "sangre-senju-bosque-profundo",
       "referencia": "Mokuton · Jukai Kōtan superior",
       "pagina": 37,
+      "rama": "sangre",
+      "grado": 9
+    },
+    {
+      "id": "kg-futton-niebla",
+      "referencia": "Boil Release · Futton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 3
+    },
+    {
+      "id": "kg-futton-presion",
+      "referencia": "Boil Release · Futton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 4
+    },
+    {
+      "id": "kg-futton-aliento",
+      "referencia": "Boil Release · Futton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 6
+    },
+    {
+      "id": "kg-meiton-absorber",
+      "referencia": "Dark Release · Meiton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 3
+    },
+    {
+      "id": "kg-meiton-devolver",
+      "referencia": "Dark Release · Meiton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 5
+    },
+    {
+      "id": "kg-meiton-estallido",
+      "referencia": "Dark Release · Meiton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 7
+    },
+    {
+      "id": "kg-hyoton-aguja",
+      "referencia": "Ice Release · Hyōton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 2
+    },
+    {
+      "id": "kg-hyoton-prision",
+      "referencia": "Ice Release · Hyōton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 4
+    },
+    {
+      "id": "kg-yoton-muro",
+      "referencia": "Lava Release · Yōton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 3
+    },
+    {
+      "id": "kg-yoton-oleada",
+      "referencia": "Lava Release · Yōton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 6
+    },
+    {
+      "id": "kg-deiton-hoyo",
+      "referencia": "Mud Release · Deiton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 2
+    },
+    {
+      "id": "kg-deiton-deslizamiento",
+      "referencia": "Mud Release · Deiton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 4
+    },
+    {
+      "id": "kg-deiton-muro",
+      "referencia": "Mud Release · Deiton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 1
+    },
+    {
+      "id": "kg-koton-coraza",
+      "referencia": "Steel Release · Kōton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 4
+    },
+    {
+      "id": "kg-koton-proyectil",
+      "referencia": "Steel Release · Kōton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 3
+    },
+    {
+      "id": "kg-koton-muro",
+      "referencia": "Steel Release · Kōton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 5
+    },
+    {
+      "id": "kg-ranton-circus",
+      "referencia": "Storm Release · Ranton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 3
+    },
+    {
+      "id": "kg-ranton-laser",
+      "referencia": "Storm Release · Ranton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 5
+    },
+    {
+      "id": "kg-ranton-red",
+      "referencia": "Storm Release · Ranton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 7
+    },
+    {
+      "id": "kg-hayaton-impulso",
+      "referencia": "Swift Release · Hayaton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 2
+    },
+    {
+      "id": "kg-hayaton-impacto",
+      "referencia": "Swift Release · Hayaton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 4
+    },
+    {
+      "id": "kg-taifuton-vortice",
+      "referencia": "Typhoon Release",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 3
+    },
+    {
+      "id": "kg-taifuton-tormenta",
+      "referencia": "Typhoon Release",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 6
+    },
+    {
+      "id": "kg-kaguya-astillas",
+      "referencia": "Shikotsumyaku",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 2
+    },
+    {
+      "id": "kg-rinha-absorber",
+      "referencia": "Kekkei Genkai del clan Rinha",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 6
+    },
+    {
+      "id": "kg-ryuzetsu-renacer",
+      "referencia": "Kekkei Genkai de Ryūzetsu",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 9
+    },
+    {
+      "id": "kg-yanaru-enlace",
+      "referencia": "Kekkei Genkai de Yanaru",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 2
+    },
+    {
+      "id": "kg-jogan-percibir",
+      "referencia": "Jōgan",
+      "pagina": 23,
+      "rama": "mirada",
+      "grado": 3
+    },
+    {
+      "id": "kg-jogan-rastro",
+      "referencia": "Jōgan",
+      "pagina": 23,
+      "rama": "mirada",
+      "grado": 5
+    },
+    {
+      "id": "kg-kokugan-encoger",
+      "referencia": "Kokugan",
+      "pagina": 23,
+      "rama": "mirada",
+      "grado": 6
+    },
+    {
+      "id": "kg-kokugan-daikokuten",
+      "referencia": "Kokugan",
+      "pagina": 23,
+      "rama": "mirada",
+      "grado": 8
+    },
+    {
+      "id": "kg-senrigan-presente",
+      "referencia": "Senrigan",
+      "pagina": 23,
+      "rama": "mirada",
+      "grado": 4
+    },
+    {
+      "id": "kg-senrigan-pasado",
+      "referencia": "Senrigan",
+      "pagina": 23,
+      "rama": "mirada",
+      "grado": 7
+    },
+    {
+      "id": "kg-tensigan-orbe",
+      "referencia": "Tenseigan",
+      "pagina": 23,
+      "rama": "mirada",
+      "grado": 7
+    },
+    {
+      "id": "kg-tensigan-capa",
+      "referencia": "Tenseigan",
+      "pagina": 23,
+      "rama": "mirada",
+      "grado": 9
+    },
+    {
+      "id": "kg-jinton-desintegrar",
+      "referencia": "Dust Release · Jinton",
+      "pagina": 40,
       "rama": "sangre",
       "grado": 9
     }
