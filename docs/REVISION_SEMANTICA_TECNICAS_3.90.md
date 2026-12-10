@@ -67,3 +67,15 @@ No sería correcto aplicarles el valor predeterminado por inferencia: el autor p
 - **Cielo partido** (`viento-cielo-partido`): se especifica salir despedido hasta 30 ft fuera del área y quedar Derribado, pero la actividad solo define el área y la salvación; no guarda un vector o dirección de desplazamiento. La corrección de 3.5 excluye al lanzador del área, pero no establece dirección. El DM debe decidirla conforme a la geometría de la escena.
 
 **Conclusión de esta pasada:** las fichas explican cuándo consultar al DM, pero los siete escapes y estas tres reglas narrativas siguen siendo decisiones de diseño, no defectos que pueda corregir el código de forma segura. No se han añadido salvaciones, acciones, costes, direcciones ni duraciones por suposición.
+
+
+## Aclaración de traslados con marcas: dos técnicas diferentes
+
+Al revisar las actividades y las pruebas existentes se detectó una colisión de nombres que había llevado a asociar la aclaración a la entrada equivocada:
+
+- **Marca de vuelta** (`sello-vuelta`, grado 5) toca un lugar y permite volver a ese lugar mientras la marca siga activa, si el usuario se encuentra a 5.000 ft o menos. La ficha permite llevar equipo y un aliado tocado. Su duración es 7 días.
+- **Marca del Regreso** (`sello-regreso`, grado 3) mueve al usuario junto a una Marca menor propia que siga activa. La actividad nativa conserva 5.000 ft de alcance. El efecto descrito permite llevar una criatura tocada a grado 5 y llegar a una marca propia del mismo continente a grado 7. La llegada, la vigencia de la marca y la validez del destino se resuelven manualmente por el DM; no se ha cambiado el rango nativo.
+
+La prueba de regresión existente para `sello-regreso` requiere que la ficha aclare que el alcance de 5.000 ft de la actividad no se amplía al elegir grado y que el desplazamiento especial se resuelve en mesa. La entrada se ha añadido a la pasada final de textos después de los ajustes 3.67–3.74, para que no la sobrescriban las reconstrucciones posteriores de fichas.
+
+También se ha preservado en **Sello que avisa** (`sello-alarma`) la regla 3.67 que la aclaración final debe conservar: durante 8 horas el sello se pega al intruso y permite saber dirección y distancia como con Marca menor, además de avisar cuando alguien entra en el cubo vigilado.
