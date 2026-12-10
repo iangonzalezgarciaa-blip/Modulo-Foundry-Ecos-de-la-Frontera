@@ -224,13 +224,31 @@ export function dadosDanoAtaquePF2eDeItems(items) {
  * Añade DamageDice estáticos al proceso de daño de una actividad de ataque dnd5e.
  * El dado extra hereda el tipo físico base cuando PF2e no especifica uno.
  */
+function selectorDamageDiceAplica(dado, actividad) {
+  const selectores = Array.isArray(dado.selectors) ? dado.selectors : ["strike-damage"];
+  if (selectores.includes("strike-damage")) return true;
+  const tipoAtaque = actividad?.attack?.type?.value ?? actividad?.attack?.type;
+  return (selectores.includes("melee-strike-damage") && tipoAtaque === "melee")
+    || (selectores.includes("ranged-strike-damage") && tipoAtaque === "ranged");
+}
+
+/** Infiere el tamaño del dado base cuando PF2e omite dieSize. */
+function carasDadoBasePF2e(partes) {
+  const formulas = Array.isArray(partes) ? partes : [partes];
+  for (const formula of formulas) {
+    const coincidencia = String(formula ?? "").match(/(?:^|[^\\w])(?:\\d+)?d(4|6|8|10|12)(?!\\d)/i);
+    if (coincidencia) return "d" + coincidencia[1];
+  }
+  return null;
+}
+
 export function aplicarDadosDanoAtaquePF2eAConfig(config) {
   if (!config || config.ecosDadosDanoPF2eAplicados !== undefined) return 0;
   const actividad = config.subject;
   const actor = actividad?.actor;
   if (actividad?.type !== "attack" || !actor || !Array.isArray(config.rolls) || !config.rolls.length) return 0;
 
-  const dados = dadosDanoAtaquePF2eDeItems(actor.items);
+  const dados = dadosDanoAtaquePF2eDeItems(actor.items).filter(dado => selectorDamageDiceAplica(dado, actividad));
   if (!dados.length) {
     config.ecosDadosDanoPF2eAplicados = 0;
     return 0;
@@ -247,23 +265,30 @@ export function aplicarDadosDanoAtaquePF2eAConfig(config) {
     return 0;
   }
 
+  const esCritico = config.isCritical === true
+    || config.rolls.some(roll => roll?.options?.isCritical === true);
   const clonar = globalThis.foundry?.utils?.deepClone
     ?? (valor => JSON.parse(JSON.stringify(valor)));
   let aplicados = 0;
   for (const dado of dados) {
+    if (dado.critical === true && !esCritico) continue;
     const tipo = dado.damageType ?? base.options?.type
       ?? (Array.isArray(base.options?.types) ? base.options.types[0] : null);
-    if (!tipo) continue;
+    const caras = dado.dieSize ?? carasDadoBasePF2e(base.parts);
+    if (!tipo || !caras) continue;
 
     const data = clonar(base.data);
     data.roll ??= {};
     data.roll.damage ??= {};
     data.roll.damage.type = tipo;
     const propiedades = Array.isArray(base.options?.properties) ? [...base.options.properties] : [];
+    const options = { type: tipo, types: [tipo], properties: propiedades };
+    // PF2e critical=true solo entra en críticos y no se duplica; critical=false entra siempre y no se duplica.
+    if (dado.critical === true || dado.critical === false) options.isCritical = false;
     config.rolls.push({
       data,
-      parts: [dado.diceNumber + dado.dieSize],
-      options: { type: tipo, types: [tipo], properties: propiedades }
+      parts: [dado.diceNumber + caras],
+      options
     });
     aplicados++;
   }
@@ -661,12 +686,13 @@ function prepararNotaHabilidadPF2e(regla) {
   return { notas: [{ title: titulo || null, text: texto, skills: [...habilidades] }], pendientes };
 }
 
-/** Adapta solo DamageDice estáticos, incondicionales y compatibles con daño de ataque D&D. */
+/** Adapta DamageDice fijos, incondicionales y compatibles con ataques D&D. */
 function prepararDadosDanoAtaquePF2e(regla) {
   const pendientes = [];
   const selectores = selectoresPF2e(regla).map(x => String(x ?? "").toLowerCase());
-  if (!selectores.length || selectores.some(selector => selector !== "strike-damage")) {
-    pendientes.push("DamageDice PF2e con selector distinto de strike-damage: requiere adaptar la actividad concreta.");
+  const selectoresCompatibles = new Set(["strike-damage", "melee-strike-damage", "ranged-strike-damage"]);
+  if (!selectores.length || selectores.some(selector => !selectoresCompatibles.has(selector))) {
+    pendientes.push("DamageDice PF2e con selector distinto de strike-damage/melee-strike-damage/ranged-strike-damage: requiere adaptar la actividad concreta.");
     return { dados: [], pendientes };
   }
   if (regla?.battleForm === true) {
@@ -681,19 +707,22 @@ function prepararDadosDanoAtaquePF2e(regla) {
     pendientes.push("DamageDice PF2e con tags: sus interacciones con otras reglas de daño requieren una adaptación contextual.");
     return { dados: [], pendientes };
   }
-  if (regla?.critical === true || regla?.critical === false) {
-    pendientes.push("DamageDice PF2e limitado a daño crítico o excluido del crítico: requiere distinguir el selector normal/crítico elegido en el diálogo D&D.");
+  const critico = regla?.critical ?? null;
+  if (critico !== null && typeof critico !== "boolean") {
+    pendientes.push("DamageDice PF2e con valor critical no booleano: requiere una adaptación contextual.");
     return { dados: [], pendientes };
   }
 
   const numero = numeroPF2e(regla?.diceNumber);
-  const caras = String(regla?.dieSize ?? "").toLowerCase();
-  if (!Number.isInteger(numero) || numero < 1 || numero > 10 || !["d4", "d6", "d8", "d10", "d12"].includes(caras)) {
+  const carasFuente = regla?.dieSize === undefined || regla.dieSize === null || regla.dieSize === ""
+    ? null : String(regla.dieSize).toLowerCase();
+  if (!Number.isInteger(numero) || numero < 1 || numero > 10 ||
+      (carasFuente !== null && !["d4", "d6", "d8", "d10", "d12"].includes(carasFuente))) {
     pendientes.push("DamageDice PF2e con cantidad o tamaño de dado dinámico/no admitido: requiere una fórmula D&D específica.");
     return { dados: [], pendientes };
   }
 
-  const tipoFuente = regla?.damageType === undefined || regla.damageType === null
+  const tipoFuente = regla?.damageType === undefined || regla.damageType === null || regla.damageType === ""
     ? null : String(regla.damageType).toLowerCase();
   const tipoDnd = tipoFuente === null ? null : DANOS_STRIKE_PF2E_DND[tipoFuente];
   if (tipoFuente !== null && !tipoDnd) {
@@ -718,10 +747,11 @@ function prepararDadosDanoAtaquePF2e(regla) {
   return {
     dados: [{
       diceNumber: numero,
-      dieSize: caras,
+      dieSize: carasFuente,
       damageType: tipoDnd,
       category: categoria,
-      critical: null
+      critical: critico,
+      selectors
     }],
     pendientes
   };
