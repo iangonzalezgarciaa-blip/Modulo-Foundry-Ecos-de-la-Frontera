@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { readCatalog } from '../tools/catalog.mjs';
 import './helpers/foundry.mjs';
 import { textoForzarse, alcanceSustitucion, piesEscape, pruebaEscape, usaManos } from '../scripts/verbe-334.js';
@@ -27,4 +28,18 @@ test('3.34 · catálogo: un escape por rama, la Moneda al Verbe es innata, lo qu
   assert.ok(D.innatos.includes('moneda-al-verbe'));
   assert.equal(D.dotes.find(d => d.id === 'moneda-al-verbe').trazos, 0);
   assert.match(D.tecnicas.find(t => t.id === 'cuerpo-sombra-danzante').texto, /no gasta tu movimiento/);
+});
+
+test('los cinco dones se conceden al despertar y la ayuda los enumera', () => {
+  const dones = ['innato-sentido', 'innato-cuerpo', 'innato-aliento', 'innato-paso', 'moneda-al-verbe'];
+  for (const id of dones) {
+    assert.ok(D.innatos.includes(id), `${id} debe estar en la lista de dones innatos`);
+    assert.equal(D.dotes.find(d => d.id === id)?.trazos, 0, `${id} debe tener coste inicial cero`);
+  }
+  const guia = fs.readFileSync(new URL('../scripts/verbe.js', import.meta.url), 'utf8');
+  assert.ok(guia.includes('Al despertar recibes automáticamente cinco dones innatos'));
+  for (const nombre of ['Sentido del Verbe', 'Cuerpo despierto', 'Aliento del Verbe', 'Paso del Verbe', 'Moneda al Verbe']) {
+    assert.ok(guia.includes(nombre), `${nombre} debe aparecer en la ayuda`);
+  }
+  assert.doesNotMatch(guia, /Todo el que despierta tiene cuatro dones/);
 });
