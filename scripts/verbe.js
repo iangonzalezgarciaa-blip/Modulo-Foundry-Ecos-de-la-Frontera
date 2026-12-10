@@ -1725,7 +1725,7 @@ async function rasgoDote(actor, dote) {
   const p=dote.poder,aid=idFijo(`d${firma(dote.id)}actividad`),eid=idFijo(`d${firma(dote.id)}efecto`);
   const data={ name:dote.nombre,type:'feat',img:iconoDote(dote),effects:[],
     system:{description:{value:`${queEsDoteHTML(dote)}<h3>Qué ganas</h3>${efectoHTML(dote.textoJ??dote.texto)}<h3>Cómo se usa</h3><p>${escH(dote.automatizacion??'Consulta las condiciones en mesa.')}</p><p><b>Para aprender esta dote:</b> ${escH(requisitosDoteTexto(dote))}</p>${nace?'<p>Del despertar, sin coste de Trazos.</p>':''}`}},flags:{[MOD]:{[F]:{dote:dote.id}}}};
-  if(p){
+  if(p && !p.repetirSalvacion){
     const act={_id:aid,name:dote.nombre,type:p.curacion?'heal':'utility',activation:{type:p.tiempo??'bonus',value:1,override:true},duration:{units:p.duracion?'round':'inst',value:p.duracion?p.duracion/6:null,override:true},range:{units:'self',override:true},target:{affects:{type:'self',count:'1'},template:{},override:true},effects:[],uses:{spent:0,recovery:[]},consumption:{targets:[{type:'itemUses',target:'',value:'1',scaling:{mode:'',formula:''}}],scaling:{allowed:false},spellSlot:false}};
     if(p.curacion)act.healing={number:1,denomination:6,bonus:'',types:['healing'],custom:{enabled:false,formula:''},scaling:{mode:'',number:0,formula:''}};
     else act.roll={formula:'',name:'',prompt:false,visible:false};
@@ -1743,8 +1743,47 @@ function requisitosDoteTexto(d){
   const r=d.requisitos??{},alguna=r.algunaDote?.length?(r.algunaDote.every(id=>id.endsWith('-4'))?'Leyenda de una rama':r.algunaDote.every(id=>id.endsWith('-3'))?'Maestría de una rama':'Una de las sendas previas'):null;
   return [`nivel ${r.nivel??1}`,...Object.entries(r.ramas??{}).map(([id,n])=>`${nombreRama(id)} ${nombreRango(n)}`),...(r.dotes??[]).map(id=>D.dotes.find(x=>x.id===id)?.nombre??id),...(r.tecnicas??[]).map(id=>tecnicaPorId(id)?.n??id),r.hito?`Hito: ${r.hito.replaceAll('-',' ')}`:null,r.ojo?`Mirada, etapa ${r.ojo}`:null,alguna].filter(Boolean).join(' · ');
 }
+async function repetirSalvacionDote(actor, dote) {
+  const id = dote?.id, p = dote?.poder;
+  if (p?.repetirSalvacion !== "con" || !editarActor(actor) || !tieneDote(actor, id) || !doteActiva(actor, dote)) return false;
+  return serializarActor(actor, async () => {
+    const e = estado(actor) ?? {};
+    if (e.usosDote?.[id]) return rechazar("Ya repetiste una salvación con Cuerpo despierto III desde tu último Descanso Largo.", "warn");
+    const cdElegida = await foundry.applications.api.DialogV2.prompt({
+      window: { title: "Cuerpo despierto III · repetir salvación" },
+      position: { width: 420 },
+      content: `<div class="ecos-dialogo"><p>Usa esto <b>solo después de fallar una salvación de Constitución</b> y antes de que el DM aplique el efecto del fallo.</p><p>Introduce la misma dificultad (CD) de la tirada original. La nueva tirada sustituye a la primera: el DM debe usar este resultado.</p><label>CD original <input type="number" name="cd" min="1" max="50" step="1" value="10" required></label></div>`,
+      ok: { label: "Repetir salvación", callback: (_ev, btn) => Number(btn.form.elements.cd.value) },
+      rejectClose: false
+    });
+    if (cdElegida == null) return false;
+    const cd = Number(cdElegida);
+    if (!Number.isInteger(cd) || cd < 1 || cd > 50) return rechazar("La CD debe ser un número entero entre 1 y 50.", "warn");
+    if (!tieneDote(actor, id) || !doteActiva(actor, dote) || estado(actor)?.usosDote?.[id]) {
+      return rechazar("Esta dote ya no está disponible para repetir esa salvación.", "warn");
+    }
+    try {
+      const tiradas = await sistema.tirarSalvacion(actor, "con", { target: cd }, { configure: false },
+        { data: { flavor: `Cuerpo despierto III · repetición de salvación de Constitución (CD ${cd}). Este resultado sustituye al anterior.` } });
+      const tirada = Array.isArray(tiradas) ? tiradas[0] : tiradas;
+      if (!tirada || !Number.isFinite(Number(tirada.total))) return rechazar("Foundry no devolvió una tirada válida; no se consumió el uso.", "warn");
+      await actor.update({ [`flags.${MOD}.${F}.usosDote.${id}`]: true });
+      await guardar(actor, { historial: hist(estado(actor), `Cuerpo despierto III: repite una salvación de Constitución (CD ${cd})`) });
+      ui.notifications.info("Cuerpo despierto III usado: el nuevo resultado reemplaza la tirada anterior.");
+      refrescarPanel(actor.id);
+      return tirada;
+    } catch (error) {
+      console.error(`${MOD} | Cuerpo despierto III`, error);
+      ui.notifications.error("No se pudo repetir la salvación; no se consumió el uso.");
+      return false;
+    }
+  });
+}
+
 export async function usarDote(actor,id){
   if(!editarActor(actor)||!tieneDote(actor,id))return false;
+  const dote = D.dotes.find(x => x.id === id);
+  if (dote?.poder?.repetirSalvacion) return repetirSalvacionDote(actor, dote);
   const item=actor.items.find(i=>i.getFlag(MOD,F)?.dote===id),acts=item?.system.activities;
   const act=acts?.values?[...acts.values()][0]:Object.values(acts??{})[0];
   if(!act?.use)return rechazar('Abre la actividad de la dote en tu hoja después de actualizar el mundo.');
@@ -2563,12 +2602,14 @@ export function ejercicioControl(actor, { sensei = false } = {}) { return serial
 export async function ajustarControl(actor) {
   const b = (tieneDote(actor, "control-fino") ? 1 : 0) + (tieneDote(actor, "control-legendario") ? 4 : tieneDote(actor, "maestria-control") ? 2 : 0)
     + sumaEf(actor, ef => ef.control) + (Number(estado(actor)?.ejercicioControl?.nivel) || 0);
-  const ability = tieneDote(actor, "control-instinto") ? "wis" : tieneDote(actor, "control-presencia") ? "cha" : null;
+  const ability = estado(actor)?.controlAbilityManual ?? (tieneDote(actor, "control-instinto") ? "wis" : tieneDote(actor, "control-presencia") ? "cha" : "int");
   await actor.update(sistema.datosControl({ bono: b, ability }));
 }
 /** 3.65: el DM fija a mano con qué característica se tira el Control del Verbe (revertir o asignar). */
 export async function caracteristicaControl(actor, ability) {
   if (!game.user.isGM || !["int", "wis", "cha"].includes(ability)) return false;
+  const e = estado(actor) ?? {};
+  await guardar(actor, { controlAbilityManual: ability, historial: hist(e, `El DM fija Control del Verbe con ${({ int: "Inteligencia", wis: "Sabiduría", cha: "Carisma" })[ability]}.`) });
   await actor.update(sistema.datosControl({ ability }));
   return true;
 }
@@ -4558,8 +4599,8 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
     const paso = pasoInicial({ naturalezas: [...natsDe(a)], principal: e.principal, tecnicas, natOculta: modoNaturaleza(e) !== "visible" });
     const titulos = ["", "¿Qué elemento responde a ti?", "¿Cómo quieres usar tu poder?", "Aprende tu primera técnica", "Ya puedes entrar en acción"];
     let contenido;
-    if (paso === 1) contenido = `<p>Elige el primer elemento que manejará tu personaje. Aquí «naturaleza» significa elemento. Funciona con cualquier especialidad y no te enseña técnicas por sí solo. Verás una confirmación antes de guardarlo.</p><div class="ev-elecciones">${Object.entries(NATS).map(([n, nombre]) => `<button type="button" class="ev-eleccion ${n}" data-action="elegir" data-campo="nat" data-valor="${n}"><span class="ev-elemento" aria-hidden="true">${({ fuego: "✦", agua: "≈", viento: "≋", tierra: "◆", rayo: "ϟ" })[n]}</span><strong>${nombre}</strong><small>${escH(ESTADOS[ESTADO_NAT[n][0]].texto)}</small><span>Elegir ${nombre} →</span></button>`).join("")}</div>`;
-    else if (paso === 2) contenido = `<p>Tu especialidad se llama <b>rama principal</b>. Empiezas con el rango Entrenado sin gastar Trazos. Este rango amplía qué técnicas puedes aprender; las técnicas se compran por separado. Puedes aprender otras ramas después.</p><div class="ev-elecciones ramas">${ramasLibres().map(([id, nombre]) => {
+    if (paso === 1) contenido = `<p>Elige el primer elemento que manejará tu personaje. Aquí «naturaleza» significa elemento. Funciona con cualquier especialidad y no te enseña técnicas por sí solo. Verás una confirmación antes de guardarlo.</p><p class="ev-nota"><b>Ramas ocultas:</b> no todas las especialidades aparecen al crear el personaje. Algunas solo se revelan al cumplir una condición de historia (por ejemplo, una herencia, un pacto, una Mirada, una bestia vinculada o un hito). No se desbloquean solo por subir de nivel: el DM o un maestro habilita ese camino cuando lo descubres.</p><div class="ev-elecciones">${Object.entries(NATS).map(([n, nombre]) => `<button type="button" class="ev-eleccion ${n}" data-action="elegir" data-campo="nat" data-valor="${n}"><span class="ev-elemento" aria-hidden="true">${({ fuego: "✦", agua: "≈", viento: "≋", tierra: "◆", rayo: "ϟ" })[n]}</span><strong>${nombre}</strong><small>${escH(ESTADOS[ESTADO_NAT[n][0]].texto)}</small><span>Elegir ${nombre} →</span></button>`).join("")}</div>`;
+    else if (paso === 2) contenido = `<p>Tu especialidad se llama <b>rama principal</b>. Empiezas con el rango Entrenado sin gastar Trazos. Este rango amplía qué técnicas puedes aprender; las técnicas se compran por separado. Puedes aprender otras ramas después.</p><p class="ev-nota"><b>Abrir una rama normal:</b> ve a Mejorar → Especialidades → Abrir rama. Cuesta 2 Trazos y requiere 2 días buenos de entrenamiento y una prueba de Control del Verbe CD 13. Tu etapa limita cuántas ramas puedes tener. Las ramas especiales no siguen esta vía: necesitan su condición de historia y que el DM las habilite.</p><div class="ev-elecciones ramas">${ramasLibres().map(([id, nombre]) => {
       const [icon, rol, desc] = ROLES_RAMA[id] ?? ["sparkles", nombre, "Explora sus técnicas."];
       return `<button type="button" class="ev-eleccion" data-action="elegir" data-campo="principal" data-valor="${id}"><i class="fa-solid fa-${icon}" aria-hidden="true"></i><strong>${nombre}</strong><b>${rol}</b><small>${desc}</small><span>Elegir ${nombre} →</span></button>`;
     }).join("")}</div>`;
@@ -4617,6 +4658,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
       <section class="ev-bienvenida"><h3>Para tu primera escena</h3><ol><li>Abre <b>Inicio</b> y completa las elecciones que te falten.</li><li>Aprende una técnica con <b>Trazos</b>. Puedes guardar los puntos restantes.</li><li>En <b>Mis técnicas</b>, lee qué hace, marca el objetivo si hace falta y pulsa <b>Usar técnica</b>.</li><li>Comprueba el coste en <b>Verbe</b>, confirma el uso y resuelve la tirada o el efecto con el DM.</li></ol><div class="ev-acciones"><button type="button" data-action="pestana" data-p="resumen">Ir a Inicio</button><button type="button" data-action="pestana" data-p="jugar">Ir a Mis técnicas</button><button type="button" data-action="pestana" data-p="tienda">Aprender una técnica</button></div></section>
       <div class="ev-contraste-recursos"><div><b>Verbe = energía para actuar</b><span>Se gasta al usar una técnica. Descansar puede recuperarlo.</span></div><div><b>Trazos = puntos para aprender</b><span>Pagas una vez por compra. Una técnica aprendida queda en tu repertorio.</span></div></div>
       <div class="ev-preguntas">
+      ${pregunta('¿Hay ramas ocultas y cómo se abren?',`<p>Sí. Al empezar solo ves tu rama principal y las ramas que la historia ya te haya revelado. <b>Las ramas normales</b> se abren en Mejorar → Especialidades → Abrir rama: pagas 2 Trazos, completas 2 días buenos de entrenamiento y superas Control del Verbe CD 13. Tu etapa pone un límite al número de ramas.</p><p><b>Las ramas especiales</b> no se abren con ese entrenamiento ni por subir de nivel. Pueden depender de una herencia, un pacto, una Mirada, una bestia vinculada o un hito de la historia. Cuando cumplas la condición, el DM o el maestro correspondiente habilitará la rama. Hasta entonces puede seguir oculta y no aparecer en tu lista.</p>`)}
       ${pregunta('¿Qué diferencia hay entre nivel, grado y rango?',`<p><b>Nivel:</b> el de tu personaje. <b>Grado:</b> la potencia de una técnica. <b>Rango:</b> tu entrenamiento en una rama, como Forma.</p><p>Ejemplo: un personaje de nivel 5 tiene un techo general de grado 3. Si en Velo solo tiene rango Novato, allí sigue limitado a grado 1. Subir su rango a Entrenado permite llegar a grado 3, pero todavía tiene que aprender la técnica que quiera.</p><p><b>Importante:</b> Maestro es un rango; Maestría es una dote de senda. Son compras distintas. Para técnicas de grado 6 o más también cuenta la senda, además de nivel y rango.</p>`)}
       ${pregunta('¿Cómo sé si debo tirar un ataque o una salvación?',`<p><b>Ataque:</b> tú tiras y comparas el resultado con la Clase de Armadura del objetivo. <b>Salvación:</b> tira el objetivo y compara con la dificultad de tu técnica. La ficha indica qué ocurre si tiene éxito.</p><p><b>Curación:</b> tiras los dados indicados y aplicas las reglas de heridas. <b>Utilidad:</b> sigues las instrucciones del efecto; abrir su tarjeta no garantiza por sí solo que todo se aplique automáticamente.</p>`)}
       ${pregunta('¿Por qué está bloqueado un botón?',`<p>Lee el motivo junto a la opción. El aviso muestra <b>el primer requisito pendiente</b>; al resolverlo puede aparecer otro.</p><ul><li><b>Para aprender:</b> revisa nivel, rango, Trazos, elemento y requisitos de historia.</li><li><b>Para usar:</b> además necesitas la técnica aprendida, Verbe, el tiempo de acción correspondiente y los usos que queden.</li><li><b>Pedir al DM:</b> envía una solicitud; no concede el poder al instante. Un hito o ritual se concede cuando ocurre en la historia.</li></ul><p>La ficha separa el estado del aprendizaje y el estado del uso para ayudarte a saber qué te falta.</p>`)}
@@ -4978,7 +5020,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
           const faltan = Math.max(0, d.trazos - trazos(a).libres);
           const ent = estado(a)?.entrenosDote?.[d.id], esEnt = tipoDoteDe(d) === "entrenada" && ajuste("dotesEntrenadas", true);
           const marcar = dm() ? ` <button type="button" class="ev-mini" data-action="tipoDote" data-id="${escH(d.id)}" data-tipo="${tipoDoteDe(d) === "don" ? "entrenada" : "don"}" data-tooltip="DM: pasarla a ${tipoDoteDe(d) === "don" ? "entrenada" : "don"}">↔</button>` : "";
-          const btn = tiene ? `<span class='ecos-verbe-pill'>${d.innato ? "de nacimiento" : "la tienes"}</span>${d.poder?`<button type="button" data-action="usarDote" data-id="${escH(d.id)}" ${estado(a).usosDote?.[d.id]||!doteActiva(a,d)?"disabled":""}>${estado(a).usosDote?.[d.id]?(d.poder.descansoCorto?"Usada hasta el corto":"Usada hasta el largo"):"Activar"}</button>`:""}`
+          const btn = tiene ? `<span class='ecos-verbe-pill'>${d.innato ? "de nacimiento" : "la tienes"}</span>${d.poder?`<button type="button" data-action="usarDote" data-id="${escH(d.id)}" ${estado(a).usosDote?.[d.id]||!doteActiva(a,d)?"disabled":""}>${estado(a).usosDote?.[d.id]?(d.poder.descansoCorto?"Usada hasta el corto":"Usada hasta el largo"):(d.poder.repetirSalvacion==="con"?"Repetir salvación CON":"Activar")}</button>`:""}`
             : ent ? `<span class='ecos-verbe-pill'>Entrenando ${ent.progreso}/${ent.exitos}</span><button type="button" data-action="entrenarDote" data-id="${escH(d.id)}">Entrenar</button>`
             : r.ok ? `<button type="button" data-action="dote" data-id="${d.id}" ${faltan ? "disabled" : ""}>${r.pideDM && !game.user.isGM ? "Pedir al DM" : esEnt ? "Entrenar" : "Comprar"} · ${d.trazos} Trazos</button><small>${faltan ? `Te faltan ${faltan} Trazos` : esEnt ? escH(textoPlan(planDote(d.trazos))) : `Te quedarían ${trazos(a).libres - d.trazos} Trazos`}</small>`
               : `<span class="ecos-verbe-no">${escH(textoClaro(r.motivo))}</span>`;
