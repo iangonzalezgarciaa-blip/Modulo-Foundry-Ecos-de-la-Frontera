@@ -309,3 +309,22 @@ Se corrigió la asociación documental de dos técnicas distintas:
 La aclaración de `sello-regreso` debe ejecutarse después de los ajustes que reconstruyen las fichas 3.67–3.74 y antes de la última inserción de etiquetas **Pesada**, para no perder las explicaciones ni la etiqueta final.
 
 También se restituye explícitamente en `sello-alarma` el efecto de 3.67: el sello se pega al intruso durante 8 h, con dirección y distancia como una Marca menor. La señal de entrada al cubo y el seguimiento del intruso son dos partes del mismo sello; ninguna sustituye a la otra.
+
+
+## 19. Revisión de efectos de gran escala y Flecha del cielo de Arvem
+
+Se hizo una lectura dirigida de técnicas de grado 8–11 que combinan áreas grandes, varios blancos, control prolongado, efectos de escenario o pasos de acción en turnos posteriores.
+
+### Corrección aplicada
+
+- `mirada-aster-indra` · **Flecha del cielo de Arvem**: la fuente de `tools/shinobi/eyes-blood.mjs` declara una línea de 150 m, Destreza y daño de relámpago con mitad. La ficha de 3.90 deja claro que se trata de una línea instantánea de 500 ft; todas las criaturas presentes en ella cuando se descarga hacen su propia salvación, incluidos aliados. No permanece como peligro de área después del disparo. Se añadió una regresión que verifica tipo de plantilla `line`, duración `inst`, 500 ft, aliados, característica, daño y resultado.
+- No cambian el alcance, el daño de 13d6, la salvación ni la forma de la actividad.
+
+### Decisiones que no se han inventado
+
+- `rayo-cielo` · **El cielo responde** tiene una actividad principal con esfera de 120 ft, salvación de Destreza y 10d6 de relámpago. La descripción también permite gastar una acción en cada turno posterior para hacer caer rayos sobre hasta seis criaturas elegidas en el área. No especifica de forma independiente el daño ni la salvación de esas descargas posteriores. No se presupone que repitan los 10d6 completos ni que reutilicen sin cambios la salvación inicial.
+- `rastro-hilo-vida` · **El hilo de cada vida** dura 24 h y permite, una vez por turno, desventaja en un ataque recibido o ventaja en una salvación contra una técnica que se percibe. Falta confirmar si esta protección es automática o consume una reacción.
+- `forma-ultima` · **Forma última** dice que las «criaturas mayores» que llegarían a 0 PG dentro de su esfera quedan a 1 PG. La categoría no está definida como tamaño, VD, etapa ni clase especial. No se cambia a «Grande o superior» ni se inventa una categoría de jefe.
+- `velo-mundo-entero` mantiene una ilusión de área con salvación repetida y concentración. Se preserva la resolución del DM para las salvaciones sucesivas; esta pasada no convierte la ilusión ni sus tiradas en automatizaciones inexistentes.
+
+La lectura dirigida no declara certificadas todas las técnicas de grado alto: identifica las cuestiones que requieren una regla del autor y separa dichas preguntas de las correcciones justificadas por las actividades.
