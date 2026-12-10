@@ -10,7 +10,7 @@ function itemReglas(item){
  return i;
 }
 export function huellaReglas(D,R){
- const contenido={tecnicas:D.tecnicas.map(t=>({id:t.id,g:t.g,rama:t.rama,sec:t.sec,nat:t.nat,trazos:t.trazos,costo:t.costo,nivelMin:t.nivelMin,previa:t.previa,req:t.req,obtencion:t.obtencion,item:itemReglas(t.item)})),dotes:D.dotes.map(d=>{const n=structuredClone(d);for(const k of ['texto','textoJ','mejora','automatizacion'])delete n[k];return n;}),linajes:D.linajes,costos:D.costo,gradoMax:D.gradoMax,reliquias:R.reliquias.map(r=>itemReglas(r.item))};
+ const contenido={tecnicas:D.tecnicas.map(t=>({id:t.id,g:t.g,rama:t.rama,sec:t.sec,nat:t.nat,trazos:t.trazos,costo:t.costo,nivelMin:t.nivelMin,previa:t.previa,req:t.req,obtencion:t.obtencion,item:itemReglas(t.item)})),dotes:D.dotes.map(d=>{const n=structuredClone(d);for(const k of ['texto','textoJ','mejora','automatizacion'])delete n[k];return n;}),linajes:D.linajes,herencias:D.herencias??[],miradas:D.miradas??[],hitosShinobi:D.hitosShinobi??[],tradicionesShinobi:D.tradicionesShinobi??[],combos:D.combos??{},kekkeiGenkai:D.kekkeiGenkai??[],kekkeiTota:D.kekkeiTota??[],kekkeiMoraRelacionada:D.kekkeiMoraRelacionada??[],costos:D.costo,gradoMax:D.gradoMax,reliquias:R.reliquias.map(r=>itemReglas(r.item))};
  return createHash('sha256').update(JSON.stringify(ordenar(contenido))).digest('hex');
 }
 export function auditarTextos(){
