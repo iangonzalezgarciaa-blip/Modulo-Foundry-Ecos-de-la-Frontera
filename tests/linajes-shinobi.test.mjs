@@ -1,0 +1,36 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { asegurarHerenciaSenju } from "../scripts/linajes-shinobi.js";
+import { debePreguntarDadoVida } from "../scripts/soul-hit-die.js";
+import { accesoShinobi } from "../scripts/verbe-shinobi.js";
+
+test("Senju se incorpora como herencia de clan y no como sangre divina", () => {
+  const catalogo = { linajes: [], herencias: [] };
+  assert.equal(asegurarHerenciaSenju(catalogo), true);
+  const linaje = catalogo.linajes.find(x => x.id === "senju");
+  const herencia = catalogo.herencias.find(x => x.nombre === "Senju");
+  assert.equal(linaje.req, "Senju");
+  assert.equal(linaje.herencia, "Senju");
+  assert.equal(linaje.jerarquia, undefined);
+  assert.equal(herencia.sangre, "senju");
+  assert.match(herencia.despertar, /no concede por sí sola Mokuton/i);
+  assert.equal(catalogo.linajes.some(x => x.id === "verde"), false);
+  asegurarHerenciaSenju(catalogo);
+  assert.equal(catalogo.linajes.filter(x => x.id === "senju").length, 1);
+  assert.equal(catalogo.herencias.filter(x => x.sangre === "senju").length, 1);
+});
+
+test("las técnicas distinguen Senju de Savia en las venas", () => {
+  const meta = { acceso: { herencia: "Senju" } };
+  assert.equal(accesoShinobi(meta, { estado: {}, herencia: "Senju" }).ok, true);
+  assert.equal(accesoShinobi(meta, { estado: {}, herencia: "Savia en las venas" }).ok, false);
+});
+
+test("la repetición de PG solo pregunta si el interruptor está activo para un PJ con monedas", () => {
+  const base = { tipoActor: "character", esPJ: true, activado: true, monedas: 1 };
+  assert.equal(debePreguntarDadoVida(base), true);
+  assert.equal(debePreguntarDadoVida({ ...base, activado: false }), false);
+  assert.equal(debePreguntarDadoVida({ ...base, monedas: 0 }), false);
+  assert.equal(debePreguntarDadoVida({ ...base, esPJ: false }), false);
+  assert.equal(debePreguntarDadoVida({ ...base, tipoActor: "npc" }), false);
+});

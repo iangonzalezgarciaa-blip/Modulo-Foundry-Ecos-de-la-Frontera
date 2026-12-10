@@ -85,6 +85,7 @@ import { infoTirada, opcionesModo, modoDeMensaje, modoActual, modoNormal, modosN
 import { sistema } from "./sistema/index.js";
 import { etiquetasGenericas, esGenerico, planNombres } from "./nombres-tokens.js";
 import { sostenDeSangre } from "./sangre-sosten.js";
+import { instalarPreguntaDadoVidaSoul, ponerToggleDadoVidaSoul } from "./soul-hit-die.js";
 
 const MOD = "ecos-frontera";
 const RUTA = `modules/${MOD}`;
@@ -2241,6 +2242,14 @@ async function preguntarSoul(actor, texto, espera = 60000) {
     game.socket.emit(`module.${MOD}`, { accion: "preguntaSoul", id, actorId: actor.id, texto, para: quien.id, de: game.user.id });
   });
 }
+
+/* Repetir los PG de subida de nivel con Monedas Antiguas (interruptor junto a la moneda). */
+Hooks.once("ready", () => instalarPreguntaDadoVidaSoul({
+  MOD, esPJ, soulCoins, preguntarSoul, modoActual, opcionesModo
+}));
+Hooks.on("renderActorSheetV2", app => ponerToggleDadoVidaSoul({ app, MOD }));
+Hooks.on("renderActorSheet", app => ponerToggleDadoVidaSoul({ app, MOD }));
+
 
 async function avisoRepeticion(actor, que, roll, antes = null) {
   await game.dice3d?.showForRoll?.(roll, game.user, true);

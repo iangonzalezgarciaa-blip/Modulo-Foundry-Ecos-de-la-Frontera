@@ -1,3 +1,10 @@
+## 3.90.0 — 2026-12-10
+
+- **Herencia Senju:** se incorpora como linaje shinobi no divino, separado de «Savia en las venas». Su concesión no regala Mokuton, Modo Sabio de Hashirama ni técnicas específicas.
+- **Moneda Antigua al subir de nivel:** cada PJ puede activar «Repetir PG» junto al saldo de monedas. Al subir de nivel, la tirada de PG pregunta si se quiere gastar una moneda y repetirla, incluso cuando el resultado original ya era bueno. El nuevo resultado sustituye al anterior; rechazar conserva la tirada original.
+- El interruptor comienza apagado y la moneda solo se consume tras confirmar. Se permite un único intento adicional por tirada y no se altera el uso de Dados de Golpe durante descansos.
+- Validación automatizada: 565 pruebas Node superadas y flujo de CI completo. Sigue pendiente la comprobación funcional dentro de una partida real de Foundry.
+
 ## 3.89.0 — 2026-12-06
 
 - **Auditoría completa de las 235 técnicas originales de grado 0 y 1:** se reescribieron efectos confusos, se aclararon disparadores, salvaciones, alcance, duración, límites, concentración y mejoras. Las tarjetas de elección muestran ahora el efecto completo y las etiquetas de requisitos visibles para el jugador.
