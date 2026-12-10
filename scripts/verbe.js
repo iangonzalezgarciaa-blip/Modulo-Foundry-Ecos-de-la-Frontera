@@ -44,7 +44,7 @@ import { tirarControl, textoCostoControl, dadoDerroche, diaEjercicio, CD_EJERCIC
 import { presupuestoCorto } from "./rest-core.js";
 import { sistema } from "./sistema/index.js";
 import { alcanceSustitucion, validarSustituto, medirDistanciaSustitucion, puntoFueraDeArea, coordenadasIntercambio, validarIntercambioEspacial } from "./verbe-sustitucion.js";
-import { disponibilidadTrampaSustitucion, evaluarDisparoTrampaSustitucion, resultadoTrampaSustitucion, FORMULA_TRAMPA_SUSTITUCION } from "./verbe-sustitucion-trampa.js";
+import { disponibilidadTrampaSustitucion, evaluarDisparoTrampaSustitucion, resultadoTrampaSustitucion, FORMULA_TRAMPA_SUSTITUCION, efectoCondicionNativa } from "./verbe-sustitucion-trampa.js";
 import { aplicarEnUsuario } from "./mesa-propio.js";
 import { ESTADO_DESENGANCHE } from "./turno-tracker.js";
 import { ayudaCampoHTML, ayudaSeccionHTML, explicarOpcion, etapaJugadorHTML, familiaSugerida, RAMAS_PRIMERO } from "./verbe-ayuda.js";
@@ -5508,7 +5508,7 @@ async function procesarTrampasSustitucion(wf) {
     const condicion = evaluarDisparoTrampaSustitucion({
       armada: true, tieneDote: tieneDote(defensor, "sustitucion-trampa"),
       usada: !!estadoDefensor.sustitucionTrampaUsada, tipoActividad: wf.activity?.type,
-      impactoSenualo: impacto, distanciaFt: distancia
+      impactoSenuelo: impacto, distanciaFt: distancia
     });
     if (!condicion.dispara) {
       aLaMesa(defensor, "Trampa de Sustitución", `<p>El señuelo recibió el impacto, pero la trampa no se activó: ${escH(condicion.motivo)}. No se consume su uso.</p>`);
@@ -5535,13 +5535,13 @@ async function procesarTrampasSustitucion(wf) {
       if (!efecto.ok) throw new Error(efecto.motivo);
       if (efecto.dano > 0) await sistema.danar(atacante, efecto.dano, "force");
       if (efecto.derribado && !atacante.statuses?.has?.("prone")) {
-        await atacante.createEmbeddedDocuments("ActiveEffect", [efectoEstado("prone", foundry.utils.randomID())]);
+        await atacante.createEmbeddedDocuments("ActiveEffect", [efectoCondicionNativa({ id: "prone", rounds: 1 })]);
       }
       await tiradaDano.toMessage({ speaker: ChatMessage.getSpeaker({ actor: defensor }), flavor: "Sustitución con trampa · 2d6 de fuerza" });
       await aLaMesa(defensor, "✦ Sustitución con trampa", `<p>El atacante ${escH(atacante.name)} estaba a 5 ft o menos del señuelo. Salvación de Destreza: <b>${Number(salvacion.total)}</b> contra CD <b>${dc}</b>. Recibe <b>${efecto.dano}</b> de fuerza${efecto.derribado ? " y queda Derribado hasta el final de su próximo turno" : " (mitad por éxito)"}. El uso se consume hasta el próximo Descanso Corto.</p>`);
     } catch (error) {
       console.error(`${MOD} | trampa de Sustitución`, error);
-      await aLaMesa(defensor, "Trampa de Sustitución", `<p>No se pudo completar la trampa automáticamente: ${escH(error?.message ?? error)}. El uso se conserva para evitar repetir un daño parcialmente aplicado.</p>`);
+      await aLaMesa(defensor, "Trampa de Sustitución", `<p>No se pudo completar la trampa automáticamente: ${escH(error?.message ?? error)}. El uso queda consumido para evitar repetir un daño parcialmente aplicado.</p>`);
     }
   }
 }
