@@ -2,10 +2,10 @@
   "id": "ecos-frontera",
   "title": "Ecos de la frontera · Reglas de la casa",
   "description": "Herramientas de Nimerios para Foundry 13–14 y dnd5e: 953 técnicas, 510 dotes, 78 reliquias, catálogo auditado con 4 reacciones nuevas de grado 1 y efectos completos en selector y ficha, etiquetas de requisitos visibles, entrenamiento de técnicas más exigente, acciones universales ampliadas (8 acciones adicionales y 13 reacciones), reacciones D&D/Verbe, actitud y bando persistentes por Actor y sincronizados entre escenas, neutrales visibles pero excluidos del balance, sincronización de actitud social entre escenas y visibilidad de tokens, munición verificada e interruptores manuales de Coraza, Fortaleza y Cuerpo sordo para PJ y PNJ, gestor de escuadras por token, iniciativa compartida y ataques colectivos de PNJ con tiradas, consumos y munición nativos, tarjeta única con Deshacer, cierre seguro de bloques contiguos de turno y conservación de combatientes y turnos originales.",
-  "version": "3.89.0",
+  "version": "3.90.0",
   "url": "https://github.com/iangonzalezgarciaa-blip/Modulo-Foundry-Ecos-de-la-Frontera",
   "manifest": "https://github.com/iangonzalezgarciaa-blip/Modulo-Foundry-Ecos-de-la-Frontera/releases/latest/download/module.json",
-  "download": "https://github.com/iangonzalezgarciaa-blip/Modulo-Foundry-Ecos-de-la-Frontera/releases/download/v3.89.0/ecos-frontera-3.89.0.zip",
+  "download": "https://github.com/iangonzalezgarciaa-blip/Modulo-Foundry-Ecos-de-la-Frontera/releases/download/v3.90.0/ecos-frontera-3.90.0.zip",
   "authors": [
     {
       "name": "Iangonz"
