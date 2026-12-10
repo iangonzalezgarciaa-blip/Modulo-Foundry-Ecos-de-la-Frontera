@@ -1,0 +1,146 @@
+"""Pruebas unitarias del adaptador PF2e → D&D 5e (sin leer packs privados de Paizo)."""
+import importlib
+import pathlib
+import sys
+import types
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools" / "pf2e"))
+# leveldb solo necesita cramjam al leer packs reales; las pruebas de conversión no leen LevelDB.
+sys.modules.setdefault("cramjam", types.ModuleType("cramjam"))
+C = importlib.import_module("convertir_dotes")
+
+
+class ActivacionYUsos(unittest.TestCase):
+    def test_acciones_pf2e_no_se_convierten_en_accion_adicional(self):
+        for n in ("1", "2", "3"):
+            with self.subTest(acciones=n):
+                a = C.activacion({"actionType": {"value": "action"}, "actions": {"value": n}})
+                self.assertEqual(a["type"], "action")
+        self.assertEqual(C.activacion({"actionType": {"value": "reaction"}})["type"], "reaction")
+        self.assertEqual(C.activacion({"actionType": {"value": "free"}})["type"], "special")
+        self.assertIsNone(C.activacion({"actionType": {"value": "passive"}}))
+
+    def test_frecuencias_no_fingen_descanso_corto(self):
+        usos, _, manual = C.usos({"frequency": {"max": 1, "per": "PT10M"}})
+        self.assertTrue(manual)
+        self.assertEqual(usos["recovery"], [])
+        usos, _, manual = C.usos({"frequency": {"max": 2, "per": "PT1H"}})
+        self.assertTrue(manual)
+        self.assertEqual(usos["recovery"], [])
+        usos, _, manual = C.usos({"frequency": {"max": 1, "per": "P1D"}})
+        self.assertFalse(manual)
+        self.assertEqual(usos["recovery"][0]["period"], "lr")
+
+
+class RuleElements(unittest.TestCase):
+    def test_flat_modifier_pasivo_y_sin_tipo_se_convierte_a_active_effect(self):
+        reglas = [{"key": "FlatModifier", "selector": ["athletics-check"], "value": 2, "type": "untyped"}]
+        cambios, automaticos, pendientes = C.traducir_reglas_dnd5e(reglas, pasiva=True)
+        self.assertEqual(cambios, [{
+            "key": "system.skills.ath.bonuses.check", "mode": 2, "value": "+2", "priority": 20
+        }])
+        self.assertTrue(automaticos)
+        self.assertEqual(pendientes, [])
+
+    def test_no_convierte_predicados_tipos_dinamicos_o_selectores_desconocidos(self):
+        casos = [
+            {"key": "FlatModifier", "selector": ["athletics-check"], "value": 2, "type": "circumstance"},
+            {"key": "FlatModifier", "selector": ["athletics-check"], "value": 2, "type": "untyped", "predicate": ["self:condition:foo"]},
+            {"key": "FlatModifier", "selector": ["athletics-check"], "value": "@actor.level", "type": "untyped"},
+            {"key": "FlatModifier", "selector": ["spell-dc"], "value": 2, "type": "untyped"},
+            {"key": "RollOption", "option": "foo"},
+        ]
+        for rule in casos:
+            with self.subTest(rule=rule):
+                cambios, _, pendientes = C.traducir_reglas_dnd5e([rule], pasiva=True)
+                self.assertEqual(cambios, [])
+                self.assertTrue(pendientes)
+
+    def test_modificadores_de_una_dote_activa_no_quedan_permanentes(self):
+        rule = {"key": "FlatModifier", "selector": ["athletics-check"], "value": 2, "type": "untyped"}
+        cambios, _, pendientes = C.traducir_reglas_dnd5e([rule], pasiva=False)
+        self.assertEqual(cambios, [])
+        self.assertTrue(pendientes)
+
+    def test_dote_pasiva_genera_efecto_transferible_en_dnd5e(self):
+        source = {
+            "_id": "pf2e-feat-test",
+            "name": "Test of Athletics",
+            "img": "icons/svg/book.svg",
+            "system": {
+                "category": "general",
+                "traits": {"value": [], "rarity": "common"},
+                "level": {"value": 1},
+                "actionType": {"value": "passive"},
+                "rules": [{"key": "FlatModifier", "selector": ["athletics-check"], "value": 2, "type": "untyped"}],
+                "description": {"value": "You gain a +2 bonus to Athletics checks."},
+            },
+        }
+        item, reason = C.dote(source, {}, set())
+        self.assertIsNone(reason)
+        self.assertEqual(item["flags"]["ecos-frontera"]["pf2e"]["adaptacion"]["estado"], "automatica")
+        self.assertEqual(len(item["effects"]), 1)
+        self.assertTrue(item["effects"][0]["transfer"])
+        self.assertEqual(item["effects"][0]["changes"][0]["key"], "system.skills.ath.bonuses.check")
+
+    def test_dote_activa_usa_action_dnd_y_deja_recuperacion_de_10_min_manual(self):
+        source = {
+            "_id": "pf2e-feat-active-test",
+            "name": "Test Active Feat",
+            "img": "icons/svg/book.svg",
+            "system": {
+                "category": "general",
+                "traits": {"value": [], "rarity": "common"},
+                "level": {"value": 1},
+                "actionType": {"value": "action"},
+                "actions": {"value": "1"},
+                "frequency": {"max": 1, "per": "PT10M"},
+                "rules": [],
+                "description": {"value": "Use this feat."},
+            },
+        }
+        item, reason = C.dote(source, {}, set())
+        self.assertIsNone(reason)
+        activity = next(iter(item["system"]["activities"].values()))
+        self.assertEqual(activity["activation"]["type"], "action")
+        self.assertEqual(item["system"]["uses"]["recovery"], [])
+        self.assertEqual(item["flags"]["ecos-frontera"]["pf2e"]["adaptacion"]["estado"], "manual")
+
+
+class TextAndPrerequisites(unittest.TestCase):
+    def test_rangos_master_legendary_no_inventan_niveles_7_15(self):
+        req, txt = C.requisitos(
+            [{"value": "master in Athletics"}, {"value": "legendary in Acrobatics"}],
+            ["Maestro en Atletismo", "Legendario en Acrobacias"],
+        )
+        self.assertEqual([p["rango"] for p in req["pericias"]], [3, 4])
+        self.assertIn("pericia en Atletismo", " ".join(txt))
+        self.assertIn("pericia en Acrobacias", " ".join(txt))
+        self.assertNotIn("nivel 7", " ".join(txt))
+        self.assertNotIn("nivel 15", " ".join(txt))
+
+    def test_lore_y_crafting_quedan_para_confirmacion_del_dm(self):
+        req, txt = C.requisitos(
+            [{"value": "trained in Lore"}],
+            ["Competente en Lore"],
+        )
+        self.assertEqual(req["pericias"], [])
+        self.assertTrue(req["otros"])
+        self.assertTrue(txt)
+
+    def test_estados_numericos_pf2e_no_se_transforman_en_desventaja_o_condicion_dnd(self):
+        texto = C.nivelar("Torpe 1, Debilitado 2, Indispuesto 1 y Drenado 1.")
+        for nombre in ("Torpe de PF2e 1", "Debilitado de PF2e 2", "Indispuesto de PF2e 1", "Drenado de PF2e 1"):
+            self.assertIn(nombre, texto)
+        self.assertNotIn("con desventaja", texto)
+        self.assertNotIn("Envenenado", texto)
+
+    def test_alzar_escudo_no_duplica_el_bonificador_nativo_de_dnd(self):
+        texto = C.nivelar("Alzar un escudo.")
+        self.assertIn("no sumes otro +2", texto)
+
+
+if __name__ == "__main__":
+    unittest.main()
