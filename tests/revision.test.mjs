@@ -10,7 +10,7 @@ function prepararSenueloSustitucion(actor) {
   const make = (id, x, tokenActor, marked=false) => {
     const document = {id,_id:id,x,y:0,width:1,height:1,hidden:false,parent:{id:sceneId},
       getFlag:(_scope,key)=>key==="senueloSustitucion" && marked};
-    const token = {id,name:id,x,y:0,width:1,height:1,visible:true,actor,document,center:{x:x+50,y:50},combatant:null};
+    const token = {id,name:id,x,y:0,width:1,height:1,visible:true,actor:tokenActor,document,center:{x:x+50,y:50},combatant:null};
     document.object=token;
     return token;
   };
