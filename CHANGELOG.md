@@ -1,3 +1,8 @@
+## 3.90.3 — 2026-12-10
+
+- **Motor PF2e runtime v8:** las reglas Sense.darkvision que no incluyen una distancia explícita reciben una adaptación estándar de 60 pies en D&D 5e y quedan marcadas como parciales. Se mantiene la advertencia para que el DM confirme el alcance y la visión de los tokens.
+- Se conservan las exclusiones de sentidos distintos de visión en la oscuridad y de reglas condicionadas por predicados PF2e.
+- Los JSON locales continúan en formato v3; la actualización fuerza reimportación del compendio sin regenerar los archivos ni editarlos a mano.
 ## 3.90.2 — 2026-12-10
 
 - **Motor PF2e runtime v7:** incorpora una receta conservadora para dotes pasivas sin Rule Elements que conceden explícitamente visión en la oscuridad permanente. Aplica visión oscura estándar de 60 pies en D&D 5e y deja constancia de la adaptación como parcial.
