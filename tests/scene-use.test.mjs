@@ -76,6 +76,7 @@ test("3.90 · usos tácticos de percepción, rastreo, escape y coordinación que
   aplicarDobleUso(D);
   const ids = [
     "hilo-hilo","pacto-sentidos","pacto-sentir","pacto-mensajero",
+    "forma-andar","fuego-humo","tierra-parapeto","forma-escape","viento-pies",
     "rastro-firma","rastro-marcar","umbral-formula","vasija-voz",
     "quietud-escuchar","quietud-sin-peso","quietud-escape","sangre-escape",
     "sangre-cendra-brasa","sangre-verde-brote","divino-seyra-lazo",
