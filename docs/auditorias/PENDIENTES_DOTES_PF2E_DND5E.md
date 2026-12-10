@@ -18,6 +18,8 @@ La selección se filtra por correspondencias explícitas de especie D&D a rasgos
 
 Las correspondencias aproximadas se tratan como tales, no como identidad canónica. Ejemplos: Aasimar/Tiefling → Nephilim; Dragonborn → Dragonblood; Goliath → Jotunborn; Half-Elf → Human/Elf/Aiuvarin; Half-Orc → Human/Orc/Dromaar; Tabaxi → Catfolk; Kenku → Tengu; Warforged → Automaton; Triton → Azarketi; Owlin/Aarakocra → Strix; Shifter → Beastkin; Fairy → Sprite. Genasi se separa por elemento; un Genasi sin subtipo no recibe automáticamente las cuatro correspondencias. «Changeling» de D&D no se equipara automáticamente al linaje Changeling de PF2e por compartir nombre.
 
+**Thri-kreen (progresión acumulativa):** nivel 1 → Anadi (artrópodo, fauces/veneno y rasgos de caza); nivel 5 → Grippli (movilidad y salto); nivel 9 → Iruxi/Lizardfolk (armas naturales y supervivencia); nivel 13 → Vishkanya (toxinas y veneno); nivel 17 → Kashrishi (facultades mentales y rasgos insectiles). El desbloqueo depende del nivel actual del actor y se acumula: al llegar al 17 dispone de las cinco familias. El identificador PF2e del grupo Iruxi se conserva como lizardfolk para que coincida con las dotes importadas. Estas familias son analogías para seleccionar dotes, no equivalencias biológicas o culturales exactas.
+
 Una herencia versátil PF2e tampoco se presume aplicable a cualquier especie D&D. Se ofrece cuando la especie tiene una correspondencia explícita con ese linaje o cuando el DM la habilita en la compatibilidad del actor. Esto evita que una etiqueta de PF2e se convierta en una raza universal de D&D.
 
 ## Cobertura mecánica y grupos pendientes
