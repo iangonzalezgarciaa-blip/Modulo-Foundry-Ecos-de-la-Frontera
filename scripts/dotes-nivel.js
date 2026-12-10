@@ -72,7 +72,18 @@ export const ESPECIE_DND_A_LINAJES_PF2E = Object.freeze({
   tabaxi: ["catfolk"], kenku: ["tengu"], centaur: ["centaur"], minotaur: ["minotaur"],
   warforged: ["automaton"], triton: ["azarketi"], owlin: ["strix"], shifter: ["beastkin"], fairy: ["sprite"],
   "air-genasi": ["sylph"], "earth-genasi": ["oread"], "fire-genasi": ["naari"], "water-genasi": ["undine"],
-  aarakocra: ["strix"]
+  aarakocra: ["strix"],
+  // El thri-kreen abre familias de dotes emparentadas, no una ascendencia única equivalente.
+  "thri-kreen": ["anadi"]
+});
+/** Familias adicionales que se desbloquean al avanzar de nivel como thri-kreen. */
+export const ESPECIE_DND_A_LINAJES_PF2E_POR_NIVEL = Object.freeze({
+  "thri-kreen": [
+    { nivel: 5, linajes: ["grippli"] },
+    { nivel: 9, linajes: ["lizardfolk"] }, // Iruxi: el identificador PF2e importado es lizardfolk.
+    { nivel: 13, linajes: ["vishkanya"] },
+    { nivel: 17, linajes: ["kashrishi"] }
+  ]
 });
 // Alias histórico para consumidores externos; el contenido sigue siendo el inventario PF2e.
 export const ASC_DND = ESPECIE_DND_A_LINAJES_PF2E;
@@ -98,14 +109,18 @@ export const NOMBRE_ASC = {
   beastkin: "Linaje cambiaformas (shifter)", sprite: "Linaje feérico", sylph: "Genasi de aire", oread: "Genasi de tierra",
   naari: "Genasi de fuego", undine: "Genasi de agua",
   goblin: "Goblin", kobold: "Kóbold", hobgoblin: "Hobgoblin", bugbear: "Osgo",
-  lizardfolk: "Hombre lagarto", catfolk: "Tabaxi/catfolk", tengu: "Kenku/tengu",
+  anadi: "Anadi (artrópodo y veneno)", grippli: "Grippli (agilidad y salto)",
+  lizardfolk: "Iruxi (hombre lagarto)", vishkanya: "Vishkanya (toxinas)", kashrishi: "Kashrishi (rasgos psiónicos e insectiles)",
+  catfolk: "Tabaxi/catfolk", tengu: "Kenku/tengu",
   centaur: "Centauro", minotaur: "Minotauro", changeling: "Linaje cambiante", dhampir: "Linaje dhampir",
   duskwalker: "Linaje del umbral", fetchling: "Linaje sombrío"
 };
 
 /** Devuelve los linajes PF2e compatibles con la especie D&D del actor y sus linajes versátiles. */
-export function slugsAscendencia({ raza = null, herencias = [], manual = null } = {}) {
+export function slugsAscendencia({ raza = null, herencias = [], manual = null, nivel = 20 } = {}) {
   const s = new Set();
+  const nivelActual = Math.max(1, Number(nivel) || 1);
+  let claveEspecie = null;
   for (const m of [manual].flat()) if (m) s.add(slug(m));
   if (raza?.pf2e) {
     s.add(slug(raza.pf2e));
@@ -114,12 +129,15 @@ export function slugsAscendencia({ raza = null, herencias = [], manual = null } 
     const nombre = sinTildes(raza.name ?? "");
     // Coincidencia exacta por identifier primero; luego alias de nombre en español.
     const nombreSlug = slug(raza.name ?? "");
-    const clave = Object.hasOwn(ESPECIE_DND_A_LINAJES_PF2E, id)
+    claveEspecie = Object.hasOwn(ESPECIE_DND_A_LINAJES_PF2E, id)
       ? id
       : Object.hasOwn(ESPECIE_DND_A_LINAJES_PF2E, nombreSlug)
         ? nombreSlug
         : ASC_ES[nombre] ?? null;
-    for (const x of ESPECIE_DND_A_LINAJES_PF2E[clave] ?? []) s.add(x);
+    for (const x of ESPECIE_DND_A_LINAJES_PF2E[claveEspecie] ?? []) s.add(x);
+    for (const etapa of ESPECIE_DND_A_LINAJES_PF2E_POR_NIVEL[claveEspecie] ?? []) {
+      if (nivelActual >= Number(etapa.nivel)) for (const x of etapa.linajes ?? []) s.add(x);
+    }
   }
   for (const h of herencias) if (h?.versatil && h.nombre) s.add(slug(h.nombre));
   return [...s];
@@ -207,7 +225,7 @@ export function contextoDe(actor, { conocidas = new Map(), raras = false } = {})
   const raza = items.find(i => i.type === "race");
   const herencias = items.map(i => i.flags?.[MOD]?.pf2e).filter(p => p?.tipo === "herencia");
   const especiesCompatibles = slugsAscendencia({ raza: raza ? { identifier: raza.system?.identifier, name: raza.name, pf2e: raza.flags?.[MOD]?.pf2e?.slug } : null,
-    herencias: herencias.map(h => ({ versatil: h.versatil, nombre: h.nombre })), manual: fl.dotesAscendencia });
+    herencias: herencias.map(h => ({ versatil: h.versatil, nombre: h.nombre })), manual: fl.dotesAscendencia, nivel });
   const tomadas = new Set(items.map(i => i.flags?.[MOD]?.pf2e?.id).filter(Boolean));
   const dotesTomadas = new Set(items.flatMap(i => [i.flags?.[MOD]?.pf2e?.nombre, i.flags?.babele?.originalName, i.name]).filter(Boolean).map(s => String(s).toLowerCase().trim()));
   return { nivel, clases, pericias, arte, car, especiesCompatibles, ascendencias: especiesCompatibles,
