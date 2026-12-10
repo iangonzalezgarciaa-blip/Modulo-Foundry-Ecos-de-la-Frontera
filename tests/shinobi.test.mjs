@@ -60,7 +60,7 @@ test('abrir los nuevos ojos no exige tenerlos ya abiertos',async()=>{
   }
 });
 test('las técnicas Kekkei Tōta exigen cada naturaleza y el hito de despertar',()=>{
-  const t=tec('kg-jinton-desintegrar'),m=t.item.flags['ecos-frontera'].verbe;
+  const t=tec('sangre-jinton-prisma'),m=t.item.flags['ecos-frontera'].verbe;
   const base={estado:{nats:['tierra','viento','fuego'],tradiciones:['jinton'],hitosShinobi:['jinton-maestro']},naturalezas:['tierra','viento','fuego'],familiasSangre:[]};
   assert.equal(accesoShinobi(m,{...base,naturalezas:['tierra','viento']}).ok,false);
   assert.equal(accesoShinobi(m,{...base,estado:{...base.estado,tradiciones:[]}}).ok,false);
