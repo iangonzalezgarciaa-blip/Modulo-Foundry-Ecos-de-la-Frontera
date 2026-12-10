@@ -173,7 +173,7 @@ def usos(s):
 # PF2e Rule Elements: conversión conservadora; no se inventan equivalencias.
 SKILL_SELECTOR_DND = {
     'acrobatics': 'acr', 'arcana': 'arc', 'athletics': 'ath', 'deception': 'dec',
-    'diplomacy': 'per', 'intimidation': 'itm', 'medicine': 'med', 'nature': 'nat',
+    'intimidation': 'itm', 'medicine': 'med', 'nature': 'nat',
     'performance': 'prf', 'religion': 'rel', 'stealth': 'ste', 'survival': 'sur',
     'perception': 'prc'
 }
@@ -251,8 +251,9 @@ def requisitos(prereq_en, prereq_es):
             sk = PERICIA_EN.get(m.group(2).lower().split()[-1])
             rango = RANGO[m.group(1).lower()]
             if sk:
-                req['pericias'].append({'skill': sk, 'rango': rango})
-                textos.append(f"{'competente en' if rango == 1 else 'pericia en'} {NOMBRE_PERICIA.get(sk, sk)}")
+                aproximada = m.group(2).lower().split()[-1] == 'diplomacy'
+                req['pericias'].append({'skill': sk, 'rango': rango, 'aproximada': aproximada})
+                textos.append(f"{'competente en' if rango == 1 else 'pericia en'} {NOMBRE_PERICIA.get(sk, sk)}" + (' (equivalencia aproximada de Diplomacia PF2e)' if aproximada else ''))
                 continue
         m = re.fullmatch(r'(Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma) \+?(\d)', en, re.I)
         if m:
