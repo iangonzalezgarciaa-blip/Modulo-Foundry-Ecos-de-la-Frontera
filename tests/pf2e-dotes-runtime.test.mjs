@@ -199,7 +199,7 @@ test("el importador adapta documentos exportados y mantiene las advertencias de 
 
 test("las dotes con Rule Elements exclusivos PF2e siguen pendientes y sin efectos inventados", () => {
   const original = crearDote([{ key: "AdjustDegreeOfSuccess", mode: "upgrade", selector: "saving-throw" }]);
-  const resultado = adaptarDotePF2e(original);
+  const resultado = adaptarDotePF2e(original, "6.0.6");
   assert.equal(resultado.effects.length, 0);
   assert.equal(resultado.flags["ecos-frontera"].pf2e.adaptacion.estado, "manual");
   assert.ok(resultado.flags["ecos-frontera"].pf2e.adaptacion.pendientes.some(p => p.includes("AdjustDegreeOfSuccess")));
