@@ -5203,13 +5203,10 @@ export function defensasDisponibles(actor, { grado = 0, area = false, nativo = f
     let refleja = false;
     let extra = 0;
     let sustitutos = null;
+    let sinSenuelo = false;
     if (id === "forma-sustitucion") {
       sustitutos = sustitutosSustitucion(actor, { targetTokenId, templateId, area });
-      if (!sustitutos.length) {
-        bloqueadas?.push({ id, nombre: itemsDe(actor, id)[0]?.name ?? tec.n,
-          motivo: area ? "No hay un señuelo válido fuera del área." : "No hay un señuelo marcado por el DM dentro del alcance." });
-        continue;
-      }
+      sinSenuelo = !sustitutos.length;
       if (tieneDote(actor, "sustitucion-refleja") && !e.reflejaUsada) { costo = 0; refleja = true; }
       extra = Math.max(0, (Number(def.extraPorGrado) || 2) * Math.max(0, grado - gradoMax(actor)) - ((e.cultivos?.[id]?.mejoras ?? []).includes("sust-control") ? 1 : 0));
       costo += extra + (area ? 2 : 0);
@@ -5217,10 +5214,15 @@ export function defensasDisponibles(actor, { grado = 0, area = false, nativo = f
     const permiso = evaluarGasto({ valor: Number(e.valor) || 0, costo, limite: limiteNegativo(actor), grado: tec.g,
       agotamiento: sistema.agotamiento(actor), reaccion: true, puedeReaccionar: reaccionDisponible(actor) });
     if (!permiso.ok) { bloqueadas?.push({ id, nombre: itemsDe(actor, id)[0]?.name ?? tec.n, costo, extra, motivo: permiso.motivo }); continue; }
+    if (id === "forma-sustitucion" && sinSenuelo) {
+      bloqueadas?.push({ id, nombre: itemsDe(actor, id)[0]?.name ?? tec.n, costo, extra,
+        motivo: area ? "No hay un señuelo válido fuera del área." : "No hay un señuelo marcado por el DM dentro del alcance." });
+      continue;
+    }
     const alcance = id === "forma-sustitucion"
       ? alcanceSustitucion({ mejoras: e.cultivos?.[id]?.mejoras ?? [], lejana: tieneDote(actor, "sustitucion-lejana") }) : 0;
     const aviso = id === "forma-sustitucion"
-      ? `intercambias posiciones con un señuelo marcado por el DM (máximo ${alcance} ft)` : (def.aviso ?? "");
+      ? `intercambias posiciones con un señuelo marcado por el DM (máximo ${Math.round(alcance * 0.3048)} m / ${alcance} ft)` : (def.aviso ?? "");
     const trampa = id === "forma-sustitucion" ? disponibilidadTrampaSustitucion({
       tieneDote: tieneDote(actor, "sustitucion-trampa"), usada: !!e.sustitucionTrampaUsada, area: area || nativo
     }) : { ok: false };
