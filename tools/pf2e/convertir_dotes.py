@@ -84,7 +84,7 @@ TEXTO = [
     (r'\b(?:el rango |rango )?entrenado en\b', 'competente en'), (r'\b(?:el rango |rango )?experto en\b', 'con pericia en'),
     (r'\b(?:el rango |rango )?maestro en\b', 'con pericia en (adaptación de PF2e)'), (r'\b(?:el rango |rango )?legendario en\b', 'con pericia en (adaptación de PF2e)'),
     (r'\bentrenado\b', 'competente'), (r'\bexperto\b', 'con pericia'),
-    (r'(bonificador(?: [+-]?\d+)?) (?:por |de )?(?:circunstancia|estatus|objeto)', r'\1'), (r'(penalizador(?: [+-]?\d+)?) (?:por |de )?(?:circunstancia|estatus|objeto)', r'\1'),
+    (r'(bonificador(?: [+-]?\d+)?) (?:por |de )?(circunstancia|estatus|objeto)', r'\1 de PF2e por \2 (la acumulación debe adaptarse a D&amp;D)'), (r'(penalizador(?: [+-]?\d+)?) (?:por |de )?(circunstancia|estatus|objeto)', r'\1 de PF2e por \2 (la acumulación debe adaptarse a D&amp;D)'),
     (r'(?:la acción )?Alzar un escudo', 'Alzar un escudo (PF2e): D&D ya aplica el bonificador del escudo mientras lo llevas; no sumes otro +2. Cualquier defensa adicional necesita una regla propia de Ecos.'),
     (r'en lugar de Avanzar', 'en lugar de moverte'), (r'\bAvanza dos veces\b', 'Te mueves hasta el doble de tu velocidad'), (r'\bAvanza\b', 'Te mueves'),
     (r'\bun Golpe\b', 'un ataque con arma'), (r'(?<!Puntos de )\bGolpes\b', 'ataques con arma'), (r'(?<!Puntos de )\bGolpe\b(?! sin armas)', 'ataque con arma'),
@@ -149,8 +149,11 @@ def activacion(s):
     if t == 'free':
         return {'type': 'special', 'value': None, 'override': False,
                 'condition': 'Activación gratuita de PF2e; el DM confirma el momento exacto en la economía de acciones de D&D.'}
-    # 1, 2 o 3 acciones PF2e se rediseñan como una Acción D&D; nunca como Acción adicional.
-    return {'type': 'action', 'value': None, 'override': False}
+    if t == 'action':
+        # 1, 2 o 3 acciones PF2e se rediseñan como una Acción D&D; nunca como Acción adicional.
+        return {'type': 'action', 'value': None, 'override': False}
+    return {'type': 'special', 'value': None, 'override': False,
+            'condition': f'Tipo de activación PF2e no reconocido ({t}); el DM debe decidir su equivalente en D&D.'}
 
 COSTE_ES = {'reaction': 'Reacción', 'special': 'Acción especial', 'action': 'Acción'}
 
@@ -295,6 +298,8 @@ def dote(d, es, ya_dnd):
         extra.append(f'La activación original de {acciones_pf} acción(es) PF2e se ha rediseñado como una Acción D&D; no conserva la economía de acciones PF2e.')
     if act and (s.get('actionType') or {}).get('value') == 'free':
         extra.append('La activación gratuita de PF2e no tiene un equivalente universal en D&D: el DM determina el momento válido de uso.')
+    if act and act['type'] == 'special' and (s.get('actionType') or {}).get('value') not in ('free',):
+        extra.append('El tipo de activación original no tiene equivalencia automática en D&D; el DM debe definir cuándo puede usarse.')
     if uso_manual:
         extra.append('La frecuencia de PF2e no coincide con un descanso de D&D: Foundry registra el gasto, pero el DM recupera los usos manualmente.')
     if 'flourish' in rasgos: extra.append('Floritura: máximo una por turno, adaptado como límite de uso de Ecos.')
@@ -304,6 +309,8 @@ def dote(d, es, ya_dnd):
 
     cambios, automaticos, pendientes = traducir_reglas_dnd5e(s.get('rules') or [], pasiva=(act is None))
     if uso_manual: pendientes.append('Recuperación de usos sin equivalente nativo de D&D')
+    if act and act['type'] == 'special' and (s.get('actionType') or {}).get('value') not in ('free',):
+        pendientes.append('Tipo de activación PF2e desconocido: requiere una acción D&D definida por el DM')
     if act and s.get('rules'):
         pendientes.append('Los Rule Elements ligados a una activación no se aplican como bonificador permanente; necesitan conversión temporal expresa.')
     estado = 'automatica' if cambios and not pendientes else 'parcial' if cambios else 'manual'
