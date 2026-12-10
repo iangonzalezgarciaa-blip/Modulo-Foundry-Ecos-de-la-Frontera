@@ -113,7 +113,7 @@ export function ponerToggleDadoVidaSoul({ app, MOD } = {}) {
         actualizar();
       } catch (err) {
         console.error(`${MOD} | interruptor de Moneda Antigua`, err);
-        ui.notifications?.error?.("No se pudo guardar el ajuste de repetición de dados de vida.");
+        ui.notifications?.error?.("No se pudo guardar el ajuste de repetición d20.");
       } finally {
         boton.disabled = false;
       }
