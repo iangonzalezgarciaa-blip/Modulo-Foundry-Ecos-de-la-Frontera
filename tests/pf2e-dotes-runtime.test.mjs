@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   adaptarDotePF2e,
   adaptarDotesPF2e,
+  resumenAdaptacionDotesPF2e,
   cambiosReglasPF2e,
   VERSION_DATOS_PF2E,
   VERSION_IMPORTADOR_PF2E
@@ -33,7 +34,7 @@ const crearDote = (reglas, accionFuente = "passive") => ({
 
 test("formato local y motor tienen versiones independientes", () => {
   assert.equal(VERSION_DATOS_PF2E, 3);
-  assert.equal(VERSION_IMPORTADOR_PF2E, 12);
+  assert.equal(VERSION_IMPORTADOR_PF2E, 13);
 });
 
 test("adapta colecciones usando la versión dnd5e y no el índice de Array.map", () => {
@@ -45,6 +46,33 @@ test("adapta colecciones usando la versión dnd5e y no el índice de Array.map",
   assert.ok(anterior.effects[0].changes.some(c => c.key === "system.skills.ath.bonuses.check"));
   assert.ok(actual.effects[0].changes.some(c => c.key === "system.skills.ath.roll.bonus"));
   assert.equal(original.effects.length, 0, "la colección fuente no debe mutar");
+});
+
+test("resume los estados, Active Effects y ataques naturales que se importarán", () => {
+  const automatica = crearDote([]);
+  automatica.flags["ecos-frontera"].pf2e.adaptacion.estado = "automatica";
+  automatica.effects = [{ transfer: true, disabled: false }, { transfer: true, disabled: true }];
+  automatica.flags["ecos-frontera"].pf2e.adaptacion.runtimeActivityIds = ["strike-one"];
+
+  const parcial = crearDote([]);
+  parcial.flags["ecos-frontera"].pf2e.adaptacion.estado = "parcial";
+  parcial.effects = [{ transfer: true, disabled: false }];
+  parcial.flags["ecos-frontera"].pf2e.adaptacion.runtimeActivityIds = ["strike-two"];
+
+  const manual = crearDote([]);
+  manual.flags["ecos-frontera"].pf2e.adaptacion.estado = "manual";
+  const sinMarca = { type: "feat", effects: [] };
+  const noDote = { type: "weapon", effects: [] };
+
+  assert.deepEqual(resumenAdaptacionDotesPF2e([automatica, parcial, manual, sinMarca, noDote]), {
+    total: 4,
+    automatica: 1,
+    parcial: 1,
+    manual: 1,
+    sinMarca: 1,
+    efectosTransferibles: 2,
+    ataquesNaturales: 2
+  });
 });
 
 test("convierte bonificadores pasivos numéricos y sin predicados", () => {
