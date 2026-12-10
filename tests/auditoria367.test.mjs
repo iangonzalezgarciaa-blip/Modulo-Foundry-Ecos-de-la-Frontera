@@ -24,6 +24,9 @@ test('3.90 · las vías de escape que solo nombran una característica piden acl
   const textoPacto = resolucionTexto(tid('pacto-serpientes-manos'));
   assert.match(textoPacto, /no precisa si se intenta al inicio o al final del turno/i);
 
+  const textoPlural = resolucionTexto(tid('quietud-materia-despierta'));
+  assert.match(textoPlural, /no aclara si es una salvación o una prueba de característica/i);
+
   const textoSalvacion = resolucionTexto(tid('hilo-ata'));
   assert.doesNotMatch(textoSalvacion, /no aclara si es una salvación o una prueba de característica/i);
 });
