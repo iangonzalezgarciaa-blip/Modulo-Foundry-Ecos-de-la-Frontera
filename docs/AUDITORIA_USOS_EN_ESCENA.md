@@ -19,14 +19,14 @@ Este informe es un **filtro editorial, no una sentencia automática**. Antes de 
 | Cuerpo | 15 | 15 | 15 | 15 | 0 |
 | Mirada | 14 | 4 | 14 | 4 | 10 |
 | Sello | 12 | 12 | 12 | 12 | 0 |
-| Pacto | 13 | 10 | 13 | 10 | 3 |
+| Pacto | 13 | 13 | 13 | 13 | 0 |
 | Pulso | 11 | 10 | 11 | 10 | 1 |
-| Hilo | 13 | 12 | 13 | 12 | 1 |
-| Quietud | 13 | 11 | 8 | 6 | 7 |
-| Rastro | 16 | 14 | 16 | 14 | 2 |
-| Sangre | 16 | 12 | 7 | 4 | 12 |
-| Umbral | 9 | 8 | 9 | 8 | 1 |
-| Vasija | 6 | 5 | 6 | 5 | 1 |
+| Hilo | 13 | 13 | 13 | 13 | 0 |
+| Quietud | 13 | 13 | 11 | 11 | 2 |
+| Rastro | 16 | 16 | 16 | 16 | 0 |
+| Sangre | 16 | 15 | 11 | 10 | 6 |
+| Umbral | 9 | 9 | 9 | 9 | 0 |
+| Vasija | 6 | 6 | 6 | 6 | 0 |
 
 ## Técnicas que requieren lectura manual
 
@@ -60,7 +60,6 @@ Este informe es un **filtro editorial, no una sentencia automática**. Antes de 
 - **Pies de viento** (Forma, grado 1; `viento-pies`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «+3 m de velocidad, y tus saltos llegan al triple.».
 - **Red de Verbe** (Forma, grado 1; `forma-pura-red`) — revisar uso de fuera de combate. Actividad: save. Texto actual: «Lanzas una red de Verbe sobre una criatura: salvación de Destreza o queda Apresada. Ablanda: si falla la salvación, deja Brecha (−2 a la CA durante 1 minuto; hasta 3 se acumulan).».
 - **Tres puntas** (Forma, grado 1; `forma-tres-puntas`) — revisar uso de fuera de combate. Actividad: damage. Texto actual: «3 × 1d4+1 fuerza. Tres puntas de Verbe que no fallan, a uno o a varios blancos que veas. Sube: una punta más. Ablanda: al recibir el daño, deja Brecha (−2 a la CA durante 1 minuto; hasta 3 se acumulan).».
-- **Hilo de Verbe** (Hilo, grado 0; `hilo-hilo`) — revisar uso de combate. Actividad: utility. Texto actual: «Un hilo que casi no se ve: atraes un objeto suelto de hasta 5 kg, tensas una trampa o te cuelgas de algo firme. Herramienta: Hilo de Verbe (rollo de 15 m). Con el rollo, llega 3 m más lejos y la CD para soltarse sube 1. Sin él fun».
 - **Abrir el Ojo carmesí** (Mirada, grado 0; `mirada-carmesi-abrir`) — revisar uso de combate. Actividad: utility. Texto actual: «Abres un ojo de percepción sanguínea y mental durante un minuto.».
 - **Abrir el Ojo de aguja** (Mirada, grado 0; `mirada-ennia-abrir`) — revisar uso de combate. Actividad: utility. Texto actual: «Abre el ojo con lo que da su etapa. Mantenerlo abierto cuesta 1 Verbe por minuto. Pide: Ojo de aguja, etapa 1.».
 - **Abrir el Ojo de la balanza** (Mirada, grado 0; `mirada-moneta-abrir`) — revisar uso de combate. Actividad: utility. Texto actual: «Abre el ojo con lo que da su etapa. Mantenerlo abierto cuesta 1 Verbe por minuto. Pide: Ojo de la balanza, etapa 1.».
@@ -71,33 +70,15 @@ Este informe es un **filtro editorial, no una sentencia automática**. Antes de 
 - **Abrir el Ojo que arropa** (Mirada, grado 0; `mirada-nocta-abrir`) — revisar uso de combate. Actividad: utility. Texto actual: «Abre el ojo con lo que da su etapa. Mantenerlo abierto cuesta 1 Verbe por minuto. Pide: Ojo que arropa, etapa 1.».
 - **Abrir el Ojo que devuelve** (Mirada, grado 0; `mirada-ahnkree-abrir`) — revisar uso de combate. Actividad: utility. Texto actual: «Abre el ojo con lo que da su etapa. Mantenerlo abierto cuesta 1 Verbe por minuto. Pide: Ojo que devuelve, etapa 1.».
 - **Abrir el Ojo que registra** (Mirada, grado 0; `mirada-aster-abrir`) — revisar uso de combate. Actividad: utility. Texto actual: «Abre el ojo con lo que da su etapa. Mantenerlo abierto cuesta 1 Verbe por minuto. Pide: Ojo que registra, etapa 1.».
-- **Compartir sentidos** (Pacto, grado 0; `pacto-sentidos`) — revisar uso de combate. Actividad: utility. Texto actual: «Ves y oyes lo que ve y oye una criatura de tu pacto. Mientras, no ves ni oyes lo tuyo.».
-- **Sentir el pacto** (Pacto, grado 0; `pacto-sentir`) — revisar uso de combate. Actividad: utility. Texto actual: «Sabes dónde está cada criatura de tu pacto que invocaste, y le hablas sin voz.».
-- **Pequeño mensajero** (Pacto, grado 1; `pacto-mensajero`) — revisar uso de combate. Actividad: utility. Texto actual: «El animal diminuto aparece a una distancia de hasta 9 m de ti. Desde allí puede llevar un mensaje de 25 palabras a alguien que conoces, siempre que el destino esté a 50 km o menos; luego vuelve con la respuesta.».
 - **Quitar el dolor** (Pulso, grado 0; `pulso-quitar-dolor`) — revisar uso de combate. Actividad: utility. Texto actual: «Una criatura ignora un nivel de Agotamiento mientras dure.».
-- **Escuchar la tierra** (Quietud, grado 0; `quietud-escuchar`) — revisar uso de combate. Actividad: utility. Texto actual: «Sientes los pasos y el peso de lo que se mueve a 18 m sobre la tierra, aunque no lo veas: no te sorprende quien camina.».
-- **Golpe del mundo** (Quietud, grado 1; `quietud-golpe`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «Tu próximo golpe cuerpo a cuerpo que impacte suma 2d6 de fuerza, y para ese golpe tu alcance es 1,5 m mayor: el mundo golpea contigo. Si es Grande o menor, además lo empujas 1,5 m. Sube: +1d6.».
-- **Paso sin peso** (Quietud, grado 1; `quietud-sin-peso`) — revisar uso de combate. Actividad: utility. Texto actual: «Caminas sobre agua, nieve y ramas finas sin hundirte ni dejar huella.».
-- **Quietud total** (Quietud, grado 1; `quietud-escape`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «Te quedas tan quieto y tan callado que los ojos resbalan sobre ti; te mueves cuando nadie mira. Te mueves hasta 3 m (10 ft) a una casilla que eliges, sin gastar movimiento ni provocar ataques de oportunidad. Cada criatura hostil a».
-- **Raíz en el suelo** (Quietud, grado 1; `quietud-raiz`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «Nada te mueve: no caes Derribado, no te empujan ni te arrastran, tienes ventaja en las salvaciones de FUE y tus ataques de oportunidad tienen ventaja: quien entra o sale de tu alcance lo paga.».
 - **Raíz firme** (Quietud, grado 1; `quietud-raiz-firme`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «Te anclas al suelo con la energía del entorno y aguantas: +2 a la CA contra ese ataque, y ese ataque no te mueve ni te derriba. Límites: Una vez por ataque; gasta tu reacción. No se acumula con otra reacción defensiva contra el mi».
 - **Toque en el vacío** (Quietud, grado 1; `quietud-toque-vacio`) — revisar uso de fuera de combate. Actividad: attack. Texto actual: «Un toque quieto que encuentra el hueco entre una respiración y la otra. Si impacta, Grieta. Pega poco a propósito: lo que importa es la debilidad que deja. Final: Grieta: −2 a todas sus salvaciones durante 1 minuto; hasta 3 se acu».
-- **Firma** (Rastro, grado 0; `rastro-firma`) — revisar uso de combate. Actividad: utility. Texto actual: «Grabas la firma del Verbe de una criatura que ves. La reconoces después aunque cambie de cara.».
-- **Marcar la firma** (Rastro, grado 1; `rastro-marcar`) — revisar uso de combate. Actividad: utility. Texto actual: «Puedes marcar el Verbe de una criatura que esté a 18 m o menos de ti cuando aplicas la técnica. Mientras la marca siga activa, sabes dónde está si permanece a 1,5 km o menos de ti.».
 - **Arma de hueso** (Sangre, grado 0; `sangre-varro-lanza`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «Sacas de tu hueso un arma cuerpo a cuerpo, sencilla o marcial. Cuenta como mágica.».
-- **Brasa** (Sangre, grado 0; `sangre-cendra-brasa`) — revisar uso de combate. Actividad: utility. Texto actual: «Enciendes o apagas un fuego no mágico que ves, hasta una hoguera. El pan que se cuece en ese fuego alimenta el doble.».
-- **Brote** (Sangre, grado 0; `sangre-verde-brote`) — revisar uso de combate. Actividad: utility. Texto actual: «Una semilla o un tocón que ves brota y crece hasta su tamaño de un año. Un árbol talado así no vuelve a dar madera buena.».
 - **Marea interior** (Sangre, grado 0; `sangre-thalos-marea`) — revisar uso de combate. Actividad: utility. Texto actual: «Una vez por Descanso Corto, recuperas 1d6 + tu bonificador de competencia de Verbe. Esta recuperación respeta el máximo de reserva, paga la deuda al doble y consume el presupuesto breve compartido. Si ese presupuesto se agotó, no ».
 - **Plantarse** (Sangre, grado 0; `sangre-bastio-plantarse`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «Hasta el inicio de tu próximo turno no te mueves, y los aliados a 1,5 m de ti suman +2 a la CA.».
 - **Dintel de guardia** (Sangre, grado 1; `divino-dhoren-dintel`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «+2 CA hasta el comienzo de tu próximo turno, mientras ocupes un paso de hasta 1,5 m de ancho. Requiere el paso real, que valida el DM. No bloquea físicamente a todo enemigo. Límites: no se acumula con otra transformación de su gru».
-- **El Eco** (Sangre, grado 1; `sangre-eco`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «Cuando caes a 0 PG, o alguien que quieres está por morir delante de ti, el tiempo se detiene medio segundo: te mueves hasta 9 m a un lugar que ves, con una criatura que tocas, y si estabas a 0 PG vuelves a 1 PG. Despierto, lo usas».
-- **Endurecer** (Sangre, grado 1; `sangre-vhaeros-endurecer`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «Cuando recibes daño, tus escamas lo frenan: resistencia a ese daño, salvo el psíquico.».
-- **La sangre que llama** (Sangre, grado 1; `sangre-escape`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «Tu sangre reconoce una casilla segura a no más de 3 m y te arrastra hacia ella. Te mueves hasta 3 m (10 ft) a una casilla que eliges, sin gastar movimiento ni provocar ataques de oportunidad. Cada criatura hostil a 18 m hace una p».
-- **Lazo de auxilio** (Sangre, grado 1; `divino-seyra-lazo`) — revisar uso de combate y fuera de combate. Actividad: utility. Texto actual: «Lanzas un lazo a un aliado voluntario de tu tamaño o menor a 9 m. Con anclaje seguro puedes atraerlo hasta 3 m hacia ti; no atraviesa obstáculos, no deshace agarres ajenos ni permite volar. El DM mueve el token.».
 - **Pluma de la última voz** (Sangre, grado 1; `divino-ashka-pluma`) — revisar uso de fuera de combate. Actividad: attack. Texto actual: «Una pluma de viento lleva tu voz: ataque a 18 m, 2d8 trueno. No ensordece ni lanza al blanco automáticamente. Ablanda: si impacta, deja Grieta (−2 a todas sus salvaciones durante 1 minuto; hasta 3 se acumulan).».
 - **Promesa de escarcha** (Sangre, grado 1; `divino-nerys-escarcha`) — revisar uso de fuera de combate. Actividad: attack. Texto actual: «Proyectas una astilla de aurora: ataque a distancia, 2d8 frío. No inmoviliza automáticamente. Ablanda: si impacta, deja Brecha (−2 a la CA durante 1 minuto; hasta 3 se acumulan).».
-- **Fórmula del punto de regreso** (Umbral, grado 0; `umbral-formula`) — revisar uso de combate. Actividad: utility. Texto actual: «Preparas una marca personal al tocar una superficie u objeto. El DM registra hasta tu competencia en marcas activas, con nombre, lugar y fecha. Límites: La marca no transporta ni espía por sí sola. No se duplica con copias del obj».
-- **Escuchar al huésped interior** (Vasija, grado 0; `vasija-voz`) — revisar uso de combate. Actividad: utility. Texto actual: «Hablas en tu espacio interior con la bestia que te fue vinculada, si decide responder. Límites: La bestia conserva personalidad, voluntad y conocimiento limitado. No revela automáticamente respuestas del DM o secretos de otros hué».
 
 ## Reglas para la siguiente revisión
 
