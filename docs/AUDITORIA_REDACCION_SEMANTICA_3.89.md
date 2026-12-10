@@ -221,5 +221,5 @@ La ficha deja claro que la primera tarjeta/actividad no programa por sí sola un
 
 La expresión reconoce distintas formas de redactar el tiempo («al inicio de cada turno», «al empezar cada turno», «cada vez que recibe daño», etc.) y fórmulas de dados pegadas (`3d8`). La prueba que detectó la omisión de «Sombra que aprieta» y «Fragua del mundo» queda incluida en la suite.
 
-**CI 796:** 638 pruebas superadas y 0 fallidas. `catalog:expand`, `check`, documentación, balance, vistas previas, auditorías de texto/escritura/progresión/uso en escena y empaquetado terminaron correctamente.
+**CI 800:** 639 pruebas superadas y 0 fallidas. `catalog:expand`, `npm test`, `check`, documentación, balance, vistas previas, auditorías de texto/escritura/progresión/uso en escena y empaquetado terminaron correctamente. La auditoría editorial procesa 953 técnicas después de normalizar las unidades visibles a pies y registra 0 alertas heurísticas.
 
