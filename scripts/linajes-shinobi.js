@@ -41,8 +41,8 @@ export function asegurarHerenciaSenju(catalogo) {
 
   // «Savia en las venas» conserva acceso al Mokuton ya implementado; es un eco del Señor Verde,
   // mientras Senju es una herencia de clan distinta, relacionada con Maethra.
-  const verde = catalogo.linajes.find(x => x.id === "verde");
-  if (verde) verde.nats = [...new Set([...(verde.nats ?? []), "madera"])];
+  // La progresión histórica "Savia en las venas" conserva su condición de herencia separada.
+  // Se comprueba por nombre, no se crea un linaje duplicado ni se reescribe su origen.
 
   catalogo.combos.madera ??= { nombre: "Madera", de: ["agua", "tierra"] };
   catalogo.combos.madera.nombre ??= "Madera";
@@ -52,7 +52,7 @@ export function asegurarHerenciaSenju(catalogo) {
     nombre: "Senju", sangre: "senju", tipo: "clan", dios: "maethra", eco: "verde",
     kekkeiGenkai: SENJU_PROGRESION.nombre, progresion: SENJU_PROGRESION.grados,
     rasgo: "Herencia mortal del clan Senju. Su fuerza vital, resistencia y vínculo con el crecimiento se asocian en Nimerios a Maethra, Primigenia de la vida y los bosques. No es sangre divina ni concede por sí sola los dones primordiales.",
-    despertar: "Despierta Mokuton (Madera), combinación hereditaria de Agua y Tierra. La progresión se aprende por grados 0–11 y requiere comprar las técnicas correspondientes. El Modo Sabio y las culminaciones de Hashirama conservan sus requisitos propios. El Señor Verde es un sueño de Maethra ligado a la savia, no el antepasado de los Senju."
+    despertar: "Despierta Mokuton (Madera), combinación hereditaria de Agua y Tierra. La pertenencia al clan no concede por sí sola las técnicas de grado 0–11: se aprenden y compran de acuerdo con su progresión. El Modo Sabio requiere entrenamiento aparte; las culminaciones de Hashirama requieren sus propios requisitos. El Señor Verde es un sueño de Maethra ligado a la savia, no el antepasado de los Senju."
   };
   const existente = catalogo.herencias.find(x => x.nombre === "Senju" || x.sangre === "senju");
   if (existente) Object.assign(existente, herencia);
@@ -63,7 +63,7 @@ export function asegurarHerenciaSenju(catalogo) {
   for (const t of catalogo.tecnicas ?? []) {
     const meta = t.item?.flags?.[MOD]?.verbe;
     if (!meta) continue;
-    const esMadera = meta.nat === "madera" || /^quietud-(modo-bosque|puertas-dios|mil-brazos|brazos-corona)$/.test(t.id);
+    const esMadera = meta.nat === "madera" || ["modo-bosque","puertas-dios","mil-brazos","brazos-corona"].includes(t.id);
     if (!esMadera) continue;
     sumarHerencia(meta);
     t.acceso = meta.acceso;
