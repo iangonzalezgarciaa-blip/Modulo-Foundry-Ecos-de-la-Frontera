@@ -14,6 +14,11 @@ sys.modules.setdefault("cramjam", types.ModuleType("cramjam"))
 C = importlib.import_module("convertir_dotes")
 
 
+class Versiones(unittest.TestCase):
+    def test_conversor_entrega_json_v3(self):
+        self.assertEqual(C.VERSION, 3)
+
+
 class SalidaFoundry(unittest.TestCase):
     def test_crea_el_directorio_que_el_importador_lee(self):
         with tempfile.TemporaryDirectory() as temporal:
