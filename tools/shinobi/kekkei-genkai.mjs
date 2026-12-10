@@ -213,7 +213,10 @@ export function vincularKekkeiTecnicas(D){
 
 const base=(id,nombre,origen,pagina,g,tipo,texto,o={})=>({rama:"sangre",id,nombre,origen,pagina,g,tipo,texto,...o});
 const eye=(id,nombre,origen,pagina,g,tipo,texto,o={})=>({rama:"mirada",id,nombre,origen,pagina,g,tipo,texto,...o});
-const h=(id,nombre,canonical,g,tipo,texto,o={})=>base(id,nombre,canonical,18,g,tipo,texto,{acceso:{herencia:canonical},...o});
+const h=(id,nombre,canonical,g,tipo,texto,o={})=>{
+  const req=KEKKEI_GENKAI.find(x=>x.canon===canonical)?.herencia??canonical;
+  return base(id,nombre,canonical,18,g,tipo,texto,{acceso:{herencia:req},...o});
+};
 const m=(id,nombre,canonical,g,tipo,texto,o={})=>eye(id,nombre,canonical,23,g,tipo,texto,o);
 export const TECNICAS_KEKKEI = [
   h("kg-futton-niebla","Niebla de ebullición","Boil Release · Futton",3,"save","Exhalas una nube cáustica en una esfera de 6 m; las criaturas expuestas salvan CON o reciben daño ácido.",{alcance:18,area:6,salv:"con",dano:"acid",mitad:true,nat:"vapor",duracion:6,conc:true,limite:"La niebla afecta también a aliados expuestos. El DM determina cómo la disipa el viento; no derrite cualquier material sin una tirada."}),
