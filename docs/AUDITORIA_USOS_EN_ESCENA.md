@@ -14,7 +14,7 @@ Este informe es un **filtro editorial, no una sentencia automática**. Antes de 
 
 | Rama | Técnicas activas (grados 0–1) | Señal de combate | Señal fuera de combate | Ambas | Revisar |
 |---|---:|---:|---:|---:|---:|
-| Forma | 53 | 53 | 28 | 28 | 25 |
+| Forma | 53 | 53 | 31 | 31 | 22 |
 | Velo | 21 | 21 | 21 | 21 | 0 |
 | Cuerpo | 15 | 15 | 15 | 15 | 0 |
 | Mirada | 14 | 4 | 14 | 4 | 10 |
@@ -30,7 +30,6 @@ Este informe es un **filtro editorial, no una sentencia automática**. Antes de 
 
 ## Técnicas que requieren lectura manual
 
-- **Barro y piedra** (Forma, grado 0; `tierra-barro`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «Mueves la tierra suelta de un cubo de 1,5 m: cavas, haces un relieve o lo vuelves terreno difícil.».
 - **Chorro** (Forma, grado 0; `agua-chorro`) — revisar uso de fuera de combate. Actividad: attack. Texto actual: «Ataque: 1d8 contundente. Si impacta, queda Empapado. Sube un dado en los niveles 5, 11 y 17.».
 - **Guardia de Verbe** (Forma, grado 0; `forma-pura-guardia`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «Cubres tu cuerpo con una capa fina de Verbe hasta tu próximo turno: +1 a la CA y +1 a todas tus tiradas de salvación. Límites: no se acumula con otra transformación de su grupo.».
 - **Paso del viento** (Forma, grado 0; `viento-paso`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «+3 m de velocidad este turno.».
@@ -46,12 +45,10 @@ Este informe es un **filtro editorial, no una sentencia automática**. Antes de 
 - **Escudo de piedra** (Forma, grado 1; `tierra-escudo`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «Cuando te va a impactar un ataque: +5 a la CA hasta el inicio de tu turno, pero tu velocidad es 0 hasta entonces.».
 - **Escudo de Verbe** (Forma, grado 1; `forma-pura-escudo`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «Un escudo de Verbe flota delante de ti durante un minuto: +2 a la CA. Límites: no se acumula con otra transformación de su grupo.».
 - **Filo de Verbe** (Forma, grado 1; `forma-pura-filo`) — revisar uso de fuera de combate. Actividad: attack. Texto actual: «Das forma de hoja a tu Verbe y cortas a una criatura a tu lado. Ablanda: si impacta, deja Brecha (−2 a la CA durante 1 minuto; hasta 3 se acumulan).».
-- **Filo para las correas** (Forma, grado 1; `forma-viento-filo-correas`) — revisar uso de fuera de combate. Actividad: attack. Texto actual: «Un filo de aire fino como un cabello corta correas, juntas y costuras. Si impacta, Brecha. Pega poco a propósito: lo que importa es la debilidad que deja. Final: Brecha: −2 a la CA durante 1 minuto; hasta 3 se acumulan.».
 - **Golpe de cantero** (Forma, grado 1; `forma-tierra-golpe-cantero`) — revisar uso de fuera de combate. Actividad: attack. Texto actual: «La mano se cubre de piedra justo al tocar y golpea como un cincel donde la coraza ya cedió. Si impacta, Brecha. Pega poco a propósito: lo que importa es la debilidad que deja. Final: Brecha: −2 a la CA durante 1 minuto; hasta 3 se».
 - **Impulso** (Forma, grado 1; `forma-pura-impulso`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «Sueltas Verbe bajo los pies y sales disparado: +6 m de velocidad este turno. Límites: no se acumula con otra transformación de su grupo.».
 - **Látigo de agua** (Forma, grado 1; `agua-latigo`) — revisar uso de fuera de combate. Actividad: attack. Texto actual: «Ataque: 2d8 contundente. Un látigo de agua que golpea y tira: si impacta, acercas al blanco 3 m. Sube: +1d8. Ablanda: si impacta, deja Grieta (−2 a todas sus salvaciones durante 1 minuto; hasta 3 se acumulan).».
 - **Lluvia que ablanda** (Forma, grado 1; `forma-agua-lluvia-ablanda`) — revisar uso de fuera de combate. Actividad: save. Texto actual: «Una lluvia pesada y helada cae sobre un círculo de 3 m: empapa, pesa y mete el frío en los huesos. Quien falla queda con Grieta. Mojado, el rayo lo atraviesa entero. Pega poco a propósito: lo que importa es la debilidad que deja. ».
-- **Ola** (Forma, grado 1; `agua-ola`) — revisar uso de fuera de combate. Actividad: save. Texto actual: «FUE, mitad: 2d8 contundente. Si falla, sale empujada 3 m y queda Empapada. Apaga los fuegos abiertos. Sube: +1d8. Ablanda: si falla la salvación, deja Grieta (−2 a todas sus salvaciones durante 1 minuto; hasta 3 se acumulan).».
 - **Palmada de viento** (Forma, grado 1; `viento-palmada`) — revisar uso de fuera de combate. Actividad: save. Texto actual: «FUE, mitad: 2d8 trueno. Si falla, sale empujada 4,5 m. Se oye a 90 m. Sube: +1d8. Ablanda: si falla la salvación, deja Brecha (−2 a la CA durante 1 minuto; hasta 3 se acumulan).».
 - **Red de Verbe** (Forma, grado 1; `forma-pura-red`) — revisar uso de fuera de combate. Actividad: save. Texto actual: «Lanzas una red de Verbe sobre una criatura: salvación de Destreza o queda Apresada. Ablanda: si falla la salvación, deja Brecha (−2 a la CA durante 1 minuto; hasta 3 se acumulan).».
 - **Tres puntas** (Forma, grado 1; `forma-tres-puntas`) — revisar uso de fuera de combate. Actividad: damage. Texto actual: «3 × 1d4+1 fuerza. Tres puntas de Verbe que no fallan, a uno o a varios blancos que veas. Sube: una punta más. Ablanda: al recibir el daño, deja Brecha (−2 a la CA durante 1 minuto; hasta 3 se acumulan).».
