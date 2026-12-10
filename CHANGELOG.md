@@ -1,3 +1,9 @@
+## 3.92.1 — 2026-12-10
+
+- **Dotes PF2e · Debilidades planas:** automatiza debilidades pasivas estáticas con equivalencia directa de daño. Selecciona la debilidad aplicable más alta por paquete y la añade una sola vez antes de resolver resistencias planas.
+- **Conservación de reglas:** applyOnce, excepciones, predicados, definiciones, materiales y tipos especiales permanecen manuales; no se convierten en vulnerabilidad x2 de D&D.
+- **Runtime PF2e v18:** añade metadatos, reimportación, resumen y pruebas de adaptación, máximo entre fuentes, orden debilidad/resistencia y retirada de dote.
+
 ## 3.92.0 — 2026-12-10
 
 - **Dotes PF2e · Resistencias planas:** automatiza resistencias pasivas estáticas con equivalencia directa de daño, incluidas daño físico y todo el daño; usa la mayor resistencia por tipo y descuenta el valor una sola vez por paquete. Se recalcula desde las dotes actuales del actor en cada impacto y desaparece al quitar la dote.
