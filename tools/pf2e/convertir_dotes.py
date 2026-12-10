@@ -276,7 +276,7 @@ def detectar_mecanicas_pf2e(texto):
          'Bonificador tipado PF2e: requiere definir reglas D&D de aplicación y acumulación.'),
         ('accion_paso', r'\b(?:dar un paso|un paso|step action|stride action|zancada)\b',
          'Acción de movimiento PF2e: definir coste y equivalencia con Movimiento, Correr o Destrabarse de D&D.'),
-        ('ataque_multiple', r'\b(?:penalizador|penalizacion) por ataques multiples\b|\bmultiple attack penalty|multi-?attack penalty\b|\bmap de pf2e\b',
+        ('ataque_multiple', r'\b(?:penalizador|penalizacion) por ataques multiples\b|\b(?:multiple attack penalty|multi-?attack penalty)\b|\bmap de pf2e\b',
          'Penalizador por ataques múltiples PF2e: D&D no usa MAP; rediseñar el efecto.'),
         ('actividad_exploracion', r'\b(?:actividad|modo) de exploracion\b|\bexploration activity\b|\bactividad de tiempo libre\b',
          'Actividad de exploración/tiempo libre PF2e: convertirla a una acción, actividad o procedimiento de D&D.'),
