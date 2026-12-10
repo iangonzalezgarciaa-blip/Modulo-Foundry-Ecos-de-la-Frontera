@@ -15,7 +15,7 @@ export const PACKS = {
 };
 // Incrementar VERSION_IMPORTADOR_PF2E para forzar la reimportación en la siguiente actualización del módulo.
 export const VERSION_DATOS_PF2E = 3;
-export const VERSION_IMPORTADOR_PF2E = 12;
+export const VERSION_IMPORTADOR_PF2E = 13;
 const VERSION_IMPORTADOR = VERSION_IMPORTADOR_PF2E;
 const VERSION_DATOS = VERSION_DATOS_PF2E;
 const CATEGORIA = { general: "Generales", skill: "De habilidad", ancestry: "De ascendencia", class: "De clase" };
@@ -558,6 +558,32 @@ export function adaptarDotesPF2e(documentos, versionDnd5e = globalThis.game?.sys
   return lista(documentos).map(documento => adaptarDotePF2e(documento, versionDnd5e));
 }
 
+/** Conteo reproducible de lo que realmente se va a importar a los compendios. */
+export function resumenAdaptacionDotesPF2e(documentos) {
+  const resumen = {
+    total: 0,
+    automatica: 0,
+    parcial: 0,
+    manual: 0,
+    sinMarca: 0,
+    efectosTransferibles: 0,
+    ataquesNaturales: 0
+  };
+  for (const documento of lista(documentos)) {
+    if (documento?.type !== "feat") continue;
+    resumen.total++;
+    const adaptacion = documento.flags?.[MOD]?.pf2e?.adaptacion;
+    const estado = adaptacion?.estado;
+    if (estado === "automatica") resumen.automatica++;
+    else if (estado === "parcial") resumen.parcial++;
+    else if (estado === "manual") resumen.manual++;
+    else resumen.sinMarca++;
+    resumen.efectosTransferibles += (documento.effects ?? []).filter(e => e.transfer && !e.disabled).length;
+    resumen.ataquesNaturales += lista(adaptacion?.runtimeActivityIds).length;
+  }
+  return resumen;
+}
+
 const soyDM = () => game.users.activeGM ? game.users.activeGM.isSelf : game.user.isGM;
 
 /** La carpeta de cada documento dentro de su compendio. Puro. */
@@ -606,6 +632,7 @@ export async function importarPF2e(tipo, { forzar = false, avisar = true } = {})
   if (pack.locked) await pack.configure({ locked: false });
   const docsOrigen = datos[P.clave] ?? [];
   const docs = tipo === "dotes" ? adaptarDotesPF2e(docsOrigen, game.system.version) : docsOrigen;
+  const resumenAdaptacion = tipo === "dotes" ? resumenAdaptacionDotesPF2e(docs) : null;
   const nuestros = new Set(docs.map(d => d._id));
   const borrar = lista(await pack.getIndex()).map(e => e._id).filter(id => nuestros.has(id));
   for (let i = 0; i < borrar.length; i += 250) await Item.implementation.deleteDocuments(borrar.slice(i, i + 250), { pack: pack.collection });
@@ -613,10 +640,23 @@ export async function importarPF2e(tipo, { forzar = false, avisar = true } = {})
   for (const d of docs) listos.push({ ...d, folder: await carpeta(pack, carpetaDe(tipo, d), cache) });
   for (let i = 0; i < listos.length; i += 100) await Item.implementation.createDocuments(listos.slice(i, i + 100), { pack: pack.collection, keepId: true });
   const todo = foundry.utils.deepClone(game.settings.get(MOD, "pf2eImportado") ?? {});
-  todo[tipo] = { huella: datos.huella, version: VERSION_IMPORTADOR, total: datos.total, fecha: new Date().toISOString() };
+  todo[tipo] = {
+    huella: datos.huella,
+    version: VERSION_IMPORTADOR,
+    total: datos.total,
+    fecha: new Date().toISOString(),
+    ...(resumenAdaptacion ? { resumenAdaptacion } : {})
+  };
   await game.settings.set(MOD, "pf2eImportado", todo);
+  if (resumenAdaptacion) {
+    console.table(resumenAdaptacion);
+    console.info(`${MOD} | PF2e: dotes ${resumenAdaptacion.total} · automáticas ${resumenAdaptacion.automatica} · parciales ${resumenAdaptacion.parcial} · manuales ${resumenAdaptacion.manual} · ataques naturales ${resumenAdaptacion.ataquesNaturales}`);
+    if (avisar) ui.notifications.info(
+      `PF2e: ${resumenAdaptacion.automatica} dotes automáticas, ${resumenAdaptacion.parcial} parciales y ${resumenAdaptacion.manual} manuales; ${resumenAdaptacion.ataquesNaturales} ataques naturales adaptados.`
+    );
+  }
   if (avisar) ui.notifications.info(`Ecos: ${datos.total} en «${P.label}».`);
-  return { ok: true, total: datos.total };
+  return { ok: true, total: datos.total, ...(resumenAdaptacion ? { resumenAdaptacion } : {}) };
 }
 export async function importarTodoPF2e(opciones = {}) {
   const r = {};
