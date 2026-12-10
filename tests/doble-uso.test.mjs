@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { readCatalog } from '../tools/catalog.mjs';
 import { aplicarDobleUso, IDS_DOBLE_USO, IDS_DOBLE_USO_OFENSIVAS } from '../scripts/verbe-doble-uso.js';
 
-test('las 82 técnicas vida reciben una aplicación táctica y ninguna queda fuera',()=>{
+test('las 82 técnicas vida y los usos tácticos añadidos quedan cubiertos y ninguno queda fuera',()=>{
   const D=readCatalog();
   const ids=D.tecnicas.filter(t=>t.id.startsWith('vida-')).map(t=>t.id).sort();
   assert.equal(ids.length,82);
-  assert.equal(IDS_DOBLE_USO.length,82);
+  assert.equal(IDS_DOBLE_USO.length,100);
   assert.deepEqual([...IDS_DOBLE_USO].sort(),ids);
   const bolsillo = D.tecnicas.find(t => t.id === 'vida-umbral-bolsillo-mensajero');
   assert.ok(bolsillo?.usoTactico && bolsillo?.usoCotidiano);
@@ -54,7 +54,7 @@ test('la segunda lectura no añade acciones, daño, estados, alcance o coste y e
 
 test('las técnicas ofensivas/control auditadas también reciben un uso contextual sin nuevas reglas',()=>{
   const D=readCatalog();
-  assert.equal(IDS_DOBLE_USO_OFENSIVAS.length,87);
+  assert.equal(IDS_DOBLE_USO_OFENSIVAS.length,88);
   for(const id of IDS_DOBLE_USO_OFENSIVAS){
     const t=D.tecnicas.find(x=>x.id===id);
     assert.ok(t,`existe ${id}`);
