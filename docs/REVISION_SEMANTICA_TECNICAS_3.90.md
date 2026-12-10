@@ -38,3 +38,32 @@ Estos casos permanecen como preguntas concretas de revisión, no como errores co
 1. Continuar revisando por grupos de riesgo las técnicas restantes, con especial atención a controles de duración larga, reacciones, áreas grandes, efectos de herencia y activaciones que requieren decisiones del DM.
 2. Resolver las preguntas de reglas anteriores solo con confirmación del autor/DM o con una regla existente verificable.
 3. Ejecutar las pruebas funcionales dentro de Foundry. Las pruebas automatizadas no demuestran el comportamiento visual, las sesiones de varios jugadores ni las integraciones Midi-QOL.
+
+
+## Revisión de las siete vías de escape contra sus definiciones originales
+
+Se cotejaron las frases de la ficha con sus definiciones de generación:
+
+| Técnica | Archivo de origen y definición disponible | Qué falta decidir |
+|---|---|---|
+| **Suelo de la marea adhesiva** (`forma-agua-adhesiva`) | `tools/shinobi/elements.mjs`: la entrada aplica Destreza al inicio; su límite dice «Repite FUE cada turno» y permite evitar el suelo o abrir paso con agua/corte. | Si repetir Fuerza es una salvación o una prueba; momento exacto; y si abrir paso requiere una acción y qué tirada usa. |
+| **Prisión del cristal vivo** (`sangre-cristal-prision`) | `tools/shinobi/addenda.mjs`: Constitución al inicio; Fuerza repetida cada turno; cristal con 25 PG. | Tipo y momento de la repetición, y quién puede atacar el cristal con qué acción. |
+| **Casa de los cuatro pilares** (`sello-madera-prision`) | `tools/shinobi/elements.mjs`: Destreza al inicio; Fuerza cada turno o romper una pared de CA 15 y 30 PG. | Tipo y momento de la repetición; acción/ataques válidos para romper la pared. |
+| **Coral de las tres colas** (`vasija-isobu-coral`) | `tools/shinobi/threshold-hosts.mjs`: Constitución al inicio; la víctima repite Fuerza cada turno o corta el coral. | Tipo y momento de la repetición; quién puede cortar el coral y con qué acción. |
+| **Prisión del cuenco de tierra** (`forma-tierra-prision-absorbe`) | `tools/shinobi/elements.mjs`: Fuerza al inicio; repite Fuerza cada turno; muro CA 16 y 40 PG; la absorción de Verbe se decide manualmente por el DM y solo puede transferir saldo positivo. | Tipo y momento de la repetición; cómo se daña el muro; protocolo de transferencia, que la entrada ya reserva al DM. |
+| **Dos montañas que se cierran** (`forma-tierra-rocas-cierre`) | `tools/shinobi/elements.mjs`: Fuerza al inicio; repite Fuerza cada turno; cada pared tiene 40 PG y destruir una abre la salida. Se especifica que no aplasta automáticamente los PG restantes. | Tipo y momento de la repetición; si la víctima, un aliado u otra criatura pueden atacar cada pared y con qué acción. |
+| **Nudo de los cinco cauces** (`sello-cinco-elementos`) | `tools/shinobi/crafts.mjs`: Constitución al inicio; repite Constitución cada turno; el bloqueo del depósito se resuelve en mesa y no elimina naturaleza, linaje ni toda la reserva. | Si repetir Constitución es salvación o prueba y en qué momento. La duración del bloqueo depende del estado Apresado; no hay un efecto separado que borre toda la reserva. |
+
+### Hallazgo del generador
+
+`tools/build-shinobi.mjs` tiene un texto predeterminado para controles sin límite propio: «El objetivo repite la salvación al final de cada turno; el éxito termina el efecto». Pero cuando una entrada trae `limite` personalizado, ese texto predeterminado se reemplaza. Las siete entradas anteriores tienen límites personalizados que solo dicen «repite Fuerza/Constitución cada turno»; por tanto, el código **no codifica** para ellas si la repetición es salvación o prueba, si ocurre al final del turno ni si consume una acción.
+
+No sería correcto aplicarles el valor predeterminado por inferencia: el autor puede haber querido una prueba de escape, y las alternativas de romper/cortar una estructura son distintas de repetir una salvación. La ficha las identifica como pasos manuales que el DM debe solicitar; las reglas específicas siguen pendientes de decisión.
+
+## Tres ambigüedades adicionales
+
+- **Sombra que ata** (`familia-sombra-ata`): el texto de la ficha permite inferir una salvación inicial de Fuerza, una repetición al final de cada turno y velocidad 0 para el usuario y la víctima; pero no explica cómo «copia tus movimientos» cuando alguno no puede recorrer la misma trayectoria, ni qué sucede si el usuario está impedido de moverse. El ID no tiene una definición actual localizada en los generadores shinobi consultados; se conserva como entrada histórica, sin reescribirla.
+- **Ojos cerrados** (`velo-ojos`): se ve una salvación de Sabiduría inicial y la repetición al final de cada turno. No se especifica expresamente en el texto si el éxito termina toda la ilusión o únicamente la Ceguera. La asociación de nombre con la técnica clásica no es suficiente para inventar el cierre mecánico.
+- **Cielo partido** (`viento-cielo-partido`): se especifica salir despedido hasta 30 ft fuera del área y quedar Derribado, pero la actividad solo define el área y la salvación; no guarda un vector o dirección de desplazamiento. La corrección de 3.5 excluye al lanzador del área, pero no establece dirección. El DM debe decidirla conforme a la geometría de la escena.
+
+**Conclusión de esta pasada:** las fichas explican cuándo consultar al DM, pero los siete escapes y estas tres reglas narrativas siguen siendo decisiones de diseño, no defectos que pueda corregir el código de forma segura. No se han añadido salvaciones, acciones, costes, direcciones ni duraciones por suposición.
