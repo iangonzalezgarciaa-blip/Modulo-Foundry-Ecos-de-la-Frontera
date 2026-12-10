@@ -24,8 +24,9 @@ repararJardin(D);
 const tecnicos=new Set(['id','_id','identifier','previa','key','value','modo','grupoModo','modosConcedidos','familiaUso','artefacto','bestia','hito','tradicion','herencia','req','pacto','linaje','rango','car','type','reference']);
 function recorrer(o){
  if(!o||typeof o!=='object')return;
+ if(typeof o.kekkeiGenkai==="string"||Array.isArray(o.kekkeiGenkaiTags)||o.tipoKekkei==="kekkei-tota"||o.categoria==="Kekkei Mōra")return;
  for(const [k,v]of Object.entries(o)){
-  if(['acceso','flags','changes','origen','alias'].includes(k))continue;
+  if(['acceso','flags','changes','origen','alias','kekkeiGenkai','kekkeiGenkaiTags','kekkeiId','tipoKekkei','medioKekkei','medio','mediosKekkei','compositionStatus','uncertainty','lineageId','eyeId','stage','stageNote','stageOnly','existingLineage','newLineage','sinHerencia','rangosKekkei','gradosKekkei','componentesKekkei','requisitosEtapa','canon','naturalezas','rangosEcos','gradosEcos','kekkeiTota','kekkeiMoraRelacionada'].includes(k))continue;
   if(typeof v==='string'&&!tecnicos.has(k))o[k]=reemplazar(v,extra);
   else if(v&&typeof v==='object')recorrer(v);
  }
@@ -44,7 +45,7 @@ for(const l of D.linajes){l.nombre=reemplazar(l.nombre);l.real=reemplazar(l.real
 for(const x of D.bestiasShinobi??[])x.nombre=reemplazar(x.nombre);
 for(const x of D.artefactosShinobi??[]){x.nombre=reemplazar(x.nombre);x.texto='Reliquia excepcional del Archivo del Verbe de Nimerios. Su adquisición, voluntad y conservación pertenecen a la historia. Sus acciones especiales exigen aprender sus técnicas y pagar sus costes.';}
 D.identidad={version:1,compatibilidad:compat.tecnicas,artefactos:compat.artefactos};
-D.etiquetas=Object.fromEntries([...(D.tradicionesShinobi??[]),...(D.hitosShinobi??[]),...(D.artefactosShinobi??[]),...(D.bestiasShinobi??[]),...D.miradas].map(x=>[x.id,x.nombre]));
+D.etiquetas=Object.fromEntries([...(D.tradicionesShinobi??[]),...(D.hitosShinobi??[]),...(D.artefactosShinobi??[]),...(D.bestiasShinobi??[]),...D.miradas,...D.linajes].map(x=>[x.id,x.alias??x.nombre]));
 Object.assign(D.etiquetas,{susanoo:'Custodio del Firmamento',sabio:'Armonía natural',kurama:'Aurenox',juubi:'Velkarion'});
 // La referencia ya pertenece al archivo de campaña; no debe exigir una página de una obra ajena.
 const err=validateCatalog(D);if(err.length)throw Error(err.join('\n'));writeCatalog(D);
