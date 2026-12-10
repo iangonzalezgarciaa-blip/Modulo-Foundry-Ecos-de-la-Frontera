@@ -1,3 +1,6 @@
+## 3.91.3 — 2026-12-10
+
+- Actualización automática de Ecos desde main (f1f8eee): fix(ci): preservar comandos F12 al regenerar la guía de pruebas. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.91.2 — 2026-12-10
 
 - Sustitución intercambia la posición del personaje con una ficha señuelo marcada por el DM; ya no permite elegir una casilla vacía.
