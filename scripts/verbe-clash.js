@@ -22,9 +22,11 @@ export function actividadControlHostil(item, actividad) {
   if (partes.length && !danoOfensivo) return false;
   if (metaItem?.aplicarUsuario) return false;
   if (metaItem?.controlHostil === true || CONTROL_HOSTIL_MANUAL.has(metaItem?.id)) return true;
-  const refs = Array.isArray(actividad.effects) ? actividad.effects : [];
+  const refs = actividad.effects?.values ? [...actividad.effects.values()]
+    : Array.isArray(actividad.effects) ? actividad.effects : Object.values(actividad.effects ?? {});
   if (!refs.length) return false;
-  const efectos = Array.isArray(item?.effects) ? item.effects : [];
+  const efectos = item?.effects?.values ? [...item.effects.values()]
+    : Array.isArray(item?.effects) ? item.effects : Object.values(item?.effects ?? {});
   return refs.some(ref => {
     const id = typeof ref === 'string' ? ref : (ref?._id ?? ref?.id);
     if (!id) return false;
