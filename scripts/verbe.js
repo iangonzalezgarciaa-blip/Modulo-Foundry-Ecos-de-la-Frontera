@@ -362,11 +362,11 @@ export function conflictoSangre(actor, { linaje = undefined, ojo = null } = {}) 
   if (ojo) {
     if (lin && lin.mirada !== ojo) return `Ya tiene una sangre (${lin.alias ?? lin.nombre}). Una Mirada heredada sería otra: dásela como trasplante.`;
     const otra = s.heredadas.find(o => o !== ojo);
-    if (otra) return `Ya tiene otra Mirada heredada (${D.miradas.find(m => m.id === otra)?.nombre ?? otra}). Solo hay una sangre por nacimiento.`;
+    if (otra) return `Ya tiene otra Mirada heredada (${(D.miradas.find(m => m.id === otra)?.alias ?? D.miradas.find(m => m.id === otra)?.nombre) ?? otra}). Solo hay una sangre por nacimiento.`;
     return null;
   }
   const otra = s.heredadas.find(o => !lin || lin.mirada !== o);
-  if (lin && otra) return `Tiene una Mirada heredada (${D.miradas.find(m => m.id === otra)?.nombre ?? otra}), que ya es su sangre. Quítasela o márcala como trasplante antes de darle otro linaje.`;
+  if (lin && otra) return `Tiene una Mirada heredada (${(D.miradas.find(m => m.id === otra)?.alias ?? D.miradas.find(m => m.id === otra)?.nombre) ?? otra}), que ya es su sangre. Quítasela o márcala como trasplante antes de darle otro linaje.`;
   return null;
 }
 /** Activar las técnicas familiares (2.5c): el jugador descubre su sangre por rol y desde ahora la ve y la aprende. */
@@ -606,7 +606,7 @@ export async function revisarSangres() {
     const s = sangreDe(a);
     if (!s.linaje && s.heredadas.length === 1) {
       const m = D.miradas.find(x => x.id === s.heredadas[0]);
-      if (m?.linaje && D.linajes.some(l => l.id === m.linaje)) await guardar(a, { linaje: m.linaje, historial: hist(e, `Su Mirada heredada (${m.nombre}) queda como su sangre`) });
+      if (m?.linaje && D.linajes.some(l => l.id === m.linaje)) await guardar(a, { linaje: m.linaje, historial: hist(e, `Su Mirada heredada (${m.alias ?? m.nombre}) queda como su sangre`) });
       continue;
     }
     const c = conflictoSangre(a) ?? (s.heredadas.length > 1 ? `Tiene ${s.heredadas.length} Miradas heredadas.` : null);
@@ -3361,8 +3361,8 @@ export async function despertarOjo(actor, ojo, etapa, trasplante = false) {
     if (n <= etapa && !conoce(actor, t.id)) await aprender(actor, t, { gratis: true, nota: "con la Mirada" });
   }
   const libres = trazos(actor).libres;
-  await susurrarDM(`${escH(actor.name)}: ${escH(m?.nombre ?? ojo)}`, `<p>Etapa ${etapa}. Pagó ${costo} Trazos${libres < 0 ? ` y queda debiendo ${-libres} (los paga con los próximos)` : ""}.</p>`);
-  aLaMesa(actor, "✦ Un ojo se abre", `<p>${escH(actor.name)}: ${escH(m?.nombre ?? ojo)}, etapa ${etapa}.</p>`, { soloDueno: true });
+  await susurrarDM(`${escH(actor.name)}: ${escH(m?.alias ?? m?.nombre ?? ojo)}`, `<p>Etapa ${etapa}. Pagó ${costo} Trazos${libres < 0 ? ` y queda debiendo ${-libres} (los paga con los próximos)` : ""}.</p>`);
+  aLaMesa(actor, "✦ Un ojo se abre", `<p>${escH(actor.name)}: ${escH(m?.alias ?? m?.nombre ?? ojo)}, etapa ${etapa}.</p>`, { soloDueno: true });
 }
 
 export function aprenderCerrojo(actor, ...args) { return serializarActor(actor, () => aprenderCerrojoInterno(actor, ...args)); }
@@ -4505,7 +4505,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
       acceso.fuerzas?.length ? `Fuerza de sangre: ${acceso.fuerzas.map(f => FUERZA[f]?.nombre ?? f).join(" o ")}` : null,
       acceso.tradicion ? `Tradición o familia: ${D.tradicionesShinobi?.find(x => x.id === acceso.tradicion)?.nombre ?? acceso.tradicion}` : null,
       acceso.herencia ? `Herencia: ${acceso.herencia}` : null,
-      acceso.ojo ? `Mirada: ${D.miradas.find(x => x.id === acceso.ojo.id)?.nombre ?? acceso.ojo.id}, etapa ${acceso.ojo.etapa}` : null,
+      acceso.ojo ? `Mirada: ${D.miradas.find(x => x.id === acceso.ojo.id)?.alias ?? D.miradas.find(x => x.id === acceso.ojo.id)?.nombre ?? acceso.ojo.id}, etapa ${acceso.ojo.etapa}` : null,
       acceso.hito ? `Hito de historia: ${D.hitosShinobi?.find(x => x.id === acceso.hito)?.nombre ?? acceso.hito}` : null,
       acceso.vasija ? "Bestia vinculada por el DM" : null,
       acceso.bestia ? `Bestia: ${D.bestiasShinobi?.find(x => x.id === acceso.bestia)?.nombre ?? acceso.bestia}` : null,
@@ -4648,7 +4648,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
     const ya = lista.filter(t => requisitos(a, t).ok), motivos = {};
     for (const t of lista) { const r = requisitos(a, t); if (!r.ok) motivos[r.motivo] = (motivos[r.motivo] ?? 0) + 1; }
     const top = Object.entries(motivos).sort((x, y) => y[1] - x[1]).slice(0, 3);
-    const quien = lin ? `<b>${escH(lin.alias ?? lin.nombre)}</b>${lin.real && lin.real !== lin.alias ? ` (${escH(lin.real)})` : ""} · fuerza ${escH(FUERZA[s.fuerza]?.nombre ?? s.fuerza)}` : s.heredadas.length ? `una Mirada heredada (${s.heredadas.map(o => escH(D.miradas.find(m => m.id === o)?.nombre ?? o)).join(", ")})` : "ninguna";
+    const quien = lin ? `<b>${escH(lin.alias ?? lin.nombre)}</b>${lin.real && lin.real !== lin.alias ? ` (${escH(lin.real)})` : ""} · fuerza ${escH(FUERZA[s.fuerza]?.nombre ?? s.fuerza)}` : s.heredadas.length ? `una Mirada heredada (${s.heredadas.map(o => escH(D.miradas.find(m => m.id === o)?.alias ?? D.miradas.find(m => m.id === o)?.nombre ?? o)).join(", ")})` : "ninguna";
     const estadoTxt = !lin && !s.heredadas.length ? "No tiene sangre: su camino es el de las ramas comunes. Puedes darle un linaje en Herramientas del DM."
       : !s.visible ? `<b>Es un secreto:</b> el jugador no sabe de dónde viene y no ve sus técnicas familiares. Cuando lo descubra por rol, pulsa «Activar técnicas familiares».`
         : ya.length ? `<b>Este jugador puede comenzar a aprender técnicas de su sangre:</b> ${ya.length} disponibles ahora (${ya.slice(0, 4).map(t => escH(t.n)).join(", ")}${ya.length > 4 ? "…" : ""}).`
@@ -4706,7 +4706,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
         <tr><th>Grado máximo ${ayuda("grado")}</th><td>${gradoMax(a)} (eres nivel ${nivelDe(a)}) · ${gradoMax(a) < GRADO_TOPE ? `el grado ${gradoMax(a) + 1} llega en el nivel ${nivelParaGrado(gradoMax(a) + 1)}` : "es el grado más alto"}</td></tr>
         <tr><th>Control del Verbe ${ayuda("control")}</th><td>${["Sin competencia", "Competente", "Pericia"][Math.min(2, ctl)]} (se compra en Ramas)</td></tr>
         <tr><th>Sobreesfuerzo ${ayuda("sobre")}</th><td>Puedes gastar Verbe que no tienes hasta llegar a ${limiteNegativo(a)}.</td></tr>
-        ${Object.keys(e.miradas ?? {}).length ? `<tr><th>Ojos</th><td>${Object.entries(e.miradas).map(([k, n]) => `${escH(D.miradas.find(m => m.id === k)?.nombre ?? k)}, etapa ${n}${(e.trasplantes ?? []).includes(k) ? " (trasplantado)" : ""}`).join("; ")}</td></tr>` : ""}
+        ${Object.keys(e.miradas ?? {}).length ? `<tr><th>Ojos</th><td>${Object.entries(e.miradas).map(([k, n]) => `${escH(D.miradas.find(m => m.id === k)?.alias ?? D.miradas.find(m => m.id === k)?.nombre ?? k)}, etapa ${n}${(e.trasplantes ?? []).includes(k) ? " (trasplantado)" : ""}`).join("; ")}</td></tr>` : ""}
         ${(e.pactos ?? []).length ? `<tr><th>Pactos</th><td>${e.pactos.map(p => escH(nombrePacto(p))).join(", ")}</td></tr>` : ""}
       </table></details>
       ${cerr ? `<details class="ev-ficha-personal"><summary>Ocho Cerrojos · poder con coste de PG y Agotamiento</summary>${cerr}</details>` : ""}
@@ -5077,7 +5077,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
         <p>Hito: <select name="shinobiHito">${opciones((D.hitosShinobi??[]).map(h=>[h.id,`${e.hitosShinobi?.includes(h.id)?"✓ ":""}${h.nombre}`]),"")}</select><button type="button" data-action="shinobiDM" data-campo="hito" data-de="shinobiHito">Conceder / retirar</button></p>
         <p>Bestia: <select name="shinobiBestia"><option value="">Sin vínculo</option>${opciones((D.bestiasShinobi??[]).map(b=>[b.id,b.nombre]),e.vasija?.bestia??"")}</select> Vínculo <select name="shinobiVinculo">${opciones([[1,"1 · inestable"],[2,"2 · control"],[3,"3 · cooperación"]],e.vasija?.vinculo??1)}</select><button type="button" data-action="shinobiDM" data-campo="vasija" data-de="shinobiBestia">Guardar vínculo</button></p>
         <p>Ritual preparado: <select name="shinobiRitual">${opciones(itemsTecnica(a).filter(i=>i.getFlag(MOD,F)?.ritual).map(i=>[i.getFlag(MOD,F).id,i.name]),"")}</select><button type="button" data-action="shinobiDM" data-campo="ritual" data-de="shinobiRitual">Autorizar un uso</button></p><p class="ecos-nota">Confirma antes preparación, participantes, precio, salvación y resultado. El permiso se consume al usarlo; un descanso no lo repone.</p>
-        <p>Desgaste ocular: <select name="shinobiOjo">${opciones(D.miradas.map(m=>[m.id,`${m.nombre}: ${Number(e.desgasteOcular?.[m.id])||0}/6 · ${Number(e.ojosSacrificados?.[m.id])||0} sacrificados`]),"")}</select><button type="button" data-action="shinobiDM" data-campo="ocular" data-de="shinobiOjo">Restaurar tras resolver la historia</button></p>
+        <p>Desgaste ocular: <select name="shinobiOjo">${opciones(D.miradas.map(m=>[m.id,`${m.alias??m.nombre}: ${Number(e.desgasteOcular?.[m.id])||0}/6 · ${Number(e.ojosSacrificados?.[m.id])||0} sacrificados`]),"")}</select><button type="button" data-action="shinobiDM" data-campo="ocular" data-de="shinobiOjo">Restaurar tras resolver la historia</button></p>
         <p>Reliquia: <select name="shinobiArtefacto">${opciones((D.artefactosShinobi??[]).map(x=>[x.id,x.nombre]),"")}</select><button type="button" data-action="artefactoDM">Dar objeto equipado</button></p>
         <p>Transferir energía positiva a: <select name="shinobiDestino">${opciones(game.actors.filter(x=>x.id!==a.id&&despierto(x)).map(x=>[x.id,x.name]),"")}</select><input name="shinobiCantidad" type="number" min="1" value="1" style="width:5em"><button type="button" data-action="transferirDM">Transferir Verbe</button></p><p class="ecos-nota">Descuenta al origen; el receptor paga deuda a 2:1 y respeta su máximo. Úsalo solo después de resolver contacto, absorción y salvación.</p>`,false):""}
       ${sec(`Pedidos (${pend.length})`, `<ul>${pendHTML || "<li>Nada pendiente.</li>"}</ul>`, pend.length > 0)}
@@ -5128,7 +5128,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
         <p class="ecos-nota">3.65 (pedido del autor): familia y linaje son lo mismo. La familia sale del linaje: cámbialo arriba. Las familias dadas antes por historia se conservan.</p>
         <p><b>Control del Verbe</b> se tira con <b>${escH(CARS[a.system?.skills?.cvb?.ability] ?? "Inteligencia")}</b> (3.65: Inteligencia; Sabiduría con «Control por instinto», Carisma con «Control por presencia»). A mano: ${[["int", "INT"], ["wis", "SAB"], ["cha", "CAR"]].map(([k, n]) => `<button type="button" data-action="ctlCar" data-car="${k}">${n}</button>`).join(" ")}</p>`)}
       ${sec("Ramas, ojos, pactos y escuela", `${cerradas.length ? `<p>Abrir una rama: <select name="abiertas">${opciones(cerradas, "")}</select> <button type="button" data-action="lista" data-campo="abiertas" data-texto="rama">Abrir</button></p>` : ""}
-        <p>Despertar un ojo: <select name="mirada">${opciones(D.miradas.map(m => [m.id, `${m.nombre}${m.real && m.real !== m.nombre ? ` (${m.real})` : ""}`]), "")}</select> <select name="etapa">${opciones([[1, "Etapa 1 · 3 Trazos"], [2, "Etapa 2 · 5"], [3, "Etapa 3 · 8"]], 1)}</select>
+        <p>Despertar un ojo: <select name="mirada">${opciones(D.miradas.map(m => [m.id, `${m.alias??m.nombre}`]), "")}</select> <select name="etapa">${opciones([[1, "Etapa 1 · 3 Trazos"], [2, "Etapa 2 · 5"], [3, "Etapa 3 · 8"]], 1)}</select>
           <label><input type="checkbox" name="trasplante"> trasplantado</label> <button type="button" data-action="mirada">Despertar o subir</button></p>
         <p>Pacto: <select name="pactos">${opciones(D.pactos.map(p => [p.linaje, p.linaje]), "")}</select> <button type="button" data-action="lista" data-campo="pactos" data-texto="pacto">Dar</button>
           · escuela: <select name="escuela"><option value="">Ninguna</option>${opciones(D.escuelas.map(s => [s.nombre, `${s.nombre} (${s.rama})`]), e.escuela ?? "")}</select> <button type="button" data-action="escuela">Guardar</button></p>`)}
