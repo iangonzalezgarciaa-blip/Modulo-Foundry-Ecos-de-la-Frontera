@@ -132,17 +132,21 @@ export function practicar(estudio, { total, natural = null, dia }) {
 
 
 /* ---------- 3.89 · Auditoría de lectura de grados 0–1 ---------- */
-const TEXTOS_CLAROS_01 = {
+export const TEXTOS_CLAROS_01 = {
   "viento-paso": "Aumentas tu velocidad de movimiento en 3 m hasta el final del turno actual. La técnica no te desplaza por sí sola: añade esos 3 m a la distancia que puedes recorrer durante ese turno.",
   "viento-pies": "Aumentas tu velocidad de movimiento en 3 m hasta el final del turno actual y puedes saltar hasta el triple de tu distancia normal. La técnica no te desplaza por sí sola.",
   "cuerpo-lluvia": "Realizas dos ataques cuerpo a cuerpo sin armas. Cada golpe se resuelve con su propia tirada de ataque y daño; ambos forman parte de la misma acción de la técnica.",
   "pulso-sostener": "Como acción, toca a una criatura que esté a 0 puntos de golpe y estabilízala. La criatura deja de hacer salvaciones contra muerte mientras siga estable, salvo que vuelva a recibir daño. Esta técnica no le devuelve puntos de golpe.",
   "pulso-quitar-dolor": "Tocas a una criatura y amortiguas temporalmente los efectos de su agotamiento. Durante 1 hora, trata su nivel de Agotamiento como si fuera uno menor al calcular sus penalizaciones. No elimina el nivel real de Agotamiento, no cuenta como descanso y no cura otros estados.",
-  "forma-mano": "Creas una mano de Verbe capaz de levantar, empujar, tirar o abrir objetos como lo haría una mano normal. Puede manipular un objeto suelto de hasta 5 kg situado a un máximo de 9 m de ti. La controlas con una acción adicional. No puede atacar, activar objetos mágicos ni realizar tareas que exijan más fuerza o precisión que una mano corriente.",
-  "forma-replica": "Creas una copia ilusoria de ti que aparece a tu lado. Cuando una criatura te ataca con una tirada de ataque, tira 1d20: con un resultado de 11 o más, el ataque se dirige a la copia en vez de a ti. La copia tiene CA 10 + tu modificador de Destreza. Cuando el ataque se resuelve contra ella, la copia desaparece. No engaña a quien percibe el Verbe. Al mejorar la técnica puedes mantener copias adicionales, hasta el máximo indicado en su progresión.",
-  "forma-transformacion": "Cambias tu aspecto para parecer otra persona de tu tamaño o un objeto de tamaño semejante. La transformación altera tu apariencia, no tu cuerpo ni tus capacidades: no concede las propiedades físicas del objeto ni las habilidades de la persona imitada. Una criatura que te toque o que supere una prueba de Investigación contra tu CD descubre el engaño.",
-  "forma-tres-puntas": "Lanzas tres puntas de Verbe que alcanzan automáticamente a los objetivos elegidos dentro del alcance y que puedes ver; no haces tiradas de ataque. Cada punta causa 1d4 + 1 de daño de fuerza. Puedes repartir las tres puntas entre uno o varios objetivos válidos. Al aumentar el grado, obtienes una punta adicional por cada mejora indicada.",
-  "fuego-soplo": "Cada criatura alcanzada hace una salvación de Destreza contra la CD de tu Verbe. Si falla, recibe 1d6 de daño de fuego; si tiene éxito, evita ese daño. Los dados aumentan en los niveles 5, 11 y 17.",
+  "forma-brillo": "Como acción, tocas tu mano o un objeto para que emita luz durante 1 hora: luz brillante en un radio de 6 m y luz tenue otros 6 m. Puedes apagarla cuando quieras. Foundry no ajusta automáticamente la iluminación del token ni de un objeto: tú o el DM debéis activar la luz manualmente y apagarla cuando termine el efecto.",
+  "forma-andar": "Como acción adicional, concentras el Verbe en tus pies y puedes caminar por paredes, techos y superficies de agua como si fueran suelo durante un máximo de 10 minutos, mientras mantengas la Concentración. Si pierdes la Concentración mientras estás en una pared o techo, caes. Esta técnica combina el entrenamiento de caminar por superficies verticales con el de caminar sobre el agua. Foundry no modifica la elevación ni la colisión del token: el DM debe resolver el recorrido y la caída.",
+  "fuego-brasa": "Haz una tirada de ataque a distancia contra una criatura a 18 m o menos. Si impactas, causas 1d10 de daño de fuego. Los objetos inflamables que no estén siendo vestidos o transportados pueden prender si el DM considera que quedan alcanzados; la actividad no aplica por sí sola un estado de fuego a los objetos. Los dados aumentan en los niveles 5, 11 y 17.",
+
+  "forma-mano": "Como acción, creas una mano de Verbe durante 1 minuto, a un máximo de 9 m. Puede levantar, empujar, tirar o abrir un objeto suelto de hasta 5 kg, como lo haría una mano normal. La mueves y manipulas el objeto con una acción adicional. No puede atacar, activar objetos mágicos ni hacer tareas que exijan más fuerza o precisión que una mano corriente. Foundry muestra la ficha, pero no crea un token de mano ni mueve el objeto por sí solo: tú y el DM resolvéis la manipulación.",
+  "forma-replica": "Como acción, creas a tu lado una copia ilusoria e intangible de ti durante 1 minuto. No puede atacar, sujetar objetos, bloquear el paso ni realizar acciones. Cuando una criatura te ataca con una tirada de ataque, tira 1d20 antes de resolver el ataque: con 11 o más, el ataque se dirige a la copia y se compara con su CA (10 + tu modificador de Destreza); cuando el ataque se resuelve contra ella, la copia desaparece. Con 10 o menos, el ataque sigue dirigido contra ti. No engaña a quien percibe el Verbe. Cada grado adicional de la técnica permite una copia más, hasta un máximo de 3. Foundry no crea la copia ni redirige los ataques automáticamente: el DM debe pedir y resolver esta tirada en cada ataque.",
+  "forma-transformacion": "Como acción, cambias tu apariencia durante 1 hora para parecer otra persona de tu tamaño o un objeto de tamaño semejante. La transformación cambia tu aspecto, no tu cuerpo ni tus capacidades: no concede propiedades físicas del objeto ni habilidades de la persona imitada. Una criatura que te toque o que supere una prueba de Investigación contra tu CD descubre el engaño. Foundry no cambia la imagen del token automáticamente; tú o el DM debéis ajustar su apariencia y restaurarla al terminar.",
+  "forma-tres-puntas": "Lanzas tres puntas de Verbe contra criaturas que puedas ver dentro del alcance. No haces tiradas de ataque: cada punta impacta automáticamente y causa 1d4 + 1 de daño de fuerza. La actividad de Foundry aplica una punta a cada objetivo seleccionado, hasta tres objetivos. Si repartes más de una punta contra la misma criatura, el sistema no distribuye esos impactos por separado: el DM debe aplicar manualmente cada daño adicional. Al aumentar el grado, obtienes una punta más por cada mejora indicada. La ficha incluye el efecto Brecha cuando se aplica el daño.",
+  "fuego-soplo": "Como acción, lanzas un cono de fuego de 3 m. Foundry coloca la plantilla y pide una salvación de Destreza a cada criatura alcanzada, excepto a ti. Si una criatura falla, recibe 1d6 de daño de fuego; si tiene éxito, no recibe daño. Los dados aumentan en los niveles 5, 11 y 17.",
   "agua-cortina": "Cuando un ataque con tirada está a punto de impactarte, obtienes +3 a la CA contra ese ataque. Si la reacción se activa porque recibes daño de fuego, te mojas y obtienes resistencia al daño de fuego durante la duración de la técnica. El bono a la CA solo se aplica contra el ataque que activó la reacción; no reduce por sí mismo el daño de un área ni una salvación. Consume tu reacción Verbe.",
   "tierra-escudo": "Cuando un ataque con tirada está a punto de impactarte, obtienes +5 a la CA contra ese ataque. A cambio, tu velocidad pasa a ser 0 hasta el inicio de tu próximo turno: no puedes desplazarte voluntariamente durante ese tiempo. El bono no se aplica a daño de áreas ni sustituye una salvación. Consume tu reacción Verbe.",
   "tierra-pozo": "Eliges una criatura Grande o menor que puedas ver a 18 m o menos. Se abre bajo ella un pozo de 3 m y la criatura hace una salvación de Destreza contra tu CD. Si falla, cae al fondo, recibe 1d6 de daño contundente y queda Derribada. Para salir debe trepar los 3 m del pozo, gastando movimiento según corresponda. Si supera la salvación, evita caer.",
@@ -166,8 +170,8 @@ const IDS_REACCION_CONDICION_01 = {
   "mirada-aster-leer": "Cuando una criatura que puedes ver te ataca.",
   "velo-romper": "Cuando un efecto del Velo te afecta o al empezar tu turno si ya estás bajo uno."
 };
-/** Reescribe efectos confusos y explicita disparadores de reacción sin cambiar los requisitos de acceso. Idempotente. */
-export function auditarTecnicasGrado01(datos) {
+/** Aplica solo aclaraciones de texto; no modifica actividades, efectos, costes ni requisitos. Idempotente. */
+export function aplicarTextosClaros01(datos) {
   let revisadas = 0;
   const ramas = new Set();
   for (const t of datos?.tecnicas ?? []) {
@@ -184,6 +188,14 @@ export function auditarTecnicasGrado01(datos) {
       if (Object.hasOwn(t, "textoJ")) t.textoJ = texto;
       revisadas++;
     }
+  }
+  return { revisadas, ramas: ramas.size };
+}
+/** Reescribe efectos confusos y explicita disparadores de reacción sin cambiar los requisitos de acceso. Idempotente. */
+export function auditarTecnicasGrado01(datos) {
+  const resultado = aplicarTextosClaros01(datos);
+  for (const t of datos?.tecnicas ?? []) {
+    if (Number(t.g) > 1 || Number(t.g) < 0) continue;
     const condicion = IDS_REACCION_CONDICION_01[t.id];
     if (t.t === "R" || t.item?.system?.activation?.type === "reaction") {
       const sistema = t.item?.system;
@@ -200,7 +212,7 @@ export function auditarTecnicasGrado01(datos) {
       if (t.item?.flags?.["ecos-frontera"]?.verbe) t.item.flags["ecos-frontera"].verbe.t = "R";
     }
   }
-  return { revisadas, ramas: ramas.size };
+  return resultado;
 }
 
 /* ---------- 3.89 · Reacciones de las ramas sin defensa propia ---------- */
