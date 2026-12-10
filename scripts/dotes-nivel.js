@@ -74,7 +74,7 @@ export const ESPECIE_DND_A_LINAJES_PF2E = Object.freeze({
   "air-genasi": ["sylph"], "earth-genasi": ["oread"], "fire-genasi": ["naari"], "water-genasi": ["undine"],
   aarakocra: ["strix"],
   // El thri-kreen abre familias de dotes emparentadas, no una ascendencia única equivalente.
-  "thri-kreen": ["anadi"]
+  "thri-kreen": ["anadi", "kholo"]
 });
 /** Familias adicionales que se desbloquean al avanzar de nivel como thri-kreen. */
 export const ESPECIE_DND_A_LINAJES_PF2E_POR_NIVEL = Object.freeze({
@@ -109,7 +109,7 @@ export const NOMBRE_ASC = {
   beastkin: "Linaje cambiaformas (shifter)", sprite: "Linaje feérico", sylph: "Genasi de aire", oread: "Genasi de tierra",
   naari: "Genasi de fuego", undine: "Genasi de agua",
   goblin: "Goblin", kobold: "Kóbold", hobgoblin: "Hobgoblin", bugbear: "Osgo",
-  anadi: "Anadi (artrópodo y veneno)", grippli: "Grippli (agilidad y salto)",
+  anadi: "Anadi (artrópodo y veneno)", kholo: "Kholo (incluye la herencia Ant Kholo)", grippli: "Grippli (agilidad y salto)",
   lizardfolk: "Iruxi (hombre lagarto)", vishkanya: "Vishkanya (toxinas)", kashrishi: "Kashrishi (rasgos psiónicos e insectiles)",
   catfolk: "Tabaxi/catfolk", tengu: "Kenku/tengu",
   centaur: "Centauro", minotaur: "Minotauro", changeling: "Linaje cambiante", dhampir: "Linaje dhampir",
