@@ -27,7 +27,7 @@ export function asegurarHerenciaSenju(catalogo) {
   if (!linaje) {
     linaje = {
       id: "senju", nombre: "Sangre Senju", alias: "Senju", real: "Senju",
-      req: "Senju", herencia: "Senju", familia: "senju", shinobi: true,
+      req: "Senju", herencia: "Senju", shinobi: true,
       nats: ["madera"], dios: "maethra", kekkeiGenkai: "mokuton"
     };
     catalogo.linajes.push(linaje);
