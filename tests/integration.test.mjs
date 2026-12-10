@@ -410,6 +410,7 @@ test('fuera de combate la reacción no se agota: Sustitución se ofrece cada vez
 test('si conoce la defensa pero no le alcanza, se explica el coste en vez de callar', () => {
   game.combat = null;
   const a = new MockActor(1, { valor: 0 });
+  prepararDestinoSustitucion(a);
   a.system.attributes.exhaustion = 4;
   a.items.push(new MockItem(V.datosItem(a, tec('forma-sustitucion')), a));
   const bloqueadas = [];
