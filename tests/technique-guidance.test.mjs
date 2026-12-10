@@ -4,7 +4,7 @@ import { MockActor, MockItem, resetEnvironment } from './helpers/foundry.mjs';
 import { readCatalog } from '../tools/catalog.mjs';
 import { auditarRedaccionTecnica } from '../tools/audit-redaccion-tecnicas.mjs';
 import * as V from '../scripts/verbe.js';
-import { funcionTecnica } from '../scripts/verbe-reading.js';
+import { funcionTecnica, fichaLecturaHTML } from '../scripts/verbe-reading.js';
 import { agregarReaccionesRango01 } from '../scripts/verbe-327.js';
 
 const D = readCatalog();
@@ -25,6 +25,10 @@ test('la ficha distingue ataque, reacción defensiva y refuerzo estacionario sin
     'una reacción que fuerza repetir el ataque con desventaja se clasifica como defensa');
   assert.equal(funcionTecnica(tec('quietud-quieto')), 'refuerzo',
     '«termina cuando te mueves» no convierte un beneficio mientras permaneces quieto en movimiento');
+  const lumbre = fichaLecturaHTML(tec('divino-gracefeel-lumbre'));
+  assert.match(lumbre, /<dt>Curación<\/dt><dd>2d6<\/dd>/,
+    'una actividad nativa heal no debe mostrarse como daño');
+  assert.doesNotMatch(lumbre, /<dt>Daño<\/dt><dd>2d6<\/dd>/);
 });
 
 test('las fichas con requisitos narrativos o dependientes del DM explican quién determina el requisito', () => {
