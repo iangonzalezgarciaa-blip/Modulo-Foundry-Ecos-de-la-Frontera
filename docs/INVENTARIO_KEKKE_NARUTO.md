@@ -3,6 +3,7 @@
 **Estado:** registro estructurado; validación automatizada sobre la versión vigente del módulo.  
 **Alcance:** manga de Naruto/Boruto y material ampliado (anime, película, novela y videojuegos), siempre con la procedencia indicada.  
 **Regla de identidad:** las sangres originales de Nimerios no se renombran ni se fusionan con clanes de Naruto. Los nombres existentes del addon se conservan y reciben una etiqueta canónica entre paréntesis para reconocer la equivalencia.
+**Estabilidad de actualización:** la normalización del módulo conserva los nombres e identificadores internos de linajes y Miradas de Nimerios; la etiqueta canónica se añade una sola vez y no se acumula al regenerar el catálogo.
 
 ## Resultado de la clasificación
 
