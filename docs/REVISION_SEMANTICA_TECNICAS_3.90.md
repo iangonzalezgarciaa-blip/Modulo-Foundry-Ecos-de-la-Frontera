@@ -122,3 +122,26 @@ No todas son necesariamente errores: algunas pueden haber sido concebidas como p
 
 
 **Exclusiones de la advertencia:** `pulso-nervios-desorden`, `divino-seyra-nudo`, `divino-nerys-canto` y `velo-coro-sabio` nombran en otra parte una salvación repetida. Siguen bajo revisión de balance y funcionamiento, pero no reciben el aviso «no aclara si es salvación o prueba».
+
+
+## Segunda pasada · Aplicaciones tácticas de información, movimiento y apoyo
+
+Se añadieron ejemplos limitados en `scripts/verbe-doble-uso.js` para 19 técnicas que el filtro de usos en escena señalaba o que necesitaban expresar mejor su utilidad táctica:
+
+- **Hilo de Verbe:** recuperar un objeto suelto o mantener tensa una trampa ya montada durante una maniobra.
+- **Pacto:** compartir sentidos, localizar criaturas invocadas y enviar un mensaje breve para coordinar avance o retirada.
+- **Rastro:** reconocer una firma ya registrada y localizar a una criatura marcada dentro de su alcance.
+- **Quietud:** percibir pasos sobre la tierra, cruzar superficies delicadas, salir del foco sin provocar ataques de oportunidad, afirmarse ante fuerzas del entorno y aplicar un golpe preparado contra un obstáculo físicamente vulnerable.
+- **Umbral y Vasija:** registrar un punto de reunión y consultar voluntariamente a la entidad vinculada.
+- **Sangre y legados:** señal de fuego, crecimiento vegetal sujeto al espacio real, respuesta del Eco ante peligro mortal, resistencia frente a daño ambiental y rescate de un aliado voluntario mediante un lazo con anclaje.
+
+Estas notas se muestran como **APLICACIÓN TÁCTICA** en la ficha del jugador. No alteran actividad, tirada, coste, alcance, duración, usos, Concentración ni requisitos. En particular, no conceden daño, CA, movimiento, acciones, reacciones ni ventajas adicionales: explican cómo aprovechar el efecto que ya existe en una escena con presión.
+
+### Regresión
+
+`tests/scene-use.test.mjs` comprueba que las 19 entradas están en el catálogo, que la nota aparece tanto en el texto como en la ficha visible y que la clasificación reconoce ambas situaciones. La lista automática de técnicas que requieren lectura manual se debe regenerar en CI; sus resultados siguen siendo candidatos editoriales, no defectos confirmados por sí solos.
+
+### Lo que no se cierra por analogía
+
+No se inventan usos de combate para abrir un ojo cuando su facultad activa depende de la etapa y de otras técnicas aprendidas; tampoco se añaden usos secundarios a una técnica de recuperación de Verbe, una reacción puramente defensiva o un ataque cuya única aplicación externa exigiría inventar una nueva regla de objetos. Esos casos necesitan revisar el efecto concreto o conservar la marca pendiente.
+
