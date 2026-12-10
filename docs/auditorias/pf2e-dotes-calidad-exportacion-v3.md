@@ -157,3 +157,8 @@ El motor amplía `Immunity` con tipos de daño D&D de equivalencia directa y con
 ## Runtime v20 · Bonificadores tipados de habilidad
 
 El motor v20 adapta `FlatModifier` pasivos, estáticos y no condicionados que afecten a `skill-check` o habilidades con mapeo directo. Solo admite tipos `circumstance`, `status` e `item`. En cada tirada mantiene el mejor bono positivo y la peor penalización negativa de cada tipo; después acumula tipos distintos. Se leen las dotes actuales en el momento de tirar, se preservan los bonos nativos y se evita sumar dos veces por los hooks V1/V2. Los selectores no relacionados con habilidades, habilidades PF2e ambiguas, valores dinámicos y tipos `proficiency`, `ability` y `potency` permanecen pendientes.
+
+
+## Runtime v21 · Notes de habilidad
+
+El motor añade al chat de las pruebas de habilidad las reglas `Note` pasivas, estáticas e incondicionales cuyo selector es `skill-check` o una habilidad con equivalencia directa en D&D. Las notas se leen de las dotes presentes en la ficha en cada tirada; añadir o retirar la dote actualiza el mensaje sin efectos persistentes. Se excluyen expresamente predicados, grados de éxito específicos, visibilidad restringida, texto HTML, claves de localización y referencias dinámicas: requieren una adaptación contextual y permanecen pendientes.
