@@ -15,7 +15,7 @@ export const PACKS = {
 };
 // Incrementar VERSION_IMPORTADOR_PF2E para forzar la reimportación en la siguiente actualización del módulo.
 export const VERSION_DATOS_PF2E = 3;
-export const VERSION_IMPORTADOR_PF2E = 14;
+export const VERSION_IMPORTADOR_PF2E = 15;
 const VERSION_IMPORTADOR = VERSION_IMPORTADOR_PF2E;
 const VERSION_DATOS = VERSION_DATOS_PF2E;
 const CATEGORIA = { general: "Generales", skill: "De habilidad", ancestry: "De ascendencia", class: "De clase" };
@@ -149,6 +149,7 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
   const automaticos = [];
   const pendientes = [];
   const strikes = [];
+  let curacionRapida = 0;
   const sumar = (key, mode, value) => {
     const id = key + "|" + mode;
     const previo = cambios.get(id);
@@ -163,7 +164,7 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
   const pendiente = mensaje => pendientes.push(mensaje);
 
   if (!Array.isArray(reglas) || reglas.length === 0) {
-    return { cambios: [], automaticos, pendientes: ["La fuente no contiene Rule Elements que se puedan automatizar con seguridad."], strikes };
+    return { cambios: [], automaticos, pendientes: ["La fuente no contiene Rule Elements que se puedan automatizar con seguridad."], strikes, curacionRapida };
   }
 
   for (const regla of reglas) {
@@ -183,6 +184,17 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
       } else {
         pendiente("Regla PF2e " + key + " condicionada por predicados PF2e: requiere una adaptación contextual.");
       }
+      continue;
+    }
+
+    if (key === "FastHealing") {
+      const valor = numeroPF2e(regla.value);
+      if (valor === null || !Number.isInteger(valor) || valor <= 0) {
+        pendiente("FastHealing PF2e con valor no entero, dinámico o no positivo: requiere una adaptación D&D expresa.");
+        continue;
+      }
+      curacionRapida += valor;
+      automaticos.push("Curación rápida " + valor + " PG al comienzo de cada turno (solo si tienes al menos 1 PG)");
       continue;
     }
 
@@ -349,7 +361,8 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
     cambios: [...cambios.values()].filter(c => c.value !== 0),
     automaticos: [...new Set(automaticos)],
     pendientes: [...new Set(pendientes)],
-    strikes
+    strikes,
+    curacionRapida
   };
 }
 
@@ -482,6 +495,7 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
         cambios: [...motorBase.cambios, ...recetaTexto.cambios],
         automaticos: [...motorBase.automaticos, ...recetaTexto.automaticos],
         strikes: motorBase.strikes,
+        curacionRapida: motorBase.curacionRapida,
         pendientes: [
           ...motorBase.pendientes.filter(p => !p.startsWith("La fuente no contiene Rule Elements")),
           ...recetaTexto.pendientes
@@ -521,15 +535,18 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
   }
 
   const antiguasPendientes = (adaptacion.pendientes ?? []).filter(p =>
-    !/^Regla PF2e (ActiveEffectLike|BaseSpeed|Sense|CreatureSize|Immunity|FlatModifier|Strike): sin conversión automática\.?$/.test(p)
+    !/^Regla PF2e (ActiveEffectLike|BaseSpeed|Sense|CreatureSize|Immunity|FlatModifier|Strike|FastHealing): sin conversión automática\.?$/.test(p)
     && !/^Bonificador PF2e tipado/.test(p)
     && !/^Modificador PF2e/.test(p)
     && !/^La fuente no contiene Rule Elements/.test(p)
   );
   adaptacion.automaticos = motor.automaticos;
+  adaptacion.curacionRapida = Number(motor.curacionRapida) || 0;
   adaptacion.pendientes = [...new Set([...antiguasPendientes, ...motor.pendientes])];
   adaptacion.versionMotor = VERSION_IMPORTADOR_PF2E;
-  const tieneEfectosAutomaticos = motor.cambios.length > 0 || (motor.strikes?.length ?? 0) > 0;
+  const tieneEfectosAutomaticos = motor.cambios.length > 0
+    || (motor.strikes?.length ?? 0) > 0
+    || adaptacion.curacionRapida > 0;
   adaptacion.estado = tieneEfectosAutomaticos
     ? (adaptacion.pendientes.length ? "parcial" : "automatica")
     : "manual";
@@ -567,7 +584,8 @@ export function resumenAdaptacionDotesPF2e(documentos) {
     manual: 0,
     sinMarca: 0,
     efectosTransferibles: 0,
-    ataquesNaturales: 0
+    ataquesNaturales: 0,
+    dotesConCuracionRapida: 0
   };
   for (const documento of lista(documentos)) {
     if (documento?.type !== "feat") continue;
@@ -580,11 +598,87 @@ export function resumenAdaptacionDotesPF2e(documentos) {
     else resumen.sinMarca++;
     resumen.efectosTransferibles += (documento.effects ?? []).filter(e => e.transfer && !e.disabled).length;
     resumen.ataquesNaturales += lista(adaptacion?.runtimeActivityIds).length;
+    if (Number(adaptacion?.curacionRapida) > 0) resumen.dotesConCuracionRapida++;
   }
   return resumen;
 }
 
 const soyDM = () => game.users.activeGM ? game.users.activeGM.isSelf : game.user.isGM;
+
+const ULTIMAS_CURACIONES_RAPIDAS = new Map();
+
+async function procesarCuracionRapidaPF2e(combate) {
+  if (game?.system?.id !== "dnd5e" || !soyDM()) return;
+  const combatiente = combate?.combatant;
+  const actor = combatiente?.actor;
+  const clave = claveTurnoCuracionRapidaPF2e(combate);
+  if (!actor || !clave) return;
+
+  const actorId = actor.uuid ?? actor.id;
+  if (!actorId || ULTIMAS_CURACIONES_RAPIDAS.get(actorId) === clave) return;
+
+  const actual = Number(actor.system?.attributes?.hp?.value);
+  const maximo = Number(actor.system?.attributes?.hp?.max);
+  const curacion = totalCuracionRapidaPF2e(actor.items);
+  const cantidad = calcularCuracionRapidaPF2e({ actual, maximo, curacion });
+  if (cantidad <= 0) return;
+
+  // Reservar síncronamente antes de actualizar la ficha: evita dos curaciones por evento duplicado.
+  ULTIMAS_CURACIONES_RAPIDAS.set(actorId, clave);
+  try {
+    await actor.update({ "system.attributes.hp.value": actual + cantidad });
+  } catch (error) {
+    if (ULTIMAS_CURACIONES_RAPIDAS.get(actorId) === clave) ULTIMAS_CURACIONES_RAPIDAS.delete(actorId);
+    throw error;
+  }
+
+  const escapar = globalThis.foundry?.utils?.escapeHTML
+    ?? (valor => String(valor).replace(/[&<>"']/g, caracter => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[caracter]));
+  try {
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor }),
+      flags: { [MOD]: { pf2eCuracionRapida: { turno: clave, cantidad } } },
+      content: `<p><b>Curación rápida</b>: ${escapar(actor.name)} recupera ${cantidad} PG al comienzo de su turno.</p>`
+    });
+  } catch (error) {
+    console.error(`${MOD} | no se pudo publicar el aviso de curación rápida`, error);
+  }
+}
+
+/** Suma la curación rápida concedida por las dotes PF2e adaptadas que lleva el actor. */
+export function totalCuracionRapidaPF2e(items) {
+  let total = 0;
+  const vistos = new Set();
+  for (const item of lista(items)) {
+    if (item?.type !== "feat") continue;
+    const cantidad = Number(item.flags?.[MOD]?.pf2e?.adaptacion?.curacionRapida);
+    if (!Number.isInteger(cantidad) || cantidad <= 0) continue;
+    const id = item.uuid ?? item.id ?? item._id;
+    if (id && vistos.has(id)) continue;
+    if (id) vistos.add(id);
+    total += cantidad;
+  }
+  return total;
+}
+
+/** Calcula la curación al inicio del turno: no levanta a una criatura desde 0 PG. */
+export function calcularCuracionRapidaPF2e({ actual, maximo, curacion } = {}) {
+  const pg = Number(actual), max = Number(maximo), cura = Number(curacion);
+  if (!Number.isFinite(pg) || !Number.isFinite(max) || !Number.isFinite(cura)) return 0;
+  if (pg <= 0 || max <= pg || cura <= 0) return 0;
+  return Math.max(0, Math.min(Math.floor(cura), Math.floor(max - pg)));
+}
+
+/** Clave estable del turno activo para evitar que un mismo evento cure dos veces. */
+export function claveTurnoCuracionRapidaPF2e(combate) {
+  const combatiente = combate?.combatant;
+  if (!combate?.started || !combatiente?.id || !combatiente.actor) return null;
+  const ronda = Number(combate.round), turno = Number(combate.turn);
+  if (!Number.isInteger(ronda) || ronda < 1 || !Number.isInteger(turno) || turno < 0) return null;
+  return `${combate.id ?? "combate"}:${ronda}:${turno}:${combatiente.id}`;
+}
 
 /** La carpeta de cada documento dentro de su compendio. Puro. */
 export function carpetaDe(tipo, doc) {
@@ -650,9 +744,9 @@ export async function importarPF2e(tipo, { forzar = false, avisar = true } = {})
   await game.settings.set(MOD, "pf2eImportado", todo);
   if (resumenAdaptacion) {
     console.table(resumenAdaptacion);
-    console.info(`${MOD} | PF2e: dotes ${resumenAdaptacion.total} · automáticas ${resumenAdaptacion.automatica} · parciales ${resumenAdaptacion.parcial} · manuales ${resumenAdaptacion.manual} · ataques naturales ${resumenAdaptacion.ataquesNaturales}`);
+    console.info(`${MOD} | PF2e: dotes ${resumenAdaptacion.total} · automáticas ${resumenAdaptacion.automatica} · parciales ${resumenAdaptacion.parcial} · manuales ${resumenAdaptacion.manual} · ataques naturales ${resumenAdaptacion.ataquesNaturales} · dotes con curación rápida ${resumenAdaptacion.dotesConCuracionRapida}`);
     if (avisar) ui.notifications.info(
-      `PF2e: ${resumenAdaptacion.automatica} dotes automáticas, ${resumenAdaptacion.parcial} parciales y ${resumenAdaptacion.manual} manuales; ${resumenAdaptacion.ataquesNaturales} ataques naturales adaptados.`
+      `PF2e: ${resumenAdaptacion.automatica} dotes automáticas, ${resumenAdaptacion.parcial} parciales y ${resumenAdaptacion.manual} manuales; ${resumenAdaptacion.ataquesNaturales} ataques naturales y ${resumenAdaptacion.dotesConCuracionRapida} dotes con curación rápida.`
     );
   }
   if (avisar) ui.notifications.info(`Ecos: ${datos.total} en «${P.label}».`);
@@ -664,6 +758,9 @@ export async function importarTodoPF2e(opciones = {}) {
   return r;
 }
 if (globalThis.Hooks) {
+  Hooks.on("combatTurnChange", combate => {
+    procesarCuracionRapidaPF2e(combate).catch(error => console.error(`${MOD} | curación rápida PF2e`, error));
+  });
   Hooks.once("init", () => game.settings.register(MOD, "pf2eImportado", { scope: "world", config: false, type: Object, default: {} }));
   Hooks.once("ready", () => {
     const api = game.modules.get(MOD)?.api; if (api) api.pf2eDotes = { importar: importarPF2e, importarTodo: importarTodoPF2e, packs: PACKS };
