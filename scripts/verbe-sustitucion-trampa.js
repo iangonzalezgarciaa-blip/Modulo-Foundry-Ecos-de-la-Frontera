@@ -14,15 +14,35 @@ export function disponibilidadTrampaSustitucion({ tieneDote = false, usada = fal
 
 export function evaluarDisparoTrampaSustitucion({
   armada = false, tieneDote = false, usada = false, tipoActividad = null,
-  impactoSenualo = false, distanciaFt = Infinity, radioFt = RADIO_TRAMPA_SUSTITUCION_FT
+  impactoSenuelo = false, distanciaFt = Infinity, radioFt = RADIO_TRAMPA_SUSTITUCION_FT
 } = {}) {
   if (!armada || !tieneDote || usada) return { dispara: false, consume: false, motivo: "La trampa no está disponible." };
   if (tipoActividad !== "attack") return { dispara: false, consume: false, motivo: "No es un ataque directo." };
-  if (!impactoSenualo) return { dispara: false, consume: false, motivo: "El ataque no alcanzó el señuelo." };
+  if (!impactoSenuelo) return { dispara: false, consume: false, motivo: "El ataque no alcanzó el señuelo." };
   if (!Number.isFinite(Number(distanciaFt)) || Number(distanciaFt) > radioFt) {
     return { dispara: false, consume: false, motivo: "El atacante estaba fuera del radio de 5 ft." };
   }
   return { dispara: true, consume: true, motivo: "El señuelo recibió un impacto y el atacante estaba a 5 ft o menos." };
+}
+
+/** Construye una Active Effect para una condición nativa de Foundry/dnd5e. */
+export function efectoCondicionNativa({
+  id = "prone",
+  statusEffects = globalThis.CONFIG?.statusEffects ?? [],
+  localize = globalThis.game?.i18n?.localize?.bind(globalThis.game.i18n) ?? (value => value),
+  rounds = 1
+} = {}) {
+  const estado = Array.from(statusEffects ?? []).find(e => e?.id === id);
+  const nombre = estado?.name ? localize(estado.name) : (id === "prone" ? "Derribado" : id);
+  return {
+    name: nombre || (id === "prone" ? "Derribado" : id),
+    img: estado?.icon ?? estado?.img ?? "icons/svg/falling.svg",
+    statuses: [id],
+    transfer: false,
+    disabled: false,
+    duration: { rounds: Math.max(1, Math.trunc(Number(rounds) || 1)) },
+    flags: { core: { statusId: id } }
+  };
 }
 
 export function resultadoTrampaSustitucion({ salvacion = null, cd = 0, dano = 0 } = {}) {
