@@ -15,7 +15,7 @@ function prepararSenueloSustitucion(actor) {
     return token;
   };
   const user=make(actor.id+"-token",0,actor);
-  const npc=new MockActor(99);npc.type="npc";npc.hasPlayerOwner=false;npc.system.attributes.hp={value:10,max:10};
+  const npc=new MockActor(99);npc.type="npc";npc.hasPlayerOwner=false;npc.system.attributes.hp={value:10,max:10};V.estado(npc).despierto=false;
   const decoy=make("revision-decoy",100,npc,true);
   actor.getActiveTokens=()=>[user];
   globalThis.canvas={grid:{size:100,units:"ft",measurePath:()=>({distance:5})},
