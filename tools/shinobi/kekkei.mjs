@@ -103,7 +103,7 @@ export function registrarKekkeiNaruto(D){
  for(const e of GENKAI){
   if(e.lineageId&&!e.esEtapa&&!e.derivada){
    let l=D.linajes.find(x=>x.id===e.lineageId);
-   if(!l){l={id:e.lineageId,nombre:'Linaje '+e.nombre.toLowerCase(),real:e.nombre,alias:e.nombre,shinobi:true};D.linajes.push(l);}
+   if(!l){l={id:e.lineageId,nombre:'Linaje '+e.nombre.toLowerCase(),real:e.tag??e.nombre,alias:e.nombre,shinobi:true};D.linajes.push(l);}
    l.shinobi=true;l.kekkeiGenkai=e.id;l.kekkeiEtiqueta=e.tag;l.kekkeiTipo=e.tipo;l.kekkeiMedio=e.medio;
    if(!l.req)l.req=e.req;if(!l.herencia)l.herencia=e.req;
    const base=l.alias??l.nombre??e.nombre;
@@ -149,8 +149,7 @@ export function vincularTecnicasKekkei(D){
   for(const id of e.tecnicas??[]){
    const t=D.tecnicas.find(x=>x.id===id);
    if(!t){faltan.push(e.id+': '+id);continue;}
-   const meta=t.item?.flags?.['ecos-frontera']?.verbe;
-   if(meta)meta.kekkeiGenkai=e.id;
+   // El enlace oficial vive en D.kekkeiNaruto; no mutar flags de técnicas antiguas (huellas de identidad).
   }
  }
  for(const x of D.kekkeiNaruto?.touta??[]){
