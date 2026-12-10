@@ -39,6 +39,17 @@ test('3.93 · correspondencias de especie D&D estrictas, sin inferir por fragmen
   assert.deepEqual(D.slugsAscendencia({ raza: { identifier: '', name: 'Elfo de los bosques' } }), ['elf']);
 });
 
+test('3.93 · thri-kreen desbloquea familias de dotes de especie por nivel', () => {
+  const raza = { identifier: 'thri-kreen', name: 'Thri-Kreen' };
+  assert.deepEqual(D.slugsAscendencia({ raza, nivel: 1 }), ['anadi']);
+  assert.deepEqual(D.slugsAscendencia({ raza, nivel: 4 }), ['anadi']);
+  assert.deepEqual(D.slugsAscendencia({ raza, nivel: 5 }), ['anadi', 'grippli']);
+  assert.deepEqual(D.slugsAscendencia({ raza, nivel: 9 }), ['anadi', 'grippli', 'lizardfolk']);
+  assert.deepEqual(D.slugsAscendencia({ raza, nivel: 13 }), ['anadi', 'grippli', 'lizardfolk', 'vishkanya']);
+  assert.deepEqual(D.slugsAscendencia({ raza, nivel: 17 }), ['anadi', 'grippli', 'lizardfolk', 'vishkanya', 'kashrishi']);
+  assert.deepEqual(D.slugsAscendencia({ raza: { identifier: '', name: 'Thri-Kreen' }, nivel: 5 }), ['anadi', 'grippli']);
+});
+
 test('3.53 · requisitos: competencia, pericia, nivel, característica y dotes previas', () => {
   const ctx = { nivel: 6, pericias: { ath: 1, ste: 2 }, car: { str: 14 }, arte: 1,
     conocidas: new Map([['lesser enhance venom', 'Veneno mejorado menor']]), dotesTomadas: new Set() };
