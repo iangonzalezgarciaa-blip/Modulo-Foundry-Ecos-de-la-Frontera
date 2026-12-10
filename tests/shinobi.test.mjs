@@ -49,7 +49,7 @@ test('aprender no exige activar el ojo; usar sí exige ojo y etapa efectivos',()
   assert.equal(accesoShinobi(m,{estado:{miradas:{aster:3}},ojosAbiertos:['aster']}).ok,false);
 });
 test('abrir los nuevos ojos no exige tenerlos ya abiertos',async()=>{
-  for(const id of ['orbe','carmesi','brasa']){
+  for(const id of ['orbe','carmesi','brasa','sharingan','byakugan','jogan','kokugan','senrigan']){
     const a=actor({miradas:{[id]:1},linaje:id,fuerza:'plena'});
     assert.ok(await usar(a,`mirada-${id}-abrir`),id);
     assert.ok(a.effects.some(e=>e.getFlag('ecos-frontera','verbe')?.ojo===id),id);
