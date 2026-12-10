@@ -1,6 +1,11 @@
 ## 3.91.5 — 2026-12-10
 
-- Actualización automática de Ecos desde main (f105a30): Corregir duplicaciones de texto en dotes PF2e. Consulta los commits incluidos para el detalle de los cambios.
+- Actualización automática de Ecos desde main (f105a30): corregir duplicaciones de texto en dotes PF2e.
+- **Facultades Aster Irrefutables:** Voluntad que no se reconoce exige sacrificar permanentemente un ojo Aster; Llama negra exige 1 nivel de Agotamiento. El precio se valida antes de liberar, se aplica en la transacción y no se omite con la opción del GM ni mediante choque o mitigación. Se conservan las salvaciones y defensas ordinarias.
+- **Compatibilidad preservada:** las tres técnicas Imparables existentes mantienen sus costes y recibos; las dos facultades Aster se incorporan como reglas independientes.
+- **Choque de control:** una salvación que aplica un estado hostil vinculado puede entrar al choque aunque no cause daño. Se excluyen curaciones, mejoras propias, efectos no vinculados y controles vacíos; se admiten colecciones nativas de Foundry.
+- **Aplicación táctica contextual:** 106 técnicas (82 de Vida y 24 adicionales) reciben ejemplos de uso sin añadir activaciones, daño, alcance, estados, acciones ni ventajas; incluye 87 casos ofensivos/de control.
+- **Legados:** se precisan los límites de los legados finales Guardián de Dhoren y Rastro de Caza de Cazador. Son adjudicaciones del DM, no automatizaciones ni concesiones de dotes.
 ## 3.91.4 — 2026-12-10
 
 - **Cobertura manual de Sustitución:** se incorporan dos casos registrables en Mesa Ecos: Sustitución física con señuelo y Sustitución con trampa. Cubren objetivos válidos e inválidos, escena, espacio, alcance, áreas, redirección, impacto, salvación de Destreza, Derribado y límite por Descanso Corto.
