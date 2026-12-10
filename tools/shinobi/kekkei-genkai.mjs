@@ -8,7 +8,7 @@ export const RANGOS_KEKKEI_ECOS = Object.freeze([
   { id:"rastro", nombre:"Rastro", fuerza:"rastro", nivel:1, gradoMaximo:1 },
   { id:"debil", nombre:"Débil", fuerza:"debil", nivel:5, gradoMaximo:3 },
   { id:"media", nombre:"Media", fuerza:"media", nivel:11, gradoMaximo:5 },
-  { id:"plena", nombre:"Plena", fuerza:"plena", nivel:20, gradoMaximo:9 },
+  { id:"plena", nombre:"Plena · Sannin", fuerza:"plena", nivel:16, gradoMaximo:8 },
   { id:"plena-maestria", nombre:"Plena · maestría trascendente", fuerza:"plena", nivel:20, gradoMaximo:11, requiereHito:true }
 ]);
 
