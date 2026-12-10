@@ -149,9 +149,9 @@ test('3.90 · los usos cotidianos de Cuerpo aparecen en el catálogo y en la fic
     const t = D.tecnicas.find(x => x.id === id);
     assert.ok(t, `existe ${id}`);
     assert.equal((t.texto.match(/Fuera de combate:/g) ?? []).length, 1, `${id}: una sección cotidiana, sin duplicarla al regenerar`);
-    assert.match(t.texto, /\\n\\nFuera de combate:/, `${id}: el texto queda separado por saltos reales`);
+    assert.ok(t.texto.includes("\n\nFuera de combate:"), `${id}: el texto queda separado por saltos reales`);
     assert.match(t.item.system.description.value, /Fuera de combate:/, `${id}: la ficha visible incluye la sección`);
-    assert.doesNotMatch(t.texto, /\\\\n\\\\nFuera de combate:/, `${id}: no muestra los caracteres literales \\\\n`);
+    assert.ok(!t.texto.includes("\\n\\nFuera de combate:"), `${id}: no muestra los caracteres literales \\n`);
   }
 
   assert.match(D.tecnicas.find(x => x.id === 'cuerpo-impulso').texto, /caída segura solo cubre 20 ft/i);
