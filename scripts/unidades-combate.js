@@ -43,6 +43,31 @@ export function asignarMiembros(unidades, unidadId, uuids) {
   return base;
 }
 
+/** Valida la selección completa: no permite asignar solo una parte de una selección mixta. */
+export function validarSeleccionEscuadra(tokens, escenaId) {
+  const docs = [], invalidos = [], vistos = new Set();
+  for (const token of Array.from(tokens ?? [])) {
+    const doc = token?.document ?? token;
+    if (!doc?.uuid || doc.parent?.id !== escenaId || doc.actor?.type !== "npc") {
+      invalidos.push(String(doc?.name ?? "Token no válido"));
+      continue;
+    }
+    if (vistos.has(doc.uuid)) continue;
+    vistos.add(doc.uuid);
+    docs.push(doc);
+  }
+  return { docs, invalidos };
+}
+
+export function quitarMiembros(unidades, uuids) {
+  const quitar = new Set((uuids ?? []).filter(x => typeof x === "string"));
+  return normalizarUnidades(unidades).map(u => {
+    u.miembros = u.miembros.filter(uuid => !quitar.has(uuid));
+    if (!u.miembros.includes(u.lider)) u.lider = u.miembros[0] ?? "";
+    return u;
+  });
+}
+
 export function quitarMiembro(unidades, unidadId, uuid) {
   return normalizarUnidades(unidades).map(u => {
     if (u.id !== unidadId) return u;
@@ -145,38 +170,55 @@ export async function asignarTokenAUnidad(token, unidadId) {
   return ok;
 }
 
-/** Selector rápido desde la tarjeta de Acciones del token seleccionado. */
+/** Selector rápido: asigna en una sola operación todos los tokens controlados. */
 export async function abrirSelectorUnidad(token) {
   if (!game.user.isGM) return;
-  const doc = token?.document ?? token;
-  if (!doc?.uuid || doc.parent?.id !== escenaActual()?.id) {
-    return ui.notifications.warn("Selecciona un token de la escena actual.");
+  const escena = escenaActual();
+  if (!escena) return ui.notifications.warn("No hay una escena activa.");
+  const controlados = lista(canvas?.tokens?.controlled);
+  const candidatos = controlados.length ? controlados : (token ? [token] : []);
+  const { docs, invalidos } = validarSeleccionEscuadra(candidatos, escena.id);
+  if (invalidos.length) {
+    const nombres = invalidos.slice(0, 4).join(", ");
+    const extra = invalidos.length > 4 ? ` y ${invalidos.length - 4} más` : "";
+    return ui.notifications.warn(`No se asignó ningún token. La selección incluye fichas que no son PNJ o no pertenecen a esta escena: ${nombres}${extra}. Desmárcalas para continuar.`);
   }
-  if (doc.actor?.type !== "npc") return ui.notifications.warn("En esta primera etapa, las escuadras automáticas admiten PNJ. Los personajes jugadores se incorporarán mediante aceptación voluntaria.");
-  const unidades = leerUnidades();
-  const actual = unidades.find(u => u.miembros.includes(doc.uuid));
-  const opciones = unidades.map(u => `<option value="${esc(u.id)}" ${actual?.id === u.id ? "selected" : ""}>${esc(u.nombre)} (${u.miembros.length})</option>`).join("");
+  if (!docs.length) return ui.notifications.warn("Selecciona uno o más tokens de PNJ de la escena actual.");
+  const uuids = docs.map(doc => doc.uuid);
+  const unidades = leerUnidades(escena);
+  const actuales = docs.map(doc => unidades.find(u => u.miembros.includes(doc.uuid))?.id ?? null);
+  const unidadComun = actuales.length && actuales.every(id => id && id === actuales[0]) ? actuales[0] : "";
+  const opciones = unidades.map(u => `<option value="${esc(u.id)}" ${unidadComun === u.id ? "selected" : ""}>${esc(u.nombre)} (${u.miembros.length})</option>`).join("");
+  const yaAsignados = docs.filter(doc => actuales[docs.indexOf(doc)]).length;
+  const listaNombres = docs.slice(0, 8).map(doc => esc(doc.name)).join(", ");
+  const masNombres = docs.length > 8 ? ` y ${docs.length - 8} más` : "";
   const { DialogV2 } = foundry.applications.api;
-  const resultado = await DialogV2.wait({
-    window: { title: `Asignar a escuadra · ${doc.name}`, icon: "fa-solid fa-people-group" },
-    content: `<div class="ecos-dialogo ecos-unidades-form">
-      <p>El token se añadirá a una unidad de la escena. Si ya pertenecía a otra, se moverá sin duplicarse.</p>
-      <label>Unidad existente<select name="unidad"><option value="">Crear una escuadra nueva…</option>${opciones}</select></label>
-      <label>Nombre de la nueva escuadra<input name="nombre" type="text" maxlength="60" placeholder="Escuadra ${String.fromCharCode(65 + unidades.length)}"></label>
-      <p class="ecos-nota">Los PNJ conservarán su ficha y su combatiente individual en Foundry.</p>
-    </div>`,
-    buttons: [{ action: "asignar", label: "Guardar", icon: "fa-solid fa-check", default: true,
+  const botones = [
+    { action: "asignar", label: `Asignar ${docs.length} token(s)`, icon: "fa-solid fa-check", default: true,
       callback: (_ev, btn) => ({ id: btn.form.elements.unidad?.value ?? "", nombre: String(btn.form.elements.nombre?.value ?? "").trim() }) },
-      { action: "quitar", label: "Quitar de la escuadra", icon: "fa-solid fa-link-slash", callback: () => ({ quitar: true }) },
-      { action: "cancelar", label: "Cancelar" }],
+    ...(yaAsignados ? [{ action: "quitar", label: `Quitar selección (${yaAsignados})`, icon: "fa-solid fa-link-slash", callback: () => ({ quitar: true }) }] : []),
+    { action: "cancelar", label: "Cancelar" }
+  ];
+  const resultado = await DialogV2.wait({
+    window: { title: `Asignar ${docs.length} token(s) a escuadra`, icon: "fa-solid fa-people-group" },
+    content: `<div class="ecos-dialogo ecos-unidades-form">
+      <p>Se asignarán juntos <b>${docs.length} PNJ</b>: ${listaNombres}${masNombres}. Si alguno ya pertenece a otra escuadra, se moverá automáticamente. No se crearán duplicados.</p>
+      <label>Escuadra de destino<select name="unidad"><option value="">Crear una escuadra nueva…</option>${opciones}</select></label>
+      <label>Nombre de la nueva escuadra<input name="nombre" type="text" maxlength="60" placeholder="Escuadra ${String.fromCharCode(65 + unidades.length)}"></label>
+      <p class="ecos-nota">Cada token conserva su ficha y su combatiente individual en Foundry. Los personajes jugadores requieren su incorporación voluntaria.</p>
+    </div>`,
+    buttons: botones,
     rejectClose: false
   });
   if (!resultado || resultado === "cancelar") return;
-  let base = leerUnidades();
+  if (escenaActual()?.id !== escena.id) return ui.notifications.warn("La escena cambió mientras estaba abierto el selector. No se modificó ninguna escuadra.");
+  if (uuids.some(uuid => {
+    const actual = tokenDoc(uuid, escena);
+    return !actual || actual.actor?.type !== "npc";
+  })) return ui.notifications.warn("Uno de los tokens seleccionados ya no está disponible. Vuelve a seleccionar la escuadra.");
+  let base = leerUnidades(escena);
   if (resultado.quitar) {
-    if (!actual) return;
-    base = quitarMiembro(base, actual.id, doc.uuid);
-    await guardarUnidades(base);
+    base = quitarMiembros(base, uuids);
   } else {
     let id = resultado.id;
     if (!id) {
@@ -187,11 +229,15 @@ export async function abrirSelectorUnidad(token) {
       id = foundry.utils.randomID();
       base.push({ id, nombre, miembros: [], lider: "" });
     }
-    base = asignarMiembros(base, id, [doc.uuid]);
-    await guardarUnidades(base);
+    if (!base.some(u => u.id === id)) return ui.notifications.warn("La escuadra elegida ya no existe. Vuelve a abrir el selector.");
+    base = asignarMiembros(base, id, uuids);
   }
-  ui.notifications.info(`Unidades de combate: se actualizó ${doc.name}.`);
+  await guardarUnidades(base, escena);
+  ui.notifications.info(resultado.quitar
+    ? `Unidades de combate: se retiraron ${yaAsignados} token(s) de sus escuadras.`
+    : `Unidades de combate: se asignaron ${docs.length} token(s) a ${base.find(u => u.id === (resultado.id || base.at(-1)?.id))?.nombre ?? "la escuadra"}.`);
   game.modules.get(MOD)?.api?.unidadesCombate?.refrescar?.();
+  game.modules.get(MOD)?.api?.panelAcciones?.pintar?.();
 }
 
 async function tirarIniciativaUnidad(id) {
@@ -655,8 +701,9 @@ function claseGestor() {
     };
     static #refrescar() { this.render(); }
     static async #asignar(_ev, target) {
-      const docs = (canvas.tokens?.controlled ?? []).map(t => t.document).filter(t => t?.uuid && t.actor?.type === "npc");
-      if (!docs.length) return ui.notifications.warn("Selecciona uno o más tokens de PNJ. Los personajes jugadores requieren su incorporación voluntaria.");
+      const { docs, invalidos } = validarSeleccionEscuadra(canvas.tokens?.controlled ?? [], escenaActual()?.id);
+      if (invalidos.length) return ui.notifications.warn("No se asignó ningún token. Desmarca los tokens que no sean PNJ o no pertenezcan a esta escena.");
+      if (!docs.length) return ui.notifications.warn("Selecciona uno o más tokens de PNJ.");
       const base = asignarMiembros(leerUnidades(), target.dataset.id, docs.map(t => t.uuid));
       await guardarUnidades(base); this.render();
       ui.notifications.info(`${docs.length} token(s) asignados a ${base.find(u => u.id === target.dataset.id)?.nombre ?? "la escuadra"}.`);
