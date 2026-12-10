@@ -64,6 +64,11 @@ export function resolucionTexto(t){
  const accionesPorTurno=patronTiempo.test(narracion)
    && /\b(?:con una acción|usa una acción|usa su acción|puedes usar la acción|puede usar la acción|acciones posteriores)\b/i.test(narracion);
  const saltosSecundarios=/\b(?:después|luego) salta a hasta (?:\d+|una?|uno|dos|tres|cuatro|cinco|seis) criaturas? más\b/i.test(narracion);
+ // Algunos límites dicen «repite Fuerza/Constitución» sin indicar si se trata de una salvación o una prueba.
+ // No inferimos el tipo ni el coste; lo hacemos visible para que el DM lo decida en mesa.
+ const repeticionCaracteristica=narracion.match(/\b(?:repite|repetir)\s+(?:la\s+)?(Fuerza|Destreza|Constitución|Inteligencia|Sabiduría|Carisma|FUE|DES|CON|INT|SAB|CAR)\b/i);
+ const repeticionSinMetodo=!!repeticionCaracteristica&&!/\b(?:repite|repetir)\s+(?:la\s+)?(?:salvación|prueba)\b/i.test(narracion);
+ const momentoRepeticionExplicito=/\b(?:al\s+(?:final|inicio|comienzo|principio))\s+(?:de\s+)?(?:su|cada|el|tu|los)\s+(?:turno|asalto)\b/i.test(narracion);
  const pasosPeriodicos=[];
  if(salvacionesRepetidas)pasosPeriodicos.push('salvaciones repetidas');
  if(danoRecurrente)pasosPeriodicos.push('daño recurrente');
@@ -73,6 +78,11 @@ export function resolucionTexto(t){
  const notas=[];
  if(salvacionSecundaria)notas.push('La descripción incluye una salvación adicional que esta actividad no lanza por sí sola: el DM la solicita cuando se cumpla la condición indicada en «Qué hace».');
  if(saltosSecundarios)notas.push('La actividad resuelve el objetivo inicial; los saltos posteriores se seleccionan y resuelven después del primer impacto. El DM solicita cada salvación y aplica los dados indicados para esos blancos adicionales.');
+ if(repeticionSinMetodo){
+  const atributo=repeticionCaracteristica[1];
+  const momento=momentoRepeticionExplicito?'El momento de la repetición está indicado en la descripción.':'La descripción no precisa si se intenta al inicio o al final del turno.';
+  notas.push('La descripción indica repetir '+atributo+', pero no aclara si es una salvación o una prueba de característica. '+momento+' El DM debe confirmar el tipo de tirada y si consume una acción; la ficha no realiza este escape automáticamente.');
+ }
  if(curacionAutomatica)notas.push(`La curación periódica de ${regeneracionAutomatica} se aplica automáticamente al comienzo de tu turno mientras el efecto siga activo y tus PG actuales sean mayores que 0; no vuelvas a usar la técnica para cada pulso.`);
  if(pasosPeriodicos.length)notas.push('La ficha no ejecuta automáticamente '+pasosPeriodicos.join(', ')+' que describa «Qué hace» o «Límites»: el DM solicita o aplica cada paso en el momento indicado.');
  const completar=s=>s+(notas.length?' '+notas.join(' '):'');
