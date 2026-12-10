@@ -96,11 +96,11 @@ TEXTO = [
     (r'\bun Golpe\b', 'un ataque'), (r'(?<!Puntos de )\bGolpes\b', 'ataques'), (r'(?<!Puntos de )\bGolpe\b(?! sin armas)', 'ataque'),
     (r'\b[Aa]vanzas? dos veces\b', 'te mueves hasta el doble de tu velocidad'), (r'\b[Aa]vanza(?:s|r)?\b', 'te mueves'), (r'\bZancada\b', 'movimiento'),
     (r'\b(?:dar )?un Paso\b', 'desplazarte hasta 5 pies (1,5 m) sin provocar ataques de oportunidad (coste de acción por definir en D&amp;D)'),
-    (r'prueba plana(?: CD| de CD)? (\d+)', r'prueba plana de PF2e: tirada sin modificadores contra CD \1 (requiere una regla propia de Ecos)'), (r'prueba plana', 'prueba plana de PF2e (requiere una regla propia de Ecos)'),
+    (r'prueba plana(?: CD| de CD)? (\d+)', r'prueba plana de PF2e: tirada sin modificadores contra CD \1 (requiere una regla propia de Ecos)'), (r'prueba plana(?! de PF2e)', 'prueba plana de PF2e (requiere una regla propia de Ecos)'),
     (r'rango de conjuro', 'nivel de conjuro'), (r'Puntos? de [Ff]oco', 'recurso de foco de PF2e (requiere una regla de recuperación propia en D&amp;D)'),
     (r'conjuros? de foco', 'conjuro de clase de PF2e (la recuperación debe adaptarse expresamente a D&amp;D)'), (r'\bReserva de foco\b', 'reserva de usos de PF2e (requiere adaptación)'),
     (r'una vez (?:al|por) día', 'una vez por Descanso Largo (adaptación de Ecos para usos diarios de PF2e)'), (r'una vez por hora', 'una vez por hora de tiempo de juego (no equivale a un Descanso Corto)'),
-    (r'una vez cada 10 minutos', 'una vez cada 10 minutos de tiempo de juego (no equivale a un Descanso Corto)'), (r'una vez cada (\d+) minutos', r'una vez cada \1 minutos de tiempo de juego (no equivale a un Descanso Corto)'),
+    (r'una vez cada (\d+) minutos(?! de tiempo de juego)', r'una vez cada \1 minutos de tiempo de juego (no equivale a un Descanso Corto)'),
     (r'\bMantener (?:un conjuro|el conjuro)?\b', 'mantener un conjuro (mecánica PF2e; coste, duración y Concentración deben rediseñarse para D&amp;D)'),
     (r'CD de clase', 'CD de clase de PF2e (requiere recalcularla con la fórmula propia de la clase en D&D; no asumas que es la CD de conjuros)'),
 
@@ -126,6 +126,10 @@ def nivelar(t, nivel=1):
     t = CC.limpiar_texto(t, {'rango': max(1, int(nivel or 1))})
     t = re.sub(r'@(?:Localize|Embed)\[[^\]]*\](?:\{[^}]*\})?', '', t)
     for a, b in TEXTO: t = re.sub(a, b, t)
+    # Las macros de PF2e pueden producir una repetición al combinar «prueba» y @Check.
+    # Limpia solo duplicaciones literales conocidas, sin alterar el resto de la regla.
+    t = re.sub(r'\b(prueba de)\s+\1\b', r'\1', t, flags=re.I)
+    t = re.sub(r'\bdaño de veneno daño\b', 'daño de veneno', t, flags=re.I)
     return t
 def nota(extra=None, texto='', adaptacion=None):
     l = ['Adaptada de PF2e a D&amp;D 5e por Ecos. No se trasladan literalmente la economía de acciones ni las matemáticas de PF2e.',
