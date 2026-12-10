@@ -34,7 +34,7 @@ const crearDote = (reglas, accionFuente = "passive") => ({
 
 test("formato local y motor tienen versiones independientes", () => {
   assert.equal(VERSION_DATOS_PF2E, 3);
-  assert.equal(VERSION_IMPORTADOR_PF2E, 13);
+  assert.equal(VERSION_IMPORTADOR_PF2E, 14);
 });
 
 test("adapta colecciones usando la versión dnd5e y no el índice de Array.map", () => {
@@ -332,6 +332,24 @@ test("convierte Strike pasivos simples en actividades de ataque desarmado D&D", 
   const segunda = adaptarDotePF2e(primera, "6.0.6");
   assert.equal(segunda.flags["ecos-frontera"].pf2e.adaptacion.runtimeActivityIds.length, 1);
   assert.equal(Object.keys(segunda.system.activities).length, 1, "no duplica la actividad al reimportar");
+});
+
+test("no conserva el aviso genérico de Strike cuando el ataque se convirtió correctamente", () => {
+  const original = crearDote([{
+    key: "Strike",
+    category: "unarmed",
+    slug: "jaws",
+    traits: ["unarmed"],
+    damage: { base: { dice: 1, die: "d6", damageType: "piercing" } }
+  }]);
+  original.flags["ecos-frontera"].pf2e.adaptacion.pendientes = [
+    "Regla PF2e Strike: sin conversión automática"
+  ];
+  const resultado = adaptarDotePF2e(original, "6.0.6");
+  const meta = resultado.flags["ecos-frontera"].pf2e.adaptacion;
+  assert.equal(meta.estado, "automatica");
+  assert.equal(meta.pendientes.length, 0);
+  assert.equal(meta.runtimeActivityIds.length, 1);
 });
 
 test("deja Strike PF2e especiales para revisión en vez de convertirlos parcialmente mal", () => {
