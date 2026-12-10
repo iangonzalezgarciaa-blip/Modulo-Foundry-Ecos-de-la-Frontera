@@ -88,6 +88,39 @@ export function bandoDeToken(token) {
   return d > 0 ? "aliado" : d < 0 ? "enemigo" : "neutral";
 }
 /** Guarda el bando y la actitud en el Actor y sincroniza todas sus apariciones en cualquier escena. */
+
+/**
+ * Cambia el bando de una selección completa mediante el mismo estado persistente
+ * de la clasificación individual. Los actores repetidos se procesan una sola vez.
+ */
+export async function sincronizarBandoSeleccion(seleccion, bando) {
+  const limpio = normalizarBando(bando);
+  if (!globalThis.game?.user?.isGM || !limpio) return {
+    ok: false, bando: limpio, tokens: 0, actores: 0, cambios: [], errores: []
+  };
+  const docs = Array.from(seleccion ?? [])
+    .map(t => t?.document ?? t)
+    .filter(t => t?.actor?.type === "npc" && typeof t.actor.setFlag === "function");
+  const actores = new Map();
+  for (const doc of docs) actores.set(doc.actor.uuid ?? doc.actor.id, doc.actor);
+  const cambios = [], errores = [];
+  for (const actor of actores.values()) {
+    try {
+      cambios.push(...await sincronizarBandoActor(actor, limpio));
+    } catch (err) {
+      errores.push({ actor: actor.name ?? actor.id, error: String(err?.message ?? err) });
+    }
+  }
+  return {
+    ok: actores.size > 0 && errores.length === 0,
+    bando: limpio,
+    tokens: docs.length,
+    actores: actores.size,
+    cambios,
+    errores
+  };
+}
+
 export async function sincronizarBandoActor(actor, bando) {
   const limpio = normalizarBando(bando);
   if (!actor || !limpio || typeof actor.setFlag !== "function") return [];

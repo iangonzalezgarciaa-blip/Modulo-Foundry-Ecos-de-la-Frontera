@@ -8,6 +8,9 @@ import { htmlAcciones, clicAcciones, filtroGuardado } from "./accion-estandar.js
 import { saltar, dispararPreparada, ponerActitud, actitudDe, alternarInspiracion, NOMBRE_ACTITUD } from "./reglas-dnd.js";
 import { ACCIONES_DND, cambiarTurno, combateActivo, datosTurno, turnoVacio, movimientoRestante } from "./turno-tracker.js";
 import { abrirSelectorUnidad, unidadDeToken } from "./unidades-combate.js";
+import { sincronizarBandoSeleccion } from "./balance-encuentro.js";
+import { htmlContadorExperiencia } from "./contador-experiencia.js";
+import { botonDeshacer } from "./deshacer.js";
 const MOD = "ecos-frontera";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const ICONO = { atacar: "fa-hand-fist", magia: "fa-wand-sparkles", correr: "fa-person-running", desenganche: "fa-person-walking-arrow-right", esquivar: "fa-shield-halved",
@@ -25,7 +28,8 @@ function actorActual() {
   return t?.actor ?? game.user.character ?? null;
 }
 function html(actor) {
-  if (!actor) return `<header data-arrastre><i class="fa-solid fa-person-rays"></i> Acciones <button type="button" data-plegar data-tooltip="Plegar">–</button></header><p class="ecos-pa-vacio">Selecciona un token.</p>`;
+  const experiencia = game.user?.isGM ? htmlContadorExperiencia(combateActivo()) : "";
+  if (!actor) return `<header data-arrastre><i class="fa-solid fa-person-rays"></i> Acciones <button type="button" data-plegar data-tooltip="Plegar">–</button></header><p class="ecos-pa-vacio">Selecciona un token.</p>${experiencia}`;
   const combat = combateActivo(), c = combat?.combatants?.find?.(x => x.actor === actor || x.actorId === actor.id);
   const t = c ? (datosTurno(combat, c.id) ?? turnoVacio(combat.round, combat.turn)) : null;
   const pip = k => `<button type="button" class="ecos-pa-pip ${t?.[k] ? "gastada" : ""}" data-pip="${k}" ${c ? "" : "disabled"} data-tooltip="${esc(`${PIP_TEXTO[k] ?? ACCIONES_DND[k]}${c ? (t?.[k] ? " Gastada: clic para devolverla." : " Libre: se marca sola al usar algo que la gasta; clic para marcarla a mano.") : " Fuera de combate no se cuenta."}`)}">${ACCIONES_DND[k]}</button>`;
@@ -41,10 +45,10 @@ function html(actor) {
   return `<header data-arrastre><img src="${esc(actor.img)}" alt=""><b>${esc(actor.name)}</b>${actor.isOwner ? `<button type="button" data-festejo data-tooltip="Tu frase del 20 y del 1 natural (festejo a pantalla completa)"><i class="fa-solid fa-star"></i></button>` : ""}<button type="button" data-plegar data-tooltip="${plegado ? "Desplegar" : "Plegar"}">${plegado ? "+" : "–"}</button></header>
     ${plegado ? "" : `<div class="ecos-pa-turno">${["accion", "adicional", "reaccion", "interaccion"].map(pip).join("")}<span class="ecos-pa-mov" data-tooltip="Movimiento que queda"><i class="fa-solid fa-shoe-prints"></i> ${mov}</span></div>
     ${t?.preparada ? `<div class="ecos-pa-preparada">⏳ <b>${esc(t.preparada.que)}</b>${t.preparada.cuando ? ` cuando ${esc(t.preparada.cuando)}` : ""}<br><button type="button" data-preparada="si" data-tooltip="Se cumplió: gasta tu Reacción">¡Ahora!</button><button type="button" data-preparada="no" data-tooltip="Soltar lo preparado">Soltar</button></div>` : ""}
-    ${game.user.isGM ? `<div class="ecos-pa-dm">${actor.type === "character" ? `<button type="button" data-inspiracion data-tooltip="Dar o quitar Inspiración heroica">${actor.system?.attributes?.inspiration ? "★ Inspiración" : "☆ Inspiración"}</button>` : `<span data-tooltip="Su actitud hacia los PJ: la CD de Influir">Actitud:</span>${Object.keys(NOMBRE_ACTITUD).map(k => `<button type="button" data-actitud="${k}" class="${actitudDe(actor, tokenActual()) === k ? "activa" : ""}">${NOMBRE_ACTITUD[k]}</button>`).join("")}`}${seleccionPNJ.length ? `<span class="ecos-pa-unidad-nombre">${seleccionControlada.length > 1 ? `Selección: ${seleccionControlada.length} tokens` : (unidad ? `Escuadra: ${esc(unidad.nombre)}` : "Sin escuadra")}</span><button type="button" data-escuadra title="Asignar todos los tokens seleccionados a una escuadra"><i class="fa-solid fa-people-group"></i> ${esc(etiquetaEscuadra)}</button>` : ""}</div>` : ""}
+    ${game.user.isGM ? `<div class="ecos-pa-dm">${actor.type === "character" ? `<button type="button" data-inspiracion data-tooltip="Dar o quitar Inspiración heroica">${actor.system?.attributes?.inspiration ? "★ Inspiración" : "☆ Inspiración"}</button>` : `<span data-tooltip="Su actitud hacia los PJ: la CD de Influir">Actitud:</span>${Object.keys(NOMBRE_ACTITUD).map(k => `<button type="button" data-actitud="${k}" class="${actitudDe(actor, tokenActual()) === k ? "activa" : ""}">${NOMBRE_ACTITUD[k]}</button>`).join("")}`}${seleccionPNJ.length ? `<span class="ecos-pa-unidad-nombre">${seleccionControlada.length > 1 ? `Selección: ${seleccionControlada.length} tokens` : (unidad ? `Escuadra: ${esc(unidad.nombre)}` : "Sin escuadra")}</span><div class="ecos-pa-bando-masivo"><small>Cambiar bando de ${seleccionPNJ.length} PNJ:</small><button type="button" data-bando-masivo="aliado" title="Convertir los seleccionados en aliados">Aliado</button><button type="button" data-bando-masivo="neutral" title="Clasificar los seleccionados como neutrales">Neutral</button><button type="button" data-bando-masivo="enemigo" title="Volver a clasificarlos como hostiles">Hostil</button></div><button type="button" data-escuadra title="Asignar todos los tokens seleccionados a una escuadra"><i class="fa-solid fa-people-group"></i> ${esc(etiquetaEscuadra)}</button>` : ""}</div>` : ""}
     ${c ? "" : `<p class="ecos-pa-nota">Fuera de combate: las acciones se cuentan solo en un combate.</p>`}
     <div class="ecos-pa-saltar"><button type="button" data-accion="saltar" data-tooltip="Saltar · movimiento\nCalcula tu salto largo y alto (con y sin carrera) y pone el token en modo salto."><i class="fa-solid ${ICONO.saltar}"></i> Saltar</button></div>
-    <div class="ecos-pa-menu">${htmlAcciones(actor, { filtro: filtroGuardado("panelFiltro"), turno: t, enCombate: !!c })}</div>`}`;
+    <div class="ecos-pa-menu">${htmlAcciones(actor, { filtro: filtroGuardado("panelFiltro"), turno: t, enCombate: !!c })}</div>`}${experiencia}`;
 }
 let panel = null;
 function pintar() {
@@ -58,6 +62,29 @@ function pintar() {
   panel.innerHTML = html(actorActual());
 }
 async function alClic(ev) {
+  const masivo = ev.target.closest("[data-bando-masivo]");
+  if (masivo) {
+    if (!game.user?.isGM) return;
+    const seleccion = Array.from(canvas?.tokens?.controlled ?? [])
+      .map(t => t?.document ?? t)
+      .filter(t => t?.actor?.type === "npc" && t.parent?.id === canvas?.scene?.id);
+    const resultado = await sincronizarBandoSeleccion(seleccion, masivo.dataset.bandoMasivo);
+    if (!resultado.actores) {
+      ui.notifications.warn("Selecciona al menos un PNJ de la escena actual.");
+      return;
+    }
+    const etiqueta = ({ aliado: "Aliado", neutral: "Neutral", enemigo: "Hostil" })[resultado.bando];
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor: seleccion[0]?.actor }),
+      whisper: game.users.filter(u => u.isGM).map(u => u.id),
+      content: `<p><b>Bando masivo actualizado:</b> ${resultado.tokens} tokens seleccionados · ${resultado.actores} actores únicos → <b>${etiqueta}</b>.</p>${resultado.errores.length ? `<p>Errores: ${resultado.errores.map(e => esc(e.actor) + ": " + esc(e.error)).join("; ")}</p>` : ""}${resultado.cambios.length ? botonDeshacer() : ""}`,
+      flags: { [MOD]: { deshacer: { cambios: resultado.cambios, borrar: [] } } }
+    });
+    if (resultado.errores.length) ui.notifications.warn(`Se actualizaron parcialmente los bandos; errores: ${resultado.errores.length}. Revisa el chat del DM.`);
+    else ui.notifications.info(`${resultado.tokens} tokens clasificados como ${etiqueta}.`);
+    pintar();
+    return;
+  }
   const actor = actorActual(); if (!actor) return;
   if (ev.target.closest("[data-escuadra]")) return abrirSelectorUnidad(tokenActual()?.document).then(pintar);
   if (ev.target.closest("[data-festejo]")) return game.modules.get(MOD)?.api?.festejo?.frase?.(actor);
@@ -92,5 +119,5 @@ if (globalThis.Hooks) {
       await game.settings.set(MOD, "panelAcciones", ver);
     }, pintar };
   });
-  for (const h of ["controlToken", "updateCombat", "updateCombatant", "deleteCombat", "createCombat", "updateActor", "updateToken", "canvasReady"]) Hooks.on(h, () => repintar());
+  for (const h of ["controlToken", "updateCombat", "updateCombatant", "deleteCombatant", "createCombatant", "deleteCombat", "createCombat", "updateActor", "updateToken", "canvasReady"]) Hooks.on(h, () => repintar());
 }

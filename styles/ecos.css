@@ -1325,3 +1325,27 @@ a.ecos-estado-link:hover { color: #b8862b; text-decoration-style: solid; }
   text-shadow: 0 1px 2px #17120a;
 }
 .ecos-unidad-lider-mini { font-size: .7em; }
+
+
+/* Contador de PX en vivo y clasificación masiva desde el panel de Acciones. */
+.ecos-pa-bando-masivo { display:flex; align-items:center; flex-wrap:wrap; gap:5px; width:100%; margin:5px 0 2px; padding:6px; border:1px solid rgba(180,155,98,.45); border-radius:5px; background:rgba(24,24,24,.42); }
+.ecos-pa-bando-masivo small { flex:1 1 100%; color:#d6c18a; font-size:.78em; }
+#ecos-panel-acciones .ecos-pa-bando-masivo button { flex:1 1 auto; min-height:27px; padding:3px 8px; border:1px solid rgba(180,155,98,.65); border-radius:4px; background:rgba(90,90,90,.2); color:inherit; cursor:pointer; font-size:.82em; }
+#ecos-panel-acciones .ecos-pa-bando-masivo button:hover { background:rgba(180,155,98,.22); }
+.ecos-pa-xp { display:block; margin:9px 0 5px; padding:9px; border:1px solid rgba(180,155,98,.55); border-radius:6px; background:rgba(25,25,25,.9); color:var(--color-text-primary,#eee); font-size:.88em; }
+.ecos-pa-xp > header { display:flex; align-items:center; justify-content:space-between; gap:7px; padding-bottom:6px; border-bottom:1px solid rgba(180,155,98,.35); color:#e4d1a0; }
+.ecos-pa-xp-estado,.ecos-pa-xp-nota { color:var(--color-text-secondary,#aaa); font-size:.82em; }
+.ecos-pa-xp-total { display:flex; align-items:baseline; gap:7px; margin:7px 0; }
+.ecos-pa-xp-total strong { font-size:1.55em; font-variant-numeric:tabular-nums; color:#f0d58e; }
+.ecos-pa-xp-reparto { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 8px; padding:7px; border-radius:4px; background:rgba(180,155,98,.1); }
+.ecos-pa-xp-reparto b { color:#e4d1a0; }
+.ecos-pa-xp-reparto small { flex:1 1 100%; color:var(--color-text-secondary,#aaa); }
+.ecos-pa-xp-reparto.aviso { color:#e6c97f; }
+.ecos-pa-xp details { margin-top:7px; }
+.ecos-pa-xp summary { cursor:pointer; color:#d6c18a; }
+.ecos-pa-xp ul { list-style:none; margin:5px 0; padding:0; }
+.ecos-pa-xp li { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:5px 0; border-bottom:1px solid rgba(180,155,98,.16); }
+.ecos-pa-xp li small { display:block; color:var(--color-text-secondary,#aaa); font-size:.8em; }
+.ecos-pa-xp li strong { white-space:nowrap; color:#e4d1a0; }
+.ecos-pa-xp li.excluido em { color:var(--color-text-secondary,#aaa); font-size:.8em; font-style:normal; }
+.ecos-pa-xp-nota { margin:6px 0 0; line-height:1.35; }
