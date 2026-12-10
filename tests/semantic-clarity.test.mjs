@@ -243,9 +243,16 @@ test('auditoría diagnóstica de cantidades explícitas de blancos frente a la f
         nombre: t.n,
         declarado,
         estructurado,
+        tipoObjetivo: sys.target?.affects?.type ?? null,
+        rango: sys.range ?? null,
         actividad,
+        actividadesDetalle: Object.entries(sys.activities ?? {}).map(([id, a]) => ({
+          id, tipo: a.type ?? null, objetivo: a.target?.affects ?? null,
+          alcance: a.range ?? null, salvacion: a.save?.ability ?? null
+        })),
         tienePlantilla: !!sys.target?.template?.type,
         tipoPlantilla: sys.target?.template?.type ?? null,
+        plantilla: sys.target?.template ?? null,
         fragmento: m[0]
       });
     }
@@ -255,6 +262,7 @@ test('auditoría diagnóstica de cantidades explícitas de blancos frente a la f
     menciones: casos.length,
     sinCantidadEstructurada: casos.filter(x => !x.estructurado && !x.actividad.length && !x.tienePlantilla),
     discordancias: casos.filter(x => x.estructurado && x.estructurado !== x.declarado && !x.tienePlantilla),
+    detallesPendientes: casos.filter(x => ['rayo-salta','rayo-cadena','pacto-lechuzas','familia-voz-mente','sangre-cendra-horno','rayo-lanza-trueno','hilo-ultimo-titiritero','divino-madre-sendero','vida-quietud-pausa-del-acuerdo','rastro-red'].includes(x.id)),
     casos
   }));
 });
