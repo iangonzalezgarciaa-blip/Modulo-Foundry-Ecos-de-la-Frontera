@@ -33,7 +33,7 @@ const crearDote = (reglas, accionFuente = "passive") => ({
 
 test("formato local y motor tienen versiones independientes", () => {
   assert.equal(VERSION_DATOS_PF2E, 3);
-  assert.equal(VERSION_IMPORTADOR_PF2E, 11);
+  assert.equal(VERSION_IMPORTADOR_PF2E, 12);
 });
 
 test("adapta colecciones usando la versión dnd5e y no el índice de Array.map", () => {
