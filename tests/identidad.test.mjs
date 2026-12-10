@@ -17,6 +17,8 @@ test('las 778 técnicas anteriores conservan sus reglas estructuradas e identifi
  Object.assign(corregidas,Object.fromEntries(D.tecnicas.filter(t=>!corregidas[t.id]&&Number(t.g)===0&&Number(t.costo)===1&&/\d+d\d+/.test(String(t.dmg??''))).map(t=>[t.id,['3.39: daño cuesta al menos 1 Verbe']])));
  // 3.61 en adelante (pedidos del autor): cada técnica cambiada a propósito lleva su motivo en `cambios`.
  Object.assign(corregidas,Object.fromEntries(D.tecnicas.filter(t=>!corregidas[t.id]&&t.cambios?.length).map(t=>[t.id,t.cambios])));
+ // 3.91: el acceso Senju amplía elegibilidad de técnicas de Madera/Hashirama sin modificar regla ni potencia.
+ Object.assign(corregidas,Object.fromEntries(D.tecnicas.filter(t=>!corregidas[t.id]&&(t.item?.flags?.['ecos-frontera']?.verbe?.acceso?.herencias??[]).includes('Senju')).map(t=>[t.id,['3.91: se amplía el acceso hereditario al clan Senju sin modificar efecto, coste ni potencia.']])));
  assert.equal(Object.keys(anterior).length,778);
  for(const[id,huella]of Object.entries(anterior)){const t=D.tecnicas.find(t=>t.id===id);assert.ok(t,id);
   if(corregidas[id]){assert.ok(corregidas[id].length,id);assert.deepEqual(problemasTecnica(t).filter(p=>p.nivel==='error'),[],id);continue;}
