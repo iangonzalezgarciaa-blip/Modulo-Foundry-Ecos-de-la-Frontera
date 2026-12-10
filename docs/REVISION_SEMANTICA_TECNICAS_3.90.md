@@ -98,9 +98,9 @@ Estos tres puntos quedan anotados como decisiones de diseño del autor/DM, no co
 
 ## 41 vías de escape y estados con repetición de característica
 
-La revisión del texto completo de las 953 técnicas encontró **41 entradas** que repiten una característica (Fuerza, Destreza, Constitución, Inteligencia, Sabiduría o Carisma) sin declarar expresamente si el intento es una salvación o una prueba. El momento se divide así:
+La revisión del texto completo de las 953 técnicas encontró **41 entradas** que nombran una característica repetida. Cuatro también dicen expresamente en otra frase que el intento es una salvación, por lo que la nueva advertencia de ficha se limita a **37 casos sin tipo de tirada explícito**. Su momento se divide así:
 
-- **21 entradas** fijan un momento, normalmente «al final del turno», pero no nombran el tipo de tirada.
+- **17 entradas** fijan un momento, normalmente «al final del turno», pero no nombran el tipo de tirada.
 - **17 entradas** dicen «cada turno» sin distinguir inicio o final.
 - **3 entradas** ni siquiera indican cuándo se repite.
 
@@ -116,6 +116,9 @@ El detalle se incorpora a la ficha del jugador mediante `resolucionTexto`: no pr
 
 ### 21 entradas con momento indicado pero sin nombrar el tipo de tirada
 
-`forma-burbuja-trampa`, `ceniza-estallido`, `destello-lanza`, `hilo-hormiga`, `hilo-hilos-sombra`, `mirada-carmesi-sangre`, `mirada-aster-voluntad`, `pacto-abejas`, `pacto-jauria-tierra`, `pacto-estomago-sapo`, `pulso-nervios-desorden`, `quietud-puertas-dios`, `divino-seyra-nudo`, `divino-nerys-canto`, `sangre-esporas`, `sello-cadenas-adamantinas`, `vasija-gyuki-tinta`, `vasija-shukaku-sello`, `velo-cuervos-sonados`, `velo-flauta-cautiva`, `velo-coro-sabio`.
+`forma-burbuja-trampa`, `ceniza-estallido`, `destello-lanza`, `hilo-hormiga`, `hilo-hilos-sombra`, `mirada-carmesi-sangre`, `mirada-aster-voluntad`, `pacto-abejas`, `pacto-jauria-tierra`, `pacto-estomago-sapo`, `quietud-puertas-dios`, `sangre-esporas`, `sello-cadenas-adamantinas`, `vasija-gyuki-tinta`, `vasija-shukaku-sello`, `velo-cuervos-sonados`, `velo-flauta-cautiva`.
 
 No todas son necesariamente errores: algunas pueden haber sido concebidas como pruebas de característica y otras como salvaciones. La corrección segura es avisar de la decisión que falta en la ficha y dejar el dictamen al autor/DM, no reescribir todas las reglas por analogía.
+
+
+**Exclusiones de la advertencia:** `pulso-nervios-desorden`, `divino-seyra-nudo`, `divino-nerys-canto` y `velo-coro-sabio` nombran en otra parte una salvación repetida. Siguen bajo revisión de balance y funcionamiento, pero no reciben el aviso «no aclara si es salvación o prueba».
