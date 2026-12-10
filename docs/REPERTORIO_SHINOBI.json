@@ -2961,6 +2961,7 @@
       "lineageId": "ikkra",
       "eyeId": "ikkra",
       "existingLineage": true,
+      "sinHerencia": true,
       "stageOnly": true,
       "stage": 4,
       "stageNote": "Etapa avanzada del ojo Byakugan/Ikkra; exige hito del DM y no crea una segunda sangre.",
