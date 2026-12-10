@@ -36,8 +36,8 @@ test('el tutorial distingue los dones automáticos de los dones opcionales de co
   assert.ok(D.innatos.includes('moneda-al-verbe'), 'Moneda al Verbe debe concederse al despertar');
   assert.deepEqual(opcionales.filter(id => D.innatos.includes(id)), [], 'los cuatro dones opcionales no se auto-conceden');
   const guia = fs.readFileSync(new URL('../scripts/verbe.js', import.meta.url), 'utf8');
-  assert.match(guia, /Al despertar se concede automáticamente <b>Moneda al Verbe<\\/b>/);
+  assert.ok(guia.includes('Al despertar se concede automáticamente <b>Moneda al Verbe</b>'));
   assert.match(guia, /no se conceden automáticamente/);
-  assert.match(guia, /<b>Moneda al Verbe<\\/b>:/);
+  assert.ok(guia.includes('<b>Moneda al Verbe:</b>'));
   assert.doesNotMatch(guia, /Todo el que despierta tiene cuatro dones/);
 });
