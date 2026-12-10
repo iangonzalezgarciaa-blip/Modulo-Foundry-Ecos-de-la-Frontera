@@ -15,7 +15,7 @@ export const PACKS = {
 };
 // Incrementar VERSION_IMPORTADOR_PF2E para forzar la reimportación en la siguiente actualización del módulo.
 export const VERSION_DATOS_PF2E = 3;
-export const VERSION_IMPORTADOR_PF2E = 8;
+export const VERSION_IMPORTADOR_PF2E = 9;
 const VERSION_IMPORTADOR = VERSION_IMPORTADOR_PF2E;
 const VERSION_DATOS = VERSION_DATOS_PF2E;
 const CATEGORIA = { general: "Generales", skill: "De habilidad", ancestry: "De ascendencia", class: "De clase" };
@@ -316,6 +316,21 @@ function recetaTextoSinReglasPF2e(documento, adaptacion, versionDnd5e) {
 
   const texto = textoPlanoPF2e(documento.system?.description?.value);
   const requisitos = textoPlanoPF2e(documento.system?.requirements);
+  const idFuente = documento.flags?.["ecos-frontera"]?.pf2e?.id;
+  if (idFuente === "XYtnVNKt6uPcRrdH"
+      && /obtienes una velocidad de ascenso de 10 pies/.test(texto)) {
+    const { mayor } = versionSistemaDnd5e(versionDnd5e);
+    const ruta = mayor >= 6
+      ? "system.attributes.movement.speeds.climb"
+      : "system.attributes.movement.climb";
+    return {
+      cambios: [{ key: ruta, mode: 4, value: 10, priority: 20 }],
+      automaticos: ["Velocidad de trepar 10 pies (Trepador de árboles goblin)"],
+      pendientes: [
+        "La mejora adicional de Trepador de árboles cuando también posees Trepador de cueva —velocidad terrestre al trepar árboles— depende de otra dote y de la situación concreta; no se aplica automáticamente."
+      ]
+    };
+  }
   if (!/\bobtienes vision en(?: la)? oscuridad\b/.test(texto)) return null;
 
   // No convertir visión mayor, temporal o condicionada como si fuera una aptitud permanente.
