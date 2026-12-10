@@ -1,3 +1,9 @@
+## 3.90.2 — 2026-12-10
+
+- **Motor PF2e runtime v7:** incorpora una receta conservadora para dotes pasivas sin Rule Elements que conceden explícitamente visión en la oscuridad permanente. Aplica visión oscura estándar de 60 pies en D&D 5e y deja constancia de la adaptación como parcial.
+- Excluye visión mayor, temporal o condicionada. Se añaden pruebas para los casos admitidos y rechazados.
+- El formato local JSON sigue en v3: la actualización fuerza la reimportación al cambiar el runtime, sin editar ni regenerar los archivos locales.
+
 ## 3.90.1 — 2026-12-10
 
 - **Corrección de compatibilidad con dnd5e 6.0.6:** el motor usa las rutas modernas `.roll.bonus`, `movement.speeds` y `senses.ranges` desde D&D5e 6.0, no solo desde 6.1. Las rutas anteriores se mantienen para dnd5e 5.2.x.
