@@ -94,6 +94,12 @@ const NOMBRES_TIPO_BONO_PF2E = Object.freeze({
   item: "objeto"
 });
 function prepararModificadorTipadoHabilidadPF2e(regla) {
+  if (regla?.critical || regla?.damageType || regla?.damageCategory) {
+    return {
+      modificadores: [],
+      pendientes: ["FlatModifier PF2e tipado ligado a crítico o daño especial: requiere una adaptación de ataque/daño."]
+    };
+  }
   const tipo = String(regla?.type ?? "").toLowerCase();
   if (!TIPOS_BONO_TIPADO_HABILIDAD_PF2E.has(tipo)) {
     return {
