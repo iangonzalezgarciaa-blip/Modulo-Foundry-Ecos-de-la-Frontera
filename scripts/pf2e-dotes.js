@@ -243,28 +243,33 @@ export function aplicarResistenciasPlanasPF2e(actor, damages, options = {}) {
   const mejores = new Map(resistenciasPlanasPF2eDeItems(actor.items).map(r => [r.damageType, r]));
   if (!mejores.size) return 0;
 
-  const grupos = new Map();
+  // PF2e elige una sola resistencia: la más alta aplicable a la instancia de daño.
+  // Esta llamada del hook representa un paquete; no se suman resistencias de tipos distintos.
+  let seleccion = null;
   for (const damage of damages) {
     const valor = Number(damage?.value);
     const tipo = String(damage?.type ?? "");
     const resistencia = mejores.get(tipo);
     if (!resistencia || !Number.isFinite(valor) || valor <= 0) continue;
-    const clave = resistencia.type + "|" + resistencia.value;
-    if (!grupos.has(clave)) grupos.set(clave, { valor: resistencia.value, damages: [] });
-    grupos.get(clave).damages.push(damage);
-  }
-
-  let reducido = 0;
-  for (const grupo of grupos.values()) {
-    let restante = grupo.valor;
-    for (const damage of grupo.damages) {
-      if (restante <= 0) break;
-      const actual = Number(damage.value);
-      const cantidad = Math.min(actual, restante);
-      damage.value = actual - cantidad;
-      restante -= cantidad;
-      reducido += cantidad;
+    if (!seleccion || resistencia.value > seleccion.resistencia.value) {
+      seleccion = { damage, resistencia };
     }
+  }
+  if (!seleccion) return 0;
+
+  // La resistencia reduce el total de la instancia. Se descuenta primero del
+  // componente que activó la resistencia y, si no basta, de los demás componentes.
+  let restante = seleccion.resistencia.value;
+  let reducido = 0;
+  const orden = [seleccion.damage, ...damages.filter(damage => damage !== seleccion.damage)];
+  for (const damage of orden) {
+    if (restante <= 0) break;
+    const actual = Number(damage?.value);
+    if (!Number.isFinite(actual) || actual <= 0) continue;
+    const cantidad = Math.min(actual, restante);
+    damage.value = actual - cantidad;
+    restante -= cantidad;
+    reducido += cantidad;
   }
   return reducido;
 }
