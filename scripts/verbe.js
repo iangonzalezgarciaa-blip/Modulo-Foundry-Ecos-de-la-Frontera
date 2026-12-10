@@ -85,7 +85,7 @@ export const FUERZA = {
   ninguna: { nombre: "Sin sangre", grado: 0, extra: 2 }
 };
 const CARS = { int: "Inteligencia", wis: "Sabiduría", cha: "Carisma", con: "Constitución", str: "Fuerza", dex: "Destreza" };
-const NATS = { fuego: "Fuego", agua: "Agua", viento: "Viento", tierra: "Tierra", rayo: "Rayo" };
+const NATS = { fuego: "Fuego", agua: "Agua", viento: "Viento", tierra: "Tierra", rayo: "Rayo", madera: "Madera" };
 const INFUNDIBLES = new Set(["pura", "cuerpo", "hilo", "quietud", "velo"]);
 const RAMAS_LINAJE = ["mirada", "sangre", "pacto", "pulso", "vasija"];
 const NIVEL_CULTIVO = ["Sin cultivar", "Pulida", "Dominada", "Propia"];
@@ -890,7 +890,7 @@ export function concederArtefacto(actor,id){
 /** La herencia y los regalos del DM se conservan aunque excedan el límite ordinario. */
 export function naturalezaVisible(actor, tec) {
   if (!tec.nat || (!NATS[tec.nat] && !D.combos[tec.nat]) || conoce(actor, tec.id)) return true;
-  if (D.combos[tec.nat]) return combosDe(actor).has(tec.nat);
+  if (D.combos[tec.nat]) return combosDe(actor).has(tec.nat) || natsDe(actor).has(tec.nat);
   // Las técnicas de una naturaleza que no conoce no se ven hasta descubrirla (D1).
   return natsDe(actor).has(tec.nat);
 }
