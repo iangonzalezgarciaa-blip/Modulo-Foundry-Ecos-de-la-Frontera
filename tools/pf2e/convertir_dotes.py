@@ -350,6 +350,9 @@ def dote(d, es, ya_dnd):
     adaptacion = {
         'version': VERSION, 'estado': estado, 'automaticos': automaticos,
         'pendientes': sorted(set(pendientes)), 'accionesPf2e': acciones_pf or None,
+        'accionFuente': (s.get('actionType') or {}).get('value'),
+        'frecuenciaFuente': s.get('frequency') or None,
+        'reglasFuente': s.get('rules') or [],
         'recuperacionUsos': 'manual' if uso_manual else ('descanso-largo' if u and u.get('recovery', [{}])[0].get('period') == 'lr' else 'turno' if u else None)
     }
     html = (f"<p>{' · '.join(cabecera)}</p>"
