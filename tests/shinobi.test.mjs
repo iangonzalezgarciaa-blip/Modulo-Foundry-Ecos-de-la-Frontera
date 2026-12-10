@@ -25,6 +25,7 @@ test('el catálogo expande los 32 registros KKG y añade técnicas sin filtrar M
   assert.equal(TECNICAS_KEKKEI.length,36);
   assert.equal(D.kekkeiGenkai.length,32);
   assert.equal(D.kekkeiTota.length,1);
+  assert.equal(D.kekkeiMoraRelacionada.length,9);
   assert.equal(D.kekkeiMoraRelacionada.some(x=>x.id==='rinne-sharingan'),true);
   assert.equal(D.tradicionesShinobi.some(x=>/magnetismo/i.test(x.nombre)),false);
   assert.ok(D.linajes.some(x=>x.id==='magnetica'&&x.kekkeiGenkai==='Magnet Release · Jiton'));
