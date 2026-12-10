@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { readCatalog } from './catalog.mjs';
-import { agregarReaccionesRango01, textosAPies } from '../scripts/verbe-327.js';
+import { agregarReaccionesRango01, auditarTecnicasGrado01, textosAPies } from '../scripts/verbe-327.js';
 import { textoClaro, resolucionTexto, queEsTexto, aspectoTexto } from '../scripts/verbe-reading.js';
 
 const AMBIGUAS = [
