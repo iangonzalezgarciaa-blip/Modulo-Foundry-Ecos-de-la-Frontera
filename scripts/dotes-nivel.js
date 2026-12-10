@@ -185,7 +185,7 @@ function metaDote(f) {
   if (f.rareza === "uncommon") p.push("Poco común"); else if (f.rareza === "rare") p.push("Rara");
   if (f.tipo === "dote") {
     const estado = f.adaptacion?.estado;
-    p.push(estado === "automatica" ? "Efecto automático en ficha" : estado === "parcial" ? "Automatización parcial · revisar DM" : "Efecto manual · revisar adaptación");
+    p.push(estado === "automatica" ? "Efecto automático en ficha · falta validación individual" : estado === "parcial" ? "Automatización parcial · falta adaptación D&D" : "Efecto manual · adaptar a D&D");
   }
   return p.filter(Boolean).join(" · ");
 }
