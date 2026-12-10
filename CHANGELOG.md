@@ -1,3 +1,9 @@
+## 3.92.6 — 2026-12-10
+
+- **Dones del despertar:** corrige la ayuda para enumerar los cinco dones que ya se conceden como innatos y añade una prueba para evitar discrepancias entre catálogo y tutorial.
+- **Auditoría FUT-V1:** sustituye el informe erróneo por la revisión del catálogo base, la expansión y el flujo de concesión.
+- **PF2e runtime v20:** escapa el nombre de habilidad en la nota de chat de los bonificadores tipados y aclara el nombre de la prueba de regresión.
+- **CI:** evita que la validación de main falle antes de que release.yml sincronice los documentos versionados; la publicación conserva su comprobación de diferencias.
 ## 3.92.5 — 2026-12-10
 
 - **Dotes PF2e · Bonificadores tipados en habilidades:** automatiza FlatModifier pasivos, estáticos y sin predicados de tipo circunstancia, estado u objeto para pruebas generales o habilidades con equivalencia directa.
