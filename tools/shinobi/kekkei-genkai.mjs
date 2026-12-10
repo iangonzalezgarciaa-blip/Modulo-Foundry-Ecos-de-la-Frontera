@@ -62,7 +62,7 @@ export const RANGOS_KEKKEI_GRADOS = Object.freeze([
   {grado:8,nivel:16},{grado:9,nivel:18},{grado:10,nivel:19},{grado:11,nivel:20}
 ]);
 
-const etiqueta=(base,canon)=>String(base??canon).includes(canon)?String(base??canon):`${base??canon} (${canon})`;
+const etiqueta=(base,canon)=>{const s=String(base??canon);if(s.includes(canon))return s;const i=s.lastIndexOf(" (");return i>=0&&s.endsWith(")")?`${s.slice(0,i)} (${s.slice(i+2,-1)} · ${canon})`:`${s} (${canon})`;};
 function asegurarHerencia(D,nombre,sangre,datos){
   D.herencias??=[];
   const x=D.herencias.find(h=>h.nombre===nombre);
@@ -106,7 +106,7 @@ export function registrarKekkeiGenkai(D){
       m.medioKekkei=x.medio;
       m.rangosKekkei=RANGOS_KEKKEI_ECOS;
       m.gradosKekkei=RANGOS_KEKKEI_GRADOS;
-      if(x.stageOnly&&x.stage===4){
+      if(x.id==="tensigan"&&x.stageOnly&&x.stage===4){
         m.etapas??=[];m.trazos??=[];m.niveles??=[];
         const etapaNombre=x.id==="tensigan"?"Tenseigan · Ojo del Alba Interior":"Mangekyō Sharingan · despertar superior";
         if(!m.etapas.some(z=>String(z).includes(etapaNombre))){
@@ -127,7 +127,14 @@ export function registrarKekkeiGenkai(D){
   for(const id of nombresTradicion)if(!D.tradicionesShinobi.some(x=>x.id===id))
     D.tradicionesShinobi.push({id,nombre:"Dominio Tōta (Jinton · Elemento Polvo)",tipo:"kekkei-tota",naturalezas:["tierra","viento","fuego"],noConsanguinea:true});
   D.hitosShinobi??=[];
-  if(!D.hitosShinobi.some(x=>x.id==="jinton-maestro"))D.hitosShinobi.push({id:"jinton-maestro",nombre:"Maestría de tres naturalezas (Jinton)",abreSangre:false,naturalezas:["tierra","viento","fuego"]});
+  const hitosNuevos=[
+    {id:"jinton-maestro",nombre:"Maestría de tres naturalezas (Jinton)",abreSangre:false,naturalezas:["tierra","viento","fuego"]},
+    {id:"tensigan-despertar",nombre:"Despertar del Tenseigan",abreSangre:false},
+    {id:"kokugan-daikokuten",nombre:"Dominio de Daikokuten",abreSangre:false},
+    {id:"senrigan-vision-pasada",nombre:"Lectura del pasado con Senrigan",abreSangre:false},
+    {id:"ryuzetsu-sacrificio",nombre:"Autorización del rito de Ryūzetsu",abreSangre:false}
+  ];
+  for(const h of hitosNuevos)if(!D.hitosShinobi.some(x=>x.id===h.id))D.hitosShinobi.push(h);
   const ikkra=D.miradas.find(m=>m.id==="ikkra");
   if(ikkra){
     ikkra.etapas??=[];ikkra.trazos??=[];ikkra.niveles??[];
