@@ -13,6 +13,13 @@ test('las 778 técnicas anteriores conservan sus reglas estructuradas e identifi
  Object.assign(corregidas,Object.fromEntries(D.tecnicas.filter(t=>t.rupturaAuto&&!corregidas[t.id]).map(t=>[t.id,[`3.30: re-nivelado táctico (dados ×0,7 y ${t.rupturaAuto.tipo})`]])));
  // 3.32: las que reciben un efecto propio (se pone en quien la usa) también quedan registradas.
  Object.assign(corregidas,Object.fromEntries(D.tecnicas.filter(t=>!corregidas[t.id]&&t.item.effects?.some(e=>e.flags?.['ecos-frontera']?.verbe?.propio)).map(t=>[t.id,['3.32: efecto propio automático']])));
+ // 3.89: técnicas que nombran varios destinatarios deben permitir seleccionar ese número de criaturas.
+ Object.assign(corregidas,Object.fromEntries([
+  ['pacto-lechuzas',['3.89: selector para hasta tres criaturas además del usuario.']],
+  ['familia-voz-mente',['3.89: selector de cuatro destinatarios para el enlace mental.']],
+  ['sangre-cendra-horno',['3.89: selector de hasta seis criaturas para ocultarlas en el horno.']],
+  ['hilo-ultimo-titiritero',['3.89: selector de tres criaturas y salvación individual de Fuerza para cada una.']]
+ ]));
  // 3.89: regeneraciones por turno ahora generan el Active Effect de actor que necesita el hook de inicio de turno.
  Object.assign(corregidas,Object.fromEntries(['pulso-creacion-renovacion','pulso-renovacion-centenar','vasija-regeneracion'].map(id=>[id,['3.89: añadir el efecto regenera por turno al usar; antes la opción regenera no creaba ActiveEffect.']])));
  // 3.39 (regla del autor): los trucos de daño de grado 0 cuestan 1 Verbe en el catálogo.
