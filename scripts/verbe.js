@@ -5940,7 +5940,7 @@ export function instalarRepeticionCuerpoDespiertoIII() {
       try { await game.dice3d?.showForRoll?.(repetida, game.user, true); }
       catch (err) { console.warn(`${MOD} | dados 3D de Cuerpo despierto III`, err); }
 
-      return Array.isArray(inicial) ? [repetida] : repetida;
+      return Array.isArray(inicial) ? [repetida, ...rolls.slice(1)] : repetida;
     } catch (err) {
       console.error(`${MOD} | Cuerpo despierto III: no pude repetir la salvación`, err);
       return inicial;
