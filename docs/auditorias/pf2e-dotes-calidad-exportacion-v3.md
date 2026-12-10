@@ -136,14 +136,19 @@ La aplicación es dinámica, no un Active Effect permanente sobre todas las skil
 La suite cubre los tramos de nivel, skill competente/no competente, media competencia, retirada de la dote, conservación de bonos preexistentes, prevención del doble hook, adaptación del documento fuente y concesión desde otras dotes. La validación en la hoja real de Claudia sigue siendo necesaria para comprobar la interacción con sus demás módulos y reglas de campaña.
 
 
-## Runtime v18 · Resistencia plana
+## Runtime v19 · Resistencia plana por instancia tipada
 
-El motor adapta reglas `Resistance` pasivas de valor estático solo cuando el tipo de daño tiene equivalencia directa con D&D 5e. Por cada llamada `dnd5e.preCalculateDamage` elige una sola resistencia: la más alta entre todas las que coinciden con los componentes del paquete; no acumula resistencias de tipos distintos en la misma instancia. Reduce el total del paquete una sola vez, descontando primero del componente que activó la resistencia y luego de los restantes. Consulta las dotes actuales en cada aplicación, de modo que al añadir o retirar la dote se actualiza el resultado sin Active Effects persistentes. Reglas con predicados, definición, excepciones, doble daño, retirada o tipos especiales siguen pendientes.
+El motor adapta reglas `Resistance` pasivas de valor estático solo cuando el tipo de daño tiene equivalencia directa con D&D 5e. Cada entrada `DamageDescription` de dnd5e se trata como una instancia tipada de PF2e: se elige la resistencia plana más alta de ese tipo y se resta a esa entrada. No se combinan componentes de tipos distintos para elegir una resistencia global. Consulta las dotes actuales en cada aplicación, de modo que al añadir o retirar la dote se actualiza el resultado sin Active Effects persistentes. Reglas con predicados, definición, excepciones, doble daño, retirada o tipos especiales siguen pendientes.
 
 
-## Runtime v18 · Debilidad plana
+## Runtime v19 · Debilidad plana por instancia tipada
 
-El motor traduce reglas `Weakness` pasivas de valor estático cuando sus tipos tienen equivalencia directa con D&D 5e. Para cada paquete de daño de dnd5e selecciona la debilidad aplicable más alta y la suma una sola vez; después ejecuta la reducción plana `Resistance`, respetando el orden de PF2e (debilidad antes que resistencia). Las fuentes se leen desde las dotes presentes en la ficha en cada aplicación, por lo que añadir o retirar una dote actualiza el resultado sin Active Effects persistentes. Las reglas con `applyOnce`, excepciones, definición, predicados, retirada, materiales o tipos especiales permanecen manuales. Esta adaptación trata cada llamada de aplicación de daño de dnd5e como un paquete/instancia; las acciones PF2e que resuelvan varias instancias en una única aplicación necesitan una conversión específica.
+El motor traduce reglas `Weakness` pasivas de valor estático cuando sus tipos tienen equivalencia directa con D&D 5e. Para cada entrada tipada de daño de dnd5e selecciona la debilidad aplicable más alta de ese tipo y la suma una sola vez a esa instancia; después ejecuta la reducción plana `Resistance`, respetando el orden de PF2e (debilidad antes que resistencia). Las fuentes se leen desde las dotes presentes en la ficha en cada aplicación, por lo que añadir o retirar una dote actualiza el resultado sin Active Effects persistentes. Las reglas con `applyOnce`, excepciones, definición, predicados, retirada, materiales o tipos especiales permanecen manuales. Esta adaptación trata cada llamada de aplicación de daño de dnd5e como un paquete/instancia; las acciones PF2e que resuelvan varias instancias en una única aplicación necesitan una conversión específica.
 
 
 La corrección de runtime v18 se contrastó con el código de PF2e: cada instancia selecciona la resistencia aplicable de mayor valor (no suma una resistencia distinta por cada tipo de componente). El hook de dnd5e representa aquí un paquete de daño; las acciones PF2e que separen varias instancias en una sola aplicación requieren una adaptación específica.
+
+
+## Runtime v19 · Inmunidades directas a daño
+
+El motor amplía `Immunity` con tipos de daño D&D de equivalencia directa y con las categorías `physical` y `all-damage`, además de conservar las inmunidades a condiciones ya mapeadas. Las inmunidades de daño se consultan desde las dotes actuales en cada llamada y anulan la entrada tipada antes de debilidad y resistencia. Excepciones, definiciones, predicados, golpes críticos, precisión, materiales y efectos de veneno no representados por daño permanecen manuales.
