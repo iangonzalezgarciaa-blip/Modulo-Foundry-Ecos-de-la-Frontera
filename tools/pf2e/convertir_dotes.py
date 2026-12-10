@@ -1,4 +1,4 @@
-"""3.52 · Dotes, razas y objetos de PF2e nivelados a D&D 5e (pedido del autor, 12-nov-2026).
+"""3.90 · Dotes, razas y objetos de PF2e nivelados a D&D 5e (adaptador v3).
 
 Lee del disco (sin abrir un mundo PF2e) los compendios del sistema PF2e instalado y la traducción de pf2e-es:
   dotes:    feats (generales, de habilidad, de ascendencia y de clase; sin arquetipos ni dedicaciones)
@@ -8,7 +8,7 @@ Omite lo que D&D ya tiene (mismo nombre o mismo efecto) y lo que depende de clas
 Nivela el texto al vocabulario y las reglas de D&D (salvaciones, pericias, estados, acciones, frecuencias, resistencias)
 y deja los datos estructurados (nivel, requisitos, clase, ascendencia, venenos por etapas) en flags.ecos-frontera.pf2e.
 
-Escribe directamente en <carpeta Data de Foundry>/ecos-pf2e/: dotes-dnd5e.json, razas-dnd5e.json, objetos-dnd5e.json.
+Escribe directamente en <carpeta Data de Foundry>/ecos-pf2e/: dotes-dnd5e.json, razas-dnd5e.json, objetos-dnd5e.json y auditoria-dotes-dnd5e.json.
 Llevan texto de Paizo (ORC u OGL, citado en cada objeto): no se suben al repositorio.
 Uso: python convertir_dotes.py <carpeta Data de Foundry>
 """
@@ -99,7 +99,7 @@ TEXTO = [
     (r'prueba plana(?: CD| de CD)? (\d+)', r'prueba plana de PF2e: tirada sin modificadores contra CD \1 (requiere una regla propia de Ecos)'), (r'prueba plana', 'prueba plana de PF2e (requiere una regla propia de Ecos)'),
     (r'rango de conjuro', 'nivel de conjuro'), (r'Puntos? de [Ff]oco', 'recurso de foco de PF2e (requiere una regla de recuperación propia en D&amp;D)'),
     (r'conjuros? de foco', 'conjuro de clase de PF2e (la recuperación debe adaptarse expresamente a D&amp;D)'), (r'\bReserva de foco\b', 'reserva de usos de PF2e (requiere adaptación)'),
-    (r'una vez (?:al|por) día', 'una vez por día de juego (la recuperación debe definirse para D&amp;D)'), (r'una vez por hora', 'una vez por hora de tiempo de juego (no equivale a un Descanso Corto)'),
+    (r'una vez (?:al|por) día', 'una vez por Descanso Largo (adaptación de Ecos para usos diarios de PF2e)'), (r'una vez por hora', 'una vez por hora de tiempo de juego (no equivale a un Descanso Corto)'),
     (r'una vez cada 10 minutos', 'una vez cada 10 minutos de tiempo de juego (no equivale a un Descanso Corto)'), (r'una vez cada (\d+) minutos', r'una vez cada \1 minutos de tiempo de juego (no equivale a un Descanso Corto)'),
     (r'\bMantener (?:un conjuro|el conjuro)?\b', 'mantener un conjuro (mecánica PF2e; coste, duración y Concentración deben rediseñarse para D&amp;D)'),
     (r'CD de clase', 'CD de clase de PF2e (requiere recalcularla con la fórmula propia de la clase en D&D; no asumas que es la CD de conjuros)'),
