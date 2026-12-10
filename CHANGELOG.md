@@ -1,4 +1,4 @@
-## 3.90.0 — 2026-12-10
+## 3.90.0 — 2026-12-10\n- **Usos cotidianos de Cuerpo (grados 0–1):** se explicitan 15 aplicaciones físicas y fuera de combate. La explicación conserva la economía de acciones, los costes, el daño, los alcances y las duraciones; delimita las tiradas y los casos que debe resolver el DM. Se añaden comprobaciones para que la sección aparezca también en la ficha visible.\n
 
 - **Lectura semántica de técnicas:** los golpes que usan el ataque del arma se presentan como ataques manuales, el daño sin tirada se identifica como daño automático y las reacciones informativas dejan de aparecer como defensas. Las instrucciones de resolución explican cuándo debe tirar el jugador y cuándo interviene el DM.
 - **Tres puntas:** se aclara la asignación de los tres proyectiles entre uno, dos o tres objetivos y se indica expresamente que el reparto del daño entre varios objetivos requiere resolución manual, porque la actividad nativa de la ficha aplica el daño conjunto a un solo blanco.
