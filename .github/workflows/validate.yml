@@ -36,7 +36,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/verbe.txt data/reliquias.txt docs/REPERTORIO_SHINOBI.json docs/REPERTORIO_3.0.md docs/DOTES_Y_OBTENCION.json docs/PANTEON_3.2.md docs/RELIQUIAS_3.2.md docs/IDENTIDAD_NIMERIOS_3.3.md docs/MEMORIA_NIMERIOS_3.4.md
+          git add data/verbe.txt data/reliquias.txt docs/REPERTORIO_SHINOBI.json docs/REPERTORIO_3.0.md docs/DOTES_Y_OBTENCION.json docs/PANTEON_3.2.md docs/RELIQUIAS_3.2.md docs/IDENTIDAD_NIMERIOS_3.3.md docs/MEMORIA_NIMERIOS_3.4.md docs/AUDITORIA_3.1.md docs/COBERTURA_CATALOGO.md docs/PRUEBAS_REALES_3.4.md docs/preview/mesa.html docs/AUDITORIA_TEXTUAL_3.91.0.md docs/AUDITORIA_MOKUTON_3.91.md
           if ! git diff --cached --quiet; then
             git commit -m "chore: regenerate catalogs and repertoire"
             git push
