@@ -7,6 +7,7 @@ import thresholds from './shinobi/threshold-hosts.mjs';
 import addenda from './shinobi/addenda.mjs';
 import elements from './shinobi/elements.mjs';
 import senju from './shinobi/senju.mjs';
+import { registrarKekkeiGenkai, vincularKekkeiTecnicas, TECNICAS_KEKKEI } from './shinobi/kekkei-genkai.mjs';
 import { asegurarHerenciaSenju } from '../scripts/linajes-shinobi.js';
 import { construirShinobi } from './build-shinobi.mjs';
 import { readCatalog,writeCatalog,validateCatalog } from './catalog.mjs';
@@ -18,7 +19,7 @@ nuevoRama('vasija','Vasija','vva','verbe','Técnicas del huésped de una bestia.
 D.combos.tormenta.de=['agua','rayo'];
 D.combos.madera={nombre:'Madera',de:['agua','tierra']};
 D.tradicionesShinobi=[
- ['rayo-negro','Rayo negro'],['cuervo','Cuervos del contrato','Cuervos del contrato'],['sombra','Atadura de sombra'],['mente','Cambio de mente'],['expansion','Expansión corporal'],['enjambre','Colonia de insectos','Enjambre simbiótico'],['colmillo','Manada de colmillos','Manada de colmillos'],['marioneta','Marionetismo'],['tinta','Tinta viva'],['papel','Arte del papel'],['arcilla','Escultura explosiva'],['sonido','Genjutsu sonoro'],['arena','Control de arena'],['magnetismo','Magnetismo'],['sellado','Fórmulas de sellado'],['barrera','Formaciones de barrera'],['medicina-avanzada','Medicina avanzada'],['alma','Artes del alma'],['sensor','Sensor especializado'],['sabio-sapo','Maestría sabia de los sapos','Sapos sabios'],['sabio-serpiente','Maestría sabia de las serpientes','Serpientes sabias'],['invocacion-inversa','Invocación inversa','Contrato de retorno'],
+ ['rayo-negro','Rayo negro'],['cuervo','Cuervos del contrato','Cuervos del contrato'],['sombra','Atadura de sombra'],['mente','Cambio de mente'],['expansion','Expansión corporal'],['enjambre','Colonia de insectos','Enjambre simbiótico'],['colmillo','Manada de colmillos','Manada de colmillos'],['marioneta','Marionetismo'],['tinta','Tinta viva'],['papel','Arte del papel'],['arcilla','Escultura explosiva'],['sonido','Genjutsu sonoro'],['arena','Control de arena'],['sellado','Fórmulas de sellado'],['barrera','Formaciones de barrera'],['medicina-avanzada','Medicina avanzada'],['alma','Artes del alma'],['sensor','Sensor especializado'],['sabio-sapo','Maestría sabia de los sapos','Sapos sabios'],['sabio-serpiente','Maestría sabia de las serpientes','Serpientes sabias'],['invocacion-inversa','Invocación inversa','Contrato de retorno'],
  ...['sapo','serpiente','babosa','perro','mono','halcon','tortuga','comadreja','salamandra','almeja','abeja'].map(id=>[id,`Contrato: ${id}`,`Contrato de ${id}`])
 ].map(([id,nombre,pacto])=>({id,nombre,...(pacto?{pacto}:{})}));
 for(const t of D.tradicionesShinobi)if(t.pacto&&!D.pactos.some(p=>p.linaje===t.pacto))D.pactos.push({linaje:t.pacto,tamano:"Variable",mov:"Según técnica",dano:"Según técnica",rasgo:"Contrato o simbiosis de historia. Una formación comparte acciones y no crea reservas."});
@@ -36,12 +37,13 @@ for(const[id,nombre,etapas,trazos,niveles]of[
  if(!D.miradas.some(m=>m.id===id))D.miradas.push({id,nombre,real:nombre,linaje:id,etapas,trazos,niveles});
  if(!D.linajes.some(l=>l.id===id))D.linajes.push({id,nombre,alias:`Linaje del ${nombre.toLowerCase()}`,mirada:id,real:nombre,shinobi:true});
 }
+registrarKekkeiGenkai(D);
 // Ocho puertas: el antiguo séptimo era la puerta fatal. La migración conserva a quien ya la conocía.
 if(D.cerrojos.length===7){D.cerrojos[6]={n:7,nombre:'La conmoción',grado:9,da:'+4d6 al daño y crítico con 18 a 20; requiere un cuerpo capaz de soportarlo.',pg:16,cierre:'3 Agotamiento'};D.cerrojos.push({n:8,nombre:'La muerte',grado:11,da:'+4d6 adicionales al daño; no caes por daño ordinario mientras dure. No es inmunidad a efectos letales.',pg:0,cierre:'El usuario original muere al terminar salvo una intervención excepcional del DM.'});}
 for(const r of D.ramas)for(const k of ['lead','jugador'])if(r[k])r[k]=r[k].replaceAll('Siete Cerrojos','Ocho Cerrojos');
 const artefactos = {samehada:'Samehada',kubikiribocho:'Kubikiribōchō',hiramekarei:'Hiramekarei',kiba:'Kiba',shibuki:'Shibuki',nuibari:'Nuibari',kabutowari:'Kabutowari',kusanagi:'Kusanagi',gunbai:'Gunbai',bashosen:'Bashōsen',totsuka:'Espada de Totsuka',yata:'Espejo de Yata',benihisago:'Benihisago',kokinjo:'Kōkinjō',shichiseiken:'Shichiseiken',kohaku:'Kohaku no Jōhei','marioneta-kazekage':'Marioneta del Tercer Kazekage'};
 D.artefactosShinobi=Object.entries(artefactos).map(([id,nombre])=>({id,nombre,texto:'Artefacto excepcional del estudio, pp. 24, 32–33. Su adquisición, voluntad y conservación pertenecen a la historia. Sus acciones especiales exigen aprender las técnicas de la reliquia y pagar sus costes.'}));
-const definiciones=[...arts,...crafts,...eyesBlood,...thresholds,...addenda,...elements,...senju];
+const definiciones=[...arts,...crafts,...eyesBlood,...thresholds,...addenda,...elements,...senju,...TECNICAS_KEKKEI];
 const ids=new Set();for(const s of definiciones){if(ids.has(s.id))throw Error(`Duplicada ${s.id}`);ids.add(s.id);}
 for(const s of definiciones){
  if(s.id==='cuerpo-mariposa')s.modo='mariposa';
@@ -53,6 +55,7 @@ for(const s of definiciones){
  if(i>=0)D.tecnicas[i]=t;else D.tecnicas.push(t);
 }
 asegurarHerenciaSenju(D);
+vincularKekkeiTecnicas(D);
 // Referencias a técnicas que ya existían: no se infla el catálogo con duplicados de nombre.
 const existentes={
  'forma-transformacion':['Henge no Jutsu',9], 'forma-sustitucion':['Kawarimi no Jutsu',9], 'forma-replica':['Bunshin no Jutsu',9], 'forma-replica-solida':['Kage Bunshin no Jutsu',9], 'forma-replicas':['Kasumi Jūsha',9], 'forma-doble':['Tajū Kage Bunshin no Jutsu',9],
@@ -89,11 +92,11 @@ for(const t of D.tecnicas){
   reparaciones.push(`${t.id}: división real de energía y límite conjunto de acciones`);
  }
 }
-D.shinobi={version:1,nuevas:definiciones.length,base:401,estudio:'Enciclopedia_de_Jutsus_Naruto_y_Shippuden_Ilustrada.pdf',paginas:47,reparaciones:[...new Set([...(D.shinobi?.reparaciones??[]),...reparaciones])]};
+D.shinobi={version:2,nuevas:definiciones.length,base:401,estudio:'Enciclopedia_de_Jutsus_Naruto_y_Shippuden_Ilustrada.pdf',paginas:47,kekkeiGenkai:D.kekkeiGenkai?.length??0,kekkeiTota:D.kekkeiTota?.length??0,kekkeiMoraRelacionada:D.kekkeiMoraRelacionada?.length??0,mediosKekkei:[...new Set((D.kekkeiGenkai??[]).map(x=>x.medio))],reparaciones:[...new Set([...(D.shinobi?.reparaciones??[]),...reparaciones])]};
 D.version=Math.max(7,Number(D.version)||0);
 const errores=validateCatalog(D);if(errores.length)throw Error(errores.join('\n'));writeCatalog(D);
 const historicas=D.tecnicas.filter(t=>!t.divina);
-fs.writeFileSync(new URL('../docs/REPERTORIO_SHINOBI.json',import.meta.url),JSON.stringify({base:401,total:historicas.length,nuevas:definiciones.length,ramas:D.ramas.map(r=>({id:r.id,nombre:r.nombre,total:historicas.filter(t=>t.rama===r.id).length,nuevas:definiciones.filter(t=>t.rama===r.id).length})),reparaciones:D.shinobi.reparaciones,tecnicas:definiciones.map(t=>({id:t.id,referencia:t.origen,pagina:t.pagina,rama:t.rama,grado:t.g}))},null,2)+'\n');
+fs.writeFileSync(new URL('../docs/REPERTORIO_SHINOBI.json',import.meta.url),JSON.stringify({base:401,total:historicas.length,nuevas:definiciones.length,ramas:D.ramas.map(r=>({id:r.id,nombre:r.nombre,total:historicas.filter(t=>t.rama===r.id).length,nuevas:definiciones.filter(t=>t.rama===r.id).length})),kekkeiGenkai:D.kekkeiGenkai,kekkeiTota:D.kekkeiTota,kekkeiMoraRelacionada:D.kekkeiMoraRelacionada,reparaciones:D.shinobi.reparaciones,tecnicas:definiciones.map(t=>({id:t.id,referencia:t.origen,pagina:t.pagina,rama:t.rama,grado:t.g}))},null,2)+'\n');
 const informe=[
  '# Repertorio shinobi · 3.0.0','',
  `El catálogo reúne **${historicas.length} técnicas y ${D.dotes.filter(d=>!d.evolucion).length} dotes**. Conserva las 401 técnicas anteriores y añade ${definiciones.length}; ${definiciones.filter(t=>t.rama!=='forma').length} incorporaciones pertenecen a otras ramas. Los identificadores anteriores, personajes, monedas y Trazos se conservan.`, '',
@@ -117,12 +120,14 @@ const informe=[
  '- Cambio de mente deja de aplicar al objetivo el Aturdido que corresponde al fallo del usuario. Se sincronizan reacciones y mitad del daño con las actividades nativas. Las antiguas réplicas reciben reglas coherentes y reparto real; su número ya no aumenta gratuitamente al elevar el grado.','',
  '- El cultivo usa unidades de duración válidas de dnd5e. La regeneración de Verbe de un despertar consume el presupuesto limitado de recuperación breve; no permite energía infinita por turnos o descansos cortos. Se mantiene la progresión de Trazos de 2.10.','',
  '## Alcance del estudio y de la automatización','',
- 'Fuente principal: **Enciclopedia de Jutsus Naruto y Shippuden Ilustrada**, 47 páginas, junto al Atlas y manuales de Nimerios. Cada incorporación registra origen y página en su ficha y en REPERTORIO_SHINOBI.json. El estudio agrupa variantes y no es una transcripción exhaustiva verificada de los 720 episodios. Esta versión tampoco afirma contener cada variante de toda la franquicia. Los poderes exclusivos o ampliados por el anime se identifican en sus referencias. Tenseigan aparece en el estudio como contexto de The Last; no se inventa un árbol completo de facultades no documentadas allí. No se incorpora un catálogo de Boruto ni de videojuegos.','',
- 'Los hiden son tradiciones enseñadas, no herencia biológica por defecto. Ojos, cuerpos modificados, sangre, contratos y reliquias tienen requisitos separados. Los rituales narrativos conservan una ficha útil y límites de mesa en lugar de prometer una automatización que no existe.','',
+ 'Fuente mecánica principal: **Enciclopedia de Jutsus Naruto y Shippuden Ilustrada**, 47 páginas, junto al Atlas y manuales de Nimerios. El suplemento Kekkei se contrasta por separado con el índice de categorías de Narutopedia y sus fichas individuales. El inventario registra 32 entradas clasificadas como Kekkei Genkai, una Kekkei Tōta (Dust Release · Jinton · 塵遁) y una referencia Kekkei Mōra relacionada (Rinne Sharingan) que permanece fuera de los conteos Genkai/Tōta. No son 32 entradas de manga canon: el índice mezcla manga, anime, película, novela y videojuego; el medio y las incertidumbres se etiquetan por entrada en docs/INVENTARIO_KEKKE_NARUTO.md. No se presenta como una lista de todas las variantes o de cada capacidad mostrada en toda la franquicia. Swift Release se escribe Jinton (迅遁), distinto de Dust Release Jinton (塵遁); la romanización compartida no implica que sean la misma técnica. Las fusiones elementales solo exigen naturalezas cuando la fuente confirma su composición; Bakuton, Jiton y Shakuton no bloquean por composiciones meramente sugeridas.','',
+ 'Las etiquetas canónicas se muestran entre paréntesis sin renombrar los IDs o herencias propios de Nimerios. Las etapas Mangekyō y Tenseigan permanecen dentro de Aster/Ikkra, no crean linajes duplicados. Rinne Sharingan se mantiene como Mōra relacionada.','',
+  'Los hiden son tradiciones enseñadas, no herencia biológica por defecto. Ojos, cuerpos modificados, sangre, contratos y reliquias tienen requisitos separados. Los rituales narrativos conservan una ficha útil y límites de mesa en lugar de prometer una automatización que no existe.','',
  'Las actividades nativas proporcionan ataques, salvaciones, daño o curación cuando corresponde; los efectos contienen sus cambios declarados. El DM confirma repeticiones de salvación, posiciones, cobertura, destrucción de escenarios, marcas, información, sacrificios y perfiles de aliados invocados. No se crean ejércitos, NPC, tokens, escenarios, turnos independientes ni material vendible ilimitado automáticamente. Las 17 reliquias se entregan como equipo identificado: sus capacidades se aprenden y pagan aparte; no sustituyen por sí solas toda la ficha de un arma.','',
  'Se requiere comprobación en **Foundry v13 y dnd5e 5.2.5** con los módulos de la campaña. Las pruebas locales y las de Windows cubren reglas, migraciones, presentación generada, estructura y actualizador; no equivalen a una partida real ni a instalación en el PC del autor.','',
  '## Fuentes primarias de contraste','',
- '- [Siete puertas y Puerta de la Muerte](https://naruto-official.com/en/news/01_1355).','- [Tobirama: clones, marcas y reanimación](https://naruto-official.com/en/news/01_1694).','- [Agua, Rayo y Tormenta](https://naruto-official.com/en/news/01_2400).','- [dnd5e 5.2.5](https://github.com/foundryvtt/dnd5e/tree/release-5.2.5).','',
+ '- [Narutopedia · categoría Kekkei Genkai (índice multi-obra)](https://naruto.fandom.com/wiki/Category:Kekkei_Genkai).','- [Narutopedia · clasificación y composición de Kekkei Tōta](https://naruto.fandom.com/wiki/Kekkei_T%C5%8Dta).','- [Narutopedia · transformaciones de naturaleza y combinaciones](https://naruto.fandom.com/wiki/Nature_Transformation).',
+  '- [Siete puertas y Puerta de la Muerte](https://naruto-official.com/en/news/01_1355).','- [Tobirama: clones, marcas y reanimación](https://naruto-official.com/en/news/01_1694).','- [Agua, Rayo y Tormenta](https://naruto-official.com/en/news/01_2400).','- [dnd5e 5.2.5](https://github.com/foundryvtt/dnd5e/tree/release-5.2.5).','',
  '## Actualización privada','',
  'El Release incluye el módulo y el BAT con aviso de Windows tras una instalación nueva. Para activar los avisos de una instalación anterior, descarga **Ecos-Autoactualizacion.bat** y elige **Activar** una vez. Las comprobaciones sin cambios son silenciosas. Estado conserva la última versión instalada y su fecha, incluso si Windows silencia el globo. El repositorio y el Release siguen privados.',''
 ];
