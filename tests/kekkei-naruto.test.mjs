@@ -12,6 +12,22 @@ const K=D.kekkeiNaruto;
 const tecnica=id=>D.tecnicas.find(t=>t.id===id);
 const linaje=id=>D.linajes.find(l=>l.id===id);
 
+
+test('las equivalencias enlazan las técnicas existentes y no crean clones con otro ID',()=>{
+  for(const id of ['sangre-vapor-bruma','sangre-oscuridad-absorcion','mirada-jogan-umbral','mirada-kokugan-sukunahikona','mirada-senrigan-vision','sangre-rinha-absorcion','sangre-ryuzetsu-renacimiento','sangre-jinton-prisma']){
+    assert.ok(tecnica(id),id+' debe conservar su ID');
+  }
+  for(const id of ['kg-futton-niebla','kg-meiton-absorber','kg-jogan-percibir','kg-kokugan-encoger','kg-senrigan-presente','kg-rinha-absorber','kg-ryuzetsu-renacer','kg-jinton-desintegrar','kg-kaguya-astillas']){
+    assert.equal(tecnica(id),undefined,id+' duplicaría una técnica existente');
+  }
+  for(const id of ['futton','meiton','jogan','kokugan','senrigan','rinha','ryuzetsu']){
+    const e=K.genkai.find(x=>x.id===id);
+    assert.ok(e?.tecnicas?.length,id+' no enlaza técnica equivalente');
+  }
+  const faltantes=K.genkai.flatMap(x=>x.tecnicasFaltantes??[]);
+  assert.deepEqual(faltantes,[]);
+});
+
 test('el inventario tiene 32 Kekkei Genkai distintas, una Tōta y nueve Mōra separadas',()=>{
   assert.equal(KEKKEI_GENKAI.length,32);
   assert.equal(new Set(KEKKEI_GENKAI.map(x=>x.id)).size,32);
@@ -113,7 +129,7 @@ test('Hōzuki permanece relacionado y no se duplica como una 33.ª Genkai; Hiden
 });
 
 test('Jinton (塵遁) exige tradición Tōta, hito de maestría y las tres naturalezas; Swift (迅遁) es distinto',()=>{
-  const t=tecnica('kg-jinton-desintegrar');
+  const t=tecnica('sangre-jinton-prisma');
   assert.ok(t);
   const m=t.item.flags['ecos-frontera'].verbe;
   const contexto=(nats,tradiciones=['jinton'],hitos=['jinton-maestro'])=>({
@@ -130,6 +146,7 @@ test('Jinton (塵遁) exige tradición Tōta, hito de maestría y las tres natur
   const swift=KEKKEI_GENKAI.find(x=>x.id==='swift');
   assert.ok(swift.canon.includes('迅遁'));
   assert.ok(KEKKEI_TOTA[0].canon.includes('塵遁'));
+  assert.ok(!tecnica('kg-jinton-desintegrar'),'no se crea una segunda técnica para la Tōta');
   assert.notEqual(swift.canon,KEKKEI_TOTA[0].canon);
 });
 
