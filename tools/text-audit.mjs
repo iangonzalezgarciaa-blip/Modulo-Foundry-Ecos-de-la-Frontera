@@ -34,25 +34,20 @@ function diagnosticoReglas(D,R){
   const tech=x=>({id:x.id,g:x.g,rama:x.rama,sec:x.sec,nat:x.nat,trazos:x.trazos,costo:x.costo,nivelMin:x.nivelMin,previa:x.previa,req:x.req,obtencion:x.obtencion,item:itemReglas(x.item)});
   const dote=x=>{const n=structuredClone(x);for(const k of ['texto','textoJ','mejora','automatizacion'])delete n[k];return n;};
   const hashA=huellasPartes(anterior,reliquiasAnteriores),hashB=huellasPartes(D,R);
+  const ids=Object.keys({...anterior.etiquetas,...D.etiquetas});
+  const combos=Object.keys({...anterior.combos,...D.combos});
   return {hashes:{antes:hashA,despues:hashB},cambios:{
    tecnicas:cambiosPorId(anterior.tecnicas,D.tecnicas,tech),
    dotes:cambiosPorId(anterior.dotes,D.dotes,dote),
    linajes:cambiosPorId(anterior.linajes,D.linajes),
-   reliquias:cambiosPorId(reliquiasAnteriores.reliquias,R.reliquias,x=>({id:x.id,item:itemReglas(x.item)})),
    miradas:cambiosPorId(anterior.miradas??[],D.miradas??[]),
    herencias:cambiosPorId(anterior.herencias??[],D.herencias??[]),
    tradiciones:cambiosPorId(anterior.tradicionesShinobi??[],D.tradicionesShinobi??[]),
    hitos:cambiosPorId(anterior.hitosShinobi??[],D.hitosShinobi??[]),
    bestias:cambiosPorId(anterior.bestiasShinobi??[],D.bestiasShinobi??[]),
-   etiquetas:Object.keys({...anterior.etiquetas,...D.etiquetas}).filter(k=>JSON.stringify(ordenar(anterior.etiquetas?.[k]))!==JSON.stringify(ordenar(D.etiquetas?.[k]))).map(k=>({id:k,antes:anterior.etiquetas?.[k],despues:D.etiquetas?.[k]})).slice(0,100),
-   combos:Object.keys({...anterior.combos,...D.combos}).filter(k=>JSON.stringify(ordenar(anterior.combos?.[k]))!==JSON.stringify(ordenar(D.combos?.[k]))).map(k=>({id:k,antes:anterior.combos?.[k],despues:D.combos?.[k]})).slice(0,100)
-   miradas:cambiosPorId(anterior.miradas??[],D.miradas??[]),
-   herencias:cambiosPorId(anterior.herencias??[],D.herencias??[]),
-   tradiciones:cambiosPorId(anterior.tradicionesShinobi??[],D.tradicionesShinobi??[]),
-   hitos:cambiosPorId(anterior.hitosShinobi??[],D.hitosShinobi??[]),
-   bestias:cambiosPorId(anterior.bestiasShinobi??[],D.bestiasShinobi??[]),
-   etiquetas:Object.keys({...anterior.etiquetas,...D.etiquetas}).filter(k=>JSON.stringify(ordenar(anterior.etiquetas?.[k]))!==JSON.stringify(ordenar(D.etiquetas?.[k]))).map(k=>({id:k,antes:anterior.etiquetas?.[k],despues:D.etiquetas?.[k]})).slice(0,100),
-   combos:Object.keys({...anterior.combos,...D.combos}).filter(k=>JSON.stringify(ordenar(anterior.combos?.[k]))!==JSON.stringify(ordenar(D.combos?.[k]))).map(k=>({id:k,antes:anterior.combos?.[k],despues:D.combos?.[k]})).slice(0,100)
+   etiquetas:ids.filter(k=>JSON.stringify(ordenar(anterior.etiquetas?.[k]))!==JSON.stringify(ordenar(D.etiquetas?.[k]))).map(k=>({id:k,antes:anterior.etiquetas?.[k],despues:D.etiquetas?.[k]})).slice(0,100),
+   combos:combos.filter(k=>JSON.stringify(ordenar(anterior.combos?.[k]))!==JSON.stringify(ordenar(D.combos?.[k]))).map(k=>({id:k,antes:anterior.combos?.[k],despues:D.combos?.[k]})).slice(0,100),
+   dotesExtra:Object.keys({...anterior.etiquetas,...D.etiquetas}).filter(k=>false)
   }};
  }catch(e){return {diagnosticoNoDisponible:String(e?.message??e)};}
 }
