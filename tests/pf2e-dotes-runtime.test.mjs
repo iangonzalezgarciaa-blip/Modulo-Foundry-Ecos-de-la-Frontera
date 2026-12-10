@@ -13,6 +13,8 @@ import {
   bonoSkillImprovisacionNoEntrenada,
   sumarBonoExtraHabilidad,
   aplicarBonoImprovisacionAConfig,
+  resistenciasPlanasPF2eDeItems,
+  aplicarResistenciasPlanasPF2e,
   ID_DOTE_IMPROVISACION_NO_ENTRENADA_PF2E,
   VERSION_DATOS_PF2E,
   VERSION_IMPORTADOR_PF2E
@@ -43,7 +45,7 @@ const crearDote = (reglas, accionFuente = "passive") => ({
 
 test("formato local y motor tienen versiones independientes", () => {
   assert.equal(VERSION_DATOS_PF2E, 3);
-  assert.equal(VERSION_IMPORTADOR_PF2E, 16);
+  assert.equal(VERSION_IMPORTADOR_PF2E, 17);
 });
 
 test("adapta colecciones usando la versión dnd5e y no el índice de Array.map", () => {
@@ -81,8 +83,79 @@ test("resume los estados, Active Effects y ataques naturales que se importarán"
     sinMarca: 1,
     efectosTransferibles: 2,
     ataquesNaturales: 2,
-    dotesConCuracionRapida: 0
+    dotesConCuracionRapida: 0,
+    dotesConResistenciaPlana: 0
   });
+});
+
+test("adapta resistencias PF2e estáticas y deja pendientes sus excepciones", () => {
+  const original = crearDote([
+    { key: "Resistance", type: ["fire", "physical"], value: 5 }
+  ]);
+  const resultado = adaptarDotePF2e(original, "6.0.6");
+  const meta = resultado.flags["ecos-frontera"].pf2e.adaptacion;
+  assert.equal(meta.estado, "automatica");
+  assert.deepEqual(meta.resistenciasPF2e, [
+    { type: "fire", value: 5, damageTypes: ["fire"] },
+    { type: "physical", value: 5, damageTypes: ["bludgeoning", "piercing", "slashing"] }
+  ]);
+  assert.ok(meta.automaticos.some(x => x.includes("Resistencia plana 5 contra fuego")));
+  assert.equal(resultado.effects.length, 0, "la resistencia se resuelve en el hook de daño, no como Active Effect");
+
+  const condicionada = crearDote([{
+    key: "Resistance", type: ["fire"], value: 5, exceptions: ["silver"]
+  }]);
+  const noAdaptada = adaptarDotePF2e(condicionada, "6.0.6");
+  assert.equal(noAdaptada.flags["ecos-frontera"].pf2e.adaptacion.estado, "manual");
+  assert.equal(noAdaptada.flags["ecos-frontera"].pf2e.adaptacion.resistenciasPF2e.length, 0);
+  assert.ok(noAdaptada.flags["ecos-frontera"].pf2e.adaptacion.pendientes.some(x => x.includes("excepción")));
+});
+
+test("resistencia plana aplica el máximo por tipo una sola vez al paquete de daño y desaparece al retirar la dote", () => {
+  const crearFeatResistencia = (tipo, valor, damageTypes) => ({
+    type: "feat",
+    flags: { "ecos-frontera": { pf2e: { adaptacion: {
+      resistenciasPF2e: [{ type: tipo, value: valor, damageTypes }]
+    } } } }
+  });
+  const menor = crearFeatResistencia("fire", 3, ["fire"]);
+  const mayor = crearFeatResistencia("fire", 5, ["fire"]);
+  const fisica = crearFeatResistencia("physical", 2, ["bludgeoning", "piercing", "slashing"]);
+  const actor = { items: [menor, mayor, fisica] };
+  assert.deepEqual(resistenciasPlanasPF2eDeItems(actor.items), [
+    { damageType: "fire", type: "fire", value: 5 },
+    { damageType: "bludgeoning", type: "physical", value: 2 },
+    { damageType: "piercing", type: "physical", value: 2 },
+    { damageType: "slashing", type: "physical", value: 2 }
+  ]);
+
+  const damages = [
+    { type: "fire", value: 3 },
+    { type: "fire", value: 4 },
+    { type: "slashing", value: 1 },
+    { type: "bludgeoning", value: 3 },
+    { type: "cold", value: 8 }
+  ];
+  assert.equal(aplicarResistenciasPlanasPF2e(actor, damages), 7);
+  assert.deepEqual(damages.map(d => d.value), [0, 2, 0, 2, 8]);
+
+  actor.items = [];
+  const siguiente = [{ type: "fire", value: 10 }];
+  assert.equal(aplicarResistenciasPlanasPF2e(actor, siguiente), 0);
+  assert.equal(siguiente[0].value, 10);
+});
+
+test("no aplica resistencias planas a daño numérico sin tipo ni a operaciones marcadas como ignorar", () => {
+  const actor = { items: [{
+    type: "feat",
+    flags: { "ecos-frontera": { pf2e: { adaptacion: {
+      resistenciasPF2e: [{ type: "fire", value: 5, damageTypes: ["fire"] }]
+    } } } }
+  }] };
+  const ignored = [{ type: "fire", value: 10 }];
+  assert.equal(aplicarResistenciasPlanasPF2e(actor, ignored, { ignore: true }), 0);
+  assert.equal(ignored[0].value, 10);
+  assert.equal(aplicarResistenciasPlanasPF2e(actor, [{ value: 10 }]), 0);
 });
 
 test("Improvisación no entrenada sigue los tramos exactos de Player Core", () => {
