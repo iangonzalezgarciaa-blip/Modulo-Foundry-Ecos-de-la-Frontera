@@ -32,8 +32,8 @@ const textos={
  'sangre-thalos-marea':'Una vez por Descanso Corto, recuperas 1d6 + tu bonificador de competencia de Verbe. Esta recuperación respeta el máximo de reserva, paga la deuda al doble y consume el presupuesto breve compartido. Si ese presupuesto se agotó, no recuperas más. El DM resuelve y registra esta utilidad; mostrar la tarjeta no rellena la reserva por sí solo.',
  'cuerpo-patada':'Tu próximo golpe cuerpo a cuerpo que impacte lanza al aire a un blanco Grande o menor. El blanco hace una salvación de Fuerza contra la dificultad de tu Verbe; si tiene éxito, evita el lanzamiento. Si falla, sube 3 m y cae Derribado con 1d6 de daño. Puedes saltar tras él y darle un golpe sin armas como reacción.',
  'tierra-quiebre':'La tierra tiembla: quien esté en el suelo hace una salvación de Destreza contra la dificultad de tu Verbe cada turno; si falla, queda Derribado. Quien mantenga Concentración hace una salvación de Constitución contra esa dificultad; si falla, la pierde. Se abren grietas: quien esté sobre una de ellas hace una salvación de Destreza contra la dificultad de tu Verbe; si falla, cae 6 m. Los edificios reciben 50 de daño por turno. Pide: Remover la tierra.',
- 'forma-pura-empujon':'Una onda corta de Verbe alcanza a una criatura cercana. El objetivo hace una salvación de Fuerza contra la dificultad de tu Verbe. Si tiene éxito, evita el daño y el empuje; si falla, recibe el daño de fuerza indicado en la ficha y es empujado. La ficha no fija la distancia del empuje: el DM resuelve el desplazamiento según la escena.'
-};
+ 'forma-pura-empujon':'Una onda corta de Verbe alcanza a una criatura cercana. El objetivo hace una salvación de Fuerza contra la dificultad de tu Verbe. Si tiene éxito, evita el daño y el empuje; si falla, recibe el daño de fuerza indicado en la ficha y es empujado. La ficha no fija la distancia del empuje: el DM resuelve el desplazamiento según la escena.',
+ 'hilo-ultimo-titiritero':'Cada una de hasta tres criaturas que veas hace una salvación de Fuerza contra la dificultad de tu Verbe. Quien falla queda atado como tu marioneta: en su turno se mueve y ataca como tú decidas, pero no usa técnicas ni conjuros. Cada criatura afectada repite la salvación al final de cada uno de sus turnos; si tiene éxito, queda libre. Las criaturas mayores hacen la salvación con ventaja. Pide: Marioneta viva. Herramienta: Hilo de Verbe (rollo de 50 ft). Con el rollo, llega 10 ft más lejos y la dificultad para soltarse sube 1. Sin él funciona igual, con hilo de tu propio Verbe.'};
 for(const t of D.tecnicas){
  if(textos[t.id])t.texto=textos[t.id];
  if(t.id==='forma-rayo-lanza-tormenta')t.texto=t.texto.replace('la arrojas lejos','la arrojas contra el objetivo dentro del alcance indicado en la ficha');
@@ -58,6 +58,21 @@ if(!D.tecnicas.find(x=>x.id==='viento-filo-creciente')?.texto.includes('línea r
  throw Error('Viento: Filo creciente no conservó su alcance visible.');
 if(!D.tecnicas.find(x=>x.id==='rastro-entero')?.texto.includes('entorno del Vorrh'))
  throw Error('Rastro: Entero no conservó su condición contextual.');
+// Las técnicas que eligen varios destinatarios deben permitir seleccionar todos los blancos declarados.
+const cantidadesBlancos={
+ 'pacto-lechuzas':3,
+ 'familia-voz-mente':4,
+ 'sangre-cendra-horno':6,
+ 'hilo-ultimo-titiritero':3
+};
+for(const[id,cantidad]of Object.entries(cantidadesBlancos)){
+ const t=D.tecnicas.find(x=>x.id===id);
+ if(!t)throw Error(`Falta la técnica con selección múltiple ${id}.`);
+ t.item.system.target??={};
+ t.item.system.target.affects??={};
+ t.item.system.target.affects.count=String(cantidad);
+ t.blancos=cantidad;
+}
 D.lectura={version:1,tecnicas:D.tecnicas.length};
 const errores=validateCatalog(D);if(errores.length)throw Error(errores.join('\n'));writeCatalog(D);
 console.log(`Lectura guiada aplicada a ${D.tecnicas.length} técnicas.`);
