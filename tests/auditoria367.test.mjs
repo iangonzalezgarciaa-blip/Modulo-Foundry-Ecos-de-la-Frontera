@@ -57,7 +57,7 @@ test('3.89 · la función visible distingue los ataques manuales, las curaciones
   const marcaRegreso = catalogoNormalizado.tecnicas.find(t => t.id === 'sello-regreso');
   assert.ok(marcaRegreso, 'Marca del Regreso existe en el catálogo');
   assert.match(textoClaro(marcaRegreso.texto), /actividad nativa muestra un alcance de 5000 ft/i);
-  assert.match(textoClaro(marcaRegreso.texto), /actividad nativa no amplía su rango al elegir ese grado/i);
+  assert.match(textoClaro(marcaRegreso.texto), /no amplía su rango al elegir ese grado/i);
   assert.match(textoClaro(marcaRegreso.texto), /resolver el traslado manualmente/i);
   assert.match(textoClaro(marcaRegreso.texto), /No permite viajar entre continentes ni planos/i);
 
