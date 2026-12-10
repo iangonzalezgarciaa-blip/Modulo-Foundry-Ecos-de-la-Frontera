@@ -1,4 +1,5 @@
 ## 3.92.10 — 2026-12-10
+- **Técnicas Novato 1–10:** aclara los límites de automatización de las utilidades, la resolución de Réplica y el reparto de Tres puntas; las aclaraciones de grado 0–1 se aplican al catálogo persistido al regenerarlo.
 
 - **Bienvenida del Verbe:** el primer recorrido del jugador explica que existen ramas ocultas, cómo abrir las ramas normales, qué accesos dependen de historia y cuántas ramas permite cada etapa.
 - **Cuerpo despierto III:** automatiza una repetición voluntaria de una salvación de Constitución fallida, una vez por Descanso Largo. Repite el objeto de tirada original, respeta sus modificadores y devuelve el nuevo resultado; el uso solo se consume al aceptar y no se renueva con un Descanso Corto.
