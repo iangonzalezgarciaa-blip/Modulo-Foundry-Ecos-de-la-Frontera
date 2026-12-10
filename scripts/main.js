@@ -85,7 +85,7 @@ import { infoTirada, opcionesModo, modoDeMensaje, modoActual, modoNormal, modosN
 import { sistema } from "./sistema/index.js";
 import { etiquetasGenericas, esGenerico, planNombres } from "./nombres-tokens.js";
 import { sostenDeSangre } from "./sangre-sosten.js";
-import { instalarPreguntaDadoVidaSoul, ponerToggleDadoVidaSoul, registrarMonedaAntigua, debePreguntarTiradaD20 } from "./soul-hit-die.js";
+import { instalarPreguntaDadoVidaSoul, ponerToggleDadoVidaSoul, registrarMonedaAntigua, debePreguntarTiradaD20, debePreguntarSalvacionMuerte } from "./soul-hit-die.js";
 
 const MOD = "ecos-frontera";
 const RUTA = `modules/${MOD}`;
@@ -507,10 +507,10 @@ async function procesarActualizacion(actor, changes, options) {
     else if (salv.exito) L.push(`Éxito (${salv.total}) ${marcador}`);
     else if (salv.tresFallos) L.push(`${salv.pifia ? "1 natural, " : ""}fallo (${salv.total}): <b>tercer fallo</b>.`);
     else L.push(`${salv.pifia ? "1 natural: <b>dos fallos</b>" : "Fallo"} (${salv.total}) ${marcador}`);
-    if (!salv.exito) {
+    if (!salv.levanta) {
       datosTarjeta = {
         actorId: actor.id, antes: salv.antes, usados: salv.usados ?? [], secuela: null,
-        despues: { s: d.success ?? 0, f: d.failure ?? 0 }, pifia: !!salv.pifia
+        despues: { s: d.success ?? 0, f: d.failure ?? 0 }, pifia: !!salv.pifia, total: salv.total
       };
     }
   }
@@ -2179,8 +2179,7 @@ async function soulPorUno(message) {
     tipoActor: actor.type, esPJ: true, activado: auto, monedas: soulCoins(actor),
     esD20: esD20Roll(r), unoNatural: esUnoNatural(r)
   }));
-  if (!roll || roll.options?.[MOD]?.soulVisto) return;
-  if (tipo === "death" && !auto) return;
+  if (!roll || roll.options?.[MOD]?.soulVisto || tipo === "death") return;
   const que = TIPO_TIRADA[tipo] ?? (tipo === "death" ? "salvación de muerte" : "tirada");
   const antes = roll.total;
   const texto = auto
@@ -2202,19 +2201,29 @@ async function soulPorUno(message) {
 }
 Hooks.on("createChatMessage", message => {
   soulPorUno(message).catch(err => console.error(`${MOD} | Moneda Antigua`, err));
-  // Tarjeta de salvación de muerte con un 1 natural: el aviso Sí / No para el dueño.
+  // Salvación de muerte: conservar el flujo propio para revertir el contador y repetir con el mismo sistema.
   const t = message.flags?.[MOD]?.tarjeta;
-  if (!t?.pifia || t.usada) return;
+  if (!t) return;
   const actor = game.actors.get(t.actorId);
-  if (!actor || (soulCoins(actor) < 1) || !decideSoul(actor)) return;
-  if (!soulAutoReroll(actor)) ofrecerSoulAMuerte(actor, message).catch(err => console.error(`${MOD} | Moneda Antigua`, err));
+  if (!actor) return;
+  const auto = soulAutoReroll(actor);
+  if (!debePreguntarSalvacionMuerte({
+    tipoActor: actor.type, esPJ: esPJ(actor), auto, monedas: soulCoins(actor),
+    tarjeta: true, pifia: !!t.pifia, usada: !!t.usada
+  }) || !decideSoul(actor)) return;
+  ofrecerSoulAMuerte(actor, message).catch(err => console.error(`${MOD} | Moneda Antigua`, err));
 });
 async function ofrecerSoulAMuerte(actor, message) {
   const { DialogV2 } = foundry.applications.api;
   const n = soulCoins(actor);
+  const datos = message.flags?.[MOD]?.tarjeta ?? {};
+  const auto = soulAutoReroll(actor);
+  const texto = auto
+    ? `<b>${actor.name}</b> obtuvo <b>${datos.total ?? (message.rolls ?? []).find(esD20Roll)?.total ?? "un resultado"}</b> en su salvación de muerte. ¿Gastas una Moneda Antigua para repetirla? Puedes buscar otro resultado aunque este no haya fallado.`
+    : `<b>${actor.name}</b> saca un <b>1 natural</b> en la salvación de muerte (dos fallos).`;
   const ok = await DialogV2.confirm({
     window: { title: "¿Usar una Moneda Antigua?", icon: "fa-solid fa-coins" },
-    content: `<div class="ecos-dialogo ecos-soul"><p><b>${actor.name}</b> saca un <b>1 natural</b> en la salvación de muerte (dos fallos).</p><p>Tienes <b>${plural(n, "Moneda Antigua", "Monedas Antiguas")}</b>. ¿Gastas una para repetir la tirada?</p></div>`,
+    content: `<div class="ecos-dialogo ecos-soul"><p>${texto}</p><p>Tienes <b>${plural(n, "Moneda Antigua", "Monedas Antiguas")}</b>.</p></div>`,
     yes: { label: "Sí", icon: "fa-solid fa-check" },
     no: { label: "No", icon: "fa-solid fa-xmark", default: true },
     rejectClose: false
