@@ -42,7 +42,7 @@ export function resolucionTexto(t){
  const sistema=t.item?.system??{},actos=Object.values(sistema.activities??{}),a=actos[0];
  const narracion=textoClaro([t.textoJ,t.texto,t.e].filter(Boolean).join(' '));
  const clausulas=narracion.split(/[.!?;]+/).map(s=>s.trim()).filter(Boolean);
- const patronTiempo=/\b(?:al inicio|al comienzo|al principio|al empezar|al final|al terminar)\s+(?:de\s+)?(?:cada|su|el|tu)\s+(?:turno|asalto)\b|\b(?:cada|por)\s+(?:turno|asalto|minuto|hora|24 horas)\b|\buna vez por asalto\b|\bcada vez que recibe daño\b|\bal recibir daño\b|\bturno siguiente\b|\bturnos siguientes\b/i;
+ const patronTiempo=/\b(?:al inicio|al comienzo|al principio|al empezar|al final|al terminar)\s+(?:de\s+)?(?:cada|su|el|tu|los|del)\s+(?:turno|asalto)\b|\b(?:cada|por)\s+(?:turno|asalto|minuto|hora|24 horas)\b|\buna vez por asalto\b|\bcada vez que recibe daño\b|\bal recibir daño\b|\bturno siguiente\b|\bturnos siguientes\b/i;
  const salvacionSecundaria=/\bsalvaci[oó]n\s+de\s+(?:Fuerza|Destreza|Constitución|Inteligencia|Sabiduría|Carisma)\b/i.test(narracion)
    && !actos.some(x=>x.type==='save');
  const salvacionesRepetidas=/\b(?:repite|repiten|repetir)\b/i.test(narracion)&&/\bsalvaci[oó]n\b/i.test(narracion)
@@ -68,7 +68,7 @@ export function resolucionTexto(t){
  // No inferimos el tipo ni el coste; lo hacemos visible para que el DM lo decida en mesa.
  const repeticionCaracteristica=narracion.match(/\b(?:repite|repiten|repetir)\s+(?:la\s+)?(Fuerza|Destreza|Constitución|Inteligencia|Sabiduría|Carisma|FUE|DES|CON|INT|SAB|CAR)\b/i);
  const repeticionSinMetodo=!!repeticionCaracteristica&&!/\b(?:repite|repiten|repetir)\s+(?:la\s+)?(?:salvación|prueba)\b/i.test(narracion);
- const momentoRepeticionExplicito=/\b(?:al\s+(?:final|inicio|comienzo|principio))\s+(?:de\s+)?(?:su|cada|el|tu|los)\s+(?:turno|asalto)\b/i.test(narracion);
+ const momentoRepeticionExplicito=/\b(?:al\s+(?:final|inicio|comienzo|principio))\s+(?:de\s+)?(?:su|cada|el|tu|los|del)\s+(?:turno|asalto)\b/i.test(narracion);
  const pasosPeriodicos=[];
  if(salvacionesRepetidas)pasosPeriodicos.push('salvaciones repetidas');
  if(danoRecurrente)pasosPeriodicos.push('daño recurrente');
