@@ -15,7 +15,7 @@ export const PACKS = {
 };
 // Incrementar VERSION_IMPORTADOR_PF2E para forzar la reimportación en la siguiente actualización del módulo.
 export const VERSION_DATOS_PF2E = 3;
-export const VERSION_IMPORTADOR_PF2E = 21;
+export const VERSION_IMPORTADOR_PF2E = 22;
 const VERSION_IMPORTADOR = VERSION_IMPORTADOR_PF2E;
 const VERSION_DATOS = VERSION_DATOS_PF2E;
 const CATEGORIA = { general: "Generales", skill: "De habilidad", ancestry: "De ascendencia", class: "De clase" };
@@ -205,6 +205,95 @@ export function aplicarNotasHabilidadPF2eAConfig(config, message, notas) {
   message.data.flavor = [message.data.flavor, html].filter(Boolean).join(" ");
   config.ecosNotasHabilidadPF2eAplicadas = notas.length;
   return true;
+}
+
+/** Lee dados adicionales de ataque desde las dotes que el actor conserva. */
+export function dadosDanoAtaquePF2eDeItems(items) {
+  const resultado = [];
+  for (const item of lista(items)) {
+    if (item?.type !== "feat") continue;
+    const dados = item.flags?.[MOD]?.pf2e?.adaptacion?.dadosDanoAtaquePF2e;
+    for (const dado of (Array.isArray(dados) ? dados : [])) {
+      resultado.push({ ...dado, source: item.name ?? "Dote PF2e" });
+    }
+  }
+  return resultado;
+}
+
+/**
+ * Añade DamageDice estáticos al proceso de daño de una actividad de ataque dnd5e.
+ * El dado extra hereda el tipo físico base cuando PF2e no especifica uno.
+ */
+function selectorDamageDiceAplica(dado, actividad) {
+  const selectores = Array.isArray(dado.selectors) ? dado.selectors : ["strike-damage"];
+  if (selectores.includes("strike-damage")) return true;
+  const tipoAtaque = actividad?.attack?.type?.value ?? actividad?.attack?.type;
+  return (selectores.includes("melee-strike-damage") && tipoAtaque === "melee")
+    || (selectores.includes("ranged-strike-damage") && tipoAtaque === "ranged");
+}
+
+/** Infiere el tamaño del dado base cuando PF2e omite dieSize. */
+function carasDadoBasePF2e(partes) {
+  const formulas = Array.isArray(partes) ? partes : [partes];
+  for (const formula of formulas) {
+    const coincidencia = String(formula ?? "").match(/(?:^|[^\w])(?:\d+)?d(4|6|8|10|12)(?!\d)/i);
+    if (coincidencia) return "d" + coincidencia[1];
+  }
+  return null;
+}
+
+export function aplicarDadosDanoAtaquePF2eAConfig(config) {
+  if (!config || config.ecosDadosDanoPF2eAplicados !== undefined) return 0;
+  const actividad = config.subject;
+  const actor = actividad?.actor;
+  if (actividad?.type !== "attack" || !actor || !Array.isArray(config.rolls) || !config.rolls.length) return 0;
+
+  const dados = dadosDanoAtaquePF2eDeItems(actor.items).filter(dado => selectorDamageDiceAplica(dado, actividad));
+  if (!dados.length) {
+    config.ecosDadosDanoPF2eAplicados = 0;
+    return 0;
+  }
+
+  const tiposFisicos = new Set(["bludgeoning", "piercing", "slashing"]);
+  const baseFisica = config.rolls.find(roll => {
+    const tipos = Array.isArray(roll?.options?.types) ? roll.options.types : [];
+    return tipos.some(tipo => tiposFisicos.has(tipo)) || tiposFisicos.has(roll?.options?.type);
+  });
+  const base = baseFisica ?? config.rolls.find(roll => roll?.data && roll?.options?.type);
+  if (!base?.data) {
+    config.ecosDadosDanoPF2eAplicados = 0;
+    return 0;
+  }
+
+  const esCritico = config.isCritical === true
+    || config.rolls.some(roll => roll?.options?.isCritical === true);
+  const clonar = globalThis.foundry?.utils?.deepClone
+    ?? (valor => JSON.parse(JSON.stringify(valor)));
+  let aplicados = 0;
+  for (const dado of dados) {
+    if (dado.critical === true && !esCritico) continue;
+    const tipo = dado.damageType ?? base.options?.type
+      ?? (Array.isArray(base.options?.types) ? base.options.types[0] : null);
+    const caras = dado.dieSize ?? carasDadoBasePF2e(base.parts);
+    if (!tipo || !caras) continue;
+
+    const data = clonar(base.data);
+    data.roll ??= {};
+    data.roll.damage ??= {};
+    data.roll.damage.type = tipo;
+    const propiedades = Array.isArray(base.options?.properties) ? [...base.options.properties] : [];
+    const options = { type: tipo, types: [tipo], properties: propiedades };
+    // PF2e critical=true solo entra en críticos y no se duplica; critical=false entra siempre y no se duplica.
+    if (dado.critical === true || dado.critical === false) options.isCritical = false;
+    config.rolls.push({
+      data,
+      parts: [dado.diceNumber + caras],
+      options
+    });
+    aplicados++;
+  }
+  config.ecosDadosDanoPF2eAplicados = aplicados;
+  return aplicados;
 }
 
 export function bonoTipadoHabilidadPF2e(actor, skillId) {
@@ -597,6 +686,77 @@ function prepararNotaHabilidadPF2e(regla) {
   return { notas: [{ title: titulo || null, text: texto, skills: [...habilidades] }], pendientes };
 }
 
+/** Adapta DamageDice fijos, incondicionales y compatibles con ataques D&D. */
+function prepararDadosDanoAtaquePF2e(regla) {
+  const pendientes = [];
+  const selectores = selectoresPF2e(regla).map(x => String(x ?? "").toLowerCase());
+  const selectoresCompatibles = new Set(["strike-damage", "melee-strike-damage", "ranged-strike-damage"]);
+  if (!selectores.length || selectores.some(selector => !selectoresCompatibles.has(selector))) {
+    pendientes.push("DamageDice PF2e con selector distinto de strike-damage/melee-strike-damage/ranged-strike-damage: requiere adaptar la actividad concreta.");
+    return { dados: [], pendientes };
+  }
+  if (regla?.battleForm === true) {
+    pendientes.push("DamageDice PF2e exclusivo de forma de batalla: requiere una transformación D&D específica.");
+    return { dados: [], pendientes };
+  }
+  if (regla?.override) {
+    pendientes.push("DamageDice PF2e con override del dado base: no se altera el daño original del arma automáticamente.");
+    return { dados: [], pendientes };
+  }
+  if (Array.isArray(regla?.tags) && regla.tags.length) {
+    pendientes.push("DamageDice PF2e con tags: sus interacciones con otras reglas de daño requieren una adaptación contextual.");
+    return { dados: [], pendientes };
+  }
+  const critico = regla?.critical ?? null;
+  if (critico !== null && typeof critico !== "boolean") {
+    pendientes.push("DamageDice PF2e con valor critical no booleano: requiere una adaptación contextual.");
+    return { dados: [], pendientes };
+  }
+
+  const numero = numeroPF2e(regla?.diceNumber);
+  const carasFuente = regla?.dieSize === undefined || regla.dieSize === null || regla.dieSize === ""
+    ? null : String(regla.dieSize).toLowerCase();
+  if (!Number.isInteger(numero) || numero < 1 || numero > 10 ||
+      (carasFuente !== null && !["d4", "d6", "d8", "d10", "d12"].includes(carasFuente))) {
+    pendientes.push("DamageDice PF2e con cantidad o tamaño de dado dinámico/no admitido: requiere una fórmula D&D específica.");
+    return { dados: [], pendientes };
+  }
+
+  const tipoFuente = regla?.damageType === undefined || regla.damageType === null || regla.damageType === ""
+    ? null : String(regla.damageType).toLowerCase();
+  const tipoDnd = tipoFuente === null ? null : DANOS_STRIKE_PF2E_DND[tipoFuente];
+  if (tipoFuente !== null && !tipoDnd) {
+    pendientes.push("DamageDice PF2e con tipo de daño sin equivalencia directa en D&D: " + tipoFuente + ".");
+    return { dados: [], pendientes };
+  }
+
+  const categoria = regla?.category ?? null;
+  if (categoria === "persistent" || categoria === "splash") {
+    pendientes.push("DamageDice PF2e de categoría " + categoria + ": D&D requiere automatizar la aplicación persistente/área por separado.");
+    return { dados: [], pendientes };
+  }
+  if (categoria !== null && categoria !== "precision") {
+    pendientes.push("DamageDice PF2e con categoría no reconocida: requiere adaptar la categoría de daño.");
+    return { dados: [], pendientes };
+  }
+
+  if (categoria === "precision") {
+    pendientes.push("Daño de precisión PF2e: los dados se añaden al daño del ataque, pero D&D no conserva una categoría independiente de precisión ni sus inmunidades.");
+  }
+
+  return {
+    dados: [{
+      diceNumber: numero,
+      dieSize: carasFuente,
+      damageType: tipoDnd,
+      category: categoria,
+      critical: critico,
+      selectors: selectores
+    }],
+    pendientes
+  };
+}
+
 /** Traduce únicamente reglas pasivas cuyo significado se puede conservar en D&D. */
 export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e = globalThis.game?.system?.version ?? "6.0.6") {
   const cambios = new Map();
@@ -610,6 +770,7 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
   const inmunidadesPF2e = [];
   const modificadoresTipadosHabilidadPF2e = [];
   const notasHabilidadPF2e = [];
+  const dadosDanoAtaquePF2e = [];
   const sumar = (key, mode, value) => {
     const id = key + "|" + mode;
     const previo = cambios.get(id);
@@ -624,7 +785,7 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
   const pendiente = mensaje => pendientes.push(mensaje);
 
   if (!Array.isArray(reglas) || reglas.length === 0) {
-    return { cambios: [], automaticos, pendientes: ["La fuente no contiene Rule Elements que se puedan automatizar con seguridad."], strikes, curacionRapida, improvisacionNoEntrenada, resistenciasPF2e, debilidadesPF2e, inmunidadesPF2e, modificadoresTipadosHabilidadPF2e, notasHabilidadPF2e };
+    return { cambios: [], automaticos, pendientes: ["La fuente no contiene Rule Elements que se puedan automatizar con seguridad."], strikes, curacionRapida, improvisacionNoEntrenada, resistenciasPF2e, debilidadesPF2e, inmunidadesPF2e, modificadoresTipadosHabilidadPF2e, notasHabilidadPF2e, dadosDanoAtaquePF2e };
   }
 
   for (const regla of reglas) {
@@ -654,6 +815,18 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
         notasHabilidadPF2e.push(...resultadoNota.notas);
         automaticos.push(...resultadoNota.notas.map(n =>
           "Nota complementaria en pruebas de habilidad" + (n.title ? ": " + n.title : "")
+        ));
+      }
+      continue;
+    }
+
+    if (key === "DamageDice") {
+      const resultadoDados = prepararDadosDanoAtaquePF2e(regla);
+      for (const mensaje of resultadoDados.pendientes) pendiente(mensaje);
+      if (resultadoDados.dados.length) {
+        dadosDanoAtaquePF2e.push(...resultadoDados.dados);
+        automaticos.push(...resultadoDados.dados.map(d =>
+          d.diceNumber + d.dieSize + " adicional" + (d.damageType ? " de " + d.damageType : " del tipo de daño del ataque")
         ));
       }
       continue;
@@ -893,7 +1066,8 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
     debilidadesPF2e: [...new Map(debilidadesPF2e.map(d => [d.type, d])).values()],
     inmunidadesPF2e: [...new Map(inmunidadesPF2e.map(i => [i.type, i])).values()],
     modificadoresTipadosHabilidadPF2e,
-    notasHabilidadPF2e
+    notasHabilidadPF2e,
+    dadosDanoAtaquePF2e
   };
 }
 
@@ -1033,6 +1207,7 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
         inmunidadesPF2e: motorBase.inmunidadesPF2e,
         modificadoresTipadosHabilidadPF2e: motorBase.modificadoresTipadosHabilidadPF2e,
         notasHabilidadPF2e: motorBase.notasHabilidadPF2e,
+        dadosDanoAtaquePF2e: motorBase.dadosDanoAtaquePF2e,
         pendientes: [
           ...motorBase.pendientes.filter(p => !p.startsWith("La fuente no contiene Rule Elements")),
           ...recetaTexto.pendientes
@@ -1093,6 +1268,7 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
   adaptacion.inmunidadesPF2e = motor.inmunidadesPF2e ?? [];
   adaptacion.modificadoresTipadosHabilidadPF2e = motor.modificadoresTipadosHabilidadPF2e ?? [];
   adaptacion.notasHabilidadPF2e = motor.notasHabilidadPF2e ?? [];
+  adaptacion.dadosDanoAtaquePF2e = motor.dadosDanoAtaquePF2e ?? [];
   adaptacion.pendientes = [...new Set([...antiguasPendientes, ...motor.pendientes])];
   adaptacion.versionMotor = VERSION_IMPORTADOR_PF2E;
   const tieneEfectosAutomaticos = motor.cambios.length > 0
@@ -1103,7 +1279,8 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
     || adaptacion.debilidadesPF2e.length > 0
     || adaptacion.inmunidadesPF2e.length > 0
     || adaptacion.modificadoresTipadosHabilidadPF2e.length > 0
-    || adaptacion.notasHabilidadPF2e.length > 0;
+    || adaptacion.notasHabilidadPF2e.length > 0
+    || adaptacion.dadosDanoAtaquePF2e.length > 0;
   adaptacion.estado = tieneEfectosAutomaticos
     ? (adaptacion.pendientes.length ? "parcial" : "automatica")
     : "manual";
@@ -1151,7 +1328,8 @@ export function resumenAdaptacionDotesPF2e(documentos) {
     dotesConDebilidadPlana: 0,
     dotesConInmunidadDano: 0,
     dotesConBonosTipadosHabilidad: 0,
-    dotesConNotasHabilidad: 0
+    dotesConNotasHabilidad: 0,
+    dotesConDadosDanoAtaque: 0
   };
   for (const documento of lista(documentos)) {
     if (documento?.type !== "feat") continue;
@@ -1170,6 +1348,7 @@ export function resumenAdaptacionDotesPF2e(documentos) {
     if (Array.isArray(adaptacion?.inmunidadesPF2e) && adaptacion.inmunidadesPF2e.length) resumen.dotesConInmunidadDano++;
     if (Array.isArray(adaptacion?.modificadoresTipadosHabilidadPF2e) && adaptacion.modificadoresTipadosHabilidadPF2e.length) resumen.dotesConBonosTipadosHabilidad++;
     if (Array.isArray(adaptacion?.notasHabilidadPF2e) && adaptacion.notasHabilidadPF2e.length) resumen.dotesConNotasHabilidad++;
+    if (Array.isArray(adaptacion?.dadosDanoAtaquePF2e) && adaptacion.dadosDanoAtaquePF2e.length) resumen.dotesConDadosDanoAtaque++;
   }
   return resumen;
 }
@@ -1451,6 +1630,17 @@ if (globalThis.Hooks) {
   Hooks.on("dnd5e.preRollSkillV2", aplicarBonosTipadosEnTirada);
   Hooks.on("dnd5e.preRollSkill", aplicarNotasHabilidadEnTirada);
   Hooks.on("dnd5e.preRollSkillV2", aplicarNotasHabilidadEnTirada);
+
+  const aplicarDadosDanoPF2eEnTirada = config => {
+    try {
+      aplicarDadosDanoAtaquePF2eAConfig(config);
+    } catch (error) {
+      console.error(MOD + " | DamageDice PF2e", error);
+    }
+  };
+  Hooks.on("dnd5e.preRollDamage", aplicarDadosDanoPF2eEnTirada);
+  Hooks.on("dnd5e.preRollDamageV2", aplicarDadosDanoPF2eEnTirada);
+
 
   // PF2e resuelve inmunidad → debilidad → resistencia en cada instancia tipada.
   Hooks.on("dnd5e.preCalculateDamage", (actor, damages, options) => {
