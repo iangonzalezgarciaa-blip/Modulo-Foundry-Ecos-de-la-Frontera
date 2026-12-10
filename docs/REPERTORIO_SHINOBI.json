@@ -1,7 +1,7 @@
 {
   "base": 401,
-  "total": 925,
-  "nuevas": 353,
+  "total": 930,
+  "nuevas": 358,
   "ramas": [
     {
       "id": "forma",
@@ -66,8 +66,8 @@
     {
       "id": "sangre",
       "nombre": "Sangre",
-      "total": 64,
-      "nuevas": 34
+      "total": 69,
+      "nuevas": 39
     },
     {
       "id": "umbral",
@@ -2565,6 +2565,41 @@
       "pagina": 18,
       "rama": "cuerpo",
       "grado": 5
+    },
+    {
+      "id": "sangre-senju-semilla",
+      "referencia": "Mokuton · brote de madera",
+      "pagina": 17,
+      "rama": "sangre",
+      "grado": 0
+    },
+    {
+      "id": "sangre-senju-muro-corteza",
+      "referencia": "Mokuton · defensa de madera",
+      "pagina": 17,
+      "rama": "sangre",
+      "grado": 1
+    },
+    {
+      "id": "sangre-senju-raices-presa",
+      "referencia": "Mokuton · Jubaku",
+      "pagina": 17,
+      "rama": "sangre",
+      "grado": 2
+    },
+    {
+      "id": "sangre-senju-lianas",
+      "referencia": "Mokuton · red de enredaderas",
+      "pagina": 17,
+      "rama": "sangre",
+      "grado": 4
+    },
+    {
+      "id": "sangre-senju-bosque-profundo",
+      "referencia": "Mokuton · Jukai Kōtan superior",
+      "pagina": 37,
+      "rama": "sangre",
+      "grado": 9
     }
   ]
 }
