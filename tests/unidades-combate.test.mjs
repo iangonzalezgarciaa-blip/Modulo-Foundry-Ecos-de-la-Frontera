@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalizarUnidades, asignarMiembros, quitarMiembro, resumenIniciativa, firmaActividadAtaque, buscarActividadAtaque, combatientesBloqueadosEnRonda, unidadesUsadasEnRonda, actorPuedeAtacar, resolverImpactoAtaque, planCierreTurnoUnidad } from "../scripts/unidades-combate.js";
+import { normalizarUnidades, asignarMiembros, validarSeleccionEscuadra, quitarMiembros, quitarMiembro, resumenIniciativa, firmaActividadAtaque, buscarActividadAtaque, combatientesBloqueadosEnRonda, unidadesUsadasEnRonda, actorPuedeAtacar, resolverImpactoAtaque, planCierreTurnoUnidad } from "../scripts/unidades-combate.js";
 
 const a = "Scene.escena1.Token.a";
 const b = "Scene.escena1.Token.b";
@@ -31,6 +31,47 @@ test("la normalización corrige una pertenencia duplicada entre escuadras y un l
   ]);
   assert.equal(r[0].lider, a);
   assert.deepEqual(r[1].miembros, [c]);
+});
+
+
+test("la selección múltiple valida todos los tokens, elimina duplicados y rechaza una selección mixta", () => {
+  const npcA = { uuid: a, name: "Guardia A", parent: { id: "escena1" }, actor: { type: "npc" } };
+  const npcB = { uuid: b, name: "Guardia B", parent: { id: "escena1" }, actor: { type: "npc" } };
+  const pj = { uuid: c, name: "Claudia", parent: { id: "escena1" }, actor: { type: "character" } };
+  const fuera = { uuid: "Scene.otra.Token.x", name: "Otro token", parent: { id: "otra" }, actor: { type: "npc" } };
+  const r = validarSeleccionEscuadra([{ document: npcA }, { document: npcB }, npcA, pj, fuera], "escena1");
+  assert.deepEqual(r.docs.map(doc => doc.uuid), [a, b]);
+  assert.deepEqual(r.invalidos, ["Claudia", "Otro token"]);
+});
+
+test("retirar una selección de varias escuadras promueve líderes y no deja membresías duplicadas", () => {
+  const base = [
+    { id: "A", nombre: "A", lider: a, miembros: [a, b] },
+    { id: "B", nombre: "B", lider: c, miembros: [c] }
+  ];
+  const r = quitarMiembros(base, [a, c]);
+  assert.deepEqual(r.find(u => u.id === "A").miembros, [b]);
+  assert.equal(r.find(u => u.id === "A").lider, b);
+  assert.deepEqual(r.find(u => u.id === "B").miembros, []);
+  assert.equal(r.find(u => u.id === "B").lider, "");
+});
+
+test("asignar un grupo completo mueve todos sus miembros en una sola operación", () => {
+  const base = [
+    { id: "A", nombre: "A", lider: a, miembros: [a, b] },
+    { id: "B", nombre: "B", lider: c, miembros: [c] },
+    { id: "C", nombre: "C", miembros: [] }
+  ];
+  const seleccion = validarSeleccionEscuadra([
+    { document: { uuid: a, parent: { id: "escena1" }, actor: { type: "npc" } } },
+    { document: { uuid: b, parent: { id: "escena1" }, actor: { type: "npc" } } },
+    { document: { uuid: c, parent: { id: "escena1" }, actor: { type: "npc" } } }
+  ], "escena1");
+  const r = asignarMiembros(base, "C", seleccion.docs.map(doc => doc.uuid));
+  assert.deepEqual(r.find(u => u.id === "A").miembros, []);
+  assert.deepEqual(r.find(u => u.id === "B").miembros, []);
+  assert.deepEqual(r.find(u => u.id === "C").miembros, [a, b, c]);
+  assert.equal(r.flatMap(u => u.miembros).length, 3);
 });
 
 test("quitar al líder promueve al siguiente integrante; quitar el último deja la unidad vacía", () => {
