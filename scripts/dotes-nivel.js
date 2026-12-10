@@ -165,6 +165,16 @@ export function evaluarDote(f = {}, hueco = null, ctx = {}) {
   motivos.push(...r.faltan.map(x => `te falta ${x}`));
   return { ok: !motivos.length, fuera: false, motivos, dudas: r.dudas };
 }
+/** Solo una dote sin dudas ni requisitos incumplidos se puede tomar directamente por un jugador. */
+export function puedeTomarDoteComoJugador(evaluacion = {}) {
+  return Boolean(
+    !evaluacion.fuera
+    && evaluacion.ok
+    && !(evaluacion.motivos ?? []).length
+    && !(evaluacion.dudas ?? []).length
+  );
+}
+
 /** Linajes: los propios de la especie y los versátiles con compatibilidad expresa. Puro. */
 export function evaluarHerencia(f = {}, ctx = {}) {
   if (ctx.tomadas?.has?.(f.id)) return { ok: false, fuera: true, motivos: [], dudas: [] };
@@ -286,12 +296,16 @@ function claseSelector() {
     async _prepareContext() { return { filas: this.filas() }; }
     async _renderHTML({ filas }) {
       const gm = game.user.isGM, libre = !this.hueco;
-      const fila = ({ e, ev }) => `<li class="ecos-sd-fila ${ev.ok ? "ok" : "no"} ${this.sel === e._id ? "sel" : ""}" data-id="${e._id}" data-texto="${esc(sinTildes(`${e.name} ${e.f.nombre ?? ""} ${e.req}`))}">
+      const fila = ({ e, ev }) => {
+        const puedeTomar = puedeTomarDoteComoJugador(ev);
+        const nombreBoton = puedeTomar ? "Tomar" : gm ? "Tomar igual" : ev.dudas?.length ? "Lo confirma el DM" : "No aún";
+        return `<li class="ecos-sd-fila ${ev.ok ? "ok" : "no"} ${this.sel === e._id ? "sel" : ""}" data-id="${e._id}" data-texto="${esc(sinTildes(`${e.name} ${e.f.nombre ?? ""} ${e.req}`))}">
         <img src="${esc(e.img || "icons/svg/book.svg")}" loading="lazy" alt="">
         <div class="ecos-sd-info" data-sd="ver"><b>${esc(e.name)}</b><span class="ecos-sd-meta">${esc(metaDote(e.f))}</span>
           ${e.req ? `<small>Requisitos: ${esc(e.req)}</small>` : ""}${ev.motivos.length ? `<small class="ecos-sd-falta">${esc(ev.motivos.join(" · "))}</small>` : ""}
           ${ev.dudas.length ? `<small class="ecos-sd-duda">Lo confirma el DM: ${esc(e.req || ev.dudas.join("; "))}</small>` : ""}</div>
-        <button type="button" data-sd="tomar" ${ev.ok || gm ? "" : "disabled"}>${ev.ok ? "Tomar" : gm ? "Tomar igual" : "No aún"}</button></li>`;
+        <button type="button" data-sd="tomar" ${puedeTomar || gm ? "" : "disabled"}>${nombreBoton}</button></li>`;
+      };
       const cats = `<select name="cat"><option value="">Todas las categorías</option>${["class", "ancestry", "skill", "general"].map(c => `<option value="${c}" ${this.f.cat === c ? "selected" : ""}>${NOMBRE_CAT[c]}</option>`).join("")}</select>
         <label>Hasta nivel <input type="number" name="nivel" min="1" max="20" value="${esc(this.f.nivel)}" style="width:4em"></label>`;
       return `<div class="ecos-sd">
@@ -362,6 +376,21 @@ export async function tomarDote(actor, hueco, entrada, { tipo = "dotes" } = {}) 
   if (hueco && itemsPorHueco(actor).has(hueco.clave)) { ui.notifications.warn("Ese hueco ya tiene una dote: quítala primero."); return null; }
   const doc = await game.packs.get(`world.${PACKS[tipo].name}`)?.getDocument(entrada._id);
   if (!doc) { ui.notifications.warn("No encontré esa dote en el compendio."); return null; }
+  // La asignación se vuelve a validar al guardar: no dependemos solo del filtro visual del selector.
+  if (hueco && !game.user.isGM) {
+    const conocidas = await conocidasPF2e();
+    const ctx = contextoDe(actor, { conocidas, raras: leer("dotesRaras", false) });
+    const meta = doc.flags?.[MOD]?.pf2e ?? {};
+    const ev = hueco.cat === "herencia" ? evaluarHerencia(meta, ctx) : evaluarDote(meta, hueco, ctx);
+    if (!puedeTomarDoteComoJugador(ev)) {
+      const detalle = [...(ev.motivos ?? []), ...(ev.dudas ?? [])].join(" · ")
+        || "La opción no corresponde a la especie o al hueco seleccionado.";
+      ui.notifications.warn(ev.dudas?.length
+        ? `Requiere confirmación del DM: ${detalle}`
+        : `No puedes tomar esta opción: ${detalle}`);
+      return null;
+    }
+  }
   const data = game.items.fromCompendium(doc, { clearFolder: true });
   foundry.utils.setProperty(data, `flags.${MOD}.huecoDote`, hueco?.clave ?? null);
   foundry.utils.setProperty(data, `flags.${MOD}.dotePF2e`, { por: game.user.id, fecha: Date.now() });
