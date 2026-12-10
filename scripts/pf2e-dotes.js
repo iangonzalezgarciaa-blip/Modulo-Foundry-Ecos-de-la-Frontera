@@ -15,7 +15,7 @@ export const PACKS = {
 };
 // Incrementar VERSION_IMPORTADOR_PF2E para forzar la reimportación en la siguiente actualización del módulo.
 export const VERSION_DATOS_PF2E = 3;
-export const VERSION_IMPORTADOR_PF2E = 10;
+export const VERSION_IMPORTADOR_PF2E = 11;
 const VERSION_IMPORTADOR = VERSION_IMPORTADOR_PF2E;
 const VERSION_DATOS = VERSION_DATOS_PF2E;
 const CATEGORIA = { general: "Generales", skill: "De habilidad", ancestry: "De ascendencia", class: "De clase" };
@@ -525,13 +525,14 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
   adaptacion.automaticos = motor.automaticos;
   adaptacion.pendientes = [...new Set([...antiguasPendientes, ...motor.pendientes])];
   adaptacion.versionMotor = VERSION_IMPORTADOR_PF2E;
-  adaptacion.estado = motor.cambios.length
+  const tieneEfectosAutomaticos = motor.cambios.length > 0 || (motor.strikes?.length ?? 0) > 0;
+  adaptacion.estado = tieneEfectosAutomaticos
     ? (adaptacion.pendientes.length ? "parcial" : "automatica")
     : "manual";
 
   const descripcion = clon.system?.description?.value;
   if (typeof descripcion === "string") {
-    const estado = motor.cambios.length
+    const estado = tieneEfectosAutomaticos
       ? (adaptacion.pendientes.length
         ? "Foundry aplica automáticamente solo: " + motor.automaticos.join("; ") + ". El DM todavía debe resolver: " + adaptacion.pendientes.join("; ") + ". "
         : "Foundry aplica automáticamente: " + motor.automaticos.join("; ") + ". ")
