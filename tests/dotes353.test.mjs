@@ -55,6 +55,23 @@ test('3.53 · requisitos: competencia, pericia, nivel, característica y dotes p
   assert.deepEqual(D.revisarRequisitos({ otros: ['spirit instinct'] }, ctx).dudas, ['spirit instinct']);
 });
 
+test('3.93 · un requisito no reconocido requiere confirmación del DM y no permite tomar la dote', () => {
+  const ctx = { nivel: 8, clases: { fighter: 8 }, ascendencias: ['elf'], tomadas: new Set(), pericias: {}, car: {},
+    conocidas: new Map(), dotesTomadas: new Set() };
+  const dudosa = D.evaluarDote({
+    id: 'dudosa', categoria: 'general', nivel: 1, req: { otros: ['spirit instinct'] }
+  }, { cat: 'general', nivel: 3 }, ctx);
+  const valida = D.evaluarDote({
+    id: 'limpia', categoria: 'general', nivel: 1, req: {}
+  }, { cat: 'general', nivel: 3 }, ctx);
+  assert.equal(dudosa.ok, true);
+  assert.deepEqual(dudosa.dudas, ['spirit instinct']);
+  assert.equal(D.puedeTomarDoteComoJugador(dudosa), false);
+  assert.equal(D.puedeTomarDoteComoJugador(valida), true);
+  assert.equal(D.puedeTomarDoteComoJugador({ ...valida, motivos: ['te falta competencia'] }), false);
+  assert.equal(D.puedeTomarDoteComoJugador({ ...valida, fuera: true }), false);
+});
+
 test('3.53 · cada hueco filtra por categoría, clase, ascendencia y nivel', () => {
   const ctx = { nivel: 6, clases: { fighter: 6 }, ascendencias: ['elf'], tomadas: new Set(['ya']), pericias: {}, car: {} };
   const clase = { id: 'a', categoria: 'class', clase: ['fighter'], nivel: 4, req: {} };
