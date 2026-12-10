@@ -15,7 +15,7 @@ export const PACKS = {
 };
 // Incrementar VERSION_IMPORTADOR_PF2E para forzar la reimportación en la siguiente actualización del módulo.
 export const VERSION_DATOS_PF2E = 3;
-export const VERSION_IMPORTADOR_PF2E = 11;
+export const VERSION_IMPORTADOR_PF2E = 12;
 const VERSION_IMPORTADOR = VERSION_IMPORTADOR_PF2E;
 const VERSION_DATOS = VERSION_DATOS_PF2E;
 const CATEGORIA = { general: "Generales", skill: "De habilidad", ancestry: "De ascendencia", class: "De clase" };
@@ -178,7 +178,11 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
       continue;
     }
     if (tienePredicadoPF2e(regla)) {
-      pendiente("Regla PF2e " + key + " condicionada por predicados PF2e: requiere una adaptación contextual.");
+      if (key === "Strike") {
+        pendiente("Strike PF2e condicionado por predicados: el ataque solo existe bajo una condición PF2e que debe rediseñarse expresamente para D&D.");
+      } else {
+        pendiente("Regla PF2e " + key + " condicionada por predicados PF2e: requiere una adaptación contextual.");
+      }
       continue;
     }
 
