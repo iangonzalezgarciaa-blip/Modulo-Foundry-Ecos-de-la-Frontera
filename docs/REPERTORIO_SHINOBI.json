@@ -1,7 +1,7 @@
 {
   "base": 401,
-  "total": 930,
-  "nuevas": 358,
+  "total": 969,
+  "nuevas": 397,
   "ramas": [
     {
       "id": "forma",
@@ -24,8 +24,8 @@
     {
       "id": "mirada",
       "nombre": "Mirada",
-      "total": 60,
-      "nuevas": 33
+      "total": 77,
+      "nuevas": 50
     },
     {
       "id": "sello",
@@ -66,8 +66,8 @@
     {
       "id": "sangre",
       "nombre": "Sangre",
-      "total": 69,
-      "nuevas": 39
+      "total": 91,
+      "nuevas": 61
     },
     {
       "id": "umbral",
@@ -2598,6 +2598,279 @@
       "id": "sangre-senju-bosque-profundo",
       "referencia": "Mokuton · Jukai Kōtan superior",
       "pagina": 37,
+      "rama": "sangre",
+      "grado": 9
+    },
+    {
+      "id": "sangre-vapor-bruma",
+      "referencia": "Futton · Boil Release",
+      "pagina": 12,
+      "rama": "sangre",
+      "grado": 4
+    },
+    {
+      "id": "sangre-oscuridad-absorcion",
+      "referencia": "Meiton · Dark Release",
+      "pagina": 12,
+      "rama": "sangre",
+      "grado": 5
+    },
+    {
+      "id": "sangre-hielo-espejo",
+      "referencia": "Hyōton · Ice Release",
+      "pagina": 13,
+      "rama": "sangre",
+      "grado": 4
+    },
+    {
+      "id": "sangre-barro-prision",
+      "referencia": "Deiton · Mud Release",
+      "pagina": 13,
+      "rama": "sangre",
+      "grado": 3
+    },
+    {
+      "id": "sangre-acero-coraza",
+      "referencia": "Kōton · Steel Release",
+      "pagina": 13,
+      "rama": "sangre",
+      "grado": 4
+    },
+    {
+      "id": "sangre-velocidad-impulso",
+      "referencia": "Jinton · Swift Release (迅遁)",
+      "pagina": 14,
+      "rama": "sangre",
+      "grado": 3
+    },
+    {
+      "id": "sangre-tifon-vortice",
+      "referencia": "Taiton · Typhoon Release",
+      "pagina": 14,
+      "rama": "sangre",
+      "grado": 4
+    },
+    {
+      "id": "sangre-tormenta-arco",
+      "referencia": "Ranton · Storm Release",
+      "pagina": 14,
+      "rama": "sangre",
+      "grado": 5
+    },
+    {
+      "id": "sangre-yoton-erupcion",
+      "referencia": "Yōton · Lava Release",
+      "pagina": 17,
+      "rama": "sangre",
+      "grado": 5
+    },
+    {
+      "id": "mirada-sharingan-abrir",
+      "referencia": "Sharingan",
+      "pagina": 23,
+      "rama": "mirada",
+      "grado": 0
+    },
+    {
+      "id": "mirada-sharingan-copiar",
+      "referencia": "Sharingan",
+      "pagina": 23,
+      "rama": "mirada",
+      "grado": 3
+    },
+    {
+      "id": "mirada-sharingan-prever",
+      "referencia": "Sharingan",
+      "pagina": 23,
+      "rama": "mirada",
+      "grado": 5
+    },
+    {
+      "id": "mirada-sharingan-amaterasu",
+      "referencia": "Mangekyō Sharingan",
+      "pagina": 23,
+      "rama": "mirada",
+      "grado": 7
+    },
+    {
+      "id": "mirada-sharingan-tsukuyomi",
+      "referencia": "Mangekyō Sharingan",
+      "pagina": 23,
+      "rama": "mirada",
+      "grado": 7
+    },
+    {
+      "id": "mirada-sharingan-susanoo",
+      "referencia": "Mangekyō Sharingan",
+      "pagina": 23,
+      "rama": "mirada",
+      "grado": 8
+    },
+    {
+      "id": "mirada-byakugan-abrir",
+      "referencia": "Byakugan",
+      "pagina": 24,
+      "rama": "mirada",
+      "grado": 0
+    },
+    {
+      "id": "mirada-byakugan-palma",
+      "referencia": "Jūken",
+      "pagina": 24,
+      "rama": "mirada",
+      "grado": 3
+    },
+    {
+      "id": "mirada-jogan-abrir",
+      "referencia": "Jōgan",
+      "pagina": 42,
+      "rama": "mirada",
+      "grado": 0
+    },
+    {
+      "id": "mirada-jogan-umbral",
+      "referencia": "Jōgan",
+      "pagina": 42,
+      "rama": "mirada",
+      "grado": 5
+    },
+    {
+      "id": "mirada-kokugan-abrir",
+      "referencia": "Kokugan",
+      "pagina": 42,
+      "rama": "mirada",
+      "grado": 0
+    },
+    {
+      "id": "mirada-kokugan-sukunahikona",
+      "referencia": "Sukunahikona",
+      "pagina": 42,
+      "rama": "mirada",
+      "grado": 6
+    },
+    {
+      "id": "sangre-kurama-ilusion",
+      "referencia": "Genjutsu hereditario del clan Kurama",
+      "pagina": 19,
+      "rama": "sangre",
+      "grado": 5
+    },
+    {
+      "id": "mirada-brasa-vision",
+      "referencia": "Dōjutsu de Ranmaru",
+      "pagina": 25,
+      "rama": "mirada",
+      "grado": 2
+    },
+    {
+      "id": "sangre-rinha-absorcion",
+      "referencia": "Kekkei Genkai del clan Rinha",
+      "pagina": 44,
+      "rama": "sangre",
+      "grado": 4
+    },
+    {
+      "id": "sangre-ryuzetsu-renacimiento",
+      "referencia": "Kekkei Genkai de Ryūzetsu",
+      "pagina": 44,
+      "rama": "sangre",
+      "grado": 9
+    },
+    {
+      "id": "mirada-senrigan-abrir",
+      "referencia": "Senrigan",
+      "pagina": 42,
+      "rama": "mirada",
+      "grado": 0
+    },
+    {
+      "id": "mirada-senrigan-vision",
+      "referencia": "Senrigan",
+      "pagina": 42,
+      "rama": "mirada",
+      "grado": 5
+    },
+    {
+      "id": "mirada-tensigan-abrir",
+      "referencia": "Tenseigan",
+      "pagina": 42,
+      "rama": "mirada",
+      "grado": 0
+    },
+    {
+      "id": "mirada-tensigan-manto",
+      "referencia": "Tenseigan",
+      "pagina": 42,
+      "rama": "mirada",
+      "grado": 9
+    },
+    {
+      "id": "sangre-kaguya-sauce",
+      "referencia": "Movimiento del clan Kaguya",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 3
+    },
+    {
+      "id": "sangre-kaguya-camelia",
+      "referencia": "Movimiento del clan Kaguya",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 4
+    },
+    {
+      "id": "sangre-kaguya-alerce",
+      "referencia": "Movimiento del clan Kaguya",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 6
+    },
+    {
+      "id": "sangre-kaguya-clematide",
+      "referencia": "Movimiento del clan Kaguya",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 7
+    },
+    {
+      "id": "sangre-yanaru-vinculo",
+      "referencia": "Kekkei Genkai de Yanaru",
+      "pagina": 44,
+      "rama": "sangre",
+      "grado": 3
+    },
+    {
+      "id": "sangre-jiton-atraer",
+      "referencia": "Jiton · Magnet Release",
+      "pagina": 14,
+      "rama": "sangre",
+      "grado": 3
+    },
+    {
+      "id": "sangre-jiton-manto",
+      "referencia": "Jiton · Magnet Release",
+      "pagina": 14,
+      "rama": "sangre",
+      "grado": 4
+    },
+    {
+      "id": "sangre-jiton-espinas",
+      "referencia": "Jiton · Magnet Release",
+      "pagina": 14,
+      "rama": "sangre",
+      "grado": 6
+    },
+    {
+      "id": "sangre-shakuton-esferas",
+      "referencia": "Shakuton · Scorch Release",
+      "pagina": 14,
+      "rama": "sangre",
+      "grado": 5
+    },
+    {
+      "id": "sangre-jinton-prisma",
+      "referencia": "Jinton · Elemento Polvo",
+      "pagina": 42,
       "rama": "sangre",
       "grado": 9
     }
