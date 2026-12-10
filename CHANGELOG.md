@@ -1,3 +1,9 @@
+## 3.90.1 — 2026-12-10
+
+- **Corrección de compatibilidad con dnd5e 6.0.6:** el motor usa las rutas modernas `.roll.bonus`, `movement.speeds` y `senses.ranges` desde D&D5e 6.0, no solo desde 6.1. Las rutas anteriores se mantienen para dnd5e 5.2.x.
+- Se agregan pruebas específicas de 6.0.6 para bonificadores de habilidades, salvaciones globales y por característica, iniciativa, velocidad y visión en la oscuridad. El motor runtime se incrementa a 6 y fuerza la reimportación de compendios al actualizar el módulo.
+- El formato de exportación local permanece en v3: no hace falta regenerar los JSON de PF2e que ya están en la carpeta Data.
+
 ## 3.90.0 — 2026-12-10
 
 - **Adaptador PF2e→D&D 5e, exportación local v3 y motor runtime v4:** las reglas de adaptación se recalculan al importar los compendios. Una nueva versión del módulo puede mejorar dotes ya exportadas sin editar ni regenerar los JSON locales.
