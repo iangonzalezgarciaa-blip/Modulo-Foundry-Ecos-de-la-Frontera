@@ -161,8 +161,17 @@ export function evaluarDote(f = {}, hueco = null, ctx = {}) {
 /** Herencias: las de su especie y las versátiles. Puro. */
 export function evaluarHerencia(f = {}, ctx = {}) {
   if (ctx.tomadas?.has?.(f.id)) return { ok: false, fuera: true, motivos: [], dudas: [] };
-  if (f.versatil || (ctx.ascendencias ?? []).includes(f.ascendencia)) return { ok: true, fuera: false, motivos: [], dudas: [] };
-  return { ok: false, fuera: true, motivos: [], dudas: [] };
+  const compatibles = ctx.ascendencias ?? [];
+  // Una linaje versátil PF2e no equivale a un linaje D&D aplicable a toda especie.
+  // Solo se ofrece si la especie real del personaje (o el permiso expreso del DM)
+  // tiene registrada esa correspondencia.
+  const linajeVersatil = f.versatil ? slug(f.nombre ?? "") : null;
+  const compatible = f.versatil
+    ? Boolean(linajeVersatil && compatibles.includes(linajeVersatil))
+    : Boolean(f.ascendencia && compatibles.includes(f.ascendencia));
+  return compatible
+    ? { ok: true, fuera: false, motivos: [], dudas: [] }
+    : { ok: false, fuera: true, motivos: [], dudas: [] };
 }
 
 /** Lo que la hoja aporta para elegir: nivel, clases, pericias, características, especie, dotes ya tomadas. */
@@ -222,7 +231,7 @@ function metaDote(f) {
   const p = [`Nivel ${f.nivel ?? 1}`, NOMBRE_CAT[f.categoria] ?? ""];
   if (f.clase?.length) p.push(f.clase.map(c => CLASE_ES[c] ?? c).join(" / "));
   if (f.categoria === "ancestry" && f.ascendencia?.length) p.push(f.ascendencia.slice(0, 2).map(a => NOMBRE_ASC[a] ?? a.replace(/^./, x => x.toUpperCase())).join(" / "));
-  if (f.tipo === "herencia") p.splice(0, 2, f.versatil ? "Herencia versátil" : `Herencia · ${NOMBRE_ASC[f.ascendencia] ?? f.ascendencia ?? ""}`);
+  if (f.tipo === "herencia") p.splice(0, 2, f.versatil ? "Linaje versátil" : `Linaje · ${NOMBRE_ASC[f.ascendencia] ?? f.ascendencia ?? ""}`);
   if (f.rareza === "uncommon") p.push("Poco común"); else if (f.rareza === "rare") p.push("Rara");
   if (f.tipo === "dote") {
     const estado = f.adaptacion?.estado;
@@ -242,7 +251,7 @@ function claseSelector() {
   Selector = class SelectorDotes extends foundry.applications.api.ApplicationV2 {
     static DEFAULT_OPTIONS = { classes: ["ecos-selector-dotes"], window: { icon: "fa-solid fa-medal", resizable: true }, position: { width: 880, height: 680 } };
     constructor(actor, hueco, datos) {
-      super({ id: `ecos-dotes-${actor.id}-${hueco?.clave ?? "libre"}`, window: { title: hueco ? `Elegir ${hueco.cat === "herencia" ? "herencia" : "dote"} · ${actor.name}` : `Sumar dotes de PF2e · ${actor.name}` } });
+      super({ id: `ecos-dotes-${actor.id}-${hueco?.clave ?? "libre"}`, window: { title: hueco ? `Elegir ${hueco.cat === "herencia" ? "linaje" : "dote"} · ${actor.name}` : `Sumar dotes de PF2e · ${actor.name}` } });
       this.actor = actor; this.hueco = hueco; this.datos = datos;
       this.f = { texto: "", todas: false, sinFiltros: false, cat: "", nivel: hueco ? "" : String(contextoDe(actor).nivel) };
       this.sel = null;
@@ -283,8 +292,8 @@ function claseSelector() {
             ${libre ? cats : `<label><input type="checkbox" name="todas" ${this.f.todas ? "checked" : ""}> Ver también las que todavía no puedes tomar</label>`}
             ${gm && !libre ? `<label class="ecos-sd-dm"><input type="checkbox" name="sinFiltros" ${this.f.sinFiltros ? "checked" : ""}> Sin filtros (DM)</label>` : ""}</div>
           <p class="ecos-sd-cuenta"></p></header>
-        <div class="ecos-sd-cuerpo"><ol class="ecos-sd-lista">${filas.map(fila).join("") || `<li class="ecos-sd-vacio">No hay ${this.hueco?.cat === "herencia" ? "herencias" : "dotes"} para este hueco con estos filtros.</li>`}</ol>
-          <aside class="ecos-sd-detalle"><p class="ecos-sd-vacio">Toca una ${this.hueco?.cat === "herencia" ? "herencia" : "dote"} para leerla entera.</p></aside></div></div>`;
+        <div class="ecos-sd-cuerpo"><ol class="ecos-sd-lista">${filas.map(fila).join("") || `<li class="ecos-sd-vacio">No hay ${this.hueco?.cat === "herencia" ? "linajes" : "dotes"} para este hueco con estos filtros.</li>`}</ol>
+          <aside class="ecos-sd-detalle"><p class="ecos-sd-vacio">Toca una ${this.hueco?.cat === "herencia" ? "linaje" : "dote"} para leerla entera.</p></aside></div></div>`;
     }
     _replaceHTML(html, contenido) {
       contenido.innerHTML = html;
@@ -350,9 +359,9 @@ export async function tomarDote(actor, hueco, entrada, { tipo = "dotes" } = {}) 
   foundry.utils.setProperty(data, `flags.${MOD}.dotePF2e`, { por: game.user.id, fecha: Date.now() });
   const [it] = await actor.createEmbeddedDocuments("Item", [data]);
   if (!it) return null;
-  const donde = hueco ? (hueco.cat === "herencia" ? "herencia" : `hueco de nivel ${hueco.nivel} · ${NOMBRE_CAT[hueco.cat]}`) : "asignada a mano";
+  const donde = hueco ? (hueco.cat === "herencia" ? "linaje" : `hueco de nivel ${hueco.nivel} · ${NOMBRE_CAT[hueco.cat]}`) : "asignada a mano";
   await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), whisper: [...new Set([...game.users.filter(u => u.isGM).map(u => u.id), game.user.id])],
-    content: `<section class="ecos-dote-chat"><h3><i class="fa-solid fa-medal"></i> ${esc(actor.name)} toma ${hueco?.cat === "herencia" ? "una herencia" : "una dote"}</h3>
+    content: `<section class="ecos-dote-chat"><h3><i class="fa-solid fa-medal"></i> ${esc(actor.name)} toma ${hueco?.cat === "herencia" ? "un linaje" : "una dote"}</h3>
       <p><b>${esc(it.name)}</b> · ${esc(donde)}</p><button type="button" data-ecos-dote-deshacer="${esc(it.uuid)}"><i class="fa-solid fa-rotate-left"></i> Deshacer</button></section>` });
   ui.notifications.info(`${actor.name}: ${it.name}.`);
   return it;
@@ -420,7 +429,7 @@ async function clicPestana(ev, app) {
     const nombres = { ...NOMBRE_ASC };
     for (const e of (await indicePF2e("razas")) ?? []) {
       if (e.f.tipo === "raza" && e.f.slug) nombres[e.f.slug] ??= e.name;
-      if (e.f.tipo === "herencia" && e.f.versatil && e.f.nombre) nombres[slug(e.f.nombre)] ??= `${e.name} (herencia versátil)`;
+      if (e.f.tipo === "herencia" && e.f.versatil && e.f.nombre) nombres[slug(e.f.nombre)] ??= `${e.name} (linaje versátil)`;
     }
     const op = `<option value="">La de su especie</option>${Object.entries(nombres).sort((a, b) => a[1].localeCompare(b[1], "es")).map(([k, n]) => `<option value="${esc(k)}" ${actor.getFlag(MOD, "dotesAscendencia") === k ? "selected" : ""}>${esc(n)}</option>`).join("")}`;
     const r = await foundry.applications.api.DialogV2.prompt({ window: { title: `Compatibilidad de especie/linaje · ${actor.name}` }, rejectClose: false,
@@ -457,7 +466,7 @@ function decorar(app) {
     b.type = "button"; b.className = "ecos-dotes-boton";
     if (actor.type === "npc") {
       b.innerHTML = '<i class="fa-solid fa-medal" inert></i> Sumar dotes de PF2e';
-      b.dataset.tooltip = "Buscar dotes de PF2e niveladas a D&D (de clase, ascendencia, habilidad o generales) y sumarlas a este PNJ.";
+      b.dataset.tooltip = "Buscar dotes de PF2e niveladas a D&D (de clase, especie/linaje, habilidad o generales) y sumarlas a este PNJ.";
       b.addEventListener("click", ev => { ev.preventDefault(); abrirSelector(actor, null).catch(err => console.error(`${MOD} | dotes`, err)); });
     } else {
       b.innerHTML = '<i class="fa-solid fa-medal" inert></i> Dotes menores';
