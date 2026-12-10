@@ -37,7 +37,7 @@ function prepararActor({ type = "character", pj = true, active = true, coins = 1
       this.pj = pj;
       this.coins = coins;
       this.isOwner = true;
-      this.flags = { [MOD]: { soulHitDiePrompt: active } };
+      this.flags = { [MOD]: { soulAutoReroll: active } };
       this.roll = roll;
       this.originalCalls = 0;
       this.originalOptions = null;
@@ -227,13 +227,13 @@ test("el interruptor de la hoja muestra el estado, alterna el flag y no duplica 
   assert.equal(button.attributes["aria-pressed"], "false");
   assert.equal(button.classList.contains("activo"), false);
   await button.listeners.click({ preventDefault() {}, stopPropagation() {} });
-  assert.equal(actor.getFlag(MOD, "soulHitDiePrompt"), true);
+  assert.equal(actor.getFlag(MOD, "soulAutoReroll"), true);
   assert.equal(button.span.textContent, "Repetir d20: Sí");
   assert.equal(button.attributes["aria-pressed"], "true");
   assert.equal(button.classList.contains("activo"), true);
   assert.match(button.dataset.tooltip, /No consume monedas sin confirmación/);
   await button.listeners.click({ preventDefault() {}, stopPropagation() {} });
-  assert.equal(actor.getFlag(MOD, "soulHitDiePrompt"), false);
+  assert.equal(actor.getFlag(MOD, "soulAutoReroll"), false);
   assert.equal(button.span.textContent, "Repetir d20: No");
   assert.equal(ponerToggleDadoVidaSoul({ app: { document: actor, element: root }, MOD }), true);
   assert.equal(root.added, 1);
