@@ -248,7 +248,12 @@ def detectar_mecanicas_textuales_pf2e(texto):
         (r'\b(?:torpe|debilitado|anonadado|indispuesto|ralentizado|acelerado|fatigado|deslumbrado|drenado|aturdido)\b', 'Estado PF2e con escala propia: requiere conversión mecánica específica.'),
         (r'\b(?:puntos? de foco|recurso de foco|focus points?|focus pool)\b', 'Recurso de foco PF2e: requiere diseñar capacidad y recuperación en D&D.'),
         (r'\b(?:alzar un escudo|raise a shield)\b', 'Alzar un escudo PF2e: su acción y su beneficio deben rediseñarse para D&D.'),
-        (r'\b(?:mantener un conjuro|mantener el conjuro|sustain a spell)\b', 'Mantener un conjuro PF2e: requiere definir acción, duración y compatibilidad con Concentración de D&D.')
+        (r'\b(?:mantener un conjuro|mantener el conjuro|sustain a spell)\b', 'Mantener un conjuro PF2e: requiere definir acción, duración y compatibilidad con Concentración de D&D.'),
+        (r'\bprueba plana\b|\bflat check\b|tirada de 1d20 sin modificadores', 'Prueba plana PF2e: necesita una resolución D&D explícita; no se convierte en una prueba de característica común.'),
+        (r'\bcd de clase(?: de pf2e)?\b|\bclass dc\b', 'CD de clase PF2e: debe recalcularse según la clase o capacidad D&D concreta.'),
+        (r'especialización crítica|critical specialization', 'Especialización crítica PF2e: no hereda automáticamente los efectos críticos de D&D.'),
+        (r'bonificador[^.]{0,100}de PF2e por (?:circunstancia|estatus|objeto)|penalizador[^.]{0,100}de PF2e por (?:circunstancia|estatus|objeto)', 'Bonificador tipado PF2e: conservar su tipo no resuelve la acumulación; necesita regla D&D específica.'),
+        (r'\b(?:dar un paso|un paso|step action|stride action|zancada)\b', 'Acción de movimiento PF2e: hay que decidir su equivalencia con Movimiento o Destrabarse de D&D.')
     ]
     return sorted({mensaje for patron, mensaje in reglas if re.search(patron, t, re.I)})
 
