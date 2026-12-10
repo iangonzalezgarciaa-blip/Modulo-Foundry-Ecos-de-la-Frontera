@@ -84,7 +84,7 @@ const USOS_TACTICOS = Object.freeze({
   "vida-cuerpo-palma-estibador":"Ayuda a mover junto a otros una carga pesada durante la colocación de suministros o evacuación.",
   "vida-cuerpo-paso-danzante":"Coordina el cuerpo y mantiene el ritmo al cruzar una superficie estable o ejecutar una señal coreografiada.",
   "vida-sello-sello-despensa":"Comprueba si se abrió un depósito propio de comida, vendas o suministros antes o después de una incursión.",
-  "vida-sello-etiqueta-almacen":"Identifica botiquines, bultos o suministros propios para evitar confusiones durante una evacuación."
+  "vida-sello-etiqueta-almacen":"Identifica botiquines, bultos o suministros propios para evitar confusiones durante una evacuación.",
   "hilo-hilo":"En combate, puedes tirar de un objeto suelto de hasta 5 kg para recuperarlo desde una posición expuesta o mantener tensa una trampa que ya esté montada mientras el grupo se recoloca. No causa daño, no inmoviliza criaturas y no convierte el hilo en una trampa automática.",
   "pacto-sentidos":"En combate, puedes vigilar un flanco o una entrada a través de los sentidos de una criatura de tu pacto para decidir si avanzar, cubrir o retirarte. Mientras lo haces pierdes la vista y el oído propios: no percibes amenazas que ocurran fuera de los sentidos compartidos ni obtienes acciones o reacciones adicionales.",
   "pacto-sentir":"En combate, localizar a las criaturas de tu pacto que hayas invocado y hablarles sin voz permite coordinar una cobertura, una reunión o una retirada. No ves a través de ellas ni conoces amenazas que ellas no hayan percibido.",
