@@ -12,6 +12,8 @@ test('la auditoría editorial cubre las 953 técnicas reales, incluidas las cuat
   prepararCatalogoRedaccion(D);
   assert.match(D.tecnicas.find(t => t.id === 'cuerpo-lluvia').texto, /cada golpe se resuelve con su propia tirada de ataque y daño/i);
   assert.equal(D.tecnicas.filter(t => ['sello-resguardo','pulso-amortiguador','umbral-paso-fugaz','vasija-manto-huesped'].includes(t.id)).length, 4, 'se incorporan las cuatro reacciones del catálogo jugable');
+  assert.equal(informe.total, 953, 'la pasada normalizada sigue evaluando las 953 fichas reales');
+  assert.equal(informe.conAlertas, 0, `la nueva ficha guiada no introduce alertas editoriales: ${JSON.stringify(informe.filas.filter(f => f.issues.length).map(f => ({id:f.id,issues:f.issues.map(x=>x.codigo)})))}`);
   const ids = new Set(D.tecnicas.map(t => t.id));
   for (const id of ['sello-resguardo', 'pulso-amortiguador', 'umbral-paso-fugaz', 'vasija-manto-huesped']) {
     assert.ok(ids.has(id), `la auditoría incluye ${id}`);
