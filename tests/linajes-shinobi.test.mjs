@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { asegurarHerenciaSenju } from "../scripts/linajes-shinobi.js";
+import { SENJU_PROGRESION, SENJU_TECNICAS } from "../scripts/senju-kekkei.js";
 import { debePreguntarDadoVida } from "../scripts/soul-hit-die.js";
 import { accesoShinobi } from "../scripts/verbe-shinobi.js";
 
@@ -12,6 +13,11 @@ test("Senju se incorpora como herencia de clan y no como sangre divina", () => {
   assert.equal(linaje.req, "Senju");
   assert.equal(linaje.herencia, "Senju");
   assert.equal(linaje.jerarquia, undefined);
+  assert.equal(linaje.dios, "maethra");
+  assert.equal(linaje.kekkeiGenkai, "mokuton");
+  assert.deepEqual(linaje.nats, ["madera"]);
+  assert.equal(herencia.dios, "maethra");
+  assert.equal(herencia.kekkeiGenkai, "Mokuton · Madera");
   assert.equal(herencia.sangre, "senju");
   assert.match(herencia.despertar, /no concede por sí sola Mokuton/i);
   assert.equal(catalogo.linajes.some(x => x.id === "verde"), false);
@@ -33,4 +39,23 @@ test("la repetición de PG solo pregunta si el interruptor está activo para un 
   assert.equal(debePreguntarDadoVida({ ...base, monedas: 0 }), false);
   assert.equal(debePreguntarDadoVida({ ...base, esPJ: false }), false);
   assert.equal(debePreguntarDadoVida({ ...base, tipoActor: "npc" }), false);
+});
+
+
+test("Mokuton cubre exactamente los grados 0–11 con técnicas distintas y origen Agua + Tierra", () => {
+  assert.deepEqual(SENJU_PROGRESION.origen, ["agua", "tierra"]);
+  assert.equal(SENJU_PROGRESION.dios, "maethra");
+  assert.deepEqual(Object.keys(SENJU_PROGRESION.grados).map(Number), Array.from({length:12},(_,i)=>i));
+  assert.ok(SENJU_TECNICAS.every(t=>t.rama===undefined || t.rama==="sangre"));
+  assert.deepEqual(SENJU_TECNICAS.map(t=>t.g).sort((a,b)=>a-b), [0,1,2,4,9]);
+  const ids = Object.values(SENJU_PROGRESION.grados).flat();
+  assert.equal(new Set(ids).size, ids.length);
+  for (const d of SENJU_TECNICAS) assert.ok(ids.includes(d.id), d.id);
+});
+
+test("las técnicas que comparten herencia aceptan Senju o Savia sin confundir los linajes", () => {
+  const meta = { acceso: { herencias: ["Senju", "Savia en las venas"] } };
+  assert.equal(accesoShinobi(meta, { estado: {}, herencia: "Senju" }).ok, true);
+  assert.equal(accesoShinobi(meta, { estado: {}, herencia: "Savia en las venas" }).ok, true);
+  assert.equal(accesoShinobi(meta, { estado: {}, herencia: "Sangre Antigua" }).ok, false);
 });
