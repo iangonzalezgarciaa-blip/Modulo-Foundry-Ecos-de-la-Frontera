@@ -1,3 +1,9 @@
+## 3.92.5 — 2026-12-10
+
+- **Dotes PF2e · Bonificadores tipados en habilidades:** automatiza FlatModifier pasivos, estáticos y sin predicados de tipo circunstancia, estado u objeto para pruebas generales o habilidades con equivalencia directa.
+- **Acumulación PF2e:** por cada tipo conserva el mayor bono positivo y la penalización más negativa; los tipos diferentes se acumulan. El resultado se calcula en cada tirada, conserva los bonos propios de D&D y se retira automáticamente al quitar la dote.
+- **Validación:** corrige la prueba de regresión para reflejar que el bonificador tipado ya se adapta en el motor v20; mantiene pendientes los tipos y selectores que requieren otra equivalencia.
+
 ## 3.92.4 — 2026-12-10
 
 - Actualización automática de Ecos desde main (f1aef51): feat(squads): mostrar marca visual del líder. Consulta los commits incluidos para el detalle de los cambios.
