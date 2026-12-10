@@ -210,8 +210,12 @@ export function datosMesaHTML(t){
  const disparador=String(t.disparador??t.item?.system?.activation?.condition??'').trim();
  if(reaccion&&disparador)filas.push(['Se activa cuando',disparador]);
  if(t.tir)filas.push(['Tirada',t.tir==='ataque'?`Ataque${t.veces>1?` (${t.veces} ataques)`:''}`:`Salvación de ${textoClaro(t.tir)}${t.dmg&&t.mitad?', mitad del daño si la supera':''}`]);
- if(t.dmg){const d=String(t.dmg),cura=/^cura/i.test(d),tipo=!cura&&!/[a-záéíóú]{4,}/i.test(d.replace(/\d+d\d+/g,''))?[...new Set(tiposDano(t).map(x=>DANO_ES[x]).filter(Boolean))].join(' o '):'';
-  filas.push([cura?'Curación':'Daño',`${cura?d.replace(/^cura\s*/i,''):d}${tipo?` ${tipo}`:''}`.replace(/\bmod\b/,'modificador')]);}
+ if(t.dmg){
+  const d=String(t.dmg),actividades=Object.values(t.item?.system?.activities??{});
+  const cura=/^cura/i.test(d)||actividades.some(a=>a.type==='heal');
+  const tipo=!cura&&!/[a-záéíóú]{4,}/i.test(d.replace(/\\d+d\\d+/g,''))?[...new Set(tiposDano(t).map(x=>DANO_ES[x]).filter(Boolean))].join(' o '):'';
+  filas.push([cura?'Curación':'Daño',`${cura?d.replace(/^cura\\s*/i,''):d}${tipo?` ${tipo}`:''}`.replace(/\\bmod\\b/,'modificador')]);
+ }
  return filas.map(([k,v])=>`<div><dt>${escTexto(k)}</dt><dd>${escTexto(v)}</dd></div>`).join('');
 }
 export function fichaLecturaHTML(t){
