@@ -54,6 +54,29 @@ class ActivacionYUsos(unittest.TestCase):
         self.assertEqual(usos["recovery"][0]["period"], "lr")
 
 
+
+class CalidadTexto(unittest.TestCase):
+    def test_nivelar_no_duplica_intervalo_de_diez_minutos(self):
+        texto = C.nivelar("Puedes usarlo una vez cada 10 minutos.")
+        self.assertEqual(texto.count("no equivale a un Descanso Corto"), 1)
+        self.assertEqual(texto.count("de tiempo de juego"), 1)
+
+    def test_nivelar_no_duplica_anotacion_de_prueba_plana(self):
+        texto = C.nivelar("Debes superar una prueba plana CD 15.")
+        self.assertEqual(texto.count("prueba plana de PF2e"), 1)
+        self.assertNotIn("prueba plana de PF2e (requiere una regla propia de Ecos)", texto)
+
+    def test_nivelar_limpia_la_repeticion_prueba_de_prueba(self):
+        texto = C.nivelar("Intenta una prueba de prueba de Persuasión.")
+        self.assertIn("una prueba de Persuasión", texto)
+        self.assertNotIn("prueba de prueba", texto.lower())
+
+    def test_nivelar_limpia_la_repeticion_de_dano_de_veneno(self):
+        texto = C.nivelar("Inflige 3d6 de daño de veneno daño.")
+        self.assertIn("daño de veneno", texto.lower())
+        self.assertNotIn("daño de veneno daño", texto.lower())
+
+
 class RuleElements(unittest.TestCase):
     def test_flat_modifier_pasivo_y_sin_tipo_se_convierte_a_active_effect(self):
         reglas = [{"key": "FlatModifier", "selector": ["athletics-check"], "value": 2, "type": "untyped"}]
