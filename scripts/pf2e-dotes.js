@@ -297,6 +297,53 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
  * Los documentos locales conservan las reglas originales de PF2e como metadatos,
  * por lo que las mejoras publicadas del motor sirven sin editar los JSON locales.
  */
+function textoPlanoPF2e(html) {
+  return String(html ?? "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&amp;/gi, "&").replace(/&nbsp;/gi, " ").replace(/&quot;/gi, '"')
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/\s+/g, " ").trim();
+}
+
+/**
+ * Recetas conservadoras para beneficios pasivos de dotes que no tienen Rule Elements.
+ * No se deduce la mecánica de una similitud vaga: cada patrón debe expresar el beneficio.
+ */
+function recetaTextoSinReglasPF2e(documento, adaptacion, versionDnd5e) {
+  if (adaptacion?.accionFuente !== "passive") return null;
+  if (Array.isArray(adaptacion?.reglasFuente) && adaptacion.reglasFuente.length) return null;
+
+  const texto = textoPlanoPF2e(documento.system?.description?.value);
+  const requisitos = textoPlanoPF2e(documento.system?.requirements);
+  if (!/\bobtienes vision en la oscuridad\b/.test(texto)) return null;
+
+  // No convertir visión mayor, temporal o condicionada como si fuera una aptitud permanente.
+  const condicionada = [
+    /\bvision en la oscuridad mayor\b/,
+    /\bmayor vision en la oscuridad\b/,
+    /\bdurante (?:1|un) minuto\b/,
+    /\bhasta (?:el|tu) (?:proximo|siguiente|proximo turno|comienzo|final)\b/,
+    /\bsi (?:ya|aun|todavia)\b/,
+    /\bsi tu ascendencia\b/,
+    /\bsi no tienes\b/,
+    /\bpuedes obtener vision en la oscuridad\b/
+  ].some(p => p.test(texto));
+  if (condicionada || /\bvision en la oscuridad\b/.test(requisitos)) return null;
+
+  const { mayor } = versionSistemaDnd5e(versionDnd5e);
+  const key = mayor >= 6
+    ? "system.attributes.senses.ranges.darkvision"
+    : "system.attributes.senses.darkvision";
+  return {
+    cambios: [{ key, mode: 4, value: 60, priority: 20 }],
+    automaticos: ["Visión en la oscuridad permanente · adaptación estándar de 60 pies"],
+    pendientes: [
+      "PF2e concede visión en la oscuridad sin indicar alcance numérico; Ecos adopta 60 pies como estándar D&D 5e. El DM puede ajustar el alcance según la especie y la campaña.",
+      "Comprobar la visión del token en Foundry tras importar la dote."
+    ]
+  };
+}
+
 export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.system?.version ?? "6.0.6") {
   if (!documento || documento.type !== "feat") return documento;
   const clonar = globalThis.foundry?.utils?.deepClone ?? (x => JSON.parse(JSON.stringify(x)));
@@ -306,7 +353,18 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
 
   const adaptacion = meta.adaptacion;
   const reglas = Array.isArray(adaptacion.reglasFuente) ? adaptacion.reglasFuente : [];
-  const motor = cambiosReglasPF2e(reglas, adaptacion.accionFuente ?? "passive", versionDnd5e);
+  const motorBase = cambiosReglasPF2e(reglas, adaptacion.accionFuente ?? "passive", versionDnd5e);
+  const recetaTexto = recetaTextoSinReglasPF2e(clon, adaptacion, versionDnd5e);
+  const motor = recetaTexto
+    ? {
+        cambios: [...motorBase.cambios, ...recetaTexto.cambios],
+        automaticos: [...motorBase.automaticos, ...recetaTexto.automaticos],
+        pendientes: [
+          ...motorBase.pendientes.filter(p => !p.startsWith("La fuente no contiene Rule Elements")),
+          ...recetaTexto.pendientes
+        ]
+      }
+    : motorBase;
 
   // Sustituye únicamente los Active Effects que generó este adaptador.
   clon.effects = (clon.effects ?? []).filter(e =>
