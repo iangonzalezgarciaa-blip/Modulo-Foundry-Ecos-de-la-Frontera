@@ -102,6 +102,7 @@ test("las técnicas de legado preexistentes se vinculan a herencias sin cambiar 
   };
   vincularKekkeiTecnicas(D);
   const get=id=>D.tecnicas.find(x=>x.id===id).item.flags["ecos-frontera"].verbe;
+  const tiene=(id,nombre)=>{const a=get(id).acceso??{};return a.herencia===nombre||(a.herencias??[]).includes(nombre);};
   assert.ok(tiene("sangre-humo-cuerpo","Humo vivo"));
   assert.ok(tiene("forma-magma-corrosivo","Fusión (Yōton)"));
   assert.ok(tiene("cuerpo-magma-coraza","Fusión (Yōton)"));
