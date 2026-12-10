@@ -1725,6 +1725,18 @@ async function rasgoDote(actor, dote) {
   const p=dote.poder,aid=idFijo(`d${firma(dote.id)}actividad`),eid=idFijo(`d${firma(dote.id)}efecto`);
   const data={ name:dote.nombre,type:'feat',img:iconoDote(dote),effects:[],
     system:{description:{value:`${queEsDoteHTML(dote)}<h3>Qué ganas</h3>${efectoHTML(dote.textoJ??dote.texto)}<h3>Cómo se usa</h3><p>${escH(dote.automatizacion??'Consulta las condiciones en mesa.')}</p><p><b>Para aprender esta dote:</b> ${escH(requisitosDoteTexto(dote))}</p>${nace?'<p>Del despertar, sin coste de Trazos.</p>':''}`}},flags:{[MOD]:{[F]:{dote:dote.id}}}};
+  if(dote.id===ID_CUERPO_DESPIERTO_III){
+    // Midi-QOL lee el identificador del objeto de dote para consumir la misma carga que D&D 5e.
+    data.system.identifier=dote.id;
+    data.system.uses={max:"1",spent:Math.max(Number(actual?.system?.uses?.spent)||0,estado(actor)?.usosDote?.[ID_CUERPO_DESPIERTO_III]?1:0),
+      recovery:[{period:"lr",type:"recoverAll"}]};
+    data.effects=[{_id:eid,name:"Cuerpo despierto III · Repetición",description:"Una vez por Descanso Largo, repite una salvación de Constitución fallida. La nueva tirada sustituye a la anterior.",
+      transfer:true,disabled:false,changes:[
+        {key:"flags.midi-qol.optional.cuerpoDespiertoIII.label",mode:5,value:"Cuerpo despierto III · repetir salvación"},
+        {key:"flags.midi-qol.optional.cuerpoDespiertoIII.count",mode:5,value:"ItemUses.identifier.innato-cuerpo-3"},
+        {key:"flags.midi-qol.optional.cuerpoDespiertoIII.save.fail.con",mode:5,value:"reroll-query"}
+      ],flags:{[MOD]:{[F]:{repeticionCuerpoDespiertoIII:true}}}}];
+  }
   if(p){
     const act={_id:aid,name:dote.nombre,type:p.curacion?'heal':'utility',activation:{type:p.tiempo??'bonus',value:1,override:true},duration:{units:p.duracion?'round':'inst',value:p.duracion?p.duracion/6:null,override:true},range:{units:'self',override:true},target:{affects:{type:'self',count:'1'},template:{},override:true},effects:[],uses:{spent:0,recovery:[]},consumption:{targets:[{type:'itemUses',target:'',value:'1',scaling:{mode:'',formula:''}}],scaling:{allowed:false},spellSlot:false}};
     if(p.curacion)act.healing={number:1,denomination:6,bonus:'',types:['healing'],custom:{enabled:false,formula:''},scaling:{mode:'',number:0,formula:''}};
@@ -2216,6 +2228,10 @@ async function alDescansarInterno(actor, result, config) {
     if (largo) Object.assign(cambios, { cuotasPoder:{mayores:0,culminaciones:0,trascendentes:0},usosDote:Object.fromEntries(Object.keys(e.usosDote??{}).map(k=>[k,false])),usosFamilia: Object.fromEntries(Object.keys(e.usosFamilia ?? {}).map(id => [id,false])), recCortos: 0, reservaUsada: false, despertarLibre: false, respiroUsado: false,
       usosAltos: Object.fromEntries(Object.keys(e.usosAltos ?? {}).map(id => [id, false])),
       cerrojosHoy: { ciclo: (Number(e.cerrojosHoy?.ciclo) || 0) + 1, veces: 0 } });
+    if(largo){
+      const doteUso=actor.items?.find(i=>i.getFlag?.(MOD,F)?.dote===ID_CUERPO_DESPIERTO_III);
+      if(doteUso&&Number(doteUso.system?.uses?.spent)>0)await doteUso.update({"system.uses.spent":0});
+    }
     await guardar(actor, cambios);
     aLaMesa(actor, "Verbe", `<p>${escH(actor.name)} recupera Verbe ${largo ? "en el Santuario" : "a la intemperie (presupuesto breve)"}: <b>${cambios.valor} / ${max}</b>.</p>`, { soloDueno: true });
   } catch (err) { console.error(`${MOD} | capa V: descanso`, err); }
@@ -5873,12 +5889,27 @@ export function puedeRepetirSalvacionCuerpoDespiertoIII({ habilidad, total, cd, 
 
 const ID_CUERPO_DESPIERTO_III = "innato-cuerpo-3";
 const salvacionesCuerpoPendientes = new Set();
+function cuerpoDespiertoIIIUsado(actor){
+  const item=actor?.items?.find(i=>i.getFlag?.(MOD,F)?.dote===ID_CUERPO_DESPIERTO_III);
+  return estado(actor)?.usosDote?.[ID_CUERPO_DESPIERTO_III]===true || Number(item?.system?.uses?.spent)>=1;
+}
+async function sincronizarUsoCuerpoDespiertoIII(item){
+  const actor=item?.actor;
+  if(!actor?.isOwner||item.getFlag?.(MOD,F)?.dote!==ID_CUERPO_DESPIERTO_III)return false;
+  const usada=Number(item.system?.uses?.spent)>=1,e=estado(actor)??{};
+  if((e.usosDote?.[ID_CUERPO_DESPIERTO_III]===true)===usada)return false;
+  await guardar(actor,{usosDote:{...(e.usosDote??{}),[ID_CUERPO_DESPIERTO_III]:usada}});
+  return true;
+}
 
 /**
  * La dote repite una salvación de Constitución fallida. Envuelve la API nativa para devolver
  * el segundo Roll al llamador; no concede ventaja ni cambia la tirada antes de resolverla.
  */
 export function instalarRepeticionCuerpoDespiertoIII() {
+  // Midi-QOL resuelve las salvaciones mediante su flujo de trabajo y sus bonos opcionales.
+  // No interceptar su llamada nativa: la repetición se aplica desde el ActiveEffect de la dote.
+  if(game.modules?.get?.("midi-qol")?.active)return false;
   const ActorClass = globalThis.CONFIG?.Actor?.documentClass ?? globalThis.Actor;
   const proto = ActorClass?.prototype;
   if (!proto || typeof proto.rollSavingThrow !== "function" || proto.rollSavingThrow._ecosCuerpoDespiertoIII) return false;
@@ -5898,7 +5929,7 @@ export function instalarRepeticionCuerpoDespiertoIII() {
     const cd = roll.options?.target;
     if (!puedeRepetirSalvacionCuerpoDespiertoIII({
       habilidad: config?.ability, total: roll.total, cd,
-      usada: e.usosDote?.[ID_CUERPO_DESPIERTO_III] === true
+      usada: cuerpoDespiertoIIIUsado(this)
     }) || salvacionesCuerpoPendientes.has(idActor)) return inicial;
 
     salvacionesCuerpoPendientes.add(idActor);
@@ -5923,6 +5954,8 @@ export function instalarRepeticionCuerpoDespiertoIII() {
       await guardar(this, {
         usosDote: { ...(actual.usosDote ?? {}), [ID_CUERPO_DESPIERTO_III]: true }
       });
+      const itemDote=this.items?.find(i=>i.getFlag?.(MOD,F)?.dote===ID_CUERPO_DESPIERTO_III);
+      if(itemDote&&Number(itemDote.system?.uses?.spent)!==1)await itemDote.update({"system.uses.spent":1});
 
       try {
         await repetida.toMessage({
@@ -6139,6 +6172,9 @@ for (const evento of ["createActiveEffect", "deleteActiveEffect", "updateActiveE
     .catch(err => console.error(`${MOD} | estados`, err));
 });
 Hooks.on("updateItem", (item, cambios) => {
+  if(activo()&&item.actor?.isOwner&&item.getFlag?.(MOD,F)?.dote===ID_CUERPO_DESPIERTO_III
+    &&foundry.utils.hasProperty(cambios,"system.uses.spent"))
+    sincronizarUsoCuerpoDespiertoIII(item).catch(err=>console.error(`${MOD} | uso de Cuerpo despierto III`,err));
   if (!activo() || !item.actor?.isOwner || item.type !== "equipment" || !despierto(item.actor)) return;
   if (foundry.utils.hasProperty(cambios, "system.equipped")) asegurarAEDotes(item.actor).catch(err => console.error(`${MOD} | beneficios`, err));
 });
@@ -6168,4 +6204,4 @@ async function defensaNativa(rolls, activity) {
 Hooks.on("dnd5e.rollAttackV2", (rolls, datos) => { if (activo()) defensaNativa(rolls, datos?.subject).catch(err => console.error(`${MOD} | defensa`, err)); });
 
 /** Para las pruebas fuera de Foundry. */
-export const _prueba = { crearClones, pedirClones, subirCarga, golpeCanalizando, revolver, resolverEntreno, iniciarEntrenoNaturaleza, aplicarDesventaja, aplicarExcepcionesCatalogo, aplicarReglasIrrefutables, metaConExcepcion, esImparable, prepararPrecioForzoso, defenderAtaque, despuesDeUsar, ponerDespertar, ponerOjo, alQuitarEfecto, inicioDeTurno, manejar, crearAprobada, asegurarRasgos, choqueAutomatico, choqueNativo, elegirContraTecnica, pagarContraTecnica, opcionesChoque, excluirBlanco, enfrentamientoAutomatico };
+export const _prueba = { crearClones, pedirClones, subirCarga, golpeCanalizando, revolver, resolverEntreno, iniciarEntrenoNaturaleza, aplicarDesventaja, aplicarExcepcionesCatalogo, aplicarReglasIrrefutables, metaConExcepcion, esImparable, prepararPrecioForzoso, defenderAtaque, despuesDeUsar, ponerDespertar, ponerOjo, alQuitarEfecto, inicioDeTurno, manejar, crearAprobada, asegurarRasgos, rasgoDote, sincronizarUsoCuerpoDespiertoIII, choqueAutomatico, choqueNativo, elegirContraTecnica, pagarContraTecnica, opcionesChoque, excluirBlanco, enfrentamientoAutomatico };
