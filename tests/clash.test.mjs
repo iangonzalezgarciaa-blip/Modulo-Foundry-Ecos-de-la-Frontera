@@ -57,7 +57,7 @@ test('recibir, técnica inexistente y grado manipulado no gastan energía ni can
   }assert.equal(V.estado(b).valor,antes);
 });
 test('Sustitución se resuelve primero, confirma objeto, mueve al token y evita el daño contra ese objetivo',async()=>{
-  const a=actor(),b=actor();agregar(b,'forma-sustitucion');agregar(b,'fuego-aliento');const token=prepararEscenaSustitucion(b);const wf=flujo(a,b);wf.attackRoll={total:99,isCritical:false};
+  const a=actor(),b=actor();agregar(b,'forma-sustitucion');agregar(b,'fuego-aliento');const token=prepararEscenaSustitucion(b);const wf=flujo(a,b);wf.targets=new Set([token]);wf.attackRoll={total:99,isCritical:false};
   const pasos=[];foundry.applications.api.DialogV2.wait=async cfg=>{pasos.push(cfg.window.title);return `forma-sustitucion|${token.senueloId}`;};
   await V._prueba.enfrentamientoAutomatico(wf);assert.equal(wf.targets.size,1);assert.equal([...wf.targets][0].id,token.senueloId);assert.equal(pasos.length,1);assert.match(pasos[0],/defiendes/);assert.equal(token.document.x,100);
 });
