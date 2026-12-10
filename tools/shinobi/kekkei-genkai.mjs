@@ -93,7 +93,7 @@ function asegurarLinaje(D,datos){
 }
 export function registrarKekkeiGenkai(D){
   D.kekkeiGenkai=KEKKEI_GENKAI.map(x=>({...x,rangosEcos:RANGOS_KEKKEI_ECOS,gradosEcos:RANGOS_KEKKEI_GRADOS}));
-  D.kekkeiTota=KEKKEI_TOTA.map(x=>({...x}));
+  D.kekkeiTota=KEKKEI_TOTA.map(x=>({...x,rangosEcos:RANGOS_KEKKEI_ECOS,gradosEcos:RANGOS_KEKKEI_GRADOS}));
   D.kekkeiMoraRelacionada=KEKKEI_MORA_RELACIONADA.map(x=>({...x}));
   for(const x of KEKKEI_GENKAI){
     if(x.eyeId){
@@ -158,7 +158,7 @@ export function registrarKekkeiGenkai(D){
     ikkra.requisitosEtapa??={};ikkra.requisitosEtapa[4]={hito:"tensigan-despertar",ojo:{id:"ikkra",etapa:3}};
     ikkra.alias=etiqueta(ikkra.alias??ikkra.nombre,"Byakugan");
   }
-  const senju=D.linajes.find(l=>l.id==="senju");if(senju)senju.alias=etiqueta(senju.alias??senju.nombre,"Mokuton");
+  const senju=D.linajes.find(l=>l.id==="senju");if(senju)senju.alias=etiqueta(senju.alias??senju.nombre,"Wood Release · Mokuton");
   const varro=D.linajes.find(l=>l.id==="varro");if(varro)varro.alias=etiqueta(varro.alias??varro.nombre,"Shikotsumyaku · adaptación ósea");
   const fluyente=D.linajes.find(l=>l.id==="fluyente");if(fluyente)fluyente.alias=etiqueta(fluyente.alias??fluyente.nombre,"Hōzuki · Suika no Jutsu (rasgo de clan)");
   const r=D.tecnicas?.find(t=>t.id==="sangre-ignis-cubo");
