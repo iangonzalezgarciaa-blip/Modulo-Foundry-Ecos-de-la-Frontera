@@ -490,8 +490,8 @@ def herencia(h, es, slugs_raza):
     s = h['system']; nombre = h['name']; t = es.get(nombre) or {}
     anc = (s.get('ancestry') or {}) or {}
     asc_slug = anc.get('slug') or (CC.slug(anc.get('name')) if anc.get('name') else None)
-    if asc_slug and norm(anc.get('name') or asc_slug) in DND_RAZAS: asc_dnd = True
-    else: asc_dnd = False
+    origen = norm(anc.get('name') or asc_slug)
+    asc_dnd = bool(asc_slug and (origen in DND_RAZAS or origen in (slugs_raza or set())))
     html = (f"<p><strong>Linaje de PF2e</strong> · {('de ' + (anc.get('name') or asc_slug)) if asc_slug else 'versátil (requiere correspondencia con una especie D&amp;D o permiso del DM)'}</p>"
             + nivelar(t.get('description') or (s.get('description') or {}).get('value')) + nota())
     pub = s.get('publication') or {}
