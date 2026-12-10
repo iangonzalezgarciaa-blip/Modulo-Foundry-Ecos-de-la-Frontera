@@ -2,7 +2,7 @@
 
 - **Dotes PF2e · categoría de especie/linaje:** la interfaz D&D deja de presentar la categoría fuente `ancestry` como una categoría nativa. Se conservan IDs y metadatos anteriores.
 - **Compatibilidad de especie:** el selector usa alias explícitos, exactos y probados; evita inferir especies desde fragmentos de IDs personalizados. Genasi se separa por elemento y Changeling no se equipara solo por compartir nombre.
-- **Thri-kreen:** desbloquea progresivamente familias de dotes PF2e: Anadi (1), Grippli (5), Iruxi/Lizardfolk (9), Vishkanya (13) y Kashrishi (17). La compatibilidad se acumula por nivel y mantiene el nivel y requisitos propios de cada dote.
+- **Thri-kreen:** desbloquea familias de dotes PF2e acumulativas: Anadi y Kholo (incluye Ant Kholo) desde nivel 1; Grippli (5), Iruxi/Lizardfolk (9), Vishkanya (13) y Kashrishi (17). La compatibilidad se acumula por nivel y mantiene el nivel y requisitos propios de cada dote.
 - **Linajes versátiles:** dejan de ser elegibles para cualquier especie por defecto; requieren correspondencia explícita o permiso del DM.
 - **Importación de especies:** omite duplicados que ya existen en los compendios D&D instalados. El texto generado utiliza «linaje».
 - **Auditoría:** se documenta el plan de revisión individual de las 2.874 dotes y las mecánicas que requieren adaptación específica. La revisión completa del contenido local sigue abierta.
