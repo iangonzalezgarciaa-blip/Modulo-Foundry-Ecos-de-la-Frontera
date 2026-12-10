@@ -63,7 +63,7 @@ export function resolucionTexto(t){
    && (/\b\d+d\d+\b/i.test(s)||/\bdaño\b/i.test(s)));
  const accionesPorTurno=patronTiempo.test(narracion)
    && /\b(?:con una acción|usa una acción|usa su acción|puedes usar la acción|puede usar la acción|acciones posteriores)\b/i.test(narracion);
- const saltosSecundarios=/\b(?:después|luego) salta a hasta \d+ criaturas? más\b/i.test(narracion);
+ const saltosSecundarios=/\b(?:después|luego) salta a hasta (?:\d+|una?|uno|dos|tres|cuatro|cinco|seis) criaturas? más\b/i.test(narracion);
  const pasosPeriodicos=[];
  if(salvacionesRepetidas)pasosPeriodicos.push('salvaciones repetidas');
  if(danoRecurrente)pasosPeriodicos.push('daño recurrente');
