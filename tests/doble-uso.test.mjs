@@ -10,8 +10,8 @@ test('las 82 técnicas vida y los usos tácticos añadidos quedan cubiertos y ni
   const idsVida = IDS_DOBLE_USO.filter(id => id.startsWith('vida-')).sort();
   assert.equal(idsVida.length,82);
   assert.deepEqual(idsVida,ids);
-  assert.equal(IDS_DOBLE_USO.length,100);
-  assert.equal(IDS_DOBLE_USO.filter(id => !id.startsWith('vida-')).length,18);
+  assert.equal(IDS_DOBLE_USO.length,101);
+  assert.equal(IDS_DOBLE_USO.filter(id => !id.startsWith('vida-')).length,19);
   const bolsillo = D.tecnicas.find(t => t.id === 'vida-umbral-bolsillo-mensajero');
   assert.ok(bolsillo?.usoTactico && bolsillo?.usoCotidiano);
   aplicarDobleUso(D);
@@ -57,7 +57,7 @@ test('la segunda lectura no añade acciones, daño, estados, alcance o coste y e
 
 test('las técnicas ofensivas/control auditadas también reciben un uso contextual sin nuevas reglas',()=>{
   const D=readCatalog();
-  assert.equal(IDS_DOBLE_USO_OFENSIVAS.length,88);
+  assert.equal(IDS_DOBLE_USO_OFENSIVAS.length,87);
   for(const id of IDS_DOBLE_USO_OFENSIVAS){
     const t=D.tecnicas.find(x=>x.id===id);
     assert.ok(t,`existe ${id}`);
