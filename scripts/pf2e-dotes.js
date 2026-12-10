@@ -15,7 +15,7 @@ export const PACKS = {
 };
 // Incrementar VERSION_IMPORTADOR_PF2E para forzar la reimportación en la siguiente actualización del módulo.
 export const VERSION_DATOS_PF2E = 3;
-export const VERSION_IMPORTADOR_PF2E = 20;
+export const VERSION_IMPORTADOR_PF2E = 21;
 const VERSION_IMPORTADOR = VERSION_IMPORTADOR_PF2E;
 const VERSION_DATOS = VERSION_DATOS_PF2E;
 const CATEGORIA = { general: "Generales", skill: "De habilidad", ancestry: "De ascendencia", class: "De clase" };
@@ -171,6 +171,40 @@ export function calcularBonoTipadoHabilidadPF2e(modificadores) {
   let total = 0;
   for (const grupo of grupos.values()) total += (grupo.bono ?? 0) + (grupo.penalizacion ?? 0);
   return total;
+}
+
+/** Lee Notes estáticas aplicables a una skill desde las dotes que el actor conserva. */
+export function notasHabilidadPF2eDeItems(items, skillId) {
+  if (!skillId) return [];
+  const resultado = [];
+  for (const item of lista(items)) {
+    if (item?.type !== "feat") continue;
+    const notas = item.flags?.[MOD]?.pf2e?.adaptacion?.notasHabilidadPF2e;
+    for (const nota of (Array.isArray(notas) ? notas : [])) {
+      const habilidades = Array.isArray(nota?.skills) ? nota.skills : [];
+      if (habilidades.includes("*") || habilidades.includes(skillId)) resultado.push(nota);
+    }
+  }
+  return resultado;
+}
+
+/** Añade Notes estáticas al flavor del chequeo una sola vez por tirada. */
+export function aplicarNotasHabilidadPF2eAConfig(config, message, notas) {
+  if (!config || config.ecosNotasHabilidadPF2eAplicadas !== undefined ||
+      !message || typeof message !== "object" || !Array.isArray(notas) || !notas.length) return false;
+  const escapar = globalThis.foundry?.utils?.escapeHTML
+    ?? (valor => String(valor).replace(/[&<>"']/g, caracter => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[caracter]));
+  message.data ??= {};
+  const html = notas.map(nota => {
+    const titulo = nota?.title ? "<b>" + escapar(nota.title) + ":</b> " : "";
+    return "<p>" + titulo + escapar(nota?.text ?? "") + "</p>";
+  }).join("");
+  if (!html) return false;
+  message.data.flavor = [message.data.flavor, html].filter(Boolean).join(" ");
+  config.ecosNotasHabilidadPF2eAplicadas = notas.length;
+  return true;
 }
 
 export function bonoTipadoHabilidadPF2e(actor, skillId) {
@@ -524,6 +558,45 @@ function convertirStrikePF2e(regla) {
   };
 }
 
+/** Adapta Notes pasivas e incondicionales que solo informan sobre una prueba de habilidad. */
+function prepararNotaHabilidadPF2e(regla) {
+  const pendientes = [];
+  if (regla?.visibility !== undefined && regla.visibility !== null) {
+    pendientes.push("Note PF2e con visibilidad restringida: requiere una tarjeta D&D con permisos equivalentes.");
+    return { notas: [], pendientes };
+  }
+  const outcomes = Array.isArray(regla?.outcome) ? regla.outcome : (regla?.outcome ? [regla.outcome] : []);
+  if (outcomes.length) {
+    pendientes.push("Note PF2e limitada por grado de éxito: D&D no tiene la misma escala de resultados.");
+    return { notas: [], pendientes };
+  }
+  if (regla?.battleForm === true) {
+    pendientes.push("Note PF2e exclusiva de forma de batalla: requiere una condición específica de D&D.");
+    return { notas: [], pendientes };
+  }
+  const texto = typeof regla?.text === "string" ? regla.text.trim() : "";
+  const titulo = typeof regla?.title === "string" ? regla.title.trim() : "";
+  const textoSeguro = valor => Boolean(valor) && !/[<>{}@]/.test(valor) && !/^PF2E\./.test(valor);
+  if (!textoSeguro(texto) || (titulo && !textoSeguro(titulo))) {
+    pendientes.push("Note PF2e dinámica, HTML o localizada sin texto estático: requiere adaptar su contenido antes de mostrarla.");
+    return { notas: [], pendientes };
+  }
+  const habilidades = new Set();
+  for (const selector of selectoresPF2e(regla).map(x => String(x ?? "").toLowerCase())) {
+    if (selector === "skill-check") habilidades.add("*");
+    else if (HABILIDADES_PF2E_DND[selector]) habilidades.add(HABILIDADES_PF2E_DND[selector]);
+    else {
+      const nombre = HABILIDADES_PF2E_AMBIGUAS[selector] ?? selector;
+      pendientes.push("Note PF2e para " + nombre + ": no existe una habilidad D&D equivalente directa.");
+    }
+  }
+  if (!habilidades.size) {
+    if (!pendientes.length) pendientes.push("Note PF2e sin selector de habilidad compatible.");
+    return { notas: [], pendientes };
+  }
+  return { notas: [{ title: titulo || null, text: texto, skills: [...habilidades] }], pendientes };
+}
+
 /** Traduce únicamente reglas pasivas cuyo significado se puede conservar en D&D. */
 export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e = globalThis.game?.system?.version ?? "6.0.6") {
   const cambios = new Map();
@@ -536,6 +609,7 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
   const debilidadesPF2e = [];
   const inmunidadesPF2e = [];
   const modificadoresTipadosHabilidadPF2e = [];
+  const notasHabilidadPF2e = [];
   const sumar = (key, mode, value) => {
     const id = key + "|" + mode;
     const previo = cambios.get(id);
@@ -550,7 +624,7 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
   const pendiente = mensaje => pendientes.push(mensaje);
 
   if (!Array.isArray(reglas) || reglas.length === 0) {
-    return { cambios: [], automaticos, pendientes: ["La fuente no contiene Rule Elements que se puedan automatizar con seguridad."], strikes, curacionRapida, improvisacionNoEntrenada, resistenciasPF2e, debilidadesPF2e, inmunidadesPF2e, modificadoresTipadosHabilidadPF2e };
+    return { cambios: [], automaticos, pendientes: ["La fuente no contiene Rule Elements que se puedan automatizar con seguridad."], strikes, curacionRapida, improvisacionNoEntrenada, resistenciasPF2e, debilidadesPF2e, inmunidadesPF2e, modificadoresTipadosHabilidadPF2e, notasHabilidadPF2e };
   }
 
   for (const regla of reglas) {
@@ -569,6 +643,18 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
         pendiente("Strike PF2e condicionado por predicados: el ataque solo existe bajo una condición PF2e que debe rediseñarse expresamente para D&D.");
       } else {
         pendiente("Regla PF2e " + key + " condicionada por predicados PF2e: requiere una adaptación contextual.");
+      }
+      continue;
+    }
+
+    if (key === "Note") {
+      const resultadoNota = prepararNotaHabilidadPF2e(regla);
+      for (const mensaje of resultadoNota.pendientes) pendiente(mensaje);
+      if (resultadoNota.notas.length) {
+        notasHabilidadPF2e.push(...resultadoNota.notas);
+        automaticos.push(...resultadoNota.notas.map(n =>
+          "Nota complementaria en pruebas de habilidad" + (n.title ? ": " + n.title : "")
+        ));
       }
       continue;
     }
@@ -806,7 +892,8 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
     resistenciasPF2e: [...new Map(resistenciasPF2e.map(r => [r.type, r])).values()],
     debilidadesPF2e: [...new Map(debilidadesPF2e.map(d => [d.type, d])).values()],
     inmunidadesPF2e: [...new Map(inmunidadesPF2e.map(i => [i.type, i])).values()],
-    modificadoresTipadosHabilidadPF2e
+    modificadoresTipadosHabilidadPF2e,
+    notasHabilidadPF2e
   };
 }
 
@@ -945,6 +1032,7 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
         debilidadesPF2e: motorBase.debilidadesPF2e,
         inmunidadesPF2e: motorBase.inmunidadesPF2e,
         modificadoresTipadosHabilidadPF2e: motorBase.modificadoresTipadosHabilidadPF2e,
+        notasHabilidadPF2e: motorBase.notasHabilidadPF2e,
         pendientes: [
           ...motorBase.pendientes.filter(p => !p.startsWith("La fuente no contiene Rule Elements")),
           ...recetaTexto.pendientes
@@ -991,7 +1079,7 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
   }
 
   const antiguasPendientes = (adaptacion.pendientes ?? []).filter(p =>
-    !/^Regla PF2e (ActiveEffectLike|BaseSpeed|Sense|CreatureSize|Immunity|FlatModifier|Strike|FastHealing|Resistance|Weakness): sin conversión automática\.?$/.test(p)
+    !/^Regla PF2e (ActiveEffectLike|BaseSpeed|Sense|CreatureSize|Immunity|FlatModifier|Strike|FastHealing|Resistance|Weakness|Note): sin conversión automática\.?$/.test(p)
     && !/^Bonificador PF2e tipado/.test(p)
     && !/^Modificador PF2e/.test(p)
     && !/^La fuente no contiene Rule Elements/.test(p)
@@ -1004,6 +1092,7 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
   adaptacion.debilidadesPF2e = motor.debilidadesPF2e ?? [];
   adaptacion.inmunidadesPF2e = motor.inmunidadesPF2e ?? [];
   adaptacion.modificadoresTipadosHabilidadPF2e = motor.modificadoresTipadosHabilidadPF2e ?? [];
+  adaptacion.notasHabilidadPF2e = motor.notasHabilidadPF2e ?? [];
   adaptacion.pendientes = [...new Set([...antiguasPendientes, ...motor.pendientes])];
   adaptacion.versionMotor = VERSION_IMPORTADOR_PF2E;
   const tieneEfectosAutomaticos = motor.cambios.length > 0
@@ -1013,7 +1102,8 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
     || adaptacion.resistenciasPF2e.length > 0
     || adaptacion.debilidadesPF2e.length > 0
     || adaptacion.inmunidadesPF2e.length > 0
-    || adaptacion.modificadoresTipadosHabilidadPF2e.length > 0;
+    || adaptacion.modificadoresTipadosHabilidadPF2e.length > 0
+    || adaptacion.notasHabilidadPF2e.length > 0;
   adaptacion.estado = tieneEfectosAutomaticos
     ? (adaptacion.pendientes.length ? "parcial" : "automatica")
     : "manual";
@@ -1060,7 +1150,8 @@ export function resumenAdaptacionDotesPF2e(documentos) {
     dotesConResistenciaPlana: 0,
     dotesConDebilidadPlana: 0,
     dotesConInmunidadDano: 0,
-    dotesConBonosTipadosHabilidad: 0
+    dotesConBonosTipadosHabilidad: 0,
+    dotesConNotasHabilidad: 0
   };
   for (const documento of lista(documentos)) {
     if (documento?.type !== "feat") continue;
@@ -1078,6 +1169,7 @@ export function resumenAdaptacionDotesPF2e(documentos) {
     if (Array.isArray(adaptacion?.debilidadesPF2e) && adaptacion.debilidadesPF2e.length) resumen.dotesConDebilidadPlana++;
     if (Array.isArray(adaptacion?.inmunidadesPF2e) && adaptacion.inmunidadesPF2e.length) resumen.dotesConInmunidadDano++;
     if (Array.isArray(adaptacion?.modificadoresTipadosHabilidadPF2e) && adaptacion.modificadoresTipadosHabilidadPF2e.length) resumen.dotesConBonosTipadosHabilidad++;
+    if (Array.isArray(adaptacion?.notasHabilidadPF2e) && adaptacion.notasHabilidadPF2e.length) resumen.dotesConNotasHabilidad++;
   }
   return resumen;
 }
@@ -1329,6 +1421,13 @@ if (globalThis.Hooks) {
     }
   };
 
+  const aplicarNotasHabilidadEnTirada = (config, _dialog, message) => {
+    const actor = config?.subject?.actor ?? config?.subject;
+    const skillId = String(config?.skill ?? "");
+    const notas = notasHabilidadPF2eDeItems(actor?.items, skillId);
+    aplicarNotasHabilidadPF2eAConfig(config, message, notas);
+  };
+
   const aplicarBonosTipadosEnTirada = (config, _dialog, message) => {
     const actor = config?.subject?.actor ?? config?.subject;
     const skillId = String(config?.skill ?? "");
@@ -1350,6 +1449,8 @@ if (globalThis.Hooks) {
   Hooks.on("dnd5e.preRollSkillV2", aplicarImprovisacionEnTirada);
   Hooks.on("dnd5e.preRollSkill", aplicarBonosTipadosEnTirada);
   Hooks.on("dnd5e.preRollSkillV2", aplicarBonosTipadosEnTirada);
+  Hooks.on("dnd5e.preRollSkill", aplicarNotasHabilidadEnTirada);
+  Hooks.on("dnd5e.preRollSkillV2", aplicarNotasHabilidadEnTirada);
 
   // PF2e resuelve inmunidad → debilidad → resistencia en cada instancia tipada.
   Hooks.on("dnd5e.preCalculateDamage", (actor, damages, options) => {
