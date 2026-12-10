@@ -40,7 +40,7 @@ export function duracionTexto(t){
 }
 export function resolucionTexto(t){
  const sistema=t.item?.system??{},actos=Object.values(sistema.activities??{}),a=actos[0];
- const narracion=textoClaro(t.textoJ??t.texto??t.e??'');
+ const narracion=textoClaro([t.textoJ,t.texto,t.e].filter(Boolean).join(' '));
  const clausulas=narracion.split(/[.!?;]+/).map(s=>s.trim()).filter(Boolean);
  const patronTiempo=/\b(?:al inicio|al comienzo|al principio|al empezar|al final|al terminar)\s+(?:de\s+)?(?:cada|su|el|tu)\s+(?:turno|asalto)\b|\b(?:cada|por)\s+(?:turno|asalto|minuto|hora|24 horas)\b|\buna vez por asalto\b|\bcada vez que recibe daño\b|\bal recibir daño\b|\bturno siguiente\b|\bturnos siguientes\b/i;
  const salvacionSecundaria=/\bsalvaci[oó]n\s+de\s+(?:Fuerza|Destreza|Constitución|Inteligencia|Sabiduría|Carisma)\b/i.test(narracion)
@@ -63,13 +63,16 @@ export function resolucionTexto(t){
    && (/\b\d+d\d+\b/i.test(s)||/\bdaño\b/i.test(s)));
  const accionesPorTurno=patronTiempo.test(narracion)
    && /\b(?:con una acción|usa una acción|usa su acción|puedes usar la acción|puede usar la acción|acciones posteriores)\b/i.test(narracion);
+ const saltosSecundarios=/\b(?:después|luego) salta a hasta \d+ criaturas? más\b/i.test(narracion);
  const pasosPeriodicos=[];
  if(salvacionesRepetidas)pasosPeriodicos.push('salvaciones repetidas');
  if(danoRecurrente)pasosPeriodicos.push('daño recurrente');
  if(curacionRecurrente&&!curacionAutomatica)pasosPeriodicos.push('curación recurrente');
  if(accionesPorTurno)pasosPeriodicos.push('acciones de turnos posteriores');
+ if(saltosSecundarios)pasosPeriodicos.push('saltos a objetivos secundarios');
  const notas=[];
  if(salvacionSecundaria)notas.push('La descripción incluye una salvación adicional que esta actividad no lanza por sí sola: el DM la solicita cuando se cumpla la condición indicada en «Qué hace».');
+ if(saltosSecundarios)notas.push('La actividad resuelve el objetivo inicial; los saltos posteriores se seleccionan y resuelven después del primer impacto. El DM solicita cada salvación y aplica los dados indicados para esos blancos adicionales.');
  if(curacionAutomatica)notas.push(`La curación periódica de ${regeneracionAutomatica} se aplica automáticamente al comienzo de tu turno mientras el efecto siga activo y tus PG actuales sean mayores que 0; no vuelvas a usar la técnica para cada pulso.`);
  if(pasosPeriodicos.length)notas.push('La ficha no ejecuta automáticamente '+pasosPeriodicos.join(', ')+' que describa «Qué hace» o «Límites»: el DM solicita o aplica cada paso en el momento indicado.');
  const completar=s=>s+(notas.length?' '+notas.join(' '):'');
