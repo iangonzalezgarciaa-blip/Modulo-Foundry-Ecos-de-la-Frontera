@@ -1,3 +1,6 @@
+## 3.92.2 — 2026-12-10
+
+- Actualización automática de Ecos desde main (24ebece): fix(squads): assign all selected tokens at once. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.1 — 2026-12-10
 
 - **Dotes PF2e · Debilidades planas:** automatiza debilidades pasivas estáticas con equivalencia directa de daño. Selecciona la debilidad aplicable más alta por paquete y la añade una sola vez antes de resolver resistencias planas.
