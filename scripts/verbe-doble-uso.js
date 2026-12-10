@@ -105,6 +105,11 @@ const USOS_TACTICOS = Object.freeze({
   "quietud-raiz":"Fuera de combate, puedes afirmarte ante una corriente, viento o superficie inestable cuando la situación exija resistir que te empujen, arrastren o derriben. Se aplican la ventaja en salvaciones de Fuerza y las protecciones que ya describe la técnica; solo te afectan a ti y no anclan a otras criaturas.",
 
 "quietud-golpe":"Fuera de combate, puedes aplicar el golpe ya preparado contra un obstáculo físico expuesto que pueda recibir un ataque, como un tablón debilitado o escombro ligero. El DM usa las reglas de daño a objetos y decide si el material cede; no se abre automáticamente una puerta ni se rompe cualquier muro.",
+  "forma-andar":"Fuera de combate, permite explorar una ruta vertical o una superficie de agua caminando por ella como por el suelo, siempre que exista una superficie continua y mantengas Concentración. Puede servir para alcanzar una cornisa o rodear una barrera por arriba; no atraviesa paredes, no cruza huecos sin apoyo y caes si pierdes la Concentración.",
+  "fuego-humo":"Fuera de combate, el humo puede ocultar durante la escena una ruta de retirada o romper la línea de visión hacia un campamento mientras el grupo se desplaza. La zona queda muy oscura, no invisible; un viento fuerte lo dispersa y el humo no causa daño ni asfixia por sí mismo.",
+  "tierra-parapeto":"Fuera de combate, puedes levantar el mismo parapeto para dar cobertura a una zona de trabajo, a suministros o a un punto de atención de heridos. Conserva sus dimensiones, CA 15 y 20 PG; no forma un recinto cerrado, no tiene techo y el DM comprueba si el terreno permite apoyarlo.",
+  "forma-escape":"Fuera de combate, permite cambiar de casilla al atravesar una zona vigilada o romper el contacto visual durante una infiltración o retirada. Cada criatura hostil hace la prueba de Percepción indicada; quien falla te pierde de vista hasta que te encuentre mediante Buscar. Necesitas un espacio libre, no atraviesas obstáculos y no quedas invisible.",
+  "viento-pies":"Fuera de combate, el aumento de velocidad y el triple de distancia de salto pueden ayudar a cruzar una zanja o salvar un hueco durante una exploración con tiempo limitado. Se aplican tus reglas normales de salto, necesitas un lugar válido donde aterrizar y el efecto termina al acabar el turno.",
 
 });
 
