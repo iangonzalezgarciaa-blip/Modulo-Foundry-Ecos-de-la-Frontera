@@ -258,8 +258,9 @@ test("una dote de ascendencia que concede Improvisación no entrenada queda reco
   const adaptada = adaptarDotePF2e(documento, "6.0.6");
   const meta = adaptada.flags["ecos-frontera"].pf2e.adaptacion;
   assert.equal(meta.improvisacionNoEntrenada, true);
-  assert.equal(meta.estado, "automatica");
-  assert.deepEqual(meta.pendientes, []);
+  assert.equal(meta.estado, "parcial");
+  assert.ok(meta.automaticos.some(x => x.includes("Improvisación no entrenada")));
+  assert.ok(meta.pendientes.some(x => x.includes("acciones de habilidad que exigen entrenamiento")));
 });
 
 test("convierte FastHealing pasivo, numérico y positivo sin inventar otras reglas", () => {
