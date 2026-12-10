@@ -14,8 +14,14 @@ export function registrarMonedaAntigua(config = globalThis.CONFIG) {
   return true;
 }
 
-export function debePreguntarDadoVida({ tipoActor, esPJ = false, activado = false, monedas = 0 } = {}) {
-  return tipoActor === "character" && esPJ === true && activado === true && Number(monedas) > 0;
+export function debePreguntarDadoVida({ tipoActor, esPJ = false, monedas = 0 } = {}) {
+  // Subir de nivel siempre ofrece la Moneda Antigua; el interruptor solo amplía los d20 ordinarios.
+  return tipoActor === "character" && esPJ === true && Number(monedas) > 0;
+}
+
+export function debePreguntarTiradaD20({ tipoActor, esPJ = false, activado = false, monedas = 0, esD20 = false, unoNatural = false } = {}) {
+  return tipoActor === "character" && esPJ === true && Number(monedas) > 0
+    && esD20 === true && (activado === true || unoNatural === true);
 }
 
 /**
@@ -35,7 +41,6 @@ export function instalarPreguntaDadoVidaSoul({ MOD, esPJ, soulCoins, preguntarSo
       if (!inicial || !debePreguntarDadoVida({
         tipoActor: this.type,
         esPJ: esPJ?.(this) === true,
-        activado: this.getFlag?.(MOD, "soulHitDiePrompt") === true,
         monedas: soulCoins?.(this) ?? 0
       })) return inicial;
 
@@ -100,7 +105,10 @@ export function ponerToggleDadoVidaSoul({ app, MOD } = {}) {
       ev.stopPropagation();
       boton.disabled = true;
       try {
-        const siguiente = actor.getFlag(MOD, "soulHitDiePrompt") !== true;
+        const activo = actor.getFlag(MOD, "soulAutoReroll") === true || actor.getFlag(MOD, "soulHitDiePrompt") === true;
+        const siguiente = !activo;
+        await actor.setFlag(MOD, "soulAutoReroll", siguiente);
+        // Mantiene compatibilidad con el interruptor de 3.90.x ya guardado en las fichas.
         await actor.setFlag(MOD, "soulHitDiePrompt", siguiente);
         actualizar();
       } catch (err) {
@@ -114,14 +122,14 @@ export function ponerToggleDadoVidaSoul({ app, MOD } = {}) {
   }
 
   function actualizar() {
-    const activo = actor.getFlag(MOD, "soulHitDiePrompt") === true;
+    const activo = actor.getFlag(MOD, "soulAutoReroll") === true || actor.getFlag(MOD, "soulHitDiePrompt") === true;
     boton.classList.toggle("activo", activo);
     boton.setAttribute("aria-pressed", String(activo));
     boton.dataset.tooltip = activo
-      ? "Activo: al tirar PG al subir de nivel, pregunta si quieres gastar una Moneda Antigua para repetir. No consume monedas sin confirmación."
-      : "Inactivo: no pregunta por repeticiones de Moneda Antigua al subir de nivel.";
+      ? "Activo: después de cada tirada d20 pregunta si quieres gastar una Moneda Antigua para repetir, aunque no sea un fallo. En la subida de nivel siempre pregunta. No consume monedas sin confirmación."
+      : "Inactivo: pregunta al subir de nivel y conserva el aviso antiguo para un 1 natural; no pregunta en los demás d20.";
     const texto = boton.querySelector("span");
-    if (texto) texto.textContent = activo ? "Repetir PG: Sí" : "Repetir PG: No";
+    if (texto) texto.textContent = activo ? "Repetir d20: Sí" : "Repetir d20: No";
   }
   actualizar();
   return true;
