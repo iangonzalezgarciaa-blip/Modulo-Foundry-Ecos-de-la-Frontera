@@ -49,23 +49,30 @@ Estas diez dotes no son diez jutsu del manga/anime. Son, en su mayoría, reglas 
 | 6 | **Aliento del Verbe III** | 3 Trazos · requiere Aliento del Verbe II | Funcional. Añade el modificador de la característica del Verbe a la curación del Dado de Golpe cuando ese modificador es positivo. **Aclaración editorial pendiente:** el texto no precisa qué sucede con un modificador igual o inferior a 0; esta pasada no cambia esa regla por inferencia. |
 | 7 | **Cuerpo despierto** | 0 Trazos · don | Funcional. Reduce en 1 la CD de Constitución por sobreesfuerzo. El modificador entra en la fórmula común de sobreesfuerzo. |
 | 8 | **Cuerpo despierto II** | 2 Trazos · nivel 3 · requiere Cuerpo despierto | Funcional. Añade 1 PG máximo por nivel mediante un ActiveEffect del actor. |
-| 9 | **Cuerpo despierto III** | 3 Trazos · nivel 7 · requiere Cuerpo despierto II | Corregido en esta rama. Conserva el +1 PG máximo por nivel adicional y ahora permite repetir voluntariamente una salvación de Constitución fallida una vez por Descanso Largo. La repetición conserva los modificadores y el modo de ventaja/desventaja de la tirada original; el nuevo resultado sustituye al anterior, incluso si es peor. El uso se guarda en `usosDote`, no se renueva con un Descanso Corto y se reinicia con el Largo. |
+| 9 | **Cuerpo despierto III** | 3 Trazos · nivel 7 · requiere Cuerpo despierto II | Corregido en esta rama. Conserva el +1 PG máximo por nivel adicional y permite repetir voluntariamente una salvación de Constitución fallida una vez por Descanso Largo. En D&D 5e nativo se repite el objeto `Roll`; con Midi-QOL se usa su bono opcional de fallo `reroll-query`, por lo que el nuevo resultado entra en el flujo de la salvación del combate. Ambas vías comparten el uso del objeto de la dote (`system.uses`, identificador `innato-cuerpo-3`), que se consume una vez y se repone con Descanso Largo, nunca con uno Corto. |
 | 10 | **Moneda al Verbe** | 0 Trazos · don | Funcional. Muestra el botón junto a la barra de Verbe, comprueba la dote y las Monedas Antiguas disponibles y, en combate, consume la acción de Verbe antes de pagar la moneda. |
 
 ## 3. Corrección de Cuerpo despierto III
 
-Antes de esta pasada, los datos de la dote incluían el efecto de PG máximos, pero no había una ruta que ejecutara la repetición de la salvación prometida por el texto. Se añadió un envoltorio de `Actor.rollSavingThrow` que:
+Antes de esta pasada, los datos de la dote incluían el efecto de PG máximos, pero no había una ruta que ejecutara la repetición de la salvación prometida por el texto. Se añadieron dos rutas incompatibles entre sí, seleccionadas según esté activo Midi-QOL:
 
+**D&D 5e nativo:**
 1. Espera a que D&D 5e resuelva la salvación original.
 2. Solo ofrece la repetición si el personaje tiene la dote, la salvación es de Constitución, existe una CD y el total quedó por debajo de ella.
 3. Pregunta al jugador antes de gastar el uso.
 4. Repite el objeto de tirada original, sin sustituirlo por ventaja ni reconstruir manualmente sus modificadores.
-5. Guarda el uso únicamente cuando existe una nueva tirada y devuelve ese nuevo resultado al llamador.
-6. Se apoya en el reinicio de `usosDote` que ya realiza el Descanso Largo.
+5. Guarda el uso y devuelve la nueva tirada al llamador.
+
+**Midi-QOL:**
+1. La dote transfiere un Active Effect con `flags.midi-qol.optional...save.fail.con = reroll-query`.
+2. Midi-QOL muestra la opción después del fallo y usa el resultado nuevo en su flujo de salvación, en vez de intentar reemplazarlo después de cerrar la tarjeta.
+3. El contador `ItemUses.identifier.innato-cuerpo-3` consume el uso del objeto de la dote. La vía nativa se desactiva mientras Midi-QOL esté activo, evitando dos avisos para la misma salvación.
+
+Ambas rutas sincronizan el uso con `usosDote` y repone la carga en Descanso Largo. El Corto no la renueva.
 
 La integración usa el método nativo de repetición de una tirada de Foundry y la API `rollSavingThrow` de dnd5e. La referencia del sistema dnd5e 6.0.6 está en [su código de actor](https://github.com/foundryvtt/dnd5e/blob/release-6.0.6/module/documents/actor/actor.mjs) y en [la documentación de sus ganchos](https://github.com/foundryvtt/dnd5e/wiki/Hooks).
 
-**Regresiones añadidas:** `tests/cuerpo-despierto-iii.test.mjs` comprueba los criterios de elegibilidad, que se devuelva la nueva tirada, que el Descanso Corto no renueve el uso y que el Largo sí lo haga.
+**Regresiones añadidas:** `tests/cuerpo-despierto-iii.test.mjs` comprueba los criterios de elegibilidad, la devolución de la nueva tirada, la conservación de tiradas adicionales, el bloqueo de una segunda repetición, el contador y su reinicio en Descanso Largo, la ausencia de reinicio en Descanso Corto y la estructura del Active Effect de Midi-QOL. La suite no sustituye una partida real con el módulo de combate instalado.
 
 ## 4. Estado y límites
 
