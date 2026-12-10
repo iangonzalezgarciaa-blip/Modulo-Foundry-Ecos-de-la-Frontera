@@ -134,7 +134,7 @@ export function funcionTecnica(t){
   return defensiva?'defensa':'reacción';
  }
  if(acts.some(a=>a.damage?.parts?.length))return 'daño automático';
- const zonaNarrativa=/\b(?:terreno difícil|la zona (?:queda|se|permanece)|el suelo (?:se|queda|cubre)|levanta(?:s|n)? un muro|muro de (?:troncos|verbe)|muralla\b|parapeto\b|paredes? de (?:piedra|roca|tierra)|bosque (?:entero|súbito|de campaña)|niebla (?:espesa|densa)|humo negro y espeso|cubre un lugar|ciudad falsa|zona preparada|remover la tierra|la tierra tiembla|cúpula de (?:tierra|20 ft)|barrera que nada cruza|suelo se llena de púas)\b/i.test(narracion);
+ const zonaNarrativa=/\b(?:terreno difícil|la zona (?:queda|se|permanece)|el suelo (?:se|queda|cubre)|levanta(?:s|n)? un muro|muro de (?:troncos|verbe)|muralla\b|parapeto\b|paredes? de (?:piedra|roca|tierra)|bosque (?:entero|súbito|de campaña)|niebla (?:espesa|densa)|humo negro y espeso|cubre(?:s)? un lugar|ciudad falsa|zona preparada|remover la tierra|la tierra tiembla|cúpula de (?:tierra|20 ft)|barrera que nada cruza|suelo se llena de púas)\b/i.test(narracion);
  if(zonaNarrativa)return 'zona';
  if(/te mueves|teletransport|\bvuelas\b|vuelo \d|vuelves a él/i.test(narracion))return 'movimiento';
  if(t.alc==='yo'&&s.duration?.units&&s.duration.units!=='inst')return 'refuerzo';
