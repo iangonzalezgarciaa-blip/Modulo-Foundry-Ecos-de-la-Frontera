@@ -27,7 +27,7 @@ function recorrer(o){
  // Metadatos canónicos y reglas de Kekkei nunca se traducen al vocabulario de Nimerios.
  if(typeof o.kekkeiGenkai==="string"||Array.isArray(o.kekkeiGenkaiTags)||o.tipoKekkei==="kekkei-tota"||o.categoria==="Kekkei Mōra")return;
  for(const [k,v]of Object.entries(o)){
-  if(['acceso','flags','changes','origen','alias','kekkeiGenkai','kekkeiGenkaiTags','kekkeiId','tipoKekkei','medioKekkei','rangosKekkei','gradosKekkei','componentesKekkei','requisitosEtapa','canon','naturalezas','rangosEcos','gradosEcos','kekkeiTota','kekkeiMoraRelacionada'].includes(k))continue;
+  if(['acceso','flags','changes','origen','alias','kekkeiGenkai','kekkeiGenkaiTags','kekkeiId','tipoKekkei','medioKekkei','medio','mediosKekkei','compositionStatus','uncertainty','lineageId','eyeId','stage','stageNote','stageOnly','existingLineage','newLineage','sinHerencia','rangosKekkei','gradosKekkei','componentesKekkei','requisitosEtapa','canon','naturalezas','rangosEcos','gradosEcos','kekkeiTota','kekkeiMoraRelacionada'].includes(k))continue;
   if(typeof v==='string'&&!tecnicos.has(k))o[k]=reemplazar(v,extra);
   else if(v&&typeof v==='object')recorrer(v);
  }
