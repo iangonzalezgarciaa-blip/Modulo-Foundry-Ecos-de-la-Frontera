@@ -153,10 +153,6 @@ export function vincularTecnicasKekkei(D){
    if(meta)meta.kekkeiGenkai=e.id;
   }
  }
- for(const id of ['sangre-calor-esferas','sangre-magnetismo-lluvia','sangre-magnetismo-forma','sangre-magnetismo-espinas','sangre-magnetismo-oro']){
-  const t=D.tecnicas.find(x=>x.id===id),meta=t?.item?.flags?.['ecos-frontera']?.verbe;
-  if(meta){meta.acceso=meta.acceso??{};meta.acceso.herencia=meta.acceso.herencia??(id==='sangre-calor-esferas'?'Calor seco':'Magnetismo');}
- }
  for(const x of D.kekkeiNaruto?.touta??[]){
   for(const id of x.tecnicas??[]){const t=D.tecnicas.find(z=>z.id===id);if(!t)faltan.push(x.id+': '+id);}
  }
