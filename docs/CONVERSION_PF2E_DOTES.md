@@ -2,14 +2,38 @@
 
 Pedido del autor (12-nov-2026): traer de PF2e lo **nuevo** (lo que D&D ya tiene no), **nivelado y adaptado a D&D**.
 
-| Qué | Cuánto | Notas |
+> **Importante — revisión de compatibilidad D&D (adaptador v2):** los totales siguientes son del catálogo histórico de la versión 1 y no se han recalculado con los packs PF2e instalados en el equipo del autor. No deben tomarse como conteos verificados de la nueva conversión.
+
+| Qué | Cuánto (histórico v1) | Notas |
 |---|---:|---|
 | Dotes menores | 2 874 | Generales (32), de habilidad (227), de ascendencia (1 613) y de clase (1 002). Sin arquetipos ni dedicaciones. Las de clase solo de las clases con equivalente en D&D: Bárbaro, Bardo, Campeón → Paladín, Clérigo, Druida, Guerrero, Monje, Explorador, Pícaro, Hechicero, Mago, Bruja → Brujo. |
 | Especies | 45 | Las de D&D (Aasimar, Dracónido, Enano, Elfo, Gnomo, Goliat, Mediano, Humano, Orco, Tiflin) se omiten. |
 | Herencias | 334 | De cada especie y versátiles. |
 | Objetos | 5 723 | Venenos por etapas, alquímicos, pociones y elixires, consumibles, armas, armaduras y escudos, equipo y objetos mágicos, tesoros y contenedores. Se omiten 190 que D&D ya tiene. |
 
-**Nivelación** (`tools/pf2e/convertir_dotes.py`): salvaciones (Reflejos → Destreza, Fortaleza → Constitución, Voluntad → Sabiduría), rangos de competencia (entrenado → competente; experto → pericia; maestro → pericia y nivel 7; legendario → pericia y nivel 15), habilidades (Sociedad → Historia, Ocultismo → Arcanos, Diplomacia → Persuasión, Latrocinio → Juego de manos), estados, acciones (1 acción → Acción adicional; 2 o 3 → Acción), frecuencias (por día → Descanso Largo; por hora o 10 minutos → Descanso Corto), puntos de foco (usos por Descanso Corto), bonificadores sin tipo, «Alzar un escudo», resistencias y debilidades de PF2e explicadas, grados de éxito. Objetos: armas con propiedades y maestrías de D&D (ágil → ligera, sutil, alcance, arrojadiza, a dos manos o versátil), armaduras con CA de D&D, precios ×10 (PF2e usa patrón de plata), CD de consumibles 11 + la mitad del nivel, venenos con sus etapas en flags para la mecánica de 3.55.
+**Nivelación de dotes — adaptador v2:** no se convierten de forma literal las acciones de PF2e a la economía de D&D. Las activaciones de 1, 2 o 3 acciones se presentan como una **Acción de D&D** rediseñada; las reacciones conservan la Reacción; las gratuitas quedan como acción especial con confirmación del DM. «Maestro» y «legendario» de PF2e se interpretan, como máximo, como Pericia de D&D, sin inventar umbrales de nivel 7 o 15. Las habilidades sin equivalencia clara (Lore, Society, Occultism, Thievery y Crafting) quedan para confirmación del DM, no se asignan silenciosamente a otra habilidad.
+
+Las frecuencias diarias se registran con Descanso Largo y las que son por turno con recuperación por turno. Las ventanas de minutos u horas no se convierten en Descanso Corto: Foundry lleva el gasto, pero la recuperación es manual. Las condiciones PF2e con valor numérico (Torpe, Debilitado, Indispuesto, Ralentizado, Drenado, etc.) conservan su identidad y escala en el texto; no se convierten automáticamente en Desventaja, Envenenado, Agotamiento o Aturdido de D&D. También se elimina la regla general de éxito/fallo crítico por ±10; D&D usa sus propias reglas de pruebas, salvaciones y críticos. «Alzar un escudo» no suma otro +2 a la CA porque el escudo de D&D ya concede su bonificador mientras se lleva.
+
+**Mecánica en Foundry:** el conversor lee `system.rules` de cada dote. Solo automatiza `FlatModifier` pasivos, numéricos, sin predicados y de tipo `untyped`, cuando el selector coincide con una propiedad D&D conocida (habilidad, CA o iniciativa). Esos beneficios se crean como Active Effects transferibles en el propio objeto, para que se apliquen al llevar la dote en la ficha y desaparezcan al quitarla. Bonificadores tipados, condicionados, dinámicos, reglas especiales y modificadores de dotes activas no se aplican como si fueran pasivos: la dote se marca **Automatización parcial** o **Efecto manual**, y su descripción explica qué debe resolver el DM. Las actividades de dotes activas registran su coste y consumo, pero no simulan por sí solas el efecto.
+
+Cada documento incluye `flags.ecos-frontera.pf2e.adaptacion` con estado, efectos automáticos y pendientes. La pestaña de Dotes muestra ese estado en el selector y el objeto explica la conversión. El importador exige JSON de versión 2, por lo que no aceptará silenciosamente archivos generados con el adaptador anterior.
+
+**Regenerar los JSON locales (obligatorio):** ejecutar desde la carpeta del repositorio, apuntando a la carpeta `Data` de la instalación de Foundry:
+```bash
+python tools/pf2e/convertir_dotes.py "RUTA_A_TU_FOUNDRY/Data"
+```
+Esto vuelve a generar `Data/ecos-pf2e/dotes-dnd5e.json`, `razas-dnd5e.json` y `objetos-dnd5e.json`. Luego inicia Foundry y deja que el DM los importe, o pulsa el importador PF2e en el Menú del DM. Los JSON anteriores no sirven con el importador v2.
+
+**Pruebas del repositorio:**
+```bash
+npm test
+npm run test:pf2e
+npm run check
+```
+`npm run test:pf2e` prueba el conversor con casos sintéticos; no necesita incluir ni publicar el texto de Paizo. Los tests generales de Foundry siguen siendo pruebas de código, no sustituyen la comprobación final en una hoja real.
+
+Objetos: el resto de la conversión de armas, armaduras, precios y venenos mantiene sus reglas anteriores; esta revisión v2 se centra en dotes.
 
 **Dónde viven**: los archivos convertidos están en `Data/ecos-pf2e/` del PC del autor y en tres compendios del mundo («Dotes de PF2e (Ecos)», «Especies y herencias de PF2e (Ecos)», «Objetos de PF2e (Ecos)»). El texto es de Paizo (ORC u OGL, citado en cada documento): **no** está en este repositorio.
 
@@ -33,4 +57,4 @@ Pedido del autor (12-nov-2026): traer de PF2e lo **nuevo** (lo que D&D ya tiene 
 
 **Taller** (`scripts/taller.js`): Manual 2024 con la escala de Ecos. Herramienta según el objeto, materiales = ½ precio, días = precio ÷ 10 (mín. 2) o por rareza (5/10/50/125/250; consumibles la mitad), CD por nivel de PF2e (12 + ½ nivel), rareza (12/15/18/21/25) o precio. Tirada al empezar: crítico ½ días, éxito igual, fallo ×2, fallo crítico ×2 y −½ materiales; ayudantes dividen. «+1 día» por jornada; «Cancelar» devuelve materiales; el DM termina o autoriza sin competencia/fórmula; «Deshacer» quita lo fabricado.
 
-También en 3.55: el convertidor ordena las clases de cada dote (salía distinto en cada corrida) y traduce los estados de PF2e en mayúscula (Anonadado, Drenado, Indispuesto…) a su efecto en D&D.
+La pestaña de Dotes conserva el sistema de huecos por nivel de Ecos (3.53); esta revisión no cambia su progresión, sino cómo se representa y aplica cada dote importada.
