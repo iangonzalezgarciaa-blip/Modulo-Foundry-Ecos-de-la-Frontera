@@ -1,3 +1,13 @@
+## 3.91.2 — 2026-12-10
+
+- Sustitución intercambia la posición del personaje con una ficha señuelo marcada por el DM; ya no permite elegir una casilla vacía.
+- El señuelo debe ser visible, estar en la misma escena, ser una ficha NPC sin propietario, disponer de PG y no estar incorporado al combate. El intercambio se revalida antes del movimiento y se revierten las posiciones si falla el guardado del coste.
+- Alcance: 5 ft base, +5 ft por mejora (máximo dos), 30 ft con Sustitución lejana. Se respetan las diagonales y unidades de la cuadrícula.
+- Sustitución amplia solo ofrece señuelos cuya huella completa queda fuera de la plantilla y redirige el objetivo al señuelo.
+- Se registra la herramienta de DM para marcar/desmarcar señuelos.
+- Sustitución con trampa: un ataque directo que impacta al señuelo y cuyo atacante está a 5 ft o menos dispara 2d6 de fuerza; salvación de Destreza para mitad y Derribado si falla. Un uso por Descanso Corto, con renovación automática al descansar.
+- Pruebas unitarias de alcance, conversión de unidades, validación del señuelo, colisiones, límites de escena y geometría de áreas.
+
 ## 3.91.1 — 2026-12-10
 
 - **Sustitución validada:** exige un objeto inanimado, visible, físicamente presente y de tamaño válido antes de gastar Verbe o reacción. Alcance base de 5 ft, +5 ft por mejora Sustitución: distancia y 30 ft con Sustitución lejana. Cancelar, carecer de token o elegir un destino inválido no consume recursos; los fallos de movimiento revierten el coste. Sustitución amplia exige que el objeto esté completamente fuera del área. El DM sigue resolviendo el daño o destrucción del objeto y la geometría de mesa.

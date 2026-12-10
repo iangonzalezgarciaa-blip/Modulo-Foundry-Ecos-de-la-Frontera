@@ -9,13 +9,27 @@ beforeEach(()=>{resetEnvironment();delete globalThis.canvas;delete globalThis.wi
 function agregar(a,id){const t=D.tecnicas.find(t=>t.id===id),i=new MockItem(V.datosItem(a,t),a);a.items.push(i);return i;}
 const actor=()=>new MockActor(11,{valor:100,nats:['fuego','agua','viento'],principal:'forma',rangos:{forma:3}});
 function flujo(a,b,id='fuego-aliento') {const item=agregar(a,id);return {actor:a,item,activity:Object.values(item.system.activities)[0],targets:new Set([{actor:b,name:b.name}])};}
-function prepararEscenaSustitucion(actor,{primera=100,segunda=null}={}){
-  const token={id:actor.id+'-token',document:{x:0,y:0,async update(data){Object.assign(this,data);}}};
-  actor.getActiveTokens=()=>[token];
+function prepararEscenaSustitucion(actor,{senueloX=100}={}){
+  const sceneId="scene-clash";
+  const make=(id,x,tokenActor,marked=false)=>{
+    const document={id,_id:id,x,y:0,width:1,height:1,hidden:false,parent:{id:sceneId},getFlag:(_scope,key)=>key==="senueloSustitucion"&&marked};
+    const token={id,name:id,x,y:0,width:1,height:1,visible:true,actor:tokenActor,document,center:{x:x+50,y:50},combatant:null};
+    document.object=token;return token;
+  };
+  const userToken=make(actor.id+"-token",0,actor);
+  const npc=new MockActor(1,{}, {type:"npc",isOwner:false,hasPlayerOwner:false});
+  npc.name="Señuelo inerte";npc.system.attributes.hp={value:10,max:10};V.estado(npc).despierto=false;V.estado(npc).despierto=false;
+  const decoyToken=make(actor.id+"-senuelo",senueloX,npc,true);
+  const scene={id:sceneId,grid:{distance:5},async updateEmbeddedDocuments(_type,changes){
+    for(const change of changes){const token=[userToken,decoyToken].find(t=>t.id===change._id);if(!token)throw new Error("Token inexistente");
+      Object.assign(token.document,{x:change.x,y:change.y});Object.assign(token,{x:change.x,y:change.y,center:{x:change.x+50,y:change.y+50}});}
+    return changes;
+  }};
+  actor.getActiveTokens=()=>[userToken];
+  userToken.senueloId=decoyToken.id;
   globalThis.window={addEventListener(){},removeEventListener(){}};
-  const stage={activo:false,manejador:null,on(_tipo,fn){this.activo=true;this.manejador=fn;queueMicrotask(()=>{if(this.activo)this.manejador({getLocalPosition:()=>({x:primera,y:0})});if(segunda!==null)setTimeout(()=>{if(this.activo)this.manejador({getLocalPosition:()=>({x:segunda,y:0})});},0);});},off(){this.activo=false;}};
-  globalThis.canvas={ready:true,grid:{size:100,getTopLeftPoint:p=>({x:Math.floor(p.x/100)*100,y:Math.floor(p.y/100)*100})},scene:{grid:{distance:5}},stage};
-  return token;
+  globalThis.canvas={ready:true,grid:{size:100,units:"ft",measurePath:points=>({distance:Math.hypot(points[1].x-points[0].x,points[1].y-points[0].y)/100*5}),getTopLeftPoint:p=>({x:Math.floor(p.x/100)*100,y:Math.floor(p.y/100)*100})},scene,tokens:{placeables:[userToken,decoyToken],controlled:[]},dimensions:{sceneRect:{x:0,y:0,width:1000,height:1000}}};
+  return userToken;
 }
 test('marcar una hoja despierta basta; curación, utilidad y actores dormidos no son choques',async()=>{
   const a=actor(),b=actor();const wf=flujo(a,b);assert.equal(tecnicaChocable(wf.item,wf.activity),true);
@@ -43,9 +57,9 @@ test('recibir, técnica inexistente y grado manipulado no gastan energía ni can
   }assert.equal(V.estado(b).valor,antes);
 });
 test('Sustitución se resuelve primero, confirma objeto, mueve al token y evita el daño contra ese objetivo',async()=>{
-  const a=actor(),b=actor();agregar(b,'forma-sustitucion');agregar(b,'fuego-aliento');const token=prepararEscenaSustitucion(b);const wf=flujo(a,b);wf.attackRoll={total:99,isCritical:false};
-  const pasos=[];foundry.applications.api.DialogV2.wait=async cfg=>{pasos.push(cfg.window.title);return 'forma-sustitucion';};
-  await V._prueba.enfrentamientoAutomatico(wf);assert.equal(wf.targets.size,0);assert.equal(pasos.length,1);assert.match(pasos[0],/defiendes/);assert.equal(token.document.x,100);
+  const a=actor(),b=actor();agregar(b,'forma-sustitucion');agregar(b,'fuego-aliento');const token=prepararEscenaSustitucion(b);const wf=flujo(a,b);wf.targets=new Set([token]);wf.attackRoll={total:99,isCritical:false};
+  const pasos=[];foundry.applications.api.DialogV2.wait=async cfg=>{pasos.push(cfg.window.title);return `forma-sustitucion|${token.senueloId}`;};
+  await V._prueba.enfrentamientoAutomatico(wf);assert.equal(wf.targets.size,1);assert.equal([...wf.targets][0].id,token.senueloId);assert.equal(pasos.filter(t=>t.includes('¿Te defiendes?')).length,1,'solo se ofrece una defensa al objetivo original');assert.ok(pasos.some(t=>/defiendes/.test(t)));assert.equal(token.document.x,100);
 });
 test('Sustitución cancelada o sin token activo no consume Verbe ni reacción',async()=>{
   const b=actor();agregar(b,'forma-sustitucion');const antes=V.estado(b).valor;
@@ -55,17 +69,20 @@ test('Sustitución cancelada o sin token activo no consume Verbe ni reacción',a
 test('Sustitución revierte Verbe, reacción y efectos si falla el movimiento',async()=>{
   const b=actor();agregar(b,'forma-sustitucion');const token=prepararEscenaSustitucion(b);
   game.combat={started:true,combatants:[{actor:b}]};
-  token.document.update=async()=>{throw new Error('fallo al mover el token');};
+  canvas.scene.updateEmbeddedDocuments=async()=>{throw new Error('fallo al mover el token');};
   const antes=V.estado(b).valor;
-  await assert.rejects(V.usarDefensa(b,'forma-sustitucion',{grado:1}));
+  await assert.rejects(V.usarDefensa(b,`forma-sustitucion|${token.senueloId}`,{grado:1}));
   assert.equal(V.estado(b).valor,antes);assert.ok(!V.estado(b).reaccionUsada);assert.equal(b.effects.length,0);
 });
 test('Sustitución: Sustitución con trampa/control no aumenta distancia; solo la mejora de distancia lo hace',async()=>{
   const b=actor();agregar(b,'forma-sustitucion');
+  const token=prepararEscenaSustitucion(b,{senueloX:200});
   V.estado(b).cultivos={'forma-sustitucion':{mejoras:['sust-control']}};
-  const token=prepararEscenaSustitucion(b,{primera:200,segunda:100});
-  assert.equal(await V.usarDefensa(b,'forma-sustitucion',{grado:1}),true);
-  assert.equal(token.document.x,100);
+  assert.equal(await V.usarDefensa(b,`forma-sustitucion|${token.senueloId}`,{grado:1}),false,'Sustitución con trampa/control no amplía el alcance');
+  assert.equal(token.document.x,0);
+  V.estado(b).cultivos['forma-sustitucion'].mejoras=['sust-control','sust-distancia'];
+  assert.equal(await V.usarDefensa(b,`forma-sustitucion|${token.senueloId}`,{grado:1}),true,'la mejora de distancia sí permite llegar al señuelo a 10 ft');
+  assert.equal(token.document.x,200);
 });
 test('las técnicas Imparables sobreviven a hojas antiguas, no se interceptan y cobran el precio en la transacción',async()=>{
   const tec=V.tecnicaPorId('forma-tierra-puno-montana'),meta=tec.item.flags['ecos-frontera'].verbe;
@@ -155,7 +172,7 @@ test('3.1c: la ventana de defensa ofrece cualquier reacción defensiva del catá
   const defensivas = D.tecnicas.filter(reaccionDefensiva);
   assert.ok(defensivas.length >= 10, `${defensivas.length}`);
   const t = defensivas.find(x => !D.defensas[x.id] && x.g <= 3 && !x.req && x.rama === 'cuerpo') ?? defensivas.find(x => !D.defensas[x.id] && x.g <= 3);
-  const a = actor(); agregar(a, t.id); agregar(a, 'forma-sustitucion');
+  const a = actor(); prepararEscenaSustitucion(a); agregar(a, t.id); agregar(a, 'forma-sustitucion');
   const ops = V.defensasDisponibles(a, { grado: 1 });
   assert.ok(ops.some(o => o.id === 'forma-sustitucion'));
   const g = ops.find(o => o.id === t.id);

@@ -5,6 +5,25 @@ import { readCatalog } from '../tools/catalog.mjs';
 import { presupuestoCorto, recuperacionDGLarga, ajustarRecuperacionDG } from '../scripts/rest-core.js';
 import { opcionesCultivo } from '../scripts/verbe-training.js';
 import { FORMULARIO_UNIVERSAL } from '../scripts/verbe-authoring.js';
+function prepararSenueloSustitucion(actor) {
+  const sceneId = "scene-revision";
+  const make = (id, x, tokenActor, marked=false) => {
+    const document = {id,_id:id,x,y:0,width:1,height:1,hidden:false,parent:{id:sceneId},
+      getFlag:(_scope,key)=>key==="senueloSustitucion" && marked};
+    const token = {id,name:id,x,y:0,width:1,height:1,visible:true,actor:tokenActor,document,center:{x:x+50,y:50},combatant:null};
+    document.object=token;
+    return token;
+  };
+  const user=make(actor.id+"-token",0,actor);
+  const npc=new MockActor(99);npc.type="npc";npc.hasPlayerOwner=false;npc.system.attributes.hp={value:10,max:10};V.estado(npc).despierto=false;
+  const decoy=make("revision-decoy",100,npc,true);
+  actor.getActiveTokens=()=>[user];
+  globalThis.canvas={grid:{size:100,units:"ft",measurePath:()=>({distance:5})},
+    scene:{id:sceneId,grid:{distance:5}},
+    tokens:{placeables:[user,decoy]},
+    dimensions:{sceneRect:{x:0,y:0,width:1000,height:1000}}};
+  return {user,decoy};
+}
 import * as V from '../scripts/verbe.js';
 const D = readCatalog(), tec = id => D.tecnicas.find(t=>t.id===id);
 beforeEach(()=>{resetEnvironment();V.usarDatos(D,'activo');});
@@ -81,7 +100,8 @@ test('Sustitución no vende dados o CD y sí distancia y reducción del recargo,
   assert.equal(await V.cultivar(a,'forma-sustitucion','dado'),false);
   await V.cultivar(a,'forma-sustitucion','sust-distancia');
   assert.equal(V.estado(a).gastados,1);
-  assert.match(V.defensasDisponibles(a,{grado:5})[0].aviso,/3 m/);
+  prepararSenueloSustitucion(a);
+  assert.match(V.defensasDisponibles(a,{grado:5})[0].aviso,/10 ft/);
   const antes=V.defensasDisponibles(a,{grado:5})[0].costo;
   await V.cultivar(a,'forma-sustitucion','sust-control');
   assert.equal(V.estado(a).gastados,4); // 1 + (segundo nivel 2 + recargo 1)
