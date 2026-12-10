@@ -70,3 +70,24 @@ test("la auditoría reconoce la segunda lectura táctica aplicada al catálogo e
     assert.equal(c.fuera,true,tecnica.id);
   }
 });
+
+test("3.90 · usos tácticos de percepción, rastreo, escape y coordinación quedan visibles sin ampliar reglas", () => {
+  const D = readCatalog();
+  aplicarDobleUso(D);
+  const ids = [
+    "hilo-hilo","pacto-sentidos","pacto-sentir","pacto-mensajero",
+    "rastro-firma","rastro-marcar","umbral-formula","vasija-voz",
+    "quietud-escuchar","quietud-sin-peso","quietud-escape","sangre-escape",
+    "sangre-cendra-brasa","sangre-verde-brote","divino-seyra-lazo",
+    "sangre-eco","sangre-vhaeros-endurecer","quietud-raiz","quietud-golpe"
+  ];
+  for (const id of ids) {
+    const t = D.tecnicas.find(x => x.id === id);
+    assert.ok(t, `existe ${id}`);
+    assert.match(t.texto, /\\[APLICACIÓN TÁCTICA\\]/, `${id}: la segunda lectura queda en el texto del catálogo`);
+    assert.match(t.item.system.description.value, /APLICACIÓN TÁCTICA/, `${id}: la segunda lectura llega a la ficha visible`);
+    const r = clasificarTecnica(t);
+    assert.equal(r.combate, true, `${id}: tiene aplicación táctica`);
+    assert.equal(r.fuera, true, `${id}: conserva o declara aplicación fuera del combate`);
+  }
+});
