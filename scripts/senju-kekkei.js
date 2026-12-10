@@ -3,7 +3,7 @@ export const SENJU_PROGRESION = {
   nombre:"Mokuton · Madera", origen:["agua","tierra"], dios:"maethra", eco:"verde",
   grados:{
     0:["sangre-senju-semilla"],1:["sangre-senju-muro-corteza"],2:["sangre-senju-raices-presa"],
-    3:["sello-madera-raices"],4:["sangre-senju-lianas"],5:["sello-madera-prision"],
+    3:["madera-estacas","madera-casa","sello-madera-raices"],4:["sangre-senju-lianas","madera-muro"],5:["sello-madera-prision","forma-clon-madera"],
     6:["sello-madera-dragon"],7:["sello-madera-bosque","quietud-modo-bosque"],
     8:["sello-madera-flores","hilo-madera-coloso","quietud-puertas-dios"],
     9:["sangre-senju-bosque-profundo"],10:["quietud-mil-brazos"],11:["quietud-brazos-corona"]
