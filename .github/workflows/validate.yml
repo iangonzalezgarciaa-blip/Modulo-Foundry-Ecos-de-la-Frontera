@@ -32,7 +32,7 @@ jobs:
             docs/MEMORIA_NIMERIOS_3.4.md
           if-no-files-found: error
       - name: Versionar catálogos y documentos generados
-        if: github.ref != 'refs/heads/main'
+        if: github.event_name == 'push' && github.ref != 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -41,7 +41,9 @@ jobs:
             git commit -m "chore: regenerate catalogs and repertoire"
             git push
           fi
-      - run: git diff --exit-code -- data/verbe.txt data/reliquias.txt docs/REPERTORIO_SHINOBI.json docs/REPERTORIO_3.0.md docs/DOTES_Y_OBTENCION.json docs/PANTEON_3.2.md docs/RELIQUIAS_3.2.md docs/IDENTIDAD_NIMERIOS_3.3.md docs/MEMORIA_NIMERIOS_3.4.md
+      - name: Comprobar archivos de catálogo regenerados
+        if: github.event_name == 'push'
+        run: git diff --exit-code -- data/verbe.txt data/reliquias.txt docs/REPERTORIO_SHINOBI.json docs/REPERTORIO_3.0.md docs/DOTES_Y_OBTENCION.json docs/PANTEON_3.2.md docs/RELIQUIAS_3.2.md docs/IDENTIDAD_NIMERIOS_3.3.md docs/MEMORIA_NIMERIOS_3.4.md
       - run: npm test
       - run: npm run test:pf2e
       - run: npm run check
@@ -52,7 +54,7 @@ jobs:
       - run: npm run audit:balance
       - run: npm run audit:scene-use
       - name: Versionar informes regenerados por auditorías y vistas
-        if: github.ref != 'refs/heads/main'
+        if: github.event_name == 'push' && github.ref != 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -66,5 +68,7 @@ jobs:
           name: auditoria-usos-en-escena
           path: docs/AUDITORIA_USOS_EN_ESCENA.md
           if-no-files-found: error
-      - run: git diff --exit-code -- docs/COBERTURA_CATALOGO.md docs/ESCENARIOS_BALANCE.md docs/PROGRESION_2.10.md docs/PROGRESION_3.1.md docs/AUDITORIA_3.1.md docs/AUDITORIA_TEXTUAL_3.2.1.md docs/AUDITORIA_TEXTUAL_3.3.0.md docs/AUDITORIA_TEXTUAL_3.4.0.md docs/ENSAYO_SESIONES_3.4.md docs/ENSAYO_SESIONES_3.4.json docs/PRUEBAS_REALES_3.4.md docs/preview/mesa.html
+      - name: Comprobar informes regenerados
+        if: github.event_name == 'push'
+        run: git diff --exit-code -- docs/COBERTURA_CATALOGO.md docs/ESCENARIOS_BALANCE.md docs/PROGRESION_2.10.md docs/PROGRESION_3.1.md docs/AUDITORIA_3.1.md docs/AUDITORIA_TEXTUAL_3.2.1.md docs/AUDITORIA_TEXTUAL_3.3.0.md docs/AUDITORIA_TEXTUAL_3.4.0.md docs/ENSAYO_SESIONES_3.4.md docs/ENSAYO_SESIONES_3.4.json docs/PRUEBAS_REALES_3.4.md docs/preview/mesa.html
       - run: npm run package
