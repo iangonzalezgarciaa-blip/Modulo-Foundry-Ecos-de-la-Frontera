@@ -136,6 +136,14 @@ La aplicación es dinámica, no un Active Effect permanente sobre todas las skil
 La suite cubre los tramos de nivel, skill competente/no competente, media competencia, retirada de la dote, conservación de bonos preexistentes, prevención del doble hook, adaptación del documento fuente y concesión desde otras dotes. La validación en la hoja real de Claudia sigue siendo necesaria para comprobar la interacción con sus demás módulos y reglas de campaña.
 
 
-## Runtime v17 · Resistencia plana
+## Runtime v18 · Resistencia plana
 
-El motor adapta reglas `Resistance` pasivas de valor estático solo cuando el tipo de daño tiene equivalencia directa con D&D 5e. Agrupa los componentes de un mismo paquete de daño cubiertos por la regla y resta el valor una sola vez; entre fuentes solapadas usa el valor más alto. La resistencia se consulta desde las dotes del actor en cada evento `dnd5e.preCalculateDamage`, por lo que se actualiza al adquirir o retirar la dote sin Active Effects persistentes. Las reglas con predicados, definición, excepciones, doble daño, modo de retirada o tipos especiales siguen pendientes.
+El motor adapta reglas `Resistance` pasivas de valor estático solo cuando el tipo de daño tiene equivalencia directa con D&D 5e. Por cada llamada `dnd5e.preCalculateDamage` elige una sola resistencia: la más alta entre todas las que coinciden con los componentes del paquete; no acumula resistencias de tipos distintos en la misma instancia. Reduce el total del paquete una sola vez, descontando primero del componente que activó la resistencia y luego de los restantes. Consulta las dotes actuales en cada aplicación, de modo que al añadir o retirar la dote se actualiza el resultado sin Active Effects persistentes. Reglas con predicados, definición, excepciones, doble daño, retirada o tipos especiales siguen pendientes.
+
+
+## Runtime v18 · Debilidad plana
+
+El motor traduce reglas `Weakness` pasivas de valor estático cuando sus tipos tienen equivalencia directa con D&D 5e. Para cada paquete de daño de dnd5e selecciona la debilidad aplicable más alta y la suma una sola vez; después ejecuta la reducción plana `Resistance`, respetando el orden de PF2e (debilidad antes que resistencia). Las fuentes se leen desde las dotes presentes en la ficha en cada aplicación, por lo que añadir o retirar una dote actualiza el resultado sin Active Effects persistentes. Las reglas con `applyOnce`, excepciones, definición, predicados, retirada, materiales o tipos especiales permanecen manuales. Esta adaptación trata cada llamada de aplicación de daño de dnd5e como un paquete/instancia; las acciones PF2e que resuelvan varias instancias en una única aplicación necesitan una conversión específica.
+
+
+La corrección de runtime v18 se contrastó con el código de PF2e: cada instancia selecciona la resistencia aplicable de mayor valor (no suma una resistencia distinta por cada tipo de componente). El hook de dnd5e representa aquí un paquete de daño; las acciones PF2e que separen varias instancias en una sola aplicación requieren una adaptación específica.
