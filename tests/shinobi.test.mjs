@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {readCatalog,validateCatalog} from '../tools/catalog.mjs';
 import {accesoShinobi,dividirReserva,depositoReserva} from '../scripts/verbe-shinobi.js';
+import {TECNICAS_KEKKEI} from '../tools/shinobi/kekkei-genkai.mjs';
 import {MockActor,MockItem,resetEnvironment} from './helpers/foundry.mjs';
 import * as V from '../scripts/verbe.js';
 const D=readCatalog(), tec=id=>D.tecnicas.find(t=>t.id===id);
@@ -14,10 +15,25 @@ async function usar(a,id,extra={}){
   if(V.alConsumir(activity,usage,{},updates)===false)return false;
   await a.update(updates.actor);await V._prueba.despuesDeUsar(activity,usage);return usage.ecosVerbe;
 }
-test('repertorio: conserva 401, añade 353 y más del 90% queda fuera de Forma',()=>{
+test('repertorio: conserva 401, añade 394 y más del 90% queda fuera de Forma',()=>{
   const nuevos=D.tecnicas.filter(t=>t.item.flags['ecos-frontera'].verbe.shinobi);
-  assert.equal(D.tecnicas.length,754+(D.divinidad?.nuevas??0)+(D.vida?.nuevas??0)+(D.entrenamiento?.nuevas??0)+(D.contra?.nuevas??0)+(D.cargadas?.nuevas??0)+(D.clones?.tecnicas??0)+(D.formaPura?.nuevas??0)+(D.ruptura?.tecnicas??0)+(D.reglas334?.escapes??0)+9);assert.equal(nuevos.length,358);
+  assert.equal(D.tecnicas.length,754+(D.divinidad?.nuevas??0)+(D.vida?.nuevas??0)+(D.entrenamiento?.nuevas??0)+(D.contra?.nuevas??0)+(D.cargadas?.nuevas??0)+(D.clones?.tecnicas??0)+(D.formaPura?.nuevas??0)+(D.ruptura?.tecnicas??0)+(D.reglas334?.escapes??0)+45);assert.equal(nuevos.length,358+TECNICAS_KEKKEI.length);
   assert.ok(nuevos.filter(t=>t.rama!=='forma').length/nuevos.length>.9);
+  assert.deepEqual(validateCatalog(D),[]);
+});
+test('el catálogo expande los 32 registros KKG y añade técnicas sin filtrar Magnetismo como Hiden',()=>{
+  assert.equal(TECNICAS_KEKKEI.length,36);
+  assert.equal(D.kekkeiGenkai.length,32);
+  assert.equal(D.kekkeiTota.length,1);
+  assert.equal(D.kekkeiMoraRelacionada.length,9);
+  assert.equal(D.kekkeiMoraRelacionada.some(x=>x.id==='rinne-sharingan'),true);
+  assert.equal(D.tradicionesShinobi.some(x=>/magnetismo/i.test(x.nombre)),false);
+  assert.ok(D.linajes.some(x=>x.id==='magnetica'&&x.kekkeiGenkai==='Magnet Release · Jiton'));
+  assert.equal(D.kekkeiGenkai.find(x=>x.id==='bakuton').naturalezas,null);
+  assert.equal(D.kekkeiGenkai.find(x=>x.id==='jiton').naturalezas,null);
+  assert.equal(D.kekkeiGenkai.find(x=>x.id==='shakuton').naturalezas,null);
+  assert.equal(D.kekkeiGenkai.find(x=>x.id==='swift').canon,'Swift Release · Jinton (迅遁)');
+  assert.equal(D.kekkeiTota[0].canon,'Dust Release · Jinton (塵遁)');
   assert.deepEqual(validateCatalog(D),[]);
 });
 test('referencias, requisitos, dados, grados y unidades nativas son coherentes en toda la expansión',()=>{
