@@ -85,7 +85,8 @@ function asegurarLinaje(D,datos){
   l.medioKekkei=datos.medio;
   l.rangosKekkei=RANGOS_KEKKEI_ECOS;
   l.gradosKekkei=RANGOS_KEKKEI_GRADOS;
-  if(datos.naturalezas?.length)l.nats=[...new Set([...(l.nats??[]),...datos.naturalezas])];
+  if(datos.naturalezas?.length)l.componentesKekkei=[...new Set([...(l.componentesKekkei??[]),...datos.naturalezas])];
+  if(datos.natResultado)l.nats=[...new Set([...(l.nats??[]),datos.natResultado])];
   if(datos.herencia){l.req??=datos.herencia;l.herencia??=datos.herencia;asegurarHerencia(D,datos.herencia,id,datos);}
   return l;
 }
@@ -126,6 +127,16 @@ export function registrarKekkeiGenkai(D){
   D.tradicionesShinobi??=[];
   for(const id of nombresTradicion)if(!D.tradicionesShinobi.some(x=>x.id===id))
     D.tradicionesShinobi.push({id,nombre:"Dominio Tōta (Jinton · Elemento Polvo)",tipo:"kekkei-tota",naturalezas:["tierra","viento","fuego"],noConsanguinea:true});
+  D.combos??={};
+  const combos=[
+    ["vapor","Vapor",["agua","fuego"]],
+    ["escarcha","Escarcha",["agua","viento"]],
+    ["magma","Magma",["fuego","tierra"]],
+    ["madera","Madera",["agua","tierra"]],
+    ["tormenta","Tormenta",["agua","rayo"]],
+    ["magnetica","Magnetismo",["tierra","viento"]]
+  ];
+  for(const [id,nombre,de] of combos)if(!D.combos[id])D.combos[id]={nombre,de};
   D.hitosShinobi??=[];
   const hitosNuevos=[
     {id:"jinton-maestro",nombre:"Maestría de tres naturalezas (Jinton)",abreSangre:false,naturalezas:["tierra","viento","fuego"]},
@@ -164,7 +175,9 @@ export function vincularKekkeiTecnicas(D){
     "detonacion":["sangre-detonacion-contacto"],"calorseco":["sangre-calor-esferas"],
     "magnetica":["sangre-magnetismo-lluvia","sangre-magnetismo-forma","sangre-magnetismo-espinas","sangre-magnetismo-oro"],
     "cristal":["sangre-cristal-armadura","sangre-cristal-dragon","sangre-cristal-laberinto"],
-    "fluyente":["sangre-fluyente-agua","sangre-fluyente-bala","sangre-fluyente-vapor"]
+    "fluyente":["sangre-fluyente-agua","sangre-fluyente-bala","sangre-fluyente-vapor"],
+    "kg-yoton":["forma-magma-corrosivo","cuerpo-magma-coraza"],
+    "kg-hyoton":["escarcha-espejos"]
   };
   for(const [linaje,ids]of Object.entries(mapa)){
     const l=D.linajes.find(x=>x.id===linaje);if(!l?.req)continue;
@@ -175,10 +188,17 @@ export function vincularKekkeiTecnicas(D){
     }
   }
   // La tradición de arcilla es Hiden: no regala por sí sola Bakuton.
-  for(const t of D.tecnicas.filter(x=>/^sangre-arcilla-c[0-4]$/.test(x.id))){
+  for(const t of D.tecnicas.filter(x=>/^(?:sangre|sello)-arcilla-c[0-4]$/.test(x.id))){
     const meta=t.item?.flags?.["ecos-frontera"]?.verbe;if(!meta)continue;
-    meta.acceso??={};delete meta.acceso.herencia;
-    meta.acceso.tradicion="arcilla";t.acceso=meta.acceso;
+    meta.acceso??={};delete meta.acceso.herencia;meta.acceso.tradicion="arcilla";t.acceso=meta.acceso;
+  }
+  // Las técnicas preexistentes conservan su identidad: se enlazan a la herencia canónica correcta.
+  for(const [id,nombre] of [
+    ["sangre-varro-sauce","Shikotsumyaku"],["sangre-varro-camelia","Shikotsumyaku"],
+    ["sangre-varro-alerce","Shikotsumyaku"],["sangre-varro-clematide","Shikotsumyaku"]
+  ]){
+    const t=D.tecnicas.find(x=>x.id===id),meta=t?.item?.flags?.["ecos-frontera"]?.verbe;
+    if(meta){agregarHerencia(meta,nombre);t.acceso=meta.acceso;}
   }
   // El hueso de Varro sigue siendo una herencia de Nimerios; la sangre Kaguya puede aprender la misma rama.
   const kaguya=D.linajes.find(x=>x.id==="kg-kaguya");
