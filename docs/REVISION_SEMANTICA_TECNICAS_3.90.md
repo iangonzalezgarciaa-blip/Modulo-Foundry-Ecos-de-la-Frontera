@@ -145,3 +145,14 @@ Estas notas se muestran como **APLICACIÓN TÁCTICA** en la ficha del jugador. N
 
 No se inventan usos de combate para abrir un ojo cuando su facultad activa depende de la etapa y de otras técnicas aprendidas; tampoco se añaden usos secundarios a una técnica de recuperación de Verbe, una reacción puramente defensiva o un ataque cuya única aplicación externa exigiría inventar una nueva regla de objetos. Esos casos necesitan revisar el efecto concreto o conservar la marca pendiente.
 
+### Aplicaciones externas verificables de Forma
+
+Se añadieron cinco ejemplos limitados al segundo contexto de Forma:
+
+- **Andar por muros:** usar la superficie continua de paredes, techos o agua para explorar y alcanzar una cornisa; mantiene Concentración y no atraviesa materia.
+- **Manto de humo:** ocultar una ruta o punto de reunión mediante oscuridad temporal; no vuelve invisibles a los personajes y el viento fuerte lo dispersa.
+- **Parapeto:** aprovechar el muro de 3 m × 1 m y sus CA/PG ya definidos como cobertura de una zona de trabajo, suministros o atención.
+- **Paso de humo:** reposicionarse durante una infiltración o retirada con la prueba de Percepción y la pérdida de contacto visual ya descritas; no atraviesa obstáculos ni concede invisibilidad.
+- **Pies de viento:** aprovechar el triple de salto para un hueco de exploración bajo las reglas normales de salto y aterrizaje, sin prolongar el efecto más allá del turno.
+
+La prueba de catálogo y ficha ahora cubre 24 aplicaciones nuevas fuera de Vida: las 19 de información, rastreo, coordinación, protección y rescate más estas cinco de Forma. El filtro de escena se regenera en CI para recalcular sus candidatas.
