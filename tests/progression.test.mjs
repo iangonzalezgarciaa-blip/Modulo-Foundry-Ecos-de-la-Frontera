@@ -2,7 +2,7 @@ import test,{beforeEach} from 'node:test';
 import assert from 'node:assert/strict';
 import {MockActor,MockItem,MockEffect,resetEnvironment,notices} from './helpers/foundry.mjs';
 import {readCatalog,validateCatalog} from '../tools/catalog.mjs';
-import {NIVEL_GRADO,maximoPorNivel,limiteEscalado,limiteDadosExtra,cuotasPoder,permisoCuota,permisoTurno,validarConcentraciones,pisoCosto} from '../scripts/verbe-progression.js';
+import {NIVEL_GRADO,maximoPorNivel,limiteEscalado,limiteDadosExtra,cuotasPoder,permisoCuota,permisoTurno,validarConcentraciones,permiteDosOceanos,pisoCosto} from '../scripts/verbe-progression.js';
 import * as V from '../scripts/verbe.js';
 import {accesoShinobi} from '../scripts/verbe-shinobi.js';
 const D=readCatalog(),tec=id=>D.tecnicas.find(t=>t.id===id),dote=id=>D.dotes.find(d=>d.id===id);
@@ -95,6 +95,25 @@ test('Dos hilos permite dos concentraciones con una menor y bloquea dos altas o 
   assert.equal(validarConcentraciones({existentes:[{id:'a',grado:7}],grado:5,nivel:17,doble:true}).ok,true);
   assert.equal(validarConcentraciones({existentes:[{id:'a',grado:1},{id:'b',grado:2}],grado:1,nivel:20,doble:true}).ok,false);
 });
+test('Dos océanos permite una segunda concentración de grado alto solo si ambas técnicas son de Agua',()=>{
+  assert.match(dote('legado-thalos-1-3').automatizacion,/^Automática:/,'la dote hereditaria debe estar registrada como efecto automatizado');
+  const agua=[{id:'efecto-agua',grado:9,nat:'agua'}];
+  assert.equal(permiteDosOceanos({herencia:true,naturaleza:'agua',existentes:agua}),true);
+  assert.equal(permiteDosOceanos({herencia:false,naturaleza:'agua',existentes:agua}),false);
+  assert.equal(permiteDosOceanos({herencia:true,naturaleza:'fuego',existentes:agua}),false);
+  assert.equal(permiteDosOceanos({herencia:true,naturaleza:'agua',existentes:[{id:'efecto-fuego',grado:2,nat:'fuego'}]}),false);
+  assert.equal(permiteDosOceanos({herencia:true,naturaleza:'agua',existentes:[...agua,{id:'otro',grado:2,nat:'agua'}]}),false);
+  assert.equal(validarConcentraciones({existentes:agua,grado:9,nivel:16,doble:true,dobleSinLimite:true}).ok,true,'no aplica el tope de Dos hilos');
+  assert.equal(validarConcentraciones({existentes:[...agua,{id:'otro',grado:2,nat:'agua'}],grado:9,nivel:20,doble:true,dobleSinLimite:true}).ok,false,'nunca permite una tercera concentración');
+});
+test('Dos océanos aplica en el consumo nativo a dos técnicas de Agua',()=>{
+  const a=actor(16,{dotes:[...todas,'legado-thalos-1-3'],tradiciones:['sabio-sapo']});
+  const anterior=agregar(a,'quietud-modo-sapo');anterior.getFlag('ecos-frontera','verbe').nat='agua';
+  const actual=agregar(a,'quietud-modo-sapo');actual.getFlag('ecos-frontera','verbe').nat='agua';
+  a.effects.push(new MockEffect({statuses:['concentrating'],flags:{dnd5e:{item:{id:anterior.id}}}},a));
+  const usage={},updates={};
+  assert.notEqual(V.alConsumir({actor:a,item:actual},usage,{},updates),false,'el legado debe autorizar la segunda concentración de Agua');
+});
 test('el consumo nativo rechaza una concentración incompatible y conserva la reserva',async()=>{
   const a=actor(16,{dotes:[...todas,'dos-hilos'],tradiciones:['sabio-sapo']});const it=new MockItem({type:'spell',system:{level:7}},a);a.items.push(it);
   a.effects.push(new MockEffect({statuses:['concentrating'],flags:{dnd5e:{item:{id:it.id}}}},a));
@@ -113,6 +132,49 @@ test('las dotes activables pagan una vez, no aceptan deuda y duran lo anunciado'
   assert.ok(await poder(a,'guardia-concentrada'));assert.equal(V.estado(a).valor,6);assert.ok(a.effects.some(e=>e.duration.seconds===18));
   assert.equal(await poder(a,'guardia-concentrada'),false);await V.alDescansar(a,{}, {type:'short'});assert.equal(await poder(a,'guardia-concentrada'),false);
   await V.alDescansar(a,{}, {type:'long'});V.estado(a).valor=-1;assert.equal(await poder(a,'guardia-concentrada'),false);
+});
+test('Cuerpo de agua crea una actividad de acción y aplica resistencia a los tres daños físicos durante un asalto',async()=>{
+  const id='legado-thalos-1-2', d=dote(id);
+  assert.ok(d?.poder,'el catálogo debe declarar el poder activo del legado');
+  assert.equal(d.poder.descansoCorto,true);
+  assert.equal(d.poder.tiempo,'action');
+  assert.equal(d.poder.duracion,6);
+  assert.deepEqual(d.poder.ae.map(([key,mode,value])=>[key,mode,value]),[
+    ['system.traits.dr.value',2,'bludgeoning'],
+    ['system.traits.dr.value',2,'piercing'],
+    ['system.traits.dr.value',2,'slashing']
+  ]);
+  const a=actor(7,{linaje:'thalos',fuerza:'media',linajeVisible:true,dotes:['legado-thalos-marca','legado-thalos-1-1',id]});
+  await V._prueba.asegurarRasgos(a);
+  const item=a.items.find(i=>i.getFlag('ecos-frontera','verbe')?.dote===id);
+  assert.ok(item,'la dote debe generar su rasgo en la hoja');
+  assert.equal(item.system.uses.recovery[0].period,'sr','Foundry también debe mostrar la recuperación en descanso corto');
+  const activity=Object.values(item.system.activities)[0];
+  assert.equal(activity.activation.type,'action');
+  assert.equal(activity.duration.units,'round');
+  assert.equal(activity.duration.value,1);
+  assert.deepEqual(item.effects[0].changes.map(c=>[c.key,Number(c.mode),c.value]),d.poder.ae.map(([key,mode,value])=>[key,mode,String(value)]));
+  assert.ok(await poder(a,id),'el legado activo debe poder liberarse');
+  const effect=a.effects.find(e=>e.getFlag('ecos-frontera','verbe')?.grupoModo===`dote:${id}`);
+  assert.ok(effect,'la activación debe crear el efecto sobre el usuario');
+  assert.equal(effect.duration.seconds,6);
+  assert.deepEqual(effect.changes.map(c=>[c.key,Number(c.mode),c.value]),d.poder.ae.map(([key,mode,value])=>[key,mode,String(value)]));
+});
+test('Cuerpo de agua se recupera en Descanso Corto sin renovar los poderes diarios',async()=>{
+  const id='legado-thalos-1-2';
+  const a=actor(7,{linaje:'thalos',fuerza:'media',linajeVisible:true,dotes:['legado-thalos-marca','legado-thalos-1-1',id,'segundo-aliento']});
+  await V._prueba.asegurarRasgos(a);
+  assert.ok(await poder(a,id));
+  assert.equal(V.estado(a).usosDote[id],true);
+  assert.equal(await poder(a,id),false,'no puede activarse dos veces antes del descanso');
+  V.estado(a).usosDote['segundo-aliento']=true;
+  await V.alDescansar(a,{}, {type:'short'});
+  assert.equal(V.estado(a).usosDote[id],false,'el descanso corto restaura Cuerpo de agua');
+  assert.equal(V.estado(a).usosDote['segundo-aliento'],true,'el descanso corto no renueva poderes diarios');
+  assert.ok(await poder(a,id),'se puede volver a activar después del descanso corto');
+  await V.alDescansar(a,{}, {type:'long'});
+  assert.equal(V.estado(a).usosDote[id],false);
+  assert.equal(V.estado(a).usosDote['segundo-aliento'],false,'el descanso largo restaura también los poderes diarios');
 });
 test('Renovación del centenar exige dieciséis puntos y los consume sin devolverlos',async()=>{
   const a=actor(16,{valor:50,reservaSellada:15,dotes:[...todas,'control-fino']});

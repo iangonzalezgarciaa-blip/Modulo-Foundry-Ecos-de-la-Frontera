@@ -2,6 +2,8 @@
 
 *Referencia detallada de todas las reglas, ajustes, API y datos del módulo. Para empezar, lee el [README](../README.md).*
 
+**Novedades 3.91.1 — Sustitución, técnicas Imparables y legado Thalos:** Sustitución exige un objeto inanimado, visible y válido antes de gastar recursos; su alcance se calcula con las mejoras y sus cancelaciones o fallos revierten el coste. Puño de la montaña, Puerta que colapsa y Latido de la sangre no se interceptan mediante choque y pagan un nivel obligatorio de Agotamiento al liberarse, sin eliminar salvaciones ni defensas ordinarias. Cuerpo de agua pasa a ser una acción activa de un asalto recuperada en Descanso Corto; Dos océanos permite una segunda Concentración solo si ambas técnicas son de Agua. Informes: [Auditoría de Sustitución](AUDITORIA_SUSTITUCION_3.90.md) y [Auditoría de legados de sangre](AUDITORIA_SANGRES_3.90.md). La auditoría de sangre organiza 21 legados y señala expresamente que los 231 beneficios hereditarios no se han reescrito ni reequilibrado todavía.
+
 **Novedades de 3.89.0:**
 - **Auditoría de técnicas de grado 0 y 1:** se revisaron las 235 técnicas existentes; las fichas de elección muestran ahora efectos completos, límites, escalado, requisitos y disparadores de reacción.
 - **Cuatro reacciones nuevas:** Sello de resguardo, Pulso amortiguador, Paso fugaz y Manto del huésped completan la cobertura de Sello, Pulso, Umbral y Vasija.

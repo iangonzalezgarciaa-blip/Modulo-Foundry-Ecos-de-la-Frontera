@@ -326,14 +326,74 @@ export function brechaSeProlonga(dotes = []) {
  * Lo que suman las dotes de quien hace el daño (3.28). Puro.
  * @returns {{ids:string[], textos:string[]}} rupturas extra y por qué.
  */
-export function extrasPorDotes({ dotes, estadosBlanco, sinergias, pesada, hayDano }) {
+export function extrasPorDotes({ dotes, estadosBlanco, sinergias, pesada, hayDano, naturaleza = null }) {
   const d = new Set(dotes ?? []), e = new Set(estadosBlanco ?? []), ids = [], textos = [];
   if (!hayDano) return { ids, textos };
   if (d.has("miedo-que-agrieta") && (e.has("frightened") || e.has("charmed"))) { ids.push(GRIETA); textos.push("Miedo que agrieta: el miedo abre una Grieta."); }
   if (d.has("sangre-que-hiende") && (sinergias ?? []).some(s => s.pone === QUEBRADO)) { ids.push(BRECHA, GRIETA); textos.push("Sangre que hiende: además, una Brecha y una Grieta."); }
   if (d.has("peso-del-huesped") && pesada) { ids.push(BRECHA, BRECHA); textos.push("Peso del huésped: la técnica pesada deja dos Brechas."); }
+  // Marea que sube: exige que Empapado existiera antes del daño y que el ataque venga de una técnica de Agua.
+  if (d.has("legado-thalos-1-1") && naturaleza === "agua" && e.has("empapado")) {
+    ids.push(GRIETA);
+    textos.push("Marea que sube: la técnica de Agua alcanza a un blanco ya Empapado y abre una Grieta.");
+  }
   return { ids, textos };
 }
+/**
+ * Clave del turno propio de un actor. «Una vez por turno» no se activa fuera de
+ * combate ni durante el turno de otra criatura.
+ */
+export function claveTurnoPresion(combate, actorId) {
+  const c = combate?.combatant;
+  const idActor = c?.actor?.id ?? c?.actorId ?? null;
+  if (!combate?.started || !c?.id || !actorId || idActor !== actorId) return null;
+  if (!Number.isInteger(Number(combate.round)) || Number(combate.round) < 1) return null;
+  return `${combate.id ?? "combate"}:${Number(combate.round)}:${c.id}`;
+}
+
+/** Requisitos estrictos de Presión; la misma clave no puede volver a gastarse. */
+export function puedePresionThalos({ dotes = [], naturaleza = null, hayDano = false, turno = null, ultimoTurno = null } = {}) {
+  return new Set(dotes ?? []).has("legado-thalos-2-2")
+    && naturaleza === "agua"
+    && !!hayDano
+    && !!turno
+    && turno !== ultimoTurno;
+}
+
+export async function aplicarPresionThalos(actor) {
+  if (!actor?.isOwner) return false;
+  await actor.toggleStatusEffect?.("desequilibrado", { active: true });
+  return true;
+}
+
+const PRESION_TURNOS = new Map();
+
+/** Reserva la activación para el primer impacto de Agua del actor en su turno. */
+export function reservarPresionThalos({ actor, dotes = [], naturaleza = null, hayDano = false, turno = null } = {}) {
+  const claveActor = actor?.uuid ?? actor?.id;
+  if (!claveActor) return false;
+  const ultimoPersistido = actor.getFlag?.(MOD, "presionThalosTurno")
+    ?? actor.flags?.[MOD]?.presionThalosTurno
+    ?? null;
+  const ultimoLocal = PRESION_TURNOS.get(claveActor) ?? null;
+  const yaUsada = ultimoPersistido === turno || ultimoLocal === turno;
+  if (!puedePresionThalos({
+    dotes,
+    naturaleza,
+    hayDano,
+    turno,
+    ultimoTurno: yaUsada ? turno : null
+  })) return false;
+
+  // Reserva sincrónica antes de solicitar la escritura a Foundry: evita dos objetivos en AoE.
+  PRESION_TURNOS.set(claveActor, turno);
+  if (actor.isOwner && typeof actor.setFlag === "function") {
+    Promise.resolve(actor.setFlag(MOD, "presionThalosTurno", turno))
+      .catch(err => console.warn(`${MOD} | no se pudo persistir el uso de Presión`, err));
+  }
+  return true;
+}
+
 const dotesDe = actor => actor?.getFlag?.(MOD, "verbe")?.dotes ?? actor?.flags?.[MOD]?.verbe?.dotes ?? [];
 const autorDe = options => { const m = options?.originatingMessage; return m?.getAssociatedActor?.() ?? (m?.speaker?.actor ? game.actors?.get(m.speaker.actor) : null); };
 
@@ -341,22 +401,45 @@ function prepararSinergias(actor, damages, options) {
   const tipos = (damages ?? []).filter(d => Number(d.value) > 0).map(d => d.type);
   const hay = sinergiasDe([...(actor?.statuses ?? [])], tipos);
   const autor = autorDe(options);
-  const extra = autor ? extrasPorDotes({ dotes: dotesDe(autor), estadosBlanco: [...(actor?.statuses ?? [])], sinergias: hay, pesada: esPesada(options?.originatingMessage?.getAssociatedItem?.()), hayDano: tipos.length > 0 }) : { ids: [], textos: [] };
-  if (!hay.length && !extra.ids.length) return;
+  const item = options?.originatingMessage?.getAssociatedItem?.();
+  const meta = item?.getFlag?.(MOD, "verbe") ?? item?.flags?.[MOD]?.verbe ?? null;
+  const naturaleza = meta?.id && meta.nat === "agua" ? "agua" : null;
+  const dotes = autor ? dotesDe(autor) : [];
+  const extra = autor ? extrasPorDotes({
+    dotes,
+    estadosBlanco: [...(actor?.statuses ?? [])],
+    sinergias: hay,
+    pesada: esPesada(item),
+    hayDano: tipos.length > 0,
+    naturaleza
+  }) : { ids: [], textos: [] };
+
+  let presion = false;
+  if (autor && naturaleza === "agua" && tipos.length > 0) {
+    const turno = claveTurnoPresion(game.combat, autor.id);
+    presion = reservarPresionThalos({ actor: autor, dotes, naturaleza, hayDano: true, turno });
+    if (presion) extra.textos.push("Presión: la técnica de Agua que impacta deja al objetivo Desequilibrado (una vez por turno).");
+  }
+
+  if (!hay.length && !extra.ids.length && !presion) return;
   options.ecosSinergias = hay.map(s => SINERGIAS.indexOf(s));
   options.ecosExtras = extra;
+  if (presion) options.ecosThalosPresion = true;
   if (hay.some(s => s.ignora) && options.ignore !== true) options.ignore = { ...(options.ignore ?? {}), resistance: true };
 }
 async function aplicarSinergias(actor, options) {
   const idx = options?.ecosSinergias ?? [], extra = options?.ecosExtras ?? { ids: [], textos: [] };
-  if ((!idx.length && !extra.ids?.length) || !actor?.isOwner) return;
+  const presion = options?.ecosThalosPresion === true;
+  if ((!idx.length && !extra.ids?.length && !presion) || !actor?.isOwner) return;
   const hay = idx.map(i => SINERGIAS[i]).filter(Boolean);
   const datos = [...hay.map(s => s.pone), ...(extra.ids ?? [])].map(id => efectoRuptura(id)).filter(Boolean);
   if (datos.length) await actor.createEmbeddedDocuments("ActiveEffect", datos);
+  if (presion) await aplicarPresionThalos(actor);
   const gastar = actor.effects.filter(e => hay.some(s => s.gasta && e.statuses?.has?.(s.si))).map(e => e.id);
   if (gastar.length) await actor.deleteEmbeddedDocuments("ActiveEffect", gastar);
+  const textos = [...hay.map(s => s.texto), ...(extra.textos ?? [])];
   await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), flags: { [MOD]: { sinergia: true } },
-    content: `<section class="ecos-sinergia"><h3>${foundry.utils.escapeHTML?.(actor.name) ?? actor.name}</h3>${[...hay.map(s => s.texto), ...(extra.textos ?? [])].map(t => `<p>${t}</p>`).join("")}</section>` });
+    content: `<section class="ecos-sinergia"><h3>${foundry.utils.escapeHTML?.(actor.name) ?? actor.name}</h3>${textos.map(t => `<p>${t}</p>`).join("")}</section>` });
 }
 
 /** Estados de naturaleza que, con «Elemento que muerde», ablandan: cuál ruptura dejan. */

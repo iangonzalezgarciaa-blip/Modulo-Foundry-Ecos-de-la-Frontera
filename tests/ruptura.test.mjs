@@ -1,8 +1,58 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { tramoVD, bonoDefensa, bonoDefensaNPC, defensaSugerida, defensaDe, defensasActivasDe, fichaPuedeTenerDefensas, npcPuedeTenerDefensas, efectosDefensaNPC, efectoDefensa, efectoBrechaManual, efectoRuptura, brechaSeProlonga, cabeRuptura, ESTADOS_RUPTURA, BRECHA, GRIETA, QUEBRADO } from '../scripts/ruptura.js';
+import { tramoVD, bonoDefensa, bonoDefensaNPC, defensaSugerida, defensaDe, defensasActivasDe, fichaPuedeTenerDefensas, npcPuedeTenerDefensas, efectosDefensaNPC, efectoDefensa, efectoBrechaManual, efectoRuptura, brechaSeProlonga, cabeRuptura, ESTADOS_RUPTURA, BRECHA, GRIETA, QUEBRADO, claveTurnoPresion, puedePresionThalos, reservarPresionThalos, aplicarPresionThalos } from '../scripts/ruptura.js';
 import { pideDefensa, esAccionBasica, textoAmenaza, seSalva } from '../scripts/defensa-pedida.js';
 import { ACCIONES_PLANAS, datosRasgosComunes } from '../scripts/acciones-comunes.js';
+
+test('3.90 · Presión solo puede activarse una vez en el turno del usuario y con Agua', async () => {
+  const combate = {
+    id: 'combate-presion',
+    started: true,
+    round: 2,
+    combatant: { id: 'combatant-thalos', actor: { id: 'thalos-presion' } }
+  };
+  const turno = claveTurnoPresion(combate, 'thalos-presion');
+  assert.equal(turno, 'combate-presion:2:combatant-thalos');
+  assert.equal(claveTurnoPresion(combate, 'otro-actor'), null, 'no se activa en el turno de otra criatura');
+  assert.equal(claveTurnoPresion({ ...combate, started: false }, 'thalos-presion'), null, 'no se activa fuera de combate');
+
+  const requisitos = { dotes: ['legado-thalos-2-2'], naturaleza: 'agua', hayDano: true, turno };
+  assert.equal(puedePresionThalos(requisitos), true);
+  assert.equal(puedePresionThalos({ ...requisitos, ultimoTurno: turno }), false, 'no se repite en el mismo turno');
+  assert.equal(puedePresionThalos({ ...requisitos, naturaleza: 'fuego' }), false, 'no mejora una técnica de otro elemento');
+  assert.equal(puedePresionThalos({ ...requisitos, hayDano: false }), false, 'no se activa si no hay impacto con daño');
+  assert.equal(puedePresionThalos({ ...requisitos, dotes: [] }), false, 'requiere el legado de Presión');
+  assert.equal(puedePresionThalos({ ...requisitos, turno: null }), false, 'requiere un turno activo');
+
+  const actor = {
+    id: 'thalos-presion-reserva',
+    uuid: 'Actor.thalos-presion-reserva',
+    isOwner: true,
+    flags: {},
+    getFlag(scope, key) { return this.flags[scope]?.[key]; },
+    async setFlag(scope, key, value) {
+      this.flags[scope] ??= {};
+      this.flags[scope][key] = value;
+    }
+  };
+  assert.equal(reservarPresionThalos({ actor, ...requisitos }), true, 'el primer impacto reserva el turno');
+  assert.equal(reservarPresionThalos({ actor, ...requisitos }), false, 'un segundo objetivo del mismo golpe no consume otra activación');
+  const siguiente = { ...requisitos, turno: 'combate-presion:2:combatant-thalos-siguiente' };
+  assert.equal(reservarPresionThalos({ actor, ...siguiente }), true, 'se renueva cuando llega el siguiente turno del actor');
+});
+
+test('3.90 · Presión aplica Desequilibrado al blanco y respeta la propiedad del actor', async () => {
+  const llamadas = [];
+  const objetivo = {
+    isOwner: true,
+    async toggleStatusEffect(id, opciones) { llamadas.push([id, opciones]); }
+  };
+  assert.equal(await aplicarPresionThalos(objetivo), true);
+  assert.deepEqual(llamadas, [['desequilibrado', { active: true }]]);
+
+  const ajeno = { isOwner: false, async toggleStatusEffect() { throw new Error('no debe ejecutarse'); } };
+  assert.equal(await aplicarPresionThalos(ajeno), false);
+});
 
 test('3.28 · las defensas suben por tramo de VD y no existen bajo VD ½', () => {
   assert.equal(tramoVD(0.25), -1); assert.equal(tramoVD(0.5), 0); assert.equal(tramoVD(4), 0); assert.equal(tramoVD(5), 1); assert.equal(tramoVD(16), 2); assert.equal(tramoVD(20), 3);
@@ -135,6 +185,24 @@ test('3.28 · dotes de ruptura: magnitud, duración, estados que muerden y daño
   const x = R.extrasPorDotes({ dotes: ['miedo-que-agrieta', 'sangre-que-hiende', 'peso-del-huesped'], estadosBlanco: ['frightened'], sinergias: [{ pone: R.QUEBRADO }], pesada: true, hayDano: true });
   assert.deepEqual(x.ids, [R.GRIETA, R.BRECHA, R.GRIETA, R.BRECHA, R.BRECHA]);
   assert.deepEqual(R.extrasPorDotes({ dotes: ['miedo-que-agrieta'], estadosBlanco: ['frightened'], hayDano: false }).ids, [], 'sin daño no');
+});
+
+test('3.90 · Marea que sube: las técnicas de Agua abren Grieta a un blanco ya Empapado', async () => {
+  const R = await import('../scripts/ruptura.js');
+  const base = {
+    dotes: ['legado-thalos-1-1'],
+    estadosBlanco: ['empapado'],
+    sinergias: [],
+    pesada: false,
+    hayDano: true
+  };
+  const agua = R.extrasPorDotes({ ...base, naturaleza: 'agua' });
+  assert.deepEqual(agua.ids, [R.GRIETA]);
+  assert.match(agua.textos[0], /Marea que sube/);
+  assert.deepEqual(R.extrasPorDotes({ ...base, naturaleza: 'fuego' }).ids, [], 'no mejora técnicas de otra naturaleza');
+  assert.deepEqual(R.extrasPorDotes({ ...base, estadosBlanco: [] , naturaleza: 'agua' }).ids, [], 'no se activa si Empapado aparece por primera vez con el mismo golpe');
+  assert.deepEqual(R.extrasPorDotes({ ...base, hayDano: false, naturaleza: 'agua' }).ids, [], 'no se activa si la técnica no llega a causar daño');
+  assert.deepEqual(R.extrasPorDotes({ ...base, dotes: [], naturaleza: 'agua' }).ids, [], 'no se activa sin el legado de Thalos');
 });
 
 test('3.28 · el catálogo trae 24 técnicas de ruptura (todas las ramas salvo Mirada y Vasija, que tienen dote) y 15 dotes', async () => {

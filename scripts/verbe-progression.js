@@ -73,10 +73,18 @@ export function requisitoDote(req={},ctx={}){
   if(req.afinidad&&!Object.values(e.afinidad??{}).some(n=>Number(n)>=req.afinidad))return {ok:false,motivo:'Pide afinidad Entrenada.'};
   return {ok:true,pideDM:!!req.dm};
 }
-export function validarConcentraciones({existentes=[],terminar=[],grado,nivel,doble=false}={}){
+/**
+ * «Dos océanos»: el legado de Thalos permite una segunda concentración sin el límite
+ * de grado de Dos hilos, pero únicamente si ambas técnicas son de Agua.
+ */
+export function permiteDosOceanos({herencia=false,naturaleza=null,existentes=[]}={}){
+  return !!herencia && naturaleza === 'agua' && existentes.length === 1 && existentes[0]?.nat === 'agua';
+}
+export function validarConcentraciones({existentes=[],terminar=[],grado,nivel,doble=false,dobleSinLimite=false}={}){
   const quedan=existentes.filter(x=>!terminar.includes(x.id));
   if(!quedan.length)return {ok:true};
   if(!doble||quedan.length>=2)return {ok:false,motivo:'Elige qué Concentración anterior termina antes de usar otra.'};
+  if(dobleSinLimite)return {ok:true};
   const menor=Math.min(Number(grado),...quedan.map(x=>Number(x.grado)||0)),cap=nivel>=17?5:3;
   return menor<=cap?{ok:true}:{ok:false,motivo:`Dos hilos solo admite una segunda Concentración de grado ${cap} o menos.`};
 }

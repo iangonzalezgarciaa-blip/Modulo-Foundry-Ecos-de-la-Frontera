@@ -36,7 +36,7 @@ export const LEGADOS = [
  ['thalos', 'Legado de la Sangre de marea', null, ['fluyente'], false,
   ['Pulmón de marea', 'Respiras bajo el agua y nadas a tu velocidad.'],
   [['Marea', ['Marea que sube', 'Tus técnicas de Agua dejan además Grieta si el blanco ya estaba Empapado.'],
-             ['Cuerpo de agua', 'Una vez por Descanso Corto, te vuelves agua 1 asalto: resistencia a contundente, cortante y perforante y pasas por rendijas.'],
+             ['Cuerpo de agua', 'Una vez por Descanso Corto, como acción te vuelves agua hasta el comienzo de tu siguiente turno (1 asalto): obtienes resistencia al daño contundente, cortante y perforante. Puedes fluir por rendijas y aberturas no selladas por las que quepa el agua; no atraviesas paredes, puertas cerradas ni barreras sólidas.'],
              ['Dos océanos', 'Puedes tener dos técnicas de Agua de Concentración a la vez.']],
    ['Profundidad', ['Peso del fondo', 'Tus empujones y derribos llevan a la criatura 1,5 m más lejos.'],
                    ['Presión', 'Una vez por turno, tu técnica de Agua que impacta deja además Desequilibrado.'],
