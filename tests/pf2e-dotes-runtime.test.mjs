@@ -32,7 +32,7 @@ const crearDote = (reglas, accionFuente = "passive") => ({
 
 test("formato local y motor tienen versiones independientes", () => {
   assert.equal(VERSION_DATOS_PF2E, 3);
-  assert.equal(VERSION_IMPORTADOR_PF2E, 7);
+  assert.equal(VERSION_IMPORTADOR_PF2E, 8);
 });
 
 test("convierte bonificadores pasivos numéricos y sin predicados", () => {
@@ -98,10 +98,13 @@ test("visión oscura se convierte a sentido D&D y avisa que falta configurar la 
   assert.ok(r.pendientes.some(p => p.includes("visión del token")));
 });
 
-test("no inventa un alcance de visión oscura cuando PF2e no lo especifica", () => {
-  const r = cambiosReglasPF2e([{ key: "Sense", selector: "darkvision" }]);
-  assert.equal(r.cambios.length, 0);
-  assert.ok(r.pendientes.some(p => p.includes("sin alcance explícito")));
+test("adapta Sense.darkvision sin rango a 60 pies y deja advertencia parcial", () => {
+  const r = cambiosReglasPF2e([{ key: "Sense", selector: "darkvision" }], "passive", "6.0.6");
+  assert.deepEqual(r.cambios, [{
+    key: "system.attributes.senses.ranges.darkvision", mode: 4, value: 60, priority: 20
+  }]);
+  assert.ok(r.pendientes.some(p => p.includes("adopta 60 pies como estándar D&D 5e")));
+  assert.ok(r.pendientes.some(p => p.includes("visión del token")));
 });
 
 test("convierte un aumento de PG por nivel cuando la fórmula PF2e es exactamente el nivel", () => {
