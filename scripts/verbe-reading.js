@@ -124,12 +124,12 @@ export function funcionTecnica(t){
  // Algunas técnicas usan el ataque del arma o una secuencia manual: su actividad es utility
  // porque la ficha no crea otra tirada de ataque, pero el jugador sí debe atacar.
  const ataqueNarrativo=
-  /\\bataques? cuerpo a cuerpo\\b|\\bataques? con (?:un arma|ella|armas)\\b|\\b(?:haces|realizas|ejecutas|hace|realiza|ejecuta)\\s+(?:un|dos|tres|cuatro|cinco|seis|varios|\\d+)?\\s*(?:ataques?|golpes?\\s+sin armas)\\b|\\bataque con un arma\\b|\\bflota y ataca sola\\b/i.test(narracion);
- if(acts.some(a=>a.type==='heal')||/^cura/i.test(String(t.dmg??''))||(/\\b(?:recuperas?|cura(?:s|n)?|restauras?)\\b/i.test(narracion)&&/\\b(?:PG|puntos de vida|puntos de golpe)\\b/i.test(narracion)))return 'curación';
+  /\bataques? cuerpo a cuerpo\b|\bataques? con (?:un arma|ella|armas)\b|\b(?:haces|realizas|ejecutas|hace|realiza|ejecuta)\s+(?:un|dos|tres|cuatro|cinco|seis|varios|\d+)?\s*(?:ataques?|golpes?\s+sin armas)\b|\bataque con un arma\b|\bflota y ataca sola\b/i.test(narracion);
+ if(acts.some(a=>a.type==='heal')||/^cura/i.test(String(t.dmg??''))||(/\b(?:recuperas?|cura(?:s|n)?|restauras?)\b/i.test(narracion)&&/\b(?:PG|puntos de vida|puntos de golpe)\b/i.test(narracion)))return 'curación';
  if(acts.some(a=>a.type==='attack')||t.tir==='ataque'||ataqueNarrativo)return 'ataque';
  if(acts.some(a=>a.type!=='heal'&&a.damage?.parts?.length))return 'ataque con salvación';
  if(acts.some(a=>a.type==='save')||t.tir&&t.tir!=='ataque')return 'control';
- if(/te mueves|teletransport|\\bvuelas\\b|vuelo \\d|vuelves a él/i.test(narracion))return 'movimiento';
+ if(/te mueves|teletransport|\bvuelas\b|vuelo \d|vuelves a él/i.test(narracion))return 'movimiento';
  if(t.alc==='yo'&&s.duration?.units&&s.duration.units!=='inst')return 'refuerzo';
  if(s.activation?.type==='reaction')return 'reacción';
  return 'utilidad';
