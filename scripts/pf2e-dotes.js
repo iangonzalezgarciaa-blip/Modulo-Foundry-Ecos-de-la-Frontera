@@ -15,7 +15,7 @@ export const PACKS = {
 };
 // Incrementar VERSION_IMPORTADOR_PF2E para forzar la reimportación en la siguiente actualización del módulo.
 export const VERSION_DATOS_PF2E = 3;
-export const VERSION_IMPORTADOR_PF2E = 17;
+export const VERSION_IMPORTADOR_PF2E = 18;
 const VERSION_IMPORTADOR = VERSION_IMPORTADOR_PF2E;
 const VERSION_DATOS = VERSION_DATOS_PF2E;
 const CATEGORIA = { general: "Generales", skill: "De habilidad", ancestry: "De ascendencia", class: "De clase" };
@@ -80,6 +80,96 @@ function tienePredicadoPF2e(regla) {
 function selectoresPF2e(regla) {
   const raw = regla?.selector ?? regla?.selectors ?? [];
   return Array.isArray(raw) ? raw : [raw];
+}
+
+
+/**
+ * Convierte debilidades planas pasivas estáticas con tipos de daño inequívocos.
+ * Las excepciones, applyOnce y las condiciones necesitan un tratamiento por instancia.
+ */
+function prepararDebilidadPF2e(regla) {
+  if ((regla?.mode ?? "add") !== "add") {
+    return { ok: false, mensaje: "Weakness PF2e con modo de retirada: requiere resolver qué debilidad previa elimina." };
+  }
+  if (regla?.applyOnce === true) {
+    return { ok: false, mensaje: "Weakness PF2e con applyOnce: su aplicación entre varias instancias requiere una resolución específica." };
+  }
+  if (regla?.definition || regla?.override || regla?.exceptions?.length) {
+    return { ok: false, mensaje: "Weakness PF2e con definición, excepción u override: requiere adaptación contextual." };
+  }
+  const valorFuente = numeroPF2e(regla?.value);
+  const valor = valorFuente === null ? null : Math.floor(valorFuente);
+  if (valor === null || valor <= 0) {
+    return { ok: false, mensaje: "Weakness PF2e dinámica, no numérica o no positiva: requiere adaptación D&D expresa." };
+  }
+  const tipos = Array.isArray(regla?.type) ? regla.type : [regla?.type];
+  if (!tipos.length || tipos.some(t => typeof t !== "string" || !t)) {
+    return { ok: false, mensaje: "Weakness PF2e sin tipos de daño válidos." };
+  }
+  const debilidades = [];
+  const desconocidos = [];
+  for (const tipo of [...new Set(tipos)]) {
+    let damageTypes;
+    if (tipo === "all-damage") damageTypes = [...TIPOS_DANO_DND5E];
+    else if (MAPA_DANOS_PF2E_DND5E[tipo]) damageTypes = [MAPA_DANOS_PF2E_DND5E[tipo]];
+    else {
+      desconocidos.push(tipo);
+      continue;
+    }
+    debilidades.push({ type: tipo, value: valor, damageTypes });
+  }
+  return {
+    ok: debilidades.length > 0,
+    debilidades,
+    mensaje: desconocidos.length
+      ? "Tipos de Weakness PF2e sin equivalencia D&D omitidos: " + desconocidos.join(", ") + "."
+      : null
+  };
+}
+
+/** Devuelve la debilidad plana más alta aplicable por tipo de daño del actor. */
+export function debilidadesPlanasPF2eDeItems(items) {
+  const mejores = new Map();
+  for (const item of lista(items)) {
+    if (item?.type !== "feat") continue;
+    const meta = item.flags?.[MOD]?.pf2e?.adaptacion;
+    for (const debilidad of (Array.isArray(meta?.debilidadesPF2e) ? meta.debilidadesPF2e : [])) {
+      const valor = Number(debilidad?.value);
+      if (!Number.isFinite(valor) || valor <= 0 || !Array.isArray(debilidad.damageTypes)) continue;
+      for (const damageType of debilidad.damageTypes) {
+        const previo = mejores.get(damageType);
+        if (!previo || valor > previo.value) {
+          mejores.set(damageType, { type: debilidad.type, value: valor });
+        }
+      }
+    }
+  }
+  return [...mejores.entries()].map(([damageType, debilidad]) => ({ damageType, ...debilidad }));
+}
+
+/**
+ * PF2e aplica la debilidad más alta a cada instancia de daño, no todas a la vez.
+ * dnd5e entrega aquí un paquete por aplicación; se suma una vez al componente que
+ * activó la debilidad más alta. La ficha se consulta de nuevo en cada impacto.
+ */
+export function aplicarDebilidadesPlanasPF2e(actor, damages, options = {}) {
+  if (!actor || !Array.isArray(damages) || options?.ignore) return 0;
+  const mejores = new Map(debilidadesPlanasPF2eDeItems(actor.items).map(d => [d.damageType, d]));
+  if (!mejores.size) return 0;
+
+  let seleccion = null;
+  for (const damage of damages) {
+    const actual = Number(damage?.value);
+    const tipo = String(damage?.type ?? "");
+    const debilidad = mejores.get(tipo);
+    if (!debilidad || !Number.isFinite(actual) || actual <= 0) continue;
+    if (!seleccion || debilidad.value > seleccion.debilidad.value) {
+      seleccion = { damage, debilidad };
+    }
+  }
+  if (!seleccion) return 0;
+  seleccion.damage.value = Number(seleccion.damage.value) + seleccion.debilidad.value;
+  return seleccion.debilidad.value;
 }
 
 /**
@@ -283,6 +373,7 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
   let curacionRapida = 0;
   let improvisacionNoEntrenada = false;
   const resistenciasPF2e = [];
+  const debilidadesPF2e = [];
   const sumar = (key, mode, value) => {
     const id = key + "|" + mode;
     const previo = cambios.get(id);
@@ -297,7 +388,7 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
   const pendiente = mensaje => pendientes.push(mensaje);
 
   if (!Array.isArray(reglas) || reglas.length === 0) {
-    return { cambios: [], automaticos, pendientes: ["La fuente no contiene Rule Elements que se puedan automatizar con seguridad."], strikes, curacionRapida, improvisacionNoEntrenada, resistenciasPF2e };
+    return { cambios: [], automaticos, pendientes: ["La fuente no contiene Rule Elements que se puedan automatizar con seguridad."], strikes, curacionRapida, improvisacionNoEntrenada, resistenciasPF2e, debilidadesPF2e };
   }
 
   for (const regla of reglas) {
@@ -365,6 +456,19 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
         ));
       }
       if (!resultado.ok) pendiente(resultado.mensaje ?? "Resistance PF2e sin una equivalencia segura en D&D.");
+      continue;
+    }
+
+    if (key === "Weakness") {
+      const resultado = prepararDebilidadPF2e(regla);
+      if (resultado.mensaje) pendiente(resultado.mensaje);
+      if (resultado.debilidades?.length) {
+        debilidadesPF2e.push(...resultado.debilidades);
+        automaticos.push(...resultado.debilidades.map(d =>
+          "Debilidad plana +" + d.value + " contra " + (NOMBRES_RESISTENCIA_DND5E[d.type] ?? d.type)
+        ));
+      }
+      if (!resultado.ok) pendiente(resultado.mensaje ?? "Weakness PF2e sin una equivalencia segura en D&D.");
       continue;
     }
 
@@ -523,7 +627,8 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
     strikes,
     curacionRapida,
     improvisacionNoEntrenada,
-    resistenciasPF2e: [...new Map(resistenciasPF2e.map(r => [r.type, r])).values()]
+    resistenciasPF2e: [...new Map(resistenciasPF2e.map(r => [r.type, r])).values()],
+    debilidadesPF2e: [...new Map(debilidadesPF2e.map(d => [d.type, d])).values()]
   };
 }
 
@@ -659,6 +764,7 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
         curacionRapida: motorBase.curacionRapida,
         improvisacionNoEntrenada: motorBase.improvisacionNoEntrenada,
         resistenciasPF2e: motorBase.resistenciasPF2e,
+        debilidadesPF2e: motorBase.debilidadesPF2e,
         pendientes: [
           ...motorBase.pendientes.filter(p => !p.startsWith("La fuente no contiene Rule Elements")),
           ...recetaTexto.pendientes
@@ -705,7 +811,7 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
   }
 
   const antiguasPendientes = (adaptacion.pendientes ?? []).filter(p =>
-    !/^Regla PF2e (ActiveEffectLike|BaseSpeed|Sense|CreatureSize|Immunity|FlatModifier|Strike|FastHealing|Resistance): sin conversión automática\.?$/.test(p)
+    !/^Regla PF2e (ActiveEffectLike|BaseSpeed|Sense|CreatureSize|Immunity|FlatModifier|Strike|FastHealing|Resistance|Weakness): sin conversión automática\.?$/.test(p)
     && !/^Bonificador PF2e tipado/.test(p)
     && !/^Modificador PF2e/.test(p)
     && !/^La fuente no contiene Rule Elements/.test(p)
@@ -715,13 +821,15 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
   adaptacion.curacionRapida = Number(motor.curacionRapida) || 0;
   adaptacion.improvisacionNoEntrenada = motor.improvisacionNoEntrenada === true;
   adaptacion.resistenciasPF2e = motor.resistenciasPF2e ?? [];
+  adaptacion.debilidadesPF2e = motor.debilidadesPF2e ?? [];
   adaptacion.pendientes = [...new Set([...antiguasPendientes, ...motor.pendientes])];
   adaptacion.versionMotor = VERSION_IMPORTADOR_PF2E;
   const tieneEfectosAutomaticos = motor.cambios.length > 0
     || (motor.strikes?.length ?? 0) > 0
     || adaptacion.curacionRapida > 0
     || adaptacion.improvisacionNoEntrenada
-    || adaptacion.resistenciasPF2e.length > 0;
+    || adaptacion.resistenciasPF2e.length > 0
+    || adaptacion.debilidadesPF2e.length > 0;
   adaptacion.estado = tieneEfectosAutomaticos
     ? (adaptacion.pendientes.length ? "parcial" : "automatica")
     : "manual";
@@ -765,7 +873,8 @@ export function resumenAdaptacionDotesPF2e(documentos) {
     efectosTransferibles: 0,
     ataquesNaturales: 0,
     dotesConCuracionRapida: 0,
-    dotesConResistenciaPlana: 0
+    dotesConResistenciaPlana: 0,
+    dotesConDebilidadPlana: 0
   };
   for (const documento of lista(documentos)) {
     if (documento?.type !== "feat") continue;
@@ -780,6 +889,7 @@ export function resumenAdaptacionDotesPF2e(documentos) {
     resumen.ataquesNaturales += lista(adaptacion?.runtimeActivityIds).length;
     if (Number(adaptacion?.curacionRapida) > 0) resumen.dotesConCuracionRapida++;
     if (Array.isArray(adaptacion?.resistenciasPF2e) && adaptacion.resistenciasPF2e.length) resumen.dotesConResistenciaPlana++;
+    if (Array.isArray(adaptacion?.debilidadesPF2e) && adaptacion.debilidadesPF2e.length) resumen.dotesConDebilidadPlana++;
   }
   return resumen;
 }
@@ -1035,9 +1145,10 @@ if (globalThis.Hooks) {
   Hooks.on("dnd5e.preRollSkill", aplicarImprovisacionEnTirada);
   Hooks.on("dnd5e.preRollSkillV2", aplicarImprovisacionEnTirada);
 
-  // Las resistencias planas PF2e se consultan desde las dotes del actor en cada daño recibido.
+  // PF2e resuelve primero la debilidad más alta de cada instancia y después la resistencia.
   Hooks.on("dnd5e.preCalculateDamage", (actor, damages, options) => {
     try {
+      aplicarDebilidadesPlanasPF2e(actor, damages, options);
       aplicarResistenciasPlanasPF2e(actor, damages, options);
     } catch (error) {
       console.error(MOD + " | resistencia plana PF2e", error);
