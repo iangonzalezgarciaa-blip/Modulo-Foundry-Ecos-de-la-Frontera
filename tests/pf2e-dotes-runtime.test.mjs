@@ -15,6 +15,8 @@ import {
   aplicarBonoImprovisacionAConfig,
   resistenciasPlanasPF2eDeItems,
   aplicarResistenciasPlanasPF2e,
+  inmunidadesPlanasPF2eDeItems,
+  aplicarInmunidadesPlanasPF2e,
   debilidadesPlanasPF2eDeItems,
   aplicarDebilidadesPlanasPF2e,
   ID_DOTE_IMPROVISACION_NO_ENTRENADA_PF2E,
@@ -47,7 +49,7 @@ const crearDote = (reglas, accionFuente = "passive") => ({
 
 test("formato local y motor tienen versiones independientes", () => {
   assert.equal(VERSION_DATOS_PF2E, 3);
-  assert.equal(VERSION_IMPORTADOR_PF2E, 18);
+  assert.equal(VERSION_IMPORTADOR_PF2E, 19);
 });
 
 test("adapta colecciones usando la versión dnd5e y no el índice de Array.map", () => {
@@ -87,8 +89,79 @@ test("resume los estados, Active Effects y ataques naturales que se importarán"
     ataquesNaturales: 2,
     dotesConCuracionRapida: 0,
     dotesConResistenciaPlana: 0,
-    dotesConDebilidadPlana: 0
+    dotesConDebilidadPlana: 0,
+    dotesConInmunidadDano: 0
   });
+});
+
+test("adapta inmunidades PF2e directas a estados y tipos de daño, dejando excepciones manuales", () => {
+  const original = crearDote([{
+    key: "Immunity", type: ["paralyzed", "fire", "physical"]
+  }]);
+  const resultado = adaptarDotePF2e(original, "6.0.6");
+  const meta = resultado.flags["ecos-frontera"].pf2e.adaptacion;
+  assert.equal(meta.estado, "automatica");
+  assert.deepEqual(meta.inmunidadesPF2e, [
+    { type: "fire", damageTypes: ["fire"] },
+    { type: "physical", damageTypes: ["bludgeoning", "piercing", "slashing"] }
+  ]);
+  assert.ok(resultado.effects[0].changes.some(c =>
+    c.key === "system.traits.ci.value" && c.value === "paralyzed"
+  ));
+
+  const parcialmenteReconocida = adaptarDotePF2e(crearDote([{
+    key: "Immunity", type: ["fire", "critical-hits"]
+  }]), "6.0.6");
+  assert.equal(parcialmenteReconocida.flags["ecos-frontera"].pf2e.adaptacion.estado, "parcial");
+  assert.ok(parcialmenteReconocida.flags["ecos-frontera"].pf2e.adaptacion.pendientes.some(x => x.includes("critical-hits")));
+
+  const condicionada = adaptarDotePF2e(crearDote([{
+    key: "Immunity", type: ["fire"], exceptions: ["silver"]
+  }]), "6.0.6");
+  assert.equal(condicionada.flags["ecos-frontera"].pf2e.adaptacion.estado, "manual");
+  assert.deepEqual(condicionada.flags["ecos-frontera"].pf2e.adaptacion.inmunidadesPF2e, []);
+});
+
+test("inmunidad PF2e anula solo instancias de daño del tipo y se elimina al retirar la dote", () => {
+  const actor = { items: [{
+    type: "feat",
+    flags: { "ecos-frontera": { pf2e: { adaptacion: {
+      inmunidadesPF2e: [{ type: "fire", damageTypes: ["fire"] }, {
+        type: "physical", damageTypes: ["bludgeoning", "piercing", "slashing"]
+      }]
+    } } } }
+  }] };
+  assert.deepEqual(inmunidadesPlanasPF2eDeItems(actor.items), [
+    "fire", "bludgeoning", "piercing", "slashing"
+  ]);
+  const damages = [
+    { type: "fire", value: 6 },
+    { type: "cold", value: 4 },
+    { type: "slashing", value: 3 },
+    { type: "bludgeoning", value: 1 },
+    { type: "poison", value: 2 }
+  ];
+  assert.equal(aplicarInmunidadesPlanasPF2e(actor, damages), 10);
+  assert.deepEqual(damages.map(d => d.value), [0, 4, 0, 0, 2]);
+
+  actor.items.push({
+    type: "feat",
+    flags: { "ecos-frontera": { pf2e: { adaptacion: {
+      debilidadesPF2e: [{ type: "fire", value: 5, damageTypes: ["fire"] }],
+      resistenciasPF2e: [{ type: "fire", value: 3, damageTypes: ["fire"] }]
+    } } } }
+  });
+  const anulado = [{ type: "fire", value: 9 }];
+  aplicarInmunidadesPlanasPF2e(actor, anulado);
+  aplicarDebilidadesPlanasPF2e(actor, anulado);
+  aplicarResistenciasPlanasPF2e(actor, anulado);
+  assert.equal(anulado[0].value, 0);
+
+  actor.items = [];
+  const siguiente = [{ type: "fire", value: 9 }];
+  assert.equal(aplicarInmunidadesPlanasPF2e(actor, siguiente), 0);
+  assert.equal(siguiente[0].value, 9);
+  assert.equal(aplicarInmunidadesPlanasPF2e(actor, [{ type: "fire", value: 9 }], { ignore: true }), 0);
 });
 
 test("adapta resistencias PF2e estáticas y deja pendientes sus excepciones", () => {
@@ -114,7 +187,7 @@ test("adapta resistencias PF2e estáticas y deja pendientes sus excepciones", ()
   assert.ok(noAdaptada.flags["ecos-frontera"].pf2e.adaptacion.pendientes.some(x => x.includes("excepción")));
 });
 
-test("resistencia plana elige solo la más alta por paquete, la descuenta del total y desaparece al retirar la dote", () => {
+test("resistencia plana más alta por tipo se aplica a cada instancia tipada y desaparece al retirar la dote", () => {
   const crearFeatResistencia = (tipo, valor, damageTypes) => ({
     type: "feat",
     flags: { "ecos-frontera": { pf2e: { adaptacion: {
@@ -139,10 +212,10 @@ test("resistencia plana elige solo la más alta por paquete, la descuenta del to
     { type: "bludgeoning", value: 3 },
     { type: "cold", value: 8 }
   ];
-  // Fuego 5 supera a física 2: se aplica una resistencia, no ambas.
-  // Se descuenta primero del componente que activó la resistencia.
-  assert.equal(aplicarResistenciasPlanasPF2e(actor, damages), 5);
-  assert.deepEqual(damages.map(d => d.value), [0, 2, 1, 3, 8]);
+  // Cada entrada es una instancia: 5 fuego se aplica a cada instancia de fuego
+  // y 2 físico a cada instancia física.
+  assert.equal(aplicarResistenciasPlanasPF2e(actor, damages), 10);
+  assert.deepEqual(damages.map(d => d.value), [0, 0, 0, 1, 8]);
 
   actor.items = [];
   const siguiente = [{ type: "fire", value: 10 }];
@@ -188,7 +261,7 @@ test("adapta debilidades PF2e estáticas directas y deja pendientes excepciones 
   }
 });
 
-test("debilidad PF2e usa la más alta del paquete, se aplica antes de resistencia y desaparece al retirar la dote", () => {
+test("debilidad PF2e más alta se aplica a cada instancia tipada antes de resistencia y desaparece al retirar la dote", () => {
   const crearFeatDebilidad = (tipo, valor, damageTypes) => ({
     type: "feat",
     flags: { "ecos-frontera": { pf2e: { adaptacion: {
@@ -209,8 +282,8 @@ test("debilidad PF2e usa la más alta del paquete, se aplica antes de resistenci
     { type: "cold", value: 3 },
     { type: "slashing", value: 2 }
   ];
-  assert.equal(aplicarDebilidadesPlanasPF2e(actor, damages), 7);
-  assert.deepEqual(damages.map(d => d.value), [11, 3, 2], "solo suma la debilidad más alta del paquete");
+  assert.equal(aplicarDebilidadesPlanasPF2e(actor, damages), 12);
+  assert.deepEqual(damages.map(d => d.value), [11, 8, 2], "aplica la debilidad propia a cada instancia tipada");
 
   actor.items = [{
     type: "feat",
