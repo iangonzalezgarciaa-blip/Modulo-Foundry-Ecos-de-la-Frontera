@@ -40,6 +40,17 @@ test('Mangekyō es una etapa del Sharingan; Tenseigan deriva del Byakugan',()=>{
   assert.equal(tensigan.lineageId,byakugan.lineageId);
 });
 
+test('Uchiha y Kaguya son linajes propios; Aster y Varro mantienen su identidad',()=>{
+  const sharingan=K.genkai.find(e=>e.id==='sharingan'),mangekyo=K.genkai.find(e=>e.id==='mangekyo'),hueso=K.genkai.find(e=>e.id==='shikotsumyaku');
+  assert.equal(sharingan.lineageId,'kg-uchiha');
+  assert.equal(mangekyo.lineageId,'kg-uchiha');
+  assert.equal(hueso.lineageId,'kg-kaguya');
+  assert.ok(D.miradas.some(m=>m.id==='sharingan'));
+  assert.ok(!K.genkai.find(e=>e.id==='shikotsumyaku').tecnicas.some(id=>id.startsWith('sangre-varro-')));
+  assert.ok(!D.linajes.find(l=>l.id==='aster')?.kekkeiGenkai);
+  assert.ok(!D.linajes.find(l=>l.id==='varro')?.kekkeiGenkai);
+});
+
 test('la hidratación Hōzuki queda relacionada, no se duplica en las 32 entradas',()=>{
   assert.ok(K.relacionadas.some(x=>x.id==='fluyente'));
   assert.equal(K.genkai.some(x=>x.id==='fluyente'),false);
