@@ -641,7 +641,7 @@ test("aplica selectores directos de una regla mixta y deja señalados los select
   assert.equal(r.cambios.length, 1);
 });
 
-test("no convierte predicados ni bonificadores PF2e tipados como si fueran permanentes", () => {
+test("adapta bonificadores tipados por tirada y deja los predicados pendientes", () => {
   const r = cambiosReglasPF2e([
     { key: "FlatModifier", selector: "athletics", value: 2, type: "circumstance" },
     { key: "FlatModifier", selector: "perception", value: 1, predicate: ["action:search"] }
