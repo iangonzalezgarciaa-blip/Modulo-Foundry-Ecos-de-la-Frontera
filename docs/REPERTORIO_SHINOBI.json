@@ -1,7 +1,7 @@
 {
   "base": 401,
-  "total": 930,
-  "nuevas": 358,
+  "total": 966,
+  "nuevas": 394,
   "ramas": [
     {
       "id": "forma",
@@ -24,8 +24,8 @@
     {
       "id": "mirada",
       "nombre": "Mirada",
-      "total": 60,
-      "nuevas": 33
+      "total": 68,
+      "nuevas": 41
     },
     {
       "id": "sello",
@@ -66,8 +66,8 @@
     {
       "id": "sangre",
       "nombre": "Sangre",
-      "total": 69,
-      "nuevas": 39
+      "total": 97,
+      "nuevas": 67
     },
     {
       "id": "umbral",
@@ -80,6 +80,3410 @@
       "nombre": "Vasija",
       "total": 50,
       "nuevas": 39
+    }
+  ],
+  "kekkeiGenkai": [
+    {
+      "id": "futton",
+      "canon": "Boil Release · Futton",
+      "tipo": "naturaleza",
+      "medio": "manga/anime",
+      "etiqueta": "Ebullición",
+      "herencia": "Ebullición (Futton)",
+      "naturalezas": [
+        "fuego",
+        "agua"
+      ],
+      "lineageId": "kg-futton",
+      "newLineage": true,
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    },
+    {
+      "id": "byakugan",
+      "canon": "Byakugan",
+      "tipo": "dojutsu",
+      "medio": "manga/anime",
+      "etiqueta": "Ojo de vidrio",
+      "herencia": "Byakugan",
+      "lineageId": "ikkra",
+      "eyeId": "ikkra",
+      "existingLineage": true,
+      "sinHerencia": true,
+      "stageNote": "Ojo heredado; no equivale a un trasplante.",
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    },
+    {
+      "id": "shoton",
+      "canon": "Crystal Release · Shōton",
+      "tipo": "naturaleza",
+      "medio": "anime",
+      "etiqueta": "Cristal vivo",
+      "herencia": "Cristal vivo",
+      "lineageId": "cristal",
+      "existingLineage": true,
+      "naturalezas": null,
+      "links": [
+        "sangre-cristal-armadura",
+        "sangre-cristal-dragon",
+        "sangre-cristal-laberinto"
+      ],
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    },
+    {
+      "id": "meiton",
+      "canon": "Dark Release · Meiton",
+      "tipo": "naturaleza",
+      "medio": "película",
+      "etiqueta": "Oscuridad",
+      "herencia": "Oscuridad (Meiton)",
+      "lineageId": "kg-meiton",
+      "newLineage": true,
+      "naturalezas": null,
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    },
+    {
+      "id": "bakuton",
+      "canon": "Explosion Release · Bakuton",
+      "tipo": "naturaleza",
+      "medio": "manga/anime",
+      "etiqueta": "Detonación",
+      "herencia": "Detonación",
+      "lineageId": "detonacion",
+      "existingLineage": true,
+      "naturalezas": null,
+      "compositionStatus": "no confirmada",
+      "links": [
+        "sangre-detonacion-contacto"
+      ],
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    },
+    {
+      "id": "iburi",
+      "canon": "Iburi Clan's Kekkei Genkai",
+      "tipo": "corporal",
+      "medio": "anime",
+      "etiqueta": "Humo vivo",
+      "herencia": "Humo vivo",
+      "lineageId": "humo",
+      "existingLineage": true,
+      "links": [
+        "sangre-humo-cuerpo"
+      ],
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    },
+    {
+      "id": "hyoton",
+      "canon": "Ice Release · Hyōton",
+      "tipo": "naturaleza",
+      "medio": "manga/anime",
+      "etiqueta": "Hielo",
+      "herencia": "Hielo (Hyōton)",
+      "lineageId": "kg-hyoton",
+      "newLineage": true,
+      "naturalezas": [
+        "agua",
+        "viento"
+      ],
+      "links": [
+        "escarcha-espejos"
+      ],
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    },
+    {
+      "id": "jogan",
+      "canon": "Jōgan",
+      "tipo": "dojutsu",
+      "medio": "anime Boruto; alcance en manga no resuelto",
+      "etiqueta": "Ojo de la pureza",
+      "herencia": "Jōgan",
+      "lineageId": "kg-jogan",
+      "eyeId": "jogan",
+      "newLineage": true,
+      "uncertainty": "Clasificación y alcance de sus facultades todavía no están completamente aclarados en el manga.",
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    },
+    {
+      "id": "jugo",
+      "canon": "Jūgo's Clan's Kekkei Genkai",
+      "tipo": "corporal",
+      "medio": "manga/anime",
+      "etiqueta": "Cuerpo mutable",
+      "herencia": "Cuerpo mutable",
+      "lineageId": "mutable",
+      "existingLineage": true,
+      "links": [
+        "sangre-mutable-despertar",
+        "sangre-mutable-propulsion"
+      ],
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    },
+    {
+      "id": "ketsuryugan",
+      "canon": "Ketsuryūgan",
+      "tipo": "dojutsu",
+      "medio": "novela/anime",
+      "etiqueta": "Ojo carmesí",
+      "herencia": "Ketsuryūgan",
+      "lineageId": "carmesi",
+      "eyeId": "carmesi",
+      "existingLineage": true,
+      "sinHerencia": true,
+      "links": [
+        "carmesi-abrir",
+        "carmesi-ilusion",
+        "carmesi-sangre"
+      ],
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    },
+    {
+      "id": "kokugan",
+      "canon": "Kokugan",
+      "tipo": "dojutsu",
+      "medio": "manga/anime Boruto",
+      "etiqueta": "Ojo negro",
+      "herencia": "Kokugan",
+      "lineageId": "kg-kokugan",
+      "eyeId": "kokugan",
+      "newLineage": true,
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    },
+    {
+      "id": "kurama",
+      "canon": "Kurama Clan's Kekkei Genkai",
+      "tipo": "genjutsu hereditario",
+      "medio": "anime",
+      "etiqueta": "Sueño corpóreo",
+      "herencia": "Sueño corpóreo",
+      "lineageId": "onirica",
+      "existingLineage": true,
+      "links": [
+        "velo-sueno-corporeo"
+      ],
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    },
+    {
+      "id": "yoton",
+      "canon": "Lava Release · Yōton",
+      "tipo": "naturaleza",
+      "medio": "manga/anime",
+      "etiqueta": "Magma corrosivo",
+      "herencia": "Fusión (Yōton)",
+      "lineageId": "kg-yoton",
+      "newLineage": true,
+      "naturalezas": [
+        "fuego",
+        "tierra"
+      ],
+      "links": [
+        "forma-magma-corrosivo",
+        "cuerpo-magma-coraza"
+      ],
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    },
+    {
+      "id": "jiton",
+      "canon": "Magnet Release · Jiton",
+      "tipo": "naturaleza",
+      "medio": "manga/anime/novela",
+      "etiqueta": "Magnetismo",
+      "herencia": "Magnetismo",
+      "lineageId": "magnetica",
+      "existingLineage": true,
+      "naturalezas": null,
+      "compositionStatus": "no confirmada",
+      "links": [
+        "sangre-magnetismo-lluvia",
+        "sangre-magnetismo-forma",
+        "sangre-magnetismo-espinas",
+        "sangre-magnetismo-oro"
+      ],
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    },
+    {
+      "id": "mangekyo",
+      "canon": "Mangekyō Sharingan",
+      "tipo": "dojutsu · etapa del Sharingan",
+      "medio": "manga/anime",
+      "etiqueta": "Ojo que registra",
+      "herencia": "Mangekyō Sharingan",
+      "lineageId": "aster",
+      "eyeId": "aster",
+      "existingLineage": true,
+      "sinHerencia": true,
+      "stageOnly": true,
+      "stage": 4,
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    },
+    {
+      "id": "deiton",
+      "canon": "Mud Release · Deiton",
+      "tipo": "naturaleza",
+      "medio": "novela",
+      "etiqueta": "Barro",
+      "herencia": "Barro (Deiton)",
+      "lineageId": "kg-deiton",
+      "newLineage": true,
+      "naturalezas": [
+        "tierra",
+        "agua"
+      ],
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    },
+    {
+      "id": "ranmaru",
+      "canon": "Ranmaru's Kekkei Genkai",
+      "tipo": "dojutsu",
+      "medio": "anime",
+      "etiqueta": "Ojo de la brasa oculta",
+      "herencia": "Dōjutsu de Ranmaru",
+      "lineageId": "brasa",
+      "eyeId": "brasa",
+      "existingLineage": true,
+      "sinHerencia": true,
+      "links": [
+        "brasa-abrir"
+      ],
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    },
+    {
+      "id": "rinha",
+      "canon": "Rinha Clan's Kekkei Genkai",
+      "tipo": "absorción/copia corporal",
+      "medio": "videojuego",
+      "etiqueta": "Rastro de Rinha",
+      "herencia": "Kekkei Genkai del clan Rinha",
+      "lineageId": "kg-rinha",
+      "newLineage": true,
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    },
+    {
+      "id": "rinnegan",
+      "canon": "Rinnegan",
+      "tipo": "dojutsu",
+      "medio": "manga/anime",
+      "etiqueta": "Ojo de los umbrales",
+      "herencia": "Rinnegan",
+      "lineageId": "orbe",
+      "eyeId": "orbe",
+      "existingLineage": true,
+      "sinHerencia": true,
+      "links": [
+        "orbe-abrir",
+        "orbe-atraer",
+        "orbe-repeler",
+        "orbe-absorber",
+        "orbe-asura",
+        "orbe-proyectiles",
+        "orbe-humano",
+        "orbe-animal",
+        "orbe-naraka",
+        "orbe-receptores",
+        "orbe-seis-cuerpos",
+        "orbe-luna",
+        "orbe-retorno",
+        "orbe-estatua",
+        "orbe-limbo",
+        "orbe-domar-bestia"
+      ],
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    },
+    {
+      "id": "ryuzetsu",
+      "canon": "Ryūzetsu's Kekkei Genkai",
+      "tipo": "corporal/ritual",
+      "medio": "película",
+      "etiqueta": "Reencarnación del dragón",
+      "herencia": "Kekkei Genkai de Ryūzetsu",
+      "lineageId": "kg-ryuzetsu",
+      "newLineage": true,
+      "uncertainty": "Habilidad sin nombre; solo se ha mostrado su uso para Reencarnación de la Vida del Dragón.",
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    },
+    {
+      "id": "sakonu",
+      "canon": "Sakon and Ukon's Kekkei Genkai",
+      "tipo": "corporal",
+      "medio": "manga/anime",
+      "etiqueta": "Gemelos de la misma carne",
+      "herencia": "Gemelos de la misma carne",
+      "lineageId": "gemela",
+      "existingLineage": true,
+      "links": [
+        "sangre-gemelo-fusion"
+      ],
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    },
+    {
+      "id": "shakuton",
+      "canon": "Scorch Release · Shakuton",
+      "tipo": "naturaleza",
+      "medio": "manga/anime",
+      "etiqueta": "Calor seco",
+      "herencia": "Calor seco",
+      "lineageId": "calorseco",
+      "existingLineage": true,
+      "naturalezas": null,
+      "compositionStatus": "no confirmada",
+      "links": [
+        "sangre-calor-esferas"
+      ],
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    },
+    {
+      "id": "senrigan",
+      "canon": "Senrigan",
+      "tipo": "dojutsu/percepción",
+      "medio": "manga Boruto",
+      "etiqueta": "Ojo de la visión distante",
+      "herencia": "Senrigan",
+      "lineageId": "kg-senrigan",
+      "eyeId": "senrigan",
+      "newLineage": true,
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    },
+    {
+      "id": "sharingan",
+      "canon": "Sharingan",
+      "tipo": "dojutsu",
+      "medio": "manga/anime",
+      "etiqueta": "Ojo que registra",
+      "herencia": "Sharingan",
+      "lineageId": "aster",
+      "eyeId": "aster",
+      "existingLineage": true,
+      "sinHerencia": true,
+      "links": [
+        "mirada-aster-copiar"
+      ],
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    },
+    {
+      "id": "shikotsumyaku",
+      "canon": "Shikotsumyaku",
+      "tipo": "corporal/esquelético",
+      "medio": "manga/anime",
+      "etiqueta": "Hueso vivo",
+      "herencia": "Shikotsumyaku",
+      "lineageId": "kg-kaguya",
+      "newLineage": true,
+      "relatedLineageId": "varro",
+      "links": [
+        "sangre-varro-sauce",
+        "sangre-varro-camelia",
+        "sangre-varro-alerce",
+        "sangre-varro-clematide"
+      ],
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    },
+    {
+      "id": "koton",
+      "canon": "Steel Release · Kōton",
+      "tipo": "naturaleza/corporal",
+      "medio": "película/novela/videojuego",
+      "etiqueta": "Acero",
+      "herencia": "Acero (Kōton)",
+      "lineageId": "kg-koton",
+      "newLineage": true,
+      "naturalezas": null,
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    },
+    {
+      "id": "ranton",
+      "canon": "Storm Release · Ranton",
+      "tipo": "naturaleza",
+      "medio": "manga/anime",
+      "etiqueta": "Tormenta",
+      "herencia": "Tormenta (Ranton)",
+      "lineageId": "kg-ranton",
+      "newLineage": true,
+      "naturalezas": [
+        "agua",
+        "rayo"
+      ],
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    },
+    {
+      "id": "swift",
+      "canon": "Swift Release · Jinton (迅遁)",
+      "tipo": "corporal/velocidad",
+      "medio": "película",
+      "etiqueta": "Velocidad",
+      "herencia": "Velocidad (Swift Release)",
+      "lineageId": "kg-swift",
+      "newLineage": true,
+      "naturalezas": null,
+      "uncertainty": "La lectura Jinton (迅遁) es distinta de Dust Release · Jinton (塵遁), aunque comparten romanización.",
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    },
+    {
+      "id": "tensigan",
+      "canon": "Tenseigan",
+      "tipo": "dojutsu · evolución de Byakugan",
+      "medio": "película/anime",
+      "etiqueta": "Ojo del Alba Interior",
+      "herencia": "Tenseigan",
+      "lineageId": "ikkra",
+      "eyeId": "ikkra",
+      "existingLineage": true,
+      "stageOnly": true,
+      "stage": 4,
+      "stageNote": "Etapa avanzada del ojo Byakugan/Ikkra; exige hito del DM y no crea una segunda sangre.",
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    },
+    {
+      "id": "taifuton",
+      "canon": "Typhoon Release",
+      "tipo": "naturaleza",
+      "medio": "anime",
+      "etiqueta": "Tifón",
+      "herencia": "Tifón (Typhoon Release)",
+      "lineageId": "kg-taifuton",
+      "newLineage": true,
+      "naturalezas": null,
+      "uncertainty": "No se asigna una composición elemental que las fuentes no confirman.",
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    },
+    {
+      "id": "mokuton",
+      "canon": "Wood Release · Mokuton",
+      "tipo": "naturaleza",
+      "medio": "manga/anime",
+      "etiqueta": "Sangre Senju",
+      "herencia": "Senju",
+      "lineageId": "senju",
+      "existingLineage": true,
+      "naturalezas": [
+        "agua",
+        "tierra"
+      ],
+      "links": [
+        "sangre-senju-semilla",
+        "sangre-senju-muro-corteza",
+        "sangre-senju-raices-presa",
+        "sangre-senju-lianas",
+        "sangre-senju-bosque-profundo",
+        "madera-estacas",
+        "madera-casa",
+        "sello-madera-raices",
+        "madera-muro",
+        "sello-madera-prision",
+        "forma-clon-madera",
+        "sello-madera-dragon",
+        "sello-madera-bosque",
+        "quietud-modo-bosque",
+        "sello-madera-flores",
+        "hilo-madera-coloso",
+        "quietud-puertas-dios",
+        "quietud-mil-brazos",
+        "quietud-brazos-corona"
+      ],
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    },
+    {
+      "id": "yanaru",
+      "canon": "Yanaru's Kekkei Genkai",
+      "tipo": "comunicación mental",
+      "medio": "videojuego",
+      "etiqueta": "Enlace de los clones",
+      "herencia": "Kekkei Genkai de Yanaru",
+      "lineageId": "kg-yanaru",
+      "newLineage": true,
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    }
+  ],
+  "kekkeiTota": [
+    {
+      "id": "jinton",
+      "canon": "Dust Release · Jinton (塵遁)",
+      "nombre": "Dominio Tōta (Dust Release · Jinton · 塵遁)",
+      "medio": "manga/anime",
+      "naturalezas": [
+        "tierra",
+        "viento",
+        "fuego"
+      ],
+      "tradicion": "jinton",
+      "rangosEcos": [
+        {
+          "id": "rastro",
+          "nombre": "Rastro",
+          "fuerza": "rastro",
+          "nivel": 1,
+          "gradoMaximo": 1
+        },
+        {
+          "id": "debil",
+          "nombre": "Débil",
+          "fuerza": "debil",
+          "nivel": 5,
+          "gradoMaximo": 3
+        },
+        {
+          "id": "media",
+          "nombre": "Media",
+          "fuerza": "media",
+          "nivel": 11,
+          "gradoMaximo": 5
+        },
+        {
+          "id": "plena",
+          "nombre": "Plena",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 9
+        },
+        {
+          "id": "plena-maestria",
+          "nombre": "Plena · maestría trascendente",
+          "fuerza": "plena",
+          "nivel": 20,
+          "gradoMaximo": 11,
+          "requiereHito": true
+        }
+      ],
+      "gradosEcos": [
+        {
+          "grado": 0,
+          "nivel": 1
+        },
+        {
+          "grado": 1,
+          "nivel": 1
+        },
+        {
+          "grado": 2,
+          "nivel": 3
+        },
+        {
+          "grado": 3,
+          "nivel": 5
+        },
+        {
+          "grado": 4,
+          "nivel": 7
+        },
+        {
+          "grado": 5,
+          "nivel": 9
+        },
+        {
+          "grado": 6,
+          "nivel": 11
+        },
+        {
+          "grado": 7,
+          "nivel": 13
+        },
+        {
+          "grado": 8,
+          "nivel": 16
+        },
+        {
+          "grado": 9,
+          "nivel": 18
+        },
+        {
+          "grado": 10,
+          "nivel": 19
+        },
+        {
+          "grado": 11,
+          "nivel": 20
+        }
+      ]
+    }
+  ],
+  "kekkeiMoraRelacionada": [
+    {
+      "id": "rinne-sharingan",
+      "canon": "Rinne Sharingan",
+      "nombre": "Ojo del Horizonte Quebrado (Rinne Sharingan · Kekkei Mōra)",
+      "categoria": "Kekkei Mōra",
+      "excluirDeGenkai": true
     }
   ],
   "reparaciones": [
@@ -2598,6 +6002,258 @@
       "id": "sangre-senju-bosque-profundo",
       "referencia": "Mokuton · Jukai Kōtan superior",
       "pagina": 37,
+      "rama": "sangre",
+      "grado": 9
+    },
+    {
+      "id": "kg-futton-niebla",
+      "referencia": "Boil Release · Futton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 3
+    },
+    {
+      "id": "kg-futton-presion",
+      "referencia": "Boil Release · Futton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 4
+    },
+    {
+      "id": "kg-futton-aliento",
+      "referencia": "Boil Release · Futton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 6
+    },
+    {
+      "id": "kg-meiton-absorber",
+      "referencia": "Dark Release · Meiton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 3
+    },
+    {
+      "id": "kg-meiton-devolver",
+      "referencia": "Dark Release · Meiton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 5
+    },
+    {
+      "id": "kg-meiton-estallido",
+      "referencia": "Dark Release · Meiton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 7
+    },
+    {
+      "id": "kg-hyoton-aguja",
+      "referencia": "Ice Release · Hyōton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 2
+    },
+    {
+      "id": "kg-hyoton-prision",
+      "referencia": "Ice Release · Hyōton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 4
+    },
+    {
+      "id": "kg-yoton-muro",
+      "referencia": "Lava Release · Yōton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 3
+    },
+    {
+      "id": "kg-yoton-oleada",
+      "referencia": "Lava Release · Yōton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 6
+    },
+    {
+      "id": "kg-deiton-hoyo",
+      "referencia": "Mud Release · Deiton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 2
+    },
+    {
+      "id": "kg-deiton-deslizamiento",
+      "referencia": "Mud Release · Deiton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 4
+    },
+    {
+      "id": "kg-deiton-muro",
+      "referencia": "Mud Release · Deiton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 1
+    },
+    {
+      "id": "kg-koton-coraza",
+      "referencia": "Steel Release · Kōton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 4
+    },
+    {
+      "id": "kg-koton-proyectil",
+      "referencia": "Steel Release · Kōton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 3
+    },
+    {
+      "id": "kg-koton-muro",
+      "referencia": "Steel Release · Kōton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 5
+    },
+    {
+      "id": "kg-ranton-circus",
+      "referencia": "Storm Release · Ranton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 3
+    },
+    {
+      "id": "kg-ranton-laser",
+      "referencia": "Storm Release · Ranton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 5
+    },
+    {
+      "id": "kg-ranton-red",
+      "referencia": "Storm Release · Ranton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 7
+    },
+    {
+      "id": "kg-hayaton-impulso",
+      "referencia": "Swift Release · Jinton (迅遁)",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 2
+    },
+    {
+      "id": "kg-hayaton-impacto",
+      "referencia": "Swift Release · Jinton (迅遁)",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 4
+    },
+    {
+      "id": "kg-taifuton-vortice",
+      "referencia": "Typhoon Release",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 3
+    },
+    {
+      "id": "kg-taifuton-tormenta",
+      "referencia": "Typhoon Release",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 6
+    },
+    {
+      "id": "kg-kaguya-astillas",
+      "referencia": "Shikotsumyaku",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 2
+    },
+    {
+      "id": "kg-rinha-absorber",
+      "referencia": "Kekkei Genkai del clan Rinha",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 6
+    },
+    {
+      "id": "kg-ryuzetsu-renacer",
+      "referencia": "Kekkei Genkai de Ryūzetsu",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 9
+    },
+    {
+      "id": "kg-yanaru-enlace",
+      "referencia": "Kekkei Genkai de Yanaru",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 2
+    },
+    {
+      "id": "kg-jogan-percibir",
+      "referencia": "Jōgan",
+      "pagina": 23,
+      "rama": "mirada",
+      "grado": 3
+    },
+    {
+      "id": "kg-jogan-rastro",
+      "referencia": "Jōgan",
+      "pagina": 23,
+      "rama": "mirada",
+      "grado": 5
+    },
+    {
+      "id": "kg-kokugan-encoger",
+      "referencia": "Kokugan",
+      "pagina": 23,
+      "rama": "mirada",
+      "grado": 6
+    },
+    {
+      "id": "kg-kokugan-daikokuten",
+      "referencia": "Kokugan",
+      "pagina": 23,
+      "rama": "mirada",
+      "grado": 8
+    },
+    {
+      "id": "kg-senrigan-presente",
+      "referencia": "Senrigan",
+      "pagina": 23,
+      "rama": "mirada",
+      "grado": 4
+    },
+    {
+      "id": "kg-senrigan-pasado",
+      "referencia": "Senrigan",
+      "pagina": 23,
+      "rama": "mirada",
+      "grado": 7
+    },
+    {
+      "id": "kg-tensigan-orbe",
+      "referencia": "Tenseigan",
+      "pagina": 23,
+      "rama": "mirada",
+      "grado": 7
+    },
+    {
+      "id": "kg-tensigan-capa",
+      "referencia": "Tenseigan",
+      "pagina": 23,
+      "rama": "mirada",
+      "grado": 9
+    },
+    {
+      "id": "kg-jinton-desintegrar",
+      "referencia": "Dust Release · Jinton (塵遁)",
+      "pagina": 40,
       "rama": "sangre",
       "grado": 9
     }
