@@ -42,9 +42,9 @@ test("convierte bonificadores pasivos numéricos y sin predicados", () => {
     { key: "FlatModifier", selector: "saving-throw", value: 1, type: "untyped" }
   ]);
   assert.equal(r.cambios.length, 3);
-  assert.ok(r.cambios.some(c => c.key === "system.skills.ath.bonuses.check" && c.value === 2 && c.mode === 2));
-  assert.ok(r.cambios.some(c => c.key === "system.attributes.init.bonus" && c.value === 1));
-  assert.ok(r.cambios.some(c => c.key === "system.bonuses.abilities.save" && c.value === 1));
+  assert.ok(r.cambios.some(c => c.key === "system.skills.ath.roll.bonus" && c.value === 2 && c.mode === 2));
+  assert.ok(r.cambios.some(c => c.key === "system.attributes.init.roll.bonus" && c.value === 1));
+  assert.ok(r.cambios.some(c => c.key === "system.rolls.ability.save.bonus" && c.value === 1));
   assert.deepEqual(r.pendientes, []);
 });
 
@@ -54,7 +54,7 @@ test("aplica selectores directos de una regla mixta y deja señalados los select
     selector: ["athletics", "unarmed-damage"],
     value: 2
   }]);
-  assert.ok(r.cambios.some(c => c.key === "system.skills.ath.bonuses.check" && c.value === 2));
+  assert.ok(r.cambios.some(c => c.key === "system.skills.ath.roll.bonus" && c.value === 2));
   assert.ok(r.pendientes.some(p => p.includes("unarmed-damage")));
   assert.equal(r.cambios.length, 1);
 });
@@ -120,9 +120,9 @@ test("usa las rutas antiguas en dnd5e 5.2.5", () => {
     { key: "BaseSpeed", selector: "climb", value: 15 },
     { key: "Sense", selector: "darkvision", range: 60 }
   ], "passive", "5.2.5");
-  assert.ok(viejo.cambios.some(c => c.key === "system.skills.ath.bonuses.check"));
-  assert.ok(viejo.cambios.some(c => c.key === "system.attributes.init.bonus"));
-  assert.ok(viejo.cambios.some(c => c.key === "system.bonuses.abilities.save"));
+  assert.ok(viejo.cambios.some(c => c.key === "system.skills.ath.roll.bonus"));
+  assert.ok(viejo.cambios.some(c => c.key === "system.attributes.init.roll.bonus"));
+  assert.ok(viejo.cambios.some(c => c.key === "system.rolls.ability.save.bonus"));
   assert.ok(viejo.cambios.some(c => c.key === "system.attributes.movement.climb"));
   assert.ok(viejo.cambios.some(c => c.key === "system.attributes.senses.darkvision"));
 });
