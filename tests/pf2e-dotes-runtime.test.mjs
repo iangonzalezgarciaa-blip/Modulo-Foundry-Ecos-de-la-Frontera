@@ -32,7 +32,7 @@ const crearDote = (reglas, accionFuente = "passive") => ({
 
 test("formato local y motor tienen versiones independientes", () => {
   assert.equal(VERSION_DATOS_PF2E, 3);
-  assert.equal(VERSION_IMPORTADOR_PF2E, 8);
+  assert.equal(VERSION_IMPORTADOR_PF2E, 9);
 });
 
 test("convierte bonificadores pasivos numéricos y sin predicados", () => {
@@ -176,6 +176,21 @@ test("convierte tamaño estático e inmunidades de condición compatibles", () =
   assert.ok(r.cambios.some(c => c.key === "system.traits.size" && c.mode === 5 && c.value === "lg"));
   assert.ok(r.cambios.some(c => c.key === "system.traits.ci.value" && c.value === "paralyzed"));
   assert.ok(r.pendientes.some(p => p.includes("sleep")));
+});
+
+test("adapta la velocidad base de Trepador de árboles goblin sin activar su sinergia condicional", () => {
+  const original = crearDote([], "passive");
+  original.flags["ecos-frontera"].pf2e.id = "XYtnVNKt6uPcRrdH";
+  original.name = "Trepador de árboles (Goblin)";
+  original.system.description.value = "<p>Obtienes una velocidad de ascenso de 10 pies. Si también tienes la dote de ascendencia Trepador de cueva, tu velocidad de ascenso total aumenta a tu velocidad terrestre al trepar árboles.</p>" + original.system.description.value;
+  const resultado = adaptarDotePF2e(original, "6.0.6");
+  const adaptacion = resultado.flags["ecos-frontera"].pf2e.adaptacion;
+  assert.equal(adaptacion.estado, "parcial");
+  assert.ok(resultado.effects[0].changes.some(c =>
+    c.key === "system.attributes.movement.speeds.climb" && c.mode === 4 && c.value === 10
+  ));
+  assert.ok(adaptacion.pendientes.some(p => p.includes("Trepador de cueva")));
+  assert.ok(resultado.system.description.value.includes("Foundry aplica automáticamente solo"));
 });
 
 test("adapta visión oscura permanente y explícita cuando la dote no trae Rule Elements", () => {
