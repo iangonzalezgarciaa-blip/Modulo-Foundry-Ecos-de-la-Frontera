@@ -1,3 +1,11 @@
+## 3.92.6 — 2026-12-10
+
+- **Dotes PF2e · Notes de habilidad:** muestra en el chat de las pruebas de habilidad las notas pasivas, estáticas e incondicionales cuyo selector tiene equivalencia directa en D&D.
+- **Seguridad:** mantiene pendientes las Notes con predicados, grados de éxito específicos, visibilidad restringida, HTML, claves de localización o referencias dinámicas.
+- **Adquisición y retirada:** cada tirada consulta las dotes presentes en la ficha; las notas desaparecen al retirar la dote y no se almacenan como efectos permanentes.
+- **Runtime PF2e v21:** conserva la automatización v20 de bonificadores tipados y añade pruebas de Notes, retirada y prevención de duplicados.
+- **Informes:** sincroniza los encabezados de cobertura y de pruebas reales con la versión del módulo.
+
 ## 3.92.5 — 2026-12-10
 
 - **Dotes PF2e · Bonificadores tipados en habilidades:** automatiza FlatModifier pasivos, estáticos y sin predicados de tipo circunstancia, estado u objeto para pruebas generales o habilidades con equivalencia directa.
