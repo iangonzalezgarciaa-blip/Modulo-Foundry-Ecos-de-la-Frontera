@@ -134,23 +134,35 @@ export function funcionTecnica(t){
  // Algunas técnicas usan el ataque del arma o una secuencia manual: su actividad es utility
  // porque la ficha no crea otra tirada de ataque, pero el jugador sí debe atacar.
  const ataqueNarrativo=
-  /\bataques? cuerpo a cuerpo\b|\bataques? con (?:un arma|ella|armas)\b|\b(?:haces|realizas|ejecutas|hace|realiza|ejecuta)\s+(?:un|dos|tres|cuatro|cinco|seis|varios|\d+)?\s*(?:ataques?|golpes?\s+sin armas)\b|\bataque con un arma\b|\bflota y ataca sola\b/i.test(narracion);
- if(acts.some(a=>a.type==='heal')||/^cura/i.test(String(t.dmg??''))||(/\b(?:recuperas?|cura(?:s|n)?|restauras?)\b/i.test(narracion)&&/\b(?:PG|puntos de vida|puntos de golpe)\b/i.test(narracion)))return 'curación';
+  /\\bataques? cuerpo a cuerpo\\b|\\bataques? con (?:un arma|ella|armas)\\b|\\b(?:haces|realizas|ejecutas|hace|realiza|ejecuta)\\s+(?:un|dos|tres|cuatro|cinco|seis|varios|\\d+)?\\s*(?:ataques?|golpes?\\s+sin armas)\\b|\\bataque con un arma\\b|\\bflota y ataca sola\\b/i.test(narracion);
+ // La estructura nativa decide primero. Una frase negativa («no cura», «no recupera PG»)
+ // no puede convertir una reacción de defensa o un ataque en curación.
+ if(acts.some(a=>a.type==='heal')||/^cura/i.test(String(t.dmg??'')))return 'curación';
  if(acts.some(a=>a.type==='attack')||t.tir==='ataque'||ataqueNarrativo)return 'ataque';
  if(acts.some(a=>a.type==='save'&&a.damage?.parts?.length))return 'ataque con salvación';
  if(acts.some(a=>a.type==='save')||t.tir&&t.tir!=='ataque')return 'control';
  if(s.activation?.type==='reaction'){
-  const defensiva=/\b(?:Clase de Armadura|CA|resistencia al daño|resistencia a ese daño|reduce (?:ese )?daño|reduces? el daño|te va a impactar|va a impactarte|cuando te impacta|cuando recibes daño|se interpone|evita el daño|desventaja[^.!?]{0,55}ataque|ventaja[^.!?]{0,55}salvación|antes de aplicar el daño|puntos de golpe temporales|te cambias por|redirige el ataque|desvía el golpe|absorbe[^.!?]{0,35}daño|absorción)\b/i.test(narracion);
+  const defensiva=/\\b(?:Clase de Armadura|CA|resistencia al daño|resistencia a ese daño|reduce (?:ese )?daño|reduces? el daño|te va a impactar|va a impactarte|cuando te impacta|cuando recibes daño|se interpone|evita el daño|desventaja[^.!?]{0,55}ataque|ataques?[^.!?]{0,60}desventaja|ataque[^.!?]{0,40}desventaja|ventaja[^.!?]{0,55}salvación|antes de aplicar el daño|puntos de golpe temporales|te cambias por|redirige el ataque|desvía el golpe|absorbe[^.!?]{0,35}daño|absorción)\\b/i.test(narracion);
   return defensiva?'defensa':'reacción';
  }
  if(acts.some(a=>a.damage?.parts?.length))return 'daño automático';
- const zonaNarrativa=/\b(?:terreno difícil|la zona (?:queda|se|permanece)|el suelo (?:se|queda|cubre)|levanta(?:s|n)? un muro|muro de (?:troncos|verbe)|muralla\b|parapeto\b|paredes? de (?:piedra|roca|tierra)|bosque (?:entero|súbito|de campaña)|niebla (?:espesa|densa)|humo negro y espeso|cubre(?:s)? un lugar|ciudad falsa|zona preparada|remover la tierra|la tierra tiembla|cúpula de (?:tierra|20 ft)|barrera que nada cruza|suelo se llena de púas)\b/i.test(narracion);
+ // El movimiento tiene que ser un efecto positivo, no una condición como
+ // «mientras no te mueves» o «termina cuando te mueves».
+ const movimientoPositivo=
+  /\\b(?:te mueves|te desplazas|te teletransportas|teletransportas|vuelas)\\s+(?:hasta|a|al|hacia|por|fuera)\\b|\\bvuelo\\s+\\d+\\b/i.test(narracion);
+ if(movimientoPositivo)return 'movimiento';
+ const zonaNarrativa=/\\b(?:terreno difícil|la zona (?:queda|se|permanece)|el suelo (?:se|queda|cubre)|levanta(?:s|n)? un muro|muro de (?:troncos|verbe)|muralla\\b|parapeto\\b|paredes? de (?:piedra|roca|tierra)|bosque (?:entero|súbito|de campaña)|niebla (?:espesa|densa)|humo negro y espeso|cubre(?:s)? un lugar|ciudad falsa|zona preparada|remover la tierra|la tierra tiembla|cúpula de (?:tierra|20 ft)|barrera que nada cruza|suelo se llena de púas)\\b/i.test(narracion);
  if(zonaNarrativa)return 'zona';
- if(/te mueves|teletransport|\bvuelas\b|vuelo \d|vuelves a él/i.test(narracion))return 'movimiento';
  if(t.alc==='yo'&&s.duration?.units&&s.duration.units!=='inst')return 'refuerzo';
+ // La lectura narrativa solo clasifica una curación cuando afirma que recupera PG;
+ // «no cura» o «no recupera puntos de vida» son límites, no beneficios.
+ const curacionNarrativa=/\\b(?:recuperas?|cura(?:s|n)?|restauras?)\\b/i.test(narracion)
+  &&/\\b(?:PG|puntos de vida|puntos de golpe)\\b/i.test(narracion)
+  && !/\\bno\\s+(?:recuperas?|cura(?:s|n)?|restauras?)\\b/i.test(narracion);
+ if(curacionNarrativa)return 'curación';
  return 'utilidad';
 }
-const FRASE_FUNCION={contratécnica:'una contratécnica: sirve para enfrentar otra técnica',defensa:'una defensa: se usa como reacción para protegerte o proteger a un aliado',reacción:'una reacción: se activa cuando ocurre el disparador descrito en la ficha','zona':'una alteración del entorno: modifica una zona, una superficie o una estructura del escenario durante el tiempo indicado; revisa el área y los límites de la ficha','daño automático':'un efecto de daño automático: no requiere tirada de ataque; cada objetivo recibe el daño que le corresponda según el efecto',curación:'una curación',ataque:'un ataque: tiras contra la Clase de Armadura del objetivo',
+const FRASE_FUNCION={contratécnica:'una contratécnica: sirve para enfrentar otra técnica',defensa:'una defensa: responde como reacción al ataque o efecto indicado; «Qué hace» especifica a quién protege y cómo',reacción:'una reacción: se activa cuando ocurre el disparador descrito en la ficha','zona':'una alteración del entorno: modifica una zona, una superficie o una estructura del escenario durante el tiempo indicado; revisa el área y los límites de la ficha','daño automático':'un efecto de daño automático: no requiere tirada de ataque; cada objetivo recibe el daño que le corresponda según el efecto',curación:'una curación',ataque:'un ataque: tiras contra la Clase de Armadura del objetivo',
  'ataque con salvación':'un ataque que el objetivo intenta evitar o resistir con una salvación',control:'un control: no busca el daño, sino dejar al objetivo en un estado o atarlo a una condición',movimiento:'un movimiento',refuerzo:'un refuerzo sobre ti',utilidad:'una utilidad: resuelve algo fuera de la pelea o la prepara'};
 /** «Qué es»: una línea con rama, grado y función. Puro. */
 export function queEsTexto(t){
@@ -158,7 +170,7 @@ export function queEsTexto(t){
  const extra=[t.sinChoque?'No choca: no intercepta técnicas ni se la intercepta.':'',t.nivelMin?`Se aprende desde nivel ${t.nivelMin}.`:''].filter(Boolean).join(' ');
  return `Técnica de ${rama} de grado ${t.g}: ${FRASE_FUNCION[f]}.${extra?` ${extra}`:''}`;
 }
-const ASPECTO_FUNCION={zona:'El entorno cambia: el suelo, el aire, el agua o las estructuras permanecen alterados mientras dure el efecto.',reacción:'Se desencadena en el instante indicado y produce su efecto.','daño automático':'Las puntas o el efecto alcanzan directamente a los objetivos elegidos.',ataque:'Va directa contra el objetivo: el golpe se ve llegar.','ataque con salvación':'Cae sobre el objetivo o la zona y obliga a apartarse a tiempo.',control:'Atrapa al objetivo y no lo suelta mientras dura.','curación':'Deja una calidez que cierra la piel.',defensa:'Se interpone delante de ti un instante.',refuerzo:'Se queda en tu cuerpo como un brillo leve mientras dura.',movimiento:'Te mueve y deja un rastro breve en el aire.',utilidad:'Apenas se nota: un temblor del aire y nada más.','contratécnica':'Choca contra el Verbe ajeno y lo deshace en chispas.'};
+const ASPECTO_FUNCION={zona:'El entorno cambia: el suelo, el aire, el agua o las estructuras permanecen alterados mientras dure el efecto.',reacción:'Se desencadena en el instante indicado y produce su efecto.','daño automático':'Las puntas o el efecto alcanzan directamente a los objetivos elegidos.',ataque:'Va directa contra el objetivo: el golpe se ve llegar.','ataque con salvación':'Cae sobre el objetivo o la zona y obliga a apartarse a tiempo.',control:'Atrapa al objetivo y no lo suelta mientras dura.','curación':'Deja una calidez que cierra la piel.',defensa:'Responde al ataque o efecto indicado y aplica la protección descrita.',refuerzo:'Se queda en tu cuerpo como un brillo leve mientras dura.',movimiento:'Te mueve y deja un rastro breve en el aire.',utilidad:'Apenas se nota: un temblor del aire y nada más.','contratécnica':'Choca contra el Verbe ajeno y lo deshace en chispas.'};
 /** La forma del área en la escena (esfera = radio, como en D&D). Puro. */
 export function formaArea(area){
  const m=String(area??'').match(/^(semiesfera|esfera|cono|línea|cubo|cilindro|muro|cuadrado|aura)\s+(.+)$/);if(!m)return null;
