@@ -1,3 +1,6 @@
+## 3.92.10 — 2026-12-10
+
+- Actualización automática de Ecos desde main (ecf1503): fix(actions): preserve turn economy and guard universal actions. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.9 — 2026-12-10
 
 - **Dotes PF2e · DamageDice:** automatiza dados adicionales estáticos e incondicionales cuyo selector es `strike-damage`, integrándolos en el flujo de daño de los ataques dnd5e.
