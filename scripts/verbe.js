@@ -43,6 +43,9 @@ import { comoSubirHTML } from "./plan-sensei.js";
 import { tirarControl, textoCostoControl, dadoDerroche, diaEjercicio, CD_EJERCICIO, diasEjercicio, TOPE_EJERCICIO, tipoDote as tipoDotePuro, planDote, textoPlan, practicarDote, ACTIVIDADES_CRECIMIENTO, CD_CRECIMIENTO, puntosPorTrazo, diaCrecimiento, TOPE_CRECIMIENTO_NIVEL } from "./verbe-entreno.js";
 import { presupuestoCorto } from "./rest-core.js";
 import { sistema } from "./sistema/index.js";
+import { prepararPrecioForzoso, metaConReglaIrrefutable, aplicarReglasIrrefutables } from "./verbe-irrefutable.js";
+import { aplicarDobleUso } from "./verbe-doble-uso.js";
+import { aplicarMejorasHereditarias } from "./verbe-herencias.js";
 import { alcanceSustitucion, validarSustituto, medirDistanciaSustitucion, puntoFueraDeArea, coordenadasIntercambio, validarIntercambioEspacial } from "./verbe-sustitucion.js";
 import { disponibilidadTrampaSustitucion, evaluarDisparoTrampaSustitucion, resultadoTrampaSustitucion, FORMULA_TRAMPA_SUSTITUCION, efectoCondicionNativa } from "./verbe-sustitucion-trampa.js";
 import { aplicarEnUsuario } from "./mesa-propio.js";
@@ -246,12 +249,25 @@ function aplicarExcepcionesCatalogo(datos) {
 }
 const metaConExcepcion = meta => {
   if (!meta?.id) return meta;
+  const normalizada = metaConReglaIrrefutable(meta);
   const precio = EXCEPCIONES_IMPARABLES[meta.id];
-  return precio ? { ...meta, imparable: true, precioImparable: { agotamiento: precio.agotamiento } } : meta;
+  return precio ? { ...normalizada, imparable: true, precioImparable: { agotamiento: precio.agotamiento } } : normalizada;
 };
-const esImparable = item => !!metaConExcepcion(item?.getFlag?.(MOD, F))?.imparable;
+const esImparable = item => {
+  const meta = metaConExcepcion(item?.getFlag?.(MOD, F));
+  return !!(meta?.imparable || meta?.irrefutable);
+};
 
-export function usarDatos(datos, modo = null) { prepararDatos327(datos); aplicarExcepcionesCatalogo(datos); D = datos; BASE = datos ? { tecnicas: datos.tecnicas, dotes: datos.dotes } : null; if (modo) MODO = modo; }
+export function usarDatos(datos, modo = null) {
+  prepararDatos327(datos);
+  aplicarExcepcionesCatalogo(datos);
+  aplicarReglasIrrefutables(datos);
+  aplicarDobleUso(datos);
+  aplicarMejorasHereditarias(datos);
+  D = datos;
+  BASE = datos ? { tecnicas: datos.tecnicas, dotes: datos.dotes } : null;
+  if (modo) MODO = modo;
+}
 const edicionesMundo = () => { try { return game.settings.get(MOD, AJ.ediciones) ?? {}; } catch { return {}; } };
 /** Vuelve a montar técnicas y dotes desde el módulo con las diferencias que guardó el DM en el mundo. */
 export function aplicarEdicionesMundo(ediciones = edicionesMundo()) {
@@ -260,6 +276,9 @@ export function aplicarEdicionesMundo(ediciones = edicionesMundo()) {
   D.tecnicas = r.tecnicas;
   D.dotes = r.dotes;
   aplicarExcepcionesCatalogo(D);
+  aplicarReglasIrrefutables(D);
+  aplicarDobleUso(D);
+  aplicarMejorasHereditarias(D);
 }
 export const tecnicaOriginal = id => BASE?.tecnicas?.find(t => t.id === id) ?? null;
 export const doteOriginal = id => BASE?.dotes?.find(d => d.id === id) ?? null;
@@ -1124,23 +1143,30 @@ export function costoUso(actor, meta, grado, { infusion = null } = {}) {
 
 /** La interfaz consulta exactamente los costes y bloqueos del uso nativo, sin gastar nada. */
 export function previsualizarUso(actor, meta, grado = Number(meta?.g) || 0, {replica=false,choque=false} = {}) {
+  meta = metaConExcepcion(meta);
   const e = estado(actor) ?? {};
   const extra = meta?.fuerte ? extraContraFuerte(actor).extra : 0;
   const costo = costoUso(actor, meta, grado, { infusion: meta.infusion }) + extra;
   const acceso = accesoShinobi(meta, contextoShinobi(actor), true);
   if (!acceso.ok) return { ...acceso, costo };
+  const pgBase = meta.costoPG ? Math.max(1, Number(meta.costoPG) - sumaEf(actor, ef => ef.costoPGMenos)) : 0;
+  const hpActual = sistema.pg(actor).valor;
+  if (pgBase && hpActual <= pgBase) return { ok: false, costo, motivo: `Necesita más de ${pgBase} PG para pagar este esfuerzo sin caer.` };
+  const actorPrecio = { ...actor, system: { ...actor.system, attributes: { ...actor.system?.attributes, hp: { ...actor.system?.attributes?.hp, value: hpActual - pgBase } } } };
+  const precioForzoso = prepararPrecioForzoso(meta, actorPrecio, e);
+  if (!precioForzoso.ok) return { ...precioForzoso, costo };
   const aprendido=permisoAprendido(actor,meta);if(!aprendido.ok)return {...aprendido,costo};
   if(grado>meta.g){const accesoElevado=accesoObtencion({...meta,g:grado},{nivel:nivelDe(actor),dotes:dotesActivas(actor)});if(!accesoElevado.ok)return {...accesoElevado,costo};}
   const cuota=permisoCuota(grado,{nivel:nivelDe(actor),dotes:dotesActivas(actor),usados:e.cuotasPoder});
   if(!cuota.ok)return {...cuota,costo};
-  if (replica && (grado>capacidadReplicas(actor) || !efectoV(actor,"replicas") || e.accionReplicaUsada)) return {ok:false,costo,motivo:"No hay acción de réplicas disponible o supera el grado permitido."};
+  if (replica && (meta.imparable || meta.irrefutable || grado>capacidadReplicas(actor) || !efectoV(actor,"replicas") || e.accionReplicaUsada)) return {ok:false,costo,motivo:"No hay acción de réplicas disponible o supera el grado permitido."};
   const item = itemsDe(actor, meta.id)[0];
   const turno=choque?{ok:true}:permisoTurno(grado,{combate:game.combat?.started?(game.combat.id??"combate"):null,estado:e.turnoTecnicas,reaccion:item?.system.activation?.type==="reaction",replica,maximo:maxAccionesVerbe(actor),adicional:gastoVerbe(tecnicaPorId(meta.id,actor)?.t??item?.system?.activation?.type)==="adicional"});if(!turno.ok)return {...turno,costo};
   const permiso = evaluarGasto({ valor: Number(replica?e.reservaReplicas:e.valor) || 0, costo, limite: replica?0:limiteNegativo(actor), grado,
     gradoMaximo: gradoUsable(actor, meta), agotamiento: sistema.agotamiento(actor),
     incapacitado: noPuedeActuar(actor), reaccion: item?.system?.activation?.type === "reaction" || tecnicaPorId(meta.id, actor)?.t === "R",
     puedeReaccionar: reaccionDisponible(actor), altoGastado: !!e.usosAltos?.[meta.id] });
-  return { ...permiso, costo, extra };
+  return { ...permiso, costo, extra, ...(precioForzoso.registro ? { precioForzoso: precioForzoso.registro } : {}) };
 }
 
 /** Conserva el diálogo, las tiradas y el consumo de dnd5e. No lanza desde una copia del catálogo. */
@@ -1850,9 +1876,9 @@ export function alConsumir(activity, usageConfig, messageConfig, updates) {
       return false;
     }
     if (usageConfig?.consume === false) {
-      if (game.user.isGM && !meta.imparable) return;
-      if (meta.imparable) {
-        avisoUso("El DM tampoco puede omitir el coste obligatorio de una técnica Imparable.");
+      if (game.user.isGM && !meta.imparable && !meta.irrefutable) return;
+      if (meta.imparable || meta.irrefutable) {
+        avisoUso("El DM tampoco puede omitir el coste obligatorio de una técnica Imparable o Irrefutable.");
         return false;
       }
       avisoUso("Solo el DM puede omitir el gasto de una técnica.");
@@ -1874,7 +1900,7 @@ export function alConsumir(activity, usageConfig, messageConfig, updates) {
     const control = ajuste("dadoControl", true) ? tirarControl(derrocheDe(actor), () => (CONFIG.Dice?.randomUniform ?? Math.random)()) : null;
     let costo = costoBase + (control?.valor ?? 0);
     const replica = usageConfig?.ecosReplica === true;
-    if (replica && (grado > capacidadReplicas(actor) || meta.imparable || meta.dividirVerbe || meta.ritual || meta.liberarReserva || meta.prestamo || e.accionReplicaUsada || !efectoV(actor,"replicas") || Object.values(item.system.activities ?? {}).some(a=>a.type === "utility"))) { avisoUso("Las réplicas comparten una acción ofensiva, respetan su límite de grado y no duplican poderes o recursos especiales."); return false; }
+    if (replica && (grado > capacidadReplicas(actor) || meta.imparable || meta.irrefutable || meta.dividirVerbe || meta.ritual || meta.liberarReserva || meta.prestamo || e.accionReplicaUsada || !efectoV(actor,"replicas") || Object.values(item.system.activities ?? {}).some(a=>a.type === "utility"))) { avisoUso("Las réplicas comparten una acción ofensiva, respetan su límite de grado y no duplican poderes o recursos especiales."); return false; }
     const valor = Number(replica ? e.reservaReplicas : e.valor) || 0;
     const reaccion = item.system?.activation?.type === "reaction" || tecnicaPorId(meta.id, actor)?.t === "R";
     const turno=consumosChoque.has(usageConfig)?{ok:true}:permisoTurno(grado,{combate:game.combat?.started?(game.combat.id??"combate"):null,estado:e.turnoTecnicas,reaccion,maximo:maxAccionesVerbe(actor),adicional:gastoVerbe(tecnicaPorId(meta.id,actor)?.t??item.system?.activation?.type)==="adicional",replica});if(!turno.ok){avisoUso(turno.motivo);return false;}
@@ -1891,6 +1917,10 @@ export function alConsumir(activity, usageConfig, messageConfig, updates) {
     let nuevo = permiso.despues;
     const pg = meta.costoPG?Math.max(1,Number(meta.costoPG)-sumaEf(actor,ef=>ef.costoPGMenos)):0;
     if (pg && sistema.pg(actor).valor <= pg) { avisoUso(`Necesita más de ${pg} PG para pagar este esfuerzo sin caer.`); return false; }
+    const hpTrasCosto = sistema.pg(actor).valor - pg;
+    const actorPrecio = { ...actor, system: { ...actor.system, attributes: { ...actor.system?.attributes, hp: { ...actor.system?.attributes?.hp, value: hpTrasCosto } } } };
+    const precioForzoso = prepararPrecioForzoso(meta, actorPrecio, e);
+    if (!precioForzoso.ok) { avisoUso(precioForzoso.motivo); return false; }
     const reparto = meta.dividirVerbe && !clonDe(meta) ? dividirReserva(valor,costo,Math.min(competencia(actor),Number(meta.copias)||1)) : null;
     if (reparto && reparto.porCuerpo < 1) { avisoUso("No queda energía positiva suficiente para repartir entre todos los cuerpos."); return false; }
     if (reparto) nuevo = reparto.original;
@@ -1908,13 +1938,16 @@ export function alConsumir(activity, usageConfig, messageConfig, updates) {
     if (meta.sacrificarOjo) updates.actor[`flags.${MOD}.${F}.ojosSacrificados.${meta.sacrificarOjo}`] = (Number(e.ojosSacrificados?.[meta.sacrificarOjo]) || 0) + 1;
     if (pg) Object.assign(updates.actor, sistema.datosPg(sistema.pg(actor).valor - pg));
     if (meta.imparable) Object.assign(updates.actor, sistema.datosAgotamiento(agotamientoDespues));
+    Object.assign(updates.actor, precioForzoso.cambios ?? {});
     updates.actor[`flags.${MOD}.${F}.ultimoUso`] = nonce;
     if (grado >= 6) updates.actor[`flags.${MOD}.${F}.usosAltos.${meta.id}`] = true;
     if (reaccion && game.combat?.started) updates.actor[`flags.${MOD}.${F}.reaccionUsada`] = true;
     if (e.reserva === meta.id && !e.reservaUsada && grado === meta.g) updates.actor[`flags.${MOD}.${F}.reservaUsada`] = true;
     const reciboPrecio = meta.imparable ? { antes: agotamientoAntes, cantidad: precioImparable, despues: agotamientoDespues } : null;
-    usageConfig.ecosVerbe = { grado, costo, antes: valor, despues: nuevo, nonce, fuerte: fuerte.extra ? fuerte : null, replica, reparto, control, precioImparable: reciboPrecio };
-    foundry.utils.setProperty(messageConfig, `data.flags.${MOD}.${F}`, { grado, costo, despues: nuevo, extraFuerte: fuerte.extra || 0, control, precioImparable: reciboPrecio });
+    usageConfig.ecosVerbe = { grado, costo, antes: valor, despues: nuevo, nonce, fuerte: fuerte.extra ? fuerte : null, replica, reparto, control, precioImparable: reciboPrecio,
+      ...(precioForzoso.registro ? { precioForzoso: precioForzoso.registro } : {}) };
+    foundry.utils.setProperty(messageConfig, `data.flags.${MOD}.${F}`, { grado, costo, despues: nuevo, extraFuerte: fuerte.extra || 0, control, precioImparable: reciboPrecio,
+      ...(precioForzoso.registro ? { precioForzoso: precioForzoso.registro } : {}) });
     const recibo=prepararRecibo(actor,item,usageConfig.ecosVerbe,e,meta);
     updates.actor[`flags.${MOD}.${F}.ultimoRecibo`]=recibo;
     foundry.utils.setProperty(messageConfig, `data.flags.${MOD}.resolucion`, recibo);
@@ -1950,6 +1983,14 @@ async function despuesDeUsar(activity, usageConfig) {
     const p = v.precioImparable;
     aLaMesa(actor, "Precio inevitable · técnica Imparable",
       `<p>${escH(actor.name)} paga <b>+${p.cantidad} nivel(es) de Agotamiento</b> al liberar (${p.antes} → ${p.despues}). El coste se paga aunque el ataque falle o el objetivo supere su salvación; una vez activada, ninguna regla puede evitar ese Agotamiento. Las defensas normales todavía pueden detener el efecto de la técnica. El Agotamiento se recupera según las reglas normales del sistema.</p>`);
+  }
+  if (v.precioForzoso) {
+    const p = v.precioForzoso;
+    const costoForzoso = p.tipo === "ojo" ? `sacrificio permanente de un ojo de ${p.ojo}`
+      : p.tipo === "agotamiento" ? `+${p.cantidad} nivel(es) de Agotamiento (${p.antes} → ${p.despues})`
+      : `${p.cantidad} PG actuales (${p.antes} → ${p.despues})`;
+    aLaMesa(actor, "Precio obligatorio · técnica Irrefutable",
+      `<p>${escH(actor.name)} paga ${escH(costoForzoso)} al liberar la técnica. ${escH(p.descripcion)} El precio no puede evitarse mediante choque, salvaciones, defensas, resistencias ni reducción de costes; las defensas ordinarias todavía pueden detener el efecto de la técnica.</p>`);
   }
   await efectosShinobi(actor,item,v);
   // 3.32: lo que es solo sobre ti se pone en ti, aunque tengas a otro marcado (sin midi-qol; con midi lo hace midi).
@@ -5597,7 +5638,7 @@ async function choqueAutomatico(wf) {
   if(choquesWorkflow.has(wf))return choquesWorkflow.get(wf);
   const trabajo=(async()=>{
     const metaAtaque=metaConExcepcion(wf.item?.getFlag?.(MOD,F));
-    if(metaAtaque?.imparable){
+    if(metaAtaque?.imparable || metaAtaque?.irrefutable){
       await registrarPaso(wf,'choque-imparable','Técnica Imparable',`${wf.item.name} no puede interceptarse mediante choque. Las defensas previas normales sí pueden detener o mitigar sus efectos.`);
       return;
     }
@@ -5608,7 +5649,7 @@ async function choqueAutomatico(wf) {
       const respuesta=await preguntarDefensa(actor,{choque:true,quien:wf.actor.name,con:wf.item.name,grado:gradoAtaque(wf)});
       if(!respuesta)continue;
       const item=itemsDe(actor,respuesta.id)[0],m=metaConExcepcion(item?.getFlag(MOD,F));
-      if(respuesta.nonce!==estado(actor)?.ultimoUso||m?.imparable||!tecnicaChocable(item)||!Number.isInteger(respuesta.grado)||respuesta.grado<m.g||respuesta.grado>gradoUsable(actor,m))continue;
+      if(respuesta.nonce!==estado(actor)?.ultimoUso||m?.imparable||m?.irrefutable||!tecnicaChocable(item)||!Number.isInteger(respuesta.grado)||respuesta.grado<m.g||respuesta.grado>gradoUsable(actor,m))continue;
       const mA=wf.item.getFlag?.(MOD,F),natA=conjuro?naturalezaConjuro(wf.item):(mA?.infusion||mA?.nat);
       const ganador=await resolverChoque({actor:wf.actor,nombre:wf.item.name,nat:natA,g:gradoAtaque(wf)},
         {actor,nombre:item.name,nat:m.infusion||m.nat,g:respuesta.grado},{automatico:true});
@@ -6029,4 +6070,4 @@ async function defensaNativa(rolls, activity) {
 Hooks.on("dnd5e.rollAttackV2", (rolls, datos) => { if (activo()) defensaNativa(rolls, datos?.subject).catch(err => console.error(`${MOD} | defensa`, err)); });
 
 /** Para las pruebas fuera de Foundry. */
-export const _prueba = { crearClones, pedirClones, subirCarga, golpeCanalizando, revolver, resolverEntreno, iniciarEntrenoNaturaleza, aplicarDesventaja, aplicarExcepcionesCatalogo, metaConExcepcion, esImparable, defenderAtaque, despuesDeUsar, ponerDespertar, ponerOjo, alQuitarEfecto, inicioDeTurno, manejar, crearAprobada, asegurarRasgos, choqueAutomatico, choqueNativo, elegirContraTecnica, pagarContraTecnica, opcionesChoque, excluirBlanco, enfrentamientoAutomatico };
+export const _prueba = { crearClones, pedirClones, subirCarga, golpeCanalizando, revolver, resolverEntreno, iniciarEntrenoNaturaleza, aplicarDesventaja, aplicarExcepcionesCatalogo, aplicarReglasIrrefutables, metaConExcepcion, esImparable, prepararPrecioForzoso, defenderAtaque, despuesDeUsar, ponerDespertar, ponerOjo, alQuitarEfecto, inicioDeTurno, manejar, crearAprobada, asegurarRasgos, choqueAutomatico, choqueNativo, elegirContraTecnica, pagarContraTecnica, opcionesChoque, excluirBlanco, enfrentamientoAutomatico };
