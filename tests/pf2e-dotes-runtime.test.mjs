@@ -33,7 +33,7 @@ const crearDote = (reglas, accionFuente = "passive") => ({
 
 test("formato local y motor tienen versiones independientes", () => {
   assert.equal(VERSION_DATOS_PF2E, 3);
-  assert.equal(VERSION_IMPORTADOR_PF2E, 10);
+  assert.equal(VERSION_IMPORTADOR_PF2E, 11);
 });
 
 test("adapta colecciones usando la versión dnd5e y no el índice de Array.map", () => {
@@ -271,6 +271,66 @@ test("la misma exportación se puede volver a importar sin duplicar el Active Ef
   const segunda = adaptarDotePF2e(primera, "6.0.6");
   assert.equal(segunda.effects.length, 1);
   assert.equal(segunda.flags["ecos-frontera"].pf2e.adaptacion.estado, "automatica");
+});
+
+test("convierte Strike pasivos simples en actividades de ataque desarmado D&D", () => {
+  const original = crearDote([{
+    key: "Strike",
+    category: "unarmed",
+    slug: "tail",
+    traits: ["unarmed"],
+    damage: { base: { dice: 1, die: "d6", damageType: "bludgeoning" } }
+  }]);
+  original.name = "Cola resistente";
+  const primera = adaptarDotePF2e(original, "6.0.6");
+  const meta = primera.flags["ecos-frontera"].pf2e.adaptacion;
+  const ids = meta.runtimeActivityIds;
+  assert.equal(ids.length, 1);
+  const ataque = primera.system.activities[ids[0]];
+  assert.equal(ataque.type, "attack");
+  assert.equal(ataque.attack.type.value, "melee");
+  assert.equal(ataque.attack.type.classification, "unarmed");
+  assert.equal(ataque.attack.ability, "str");
+  assert.deepEqual(ataque.damage.parts[0], {
+    number: 1,
+    denomination: 6,
+    bonus: "@mod",
+    types: ["bludgeoning"],
+    custom: { enabled: false, formula: "" },
+    scaling: { mode: "", number: null, formula: "" }
+  });
+  assert.equal(meta.estado, "automatica");
+  assert.ok(primera.system.description.value.includes("Ataque desarmado: Cola"));
+  const segunda = adaptarDotePF2e(primera, "6.0.6");
+  assert.equal(segunda.flags["ecos-frontera"].pf2e.adaptacion.runtimeActivityIds.length, 1);
+  assert.equal(Object.keys(segunda.system.activities).length, 1, "no duplica la actividad al reimportar");
+});
+
+test("deja Strike PF2e especiales para revisión en vez de convertirlos parcialmente mal", () => {
+  const casos = [
+    {
+      key: "Strike", category: "unarmed", slug: "claw",
+      traits: ["unarmed", "finesse"],
+      damage: { base: { dice: 1, die: "d4", damageType: "slashing" } }
+    },
+    {
+      key: "Strike", category: "unarmed", slug: "spit", range: { increment: 20 },
+      traits: ["unarmed"],
+      damage: { base: { dice: 1, die: "d4", damageType: "poison" } }
+    },
+    {
+      key: "Strike", category: "unarmed", slug: "bite",
+      predicate: ["self:heritage:test"],
+      traits: ["unarmed"],
+      damage: { base: { dice: 1, die: "d6", damageType: "piercing" } }
+    }
+  ];
+  for (const regla of casos) {
+    const resultado = adaptarDotePF2e(crearDote([regla]), "6.0.6");
+    assert.equal(Object.keys(resultado.system.activities ?? {}).length, 0);
+    assert.equal(resultado.flags["ecos-frontera"].pf2e.adaptacion.estado, "manual");
+    assert.ok(resultado.flags["ecos-frontera"].pf2e.adaptacion.pendientes.some(p => p.includes("Strike PF2e")));
+  }
 });
 
 test("no automatiza habilidades PF2e que no tienen equivalencia directa en D&D", () => {
