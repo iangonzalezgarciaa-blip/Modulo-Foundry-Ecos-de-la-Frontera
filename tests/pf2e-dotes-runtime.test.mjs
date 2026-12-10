@@ -116,7 +116,8 @@ test("adapta DamageDice estáticos de strike-damage y respeta el daño crítico 
     dieSize: "d6",
     damageType: "fire",
     category: null,
-    critical: null
+    critical: null,
+    selectors: ["strike-damage"]
   }]);
   assert.deepEqual(resultado.pendientes, []);
 
@@ -147,7 +148,6 @@ test("DamageDice sin tipo explícito hereda el daño físico principal del ataqu
     key: "DamageDice",
     selector: "strike-damage",
     diceNumber: 1,
-    dieSize: "d8",
     damageType: null,
     category: "precision",
     critical: null
@@ -172,8 +172,6 @@ test("mantiene manuales DamageDice dinámicos, condicionados, persistentes, spla
     { key: "DamageDice", selector: "strike-damage", diceNumber: 1, dieSize: "d6", predicate: ["target:trait:fiend"] },
     { key: "DamageDice", selector: "strike-damage", diceNumber: 1, dieSize: "d6", category: "persistent" },
     { key: "DamageDice", selector: "strike-damage", diceNumber: 1, dieSize: "d6", category: "splash" },
-    { key: "DamageDice", selector: "strike-damage", diceNumber: 1, dieSize: "d6", critical: true },
-    { key: "DamageDice", selector: "strike-damage", diceNumber: 1, dieSize: "d6", critical: false },
     { key: "DamageDice", selector: "spell-damage", diceNumber: 1, dieSize: "d6" },
     { key: "DamageDice", selector: "strike-damage", diceNumber: 1, dieSize: "d6", tags: ["magical"] }
   ];
@@ -182,6 +180,88 @@ test("mantiene manuales DamageDice dinámicos, condicionados, persistentes, spla
     assert.equal(resultado.dadosDanoAtaquePF2e.length, 0, JSON.stringify(regla));
     assert.ok(resultado.pendientes.length > 0, JSON.stringify(regla));
   }
+});
+
+
+test("DamageDice hereda el tamaño del dado del ataque cuando dieSize se omite", () => {
+  const dote = adaptarDotePF2e(crearDote([{
+    key: "DamageDice",
+    selector: "strike-damage",
+    diceNumber: 2,
+    damageType: null
+  }]));
+  const actor = { items: [dote] };
+  const config = {
+    subject: { type: "attack", actor },
+    rolls: [{ data: { roll: {} }, parts: ["1d8 + @mod"], options: { type: "slashing", types: ["slashing"] } }]
+  };
+  assert.equal(aplicarDadosDanoAtaquePF2eAConfig(config), 1);
+  assert.deepEqual(config.rolls[1].parts, ["2d8"]);
+  assert.equal(config.rolls[1].options.type, "slashing");
+});
+
+test("DamageDice critical=true solo añade dados en crítico y no los duplica", () => {
+  const dote = adaptarDotePF2e(crearDote([{
+    key: "DamageDice", selector: "strike-damage", diceNumber: 1, dieSize: "d6", critical: true
+  }]));
+  const actor = { items: [dote] };
+  const normal = {
+    isCritical: false,
+    subject: { type: "attack", actor },
+    rolls: [{ data: { roll: {} }, parts: ["1d8"], options: { type: "slashing" } }]
+  };
+  assert.equal(aplicarDadosDanoAtaquePF2eAConfig(normal), 0);
+  assert.equal(normal.rolls.length, 1);
+  const critico = {
+    isCritical: true,
+    subject: { type: "attack", actor },
+    rolls: [{ data: { roll: {} }, parts: ["1d8"], options: { type: "slashing" } }]
+  };
+  assert.equal(aplicarDadosDanoAtaquePF2eAConfig(critico), 1);
+  assert.equal(critico.rolls[1].options.isCritical, false);
+});
+
+test("DamageDice critical=false añade dados en todo impacto sin duplicarlos en crítico", () => {
+  const dote = adaptarDotePF2e(crearDote([{
+    key: "DamageDice", selector: "strike-damage", diceNumber: 1, dieSize: "d6", critical: false
+  }]));
+  const actor = { items: [dote] };
+  for (const esCritico of [false, true]) {
+    const config = {
+      isCritical: esCritico,
+      subject: { type: "attack", actor },
+      rolls: [{ data: { roll: {} }, parts: ["1d8"], options: { type: "slashing" } }]
+    };
+    assert.equal(aplicarDadosDanoAtaquePF2eAConfig(config), 1);
+    assert.equal(config.rolls[1].options.isCritical, false);
+  }
+});
+
+test("DamageDice distingue selectores de ataques cuerpo a cuerpo y a distancia", () => {
+  const meleeFeat = adaptarDotePF2e(crearDote([{
+    key: "DamageDice", selector: "melee-strike-damage", diceNumber: 1, dieSize: "d6"
+  }]));
+  const rangedFeat = adaptarDotePF2e(crearDote([{
+    key: "DamageDice", selector: "ranged-strike-damage", diceNumber: 1, dieSize: "d6"
+  }]));
+  const actor = { items: [meleeFeat] };
+  const melee = {
+    subject: { type: "attack", actor, attack: { type: { value: "melee" } } },
+    rolls: [{ data: { roll: {} }, parts: ["1d8"], options: { type: "slashing" } }]
+  };
+  const ranged = {
+    subject: { type: "attack", actor, attack: { type: { value: "ranged" } } },
+    rolls: [{ data: { roll: {} }, parts: ["1d8"], options: { type: "piercing" } }]
+  };
+  assert.equal(aplicarDadosDanoAtaquePF2eAConfig(melee), 1);
+  assert.equal(aplicarDadosDanoAtaquePF2eAConfig(ranged), 0);
+
+  actor.items = [rangedFeat];
+  const rangedWithFeat = {
+    subject: { type: "attack", actor, attack: { type: { value: "ranged" } } },
+    rolls: [{ data: { roll: {} }, parts: ["1d8"], options: { type: "piercing" } }]
+  };
+  assert.equal(aplicarDadosDanoAtaquePF2eAConfig(rangedWithFeat), 1);
 });
 
 test("DamageDice solo se aplica a actividades Attack y no a conjuros/actividades ajenas", () => {
