@@ -147,6 +147,14 @@ class TextAndPrerequisites(unittest.TestCase):
         self.assertNotIn("con desventaja", texto)
         self.assertNotIn("Envenenado", texto)
 
+    def test_descripcion_con_reglas_exclusivas_pf2e_marca_revision_manual(self):
+        pendientes = C.detectar_mecanicas_textuales_pf2e(
+            "Éxito crítico: el objetivo queda Torpe 1. Resistencia 5 al daño."
+        )
+        self.assertTrue(any("Grados de éxito" in x for x in pendientes))
+        self.assertTrue(any("Estado PF2e" in x for x in pendientes))
+        self.assertTrue(any("Resistencia plana PF2e" in x for x in pendientes))
+
     def test_bonificadores_tipados_pf2e_no_pierden_su_tipo_en_la_redaccion(self):
         texto = C.nivelar("Bonificador +2 por circunstancia a Atletismo.")
         self.assertIn("de PF2e por circunstancia", texto)
