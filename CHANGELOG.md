@@ -1,3 +1,6 @@
+## 3.91.7 — 2026-12-10
+
+- Actualización automática de Ecos desde main (b08a4f8): Automatizar FastHealing PF2e al inicio del turno. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.91.6 — 2026-12-10
 
 - **Facultades Aster Irrefutables:** Voluntad que no se reconoce exige sacrificar permanentemente un ojo Aster; Llama negra exige 1 nivel de Agotamiento. El precio se valida antes de liberar, se aplica en la transacción y no se omite con la opción del GM ni mediante choque o mitigación. Se conservan las salvaciones y defensas ordinarias.
