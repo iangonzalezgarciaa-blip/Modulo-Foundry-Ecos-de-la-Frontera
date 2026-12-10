@@ -96,7 +96,12 @@ export const NOMBRE_ASC = {
   jotunborn: "Linaje gigante (goliat)", aiuvarin: "Linaje semielfo", dromaar: "Linaje semiorco",
   automaton: "Autómata (forjado de guerra)", azarketi: "Linaje acuático (tritón)", strix: "Linaje aviar (owlin/aarakocra)",
   beastkin: "Linaje cambiaformas (shifter)", sprite: "Linaje feérico", sylph: "Genasi de aire", oread: "Genasi de tierra",
-  naari: "Genasi de fuego", undine: "Genasi de agua"
+  naari: "Genasi de fuego", undine: "Genasi de agua",
+  goblin: "Goblin", kobold: "Kóbold", hobgoblin: "Hobgoblin", bugbear: "Osgo",
+  lizardfolk: "Hombre lagarto", catfolk: "Tabaxi/catfolk", tengu: "Kenku/tengu",
+  centaur: "Centauro", minotaur: "Minotauro", changeling: "Linaje cambiante", dhampir: "Linaje dhampir",
+  duskwalker: "Linaje del umbral", fetchling: "Linaje sombrío", automaton: "Autómata",
+  oread: "Genasi de tierra", naari: "Genasi de fuego", undine: "Genasi de agua"
 };
 
 /** Devuelve los linajes PF2e compatibles con la especie D&D del actor y sus linajes versátiles. */
