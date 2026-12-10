@@ -584,9 +584,13 @@ def main():
         it, m = objeto(e, es_e, ya_obj)
         if it: objetos.append(it)
         else: motivos['objeto: ' + m] += 1
+    salida = os.path.join(DATA, 'ecos-pf2e')
+    os.makedirs(salida, exist_ok=True)
     def guardar(nombre, clave, lista):
         h = hashlib.sha256(json.dumps(lista, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
-        json.dump({'version': VERSION, 'huella': h, 'total': len(lista), clave: lista}, open(nombre, 'w', encoding='utf-8'), ensure_ascii=False)
+        destino = os.path.join(salida, nombre)
+        with open(destino, 'w', encoding='utf-8') as archivo:
+            json.dump({'version': VERSION, 'huella': h, 'total': len(lista), clave: lista}, archivo, ensure_ascii=False)
         return h
     guardar('dotes-dnd5e.json', 'dotes', dotes)
     guardar('razas-dnd5e.json', 'razas', razas + herencias)
