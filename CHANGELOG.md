@@ -1,3 +1,10 @@
+## 3.92.4 — 2026-12-10
+
+- **Dotes PF2e · Bonificadores tipados en habilidades:** automatiza FlatModifier pasivos, estáticos y sin predicados de tipo circunstancia, estado u objeto para pruebas generales o habilidades con equivalencia directa.
+- **Acumulación PF2e:** por cada tipo conserva el mayor bono positivo y la penalización más negativa; diferentes tipos se acumulan. El cálculo se realiza al lanzar la prueba y preserva los modificadores nativos.
+- **Límites:** competencia, potencia, modificador de característica, selectores de ataque/daño/CD y habilidades sin equivalencia directa siguen pendientes.
+- **Runtime PF2e v20:** metadatos, resumen, hooks idempotentes y pruebas de adquisición/retirada, acumulación y conservación del bono existente.
+
 ## 3.92.3 — 2026-12-10
 
 - **IWR PF2e por instancia tipada:** inmunidad → debilidad → resistencia en cada entrada de daño, no sobre la lista completa.
