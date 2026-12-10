@@ -4,22 +4,22 @@ Generado con `npm run docs:catalog`. Inventario estático completo: no certifica
 
 Una actividad proporciona tiradas o una tarjeta; un efecto declarado aporta solo sus cambios y estados. La geometría, los objetivos válidos, las repeticiones de salvación, las decisiones narrativas y las reglas especiales requieren revisión en mesa salvo automatización explícita.
 
-El catálogo reúne **958 técnicas y 510 dotes**.
-La revisión editorial de grados 0–1 procesa **241 técnicas en 13 ramas** y ha reescrito **34 descripciones** con efectos o disparadores imprecisos. Hay **23 reacciones** de estos grados.
+El catálogo reúne **997 técnicas y 510 dotes**.
+La revisión editorial de grados 0–1 procesa **247 técnicas en 13 ramas** y ha reescrito **34 descripciones** con efectos o disparadores imprecisos. Hay **23 reacciones** de estos grados.
 
 | Rama | Técnicas | Solo utilidad, sin efectos | Reacciones de grado 0–1 |
 |---|---:|---:|---:|
 | Forma | 206 | 47 | 3 |
 | Velo | 59 | 25 | 3 |
 | Cuerpo | 71 | 25 | 2 |
-| Mirada | 60 | 31 | 1 |
+| Mirada | 77 | 42 | 1 |
 | Sello | 78 | 43 | 1 |
 | Pacto | 63 | 33 | 1 |
 | Pulso | 55 | 31 | 1 |
 | Hilo | 71 | 17 | 1 |
 | Quietud | 55 | 29 | 1 |
 | Rastro | 56 | 46 | 2 |
-| Sangre | 93 | 33 | 5 |
+| Sangre | 115 | 38 | 5 |
 | Umbral | 40 | 30 | 1 |
 | Vasija | 51 | 20 | 1 |
 
@@ -981,6 +981,45 @@ La revisión editorial de grados 0–1 procesa **241 técnicas en 13 ramas** y h
 | `sangre-senju-raices-presa` | Raíces de presa | 2 | sangre | save | 1 |
 | `sangre-senju-lianas` | Lianas del guardabosque | 4 | sangre | save | 1 |
 | `sangre-senju-bosque-profundo` | Bosque profundo de contención | 9 | sangre | save | 1 |
+| `sangre-vapor-bruma` | Bruma corrosiva (Futton · 沸遁 · Boil Release) | 4 | sangre | save | 1 |
+| `sangre-oscuridad-absorcion` | Palma del vacío (Meiton · 冥遁 · Dark Release) | 5 | sangre | utility | 1 |
+| `sangre-hielo-espejo` | Espejo de la escarcha (Hyōton · 氷遁 · Ice Release) | 4 | sangre | save | 1 |
+| `sangre-barro-prision` | Pantano que sujeta (Deiton · 泥遁 · Mud Release) | 3 | sangre | save | 1 |
+| `sangre-acero-coraza` | Piel de acero (Kōton · 鋼遁 · Steel Release) | 4 | sangre | utility | 1 |
+| `sangre-velocidad-impulso` | Paso fulminante (Jinton · 迅遁 · Swift Release) | 3 | sangre | utility | 1 |
+| `sangre-tifon-vortice` | Vórtice del tifón (Taiton · 台風遁 · Typhoon Release) | 4 | sangre | save | 1 |
+| `sangre-tormenta-arco` | Arco de tormenta (Ranton · 嵐遁 · Storm Release) | 5 | sangre | save | 1 |
+| `sangre-yoton-erupcion` | Erupción de lava (Yōton · 熔遁 · Lava Release) | 5 | sangre | save | 1 |
+| `mirada-sharingan-abrir` | Despertar del ojo escarlata | 0 | mirada | utility | 0 |
+| `mirada-sharingan-copiar` | Registro de un movimiento | 3 | mirada | utility | 0 |
+| `mirada-sharingan-prever` | Lectura anticipada | 5 | mirada | utility | 1 |
+| `mirada-sharingan-amaterasu` | Llama negra persistente | 7 | mirada | save | 1 |
+| `mirada-sharingan-tsukuyomi` | Prisión del sueño sin tiempo | 7 | mirada | save | 1 |
+| `mirada-sharingan-susanoo` | Guardián de costillas | 8 | mirada | utility | 1 |
+| `mirada-byakugan-abrir` | Ojo blanco de los canales (Ojo de vidrio · 白眼) | 0 | mirada | utility | 0 |
+| `mirada-byakugan-palma` | Palma de los tenketsu (Ojo de vidrio · Palma de los tenketsu (Ojo de vidrio · Jūken)) | 3 | mirada | attack | 0 |
+| `mirada-jogan-abrir` | Ojo del sendero (Jōgan · 浄眼) | 0 | mirada | utility | 0 |
+| `mirada-jogan-umbral` | Rastro del umbral (Jōgan · 浄眼) | 5 | mirada | utility | 0 |
+| `mirada-kokugan-abrir` | Ojo negro (Kokugan · 黒眼) | 0 | mirada | utility | 0 |
+| `mirada-kokugan-sukunahikona` | Escala reducida (Escala reducida (Sukunahikona · Kokugan) · Kokugan) | 6 | mirada | utility | 0 |
+| `sangre-kurama-ilusion` | Sueño de la realidad alterada (Clan Aurenox) | 5 | sangre | save | 1 |
+| `mirada-brasa-vision` | Vista de la brasa vital (Dōjutsu de Firma falsa de la brasa) | 2 | mirada | utility | 0 |
+| `sangre-rinha-absorcion` | Copia de la esencia (Clan Rinha) | 4 | sangre | utility | 0 |
+| `sangre-ryuzetsu-renacimiento` | Renacimiento del dragón (Renacimiento del dragón (Kekkei Genkai de Ryūzetsu)) | 9 | sangre | utility | 0 |
+| `mirada-senrigan-abrir` | Ojo de los mil horizontes (Senrigan · 千里眼) | 0 | mirada | utility | 0 |
+| `mirada-senrigan-vision` | Memoria de lo observado (Senrigan · 千里眼) | 5 | mirada | utility | 0 |
+| `mirada-tensigan-abrir` | Ojo del renacimiento (Ojo del Alba Interior · 転生眼) | 0 | mirada | utility | 0 |
+| `mirada-tensigan-manto` | Manto del alba azul (Ojo del Alba Interior · 転生眼) | 9 | mirada | utility | 1 |
+| `sangre-kaguya-sauce` | Danza de espinas óseas | 3 | sangre | attack | 0 |
+| `sangre-kaguya-camelia` | Lanza de hueso blanco | 4 | sangre | attack | 0 |
+| `sangre-kaguya-alerce` | Bosque de agujas | 6 | sangre | save | 1 |
+| `sangre-kaguya-clematide` | Prisión de la clemátide | 7 | sangre | save | 1 |
+| `sangre-yanaru-vinculo` | Hilo de memoria del clon (Kekkei Genkai de Yanaru) | 3 | sangre | utility | 0 |
+| `sangre-jiton-atraer` | Atracción del hierro | 3 | sangre | utility | 0 |
+| `sangre-jiton-manto` | Manto de limaduras | 4 | sangre | utility | 0 |
+| `sangre-jiton-espinas` | Lluvia de hierro negro | 6 | sangre | save | 1 |
+| `sangre-shakuton-esferas` | Esferas del calor abrasador | 5 | sangre | save | 1 |
+| `sangre-jinton-prisma` | Prisma de desintegración (Jinton · 塵遁 · Kekkei Tōta) | 9 | sangre | save | 1 |
 | `sello-resguardo` | Sello de resguardo | 1 | sello | utility | 0 |
 | `pulso-amortiguador` | Pulso amortiguador | 1 | pulso | utility | 0 |
 | `umbral-paso-fugaz` | Paso fugaz | 1 | umbral | utility | 0 |
