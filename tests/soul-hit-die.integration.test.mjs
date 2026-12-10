@@ -132,7 +132,7 @@ test("rechazar conserva el resultado original y no gasta moneda", async () => {
   assert.equal(x.refunds.length, 0);
 });
 
-test("no pregunta si el PJ no tiene activado el interruptor, no es PJ, es PNJ o no tiene monedas", async () => {
+test("no pregunta por la subida de nivel de PNJ ni si no hay monedas", async () => {
   const casos = [
     { active: true, pj: false, type: "character", coins: 1 },
     { active: true, pj: true, type: "npc", coins: 1 },
