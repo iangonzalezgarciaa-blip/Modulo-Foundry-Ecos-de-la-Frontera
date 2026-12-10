@@ -46,7 +46,7 @@ test('3.89 · los límites de blancos de cuatro técnicas coinciden con lo que p
     ['pacto-lechuzas', 3, /tú y hasta tres criaturas/i],
     ['familia-voz-mente', 4, /hasta cuatro criaturas/i],
     ['sangre-cendra-horno', 6, /hasta seis criaturas/i],
-    ['hilo-ultimo-titiritero', 3, /atas hasta tres criaturas/i]
+    ['hilo-ultimo-titiritero', 3, /hasta tres criaturas/i]
   ];
   for (const [id, cantidad, texto] of casos) {
     const t = D.tecnicas.find(x => x.id === id);
