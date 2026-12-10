@@ -18,7 +18,7 @@ import {datosTarjeta,tarjetaHTML as tarjetaAccionHTML,frases} from "./accion-est
 import { tecnicaChocable, AYUDA_CHOQUE, PASOS_CHOQUE, reaccionDefensiva, conjuroChocable, naturalezaConjuro } from "./verbe-clash.js";
 import { donDivino, asegurarNotaPanteon } from "./verbe-divinity.js";
 import { VERSION_SHINOBI, accesoShinobi, dividirReserva, depositoReserva } from "./verbe-shinobi.js";
-import { asegurarHerenciaSenju } from "./linajes-shinobi.js";
+import { asegurarHerenciaSenju, tecnicaSanguineaVisible } from "./linajes-shinobi.js";
 import { FORMULARIO_UNIVERSAL, validarUniversal } from "./verbe-authoring.js";
 import { plantillaEnEscena } from "./verbe-plantillas.js";
 import { objetivosMensaje, filtrarObjetivosMensaje, consumoMensaje, duracionFinita, quitar, marcarInicio } from "./compat.js";
@@ -1891,7 +1891,7 @@ export async function vistazoRama(actor, rama) {
   COMO_JUGADOR = game.user.isGM; // se ve como lo vería el jugador
   let html;
   try {
-    const tecs = D.tecnicas.filter(t => t.rama === rama && !t.retirada && !t.soloDM && !t.familia && visibleJugador(t) && naturalezaVisible(actor, t) && !t.item?.flags?.[MOD]?.[F]?.acceso?.tradicion);
+    const tecs = D.tecnicas.filter(t => t.rama === rama && !t.retirada && !t.soloDM && !t.familia && visibleJugador(t, actor) && naturalezaVisible(actor, t) && !t.item?.flags?.[MOD]?.[F]?.acceso?.tradicion);
     const porGrado = new Map();
     for (const t of tecs) { if (!porGrado.has(t.g)) porGrado.set(t.g, []); porGrado.get(t.g).push(t); }
     const rg = rangoDe(actor, rama), alcanza = Math.min(gradoMax(actor), rangoGrado(rg));
@@ -3652,7 +3652,11 @@ export async function darTrazos(actor, n, { fijarLibres = false } = {}) {
 const DANO_ES = { fire: "fuego", bludgeoning: "contundente", slashing: "cortante", lightning: "relámpago", cold: "frío", piercing: "perforante", radiant: "radiante", force: "fuerza" };
 const textoDe = t => (dm() ? t.texto : (t.textoJ ?? t.texto));
 const usoDe = t => t.usoL ?? t.uso ?? "";
-const visibleJugador = t => !t.soloDM && t.sec !== "sangre" && !D.linajes.some(l => l.req && l.req === t.req) && t.rama !== "mirada";
+const visibleJugador = (t, actor = null) => {
+  if (t.soloDM || t.rama === "mirada") return false;
+  if (t.sec === "sangre") return !!actor && tecnicaSanguineaVisible(t, herenciaDe(actor)?.req);
+  return !D.linajes.some(l => l.req && l.req === t.req);
+};
 const leadDe = r => (dm() ? (r.lead || r.jugador) : r.jugador) ?? "";
 const donDe = (don, k) => (dm() ? don[k] : (don.jugador?.[k] ?? don[k]));
 const dotTexto = d => (dm() ? d.texto : (d.textoJ ?? d.texto));
@@ -4429,7 +4433,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
       return `<button type="button" class="ev-eleccion" data-action="elegir" data-campo="principal" data-valor="${id}"><i class="fa-solid fa-${icon}" aria-hidden="true"></i><strong>${nombre}</strong><b>${rol}</b><small>${desc}</small><span>Elegir ${nombre} →</span></button>`;
     }).join("")}</div>`;
     else if (paso === 3) {
-      const candidatos = [...D.tecnicas, ...extraMundo()].filter(t => visibleJugador(t) && t.g <= 1 && !conoce(a, t.id))
+      const candidatos = [...D.tecnicas, ...extraMundo()].filter(t => visibleJugador(t, a) && t.g <= 1 && !conoce(a, t.id))
         .filter(t => { const r = requisitos(a, t); return r.ok && !r.probar && !r.pideDM; })
         .sort((x, y) => Number(y.rama === e.principal) - Number(x.rama === e.principal) || Number(!!y.nat) - Number(!!x.nat) || x.g - y.g).slice(0, 3);
       contenido = `<p>Aprender cuesta <b>Trazos</b> una sola vez. Usar después la técnica cuesta <b>Verbe</b>. Estas opciones encajan con tus elecciones; tú decides.</p>
