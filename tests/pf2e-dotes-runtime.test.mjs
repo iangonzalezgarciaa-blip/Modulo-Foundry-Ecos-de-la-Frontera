@@ -178,7 +178,7 @@ test("convierte tamaño estático e inmunidades de condición compatibles", () =
 test("adapta visión oscura permanente y explícita cuando la dote no trae Rule Elements", () => {
   const original = crearDote([], "passive");
   original.system.requirements = "visión con poca luz";
-  original.system.description.value = "<p>Obtienes visión en la oscuridad.</p>";
+  original.system.description.value = "<p>Obtienes visión en la oscuridad.</p>" + original.system.description.value;
   const resultado = adaptarDotePF2e(original, "6.0.6");
   const adaptacion = resultado.flags["ecos-frontera"].pf2e.adaptacion;
   assert.equal(adaptacion.estado, "parcial");
