@@ -134,3 +134,31 @@ test('una distancia explícita en pies sigue siendo precisa tras convertir 3 m a
   });
   assert.equal(resultado.issues.some(x => x.codigo === 'cantidad-imprecisa'), false);
 });
+
+test('3.90 · los usos cotidianos de Cuerpo aparecen en el catálogo y en la ficha visible', () => {
+  const D = readCatalog();
+  const ids = [
+    'cuerpo-golpe-hondo', 'cuerpo-guardia', 'cuerpo-impulso',
+    'cuerpo-nudos-libres', 'cuerpo-postura', 'cuerpo-aguantar',
+    'cuerpo-codazo', 'cuerpo-martillo', 'cuerpo-lluvia',
+    'familia-mano-gigante', 'cuerpo-palma-desvia', 'cuerpo-juntura',
+    'cuerpo-escape', 'cuerpo-salto', 'cuerpo-sombra-danzante'
+  ];
+  assert.equal(ids.length, 15);
+  for (const id of ids) {
+    const t = D.tecnicas.find(x => x.id === id);
+    assert.ok(t, `existe ${id}`);
+    assert.equal((t.texto.match(/Fuera de combate:/g) ?? []).length, 1, `${id}: una sección cotidiana, sin duplicarla al regenerar`);
+    assert.match(t.texto, /\\n\\nFuera de combate:/, `${id}: el texto queda separado por saltos reales`);
+    assert.match(t.item.system.description.value, /Fuera de combate:/, `${id}: la ficha visible incluye la sección`);
+    assert.doesNotMatch(t.texto, /\\\\n\\\\nFuera de combate:/, `${id}: no muestra los caracteres literales \\\\n`);
+  }
+
+  assert.match(D.tecnicas.find(x => x.id === 'cuerpo-impulso').texto, /caída segura solo cubre 20 ft/i);
+  assert.match(D.tecnicas.find(x => x.id === 'cuerpo-postura').texto, /haces esa tirada con ventaja/i);
+  assert.match(D.tecnicas.find(x => x.id === 'cuerpo-postura').texto, /sin una tirada de resistencia/i);
+  for (const id of ['familia-mano-gigante','cuerpo-escape','cuerpo-sombra-danzante']) {
+    assert.match(D.tecnicas.find(x => x.id === id).texto, /10 ft/i, `${id}: el uso adicional mantiene la unidad de la ficha`);
+  }
+  assert.match(D.tecnicas.find(x => x.id === 'cuerpo-aguantar').texto, /antes de restarla de tus PG/i);
+});
