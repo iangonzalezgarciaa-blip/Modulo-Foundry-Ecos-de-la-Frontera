@@ -17,6 +17,10 @@ import {
   aplicarResistenciasPlanasPF2e,
   inmunidadesPlanasPF2eDeItems,
   aplicarInmunidadesPlanasPF2e,
+  modificadoresTipadosHabilidadPF2eDeItems,
+  calcularBonoTipadoHabilidadPF2e,
+  bonoTipadoHabilidadPF2e,
+  aplicarBonoTipadoHabilidadAConfig,
   debilidadesPlanasPF2eDeItems,
   aplicarDebilidadesPlanasPF2e,
   ID_DOTE_IMPROVISACION_NO_ENTRENADA_PF2E,
@@ -49,7 +53,7 @@ const crearDote = (reglas, accionFuente = "passive") => ({
 
 test("formato local y motor tienen versiones independientes", () => {
   assert.equal(VERSION_DATOS_PF2E, 3);
-  assert.equal(VERSION_IMPORTADOR_PF2E, 19);
+  assert.equal(VERSION_IMPORTADOR_PF2E, 20);
 });
 
 test("adapta colecciones usando la versión dnd5e y no el índice de Array.map", () => {
@@ -90,7 +94,8 @@ test("resume los estados, Active Effects y ataques naturales que se importarán"
     dotesConCuracionRapida: 0,
     dotesConResistenciaPlana: 0,
     dotesConDebilidadPlana: 0,
-    dotesConInmunidadDano: 0
+    dotesConInmunidadDano: 0,
+    dotesConBonosTipadosHabilidad: 0
   });
 });
 
@@ -305,6 +310,73 @@ test("debilidad PF2e más alta se aplica a cada instancia tipada antes de resist
   const siguiente = [{ type: "fire", value: 10 }];
   assert.equal(aplicarDebilidadesPlanasPF2e(actor, siguiente), 0);
   assert.equal(siguiente[0].value, 10);
+});
+
+test("adapta FlatModifier tipados de habilidad solo para circunstancia, estado y objeto", () => {
+  const original = crearDote([
+    { key: "FlatModifier", selector: "skill-check", type: "circumstance", value: 2 },
+    { key: "FlatModifier", selector: "athletics", type: "status", value: 1 },
+    { key: "FlatModifier", selector: "acrobatics", type: "item", value: -1 },
+    { key: "FlatModifier", selector: "diplomacy", type: "status", value: 2 },
+    { key: "FlatModifier", selector: "attack-roll", type: "status", value: 2 },
+    { key: "FlatModifier", selector: "skill-check", type: "proficiency", value: 1 }
+  ]);
+  const resultado = adaptarDotePF2e(original, "6.0.6");
+  const meta = resultado.flags["ecos-frontera"].pf2e.adaptacion;
+  assert.equal(meta.estado, "parcial");
+  assert.deepEqual(meta.modificadoresTipadosHabilidadPF2e, [
+    { type: "circumstance", value: 2, skills: ["*"] },
+    { type: "status", value: 1, skills: ["ath"] },
+    { type: "item", value: -1, skills: ["acr"] }
+  ]);
+  assert.ok(meta.pendientes.some(x => x.includes("Diplomacia")));
+  assert.ok(meta.pendientes.some(x => x.includes("attack-roll")));
+  assert.ok(meta.pendientes.some(x => x.includes("proficiency")));
+  assert.equal(resultado.effects.length, 0, "los bonos se calculan en cada tirada y no como efecto permanente");
+});
+
+test("modificadores tipados PF2e acumulan tipos distintos y eligen mejor bono/peor penalización del mismo tipo", () => {
+  const modifiers = [
+    { type: "circumstance", value: 2 },
+    { type: "circumstance", value: 1 },
+    { type: "circumstance", value: -1 },
+    { type: "status", value: 3 },
+    { type: "status", value: 1 },
+    { type: "status", value: -2 },
+    { type: "status", value: -1 },
+    { type: "item", value: 1 }
+  ];
+  assert.equal(calcularBonoTipadoHabilidadPF2e(modifiers), 3);
+});
+
+test("bonos tipados se recalculan al adquirir/retirar dotes y se añaden una vez al config", () => {
+  const featCirc = {
+    type: "feat",
+    flags: { "ecos-frontera": { pf2e: { adaptacion: {
+      modificadoresTipadosHabilidadPF2e: [{ type: "circumstance", value: 2, skills: ["*"] }]
+    } } } }
+  };
+  const featStatus = {
+    type: "feat",
+    flags: { "ecos-frontera": { pf2e: { adaptacion: {
+      modificadoresTipadosHabilidadPF2e: [{ type: "status", value: 3, skills: ["ath"] }]
+    } } } }
+  };
+  const actor = { items: [featCirc, featStatus] };
+  assert.equal(modificadoresTipadosHabilidadPF2eDeItems(actor.items, "ath").length, 2);
+  assert.equal(bonoTipadoHabilidadPF2e(actor, "ath"), 5);
+  assert.equal(bonoTipadoHabilidadPF2e(actor, "acr"), 2);
+
+  const config = { bonus: 4 };
+  assert.equal(aplicarBonoTipadoHabilidadAConfig(config, 5), true);
+  assert.equal(config.bonus, 9);
+  assert.equal(aplicarBonoTipadoHabilidadAConfig(config, 5), false);
+  assert.equal(config.bonus, 9);
+
+  actor.items = [featCirc];
+  assert.equal(bonoTipadoHabilidadPF2e(actor, "ath"), 2);
+  actor.items = [];
+  assert.equal(bonoTipadoHabilidadPF2e(actor, "ath"), 0);
 });
 
 test("Improvisación no entrenada sigue los tramos exactos de Player Core", () => {
