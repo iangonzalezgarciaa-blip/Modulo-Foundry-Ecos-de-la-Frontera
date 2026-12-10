@@ -15,6 +15,8 @@ import {
   aplicarBonoImprovisacionAConfig,
   resistenciasPlanasPF2eDeItems,
   aplicarResistenciasPlanasPF2e,
+  debilidadesPlanasPF2eDeItems,
+  aplicarDebilidadesPlanasPF2e,
   ID_DOTE_IMPROVISACION_NO_ENTRENADA_PF2E,
   VERSION_DATOS_PF2E,
   VERSION_IMPORTADOR_PF2E
@@ -45,7 +47,7 @@ const crearDote = (reglas, accionFuente = "passive") => ({
 
 test("formato local y motor tienen versiones independientes", () => {
   assert.equal(VERSION_DATOS_PF2E, 3);
-  assert.equal(VERSION_IMPORTADOR_PF2E, 17);
+  assert.equal(VERSION_IMPORTADOR_PF2E, 18);
 });
 
 test("adapta colecciones usando la versión dnd5e y no el índice de Array.map", () => {
@@ -84,7 +86,8 @@ test("resume los estados, Active Effects y ataques naturales que se importarán"
     efectosTransferibles: 2,
     ataquesNaturales: 2,
     dotesConCuracionRapida: 0,
-    dotesConResistenciaPlana: 0
+    dotesConResistenciaPlana: 0,
+    dotesConDebilidadPlana: 0
   });
 });
 
@@ -156,6 +159,77 @@ test("no aplica resistencias planas a daño numérico sin tipo ni a operaciones 
   assert.equal(aplicarResistenciasPlanasPF2e(actor, ignored, { ignore: true }), 0);
   assert.equal(ignored[0].value, 10);
   assert.equal(aplicarResistenciasPlanasPF2e(actor, [{ value: 10 }]), 0);
+});
+
+test("adapta debilidades PF2e estáticas directas y deja pendientes excepciones y applyOnce", () => {
+  const original = crearDote([
+    { key: "Weakness", type: ["fire", "electricity"], value: 5 }
+  ]);
+  const resultado = adaptarDotePF2e(original, "6.0.6");
+  const meta = resultado.flags["ecos-frontera"].pf2e.adaptacion;
+  assert.equal(meta.estado, "automatica");
+  assert.deepEqual(meta.debilidadesPF2e, [
+    { type: "fire", value: 5, damageTypes: ["fire"] },
+    { type: "electricity", value: 5, damageTypes: ["lightning"] }
+  ]);
+  assert.ok(meta.automaticos.some(x => x.includes("Debilidad plana +5 contra fuego")));
+  assert.equal(resultado.effects.length, 0, "la debilidad se resuelve en el hook de daño");
+
+  for (const regla of [
+    { key: "Weakness", type: ["fire"], value: 5, exceptions: ["silver"] },
+    { key: "Weakness", type: ["fire"], value: 5, applyOnce: true }
+  ]) {
+    const noAdaptada = adaptarDotePF2e(crearDote([regla]), "6.0.6");
+    assert.equal(noAdaptada.flags["ecos-frontera"].pf2e.adaptacion.estado, "manual");
+    assert.equal(noAdaptada.flags["ecos-frontera"].pf2e.adaptacion.debilidadesPF2e.length, 0);
+    assert.ok(noAdaptada.flags["ecos-frontera"].pf2e.adaptacion.pendientes.length > 0);
+  }
+});
+
+test("debilidad PF2e usa la más alta del paquete, se aplica antes de resistencia y desaparece al retirar la dote", () => {
+  const crearFeatDebilidad = (tipo, valor, damageTypes) => ({
+    type: "feat",
+    flags: { "ecos-frontera": { pf2e: { adaptacion: {
+      debilidadesPF2e: [{ type: tipo, value: valor, damageTypes }]
+    } } } }
+  });
+  const menor = crearFeatDebilidad("fire", 3, ["fire"]);
+  const mayor = crearFeatDebilidad("fire", 7, ["fire"]);
+  const frio = crearFeatDebilidad("cold", 5, ["cold"]);
+  const actor = { items: [menor, mayor, frio] };
+  assert.deepEqual(debilidadesPlanasPF2eDeItems(actor.items), [
+    { damageType: "fire", type: "fire", value: 7 },
+    { damageType: "cold", type: "cold", value: 5 }
+  ]);
+
+  const damages = [
+    { type: "fire", value: 4 },
+    { type: "cold", value: 3 },
+    { type: "slashing", value: 2 }
+  ];
+  assert.equal(aplicarDebilidadesPlanasPF2e(actor, damages), 7);
+  assert.deepEqual(damages.map(d => d.value), [11, 3, 2], "solo suma la debilidad más alta del paquete");
+
+  actor.items = [{
+    type: "feat",
+    flags: { "ecos-frontera": { pf2e: { adaptacion: {
+      debilidadesPF2e: [{ type: "fire", value: 5, damageTypes: ["fire"] }]
+    } } } }
+  }, {
+    type: "feat",
+    flags: { "ecos-frontera": { pf2e: { adaptacion: {
+      resistenciasPF2e: [{ type: "fire", value: 3, damageTypes: ["fire"] }]
+    } } } }
+  }];
+  const mitigado = [{ type: "fire", value: 10 }];
+  assert.equal(aplicarDebilidadesPlanasPF2e(actor, mitigado), 5);
+  assert.equal(aplicarResistenciasPlanasPF2e(actor, mitigado), 3);
+  assert.equal(mitigado[0].value, 12, "la debilidad aumenta antes de aplicar la resistencia plana");
+
+  actor.items = [];
+  const siguiente = [{ type: "fire", value: 10 }];
+  assert.equal(aplicarDebilidadesPlanasPF2e(actor, siguiente), 0);
+  assert.equal(siguiente[0].value, 10);
 });
 
 test("Improvisación no entrenada sigue los tramos exactos de Player Core", () => {
