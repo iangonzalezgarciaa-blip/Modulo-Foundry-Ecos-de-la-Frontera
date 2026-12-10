@@ -5,6 +5,9 @@ import {
   adaptarDotesPF2e,
   resumenAdaptacionDotesPF2e,
   cambiosReglasPF2e,
+  totalCuracionRapidaPF2e,
+  calcularCuracionRapidaPF2e,
+  claveTurnoCuracionRapidaPF2e,
   VERSION_DATOS_PF2E,
   VERSION_IMPORTADOR_PF2E
 } from "../scripts/pf2e-dotes.js";
@@ -34,7 +37,7 @@ const crearDote = (reglas, accionFuente = "passive") => ({
 
 test("formato local y motor tienen versiones independientes", () => {
   assert.equal(VERSION_DATOS_PF2E, 3);
-  assert.equal(VERSION_IMPORTADOR_PF2E, 14);
+  assert.equal(VERSION_IMPORTADOR_PF2E, 15);
 });
 
 test("adapta colecciones usando la versión dnd5e y no el índice de Array.map", () => {
@@ -71,8 +74,69 @@ test("resume los estados, Active Effects y ataques naturales que se importarán"
     manual: 1,
     sinMarca: 1,
     efectosTransferibles: 2,
-    ataquesNaturales: 2
+    ataquesNaturales: 2,
+    dotesConCuracionRapida: 0
   });
+});
+
+test("convierte FastHealing pasivo, numérico y positivo sin inventar otras reglas", () => {
+  const r = cambiosReglasPF2e([{ key: "FastHealing", value: 20 }], "passive");
+  assert.equal(r.curacionRapida, 20);
+  assert.ok(r.automaticos.some(t => t.includes("Curación rápida 20 PG")));
+  assert.deepEqual(r.pendientes, []);
+
+  const condicionada = cambiosReglasPF2e([{
+    key: "FastHealing", value: 20, predicate: ["self:condition:foo"]
+  }], "passive");
+  assert.equal(condicionada.curacionRapida, 0);
+  assert.ok(condicionada.pendientes.some(p => p.includes("condicionada por predicados")));
+
+  const invalida = cambiosReglasPF2e([{ key: "FastHealing", value: "@actor.level" }], "passive");
+  assert.equal(invalida.curacionRapida, 0);
+  assert.ok(invalida.pendientes.some(p => p.includes("FastHealing PF2e con valor")));
+});
+
+test("Cuerpo dorado queda parcial: automatiza curación rápida y conserva ItemAlteration pendiente", () => {
+  const documento = crearDote([
+    { key: "FastHealing", value: 20 },
+    {
+      key: "ItemAlteration", itemType: "weapon", mode: "add",
+      predicate: ["item:category:unarmed"], property: "traits", value: "deadly-d12"
+    }
+  ]);
+  const adaptada = adaptarDotePF2e(documento, "6.0.6");
+  const meta = adaptada.flags["ecos-frontera"].pf2e.adaptacion;
+  assert.equal(meta.curacionRapida, 20);
+  assert.equal(meta.estado, "parcial");
+  assert.ok(meta.automaticos.some(t => t.includes("Curación rápida 20 PG")));
+  assert.ok(meta.pendientes.some(p => p.includes("ItemAlteration")));
+  assert.ok(adaptada.system.description.value.includes("Foundry aplica automáticamente solo"));
+  assert.equal(adaptada.effects.length, 0, "la curación por turno no se falsea como un Active Effect pasivo");
+});
+
+test("la curación rápida suma dotes independientes y no cuenta objetos ajenos ni duplicados", () => {
+  const una = { _id: "feat-a", type: "feat", flags: { "ecos-frontera": { pf2e: { adaptacion: { curacionRapida: 20 } } } } };
+  const otra = { _id: "feat-b", type: "feat", flags: { "ecos-frontera": { pf2e: { adaptacion: { curacionRapida: 5 } } } } };
+  const arma = { _id: "item-c", type: "weapon", flags: { "ecos-frontera": { pf2e: { adaptacion: { curacionRapida: 100 } } } } };
+  assert.equal(totalCuracionRapidaPF2e([una, otra, una, arma]), 25);
+});
+
+test("la curación rápida respeta el mínimo de 1 PG y el máximo de la ficha", () => {
+  assert.equal(calcularCuracionRapidaPF2e({ actual: 1, maximo: 100, curacion: 20 }), 20);
+  assert.equal(calcularCuracionRapidaPF2e({ actual: 95, maximo: 100, curacion: 20 }), 5);
+  assert.equal(calcularCuracionRapidaPF2e({ actual: 0, maximo: 100, curacion: 20 }), 0);
+  assert.equal(calcularCuracionRapidaPF2e({ actual: 100, maximo: 100, curacion: 20 }), 0);
+  assert.equal(calcularCuracionRapidaPF2e({ actual: 1, maximo: 100, curacion: 0 }), 0);
+});
+
+test("la clave de curación identifica un turno activo y descarta combates no iniciados", () => {
+  const combate = {
+    id: "combat-1", started: true, round: 2, turn: 3,
+    combatant: { id: "combatant-4", actor: { uuid: "Actor.123" } }
+  };
+  assert.equal(claveTurnoCuracionRapidaPF2e(combate), "combat-1:2:3:combatant-4");
+  assert.equal(claveTurnoCuracionRapidaPF2e({ ...combate, started: false }), null);
+  assert.equal(claveTurnoCuracionRapidaPF2e({ ...combate, combatant: null }), null);
 });
 
 test("convierte bonificadores pasivos numéricos y sin predicados", () => {
