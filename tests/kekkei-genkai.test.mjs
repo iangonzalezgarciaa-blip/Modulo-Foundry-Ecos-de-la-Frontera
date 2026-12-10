@@ -13,7 +13,13 @@ test("inventario exhaustivo: 32 Kekkei Genkai distintas, una Tōta y Mōra separ
   assert.equal(KEKKEI_TOTA.length, 1);
   assert.equal(KEKKEI_TOTA[0].id, "jinton");
   assert.deepEqual(KEKKEI_TOTA[0].naturalezas, ["tierra", "viento", "fuego"]);
-  assert.equal(KEKKEI_MORA_RELACIONADA.some(x => x.id === "rinne-sharingan" && x.excluirDeGenkai), true);
+  assert.equal(KEKKEI_MORA_RELACIONADA.length, 9);
+  assert.equal(KEKKEI_MORA_RELACIONADA.every(x => x.categoria === "Kekkei Mōra" && x.excluirDeGenkai), true);
+  assert.deepEqual(KEKKEI_MORA_RELACIONADA.map(x => x.id), [
+    "all-killing-ash-bones", "amenominaka", "divine-deep-forest-emergence",
+    "eighty-gods-vacuum-attack", "expansive-truthseeker-orb", "infinite-tsukuyomi",
+    "rabbit-hair-needle", "rinne-sharingan", "yomotsu-hirasaka"
+  ]);
 });
 
 test("las 32 entradas tienen linaje/herencia, etiquetas canónicas y ambas progresiones", () => {
