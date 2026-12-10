@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalizarUnidades, datosLiderToken, asignarMiembros, validarSeleccionEscuadra, quitarMiembros, quitarMiembro, resumenIniciativa, firmaActividadAtaque, buscarActividadAtaque, combatientesBloqueadosEnRonda, unidadesUsadasEnRonda, actorPuedeAtacar, resolverImpactoAtaque, planCierreTurnoUnidad } from "../scripts/unidades-combate.js";
+import { normalizarUnidades, datosLiderToken, asignarMiembros, validarSeleccionEscuadra, quitarMiembros, quitarMiembro, resumenIniciativa, firmaActividadAtaque, buscarActividadAtaque, combatientesBloqueadosEnRonda, unidadesUsadasEnRonda, actorPuedeAtacar, resolverImpactoAtaque, planCierreTurnoUnidad, normalizarBusquedaEscuadra, coincideBusquedaEscuadra, validarNombreEscuadra } from "../scripts/unidades-combate.js";
 
 const a = "Scene.escena1.Token.a";
 const b = "Scene.escena1.Token.b";
@@ -233,4 +233,29 @@ test("los puntos de integración del gestor y de la tarjeta mantienen sintaxis J
   for (const ruta of ["../scripts/unidades-combate.js", "../scripts/panel-acciones.js", "../scripts/deshacer.js", "../scripts/turno-tracker.js", "../scripts/main.js"]) {
     execFileSync(process.execPath, ["--check", fileURLToPath(new URL(ruta, import.meta.url))], { stdio: "pipe" });
   }
+});
+
+
+test("la búsqueda del gestor ignora tildes y encuentra nombres de integrantes", () => {
+  const unidad = { id: "A", nombre: "Vanguardia Áurea" };
+  assert.equal(normalizarBusquedaEscuadra("  VANGUARDÍA  "), "vanguardia");
+  assert.equal(coincideBusquedaEscuadra(unidad, "aurea"), true);
+  assert.equal(coincideBusquedaEscuadra(unidad, "nara", ["Nárah, exploradora"]), true);
+  assert.equal(coincideBusquedaEscuadra(unidad, "hechicero", ["Nárah, exploradora"]), false);
+  assert.equal(coincideBusquedaEscuadra(unidad, "   "), true);
+});
+
+test("renombrar escuadras rechaza nombres vacíos y duplicados sin distinguir tildes", () => {
+  const unidades = [
+    { id: "A", nombre: "Vanguardia Áurea" },
+    { id: "B", nombre: "Retaguardia" }
+  ];
+  assert.deepEqual(validarNombreEscuadra(unidades, "B", "  Vanguardia Aurea  "), {
+    ok: false, motivo: "duplicado", nombre: "Vanguardia Aurea"
+  });
+  assert.equal(validarNombreEscuadra(unidades, "B", "   ").motivo, "vacio");
+  assert.deepEqual(validarNombreEscuadra(unidades, "A", "  Vanguardia nueva  "), {
+    ok: true, motivo: null, nombre: "Vanguardia nueva"
+  });
+  assert.equal(validarNombreEscuadra(unidades, "A", "x".repeat(80)).nombre.length, 60);
 });

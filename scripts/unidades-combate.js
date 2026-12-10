@@ -18,6 +18,27 @@ export function datosLiderToken(unidades, uuid) {
   return unidad ? { id: unidad.id, nombre: unidad.nombre } : null;
 }
 
+/** Normaliza texto de búsqueda para que las tildes no afecten a los filtros. */
+export function normalizarBusquedaEscuadra(valor) {
+  return String(valor ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es").trim();
+}
+/** Permite buscar por nombre de escuadra o por cualquiera de sus integrantes. */
+export function coincideBusquedaEscuadra(unidad, filtro, nombres = []) {
+  const consulta = normalizarBusquedaEscuadra(filtro);
+  if (!consulta) return true;
+  return normalizarBusquedaEscuadra([unidad?.nombre, ...(nombres ?? [])].join(" ")).includes(consulta);
+}
+/** Evita nombres vacíos o duplicados sin distinguir mayúsculas ni tildes. */
+export function validarNombreEscuadra(unidades, unidadId, nombre) {
+  const limpio = String(nombre ?? "").trim().slice(0, 60);
+  if (!limpio) return { ok: false, motivo: "vacio", nombre: "" };
+  const clave = normalizarBusquedaEscuadra(limpio);
+  if ((unidades ?? []).some(u => u?.id !== unidadId && normalizarBusquedaEscuadra(u?.nombre) === clave)) {
+    return { ok: false, motivo: "duplicado", nombre: limpio };
+  }
+  return { ok: true, motivo: null, nombre: limpio };
+}
+
 export function normalizarUnidades(valor) {
   const ids = new Set(), miembrosAsignados = new Set(), resultado = [];
   for (const [i, u] of (Array.isArray(valor) ? valor : []).entries()) {
@@ -290,10 +311,12 @@ export async function abrirSelectorUnidad(token) {
   } else {
     let id = resultado.id;
     if (!id) {
-      const nombre = resultado.nombre || `Escuadra ${String.fromCharCode(65 + base.length)}`;
-      if (base.some(u => u.nombre.toLocaleLowerCase() === nombre.toLocaleLowerCase())) {
-        return ui.notifications.warn("Ya existe una escuadra con ese nombre.");
-      }
+      const propuesto = resultado.nombre || `Escuadra ${String.fromCharCode(65 + base.length)}`;
+      const nombreValidado = validarNombreEscuadra(base, null, propuesto);
+      if (!nombreValidado.ok) return ui.notifications.warn(nombreValidado.motivo === "duplicado"
+        ? "Ya existe una escuadra con ese nombre (sin distinguir mayúsculas ni tildes)."
+        : "Escribe un nombre válido para la escuadra.");
+      const nombre = nombreValidado.nombre;
       id = foundry.utils.randomID();
       base.push({ id, nombre, miembros: [], lider: "" });
     }
@@ -764,7 +787,8 @@ function claseGestor() {
       position: { width: 700, height: 620 },
       actions: {
         asignar: GestorUnidades.#asignar, quitar: GestorUnidades.#quitar, lider: GestorUnidades.#lider,
-        disolver: GestorUnidades.#disolver, iniciativa: GestorUnidades.#iniciativa, ataque: GestorUnidades.#ataque, finTurno: GestorUnidades.#finTurno, refrescar: GestorUnidades.#refrescar
+        disolver: GestorUnidades.#disolver, renombrar: GestorUnidades.#renombrar, seleccionar: GestorUnidades.#seleccionar,
+        iniciativa: GestorUnidades.#iniciativa, ataque: GestorUnidades.#ataque, finTurno: GestorUnidades.#finTurno, refrescar: GestorUnidades.#refrescar
       }
     };
     static #refrescar() { this.render(); }
@@ -784,6 +808,45 @@ function claseGestor() {
       const base = leerUnidades().map(u => u.id === target.dataset.id ? { ...u, lider: target.dataset.uuid } : u);
       await guardarUnidades(base); this.render();
     }
+    static async #renombrar(_ev, target) {
+      const unidad = leerUnidades().find(u => u.id === target.dataset.id);
+      if (!unidad) return;
+      const resultado = await foundry.applications.api.DialogV2.wait({
+        window: { title: `Renombrar · ${unidad.nombre}`, icon: "fa-solid fa-pen" },
+        content: `<div class="ecos-dialogo ecos-unidades-form"><label>Nombre de la escuadra<input name="nombre" type="text" maxlength="60" value="${esc(unidad.nombre)}" autofocus></label></div>`,
+        buttons: [
+          { action: "guardar", label: "Guardar nombre", icon: "fa-solid fa-check", default: true,
+            callback: (_ev, btn) => ({ nombre: String(btn.form.elements.nombre?.value ?? "").trim() }) },
+          { action: "cancelar", label: "Cancelar" }
+        ],
+        rejectClose: false
+      });
+      if (!resultado || resultado === "cancelar") return;
+      const validado = validarNombreEscuadra(leerUnidades(), unidad.id, resultado.nombre);
+      if (!validado.ok) return ui.notifications.warn(validado.motivo === "duplicado"
+        ? "Ya existe otra escuadra con ese nombre (sin distinguir mayúsculas ni tildes)."
+        : "El nombre no puede estar vacío.");
+      const actualizadas = leerUnidades().map(u => u.id === unidad.id ? { ...u, nombre: validado.nombre } : u);
+      await guardarUnidades(actualizadas);
+      this.render();
+      ui.notifications.info(`Escuadra renombrada: ${validado.nombre}.`);
+    }
+    static async #seleccionar(_ev, target) {
+      const unidad = leerUnidades().find(u => u.id === target.dataset.id);
+      if (!unidad || !canvas?.tokens) return;
+      const placeables = lista(canvas.tokens.placeables);
+      const encontrados = unidad.miembros.map(uuid => placeables.find(t =>
+        (t?.document ?? t)?.uuid === uuid
+      )).filter(Boolean);
+      if (!encontrados.length) return ui.notifications.warn("No hay integrantes visibles de esta escuadra en la escena activa.");
+      canvas.tokens.releaseAll();
+      for (const token of encontrados) token.control({ releaseOthers: false });
+      if (encontrados.length < unidad.miembros.length) {
+        ui.notifications.warn(`Seleccionados ${encontrados.length} de ${unidad.miembros.length}; algunos miembros no están presentes en la escena activa.`);
+      } else {
+        ui.notifications.info(`${encontrados.length} integrantes de ${unidad.nombre} seleccionados en el mapa.`);
+      }
+    }
     static async #disolver(_ev, target) {
       const unidad = leerUnidades().find(u => u.id === target.dataset.id);
       if (!unidad) return;
@@ -802,29 +865,86 @@ function claseGestor() {
       const secciones = unidades.map(u => {
         const docs = u.miembros.map(uuid => tokenDoc(uuid)).filter(Boolean);
         const combatientes = combatientesDe(u, combat), ini = resumenIniciativa(combatientes);
+        const nombres = docs.map(doc => doc.name);
+        const busqueda = normalizarBusquedaEscuadra([u.nombre, ...nombres].join(" "));
         const filas = u.miembros.map(uuid => {
           const doc = tokenDoc(uuid), c = combatientes.find(x => uuidCombatiente(x) === uuid), actor = doc?.actor;
           const pg = actor?.system?.attributes?.hp;
-          const salud = pg ? `${Number(pg.value) || 0}/${Number(pg.max) || 0} PG` : "Sin ficha";
-          return `<li><span><b>${esc(doc?.name ?? "Token no disponible")}</b><small>${esc(salud)} · ${c ? (c.initiative ?? "Sin iniciativa") : "Fuera del combate"}${uuid === u.lider ? ' · <span class="ecos-uc-lider-etiqueta">♛ LÍDER</span>' : ""}</small></span>
-            <span class="ecos-uc-miembro-acciones">${uuid !== u.lider ? `<button type="button" data-action="lider" data-id="${esc(u.id)}" data-uuid="${esc(uuid)}" title="Nombrar líder">Hacer líder</button>` : ""}
-            <button type="button" data-action="quitar" data-id="${esc(u.id)}" data-uuid="${esc(uuid)}" title="Quitar integrante"><i class="fa-solid fa-xmark"></i></button></span></li>`;
+          const actual = pg ? Math.max(0, Number(pg.value) || 0) : 0;
+          const maximo = pg ? Math.max(1, Number(pg.max) || 1) : 1;
+          const porcentaje = pg ? Math.round(Math.min(100, actual / maximo * 100)) : 0;
+          const salud = pg ? `${actual}/${maximo} PG` : "Sin ficha";
+          const estado = !doc ? "Token no disponible" : actual <= 0 && pg ? "A 0 PG" : actorImpedidoDeActuar(actor) ? "Incapacitado" : "Activo";
+          const estadoClase = estado === "Activo" ? "activo" : estado === "Incapacitado" || estado === "A 0 PG" ? "alerta" : "ausente";
+          return `<li>
+            <span class="ecos-uc-miembro-datos">
+              <b>${esc(doc?.name ?? "Token no disponible")}</b>
+              <small>${esc(salud)} · ${c ? (c.initiative ?? "Sin iniciativa") : "Fuera del combate"}
+                · <span class="ecos-uc-estado ${estadoClase}">${estado}</span>
+                ${uuid === u.lider ? ' · <span class="ecos-uc-lider-etiqueta">♛ LÍDER</span>' : ""}
+              </small>
+              ${pg ? `<span class="ecos-uc-vida" role="meter" aria-label="Vida de ${esc(doc?.name ?? "PNJ")}" aria-valuemin="0" aria-valuemax="${maximo}" aria-valuenow="${actual}"><i style="width:${porcentaje}%"></i></span>` : ""}
+            </span>
+            <span class="ecos-uc-miembro-acciones">
+              ${uuid !== u.lider ? `<button type="button" data-action="lider" data-id="${esc(u.id)}" data-uuid="${esc(uuid)}" title="Nombrar líder">Hacer líder</button>` : ""}
+              <button type="button" data-action="quitar" data-id="${esc(u.id)}" data-uuid="${esc(uuid)}" title="Quitar integrante"><i class="fa-solid fa-xmark"></i></button>
+            </span>
+          </li>`;
         }).join("");
         const iniTexto = ini.estado === "comun" ? String(ini.iniciativa) : ini.estado === "pendiente" ? "Pendiente" : ini.estado === "parcial" ? `${ini.tirados}/${ini.total} tirados` : ini.estado === "mixta" ? "Individual" : "—";
-        return `<section class="ecos-uc-unidad" data-unidad="${esc(u.id)}"><header><div><h3>${esc(u.nombre)}</h3><small>${docs.length}/${u.miembros.length} token(s) en escena · ${combatientes.length} en combate · Iniciativa: ${esc(iniTexto)}</small></div>
-          <div class="ecos-uc-acciones"><button type="button" data-action="asignar" data-id="${esc(u.id)}" title="Añadir tokens seleccionados"><i class="fa-solid fa-user-plus"></i> Añadir selección</button>
-          <button type="button" data-action="iniciativa" data-id="${esc(u.id)}" ${combatientes.length ? "" : "disabled"} title="Una tirada nativa del líder, compartida por la unidad"><i class="fa-solid fa-dice-d20"></i> Tirar iniciativa</button>
-          <button type="button" data-action="ataque" data-id="${esc(u.id)}" ${combatientes.length > 1 && ini.estado === "comun" ? "" : "disabled"} title="Ordenar un ataque de todos los integrantes elegibles al objetivo marcado"><i class="fa-solid fa-crosshairs"></i> Ataque colectivo</button>
-          <button type="button" data-action="finTurno" data-id="${esc(u.id)}" ${disponibilidadCierreUnidad(u, combatientes, combat).ok ? "" : "disabled"} title="Cierra solo el bloque contiguo si todos gastaron su Acción"><i class="fa-solid fa-forward-step"></i> Cerrar turno</button>
-          <button type="button" data-action="disolver" data-id="${esc(u.id)}" title="Disolver unidad"><i class="fa-solid fa-trash"></i></button></div></header>
-          <ul>${filas || "<li>Sin integrantes.</li>"}</ul></section>`;
+        return `<section class="ecos-uc-unidad" data-unidad="${esc(u.id)}" data-busqueda="${esc(busqueda)}">
+          <header>
+            <div class="ecos-uc-titulo">
+              <h3>${esc(u.nombre)}</h3>
+              <small>${docs.length}/${u.miembros.length} en escena · ${combatientes.length} en combate · Iniciativa: ${esc(iniTexto)}</small>
+            </div>
+            <div class="ecos-uc-acciones">
+              <button type="button" data-action="seleccionar" data-id="${esc(u.id)}" title="Seleccionar todos sus integrantes en el mapa"><i class="fa-solid fa-crosshairs"></i> Seleccionar</button>
+              <button type="button" data-action="asignar" data-id="${esc(u.id)}" title="Añadir tokens seleccionados"><i class="fa-solid fa-user-plus"></i> Añadir selección</button>
+              <button type="button" data-action="renombrar" data-id="${esc(u.id)}" title="Cambiar el nombre de la escuadra"><i class="fa-solid fa-pen"></i> Renombrar</button>
+              <button type="button" data-action="iniciativa" data-id="${esc(u.id)}" ${combatientes.length ? "" : "disabled"} title="Una tirada nativa del líder, compartida por la unidad"><i class="fa-solid fa-dice-d20"></i> Tirar iniciativa</button>
+              <button type="button" data-action="ataque" data-id="${esc(u.id)}" ${combatientes.length > 1 && ini.estado === "comun" ? "" : "disabled"} title="Ordenar un ataque de todos los integrantes elegibles al objetivo marcado"><i class="fa-solid fa-crosshairs"></i> Ataque colectivo</button>
+              <button type="button" data-action="finTurno" data-id="${esc(u.id)}" ${disponibilidadCierreUnidad(u, combatientes, combat).ok ? "" : "disabled"} title="Cierra solo el bloque contiguo si todos gastaron su Acción"><i class="fa-solid fa-forward-step"></i> Cerrar turno</button>
+              <button type="button" data-action="disolver" data-id="${esc(u.id)}" title="Disolver unidad"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </header>
+          <ul>${filas || "<li>Sin integrantes.</li>"}</ul>
+        </section>`;
       }).join("");
-      return `<div class="ecos-uc-marco"><p>Selecciona tokens en el mapa y asígnalos a escuadras desde sus tarjetas de Acciones o aquí. Cada token conserva su ficha y su combatiente de Foundry. La iniciativa compartida usa la tirada nativa del líder; los turnos siguen siendo individuales en esta primera fase.</p>
-        <div class="ecos-uc-top"><b>${unidades.length} escuadra(s)</b><button type="button" data-action="refrescar"><i class="fa-solid fa-rotate"></i> Actualizar</button></div>
+      return `<div class="ecos-uc-marco">
+        <p>Organiza PNJ sin reemplazar sus fichas ni sus combatientes nativos. La iniciativa compartida usa la tirada del líder; los turnos y recursos siguen siendo individuales.</p>
+        <div class="ecos-uc-filtro">
+          <label><i class="fa-solid fa-magnifying-glass"></i><input type="search" data-uc-filtro placeholder="Buscar escuadra o integrante…" aria-label="Buscar escuadra o integrante"></label>
+          <small data-uc-resultados>${unidades.length} escuadra(s)</small>
+        </div>
+        <div class="ecos-uc-top"><b>${unidades.length} escuadra(s) · ${unidades.reduce((n, u) => n + u.miembros.length, 0)} integrantes</b><button type="button" data-action="refrescar"><i class="fa-solid fa-rotate"></i> Actualizar</button></div>
+        <p class="ecos-uc-sin-resultados" data-uc-sin-resultados hidden>No hay escuadras o integrantes que coincidan con la búsqueda.</p>
         ${secciones || '<p class="ecos-nota">Todavía no hay escuadras. Selecciona un PNJ y usa «Asignar escuadra» en su tarjeta de Acciones.</p>'}
       </div>`;
     }
-    _replaceHTML(html, content) { content.innerHTML = html; }
+    _replaceHTML(html, content) {
+      content.innerHTML = html;
+      const filtro = content.querySelector("[data-uc-filtro]");
+      if (!filtro) return;
+      filtro.value = this._filtroEscuadras ?? "";
+      const aplicar = () => {
+        this._filtroEscuadras = filtro.value;
+        const consulta = normalizarBusquedaEscuadra(filtro.value);
+        const tarjetas = [...content.querySelectorAll("[data-unidad]")];
+        let visibles = 0;
+        for (const tarjeta of tarjetas) {
+          const coincide = !consulta || String(tarjeta.dataset.busqueda ?? "").includes(consulta);
+          tarjeta.hidden = !coincide;
+          if (coincide) visibles++;
+        }
+        const contador = content.querySelector("[data-uc-resultados]");
+        if (contador) contador.textContent = `Viendo ${visibles} de ${tarjetas.length} escuadra(s)`;
+        const vacio = content.querySelector("[data-uc-sin-resultados]");
+        if (vacio) vacio.hidden = visibles > 0 || tarjetas.length === 0;
+      };
+      filtro.addEventListener("input", aplicar);
+      aplicar();
+    }
   };
   return ClaseGestor;
 }
