@@ -104,6 +104,8 @@ const USOS_TACTICOS = Object.freeze({
   "divino-seyra-lazo":"En combate, el lazo puede acercar a un aliado voluntario hasta 10 ft hacia una posición más segura si hay anclaje y un trayecto libre. Fuera de combate, puede ayudar a rescatar a un compañero de un borde o una zona peligrosa bajo las mismas condiciones. No cruza obstáculos, no rompe agarres ajenos y no permite volar.",
   "quietud-raiz":"Fuera de combate, puedes afirmarte ante una corriente, viento o superficie inestable cuando la situación exija resistir que te empujen, arrastren o derriben. Se aplican la ventaja en salvaciones de Fuerza y las protecciones que ya describe la técnica; solo te afectan a ti y no anclan a otras criaturas.",
 
+"quietud-golpe":"Fuera de combate, puedes aplicar el golpe ya preparado contra un obstáculo físico expuesto que pueda recibir un ataque, como un tablón debilitado o escombro ligero. El DM usa las reglas de daño a objetos y decide si el material cede; no se abre automáticamente una puerta ni se rompe cualquier muro.",
+
 });
 
 /**
@@ -199,8 +201,7 @@ const USOS_TACTICOS_OFENSIVOS = Object.freeze({
  "sangre-latido-antiguo":"Puede revelar la manifestación descrita en una escena médica o de investigación solo bajo la salvación y límites de la técnica. No sustituye un diagnóstico ni permite alterar cuerpos sin riesgo.",
  "forma-pura-chispa":"Sirve para una práctica de precisión energética o para impactar un blanco inerte que pueda recibir ese tipo de daño. No activa mecanismos automáticamente.",
  "forma-pura-empujon":"Puede apartar un objeto suelto o liberar un paso estrecho si el blanco y el espacio permiten el desplazamiento. No empuja criaturas sin resolver la salvación y el efecto de la ficha.",
- "quietud-golpe":"Fuera de combate, puedes aplicar el golpe ya preparado contra un obstáculo físico expuesto que pueda recibir un ataque, como un tablón debilitado o escombro ligero. El DM usa las reglas de daño a objetos y decide si el material cede; no se abre automáticamente una puerta ni se rompe cualquier muro.",
-
+ 
 });
 export const IDS_DOBLE_USO_OFENSIVAS = Object.freeze(Object.keys(USOS_TACTICOS_OFENSIVOS));
 
