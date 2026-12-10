@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   adaptarDotePF2e,
+  adaptarDotesPF2e,
   cambiosReglasPF2e,
   VERSION_DATOS_PF2E,
   VERSION_IMPORTADOR_PF2E
@@ -32,7 +33,18 @@ const crearDote = (reglas, accionFuente = "passive") => ({
 
 test("formato local y motor tienen versiones independientes", () => {
   assert.equal(VERSION_DATOS_PF2E, 3);
-  assert.equal(VERSION_IMPORTADOR_PF2E, 9);
+  assert.equal(VERSION_IMPORTADOR_PF2E, 10);
+});
+
+test("adapta la colección con la versión de dnd5e y no con el índice de Array.map", () => {
+  const original = crearDote([
+    { key: "FlatModifier", selector: "athletics", value: 2 }
+  ]);
+  const anterior = adaptarDotesPF2e([original], "5.2.5")[0];
+  const actual = adaptarDotesPF2e([original], "6.0.6")[0];
+  assert.ok(anterior.effects[0].changes.some(c => c.key === "system.skills.ath.bonuses.check"));
+  assert.ok(actual.effects[0].changes.some(c => c.key === "system.skills.ath.roll.bonus"));
+  assert.equal(original.effects.length, 0, "la colección fuente no debe mutar");
 });
 
 test("convierte bonificadores pasivos numéricos y sin predicados", () => {
