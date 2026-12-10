@@ -2,6 +2,14 @@ name: Validar módulo
 on: [push, pull_request]
 permissions:
   contents: write
+
+# Serializa la generación/sincronización de archivos dentro de una misma rama.
+# Los commits automáticos de catálogo/documentación disparan otra ejecución; no deben
+# competir por data/verbe.txt ni por los informes generados.
+concurrency:
+  group: validar-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   validate:
     runs-on: ubuntu-latest
