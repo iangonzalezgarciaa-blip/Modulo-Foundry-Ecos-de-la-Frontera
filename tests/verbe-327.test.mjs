@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { metrosAPies, aPiesTexto, piesAMetros, planEstudio, practicar, naturalezaPorDado, reservaPorCon, recuperacionLargaCon, diasParaLlenar,
   gastoVerbe, economiaVerbe, esFamilia, familiaVisible, agregarReaccionesRango01, auditarTecnicasGrado01, aplicarTextosClaros01 } from '../scripts/verbe-327.js';
 import { resetEnvironment } from './helpers/foundry.mjs';
+import { readCatalog } from '../tools/catalog.mjs';
+
 
 test('3.27 · todo en pies: 1,5 m = 5 ft, el texto cambia y lo que ya decía pies queda solo en pies', async () => {
   resetEnvironment(); const { escenaAPies } = await import('../scripts/ecos-327.js');
