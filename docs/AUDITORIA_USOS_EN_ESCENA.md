@@ -16,7 +16,7 @@ Este informe es un **filtro editorial, no una sentencia automática**. Antes de 
 |---|---:|---:|---:|---:|---:|
 | Forma | 53 | 53 | 23 | 23 | 30 |
 | Velo | 21 | 21 | 21 | 21 | 0 |
-| Cuerpo | 15 | 15 | 0 | 0 | 15 |
+| Cuerpo | 15 | 15 | 15 | 15 | 0 |
 | Mirada | 14 | 4 | 14 | 4 | 10 |
 | Sello | 12 | 12 | 12 | 12 | 0 |
 | Pacto | 13 | 10 | 13 | 10 | 3 |
@@ -30,21 +30,6 @@ Este informe es un **filtro editorial, no una sentencia automática**. Antes de 
 
 ## Técnicas que requieren lectura manual
 
-- **Golpe hondo** (Cuerpo, grado 0; `cuerpo-golpe-hondo`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «Haces un ataque con un arma cuerpo a cuerpo o un golpe sin armas. Si impacta, suma 1d6 de fuerza (2d6 en el nivel 5, 3d6 en el 11 y 4d6 en el 17).».
-- **Guardia de hierro** (Cuerpo, grado 0; `cuerpo-guardia`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «+1 a la CA hasta el inicio de tu próximo turno, pero tu velocidad es 0.».
-- **Impulso** (Cuerpo, grado 0; `cuerpo-impulso`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «Hasta el final del turno tus saltos llegan al doble, y caer 6 m o menos no te hace daño.».
-- **Manos fuera del nudo** (Cuerpo, grado 0; `cuerpo-nudos-libres`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «Aflojas una atadura mundana si superas una prueba de Destreza o Juego de Manos contra la CD del nudo fijada por el DM. Límites: Una acción y una prueba, no éxito automático. No rompe cadenas, presas de criaturas o sellos mágicos.».
-- **Postura firme** (Cuerpo, grado 0; `cuerpo-postura`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «Hasta tu próximo turno, ventaja para no caer Derribado, no ser empujado y no ser Agarrado.».
-- **Aguantar el golpe** (Cuerpo, grado 1; `cuerpo-aguantar`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «Cuando recibes daño contundente, cortante o perforante, lo reduces en 2d8 + tu mod. de FUE o DES. Sube: +1d8.».
-- **Codazo** (Cuerpo, grado 1; `cuerpo-codazo`) — revisar uso de fuera de combate. Actividad: attack. Texto actual: «Ataque: 2d6 contundente. Un golpe corto con el codo: si impacta y el blanco es Mediano o menor y falla FUE, queda Derribado. Sube: +1d6. Ablanda: si impacta, deja Brecha (−2 a la CA durante 1 minuto; hasta 3 se acumulan).».
-- **Golpe de martillo** (Cuerpo, grado 1; `cuerpo-martillo`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «Tu próximo golpe cuerpo a cuerpo que impacte suma 2d6 de fuerza, y el blanco hace FUE o queda Derribado. Sube: +1d6.».
-- **Lluvia de puños** (Cuerpo, grado 1; `cuerpo-lluvia`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «Haces dos golpes sin armas.».
-- **Mano gigante** (Cuerpo, grado 1; `familia-mano-gigante`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «1d8 contundente. Tu brazo crece: tu alcance sube 3 m este turno y tu próximo golpe suma el daño.».
-- **Palma que desvía** (Cuerpo, grado 1; `cuerpo-palma-desvia`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «Cuando un golpe o un proyectil que ves te va a alcanzar, lo apartas con la palma cargada de Verbe: +3 a la CA contra ese ataque. Límites: Una vez por ataque; gasta tu reacción. No se acumula con otra reacción defensiva contra el m».
-- **Puño en la juntura** (Cuerpo, grado 1; `cuerpo-juntura`) — revisar uso de fuera de combate. Actividad: attack. Texto actual: «Un golpe corto al codo, a la rodilla o a la unión de dos placas. Si impacta, Brecha. Pega poco a propósito: lo que importa es la debilidad que deja. Final: Brecha: −2 a la CA durante 1 minuto; hasta 3 se acumulan.».
-- **Salto de liebre** (Cuerpo, grado 1; `cuerpo-escape`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «Un impulso explosivo de las piernas: estás fuera antes de que te vean salir. Te mueves hasta 3 m (10 ft) a una casilla que eliges, sin gastar movimiento ni provocar ataques de oportunidad. Cada criatura hostil a 18 m hace una prue».
-- **Salto del Verbe** (Cuerpo, grado 1; `cuerpo-salto`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «Saltas el triple de lo normal, y caer desde esa altura no te hace daño.».
-- **Sombra bajo el salto** (Cuerpo, grado 1; `cuerpo-sombra-danzante`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «Te desplazas hasta 3 m hacia un objetivo elevado que puedas alcanzar. Tus saltos no necesitan carrera mientras dura la postura. Límites: El desplazamiento no gasta tu movimiento (eliges la casilla) y al caer puedes encadenar Golpe».
 - **Barro y piedra** (Forma, grado 0; `tierra-barro`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «Mueves la tierra suelta de un cubo de 1,5 m: cavas, haces un relieve o lo vuelves terreno difícil.».
 - **Chorro** (Forma, grado 0; `agua-chorro`) — revisar uso de fuera de combate. Actividad: attack. Texto actual: «Ataque: 1d8 contundente. Si impacta, queda Empapado. Sube un dado en los niveles 5, 11 y 17.».
 - **Guardia de Verbe** (Forma, grado 0; `forma-pura-guardia`) — revisar uso de fuera de combate. Actividad: utility. Texto actual: «Cubres tu cuerpo con una capa fina de Verbe hasta tu próximo turno: +1 a la CA y +1 a todas tus tiradas de salvación. Límites: no se acumula con otra transformación de su grupo.».
