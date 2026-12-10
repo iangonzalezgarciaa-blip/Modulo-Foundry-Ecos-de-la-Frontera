@@ -2,6 +2,10 @@ name: Validar módulo
 on: [push, pull_request]
 permissions:
   contents: write
+
+concurrency:
+  group: validar-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   validate:
     runs-on: ubuntu-latest
