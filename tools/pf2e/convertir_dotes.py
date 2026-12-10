@@ -8,7 +8,7 @@ Omite lo que D&D ya tiene (mismo nombre o mismo efecto) y lo que depende de clas
 Nivela el texto al vocabulario y las reglas de D&D (salvaciones, pericias, estados, acciones, frecuencias, resistencias)
 y deja los datos estructurados (nivel, requisitos, clase, ascendencia, venenos por etapas) en flags.ecos-frontera.pf2e.
 
-Escribe en la carpeta actual (Data/ecos-pf2e/ del PC del autor): dotes-dnd5e.json, razas-dnd5e.json, objetos-dnd5e.json.
+Escribe directamente en <carpeta Data de Foundry>/ecos-pf2e/: dotes-dnd5e.json, razas-dnd5e.json, objetos-dnd5e.json.
 Llevan texto de Paizo (ORC u OGL, citado en cada objeto): no se suben al repositorio.
 Uso: python convertir_dotes.py <carpeta Data de Foundry>
 """
