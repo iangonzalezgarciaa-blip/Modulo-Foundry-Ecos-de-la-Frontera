@@ -208,7 +208,13 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
     if (key === "BaseSpeed") {
       const { mayor } = versionSistemaDnd5e(versionDnd5e);
       const selector = String(regla.selector ?? "");
-      const tipo = ({ land: "walk", walk: "walk", fly: "fly", swim: "swim", climb: "climb", burrow: "burrow" })[selector];
+      const tipo = ({
+        land: "walk", walk: "walk", "land-speed": "walk",
+        fly: "fly", "fly-speed": "fly",
+        swim: "swim", "swim-speed": "swim",
+        climb: "climb", "climb-speed": "climb",
+        burrow: "burrow", "burrow-speed": "burrow"
+      })[selector];
       const ruta = mayor >= 6 ? "system.attributes.movement.speeds." : "system.attributes.movement.";
       const valor = numeroPF2e(regla.value);
       const dinamicoEsVelocidadPie = String(regla.value ?? "").replace(/\s+/g, "") === "@actor.system.movement.speeds.land.value";
@@ -291,7 +297,7 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
  * Los documentos locales conservan las reglas originales de PF2e como metadatos,
  * por lo que las mejoras publicadas del motor sirven sin editar los JSON locales.
  */
-export function adaptarDotePF2e(documento) {
+export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.system?.version ?? "6.0.6") {
   if (!documento || documento.type !== "feat") return documento;
   const clonar = globalThis.foundry?.utils?.deepClone ?? (x => JSON.parse(JSON.stringify(x)));
   const clon = clonar(documento);
@@ -300,7 +306,7 @@ export function adaptarDotePF2e(documento) {
 
   const adaptacion = meta.adaptacion;
   const reglas = Array.isArray(adaptacion.reglasFuente) ? adaptacion.reglasFuente : [];
-  const motor = cambiosReglasPF2e(reglas, adaptacion.accionFuente ?? "passive");
+  const motor = cambiosReglasPF2e(reglas, adaptacion.accionFuente ?? "passive", versionDnd5e);
 
   // Sustituye únicamente los Active Effects que generó este adaptador.
   clon.effects = (clon.effects ?? []).filter(e =>

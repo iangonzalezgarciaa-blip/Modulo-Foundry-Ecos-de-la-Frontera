@@ -84,14 +84,14 @@ test("convierte velocidades estáticas pasivas y conserva las velocidades mayore
   const r = cambiosReglasPF2e([
     { key: "BaseSpeed", selector: "climb", value: 15 },
     { key: "BaseSpeed", selector: "fly", value: 30 }
-  ]);
+  ], "passive", "6.0.6");
   assert.ok(r.cambios.some(c => c.key === "system.attributes.movement.speeds.climb" && c.mode === 4 && c.value === 15));
   assert.ok(r.cambios.some(c => c.key === "system.attributes.movement.speeds.fly" && c.mode === 4 && c.value === 30));
   assert.deepEqual(r.pendientes, []);
 });
 
 test("visión oscura se convierte a sentido D&D y avisa que falta configurar la visión del token", () => {
-  const r = cambiosReglasPF2e([{ key: "Sense", selector: "darkvision", range: 60 }]);
+  const r = cambiosReglasPF2e([{ key: "Sense", selector: "darkvision", range: 60 }], "passive", "6.0.6");
   assert.deepEqual(r.cambios, [{
     key: "system.attributes.senses.ranges.darkvision", mode: 4, value: 60, priority: 20
   }]);
@@ -160,7 +160,7 @@ test("dnd5e 6.1+ conserva el mismo esquema de Active Effects moderno", () => {
 test("convierte velocidad de vuelo igual a la velocidad terrestre sin fijarla a un número", () => {
   const r = cambiosReglasPF2e([{
     key: "BaseSpeed", selector: "fly", value: "@actor.system.movement.speeds.land.value"
-  }]);
+  }], "passive", "6.0.6");
   assert.ok(r.cambios.some(c => c.key === "system.attributes.movement.speeds.fly" && c.mode === 4 && c.value === "@attributes.movement.speed"));
   assert.deepEqual(r.pendientes, []);
 });
@@ -186,7 +186,7 @@ test("el importador adapta documentos exportados y mantiene las advertencias de 
     { key: "BaseSpeed", selector: "swim", value: 20 },
     { key: "Sense", selector: "darkvision" }
   ]);
-  const resultado = adaptarDotePF2e(original);
+  const resultado = adaptarDotePF2e(original, "6.0.6");
   const meta = resultado.flags["ecos-frontera"].pf2e.adaptacion;
   assert.equal(meta.versionMotor, VERSION_IMPORTADOR_PF2E);
   assert.equal(meta.estado, "parcial");
@@ -207,8 +207,8 @@ test("las dotes con Rule Elements exclusivos PF2e siguen pendientes y sin efecto
 
 test("la misma exportación se puede volver a importar sin duplicar el Active Effect", () => {
   const original = crearDote([{ key: "BaseSpeed", selector: "fly", value: 15 }]);
-  const primera = adaptarDotePF2e(original);
-  const segunda = adaptarDotePF2e(primera);
+  const primera = adaptarDotePF2e(original, "6.0.6");
+  const segunda = adaptarDotePF2e(primera, "6.0.6");
   assert.equal(segunda.effects.length, 1);
   assert.equal(segunda.flags["ecos-frontera"].pf2e.adaptacion.estado, "automatica");
 });
