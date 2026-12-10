@@ -263,7 +263,7 @@ export function aplicarDadosDanoAtaquePF2eAConfig(config) {
     config.rolls.push({
       data,
       parts: [dado.diceNumber + dado.dieSize],
-      options: { type: tipo, types: [tipo], properties }
+      options: { type: tipo, types: [tipo], properties: propiedades }
     });
     aplicados++;
   }
