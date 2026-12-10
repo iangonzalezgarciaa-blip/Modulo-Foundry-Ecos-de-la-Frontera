@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buscarPaginaLinaje, linajeDeEleccion, pasosOjo, INDICE } from '../scripts/linaje-diario.js';
+import { buscarPaginaLinaje, linajeDeEleccion, pasosOjo, textoLinajeSinPagina, INDICE } from '../scripts/linaje-diario.js';
 
 const D = {
   linajes: [{ id: 'a', alias: 'Sangre A', req: 'A' }, { id: 'b', alias: 'Linaje del ojo B', mirada: 'ojo-b' }],
@@ -34,4 +34,15 @@ test('3.26 · los pasos de un ojo heredado dicen que no es un trasplante y que s
   const p = pasosOjo('Linaje del ojo B', 'Ojo B').join(' ');
   assert.match(p, /Linaje del ojo B/); assert.match(p, /Ojo B/);
   assert.match(p, /no<\/b> marques «trasplantado»/); assert.match(p, /cambia primero el linaje/);
+});
+
+
+test("el clan Senju sin página de diario se describe como herencia mortal asociada a Maethra", () => {
+  const texto = textoLinajeSinPagina({ id: "senju", deidadAsociada: "maethra", kekkeiGenkai: "mokuton" });
+  assert.match(texto, /Clan mortal/);
+  assert.match(texto, /Maethra como patrona, no como antepasada divina/);
+  assert.match(texto, /Mokuton/);
+  assert.match(texto, /Agua y Tierra/);
+  assert.doesNotMatch(texto, /Las sangres de los dioses/);
+  assert.match(textoLinajeSinPagina({ id: "otra" }), /Las sangres de los dioses/);
 });
