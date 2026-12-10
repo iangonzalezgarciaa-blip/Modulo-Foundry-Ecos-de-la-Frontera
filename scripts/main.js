@@ -85,7 +85,7 @@ import { infoTirada, opcionesModo, modoDeMensaje, modoActual, modoNormal, modosN
 import { sistema } from "./sistema/index.js";
 import { etiquetasGenericas, esGenerico, planNombres } from "./nombres-tokens.js";
 import { sostenDeSangre } from "./sangre-sosten.js";
-import { instalarPreguntaDadoVidaSoul, ponerToggleDadoVidaSoul } from "./soul-hit-die.js";
+import { instalarPreguntaDadoVidaSoul, ponerToggleDadoVidaSoul, registrarMonedaAntigua } from "./soul-hit-die.js";
 
 const MOD = "ecos-frontera";
 const RUTA = `modules/${MOD}`;
@@ -2243,9 +2243,16 @@ async function preguntarSoul(actor, texto, espera = 60000) {
   });
 }
 
+/* La moneda se registra antes de crear hojas y se reintenta si dnd5e terminó de cargar su configuración más tarde. */
+registrarMonedaAntigua();
+Hooks.once("init", registrarMonedaAntigua);
+Hooks.once("setup", registrarMonedaAntigua);
+
 /* Repetir los PG de subida de nivel con Monedas Antiguas (interruptor junto a la moneda). */
 Hooks.once("ready", () => instalarPreguntaDadoVidaSoul({
-  MOD, esPJ, soulCoins, preguntarSoul, modoActual, opcionesModo
+  MOD, esPJ, soulCoins, preguntarSoul,
+  reembolsarSoul: actor => actor.update(sistema.datosMoneda(soulCoins(actor) + 1)),
+  modoActual, opcionesModo
 }));
 Hooks.on("renderActorSheetV2", app => ponerToggleDadoVidaSoul({ app, MOD }));
 Hooks.on("renderActorSheet", app => ponerToggleDadoVidaSoul({ app, MOD }));
