@@ -13,7 +13,7 @@ export const PACKS = {
   razas: { name: "ecos-razas-pf2e", label: "Especies y herencias de PF2e (Ecos)", ruta: "ecos-pf2e/razas-dnd5e.json", clave: "razas" },
   objetos: { name: "ecos-objetos-pf2e", label: "Objetos de PF2e (Ecos)", ruta: "ecos-pf2e/objetos-dnd5e.json", clave: "objetos" }
 };
-const VERSION_IMPORTADOR = 1;
+const VERSION_IMPORTADOR = 2;
 const CATEGORIA = { general: "Generales", skill: "De habilidad", ancestry: "De ascendencia", class: "De clase" };
 const CLASE_ES = { barbarian: "Bárbaro", bard: "Bardo", paladin: "Paladín", cleric: "Clérigo", druid: "Druida", fighter: "Guerrero", monk: "Monje",
   ranger: "Explorador", rogue: "Pícaro", sorcerer: "Hechicero", wizard: "Mago", warlock: "Brujo" };
@@ -54,6 +54,9 @@ export async function importarPF2e(tipo, { forzar = false, avisar = true } = {})
     const r = await fetch(foundry.utils.getRoute(P.ruta), { cache: "no-store" });
     if (!r.ok) return { ok: false, motivo: `No está ${P.ruta} en tu carpeta de datos.` };
     datos = await r.json();
+    if (Number(datos.version) !== VERSION_IMPORTADOR) {
+      return { ok: false, motivo: `${P.ruta} es versión ${datos.version ?? "sin versión"}; vuelve a generar los JSON con tools/pf2e/convertir_dotes.py actualizado antes de importar.` };
+    }
   } catch { return { ok: false, motivo: `No se pudo leer ${P.ruta}.` }; }
   const previo = (game.settings.get(MOD, "pf2eImportado") ?? {})[tipo] ?? {};
   if (!forzar && previo.huella === datos.huella && previo.version === VERSION_IMPORTADOR && game.packs.get(`world.${P.name}`)) return { ok: true, ya: true, total: previo.total };
