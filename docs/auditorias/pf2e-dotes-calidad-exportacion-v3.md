@@ -1,4 +1,129 @@
-[object Object]
+# Auditoría de calidad de la exportación local de dotes PF2e v3
+
+Fecha de inspección: 10-12-2026  
+Archivo inspeccionado: `dotes-dnd5e.json` (aportado por el autor; no se incorpora al repositorio).  
+Versión: 3 · huella de origen: `09677534ace26d1c` · registros: **2.874**.
+
+## Alcance y límites
+
+Esta revisión comprueba la estructura del JSON, la cobertura de metadatos, los tipos de Rule Elements y defectos repetidos de normalización. No certifica que una dote esté equilibrada ni que su efecto esté completamente adaptado a D&D 5e. Las descripciones de origen no se reproducen en este informe.
+
+Los 2.874 registros llegan marcados como `manual` y `no-verificada` por el conversor v3. El importador runtime v14 recalcula parte de la cobertura segura al importar; por tanto, estas etiquetas son el estado de la exportación, no el resultado final de Foundry.
+
+## Integridad del archivo
+
+- 2.874 registros: todos contienen identificador, nombre, metadatos PF2e y bloque de adaptación.
+- Identificadores duplicados: 0.
+- Descripciones vacías: 0.
+- Registros sin requisitos explícitos: 1.587; esto no implica un error, ya que muchas dotes no tienen requisito.
+- 1.343 dotes incluyen uno o más Rule Elements; 1.531 no incluyen ninguno.
+- 955 dotes contienen al menos un predicado en sus reglas fuente.
+- 267 dotes contienen al menos un `FlatModifier` tipado.
+
+## Distribución
+
+| Categoría | Dotes |
+|---|---:|
+| Ascendencia | 1.613 |
+| Clase | 1.002 |
+| Habilidad | 227 |
+| General | 32 |
+| **Total** | **2.874** |
+
+| Activación fuente | Dotes |
+|---|---:|
+| Pasiva | 1.966 |
+| Acción | 605 |
+| Reacción | 229 |
+| Gratuita | 74 |
+
+| Nivel | Dotes |
+|---:|---:|
+| 1 | 762 |
+| 2 | 148 |
+| 3 | 15 |
+| 4 | 125 |
+| 5 | 357 |
+| 6 | 120 |
+| 7 | 54 |
+| 8 | 126 |
+| 9 | 318 |
+| 10 | 98 |
+| 11 | 7 |
+| 12 | 100 |
+| 13 | 228 |
+| 14 | 80 |
+| 15 | 17 |
+| 16 | 57 |
+| 17 | 135 |
+| 18 | 50 |
+| 19 | 1 |
+| 20 | 76 |
+
+## Rule Elements presentes
+
+Cada cifra es el número de dotes que contiene ese tipo de regla al menos una vez. Una dote puede aparecer en varias filas.
+
+| Tipo de regla | Dotes |
+|---|---:|
+| ItemAlteration | 413 |
+| FlatModifier | 306 |
+| ActiveEffectLike | 244 |
+| RollOption | 232 |
+| GrantItem | 191 |
+| Note | 117 |
+| ChoiceSet | 105 |
+| AdjustDegreeOfSuccess | 84 |
+| BaseSpeed | 67 |
+| DamageDice | 46 |
+| Strike | 41 |
+| AdjustModifier | 40 |
+| CriticalSpecialization | 38 |
+| Resistance | 36 |
+| MartialProficiency | 35 |
+| AdjustStrike | 21 |
+| Sense | 15 |
+| DamageAlteration | 14 |
+| Aura | 11 |
+| ActorTraits | 8 |
+| CreatureSize | 7 |
+| EphemeralEffect | 6 |
+| DexterityModifierCap | 5 |
+| CraftingAbility | 3 |
+| SubstituteRoll | 3 |
+| Weakness | 3 |
+| TokenLight | 2 |
+| MultipleAttackPenalty | 1 |
+| TokenEffectIcon | 1 |
+| FastHealing | 1 |
+| Immunity | 1 |
+
+1.055 dotes incluyen al menos un tipo de Rule Element que el runtime v14 no traduce directamente. Esto no significa que todos los demás elementos de esas mismas dotes sean intraducibles; indica que requieren una revisión adicional. Las reglas condicionadas y los modificadores tipados también requieren atención aunque su tipo tenga una traducción parcial.
+
+## Defectos de normalización reproducibles
+
+Se localizaron estas duplicaciones en las descripciones exportadas:
+
+| Defecto | Ocurrencias | Dotes afectadas |
+|---|---:|---:|
+| La advertencia «no equivale a un Descanso Corto» se añade dos veces al intervalo en minutos | 30 | 29 |
+| Repetición literal «prueba de prueba» | 21 | 21 |
+| Repetición literal «daño de veneno daño» | 10 | 4 |
+
+La rama asociada corrige los patrones de origen y añade pruebas de regresión para que estas duplicaciones no reaparezcan al regenerar el JSON. El archivo recibido también se saneó por separado para uso local; no se publica en GitHub.
+
+## Grupo para la siguiente pasada
+
+Hay **151 dotes pasivas de categoría general o habilidad sin Rule Elements** (14 generales y 137 de habilidad). Es un grupo manejable para una primera revisión individual del texto, pero no se presupone que todas sean simples ni que puedan automatizarse: cada beneficio y requisito debe decidirse por separado.
+
+La siguiente etapa debe producir adaptaciones D&D explícitas y pruebas por dote o por familia mecánica, conservando como manual todo aquello que no tenga una equivalencia fiel.
+
+
+## Adaptación individual añadida después del análisis
+
+La exportación contiene una regla `FastHealing` pasiva, numérica y sin predicado: 20 PG en la dote de nivel 20 **Cuerpo dorado** (monje). El runtime v15 aplica esa curación al comienzo de cada turno de combate del actor, si conserva al menos 1 PG, y limita el resultado a sus PG máximos. La ejecución usa el evento de Foundry `combatTurnChange`, que se produce después de actualizar el turno del combate.
+
+La misma dote también altera el rasgo de sus ataques desarmados a `deadly-d12`. Esa `ItemAlteration` no se presenta como una regla crítica equivalente de D&D y permanece pendiente; por eso la dote se etiqueta como **automatización parcial**, no como automática. El código y las pruebas sintéticas están en la PR 16; la validación final dentro de una partida real requiere importar la actualización y probar un combate.
 
 ## Adaptación prioritaria: Improvisación no entrenada
 
