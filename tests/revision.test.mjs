@@ -101,7 +101,7 @@ test('Sustitución no vende dados o CD y sí distancia y reducción del recargo,
   await V.cultivar(a,'forma-sustitucion','sust-distancia');
   assert.equal(V.estado(a).gastados,1);
   prepararSenueloSustitucion(a);
-  assert.match(V.defensasDisponibles(a,{grado:5})[0].aviso,/3 m/);
+  assert.match(V.defensasDisponibles(a,{grado:5})[0].aviso,/10 ft/);
   const antes=V.defensasDisponibles(a,{grado:5})[0].costo;
   await V.cultivar(a,'forma-sustitucion','sust-control');
   assert.equal(V.estado(a).gastados,4); // 1 + (segundo nivel 2 + recargo 1)
