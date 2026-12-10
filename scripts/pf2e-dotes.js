@@ -589,7 +589,7 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
   let descripcion = clon.system?.description?.value;
   if (typeof descripcion === "string" && adaptacion.improvisacionNoEntrenada) {
     // En Player Core la fórmula es nivel−2, nivel−1 desde nivel 5 y nivel completo desde nivel 7.
-    descripcion = descripcion.replace(/igual a la mitad de tu nivel\\s*-\\s*2/i, "igual a tu nivel menos 2");
+    descripcion = descripcion.replace(/igual a la mitad de tu nivel\s*-\s*2/i, "igual a tu nivel menos 2");
   }
   if (typeof descripcion === "string") {
     const estado = tieneEfectosAutomaticos
