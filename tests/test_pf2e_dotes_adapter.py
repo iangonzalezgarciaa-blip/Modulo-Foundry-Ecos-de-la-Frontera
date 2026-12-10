@@ -2,6 +2,8 @@
 import importlib
 import pathlib
 import sys
+import tempfile
+import os
 import types
 import unittest
 
@@ -10,6 +12,14 @@ sys.path.insert(0, str(ROOT / "tools" / "pf2e"))
 # leveldb solo necesita cramjam al leer packs reales; las pruebas de conversión no leen LevelDB.
 sys.modules.setdefault("cramjam", types.ModuleType("cramjam"))
 C = importlib.import_module("convertir_dotes")
+
+
+class SalidaFoundry(unittest.TestCase):
+    def test_crea_el_directorio_que_el_importador_lee(self):
+        with tempfile.TemporaryDirectory() as temporal:
+            destino = C.carpeta_salida(temporal)
+            self.assertEqual(destino, os.path.join(temporal, "ecos-pf2e"))
+            self.assertTrue(os.path.isdir(destino))
 
 
 class ActivacionYUsos(unittest.TestCase):
