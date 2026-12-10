@@ -100,8 +100,7 @@ export const NOMBRE_ASC = {
   goblin: "Goblin", kobold: "Kóbold", hobgoblin: "Hobgoblin", bugbear: "Osgo",
   lizardfolk: "Hombre lagarto", catfolk: "Tabaxi/catfolk", tengu: "Kenku/tengu",
   centaur: "Centauro", minotaur: "Minotauro", changeling: "Linaje cambiante", dhampir: "Linaje dhampir",
-  duskwalker: "Linaje del umbral", fetchling: "Linaje sombrío", automaton: "Autómata",
-  oread: "Genasi de tierra", naari: "Genasi de fuego", undine: "Genasi de agua"
+  duskwalker: "Linaje del umbral", fetchling: "Linaje sombrío"
 };
 
 /** Devuelve los linajes PF2e compatibles con la especie D&D del actor y sus linajes versátiles. */
