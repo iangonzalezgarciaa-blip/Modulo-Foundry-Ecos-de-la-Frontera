@@ -66,8 +66,8 @@ def nombres_dnd(packs, tipos=None):
 
 # ---------- Nivelar el texto a D&D ----------
 PERICIA_EN = {'acrobatics': 'acr', 'arcana': 'arc', 'athletics': 'ath', 'deception': 'dec', 'diplomacy': 'per', 'intimidation': 'itm',
-              'medicine': 'med', 'nature': 'nat', 'occultism': 'arc', 'performance': 'prf', 'religion': 'rel', 'society': 'his',
-              'stealth': 'ste', 'survival': 'sur', 'thievery': 'slt', 'perception': 'prc'}
+              'medicine': 'med', 'nature': 'nat', 'performance': 'prf', 'religion': 'rel',
+              'stealth': 'ste', 'survival': 'sur', 'perception': 'prc'}
 NOMBRE_PERICIA = {'acr': 'Acrobacias', 'arc': 'Arcanos', 'ath': 'Atletismo', 'dec': 'Engaño', 'per': 'Persuasión', 'itm': 'Intimidación', 'med': 'Medicina',
                   'nat': 'Naturaleza', 'prf': 'Interpretación', 'rel': 'Religión', 'his': 'Historia', 'ste': 'Sigilo', 'sur': 'Supervivencia', 'slt': 'Juego de manos',
                   'prc': 'Percepción', 'crafting': 'herramientas de artesano'}
@@ -75,17 +75,17 @@ CAR_EN = {'strength': 'str', 'dexterity': 'dex', 'constitution': 'con', 'intelli
 CAR_ES = {'str': 'Fuerza', 'dex': 'Destreza', 'con': 'Constitución', 'int': 'Inteligencia', 'wis': 'Sabiduría', 'cha': 'Carisma'}
 RANGO = {'trained': 1, 'expert': 2, 'master': 3, 'legendary': 4}
 TEXTO = [
-    (r'\bSociedad\b', 'Historia'), (r'\bOcultismo\b', 'Arcanos'), (r'\bDiplomacia\b', 'Persuasión'), (r'\bLatrocinio\b', 'Juego de manos'),
-    (r'\bArtesan[ií]a\b', 'herramientas de artesano'), (r'\bInterpretaci[oó]n\b', 'Interpretación'),
+    (r'\bDiplomacia\b', 'Persuasión (equivalencia aproximada de D&D)'),
+    (r'\bArtesan[ií]a\b', 'Artesanía de PF2e (requiere elegir una herramienta concreta de D&D)'), (r'\bInterpretaci[oó]n\b', 'Interpretación'),
     (r'\btienes el rango entrenado en\b', 'eres competente en'), (r'\btienes el rango experto en\b', 'tienes pericia en'),
     (r'\btienes el rango maestro en\b', 'tienes pericia en'), (r'\btienes el rango legendario en\b', 'tienes pericia en'),
     (r'\bel rango maestro\b', 'pericia'), (r'\bel rango legendario\b', 'pericia'), (r'\bel rango experto\b', 'pericia'),
     (r'\best[aá]s entrenad[oa] en\b', 'eres competente en'), (r'\best[aá]s entrenad[oa]\b', 'eres competente'),
     (r'\b(?:el rango |rango )?entrenado en\b', 'competente en'), (r'\b(?:el rango |rango )?experto en\b', 'con pericia en'),
-    (r'\b(?:el rango |rango )?maestro en\b', 'con pericia en'), (r'\b(?:el rango |rango )?legendario en\b', 'con pericia en'),
+    (r'\b(?:el rango |rango )?maestro en\b', 'con pericia en (adaptación de PF2e)'), (r'\b(?:el rango |rango )?legendario en\b', 'con pericia en (adaptación de PF2e)'),
     (r'\bentrenado\b', 'competente'), (r'\bexperto\b', 'con pericia'),
     (r'(bonificador(?: [+-]?\d+)?) (?:por |de )?(?:circunstancia|estatus|objeto)', r'\1'), (r'(penalizador(?: [+-]?\d+)?) (?:por |de )?(?:circunstancia|estatus|objeto)', r'\1'),
-    (r'(?:la acción )?Alzar un escudo', 'levantar el escudo (+2 a la CA hasta el inicio de tu próximo turno, además del bono normal del escudo)'),
+    (r'(?:la acción )?Alzar un escudo', 'Alzar un escudo (PF2e): D&D ya aplica el bonificador del escudo mientras lo llevas; no sumes otro +2. Cualquier defensa adicional necesita una regla propia de Ecos.'),
     (r'en lugar de Avanzar', 'en lugar de moverte'), (r'\bAvanza dos veces\b', 'Te mueves hasta el doble de tu velocidad'), (r'\bAvanza\b', 'Te mueves'),
     (r'\bun Golpe\b', 'un ataque con arma'), (r'(?<!Puntos de )\bGolpes\b', 'ataques con arma'), (r'(?<!Puntos de )\bGolpe\b(?! sin armas)', 'ataque con arma'),
     (r'\b[Aa]vanzas? dos veces\b', 'te mueves hasta el doble de tu velocidad'), (r'\b[Aa]vanza(?:s|r)?\b', 'te mueves'), (r'\bZancada\b', 'movimiento'),
@@ -95,15 +95,23 @@ TEXTO = [
     (r'conjuros? de foco', 'conjuro de clase de PF2e (la recuperación debe adaptarse expresamente a D&amp;D)'), (r'\bReserva de foco\b', 'reserva de usos de PF2e (requiere adaptación)'),
     (r'una vez (?:al|por) día', 'una vez por Descanso Largo'), (r'una vez por hora', 'una vez por hora de tiempo de juego (no equivale a un Descanso Corto)'),
     (r'una vez cada 10 minutos', 'una vez cada 10 minutos de tiempo de juego (no equivale a un Descanso Corto)'), (r'una vez cada (\d+) minutos', r'una vez cada \1 minutos de tiempo de juego (no equivale a un Descanso Corto)'),
-    (r'\bMantener (?:un conjuro|el conjuro)?\b', 'mantener (con tu Acción adicional, como la Concentración)'),
-    (r'CD de clase', 'CD de clase (8 + tu bono de competencia + el modificador de tu característica principal)'),
+    (r'\bMantener (?:un conjuro|el conjuro)?\b', 'mantener el efecto con una Acción adicional (adaptación de Ecos; no crea Concentración ni sustituye sus reglas)'),
+    (r'CD de clase', 'CD de clase de PF2e (requiere recalcularla con la fórmula propia de la clase en D&D; no asumas que es la CD de conjuros)'),
 
-    (r'(?i)\btorpe (\d+)\b', 'con desventaja en pruebas, ataques y salvaciones de Destreza'), (r'(?i)\bdebilitad[oa] (\d+)\b', 'con desventaja en pruebas y ataques de Fuerza'),
-    (r'(?i)\b(?:anonadad|estupidizad|aturdid)[oa] mental (\d+)\b', 'con desventaja en pruebas de Inteligencia, Sabiduría y Carisma'), (r'(?i)\banonadad[oa] (\d+)\b', 'con desventaja en pruebas de Inteligencia, Sabiduría y Carisma'),
-    (r'(?i)\bindispuest[oa] (\d+)\b', 'Envenenado'), (r'(?i)\basustad[oa] (\d+)\b', 'Asustado'), (r'(?i)\blentificad[oa] (\d+)\b', 'Lento (pierde su Acción adicional)'),
-    (r'(?i)\bacelerad[oa]\b', 'con una acción extra limitada (como Prisa)'), (r'(?i)\bfatigad[oa]\b', 'con 1 nivel de Agotamiento'),
-    (r'(?i)\bdeslumbrad[oa]\b', 'Deslumbrado (desventaja en ataques y en Percepción con la vista)'), (r'(?i)\binmovilizad[oa]\b', 'con velocidad 0'),
-    (r'(?i)\bdrenad[oa] (\d+)\b', r'con sus PG máximos reducidos en \1 por nivel'), (r'(?i)\baturdid[oa] (\d+)\b', 'Aturdido'),
+    # Estados PF2e con escala/efectos propios: se conservan como tales y no se falsea su equivalencia D&D.
+    (r'(?i)\\btorpe (\\d+)\\b', r'Torpe de PF2e \\1'),
+    (r'(?i)\\bdebilitad[oa] (\\d+)\\b', r'Debilitado de PF2e \\1'),
+    (r'(?i)\\b(?:anonadad|estupidizad|aturdid)[oa] mental (\\d+)\\b', r'Anonadado de PF2e \\1'),
+    (r'(?i)\\banonadad[oa] (\\d+)\\b', r'Anonadado de PF2e \\1'),
+    (r'(?i)\\bindispuest[oa] (\\d+)\\b', r'Indispuesto de PF2e \\1'),
+    (r'(?i)\\basustad[oa] (\\d+)\\b', r'Asustado de PF2e \\1'),
+    (r'(?i)\\blentificad[oa] (\\d+)\\b', r'Ralentizado de PF2e \\1'),
+    (r'(?i)\\bacelerad[oa]\\b', 'Acelerado de PF2e'),
+    (r'(?i)\\bfatigad[oa]\\b', 'Fatigado de PF2e'),
+    (r'(?i)\\bdeslumbrad[oa]\\b', 'Deslumbrado de PF2e'),
+    (r'(?i)\\binmovilizad[oa]\\b', 'Inmovilizado (velocidad 0)'),
+    (r'(?i)\\bdrenad[oa] (\\d+)\\b', r'Drenado de PF2e \\1'),
+    (r'(?i)\\baturdid[oa] (\\d+)\\b', r'Aturdido de PF2e \\1'),
     (r'\bReflejos\b', 'Destreza'), (r'\bFortaleza\b', 'Constitución'), (r'\bVoluntad\b', 'Sabiduría'),
     (r'<span class="action-glyph">[^<]*</span>', ''), (r'\s+\.', '.'),
 ]
@@ -120,6 +128,8 @@ def nota(extra=None, texto='', adaptacion=None):
     if re.search(r'resistencia \d', texto): l.append('Resistencia N de PF2e: reduce N puntos de daño; no equivale a Resistencia de D&amp;D (que normalmente reduce el daño a la mitad).')
     if re.search(r'debilidad \d', texto): l.append('Debilidad N de PF2e: suma N puntos de daño; no equivale a Vulnerabilidad de D&amp;D (daño doble).')
     if re.search(r'especializaci[oó]n cr[ií]tica', texto): l.append('La especialización crítica de PF2e no se activa automáticamente con un crítico de D&amp;D; requiere una adaptación concreta.')
+    if re.search(r'(Torpe de PF2e|Debilitado de PF2e|Anonadado de PF2e|Indispuesto de PF2e|Asustado de PF2e|Ralentizado de PF2e|Acelerado de PF2e|Fatigado de PF2e|Deslumbrado de PF2e|Drenado de PF2e|Aturdido de PF2e)', texto, re.I):
+        l.append('Los estados con valor numérico de PF2e no son condiciones equivalentes de D&amp;D; su penalización, duración y acumulación requieren una adaptación específica y no se aplican automáticamente.')
     if adaptacion:
         if adaptacion.get('estado') == 'automatica':
             l.append('Foundry aplica automáticamente: ' + '; '.join(adaptacion.get('automaticos', [])) + '.')
