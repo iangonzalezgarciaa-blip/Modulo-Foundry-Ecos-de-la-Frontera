@@ -1,3 +1,10 @@
+## 3.91.3 — 2026-12-10
+
+- Se añaden dos casos manuales dedicados a la Sustitución física con señuelo y a Sustitución con trampa: intercambios válidos e inválidos, geometría de áreas, redirección, daño, salvación, Derribado, uso por Descanso Corto y renovación.
+- El cuaderno privado de Diagnóstico y pruebas permite registrar por separado ambos escenarios.
+- Los comandos de consola para diagnóstico, auditoría de ficha y registro de resultados quedan integrados en el generador de la guía, para que no desaparezcan al regenerar documentación.
+- No cambia el comportamiento de combate de la versión 3.91.2; este parche completa la cobertura documental y el registro de playtest.
+
 ## 3.91.2 — 2026-12-10
 
 - Sustitución intercambia la posición del personaje con una ficha señuelo marcada por el DM; ya no permite elegir una casilla vacía.
