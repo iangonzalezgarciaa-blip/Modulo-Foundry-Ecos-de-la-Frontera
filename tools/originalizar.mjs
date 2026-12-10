@@ -27,7 +27,7 @@ function recorrer(o){
  // Las etiquetas y referencias canónicas de Kekkei deben sobrevivir a la traducción de campaña.
  if(typeof o.kekkeiGenkai==="string"||Array.isArray(o.kekkeiGenkaiTags)||o.tipoKekkei==="kekkei-tota"||o.categoria==="Kekkei Mōra")return;
  for(const [k,v]of Object.entries(o)){
-  if(['acceso','flags','changes','origen','alias','kekkeiGenkai','kekkeiGenkaiTags','kekkeiId','tipoKekkei','medioKekkei','rangosKekkei','gradosKekkei','componentesKekkei','requisitosEtapa','canon','naturalezas','rangosEcos','gradosEcos'].includes(k))continue;
+  if(['acceso','flags','changes','origen','alias','kekkeiGenkai','kekkeiGenkaiTags','kekkeiId','tipoKekkei','medioKekkei','rangosKekkei','gradosKekkei','componentesKekkei','requisitosEtapa','canon','naturalezas','rangosEcos','gradosEcos','kekkeiTota','kekkeiMoraRelacionada'].includes(k))continue;
   if(typeof v==='string'&&!tecnicos.has(k))o[k]=reemplazar(v,extra);
   else if(v&&typeof v==='object')recorrer(v);
  }
