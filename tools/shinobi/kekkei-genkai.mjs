@@ -53,7 +53,15 @@ export const KEKKEI_TOTA = [
 ];
 
 export const KEKKEI_MORA_RELACIONADA = [
-  {id:"rinne-sharingan",canon:"Rinne Sharingan",nombre:"Ojo del Horizonte Quebrado (Rinne Sharingan · Kekkei Mōra)",categoria:"Kekkei Mōra",excluirDeGenkai:true}
+  {id:"all-killing-ash-bones",canon:"All-Killing Ash Bones",nombre:"Huesos de Ceniza Asesinos",categoria:"Kekkei Mōra",usuario:"Kaguya Ōtsutsuki",medio:"manga/anime",excluirDeGenkai:true},
+  {id:"amenominaka",canon:"Amenominaka",nombre:"Amenominaka",categoria:"Kekkei Mōra",usuario:"Kaguya Ōtsutsuki",medio:"manga/anime",excluirDeGenkai:true},
+  {id:"divine-deep-forest-emergence",canon:"Divine Deep Forest Emergence",nombre:"Emergencia del Bosque Profundo Divino",categoria:"Kekkei Mōra",usuario:"Kaguya Ōtsutsuki",medio:"manga/anime",excluirDeGenkai:true},
+  {id:"eighty-gods-vacuum-attack",canon:"Eighty Gods Vacuum Attack",nombre:"Ataque de Vacío de los Ochenta Dioses",categoria:"Kekkei Mōra",usuario:"Kaguya Ōtsutsuki",medio:"manga/anime",excluirDeGenkai:true},
+  {id:"expansive-truthseeker-orb",canon:"Expansive Truthseeker Orb",nombre:"Orbe Expansivo Buscador de la Verdad",categoria:"Kekkei Mōra",usuario:"Kaguya Ōtsutsuki",medio:"manga/anime",excluirDeGenkai:true},
+  {id:"infinite-tsukuyomi",canon:"Infinite Tsukuyomi",nombre:"Tsukuyomi Infinito",categoria:"Kekkei Mōra",usuario:"Kaguya Ōtsutsuki",medio:"manga/anime",excluirDeGenkai:true},
+  {id:"rabbit-hair-needle",canon:"Rabbit Hair Needle",nombre:"Aguja de Cabello de Conejo",categoria:"Kekkei Mōra",usuario:"Kaguya Ōtsutsuki",medio:"manga/anime",excluirDeGenkai:true},
+  {id:"rinne-sharingan",canon:"Rinne Sharingan",nombre:"Ojo del Horizonte Quebrado (Rinne Sharingan · Kekkei Mōra)",categoria:"Kekkei Mōra",usuario:"Kaguya Ōtsutsuki",medio:"manga/anime",excluirDeGenkai:true},
+  {id:"yomotsu-hirasaka",canon:"Yomotsu Hirasaka",nombre:"Yomotsu Hirasaka",categoria:"Kekkei Mōra",usuario:"Kaguya Ōtsutsuki",medio:"manga/anime",excluirDeGenkai:true}
 ];
 
 export const RANGOS_KEKKEI_GRADOS = Object.freeze([
@@ -133,7 +141,7 @@ export function registrarKekkeiGenkai(D){
       l.mirada=x.lineageId==="ikkra"&&x.id==="tensigan"?"ikkra":x.eyeId;
     }else if(x.lineageId)asegurarLinaje(D,x);
   }
-  // Rinne Sharingan se conserva como categoría Mōra relacionada, nunca como Genkai/Tōta.
+  // Las nueve facultades clasificadas como Kekkei Mōra se mantienen fuera de Genkai/Tōta; son poderes, no linajes.
   const nombresTradicion=["jinton"];
   D.tradicionesShinobi??=[];
   for(const id of nombresTradicion)if(!D.tradicionesShinobi.some(x=>x.id===id))
