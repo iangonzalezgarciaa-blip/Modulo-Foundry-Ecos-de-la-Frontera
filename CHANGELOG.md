@@ -1,4 +1,4 @@
-## 3.92.2 — 2026-12-10
+## 3.92.3 — 2026-12-10
 
 - **IWR PF2e por instancia tipada:** inmunidad → debilidad → resistencia en cada entrada de daño, no sobre la lista completa.
 - **Inmunidades directas:** adapta inmunidades pasivas a tipos de daño D&D equivalentes, categorías físicas/todo el daño cuando corresponden y condiciones ya mapeadas. Excepciones, predicados, críticos, precisión, materiales y efectos de veneno no representados por daño siguen manuales.
