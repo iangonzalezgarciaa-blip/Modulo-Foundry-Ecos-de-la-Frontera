@@ -35,6 +35,27 @@ test('3.90 · las vías de escape que solo nombran una característica piden acl
   assert.doesNotMatch(textoSalvacion, /no aclara si es una salvación o una prueba de característica/i);
 });
 
+test('3.90 · las 37 repeticiones de característica sin tipo o momento avisan al DM', () => {
+  const ids = ["forma-burbuja-trampa","ceniza-estallido","destello-lanza","hilo-hormiga","hilo-hilos-sombra","mirada-carmesi-sangre","mirada-aster-voluntad","pacto-abejas","pacto-jauria-tierra","pacto-estomago-sapo","quietud-puertas-dios","sangre-esporas","sello-cadenas-adamantinas","vasija-gyuki-tinta","vasija-shukaku-sello","velo-cuervos-sonados","velo-flauta-cautiva","forma-agua-adhesiva","forma-tierra-prision-absorbe","forma-tierra-rocas-cierre","hilo-totsuka","mirada-orbe-luna","sangre-varro-clematide","sangre-cristal-prision","sangre-magnetismo-oro","sello-madera-prision","sello-cinco-elementos","sello-madera-dragon","sello-madera-flores","sello-palabra-calabaza","sello-vasija-llamada","umbral-kamui-izquierdo","vasija-isobu-coral","vasija-arbol","pacto-serpientes-manos","pacto-insectos-esfera","quietud-materia-despierta"];
+  assert.equal(ids.length, 37);
+  for (const id of ids) {
+    const t = tid(id);
+    assert.ok(t, `existe ${id}`);
+    assert.match(
+      resolucionTexto(t),
+      /no aclara si es una salvación o una prueba de característica/i,
+      `${id}: la ficha señala la tirada de escape sin tipar`
+    );
+  }
+  for (const id of ['pulso-nervios-desorden','divino-seyra-nudo','divino-nerys-canto','velo-coro-sabio']) {
+    assert.doesNotMatch(
+      resolucionTexto(tid(id)),
+      /no aclara si es una salvación o una prueba de característica/i,
+      `${id}: el propio texto ya identifica la repetición como salvación`
+    );
+  }
+});
+
 test('3.67 · las abreviaturas sueltas dicen quién tira y qué', () => {
   assert.equal(textoClaro('SAB. Si falla, queda Asustada.'), 'El objetivo hace una salvación de Sabiduría. Si falla, queda Asustada.');
   assert.equal(textoClaro('CON: un sello por contacto.'), 'El objetivo hace una salvación de Constitución: un sello por contacto.');
