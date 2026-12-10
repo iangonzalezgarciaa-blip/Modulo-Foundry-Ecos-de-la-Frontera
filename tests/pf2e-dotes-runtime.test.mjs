@@ -29,8 +29,24 @@ import {
   aplicarDebilidadesPlanasPF2e,
   ID_DOTE_IMPROVISACION_NO_ENTRENADA_PF2E,
   VERSION_DATOS_PF2E,
-  VERSION_IMPORTADOR_PF2E
+  VERSION_IMPORTADOR_PF2E,
+  carpetaDe
 } from "../scripts/pf2e-dotes.js";
+
+test("3.93 · compendio PF2e presenta especie/linaje y linajes, no ascendencias", () => {
+  const doteEspecie = {
+    flags: { "ecos-frontera": { pf2e: { categoria: "ancestry", ascendencia: ["elf"], nivel: 1 } } }
+  };
+  const linaje = {
+    flags: { "ecos-frontera": { pf2e: { tipo: "herencia", versatil: false, ascendencia: "elf" } } }
+  };
+  const linajeVersatil = {
+    flags: { "ecos-frontera": { pf2e: { tipo: "herencia", versatil: true } } }
+  };
+  assert.deepEqual(carpetaDe("dotes", doteEspecie), ["De especie/linaje", "Elf"]);
+  assert.deepEqual(carpetaDe("razas", linaje), ["Linajes"]);
+  assert.deepEqual(carpetaDe("razas", linajeVersatil), ["Linajes versátiles"]);
+});
 
 const crearDote = (reglas, accionFuente = "passive") => ({
   _id: "pf2etest00000001",
