@@ -186,7 +186,7 @@ test("no asigna bonificadores ni competencia automática a habilidades PF2e sin 
   ];
   const r = cambiosReglasPF2e(reglas);
   assert.equal(r.cambios.length, 0);
-  assert.equal(r.pendientes.length, 4);
+  assert.equal(r.pendientes.length, 8);
   for (const nombre of ["Diplomacia", "Sociedad", "Ocultismo", "Latrocinio"]) {
     assert.ok(r.pendientes.some(p => p.includes(nombre)), nombre);
   }
