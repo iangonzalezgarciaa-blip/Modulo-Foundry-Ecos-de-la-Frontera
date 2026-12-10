@@ -32,6 +32,14 @@ export const paginaDeLinaje = id => buscarPaginaLinaje(todasLasPaginas(), id);
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
+/** Mensaje de ausencia de diario; los clanes mortales no se presentan como sangres divinas incompletas. */
+export function textoLinajeSinPagina(l) {
+  if (l?.id === "senju" || l?.kekkeiGenkai === "mokuton") {
+    return "Clan mortal asociado a Maethra como patrona, no como antepasada divina. Su Kekkei Genkai es Mokuton · Madera, combinación hereditaria de Agua y Tierra. No necesita una página en «Las sangres de los dioses». Las técnicas se aprenden por grados; el Modo Sabio y las culminaciones mantienen sus requisitos propios.";
+  }
+  return "Este linaje todavía no tiene una página en los diarios del mundo (busca la marca del linaje en «Las sangres de los dioses»).";
+}
+
 async function abrirPagina(p) {
   if (!p) return;
   const j = p.parent;
@@ -62,7 +70,7 @@ export async function ventanaLinaje(id, { D, resumen = "", pasos = [], actor = n
   </div>`;
   const botones = [];
   if (pagina) botones.push({ action: "diario", label: "Abrir su diario", icon: "fa-solid fa-book-open", default: true, callback: () => abrirPagina(pagina) });
-  else if (indice) botones.push({ action: "indice", label: "Abrir el índice de las sangres", icon: "fa-solid fa-book", callback: () => abrirPagina(indice) });
+  else if (indice && l?.id !== "senju" && l?.kekkeiGenkai !== "mokuton") botones.push({ action: "indice", label: "Abrir el índice de las sangres", icon: "fa-solid fa-book", callback: () => abrirPagina(indice) });
   botones.push({ action: "cerrar", label: "Cerrar", icon: "fa-solid fa-xmark", default: !pagina });
   return DialogV2.wait({
     id: "ecos-linaje-diario",
