@@ -1,3 +1,10 @@
+## 3.92.5 — 2026-12-10
+
+- **Dotes PF2e · Bonificadores tipados en habilidades:** adapta FlatModifier pasivos, numéricos y sin predicados de tipo circunstancia, estado y objeto para todas las pruebas de habilidad o habilidades con equivalencia directa.
+- **Acumulación PF2e:** por cada tipo se conserva el bono positivo más alto y la penalización más negativa; los tipos distintos se acumulan. El cálculo se hace al tirar y conserva los bonificadores nativos.
+- **Recalculo por ficha:** el beneficio se calcula desde las dotes presentes, deja de aplicarse al retirar la dote y evita duplicar el bono cuando se ejecutan hooks de tirada compatibles.
+- **Límites declarados:** competencia, habilidad/selector ambiguo, potencia, predicados, valores dinámicos y selectores de ataque/daño/CD permanecen pendientes; no se convierten en efectos permanentes.
+- **Runtime PF2e v20:** nueva adaptación, pruebas de acumulación, adquisición/retirada e idempotencia.
 ## 3.92.4 — 2026-12-10
 
 - Actualización automática de Ecos desde main (f1aef51): feat(squads): mostrar marca visual del líder. Consulta los commits incluidos para el detalle de los cambios.
