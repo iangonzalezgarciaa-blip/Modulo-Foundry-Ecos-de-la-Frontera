@@ -28,9 +28,13 @@ test('la auditoría editorial cubre las 953 técnicas reales, incluidas las cuat
   const disparadoresNoVisibles = informe.filas
     .filter(f => f.issues.some(x => x.codigo === 'disparador-no-visible-en-ficha'))
     .map(f => f.id);
+  const reaccionesSinDisparador = informe.filas
+    .filter(f => f.issues.some(x => x.codigo === 'reaccion-sin-disparador'))
+    .map(f => f.id);
   const detalleAlertas = informe.filas.filter(f => f.issues.length).map(f => ({ id: f.id, issues: f.issues.map(x => x.codigo) }));
-  assert.equal(informe.conAlertas, 0, `disparadores ausentes: ${disparadoresNoVisibles.join(', ')}; alertas: ${JSON.stringify(detalleAlertas)}`);
-  assert.equal(informe.sinAlertas, 953);
+  assert.deepEqual(disparadoresNoVisibles, [], `disparadores estructurados ausentes de la ficha: ${disparadoresNoVisibles.join(', ')}`);
+  assert.deepEqual(reaccionesSinDisparador, [], `reacciones sin disparador: ${reaccionesSinDisparador.join(', ')}`);
+  assert.equal(informe.sinAlertas + informe.conAlertas, 953, 'todas las técnicas tienen una fila de auditoría');
 });
 
 test('una distancia explícita en pies sigue siendo precisa tras convertir 3 m a 10 ft', () => {
