@@ -175,6 +175,9 @@ class TextAndPrerequisites(unittest.TestCase):
         self.assertTrue(any("Grados de éxito" in x for x in pendientes))
         self.assertTrue(any("Estado PF2e" in x for x in pendientes))
         self.assertTrue(any("Resistencia plana PF2e" in x for x in pendientes))
+        extra = C.detectar_mecanicas_textuales_pf2e("Puntos de foco y Mantener un conjuro.")
+        self.assertTrue(any("Recurso de foco" in x for x in extra))
+        self.assertTrue(any("Mantener un conjuro" in x for x in extra))
 
     def test_bonificadores_tipados_pf2e_no_pierden_su_tipo_en_la_redaccion(self):
         texto = C.nivelar("Bonificador +2 por circunstancia a Atletismo.")
