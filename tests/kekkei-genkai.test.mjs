@@ -5,6 +5,7 @@ import {
   RANGOS_KEKKEI_ECOS, RANGOS_KEKKEI_GRADOS,
   registrarKekkeiGenkai, vincularKekkeiTecnicas, TECNICAS_KEKKEI
 } from "../tools/shinobi/kekkei-genkai.mjs";
+import { accesoShinobi } from "../scripts/verbe-shinobi.js";
 
 test("inventario exhaustivo: 32 Kekkei Genkai distintas, una Tōta y Mōra separada", () => {
   assert.equal(KEKKEI_GENKAI.length, 32);
@@ -88,4 +89,38 @@ test("las técnicas de legado preexistentes se vinculan a herencias sin cambiar 
   assert.ok(get("escarcha-espejos").acceso.herencias.includes("Hielo (Hyōton)"));
   assert.ok(get("sangre-varro-sauce").acceso.herencias.includes("Shikotsumyaku"));
   assert.deepEqual(D.tecnicas.map(x=>x.id),["sangre-humo-cuerpo","forma-magma-corrosivo","cuerpo-magma-coraza","escarcha-espejos","sangre-varro-sauce"]);
+});
+
+
+test("Jinton exige la tradición, el hito y las tres naturalezas; no basta con la etiqueta", () => {
+  const meta={acceso:{tradicion:"jinton",hito:"jinton-maestro",naturalezas:["tierra","viento","fuego"]}};
+  const contexto={estado:{tradiciones:["jinton"],hitosShinobi:["jinton-maestro"]},naturalezas:["tierra","viento","fuego"],familiasSangre:[]};
+  assert.equal(accesoShinobi(meta,contexto).ok,true);
+  assert.equal(accesoShinobi(meta,{...contexto,naturalezas:["tierra","fuego"]}).ok,false);
+  assert.equal(accesoShinobi(meta,{...contexto,estado:{tradiciones:["jinton"],hitosShinobi:[]}}).ok,false);
+  assert.equal(accesoShinobi(meta,{...contexto,estado:{tradiciones:[],hitosShinobi:["jinton-maestro"]}}).ok,false);
+});
+
+test("Tenseigan queda como etapa del Byakugan/Ikkra con requisito de hito y no como segunda sangre", () => {
+  const D={linajes:[{id:"ikkra",nombre:"Ikkra",alias:"Ojo de vidrio",req:"Ojo de vidrio",herencia:"Ojo de vidrio"}],herencias:[],
+    miradas:[{id:"ikkra",nombre:"Ojo de vidrio",alias:"Ojo de vidrio",linaje:"ikkra",etapas:["I","II","III"],trazos:[3,5,8],niveles:[1,3,7]}],
+    tradicionesShinobi:[],hitosShinobi:[],combos:{},tecnicas:[]};
+  registrarKekkeiGenkai(D);
+  const eye=D.miradas.find(x=>x.id==="ikkra");
+  assert.match(eye.etapas[3],/Tenseigan/);
+  assert.deepEqual(eye.requisitosEtapa[4],{hito:"tensigan-despertar",ojo:{id:"ikkra",etapa:3}});
+  assert.equal(D.linajes.filter(x=>x.id==="ikkra").length,1);
+});
+
+test("la arcilla de Deidara es Hiden y no concede por sí sola la herencia Bakuton", () => {
+  const D={linajes:[{id:"detonacion",req:"Detonación"}],tecnicas:[
+    {id:"sangre-arcilla-c1",item:{flags:{"ecos-frontera":{verbe:{acceso:{herencia:"Detonación"}}}}}},
+    {id:"sangre-detonacion-contacto",item:{flags:{"ecos-frontera":{verbe:{acceso:{herencia:"Detonación"}}}}}}
+  ],tradicionesShinobi:[{id:"arcilla"}]};
+  vincularKekkeiTecnicas(D);
+  const clay=D.tecnicas[0].item.flags["ecos-frontera"].verbe;
+  const bakuton=D.tecnicas[1].item.flags["ecos-frontera"].verbe;
+  assert.equal(clay.acceso.tradicion,"arcilla");
+  assert.equal(clay.acceso.herencia,undefined);
+  assert.equal(bakuton.acceso.herencia,"Detonación");
 });
