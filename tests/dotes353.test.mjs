@@ -41,13 +41,13 @@ test('3.93 · correspondencias de especie D&D estrictas, sin inferir por fragmen
 
 test('3.93 · thri-kreen desbloquea familias de dotes de especie por nivel', () => {
   const raza = { identifier: 'thri-kreen', name: 'Thri-Kreen' };
-  assert.deepEqual(D.slugsAscendencia({ raza, nivel: 1 }), ['anadi']);
-  assert.deepEqual(D.slugsAscendencia({ raza, nivel: 4 }), ['anadi']);
-  assert.deepEqual(D.slugsAscendencia({ raza, nivel: 5 }), ['anadi', 'grippli']);
-  assert.deepEqual(D.slugsAscendencia({ raza, nivel: 9 }), ['anadi', 'grippli', 'lizardfolk']);
-  assert.deepEqual(D.slugsAscendencia({ raza, nivel: 13 }), ['anadi', 'grippli', 'lizardfolk', 'vishkanya']);
-  assert.deepEqual(D.slugsAscendencia({ raza, nivel: 17 }), ['anadi', 'grippli', 'lizardfolk', 'vishkanya', 'kashrishi']);
-  assert.deepEqual(D.slugsAscendencia({ raza: { identifier: '', name: 'Thri-Kreen' }, nivel: 5 }), ['anadi', 'grippli']);
+  assert.deepEqual(D.slugsAscendencia({ raza, nivel: 1 }), ['anadi', 'kholo']);
+  assert.deepEqual(D.slugsAscendencia({ raza, nivel: 4 }), ['anadi', 'kholo']);
+  assert.deepEqual(D.slugsAscendencia({ raza, nivel: 5 }), ['anadi', 'kholo', 'grippli']);
+  assert.deepEqual(D.slugsAscendencia({ raza, nivel: 9 }), ['anadi', 'kholo', 'grippli', 'lizardfolk']);
+  assert.deepEqual(D.slugsAscendencia({ raza, nivel: 13 }), ['anadi', 'kholo', 'grippli', 'lizardfolk', 'vishkanya']);
+  assert.deepEqual(D.slugsAscendencia({ raza, nivel: 17 }), ['anadi', 'kholo', 'grippli', 'lizardfolk', 'vishkanya', 'kashrishi']);
+  assert.deepEqual(D.slugsAscendencia({ raza: { identifier: '', name: 'Thri-Kreen' }, nivel: 5 }), ['anadi', 'kholo', 'grippli']);
 });
 
 test('3.53 · requisitos: competencia, pericia, nivel, característica y dotes previas', () => {
