@@ -605,7 +605,7 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
         : "Foundry aplica automáticamente: " + motor.automaticos.join("; ") + ". ")
       : "Foundry no aplica automáticamente el beneficio mecánico de esta dote. El DM debe resolverla según la descripción adaptada. ";
     clon.system.description.value = descripcion.replace(
-      /Foundry (?:aplica automáticamente(?::| solo:)[\s\S]*?\. ?|no aplica automáticamente el beneficio mecánico de esta dote\.[\s\S]*?\. ?)(?=La automatización indicada)/,
+      /Foundry (?:aplica automáticamente(?::| solo:)[\s\S]*?\. ?|no aplica automáticamente el beneficio mecánico de esta dote\.[\s\S]*?)(?=La automatización indicada)/,
       estado
     );
   }
