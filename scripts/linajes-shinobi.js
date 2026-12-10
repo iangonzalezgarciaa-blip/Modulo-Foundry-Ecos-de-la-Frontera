@@ -71,3 +71,15 @@ export function asegurarHerenciaSenju(catalogo) {
 
   return true;
 }
+
+
+/** Visibilidad de una técnica de sangre para el portador cuyo requisito hereditario coincide. */
+export function tecnicaSanguineaVisible(tec, requisito) {
+  if (!requisito) return false;
+  const acceso = tec?.acceso ?? tec?.item?.flags?.[MOD]?.verbe?.acceso ?? {};
+  const herencias = [
+    ...(Array.isArray(acceso.herencias) ? acceso.herencias : []),
+    ...(acceso.herencia ? [acceso.herencia] : [])
+  ];
+  return herencias.includes(requisito) || tec?.req === requisito;
+}
