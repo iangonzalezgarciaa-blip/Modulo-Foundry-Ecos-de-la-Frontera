@@ -11,6 +11,23 @@ const D = readCatalog();
 const activas = D.tecnicas.filter(t => !t.retirada);
 const tid = id => D.tecnicas.find(t => t.id === id);
 
+test('3.90 · las vías de escape que solo nombran una característica piden aclaración al DM', () => {
+  const textoCristal = resolucionTexto(tid('sangre-cristal-prision'));
+  assert.match(textoCristal, /no aclara si es una salvación o una prueba de característica/i);
+  assert.match(textoCristal, /no precisa si se intenta al inicio o al final del turno/i);
+  assert.match(textoCristal, /el DM debe confirmar el tipo de tirada y si consume una acción/i);
+
+  const textoBurbuja = resolucionTexto(tid('forma-burbuja-trampa'));
+  assert.match(textoBurbuja, /no aclara si es una salvación o una prueba de característica/i);
+  assert.match(textoBurbuja, /el momento de la repetición está indicado en la descripción/i);
+
+  const textoPacto = resolucionTexto(tid('pacto-serpientes-manos'));
+  assert.match(textoPacto, /no precisa si se intenta al inicio o al final del turno/i);
+
+  const textoSalvacion = resolucionTexto(tid('hilo-ata'));
+  assert.doesNotMatch(textoSalvacion, /no aclara si es una salvación o una prueba de característica/i);
+});
+
 test('3.67 · las abreviaturas sueltas dicen quién tira y qué', () => {
   assert.equal(textoClaro('SAB. Si falla, queda Asustada.'), 'El objetivo hace una salvación de Sabiduría. Si falla, queda Asustada.');
   assert.equal(textoClaro('CON: un sello por contacto.'), 'El objetivo hace una salvación de Constitución: un sello por contacto.');
