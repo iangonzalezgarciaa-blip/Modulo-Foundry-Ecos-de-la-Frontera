@@ -58,6 +58,16 @@ test("el catálogo tiene técnicas activas de grado 0–1 en las trece ramas", (
   assert.equal(clasificacion.fuera, true);
 });
 
+test("reconoce verbos concretos de trabajo con tierra, fuego y correas fuera de combate", () => {
+  for (const texto of [
+    "Cavas tierra suelta para abrir una zanja.",
+    "Apaga los fuegos abiertos de un campamento.",
+    "Corta correas y costuras de un bulto."
+  ]) {
+    const resultado = clasificarTecnica({ texto });
+    assert.equal(resultado.fuera, true, texto);
+  }
+});
 test("la auditoría reconoce la segunda lectura táctica aplicada al catálogo efectivo",()=>{
   const D=readCatalog();
   aplicarDobleUso(D);
