@@ -14,6 +14,8 @@ test("Senju se incorpora como herencia de clan y no como sangre divina", () => {
   assert.equal(linaje.req, "Senju");
   assert.equal(linaje.herencia, "Senju");
   assert.equal(linaje.jerarquia, undefined);
+  assert.equal(linaje.familia, undefined);
+  assert.deepEqual(herencia.nats, ["madera"]);
   assert.equal(linaje.deidadAsociada, "maethra");
   assert.equal(linaje.kekkeiGenkai, "mokuton");
   assert.deepEqual(linaje.nats, ["madera"]);
