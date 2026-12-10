@@ -13,6 +13,8 @@ test('las 778 técnicas anteriores conservan sus reglas estructuradas e identifi
  Object.assign(corregidas,Object.fromEntries(D.tecnicas.filter(t=>t.rupturaAuto&&!corregidas[t.id]).map(t=>[t.id,[`3.30: re-nivelado táctico (dados ×0,7 y ${t.rupturaAuto.tipo})`]])));
  // 3.32: las que reciben un efecto propio (se pone en quien la usa) también quedan registradas.
  Object.assign(corregidas,Object.fromEntries(D.tecnicas.filter(t=>!corregidas[t.id]&&t.item.effects?.some(e=>e.flags?.['ecos-frontera']?.verbe?.propio)).map(t=>[t.id,['3.32: efecto propio automático']])));
+ // 3.89: regeneraciones por turno ahora generan el Active Effect de actor que necesita el hook de inicio de turno.
+ Object.assign(corregidas,Object.fromEntries(['pulso-creacion-renovacion','pulso-renovacion-centenar','vasija-regeneracion'].map(id=>[id,['3.89: añadir el efecto regenera por turno al usar; antes la opción regenera no creaba ActiveEffect.']])));
  // 3.39 (regla del autor): los trucos de daño de grado 0 cuestan 1 Verbe en el catálogo.
  Object.assign(corregidas,Object.fromEntries(D.tecnicas.filter(t=>!corregidas[t.id]&&Number(t.g)===0&&Number(t.costo)===1&&/\d+d\d+/.test(String(t.dmg??''))).map(t=>[t.id,['3.39: daño cuesta al menos 1 Verbe']])));
  // 3.61 en adelante (pedidos del autor): cada técnica cambiada a propósito lleva su motivo en `cambios`.
