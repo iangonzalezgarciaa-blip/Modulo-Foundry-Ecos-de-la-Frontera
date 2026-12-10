@@ -1,3 +1,10 @@
+## 3.92.10 — 2026-12-10
+
+- **Bienvenida del Verbe:** el primer recorrido del jugador explica que existen ramas ocultas, cómo abrir las ramas normales, qué accesos dependen de historia y cuántas ramas permite cada etapa.
+- **Cuerpo despierto III:** automatiza una repetición voluntaria de una salvación de Constitución fallida, una vez por Descanso Largo. Repite el objeto de tirada original, respeta sus modificadores y devuelve el nuevo resultado; el uso solo se consume al aceptar y no se renueva con un Descanso Corto.
+- **Auditoría de dotes 1–10:** contrasta coste, requisitos, clasificación, efecto y automatización real; deja documentados los elementos de campaña que no tienen equivalencia directa en Naruto y las dudas de redacción que no deben resolverse por inferencia.
+- **Regresión:** añade pruebas para el aviso de ramas ocultas, la repetición de Cuerpo despierto III, el límite por descanso y la conservación de tiradas adicionales.
+
 ## 3.92.9 — 2026-12-10
 
 - **Dotes PF2e · DamageDice:** automatiza dados adicionales estáticos e incondicionales cuyo selector es `strike-damage`, integrándolos en el flujo de daño de los ataques dnd5e.

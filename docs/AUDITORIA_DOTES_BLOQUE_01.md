@@ -1,7 +1,7 @@
 # Auditoría del Verbe · menú inicial y dotes 1–10
 
 **Rama de trabajo:** `audit/verbe-onboarding-bloque-01`  
-**Base:** `main` · paquete consultado 3.92.9  
+**Base:** `main` en 3.92.9 · versión de entrega preparada: 3.92.10  
 **Alcance de esta pasada:** primera pantalla del jugador y las diez primeras dotes de la tabla `docs/DOTES_DONES_Y_ENTRENADAS.md`.
 
 ## 1. Menú inicial: ramas ocultas
@@ -24,6 +24,20 @@ También se explica el límite por etapa: Aprendiz 1 rama, Practicante 2, Inicia
 ## 2. Dotes revisadas
 
 Se contrastaron nombre, categoría, coste, requisitos, texto, datos estructurados y adaptador de Foundry. «Automática» solo se marca cuando se encontró una ruta de código que aplica el efecto; no se infiere a partir del texto de la dote.
+
+## Fidelidad a Naruto: distinguir inspiración de canon
+
+Estas diez dotes no son diez jutsu del manga/anime. Son, en su mayoría, reglas de progresión, recuperación y resistencia propias de esta campaña. Para mantener la fidelidad sin inventar equivalencias, la revisión las clasifica así:
+
+| Dote | Relación con Naruto |
+|---|---|
+| Control por instinto | La idea de control intuitivo del chakra encaja con el entrenamiento shinobi, pero el cambio de Sabiduría es una regla de juego del Verbe; no se presenta como un jutsu canónico. |
+| Ascensión mítica / trascendente | Son hitos de progresión de Nimerios que abren grados excepcionales. No equivalen por sí solos al Modo Sabio, al Rikudō ni a una transformación concreta de un personaje. |
+| Aliento del Verbe I–III | Recuperación de un recurso propio de la campaña. Puede evocar respiración, concentración y recuperación de chakra, pero el gasto de Dados de Golpe y su presupuesto son mecánicas D&D/Verbe, no una regla literal de Naruto. |
+| Cuerpo despierto I–III | Representa resistencia física y capacidad de soportar el sobreesfuerzo. La ficha no declara que abra los Ocho Cerrojos; no se le atribuyen las técnicas, riesgos ni multiplicadores de las Ocho Puertas por semejanza de nombre. |
+| Moneda al Verbe | Es una regla de economía y destino propia de la campaña. No tiene una equivalencia narrativa directa en Naruto. |
+
+**Criterio para los siguientes tramos:** cuando una técnica o dote tenga una referencia verificable (nombre, usuario, naturaleza, condición o escena), se contrastará con esa referencia. Cuando sea una regla original de la campaña, se dirá que es original y se evaluará por coherencia con el mundo y el sistema; no se le inventará un origen canónico.
 
 | # | Dote | Coste / acceso | Resultado de la revisión |
 |---:|---|---|---|

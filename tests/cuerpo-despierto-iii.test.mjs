@@ -24,7 +24,7 @@ test('Cuerpo despierto III devuelve la nueva tirada, consume un uso y lo renueva
   const originalConfirm = foundry.applications.api.DialogV2.confirm;
   let confirmaciones = 0;
   foundry.applications.api.DialogV2.confirm = async () => { confirmaciones++; return true; };
-  MockActor.prototype.rollSavingThrow = async function () { return [this.rollActual]; };
+  MockActor.prototype.rollSavingThrow = async function () { return Array.isArray(this.rollActual) ? this.rollActual : [this.rollActual]; };
 
   try {
     assert.equal(V.instalarRepeticionCuerpoDespiertoIII(), true);
@@ -39,10 +39,12 @@ test('Cuerpo despierto III devuelve la nueva tirada, consume un uso y lo renueva
       options: { target: 14, rollMode: 'publicroll' },
       reroll: async () => repetida
     };
-    actor.rollActual = fallida;
+    const tiradaAdicional = { total: 12, options: { target: 14 } };
+    actor.rollActual = [fallida, tiradaAdicional];
 
     let resultado = await actor.rollSavingThrow({ ability: 'con', target: 14 });
     assert.equal(resultado[0], repetida, 'el sistema recibe el resultado repetido, no el fallo inicial');
+    assert.equal(resultado[1], tiradaAdicional, 'se conservan las tiradas adicionales del mismo proceso');
     assert.equal(confirmaciones, 1);
     assert.equal(V.estado(actor).usosDote[ID], true);
     assert.match(messages.at(-1).content, /Se usa este resultado/);
