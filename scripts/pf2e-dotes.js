@@ -15,7 +15,7 @@ export const PACKS = {
 };
 // Incrementar VERSION_IMPORTADOR_PF2E para forzar la reimportación en la siguiente actualización del módulo.
 export const VERSION_DATOS_PF2E = 3;
-export const VERSION_IMPORTADOR_PF2E = 7;
+export const VERSION_IMPORTADOR_PF2E = 8;
 const VERSION_IMPORTADOR = VERSION_IMPORTADOR_PF2E;
 const VERSION_DATOS = VERSION_DATOS_PF2E;
 const CATEGORIA = { general: "Generales", skill: "De habilidad", ancestry: "De ascendencia", class: "De clase" };
@@ -238,16 +238,17 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
         continue;
       }
       const rango = numeroPF2e(regla.range);
-      if (rango === null || rango <= 0) {
-        pendiente("Visión en la oscuridad PF2e sin alcance explícito: D&D exige definir un alcance concreto.");
-        continue;
-      }
+      const rangoExplicito = rango !== null && rango > 0;
+      const pies = rangoExplicito ? rango : 60;
       const { mayor } = versionSistemaDnd5e(versionDnd5e);
       const ruta = mayor >= 6
         ? "system.attributes.senses.ranges.darkvision"
         : "system.attributes.senses.darkvision";
-      sumar(ruta, 4, rango);
-      automaticos.push("Visión en la oscuridad " + rango + " pies");
+      sumar(ruta, 4, pies);
+      automaticos.push("Visión en la oscuridad " + pies + " pies" + (rangoExplicito ? "" : " (adaptación estándar D&D)"));
+      if (!rangoExplicito) {
+        pendiente("PF2e no indica un alcance numérico para esta visión en la oscuridad; Ecos adopta 60 pies como estándar D&D 5e. El DM puede ajustar el alcance según la especie y la campaña.");
+      }
       pendiente("La ficha registra la visión en la oscuridad, pero la configuración de visión del token debe comprobarse en Foundry.");
       continue;
     }
