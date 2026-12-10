@@ -2040,14 +2040,31 @@ async function tirarOficio(actor, prueba, cd, extras, { ventaja = false, flavor 
   const config = { target: cd, rolls: [{ parts, data }] };
   if (ventaja) config.advantage = true;
   const dialog = { configure: false };
-  // sinSoul: la jornada tiene su propio aviso de Moneda Antigua (no se ofrece dos veces).
+  // sinSoul evita el aviso genérico duplicado: este flujo pregunta aquí, tras cada d20 de oficio.
   const message = { data: { flavor, flags: { [MOD]: { sinSoul: true } } } };
-  let rolls;
-  if (prueba.tipo === "skill") rolls = await sistema.tirarHabilidad(actor, prueba.k, config, dialog, message);
-  else if ((prueba.tipo === "tool") && prueba.tiene) rolls = await actor.rollToolCheck({ ...config, tool: prueba.k }, dialog, message);
-  else rolls = await sistema.tirarCaracteristica(actor, prueba.habil ?? prueba.k, config, dialog, message);
-  const roll = rolls?.[0];
+  const tirar = async sufijo => {
+    const msg = sufijo ? { data: { flavor: `${flavor} · ${sufijo}`, flags: { [MOD]: { sinSoul: true } } } } : message;
+    if (prueba.tipo === "skill") return await sistema.tirarHabilidad(actor, prueba.k, config, dialog, msg);
+    if ((prueba.tipo === "tool") && prueba.tiene) return await actor.rollToolCheck({ ...config, tool: prueba.k }, dialog, msg);
+    return await sistema.tirarCaracteristica(actor, prueba.habil ?? prueba.k, config, dialog, msg);
+  };
+  let roll = (await tirar(""))?.[0];
   if (!roll) return null;
+  // El modo voluntario pregunta incluso ante un éxito. Cada repetición vuelve a ser una tirada futura
+  // y vuelve a ofrecer la decisión; si no puede generarse, se devuelve la moneda y se conserva el resultado.
+  if (soulAutoReroll(actor) && esPJ(actor) && actor.isOwner) {
+    while (roll && soulCoins(actor) > 0) {
+      if (!(await ofrecerSoulCoin(actor, `Jornada de oficio (${prueba.etiqueta}): <b>${roll.total}</b> contra CD ${cd}. ¿Quieres gastar una Moneda Antigua para buscar otro resultado, aunque este ya sea un éxito?`))) break;
+      const antes = roll;
+      const otra = (await tirar("Moneda Antigua"))?.[0];
+      if (!otra) {
+        await anadirMonedaAntigua(actor, 1);
+        roll = antes;
+        break;
+      }
+      roll = otra;
+    }
+  }
   const nat = roll.d20?.total ?? roll.dice?.[0]?.total ?? 0;
   return { roll, total: roll.total, nat };
 }
@@ -2873,8 +2890,9 @@ async function hacerJornada(actor, f) {
     if (!t) return;
     res = resultadoJornada(t.total, t.nat, E.cd);
   }
-  // Monedas Antiguas: cada tirada mala (o con 1 natural) se puede repetir gastando una.
-  while ((!RESULTADOS[res].exito || (t.nat === 1)) && (soulCoins(actor) > 0)) {
+  // Sin el modo voluntario se conserva la regla histórica: fallo o 1 natural.
+  // Con el modo voluntario, tirarOficio ya pregunta tras cada d20, sea éxito o fallo.
+  while (!soulAutoReroll(actor) && (!RESULTADOS[res].exito || (t.nat === 1)) && (soulCoins(actor) > 0)) {
     if (!(await ofrecerSoulCoin(actor, `${C.prueba.etiqueta}: <b>${t.total}</b>${t.nat === 1 ? " (1 natural)" : ""} contra CD ${E.cd}. Sale <b>${RESULTADOS[res].nombre}</b>.`))) break;
     L.push(`Gasta una <b>Moneda Antigua</b> y repite la tirada (había sacado ${t.total}, ${RESULTADOS[res].nombre}).`);
     t = await tirarOficio(actor, C.prueba, E.cd, extras, { ventaja, flavor: `${flavor} · Moneda Antigua` });
