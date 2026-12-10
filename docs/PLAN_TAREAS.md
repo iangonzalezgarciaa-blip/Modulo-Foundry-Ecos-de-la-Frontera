@@ -415,3 +415,12 @@ Estas tareas quedan en cola y **no forman parte de la implementación actual de 
 ## Proyecto nuevo · Cobertura completa de herencias Naruto/Boruto
 
 - [ ] **NARUTO-KG · Inventariar e implementar todas las Kekkei Genkai y Kekkei Tōta.** Fuente de trabajo: `docs/INVENTARIO_KEKKE_NARUTO.md`. Incluir manga, Boruto, anime, películas, novelas y videojuegos, etiquetando cada origen. Crear registros separados de linaje/herencia, progresión y técnicas; distinguir dōjutsu, fusiones de naturaleza y capacidades corporales. Mantener Kekkei Mōra separada y no convertir Hiden ni técnicas aprendibles en linajes. El único Kekkei Tōta confirmado en el inventario inicial es Jinton. No alterar los 21 legados originales de Nimerios ni reasignar automáticamente compras o personajes existentes. Implementar por lotes con pruebas de acceso, progresión, migración, ausencia de duplicados y validación del catálogo. Cada entrega de código que cambie versión debe completar el procedimiento de Release de `AGENTS.md`; el inventario documental no crea una versión. **Estado: inventario inicial creado; auditoría de cobertura e implementación pendientes.**
+
+## KKG-NARUTO · Auditoría de herencias Naruto
+
+- [x] **Inventario y categorías:** 32 Kekkei Genkai, una Kekkei Tōta y nueve facultades Kekkei Mōra separadas; origen multimedia identificado y sin afirmar que todas sean manga-canon.
+- [x] **Equivalencias Nimerios:** conservar IDs existentes (Aster, Ikkra, Orbe, Senju, Varro y otros); añadir etiquetas canónicas sin duplicar linajes.
+- [x] **Progresión:** rangos 1/5/11/16/20, techos de grado 1/3/5/8/11, etapas oculares y requisitos narrativos.
+- [x] **Accesos:** verificar naturalezas documentadas, accesos Hiden y requisitos de herencia; no asignar poderes Mōra como linajes.
+- [x] **Pruebas:** catálogo, idempotencia, integridad de técnicas preexistentes, huella estructural y regeneración del repertorio.
+- [ ] **Prueba en mundo Foundry del usuario:** validar visualmente una ficha por cada tipo de ojo/linaje y una técnica Tōta con personajes de prueba; requiere abrir una instalación/world de Foundry, no simulado por CI.
