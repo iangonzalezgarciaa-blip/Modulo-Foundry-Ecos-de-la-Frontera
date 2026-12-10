@@ -32,6 +32,12 @@ def docs(pack):
     for k, v in leer_pack(os.path.join(PF, pack)).items():
         if k.startswith(b'!items!'): out.append(json.loads(v))
     return out
+def carpeta_salida(data=None):
+    """Crea y devuelve la carpeta de JSON que el importador de Foundry espera."""
+    destino = os.path.join(data or DATA, 'ecos-pf2e')
+    os.makedirs(destino, exist_ok=True)
+    return destino
+
 def trad(nombre):
     try: return json.load(open(os.path.join(ES, nombre), encoding='utf-8')).get('entries', {})
     except FileNotFoundError: return {}
@@ -584,8 +590,7 @@ def main():
         it, m = objeto(e, es_e, ya_obj)
         if it: objetos.append(it)
         else: motivos['objeto: ' + m] += 1
-    salida = os.path.join(DATA, 'ecos-pf2e')
-    os.makedirs(salida, exist_ok=True)
+    salida = carpeta_salida()
     def guardar(nombre, clave, lista):
         h = hashlib.sha256(json.dumps(lista, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
         destino = os.path.join(salida, nombre)
