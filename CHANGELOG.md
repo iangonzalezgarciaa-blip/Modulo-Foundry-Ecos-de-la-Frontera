@@ -1,3 +1,11 @@
+## 3.92.9 — 2026-12-10
+
+- **Dotes PF2e · DamageDice:** automatiza dados adicionales estáticos e incondicionales cuyo selector es `strike-damage`, integrándolos en el flujo de daño de los ataques dnd5e.
+- **Daño tipado:** respeta los tipos con equivalencia D&D; cuando PF2e no especifica tipo, hereda el tipo físico principal del ataque. Los dados siguen las reglas nativas de daño crítico D&D cuando la regla PF2e usa el comportamiento por defecto.
+- **Adquisición y retirada:** los dados extra se leen desde las dotes que conserva el actor en cada tirada; no modifican permanentemente el arma y desaparecen al retirar la dote.
+- **Límites explícitos:** DamageDice con predicados, fórmulas dinámicas, condiciones de crítico especiales, override, tags, daño persistente/splash o selectores ajenos a Strike quedan pendientes. La categoría PF2e de precisión conserva el daño numérico, pero queda señalada porque D&D no tiene una categoría de precisión equivalente.
+- **Runtime PF2e v22:** añade tests de adaptación, aplicación al ataque, herencia de tipo, idempotencia y exclusiones; conserva las funciones de runtime v21.
+
 ## 3.92.8 — 2026-12-10
 
 - Actualización automática de Ecos desde main (c3d5bba): feat(combat): clasificacion masiva y contador de experiencia en vivo. Consulta los commits incluidos para el detalle de los cambios.
