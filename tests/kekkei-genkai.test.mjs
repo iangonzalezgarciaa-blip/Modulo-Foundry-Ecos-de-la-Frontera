@@ -34,6 +34,8 @@ test("las 32 entradas tienen linaje/herencia, etiquetas canónicas y ambas progr
 
 test("rangos de fuerza del addon y grados Verbe no se confunden con los rangos canónicos E–S", () => {
   assert.deepEqual(RANGOS_KEKKEI_ECOS.map(x => x.fuerza), ["rastro", "debil", "media", "plena", "plena"]);
+  assert.deepEqual(RANGOS_KEKKEI_ECOS.map(x => x.nivel), [1,5,11,16,20]);
+  assert.deepEqual(RANGOS_KEKKEI_ECOS.map(x => x.gradoMaximo), [1,3,5,8,11]);
   assert.deepEqual(RANGOS_KEKKEI_GRADOS.map(x => x.grado), Array.from({length:12},(_,i)=>i));
   assert.deepEqual(RANGOS_KEKKEI_GRADOS.map(x => x.nivel), [1,1,3,5,7,9,11,13,16,18,19,20]);
   assert.ok(TECNICAS_KEKKEI.every(x => Number.isInteger(x.g) && x.g >= 0 && x.g <= 11));
