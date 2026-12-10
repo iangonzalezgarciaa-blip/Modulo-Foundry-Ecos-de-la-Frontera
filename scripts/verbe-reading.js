@@ -47,7 +47,7 @@ export function resolucionTexto(t){
    && !actos.some(x=>x.type==='save');
  const salvacionesRepetidas=/\b(?:repite|repetir)\b/i.test(narracion)&&/\bsalvaci[oó]n\b/i.test(narracion)
    || patronTiempo.test(narracion)&&/\bsalvaci[oó]n\b/i.test(narracion);
- const verboCuracion=/\b(?:cura|curan|curación|recupera|recuperas|recuperan|regenera|regeneras|regeneran|restaura|restauras|restauran)\b/i;
+ const verboCuracion=/\b(?:cura|curan|curación|recupera|recuperas|recuperan|regenera|regeneras|regeneran|regeneración|restaura|restauras|restauran)\b/i;
  const destinoCuracion=/\b(?:PG|puntos de vida|puntos de golpe|vida|salud)\b/i;
  const curacionRecurrente=clausulas.some(s=>patronTiempo.test(s)&&verboCuracion.test(s)&&destinoCuracion.test(s));
  const efectos=Array.from(t.item?.effects?.contents??t.item?.effects??[]);
