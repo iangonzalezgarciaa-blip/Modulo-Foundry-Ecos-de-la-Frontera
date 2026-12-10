@@ -25,7 +25,7 @@ const tecnicos=new Set(['id','_id','identifier','previa','key','value','modo','g
 function recorrer(o){
  if(!o||typeof o!=='object')return;
  for(const [k,v]of Object.entries(o)){
-  if(['acceso','flags','changes','origen','alias','kekkeiNaruto'].includes(k))continue;
+  if(['acceso','flags','changes','origen','alias','kekkeiNaruto','kekkeiGenkai','kekkeiTota','kekkeiMoraRelacionada'].includes(k))continue;
   if(typeof v==='string'&&!tecnicos.has(k))o[k]=reemplazar(v,extra);
   else if(v&&typeof v==='object')recorrer(v);
  }
@@ -46,7 +46,7 @@ for(const e of D.kekkeiNaruto?.genkai??[]){
  if(!e.miradaId)continue;
  const m=D.miradas.find(x=>x.id===e.miradaId);if(!m)continue;
  if(e.esEtapa){
-  const i=e.id==='mangekyo'?3:-1;
+  const i=(e.id==='mangekyo'||e.id==='tensigan')?3:-1;
   if(i>=0&&m.etapas?.[i]&&!m.etapas[i].includes(e.tag))m.etapas[i]+=' ('+e.tag+')';
  }else if(!String(m.nombre).includes(e.tag))m.nombre+=' ('+e.tag+')';
 }
