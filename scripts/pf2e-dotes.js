@@ -755,7 +755,7 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
   const pendiente = mensaje => pendientes.push(mensaje);
 
   if (!Array.isArray(reglas) || reglas.length === 0) {
-    return { cambios: [], automaticos, pendientes: ["La fuente no contiene Rule Elements que se puedan automatizar con seguridad."], strikes, curacionRapida, improvisacionNoEntrenada, resistenciasPF2e, debilidadesPF2e, inmunidadesPF2e, modificadoresTipadosHabilidadPF2e, notasHabilidadPF2e };
+    return { cambios: [], automaticos, pendientes: ["La fuente no contiene Rule Elements que se puedan automatizar con seguridad."], strikes, curacionRapida, improvisacionNoEntrenada, resistenciasPF2e, debilidadesPF2e, inmunidadesPF2e, modificadoresTipadosHabilidadPF2e, notasHabilidadPF2e, dadosDanoAtaquePF2e };
   }
 
   for (const regla of reglas) {
