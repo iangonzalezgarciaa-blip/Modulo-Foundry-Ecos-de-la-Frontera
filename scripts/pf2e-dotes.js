@@ -647,7 +647,6 @@ async function procesarCuracionRapidaPF2e(combate) {
   }
 }
 
-/** La carpeta de cada documento dentro de su compendio. Puro. */
 /** Suma la curación rápida concedida por las dotes PF2e adaptadas que lleva el actor. */
 export function totalCuracionRapidaPF2e(items) {
   let total = 0;
@@ -681,6 +680,7 @@ export function claveTurnoCuracionRapidaPF2e(combate) {
   return `${combate.id ?? "combate"}:${ronda}:${turno}:${combatiente.id}`;
 }
 
+/** La carpeta de cada documento dentro de su compendio. Puro. */
 export function carpetaDe(tipo, doc) {
   const f = doc?.flags?.[MOD]?.pf2e ?? {};
   if (tipo === "dotes") {
@@ -746,7 +746,7 @@ export async function importarPF2e(tipo, { forzar = false, avisar = true } = {})
     console.table(resumenAdaptacion);
     console.info(`${MOD} | PF2e: dotes ${resumenAdaptacion.total} · automáticas ${resumenAdaptacion.automatica} · parciales ${resumenAdaptacion.parcial} · manuales ${resumenAdaptacion.manual} · ataques naturales ${resumenAdaptacion.ataquesNaturales} · dotes con curación rápida ${resumenAdaptacion.dotesConCuracionRapida}`);
     if (avisar) ui.notifications.info(
-      `PF2e: ${resumenAdaptacion.automatica} dotes automáticas, ${resumenAdaptacion.parcial} parciales y ${resumenAdaptacion.manual} manuales; ${resumenAdaptacion.ataquesNaturales} ataques naturales adaptados.`
+      `PF2e: ${resumenAdaptacion.automatica} dotes automáticas, ${resumenAdaptacion.parcial} parciales y ${resumenAdaptacion.manual} manuales; ${resumenAdaptacion.ataquesNaturales} ataques naturales y ${resumenAdaptacion.dotesConCuracionRapida} dotes con curación rápida.`
     );
   }
   if (avisar) ui.notifications.info(`Ecos: ${datos.total} en «${P.label}».`);
