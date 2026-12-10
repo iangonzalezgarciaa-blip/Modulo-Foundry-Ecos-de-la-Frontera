@@ -1,3 +1,10 @@
+## 3.90.0 — 2026-12-10
+
+- **Lectura semántica de técnicas:** los golpes que usan el ataque del arma se presentan como ataques manuales, el daño sin tirada se identifica como daño automático y las reacciones informativas dejan de aparecer como defensas. Las instrucciones de resolución explican cuándo debe tirar el jugador y cuándo interviene el DM.
+- **Tres puntas:** se aclara la asignación de los tres proyectiles entre uno, dos o tres objetivos y se indica expresamente que el reparto del daño entre varios objetivos requiere resolución manual, porque la actividad nativa de la ficha aplica el daño conjunto a un solo blanco.
+- **Selección múltiple:** se fijan límites de tres blancos para Vuelo sin ruido, cuatro para Voz en la mente, seis para Esconder en el horno y tres para El último titiritero. La huella estructurada se actualiza para estos cuatro máximos, cubiertos por pruebas que comparan datos nativos, catálogo y texto.
+- **Auditoría de redacción:** el informe prepara las técnicas con la misma pasada de claridad que utiliza el módulo, vuelve a generar la ficha visible después de normalizar sus disparadores y comprueba las 953 entradas. Se añaden regresiones de función, disparador y límites de blancos.
+
 ## 3.89.0 — 2026-12-06
 
 - **Auditoría completa de las 235 técnicas originales de grado 0 y 1:** se reescribieron efectos confusos, se aclararon disparadores, salvaciones, alcance, duración, límites, concentración y mejoras. Las tarjetas de elección muestran ahora el efecto completo y las etiquetas de requisitos visibles para el jugador.
