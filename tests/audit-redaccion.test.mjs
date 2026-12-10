@@ -79,8 +79,8 @@ test('3.90 · la ficha aclara los blancos, el control sostenido y los estados Qu
   assert.match(indra.texto, /mitad de 13d6 de relámpago/i);
   assert.match(indra.texto, /afecta también a tus aliados/i);
   assert.match(indra.texto, /la línea es instantánea/i);
-  const indraActivity = Object.values(indra.item.system.activities)[0];
-  assert.equal(indraActivity.target.template.type, 'line');
+  assert.equal(indra.item.system.target.template.type, 'line');
+  assert.equal(indra.item.system.target.template.size, 500);
   assert.equal(indra.item.system.duration.units, 'inst');
 
   const tierra = tec('tierra-quiebre');
