@@ -232,6 +232,21 @@ def traducir_reglas_dnd5e(reglas, pasiva=True):
             cambios.append({'key': k, 'mode': 2, 'value': f'{valor:+g}', 'priority': 20})
     return cambios, sorted(set(automaticos)), sorted(set(pendientes))
 
+def detectar_mecanicas_textuales_pf2e(texto):
+    """Detecta reglas que sobreviven solo en prosa y no deben marcarse como automáticas."""
+    t = str(texto or '')
+    reglas = [
+        (r'éxito crítico|fallo crítico|critical success|critical failure', 'Grados de éxito PF2e: requieren rediseñar el resultado con reglas D&D.'),
+        (r'\b(?:resistencia|resistance)\s+\d+', 'Resistencia plana PF2e: requiere decidir su valor en D&D; no es resistencia a mitad de daño.'),
+        (r'\b(?:debilidad|weakness)\s+\d+', 'Debilidad plana PF2e: requiere decidir su valor en D&D; no es vulnerabilidad doble.'),
+        (r'\b(?:torpe|debilitado|anonadado|indispuesto|ralentizado|acelerado|fatigado|deslumbrado|drenado|aturdido)\b', 'Estado PF2e con escala propia: requiere conversión mecánica específica.'),
+        (r'\b(?:puntos? de foco|focus points?|focus pool)\b', 'Recurso de foco PF2e: requiere diseñar capacidad y recuperación en D&D.'),
+        (r'\b(?:alzar un escudo|raise a shield)\b', 'Alzar un escudo PF2e: su acción y su beneficio deben rediseñarse para D&D.'),
+        (r'\b(?:mantener un conjuro|mantener el conjuro|sustain a spell)\b', 'Mantener un conjuro PF2e: requiere definir acción, duración y compatibilidad con Concentración de D&D.')
+    ]
+    return sorted({mensaje for patron, mensaje in reglas if re.search(patron, t, re.I)})
+
+
 def efectos_pasivos_dnd(d, cambios, automaticos):
     if not cambios: return []
     eid = id16(d['_id'], 'efecto-pasivo-dnd5e')
@@ -307,7 +322,9 @@ def dote(d, es, ya_dnd):
     if 'stance' in rasgos: extra.append('Postura: solo una a la vez; dura hasta que la cambies o quedes Incapacitado.')
     if 'open' in rasgos: extra.append('Apertura: solo se puede usar antes de realizar ataques en este turno.')
 
+    cuerpo = nivelar(t.get('description') or (s.get('description') or {}).get('value'), nivel)
     cambios, automaticos, pendientes = traducir_reglas_dnd5e(s.get('rules') or [], pasiva=(act is None))
+    pendientes.extend(detectar_mecanicas_textuales_pf2e(cuerpo))
     if uso_manual: pendientes.append('Recuperación de usos sin equivalente nativo de D&D')
     if act and act['type'] == 'special' and (s.get('actionType') or {}).get('value') not in ('free',):
         pendientes.append('Tipo de activación PF2e desconocido: requiere una acción D&D definida por el DM')
@@ -319,7 +336,6 @@ def dote(d, es, ya_dnd):
         'pendientes': sorted(set(pendientes)), 'accionesPf2e': acciones_pf or None,
         'recuperacionUsos': 'manual' if uso_manual else ('descanso-largo' if u and u.get('recovery', [{}])[0].get('period') == 'lr' else 'turno' if u else None)
     }
-    cuerpo = nivelar(t.get('description') or (s.get('description') or {}).get('value'), nivel)
     html = (f"<p>{' · '.join(cabecera)}</p>"
             + (f"<p><strong>Requisitos:</strong> {'; '.join(req_txt)}</p>" if req_txt else '')
             + cuerpo + nota(extra, cuerpo, adaptacion))
