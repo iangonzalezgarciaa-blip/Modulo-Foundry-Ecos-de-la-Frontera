@@ -1,20 +1,20 @@
 # Repertorio shinobi · 3.0.0
 
-El catálogo reúne **930 técnicas y 446 dotes**. Conserva las 401 técnicas anteriores y añade 358; 332 incorporaciones pertenecen a otras ramas. Los identificadores anteriores, personajes, monedas y Trazos se conservan.
+El catálogo reúne **966 técnicas y 446 dotes**. Conserva las 401 técnicas anteriores y añade 394; 368 incorporaciones pertenecen a otras ramas. Los identificadores anteriores, personajes, monedas y Trazos se conservan.
 
 | Rama | Anteriores | Nuevas | Total |
 |---|---:|---:|---:|
 | Forma | 180 | 26 | 206 |
 | Velo | 45 | 14 | 59 |
 | Cuerpo | 34 | 37 | 71 |
-| Mirada | 27 | 33 | 60 |
+| Mirada | 27 | 41 | 68 |
 | Sello | 40 | 37 | 77 |
 | Pacto | 36 | 27 | 63 |
 | Pulso | 41 | 13 | 54 |
 | Hilo | 31 | 40 | 71 |
 | Quietud | 36 | 19 | 55 |
 | Rastro | 39 | 17 | 56 |
-| Sangre | 30 | 39 | 69 |
+| Sangre | 30 | 67 | 97 |
 | Umbral | 22 | 17 | 39 |
 | Vasija | 11 | 39 | 50 |
 
@@ -54,7 +54,8 @@ El DM concede **tradiciones, hitos, bestia y vínculo, reliquias y permisos ritu
 
 ## Alcance del estudio y de la automatización
 
-Fuente principal: **Enciclopedia de Jutsus Naruto y Shippuden Ilustrada**, 47 páginas, junto al Atlas y manuales de Nimerios. Cada incorporación registra origen y página en su ficha y en REPERTORIO_SHINOBI.json. El estudio agrupa variantes y no es una transcripción exhaustiva verificada de los 720 episodios. Esta versión tampoco afirma contener cada variante de toda la franquicia. Los poderes exclusivos o ampliados por el anime se identifican en sus referencias. Tenseigan aparece en el estudio como contexto de The Last; no se inventa un árbol completo de facultades no documentadas allí. No se incorpora un catálogo de Boruto ni de videojuegos.
+El inventario registra 32 entradas clasificadas como Kekkei Genkai, una Kekkei Tōta (Dust Release · Jinton · 塵遁) y nueve facultades Kekkei Mōra, todas separadas de los conteos Genkai/Tōta y sin crear linajes automáticos.
+Las etiquetas canónicas se muestran entre paréntesis sin renombrar los IDs o herencias propios de Nimerios. Las etapas Mangekyō y Tenseigan permanecen dentro de Aster/Ikkra, no crean linajes duplicados. Las nueve facultades Mōra asociadas a Kaguya se mantienen separadas de las Genkai y de la Tōta, sin crear linajes automáticos.
 
 Los hiden son tradiciones enseñadas, no herencia biológica por defecto. Ojos, cuerpos modificados, sangre, contratos y reliquias tienen requisitos separados. Los rituales narrativos conservan una ficha útil y límites de mesa en lugar de prometer una automatización que no existe.
 
@@ -64,6 +65,9 @@ Se requiere comprobación en **Foundry v13 y dnd5e 5.2.5** con los módulos de l
 
 ## Fuentes primarias de contraste
 
+- [Narutopedia · categoría Kekkei Genkai (índice multi-obra)](https://naruto.fandom.com/wiki/Category:Kekkei_Genkai).
+- [Narutopedia · clasificación y composición de Kekkei Tōta](https://naruto.fandom.com/wiki/Kekkei_T%C5%8Dta).
+- [Narutopedia · transformaciones de naturaleza y combinaciones](https://naruto.fandom.com/wiki/Nature_Transformation).
 - [Siete puertas y Puerta de la Muerte](https://naruto-official.com/en/news/01_1355).
 - [Tobirama: clones, marcas y reanimación](https://naruto-official.com/en/news/01_1694).
 - [Agua, Rayo y Tormenta](https://naruto-official.com/en/news/01_2400).
