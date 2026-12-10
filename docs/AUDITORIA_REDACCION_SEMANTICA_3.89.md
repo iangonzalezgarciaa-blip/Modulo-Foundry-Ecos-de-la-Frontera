@@ -223,3 +223,24 @@ La expresión reconoce distintas formas de redactar el tiempo («al inicio de ca
 
 **CI 800:** 639 pruebas superadas y 0 fallidas. `catalog:expand`, `npm test`, `check`, documentación, balance, vistas previas, auditorías de texto/escritura/progresión/uso en escena y empaquetado terminaron correctamente. La auditoría editorial procesa 953 técnicas después de normalizar las unidades visibles a pies y registra 0 alertas heurísticas.
 
+
+
+## 15. Regeneración shinobi: efecto periódico que no se creaba
+
+La revisión de los textos que dicen «regeneras», «recuperas PG» o «al comienzo de cada turno» encontró una avería funcional, no solo una omisión en la lectura:
+
+- El catálogo de tres técnicas guardaba `regenera` (1d8, 2d8 y 1d8), y el hook de inicio de turno ya sabía tirar ese dado y curar.
+- `tools/build-shinobi.mjs` solo creaba el Active Effect cuando había estados, cambios, modo o invocación. Las técnicas que solo declaraban `regenera` no entraban en esa condición.
+- Sin Active Effect, `scripts/verbe.js` no recibía la marca `regenera` en el actor y el hook no podía aplicar la curación.
+
+**Corrección:** se incluye `s.regenera` en la condición que crea el efecto. Al usar la técnica, el efecto con `aplicarUsuario` llega al actor; el inicio de su turno lee `regenera`, tira el dado y llama a la curación nativa. La ficha completa explica que ese pulso es automático y no requiere volver a usar la técnica. Las curaciones periódicas que no tengan esa marca siguen claramente indicadas como tarea manual.
+
+**Cobertura de regresión:**
+- las tres técnicas deben crear el efecto correcto en el catálogo;
+- el efecto debe marcarse `aplicarUsuario`;
+- usar Renovación celular debe crear en el actor un Active Effect con `regenera=1d8`;
+- al inicio del turno, el test simula la curación nativa y comprueba que el dado aplicado aumenta los PG;
+- la revisión de identidad recoge explícitamente el cambio intencional en esas tres técnicas.
+
+**CI 817:** 645 pruebas superadas y 0 fallidas; `catalog:expand`, `check`, documentación, balance, vistas previas, auditorías textual/escritura/progresión/escena y empaquetado terminaron correctamente. La huella estructurada actual de 3.89.0 fue actualizada en `tools/text-baseline.json` tras verificar que el único cambio corresponde a los efectos de regeneración omitidos. 
+
