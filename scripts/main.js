@@ -2134,6 +2134,16 @@ async function visionSoul(actor) {
 async function tiradaConSoul(actor, tirar, que) {
   const cfg = { data: { flags: { [MOD]: { sinSoul: true } } } };
   let roll = (await tirar(cfg))?.[0];
+  const auto = soulAutoReroll(actor);
+  if (roll && esPJ(actor) && soulCoins(actor) > 0 && actor.isOwner && auto) {
+    const ok = await ofrecerSoulCoin(actor, `<b>${actor.name}</b> obtuvo <b>${roll.total}</b> en ${que}. ¿Quieres cambiar el resultado con una Moneda Antigua?`);
+    if (ok) {
+      const otra = (await tirar(cfg))?.[0];
+      if (otra) roll = otra;
+      else await anadirMonedaAntigua(actor, 1);
+    }
+    return roll;
+  }
   while (roll && esPJ(actor) && esUnoNatural(roll) && (soulCoins(actor) > 0) && actor.isOwner) {
     if (!(await ofrecerSoulCoin(actor, `<b>${actor.name}</b> saca un <b>1 natural</b> (${que}).`))) break;
     roll = (await tirar(cfg))?.[0] ?? roll;
@@ -2292,7 +2302,9 @@ Hooks.on("midi-qol.preCheckHits", async workflow => {
     const actor = workflow?.actor;
     if (!roll || roll.options?.[MOD]?.soulVisto || !esPJ(actor) || (soulCoins(actor) < 1)) return;
     const cas = [...(workflow.targets ?? [])].map(t => Number(t.actor?.system?.attributes?.ac?.value)).filter(Number.isFinite);
-    const motivo = motivoPausaMoneda(roll, { objetivo: cas.length ? Math.min(...cas) : null, modo: modoPausaMoneda() });
+    const motivo = soulAutoReroll(actor)
+      ? `obtuvo ${roll.total} en el ataque; puedes repetirlo aunque haya acertado`
+      : motivoPausaMoneda(roll, { objetivo: cas.length ? Math.min(...cas) : null, modo: modoPausaMoneda() });
     if (!motivo) return;
     foundry.utils.setProperty(roll, `options.${MOD}.soulVisto`, true);
     if (!(await preguntarSoul(actor, `<b>${actor.name}</b> ${motivo} (ataque${workflow.item ? ` con ${workflow.item.name}` : ""}).`))) return;
@@ -2317,7 +2329,9 @@ function engancharMidi() {
       const actor = target?.actor;
       const r0 = Array.isArray(result) ? result[0] : null;
       const cd = Number(this.saveDC ?? this.activity?.save?.dc?.value ?? this.item?.system?.save?.dc);
-      const motivo = r0 && !r0.options?.[MOD]?.soulVisto && esPJ(actor) && (soulCoins(actor) > 0) ? motivoPausaMoneda(r0, { objetivo: Number.isFinite(cd) && cd > 0 ? cd : null, modo: modoPausaMoneda() }) : null;
+      const motivo = r0 && !r0.options?.[MOD]?.soulVisto && esPJ(actor) && (soulCoins(actor) > 0)
+        ? (soulAutoReroll(actor) ? `obtuvo ${r0.total} en la tirada; puedes cambiar el resultado aunque haya superado la CD` : motivoPausaMoneda(r0, { objetivo: Number.isFinite(cd) && cd > 0 ? cd : null, modo: modoPausaMoneda() }))
+        : null;
       if (motivo) {
         foundry.utils.setProperty(r0, `options.${MOD}.soulVisto`, true);
         const que = (context?.rollType === "save") ? "salvación" : "prueba";
@@ -2342,13 +2356,21 @@ async function salvacionConSoul(actor, cd, motivo) {
   const tirar = async () => (await sistema.tirarSalvacion(actor, "con", { target: cd }, { configure: false }, { data: { flags: { [MOD]: { sinSoul: true } } } }))?.[0];
   let sv = await tirar();
   const notas = [];
-  while (sv && (sv.total < cd) && (soulCoins(actor) > 0)) {
-    if (!(await ofrecerSoulCoin(actor, `${motivo}: salvación de Constitución <b>${sv.total}</b> contra CD ${cd}. Falla.`))) break;
+  const auto = soulAutoReroll(actor);
+  while (sv && (auto || sv.total < cd) && (soulCoins(actor) > 0)) {
+    const pregunta = auto
+      ? `${motivo}: salvación de Constitución <b>${sv.total}</b> contra CD ${cd}. Puedes cambiar el resultado aunque haya superado la CD.`
+      : `${motivo}: salvación de Constitución <b>${sv.total}</b> contra CD ${cd}. Falla.`;
+    if (!(await ofrecerSoulCoin(actor, pregunta))) break;
     const antes = sv.total;
     const otra = await tirar();
-    if (!otra) break;
+    if (!otra) {
+      await anadirMonedaAntigua(actor, 1);
+      break;
+    }
     notas.push(`${antes} → ${otra.total}`);
     sv = otra;
+    if (auto) break;
   }
   return { sv, nota: notas.length ? ` (Moneda Antigua: ${notas.join(", ")})` : "" };
 }
