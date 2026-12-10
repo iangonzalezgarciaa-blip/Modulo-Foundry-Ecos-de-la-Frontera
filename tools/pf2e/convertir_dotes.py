@@ -53,6 +53,17 @@ SINONIMO_DOTE = {'toughness': 'tough', 'fleet': 'speedy', 'incredible initiative
                  'weapon proficiency': 'martial weapon training', 'canny acumen': 'resilient', 'battle medicine': 'healer',
                  'skill training': 'skilled', 'diehard': 'durable', 'ride': 'mounted combatant', 'improved unarmed strike': 'tavern brawler'}
 DND_RAZAS = {norm(n) for n in ['Aasimar', 'Dragonborn', 'Dwarf', 'Elf', 'Gnome', 'Goliath', 'Halfling', 'Human', 'Orc', 'Tiefling']}
+# Linajes de PF2e con equivalencia temática explícita en especies D&D.
+ESPECIE_DND_POR_LINAJE = {
+    'dwarf': 'Enano', 'elf': 'Elfo', 'gnome': 'Gnomo', 'halfling': 'Mediano',
+    'human': 'Humano', 'orc': 'Orco', 'dragonblood': 'Dracónido',
+    'nephilim': 'Aasimar/Tiefling', 'jotunborn': 'Goliat',
+    'aiuvarin': 'Semielfo', 'dromaar': 'Semiorco',
+    'catfolk': 'Tabaxi', 'tengu': 'Kenku', 'automaton': 'Forjado de guerra',
+    'azarketi': 'Tritón', 'strix': 'Owlin/Aarakocra', 'beastkin': 'Shifter',
+    'sprite': 'Hada', 'sylph': 'Genasi de aire', 'oread': 'Genasi de tierra',
+    'naari': 'Genasi de fuego', 'undine': 'Genasi de agua'
+}
 # Clases de PF2e con equivalente en D&D (las demás dependen de mecánicas que D&D no tiene: se omiten).
 CLASE_DND = {'barbarian': 'barbarian', 'bard': 'bard', 'champion': 'paladin', 'cleric': 'cleric', 'druid': 'druid', 'fighter': 'fighter',
              'monk': 'monk', 'ranger': 'ranger', 'rogue': 'rogue', 'sorcerer': 'sorcerer', 'wizard': 'wizard', 'witch': 'warlock'}
@@ -491,15 +502,30 @@ def herencia(h, es, slugs_raza):
     anc = (s.get('ancestry') or {}) or {}
     asc_slug = anc.get('slug') or (CC.slug(anc.get('name')) if anc.get('name') else None)
     origen = norm(anc.get('name') or asc_slug)
-    asc_dnd = bool(asc_slug and (origen in DND_RAZAS or origen in (slugs_raza or set())))
-    html = (f"<p><strong>Linaje de PF2e</strong> · {('de ' + (anc.get('name') or asc_slug)) if asc_slug else 'versátil (requiere correspondencia con una especie D&amp;D o permiso del DM)'}</p>"
+    especie_dnd = ESPECIE_DND_POR_LINAJE.get(asc_slug) or ESPECIE_DND_POR_LINAJE.get(CC.slug(anc.get('name') or ''))
+    # Las correspondencias se muestran como aproximaciones explícitas; el ID PF2e se conserva.
+    asc_dnd = bool(especie_dnd or origen in DND_RAZAS or origen in (slugs_raza or set()))
+    etiqueta_origen = especie_dnd or (anc.get('name') or asc_slug)
+    if asc_slug and asc_dnd:
+        etiqueta = f"de {etiqueta_origen} (equivalencia temática PF2e)"
+    elif asc_slug:
+        etiqueta = f"de {etiqueta_origen} (requiere compatibilidad del DM)"
+    else:
+        etiqueta = "versátil (requiere correspondencia con una especie D&D o permiso del DM)"
+    html = (f"<p><strong>Linaje de PF2e</strong> · {etiqueta}</p>"
             + nivelar(t.get('description') or (s.get('description') or {}).get('value')) + nota())
     pub = s.get('publication') or {}
+    requisito = (
+        etiqueta_origen if asc_slug and asc_dnd
+        else f"{anc.get('name') or asc_slug} (requiere compatibilidad del DM)" if asc_slug
+        else "Linaje versátil: requiere correspondencia de especie o permiso del DM"
+    )
     return {'_id': id16(h['_id'], 'herencia'), 'name': t.get('name') or nombre, 'type': 'feat', 'img': h.get('img') or 'icons/svg/book.svg',
-            'system': {'description': {'value': html, 'chat': ''}, 'type': {'value': 'race', 'subtype': ''}, 'requirements': (anc.get('name') or 'Linaje versátil: requiere correspondencia de especie o permiso del DM'),
+            'system': {'description': {'value': html, 'chat': ''}, 'type': {'value': 'race', 'subtype': ''}, 'requirements': requisito,
                        'source': {'custom': f"PF2e · {pub.get('title') or ''}", 'license': pub.get('license') or ''}},
             'flags': {'ecos-frontera': {'pf2e': {'id': h['_id'], 'nombre': nombre, 'tipo': 'herencia', 'ascendencia': asc_slug, 'ascendenciaDnd': asc_dnd,
-                                                 'versatil': not asc_slug, 'licencia': pub.get('license') or ''}}}}
+                                                 'versatil': not asc_slug, 'especieDnd': etiqueta_origen if asc_slug and asc_dnd else None,
+                                                 'licencia': pub.get('license') or ''}}}}
 
 # ---------- Objetos ----------
 def precio(s):
