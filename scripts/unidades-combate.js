@@ -842,6 +842,7 @@ function renderTracker(app, html) {
     raiz.querySelector(".ecos-unidades-tracker")?.remove();
     for (const li of raiz.querySelectorAll("[data-combatant-id]")) {
       li.querySelector(".ecos-unidad-mini")?.remove();
+      li.querySelector(".ecos-unidad-lider-mini")?.remove();
       const c = game.combat?.combatants?.get(li.dataset.combatantId);
       const u = c && leerUnidades().find(x => x.miembros.includes(uuidCombatiente(c)));
       if (!u) continue;
