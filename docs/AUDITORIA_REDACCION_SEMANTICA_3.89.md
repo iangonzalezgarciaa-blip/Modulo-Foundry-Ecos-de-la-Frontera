@@ -297,3 +297,15 @@ No se cambia el tipo de tirada por analogía con la salvación inicial: el dise�
 - **Cielo partido** (`viento-cielo-partido`): el blanco sale despedido hasta 30 ft fuera del área; la actividad no incluye dirección o vector. La corrección de 3.5 excluye al lanzador, pero no establece dirección de expulsión.
 
 **Resultado:** las ambigüedades quedaron delimitadas con evidencia de los generadores. No se añadieron salvaciones, pruebas, acciones, costes, direcciones ni duraciones por inferencia.
+
+
+## 18. Distinción de Marca de vuelta y Marca del Regreso; conservación de Sello que avisa
+
+Se corrigió la asociación documental de dos técnicas distintas:
+
+- `sello-vuelta` · **Marca de vuelta** (grado 5): el usuario toca un lugar y deja allí una marca; puede regresar a él mientras siga activa y se encuentre dentro de 5.000 ft. Lleva su equipo y hasta un aliado tocado. La marca dura 7 días.
+- `sello-regreso` · **Marca del Regreso** (grado 3): el usuario se traslada junto a una Marca menor propia. La actividad nativa mantiene 5.000 ft como alcance de activación; a grado 7, el efecto permite llegar a una marca dentro del mismo continente. Se conserva la resolución manual del DM y no se amplía el rango nativo. Grado 5 permite llevar una criatura tocada.
+
+La aclaración de `sello-regreso` debe ejecutarse después de los ajustes que reconstruyen las fichas 3.67–3.74 y antes de la última inserción de etiquetas **Pesada**, para no perder las explicaciones ni la etiqueta final.
+
+También se restituye explícitamente en `sello-alarma` el efecto de 3.67: el sello se pega al intruso durante 8 h, con dirección y distancia como una Marca menor. La señal de entrada al cubo y el seguimiento del intruso son dos partes del mismo sello; ninguna sustituye a la otra.
