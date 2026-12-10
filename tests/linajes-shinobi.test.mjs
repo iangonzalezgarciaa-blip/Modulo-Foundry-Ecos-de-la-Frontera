@@ -14,10 +14,10 @@ test("Senju se incorpora como herencia de clan y no como sangre divina", () => {
   assert.equal(linaje.req, "Senju");
   assert.equal(linaje.herencia, "Senju");
   assert.equal(linaje.jerarquia, undefined);
-  assert.equal(linaje.dios, "maethra");
+  assert.equal(linaje.deidadAsociada, "maethra");
   assert.equal(linaje.kekkeiGenkai, "mokuton");
   assert.deepEqual(linaje.nats, ["madera"]);
-  assert.equal(herencia.dios, "maethra");
+  assert.equal(herencia.deidadAsociada, "maethra");
   assert.equal(herencia.kekkeiGenkai, "Mokuton · Madera");
   assert.equal(herencia.sangre, "senju");
   assert.match(herencia.despertar, /no concede por sí sola las técnicas/i);
@@ -54,7 +54,7 @@ test("el interruptor pregunta por cualquier d20, no solo por fallos; apagado con
 
 test("Mokuton cubre exactamente los grados 0–11 con técnicas distintas y origen Agua + Tierra", () => {
   assert.deepEqual(SENJU_PROGRESION.origen, ["agua", "tierra"]);
-  assert.equal(SENJU_PROGRESION.dios, "maethra");
+  assert.equal(SENJU_PROGRESION.deidadAsociada, "maethra");
   assert.deepEqual(Object.keys(SENJU_PROGRESION.grados).map(Number), Array.from({length:12},(_,i)=>i));
   assert.ok(SENJU_TECNICAS.every(t=>t.rama===undefined || t.rama==="sangre"));
   assert.deepEqual(SENJU_TECNICAS.map(t=>t.g).sort((a,b)=>a-b), [0,1,2,4,9]);
