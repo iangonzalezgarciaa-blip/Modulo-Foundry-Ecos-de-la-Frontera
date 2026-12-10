@@ -51,6 +51,14 @@ export function reaccionesEnAlcance({ tecnicas = [], esBlanco = false, distBlanc
 const ID_COMUN_POR_ACTIVIDAD = new Map(ACCIONES_PLANAS
   .filter(a => a.act === "reaction")
   .map(a => [idEstable(`ecos-accion-${a.grupo}-${a.id}`), a.id]));
+/** Contexto de un ataque para no ofrecer interposición a un tercero que no sea aliado del blanco. */
+export function contextoReaccionAtaque({ esBlanco = false, distBlanco = null, disposicionActor = 0, disposicionesBlanco = [] } = {}) {
+  const bando = Number(disposicionActor ?? 0);
+  const comparteBando = (disposicionesBlanco ?? []).some(d => Number(d ?? 0) === bando);
+  return { tipo: "ataque", esBlanco: !!esBlanco,
+    aliadoBlancoCercano: !esBlanco && Number.isFinite(distBlanco) && distBlanco <= 5 && comparteBando };
+}
+
 /** Filtra las reacciones comunes por su desencadenante real; las clases, dotes y conjuros no se alteran. */
 export function reaccionComunApta(id, contexto = null) {
   if (!contexto) return true;
@@ -245,7 +253,8 @@ async function avisarReacciones(atacante, blancos, actividad) {
     const distBlanco = Math.min(...blancos.map(b => distanciaCasillas(casillas(tok), casillas(b), pasos())));
     const distAtacante = tokA ? distanciaCasillas(casillas(tok), casillas(tokA), pasos()) : null;
     if (!esBlanco && distBlanco > 5) continue; // solo se consulta a aliados junto al blanco atacado
-    const contexto = { tipo: "ataque", esBlanco, aliadoBlancoCercano: !esBlanco && distBlanco <= 5 };
+    const contexto = contextoReaccionAtaque({ esBlanco, distBlanco, disposicionActor: tok.document.disposition,
+      disposicionesBlanco: blancos.map(b => b.document.disposition) });
     const nativas = reaccionesDndDe(actor, contexto);
     const verbe = game.modules.get(MOD)?.api?.verbe;
     const tecnicas = verbe?.despierto?.(actor) && verbe?.turnoVerbe?.(actor)?.reaccionLibre ? tecnicasDe(actor) : [];

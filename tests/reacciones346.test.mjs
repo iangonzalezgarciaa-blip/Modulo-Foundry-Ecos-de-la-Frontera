@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import './helpers/foundry.mjs';
-const { alcancePies, reaccionesEnAlcance, reaccionesDndDe, reaccionComunApta } = await import('../scripts/reacciones-verbe.js');
+const { alcancePies, reaccionesEnAlcance, reaccionesDndDe, reaccionComunApta, contextoReaccionAtaque } = await import('../scripts/reacciones-verbe.js');
 const { idEstable } = await import('../scripts/acciones-comunes.js');
 const T = (id, alc) => ({ id, n: id, t: 'R', alc });
 
@@ -63,4 +63,13 @@ test('3.92 · el selector filtra las reacciones de Ecos, pero conserva las reacc
   const propias = { items: [universal, clase] };
   const out = reaccionesDndDe(propias, { tipo: 'ataque', esBlanco: true, aliadoBlancoCercano: false });
   assert.deepEqual(out.map(x => x.activityId), [idEstable('ecos-accion-dex-desviar-proyectil'), 'riposte']);
+});
+
+
+test('3.92 · interponerse solo se ofrece si el tercero es aliado del blanco atacado', () => {
+  assert.equal(contextoReaccionAtaque({ esBlanco: false, distBlanco: 5, disposicionActor: 1, disposicionesBlanco: [1] }).aliadoBlancoCercano, true);
+  assert.equal(contextoReaccionAtaque({ esBlanco: false, distBlanco: 5, disposicionActor: 0, disposicionesBlanco: [1] }).aliadoBlancoCercano, false,
+    'un neutral no se trata automáticamente como aliado de un hostil');
+  assert.equal(contextoReaccionAtaque({ esBlanco: false, distBlanco: 10, disposicionActor: 1, disposicionesBlanco: [1] }).aliadoBlancoCercano, false);
+  assert.equal(contextoReaccionAtaque({ esBlanco: true, distBlanco: 0, disposicionActor: 1, disposicionesBlanco: [1] }).esBlanco, true);
 });

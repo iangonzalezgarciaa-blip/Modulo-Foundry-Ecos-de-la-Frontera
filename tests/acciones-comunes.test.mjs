@@ -108,3 +108,15 @@ test('3.92 · las reacciones universales nunca superan +1 y no reemplazan defens
   assert.match(por('desviar-proyectil').texto, /criatura que ves te ataca/i);
   assert.match(por('desviar-proyectil').texto, /no se acumula/i);
 });
+
+
+test('3.92 · la descripción y el efecto de cada reacción dicen la misma bonificación', () => {
+  const por = id => ACCIONES_PLANAS.find(a => a.id === id);
+  for (const [id, regex] of [
+    ['aferrar-arma', /\+1 a la salvación de Fuerza o Destreza/],
+    ['cerrar-garganta', /\+1 a la siguiente salvación de Constitución/],
+    ['mantener-concentracion', /\+1 a esa salvación de Constitución/],
+    ['advertir-aliado', /\+1 a su siguiente salvación de Destreza/],
+    ['instinto-protector', /\+1 a esa salvación/]
+  ]) assert.match(por(id).texto, regex, id);
+});
