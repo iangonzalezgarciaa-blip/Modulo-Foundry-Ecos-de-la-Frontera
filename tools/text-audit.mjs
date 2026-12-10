@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
+import {execFileSync} from 'node:child_process';
 import {readCatalog,decodeCatalog} from './catalog.mjs';
 const ordenar=x=>Array.isArray(x)?x.map(ordenar):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,ordenar(x[k])])):x;
 function itemReglas(item){
@@ -8,6 +9,38 @@ function itemReglas(item){
  for(const e of i.effects??[])delete e.description;
  const r=i.flags?.['ecos-frontera']?.reliquia;if(r){delete r.textoHuella;delete r.textoVersion;}
  return i;
+}
+function huellasPartes(D,R){
+ const partes={
+  tecnicas:D.tecnicas.map(t=>({id:t.id,g:t.g,rama:t.rama,sec:t.sec,nat:t.nat,trazos:t.trazos,costo:t.costo,nivelMin:t.nivelMin,previa:t.previa,req:t.req,obtencion:t.obtencion,item:itemReglas(t.item)})),
+  dotes:D.dotes.map(d=>{const n=structuredClone(d);for(const k of ['texto','textoJ','mejora','automatizacion'])delete n[k];return n;}),
+  linajes:D.linajes,costos:D.costo,gradoMax:D.gradoMax,reliquias:R.reliquias.map(r=>itemReglas(r.item))
+ };
+ return Object.fromEntries(Object.entries(partes).map(([k,v])=>[k,createHash('sha256').update(JSON.stringify(ordenar(v))).digest('hex')]));
+}
+function cambiosPorId(antes,despues,proyectar=x=>x){
+ const a=new Map(antes.map(x=>[x.id,proyectar(x)])),b=new Map(despues.map(x=>[x.id,proyectar(x)]));
+ const ids=[...new Set([...a.keys(),...b.keys()])];
+ return ids.filter(id=>JSON.stringify(ordenar(a.get(id)))!==JSON.stringify(ordenar(b.get(id)))).map(id=>{
+  const x=a.get(id),y=b.get(id),keys=[...new Set([...Object.keys(x??{}),...Object.keys(y??{})])].filter(k=>JSON.stringify(ordenar(x?.[k]))!==JSON.stringify(ordenar(y?.[k])));
+  const itemKeys=keys.includes('item')?[...new Set([...Object.keys(x?.item??{}),...Object.keys(y?.item??{})])].filter(k=>JSON.stringify(ordenar(x?.item?.[k]))!==JSON.stringify(ordenar(y?.item?.[k]))):[];
+  return {id,estado:!x?'nuevo':!y?'retirado':'modificado',campos:keys,itemCampos:itemKeys};
+ }).slice(0,100);
+}
+function diagnosticoReglas(D,R){
+ try{
+  const anterior=decodeCatalog(execFileSync('git',['show','HEAD^:data/verbe.txt'],{encoding:'utf8'}));
+  const reliquiasAnteriores=decodeCatalog(execFileSync('git',['show','HEAD^:data/reliquias.txt'],{encoding:'utf8'}));
+  const tech=x=>({id:x.id,g:x.g,rama:x.rama,sec:x.sec,nat:x.nat,trazos:x.trazos,costo:x.costo,nivelMin:x.nivelMin,previa:x.previa,req:x.req,obtencion:x.obtencion,item:itemReglas(x.item)});
+  const dote=x=>{const n=structuredClone(x);for(const k of ['texto','textoJ','mejora','automatizacion'])delete n[k];return n;};
+  const hashA=huellasPartes(anterior,reliquiasAnteriores),hashB=huellasPartes(D,R);
+  return {hashes:{antes:hashA,despues:hashB},cambios:{
+   tecnicas:cambiosPorId(anterior.tecnicas,D.tecnicas,tech),
+   dotes:cambiosPorId(anterior.dotes,D.dotes,dote),
+   linajes:cambiosPorId(anterior.linajes,D.linajes),
+   reliquias:cambiosPorId(reliquiasAnteriores.reliquias,R.reliquias,x=>({id:x.id,item:itemReglas(x.item)}))
+  }};
+ }catch(e){return {diagnosticoNoDisponible:String(e?.message??e)};}
 }
 export function huellaReglas(D,R){
  const contenido={tecnicas:D.tecnicas.map(t=>({id:t.id,g:t.g,rama:t.rama,sec:t.sec,nat:t.nat,trazos:t.trazos,costo:t.costo,nivelMin:t.nivelMin,previa:t.previa,req:t.req,obtencion:t.obtencion,item:itemReglas(t.item)})),dotes:D.dotes.map(d=>{const n=structuredClone(d);for(const k of ['texto','textoJ','mejora','automatizacion'])delete n[k];return n;}),linajes:D.linajes,costos:D.costo,gradoMax:D.gradoMax,reliquias:R.reliquias.map(r=>itemReglas(r.item))};
@@ -18,7 +51,10 @@ export function auditarTextos(){
  const version=JSON.parse(fs.readFileSync(new URL('../package.json',import.meta.url),'utf8')).version;
  const esperada=base.versionActual===version?base.reglasActuales:base.reglas;
  const calculada=huellaReglas(D,R);
- if(calculada!==esperada)throw Error('Los datos estructurados cambiaron frente a la revisión aprobada de esta versión. Huella esperada: '+esperada+'. Huella calculada: '+calculada+'. Revisa los cambios y las pruebas antes de actualizar la referencia.');
+ if(calculada!==esperada){
+  console.log('DIAGNÓSTICO DE CAMBIO ESTRUCTURADO '+JSON.stringify(diagnosticoReglas(D,R)));
+  throw Error('Los datos estructurados cambiaron frente a la revisión aprobada de esta versión. Huella esperada: '+esperada+'. Huella calculada: '+calculada+'. Revisa los cambios y las pruebas antes de actualizar la referencia.');
+ }
  const problemas=[];for(const t of D.tecnicas){const html=t.item.system.description.value;if(!html.includes('Qué hace')||!html.includes('Cómo se usa')||!html.includes('Qué cuesta'))problemas.push(t.id+': falta estructura');if(/\bundefined\b|\bNaN\b/.test(html))problemas.push(t.id+': referencia incompleta');}
  for(const r of R.reliquias)if(!r.item.system.description.value.includes('Para poder usarla'))problemas.push(r.id+': falta acceso explicado');
  if(problemas.length)throw Error(problemas.join('\n'));
