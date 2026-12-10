@@ -1,4 +1,4 @@
-# Dotes, especies y objetos de PF2e a D&D (3.52)
+# Dotes, especies y objetos de PF2e a D&D (3.90)
 
 Pedido del autor (12-nov-2026): traer de PF2e lo **nuevo** (lo que D&D ya tiene no), **nivelado y adaptado a D&D**.
 
@@ -53,7 +53,7 @@ console.table(cuenta);
 ```
 Guarda el resultado de `console.table` y pégamelo para auditar cuántas dotes quedaron realmente automatizadas, parciales y manuales en el catálogo de tu instalación.
 
-Objetos: el resto de la conversión de armas, armaduras, precios y venenos mantiene sus reglas anteriores; esta revisión v2 se centra en dotes.
+Objetos: el resto de la conversión de armas, armaduras, precios y venenos mantiene sus reglas anteriores; esta revisión v3 se centra en dotes.
 
 **Dónde viven**: los archivos convertidos están en `Data/ecos-pf2e/` del PC del autor y en tres compendios del mundo («Dotes de PF2e (Ecos)», «Especies y herencias de PF2e (Ecos)», «Objetos de PF2e (Ecos)»). El texto es de Paizo (ORC u OGL, citado en cada documento): **no** está en este repositorio.
 
