@@ -561,7 +561,7 @@ function esFlatImprovisacionNoEntrenada(regla) {
     && formula === "@actor.level+clamp(-2,floor((@actor.level-7)/2),0)";
 }
 
-/** Una dote de ascendencia que concede la dote general. */
+/** Una dote de especie/linaje que concede la dote general. */
 function esGrantImprovisacionNoEntrenada(regla) {
   return regla?.key === "GrantItem"
     && String(regla?.uuid ?? "").endsWith(".Item." + ID_DOTE_IMPROVISACION_NO_ENTRENADA_PF2E);
@@ -1355,7 +1355,7 @@ export function resumenAdaptacionDotesPF2e(documentos) {
 
 const soyDM = () => game.users.activeGM ? game.users.activeGM.isSelf : game.user.isGM;
 
-/** Detecta la dote directa y las dotes de ascendencia que la conceden. */
+/** Detecta la dote directa y las dotes de especie/linaje que la conceden. */
 export function tieneDoteImprovisacionNoEntrenada(items) {
   return lista(items).some(item => {
     if (item?.type !== "feat") return false;
