@@ -80,11 +80,51 @@ test("convierte velocidades estáticas pasivas y conserva las velocidades mayore
 });
 
 test("visión oscura se convierte a sentido D&D y avisa que falta configurar la visión del token", () => {
-  const r = cambiosReglasPF2e([{ key: "Sense", selector: "darkvision" }]);
+  const r = cambiosReglasPF2e([{ key: "Sense", selector: "darkvision", range: 60 }]);
   assert.deepEqual(r.cambios, [{
     key: "system.attributes.senses.ranges.darkvision", mode: 4, value: 60, priority: 20
   }]);
   assert.ok(r.pendientes.some(p => p.includes("visión del token")));
+});
+
+test("no inventa un alcance de visión oscura cuando PF2e no lo especifica", () => {
+  const r = cambiosReglasPF2e([{ key: "Sense", selector: "darkvision" }]);
+  assert.equal(r.cambios.length, 0);
+  assert.ok(r.pendientes.some(p => p.includes("sin alcance explícito")));
+});
+
+test("convierte un aumento de PG por nivel cuando la fórmula PF2e es exactamente el nivel", () => {
+  const r = cambiosReglasPF2e([{ key: "FlatModifier", selector: "hp", value: "@actor.level" }]);
+  assert.deepEqual(r.cambios, [{
+    key: "system.attributes.hp.bonuses.level", mode: 2, value: 1, priority: 20
+  }]);
+  assert.deepEqual(r.pendientes, []);
+});
+
+test("conserva los campos de efectos de D&D según la versión del sistema", () => {
+  const viejo = cambiosReglasPF2e([
+    { key: "FlatModifier", selector: "athletics", value: 2 },
+    { key: "BaseSpeed", selector: "climb", value: 15 }
+  ], "passive", "5.2.5");
+  assert.ok(viejo.cambios.some(c => c.key === "system.skills.ath.bonuses.check"));
+  assert.ok(viejo.cambios.some(c => c.key === "system.attributes.movement.climb"));
+
+  const nuevo = cambiosReglasPF2e([
+    { key: "FlatModifier", selector: "athletics", value: 2 },
+    { key: "FlatModifier", selector: "initiative", value: 1 },
+    { key: "BaseSpeed", selector: "climb", value: 15 }
+  ], "passive", "6.1.0");
+  assert.ok(nuevo.cambios.some(c => c.key === "system.skills.ath.roll.bonus"));
+  assert.ok(nuevo.cambios.some(c => c.key === "system.attributes.init.roll.bonus"));
+  assert.ok(nuevo.cambios.some(c => c.key === "system.attributes.movement.speeds.climb"));
+});
+
+test("convierte velocidad de vuelo igual a la velocidad terrestre sin fijarla a un número", () => {
+  const r = cambiosReglasPF2e([{
+    key: "BaseSpeed", selector: "fly", value: "@actor.system.movement.speeds.land.value"
+  }]);
+  assert.ok(r.cambios.some(c => c.key === "system.attributes.movement.speeds.fly" && c.mode === 4 && c.value === "@attributes.movement.speed"));
+  assert.deepEqual(r.pendientes, []);
 });
 
 test("convierte tamaño estático e inmunidades de condición compatibles", () => {

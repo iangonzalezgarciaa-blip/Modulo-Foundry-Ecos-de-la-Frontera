@@ -145,16 +145,16 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
         pendiente("FlatModifier ligado a daño crítico o daño especial: requiere una actividad D&D específica.");
         continue;
       }
-      const valor = numeroPF2e(regla.value);
-      if (valor === null) {
-        pendiente("FlatModifier PF2e dinámico o no numérico: requiere una fórmula D&D revisada.");
-        continue;
-      }
       const ss = selectoresPF2e(regla).map(x => String(x ?? ""));
       const selectorHPNivel = ss.length === 1 && ss[0] === "hp" && String(regla.value).replace(/\s+/g, "") === "@actor.level";
       if (selectorHPNivel) {
         sumar("system.attributes.hp.bonuses.level", 2, 1);
         automaticos.push("+1 PG máximo por nivel de personaje");
+        continue;
+      }
+      const valor = numeroPF2e(regla.value);
+      if (valor === null) {
+        pendiente("FlatModifier PF2e dinámico o no numérico: requiere una fórmula D&D revisada.");
         continue;
       }
       const claves = [...new Set(ss.map(s => claveFlatModifierPF2e(s, versionDnd5e)))];
