@@ -11,50 +11,50 @@ Ejecuta estos comandos en la consola de desarrollo de Foundry (F12), dentro del 
 
 **Abrir diagnóstico y obtener el estado técnico:**
 
-```js
+\x60\x60\x60js
 (() => {
   const mesa = game.modules.get("ecos-frontera")?.api?.mesa;
   if (!game.user.isGM || !mesa) throw new Error("Ecos no está listo o esta sesión no es DM.");
   mesa.abrir(null, "diagnostico");
   console.log(JSON.stringify(mesa.diagnostico(), null, 2));
 })();
-```
+\x60\x60\x60
 
-En Diagnóstico y pruebas, revisa también «Técnicas mal configuradas»: incluye el catálogo, técnicas adicionales del mundo y técnicas propias de fichas. Pulsa **Descargar informe técnico** para guardar `Ecos-Diagnostico.json`.
+En Diagnóstico y pruebas, revisa también «Técnicas mal configuradas»: incluye el catálogo, técnicas adicionales del mundo y técnicas propias de fichas. Pulsa **Descargar informe técnico** para guardar \x60Ecos-Diagnostico.json\x60.
 
 **Auditar la ficha del token seleccionado:**
 
-```js
+\x60\x60\x60js
 (() => {
   const mesa = game.modules.get("ecos-frontera")?.api?.mesa;
   const actor = canvas.tokens.controlled[0]?.actor ?? game.user.character;
   if (!mesa || !actor) throw new Error("Selecciona un token o asigna una ficha al usuario.");
   console.log(JSON.stringify(mesa.auditarPersonaje(actor), null, 2));
 })();
-```
+\x60\x60\x60
 
 **Auditar un PNJ seleccionado:**
 
-```js
+\x60\x60\x60js
 (() => {
   const mesa = game.modules.get("ecos-frontera")?.api?.mesa;
   const actor = canvas.tokens.controlled[0]?.actor;
   if (!game.user.isGM || actor?.type !== "npc") throw new Error("Como DM, selecciona un token PNJ.");
   console.log(JSON.stringify(mesa.inspeccionarNpc(actor), null, 2));
 })();
-```
+\x60\x60\x60
 
 **Registrar un resultado real** (usa un ID de los casos de esta guía y no marques correcto por leer el código o ejecutar pruebas Node):
 
-```js
+\x60\x60\x60js
 (async () => {
   const mesa = game.modules.get("ecos-frontera")?.api?.mesa;
   if (!game.user.isGM || !mesa) throw new Error("Ecos no está listo o esta sesión no es DM.");
   await mesa.prueba("trampaSustitucion3912", "fallo", "Anota pasos, resultado esperado y resultado real.");
 })();
-```
+\x60\x60\x60
 
-Estados permitidos: `correcto`, `fallo`, `no-aplica` o `pendiente`. Los resultados se guardan en el diario privado del DM. Adjunta el JSON de diagnóstico y las salidas de consola de la ficha al solicitar una auditoría. No incluyas contraseñas ni credenciales.
+Estados permitidos: \x60correcto\x60, \x60fallo\x60, \x60no-aplica\x60 o \x60pendiente\x60. Los resultados se guardan en el diario privado del DM. Adjunta el JSON de diagnóstico y las salidas de consola de la ficha al solicitar una auditoría. No incluyas contraseñas ni credenciales.
 
 ## Antes de empezar
 
