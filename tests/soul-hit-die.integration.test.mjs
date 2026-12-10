@@ -4,7 +4,8 @@ import { resetEnvironment } from "./helpers/foundry.mjs";
 import {
   instalarPreguntaDadoVidaSoul,
   ponerToggleDadoVidaSoul,
-  registrarMonedaAntigua
+  registrarMonedaAntigua,
+  debePreguntarSalvacionMuerte
 } from "../scripts/soul-hit-die.js";
 
 const MOD = "ecos-frontera";
@@ -259,4 +260,16 @@ test("la subida de nivel pregunta incluso con el interruptor d20 apagado", async
   assert.equal(x.asks.length, 1);
   assert.equal(result, repetida);
   assert.equal(x.actor.coins, 0);
+});
+
+
+test("la salvación de muerte usa su tarjeta nativa para ofrecer reroll voluntario sin duplicar el contador", () => {
+  const base = { tipoActor: "character", esPJ: true, monedas: 1, tarjeta: true, usada: false };
+  assert.equal(debePreguntarSalvacionMuerte({ ...base, auto: false, pifia: true }), true);
+  assert.equal(debePreguntarSalvacionMuerte({ ...base, auto: false, pifia: false }), false);
+  assert.equal(debePreguntarSalvacionMuerte({ ...base, auto: true, pifia: false }), true);
+  assert.equal(debePreguntarSalvacionMuerte({ ...base, auto: true, usada: true }), false);
+  assert.equal(debePreguntarSalvacionMuerte({ ...base, auto: true, monedas: 0 }), false);
+  assert.equal(debePreguntarSalvacionMuerte({ ...base, auto: true, esPJ: false }), false);
+  assert.equal(debePreguntarSalvacionMuerte({ ...base, auto: true, tipoActor: "npc" }), false);
 });
