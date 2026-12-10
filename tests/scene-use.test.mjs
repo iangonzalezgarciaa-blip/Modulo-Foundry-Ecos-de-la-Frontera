@@ -49,7 +49,7 @@ test("el catálogo tiene técnicas activas de grado 0–1 en las trece ramas", (
   const activas = D.tecnicas.filter(t => !t.retirada && Number(t.g) <= 1);
   const ramas = new Set(activas.map(t => t.rama));
   assert.equal(ramas.size, 13);
-  assert.equal(activas.length, 212);
+  assert.equal(activas.length, 214);
   const mano = activas.find(t => t.id === "forma-mano");
   assert.ok(mano, "Mano de Verbe debe estar presente");
   const clasificacion = clasificarTecnica(mano);
