@@ -213,8 +213,8 @@ export function datosMesaHTML(t){
  if(t.dmg){
   const d=String(t.dmg),actividades=Object.values(t.item?.system?.activities??{});
   const cura=/^cura/i.test(d)||actividades.some(a=>a.type==='heal');
-  const tipo=!cura&&!/[a-záéíóú]{4,}/i.test(d.replace(/\\d+d\\d+/g,''))?[...new Set(tiposDano(t).map(x=>DANO_ES[x]).filter(Boolean))].join(' o '):'';
-  filas.push([cura?'Curación':'Daño',`${cura?d.replace(/^cura\\s*/i,''):d}${tipo?` ${tipo}`:''}`.replace(/\\bmod\\b/,'modificador')]);
+  const tipo=!cura&&!/[a-záéíóú]{4,}/i.test(d.replace(/\d+d\d+/g,''))?[...new Set(tiposDano(t).map(x=>DANO_ES[x]).filter(Boolean))].join(' o '):'';
+  filas.push([cura?'Curación':'Daño',`${cura?d.replace(/^cura\s*/i,''):d}${tipo?` ${tipo}`:''}`.replace(/\bmod\b/,'modificador')]);
  }
  return filas.map(([k,v])=>`<div><dt>${escTexto(k)}</dt><dd>${escTexto(v)}</dd></div>`).join('');
 }
