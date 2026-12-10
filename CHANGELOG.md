@@ -6,6 +6,13 @@
 - **Importación de especies:** omite duplicados que ya existen en los compendios D&D instalados. El texto generado utiliza «linaje».
 - **Auditoría:** se documenta el plan de revisión individual de las 2.874 dotes y las mecánicas que requieren adaptación específica. La revisión completa del contenido local sigue abierta.
 
+## 3.92.10 — 2026-12-10
+
+- **Economía de acciones por combatiente:** gastar o reiniciar la Acción, Acción adicional o Reacción de un actor ya no sobrescribe los registros del resto del combate. Se conserva la Reacción gastada hasta el siguiente turno de su dueño.
+- **Menú universal:** las actividades de la hoja y acciones básicas se deshabilitan al agotarse su recurso; también se comprueba el gasto antes de abrir la actividad.
+- **Acciones adicionales:** Mayús ya no convierte una acción normal en adicional; solo cuentan como bonus las actividades cuya activación lo declara.
+- **Rituales y duplicados:** el menú informa cómo abrir un ritual sin lanzar por error el conjuro normal y evita duplicar Esquivar e Influir/Parlamentar.
+- **Regresión:** pruebas nuevas para preservar el estado entre combatientes, bloquear acciones agotadas y validar la salida informativa de rituales.
 ## 3.92.9 — 2026-12-10
 
 - **Dotes PF2e · DamageDice:** automatiza dados adicionales estáticos e incondicionales cuyo selector es `strike-damage`, integrándolos en el flujo de daño de los ataques dnd5e.

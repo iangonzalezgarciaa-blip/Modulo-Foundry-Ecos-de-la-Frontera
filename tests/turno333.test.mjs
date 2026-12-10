@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { turnoVacio, movimientoRestante, costoTramo, separacionPies, alAlcance, provocaOportunidad, tipoActivacion, DESENGANCHE_ADICIONAL } from '../scripts/turno-tracker.js';
+import { turnoVacio, movimientoRestante, costoTramo, separacionPies, alAlcance, provocaOportunidad, tipoActivacion, DESENGANCHE_ADICIONAL, actualizarMapaTurnos } from '../scripts/turno-tracker.js';
 
 const r = (cx, cy, n = 1) => ({ x: cx * 100, y: cy * 100, w: 100 * n, h: 100 * n });
 test('3.33 · el movimiento se descuenta y Correr suma la velocidad', () => {
@@ -42,4 +42,20 @@ test("3.39 · los cambios del turno viajan por el socket (sin funciones)", async
   assert.equal(aplicarCambio(v, { op: "mas", pies: 5 }, v).extra, 5);
   assert.deepEqual(aplicarCambio(t2, { op: "reiniciar" }, v), v);
   assert.equal(aplicarCambio(v, { reaccion: true }, v).reaccion, true);
+});
+
+
+test('3.93 · gastar o reiniciar el turno de uno conserva los registros de los demás', () => {
+  const a = { ...turnoVacio(2, 0), accion: true, reaccion: true, usado: 15 };
+  const b = { ...turnoVacio(2, 1), reaccion: true, adicional: true };
+  const antes = { a, b };
+  const despues = actualizarMapaTurnos(antes, 'a', { op: 'gastar', clave: 'adicional' }, turnoVacio(2, 0));
+  assert.equal(despues.a.accion, true);
+  assert.equal(despues.a.adicional, true);
+  assert.equal(despues.a.reaccion, true);
+  assert.deepEqual(despues.b, b, 'el segundo combatiente conserva su reacción y adicional');
+  const reiniciado = actualizarMapaTurnos(despues, 'a', { op: 'reiniciar' }, turnoVacio(3, 0));
+  assert.deepEqual(reiniciado.a, turnoVacio(3, 0), 'solo reinicia el turno del combatiente activo');
+  assert.deepEqual(reiniciado.b, b);
+  assert.deepEqual(antes.a, a, 'no muta el mapa original');
 });

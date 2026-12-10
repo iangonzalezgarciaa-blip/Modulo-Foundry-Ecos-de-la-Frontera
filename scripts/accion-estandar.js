@@ -88,7 +88,7 @@ const PULSAR_BASICA = {
   preparar: "Te pregunta qué harás y cuándo; queda anotado en el panel con el botón «¡Ahora!», que gasta tu Reacción.",
   oportunidad: "Marca tu Reacción y lo anuncia en el chat; el ataque lo tiras con tu arma."
 };
-export const tarjetaBasica = a => tarjetaHTML({ nombre: a.n, quees: "Acción de cualquiera (D&D 2024)", hace: a.que, pulsar: PULSAR_BASICA[a.id] ?? "Marca la acción y lo anuncia en el chat.", gasta: a.tipo === "reaction" ? "tu Reacción" : "tu Acción (con Mayús: tu Acción adicional, si algo te la da)" });
+export const tarjetaBasica = a => tarjetaHTML({ nombre: a.n, quees: "Acción de cualquiera (D&D 2024)", hace: a.que, pulsar: PULSAR_BASICA[a.id] ?? "Marca la acción y lo anuncia en el chat.", gasta: a.tipo === "reaction" ? "tu Reacción" : "tu Acción" });
 const TEXTO_PESTANA = {
   accion: "Acción: una por turno. Atacar, lanzar un conjuro, usar un objeto, Correr, Esquivar, Ayudar…",
   adicional: "Acción adicional: una por turno, solo si algo te la da (un rasgo de clase, un conjuro, pelear con dos armas ligeras).",
@@ -103,12 +103,12 @@ export const ACCIONES_BASICAS = [
   { id: "magia", n: "Magia", tipo: "action", que: "Lanzar un conjuro, usar un objeto mágico o un rasgo mágico." },
   { id: "correr", n: "Correr", tipo: "action", que: "Sumas tu velocidad otra vez este turno.", auto: "correr" },
   { id: "desenganche", n: "Desengancharse", tipo: "action", que: "Este turno tu movimiento no provoca ataques de oportunidad.", auto: "desenganche" },
-  { id: "esquivar", n: "Esquivar", tipo: "action", que: "Hasta tu próximo turno, los ataques contra ti tienen desventaja y tienes ventaja en salvaciones de Destreza.", auto: "esquivar" },
+  { id: "esquivar", n: "Esquivar", tipo: "action", que: "Hasta tu próximo turno, los ataques contra ti tienen desventaja y tienes ventaja en salvaciones de Destreza.", comun: "Esquivar", auto: "esquivar" },
   { id: "ayudar", n: "Ayudar", tipo: "action", que: "Marca (T) a un aliado: tiene ventaja en su próxima prueba o en su próximo ataque (antes de tu próximo turno). Queda «Ayudado» en su hoja.", comun: "Ayudar" },
   { id: "esconderse", n: "Esconderse", tipo: "action", que: "Prueba de Sigilo (CD 15) si nadie te ve: quedas Escondido (ventaja en tu próximo ataque; atacar te delata).", comun: "Esconderse" },
   { id: "buscar", n: "Buscar", tipo: "action", que: "Prueba de Percepción, Perspicacia, Medicina o Supervivencia para notar algo o a alguien.", comun: "Buscar" },
   { id: "estudiar", n: "Estudiar", tipo: "action", que: "Prueba de Arcanos, Historia, Naturaleza, Religión o Investigación para recordar o descifrar algo.", comun: "Evaluar al enemigo" },
-  { id: "influir", n: "Influir", tipo: "action", que: "Marca (T) a quien quieres convencer, engañar o intimidar: tiras contra la CD de su actitud (Amistoso 10, Indiferente 15, Hostil 20)." },
+  { id: "influir", n: "Influir", tipo: "action", que: "Marca (T) a quien quieres convencer, engañar o intimidar: tiras contra la CD de su actitud (Amistoso 10, Indiferente 15, Hostil 20).", comun: "Parlamentar" },
   { id: "objeto", n: "Usar un objeto", tipo: "action", que: "Beber una poción, abrir una puerta trabada, usar una herramienta. Sacar o guardar un arma es gratis una vez por turno." },
   { id: "preparar", n: "Preparar", tipo: "action", que: "Eliges una acción y qué la dispara («si se acerca, le pego»): queda anotada y, cuando pasa, la haces con tu Reacción (botón «¡Ahora!» en el panel)." },
   { id: "oportunidad", n: "Ataque de oportunidad", tipo: "reaction", que: "Cuando un enemigo que ves sale de tu alcance, le haces un ataque cuerpo a cuerpo con tu reacción." }
@@ -196,7 +196,7 @@ export function entradasHoja(actor) {
         grupo: act.type === "attack" || it.type === "weapon" ? "atacar" : esConjuro ? "magia" : "otras",
         disponible, motivo, meta, texto: plano(it.system?.description?.value).slice(0, 240), tarjeta: tarjetaHTML(datosTarjeta(actor, it, act, varias ? `${it.name}: ${act.name || act.type}` : it.name)) });
     }
-    if (ritual && acts[0]) out.push({ id: `${it.id}.${acts[0].id}`, nombre: `${it.name} (ritual)`, img: it.img, eco: "fuera", grupo: "magia", disponible: true, motivo: "", meta: "Ritual: 10 minutos más, sin gastar espacio", texto: plano(it.system?.description?.value).slice(0, 240) });
+    if (ritual && acts[0]) out.push({ id: null, ritual: true, nombre: `${it.name} (ritual)`, img: it.img, eco: "fuera", grupo: "magia", disponible: false, motivo: "Entrada informativa: abre el conjuro desde su ficha y elige el modo Ritual.", meta: "Ritual: 10 minutos más, sin gastar espacio", texto: plano(it.system?.description?.value).slice(0, 240) });
   }
   return out;
 }
@@ -212,8 +212,8 @@ export function htmlAcciones(actor, { filtro = null, turno = null, enCombate = f
   const f = pestanas.includes(filtro) ? filtro : (enCombate ? "accion" : "fuera");
   const gastada = k => enCombate && turno?.[k];
   const chip = k => `<button type="button" class="ecos-ae-chip ${k === f ? "activo" : ""} ${gastada(k) ? "gastada" : ""}" data-eco="${k}" data-tooltip="${esc(`${gastada(k) ? `Ya gastaste tu ${NOMBRE_ECONOMIA[k]} este turno. ` : ""}${TEXTO_PESTANA[k] ?? NOMBRE_ECONOMIA[k]}`)}">${NOMBRE_ECONOMIA[k]} <small>${n[k] ?? 0}</small></button>`;
-  const fila = e => `<button type="button" class="ecos-ae-e ${e.disponible ? "" : "no"}" data-usar="${esc(e.id)}" ${e.tarjeta ? `data-tooltip-html="${esc(e.tarjeta)}" data-tooltip-class="ecos-tt-caja" data-tooltip-direction="RIGHT"` : `data-tooltip="${esc(e.texto || e.nombre)}"`}><img src="${esc(e.img)}" alt=""><span><b>${esc(e.nombre)}</b>${e.meta || e.motivo ? `<small>${esc([e.meta, e.motivo].filter(Boolean).join(" · "))}</small>` : ""}</span></button>`;
-  const basica = a => `<button type="button" class="ecos-ae-e basica" data-basica="${a.id}" data-tooltip-html="${esc(tarjetaBasica(a))}" data-tooltip-class="ecos-tt-caja" data-tooltip-direction="RIGHT"><i class="fa-solid ${ICONO_BASICA[a.id] ?? "fa-circle"}"></i><span><b>${esc(a.n)}</b><small>${esc(a.que.length > 70 ? `${a.que.slice(0, 68)}…` : a.que)}</small></span></button>`;
+  const fila = e => `<button type="button" class="ecos-ae-e ${e.disponible && !(enCombate && turno?.[e.eco]) ? "" : "no"}" ${(!e.disponible || (enCombate && turno?.[e.eco]) || e.ritual) ? 'disabled aria-disabled="true"' : ""} data-usar="${esc(e.ritual ? "" : e.id)}" ${e.tarjeta ? `data-tooltip-html="${esc(e.tarjeta)}" data-tooltip-class="ecos-tt-caja" data-tooltip-direction="RIGHT"` : `data-tooltip="${esc(e.texto || e.nombre)}"`}><img src="${esc(e.img)}" alt=""><span><b>${esc(e.nombre)}</b>${e.meta || e.motivo ? `<small>${esc([e.meta, e.motivo].filter(Boolean).join(" · "))}</small>` : ""}</span></button>`;
+  const basica = a => `<button type="button" class="ecos-ae-e basica ${enCombate && turno?.[a.tipo === "reaction" ? "reaccion" : "accion"] ? "no" : ""}" ${enCombate && turno?.[a.tipo === "reaction" ? "reaccion" : "accion"] ? 'disabled aria-disabled="true" title="Ya gastada en este turno o ronda."' : ""} data-basica="${a.id}" data-tooltip-html="${esc(tarjetaBasica(a))}" data-tooltip-class="ecos-tt-caja" data-tooltip-direction="RIGHT"><i class="fa-solid ${ICONO_BASICA[a.id] ?? "fa-circle"}"></i><span><b>${esc(a.n)}</b><small>${esc(a.que.length > 70 ? `${a.que.slice(0, 68)}…` : a.que)}</small></span></button>`;
   const sec = (t, html, vacio = "") => (html ? `<h4>${t}</h4><div class="ecos-ae-l">${html}</div>` : vacio ? `<p class="ecos-ae-vacio">${vacio}</p>` : "");
   let cuerpo = "";
   if (f === "accion") cuerpo = (gastada("accion") ? `<p class="ecos-ae-aviso">Ya gastaste tu Acción este turno.</p>` : "")
@@ -235,11 +235,20 @@ const ICONO_BASICA = { correr: "fa-person-running", desenganche: "fa-person-walk
   buscar: "fa-magnifying-glass", estudiar: "fa-book-open", influir: "fa-comments", objeto: "fa-flask", preparar: "fa-hourglass-half", oportunidad: "fa-bolt" };
 /** Clic en el menú (panel o ventana). Devuelve true si cambió la pestaña (para repintar). */
 export async function usarActividadMenu(actor, itemId, activityId) {
-  const activity = actor?.items?.get?.(itemId)?.system?.activities?.get?.(activityId);
+  const item = actor?.items?.get?.(itemId);
+  const activity = item?.system?.activities?.get?.(activityId);
   if (!activity) return;
   if (activity.canUse === false) return ui.notifications.warn("Esta actividad no está disponible para usar ahora.");
-  // El flujo nativo abre la configuración cuando corresponde; allí D&D5e resuelve y descuenta munición,
-  // consumibles, cargas y demás recursos. No se replica el descuento para no gastar dos veces.
+  const { combateActivo, datosTurno, turnoVacio, tipoActivacion, ACCIONES_DND } = await import("./turno-tracker.js");
+  const combat = combateActivo();
+  const c = combat?.combatants?.find?.(x => x.actor === actor || x.actorId === actor.id);
+  const clave = tipoActivacion(activity.activation?.type ?? item.system?.activation?.type);
+  if (c && clave) {
+    const turno = datosTurno(combat, c.id) ?? turnoVacio(combat.round, combat.turn);
+    if (turno[clave]) return ui.notifications.warn(`${actor.name} ya gastó su ${ACCIONES_DND[clave]}.`);
+  }
+  // El flujo nativo abre la configuración y descuenta los recursos. El tracker registra el gasto
+  // al crear la tarjeta de uso; no se cobra aquí para evitar un doble descuento.
   return activity.use({}, { configure: true });
 }
 export async function clicAcciones(actor, ev, { claveFiltro = "aeFiltro" } = {}) {
@@ -250,13 +259,13 @@ export async function clicAcciones(actor, ev, { claveFiltro = "aeFiltro" } = {})
     if (t.dataset.usar) { const [iid, aid] = t.dataset.usar.split("."); await usarActividadMenu(actor, iid, aid); return false; }
     if (t.dataset.descanso) { await (t.dataset.descanso === "largo" ? actor.longRest?.() : actor.shortRest?.()); return false; }
     if (t.dataset.taller !== undefined) { game.modules.get(MOD)?.api?.taller?.abrir?.(actor); return false; }
-    if (t.dataset.basica) await usarBasica(actor, t.dataset.basica, { adicional: ev.shiftKey });
+    if (t.dataset.basica) await usarBasica(actor, t.dataset.basica);
   } catch (err) { console.error(`${MOD} | acción`, err); }
   return false;
 }
 export const filtroGuardado = (clave = "aeFiltro") => leerLS(clave, null);
 /** Una acción de cualquiera: la hace el módulo si sabe; si no, gasta la acción (en combate) y lo anuncia. */
-export async function usarBasica(actor, id, { adicional = false } = {}) {
+export async function usarBasica(actor, id) {
   const a = ACCIONES_BASICAS.find(x => x.id === id); if (!a) return;
   if (a.auto) { const { accionEstandar } = await import("./turno-tracker.js"); return accionEstandar(actor, a.auto, { adicional }); }
   if (a.id === "ayudar") { const { ayudar } = await import("./ventaja-estados.js"); return ayudar(actor, { gastar: true }); }
@@ -265,7 +274,7 @@ export async function usarBasica(actor, id, { adicional = false } = {}) {
   if (a.id === "influir") { const { influir } = await import("./reglas-dnd.js"); return influir(actor); }
   if (a.comun) { const act = comunDe(actor, a.comun); if (act) return act.use(); }
   const { combateActivo, datosTurno, turnoVacio, cambiarTurno, ACCIONES_DND } = await import("./turno-tracker.js");
-  const combat = combateActivo(), c = combat?.combatants?.find?.(x => x.actor === actor || x.actorId === actor.id), clave = a.tipo === "reaction" ? "reaccion" : (adicional ? "adicional" : "accion");
+  const combat = combateActivo(), c = combat?.combatants?.find?.(x => x.actor === actor || x.actorId === actor.id), clave = a.tipo === "reaction" ? "reaccion" : "accion";
   const t = c ? (datosTurno(combat, c.id) ?? turnoVacio()) : null;
   if (t?.[clave]) return ui.notifications.warn(`${actor.name} ya gastó su ${ACCIONES_DND[clave]}.`);
   if (c) await cambiarTurno(c.id, { op: "gastar", clave });
