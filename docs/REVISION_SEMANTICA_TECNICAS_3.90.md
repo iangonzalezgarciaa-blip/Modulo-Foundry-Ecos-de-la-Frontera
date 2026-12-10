@@ -94,3 +94,28 @@ El origen de la técnica (`tools/shinobi/eyes-blood.mjs`) define una línea de 1
 - **Forma última** (`forma-ultima`): la ficha indica que las criaturas que llegan a 0 PG dentro de la esfera no dejan rastro, «salvo las criaturas mayores, que quedan a 1 PG». No define qué categoría hace que una criatura sea «mayor»: tamaño, etapa, VD u otra regla. No he convertido esa palabra en «Grande o superior» ni en una categoría de jefe sin confirmación.
 
 Estos tres puntos quedan anotados como decisiones de diseño del autor/DM, no como errores que pueda corregir el generador por su cuenta.
+
+
+## 41 vías de escape y estados con repetición de característica
+
+La revisión del texto completo de las 953 técnicas encontró **41 entradas** que repiten una característica (Fuerza, Destreza, Constitución, Inteligencia, Sabiduría o Carisma) sin declarar expresamente si el intento es una salvación o una prueba. El momento se divide así:
+
+- **21 entradas** fijan un momento, normalmente «al final del turno», pero no nombran el tipo de tirada.
+- **17 entradas** dicen «cada turno» sin distinguir inicio o final.
+- **3 entradas** ni siquiera indican cuándo se repite.
+
+El detalle se incorpora a la ficha del jugador mediante `resolucionTexto`: no presume que una repetición de característica sea una salvación ni que consuma una acción. El mensaje pide que el DM confirme el tipo de tirada y el coste; también señala cuándo falta el momento. No cambia dados, CD, estados, acciones ni efectos.
+
+### 17 entradas que dicen «cada turno» sin fijar inicio o final
+
+`forma-agua-adhesiva`, `forma-tierra-prision-absorbe`, `forma-tierra-rocas-cierre`, `hilo-totsuka`, `mirada-orbe-luna`, `sangre-varro-clematide`, `sangre-cristal-prision`, `sangre-magnetismo-oro`, `sello-madera-prision`, `sello-cinco-elementos`, `sello-madera-dragon`, `sello-madera-flores`, `sello-palabra-calabaza`, `sello-vasija-llamada`, `umbral-kamui-izquierdo`, `vasija-isobu-coral`, `vasija-arbol`.
+
+### 3 entradas sin momento indicado
+
+`pacto-serpientes-manos`, `pacto-insectos-esfera`, `quietud-materia-despierta`.
+
+### 21 entradas con momento indicado pero sin nombrar el tipo de tirada
+
+`forma-burbuja-trampa`, `ceniza-estallido`, `destello-lanza`, `hilo-hormiga`, `hilo-hilos-sombra`, `mirada-carmesi-sangre`, `mirada-aster-voluntad`, `pacto-abejas`, `pacto-jauria-tierra`, `pacto-estomago-sapo`, `pulso-nervios-desorden`, `quietud-puertas-dios`, `divino-seyra-nudo`, `divino-nerys-canto`, `sangre-esporas`, `sello-cadenas-adamantinas`, `vasija-gyuki-tinta`, `vasija-shukaku-sello`, `velo-cuervos-sonados`, `velo-flauta-cautiva`, `velo-coro-sabio`.
+
+No todas son necesariamente errores: algunas pueden haber sido concebidas como pruebas de característica y otras como salvaciones. La corrección segura es avisar de la decisión que falta en la ficha y dejar el dictamen al autor/DM, no reescribir todas las reglas por analogía.
