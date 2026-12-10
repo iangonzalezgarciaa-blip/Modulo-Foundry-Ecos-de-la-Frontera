@@ -1,3 +1,6 @@
+## 3.91.10 — 2026-12-10
+
+- Actualización automática de Ecos desde main (93b6637): docs(combat): synchronize interposition rule. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.91.9 — 2026-12-10
 
 - Actualización automática de Ecos desde main (cef4f81): feat(combat): balancear y filtrar reacciones universales. Consulta los commits incluidos para el detalle de los cambios.
