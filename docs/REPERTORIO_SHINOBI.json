@@ -3480,10 +3480,84 @@
   ],
   "kekkeiMoraRelacionada": [
     {
+      "id": "all-killing-ash-bones",
+      "canon": "All-Killing Ash Bones",
+      "nombre": "Huesos de Ceniza Asesinos",
+      "categoria": "Kekkei Mōra",
+      "usuario": "Kaguya Ōtsutsuki",
+      "medio": "manga/anime",
+      "excluirDeGenkai": true
+    },
+    {
+      "id": "amenominaka",
+      "canon": "Amenominaka",
+      "nombre": "Amenominaka",
+      "categoria": "Kekkei Mōra",
+      "usuario": "Kaguya Ōtsutsuki",
+      "medio": "manga/anime",
+      "excluirDeGenkai": true
+    },
+    {
+      "id": "divine-deep-forest-emergence",
+      "canon": "Divine Deep Forest Emergence",
+      "nombre": "Emergencia del Bosque Profundo Divino",
+      "categoria": "Kekkei Mōra",
+      "usuario": "Kaguya Ōtsutsuki",
+      "medio": "manga/anime",
+      "excluirDeGenkai": true
+    },
+    {
+      "id": "eighty-gods-vacuum-attack",
+      "canon": "Eighty Gods Vacuum Attack",
+      "nombre": "Ataque de Vacío de los Ochenta Dioses",
+      "categoria": "Kekkei Mōra",
+      "usuario": "Kaguya Ōtsutsuki",
+      "medio": "manga/anime",
+      "excluirDeGenkai": true
+    },
+    {
+      "id": "expansive-truthseeker-orb",
+      "canon": "Expansive Truthseeker Orb",
+      "nombre": "Orbe Expansivo Buscador de la Verdad",
+      "categoria": "Kekkei Mōra",
+      "usuario": "Kaguya Ōtsutsuki",
+      "medio": "manga/anime",
+      "excluirDeGenkai": true
+    },
+    {
+      "id": "infinite-tsukuyomi",
+      "canon": "Infinite Tsukuyomi",
+      "nombre": "Tsukuyomi Infinito",
+      "categoria": "Kekkei Mōra",
+      "usuario": "Kaguya Ōtsutsuki",
+      "medio": "manga/anime",
+      "excluirDeGenkai": true
+    },
+    {
+      "id": "rabbit-hair-needle",
+      "canon": "Rabbit Hair Needle",
+      "nombre": "Aguja de Cabello de Conejo",
+      "categoria": "Kekkei Mōra",
+      "usuario": "Kaguya Ōtsutsuki",
+      "medio": "manga/anime",
+      "excluirDeGenkai": true
+    },
+    {
       "id": "rinne-sharingan",
       "canon": "Rinne Sharingan",
       "nombre": "Ojo del Horizonte Quebrado (Rinne Sharingan · Kekkei Mōra)",
       "categoria": "Kekkei Mōra",
+      "usuario": "Kaguya Ōtsutsuki",
+      "medio": "manga/anime",
+      "excluirDeGenkai": true
+    },
+    {
+      "id": "yomotsu-hirasaka",
+      "canon": "Yomotsu Hirasaka",
+      "nombre": "Yomotsu Hirasaka",
+      "categoria": "Kekkei Mōra",
+      "usuario": "Kaguya Ōtsutsuki",
+      "medio": "manga/anime",
       "excluirDeGenkai": true
     }
   ],
