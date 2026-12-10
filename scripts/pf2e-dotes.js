@@ -101,7 +101,7 @@ function claveFlatModifierPF2e(selector, versionDnd5e) {
   return null;
 }
 /** Traduce únicamente reglas pasivas cuyo significado se puede conservar en D&D. */
-export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e = globalThis.game?.system?.version ?? "6.0.6") {
+export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e = globalThis.game?.system?.version ?? "5.2.5") {
   const cambios = new Map();
   const automaticos = [];
   const pendientes = [];
