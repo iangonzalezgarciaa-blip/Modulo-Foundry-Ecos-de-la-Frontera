@@ -34,7 +34,7 @@
 
 | ID | Nombre visible en Ecos (etiqueta canónica) | Procedencia / clasificación | Tratamiento de progresión |
 |---|---|---|---|
-| `byakugan` | Ojo de los canales (Byakugan · 白眼) | Manga y anime; Ōtsutsuki/H Hyūga | Linaje propio, separado de Ikkra |
+| `byakugan` | Ojo de los canales (Byakugan · 白眼) | Manga y anime; Ōtsutsuki y clan Hyūga | Linaje propio, separado de Ikkra |
 | `jogan` | Ojo del sendero (Jōgan · 浄眼) | Boruto; desarrollo de capacidades principalmente en anime | Linaje/ojos con capacidades marcadas como inciertas donde corresponde |
 | `ketsuryugan` | Ojo carmesí (Ketsuryūgan · 血龍眼) | Anime y novela; clan Chinoike | Usa la Mirada Carmesí existente |
 | `kokugan` | Ojo negro (Kokugan · 黒眼) | Manga y anime; Isshiki/Kawaki | Registro ocular independiente |
@@ -57,7 +57,7 @@ El Mangekyō Sharingan se conserva en el registro clasificatorio porque aparece 
 | `ranmaru` | Ojo de la brasa oculta (dōjutsu de Ranmaru) | Anime | Mirada Brasa existente; no se inventa nombre canónico |
 | `ryuzetsu` | Herencia de Ryūzetsu (sin nombre canónico propio) | Película | Herencia y rito excepcionales, con permiso del DM |
 | `sakon-ukon` | Gemelos de la misma carne (Kekkei Genkai de Sakon y Ukon) | Manga y anime | Herencia existente; fusión corporal sin turnos extra |
-| `shikotsumyaku` | Hueso vivo (Shikotsumyaku · 屍骨脈) | Manga y anime; clan Kaguya | Se vinculan las técnicas óseas ya existentes |
+| `shikotsumyaku` | Hueso vivo (Shikotsumyaku · 屍骨脈) | Manga y anime; clan Kaguya | Tiene técnicas Kaguya propias; el legado óseo de Varro permanece separado |
 | `yanaru` | Herencia de Yanaru (Kekkei Genkai de Yanaru) | Novela | Herencia propia; comunicación breve con clones |
 
 ## 4. Kekkei Tōta (1 confirmada)
@@ -76,6 +76,9 @@ No se añade una segunda Tōta por convertir en genética una técnica que mezcl
 - **Savia en las venas:** es una sangre de Nimerios. No se renombra ni se fusiona con Senju/Mokuton.
 - **Senju:** mantiene su identidad propia; la compatibilidad con técnicas de Mokuton no cambia su origen.
 - **Ikkra:** se mantiene como identidad existente; no se reemplaza por Byakugan ni se da por equivalente sin una relación de canon ya establecida.
+- **Aster:** su ojo y su sangre de Nimerios conservan su propia identidad; la nueva línea Uchiha/Sharingan tiene una Mirada y una herencia independientes.
+- **Varro:** sus legados de hueso e imán permanecen en Nimerios; las nuevas herencias Kaguya/Shikotsumyaku y Jiton no reclasifican esas técnicas.
+- **Vhaeros:** su calor y su naturaleza dracónica no se cambian por Shakuton; el linaje de Pakura se registra aparte.
 
 ## 6. Exclusiones que deben mantenerse separadas
 
@@ -96,7 +99,7 @@ Los rangos no son los rangos E–S de Naruto. Se reutiliza el sistema del módul
 5. Legendario
 6. Mítico
 
-Cada técnica mantiene su grado (0–11), coste, requisitos, etapa y rama. El registro `D.kekkeiNaruto.rangoPorGrado` genera la tabla de grado → rango → nivel mínimo directamente a partir de `D.rangos`; el compendio privado del DM muestra esa tabla y la ficha de cada herencia. El grado por sí solo no enseña la técnica: siguen aplicándose nivel, rango en rama, requisitos de herencia/ojos, naturaleza, hitos, técnicas previas y permiso del DM.
+Cada técnica mantiene su grado (0–11), coste, requisitos, etapa y rama. Las técnicas nuevas de Uchiha, Kaguya, Jiton y Shakuton usan accesos propios y no reutilizan las técnicas de Aster o Varro. El registro `D.kekkeiNaruto.rangoPorGrado` genera la tabla de grado → rango → nivel mínimo directamente a partir de `D.rangos`; el compendio privado del DM muestra esa tabla y la ficha de cada herencia. El grado por sí solo no enseña la técnica: siguen aplicándose nivel, rango en rama, requisitos de herencia/ojos, naturaleza, hitos, técnicas previas y permiso del DM.
 
 La progresión general del catálogo se rige por `scripts/verbe-progression.js` y `docs/PROGRESION_3.1.md`. Las técnicas de grado 6 o superior siguen las dotes de Maestría/Leyenda y las ascensiones ya existentes. La Tōta exige además el dominio de las tres naturalezas y su hito.
 
