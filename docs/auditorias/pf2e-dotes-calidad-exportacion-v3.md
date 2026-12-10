@@ -152,3 +152,8 @@ La corrección de runtime v18 se contrastó con el código de PF2e: cada instanc
 ## Runtime v19 · Inmunidades directas a daño
 
 El motor amplía `Immunity` con tipos de daño D&D de equivalencia directa y con las categorías `physical` y `all-damage`, además de conservar las inmunidades a condiciones ya mapeadas. Las inmunidades de daño se consultan desde las dotes actuales en cada llamada y anulan la entrada tipada antes de debilidad y resistencia. Excepciones, definiciones, predicados, golpes críticos, precisión, materiales y efectos de veneno no representados por daño permanecen manuales.
+
+
+## Runtime v20 · Bonificadores tipados de habilidad
+
+El motor v20 adapta `FlatModifier` pasivos, estáticos y no condicionados que afecten a `skill-check` o habilidades con mapeo directo. Solo admite tipos `circumstance`, `status` e `item`. En cada tirada mantiene el mejor bono positivo y la peor penalización negativa de cada tipo; después acumula tipos distintos. Se leen las dotes actuales en el momento de tirar, se preservan los bonos nativos y se evita sumar dos veces por los hooks V1/V2. Los selectores no relacionados con habilidades, habilidades PF2e ambiguas, valores dinámicos y tipos `proficiency`, `ability` y `potency` permanecen pendientes.
