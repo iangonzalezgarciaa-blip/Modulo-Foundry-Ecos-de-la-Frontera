@@ -186,7 +186,7 @@ test("la misma exportación se puede volver a importar sin duplicar el Active Ef
   assert.equal(segunda.flags["ecos-frontera"].pf2e.adaptacion.estado, "automatica");
 });
 
-test("mapea habilidades PF2e sin equivalencia exacta como aproximaciones parciales y advertidas", () => {
+test("no automatiza habilidades PF2e que no tienen equivalencia directa en D&D", () => {
   const reglas = [
     ...["diplomacy", "society", "occultism", "thievery"].map(selector => ({
       key: "FlatModifier", selector, value: 2, type: "untyped"
@@ -196,7 +196,7 @@ test("mapea habilidades PF2e sin equivalencia exacta como aproximaciones parcial
     }))
   ];
   const r = cambiosReglasPF2e(reglas);
-  assert.equal(r.cambios.length, 8);
+  assert.equal(r.cambios.length, 0);
   assert.equal(r.pendientes.length, 8);
   for (const nombre of ["Diplomacia", "Sociedad", "Ocultismo", "Latrocinio"]) {
     assert.ok(r.pendientes.some(p => p.includes(nombre)), nombre);
@@ -204,8 +204,7 @@ test("mapea habilidades PF2e sin equivalencia exacta como aproximaciones parcial
 
   const documento = adaptarDotePF2e(crearDote(reglas));
   const adaptacion = documento.flags["ecos-frontera"].pf2e.adaptacion;
-  assert.equal(documento.effects.length, 1);
-  assert.equal(adaptacion.estado, "parcial");
+  assert.equal(documento.effects.length, 0);
+  assert.equal(adaptacion.estado, "manual");
   assert.equal(adaptacion.versionMotor, VERSION_IMPORTADOR_PF2E);
-  assert.ok(documento.system.description.value.includes("El DM todavía debe resolver"));
 });
