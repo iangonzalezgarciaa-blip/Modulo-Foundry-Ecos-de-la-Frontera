@@ -4,7 +4,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: validar-${{ github.ref }}
+  group: validar-v2-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   validate:
