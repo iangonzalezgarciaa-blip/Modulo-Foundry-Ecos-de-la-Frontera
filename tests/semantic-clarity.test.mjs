@@ -94,7 +94,7 @@ test('la regeneración marcada se anuncia como automática en el inicio del turn
     const efectos = Array.from(t.item.effects?.contents ?? t.item.effects ?? []);
     assert.ok(
       efectos.some(e => e.flags?.['ecos-frontera']?.verbe?.regenera === dados),
-      `${id} declara el efecto regenera=${dados}`
+      `${id}: esperado regenera=${dados}; item.effects=${JSON.stringify(efectos)}; meta=${JSON.stringify(t.item.flags?.['ecos-frontera']?.verbe)}; activities=${JSON.stringify(t.item.system.activities)}`
     );
     const html = fichaLecturaHTML(t);
     assert.ok(html.includes(`La curación periódica de ${dados} se aplica automáticamente al comienzo de tu turno`), id);
