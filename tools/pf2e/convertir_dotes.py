@@ -671,7 +671,7 @@ def resumen_revision_individual(dotes):
 def main():
     motivos = collections.Counter()
     ya_dotes = nombres_dnd(['feats24', 'origins24', 'races', 'classfeatures', 'classes24'], {'feat'})
-    ya_razas = nombres_dnd(['races', 'species24', 'races24'], {'race'})
+    ya_razas = nombres_dnd(['races', 'species24', 'races24'], {'race', 'species'})
     ya_obj = nombres_dnd(['items', 'equipment24', 'tradegoods'])
     es_f = trad('pf2e.feats-srd.json'); es_e = trad('pf2e.equipment-srd.json'); es_a = trad('pf2e.ancestries.json')
     es_h = trad('pf2e.heritages.json'); es_af = trad('pf2e.ancestryfeatures.json')
