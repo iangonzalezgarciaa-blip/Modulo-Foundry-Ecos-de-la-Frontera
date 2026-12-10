@@ -9,6 +9,7 @@
  * Solo avisa: no gasta nada. Ajuste «reaccionesVerbeAviso» para apagarlo.
  */
 import { distanciaCasillas } from "./ventaja-estados.js";
+import { ACCIONES_PLANAS, idEstable } from "./acciones-comunes.js";
 const MOD = "ecos-frontera";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const DURA_MS = 30000;
@@ -45,6 +46,18 @@ export function reaccionesEnAlcance({ tecnicas = [], esBlanco = false, distBlanc
     if (d <= pies) out.push({ ...t, pies, dist: d });
   }
   return out;
+}
+
+const ID_COMUN_POR_ACTIVIDAD = new Map(ACCIONES_PLANAS
+  .filter(a => a.act === "reaction")
+  .map(a => [idEstable(`ecos-accion-${a.grupo}-${a.id}`), a.id]));
+/** Filtra las reacciones comunes por su desencadenante real; las clases, dotes y conjuros no se alteran. */
+export function reaccionComunApta(id, contexto = null) {
+  if (!contexto) return true;
+  if (contexto.tipo !== "ataque") return false;
+  if (id === "interponerse") return !contexto.esBlanco && contexto.aliadoBlancoCercano === true;
+  if (id === "desviar-proyectil") return contexto.esBlanco === true;
+  return false;
 }
 
 /* ---------------- Foundry ---------------- */
@@ -95,11 +108,13 @@ function tecnicasDe(actor) {
   return out;
 }
 /** Reacciones nativas de D&D5e (actividades originales, sin duplicar sus reglas). */
-export function reaccionesDndDe(actor) {
+export function reaccionesDndDe(actor, contexto = null) {
   const out = [];
   for (const item of actor?.items ?? []) {
     for (const act of item.system?.activities?.values?.() ?? Object.values(item.system?.activities ?? {})) {
       if (act.activation?.type !== "reaction" || act.canUse === false || act.isHidden) continue;
+      const idComun = item.flags?.[MOD]?.accionComun ? ID_COMUN_POR_ACTIVIDAD.get(act.id) : null;
+      if (idComun && contexto && !reaccionComunApta(idComun, contexto)) continue;
       const condicion = act.activation?.condition || act.description?.chatFlavor || item.system?.description?.value || "";
       out.push({ id: `${item.id}.${act.id}`, itemId: item.id, activityId: act.id, n: item.system?.activities?.size > 1 ? `${item.name}: ${act.name || act.type}` : item.name,
         texto: String(condicion).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 260), tipo: "dnd", actividad: act });
@@ -190,7 +205,7 @@ async function mostrarPopupReaccion(datos) {
   const distBlanco = tokenActor && validoTargets.length ? Math.min(...validoTargets.map(t => distanciaCasillas(casillas(tokenActor), casillas(t), pasos()))) : null;
   const distAtacante = tokenActor && tokenAtacante?.document ? distanciaCasillas(casillas(tokenActor), casillas(tokenAtacante), pasos()) : null;
   const esBlanco = validoTargets.some(t => t.actor === actor);
-  const dnd = reaccionesDndDe(actor);
+  const dnd = reaccionesDndDe(actor, datos.contexto ?? null);
   const verbe = api?.despierto?.(actor) && (turno?.reaccionLibre ?? true) ? tecnicasDe(actor) : [];
   const verbeEnRango = reaccionesEnAlcance({ tecnicas: verbe, esBlanco, distBlanco, distAtacante,
     yaPreguntadas: new Set(Object.keys(api?.datos?.()?.defensas ?? {})) });
@@ -217,7 +232,7 @@ function solicitarPopup(actor, datos) {
   if (!actor) return;
   game.socket.emit(`module.${MOD}`, { ecosReaccionPopup: { ...datos, actorUuid: actor.uuid } });
 }
-async function avisarReacciones(atacante, blancos, arma) {
+async function avisarReacciones(atacante, blancos, actividad) {
   const combat = game.combat;
   if (!combat?.started || !blancos.length) return;
   const tokA = tokenDe(atacante), encendidas = [], candidatos = new Map();
@@ -229,19 +244,20 @@ async function avisarReacciones(atacante, blancos, arma) {
     if (mismoBando && !esBlanco) continue;
     const distBlanco = Math.min(...blancos.map(b => distanciaCasillas(casillas(tok), casillas(b), pasos())));
     const distAtacante = tokA ? distanciaCasillas(casillas(tok), casillas(tokA), pasos()) : null;
-    if (!esBlanco && distBlanco > 5) continue; // protección/interposición: aliado a 5 ft del blanco, no a cualquier distancia
-    const nativas = reaccionesDndDe(actor);
+    if (!esBlanco && distBlanco > 5) continue; // solo se consulta a aliados junto al blanco atacado
+    const contexto = { tipo: "ataque", esBlanco, aliadoBlancoCercano: !esBlanco && distBlanco <= 5 };
+    const nativas = reaccionesDndDe(actor, contexto);
     const verbe = game.modules.get(MOD)?.api?.verbe;
     const tecnicas = verbe?.despierto?.(actor) && verbe?.turnoVerbe?.(actor)?.reaccionLibre ? tecnicasDe(actor) : [];
     const rVerbe = reaccionesEnAlcance({ tecnicas, esBlanco, distBlanco, distAtacante,
       yaPreguntadas: new Set(Object.keys(verbe?.datos?.()?.defensas ?? {})) });
     if (!nativas.length && !rVerbe.length) continue;
-    candidatos.set(actor.uuid, { actor, c, nativas, rVerbe });
+    candidatos.set(actor.uuid, { actor, c, nativas, rVerbe, contexto });
     encendidas.push(c.id);
   }
-  for (const { actor } of candidatos.values()) {
-    const data = { attackerName: atacante.name, weapon: arma ?? "", targetNames: blancos.map(b => b.name),
-      targets: blancos.map(b => b.document.uuid), attackerTokenUuid: tokA?.document?.uuid };
+  for (const { actor, contexto } of candidatos.values()) {
+    const data = { attackerName: atacante.name, weapon: actividad?.item?.name ?? "", targetNames: blancos.map(b => b.name),
+      targets: blancos.map(b => b.document.uuid), attackerTokenUuid: tokA?.document?.uuid, contexto };
     solicitarPopup(actor, data);
   }
   if (encendidas.length) {
@@ -263,6 +279,7 @@ if (globalThis.Hooks) {
     const api = game.modules.get(MOD)?.api; if (api) {
       api.reaccionesEnAlcance = reaccionesEnAlcance;
       api.reaccionesDndDe = reaccionesDndDe;
+      api.reaccionComunApta = reaccionComunApta;
       api.pedirAtaqueOportunidad = pedirAtaqueOportunidad;
     }
   });
@@ -271,7 +288,7 @@ if (globalThis.Hooks) {
     const act = datos?.subject, atacante = act?.actor;
     if (!atacante || !(atacante.isOwner) || (game.user.isGM && atacante.hasPlayerOwner && atacante.activeOwner && !atacante.activeOwner.isSelf)) return;
     const blancos = [...(game.user.targets ?? [])].filter(t => t.actor && t.actor !== atacante);
-    avisarReacciones(atacante, blancos, act?.item?.name).catch(err => console.error(`${MOD} | reacciones`, err));
+    avisarReacciones(atacante, blancos, act).catch(err => console.error(`${MOD} | reacciones`, err));
   });
   for (const h of ["renderCombatDock", "renderCombatTracker", "updateCombat"]) Hooks.on(h, (app, _x, _y) => {
     if (h === "updateCombat") { const cambios = _x; if (cambios && ("turn" in cambios || "round" in cambios)) AURAS.clear(); }

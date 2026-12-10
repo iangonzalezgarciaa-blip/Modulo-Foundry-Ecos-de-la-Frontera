@@ -12,7 +12,7 @@
 import { cambio } from "./compat.js";
 
 const MOD = "ecos-frontera";
-export const VERSION_ACCIONES = 8;
+export const VERSION_ACCIONES = 9;
 const DESPREVENIDO = "ecosDesprevenido";
 const S = "systems/dnd5e/icons/svg/";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -90,13 +90,13 @@ export const ACCIONES = [
       efecto: { nombre: "Guardia cerrada", img: "systems/dnd5e/icons/svg/checked-shield.svg", cambios: [["system.attributes.ac.bonus", "add", "1"]], turnos: 1 },
       texto: "Cierras la postura y proteges los huecos: +1 a la CA hasta el inicio de tu siguiente turno. Para mantenerla no puedes moverte voluntariamente después de activarla; si te desplazas, retira el efecto. No se acumula con otra activación de Guardia cerrada." },
     { id: "interponerse", nombre: "Interponerse", act: "reaction", tipo: "utility", alcance: 5,
-      efecto: { nombre: "Protegido", img: "systems/dnd5e/icons/svg/checked-shield.svg", cambios: [["system.attributes.ac.bonus", "add", "2"]], turnos: 1 }, pf2e: null,
-      texto: "Cuando una criatura que ves ataca a un aliado que está a 5 ft de ti: el aliado tiene +2 a la CA contra ese ataque (pon este efecto en él). Si aun así impacta, el daño lo recibes tú en vez de él. No puedes si estás Incapacitado, Agarrado o con velocidad 0. Si tienes el estilo de combate Protección o Intercepción, puedes usar ese en su lugar: es la misma reacción." },
-    { id: "desviar-proyectil", nombre: "Desviar proyectil", act: "reaction", tipo: "utility",
-      efecto: { nombre: "Proyectil desviado", img: "systems/dnd5e/icons/svg/checked-shield.svg", cambios: [["system.attributes.ac.bonus", "add", "2"]], turnos: 1 },
-      texto: "Cuando un ataque con arma a distancia te tiene como objetivo, usas tu reacción antes de resolverlo: +2 a tu CA contra ese ataque. Retira el efecto inmediatamente después de resolver ese único ataque. No sirve contra conjuros ni efectos de área." },
+      efecto: { nombre: "Protegido", img: "systems/dnd5e/icons/svg/checked-shield.svg", cambios: [["system.attributes.ac.bonus", "add", "1"]], turnos: 1 }, pf2e: null,
+      texto: "Cuando una criatura que ves ataca a un aliado a 5 ft de ti, usas tu reacción para cubrirlo: el aliado recibe +1 a la CA hasta el inicio de tu siguiente turno. Debes estar consciente y poder moverte. No recibes el daño en su lugar ni se acumula con otra reacción defensiva. Si tienes el estilo de combate Protección o Intercepción, puedes usar ese en su lugar: sus beneficios de clase son superiores." },
+    { id: "desviar-proyectil", nombre: "Defensa improvisada", act: "reaction", tipo: "utility",
+      efecto: { nombre: "Defensa improvisada", img: "systems/dnd5e/icons/svg/checked-shield.svg", cambios: [["system.attributes.ac.bonus", "add", "1"]], turnos: 1 },
+      texto: "Cuando una criatura que ves te ataca, usas tu reacción para cubrirte: +1 a tu CA hasta el inicio de tu siguiente turno. Debes poder reaccionar y no estar Incapacitado. No se acumula con otra reacción defensiva. Es una defensa básica; los conjuros y rasgos especializados conservan sus beneficios superiores." },
     { id: "aferrar-arma", nombre: "Aferrar el arma", act: "reaction", tipo: "utility",
-      efecto: { nombre: "Arma aferrada", img: `${S}abilities/dexterity.svg`, cambios: [["system.abilities.str.bonuses.save", "add", "2"], ["system.abilities.dex.bonuses.save", "add", "2"]], turnos: 1 },
+      efecto: { nombre: "Arma aferrada", img: `${S}abilities/dexterity.svg`, cambios: [["system.abilities.str.bonuses.save", "add", "1"], ["system.abilities.dex.bonuses.save", "add", "1"]], turnos: 1 },
       texto: "Cuando una criatura intenta desarmarte, usas tu reacción para aferrar el arma: +2 a la salvación de Fuerza o Destreza contra ese intento. Aplica el efecto antes de tirar y retíralo tras esa salvación; no protege contra otros efectos." },
     { id: "afirmar-pie", nombre: "Afirmar el pie", act: "reaction", tipo: "check", pericias: ["acr", "ath"], alcance: 5, pf2e: null,
       texto: "Cuando un golpe o una maniobra intenta empujarte, arrastrarte o derribarte, usas tu reacción para afirmarte. Acrobacias o Atletismo contra la CD del efecto; con éxito reduces 5 ft el desplazamiento forzado o evitas quedar Derribado, según el caso." },
@@ -112,10 +112,10 @@ export const ACCIONES = [
       efecto: { nombre: "Aguantando", img: `${S}abilities/constitution.svg`, cambios: [["system.abilities.str.bonuses.save", "add", "2"], ["system.abilities.con.bonuses.save", "add", "2"]] }, pf2e: null,
       texto: "Te plantas y aprietas los dientes: +2 a las salvaciones de Fuerza y Constitución hasta el inicio de tu siguiente turno. Sirve contra Presa, Empujón, venenos y para no perder la concentración." },
     { id: "cerrar-garganta", nombre: "Cerrar la garganta", act: "reaction", tipo: "utility",
-      efecto: { nombre: "Garganta cerrada", img: `${S}abilities/constitution.svg`, cambios: [["system.abilities.con.bonuses.save", "add", "2"]], turnos: 1 }, pf2e: null,
+      efecto: { nombre: "Garganta cerrada", img: `${S}abilities/constitution.svg`, cambios: [["system.abilities.con.bonuses.save", "add", "1"]], turnos: 1 }, pf2e: null,
       texto: "Cuando ves venir humo, gas o un veneno inhalado, cierras la boca y contienes el aire: +2 a la siguiente salvación de Constitución contra ese efecto. No sirve contra venenos ingeridos, contacto ni efectos que ya te afectaron." },
     { id: "mantener-concentracion", nombre: "Mantener la concentración", act: "reaction", tipo: "utility",
-      efecto: { nombre: "Concentración firme", img: "systems/dnd5e/icons/svg/abilities/constitution.svg", cambios: [["system.abilities.con.bonuses.save", "add", "2"]], turnos: 1 },
+      efecto: { nombre: "Concentración firme", img: "systems/dnd5e/icons/svg/abilities/constitution.svg", cambios: [["system.abilities.con.bonuses.save", "add", "1"]], turnos: 1 },
       texto: "Cuando recibes daño mientras mantienes un conjuro, usas tu reacción antes de la salvación de Concentración: +2 a esa salvación de Constitución. Retira el efecto después de resolverla; no mejora otras salvaciones de Constitución." },
     { id: "sacudirse", nombre: "Sacudirse", act: "action", tipo: "check", car: "con", pf2e: null,
       texto: "Terminas un efecto no mágico que te ciega, te ensordece o te envenena (polvo en los ojos, humo, un veneno leve) si superas su CD: la que te pidieron al salvar." },
@@ -150,10 +150,10 @@ export const ACCIONES = [
       efecto: { nombre: "Atento al flanco", img: `${S}abilities/wisdom.svg`, cambios: [["system.skills.prc.bonuses.check", "add", "2"], ["system.skills.ins.bonuses.check", "add", "2"]], turnos: 1 },
       texto: "Dedicas tu acción adicional a observar los alrededores y leer intenciones: +2 a tus pruebas de Percepción y Perspicacia hasta el inicio de tu siguiente turno. No revela por sí sola criaturas que no puedas percibir." },
     { id: "advertir-aliado", nombre: "Advertir al aliado", act: "reaction", tipo: "utility", alcance: 30,
-      efecto: { nombre: "Advertido", img: `${S}abilities/wisdom.svg`, cambios: [["system.abilities.dex.bonuses.save", "add", "2"]], turnos: 1 }, pf2e: null,
+      efecto: { nombre: "Advertido", img: `${S}abilities/wisdom.svg`, cambios: [["system.abilities.dex.bonuses.save", "add", "1"]], turnos: 1 }, pf2e: null,
       texto: "Cuando ves que un aliado a 30 ft va a quedar dentro de una trampa o efecto de área, le gritas para que se cubra: +2 a su siguiente salvación de Destreza contra ese mismo efecto. No cambia su posición ni evita el área." },
     { id: "instinto-protector", nombre: "Instinto protector", act: "reaction", tipo: "utility", alcance: 30,
-      efecto: { nombre: "Voluntad reforzada", img: `${S}abilities/wisdom.svg`, cambios: [["system.abilities.wis.bonuses.save", "add", "2"]], turnos: 1 },
+      efecto: { nombre: "Voluntad reforzada", img: `${S}abilities/wisdom.svg`, cambios: [["system.abilities.wis.bonuses.save", "add", "1"]], turnos: 1 },
       texto: "Cuando un aliado a 30 ft debe hacer una salvación de Sabiduría contra miedo, hechizo o control mental, lo animas a resistir: +2 a esa salvación. Aplica el efecto antes de tirar y retíralo después de resolverla." },
     { id: "orientarse", nombre: "Orientarse", act: "special", tipo: "check", pericias: ["sur"], pf2e: null,
       texto: "Fuera de combate, determinas el norte, reconoces hitos y mantienes el rumbo. Supervivencia contra la CD del terreno, clima y visibilidad; un fallo puede hacerte perder tiempo o tomar una ruta más difícil." },
@@ -244,7 +244,7 @@ function actividadDe(grupo, a, bonos = {}) {
   const ef = efectoDe(grupo, a);
   const bono = bonos[a.id];
   const base = { _id, sort: 0, name: a.nombre, type: a.tipo === "heal" ? "heal" : a.tipo,
-    activation: { type: a.act, value: a.act === "special" ? null : 1, condition: "", override: true },
+    activation: { type: a.act, value: a.act === "special" ? null : 1, condition: a.act === "reaction" ? a.texto : "", override: true },
     description: { chatFlavor: a.texto + (bono ? ` Tu clase ya lo hace (${bono.motivo}): +${bono.cd} a la CD.` : "") },
     range: a.alcance ? { override: true, units: "ft", value: String(a.alcance), special: "" } : { override: false },
     target: a.tipo === "utility" && !a.alcance ? { override: false } : { override: true, affects: { count: "1", type: "creature", choice: false, special: "" }, prompt: false },

@@ -74,7 +74,7 @@ test('3.14: lo que ya es de D&D se resuelve como en el Manual y lo de Ecos usa l
 });
 
 test('3.85 · crecen solo las acciones adicionales y las reacciones, con efectos enlazados', () => {
-  assert.equal(VERSION_ACCIONES, 8);
+  assert.equal(VERSION_ACCIONES, 9);
   assert.equal(ACCIONES_PLANAS.filter(a => a.act === 'bonus').length, 8);
   assert.equal(ACCIONES_PLANAS.filter(a => a.act === 'reaction').length, 13);
   const ids = ['preparar-esfuerzo', 'guardia-cerrada', 'vigilar-flanco', 'desviar-proyectil', 'aferrar-arma', 'mantener-concentracion', 'instinto-protector'];
@@ -92,5 +92,19 @@ test('3.85 · crecen solo las acciones adicionales y las reacciones, con efectos
 });
 
 test('3.81 · el repertorio universal sube de versión para migrar también las hojas antiguas', () => {
-  assert.equal(VERSION_ACCIONES, 8);
+  assert.equal(VERSION_ACCIONES, 9);
+});
+
+
+test('3.92 · las reacciones universales nunca superan +1 y no reemplazan defensas especializadas', () => {
+  const reacciones = ACCIONES_PLANAS.filter(a => a.act === 'reaction');
+  for (const a of reacciones) for (const [, , valor] of a.efecto?.cambios ?? []) {
+    const bono = Number(valor);
+    if (bono > 0) assert.ok(bono <= 1, `${a.id}: bono universal +${bono}`);
+  }
+  const por = id => ACCIONES_PLANAS.find(a => a.id === id);
+  assert.doesNotMatch(por('interponerse').texto, /el daño lo recibes tú/i);
+  assert.match(por('interponerse').texto, /\+1 a la CA/i);
+  assert.match(por('desviar-proyectil').texto, /criatura que ves te ataca/i);
+  assert.match(por('desviar-proyectil').texto, /no se acumula/i);
 });

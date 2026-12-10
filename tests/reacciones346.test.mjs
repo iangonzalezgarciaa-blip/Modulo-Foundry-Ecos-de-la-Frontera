@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import './helpers/foundry.mjs';
-const { alcancePies, reaccionesEnAlcance, reaccionesDndDe } = await import('../scripts/reacciones-verbe.js');
+const { alcancePies, reaccionesEnAlcance, reaccionesDndDe, reaccionComunApta } = await import('../scripts/reacciones-verbe.js');
+const { idEstable } = await import('../scripts/acciones-comunes.js');
 const T = (id, alc) => ({ id, n: id, t: 'R', alc });
 
 test('3.46 · alcance en pies: 1,5 m = 5 ft; 9 m = 30 ft; 18 m = 60 ft; «yo» = 0', () => {
@@ -32,4 +33,34 @@ test('3.81 · el selector descubre las reacciones nativas de D&D por actividad y
   assert.deepEqual(out.map(r => r.activityId), ["shield"]);
   assert.equal(out[0].tipo, "dnd");
   assert.match(out[0].texto, /Cuando te impactan/);
+});
+
+
+test('3.92 · las reacciones universales solo aparecen ante su desencadenante', () => {
+  const ataqueAliado = { tipo: 'ataque', esBlanco: false, aliadoBlancoCercano: true };
+  const ataquePropio = { tipo: 'ataque', esBlanco: true, aliadoBlancoCercano: false };
+  assert.equal(reaccionComunApta('interponerse', ataqueAliado), true);
+  assert.equal(reaccionComunApta('interponerse', ataquePropio), false);
+  assert.equal(reaccionComunApta('desviar-proyectil', ataquePropio), true);
+  assert.equal(reaccionComunApta('desviar-proyectil', ataqueAliado), false);
+  assert.equal(reaccionComunApta('atrapar-al-vuelo', ataquePropio), false);
+  assert.equal(reaccionComunApta('identificar-conjuro', ataquePropio), false);
+  assert.equal(reaccionComunApta('atrapar-al-vuelo'), true, 'sin contexto conserva su disponibilidad general');
+});
+
+test('3.92 · el selector filtra las reacciones de Ecos, pero conserva las reacciones de clase', () => {
+  const actividad = (id, name) => ({ id, name, activation: { type: 'reaction', condition: 'Cuando corresponda' }, canUse: true, type: 'utility' });
+  const universal = { id: 'dex', name: 'Acciones de Destreza',
+    flags: { 'ecos-frontera': { accionComun: { id: 'dex' } } },
+    system: { activities: new Map([
+      [idEstable('ecos-accion-dex-interponerse'), actividad(idEstable('ecos-accion-dex-interponerse'), 'Interponerse')],
+      [idEstable('ecos-accion-dex-desviar-proyectil'), actividad(idEstable('ecos-accion-dex-desviar-proyectil'), 'Defensa improvisada')]
+    ]) }
+  };
+  const clase = { id: 'clase', name: 'Reacción de clase',
+    system: { activities: new Map([['riposte', actividad('riposte', 'Riposte')]]) }
+  };
+  const propias = { items: [universal, clase] };
+  const out = reaccionesDndDe(propias, { tipo: 'ataque', esBlanco: true, aliadoBlancoCercano: false });
+  assert.deepEqual(out.map(x => x.activityId), [idEstable('ecos-accion-dex-desviar-proyectil'), 'riposte']);
 });
