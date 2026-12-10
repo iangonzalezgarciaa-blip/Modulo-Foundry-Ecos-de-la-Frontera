@@ -2,11 +2,13 @@
 import fs from 'node:fs';
 import {readCatalog,writeCatalog,decodeCatalog,encodeCatalog,validateCatalog} from './catalog.mjs';
 import {reemplazar,nombresReliquias} from './nimerios/nombres.mjs';
+import {estabilizarMiradasKekkei} from './shinobi/kekkei.mjs';
 import {fichaLecturaHTML,huellaTexto} from '../scripts/verbe-reading.js';
 const D=readCatalog(),compat=JSON.parse(fs.readFileSync(new URL('./nimerios/compatibilidad-3.2.1.json',import.meta.url),'utf8'));
 const extra={};
 // Los linajes Kekkei conservan su identidad interna; su nombre canónico está en las etiquetas, no se reescribe repetidamente.
 const linajesKekkei=new Set((D.linajes??[]).filter(l=>l.kekkeiId||l.kekkeiGenkai||(l.kekkeiGenkaiTags??[]).length).map(l=>l.id));
+const miradasKekkei=new Set((D.kekkeiNaruto?.genkai??[]).map(e=>e.miradaId).filter(Boolean));
 // 3.11: las técnicas de sangre llevan como alias el nombre visible de su linaje («Sangre Antigua», «Sangre de aurora»…).
 // Ese alias no es un nombre ajeno que traducir: si entra en el mapa, cualquier texto que diga «Sangre Antigua» pasa a
 // llamarse como la última técnica de Maethra. Pasaba desde 3.3 («Pide: Jardín del Primer Sueño»).
@@ -29,6 +31,7 @@ function recorrer(o){
  for(const [k,v]of Object.entries(o)){
   if(['acceso','flags','changes','origen','alias','kekkeiNaruto'].includes(k))continue;
   if(k==='real'&&linajesKekkei.has(o.id))continue;
+  if(miradasKekkei.has(o.id)&&['nombre','real','etapas'].includes(k))continue;
   if(typeof v==='string'&&!tecnicos.has(k))o[k]=reemplazar(v,extra);
   else if(v&&typeof v==='object')recorrer(v);
  }
@@ -44,15 +47,8 @@ for(const t of D.tecnicas){
 }
 // Nombres propios de entidades; solo cambian etiquetas, nunca sus ID ni permisos.
 for(const l of D.linajes){l.nombre=reemplazar(l.nombre);if(!linajesKekkei.has(l.id))l.real=reemplazar(l.real);}
-// Las etiquetas canónicas Kekkei son metadatos deliberados y deben sobrevivir a la traducción de Nimerios.
-for(const e of D.kekkeiNaruto?.genkai??[]){
- if(!e.miradaId)continue;
- const m=D.miradas.find(x=>x.id===e.miradaId);if(!m)continue;
- if(e.esEtapa){
-  const i=e.id==='mangekyo'?3:-1;
-  if(i>=0&&m.etapas?.[i]&&!m.etapas[i].includes(e.tag))m.etapas[i]+=' ('+e.tag+')';
- }else if(!String(m.nombre).includes(e.tag))m.nombre+=' ('+e.tag+')';
-}
+// Las Miradas Kekkei conservan la identidad de Nimerios y reciben una única etiqueta canónica.
+estabilizarMiradasKekkei(D);
 for(const x of D.bestiasShinobi??[])x.nombre=reemplazar(x.nombre);
 for(const x of D.artefactosShinobi??[]){x.nombre=reemplazar(x.nombre);x.texto='Reliquia excepcional del Archivo del Verbe de Nimerios. Su adquisición, voluntad y conservación pertenecen a la historia. Sus acciones especiales exigen aprender sus técnicas y pagar sus costes.';}
 D.identidad={version:1,compatibilidad:compat.tecnicas,artefactos:compat.artefactos};

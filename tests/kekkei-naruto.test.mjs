@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readCatalog,validateCatalog} from '../tools/catalog.mjs';
 import {accesoShinobi} from '../scripts/verbe-shinobi.js';
+import {estabilizarMiradasKekkei,OJOS} from '../tools/shinobi/kekkei.mjs';
 
 const D=readCatalog();
 const K=D.kekkeiNaruto;
@@ -68,4 +69,25 @@ test('la Tōta Jinton requiere Tierra, Viento, Fuego y su hito de historia',()=>
   assert.equal(acceso(['viento','fuego']).ok,false);
   assert.equal(acceso(['tierra','viento','fuego'],[]).ok,false);
   assert.equal(acceso(['tierra','viento','fuego']).ok,true);
+});
+
+test('las etiquetas de Miradas son idempotentes y no reemplazan su nombre de campaña',()=>{
+  const D={
+    kekkeiNaruto:{genkai:[
+      {id:'sharingan',miradaId:'sharingan',tag:'Sharingan · 写輪眼 (Uchiha)'},
+      {id:'mangekyo',miradaId:'sharingan',tag:'Mangekyō Sharingan · 万華鏡写輪眼',esEtapa:true}
+    ]},
+    miradas:[{
+      id:'sharingan',nombre:'Ojo escarlata (Sharingan · 写輪眼 (Uchiha))',
+      alias:'Ojo escarlata',real:'Sharingan',
+      etapas:['Primer tomoe','Segundo tomoe','Tercer tomoe','etapa alterada','Mangekyō eterno']
+    }]
+  };
+  estabilizarMiradasKekkei(D);
+  const primera=structuredClone(D);
+  estabilizarMiradasKekkei(D);
+  assert.deepEqual(D,primera);
+  assert.equal(D.miradas[0].nombre,'Ojo escarlata (Sharingan · 写輪眼 (Uchiha))');
+  assert.equal(D.miradas[0].real,'Sharingan');
+  assert.equal(D.miradas[0].etapas[3],OJOS.sharingan.etapas[3]);
 });

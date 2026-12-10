@@ -83,7 +83,7 @@ const GENKAI=[
  {id:'yanaru',nombre:'Herencia de Yanaru',english:"Yanaru's Kekkei Genkai",tag:'Kekkei Genkai de Yanaru (comunicación con clones)',tipo:'mental',medio:'Novela',estado:'Exclusivo de novela',lineageId:'kg-yanaru',req:'Kekkei Genkai de Yanaru',tecnicas:['sangre-yanaru-vinculo'],nota:'Naruto Retsuden; intercambio de información con clones. No es la técnica Hiden del clan Yamanaka.'}
 ];
 
-const OJOS={
+export const OJOS={
  sharingan:{nombre:'Ojo escarlata',real:'Sharingan',linaje:'kg-uchiha',etapas:['Primer tomoe: percepción de chakra y lectura de movimientos.','Segundo tomoe: análisis de técnicas visibles y registro de patrones.','Tercer tomoe: anticipación de movimientos.','Mangekyō Sharingan: facultades oculares individuales.','Mangekyō eterno: evita el desgaste ocular progresivo.'],trazos:[3,5,8,10,12],niveles:[1,5,11,17,20]},
  byakugan:{nombre:'Ojo de los canales',real:'Byakugan',linaje:'kg-byakugan',etapas:['Ojo de los canales: percepción de chakra y visión ampliada.','Visión interior: lectura precisa de tenketsu y flujos.','Cúpula de visión: percepción de casi todo el entorno, con puntos ciegos propios.'],trazos:[3,5,8],niveles:[1,5,11]},
  jogan:{nombre:'Ojo del sendero',real:'Jōgan',linaje:'kg-jogan',etapas:['Despertar del Jōgan.','Lectura de anomalías del espacio y del flujo.','Dominio de una facultad excepcional, solo con prueba del DM.'],trazos:[5,8,12],niveles:[5,11,18]},
@@ -91,6 +91,26 @@ const OJOS={
  senrigan:{nombre:'Ojo de los mil horizontes',real:'Senrigan',linaje:'kg-senrigan',etapas:['Despertar inducido del Senrigan.','Observación remota de escenas pasadas/presentes tras prueba de historia.'],trazos:[8,12],niveles:[13,18]},
  tensigan:{nombre:'Ojo del alba interior',real:'Tenseigan',linaje:'kg-byakugan',etapas:['Evolución del Byakugan con chakra Ōtsutsuki/Hamura, concedida por el DM.','Manto del Tenseigan; facultades superiores se aprenden aparte.'],trazos:[10,12],niveles:[17,20]}
 };
+
+
+/** Aplica etiquetas canónicas a las Miradas sin alterar su nombre de campaña ni acumular sufijos. */
+export function estabilizarMiradasKekkei(D){
+  for(const e of D.kekkeiNaruto?.genkai??[]){
+    if(!e.miradaId)continue;
+    const m=D.miradas?.find(x=>x.id===e.miradaId);
+    if(!m)continue;
+    if(e.esEtapa){
+      if(e.id==="mangekyo"&&Array.isArray(m.etapas)&&OJOS.sharingan?.etapas?.[3])
+        m.etapas[3]=OJOS.sharingan.etapas[3];
+      continue;
+    }
+    const suffix=` (${e.tag})`;
+    let base=String(m.alias??m.nombre??e.nombre??"").trim();
+    while(base.endsWith(suffix))base=base.slice(0,-suffix.length).trimEnd();
+    m.nombre=base?base+suffix:e.tag;
+  }
+  return D;
+}
 
 const PROGRESION_TOTA={id:'jinton',nombre:'Elemento Polvo',tag:'Jinton · 塵遁 (Dust Release)',componentes:['tierra','viento','fuego'],composicion:'Tres naturalezas simultáneas',usuarios:['Mū','Ōnoki'],naturaleza:'Kekkei Tōta',medio:'Manga y anime',tecnicas:['sangre-jinton-prisma'],hito:'jinton-despertado',nota:'Único ejemplo explícitamente confirmado de Kekkei Tōta en las fuentes consultadas. No exige parentesco entre usuarios.'};
 
