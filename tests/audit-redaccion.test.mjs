@@ -80,7 +80,8 @@ test('3.90 · la ficha aclara los blancos, el control sostenido y los estados Qu
   assert.match(indra.texto, /afecta también a tus aliados/i);
   assert.match(indra.texto, /la línea es instantánea/i);
   assert.equal(indra.item.system.target.template.type, 'line');
-  assert.equal(indra.item.system.target.template.size, 500);
+  assert.equal(indra.item.system.target.template.size, 150);
+  assert.equal(indra.item.system.target.template.units, 'm');
   assert.equal(indra.item.system.duration.units, 'inst');
 
   const tierra = tec('tierra-quiebre');
