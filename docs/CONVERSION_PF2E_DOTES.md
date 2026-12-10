@@ -92,6 +92,6 @@ Las Notes pasivas, sin predicados, sin restricción de visibilidad ni grados de 
 
 ### Runtime v22 · DamageDice
 
-Los dados adicionales simples se aplican mediante los hooks previos al daño de dnd5e 5.2/6.x. Se admiten solo reglas pasivas, sin predicado, con selector `strike-damage`, cantidad fija y tipo de dado reconocido. Los dados forman una entrada de daño separada y se resuelven en cada ataque, sin Active Effect persistente sobre el arma.
+Los dados adicionales simples se aplican mediante los hooks previos al daño de dnd5e 5.2/6.x. Se admiten reglas pasivas sin predicados, con selectores `strike-damage`, `melee-strike-damage` o `ranged-strike-damage`, cantidad fija y tamaño d4/d6/d8/d10/d12. Si PF2e omite `dieSize` o `damageType`, se hereda el tamaño y el tipo del daño base del ataque cuando pueden identificarse. Los dados forman una entrada de daño separada y se resuelven en cada ataque, sin Active Effect persistente sobre el arma.
 
-Las reglas condicionadas, progresivas, dinámicas, de crítico especial, persistentes/splash, con overrides o tags se mantienen pendientes. La categoría `precision` de PF2e no tiene un equivalente de daño categórico en D&D: el número de dados se automatiza, pero la adaptación se marca parcial.
+Se respetan también `critical: true` (solo en crítico, sin duplicarse) y `critical: false` (en todo impacto, sin duplicarse en crítico). Las fórmulas dinámicas, predicados, `override`, tags, daño persistente/splash y selectores ajenos a esos tres siguen pendientes. La categoría `precision` se marca parcial porque D&D no conserva una categoría de precisión independiente ni sus inmunidades.
