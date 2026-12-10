@@ -5865,6 +5865,95 @@ Hooks.once("init", () => {
   parcheEspacios();
 });
 
+export function puedeRepetirSalvacionCuerpoDespiertoIII({ habilidad, total, cd, usada = false } = {}) {
+  const t = Number(total), dificultad = Number(cd);
+  return habilidad === "con" && cd != null && Number.isFinite(t) && Number.isFinite(dificultad)
+    && t < dificultad && usada !== true;
+}
+
+const ID_CUERPO_DESPIERTO_III = "innato-cuerpo-3";
+const salvacionesCuerpoPendientes = new Set();
+
+/**
+ * La dote repite una salvación de Constitución fallida. Envuelve la API nativa para devolver
+ * el segundo Roll al llamador; no concede ventaja ni cambia la tirada antes de resolverla.
+ */
+export function instalarRepeticionCuerpoDespiertoIII() {
+  const ActorClass = globalThis.CONFIG?.Actor?.documentClass ?? globalThis.Actor;
+  const proto = ActorClass?.prototype;
+  if (!proto || typeof proto.rollSavingThrow !== "function" || proto.rollSavingThrow._ecosCuerpoDespiertoIII) return false;
+
+  const original = proto.rollSavingThrow;
+  const wrapped = async function (config = {}, dialog = {}, message = {}) {
+    const inicial = await original.call(this, config, dialog, message);
+    const rolls = Array.isArray(inicial) ? inicial : (inicial ? [inicial] : []);
+    const roll = rolls[0];
+    const idActor = this.uuid ?? this.id;
+
+    if (!roll || this.type !== "character" || !this.isOwner
+      || (game.user?.isGM && this.hasPlayerOwner && this.activeOwner && !this.activeOwner.isSelf)
+      || !tieneDote(this, ID_CUERPO_DESPIERTO_III)) return inicial;
+
+    const e = estado(this) ?? {};
+    const cd = roll.options?.target;
+    if (!puedeRepetirSalvacionCuerpoDespiertoIII({
+      habilidad: config?.ability, total: roll.total, cd,
+      usada: e.usosDote?.[ID_CUERPO_DESPIERTO_III] === true
+    }) || salvacionesCuerpoPendientes.has(idActor)) return inicial;
+
+    salvacionesCuerpoPendientes.add(idActor);
+    try {
+      const aceptar = await foundry.applications.api.DialogV2.confirm({
+        window: { title: "Cuerpo despierto III", icon: "fa-solid fa-shield-heart" },
+        content: `<p>Has fallado una salvación de <b>Constitución</b>: sacaste <b>${roll.total}</b> y necesitabas <b>${cd}</b>.</p>
+          <p><b>Cuerpo despierto III</b> te permite repetir esta salvación una vez por Descanso Largo. La nueva tirada sustituye a la anterior, aunque el resultado sea peor.</p>
+          <p>¿Quieres repetirla ahora?</p>`,
+        yes: { label: "Repetir salvación", icon: "fa-solid fa-dice-d20" },
+        no: { label: "Conservar el resultado" },
+        rejectClose: false
+      });
+      if (!aceptar) return inicial;
+
+      const actual = estado(this) ?? {};
+      if (!tieneDote(this, ID_CUERPO_DESPIERTO_III) || actual.usosDote?.[ID_CUERPO_DESPIERTO_III] === true) return inicial;
+
+      const repetida = await roll.reroll();
+      if (!repetida) return inicial;
+
+      await guardar(this, {
+        usosDote: { ...(actual.usosDote ?? {}), [ID_CUERPO_DESPIERTO_III]: true }
+      });
+
+      try {
+        await repetida.toMessage({
+          title: `Cuerpo despierto III · ${this.name}`,
+          flavor: `Repetición de la salvación de Constitución. Resultado anterior: ${roll.total} (fallo contra CD ${cd}). Resultado nuevo: ${repetida.total}. Se usa este resultado.`,
+          speaker: ChatMessage.getSpeaker({ actor: this }),
+          type: "save",
+          system: { ability: "con" },
+          flags: { [MOD]: { cuerpoDespiertoIII: true } }
+        }, { rollMode: roll.options?.rollMode });
+      } catch (err) {
+        ui.notifications?.info?.(`Cuerpo despierto III: el nuevo resultado es ${repetida.total}; reemplaza el ${roll.total} anterior.`);
+        console.error(`${MOD} | Cuerpo despierto III: no pude mostrar la tarjeta de repetición`, err);
+      }
+      try { await game.dice3d?.showForRoll?.(repetida, game.user, true); }
+      catch (err) { console.warn(`${MOD} | dados 3D de Cuerpo despierto III`, err); }
+
+      return Array.isArray(inicial) ? [repetida] : repetida;
+    } catch (err) {
+      console.error(`${MOD} | Cuerpo despierto III: no pude repetir la salvación`, err);
+      return inicial;
+    } finally {
+      salvacionesCuerpoPendientes.delete(idActor);
+    }
+  };
+
+  Object.defineProperty(wrapped, "_ecosCuerpoDespiertoIII", { value: true });
+  Object.defineProperty(proto, "rollSavingThrow", { value: wrapped, writable: true, configurable: true });
+  return true;
+}
+
 Hooks.once("ready", async () => {
   if (!((MODO === "activo") || ((MODO === "prueba") && game.user.isGM))) return;
   try {
@@ -5875,6 +5964,7 @@ Hooks.once("ready", async () => {
     prepararDatos327(D);
     BASE = { tecnicas: D.tecnicas, dotes: D.dotes };
     aplicarEdicionesMundo();
+    instalarRepeticionCuerpoDespiertoIII();
     if (soyGM()) setTimeout(() => revisarSangres().catch(err => console.warn(`${MOD} | sangre`, err)), 3000);
     if (soyGM()) setTimeout(() => rearmarMundo().catch(err => console.warn(`${MOD} | rearmar`, err)), 5000);
     // 3.65: aviso único al DM: el Control del Verbe pasa a Inteligencia; las fichas que ya lo tiraban con Sabiduría se respetan.
