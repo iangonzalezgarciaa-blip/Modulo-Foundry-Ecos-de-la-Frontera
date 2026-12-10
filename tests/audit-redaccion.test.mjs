@@ -56,6 +56,53 @@ test('3.89 · los límites de blancos de cuatro técnicas coinciden con lo que p
   }
 });
 
+test('3.90 · la ficha aclara los blancos, el control sostenido y los estados Quebrado', () => {
+  const D = readCatalog();
+  prepararCatalogoRedaccion(D);
+  const tec = id => {
+    const t = D.tecnicas.find(x => x.id === id);
+    assert.ok(t, `existe ${id}`);
+    return t;
+  };
+
+  const cien = tec('cuerpo-cien-pasos');
+  assert.equal(cien.item.system.target.affects.count, '5');
+  assert.match(cien.texto, /hasta cinco criaturas distintas/i);
+  assert.match(cien.texto, /cada una hace su propia salvación de Destreza/i);
+  assert.match(cien.texto, /tú no eres un objetivo/i);
+  assert.match(cien.texto, /si la supera, recibe la mitad/i);
+  assert.match(cien.texto, /si falla, recibe el daño completo/i);
+
+  const tierra = tec('tierra-quiebre');
+  assert.match(tierra.texto, /los edificios dentro del área reciben 50 de daño por turno/i);
+
+  const presa = tec('cuerpo-presa');
+  assert.match(presa.texto, /salvación de Fuerza/i);
+  assert.match(presa.texto, /2d6 contundente/i);
+  assert.match(presa.texto, /al inicio de cada uno de sus turnos mientras siga atrapado/i);
+  assert.match(presa.texto, /Concentración \(hasta 1 minuto\)/i);
+
+  const red = tec('rayo-red');
+  assert.match(red.texto, /cubo de 10 ft/i);
+  assert.match(red.texto, /salvación de Destreza/i);
+  assert.match(red.texto, /2d6 de relámpago/i);
+  assert.match(red.texto, /al inicio de cada uno de sus turnos mientras siga atrapada/i);
+  assert.match(red.texto, /Concentración \(hasta 1 minuto\)/i);
+
+  for (const [id, caracteristica, dano] of [
+    ['pulso-latido-roto', 'Constitución', '3d6 de daño necrótico'],
+    ['quietud-respiracion-ajena', 'Constitución', '3d6 de daño de fuerza'],
+    ['sello-destempla', 'Constitución', '3d6 de daño de fuerza']
+  ]) {
+    const t = tec(id);
+    assert.ok(t.ruptura?.includes('ecosQuebrado'), `${id}: aplica la ruptura Quebrado`);
+    assert.match(t.texto, new RegExp(`salvación de ${caracteristica}`, 'i'));
+    assert.ok(t.texto.includes(dano), `${id}: cifra y tipo de daño declarados`);
+    assert.match(t.texto, /queda Quebrado hasta el final de su próximo turno/i);
+    assert.match(t.texto, /si supera la salvación, evita el daño y Quebrado/i);
+  }
+});
+
 test('una distancia explícita en pies sigue siendo precisa tras convertir 3 m a 10 ft', () => {
   const texto = aPiesTexto('Con el rollo, llega 3 m más lejos y la dificultad para soltarse sube 1.');
   assert.equal(texto, 'Con el rollo, llega 10 ft más lejos y la dificultad para soltarse sube 1.');
