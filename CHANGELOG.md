@@ -1,3 +1,11 @@
+## 3.92.8 — 2026-12-10
+
+- **Dotes PF2e · DamageDice:** automatiza dados adicionales estáticos e incondicionales cuyo selector es `strike-damage`, integrándolos en el flujo de daño de los ataques dnd5e.
+- **Daño tipado:** respeta tipos con equivalencia directa en D&D; si PF2e no especifica tipo, hereda el daño físico principal del ataque. El comportamiento crítico predeterminado queda bajo las reglas nativas de D&D.
+- **Adquisición y retirada:** los dados extra se leen desde las dotes que el actor conserva en cada tirada; no modifican permanentemente las armas y desaparecen al retirar la dote.
+- **Límites explícitos:** reglas con predicados, fórmulas dinámicas, condiciones de crítico especiales, overrides, tags, daño persistente/splash o selectores ajenos a Strike permanecen pendientes. La categoría de precisión se marca parcial porque D&D no conserva sus inmunidades específicas.
+- **Runtime PF2e v22:** añade pruebas de adaptación, aplicación al ataque, herencia del tipo, retirada, idempotencia y exclusiones; conserva las automatizaciones de v21.
+
 ## 3.92.7 — 2026-12-10
 
 - **Dones del despertar:** la ayuda enumera correctamente Sentido, Cuerpo, Aliento, Paso y Moneda al Verbe como los cinco dones innatos ya concedidos. Se añade una prueba que compara catálogo y tutorial.
