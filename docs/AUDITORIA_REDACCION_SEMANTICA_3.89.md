@@ -328,3 +328,12 @@ Se hizo una lectura dirigida de técnicas de grado 8–11 que combinan áreas gr
 - `velo-mundo-entero` mantiene una ilusión de área con salvación repetida y concentración. Se preserva la resolución del DM para las salvaciones sucesivas; esta pasada no convierte la ilusión ni sus tiradas en automatizaciones inexistentes.
 
 La lectura dirigida no declara certificadas todas las técnicas de grado alto: identifica las cuestiones que requieren una regla del autor y separa dichas preguntas de las correcciones justificadas por las actividades.
+
+
+## 20. Aviso de ficha para las 41 repeticiones de característica no tipadas
+
+El barrido dirigido del informe de 953 fichas detectó 41 técnicas cuyo escape posterior nombra una característica —Fuerza, Destreza, Constitución, Inteligencia, Sabiduría o Carisma— sin decir expresamente «salvación» o «prueba». Se distribuyen en 21 con momento indicado, 17 que dicen «cada turno» sin precisar inicio/final y 3 sin momento.
+
+Se actualizó `scripts/verbe-reading.js` (`resolucionTexto`) para que la ficha visible avise de esa ambigüedad, indique si el momento ya está definido o si también falta, y pida al DM confirmar tipo de tirada y coste de acción. El texto no concede una salvación gratuita, no crea una acción nueva y no cambia la mecánica. Se añaden regresiones para ejemplos de los tres grupos y para comprobar que una repetición que sí dice «la salvación» no recibe el aviso falso.
+
+La lista completa, agrupada por momento, está en `docs/REVISION_SEMANTICA_TECNICAS_3.90.md`. Esta advertencia mejora la transparencia de la ficha; no sustituye la decisión de reglas para cada técnica ni marca la revisión humana como completada.
