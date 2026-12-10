@@ -1,3 +1,9 @@
+## 3.92.11 — 2026-12-10
+
+- **Redacción de las 27 acciones normales:** cada descripción indica qué puede hacer el personaje, a quién afecta, qué prueba o salvación se usa, la CD aplicable y el resultado de éxito o fallo.
+- **Términos unificados:** se aclaran las referencias a Presa, Agarrado, Desprevenido, Brecha, PG temporales y las acciones del Manual; se eliminan frases telegráficas que no identificaban quién debía tirar.
+- **Actualización de fichas:** la versión del repertorio universal pasa a 10 para regenerar los seis rasgos «Acciones de…» en las hojas existentes. No cambian activaciones, CD, salvaciones, alcances ni efectos.
+
 ## 3.92.10 — 2026-12-10
 
 - **Economía de acciones por combatiente:** gastar o reiniciar la Acción, Acción adicional o Reacción de un actor ya no sobrescribe los registros del resto del combate. Se conserva la Reacción gastada hasta el siguiente turno de su dueño.

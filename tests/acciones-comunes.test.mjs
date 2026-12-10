@@ -74,7 +74,7 @@ test('3.14: lo que ya es de D&D se resuelve como en el Manual y lo de Ecos usa l
 });
 
 test('3.85 · crecen solo las acciones adicionales y las reacciones, con efectos enlazados', () => {
-  assert.equal(VERSION_ACCIONES, 9);
+  assert.equal(VERSION_ACCIONES, 10);
   assert.equal(ACCIONES_PLANAS.filter(a => a.act === 'bonus').length, 8);
   assert.equal(ACCIONES_PLANAS.filter(a => a.act === 'reaction').length, 13);
   const ids = ['preparar-esfuerzo', 'guardia-cerrada', 'vigilar-flanco', 'desviar-proyectil', 'aferrar-arma', 'mantener-concentracion', 'instinto-protector'];
@@ -92,7 +92,7 @@ test('3.85 · crecen solo las acciones adicionales y las reacciones, con efectos
 });
 
 test('3.81 · el repertorio universal sube de versión para migrar también las hojas antiguas', () => {
-  assert.equal(VERSION_ACCIONES, 9);
+  assert.equal(VERSION_ACCIONES, 10);
 });
 
 
@@ -119,4 +119,19 @@ test('3.92 · la descripción y el efecto de cada reacción dicen la misma bonif
     ['advertir-aliado', /\+1 a su siguiente salvación de Destreza/],
     ['instinto-protector', /\+1 a esa salvación/]
   ]) assert.match(por(id).texto, regex, id);
+});
+
+test('3.93 · las 27 acciones normales tienen instrucciones claras y nombran quién tira y qué ocurre', () => {
+  const normales = ACCIONES_PLANAS.filter(a => a.act === 'action');
+  assert.equal(normales.length, 27);
+  for (const a of normales) {
+    assert.ok(a.texto.length >= 90, `${a.id}: descripción suficiente`);
+    assert.doesNotMatch(a.texto, /(?:^|[.;]\s*)Si falla,/i, `${a.id}: no deja implícito quién falla`);
+    if (a.tipo === 'save') {
+      assert.match(a.texto, /objetivo hace una salvación|el objetivo hace una salvación/i, `${a.id}: identifica quién salva`);
+      assert.match(a.texto, /Si falla la salvación|Si falla,|Si falla la salvación/i, `${a.id}: explica el fallo`);
+    }
+  }
+  assert.match(ACCIONES_PLANAS.find(a => a.id === 'serenarse').texto, /salvación original/);
+  assert.match(ACCIONES_PLANAS.find(a => a.id === 'parlamentar').texto, /puntuación de Inteligencia/);
 });

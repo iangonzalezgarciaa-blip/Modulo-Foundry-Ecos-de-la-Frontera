@@ -12,7 +12,7 @@
 import { cambio } from "./compat.js";
 
 const MOD = "ecos-frontera";
-export const VERSION_ACCIONES = 9;
+export const VERSION_ACCIONES = 10;
 const DESPREVENIDO = "ecosDesprevenido";
 const S = "systems/dnd5e/icons/svg/";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -44,22 +44,22 @@ export function idEstable(texto) {
 export const ACCIONES = [
   { car: "str", acciones: [
     { id: "presa", nombre: "Presa", act: "action", tipo: "save", salv: ["str", "dex"], cd: "str", estado: "grappled", alcance: 5, pf2e: "Grapple", base: "Presa (Golpe sin armas)",
-      texto: "Sujetas a una criatura a 5 ft, de hasta una categoría de tamaño más que tú, con una mano libre. Va en lugar de uno de tus ataques. Si falla, queda Agarrada (velocidad 0). Puedes moverte arrastrándola a mitad de velocidad. Se suelta con su acción: Atletismo o Acrobacias contra la misma CD." },
+      texto: "Elige una criatura que esté a 5 ft de ti y que no sea más de una categoría de tamaño mayor. Necesitas una mano libre. En lugar de uno de tus ataques, intentas agarrarla: el objetivo hace una salvación de Fuerza o Destreza contra tu CD de Fuerza. Si falla la salvación, queda Agarrado y su velocidad pasa a 0. Puedes moverte arrastrándolo a la mitad de tu velocidad. Para liberarse, el objetivo debe usar su acción y superar una prueba de Atletismo o Acrobacias contra la misma CD." },
     { id: "derribar", nombre: "Empujón: derribar", act: "action", tipo: "save", salv: ["str", "dex"], cd: "str", estado: "prone", alcance: 5, pf2e: "Trip", base: "Empujón (Golpe sin armas)",
-      texto: "Empujas al suelo a una criatura a 5 ft, de hasta una categoría de tamaño más que tú. Va en lugar de uno de tus ataques. Si falla, queda Derribado." },
+      texto: "Elige una criatura que esté a 5 ft de ti y que no sea más de una categoría de tamaño mayor. En lugar de uno de tus ataques, intentas derribarla. El objetivo hace una salvación de Fuerza o Destreza contra tu CD de Fuerza. Si falla la salvación, queda Derribado." },
     { id: "apartar", nombre: "Empujón: apartar", act: "action", tipo: "save", salv: ["str", "dex"], cd: "str", alcance: 5, pf2e: "Shove", base: "Empujón (Golpe sin armas)",
-      texto: "Apartas 5 ft a una criatura a 5 ft, de hasta una categoría de tamaño más que tú. Va en lugar de uno de tus ataques. Sirve para tirarla por un borde, a un fuego o fuera de una puerta." },
+      texto: "Elige una criatura que esté a 5 ft de ti y que no sea más de una categoría de tamaño mayor. En lugar de uno de tus ataques, intentas apartarla. El objetivo hace una salvación de Fuerza o Destreza contra tu CD de Fuerza. Si falla la salvación, lo empujas 5 ft. Puedes usarlo para alejarlo de una puerta, apartarlo de un aliado o empujarlo hacia un peligro, si la posición lo permite." },
     { id: "lanzar", nombre: "Lanzar a quien sujetas", act: "action", tipo: "save", salv: ["str"], cd: "str", estado: "prone", dano: [1, 6, "bludgeoning"], alcance: 5, pf2e: null,
-      texto: "Arrojas a quien tienes Agarrado hasta 10 ft (15 ft con Fuerza 18 o más). Si falla, cae Derribado y recibe 1d6 contundente. La presa termina." },
+      texto: "Elige a una criatura que tengas Agarrada y que esté a 5 ft de ti. La arrojas hasta 10 ft (15 ft si tu Fuerza es 18 o más). El objetivo hace una salvación de Fuerza contra tu CD de Fuerza. Si falla la salvación, cae Derribado y recibe 1d6 de daño contundente. Al resolver el lanzamiento, la Presa termina, tanto si supera la salvación como si falla." },
     { id: "rompe-guardia", nombre: "Romper la guardia", act: "action", tipo: "save", salv: ["str", "con"], cdPericia: ["ath"], alcance: 5, pf2e: null,
       efecto: { nombre: "Brecha", img: "systems/dnd5e/icons/svg/statuses/bleeding.svg", statuses: ["ecosBrecha"], cambios: [["system.attributes.ac.bonus", "add", "-2"]], brechaImpacto: true },
-      texto: "Golpeas donde la coraza, el escudo o la guardia ya cedieron: un borde de quitina, una correa, la mano del escudo. Es una maniobra física de Fuerza y va en lugar de uno de tus ataques. Si falla, recibe una Brecha (−2 a la CA hasta que reciba daño; hasta 3 se acumulan). La Brecha básica se cierra al recibir el siguiente impacto, incluso si el atacante tiene Ataque Extra. Solo una dote que prolongue expresamente la Brecha puede mantenerla abierta más tiempo. D&D pega; esto abre." },
+      texto: "Elige una criatura a 5 ft de ti. Intentas abrir su defensa con una maniobra física de Fuerza; el objetivo hace una salvación de Fuerza o Constitución contra una CD basada en tu Atletismo. Si falla la salvación, recibe una Brecha: −2 a la CA. Se pueden acumular hasta 3 Brechas. La Brecha básica desaparece cuando el objetivo recibe el siguiente impacto, incluso si el atacante tiene Ataque Extra. Solo una dote que prolongue expresamente la Brecha aumenta esa duración. Esta maniobra no busca infligir daño: debilita la defensa para el siguiente golpe." },
     { id: "abrirse-paso", nombre: "Abrirse paso", act: "special", tipo: "save", salv: ["str"], cdPericia: ["ath"], alcance: 5, pf2e: null,
-      texto: "Una vez por turno, durante tu movimiento, intentas cruzar el espacio de un enemigo. Si falla, pasas (cuenta como terreno difícil). Si es dos tamaños más pequeño que tú, además cae Derribado." },
+      texto: "Una vez por turno, durante tu movimiento, intentas cruzar el espacio de un enemigo. Si falla la salvación, pasas (cuenta como terreno difícil). Si es dos tamaños más pequeño que tú, además cae Derribado." },
     { id: "escapar", nombre: "Escapar o forzar", act: "action", tipo: "check", pericias: ["ath", "acr"], pf2e: "Escape / Force Open", base: "Escapar de una presa",
-      texto: "Te sueltas de una presa (contra la CD de quien te sujeta, como en el Manual) o fuerzas algo: puerta de madera CD 15, reforzada 20, grilletes 20, barrotes 25." },
+      texto: "Usa esta acción para liberarte de una criatura que te tenga Agarrado o para forzar un obstáculo. Para escapar de una Presa, haz una prueba de Atletismo o Acrobacias contra la CD de quien te sujeta, como indica el Manual. Para forzar una puerta, unos grilletes o unos barrotes, haz una prueba de Atletismo: como referencia, CD 15 para madera, 20 para madera reforzada o grilletes y 25 para barrotes. El DM puede ajustar la CD según el material y la dificultad." },
     { id: "descerrajar", nombre: "Descerrajar", act: "action", tipo: "check", pericias: ["ath"], cdFija: 15, pf2e: null,
-      texto: "Fuerzas una puerta, tapa, reja o mecanismo trabado con el cuerpo. Atletismo contra CD 15 (madera reforzada 20, metal 25; el DM ajusta por tamaño, material y herramientas)." },
+      texto: "Haz una prueba de Atletismo para forzar una puerta, tapa, reja o mecanismo trabado. La CD habitual es 15; como referencia, puede subir a 20 para madera reforzada y a 25 para metal. El DM ajusta la dificultad según el tamaño, el material y las herramientas disponibles." },
     { id: "preparar-esfuerzo", nombre: "Preparar el esfuerzo", act: "bonus", tipo: "utility",
       efecto: { nombre: "Esfuerzo preparado", img: `${S}abilities/strength.svg`, cambios: [["system.skills.ath.bonuses.check", "add", "2"]], turnos: 1 },
       texto: "Tensas el cuerpo y preparas el siguiente esfuerzo: +2 a tus pruebas de Atletismo hasta el inicio de tu siguiente turno. Afecta trepar, forzar, sujetar o escapar; no mejora las salvaciones ni se acumula consigo misma." },
@@ -70,20 +70,20 @@ export const ACCIONES = [
   ] },
   { car: "dex", acciones: [
     { id: "zancadilla", nombre: "Zancadilla", act: "action", tipo: "save", salv: ["dex"], cdPericia: ["acr"], estado: "prone", alcance: 5, pf2e: "Trip",
-      texto: "Con el pie, un arma de asta o un látigo. Va en lugar de uno de tus ataques. Si falla, queda Derribado. Es el derribo de quien no tiene fuerza pero sí maña." },
+      texto: "Elige una criatura que esté a 5 ft de ti y que no sea más de una categoría de tamaño mayor. Puedes intentar derribarla con el pie, un arma de asta o un látigo. El objetivo hace una salvación de Destreza contra tu CD basada en Acrobacias. Si falla la salvación, queda Derribado." },
     { id: "desarmar", nombre: "Desarmar", act: "action", tipo: "save", salv: ["str", "dex"], cdPericia: ["ath", "acr"], alcance: 5, pf2e: "Disarm",
-      texto: "Usa tu Atletismo o tus Acrobacias, el mejor. Va en lugar de uno de tus ataques. Si falla, suelta un objeto que sostiene: cae a sus pies, o a tu mano si la tienes libre. Con dos manos en el arma, salva con ventaja." },
+      texto: "Elige una criatura a 5 ft de ti que sostenga un objeto. En lugar de uno de tus ataques, intentas desarmarla: el objetivo hace una salvación de Fuerza o Destreza contra tu CD basada en Atletismo o Acrobacias (la mejor de las dos). Si falla la salvación, suelta el objeto; cae a sus pies o llega a tu mano si la tienes libre. Si sostiene el arma con ambas manos, hace la salvación con ventaja." },
     { id: "esquivar", nombre: "Esquivar", act: "action", tipo: "utility", efecto: { nombre: "Esquivando", statuses: ["dodging"], img: `${S}statuses/dodging.svg` }, pf2e: null, base: "Esquivar",
-      texto: "Hasta el inicio de tu siguiente turno, los ataques contra ti tienen desventaja si ves al atacante y tus salvaciones de Destreza tienen ventaja. Se pierde si quedas incapacitado o con velocidad 0." },
+      texto: "Hasta el inicio de tu siguiente turno, los ataques contra ti se hacen con desventaja si puedes ver al atacante y tienes ventaja en las salvaciones de Destreza. El efecto termina antes si quedas Incapacitado o tu velocidad llega a 0." },
     { id: "cubrirse", nombre: "Ponerse a cubierto", act: "bonus", tipo: "utility", efecto: { nombre: "A cubierto", statuses: ["coverThreeQuarters"], img: `${S}statuses/cover-three-quarters.svg` }, pf2e: "Take Cover",
       texto: "La cobertura del Manual sigue igual y no cuesta nada: detrás de una mesa o una esquina ya tienes cobertura media (+2 a la CA y a las salvaciones de Destreza). Esta acción es para cuando ya la tienes: te agachas y la pegas a ti, y pasa a cobertura de tres cuartos (+5) hasta el inicio de tu siguiente turno. El movimiento que te quede se reduce a la mitad. No suma con otra cobertura: vale la mejor." },
     { id: "voltereta", nombre: "Voltereta", act: "special", tipo: "save", salv: ["dex"], cdPericia: ["acr"], alcance: 5, pf2e: "Tumble Through",
-      texto: "Una vez por turno, durante tu movimiento, cruzas por el espacio de un enemigo rodando o saltando. Si falla, pasas, y cruzar su espacio no le da un ataque de oportunidad. Salir de su alcance después sí se lo da, como en el Manual; para eso está Destrabarse." },
+      texto: "Una vez por turno, durante tu movimiento, cruzas por el espacio de un enemigo rodando o saltando. Si falla la salvación, pasas, y cruzar su espacio no le da un ataque de oportunidad. Salir de su alcance después sí se lo da, como en el Manual; para eso está Destrabarse." },
     { id: "birlar", nombre: "Birlar", act: "action", tipo: "save", salv: ["wis"], cdPericia: ["slt"], alcance: 5, pf2e: "Steal / Palm an Object",
-      texto: "Le quitas o le dejas un objeto pequeño que no tenga en la mano: una bolsa, una llave, una carta. Si falla, no se da cuenta. Si supera por 5 o más, te pilla." },
+      texto: "Elige una criatura que esté a 5 ft de ti. Intentas quitarle o dejarle un objeto pequeño que no tenga en la mano, como una bolsa, una llave o una carta. El objetivo hace una salvación de Sabiduría contra tu CD basada en Juego de manos. Si falla la salvación, no se da cuenta. Si supera la CD por 5 o más, te descubre." },
     { id: "polvo", nombre: "Polvo en los ojos", act: "action", tipo: "save", salv: ["con"], cd: "dex", alcance: 5,
       efecto: { nombre: "Polvo en los ojos", statuses: ["blinded"], img: `${S}statuses/blinded.svg` }, pf2e: null,
-      texto: "Arena, ceniza o sal a la cara. Si falla, queda Cegado hasta el final de su próximo turno. Una vez por combate contra la misma criatura: después ya se cuida. Se quita con «Sacudirse»." },
+      texto: "Elige una criatura que esté a 5 ft de ti y arroja arena, ceniza o sal a sus ojos. El objetivo hace una salvación de Constitución contra tu CD de Destreza. Si falla la salvación, queda Cegado hasta el final de su próximo turno. Solo puedes usar esta maniobra una vez por combate contra cada criatura; el DM debe registrar los usos. El efecto puede terminar antes si la criatura usa Sacudirse." },
     { id: "apuntar", nombre: "Apuntar", act: "bonus", tipo: "utility", efecto: { nombre: "Apuntando", img: `${S}abilities/dexterity.svg`, cambios: [["system.bonuses.rwak.attack", "add", "2"]] }, pf2e: null,
       texto: "Solo si no te has movido este turno: +2 a tus ataques a distancia hasta el final del turno. Después tu velocidad es 0 hasta el final del turno. Si tu clase tiene Apuntar con firmeza (pícaro), esa es mejor: da ventaja." },
     { id: "guardia-cerrada", nombre: "Guardia cerrada", act: "bonus", tipo: "utility",
@@ -105,7 +105,7 @@ export const ACCIONES = [
     { id: "equilibrio", nombre: "Mantener el equilibrio", act: "special", tipo: "check", pericias: ["acr"], pf2e: "Balance",
       texto: "Cruzas una superficie estrecha, resbaladiza o inestable, aterrizas de un salto o te mantienes sobre algo que se mueve. Acrobacias contra la CD del DM; durante el combate puede resolverse dentro del movimiento." },
     { id: "esconderse", nombre: "Esconderse", act: "action", tipo: "check", pericias: ["ste"], cdFija: 15, pf2e: "Hide / Sneak", base: "Esconderse",
-      texto: "Como en el Manual: muy oscuro o tras cobertura de tres cuartos o total, y fuera de la vista de los enemigos. Sigilo CD 15. Si lo logras, ponte el estado Escondido: los demás te buscan con su Percepción contra tu tirada." }
+      texto: "Solo puedes intentar esconderte si los enemigos no pueden verte directamente: necesitas oscuridad intensa, un área muy oscurecida o cobertura de tres cuartos o total. Haz una prueba de Sigilo contra CD 15. Si tienes éxito, quedas Escondido. Una criatura que quiera encontrarte debe buscarte y superar tu resultado de Sigilo con una prueba de Percepción." }
   ] },
   { car: "con", acciones: [
     { id: "aguantar", nombre: "Aguantar", act: "bonus", tipo: "utility",
@@ -118,7 +118,7 @@ export const ACCIONES = [
       efecto: { nombre: "Concentración firme", img: "systems/dnd5e/icons/svg/abilities/constitution.svg", cambios: [["system.abilities.con.bonuses.save", "add", "1"]], turnos: 1 },
       texto: "Cuando recibes daño mientras mantienes un conjuro, usas tu reacción antes de la salvación de Concentración: +1 a esa salvación de Constitución. Retira el efecto después de resolverla; no mejora otras salvaciones de Constitución." },
     { id: "sacudirse", nombre: "Sacudirse", act: "action", tipo: "check", car: "con", pf2e: null,
-      texto: "Terminas un efecto no mágico que te ciega, te ensordece o te envenena (polvo en los ojos, humo, un veneno leve) si superas su CD: la que te pidieron al salvar." },
+      texto: "Haz una prueba de Constitución contra la misma CD del efecto que te cegó, ensordeció o envenenó. Si tienes éxito, terminas ese efecto no mágico. Puede servir, por ejemplo, para quitarte polvo de los ojos, recuperarte del humo o expulsar un veneno leve. No elimina efectos mágicos ni condiciones que no procedan de esos efectos." },
     { id: "contener-aliento", nombre: "Contener el aliento", act: "special", tipo: "utility", pf2e: null,
       texto: "Fuera de combate, aguantas la respiración durante 1 + tu modificador de Constitución minutos (mínimo 30 segundos). Si realizas una acción agotadora, el DM puede pedir una prueba de Constitución." },
     { id: "resistir", nombre: "Resistir", act: "special", tipo: "check", car: "con", pf2e: null,
@@ -126,26 +126,26 @@ export const ACCIONES = [
   ] },
   { car: "int", acciones: [
     { id: "evaluar", nombre: "Evaluar al enemigo", act: "action", tipo: "check", pericias: ["arc", "his", "nat", "rel"], pf2e: "Recall Knowledge", base: "Estudiar",
-      texto: "La acción Estudiar del Manual aplicada a una criatura que ves. Arcanos (constructos, elementales, aberraciones), Historia (humanoides y órdenes), Naturaleza (bestias, plantas, monstruosidades) o Religión (no muertos, infernales, celestiales). CD 10 + su VD; +5 si es única o rara. Si lo logras, el DM te dice una cosa: su salvación más débil, una resistencia, vulnerabilidad o inmunidad, o qué hace mejor. Una más por cada 5 que pases. Lo que no tienes manera de saber, no te lo dice." },
+      texto: "Aplica la acción Estudiar del Manual a una criatura que puedas ver. Elige la pericia adecuada: Arcanos para constructos, elementales o aberraciones; Historia para humanoides y órdenes; Naturaleza para bestias, plantas o monstruosidades; Religión para no muertos, infernales o celestiales. La CD es 10 + el VD de la criatura, y aumenta en 5 si es única o rara. Si superas la prueba, el DM revela un dato: su salvación más débil, una resistencia, vulnerabilidad o inmunidad, o una capacidad destacada. Obtienes un dato adicional por cada 5 puntos que superes la CD. El DM no revela información que tu personaje no podría conocer." },
     { id: "identificar-conjuro", nombre: "Identificar conjuro", act: "reaction", tipo: "check", pericias: ["arc"], alcance: 60, cdFija: 15, pf2e: null,
       texto: "Cuando ves a una criatura lanzar un conjuro a 60 ft, intentas reconocerlo al instante: Arcanos contra CD 15 + nivel del conjuro. Con éxito conoces su nombre, escuela y objetivo evidente; con fallo solo sabes que es magia. No lo interrumpes ni sustituyes Contraconjuro." },
     { id: "leer-tecnica", nombre: "Leer una técnica", act: "reaction", tipo: "check", pericias: ["arc", "inv", "nat"], alcance: 60, pf2e: null,
       texto: "Cuando ves a una criatura a 60 ft usar una capacidad especial que no sea un conjuro, intentas leer su funcionamiento: Arcanos, Investigación o Naturaleza contra CD 10 + su VD (o CD 15 si no se conoce). Con éxito, el DM revela un dato observable: tipo de salvación, alcance, área/objetivos o una limitación evidente. No revela daño exacto, requisitos ocultos ni interrumpe la capacidad." },
     { id: "examinar-mecanismo", nombre: "Examinar mecanismo", act: "action", tipo: "check", pericias: ["inv"], pf2e: null,
-      texto: "Examinas cerraduras, trampas, palancas y mecanismos sin activarlos: Investigación contra la CD que determine el DM según complejidad. Con éxito descubres el mecanismo de activación y una forma plausible de desarmarlo o abrirlo." },
+      texto: "Examina una cerradura, trampa, palanca u otro mecanismo sin activarlo. Haz una prueba de Investigación contra la CD que determine el DM según su complejidad. Si tienes éxito, descubres cómo funciona y una forma plausible de desarmarlo o abrirlo. El éxito no lo desactiva automáticamente." },
     { id: "planear", nombre: "Planear", act: "special", tipo: "check", pericias: ["inv"], cdFija: 15, pf2e: null,
       texto: "Un minuto fuera de combate (o una acción en combate) para explicar un plan. Con Investigación CD 15, tú y tantos aliados que te escucharon como tu INT (mínimo 1) tienen «Según el plan»: una vez, +1d4 a una tirada que siga el plan. Si el plan se rompe, se pierde. Un fallo por 5 o más: el plan tiene un agujero que el DM conoce." },
     { id: "plan", nombre: "Según el plan", act: "special", tipo: "utility", efecto: { nombre: "Según el plan", img: `${S}abilities/intelligence.svg`, horas: 1 }, pf2e: null,
       texto: "Pon este efecto en quienes escucharon el plan (marca sus tokens). Cada uno, una vez, suma 1d4 a una tirada que siga el plan y luego se lo quita." },
     { id: "grieta", nombre: "Buscar la grieta", act: "action", tipo: "save", salv: ["wis", "int"], cdPericia: ["inv", "nat", "arc", "med"], alcance: 30, pf2e: null,
       efecto: { nombre: "Grieta", img: "systems/dnd5e/icons/svg/statuses/cursed.svg", statuses: ["ecosGrieta"], cambios: [["system.bonuses.abilities.save", "add", "-2"]], segundos: 6 },
-      texto: "Lo estudias mientras pelea: dónde respira, qué protege, qué lo asusta. Usa Investigación, Naturaleza, Arcanos o Medicina, el mejor. Si falla, le encontraste la grieta: Grieta, −2 a todas sus salvaciones hasta el final de tu próximo turno (con una dote de ruptura del Verbe, 1 minuto; hasta 3 se acumulan)." },
+      texto: "Elige una criatura que esté a un máximo de 30 ft y estudia sus movimientos para detectar un punto débil: cómo respira, qué protege o qué parece temer. El objetivo hace una salvación de Sabiduría o Inteligencia contra tu CD basada en la mejor de estas pericias: Investigación, Naturaleza, Arcanos o Medicina. Si falla la salvación, recibe Grieta: −2 a todas sus salvaciones hasta el final de tu siguiente turno. Una dote de ruptura del Verbe puede prolongar la duración a 1 minuto; hasta 3 Grietas pueden acumularse." },
     { id: "terreno", nombre: "Aprovechar el terreno", act: "action", tipo: "check", pericias: ["inv", "sur"], cdFija: 12, pf2e: null,
-      texto: "Buscas algo que usar: una lámpara que colgar, una cuesta, un tablón suelto, una cuerda. Con CD 12, el DM te dice qué hay y te da una de dos: +2 a tu próximo ataque, o que tu próxima Presa, Empujón o Zancadilla se salve con desventaja." }
+      texto: "Examina el entorno en busca de algo que puedas aprovechar: una lámpara, una cuesta, un tablón suelto o una cuerda. Haz una prueba de Investigación o Supervivencia contra CD 12. Si tienes éxito, el DM describe qué elemento puedes usar y te concede uno de estos beneficios: +2 a tu próximo ataque, o desventaja en la próxima salvación que haga una criatura contra tu siguiente Presa, Empujón o Zancadilla." }
   ] },
   { car: "wis", acciones: [
     { id: "buscar", nombre: "Buscar", act: "action", tipo: "check", pericias: ["prc", "ins", "med", "sur"], pf2e: "Seek", base: "Buscar",
-      texto: "Como en el Manual: buscas a alguien escondido (Percepción contra su Sigilo), algo oculto, una huella (Supervivencia), una mentira (Perspicacia) o qué le pasa a un herido (Medicina). Examinar algo con cuidado o deducir es Investigación, con la acción Estudiar." },
+      texto: "Usa la acción Buscar para localizar algo o interpretar señales. Según lo que investigues, haz una prueba de Percepción para descubrir a alguien escondido (enfrentada a su Sigilo), de Supervivencia para seguir huellas, de Perspicacia para detectar una mentira o de Medicina para evaluar a un herido. Examinar un objeto con detalle o deducir cómo funciona algo corresponde a Estudiar (Investigación). El DM determina la CD según lo que intentas descubrir." },
     { id: "vigilar-flanco", nombre: "Vigilar el flanco", act: "bonus", tipo: "utility",
       efecto: { nombre: "Atento al flanco", img: `${S}abilities/wisdom.svg`, cambios: [["system.skills.prc.bonuses.check", "add", "2"], ["system.skills.ins.bonuses.check", "add", "2"]], turnos: 1 },
       texto: "Dedicas tu acción adicional a observar los alrededores y leer intenciones: +2 a tus pruebas de Percepción y Perspicacia hasta el inicio de tu siguiente turno. No revela por sí sola criaturas que no puedas percibir." },
@@ -159,31 +159,31 @@ export const ACCIONES = [
       texto: "Fuera de combate, determinas el norte, reconoces hitos y mantienes el rumbo. Supervivencia contra la CD del terreno, clima y visibilidad; un fallo puede hacerte perder tiempo o tomar una ruta más difícil." },
     { id: "leer", nombre: "Leer al rival", act: "action", tipo: "save", salv: ["cha"], cdPericia: ["ins"], alcance: 30,
       efecto: { nombre: "Desprevenido", img: "systems/dnd5e/icons/svg/statuses/surprised.svg", statuses: [DESPREVENIDO] }, pf2e: null,
-      texto: "Le miras los hombros, los pies, la respiración. Si falla, queda Desprevenido hasta el final de tu siguiente turno (todo ataque contra él suma +2) y el DM te dice qué piensa hacer en su próximo turno." },
+      texto: "Elige una criatura que esté a un máximo de 30 ft y observa su postura, sus pies y su respiración. El objetivo hace una salvación de Carisma contra tu CD basada en Perspicacia. Si falla la salvación, queda Desprevenido hasta el final de tu siguiente turno: los ataques contra él reciben +2. Además, el DM te indica qué parece prepararse para hacer en su próximo turno; no revela pensamientos ni intenciones que no sean observables." },
     { id: "ayudar", nombre: "Ayudar", act: "action", tipo: "utility", alcance: 5, pf2e: "Aid", base: "Ayudar",
-      texto: "Das ventaja al próximo ataque de un aliado contra una criatura a 5 ft de ti, o a su próxima prueba si sabes ayudar con eso. Antes de tu siguiente turno." },
+      texto: "Elige a un aliado al que puedas ayudar. Si lo ayudas en un ataque, debe atacar a una criatura que esté a 5 ft de ti; ese próximo ataque tiene ventaja. También puedes darle ventaja en su próxima prueba de característica cuando tu ayuda sea pertinente y tengas la competencia necesaria. El beneficio debe usarse antes del inicio de tu siguiente turno." },
     { id: "serenarse", nombre: "Serenarse", act: "action", tipo: "check", car: "wis", pf2e: null,
-      texto: "Respiras hondo: repites ahora la salvación contra estar Asustado o Hechizado, con +2, en vez de esperar al final de tu turno." }
+      texto: "Si estás Asustado o Hechizado por un efecto que te permite repetir la salvación para terminarlo, puedes usar esta acción para intentarlo ahora, en vez de esperar al momento habitual. Repite la salvación original con un bonificador de +2 y usa la misma CD. Si el efecto no permite repetir la salvación, esta acción no lo elimina." }
   ] },
   { car: "cha", acciones: [
     { id: "desescalar", nombre: "Desescalar", act: "action", tipo: "check", pericias: ["per", "itm"], alcance: 30, pf2e: null,
-      texto: "Intentas calmar una hostilidad, evitar que una discusión se convierta en pelea o conseguir una pausa breve. Persuasión o Intimidación (la adecuada a tu enfoque) contra la CD del DM; no obliga a un enemigo fanático o bajo control mágico." },
+      texto: "Intenta reducir la hostilidad de una criatura o conseguir una pausa antes de que una discusión termine en combate. Haz una prueba de Persuasión o Intimidación, según el enfoque que uses, contra la CD que fije el DM. Un éxito puede calmar la situación o abrir una oportunidad para hablar; no obliga a ceder a un enemigo fanático ni a una criatura bajo control mágico." },
     { id: "fintar", nombre: "Fintar", act: "bonus", tipo: "save", salv: ["wis"], cdPericia: ["dec"], alcance: 5,
       efecto: { nombre: "Desprevenido", img: "systems/dnd5e/icons/svg/statuses/surprised.svg", statuses: [DESPREVENIDO], turnos: 1 }, pf2e: "Feint",
-      texto: "Un amago antes de golpear. Si falla, queda Desprevenido hasta el final de tu turno: todo ataque contra él suma +2. Si falla por 5 o más, tu próximo 20 contra él elige el efecto." },
+      texto: "Un amago antes de golpear. Si falla la salvación, queda Desprevenido hasta el final de tu turno: todo ataque contra él suma +2. Si falla por 5 o más, tu próximo 20 contra él elige el efecto." },
     { id: "intimidar", nombre: "Intimidar", act: "action", tipo: "save", salv: ["wis"], cdPericia: ["itm"], alcance: 30,
       efecto: { nombre: "Intimidado", statuses: ["frightened"], img: `${S}statuses/frightened.svg` }, pf2e: "Demoralize",
-      texto: "Una amenaza que se cree. Si falla, queda Asustado de ti hasta el final de su próximo turno. Si la supera, no vuelve a caer en todo el combate." },
+      texto: "Elige una criatura que esté a un máximo de 30 ft e intenta intimidarla con una amenaza creíble. El objetivo hace una salvación de Sabiduría contra tu CD basada en Intimidación. Si falla la salvación, queda Asustado de ti hasta el final de su próximo turno. Si supera la salvación, no puede volver a ser afectado por tu acción Intimidar durante este combate." },
     { id: "provocar", nombre: "Provocar", act: "bonus", tipo: "save", salv: ["wis"], cdPericia: ["itm"], alcance: 30,
       efecto: { nombre: "Provocado", img: `${S}abilities/charisma.svg` }, pf2e: null,
-      texto: "Te haces el blanco. Si falla, hasta el final de su próximo turno tiene desventaja en los ataques contra cualquiera que no seas tú." },
+      texto: "Te haces el blanco. Si falla la salvación, hasta el final de su próximo turno tiene desventaja en los ataques contra cualquiera que no seas tú." },
     { id: "distraer", nombre: "Distraer", act: "action", tipo: "save", salv: ["wis"], cdPericia: ["dec"], alcance: 30,
       efecto: { nombre: "Distraído", img: `${S}statuses/hiding.svg` }, pf2e: "Create a Diversion",
-      texto: "Un ruido, un señuelo, un clon, un grito al otro lado. Si falla, no te ve venir: tu próximo ataque contra él, antes del final de tu siguiente turno, tiene ventaja. Con clones, ilusiones o humo que lo confundan, salva con desventaja." },
+      texto: "Elige una criatura que esté a un máximo de 30 ft y crea una distracción: un ruido, un señuelo, un clon o un grito en otra dirección. El objetivo hace una salvación de Sabiduría contra tu CD basada en Engaño. Si falla la salvación, tu próximo ataque contra él, realizado antes del final de tu siguiente turno, tiene ventaja. Si los clones, las ilusiones o el humo lo confunden de forma convincente, hace la salvación con desventaja." },
     { id: "arengar", nombre: "Arengar", act: "action", tipo: "heal", temp: "1d4 + @abilities.cha.mod", alcance: 30, pf2e: null,
-      texto: "Un grito que levanta a un aliado que te oye: gana 1d4 + tu CAR en PG temporales. Una vez por combate por aliado." },
+      texto: "Elige a un aliado que pueda oírte y que esté a un máximo de 30 ft. Lo animas con un grito o unas palabras de aliento: obtiene 1d4 + tu modificador de Carisma en puntos de golpe temporales. Puedes Arengar a cada aliado una vez por combate." },
     { id: "parlamentar", nombre: "Parlamentar", act: "action", tipo: "check", pericias: ["per", "dec", "itm", "prf"], pf2e: null, base: "Influir",
-      texto: "La acción Influir del Manual en mitad de la pelea: propones algo (rendirse, negociar, que se vaya) con Persuasión, Engaño, Intimidación o Interpretación. La CD es la del Manual: 15 o su Inteligencia, la mayor. El DM decide si escucha. Ecos añade: si lo logras, duda y no te ataca en su próximo turno si tú tampoco." }
+      texto: "Usa la acción Influir del Manual durante un combate para proponer una salida: rendirse, negociar o abandonar la lucha, por ejemplo. Haz una prueba de Persuasión, Engaño, Intimidación o Interpretación, según tu propuesta. La CD es 15 o la puntuación de Inteligencia del objetivo, la que sea mayor. El DM decide si la criatura está dispuesta a escucharte. Si tienes éxito, duda y no te ataca durante su próximo turno, siempre que tú tampoco la ataques antes de entonces." }
   ] }
 ];
 
