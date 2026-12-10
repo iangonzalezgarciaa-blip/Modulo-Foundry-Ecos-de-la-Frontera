@@ -86,6 +86,27 @@ class RuleElements(unittest.TestCase):
         self.assertTrue(item["effects"][0]["transfer"])
         self.assertEqual(item["effects"][0]["changes"][0]["key"], "system.skills.ath.bonuses.check")
 
+    def test_rasgo_flourish_se_marca_pendiente_y_no_se_anuncia_como_auto(self):
+        source = {
+            "_id": "pf2e-flourish-test",
+            "name": "Test Flourish",
+            "img": "icons/svg/book.svg",
+            "system": {
+                "category": "class",
+                "traits": {"value": ["fighter", "flourish"], "rarity": "common"},
+                "level": {"value": 1},
+                "actionType": {"value": "action"},
+                "actions": {"value": "1"},
+                "rules": [],
+                "description": {"value": "Use this flourish."},
+            },
+        }
+        item, reason = C.dote(source, {}, set())
+        self.assertIsNone(reason)
+        adaptation = item["flags"]["ecos-frontera"]["pf2e"]["adaptacion"]
+        self.assertEqual(adaptation["estado"], "manual")
+        self.assertTrue(any("Floritura" in x for x in adaptation["pendientes"]))
+
     def test_dote_activa_usa_action_dnd_y_deja_recuperacion_de_10_min_manual(self):
         source = {
             "_id": "pf2e-feat-active-test",
