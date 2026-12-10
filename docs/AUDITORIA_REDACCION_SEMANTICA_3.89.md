@@ -268,3 +268,32 @@ También siguen pendientes de decisión:
 - **Empujón de Verbe**, **Esfera del huésped magnético** y **Sesenta y cuatro cauces** conservan sus decisiones expresamente manuales del DM.
 
 **Estado:** consistencia texto/ficha automatizada sobre 953 técnicas; siete aclaraciones de texto nuevas cubiertas por regresión. La lectura humana una por una de las 953 y las pruebas en Foundry siguen abiertas. No se certifica que Midi-QOL o el flujo nativo ejecuten por sí solos los pasos manuales recurrentes.
+
+
+## 17. Revisión en los generadores de las siete vías de escape
+
+La revisión cotejó la tabla de la sección 8 con las entradas fuente, no solo con el texto final. Se confirma que las siete técnicas conservan una salvación inicial y que sus límites se guardan como texto libre. No existe en esas entradas un campo estructurado que indique tipo de repetición, momento exacto o coste de acción.
+
+| ID | Fuente consultada | Hecho comprobado |
+|---|---|---|
+| `forma-agua-adhesiva` | `tools/shinobi/elements.mjs` | Destreza inicial; «Repite FUE cada turno»; puede evitar el suelo o abrir paso con agua/corte. |
+| `sangre-cristal-prision` | `tools/shinobi/addenda.mjs` | Constitución inicial; «Repite FUE cada turno»; cristal de 25 PG. |
+| `sello-madera-prision` | `tools/shinobi/elements.mjs` | Destreza inicial; «Repite FUE cada turno» o romper pared CA 15/30 PG. |
+| `vasija-isobu-coral` | `tools/shinobi/threshold-hosts.mjs` | Constitución inicial; repetir FUE cada turno o cortar coral. |
+| `forma-tierra-prision-absorbe` | `tools/shinobi/elements.mjs` | Fuerza inicial; repetir FUE cada turno; muro CA 16/40 PG; transferencia de Verbe bajo resolución del DM. |
+| `forma-tierra-rocas-cierre` | `tools/shinobi/elements.mjs` | Fuerza inicial; repetir FUE cada turno; dos muros de 40 PG, destruir uno abre salida y no aplasta automáticamente. |
+| `sello-cinco-elementos` | `tools/shinobi/crafts.mjs` | Constitución inicial; repetir CON cada turno; el bloqueo del depósito se resuelve manualmente y no borra naturaleza, linaje ni toda la reserva. |
+
+### Por qué el generador no decide la repetición
+
+En `tools/build-shinobi.mjs`, los controles sin `limite` personalizado reciben la guía predeterminada «repite la salvación al final de cada turno; el éxito termina el efecto». Las siete entradas anteriores sí declaran `limite` personalizado y, por tanto, sustituyen esa guía. Sus textos solo nombran Fuerza o Constitución y «cada turno». El código no permite deducir si se trata de salvación o prueba, si se efectúa al final del turno o si exige una acción.
+
+No se cambia el tipo de tirada por analogía con la salvación inicial: el diseño puede haber querido una prueba de escape, y romper una pared o cortar coral es una vía distinta. Las fichas deben seguir mostrando el paso como resolución manual del DM hasta que el autor apruebe tipo, momento y acción.
+
+### Otros tres puntos que permanecen abiertos
+
+- **Sombra que ata** (`familia-sombra-ata`): la ficha muestra una salvación de Fuerza inicial, repetición al final de cada turno y velocidad 0 para usuario y víctima, pero no define qué significa copiar movimientos cuando no pueden compartir la misma trayectoria. No se localizó un generador actual de ese ID; es una entrada histórica.
+- **Ojos cerrados** (`velo-ojos`): Sabiduría inicial y repetición al final de cada turno; falta definir si el éxito termina toda la ilusión o solo la Ceguera.
+- **Cielo partido** (`viento-cielo-partido`): el blanco sale despedido hasta 30 ft fuera del área; la actividad no incluye dirección o vector. La corrección de 3.5 excluye al lanzador, pero no establece dirección de expulsión.
+
+**Resultado:** las ambigüedades quedaron delimitadas con evidencia de los generadores. No se añadieron salvaciones, pruebas, acciones, costes, direcciones ni duraciones por inferencia.
