@@ -62,6 +62,8 @@ test('la regla escrita nombra las diez reglas; Interponerse está en las accione
   assert.equal(Object.keys(REGLAS).length, 10);
   assert.ok(ACCIONES_PLANAS.some(a => a.id === 'interponerse' && a.act === 'reaction'));
   assert.deepEqual(ACCIONES_PLANAS.find(a => a.id === 'fintar').efecto.statuses, ['ecosDesprevenido']);
+  assert.match(h, /El aliado recibe \+1 a la CA/);
+  assert.doesNotMatch(h, /el DM te aplica el daño a ti en vez de a él|el aliado tiene \+2 a la CA contra ese ataque/i);
 });
 
 test('3.13: los diarios sueltos de Ecos se numeran tras los de la carpeta del DM; los renombrados conservan su nombre', async () => {
