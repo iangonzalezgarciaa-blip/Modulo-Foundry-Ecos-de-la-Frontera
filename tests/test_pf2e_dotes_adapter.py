@@ -121,6 +121,15 @@ class TextAndPrerequisites(unittest.TestCase):
         self.assertNotIn("nivel 7", " ".join(txt))
         self.assertNotIn("nivel 15", " ".join(txt))
 
+    def test_diplomacy_is_marked_as_an_approximate_prerequisite(self):
+        req, txt = C.requisitos(
+            [{"value": "trained in Diplomacy"}],
+            ["Competente en Diplomacia"],
+        )
+        self.assertEqual(req["pericias"][0]["skill"], "per")
+        self.assertTrue(req["pericias"][0]["aproximada"])
+        self.assertIn("equivalencia aproximada", " ".join(txt))
+
     def test_lore_y_crafting_quedan_para_confirmacion_del_dm(self):
         req, txt = C.requisitos(
             [{"value": "trained in Lore"}],
