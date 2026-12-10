@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readCatalog } from '../tools/catalog.mjs';
-import { textoClaro, efectoHTML, fichaLecturaHTML, funcionTecnica, queEsTexto, aspectoTexto } from '../scripts/verbe-reading.js';
+import { textoClaro, efectoHTML, fichaLecturaHTML, funcionTecnica, queEsTexto, aspectoTexto, resolucionTexto } from '../scripts/verbe-reading.js';
 import { tecnicaChocable } from '../scripts/verbe-clash.js';
 import { buscarHerramienta, gastoDe, HERRAMIENTA_BUSCA } from '../scripts/herramientas-shinobi.js';
 import { objetoVerbe } from '../scripts/reliquias-menores.js';
@@ -36,6 +36,20 @@ test('3.67 · cada ficha dice Qué es, Aspecto, Qué hace y Cómo se usa, en ese
   assert.equal(funcionTecnica(tid('sello-lanza')), 'ataque', 'un sello no es contratécnica');
 });
 
+test('3.89 · la función visible distingue los ataques manuales, las curaciones y las reacciones no defensivas', () => {
+  for (const id of ['cuerpo-golpe-hondo','cuerpo-lluvia','cuerpo-remolino','hilo-vuelve','hilo-tres','hilo-suspendida']) {
+    assert.equal(funcionTecnica(tid(id)), 'ataque', id);
+    assert.match(queEsTexto(tid(id)), /un ataque:/, id);
+    assert.match(resolucionTexto(tid(id)), /usa el ataque del arma o golpe indicado/, id);
+  }
+  assert.equal(funcionTecnica(tid('forma-mano')), 'utilidad', 'la mano de Verbe no ataca');
+  assert.equal(funcionTecnica(tid('cuerpo-patada')), 'refuerzo', 'la patada prepara el próximo golpe');
+  assert.equal(funcionTecnica(tid('pulso-regeneracion-prevista')), 'curación');
+  assert.equal(funcionTecnica(tid('mirada-aster-copiar')), 'reacción', 'copiar una técnica no es protegerse');
+  assert.equal(funcionTecnica(tid('rastro-leer')), 'reacción', 'leer una técnica no es una defensa');
+  assert.equal(funcionTecnica(tid('tierra-escudo')), 'defensa');
+  assert.equal(funcionTecnica(tid('forma-sustitucion')), 'defensa');
+});
 test('3.67 · Sello no choca y lo que no hace daño se sostiene solo', () => {
   const sellos = activas.filter(t => t.rama === 'sello');
   assert.ok(sellos.length > 50 && sellos.every(t => t.sinChoque && t.item.flags['ecos-frontera'].verbe.sinChoque));
