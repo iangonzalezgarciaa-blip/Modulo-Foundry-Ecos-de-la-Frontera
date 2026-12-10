@@ -7,7 +7,7 @@ export const ETAPAS_JUGADOR = {
     puede: ["Ve su barra de Verbe, la habilidad Control y el panel del Verbe en su hoja.",
       "Aprende técnicas de una sola rama, de grado 0 y 1 (las más simples: un golpe reforzado, un salto, un sentido).",
       "Gasta Trazos para aprender y Verbe para usar. Su reserva al despertar es su dado más su modificador de CON."],
-    noPuede: ["Abrir una segunda rama.", "Descubrir su naturaleza (fuego, agua, viento, tierra o rayo): eso empieza en Practicante.", "Técnicas de grado 2 o más."],
+    noPuede: ["Abrir una segunda rama por entrenamiento hasta que avance de etapa.", "Abrir ramas especiales sin su condición de historia y sin que el DM las habilite.", "Descubrir su naturaleza (fuego, agua, viento, tierra o rayo): eso empieza en Practicante.", "Técnicas de grado 2 o más."],
     mesa: "En combate tiene 1 o 2 trucos por pelea; el resto lo hace con D&D. Es la etapa para un personaje que recién empieza a entrenar." },
   2: { titulo: "Practicante", resumen: "Entrena con guía y empieza a encontrar su forma.",
     puede: ["Hasta dos ramas.", "Técnicas hasta grado 3.", "Entrenar para descubrir su naturaleza (desde nivel 5, o nivel 3 con rango Entrenado en Forma): cuesta Trazos, días y una prueba de Control."],
@@ -116,7 +116,9 @@ export const RAMAS_PRIMERO = {
     "Tu rango en una rama decide hasta qué grado puedes aprender sus técnicas. Sin subir la rama, sus técnicas fuertes quedan cerradas.",
     "Desde Experto, cada rango que subes suma un dado a todas las técnicas de esa rama que dañan o curan y te da un don de la rama: subir la rama potencia todo lo que ya sabes, no solo lo nuevo.",
     "Por eso el orden es: primero sube tu rama (Mejorar → Especialidades), después aprende aquí las técnicas que esa rama abre.",
-    "Las dotes (Mejorar → Dotes) son el otro camino: potencian técnicas y acciones (más alcance, menos coste, más ruptura, sinergias)."
+    "Las dotes (Mejorar → Dotes) son el otro camino: potencian técnicas y acciones (más alcance, menos coste, más ruptura, sinergias).",
+    "No todas las ramas están visibles desde el principio. Las especiales pueden permanecer ocultas hasta que cumplas una condición de historia; subir de nivel por sí solo no las abre.",
+    "Las ramas comunes se abren en Mejorar → Especialidades → Abrir rama: cuesta 2 Trazos, 2 días buenos y una prueba de Control del Verbe CD 13, siempre dentro del límite de tu etapa. Herencias, pactos, Miradas, bestias vinculadas o hitos pueden abrir ramas especiales: el DM o un maestro las habilita cuando la historia lo justifica."
   ]
 };
 
