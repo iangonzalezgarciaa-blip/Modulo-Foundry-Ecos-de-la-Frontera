@@ -4,7 +4,7 @@
 
 ## Estado actualizado · 10-dic-2026
 
-- La rama D&D es el foco activo; `main` está en 3.91.2.
+- La rama D&D es el foco activo; `main` está en 3.91.3.
 - La compatibilidad nativa PF2e está **pausada por decisión del autor desde el 10-nov-2026**. Solo se mantienen los conjuros PF2e importados a D&D y las correcciones del importador D&D. Las tareas 5.2c–5.2e y la publicación 4.0.0 quedan en espera y no deben tratarse como trabajo autorizado mientras siga vigente esa decisión. La fuente de verdad es `docs/PF2E_ADAPTADOR.md`.
 - Las dotes PF2e importadas siguen requiriendo revisión individual en el entorno local; no se sube al repositorio el texto de Paizo ni los JSON locales derivados de sus packs.
 
@@ -24,7 +24,7 @@
 
 ## 1. Contexto del proyecto
 
-- **Módulo:** «Ecos de la frontera · Reglas de la casa», id `ecos-frontera`, v3.91.2 (10-dic-2026), para Foundry VTT v13–14 y dnd5e 5.2.5 o superior. Repo: https://github.com/iangonzalezgarciaa-blip/Modulo-Foundry-Ecos-de-la-Frontera (rama main; público desde el 3-nov-2026, con actualización nativa de Foundry desde 3.9.1).
+- **Módulo:** «Ecos de la frontera · Reglas de la casa», id `ecos-frontera`, v3.91.3 (10-dic-2026), para Foundry VTT v13–14 y dnd5e 5.2.5 o superior. Repo: https://github.com/iangonzalezgarciaa-blip/Modulo-Foundry-Ecos-de-la-Frontera (rama main; público desde el 3-nov-2026, con actualización nativa de Foundry desde 3.9.1).
 
 - **Mundo de uso:** «Fantasy and Agony» (D&D 5e). Existe otro mundo, «Esperanza Oculta», de Pathfinder 2e, para una campaña futura. Módulos presentes en el mundo: midi-qol, Chris's Premades, Plutonium, Active Auras, JB2A, entre otros.
 
@@ -32,7 +32,7 @@
 
 - **Reglas escritas para jugadores:** en el mundo, diario «Reglas de la casa», página «10 · El Verbe · guía revisada». También README.md y docs/ del repo.
 
-- **Datos actuales (v3.91.2):** 958 técnicas, 510 dotes y 78 reliquias. Validación automatizada de la rama principal: 638 pruebas Node y 27 del adaptador PF2e (pruebas de código; no sustituyen el playtest real).
+- **Datos actuales (v3.91.3):** 958 técnicas, 510 dotes y 78 reliquias. Validación automatizada de la rama principal: 638 pruebas Node y 27 del adaptador PF2e (pruebas de código; no sustituyen el playtest real).
 
 ### Mapa de código (verificado el 1-nov-2026)
 
