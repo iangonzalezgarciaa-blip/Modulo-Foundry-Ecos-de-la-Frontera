@@ -32,7 +32,9 @@ const HABILIDADES_PF2E_DND = {
   acrobatics: "acr", arcana: "arc", athletics: "ath", deception: "dec",
   diplomacy: "per", intimidation: "itm", medicine: "med", nature: "nat",
   performance: "prf", religion: "rel", stealth: "ste", survival: "sur",
-  perception: "prc"
+  perception: "prc",
+  // Equivalencias aproximadas; el motor deja advertencia en cada dote afectada.
+  society: "his", occultism: "arc", thievery: "slt"
 };
 const SALVACIONES_PF2E_DND = { fortitude: "con", reflex: "dex", will: "wis" };
 const INMUNIDADES_CONDICION_DND = {
@@ -58,23 +60,46 @@ function selectoresPF2e(regla) {
   const raw = regla?.selector ?? regla?.selectors ?? [];
   return Array.isArray(raw) ? raw : [raw];
 }
-function claveFlatModifierPF2e(selector) {
-  if (HABILIDADES_PF2E_DND[selector]) return "system.skills." + HABILIDADES_PF2E_DND[selector] + ".bonuses.check";
-  if (selector === "skill-check") return "system.rolls.ability.skill.bonus";
-  if (selector === "saving-throw") return "system.bonuses.abilities.save";
-  if (SALVACIONES_PF2E_DND[selector]) return "system.abilities." + SALVACIONES_PF2E_DND[selector] + ".bonuses.save";
+function versionSistemaDnd5e(version) {
+  const m = String(version ?? "6.0.6").match(/^(\d+)\.(\d+)/);
+  return { mayor: m ? Number(m[1]) : 6, menor: m ? Number(m[2]) : 0 };
+}
+function claveFlatModifierPF2e(selector, versionDnd5e) {
+  const { mayor, menor } = versionSistemaDnd5e(versionDnd5e);
+  const dnd6 = mayor >= 6;
+  const rollFields = mayor > 6 || (mayor === 6 && menor >= 1);
+  if (HABILIDADES_PF2E_DND[selector]) {
+    const abbr = HABILIDADES_PF2E_DND[selector];
+    return rollFields
+      ? "system.skills." + abbr + ".roll.bonus"
+      : "system.skills." + abbr + ".bonuses.check";
+  }
+  if (selector === "skill-check") return rollFields
+    ? "system.rolls.ability.skill.bonus" : "system.bonuses.abilities.skill";
+  if (selector === "check") return rollFields
+    ? "system.rolls.ability.check.bonus" : "system.bonuses.abilities.check";
+  if (selector === "saving-throw") return rollFields
+    ? "system.rolls.ability.save.bonus" : "system.bonuses.abilities.save";
+  if (SALVACIONES_PF2E_DND[selector]) {
+    const abbr = SALVACIONES_PF2E_DND[selector];
+    return rollFields
+      ? "system.abilities." + abbr + ".save.roll.bonus"
+      : "system.abilities." + abbr + ".bonuses.save";
+  }
   if (selector === "ac") return "system.attributes.ac.bonus";
-  if (selector === "initiative") return "system.attributes.init.bonus";
+  if (selector === "initiative") return rollFields
+    ? "system.attributes.init.roll.bonus" : "system.attributes.init.bonus";
   const movimiento = {
     "land-speed": "walk", "fly-speed": "fly", "swim-speed": "swim",
     "climb-speed": "climb", "burrow-speed": "burrow"
   }[selector];
-  if (movimiento) return "system.attributes.movement.speeds." + movimiento;
+  if (movimiento) return dnd6
+    ? "system.attributes.movement.speeds." + movimiento
+    : "system.attributes.movement." + movimiento;
   return null;
 }
-
 /** Traduce únicamente reglas pasivas cuyo significado se puede conservar en D&D. */
-export function cambiosReglasPF2e(reglas, accionFuente = "passive") {
+export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e = globalThis.game?.system?.version ?? "6.0.6") {
   const cambios = new Map();
   const automaticos = [];
   const pendientes = [];
@@ -126,7 +151,13 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive") {
         continue;
       }
       const ss = selectoresPF2e(regla).map(x => String(x ?? ""));
-      const claves = [...new Set(ss.map(claveFlatModifierPF2e))];
+      const selectorHPNivel = ss.length === 1 && ss[0] === "hp" && String(regla.value).replace(/\s+/g, "") === "@actor.level";
+      if (selectorHPNivel) {
+        sumar("system.attributes.hp.bonuses.level", 2, 1);
+        automaticos.push("+1 PG máximo por nivel de personaje");
+        continue;
+      }
+      const claves = [...new Set(ss.map(s => claveFlatModifierPF2e(s, versionDnd5e)))];
       if (!ss.length || claves.some(x => !x)) {
         pendiente("Selector FlatModifier PF2e sin equivalencia inequívoca en D&D: " + ss.join(", "));
         continue;
@@ -137,6 +168,15 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive") {
       }
       if (ss.includes("diplomacy")) {
         pendiente("Diplomacia PF2e se aproximó a Persuasión D&D; confirmar que el contexto social sea equivalente.");
+      }
+      if (ss.includes("society")) {
+        pendiente("Sociedad PF2e se aproximó a Historia D&D; no cubre todas las pruebas de Sociedad.");
+      }
+      if (ss.includes("occultism")) {
+        pendiente("Ocultismo PF2e se aproximó a Arcanos D&D; el alcance de ambas habilidades no es idéntico.");
+      }
+      if (ss.includes("thievery")) {
+        pendiente("Latrocinio PF2e se aproximó a Juego de manos D&D; cerraduras y desactivación de dispositivos requieren resolución adicional.");
       }
       continue;
     }
@@ -157,19 +197,36 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive") {
       if (m[1] === "diplomacy") {
         pendiente("Diplomacia PF2e se aproximó a Persuasión D&D; confirmar que el requisito sea equivalente.");
       }
+      if (m[1] === "society") {
+        pendiente("Sociedad PF2e se aproximó a Historia D&D; no cubre todas las pruebas de Sociedad.");
+      }
+      if (m[1] === "occultism") {
+        pendiente("Ocultismo PF2e se aproximó a Arcanos D&D; el alcance de ambas habilidades no es idéntico.");
+      }
+      if (m[1] === "thievery") {
+        pendiente("Latrocinio PF2e se aproximó a Juego de manos D&D; cerraduras y desactivación de dispositivos requieren resolución adicional.");
+      }
       continue;
     }
 
     if (key === "BaseSpeed") {
+      const { mayor } = versionSistemaDnd5e(versionDnd5e);
       const selector = String(regla.selector ?? "");
       const tipo = ({ land: "walk", walk: "walk", fly: "fly", swim: "swim", climb: "climb", burrow: "burrow" })[selector];
+      const ruta = mayor >= 6 ? "system.attributes.movement.speeds." : "system.attributes.movement.";
       const valor = numeroPF2e(regla.value);
-      if (!tipo || valor === null || valor < 0) {
-        pendiente("BaseSpeed PF2e con tipo o valor no estático: definir la velocidad D&D manualmente.");
+      const dinamicoEsVelocidadPie = String(regla.value ?? "").replace(/\s+/g, "") === "@actor.system.movement.speeds.land.value";
+      if (!tipo || (valor === null && !dinamicoEsVelocidadPie) || (valor !== null && valor < 0)) {
+        pendiente("BaseSpeed PF2e con tipo o valor dinámico no reconocido: definir la velocidad D&D manualmente.");
         continue;
       }
-      sumar("system.attributes.movement.speeds." + tipo, 4, valor);
-      automaticos.push("Velocidad " + ({ walk: "a pie", fly: "de vuelo", swim: "de nado", climb: "de trepar", burrow: "de excavación" })[tipo] + " " + valor + " pies");
+      const valorDnd = dinamicoEsVelocidadPie
+        ? (mayor >= 6 ? "@attributes.movement.speed" : "@attributes.movement.walk")
+        : valor;
+      sumar(ruta + tipo, 4, valorDnd);
+      automaticos.push(dinamicoEsVelocidadPie
+        ? "Velocidad " + tipo + " igual a la velocidad a pie"
+        : "Velocidad " + ({ walk: "a pie", fly: "de vuelo", swim: "de nado", climb: "de trepar", burrow: "de excavación" })[tipo] + " " + valor + " pies");
       continue;
     }
 
@@ -179,9 +236,16 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive") {
         continue;
       }
       const rango = numeroPF2e(regla.range);
-      const pies = rango !== null && rango > 0 ? rango : 60;
-      sumar("system.attributes.senses.ranges.darkvision", 4, pies);
-      automaticos.push("Visión en la oscuridad " + pies + " pies");
+      if (rango === null || rango <= 0) {
+        pendiente("Visión en la oscuridad PF2e sin alcance explícito: D&D exige definir un alcance concreto.");
+        continue;
+      }
+      const { mayor } = versionSistemaDnd5e(versionDnd5e);
+      const ruta = mayor >= 6
+        ? "system.attributes.senses.ranges.darkvision"
+        : "system.attributes.senses.darkvision";
+      sumar(ruta, 4, rango);
+      automaticos.push("Visión en la oscuridad " + rango + " pies");
       pendiente("La ficha registra la visión en la oscuridad, pero la configuración de visión del token debe comprobarse en Foundry.");
       continue;
     }
@@ -194,6 +258,12 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive") {
       }
       sumar("system.traits.size", 5, tamano);
       automaticos.push("Tamaño " + ({ tiny: "Diminuto", sm: "Pequeño", med: "Mediano", lg: "Grande", huge: "Enorme", grg: "Gargantuesco" })[tamano]);
+      if (regla.reach?.override !== undefined) {
+        pendiente("La dote PF2e también modifica el alcance de las criaturas; el alcance D&D requiere una regla específica.");
+      }
+      if (regla.resizeEquipment) {
+        pendiente("La dote PF2e redimensiona equipo; D&D no tiene una conversión automática equivalente.");
+      }
       continue;
     }
 
