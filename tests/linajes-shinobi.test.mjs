@@ -20,7 +20,7 @@ test("Senju se incorpora como herencia de clan y no como sangre divina", () => {
   assert.equal(herencia.dios, "maethra");
   assert.equal(herencia.kekkeiGenkai, "Mokuton · Madera");
   assert.equal(herencia.sangre, "senju");
-  assert.match(herencia.despertar, /no concede por sí sola Mokuton/i);
+  assert.match(herencia.despertar, /no concede por sí sola las técnicas/i);
   assert.equal(catalogo.linajes.some(x => x.id === "verde"), false);
   asegurarHerenciaSenju(catalogo);
   assert.equal(catalogo.linajes.filter(x => x.id === "senju").length, 1);
