@@ -84,7 +84,7 @@ TEXTO = [
     (r'\b(?:el rango |rango )?entrenado en\b', 'competente en'), (r'\b(?:el rango |rango )?experto en\b', 'con pericia en'),
     (r'\b(?:el rango |rango )?maestro en\b', 'con pericia en (adaptación de PF2e)'), (r'\b(?:el rango |rango )?legendario en\b', 'con pericia en (adaptación de PF2e)'),
     (r'\bentrenado\b', 'competente'), (r'\bexperto\b', 'con pericia'),
-    (r'(bonificador(?: [+-]?\d+)?) (?:por |de )?(circunstancia|estatus|objeto)', r'\1 de PF2e por \2 (la acumulación debe adaptarse a D&amp;D)'), (r'(penalizador(?: [+-]?\d+)?) (?:por |de )?(circunstancia|estatus|objeto)', r'\1 de PF2e por \2 (la acumulación debe adaptarse a D&amp;D)'),
+    (r'(?i)(bonificador(?: [+-]?\d+)?) (?:por |de )?(circunstancia|estatus|objeto)', r'\1 de PF2e por \2 (la acumulación debe adaptarse a D&amp;D)'), (r'(?i)(penalizador(?: [+-]?\d+)?) (?:por |de )?(circunstancia|estatus|objeto)', r'\1 de PF2e por \2 (la acumulación debe adaptarse a D&amp;D)'),
     (r'(?:la acción )?Alzar un escudo', 'Alzar un escudo (PF2e): D&D ya aplica el bonificador del escudo mientras lo llevas; no sumes otro +2. Cualquier defensa adicional necesita una regla propia de Ecos.'),
     (r'en lugar de Avanzar', 'en lugar de moverte'), (r'\bAvanza dos veces\b', 'Te mueves hasta el doble de tu velocidad'), (r'\bAvanza\b', 'Te mueves'),
     (r'\bun Golpe\b', 'un ataque con arma'), (r'(?<!Puntos de )\bGolpes\b', 'ataques con arma'), (r'(?<!Puntos de )\bGolpe\b(?! sin armas)', 'ataque con arma'),
