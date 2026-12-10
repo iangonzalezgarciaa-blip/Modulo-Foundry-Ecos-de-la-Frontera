@@ -15,7 +15,7 @@ export const PACKS = {
 };
 // Incrementar VERSION_IMPORTADOR_PF2E para forzar la reimportación en la siguiente actualización del módulo.
 export const VERSION_DATOS_PF2E = 3;
-export const VERSION_IMPORTADOR_PF2E = 6;
+export const VERSION_IMPORTADOR_PF2E = 7;
 const VERSION_IMPORTADOR = VERSION_IMPORTADOR_PF2E;
 const VERSION_DATOS = VERSION_DATOS_PF2E;
 const CATEGORIA = { general: "Generales", skill: "De habilidad", ancestry: "De ascendencia", class: "De clase" };
@@ -315,7 +315,7 @@ function recetaTextoSinReglasPF2e(documento, adaptacion, versionDnd5e) {
 
   const texto = textoPlanoPF2e(documento.system?.description?.value);
   const requisitos = textoPlanoPF2e(documento.system?.requirements);
-  if (!/\bobtienes vision en la oscuridad\b/.test(texto)) return null;
+  if (!/\bobtienes vision en(?: la)? oscuridad\b/.test(texto)) return null;
 
   // No convertir visión mayor, temporal o condicionada como si fuera una aptitud permanente.
   const condicionada = [
