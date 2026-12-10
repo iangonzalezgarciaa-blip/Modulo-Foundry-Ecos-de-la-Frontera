@@ -859,7 +859,7 @@ export const combosDe = actor => new Set(estado(actor)?.combos ?? []);
 
 function contextoShinobi(actor) {
   const activas=(actor?.effects??[]).filter(e=>!e.disabled).map(e=>e.getFlag(MOD,F)).filter(Boolean);
-  return {etiquetas:D?.etiquetas??{},estado:estado(actor)??{},linaje:linajeDe(actor)?.id,familiasSangre:[familiaDeSangre(D?.linajes,estado(actor)?.linaje,estado(actor)?.fuerza)].filter(Boolean),nivel:nivelDe(actor),rangoSangre:rangoDon(actor,"sangre"),herencia:herenciaDe(actor)?.req,cerrojoActivo:Math.max(0,...activas.map(e=>Number(e.cerrojo)||0)),
+  return {etiquetas:D?.etiquetas??{},estado:estado(actor)??{},linaje:linajeDe(actor)?.id,familiasSangre:[familiaDeSangre(D?.linajes,estado(actor)?.linaje,estado(actor)?.fuerza)].filter(Boolean),nivel:nivelDe(actor),naturalezas:[...natsDe(actor)],rangoSangre:rangoDon(actor,"sangre"),herencia:herenciaDe(actor)?.req,cerrojoActivo:Math.max(0,...activas.map(e=>Number(e.cerrojo)||0)),
     ojosAbiertos:activas.map(e=>e.ojo).filter(Boolean),modos:activas.flatMap(e=>[e.modo,...(e.modosConcedidos??[])]).filter(Boolean),
     limiteDesgaste:6+sumaEf(actor,ef=>ef.desgasteExtra),artefactos:(actor?.items??[]).filter(i=>i.system?.equipped).map(i=>i.getFlag(MOD,F)?.artefacto).filter(Boolean)};
 }
@@ -3340,6 +3340,11 @@ export async function despertarOjo(actor, ojo, etapa, trasplante = false) {
   const m = D.miradas.find(x => x.id === ojo);
   if (!m || !Number.isInteger(etapa) || etapa<1 || etapa>m.etapas.length) return rechazar("La etapa de Mirada no existe.");
   if (nivelDe(actor)<(m.niveles?.[etapa-1]||1)) return rechazar(`Esta etapa pide nivel ${m.niveles[etapa-1]}.`);
+  const requisitosEtapa=m.requisitosEtapa?.[etapa];
+  if(requisitosEtapa?.ojo&&(Number(e.miradas?.[requisitosEtapa.ojo.id])||0)<requisitosEtapa.ojo.etapa)
+    return rechazar(`Esta evolución requiere ${D.miradas.find(x=>x.id===requisitosEtapa.ojo.id)?.nombre??requisitosEtapa.ojo.id} en etapa ${requisitosEtapa.ojo.etapa}.`);
+  if(requisitosEtapa?.hito&&!(e.hitosShinobi??[]).includes(requisitosEtapa.hito))
+    return rechazar(`Esta evolución requiere el hito de historia «${D.hitosShinobi?.find(x=>x.id===requisitosEtapa.hito)?.nombre??requisitosEtapa.hito}» concedido por el DM.`);
   const antes = Number(e.miradas?.[ojo]) || 0;
   if (etapa <= antes) return rechazar(`Ya tiene ese ojo en la etapa ${antes}.`);
   const yaTrasplante = (e.trasplantes ?? []).includes(ojo);
@@ -3848,6 +3853,9 @@ export function describir(tipo, v, actor = null, extra = {}) {
     const h = D.herencias?.find(x=>x.nombre===l.herencia);
     return `<p><b>${escH(l.alias ?? l.nombre)} · ${escH(l.real ?? l.nombre)}</b>${l.herencia ? ` — ${escH(l.herencia)}` : ""}</p>
       ${l.jerarquia ? `<p><b>Jerarquía:</b> ${l.id==="maethra"?"La mayor de los Primigenios":({primordial:"Primigenio",menor:"Dios menor",sueno:"Sueño divinizado"})[l.jerarquia]}. ${escH(D.panteon?.find(d=>d.id===l.id)?.texto)}${l.propuesto?" <b>Ampliación propuesta: pendiente del lore.</b>":""}</p>`:""}
+      ${l.kekkeiGenkai ? `<p><b>Kekkei Genkai:</b> ${escH(l.kekkeiGenkai)} · ${escH(l.medioKekkei ?? "ver inventario maestro")}.${l.componentesKekkei?.length ? ` Composición registrada: ${l.componentesKekkei.map(nombreNat).join(" + ")}.` : ""}</p>` : ""}
+      ${l.rangosKekkei?.length ? `<p><b>Rangos de fuerza:</b> ${l.rangosKekkei.map(r=>`${escH(r.nombre)}: nivel ${r.nivel}, máximo grado ${r.gradoMaximo}${r.requiereHito?" · requiere hito DM":""}`).join(" · ")}.</p>` : ""}
+      ${l.gradosKekkei?.length ? `<p><b>Desbloqueo por grado:</b> ${l.gradosKekkei.map(r=>`G${r.grado} · nivel ${r.nivel}`).join(" · ")}.</p>` : ""}
       ${l.jerarquia==="primordial"?tablaSangreHTML(l):""}
       <p>${escH(h?.rasgo ?? (typeof l.rasgo === "string" ? l.rasgo : "Sus facultades dependen de los dones indicados en su ficha y de la historia."))}</p>
       <p>${l.nats?.length ? `Naturalezas concedidas: ${l.nats.map(nombreNat).join(", ")}. ` : ""}${l.maxMult ? `Reserva ×${l.maxMult}. ` : ""}${l.recMult ? `Recuperación ×${l.recMult} (también respeta el presupuesto de los cortos). ` : ""}${l.req ? `Abre Sangre con fuerza distinta de «Sin sangre» y permite técnicas que piden ${escH(l.req)}.` : l.id === LINAJE_ALA ? "<b>Su sangre también sostiene:</b> con cualquier fuerza distinta de «Sin sangre», el daño masivo no lo mata; queda Acechado por la Muerte con una Secuela −2. No desgasta la Barrera, no suma al Reloj y no tiene Eco." : "Este linaje no abre una herencia de Sangre por sí solo."}</p>
