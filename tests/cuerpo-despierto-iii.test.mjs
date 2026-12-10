@@ -65,3 +65,39 @@ test('Cuerpo despierto III devuelve la nueva tirada, consume un uso y lo renueva
     foundry.applications.api.DialogV2.confirm = originalConfirm;
   }
 });
+
+test('Cuerpo despierto III publica el bono de fallo para Midi-QOL y comparte el contador de una carga por Descanso Largo', async () => {
+  resetEnvironment();
+  V.usarDatos(D, 'activo');
+  const actor = new MockActor(7, { dotes: [ID] });
+  const dote = D.dotes.find(x => x.id === ID);
+  await V._prueba.rasgoDote(actor, dote);
+
+  const item = actor.items.find(i => i.getFlag('ecos-frontera', 'verbe')?.dote === ID);
+  assert.ok(item, 'la dote se conserva como objeto en la hoja');
+  assert.equal(item.system.identifier, ID);
+  assert.equal(item.system.uses.max, '1');
+  assert.deepEqual(item.system.uses.recovery, [{ period: 'lr', type: 'recoverAll' }]);
+
+  const effect = item.effects[0];
+  assert.equal(effect.transfer, true, 'el efecto opcional se aplica al actor');
+  const changes = Object.fromEntries(effect.changes.map(c => [c.key, c.value]));
+  assert.equal(changes['flags.midi-qol.optional.cuerpoDespiertoIII.count'], 'ItemUses.identifier.innato-cuerpo-3');
+  assert.equal(changes['flags.midi-qol.optional.cuerpoDespiertoIII.save.fail.con'], 'reroll-query');
+
+  item.system.uses.spent = 1; // Midi-QOL consume el objeto de uso al aceptar la repetición.
+  await V._prueba.sincronizarUsoCuerpoDespiertoIII(item);
+  assert.equal(V.estado(actor).usosDote[ID], true, 'el contador de Midi-QOL se refleja en el estado del Verbe');
+
+  await V.alDescansar(actor, {}, { type: 'short' });
+  assert.equal(item.system.uses.spent, 1, 'el Descanso Corto no repone la carga');
+  assert.equal(V.estado(actor).usosDote[ID], true);
+  await V.alDescansar(actor, {}, { type: 'long' });
+  assert.equal(item.system.uses.spent, 0, 'el Descanso Largo repone el contador del objeto');
+  assert.equal(V.estado(actor).usosDote[ID], false);
+
+  game.modules.set('midi-qol', { active: true });
+  const original = MockActor.prototype.rollSavingThrow;
+  assert.equal(V.instalarRepeticionCuerpoDespiertoIII(), false, 'con Midi-QOL activo no se instala un segundo diálogo nativo');
+  assert.equal(MockActor.prototype.rollSavingThrow, original);
+});
