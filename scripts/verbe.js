@@ -4557,6 +4557,13 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
     const a = this.actor, e = estado(a), tecnicas = itemsTecnica(a).length;
     const paso = pasoInicial({ naturalezas: [...natsDe(a)], principal: e.principal, tecnicas, natOculta: modoNaturaleza(e) !== "visible" });
     const titulos = ["", "¿Qué elemento responde a ti?", "¿Cómo quieres usar tu poder?", "Aprende tu primera técnica", "Ya puedes entrar en acción"];
+    const avisoRamas = paso < 4 ? `
+      <aside class="ev-nota ev-ramas-ocultas">
+        <p><b>Hay ramas que todavía están ocultas.</b> No todas aparecen al crear el personaje y subir de nivel no las desbloquea automáticamente. Primero eliges tu rama principal; después puedes abrir otras cuando tu historia y tu entrenamiento lo permitan.</p>
+        <p><b>Ramas normales:</b> en <b>Mejorar → Especialidades</b>, pulsa «Abrir». Cuesta <b>2 Trazos</b> y exige <b>2 días buenos</b> de entrenamiento con <b>Control del Verbe CD 13</b>. Un maestro o el DM también puede abrir una rama cuando la historia lo justifique.</p>
+        <p><b>Ramas con un requisito especial:</b> <b>Pulso</b> necesita la dote Control fino; <b>Mirada</b>, despertar un ojo; <b>Sangre</b>, una herencia; <b>Pacto</b>, conseguir un pacto; y <b>Vasija</b>, vincular una bestia o alcanzar un hito de historia.</p>
+        <p><b>Tu etapa también pone un límite:</b> Aprendiz permite 1 rama, Practicante 2, Iniciado 4 y Pleno no tiene un límite por etapa. El DM abre las etapas cuando tu personaje encuentra a alguien que le enseñe.</p>
+      </aside>` : "";
     let contenido;
     if (paso === 1) contenido = `<p>Elige el primer elemento que manejará tu personaje. Aquí «naturaleza» significa elemento. Funciona con cualquier especialidad y no te enseña técnicas por sí solo. Verás una confirmación antes de guardarlo.</p><div class="ev-elecciones">${Object.entries(NATS).map(([n, nombre]) => `<button type="button" class="ev-eleccion ${n}" data-action="elegir" data-campo="nat" data-valor="${n}"><span class="ev-elemento" aria-hidden="true">${({ fuego: "✦", agua: "≈", viento: "≋", tierra: "◆", rayo: "ϟ" })[n]}</span><strong>${nombre}</strong><small>${escH(ESTADOS[ESTADO_NAT[n][0]].texto)}</small><span>Elegir ${nombre} →</span></button>`).join("")}</div>`;
     else if (paso === 2) contenido = `<p>Tu especialidad se llama <b>rama principal</b>. Empiezas con el rango Entrenado sin gastar Trazos. Este rango amplía qué técnicas puedes aprender; las técnicas se compran por separado. Puedes aprender otras ramas después.</p><div class="ev-elecciones ramas">${ramasLibres().map(([id, nombre]) => {
@@ -4572,7 +4579,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
         <p><button type="button" data-action="pestana" data-p="tienda">Explorar todas las técnicas</button> <small>Puedes guardar Trazos para más adelante.</small></p>`;
     } else contenido = `<p>Conoces <b>${tecnicas} ${tecnicas === 1 ? "técnica" : "técnicas"}</b>. Abre tu repertorio, elige qué hacer y usa el botón de la técnica.</p><div class="ev-acciones"><button type="button" class="ev-principal" data-action="pestana" data-p="jugar"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Usar mis técnicas</button><button type="button" data-action="pestana" data-p="tienda">Aprender algo nuevo</button></div>
       <div class="ev-mini-pasos"><span><b>1</b> Marca el objetivo, si hace falta</span><span><b>2</b> Pulsa «Usar técnica»</span><span><b>3</b> Confirma el uso y resuelve la tirada</span></div><p class="ev-nota">El gasto se comprueba al confirmar el uso. La posición, la visibilidad y los efectos narrativos se resuelven con el DM.</p>`;
-    return `${avisosJugadorHTML(a)}${progresoHTML(paso)}<section class="ev-bienvenida"><span class="ev-kicker">${paso < 4 ? `TU SIGUIENTE PASO · ${paso} DE 3` : "TU REPERTORIO ESTÁ PREPARADO"}</span><h2>${titulos[paso]}</h2>${contenido}</section>`;
+    return `${avisosJugadorHTML(a)}${progresoHTML(paso)}<section class="ev-bienvenida"><span class="ev-kicker">${paso < 4 ? `TU SIGUIENTE PASO · ${paso} DE 3` : "TU REPERTORIO ESTÁ PREPARADO"}</span><h2>${titulos[paso]}</h2>${avisoRamas}${contenido}</section>`;
   }
 
   #jugar() {
