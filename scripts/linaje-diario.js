@@ -34,8 +34,11 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 
 /** Mensaje de ausencia de diario; los clanes mortales no se presentan como sangres divinas incompletas. */
 export function textoLinajeSinPagina(l) {
-  if (l?.id === "senju" || l?.kekkeiGenkai === "mokuton") {
+  if (l?.id === "senju" || l?.kekkeiGenkai === "Wood Release · Mokuton" || l?.kekkeiGenkai === "mokuton") {
     return "Clan mortal asociado a Maethra como patrona, no como antepasada divina. Su Kekkei Genkai es Mokuton · Madera, combinación hereditaria de Agua y Tierra. No necesita una página en «Las sangres de los dioses». Las técnicas se aprenden por grados; el Modo Sabio y las culminaciones mantienen sus requisitos propios.";
+  }
+  if (l?.kekkeiGenkai) {
+    return `Herencia de Naruto/Boruto identificada como ${l.alias ?? l.nombre} (${l.kekkeiGenkai}). Procedencia: ${l.medioKekkei ?? "ver inventario maestro"}. Sus facultades se despiertan por la progresión y se aprenden por separado; no concede automáticamente todas sus técnicas. Esta entrada no es una de las sangres divinas de Nimerios.`;
   }
   return "Este linaje todavía no tiene una página en los diarios del mundo (busca la marca del linaje en «Las sangres de los dioses»).";
 }
