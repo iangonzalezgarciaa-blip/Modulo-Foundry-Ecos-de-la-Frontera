@@ -162,3 +162,10 @@ El motor v20 adapta `FlatModifier` pasivos, estáticos y no condicionados que af
 ## Runtime v21 · Notes de habilidad
 
 El motor añade al chat de las pruebas de habilidad las reglas `Note` pasivas, estáticas e incondicionales cuyo selector es `skill-check` o una habilidad con equivalencia directa en D&D. Las notas se leen de las dotes presentes en la ficha en cada tirada; añadir o retirar la dote actualiza el mensaje sin efectos persistentes. Se excluyen expresamente predicados, grados de éxito específicos, visibilidad restringida, texto HTML, claves de localización y referencias dinámicas: requieren una adaptación contextual y permanecen pendientes.
+
+
+## Runtime v22 · DamageDice de ataques
+
+El adaptador traduce `DamageDice` pasivos, estáticos e incondicionales con selector `strike-damage`, cantidad entera fija (1–10), tamaño d4/d6/d8/d10/d12, sin `override` ni tags y con comportamiento crítico predeterminado. En la tirada de daño de una actividad de ataque dnd5e añade un componente separado: usa el tipo de daño PF2e si tiene equivalencia D&D o hereda el tipo físico principal del ataque. El componente se reconstruye desde las dotes presentes en el actor en cada tirada y no altera permanentemente el arma.
+
+No se convierten predicados, fórmulas dinámicas, `critical: true/false`, `override`, tags, categorías `persistent`/`splash` ni selectores distintos de `strike-damage`. La categoría `precision` añade los dados, pero queda marcada como parcial: D&D no conserva una categoría independiente de precisión ni sus reglas específicas de inmunidad.
