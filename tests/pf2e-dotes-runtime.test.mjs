@@ -21,6 +21,8 @@ import {
   calcularBonoTipadoHabilidadPF2e,
   bonoTipadoHabilidadPF2e,
   aplicarBonoTipadoHabilidadAConfig,
+  notasHabilidadPF2eDeItems,
+  aplicarNotasHabilidadPF2eAConfig,
   debilidadesPlanasPF2eDeItems,
   aplicarDebilidadesPlanasPF2e,
   ID_DOTE_IMPROVISACION_NO_ENTRENADA_PF2E,
@@ -51,9 +53,52 @@ const crearDote = (reglas, accionFuente = "passive") => ({
   }
 });
 
+
+test("convierte Notes estáticas e incondicionales de habilidades a mensajes de tirada", () => {
+  const reglas = [{
+    key: "Note",
+    selector: ["skill-check"],
+    title: "Escalada forestal",
+    text: "Puedes trepar por el follaje a la mitad de tu velocidad."
+  }];
+  const resultado = cambiosReglasPF2e(reglas);
+  assert.deepEqual(resultado.notasHabilidadPF2e, [{
+    title: "Escalada forestal",
+    text: "Puedes trepar por el follaje a la mitad de tu velocidad.",
+    skills: ["*"]
+  }]);
+  assert.deepEqual(resultado.pendientes, []);
+
+  const dote = adaptarDotePF2e(crearDote(reglas));
+  const actor = { items: [dote] };
+  assert.equal(notasHabilidadPF2eDeItems(actor.items, "ath").length, 1);
+  assert.equal(notasHabilidadPF2eDeItems(actor.items, "arc").length, 1);
+  const config = {};
+  const message = { data: { flavor: "Prueba de habilidad" } };
+  const notas = notasHabilidadPF2eDeItems(actor.items, "ath");
+  assert.equal(aplicarNotasHabilidadPF2eAConfig(config, message, notas), true);
+  assert.match(message.data.flavor, /Escalada forestal/);
+  assert.match(message.data.flavor, /trepar por el follaje/);
+  assert.equal(aplicarNotasHabilidadPF2eAConfig(config, message, notas), false);
+  actor.items = [];
+  assert.equal(notasHabilidadPF2eDeItems(actor.items, "ath").length, 0);
+});
+
+test("mantiene manuales Notes con predicados, grados de éxito, visibilidad o texto dinámico", () => {
+  const reglas = [
+    { key: "Note", selector: "athletics", text: "Nota condicionada.", predicate: ["action:climb"] },
+    { key: "Note", selector: "athletics", text: "Solo al fallar.", outcome: ["failure"] },
+    { key: "Note", selector: "athletics", text: "Solo GM.", visibility: "gm" },
+    { key: "Note", selector: "athletics", text: "{item|name}" }
+  ];
+  const resultado = cambiosReglasPF2e(reglas);
+  assert.equal(resultado.notasHabilidadPF2e.length, 0);
+  assert.equal(resultado.pendientes.length, 4);
+});
+
 test("formato local y motor tienen versiones independientes", () => {
   assert.equal(VERSION_DATOS_PF2E, 3);
-  assert.equal(VERSION_IMPORTADOR_PF2E, 20);
+  assert.equal(VERSION_IMPORTADOR_PF2E, 21);
 });
 
 test("adapta colecciones usando la versión dnd5e y no el índice de Array.map", () => {
@@ -95,7 +140,8 @@ test("resume los estados, Active Effects y ataques naturales que se importarán"
     dotesConResistenciaPlana: 0,
     dotesConDebilidadPlana: 0,
     dotesConInmunidadDano: 0,
-    dotesConBonosTipadosHabilidad: 0
+    dotesConBonosTipadosHabilidad: 0,
+    dotesConNotasHabilidad: 0
   });
 });
 
