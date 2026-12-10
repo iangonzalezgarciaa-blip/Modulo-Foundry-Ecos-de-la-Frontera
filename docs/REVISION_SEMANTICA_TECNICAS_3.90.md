@@ -79,3 +79,18 @@ Al revisar las actividades y las pruebas existentes se detectó una colisión de
 La prueba de regresión existente para `sello-regreso` requiere que la ficha aclare que el alcance de 5.000 ft de la actividad no se amplía al elegir grado y que el desplazamiento especial se resuelve en mesa. La entrada se ha añadido a la pasada final de textos después de los ajustes 3.67–3.74, para que no la sobrescriban las reconstrucciones posteriores de fichas.
 
 También se ha preservado en **Sello que avisa** (`sello-alarma`) la regla 3.67 que la aclaración final debe conservar: durante 8 horas el sello se pega al intruso y permite saber dirección y distancia como con Marca menor, además de avisar cuando alguien entra en el cubo vigilado.
+
+
+## Revisión de efectos de gran escala · aclaración confirmada y decisiones abiertas
+
+### Flecha del cielo de Arvem (`mirada-aster-indra`)
+
+El origen de la técnica (`tools/shinobi/eyes-blood.mjs`) define una línea de 150 m, salvación de Destreza, daño de relámpago y mitad con éxito. La actividad generada se muestra como línea instantánea de 500 ft. La descripción podía interpretarse como una zona que seguía dañando a criaturas que la cruzaran después de la descarga. Ahora especifica que cada criatura situada en la franja al resolverse hace su propia salvación, que afecta también a aliados y que la línea no queda como zona persistente. No cambian 500 ft, 13d6, el tipo de daño ni la salvación.
+
+### Tres preguntas pendientes de aprobación
+
+- **El cielo responde** (`rayo-cielo`): la actividad principal define esfera de 120 ft, Destreza y 10d6 relámpago. El texto permite usar una acción en cada turno posterior para descargar rayos sobre hasta seis criaturas elegidas dentro del área, pero no define expresamente el daño ni la salvación de esos rayos posteriores. No asumiré que cada rayo repite la descarga completa de 10d6 ni que utiliza la misma salvación hasta confirmar la regla.
+- **El hilo de cada vida** (`rastro-hilo-vida`): el efecto dura 24 horas y dice «una vez por turno» al recibir un ataque o técnica: desventaja al ataque o ventaja en la salvación. El texto no indica si esa protección consume una reacción. Debe decidirse si es una defensa automática limitada por turno o si el usuario elige gastar reacción.
+- **Forma última** (`forma-ultima`): la ficha indica que las criaturas que llegan a 0 PG dentro de la esfera no dejan rastro, «salvo las criaturas mayores, que quedan a 1 PG». No define qué categoría hace que una criatura sea «mayor»: tamaño, etapa, VD u otra regla. No he convertido esa palabra en «Grande o superior» ni en una categoría de jefe sin confirmación.
+
+Estos tres puntos quedan anotados como decisiones de diseño del autor/DM, no como errores que pueda corregir el generador por su cuenta.
