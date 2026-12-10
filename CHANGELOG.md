@@ -1,3 +1,6 @@
+## 3.92.8 — 2026-12-10
+
+- Actualización automática de Ecos desde main (c3d5bba): feat(combat): clasificacion masiva y contador de experiencia en vivo. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.7 — 2026-12-10
 
 - **Dones del despertar:** la ayuda enumera correctamente Sentido, Cuerpo, Aliento, Paso y Moneda al Verbe como los cinco dones innatos ya concedidos. Se añade una prueba que compara catálogo y tutorial.
