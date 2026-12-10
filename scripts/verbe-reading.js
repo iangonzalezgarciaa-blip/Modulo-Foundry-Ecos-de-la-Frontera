@@ -41,18 +41,36 @@ export function duracionTexto(t){
 export function resolucionTexto(t){
  const sistema=t.item?.system??{},actos=Object.values(sistema.activities??{}),a=actos[0];
  const narracion=textoClaro(t.textoJ??t.texto??t.e??'');
- const salvacionSecundaria=/\bsalvaci[oó]n\s+de\s+(?:Fuerza|Destreza|Constitución|Inteligencia|Sabiduría|Carisma)\b/i.test(narracion)
+ const clausulas=narracion.split(/[.!?;]+/).map(s=>s.trim()).filter(Boolean);
+ const patronTiempo=/\\b(?:al inicio|al comienzo|al principio|al empezar|al final|al terminar)\\s+(?:de\\s+)?(?:cada|su|el|tu)\\s+(?:turno|asalto)\\b|\\b(?:cada|por)\\s+(?:turno|asalto|minuto|hora|24 horas)\\b|\\buna vez por asalto\\b|\\bcada vez que recibe daño\\b|\\bal recibir daño\\b|\\bturno siguiente\\b|\\bturnos siguientes\\b/i;
+ const salvacionSecundaria=/\\bsalvaci[oó]n\\s+de\\s+(?:Fuerza|Destreza|Constitución|Inteligencia|Sabiduría|Carisma)\\b/i.test(narracion)
    && !actos.some(x=>x.type==='save');
- const frecuencia=/\b(?:al final|al inicio|al empezar)\s+de\s+(?:cada|su|tu)\s+turno\b|\bcada turno\b|\bcada vez que recibe daño\b|\bal recibir daño\b|\bcada 24 horas\b|\ben cada turno\b|\bturno siguiente\b|\bturnos siguientes\b|\bpor turno\b/i.test(narracion);
- const salvacionesRepetidas=/\b(?:repite|repetir)\b/i.test(narracion)&&/\bsalvaci[oó]n\b/i.test(narracion);
- const danoRecurrente=/\b(?:al inicio|al final|al empezar)\s+(?:de\s+)?(?:cada|su|el|tu)\s+turno\b[^.!?]{0,100}\b(?:daño|\d+d\d+)\b|\b(?:daño|\d+d\d+)[^.!?]{0,100}\b(?:al inicio|al final|al empezar)\s+(?:de\s+)?(?:cada|su|el|tu)\s+turno\b|\b(?:recibe|reciben|sufre|sufren)\b[^.!?]{0,60}\b\d+d\d+\b[^.!?]{0,60}\bpor turno\b|\b\d+(?:\s+de)?\s+daño por turno\b/i.test(narracion);
- const accionesPorTurno=frecuencia&&/\b(?:con una acción|con una acción adicional|usa una acción|usa su acción|acciones posteriores)\b/i.test(narracion);
+ const salvacionesRepetidas=/\\b(?:repite|repetir)\\b/i.test(narracion)&&/\\bsalvaci[oó]n\\b/i.test(narracion)
+   || patronTiempo.test(narracion)&&/\\bsalvaci[oó]n\\b/i.test(narracion);
+ const verboCuracion=/\\b(?:cura|curan|curación|recupera|recuperas|recuperan|regenera|regeneras|regeneran|restaura|restauras|restauran)\\b/i;
+ const destinoCuracion=/\\b(?:PG|puntos de vida|puntos de golpe|vida|salud)\\b/i;
+ const curacionRecurrente=clausulas.some(s=>patronTiempo.test(s)&&verboCuracion.test(s)&&destinoCuracion.test(s));
+ const efectos=Array.from(t.item?.effects?.contents??t.item?.effects??[]);
+ const regeneracionAutomatica=String(
+   t.item?.flags?.['ecos-frontera']?.verbe?.regenera
+   ?? efectos.map(e=>e.flags?.['ecos-frontera']?.verbe?.regenera).find(Boolean)
+   ?? ''
+ ).trim();
+ const curacionAutomatica=curacionRecurrente&&!!regeneracionAutomatica;
+ const danoRecurrente=clausulas.some(s=>patronTiempo.test(s)
+   && !verboCuracion.test(s)
+   && /\\b(?:daño|daña|dañan|inflige|infligen|recibe|reciben|sufre|sufren|pierde|pierden)\\b/i.test(s)
+   && (/\\b\\d+d\\d+\\b/i.test(s)||/\\bdaño\\b/i.test(s)));
+ const accionesPorTurno=patronTiempo.test(narracion)
+   && /\\b(?:con una acción|usa una acción|usa su acción|puedes usar la acción|puede usar la acción|acciones posteriores)\\b/i.test(narracion);
  const pasosPeriodicos=[];
  if(salvacionesRepetidas)pasosPeriodicos.push('salvaciones repetidas');
  if(danoRecurrente)pasosPeriodicos.push('daño recurrente');
+ if(curacionRecurrente&&!curacionAutomatica)pasosPeriodicos.push('curación recurrente');
  if(accionesPorTurno)pasosPeriodicos.push('acciones de turnos posteriores');
  const notas=[];
  if(salvacionSecundaria)notas.push('La descripción incluye una salvación adicional que esta actividad no lanza por sí sola: el DM la solicita cuando se cumpla la condición indicada en «Qué hace».');
+ if(curacionAutomatica)notas.push(`La curación periódica de ${regeneracionAutomatica} se aplica automáticamente al comienzo de tu turno mientras el efecto siga activo y tus PG actuales sean mayores que 0; no vuelvas a usar la técnica para cada pulso.`);
  if(pasosPeriodicos.length)notas.push('La ficha no ejecuta automáticamente '+pasosPeriodicos.join(', ')+' que describa «Qué hace» o «Límites»: el DM solicita o aplica cada paso en el momento indicado.');
  const completar=s=>s+(notas.length?' '+notas.join(' '):'');
  if(actos.length>1)return completar('Elige en la ficha cuál de sus actividades vas a usar.');
