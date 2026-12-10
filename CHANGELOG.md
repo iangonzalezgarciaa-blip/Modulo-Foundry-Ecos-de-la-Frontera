@@ -1,3 +1,10 @@
+## 3.92.10 — 2026-12-10
+
+- **Catálogo Naruto/Kekkei:** 32 Kekkei Genkai, una Kekkei Tōta y nueve facultades Kekkei Mōra en registros separados. Se preservan linajes existentes de Nimerios y no se crean linajes automáticos para Mōra.
+- **Progresión:** rangos Rastro 1, Débil 5, Media 11, Plena 16 y maestría trascendente 20 con hito DM; techos de grado 1/3/5/8/11. Etapas oculares validan sus precedentes y hitos.
+- **Acceso y seguridad:** composición elemental solo cuando está confirmada; no se confunde Hiden con Kekkei. Enlaces hereditarios idempotentes y metadatos canónicos protegidos del originalizador.
+- **Integración:** 36 técnicas nuevas; Swift Release Jinton (迅遁) separado de Dust Release Jinton (塵遁).
+- **Auditoría:** inventario por medio de aparición, límites de canon y pruebas para conteos, acceso, idempotencia, progresión y huella estructural.
 ## 3.92.9 — 2026-12-10
 
 - **Dotes PF2e · DamageDice:** automatiza dados adicionales estáticos e incondicionales cuyo selector es `strike-damage`, integrándolos en el flujo de daño de los ataques dnd5e.
