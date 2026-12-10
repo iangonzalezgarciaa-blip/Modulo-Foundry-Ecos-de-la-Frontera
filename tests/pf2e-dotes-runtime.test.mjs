@@ -32,7 +32,7 @@ const crearDote = (reglas, accionFuente = "passive") => ({
 
 test("formato local y motor tienen versiones independientes", () => {
   assert.equal(VERSION_DATOS_PF2E, 3);
-  assert.equal(VERSION_IMPORTADOR_PF2E, 4);
+  assert.equal(VERSION_IMPORTADOR_PF2E, 5);
 });
 
 test("convierte bonificadores pasivos numéricos y sin predicados", () => {
@@ -173,4 +173,27 @@ test("la misma exportación se puede volver a importar sin duplicar el Active Ef
   const segunda = adaptarDotePF2e(primera);
   assert.equal(segunda.effects.length, 1);
   assert.equal(segunda.flags["ecos-frontera"].pf2e.adaptacion.estado, "automatica");
+});
+
+test("no asigna bonificadores ni competencia automática a habilidades PF2e sin equivalencia directa", () => {
+  const reglas = [
+    ...["diplomacy", "society", "occultism", "thievery"].map(selector => ({
+      key: "FlatModifier", selector, value: 2, type: "untyped"
+    })),
+    ...["diplomacy", "society", "occultism", "thievery"].map(skill => ({
+      key: "ActiveEffectLike", mode: "upgrade", path: `system.skills.${skill}.rank`, value: 1
+    }))
+  ];
+  const r = cambiosReglasPF2e(reglas);
+  assert.equal(r.cambios.length, 0);
+  assert.equal(r.pendientes.length, 4);
+  for (const nombre of ["Diplomacia", "Sociedad", "Ocultismo", "Latrocinio"]) {
+    assert.ok(r.pendientes.some(p => p.includes(nombre)), nombre);
+  }
+
+  const documento = adaptarDotePF2e(crearDote(reglas));
+  const adaptacion = documento.flags["ecos-frontera"].pf2e.adaptacion;
+  assert.equal(documento.effects.length, 0);
+  assert.equal(adaptacion.estado, "manual");
+  assert.equal(adaptacion.versionMotor, VERSION_IMPORTADOR_PF2E);
 });
