@@ -105,11 +105,9 @@ export function ponerToggleDadoVidaSoul({ app, MOD } = {}) {
       ev.stopPropagation();
       boton.disabled = true;
       try {
-        const activo = actor.getFlag(MOD, "soulAutoReroll") === true || actor.getFlag(MOD, "soulHitDiePrompt") === true;
+        const activo = actor.getFlag(MOD, "soulAutoReroll") === true;
         const siguiente = !activo;
         await actor.setFlag(MOD, "soulAutoReroll", siguiente);
-        // Mantiene compatibilidad con el interruptor de 3.90.x ya guardado en las fichas.
-        await actor.setFlag(MOD, "soulHitDiePrompt", siguiente);
         actualizar();
       } catch (err) {
         console.error(`${MOD} | interruptor de Moneda Antigua`, err);
@@ -122,7 +120,7 @@ export function ponerToggleDadoVidaSoul({ app, MOD } = {}) {
   }
 
   function actualizar() {
-    const activo = actor.getFlag(MOD, "soulAutoReroll") === true || actor.getFlag(MOD, "soulHitDiePrompt") === true;
+    const activo = actor.getFlag(MOD, "soulAutoReroll") === true;
     boton.classList.toggle("activo", activo);
     boton.setAttribute("aria-pressed", String(activo));
     boton.dataset.tooltip = activo
