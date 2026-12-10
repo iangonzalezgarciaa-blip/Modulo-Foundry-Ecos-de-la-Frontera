@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readCatalog } from '../tools/catalog.mjs';
-import { fichaLecturaHTML, aspectoTexto } from '../scripts/verbe-reading.js';
+import { fichaLecturaHTML, aspectoTexto, resolucionTexto } from '../scripts/verbe-reading.js';
 import { agregarReaccionesRango01 } from '../scripts/verbe-327.js';
 
 const D = readCatalog();
@@ -80,6 +80,51 @@ test('las cuatro reacciones dinámicas también reciben ficha completa y su disp
     assert.ok(html.includes('<h3>Cómo se usa</h3>'), id);
     assert.ok(html.includes('<dt>Se activa cuando</dt>'), id);
     assert.ok(html.includes(condition), id);
+  }
+});
+
+test('la regeneración marcada se anuncia como automática en el inicio del turno', () => {
+  const casos = [
+    ['pulso-creacion-renovacion', '1d8'],
+    ['pulso-renovacion-centenar', '2d8'],
+    ['vasija-regeneracion', '1d8']
+  ];
+  for (const [id, dados] of casos) {
+    const t = tec(id);
+    const efectos = Array.from(t.item.effects?.contents ?? t.item.effects ?? []);
+    assert.ok(
+      efectos.some(e => e.flags?.['ecos-frontera']?.verbe?.regenera === dados),
+      `${id} declara el efecto regenera=${dados}`
+    );
+    const html = fichaLecturaHTML(t);
+    assert.ok(html.includes(`La curación periódica de ${dados} se aplica automáticamente al comienzo de tu turno`), id);
+    assert.ok(!html.includes('La ficha no ejecuta automáticamente curación recurrente'), id);
+  }
+});
+
+test('la curación periódica sin efecto regenera se marca para resolución manual', () => {
+  const manual = {
+    texto: 'Al comienzo de cada turno recuperas 1d8 PG mientras mantengas el ritual.',
+    item: { system: { activities: { a: { type: 'utility' } } }, effects: [] }
+  };
+  const lectura = resolucionTexto(manual);
+  assert.ok(lectura.includes('curación recurrente'));
+  assert.ok(lectura.includes('el DM solicita o aplica cada paso'));
+  assert.ok(!lectura.includes('se aplica automáticamente'));
+});
+
+test('las salvaciones repetidas por minuto se detectan aunque la regla no use «repite»', () => {
+  for (const id of ['quietud-estado', 'quietud-uno', 'quietud-mundo-presta']) {
+    const lectura = fichaLecturaHTML(tec(id));
+    assert.ok(lectura.includes('salvaciones repetidas'), id);
+    assert.ok(lectura.includes('La ficha no ejecuta automáticamente'), id);
+  }
+});
+
+test('una acción que puede usarse una vez por asalto aparece como paso posterior', () => {
+  for (const id of ['familia-voz-mente', 'velo-enlace-grupo']) {
+    const lectura = fichaLecturaHTML(tec(id));
+    assert.ok(lectura.includes('acciones de turnos posteriores'), id);
   }
 });
 
