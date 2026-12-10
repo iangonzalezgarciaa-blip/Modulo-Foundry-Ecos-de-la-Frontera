@@ -76,6 +76,9 @@ No se añade una segunda Tōta por convertir en genética una técnica que mezcl
 - **Savia en las venas:** es una sangre de Nimerios. No se renombra ni se fusiona con Senju/Mokuton.
 - **Senju:** mantiene su identidad propia; la compatibilidad con técnicas de Mokuton no cambia su origen.
 - **Ikkra:** se mantiene como identidad existente; no se reemplaza por Byakugan ni se da por equivalente sin una relación de canon ya establecida.
+- **Aster:** su sangre y su Mirada de Nimerios no se convierten en Sharingan/Uchiha. La línea Uchiha cuenta con una Mirada y herencia nuevas e independientes.
+- **Varro:** sus legados de hueso e imán permanecen en Nimerios. Shikotsumyaku/Kaguya y Jiton no reclasifican sus técnicas.
+- **Vhaeros:** su calor dracónico permanece intacto; Shakuton/Pakura dispone de una herencia aparte.
 - **Aster:** su ojo y su sangre de Nimerios conservan su propia identidad; la nueva línea Uchiha/Sharingan tiene una Mirada y una herencia independientes.
 - **Varro:** sus legados de hueso e imán permanecen en Nimerios; las nuevas herencias Kaguya/Shikotsumyaku y Jiton no reclasifican esas técnicas.
 - **Vhaeros:** su calor y su naturaleza dracónica no se cambian por Shakuton; el linaje de Pakura se registra aparte.
@@ -101,7 +104,7 @@ Los rangos no son los rangos E–S de Naruto. Se reutiliza el sistema del módul
 
 Cada técnica mantiene su grado (0–11), coste, requisitos, etapa y rama. Las técnicas nuevas de Uchiha, Kaguya, Jiton y Shakuton usan accesos propios y no reutilizan las técnicas de Aster o Varro. El registro `D.kekkeiNaruto.rangoPorGrado` genera la tabla de grado → rango → nivel mínimo directamente a partir de `D.rangos`; el compendio privado del DM muestra esa tabla y la ficha de cada herencia. El grado por sí solo no enseña la técnica: siguen aplicándose nivel, rango en rama, requisitos de herencia/ojos, naturaleza, hitos, técnicas previas y permiso del DM.
 
-La progresión general del catálogo se rige por `scripts/verbe-progression.js` y `docs/PROGRESION_3.1.md`. Las técnicas de grado 6 o superior siguen las dotes de Maestría/Leyenda y las ascensiones ya existentes. La Tōta exige además el dominio de las tres naturalezas y su hito.
+La progresión general del catálogo se rige por `scripts/verbe-progression.js` y `docs/PROGRESION_3.1.md`. Las técnicas de grado 6 o superior siguen las dotes de Maestría/Leyenda y las ascensiones ya existentes. Uchiha/Sharingan, Kaguya/Shikotsumyaku, Jiton y Shakuton tienen técnicas y requisitos propios; no dependen de los ojos de Aster ni de los legados de Varro/Vhaeros. La Tōta exige además el dominio de las tres naturalezas y su hito.
 
 ## 8. Cómo se representan los nombres equivalentes
 
