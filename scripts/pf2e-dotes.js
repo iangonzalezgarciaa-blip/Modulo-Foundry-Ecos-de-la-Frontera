@@ -751,7 +751,7 @@ function prepararDadosDanoAtaquePF2e(regla) {
       damageType: tipoDnd,
       category: categoria,
       critical: critico,
-      selectors
+      selectors: selectores
     }],
     pendientes
   };
