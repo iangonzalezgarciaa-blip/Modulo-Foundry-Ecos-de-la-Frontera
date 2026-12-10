@@ -1,115 +1,131 @@
-# Inventario maestro · Kekkei Genkai y Kekkei Tōta de Naruto
+# Auditoría maestra · Kekkei Genkai y Kekkei Tōta de Naruto/Boruto
 
-**Estado:** auditoría inicial; cobertura todavía incompleta.  
-**Rama de trabajo de referencia:** `main`, versión 3.91.6.  
-**Objetivo del proyecto:** que todas las Kekkei Genkai y Kekkei Tōta identificadas en la franquicia Naruto/Boruto existan en Ecos de la Frontera como herencias seleccionables, con identidad propia, requisitos, progresión y técnicas asociadas.
+**Rama de trabajo:** `feature/full-kekkei-genkai-tota-coverage`  
+**Base del addon:** `main`, v3.91.7.  
+**Objetivo:** incluir cada entrada documentada de Kekkei Genkai y Kekkei Tōta de la franquicia, sin duplicar los linajes que el addon ya rebautizó con nombres de Nimerios. Los nombres de Nimerios se conservan y el nombre canónico se añade **entre paréntesis** para que se pueda identificar cada equivalencia.
 
-## Criterios de alcance
+## 1. Criterio de exhaustividad y clasificación
 
-1. Incluir el manga de Naruto y Boruto, anime, películas, novelas y videojuegos. Cada entrada debe indicar su medio de origen; una facultad exclusiva del anime, película o juego nunca se rotulará como manga-canon.
-2. Incluir tres familias mecánicas distintas: fusiones de naturaleza, dōjutsu y capacidades corporales/genéticas. No reducir todas a una lista de técnicas.
-3. Tratar Kekkei Tōta como categoría propia. La única Kekkei Tōta identificada de forma expresa en las fuentes consultadas es **Jinton · Elemento Polvo**; no inventar otras para completar una lista.
-4. Tratar Kekkei Mōra como categoría diferente. El Rinne Sharingan y las facultades clasificadas como Mōra se registran en una sección separada de exclusión/relación, no se etiquetan falsamente como Kekkei Genkai o Tōta.
-5. Las 21 sangres/legados propios de Nimerios conservan sus identidades y su lore. No se renombran ni se sustituyen por clanes de Naruto. Se pueden reutilizar actividades, efectos o técnicas si son compatibles, pero la herencia Naruto debe tener un registro propio.
-6. Tener una técnica con un nombre conocido, una combinación elemental o un alias no equivale a tener el linaje terminado. Para marcar una entrada como completa debe existir su herencia, requisito de acceso, progresión, técnicas propias/compatibles, documentación y pruebas.
+La categoría especializada de Narutopedia enumera **32 entradas** de Kekkei Genkai. La tabla de abajo conserva esas 32 entradas, incluidas las que solo aparecen en anime, película, novela o videojuego. No todas tienen la misma condición de canon ni todas describen una sangre de clan tradicional.
 
-## Inventario de Kekkei Genkai
+La única Kekkei Tōta conocida es **Jinton · Elemento Polvo**, combinación de Tierra, Viento y Fuego, empleada por Mū y Ōnoki. Mū y Ōnoki no se presentan como una familia consanguínea; el addon la tratará como dominio avanzado de tres naturalezas y concesión de maestro/DM, no como un clan obligatorio.
 
-La categoría de Narutopedia consultada enumera 32 entradas. La siguiente tabla conserva también las entradas exclusivas de otros medios y las separa de las del manga.
+**No cuentan como entradas adicionales de las 32:**
+- Mangekyō Sharingan y Mangekyō Sharingan Eterno son etapas del Sharingan, no tres linajes independientes. La categoría de referencia contabiliza Sharingan y Mangekyō Sharingan por separado; en el addon deben compartir la misma sangre y progresión ocular.
+- Rinne Sharingan y las facultades propias de Kaguya pertenecen a **Kekkei Mōra**, categoría distinta. Se documentan aparte; no se etiquetan como Genkai ni Tōta.
+- Los Hiden de clan (Nara, Akimichi, Yamanaka, Aburame, marionetas, arcilla explosiva, etc.) no se convierten en Kekkei Genkai por el hecho de ser secretos o familiares.
+- Una técnica con un nombre de una serie no demuestra por sí sola que la herencia esté implementada. Hace falta una ficha de linaje/ojos, requisito, etapas, técnicas accesibles, y prueba de acceso.
 
-### Fusiones y transformaciones de naturaleza
+## 2. Inventario completo de las 32 Kekkei Genkai
 
-| Kekkei Genkai | Nombre habitual en español | Base / observación | Estado inicial en el addon |
-|---|---|---|---|
-| Boil Release | Ebullición / Vapor | Fuego + Agua; combinación y formas dependen del usuario | Sin linaje independiente confirmado |
-| Crystal Release | Cristal | Cristalización; Guren; anime | Existe «Cristal vivo» como herencia genérica y técnicas; falta verificar progresión independiente |
-| Dark Release | Oscuridad | Absorbe y redirige chakra; Hiruko; película | No se encontró herencia independiente confirmada |
-| Explosion Release | Explosión | Chakra explosivo; Deidara y otros usuarios | Existe «Detonación»; debe separarse la herencia de clan y la tradición de arcilla |
-| Ice Release | Hielo | Agua + Viento; clan Yuki | Hay técnicas/elemento de escarcha; falta verificar linaje Yuki autónomo |
-| Lava Release | Lava / Fusión | Combinación de naturalezas; varios usuarios | No se encontró linaje independiente confirmado |
-| Magnet Release | Imán / Magnetismo | Manipulación magnética; varias familias/usuarios | Existe «Magnetismo»; falta completar linaje, variantes y procedencias |
-| Mud Release | Barro | Transformación de naturaleza; medio de origen debe etiquetarse | No se encontró linaje independiente confirmado |
-| Scorch Release | Quemar / Calor abrasador | Pakura; deshidratación por calor | Existe «Calor seco»; falta verificar progresión independiente |
-| Steel Release | Acero | Kekkei Genkai de naturaleza; procedencia individual por documentar | No se encontró linaje independiente confirmado |
-| Storm Release | Tormenta | Agua + Rayo; Darui | Existe la combinación «Tormenta» como naturaleza; falta linaje y progresión hereditarios |
-| Swift Release | Velocidad | Facultad de velocidad; película | No se encontró linaje independiente confirmado |
-| Typhoon Release | Tifón | Transformación de naturaleza; anime | No se encontró linaje independiente confirmado |
-| Wood Release | Madera / Mokuton | Agua + Tierra; Hashirama/Senju | **Senju/Mokuton ya está integrado**; revisar accesos heredados de Savia para no fusionar identidades |
+| # | Nombre canónico | Tipo | Clan/usuarios o composición conocida | Medio y estado de canon | Equivalencia localizada en Ecos |
+|---:|---|---|---|---|---|
+| 1 | **Boil Release · Futton** (Ebullición/Vapor) | Naturaleza | Fuego + Agua; Mei Terumī y otros usuarios con formas distintas | Manga/anime | **Pendiente de linaje propio**. «Fuerza de la presión hirviente» no basta para dar por completo Futton. |
+| 2 | **Byakugan** | Dōjutsu | Ōtsutsuki; asociado a Hyūga | Manga/anime | **Ojo de vidrio (Byakugan · adaptación Ikkra)**. Existe apertura/visión; falta completar la progresión ocular. |
+| 3 | **Crystal Release · Shōton** (Cristal) | Naturaleza | Guren | Anime | **Cristal vivo (Shōton)**. Ya existen técnicas de cristal; auditar progresión y accesos. |
+| 4 | **Dark Release · Meiton** (Oscuridad) | Naturaleza | Hiruko; absorción y redirección de chakra | Película *The Will of Fire* | **Pendiente**. No confundir con una simple técnica defensiva ni con absorción genérica. |
+| 5 | **Explosion Release · Bakuton** (Explosión) | Naturaleza | Gari; chakra explosivo. La composición Tierra + Rayo se describe como sugerida | Manga/anime | **Detonación (Bakuton)**. Ya existe herencia y técnicas. La arcilla explosiva de Deidara se separa como tradición/Hiden: no concede Bakuton por sí sola. |
+| 6 | **Iburi Clan's Kekkei Genkai** (Humo) | Corporal | Clan Iburi; convertir el cuerpo en humo, con riesgo de dispersión | Anime | **Humo vivo (Iburi · anime)**. Ya existe; verificar límites y progreso. |
+| 7 | **Ice Release · Hyōton** (Hielo) | Naturaleza | Agua + Viento; clan Yuki; Haku | Manga/anime | **Pendiente de linaje Yuki**. Ya está Makyō Hyōshō (espejos de hielo); falta el acceso hereditario y más técnicas. |
+| 8 | **Jōgan** | Dōjutsu | Boruto | Anime de Boruto; el alcance/clasificación exactos no están completamente aclarados en el manga | **Pendiente**. Incluir como ojo separado con su medio de origen explícito y poderes no sobreinterpretados. |
+| 9 | **Jūgo's Clan's Kekkei Genkai** (Transformación del sabio) | Corporal | Clan de Jūgo; absorción instintiva de energía natural y transformación corporal | Manga/anime | **Cuerpo mutable (Jūgo · transformación hereditaria)**. Ya existe; revisar su progresión y riesgos. |
+| 10 | **Ketsuryūgan** (Ojo de sangre) | Dōjutsu | Clan Chinoike; control de sangre expuesta, ilusiones y otras facultades | Novela *Sasuke Shinden* y anime | **Ojo carmesí (Ketsuryūgan · Chinoike)**. Ya hay mirada y técnicas; completar y etiquetar medio. |
+| 11 | **Kokugan** (Ojo negro) | Dōjutsu | Isshiki Ōtsutsuki/Kawaki; Sukunahikona y Daikokuten | Manga/anime de Boruto | **Pendiente**. No confundir con el Rinnegan ni con el Rinne Sharingan. |
+| 12 | **Kurama Clan's Kekkei Genkai** | Genjutsu hereditario | Clan Kurama; ilusiones de potencia extraordinaria | Anime | **Sueño corpóreo (Clan Kurama · anime)**. Ya existe como herencia y técnica; falta documentar y cerrar la progresión. |
+| 13 | **Lava Release · Yōton** (Lava/Fusión) | Naturaleza | Combinación de naturalezas; varios usuarios y formas | Manga/anime | **Técnicas de magma existentes; linaje Yōton pendiente**. No convertir toda técnica de fuego/ácido en Yōton. |
+| 14 | **Magnet Release · Jiton** (Imán/Magnetismo) | Naturaleza | Viento + Tierra, combinación descrita como sugerida; varias líneas de usuarios | Manga/anime y novelas | **Magnetismo (Jiton)**. Ya hay herencia y técnicas; debe separarse de la rama de Imán de Varro, que es una adaptación propia. |
+| 15 | **Mangekyō Sharingan** | Dōjutsu/etapa | Evolución del Sharingan Uchiha; facultades distintas según portador | Manga/anime | **Ojo que registra (Mangekyō Sharingan)**. Está en Aster; usar etapas del mismo ojo, no un segundo linaje. |
+| 16 | **Mud Release · Deiton** (Barro) | Naturaleza | Tierra + Agua; Ameyuki | Novela *Akatsuki Hiden: Evil Flowers in Full Bloom* | **Pendiente**. Entrada propia de novela; no es Mokuton aunque use las mismas dos naturalezas. |
+| 17 | **Ranmaru's Kekkei Genkai** | Dōjutsu | Ranmaru; percepción vital, firmas señuelo y capacidades visuales | Anime | **Ojo de la brasa oculta (Dōjutsu de Ranmaru · anime)**. Ya existe como mirada/técnicas; no confundir con Kekkei Genkai de fuego de campaña. |
+| 18 | **Rinha Clan's Kekkei Genkai** | Corporal/absorción | Clan Rinha; absorbe chakra y copia apariencia/recuerdos de una persona | Videojuego *Naruto Shippūden 3D: The New Era* | **Pendiente**. Contenido de videojuego; debe mostrar ese origen. |
+| 19 | **Rinnegan** | Dōjutsu | Linaje de Hagoromo/Ōtsutsuki y despertares derivados; Seis Caminos | Manga/anime | **Ojo de los umbrales (Rinnegan · adaptación Orbe)**. Ya existe amplia base de técnicas y etapas; auditar faltantes y límites. |
+| 20 | **Ryūzetsu's Kekkei Genkai** | Corporal/ritual | Habilidad sin nombre; permite usar Reencarnación de la Vida del Dragón | Película *Blood Prison* | **Pendiente**. Conservar el nombre «Kekkei Genkai de Ryūzetsu»; no inventar un nombre japonés que no se revela. |
+| 21 | **Sakon and Ukon's Kekkei Genkai** | Corporal | Fusionan/separan sus cuerpos y pueden introducirse en otro organismo | Manga/anime | **Gemelos de la misma carne (Sakon y Ukon)**. Ya existe; completar técnicas, requisitos y progresión. |
+| 22 | **Scorch Release · Shakuton** (Quemar/Calor) | Naturaleza | Fuego + Viento, combinación descrita como sugerida; Pakura | Manga/anime | **Calor seco (Shakuton)**. Ya existe como herencia y técnicas; etiquetar origen y no confundir con calor ordinario. |
+| 23 | **Senrigan** | Dōjutsu | Ada; observación remota de sucesos pasados y presentes | Manga de Boruto | **Pendiente**. Debe ser una rama de percepción/visión, no un ataque inventado. |
+| 24 | **Sharingan** | Dōjutsu | Uchiha/Ōtsutsuki; lectura de movimientos y copia con límites | Manga/anime | **Ojo que registra (Sharingan · adaptación Aster)**. Ya existe; Mangekyō queda como etapa superior. |
+| 25 | **Shikotsumyaku** (Pulso de Hueso Muerto) | Corporal | Clan Kaguya; manipulación y crecimiento de huesos | Manga/anime | **Hueso vivo (Shikotsumyaku · adaptación Varro)**. Ya hay una rama de hueso; preservar Varro y añadir el requisito/herencia Kaguya explícito. |
+| 26 | **Steel Release · Kōton** (Acero) | Naturaleza/corporal | Hiruko y Metoro Konjiki | Película *The Will of Fire*, novela *Gaara Hiden* y videojuego | **Pendiente**. No confundir con armadura normal o control de hierro de Jiton. |
+| 27 | **Storm Release · Ranton** (Tormenta) | Naturaleza | Agua + Rayo; Darui | Manga/anime | **Combinación Tormenta ya existe (Agua + Rayo)**; falta linaje, etiquetas y técnicas Ranton específicas. |
+| 28 | **Swift Release · Hayaton** (Velocidad) | Corporal | Hiruko | Película *The Will of Fire* | **Pendiente**. No es simplemente una dote de velocidad: es la facultad hereditaria de la película. |
+| 29 | **Tenseigan** | Dōjutsu | Ōtsutsuki/Hamura; requiere el Byakugan y condiciones especiales de chakra/linaje | Película *The Last* y material de anime | **Ojo del Alba Interior (Tenseigan)**. El nombre de campaña ya está en el vocabulario; falta la mirada/progresión funcional. |
+| 30 | **Typhoon Release** (Tifón) | Naturaleza | Transformación de naturaleza mostrada en material anime | Anime | **Pendiente**. Etiquetar como anime y no inventar composición elemental si la fuente no la confirma. |
+| 31 | **Wood Release · Mokuton** (Madera) | Naturaleza | Agua + Tierra; Hashirama/Senju y otros usuarios | Manga/anime | **Sangre Senju (Mokuton)**. Ya existe progresión de grados 0–11; Savia en las venas sigue siendo una herencia Nimerios independiente. |
+| 32 | **Yanaru's Kekkei Genkai** | Sensorial/mental | Comunicación mental con sus clones de sombra | Videojuego *Naruto Shippūden: Ultimate Ninja Blazing* | **Pendiente**. Contenido de videojuego; no convertirlo en una tradición Nara/Hiden. |
 
-### Dōjutsu
+## 3. Kekkei Tōta
 
-| Kekkei Genkai | Clan / procedencia conocida | Estado inicial en el addon |
+| Nombre | Naturalezas | Usuarios | Origen | Estado en Ecos |
+|---|---|---|---|---|
+| **Dust Release · Jinton (Elemento Polvo)** | Tierra + Viento + Fuego | Mū y Ōnoki; otros usuarios de anime | Manga, anime y adaptaciones | Hay una referencia existente a Genkai Hakuri no Jutsu en la tabla de alias y un ataque cúbico en Nimerios; no está creado todavía como dominio Tōta independiente. |
+
+**Regla de acceso del addon para Jinton:** será una tradición/dominio avanzado que concede el DM después de comprobar el dominio de las tres naturalezas y el entrenamiento correspondiente. No sustituirá el linaje de nacimiento ni obligará a pertenecer a un clan. El jutsu no será un impacto automático: conservará sus salvaciones, límites de área y posibilidad de interrumpir/prevenir la activación según las defensas normales.
+
+El llamado «pseudo-Kekkei Tōta» que combina Lava y Steel en una técnica de *Gaara Hiden* no se añadirá como un linaje Tōta nuevo: es una combinación puntual de dos facultades, no una nueva herencia Tōta independiente.
+
+## 4. Kekkei Mōra y técnicas relacionadas, fuera del recuento
+
+- **Rinne Sharingan**: registrar como Kekkei Mōra, no como otra sangre Sharingan ni como la Tōta Jinton.
+- **All-Killing Ash Bones, Amenominaka, Eighty Gods Vacuum Attack y otras facultades de Kaguya**: catalogar como Mōra/técnicas de Kaguya cuando corresponda, no aumentar el recuento Genkai/Tōta.
+- **Hiden**: sombra, expansión corporal, cambio de mente, insectos, marionetas y arcilla explosiva mantienen su categoría de tradición/arte enseñable; no conceden una sangre biológica automáticamente.
+- **Cuerpo fluyente (Hōzuki · Suika no Jutsu)**: se mantiene como rasgo de clan/capacidad corporal ya presente en el addon, pero no se cuenta como una de las 32 entradas de la categoría de Kekkei Genkai.
+
+## 5. Cruce con lo ya implementado y etiquetas solicitadas
+
+La siguiente tabla define cómo se identificará cada adaptación sin cambiar su nombre de Nimerios:
+
+| Identificador existente | Etiqueta que debe mostrarse | Alcance real de la equivalencia |
 |---|---|---|
-| Byakugan | Hyūga / Ōtsutsuki | Hay una referencia/alias asociada a Ikkra; no equivale todavía a un linaje Hyūga independiente |
-| Jōgan | Ōtsutsuki / Boruto; tratamiento de su canon debe quedar etiquetado por medio | No se encontró linaje independiente confirmado |
-| Ketsuryūgan | Chinoike | Hay una Mirada «Carmesí» con técnicas; falta verificar identidad de clan y progresión completa |
-| Kokugan | Ōtsutsuki / Isshiki y Kawaki | No se encontró linaje independiente confirmado |
-| Mangekyō Sharingan | Uchiha; evolución del Sharingan | Hay técnicas oculares bajo «Aster»; falta auditar el vínculo con Uchiha y sus etapas |
-| Rinnegan | Ōtsutsuki / linaje de Hagoromo y despertares posteriores | Hay una Mirada «Orbe» con técnicas de Seis Caminos; falta verificar toda su progresión como herencia |
-| Senrigan | Ōtsutsuki / Ada; Boruto | No se encontró linaje independiente confirmado |
-| Sharingan | Uchiha / Ōtsutsuki | Hay técnicas bajo «Aster»; falta auditar el registro de clan y requisitos de despertar |
-| Tenseigan | Ōtsutsuki + Byakugan Hyūga | Hay menciones de referencia, pero no un linaje/progresión autónomos confirmados |
+| `senju` | Sangre Senju (Mokuton) | Herencia Senju con técnicas de Madera ya implementadas |
+| `aster` / mirada Aster | Ojo que registra (Sharingan · Mangekyō Sharingan) | Adaptación ocular; Sharingan y Mangekyō comparten la misma sangre/etapas |
+| `ikkra` / mirada Ikkra | Ojo de vidrio (Byakugan · adaptación Ikkra) | Adaptación de Byakugan; no cambia el canon de Ikkra |
+| `orbe` / mirada Orbe | Ojo de los umbrales (Rinnegan) | Dōjutsu con repertorio de Seis Caminos existente |
+| `carmesi` / mirada Carmesí | Ojo carmesí (Ketsuryūgan · Chinoike) | Mirada y técnicas ya creadas; fuente/etapas pendientes de auditoría |
+| `brasa` / mirada Brasa | Ojo de la brasa oculta (Dōjutsu de Ranmaru · anime) | Mirada sensorial existente |
+| `fluyente` | Cuerpo fluyente (Hōzuki · Suika no Jutsu; rasgo de clan) | Relacionado, no se cuenta como una de las 32 Kekkei Genkai |
+| `mutable` | Cuerpo mutable (Kekkei Genkai del clan de Jūgo) | Herencia corporal existente |
+| `gemela` | Gemelos de la misma carne (Kekkei Genkai de Sakon y Ukon) | Herencia corporal existente |
+| `humo` | Humo vivo (Kekkei Genkai del clan Iburi · anime) | Herencia corporal existente |
+| `detonacion` | Detonación (Bakuton · Explosión) | Herencia elemental existente; separar la arcilla de Deidara como Hiden |
+| `calorseco` | Calor seco (Shakuton · Quemar) | Herencia elemental existente |
+| `magnetica` | Magnetismo (Jiton · Imán) | Herencia elemental existente; no fusionar con Varro |
+| `cristal` | Cristal vivo (Shōton · anime) | Herencia elemental existente |
+| `onirica` | Sueño corpóreo (Kekkei Genkai del clan Kurama · anime) | Herencia de genjutsu existente |
+| rama «Hueso vivo» del legado Varro | Hueso vivo (Shikotsumyaku · adaptación Nimerios) | Reutilizar como equivalente parcial, pero añadir acceso explícito al clan Kaguya sin reemplazar el legado Varro |
+| `forma-escarcha-espejos`/referencia Makyō Hyōshō | Espejos de hielo (Hyōton) | Técnica ya existente; falta el linaje Yuki |
+| `forma-magma-corrosivo` | Magma corrosivo (Yōton) | Técnica ya existente; falta el linaje Yōton |
+| `sangre-ignis-cubo` / alias Genkai Hakuri no Jutsu | Cubo de desintegración (referencia a Jinton) | Técnica actual de Nimerios; no acredita por sí sola que la Tōta esté implementada |
+| combo `tormenta` | Tormenta (Ranton) | La combinación Agua + Rayo está; faltan su herencia y repertorio propio |
 
-**Etapas, no linajes separados:** Mangekyō Sharingan y Mangekyō Sharingan Eterno son evoluciones del Sharingan, no deben duplicarse como si fueran clanes distintos. Cada usuario puede tener facultades oculares particulares; no se deben regalar todos los poderes de otro portador por conceder el ojo.
+Los nombres entre paréntesis son etiquetas de identificación, no reemplazan los nombres de la campaña, sus IDs guardados ni los 21 legados originales de Nimerios.
 
-### Capacidades corporales, sensoriales y genéticas
+## 6. Rangos y niveles: dos escalas que no deben mezclarse
 
-| Kekkei Genkai / capacidad | Clan / procedencia conocida | Medio / observación | Estado inicial en el addon |
-|---|---|---|---|
-| Iburi | Clan Iburi | Anime; cuerpo de humo | Existe «Humo vivo»; falta auditar estabilidad, vulnerabilidad y progresión |
-| Clan de Jūgo | Clan de Jūgo | Manga/anime; absorción de energía natural y transformación corporal | Existe «Cuerpo mutable»; falta completar el linaje y sus límites |
-| Clan Kurama | Clan Kurama | Anime; genjutsu hereditario | Existe «Sueño corpóreo»; falta auditar la herencia completa |
-| Clan Rinha | Clan Rinha | Videojuego; absorción de chakra, apariencia/recuerdos | No se encontró herencia independiente confirmada |
-| Dōjutsu de Ranmaru | Ranmaru | Anime; percepción ocular especial | Existe una Mirada «Brasa» y técnicas asociadas; falta completar registro y requisitos |
-| Ryūzetsu | Ryūzetsu | Película; habilidad hereditaria sin nombre vinculada a reencarnación | No se encontró herencia independiente confirmada |
-| Sakon y Ukon | Clan de Sakon y Ukon | Manga/anime; fusión y separación corporal | Existe «Gemelos de la misma carne»; falta verificar progresión y acceso de clan |
-| Shikotsumyaku | Clan Kaguya | Manga/anime; manipulación del esqueleto | Hay técnicas con requisito «Hueso vivo»; falta confirmar una herencia Kaguya autónoma y separada de Varro |
-| Yanaru | Yanaru | Videojuego; comunicación mental con clones | No se encontró herencia independiente confirmada |
+**Rangos de las artes de Naruto:** E, D, C, B, A y S son rangos de técnicas concretas, no una categoría universal que todas las Kekkei Genkai tengan como linaje. Solo se mostrará un rango canónico por jutsu cuando esté documentado; no se inventará un rango para una sangre completa.
 
-### Kekkei Tōta
+**Rangos de sangre del addon:** se conservarán los rangos existentes de Ecos: Rastro, Débil, Media y Plena. Una herencia no entrega todas sus técnicas al seleccionarla; el DM concede/descubre la sangre, y cada técnica se aprende con Trazos y sus requisitos. Las entradas nuevas tendrán la misma progresión de fuerza de sangre y acceso que las existentes.
 
-| Kekkei Tōta | Composición | Usuarios conocidos | Estado inicial en el addon |
-|---|---|---|---|
-| Jinton · Elemento Polvo | Tierra + Viento + Fuego | Mū y Ōnoki | Se encontró una referencia técnica a «Genkai Hakuri no Jutsu», pero no una herencia Tōta separada y validada |
+**Grados de técnica de Ecos:** 0–11 son la escala de Verbe, no la escala E–S de Naruto. Los niveles de desbloqueo de grado del addon son: grado 0–1 nivel 1; grado 2 nivel 3; grado 3 nivel 5; grado 4 nivel 7; grado 5 nivel 9; grado 6 nivel 11; grado 7 nivel 13; grado 8 nivel 16; grado 9 nivel 18; grado 10 nivel 19; grado 11 nivel 20. Los grados 6+ respetan las sendas, y los grados 9–11 respetan Leyenda y las ascensiones aprobadas por el DM.
 
-El Jinton requiere una ficha Tōta propia que verifique los tres requisitos de naturaleza, progresión, técnicas y límites. No debe quedar escondido como una técnica de una sangre original de Nimerios ni confundirse con una combinación elemental corriente.
+## 7. Orden de implementación y criterios de cierre
 
-**Matiz de diseño:** Mū y Ōnoki no son conocidos como parientes consanguíneos. Por eso el acceso al Jinton no se programará como «pertenece obligatoriamente a un clan»; tendrá un registro Tōta y requisitos especiales de aprendizaje/afinidad para Tierra, Viento y Fuego, con concesión del DM según la historia.
+1. Añadir etiquetas canónicas entre paréntesis a los registros existentes: sin cambiar IDs, nombres propios de Nimerios, permisos ni compras.
+2. Crear registros independientes para las entradas faltantes, separando naturaleza, dōjutsu, herencia corporal y Tōta.
+3. Reutilizar técnicas existentes cuando su equivalencia sea real; registrar como parcial cuando el efecto solo se inspire en la facultad canónica.
+4. Separar arcilla explosiva (Hiden/tradición) de Bakuton; separar Shikotsumyaku de la rama ósea de Varro; separar Jinton Tōta de la técnica de cubo de Nimerios.
+5. Para cada entrada, comprobar acceso correcto, bloqueo de personajes que no cumplen, etapas y grados, ausencia de duplicados y preservación de personajes existentes.
+6. Añadir pruebas automatizadas, pasar validadores y pruebas del catálogo. La prueba dentro de Foundry instalado se registra como playtest independiente.
 
-## Categorías relacionadas que no se deben mezclar
+## 8. Fuentes de investigación
 
-- **Kekkei Mōra:** categoría superior y diferente. Rinne Sharingan y facultades de Kaguya clasificadas como Mōra se documentan aparte; no cuentan como una entrada Genkai/Tōta.
-- **Hiden:** artes secretas de clan (por ejemplo, técnicas de sombra, expansión corporal, insectos o mente) no son automáticamente Kekkei Genkai. Deben permanecer como tradición familiar cuando el canon las clasifica así.
-- **Técnicas enseñables:** usar un elemento avanzado o conocer una técnica no concede por sí solo la herencia.
-- **Trasplantes:** un ojo trasplantado o ADN implantado debe seguir las reglas propias de adquisición, compatibilidad, desgaste y autorización del DM; no cambia automáticamente el linaje de nacimiento.
+- [Narutopedia · categoría Kekkei Genkai (32 entradas)](https://naruto.fandom.com/wiki/Category:Kekkei_Genkai)
+- [Narutopedia · lista de Kekkei Genkai y descripciones](https://naruto.fandom.com/wiki/Kekkei_Genkai)
+- [Narutopedia · Kekkei Tōta / Jinton](https://naruto.fandom.com/wiki/Kekkei_T%C5%8Dta)
+- [Narutopedia · transformación de naturaleza y composición de las fusiones](https://naruto.fandom.com/wiki/Nature_Transformation)
+- [Naruto Wiki en español · inventario ampliado y separación de material por medios](https://narutowiki.org/es/kekkei-genkai)
+- [Naruto Wiki · Barro / Deiton (novela)](https://narutowiki.org/es/kekkei-genkai/mud-release)
+- [Naruto Wiki · Kekkei Genkai de Ryūzetsu (película)](https://narutowiki.org/es/kekkei-genkai/ryuzetsus-kekkei-genkai)
+- [Narutopedia · Steel Release / Kōton (película, novela y juego)](https://naruto.fandom.com/wiki/Steel_Release)
+- [Narutopedia · Dust Release: Detachment of the Primitive World Technique](https://naruto.fandom.com/wiki/Dust_Release:_Detachment_of_the_Primitive_World_Technique)
 
-## Auditoría inicial de archivos del addon
-
-Revisión estructural de `main` (v3.91.6), no certificación de cada mecánica en una partida:
-
-- `tools/expand-shinobi.mjs` crea actualmente herencias genéricas para Cuerpo fluyente, Cuerpo mutable, Gemelos de la misma carne, Humo vivo, Detonación, Calor seco, Magnetismo, Cristal vivo y Sueño corpóreo.
-- El mismo constructor registra miradas Aster, Orbe, Carmesí y Brasa; además existen referencias de Byakugan asociadas a Ikkra y de técnicas oculares antiguas. Son puntos de partida, no prueba de que cada dōjutsu esté modelado como herencia Naruto separada.
-- `scripts/linajes-shinobi.js` añade explícitamente Senju/Mokuton. La prueba de Senju distingue la herencia Senju de «Savia en las venas».
-- `tools/shinobi/eyes-blood.mjs` contiene técnicas para Sharingan/Mangekyō, Rinnegan/Seis Caminos, Ketsuryūgan, Dōjutsu de Ranmaru, huesos, Hōzuki, Jūgo, Sakon/Ukon, humo, detonación, calor seco, magnetismo y cristal.
-- Las listas anteriores describen técnicas y registros actuales; no se contarán como «linaje completo» hasta revisar la ficha de herencia, los requisitos, las etapas y los accesos.
-- Las 21 sangres divinas originales de Nimerios permanecen intactas. Las equivalencias visuales o mecánicas no autorizan a cambiarles nombre, origen ni canon.
-
-## Criterios de cierre del proyecto
-
-Una entrada solo pasa a **completa** cuando:
-
-1. Tiene registro separado con nombre canónico, alias español, clan/procedencia y etiqueta de medio (manga, anime, película, novela o juego).
-2. Tiene requisitos de nacimiento/despertar/trasplante y etapas que no regalan facultades que el personaje no haya aprendido.
-3. Tiene sus técnicas representativas del repertorio, con grado, coste, acción, alcance, duración, salvación, efectos y límites coherentes con el addon.
-4. Tiene pruebas positivas y negativas: acceso correcto, bloqueo para quien no cumple requisitos, no duplicación, compatibilidad con otros linajes y migración de personajes existentes.
-5. Está documentada en la ayuda del DM/jugador y en este inventario.
-6. Supera pruebas automatizadas y validación del catálogo; el playtest visual en Foundry se registra aparte.
-
-## Fuentes de clasificación consultadas
-
-- Narutopedia, categoría Kekkei Genkai: https://naruto.fandom.com/wiki/Category:Kekkei_Genkai
-- Narutopedia, definición de Kekkei Genkai, Kekkei Tōta y Kekkei Mōra: https://naruto.fandom.com/wiki/Jutsu
-- Narutopedia, Kekkei Tōta: https://naruto.fandom.com/wiki/Kekkei_T%C5%8Dta
-- Naruto Wiki en español, listado ampliado y distinción por medios: https://narutowiki.org/es/kekkei-genkai
-
-Las listas de wikis se usan como índice de descubrimiento y clasificación secundaria. La fuente primaria de cada facultad y la obra/medio en que aparece se debe comprobar antes de marcarla como manga-canon.
+Las wikis se usan como índice de clasificación y de medios de aparición. El rango exacto de cada técnica debe cotejarse individualmente en su ficha de jutsu antes de grabarlo como rango canónico.
