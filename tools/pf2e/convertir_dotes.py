@@ -1,7 +1,7 @@
 """3.90 · Dotes, razas y objetos de PF2e nivelados a D&D 5e (adaptador v3).
 
 Lee del disco (sin abrir un mundo PF2e) los compendios del sistema PF2e instalado y la traducción de pf2e-es:
-  dotes:    feats (generales, de habilidad, de ascendencia y de clase; sin arquetipos ni dedicaciones)
+  dotes:    feats (generales, de habilidad, de especie/linaje de origen PF2e y de clase; sin arquetipos ni dedicaciones)
   razas:    ancestries + ancestry-features (rasgos) + heritages (herencias)
   objetos:  equipment (consumibles, venenos, alquímicos, armas, armaduras, escudos, equipo, tesoros)
 Omite lo que D&D ya tiene (mismo nombre o mismo efecto) y lo que depende de clases sin equivalente en D&D.
