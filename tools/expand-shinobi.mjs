@@ -8,6 +8,7 @@ import addenda from './shinobi/addenda.mjs';
 import elements from './shinobi/elements.mjs';
 import senju from './shinobi/senju.mjs';
 import { asegurarHerenciaSenju } from '../scripts/linajes-shinobi.js';
+import { registrarKekkeiGenkai, vincularKekkeiTecnicas, TECNICAS_KEKKEI } from './shinobi/kekkei-genkai.mjs';
 import { construirShinobi } from './build-shinobi.mjs';
 import { readCatalog,writeCatalog,validateCatalog } from './catalog.mjs';
 const D=readCatalog(), reparaciones=[];
@@ -36,12 +37,15 @@ for(const[id,nombre,etapas,trazos,niveles]of[
  if(!D.miradas.some(m=>m.id===id))D.miradas.push({id,nombre,real:nombre,linaje:id,etapas,trazos,niveles});
  if(!D.linajes.some(l=>l.id===id))D.linajes.push({id,nombre,alias:`Linaje del ${nombre.toLowerCase()}`,mirada:id,real:nombre,shinobi:true});
 }
+// Kekkei Genkai: conservar IDs existentes y añadir las etiquetas canónicas entre paréntesis.
+registrarKekkeiGenkai(D);
+
 // Ocho puertas: el antiguo séptimo era la puerta fatal. La migración conserva a quien ya la conocía.
 if(D.cerrojos.length===7){D.cerrojos[6]={n:7,nombre:'La conmoción',grado:9,da:'+4d6 al daño y crítico con 18 a 20; requiere un cuerpo capaz de soportarlo.',pg:16,cierre:'3 Agotamiento'};D.cerrojos.push({n:8,nombre:'La muerte',grado:11,da:'+4d6 adicionales al daño; no caes por daño ordinario mientras dure. No es inmunidad a efectos letales.',pg:0,cierre:'El usuario original muere al terminar salvo una intervención excepcional del DM.'});}
 for(const r of D.ramas)for(const k of ['lead','jugador'])if(r[k])r[k]=r[k].replaceAll('Siete Cerrojos','Ocho Cerrojos');
 const artefactos = {samehada:'Samehada',kubikiribocho:'Kubikiribōchō',hiramekarei:'Hiramekarei',kiba:'Kiba',shibuki:'Shibuki',nuibari:'Nuibari',kabutowari:'Kabutowari',kusanagi:'Kusanagi',gunbai:'Gunbai',bashosen:'Bashōsen',totsuka:'Espada de Totsuka',yata:'Espejo de Yata',benihisago:'Benihisago',kokinjo:'Kōkinjō',shichiseiken:'Shichiseiken',kohaku:'Kohaku no Jōhei','marioneta-kazekage':'Marioneta del Tercer Kazekage'};
 D.artefactosShinobi=Object.entries(artefactos).map(([id,nombre])=>({id,nombre,texto:'Artefacto excepcional del estudio, pp. 24, 32–33. Su adquisición, voluntad y conservación pertenecen a la historia. Sus acciones especiales exigen aprender las técnicas de la reliquia y pagar sus costes.'}));
-const definiciones=[...arts,...crafts,...eyesBlood,...thresholds,...addenda,...elements,...senju];
+const definiciones=[...arts,...crafts,...eyesBlood,...thresholds,...addenda,...elements,...senju,...TECNICAS_KEKKEI];
 const ids=new Set();for(const s of definiciones){if(ids.has(s.id))throw Error(`Duplicada ${s.id}`);ids.add(s.id);}
 for(const s of definiciones){
  if(s.id==='cuerpo-mariposa')s.modo='mariposa';
@@ -53,6 +57,7 @@ for(const s of definiciones){
  if(i>=0)D.tecnicas[i]=t;else D.tecnicas.push(t);
 }
 asegurarHerenciaSenju(D);
+vincularKekkeiTecnicas(D);
 // Referencias a técnicas que ya existían: no se infla el catálogo con duplicados de nombre.
 const existentes={
  'forma-transformacion':['Henge no Jutsu',9], 'forma-sustitucion':['Kawarimi no Jutsu',9], 'forma-replica':['Bunshin no Jutsu',9], 'forma-replica-solida':['Kage Bunshin no Jutsu',9], 'forma-replicas':['Kasumi Jūsha',9], 'forma-doble':['Tajū Kage Bunshin no Jutsu',9],
