@@ -13,9 +13,10 @@ test('las 82 técnicas vida y los usos tácticos añadidos quedan cubiertos y ni
   assert.equal(IDS_DOBLE_USO.length,106);
   assert.equal(IDS_DOBLE_USO.filter(id => !id.startsWith('vida-')).length,24);
   const bolsillo = D.tecnicas.find(t => t.id === 'vida-umbral-bolsillo-mensajero');
-  assert.ok(bolsillo?.usoTactico && bolsillo?.usoCotidiano);
+  assert.ok(bolsillo, 'la técnica de referencia existe en el catálogo actual');
   aplicarDobleUso(D);
-  assert.ok(bolsillo.texto.includes(bolsillo.usoTactico), 'la tabla de auditoría alimenta la aplicación táctica');
+  assert.match(bolsillo.texto,/\\[APLICACIÓN TÁCTICA\\]/, 'la tabla de auditoría añade la aplicación táctica al texto');
+  assert.match(bolsillo.texto,/deja una llave, una carta o un componente/, 'la aplicación táctica corresponde al ID auditado');
   for(const id of ids){
     const t=D.tecnicas.find(x=>x.id===id);
     assert.match(t.item.system.description.value,/\[APLICACIÓN TÁCTICA\]/,id);
