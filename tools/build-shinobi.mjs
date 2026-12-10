@@ -32,7 +32,7 @@ export function construirShinobi(s,D) {
   else if(s.tipo==='damage')Object.assign(act,{type:'damage',damage:{critical:{allow:false},parts:[p]}});
   else Object.assign(act,{type:'utility',roll:{formula:'',name:'',prompt:false,visible:false}});
   const efectos=[];
-  if(autoEstados.length||s.cambios?.length||s.modo||s.tipo==='summon'){
+  if(autoEstados.length||s.cambios?.length||s.modo||s.tipo==='summon'||s.regenera){
     const eid=idNativo(s.id+':efecto'),self=['buff','summon'].includes(s.tipo)||!!s.self;
     const cambios=(s.cambios??[]).map(([key,mode,value])=>({key,mode,value:String(value)}));
     efectos.push({_id:eid,name:s.nombre,img:'systems/dnd5e/icons/svg/items/feature.svg',statuses:autoEstados,changes:cambios,
