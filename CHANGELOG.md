@@ -1,3 +1,6 @@
+## 3.92.4 — 2026-12-10
+
+- Actualización automática de Ecos desde main (f1aef51): feat(squads): mostrar marca visual del líder. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.3 — 2026-12-10
 
 - **IWR PF2e por instancia tipada:** inmunidad → debilidad → resistencia en cada entrada de daño, no sobre la lista completa.
