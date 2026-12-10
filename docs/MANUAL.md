@@ -1,3 +1,13 @@
+## Sustitución física y señuelos (3.91.2)
+
+El DM puede marcar un token de escenografía mediante la herramienta de tokens **Marcar/desmarcar objeto señuelo para Sustitución**. El señuelo debe ser visible, tener ficha NPC sin propietario y PG disponibles, no participar en combate y estar en la misma escena. El personaje y el señuelo intercambian físicamente sus posiciones; el sistema vuelve a validar alcance, tamaño, colisiones y límites de escena antes de pagar la defensa.
+
+El alcance es **5 ft base**, +5 ft por cada mejora de distancia (máximo dos), o 30 ft con Sustitución lejana. Sustitución amplia requiere que toda la huella del señuelo quede fuera del área de la plantilla. Cuando se usa Midi-QOL, el workflow redirige el objetivo al token señuelo para que el ataque/efecto se aplique a la ficha que quedó en la posición original del defensor.
+
+**Sustitución con trampa** se prepara desde el diálogo de defensa y solo se dispara si un ataque directo impacta al señuelo y el atacante está a 5 ft o menos. El atacante realiza una salvación de Destreza contra la CD de Verbe del defensor: recibe 2d6 de fuerza, mitad con éxito; si falla, queda Derribado. Un uso por Descanso Corto. En flujo nativo de D&D 5e sin Midi-QOL, la activación automática de la trampa no está disponible y el DM debe resolverla manualmente.
+
+La prueba automatizada cubre geometría y validaciones puras. La interacción real de tokens, plantillas y workflow deberá verificarse en una escena de Foundry con Midi-QOL antes de considerarla certificada para una mesa activa.
+
 # Ecos de la frontera · Manual completo
 
 *Referencia detallada de todas las reglas, ajustes, API y datos del módulo. Para empezar, lee el [README](../README.md).*

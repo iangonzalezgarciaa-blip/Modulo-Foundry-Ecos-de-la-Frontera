@@ -4920,6 +4920,23 @@ Hooks.on("getSceneControlButtons", controls => {
     }
   };
   // 3.57 (pedido del autor): Sorpresa. El DM la pone a los tokens elegidos (o marcados); sin ninguno, elige de la escena.
+  if (game.user.isGM) tokens.tools.ecosSenuelo = {
+    name: "ecosSenuelo",
+    title: "Marcar/desmarcar objeto señuelo para Sustitución: token de escenografía inerte con ficha y PG",
+    icon: "fa-solid fa-tree", button: true, visible: true, order: 97.55,
+    onChange: async (_event, active) => {
+      if (active === false) return;
+      const seleccion = canvas.tokens?.controlled ?? [];
+      if (seleccion.length !== 1) return ui.notifications.warn("Selecciona exactamente un token de escenografía.");
+      const token = seleccion[0], doc = token.document, actor = token.actor;
+      if (!actor || actor.hasPlayerOwner || actor.type === "character") return ui.notifications.warn("Un personaje o criatura controlada por un jugador no puede ser señuelo.");
+      if (!actor.system?.attributes?.hp) return ui.notifications.warn("El token necesita una ficha con PG para recibir el impacto.");
+      if (game.combat?.started && game.combat?.combatants?.some(c => c.tokenId === doc.id)) return ui.notifications.warn("Un token incorporado al combate no puede ser señuelo.");
+      const marcado = !!doc.getFlag?.(MOD, "senueloSustitucion");
+      await doc.setFlag(MOD, "senueloSustitucion", !marcado);
+      ui.notifications.info(!marcado ? `${token.name}: marcado como señuelo de Sustitución.` : `${token.name}: ya no es señuelo de Sustitución.`);
+    }
+  };
   if (game.user.isGM) tokens.tools.ecosSorpresa = {
     name: "ecosSorpresa",
     title: "Sorpresa: quien no lo vio venir tira iniciativa con desventaja, no reacciona (ni D&D, ni Verbe, ni choques) y lo atacan con ventaja hasta el final de su primer turno",
