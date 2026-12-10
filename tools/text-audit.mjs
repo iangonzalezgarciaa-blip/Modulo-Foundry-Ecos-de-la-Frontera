@@ -60,6 +60,8 @@ export function auditarTextos(){
  const version=JSON.parse(fs.readFileSync(new URL('../package.json',import.meta.url),'utf8')).version;
  const esperada=base.versionActual===version?base.reglasActuales:base.reglas;
  const calculada=huellaReglas(D,R);
+ const diferenciasCatalogo=diagnosticoReglas(D,R);
+ console.log('DIAGNÓSTICO DE REGENERACIÓN '+JSON.stringify(diferenciasCatalogo));
  if(calculada!==esperada){
   console.log('DIAGNÓSTICO DE CAMBIO ESTRUCTURADO '+JSON.stringify(diagnosticoReglas(D,R)));
   throw Error('Los datos estructurados cambiaron frente a la revisión aprobada de esta versión. Huella esperada: '+esperada+'. Huella calculada: '+calculada+'. Revisa los cambios y las pruebas antes de actualizar la referencia.');
