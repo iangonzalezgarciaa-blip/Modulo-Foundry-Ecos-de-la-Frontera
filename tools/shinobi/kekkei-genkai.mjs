@@ -66,7 +66,7 @@ const etiqueta=(base,canon)=>{const s=String(base??canon);if(s.includes(canon))r
 function asegurarHerencia(D,nombre,sangre,datos){
   D.herencias??=[];
   const x=D.herencias.find(h=>h.nombre===nombre);
-  const h={nombre,sangre,rasgo:datos.rasgo,despertar:datos.despertar,kekkeiGenkai:datos.canon,medio:datos.medio,tipoKekkei:datos.tipo,rangosEcos:RANGOS_KEKKEI_ECOS,gradosEcos:RANGOS_KEKKEI_GRADOS,...(datos.naturalezas?{naturalezas:datos.naturalezas}:{})};
+  const h={nombre,sangre,rasgo:datos.rasgo??`Herencia ${datos.canon}; las facultades concretas se aprenden según su progresión.`,despertar:datos.despertar??"El DM determina el despertar, el origen familiar y las condiciones de aprendizaje.",kekkeiGenkai:datos.canon,medio:datos.medio,tipoKekkei:datos.tipo,rangosEcos:RANGOS_KEKKEI_ECOS,gradosEcos:RANGOS_KEKKEI_GRADOS,...(datos.naturalezas?{componentes:datos.naturalezas}:{})};
   if(x)Object.assign(x,h);else D.herencias.push(h);
 }
 function asegurarLinaje(D,datos){
@@ -79,7 +79,8 @@ function asegurarLinaje(D,datos){
   }
   l.alias=etiqueta(l.alias??l.nombre,datos.canon);
   l.real??=datos.canon;
-  l.kekkeiGenkai=datos.canon;
+  l.kekkeiGenkaiTags=[...new Set([...(l.kekkeiGenkaiTags??[]),datos.canon])];
+  l.kekkeiGenkai=l.kekkeiGenkai??datos.canon;
   l.kekkeiId=datos.id;
   l.tipoKekkei=datos.tipo;
   l.medioKekkei=datos.medio;
@@ -103,7 +104,8 @@ export function registrarKekkeiGenkai(D){
         D.miradas.push(m);
       }
       m.alias=etiqueta(m.alias??m.nombre,x.canon);
-      m.kekkeiGenkai=x.canon;
+      m.kekkeiGenkaiTags=[...new Set([...(m.kekkeiGenkaiTags??[]),x.canon])];
+      m.kekkeiGenkai=m.kekkeiGenkai??x.canon;
       m.medioKekkei=x.medio;
       m.rangosKekkei=RANGOS_KEKKEI_ECOS;
       m.gradosKekkei=RANGOS_KEKKEI_GRADOS;
@@ -188,7 +190,7 @@ export function vincularKekkeiTecnicas(D){
     }
   }
   // La tradición de arcilla es Hiden: no regala por sí sola Bakuton.
-  for(const t of D.tecnicas.filter(x=>/^(?:sangre|sello)-arcilla-c[0-4]$/.test(x.id))){
+  for(const t of D.tecnicas.filter(x=>/^sangre-arcilla-c[0-4]$/.test(x.id))){
     const meta=t.item?.flags?.["ecos-frontera"]?.verbe;if(!meta)continue;
     meta.acceso??={};delete meta.acceso.herencia;meta.acceso.tradicion="arcilla";t.acceso=meta.acceso;
   }
