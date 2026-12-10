@@ -134,7 +134,7 @@ export function funcionTecnica(t){
  // Algunas técnicas usan el ataque del arma o una secuencia manual: su actividad es utility
  // porque la ficha no crea otra tirada de ataque, pero el jugador sí debe atacar.
  const ataqueNarrativo=
-  /\\bataques? cuerpo a cuerpo\\b|\\bataques? con (?:un arma|ella|armas)\\b|\\b(?:haces|realizas|ejecutas|hace|realiza|ejecuta)\\s+(?:un|dos|tres|cuatro|cinco|seis|varios|\\d+)?\\s*(?:ataques?|golpes?\\s+sin armas)\\b|\\bataque con un arma\\b|\\bflota y ataca sola\\b/i.test(narracion);
+  /\bataques? cuerpo a cuerpo\b|\bataques? con (?:un arma|ella|armas)\b|\b(?:haces|realizas|ejecutas|hace|realiza|ejecuta)\s+(?:un|dos|tres|cuatro|cinco|seis|varios|\d+)?\s*(?:ataques?|golpes?\s+sin armas)\b|\bataque con un arma\b|\bflota y ataca sola\b/i.test(narracion);
  // La estructura nativa decide primero. Una frase negativa («no cura», «no recupera PG»)
  // no puede convertir una reacción de defensa o un ataque en curación.
  if(acts.some(a=>a.type==='heal')||/^cura/i.test(String(t.dmg??'')))return 'curación';
@@ -142,23 +142,23 @@ export function funcionTecnica(t){
  if(acts.some(a=>a.type==='save'&&a.damage?.parts?.length))return 'ataque con salvación';
  if(acts.some(a=>a.type==='save')||t.tir&&t.tir!=='ataque')return 'control';
  if(s.activation?.type==='reaction'){
-  const defensiva=/\\b(?:Clase de Armadura|CA|resistencia al daño|resistencia a ese daño|reduce (?:ese )?daño|reduces? el daño|te va a impactar|va a impactarte|cuando te impacta|cuando recibes daño|se interpone|evita el daño|desventaja[^.!?]{0,55}ataque|ataques?[^.!?]{0,60}desventaja|ataque[^.!?]{0,40}desventaja|ventaja[^.!?]{0,55}salvación|antes de aplicar el daño|puntos de golpe temporales|te cambias por|redirige el ataque|desvía el golpe|absorbe[^.!?]{0,35}daño|absorción)\\b/i.test(narracion);
+  const defensiva=/\b(?:Clase de Armadura|CA|resistencia al daño|resistencia a ese daño|reduce (?:ese )?daño|reduces? el daño|te va a impactar|va a impactarte|cuando te impacta|cuando recibes daño|se interpone|evita el daño|desventaja[^.!?]{0,55}ataque|ataques?[^.!?]{0,60}desventaja|ataque[^.!?]{0,40}desventaja|ventaja[^.!?]{0,55}salvación|antes de aplicar el daño|puntos de golpe temporales|te cambias por|redirige el ataque|desvía el golpe|absorbe[^.!?]{0,35}daño|absorción)\b/i.test(narracion);
   return defensiva?'defensa':'reacción';
  }
  if(acts.some(a=>a.damage?.parts?.length))return 'daño automático';
  // El movimiento tiene que ser un efecto positivo, no una condición como
  // «mientras no te mueves» o «termina cuando te mueves».
  const movimientoPositivo=
-  /\\b(?:te mueves|te desplazas|te teletransportas|teletransportas|vuelas)\\s+(?:hasta|a|al|hacia|por|fuera)\\b|\\bvuelo\\s+\\d+\\b/i.test(narracion);
+  /\b(?:te mueves|te desplazas|te teletransportas|teletransportas|vuelas)\s+(?:hasta|a|al|hacia|por|fuera)\b|\bvuelo\s+\d+\b/i.test(narracion);
  if(movimientoPositivo)return 'movimiento';
- const zonaNarrativa=/\\b(?:terreno difícil|la zona (?:queda|se|permanece)|el suelo (?:se|queda|cubre)|levanta(?:s|n)? un muro|muro de (?:troncos|verbe)|muralla\\b|parapeto\\b|paredes? de (?:piedra|roca|tierra)|bosque (?:entero|súbito|de campaña)|niebla (?:espesa|densa)|humo negro y espeso|cubre(?:s)? un lugar|ciudad falsa|zona preparada|remover la tierra|la tierra tiembla|cúpula de (?:tierra|20 ft)|barrera que nada cruza|suelo se llena de púas)\\b/i.test(narracion);
+ const zonaNarrativa=/\b(?:terreno difícil|la zona (?:queda|se|permanece)|el suelo (?:se|queda|cubre)|levanta(?:s|n)? un muro|muro de (?:troncos|verbe)|muralla\b|parapeto\b|paredes? de (?:piedra|roca|tierra)|bosque (?:entero|súbito|de campaña)|niebla (?:espesa|densa)|humo negro y espeso|cubre(?:s)? un lugar|ciudad falsa|zona preparada|remover la tierra|la tierra tiembla|cúpula de (?:tierra|20 ft)|barrera que nada cruza|suelo se llena de púas)\b/i.test(narracion);
  if(zonaNarrativa)return 'zona';
  if(t.alc==='yo'&&s.duration?.units&&s.duration.units!=='inst')return 'refuerzo';
  // La lectura narrativa solo clasifica una curación cuando afirma que recupera PG;
  // «no cura» o «no recupera puntos de vida» son límites, no beneficios.
- const curacionNarrativa=/\\b(?:recuperas?|cura(?:s|n)?|restauras?)\\b/i.test(narracion)
-  &&/\\b(?:PG|puntos de vida|puntos de golpe)\\b/i.test(narracion)
-  && !/\\bno\\s+(?:recuperas?|cura(?:s|n)?|restauras?)\\b/i.test(narracion);
+ const curacionNarrativa=/\b(?:recuperas?|cura(?:s|n)?|restauras?)\b/i.test(narracion)
+  &&/\b(?:PG|puntos de vida|puntos de golpe)\b/i.test(narracion)
+  && !/\bno\s+(?:recuperas?|cura(?:s|n)?|restauras?)\b/i.test(narracion);
  if(curacionNarrativa)return 'curación';
  return 'utilidad';
 }
