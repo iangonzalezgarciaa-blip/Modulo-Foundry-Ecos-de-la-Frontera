@@ -1,0 +1,65 @@
+# Auditoría del Verbe · menú inicial y dotes 1–10
+
+**Rama de trabajo:** `audit/verbe-onboarding-bloque-01`  
+**Base:** `main` · paquete consultado 3.92.9  
+**Alcance de esta pasada:** primera pantalla del jugador y las diez primeras dotes de la tabla `docs/DOTES_DONES_Y_ENTRENADAS.md`.
+
+## 1. Menú inicial: ramas ocultas
+
+Se añadió un aviso visible en los tres primeros pasos de bienvenida del jugador. Explica que subir de nivel no abre automáticamente todas las ramas, diferencia las ramas normales de las que tienen acceso especial y muestra el límite de ramas de cada etapa.
+
+| Acceso | Requisito explicado |
+|---|---|
+| Ramas normales | Mejorar → Especialidades → Abrir; 2 Trazos y 2 días buenos de entrenamiento con Control del Verbe CD 13. |
+| Pulso | Dote Control fino del Verbe. |
+| Mirada | Despertar un ojo. |
+| Sangre | Tener una herencia. |
+| Pacto | Obtener un pacto. |
+| Vasija | Vincular una bestia o alcanzar uno de los hitos de historia admitidos. |
+
+También se explica el límite por etapa: Aprendiz 1 rama, Practicante 2, Iniciado 4 y Pleno sin límite por etapa. El aviso deja de mostrarse al terminar la bienvenida; no modifica los permisos ni concede accesos.
+
+**Prueba añadida:** la primera pantalla debe contener el aviso, el precio, el entrenamiento, la CD, las cinco vías especiales y los límites de etapa. El comportamiento de apertura de ramas ya cuenta con pruebas de integración existentes en `tests/entreno364.test.mjs`.
+
+## 2. Dotes revisadas
+
+Se contrastaron nombre, categoría, coste, requisitos, texto, datos estructurados y adaptador de Foundry. «Automática» solo se marca cuando se encontró una ruta de código que aplica el efecto; no se infiere a partir del texto de la dote.
+
+| # | Dote | Coste / acceso | Resultado de la revisión |
+|---:|---|---|---|
+| 1 | **Control por instinto** | 2 Trazos · don | Funcional. Al adquirirla, `ajustarControl` cambia la característica de Control del Verbe a Sabiduría; al retirarla, el adaptador vuelve a calcular la característica. No se acumula con Control por presencia. |
+| 2 | **Ascensión mítica** | 4 Trazos · nivel 19 | Funcional como acceso, no como técnica gratuita. Exige la senda Leyenda de una rama, el hito Prueba mítica y concesión del DM. Habilita el aprendizaje de grado 10 dentro de los demás límites. |
+| 3 | **Ascensión trascendente** | 5 Trazos · nivel 20 | Funcional como acceso. Exige Ascensión mítica y Prueba trascendente del DM. El grado 11 conserva el presupuesto compartido y el límite de una técnica de grado 11 por Descanso Largo. |
+| 4 | **Aliento del Verbe** | 0 Trazos · don | Funcional. Recupera 1 punto de Verbe por Dado de Golpe gastado; la recuperación usa el presupuesto breve compartido. |
+| 5 | **Aliento del Verbe II** | 2 Trazos · requiere Aliento del Verbe | Funcional. Eleva la recuperación a 2 puntos por Dado de Golpe; el adaptador usa el grado más alto, no suma I y II. |
+| 6 | **Aliento del Verbe III** | 3 Trazos · requiere Aliento del Verbe II | Funcional. Añade el modificador de la característica del Verbe a la curación del Dado de Golpe cuando ese modificador es positivo. **Aclaración editorial pendiente:** el texto no precisa qué sucede con un modificador igual o inferior a 0; esta pasada no cambia esa regla por inferencia. |
+| 7 | **Cuerpo despierto** | 0 Trazos · don | Funcional. Reduce en 1 la CD de Constitución por sobreesfuerzo. El modificador entra en la fórmula común de sobreesfuerzo. |
+| 8 | **Cuerpo despierto II** | 2 Trazos · nivel 3 · requiere Cuerpo despierto | Funcional. Añade 1 PG máximo por nivel mediante un ActiveEffect del actor. |
+| 9 | **Cuerpo despierto III** | 3 Trazos · nivel 7 · requiere Cuerpo despierto II | Corregido en esta rama. Conserva el +1 PG máximo por nivel adicional y ahora permite repetir voluntariamente una salvación de Constitución fallida una vez por Descanso Largo. La repetición conserva los modificadores y el modo de ventaja/desventaja de la tirada original; el nuevo resultado sustituye al anterior, incluso si es peor. El uso se guarda en `usosDote`, no se renueva con un Descanso Corto y se reinicia con el Largo. |
+| 10 | **Moneda al Verbe** | 0 Trazos · don | Funcional. Muestra el botón junto a la barra de Verbe, comprueba la dote y las Monedas Antiguas disponibles y, en combate, consume la acción de Verbe antes de pagar la moneda. |
+
+## 3. Corrección de Cuerpo despierto III
+
+Antes de esta pasada, los datos de la dote incluían el efecto de PG máximos, pero no había una ruta que ejecutara la repetición de la salvación prometida por el texto. Se añadió un envoltorio de `Actor.rollSavingThrow` que:
+
+1. Espera a que D&D 5e resuelva la salvación original.
+2. Solo ofrece la repetición si el personaje tiene la dote, la salvación es de Constitución, existe una CD y el total quedó por debajo de ella.
+3. Pregunta al jugador antes de gastar el uso.
+4. Repite el objeto de tirada original, sin sustituirlo por ventaja ni reconstruir manualmente sus modificadores.
+5. Guarda el uso únicamente cuando existe una nueva tirada y devuelve ese nuevo resultado al llamador.
+6. Se apoya en el reinicio de `usosDote` que ya realiza el Descanso Largo.
+
+La integración usa el método nativo de repetición de una tirada de Foundry y la API `rollSavingThrow` de dnd5e. La referencia del sistema dnd5e 6.0.6 está en [su código de actor](https://github.com/foundryvtt/dnd5e/blob/release-6.0.6/module/documents/actor/actor.mjs) y en [la documentación de sus ganchos](https://github.com/foundryvtt/dnd5e/wiki/Hooks).
+
+**Regresiones añadidas:** `tests/cuerpo-despierto-iii.test.mjs` comprueba los criterios de elegibilidad, que se devuelva la nueva tirada, que el Descanso Corto no renueve el uso y que el Largo sí lo haga.
+
+## 4. Estado y límites
+
+- La explicación de ramas ocultas está implementada y tiene una prueba de interfaz.
+- Las diez dotes fueron contrastadas con sus campos estructurados y las rutas de código disponibles.
+- La falta de repetición de Cuerpo despierto III se corrigió en esta rama.
+- Queda pendiente decidir la redacción exacta de Aliento del Verbe III para modificadores de característica no positivos.
+- **Esta auditoría no equivale a una prueba visual dentro de un mundo Foundry real.** Las pruebas automatizadas y la CI deben completarse antes de integrar los cambios en `main`.
+- La auditoría de técnicas todavía no se ha iniciado en este bloque; el siguiente tramo debe comenzar por el grado/rango inicial y avanzar en grupos pequeños, verificando cada actividad y efecto.
+
+No se modificaron los costes, requisitos ni efectos de las otras nueve dotes.
