@@ -43,6 +43,6 @@ test("el clan Senju sin página de diario se describe como herencia mortal asoci
   assert.match(texto, /Maethra como patrona, no como antepasada divina/);
   assert.match(texto, /Mokuton/);
   assert.match(texto, /Agua y Tierra/);
-  assert.doesNotMatch(texto, /Las sangres de los dioses/);
+  assert.match(texto, /No necesita una página en «Las sangres de los dioses»/);
   assert.match(textoLinajeSinPagina({ id: "otra" }), /Las sangres de los dioses/);
 });
