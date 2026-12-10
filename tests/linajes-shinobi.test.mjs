@@ -4,6 +4,7 @@ import { asegurarHerenciaSenju } from "../scripts/linajes-shinobi.js";
 import { SENJU_PROGRESION, SENJU_TECNICAS } from "../scripts/senju-kekkei.js";
 import { debePreguntarDadoVida, debePreguntarTiradaD20 } from "../scripts/soul-hit-die.js";
 import { accesoShinobi } from "../scripts/verbe-shinobi.js";
+import { readCatalog } from "../tools/catalog.mjs";
 
 test("Senju se incorpora como herencia de clan y no como sangre divina", () => {
   const catalogo = { linajes: [], herencias: [] };
@@ -67,4 +68,20 @@ test("las técnicas que comparten herencia aceptan Senju o Savia sin confundir l
   assert.equal(accesoShinobi(meta, { estado: {}, herencia: "Senju" }).ok, true);
   assert.equal(accesoShinobi(meta, { estado: {}, herencia: "Savia en las venas" }).ok, true);
   assert.equal(accesoShinobi(meta, { estado: {}, herencia: "Sangre Antigua" }).ok, false);
+});
+
+
+test("cada grado de Mokuton apunta a una técnica de catálogo funcional y accesible a Senju", () => {
+  const D = readCatalog();
+  for (const [grado, ids] of Object.entries(SENJU_PROGRESION.grados)) {
+    for (const id of ids) {
+      const t = D.tecnicas.find(x => x.id === id);
+      assert.ok(t, `falta técnica ${id}`);
+      assert.equal(t.g, Number(grado), id);
+      const meta = t.item.flags["ecos-frontera"].verbe;
+      const herencias = [...(meta.acceso?.herencias ?? []), ...(meta.acceso?.herencia ? [meta.acceso.herencia] : [])];
+      assert.ok(herencias.includes("Senju"), `${id} no reconoce la sangre Senju`);
+      assert.ok(Object.keys(t.item.system.activities ?? {}).length > 0, `${id} no tiene actividad nativa`);
+    }
+  }
 });
