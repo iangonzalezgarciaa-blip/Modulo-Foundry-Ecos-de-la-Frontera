@@ -1,3 +1,12 @@
+## 3.91.0 — 2026-12-10
+
+- **Kekkei Genkai Senju · Mokuton:** se incorpora «Sangre Senju» como herencia de clan mortal, distinta de las sangres divinas y de «Savia en las venas». Su naturaleza Madera combina Agua y Tierra; Maethra es su deidad asociada y el Señor Verde queda como eco espiritual de la savia, no como ancestro divino.
+- **Progresión completa de Madera, grados 0–11:** cinco técnicas hereditarias nuevas y las técnicas de madera/Hashirama que ya existían, ahora accesibles por Senju o por Savia en las venas. Aprender la sangre no regala las técnicas: se compran y entrenan por sus grados; el Modo Sabio y las culminaciones conservan sus requisitos propios.
+- **Moneda Antigua · repetición voluntaria de d20:** se añade el interruptor «Repetir d20» junto al saldo. Apagado conserva la regla anterior del 1 natural; encendido pregunta tras cada d20, tanto si tuvo éxito como si falló, y la persona decide si gasta una moneda. La nueva tirada pasa a ser la válida.
+- **Subida de nivel:** siempre pregunta por la repetición del dado de PG cuando el personaje tiene una Moneda Antigua, sin depender del interruptor. No afecta a los Dados de Golpe gastados durante descansos.
+- La repetición voluntaria utiliza el flujo nativo para ataques, salvaciones, pruebas, iniciativa, salvaciones de muerte, tratamiento y jornadas de oficio; los rerolls de muerte actualizan su tarjeta y contadores. Rechazar conserva el resultado; si la repetición no puede generarse, la moneda se reembolsa.
+- Catálogo actualizado: 958 técnicas y 510 dotes.
+
 ## 3.90.1 — 2026-12-10
 
 - **Moneda Antigua visible en la hoja:** se registra como denominación dnd5e «soul» para que el campo exista junto a las demás monedas y el interruptor «Repetir PG» pueda colocarse a su lado. No participa en conversiones.
