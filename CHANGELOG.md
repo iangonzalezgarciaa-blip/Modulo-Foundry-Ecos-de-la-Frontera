@@ -1,3 +1,12 @@
+## 3.91.5 — 2026-12-10
+
+- **Facultades Irrefutables Aster:** Voluntad que no se reconoce exige sacrificar permanentemente un ojo Aster; Llama negra exige 1 nivel de Agotamiento. El precio se valida antes de liberar, se registra directamente en el Actor y no se puede omitir con el ajuste de consumo del DM ni evitar mediante choque, salvaciones o mitigación. Se conservan las salvaciones y defensas ordinarias.
+- **Compatibilidad preservada:** las tres técnicas Imparables que ya cobraban Agotamiento mantienen su implementación y sus recibos; las dos facultades Aster se añaden como reglas independientes.
+- **Choques de control:** una salvación que aplica un estado hostil identificado puede entrar al choque aunque no cause daño. Se excluyen curaciones, mejoras propias, efectos sin vínculo con la actividad y controles vacíos; se admiten colecciones de efectos nativas de Foundry.
+- **Aplicación táctica contextual:** se añaden ejemplos para 106 técnicas (82 de Vida y 24 adicionales) y 87 técnicas ofensivas/control auditadas. Son ejemplos de uso; no añaden activaciones, daño, alcance, estados, acciones ni ventajas.
+- **Legados:** se aclaran las facultades finales Guardián de Dhoren y Rastro de Caza de Cazador con límites, frecuencia y adjudicación manual del DM. No se automatiza la concesión de dotes.
+- Se añade la auditoría de choque, herencias y facultades irrefutables, junto con pruebas de validación e idempotencia. El playtest visual y de mesa dentro de Foundry sigue requiriendo ejecución en el mundo del autor.
+
 ## 3.91.4 — 2026-12-10
 
 - **Cobertura manual de Sustitución:** se incorporan dos casos registrables en Mesa Ecos: Sustitución física con señuelo y Sustitución con trampa. Cubren objetivos válidos e inválidos, escena, espacio, alcance, áreas, redirección, impacto, salvación de Destreza, Derribado y límite por Descanso Corto.
