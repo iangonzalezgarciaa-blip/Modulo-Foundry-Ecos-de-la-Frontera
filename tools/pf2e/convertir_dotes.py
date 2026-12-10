@@ -240,7 +240,7 @@ def detectar_mecanicas_textuales_pf2e(texto):
         (r'\b(?:resistencia|resistance)\s+\d+', 'Resistencia plana PF2e: requiere decidir su valor en D&D; no es resistencia a mitad de daño.'),
         (r'\b(?:debilidad|weakness)\s+\d+', 'Debilidad plana PF2e: requiere decidir su valor en D&D; no es vulnerabilidad doble.'),
         (r'\b(?:torpe|debilitado|anonadado|indispuesto|ralentizado|acelerado|fatigado|deslumbrado|drenado|aturdido)\b', 'Estado PF2e con escala propia: requiere conversión mecánica específica.'),
-        (r'\b(?:puntos? de foco|focus points?|focus pool)\b', 'Recurso de foco PF2e: requiere diseñar capacidad y recuperación en D&D.'),
+        (r'\b(?:puntos? de foco|recurso de foco|focus points?|focus pool)\b', 'Recurso de foco PF2e: requiere diseñar capacidad y recuperación en D&D.'),
         (r'\b(?:alzar un escudo|raise a shield)\b', 'Alzar un escudo PF2e: su acción y su beneficio deben rediseñarse para D&D.'),
         (r'\b(?:mantener un conjuro|mantener el conjuro|sustain a spell)\b', 'Mantener un conjuro PF2e: requiere definir acción, duración y compatibilidad con Concentración de D&D.')
     ]
@@ -322,9 +322,10 @@ def dote(d, es, ya_dnd):
     if 'stance' in rasgos: extra.append('Postura: solo una a la vez; dura hasta que la cambies o quedes Incapacitado.')
     if 'open' in rasgos: extra.append('Apertura: solo se puede usar antes de realizar ataques en este turno.')
 
-    cuerpo = nivelar(t.get('description') or (s.get('description') or {}).get('value'), nivel)
+    texto_fuente = t.get('description') or (s.get('description') or {}).get('value')
+    cuerpo = nivelar(texto_fuente, nivel)
     cambios, automaticos, pendientes = traducir_reglas_dnd5e(s.get('rules') or [], pasiva=(act is None))
-    pendientes.extend(detectar_mecanicas_textuales_pf2e(cuerpo))
+    pendientes.extend(detectar_mecanicas_textuales_pf2e(str(texto_fuente or '') + '\\n' + cuerpo))
     if 'flourish' in rasgos: pendientes.append('Rasgo Floritura: límite de una por turno anotado, pero requiere validar su aplicación en la actividad.')
     if 'press' in rasgos: pendientes.append('Rasgo Presión: requisito de haber atacado anotado, pero requiere validación de su aplicación.')
     if 'stance' in rasgos: pendientes.append('Rasgo Postura: exclusión mutua y duración anotadas, pero no se automatizan sin una condición D&D específica.')
