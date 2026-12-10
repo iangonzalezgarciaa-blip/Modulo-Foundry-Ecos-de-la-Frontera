@@ -367,7 +367,7 @@ def dote(d, es, ya_dnd):
     u, txt_usos, uso_manual = usos(s)
     req, req_txt = requisitos((s.get('prerequisites') or {}).get('value'), t.get('prerequisites'))
     asc = sorted(r for r in rasgos if cat == 'ancestry' and r not in {'concentrate', 'manipulate', 'mental', 'visual', 'auditory', 'emotion', 'primal', 'occult', 'divine', 'arcane', 'lineage', 'move', 'fortune', 'misfortune', 'healing', 'general', 'skill', 'flourish', 'magical', 'linguistic', 'polymorph', 'morph', 'attack', 'downtime', 'exploration', 'secret', 'stance', 'press', 'open', 'uncommon', 'rare', 'unique'})
-    cabecera = [f"<strong>Dote menor de nivel {nivel}</strong> · {({'general': 'General', 'skill': 'De habilidad', 'ancestry': 'De ascendencia', 'class': 'De clase'})[cat]}"]
+    cabecera = [f"<strong>Dote menor de nivel {nivel}</strong> · {({'general': 'General', 'skill': 'De habilidad', 'ancestry': 'De especie/linaje', 'class': 'De clase'})[cat]}"]
     if clase: cabecera.append(' / '.join(CLASE_ES[c] for c in clase))
     if act: cabecera.append(COSTE_ES[act['type']])
     if txt_usos: cabecera.append(txt_usos)
@@ -459,9 +459,10 @@ def dote(d, es, ya_dnd):
 
 # ---------- Razas y herencias ----------
 TAMANO = {'tiny': 'tiny', 'sm': 'sm', 'med': 'med', 'lg': 'lg'}
-def raza(a, es, rasgos_af, es_af):
+def raza(a, es, rasgos_af, es_af, ya_dnd=None):
     s = a['system']; nombre = a['name']
-    if norm(nombre) in DND_RAZAS: return None
+    # No importar una segunda especie si ya existe en un compendio dnd5e instalado.
+    if norm(nombre) in DND_RAZAS or norm(nombre) in (ya_dnd or set()): return None
     t = es.get(nombre) or {}
     feats = []
     for ref in (s.get('items') or {}).values():
@@ -474,8 +475,8 @@ def raza(a, es, rasgos_af, es_af):
     html = (nivelar(t.get('description') or (s.get('description') or {}).get('value'))
             + f"<h3>Rasgos de especie</h3><ul><li><strong>Tamaño.</strong> {({'tiny': 'Diminuto', 'sm': 'Pequeño', 'med': 'Mediano', 'lg': 'Grande'})[tam]}.</li><li><strong>Velocidad.</strong> {vel} pies.</li>"
             + (f"<li><strong>Visión en la oscuridad.</strong> 60 pies.</li>" if vision else '') + lista + '</ul>'
-            + '<p><strong>Herencia:</strong> al nivel 1 eliges una herencia de esta especie (o una herencia versátil).</p>'
-            + nota(['Las mejoras de característica de PF2e no se usan: en D&amp;D 2024 vienen del trasfondo. Los PG de ascendencia tampoco.']))
+            + '<p><strong>Linaje:</strong> al nivel 1 eliges un rasgo hereditario de tu especie o un linaje versátil con correspondencia D&amp;D.</p>'
+            + nota(['Las mejoras de característica de PF2e no se usan: en D&amp;D 2024 vienen del trasfondo. Los PG de ascendencia de PF2e tampoco.']))
     pub = s.get('publication') or {}
     nombre_es = (t.get('name') or nombre); nombre_es = nombre_es[:1].upper() + nombre_es[1:]
     return {'_id': id16(a['_id'], 'raza'), 'name': nombre_es, 'type': 'race', 'img': a.get('img') or 'icons/svg/mystery-man.svg',
@@ -491,11 +492,11 @@ def herencia(h, es, slugs_raza):
     asc_slug = anc.get('slug') or (CC.slug(anc.get('name')) if anc.get('name') else None)
     if asc_slug and norm(anc.get('name') or asc_slug) in DND_RAZAS: asc_dnd = True
     else: asc_dnd = False
-    html = (f"<p><strong>Herencia</strong> · {('de ' + (anc.get('name') or asc_slug)) if asc_slug else 'versátil (cualquier especie)'}</p>"
+    html = (f"<p><strong>Linaje de PF2e</strong> · {('de ' + (anc.get('name') or asc_slug)) if asc_slug else 'versátil (requiere correspondencia con una especie D&amp;D o permiso del DM)'}</p>"
             + nivelar(t.get('description') or (s.get('description') or {}).get('value')) + nota())
     pub = s.get('publication') or {}
     return {'_id': id16(h['_id'], 'herencia'), 'name': t.get('name') or nombre, 'type': 'feat', 'img': h.get('img') or 'icons/svg/book.svg',
-            'system': {'description': {'value': html, 'chat': ''}, 'type': {'value': 'race', 'subtype': ''}, 'requirements': (anc.get('name') or 'Cualquier especie'),
+            'system': {'description': {'value': html, 'chat': ''}, 'type': {'value': 'race', 'subtype': ''}, 'requirements': (anc.get('name') or 'Linaje versátil: requiere correspondencia de especie o permiso del DM'),
                        'source': {'custom': f"PF2e · {pub.get('title') or ''}", 'license': pub.get('license') or ''}},
             'flags': {'ecos-frontera': {'pf2e': {'id': h['_id'], 'nombre': nombre, 'tipo': 'herencia', 'ascendencia': asc_slug, 'ascendenciaDnd': asc_dnd,
                                                  'versatil': not asc_slug, 'licencia': pub.get('license') or ''}}}}
@@ -670,6 +671,7 @@ def resumen_revision_individual(dotes):
 def main():
     motivos = collections.Counter()
     ya_dotes = nombres_dnd(['feats24', 'origins24', 'races', 'classfeatures', 'classes24'], {'feat'})
+    ya_razas = nombres_dnd(['races', 'species24', 'races24'], {'race'})
     ya_obj = nombres_dnd(['items', 'equipment24', 'tradegoods'])
     es_f = trad('pf2e.feats-srd.json'); es_e = trad('pf2e.equipment-srd.json'); es_a = trad('pf2e.ancestries.json')
     es_h = trad('pf2e.heritages.json'); es_af = trad('pf2e.ancestryfeatures.json')
@@ -679,8 +681,8 @@ def main():
         if it: dotes.append(it)
         else: motivos['dote: ' + m] += 1
     af = {x['_id']: x for x in docs('ancestry-features')}
-    razas = [r for r in (raza(a, es_a, af, es_af) for a in docs('ancestries')) if r]
-    herencias = [herencia(h, es_h, set()) for h in docs('heritages')]
+    razas = [r for r in (raza(a, es_a, af, es_af, ya_razas) for a in docs('ancestries')) if r]
+    herencias = [herencia(h, es_h, ya_razas) for h in docs('heritages')]
     objetos = []
     for e in docs('equipment'):
         it, m = objeto(e, es_e, ya_obj)
