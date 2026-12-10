@@ -1,3 +1,9 @@
+## 3.90.1 — 2026-12-10
+
+- **Moneda Antigua visible en la hoja:** se registra como denominación dnd5e «soul» para que el campo exista junto a las demás monedas y el interruptor «Repetir PG» pueda colocarse a su lado. No participa en conversiones.
+- **Repetición segura:** si el sistema no logra generar o publicar la nueva tirada después de aceptar el gasto, Ecos devuelve la Moneda Antigua y conserva el resultado original.
+- **Pruebas de integración ampliadas:** se cubren el método nativo de subida de nivel, aceptación y rechazo, guardas por tipo de actor, ausencia de saldo, instalación idempotente, reembolso y comportamiento del interruptor en la hoja.
+
 ## 3.90.0 — 2026-12-10
 
 - **Herencia Senju:** se incorpora como linaje shinobi no divino, separado de «Savia en las venas». Su concesión no regala Mokuton, Modo Sabio de Hashirama ni técnicas específicas.
