@@ -132,3 +132,10 @@ export function ponerToggleDadoVidaSoul({ app, MOD } = {}) {
   actualizar();
   return true;
 }
+
+
+/** Reutiliza la tarjeta de muerte: apagado pregunta solo por 1 natural; encendido por toda tirada no terminal. */
+export function debePreguntarSalvacionMuerte({ tipoActor, esPJ = false, auto = false, monedas = 0, tarjeta = false, pifia = false, usada = false } = {}) {
+  if (tipoActor !== "character" || esPJ !== true || Number(monedas) < 1 || usada === true) return false;
+  return auto === true ? tarjeta === true : tarjeta === true && pifia === true;
+}
