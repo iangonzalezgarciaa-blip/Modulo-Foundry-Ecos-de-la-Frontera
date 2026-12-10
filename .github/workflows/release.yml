@@ -51,6 +51,8 @@ jobs:
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - run: npm run catalog:expand
         if: steps.prepare.outputs.release == 'true'
+      - run: npm run test:pf2e
+        if: steps.prepare.outputs.release == 'true'
       - run: npm test
         if: steps.prepare.outputs.release == 'true'
       - run: npm run check
@@ -69,14 +71,26 @@ jobs:
         if: steps.prepare.outputs.release == 'true'
       - run: npm run package
         if: steps.prepare.outputs.release == 'true'
-      - name: Comprobar el paquete versionado
-        run: git diff --exit-code -- releases/
+      - name: Guardar el paquete versionado en main
+        id: package
         if: steps.prepare.outputs.release == 'true'
+        env:
+          RELEASE_VERSION: ${{ steps.prepare.outputs.version }}
+        run: |
+          git add "releases/ecos-frontera-${RELEASE_VERSION}.zip"
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(release): adjuntar paquete v${RELEASE_VERSION} [skip ci]"
+            git push origin HEAD:main
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Comprobar el paquete versionado
+        if: steps.prepare.outputs.release == 'true'
+        run: git diff --exit-code -- releases/
       - name: Publicar notas y ZIP
         if: steps.prepare.outputs.release == 'true'
         uses: actions/github-script@v7
         env:
-          RELEASE_COMMIT_SHA: ${{ steps.prepare.outputs.sha }}
+          RELEASE_COMMIT_SHA: ${{ steps.package.outputs.sha }}
         with:
           script: |
             const publicar = require('./tools/publish-release.cjs');
