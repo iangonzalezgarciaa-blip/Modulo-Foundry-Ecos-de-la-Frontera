@@ -1,0 +1,91 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  KEKKEI_GENKAI, KEKKEI_TOTA, KEKKEI_MORA_RELACIONADA,
+  RANGOS_KEKKEI_ECOS, RANGOS_KEKKEI_GRADOS,
+  registrarKekkeiGenkai, vincularKekkeiTecnicas, TECNICAS_KEKKEI
+} from "../tools/shinobi/kekkei-genkai.mjs";
+
+test("inventario exhaustivo: 32 Kekkei Genkai distintas, una Tōta y Mōra separada", () => {
+  assert.equal(KEKKEI_GENKAI.length, 32);
+  assert.equal(new Set(KEKKEI_GENKAI.map(x => x.id)).size, 32);
+  assert.equal(KEKKEI_TOTA.length, 1);
+  assert.equal(KEKKEI_TOTA[0].id, "jinton");
+  assert.deepEqual(KEKKEI_TOTA[0].naturalezas, ["tierra", "viento", "fuego"]);
+  assert.equal(KEKKEI_MORA_RELACIONADA.some(x => x.id === "rinne-sharingan" && x.excluirDeGenkai), true);
+});
+
+test("rangos de fuerza del addon y grados Verbe no se confunden con los rangos canónicos E–S", () => {
+  assert.deepEqual(RANGOS_KEKKEI_ECOS.map(x => x.fuerza), ["rastro", "debil", "media", "plena", "plena"]);
+  assert.deepEqual(RANGOS_KEKKEI_GRADOS.map(x => x.grado), Array.from({length:12},(_,i)=>i));
+  assert.deepEqual(RANGOS_KEKKEI_GRADOS.map(x => x.nivel), [1,1,3,5,7,9,11,13,16,18,19,20]);
+  assert.ok(TECNICAS_KEKKEI.every(x => Number.isInteger(x.g) && x.g >= 0 && x.g <= 11));
+});
+
+test("las etiquetas se añaden entre paréntesis sin renombrar IDs o borrar el alias de Nimerios", () => {
+  const D = {
+    linajes: [
+      { id:"ikkra", nombre:"Ikkra", alias:"Ojo de vidrio", req:"Ojo de vidrio", herencia:"Ojo de vidrio" },
+      { id:"aster", nombre:"Aster", alias:"Ojo que registra", req:"Ojo que registra", herencia:"Ojo que registra" },
+      { id:"orbe", nombre:"Orbe", alias:"Ojo de los umbrales", req:"Ojo de los umbrales", herencia:"Ojo de los umbrales" },
+      { id:"senju", nombre:"Sangre Senju", alias:"Sangre Senju", req:"Senju", herencia:"Senju" },
+      { id:"fluyente", nombre:"Cuerpo fluyente", alias:"Cuerpo fluyente", req:"Cuerpo fluyente", herencia:"Cuerpo fluyente" },
+      { id:"varro", nombre:"Varro", alias:"Sangre de hueso", req:"Hueso vivo", herencia:"Hueso vivo" }
+    ],
+    herencias:[],
+    miradas:[
+      {id:"ikkra",nombre:"Ojo de vidrio",alias:"Ojo de vidrio",linaje:"ikkra",etapas:["I","II","III"],trazos:[3,5,8],niveles:[1,3,7]},
+      {id:"aster",nombre:"Ojo que registra",alias:"Ojo que registra",linaje:"aster",etapas:["I","II","III"],trazos:[3,5,8],niveles:[1,3,7]},
+      {id:"orbe",nombre:"Ojo de los umbrales",alias:"Ojo de los umbrales",linaje:"orbe",etapas:["I","II","III"],trazos:[3,5,8],niveles:[1,3,7]}
+    ],
+    tradicionesShinobi:[],hitosShinobi:[],combos:{},tecnicas:[]
+  };
+  registrarKekkeiGenkai(D);
+  assert.match(D.linajes.find(x=>x.id==="ikkra").alias,/Ojo de vidrio \(Byakugan/);
+  assert.match(D.linajes.find(x=>x.id==="aster").alias,/Ojo que registra \(/);
+  assert.match(D.linajes.find(x=>x.id==="orbe").alias,/Ojo de los umbrales \(Rinnegan/);
+  assert.match(D.linajes.find(x=>x.id==="senju").alias,/Sangre Senju \(Wood Release · Mokuton/);
+  assert.match(D.linajes.find(x=>x.id==="fluyente").alias,/Cuerpo fluyente \(Hōzuki · Suika no Jutsu/);
+  assert.match(D.linajes.find(x=>x.id==="varro").alias,/Shikotsumyaku/);
+  assert.equal(D.linajes.filter(x=>x.id==="aster").length,1);
+  assert.equal(D.linajes.filter(x=>x.id==="ikkra").length,1);
+  assert.equal(D.miradas.find(x=>x.id==="ikkra").etapas.some(x=>String(x).includes("Tenseigan")),true);
+  assert.equal(D.miradas.find(x=>x.id==="aster").etapas.some(x=>String(x).includes("Mangekyō")),false);
+});
+
+test("Jinton es una tradición Tōta con hito de maestría, no una nueva sangre consanguínea", () => {
+  const D={linajes:[],herencias:[],miradas:[],tradicionesShinobi:[],hitosShinobi:[],combos:{},tecnicas:[]};
+  registrarKekkeiGenkai(D);
+  const jinton=D.tradicionesShinobi.find(x=>x.id==="jinton");
+  assert.ok(jinton);
+  assert.equal(jinton.tipo,"kekkei-tota");
+  assert.equal(jinton.noConsanguinea,true);
+  assert.deepEqual(jinton.naturalezas,["tierra","viento","fuego"]);
+  assert.ok(D.hitosShinobi.some(x=>x.id==="jinton-maestro"));
+  assert.equal(D.linajes.some(x=>x.id==="jinton"),false);
+});
+
+test("las técnicas de legado preexistentes se vinculan a herencias sin cambiar sus IDs", () => {
+  const D={
+    linajes:[
+      {id:"humo",req:"Humo vivo"},
+      {id:"kg-yoton",req:"Fusión (Yōton)"},
+      {id:"kg-hyoton",req:"Hielo (Hyōton)"},
+      {id:"kg-kaguya",req:"Shikotsumyaku"}
+    ],
+    tecnicas:[
+      ...["sangre-humo-cuerpo","forma-magma-corrosivo","cuerpo-magma-coraza","escarcha-espejos","sangre-varro-sauce"].map(id=>({
+        id,item:{flags:{"ecos-frontera":{verbe:{id,acceso:{}}}}}
+      }))
+    ],
+    tradicionesShinobi:[{id:"arcilla"}]
+  };
+  vincularKekkeiTecnicas(D);
+  const get=id=>D.tecnicas.find(x=>x.id===id).item.flags["ecos-frontera"].verbe;
+  assert.ok(get("sangre-humo-cuerpo").acceso.herencias.includes("Humo vivo"));
+  assert.ok(get("forma-magma-corrosivo").acceso.herencias.includes("Fusión (Yōton)"));
+  assert.ok(get("cuerpo-magma-coraza").acceso.herencias.includes("Fusión (Yōton)"));
+  assert.ok(get("escarcha-espejos").acceso.herencias.includes("Hielo (Hyōton)"));
+  assert.ok(get("sangre-varro-sauce").acceso.herencias.includes("Shikotsumyaku"));
+  assert.deepEqual(D.tecnicas.map(x=>x.id),["sangre-humo-cuerpo","forma-magma-corrosivo","cuerpo-magma-coraza","escarcha-espejos","sangre-varro-sauce"]);
+});
