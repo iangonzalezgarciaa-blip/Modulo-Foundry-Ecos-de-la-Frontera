@@ -45,7 +45,9 @@ export function tecnicaChocable(item, actividad = null) {
   // 3.67 (pedido del autor): los sellos no chocan, ni para interceptar ni para ser interceptados. Ajuste «selloSinChoque».
   if(m.sinChoque && sinChoqueActivo()) return false;
   if(!['action','bonus'].includes(item.system?.activation?.type))return false;
-  if(item.effects?.some(e=>(e.getFlag?.('ecos-frontera','verbe')??e.flags?.['ecos-frontera']?.verbe)?.aplicarUsuario))return false;
+  const itemEffects = item.effects?.values ? [...item.effects.values()]
+    : Array.isArray(item.effects) ? item.effects : Object.values(item.effects ?? {});
+  if(itemEffects.some(e=>(e.getFlag?.('ecos-frontera','verbe')??e.flags?.['ecos-frontera']?.verbe)?.aplicarUsuario))return false;
   const acts=actividad?[actividad]:item.system?.activities?.values?[...item.system.activities.values()]:Object.values(item.system?.activities??{});
   return acts.some(a =>
     (['attack','save','damage'].includes(a.type) && a.damage?.parts?.some(p => !Array.from(p.types ?? []).includes('healing')))
