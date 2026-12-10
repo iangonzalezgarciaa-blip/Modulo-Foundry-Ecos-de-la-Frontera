@@ -1,3 +1,8 @@
+## 3.90.4 — 2026-12-10
+
+- **Motor PF2e runtime v9:** añade adaptación individual de Trepador de árboles (Goblin): aplica velocidad de trepar de 10 pies como beneficio pasivo. La sinergia adicional con Trepador de cueva queda señalada para revisión porque depende de que ambas dotes estén en la ficha y de trepar árboles.
+- Prueba positiva de la velocidad base y prueba de que la parte condicional no se aplica automáticamente.
+- Formato local v3 sin cambios; la siguiente actualización fuerza la reimportación de compendios sin editar los JSON locales.
 ## 3.90.3 — 2026-12-10
 
 - **Motor PF2e runtime v8:** las reglas Sense.darkvision que no incluyen una distancia explícita reciben una adaptación estándar de 60 pies en D&D 5e y quedan marcadas como parciales. Se mantiene la advertencia para que el DM confirme el alcance y la visión de los tokens.
