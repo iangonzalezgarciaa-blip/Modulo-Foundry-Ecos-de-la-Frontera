@@ -2,6 +2,12 @@
 
 *Plan del 1 de noviembre de 2026, preparado para Ian (autor del módulo). Está escrito para que cualquier IA o persona lo retome sin más contexto.*
 
+## Estado actualizado · 10-dic-2026
+
+- La rama D&D es el foco activo; `main` está en 3.91.2.
+- La compatibilidad nativa PF2e está **pausada por decisión del autor desde el 10-nov-2026**. Solo se mantienen los conjuros PF2e importados a D&D y las correcciones del importador D&D. Las tareas 5.2c–5.2e y la publicación 4.0.0 quedan en espera y no deben tratarse como trabajo autorizado mientras siga vigente esa decisión. La fuente de verdad es `docs/PF2E_ADAPTADOR.md`.
+- Las dotes PF2e importadas siguen requiriendo revisión individual en el entorno local; no se sube al repositorio el texto de Paizo ni los JSON locales derivados de sus packs.
+
 ## 0. Cómo usar este documento
 
 - Haz las fases en orden (0 a 5). Cada tarea cabe en una sesión corta. Revisa su campo **Dep.**: si depende de otra tarea, esa debe estar hecha.
@@ -258,11 +264,11 @@
 
 - [x] **5.2b · Compatibilidad PF2e: diseño del adaptador** (M · Dep.: 5.2a). Interfaz común para tiradas, recursos, descansos, actividades, estados y plantillas. **Pausa:** el autor aprueba el diseño antes de seguir. *Diseño escrito el 4-nov-2026 (docs/PF2E_ADAPTADOR.md); el autor aprobó las propuestas A a H ese mismo día, con matices en E, F y G.*
 
-- [ ] **5.2c · Compatibilidad PF2e: refactor del lado dnd5e** (empezada el 4-nov-2026 en 3.19: capa scripts/sistema/ y mercader.js y combate-tactico.js ya pasan por ella; en 3.20, verbe.js y las heridas y los descansos de main.js; en 3.21, el resto de main.js; en 3.22, la Mesa, el azar, las reliquias y el combate táctico, con lo que todas las lecturas simples pasan por la capa; en 3.23, los ganchos dnd5e.* con nombres de Ecos; faltan las traducciones de la tabla (cambiosDeEfecto, datosTecnica, areaDeTecnica, muerte); avance en docs/PF2E_ADAPTADOR.md) (M, repetir por archivo · Dep.: 5.2b). Mover lo específico de dnd5e detrás del adaptador sin cambiar el comportamiento; las pruebas deben seguir en verde.
+- [ ] **5.2c · Compatibilidad PF2e: refactor del lado dnd5e** **(PAUSADA — no ejecutar hasta que el autor reactive PF2e)** (empezada el 4-nov-2026 en 3.19: capa scripts/sistema/ y mercader.js y combate-tactico.js ya pasan por ella; en 3.20, verbe.js y las heridas y los descansos de main.js; en 3.21, el resto de main.js; en 3.22, la Mesa, el azar, las reliquias y el combate táctico, con lo que todas las lecturas simples pasan por la capa; en 3.23, los ganchos dnd5e.* con nombres de Ecos; faltan las traducciones de la tabla (cambiosDeEfecto, datosTecnica, areaDeTecnica, muerte); avance en docs/PF2E_ADAPTADOR.md) (M, repetir por archivo · Dep.: 5.2b). Mover lo específico de dnd5e detrás del adaptador sin cambiar el comportamiento; las pruebas deben seguir en verde.
 
-- [ ] **5.2d · Compatibilidad PF2e: adaptador PF2e** (M, repetir por área · Dep.: 5.2c). Reserva de Verbe como recurso propio, técnicas como acciones o hechizos de PF2e, estados y tiradas.
+- [ ] **5.2d · Compatibilidad PF2e: adaptador PF2e** **(PAUSADA — no ejecutar hasta que el autor reactive PF2e)** (M, repetir por área · Dep.: 5.2c). Reserva de Verbe como recurso propio, técnicas como acciones o hechizos de PF2e, estados y tiradas.
 
-- [ ] **5.2e · Compatibilidad PF2e: prueba en «Esperanza Oculta»** (S · Dep.: 5.2d). Tarea de Mundo.
+- [ ] **5.2e · Compatibilidad PF2e: prueba en «Esperanza Oculta»** **(PAUSADA — tarea del mundo; no ejecutar hasta que el autor reactive PF2e)** (S · Dep.: 5.2d). Tarea de Mundo.
 
 - [ ] **5.3 · R · Publicar v4.0.0** (S · Dep.: 5.1 y 5.2).
 
