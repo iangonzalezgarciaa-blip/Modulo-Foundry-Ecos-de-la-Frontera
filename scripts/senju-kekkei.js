@@ -1,6 +1,6 @@
 /** Kekkei Genkai Senju: Mokuton (Madera), Agua + Tierra, asociado a Maethra. */
 export const SENJU_PROGRESION = {
-  nombre:"Mokuton · Madera", origen:["agua","tierra"], dios:"maethra", eco:"verde",
+  nombre:"Mokuton · Madera", origen:["agua","tierra"], deidadAsociada:"maethra", eco:"verde",
   grados:{
     0:["sangre-senju-semilla"],1:["sangre-senju-muro-corteza"],2:["sangre-senju-raices-presa"],
     3:["madera-estacas","madera-casa","sello-madera-raices"],4:["sangre-senju-lianas","madera-muro"],5:["sello-madera-prision","forma-clon-madera"],
