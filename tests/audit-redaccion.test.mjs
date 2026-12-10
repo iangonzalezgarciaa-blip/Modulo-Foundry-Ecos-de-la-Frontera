@@ -38,6 +38,23 @@ test('la auditoría editorial cubre las 953 técnicas reales, incluidas las cuat
   assert.equal(informe.sinAlertas + informe.conAlertas, 953, 'todas las técnicas tienen una fila de auditoría');
 });
 
+test('3.89 · los límites de blancos de cuatro técnicas coinciden con lo que prometen sus textos', () => {
+  const D = readCatalog();
+  const casos = [
+    ['pacto-lechuzas', 3, /tú y hasta tres criaturas/i],
+    ['familia-voz-mente', 4, /hasta cuatro criaturas/i],
+    ['sangre-cendra-horno', 6, /hasta seis criaturas/i],
+    ['hilo-ultimo-titiritero', 3, /atas hasta tres criaturas/i]
+  ];
+  for (const [id, cantidad, texto] of casos) {
+    const t = D.tecnicas.find(x => x.id === id);
+    assert.ok(t, `existe la técnica ${id}`);
+    assert.equal(t.item.system.target.affects.count, String(cantidad), `${id}: límite nativo de blancos`);
+    assert.equal(t.blancos, cantidad, `${id}: límite declarado en el catálogo`);
+    assert.match(t.texto, texto, `${id}: el texto explica el mismo máximo`);
+  }
+});
+
 test('una distancia explícita en pies sigue siendo precisa tras convertir 3 m a 10 ft', () => {
   const texto = aPiesTexto('Con el rollo, llega 3 m más lejos y la dificultad para soltarse sube 1.');
   assert.equal(texto, 'Con el rollo, llega 10 ft más lejos y la dificultad para soltarse sube 1.');
