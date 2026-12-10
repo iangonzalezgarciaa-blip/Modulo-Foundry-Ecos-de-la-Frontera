@@ -18,6 +18,7 @@ import {datosTarjeta,tarjetaHTML as tarjetaAccionHTML,frases} from "./accion-est
 import { tecnicaChocable, AYUDA_CHOQUE, PASOS_CHOQUE, reaccionDefensiva, conjuroChocable, naturalezaConjuro } from "./verbe-clash.js";
 import { donDivino, asegurarNotaPanteon } from "./verbe-divinity.js";
 import { VERSION_SHINOBI, accesoShinobi, dividirReserva, depositoReserva } from "./verbe-shinobi.js";
+import { asegurarHerenciaSenju } from "./linajes-shinobi.js";
 import { FORMULARIO_UNIVERSAL, validarUniversal } from "./verbe-authoring.js";
 import { plantillaEnEscena } from "./verbe-plantillas.js";
 import { objetivosMensaje, filtrarObjetivosMensaje, consumoMensaje, duracionFinita, quitar, marcarInicio } from "./compat.js";
@@ -5547,6 +5548,7 @@ Hooks.once("ready", async () => {
   try {
     D = await cargarDatos();
     if (!D) return console.warn(`${MOD} | capa V: no encuentro sus datos`);
+    asegurarHerenciaSenju(D);
     aplicarNombresMundo(D, nombresDelMundo());
     prepararDatos327(D);
     BASE = { tecnicas: D.tecnicas, dotes: D.dotes };

@@ -1276,3 +1276,31 @@ a.ecos-estado-link:hover { color: #b8862b; text-decoration-style: solid; }
 .ecos-unidades-tracker button { min-height: 25px; padding: 2px 7px; font-size: .85em; }
 .ecos-unidades-form label { display: block; margin: 8px 0; }
 .ecos-unidades-form input, .ecos-unidades-form select { display: block; width: 100%; margin-top: 3px; }
+
+
+/* Moneda Antigua · interruptor para repetir los PG al subir de nivel */
+.ecos-soul-hitdice-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 2px 4px;
+  padding: 2px 7px;
+  border: 1px solid rgba(180, 155, 98, .55);
+  border-radius: 5px;
+  background: rgba(90, 90, 90, .16);
+  color: inherit;
+  font-size: .75em;
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ecos-soul-hitdice-toggle.activo {
+  border-color: #c9a227;
+  background: rgba(201, 162, 39, .18);
+  color: #e2c66e;
+}
+.ecos-soul-hitdice-toggle:focus-visible {
+  outline: 2px solid #d6c18a;
+  outline-offset: 2px;
+}
+.ecos-soul-hitdice-toggle:disabled { opacity: .6; cursor: progress; }
