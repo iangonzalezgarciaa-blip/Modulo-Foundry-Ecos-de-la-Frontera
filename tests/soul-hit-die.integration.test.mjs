@@ -4,7 +4,8 @@ import { resetEnvironment } from "./helpers/foundry.mjs";
 import {
   instalarPreguntaDadoVidaSoul,
   ponerToggleDadoVidaSoul,
-  registrarMonedaAntigua
+  registrarMonedaAntigua,
+  debePreguntarSalvacionMuerte
 } from "../scripts/soul-hit-die.js";
 
 const MOD = "ecos-frontera";
@@ -37,7 +38,7 @@ function prepararActor({ type = "character", pj = true, active = true, coins = 1
       this.pj = pj;
       this.coins = coins;
       this.isOwner = true;
-      this.flags = { [MOD]: { soulHitDiePrompt: active } };
+      this.flags = { [MOD]: { soulAutoReroll: active } };
       this.roll = roll;
       this.originalCalls = 0;
       this.originalOptions = null;
@@ -132,9 +133,8 @@ test("rechazar conserva el resultado original y no gasta moneda", async () => {
   assert.equal(x.refunds.length, 0);
 });
 
-test("no pregunta si el PJ no tiene activado el interruptor, no es PJ, es PNJ o no tiene monedas", async () => {
+test("no pregunta por la subida de nivel de PNJ ni si no hay monedas", async () => {
   const casos = [
-    { active: false, pj: true, type: "character", coins: 1 },
     { active: true, pj: false, type: "character", coins: 1 },
     { active: true, pj: true, type: "npc", coins: 1 },
     { active: true, pj: true, type: "character", coins: 0 }
@@ -224,18 +224,18 @@ test("el interruptor de la hoja muestra el estado, alterna el flag y no duplica 
   const button = root.button;
   assert.ok(button);
   assert.equal(button.type, "button");
-  assert.equal(button.span.textContent, "Repetir PG: No");
+  assert.equal(button.span.textContent, "Repetir d20: No");
   assert.equal(button.attributes["aria-pressed"], "false");
   assert.equal(button.classList.contains("activo"), false);
   await button.listeners.click({ preventDefault() {}, stopPropagation() {} });
-  assert.equal(actor.getFlag(MOD, "soulHitDiePrompt"), true);
-  assert.equal(button.span.textContent, "Repetir PG: Sí");
+  assert.equal(actor.getFlag(MOD, "soulAutoReroll"), true);
+  assert.equal(button.span.textContent, "Repetir d20: Sí");
   assert.equal(button.attributes["aria-pressed"], "true");
   assert.equal(button.classList.contains("activo"), true);
   assert.match(button.dataset.tooltip, /No consume monedas sin confirmación/);
   await button.listeners.click({ preventDefault() {}, stopPropagation() {} });
-  assert.equal(actor.getFlag(MOD, "soulHitDiePrompt"), false);
-  assert.equal(button.span.textContent, "Repetir PG: No");
+  assert.equal(actor.getFlag(MOD, "soulAutoReroll"), false);
+  assert.equal(button.span.textContent, "Repetir d20: No");
   assert.equal(ponerToggleDadoVidaSoul({ app: { document: actor, element: root }, MOD }), true);
   assert.equal(root.added, 1);
 });
@@ -249,4 +249,27 @@ test("el interruptor no aparece para PNJ ni cuando la ficha no contiene el campo
   assert.equal(ponerToggleDadoVidaSoul({ app: { document: actor, element: root }, MOD }), false);
   const pj = { type: "character", isOwner: true };
   assert.equal(ponerToggleDadoVidaSoul({ app: { document: pj, element: root }, MOD }), false);
+});
+
+
+test("la subida de nivel pregunta incluso con el interruptor d20 apagado", async () => {
+  const repetida = new FakeRoll(3);
+  const inicial = new FakeRoll(8, repetida);
+  const x = prepararActor({ active: false, roll: inicial, prompt: async () => true });
+  const result = await x.actor.rollClassHitPoints(itemClase);
+  assert.equal(x.asks.length, 1);
+  assert.equal(result, repetida);
+  assert.equal(x.actor.coins, 0);
+});
+
+
+test("la salvación de muerte usa su tarjeta nativa para ofrecer reroll voluntario sin duplicar el contador", () => {
+  const base = { tipoActor: "character", esPJ: true, monedas: 1, tarjeta: true, usada: false };
+  assert.equal(debePreguntarSalvacionMuerte({ ...base, auto: false, pifia: true }), true);
+  assert.equal(debePreguntarSalvacionMuerte({ ...base, auto: false, pifia: false }), false);
+  assert.equal(debePreguntarSalvacionMuerte({ ...base, auto: true, pifia: false }), true);
+  assert.equal(debePreguntarSalvacionMuerte({ ...base, auto: true, usada: true }), false);
+  assert.equal(debePreguntarSalvacionMuerte({ ...base, auto: true, monedas: 0 }), false);
+  assert.equal(debePreguntarSalvacionMuerte({ ...base, auto: true, esPJ: false }), false);
+  assert.equal(debePreguntarSalvacionMuerte({ ...base, auto: true, tipoActor: "npc" }), false);
 });

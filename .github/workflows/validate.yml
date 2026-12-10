@@ -1,7 +1,11 @@
 name: Validar módulo
 on: [push, pull_request]
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: validar-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -11,6 +15,32 @@ jobs:
         with:
           node-version: '22'
       - run: npm run catalog:expand
+      - name: Guardar temporalmente los artefactos regenerados para auditoría
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: catalogo-generado
+          path: |
+            data/verbe.txt
+            data/reliquias.txt
+            docs/REPERTORIO_SHINOBI.json
+            docs/REPERTORIO_3.0.md
+            docs/DOTES_Y_OBTENCION.json
+            docs/PANTEON_3.2.md
+            docs/RELIQUIAS_3.2.md
+            docs/IDENTIDAD_NIMERIOS_3.3.md
+            docs/MEMORIA_NIMERIOS_3.4.md
+          if-no-files-found: error
+      - name: Versionar catálogos y documentos generados
+        if: github.ref != 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/verbe.txt data/reliquias.txt docs/REPERTORIO_SHINOBI.json docs/REPERTORIO_3.0.md docs/DOTES_Y_OBTENCION.json docs/PANTEON_3.2.md docs/RELIQUIAS_3.2.md docs/IDENTIDAD_NIMERIOS_3.3.md docs/MEMORIA_NIMERIOS_3.4.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: regenerate catalogs and repertoire"
+            git push
+          fi
       - run: git diff --exit-code -- data/verbe.txt data/reliquias.txt docs/REPERTORIO_SHINOBI.json docs/REPERTORIO_3.0.md docs/DOTES_Y_OBTENCION.json docs/PANTEON_3.2.md docs/RELIQUIAS_3.2.md docs/IDENTIDAD_NIMERIOS_3.3.md docs/MEMORIA_NIMERIOS_3.4.md
       - run: npm test
       - run: npm run test:pf2e
@@ -21,6 +51,16 @@ jobs:
       - run: npm run audit:text
       - run: npm run audit:balance
       - run: npm run audit:scene-use
+      - name: Versionar informes regenerados por auditorías y vistas
+        if: github.ref != 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/AUDITORIA_3.1.md docs/COBERTURA_CATALOGO.md docs/PRUEBAS_REALES_3.4.md docs/preview/mesa.html docs/AUDITORIA_TEXTUAL_3.91.0.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: regenerate audit reports and mesa preview"
+            git push
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: auditoria-usos-en-escena
