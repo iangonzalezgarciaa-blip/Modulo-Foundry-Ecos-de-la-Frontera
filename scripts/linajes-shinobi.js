@@ -28,13 +28,13 @@ export function asegurarHerenciaSenju(catalogo) {
     linaje = {
       id: "senju", nombre: "Sangre Senju", alias: "Senju", real: "Senju",
       req: "Senju", herencia: "Senju", shinobi: true,
-      nats: ["madera"], dios: "maethra", kekkeiGenkai: "mokuton"
+      nats: ["madera"], deidadAsociada: "maethra", kekkeiGenkai: "mokuton"
     };
     catalogo.linajes.push(linaje);
   } else {
     Object.assign(linaje, {
       req: "Senju", herencia: "Senju", alias: linaje.alias ?? "Senju",
-      familia: "senju", shinobi: true, dios: "maethra", kekkeiGenkai: "mokuton",
+      familia: "senju", shinobi: true, deidadAsociada: "maethra", kekkeiGenkai: "mokuton",
       nats: [...new Set([...(linaje.nats ?? []), "madera"])]
     });
   }
@@ -49,7 +49,7 @@ export function asegurarHerenciaSenju(catalogo) {
   catalogo.combos.madera.de = ["agua", "tierra"];
 
   const herencia = {
-    nombre: "Senju", sangre: "senju", tipo: "clan", dios: "maethra", eco: "verde",
+    nombre: "Senju", sangre: "senju", tipo: "clan", deidadAsociada: "maethra", eco: "verde",
     kekkeiGenkai: SENJU_PROGRESION.nombre, progresion: SENJU_PROGRESION.grados,
     rasgo: "Herencia mortal del clan Senju. Su fuerza vital, resistencia y vínculo con el crecimiento se asocian en Nimerios a Maethra, Primigenia de la vida y los bosques. No es sangre divina ni concede por sí sola los dones primordiales.",
     despertar: "Despierta Mokuton (Madera), combinación hereditaria de Agua y Tierra. La pertenencia al clan no concede por sí sola las técnicas de grado 0–11: se aprenden y compran de acuerdo con su progresión. El Modo Sabio requiere entrenamiento aparte; las culminaciones de Hashirama requieren sus propios requisitos. El Señor Verde es un sueño de Maethra ligado a la savia, no el antepasado de los Senju."
