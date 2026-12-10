@@ -859,7 +859,7 @@ export const combosDe = actor => new Set(estado(actor)?.combos ?? []);
 
 function contextoShinobi(actor) {
   const activas=(actor?.effects??[]).filter(e=>!e.disabled).map(e=>e.getFlag(MOD,F)).filter(Boolean);
-  return {etiquetas:D?.etiquetas??{},estado:estado(actor)??{},linaje:linajeDe(actor)?.id,familiasSangre:[familiaDeSangre(D?.linajes,estado(actor)?.linaje,estado(actor)?.fuerza)].filter(Boolean),nivel:nivelDe(actor),rangoSangre:rangoDon(actor,"sangre"),herencia:herenciaDe(actor)?.req,cerrojoActivo:Math.max(0,...activas.map(e=>Number(e.cerrojo)||0)),
+  return {etiquetas:D?.etiquetas??{},estado:estado(actor)??{},linaje:linajeDe(actor)?.id,familiasSangre:[familiaDeSangre(D?.linajes,estado(actor)?.linaje,estado(actor)?.fuerza)].filter(Boolean),nivel:nivelDe(actor),rangoSangre:rangoDon(actor,"sangre"),herencia:herenciaDe(actor)?.req,naturalezas:[...natsDe(actor)],cerrojoActivo:Math.max(0,...activas.map(e=>Number(e.cerrojo)||0)),
     ojosAbiertos:activas.map(e=>e.ojo).filter(Boolean),modos:activas.flatMap(e=>[e.modo,...(e.modosConcedidos??[])]).filter(Boolean),
     limiteDesgaste:6+sumaEf(actor,ef=>ef.desgasteExtra),artefactos:(actor?.items??[]).filter(i=>i.system?.equipped).map(i=>i.getFlag(MOD,F)?.artefacto).filter(Boolean)};
 }
@@ -914,10 +914,14 @@ export function concederShinobi(actor,campo,valor,extra=null) {
         historial:hist(e,nueva?`Familia de nacimiento: ${FAMILIAS[nueva].nombre}`:"Sin familia de nacimiento")});
     }else if(campo==='tradicion'){
       const t=D.tradicionesShinobi?.find(t=>t.id===valor);if(!t)return false;
-      const tiene=e.tradiciones?.includes(valor);await guardar(actor,{tradiciones:tiene?e.tradiciones.filter(x=>x!==valor):[...(e.tradiciones??[]),valor],...(!tiene&&t.pacto?{pactos:[...new Set([...(e.pactos??[]),t.pacto])]}:{})});
+      const tiene=e.tradiciones?.includes(valor);
+      if(valor==='jinton'&&!tiene&&!['tierra','viento','fuego'].every(n=>natsDe(actor).has(n)))return rechazar('Jinton requiere dominar Tierra, Viento y Fuego antes de recibir la tradición.');
+      await guardar(actor,{tradiciones:tiene?e.tradiciones.filter(x=>x!==valor):[...(e.tradiciones??[]),valor],...(!tiene&&t.pacto?{pactos:[...new Set([...(e.pactos??[]),t.pacto])]}:{})});
     }else if(campo==='hito'){
       if(!D.hitosShinobi?.some(h=>h.id===valor))return false;
-      await guardar(actor,{hitosShinobi:e.hitosShinobi?.includes(valor)?e.hitosShinobi.filter(x=>x!==valor):[...(e.hitosShinobi??[]),valor]});
+      const tiene=(e.hitosShinobi??[]).includes(valor);
+      if(valor==='jinton-maestro'&&!tiene&&(!(e.tradiciones??[]).includes('jinton')||!['tierra','viento','fuego'].every(n=>natsDe(actor).has(n))))return rechazar('Jinton exige la tradición y el dominio de Tierra, Viento y Fuego.');
+      await guardar(actor,{hitosShinobi:tiene?e.hitosShinobi.filter(x=>x!==valor):[...(e.hitosShinobi??[]),valor]});
     }else if(campo==='vasija'){
       if(valor&&!D.bestiasShinobi?.some(b=>b.id===valor))return false;
       await guardar(actor,{vasija:{bestia:valor||null,vinculo:Math.clamp(Number(extra)||1,1,3)}});
@@ -3340,6 +3344,9 @@ export async function despertarOjo(actor, ojo, etapa, trasplante = false) {
   const m = D.miradas.find(x => x.id === ojo);
   if (!m || !Number.isInteger(etapa) || etapa<1 || etapa>m.etapas.length) return rechazar("La etapa de Mirada no existe.");
   if (nivelDe(actor)<(m.niveles?.[etapa-1]||1)) return rechazar(`Esta etapa pide nivel ${m.niveles[etapa-1]}.`);
+  const requisitosEtapa=m.requisitosEtapa?.[etapa];
+  if(requisitosEtapa?.ojo&&(Number(e.miradas?.[requisitosEtapa.ojo.id])||0)<requisitosEtapa.ojo.etapa)return rechazar(`Esta etapa requiere primero ${D.miradas.find(x=>x.id===requisitosEtapa.ojo.id)?.alias??D.miradas.find(x=>x.id===requisitosEtapa.ojo.id)?.nombre??requisitosEtapa.ojo.id} en etapa ${requisitosEtapa.ojo.etapa}.`);
+  if(requisitosEtapa?.hito&&!(e.hitosShinobi??[]).includes(requisitosEtapa.hito))return rechazar(`Esta etapa requiere el hito «${D.hitosShinobi?.find(x=>x.id===requisitosEtapa.hito)?.nombre??requisitosEtapa.hito}», concedido por el DM.`);
   const antes = Number(e.miradas?.[ojo]) || 0;
   if (etapa <= antes) return rechazar(`Ya tiene ese ojo en la etapa ${antes}.`);
   const yaTrasplante = (e.trasplantes ?? []).includes(ojo);
