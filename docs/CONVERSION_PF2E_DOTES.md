@@ -11,7 +11,7 @@ Pedido del autor (12-nov-2026): traer de PF2e lo **nuevo** (lo que D&D ya tiene 
 | Herencias | 334 | De cada especie y versátiles. |
 | Objetos | 5 723 | Venenos por etapas, alquímicos, pociones y elixires, consumibles, armas, armaduras y escudos, equipo y objetos mágicos, tesoros y contenedores. Se omiten 190 que D&D ya tiene. |
 
-**Nivelación de dotes — adaptador v2:** no se convierten de forma literal las acciones de PF2e a la economía de D&D. Las activaciones de 1, 2 o 3 acciones se presentan como una **Acción de D&D** rediseñada; las reacciones conservan la Reacción; las gratuitas quedan como acción especial con confirmación del DM. «Maestro» y «legendario» de PF2e se interpretan, como máximo, como Pericia de D&D, sin inventar umbrales de nivel 7 o 15. Las habilidades sin equivalencia clara (Lore, Society, Occultism, Thievery y Crafting) quedan para confirmación del DM, no se asignan silenciosamente a otra habilidad.
+**Nivelación de dotes — adaptador v2:** no se convierten de forma literal las acciones de PF2e a la economía de D&D. Las activaciones de 1, 2 o 3 acciones se presentan como una **Acción de D&D** rediseñada; las reacciones conservan la Reacción; las gratuitas quedan como acción especial con confirmación del DM. «Maestro» y «legendario» de PF2e se interpretan, como máximo, como Pericia de D&D, sin inventar umbrales de nivel 7 o 15. Diplomacy se aproxima a Persuasión, pero se marca para confirmación del DM. Las habilidades sin equivalencia clara (Lore, Society, Occultism, Thievery y Crafting) quedan para confirmación del DM, no se asignan silenciosamente a otra habilidad.
 
 Las frecuencias diarias se registran con Descanso Largo y las que son por turno con recuperación por turno. Las ventanas de minutos u horas no se convierten en Descanso Corto: Foundry lleva el gasto, pero la recuperación es manual. Las condiciones PF2e con valor numérico (Torpe, Debilitado, Indispuesto, Ralentizado, Drenado, etc.) conservan su identidad y escala en el texto; no se convierten automáticamente en Desventaja, Envenenado, Agotamiento o Aturdido de D&D. También se elimina la regla general de éxito/fallo crítico por ±10; D&D usa sus propias reglas de pruebas, salvaciones y críticos. «Alzar un escudo» no suma otro +2 a la CA porque el escudo de D&D ya concede su bonificador mientras se lleva.
 
@@ -32,6 +32,24 @@ npm run test:pf2e
 npm run check
 ```
 `npm run test:pf2e` prueba el conversor con casos sintéticos; no necesita incluir ni publicar el texto de Paizo. Los tests generales de Foundry siguen siendo pruebas de código, no sustituyen la comprobación final en una hoja real.
+
+**Comprobación en Foundry (consola del DM):** después de regenerar e importar:
+```js
+const pack = game.packs.get("world.ecos-dotes-pf2e");
+if (!pack) throw new Error("No existe world.ecos-dotes-pf2e");
+const docs = await pack.getDocuments();
+const cuenta = { total: docs.length, automatica: 0, parcial: 0, manual: 0, sinMarca: 0, efectosTransferibles: 0 };
+for (const d of docs) {
+  const a = d.flags?.["ecos-frontera"]?.pf2e?.adaptacion;
+  if (a?.estado === "automatica") cuenta.automatica++;
+  else if (a?.estado === "parcial") cuenta.parcial++;
+  else if (a?.estado === "manual") cuenta.manual++;
+  else cuenta.sinMarca++;
+  cuenta.efectosTransferibles += d.effects?.filter(e => e.transfer && !e.disabled).length ?? 0;
+}
+console.table(cuenta);
+```
+Guarda el resultado de `console.table` y pégamelo para auditar cuántas dotes quedaron realmente automatizadas, parciales y manuales en el catálogo de tu instalación.
 
 Objetos: el resto de la conversión de armas, armaduras, precios y venenos mantiene sus reglas anteriores; esta revisión v2 se centra en dotes.
 
