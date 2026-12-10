@@ -1,7 +1,7 @@
 /** Requisitos explícitos del repertorio shinobi. No depende de Foundry. */
 import {accesoDivino} from "./verbe-divinity.js";
 import { esFamilia, FAMILIAS } from "./verbe-327.js";
-export const VERSION_SHINOBI = 1;
+export const VERSION_SHINOBI = 2;
 export function accesoShinobi(meta, contexto, usar = false) {
   const a = meta.acceso ?? {}, e = contexto.estado ?? {};
   const etiqueta=id=>contexto.etiquetas?.[id]??String(id).replaceAll("-"," ");
@@ -9,6 +9,10 @@ export function accesoShinobi(meta, contexto, usar = false) {
   if (a.tradicion && !(e.tradiciones ?? []).includes(a.tradicion) && !(contexto.familiasSangre ?? []).includes(a.tradicion)) return { ok:false, familia: esFamilia(a.tradicion), motivo: esFamilia(a.tradicion) ? `Arte de familia (${FAMILIAS[a.tradicion].nombre}): solo la aprende quien nació en esa familia.` : `Pide la tradición ${etiqueta(a.tradicion)}, concedida por el DM.` };
   const herencias = [...new Set([...(a.herencias ?? []), ...(a.herencia ? [a.herencia] : [])])];
   if (herencias.length && !herencias.includes(contexto.herencia)) return { ok:false, motivo:`Pide una de estas herencias: ${herencias.join(" o ")}.` };
+  const naturalezasRequeridas = [...new Set(a.naturalezas ?? [])];
+  const naturalezasConocidas = new Set(contexto.naturalezas ?? e.nats ?? []);
+  const naturalezasFaltantes = naturalezasRequeridas.filter(n => !naturalezasConocidas.has(n));
+  if (naturalezasFaltantes.length) return { ok:false, motivo:`Requiere dominar estas naturalezas: ${naturalezasFaltantes.join(", ")}.` };
   if (a.ojo && (Number(e.miradas?.[a.ojo.id]) || 0) < a.ojo.etapa) return { ok:false, motivo:`Pide ${etiqueta(a.ojo.id)}, etapa ${a.ojo.etapa}.` };
   if (a.hito && !(e.hitosShinobi ?? []).includes(a.hito)) return { ok:false, motivo:`Pide el hito de historia «${etiqueta(a.hito)}».` };
   if (a.vasija && !e.vasija?.bestia) return { ok:false, motivo:"Pide una bestia vinculada por el DM." };
