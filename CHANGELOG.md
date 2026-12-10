@@ -1,3 +1,10 @@
+## 3.90.0 — 2026-12-10
+
+- **Adaptador PF2e→D&D 5e, exportación local v3 y motor runtime v4:** las reglas de adaptación se recalculan al importar los compendios. Una nueva versión del módulo puede mejorar dotes ya exportadas sin editar ni regenerar los JSON locales.
+- Se automatizan solo reglas pasivas inequívocas: bonificadores no tipados, competencia/pericia de habilidades, velocidades, vuelo igual a la velocidad a pie, PG adicionales por nivel, sentidos con alcance explícito, tamaño e inmunidades de condición compatibles. Las aproximaciones se marcan como parciales; las reglas contextuales o no equivalentes siguen pendientes.
+- El motor selecciona rutas Active Effect compatibles con dnd5e 5.2.x, 6.0.x y 6.1+. Se separan la versión del formato JSON local y la versión del motor runtime para forzar reimportaciones sin reconvertir los packs.
+- **Auditoría local real:** snapshot de 2.874 dotes generado desde la instalación PF2e del autor y resumen de mecánicas detectadas. Los textos originales de Paizo permanecen fuera del repositorio; `.gitignore` protege las exportaciones locales.
+- Se añaden pruebas unitarias JavaScript para las reglas runtime, la idempotencia, las rutas por versión y las mecánicas que deben quedar manuales. La automatización parcial no certifica compatibilidad completa: sigue pendiente la revisión individual y la prueba dentro de Foundry.
 ## 3.89.0 — 2026-12-06
 
 - **Auditoría completa de las 235 técnicas originales de grado 0 y 1:** se reescribieron efectos confusos, se aclararon disparadores, salvaciones, alcance, duración, límites, concentración y mejoras. Las tarjetas de elección muestran ahora el efecto completo y las etiquetas de requisitos visibles para el jugador.
