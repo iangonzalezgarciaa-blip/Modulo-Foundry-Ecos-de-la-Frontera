@@ -17,7 +17,7 @@ test('el inicio avanza por elecciones y técnicas conocidas, también si fueron 
   assert.match(html, /Hay ramas que todavía están ocultas/);
   assert.match(html, /2 Trazos/); assert.match(html, /2 días buenos/); assert.match(html, /Control del Verbe CD 13/);
   assert.match(html, /Pulso/); assert.match(html, /Control fino/); assert.match(html, /Mirada/);
-  assert.match(html, /Sangre/); assert.match(html, /Pacto/); assert.match(html, /Vasija/);
+  assert.match(html, /Sangre/); assert.match(html, /herencia o uno de los hitos de historia/); assert.match(html, /Pacto/); assert.match(html, /Vasija/);
   assert.match(html, /Aprendiz permite 1 rama, Practicante 2, Iniciado 4/);
   V.estado(a).nats = ['fuego'];
   html = await panel(a)._renderHTML(); assert.match(html, /¿Cómo quieres usar tu poder\?/);
