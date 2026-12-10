@@ -1,3 +1,6 @@
+## 3.91.9 — 2026-12-10
+
+- Actualización automática de Ecos desde main (cef4f81): feat(combat): balancear y filtrar reacciones universales. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.91.8 — 2026-12-10
 
 - Actualización automática de Ecos desde main (081bf99): Automatizar Improvisación no entrenada en las skills. Consulta los commits incluidos para el detalle de los cambios.
