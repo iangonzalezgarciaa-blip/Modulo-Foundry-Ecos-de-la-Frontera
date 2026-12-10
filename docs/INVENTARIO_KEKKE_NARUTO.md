@@ -74,6 +74,8 @@ La categoría de Narutopedia consultada enumera 32 entradas. La siguiente tabla 
 
 El Jinton requiere una ficha Tōta propia que verifique los tres requisitos de naturaleza, progresión, técnicas y límites. No debe quedar escondido como una técnica de una sangre original de Nimerios ni confundirse con una combinación elemental corriente.
 
+**Matiz de diseño:** Mū y Ōnoki no son conocidos como parientes consanguíneos. Por eso el acceso al Jinton no se programará como «pertenece obligatoriamente a un clan»; tendrá un registro Tōta y requisitos especiales de aprendizaje/afinidad para Tierra, Viento y Fuego, con concesión del DM según la historia.
+
 ## Categorías relacionadas que no se deben mezclar
 
 - **Kekkei Mōra:** categoría superior y diferente. Rinne Sharingan y facultades de Kaguya clasificadas como Mōra se documentan aparte; no cuentan como una entrada Genkai/Tōta.
