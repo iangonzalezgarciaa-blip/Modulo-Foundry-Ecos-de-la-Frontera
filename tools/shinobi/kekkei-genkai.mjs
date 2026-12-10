@@ -111,9 +111,9 @@ export function registrarKekkeiGenkai(D){
       m.gradosKekkei=RANGOS_KEKKEI_GRADOS;
       if(x.id==="tensigan"&&x.stageOnly&&x.stage===4){
         m.etapas??=[];m.trazos??=[];m.niveles??=[];
-        const etapaNombre=x.id==="tensigan"?"Tenseigan · Ojo del Alba Interior":"Mangekyō Sharingan · despertar superior";
+        const etapaNombre="Tenseigan · Ojo del Alba Interior";
         if(!m.etapas.some(z=>String(z).includes(etapaNombre))){
-          m.etapas.push(etapaNombre);m.trazos.push(10);m.niveles.push(17);
+          m.etapas.push(etapaNombre);m.trazos.push(12);m.niveles.push(17);
         }
         if(x.id==="tensigan"){
           m.requisitosEtapa??={};
