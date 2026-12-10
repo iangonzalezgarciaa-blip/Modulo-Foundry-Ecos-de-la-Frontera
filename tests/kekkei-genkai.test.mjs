@@ -15,6 +15,7 @@ test("inventario exhaustivo: 32 Kekkei Genkai distintas, una Tōta y Mōra separ
   assert.deepEqual(KEKKEI_TOTA[0].naturalezas, ["tierra", "viento", "fuego"]);
   assert.equal(KEKKEI_MORA_RELACIONADA.length, 9);
   assert.equal(KEKKEI_MORA_RELACIONADA.every(x => x.categoria === "Kekkei Mōra" && x.excluirDeGenkai), true);
+  assert.equal(KEKKEI_MORA_RELACIONADA.some(x => D.linajes.some(l => KEKKEI_MORA_RELACIONADA.some(m => m.id === l.id))), false, "las facultades Mōra no crean linajes automáticos");
   assert.deepEqual(KEKKEI_MORA_RELACIONADA.map(x => x.id), [
     "all-killing-ash-bones", "amenominaka", "divine-deep-forest-emergence",
     "eighty-gods-vacuum-attack", "expansive-truthseeker-orb", "infinite-tsukuyomi",
