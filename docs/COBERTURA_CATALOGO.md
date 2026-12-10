@@ -1,11 +1,11 @@
-# Cobertura declarada del catálogo 3.90.4
+# Cobertura declarada del catálogo 3.91.0
 
 Generado con `npm run docs:catalog`. Inventario estático completo: no certifica que el texto de cada poder esté automatizado.
 
 Una actividad proporciona tiradas o una tarjeta; un efecto declarado aporta solo sus cambios y estados. La geometría, los objetivos válidos, las repeticiones de salvación, las decisiones narrativas y las reglas especiales requieren revisión en mesa salvo automatización explícita.
 
-El catálogo reúne **953 técnicas y 510 dotes**.
-La revisión editorial de grados 0–1 procesa **239 técnicas en 13 ramas** y ha reescrito **34 descripciones** con efectos o disparadores imprecisos. Hay **22 reacciones** de estos grados.
+El catálogo reúne **958 técnicas y 510 dotes**.
+La revisión editorial de grados 0–1 procesa **241 técnicas en 13 ramas** y ha reescrito **34 descripciones** con efectos o disparadores imprecisos. Hay **23 reacciones** de estos grados.
 
 | Rama | Técnicas | Solo utilidad, sin efectos | Reacciones de grado 0–1 |
 |---|---:|---:|---:|
@@ -19,7 +19,7 @@ La revisión editorial de grados 0–1 procesa **239 técnicas en 13 ramas** y h
 | Hilo | 71 | 17 | 1 |
 | Quietud | 55 | 29 | 1 |
 | Rastro | 56 | 46 | 2 |
-| Sangre | 88 | 32 | 4 |
+| Sangre | 93 | 33 | 5 |
 | Umbral | 40 | 30 | 1 |
 | Vasija | 51 | 20 | 1 |
 
@@ -976,6 +976,11 @@ La revisión editorial de grados 0–1 procesa **239 técnicas en 13 ramas** y h
 | `sangre-escape` | La sangre que llama | 1 | sangre | utility | 0 |
 | `umbral-escape` | Puerta corta | 1 | umbral | utility | 0 |
 | `vasija-escape` | Lo que llevas dentro corre | 1 | vasija | utility | 0 |
+| `sangre-senju-semilla` | Semilla del primer bosque | 0 | sangre | utility | 0 |
+| `sangre-senju-muro-corteza` | Muro de corteza fugaz | 1 | sangre | utility | 1 |
+| `sangre-senju-raices-presa` | Raíces de presa | 2 | sangre | save | 1 |
+| `sangre-senju-lianas` | Lianas del guardabosque | 4 | sangre | save | 1 |
+| `sangre-senju-bosque-profundo` | Bosque profundo de contención | 9 | sangre | save | 1 |
 | `sello-resguardo` | Sello de resguardo | 1 | sello | utility | 0 |
 | `pulso-amortiguador` | Pulso amortiguador | 1 | pulso | utility | 0 |
 | `umbral-paso-fugaz` | Paso fugaz | 1 | umbral | utility | 0 |

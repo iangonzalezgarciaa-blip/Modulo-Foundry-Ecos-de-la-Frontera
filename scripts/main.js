@@ -85,7 +85,7 @@ import { infoTirada, opcionesModo, modoDeMensaje, modoActual, modoNormal, modosN
 import { sistema } from "./sistema/index.js";
 import { etiquetasGenericas, esGenerico, planNombres } from "./nombres-tokens.js";
 import { sostenDeSangre } from "./sangre-sosten.js";
-import { instalarPreguntaDadoVidaSoul, ponerToggleDadoVidaSoul, registrarMonedaAntigua } from "./soul-hit-die.js";
+import { instalarPreguntaDadoVidaSoul, ponerToggleDadoVidaSoul, registrarMonedaAntigua, debePreguntarTiradaD20, debePreguntarSalvacionMuerte } from "./soul-hit-die.js";
 
 const MOD = "ecos-frontera";
 const RUTA = `modules/${MOD}`;
@@ -507,10 +507,10 @@ async function procesarActualizacion(actor, changes, options) {
     else if (salv.exito) L.push(`Éxito (${salv.total}) ${marcador}`);
     else if (salv.tresFallos) L.push(`${salv.pifia ? "1 natural, " : ""}fallo (${salv.total}): <b>tercer fallo</b>.`);
     else L.push(`${salv.pifia ? "1 natural: <b>dos fallos</b>" : "Fallo"} (${salv.total}) ${marcador}`);
-    if (!salv.exito) {
+    if (!salv.levanta) {
       datosTarjeta = {
         actorId: actor.id, antes: salv.antes, usados: salv.usados ?? [], secuela: null,
-        despues: { s: d.success ?? 0, f: d.failure ?? 0 }, pifia: !!salv.pifia
+        despues: { s: d.success ?? 0, f: d.failure ?? 0 }, pifia: !!salv.pifia, total: salv.total
       };
     }
   }
@@ -2040,14 +2040,31 @@ async function tirarOficio(actor, prueba, cd, extras, { ventaja = false, flavor 
   const config = { target: cd, rolls: [{ parts, data }] };
   if (ventaja) config.advantage = true;
   const dialog = { configure: false };
-  // sinSoul: la jornada tiene su propio aviso de Moneda Antigua (no se ofrece dos veces).
+  // sinSoul evita el aviso genérico duplicado: este flujo pregunta aquí, tras cada d20 de oficio.
   const message = { data: { flavor, flags: { [MOD]: { sinSoul: true } } } };
-  let rolls;
-  if (prueba.tipo === "skill") rolls = await sistema.tirarHabilidad(actor, prueba.k, config, dialog, message);
-  else if ((prueba.tipo === "tool") && prueba.tiene) rolls = await actor.rollToolCheck({ ...config, tool: prueba.k }, dialog, message);
-  else rolls = await sistema.tirarCaracteristica(actor, prueba.habil ?? prueba.k, config, dialog, message);
-  const roll = rolls?.[0];
+  const tirar = async sufijo => {
+    const msg = sufijo ? { data: { flavor: `${flavor} · ${sufijo}`, flags: { [MOD]: { sinSoul: true } } } } : message;
+    if (prueba.tipo === "skill") return await sistema.tirarHabilidad(actor, prueba.k, config, dialog, msg);
+    if ((prueba.tipo === "tool") && prueba.tiene) return await actor.rollToolCheck({ ...config, tool: prueba.k }, dialog, msg);
+    return await sistema.tirarCaracteristica(actor, prueba.habil ?? prueba.k, config, dialog, msg);
+  };
+  let roll = (await tirar(""))?.[0];
   if (!roll) return null;
+  // El modo voluntario pregunta incluso ante un éxito. Cada repetición vuelve a ser una tirada futura
+  // y vuelve a ofrecer la decisión; si no puede generarse, se devuelve la moneda y se conserva el resultado.
+  if (soulAutoReroll(actor) && esPJ(actor) && actor.isOwner) {
+    while (roll && soulCoins(actor) > 0) {
+      if (!(await ofrecerSoulCoin(actor, `Jornada de oficio (${prueba.etiqueta}): <b>${roll.total}</b> contra CD ${cd}. ¿Quieres gastar una Moneda Antigua para buscar otro resultado, aunque este ya sea un éxito?`))) break;
+      const antes = roll;
+      const otra = (await tirar("Moneda Antigua"))?.[0];
+      if (!otra) {
+        await anadirMonedaAntigua(actor, 1);
+        roll = antes;
+        break;
+      }
+      roll = otra;
+    }
+  }
   const nat = roll.d20?.total ?? roll.dice?.[0]?.total ?? 0;
   return { roll, total: roll.total, nat };
 }
@@ -2134,6 +2151,16 @@ async function visionSoul(actor) {
 async function tiradaConSoul(actor, tirar, que) {
   const cfg = { data: { flags: { [MOD]: { sinSoul: true } } } };
   let roll = (await tirar(cfg))?.[0];
+  const auto = soulAutoReroll(actor);
+  if (roll && esPJ(actor) && soulCoins(actor) > 0 && actor.isOwner && auto) {
+    const ok = await ofrecerSoulCoin(actor, `<b>${actor.name}</b> obtuvo <b>${roll.total}</b> en ${que}. ¿Quieres cambiar el resultado con una Moneda Antigua?`);
+    if (ok) {
+      const otra = (await tirar(cfg))?.[0];
+      if (otra) roll = otra;
+      else await anadirMonedaAntigua(actor, 1);
+    }
+    return roll;
+  }
   while (roll && esPJ(actor) && esUnoNatural(roll) && (soulCoins(actor) > 0) && actor.isOwner) {
     if (!(await ofrecerSoulCoin(actor, `<b>${actor.name}</b> saca un <b>1 natural</b> (${que}).`))) break;
     roll = (await tirar(cfg))?.[0] ?? roll;
@@ -2146,6 +2173,10 @@ function decideSoul(actor) {
   const jugador = game.users.find(u => u.active && !u.isGM && actor.testUserPermission(u, "OWNER"));
   return (jugador ?? game.users.activeGM ?? null)?.id === game.user.id;
 }
+function soulAutoReroll(actor) {
+  return actor?.getFlag?.(MOD, "soulAutoReroll") === true;
+}
+const esD20Roll = r => !!r && (r.dice ?? []).some(d => Number(d.faces) === 20);
 const esUnoNatural = r => !!r && (r.dice?.[0]?.faces === 20) && (r.isFumble === true);
 const TIPO_TIRADA = { attack: "ataque", save: "salvación", check: "prueba", skill: "prueba", tool: "prueba", ability: "prueba", concentration: "concentración", initiative: "iniciativa" };
 
@@ -2155,21 +2186,29 @@ const TIPO_TIRADA = { attack: "ataque", save: "salvación", check: "prueba", ski
  * en su propia tarjeta; la jornada de trabajo tiene su propio aviso.
  */
 async function soulPorUno(message) {
-  const f = message.flags ?? {};
-  if (f[MOD]?.sinSoul || f[MOD]?.soulDe) return;
-  const roll = (message.rolls ?? []).find(esUnoNatural);
-  if (!roll || roll.options?.[MOD]?.soulVisto) return;
+  const flags = message.flags ?? {};
+  if (flags[MOD]?.sinSoul || flags[MOD]?.soulDe) return;
   const tipo = infoTirada(message)?.tipo ?? "";
-  if (tipo === "death") return;
   const actor = ChatMessage.getSpeakerActor(message.speaker) ?? game.actors.get(message.speaker?.actor);
-  if (!esPJ(actor) || (soulCoins(actor) < 1) || !decideSoul(actor)) return;
-  const que = TIPO_TIRADA[tipo] ?? "tirada";
-  if (!(await ofrecerSoulCoin(actor, `<b>${actor.name}</b> saca un <b>1 natural</b> (${que}).`))) return;
+  if (!esPJ(actor) || soulCoins(actor) < 1 || !decideSoul(actor)) return;
+  const auto = soulAutoReroll(actor);
+  const roll = (message.rolls ?? []).find(r => debePreguntarTiradaD20({
+    tipoActor: actor.type, esPJ: true, activado: auto, monedas: soulCoins(actor),
+    esD20: esD20Roll(r), unoNatural: esUnoNatural(r)
+  }));
+  if (!roll || roll.options?.[MOD]?.soulVisto || tipo === "death") return;
+  const que = TIPO_TIRADA[tipo] ?? (tipo === "death" ? "salvación de muerte" : "tirada");
+  const antes = roll.total;
+  const texto = auto
+    ? "<b>" + actor.name + "</b> obtuvo <b>" + antes + "</b> en su " + que + ". ¿Quieres gastar una Moneda Antigua para repetirla? Puedes buscar otro resultado aunque este no haya fallado."
+    : "<b>" + actor.name + "</b> saca un <b>1 natural</b> (" + que + ").";
+  if (!(await ofrecerSoulCoin(actor, texto))) return;
   const nueva = await roll.reroll();
+  foundry.utils.setProperty(nueva, "options." + MOD, { soulVisto: true, sinSoul: true });
   const modo = modoDeMensaje(message);
   await nueva.toMessage({
     speaker: message.speaker,
-    flavor: `${message.flavor ? `${message.flavor} · ` : ""}<b>Repetida con una Moneda Antigua</b> (antes: 1 natural). Vale esta.`,
+    flavor: (message.flavor ? message.flavor + " · " : "") + "<b>Repetida con una Moneda Antigua</b> (antes: " + antes + "). Vale esta.",
     flags: { [MOD]: { soulDe: message.id } }
   }, opcionesModo(modo));
   if (tipo === "initiative") {
@@ -2179,19 +2218,29 @@ async function soulPorUno(message) {
 }
 Hooks.on("createChatMessage", message => {
   soulPorUno(message).catch(err => console.error(`${MOD} | Moneda Antigua`, err));
-  // Tarjeta de salvación de muerte con un 1 natural: el aviso Sí / No para el dueño.
+  // Salvación de muerte: conservar el flujo propio para revertir el contador y repetir con el mismo sistema.
   const t = message.flags?.[MOD]?.tarjeta;
-  if (!t?.pifia || t.usada) return;
+  if (!t) return;
   const actor = game.actors.get(t.actorId);
-  if (!actor || (soulCoins(actor) < 1) || !decideSoul(actor)) return;
+  if (!actor) return;
+  const auto = soulAutoReroll(actor);
+  if (!debePreguntarSalvacionMuerte({
+    tipoActor: actor.type, esPJ: esPJ(actor), auto, monedas: soulCoins(actor),
+    tarjeta: true, pifia: !!t.pifia, usada: !!t.usada
+  }) || !decideSoul(actor)) return;
   ofrecerSoulAMuerte(actor, message).catch(err => console.error(`${MOD} | Moneda Antigua`, err));
 });
 async function ofrecerSoulAMuerte(actor, message) {
   const { DialogV2 } = foundry.applications.api;
   const n = soulCoins(actor);
+  const datos = message.flags?.[MOD]?.tarjeta ?? {};
+  const auto = soulAutoReroll(actor);
+  const texto = auto
+    ? `<b>${actor.name}</b> obtuvo <b>${datos.total ?? (message.rolls ?? []).find(esD20Roll)?.total ?? "un resultado"}</b> en su salvación de muerte. ¿Gastas una Moneda Antigua para repetirla? Puedes buscar otro resultado aunque este no haya fallado.`
+    : `<b>${actor.name}</b> saca un <b>1 natural</b> en la salvación de muerte (dos fallos).`;
   const ok = await DialogV2.confirm({
     window: { title: "¿Usar una Moneda Antigua?", icon: "fa-solid fa-coins" },
-    content: `<div class="ecos-dialogo ecos-soul"><p><b>${actor.name}</b> saca un <b>1 natural</b> en la salvación de muerte (dos fallos).</p><p>Tienes <b>${plural(n, "Moneda Antigua", "Monedas Antiguas")}</b>. ¿Gastas una para repetir la tirada?</p></div>`,
+    content: `<div class="ecos-dialogo ecos-soul"><p>${texto}</p><p>Tienes <b>${plural(n, "Moneda Antigua", "Monedas Antiguas")}</b>.</p></div>`,
     yes: { label: "Sí", icon: "fa-solid fa-check" },
     no: { label: "No", icon: "fa-solid fa-xmark", default: true },
     rejectClose: false
@@ -2279,7 +2328,9 @@ Hooks.on("midi-qol.preCheckHits", async workflow => {
     const actor = workflow?.actor;
     if (!roll || roll.options?.[MOD]?.soulVisto || !esPJ(actor) || (soulCoins(actor) < 1)) return;
     const cas = [...(workflow.targets ?? [])].map(t => Number(t.actor?.system?.attributes?.ac?.value)).filter(Number.isFinite);
-    const motivo = motivoPausaMoneda(roll, { objetivo: cas.length ? Math.min(...cas) : null, modo: modoPausaMoneda() });
+    const motivo = soulAutoReroll(actor)
+      ? `obtuvo ${roll.total} en el ataque; puedes repetirlo aunque haya acertado`
+      : motivoPausaMoneda(roll, { objetivo: cas.length ? Math.min(...cas) : null, modo: modoPausaMoneda() });
     if (!motivo) return;
     foundry.utils.setProperty(roll, `options.${MOD}.soulVisto`, true);
     if (!(await preguntarSoul(actor, `<b>${actor.name}</b> ${motivo} (ataque${workflow.item ? ` con ${workflow.item.name}` : ""}).`))) return;
@@ -2304,7 +2355,9 @@ function engancharMidi() {
       const actor = target?.actor;
       const r0 = Array.isArray(result) ? result[0] : null;
       const cd = Number(this.saveDC ?? this.activity?.save?.dc?.value ?? this.item?.system?.save?.dc);
-      const motivo = r0 && !r0.options?.[MOD]?.soulVisto && esPJ(actor) && (soulCoins(actor) > 0) ? motivoPausaMoneda(r0, { objetivo: Number.isFinite(cd) && cd > 0 ? cd : null, modo: modoPausaMoneda() }) : null;
+      const motivo = r0 && !r0.options?.[MOD]?.soulVisto && esPJ(actor) && (soulCoins(actor) > 0)
+        ? (soulAutoReroll(actor) ? `obtuvo ${r0.total} en la tirada; puedes cambiar el resultado aunque haya superado la CD` : motivoPausaMoneda(r0, { objetivo: Number.isFinite(cd) && cd > 0 ? cd : null, modo: modoPausaMoneda() }))
+        : null;
       if (motivo) {
         foundry.utils.setProperty(r0, `options.${MOD}.soulVisto`, true);
         const que = (context?.rollType === "save") ? "salvación" : "prueba";
@@ -2329,13 +2382,21 @@ async function salvacionConSoul(actor, cd, motivo) {
   const tirar = async () => (await sistema.tirarSalvacion(actor, "con", { target: cd }, { configure: false }, { data: { flags: { [MOD]: { sinSoul: true } } } }))?.[0];
   let sv = await tirar();
   const notas = [];
-  while (sv && (sv.total < cd) && (soulCoins(actor) > 0)) {
-    if (!(await ofrecerSoulCoin(actor, `${motivo}: salvación de Constitución <b>${sv.total}</b> contra CD ${cd}. Falla.`))) break;
+  const auto = soulAutoReroll(actor);
+  while (sv && (auto || sv.total < cd) && (soulCoins(actor) > 0)) {
+    const pregunta = auto
+      ? `${motivo}: salvación de Constitución <b>${sv.total}</b> contra CD ${cd}. Puedes cambiar el resultado aunque haya superado la CD.`
+      : `${motivo}: salvación de Constitución <b>${sv.total}</b> contra CD ${cd}. Falla.`;
+    if (!(await ofrecerSoulCoin(actor, pregunta))) break;
     const antes = sv.total;
     const otra = await tirar();
-    if (!otra) break;
+    if (!otra) {
+      await anadirMonedaAntigua(actor, 1);
+      break;
+    }
     notas.push(`${antes} → ${otra.total}`);
     sv = otra;
+    if (auto) break;
   }
   return { sv, nota: notas.length ? ` (Moneda Antigua: ${notas.join(", ")})` : "" };
 }
@@ -2829,8 +2890,9 @@ async function hacerJornada(actor, f) {
     if (!t) return;
     res = resultadoJornada(t.total, t.nat, E.cd);
   }
-  // Monedas Antiguas: cada tirada mala (o con 1 natural) se puede repetir gastando una.
-  while ((!RESULTADOS[res].exito || (t.nat === 1)) && (soulCoins(actor) > 0)) {
+  // Sin el modo voluntario se conserva la regla histórica: fallo o 1 natural.
+  // Con el modo voluntario, tirarOficio ya pregunta tras cada d20, sea éxito o fallo.
+  while (!soulAutoReroll(actor) && (!RESULTADOS[res].exito || (t.nat === 1)) && (soulCoins(actor) > 0)) {
     if (!(await ofrecerSoulCoin(actor, `${C.prueba.etiqueta}: <b>${t.total}</b>${t.nat === 1 ? " (1 natural)" : ""} contra CD ${E.cd}. Sale <b>${RESULTADOS[res].nombre}</b>.`))) break;
     L.push(`Gasta una <b>Moneda Antigua</b> y repite la tirada (había sacado ${t.total}, ${RESULTADOS[res].nombre}).`);
     t = await tirarOficio(actor, C.prueba, E.cd, extras, { ventaja, flavor: `${flavor} · Moneda Antigua` });

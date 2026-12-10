@@ -14,8 +14,14 @@ export function registrarMonedaAntigua(config = globalThis.CONFIG) {
   return true;
 }
 
-export function debePreguntarDadoVida({ tipoActor, esPJ = false, activado = false, monedas = 0 } = {}) {
-  return tipoActor === "character" && esPJ === true && activado === true && Number(monedas) > 0;
+export function debePreguntarDadoVida({ tipoActor, esPJ = false, monedas = 0 } = {}) {
+  // Subir de nivel siempre ofrece la Moneda Antigua; el interruptor solo amplía los d20 ordinarios.
+  return tipoActor === "character" && esPJ === true && Number(monedas) > 0;
+}
+
+export function debePreguntarTiradaD20({ tipoActor, esPJ = false, activado = false, monedas = 0, esD20 = false, unoNatural = false } = {}) {
+  return tipoActor === "character" && esPJ === true && Number(monedas) > 0
+    && esD20 === true && (activado === true || unoNatural === true);
 }
 
 /**
@@ -35,7 +41,6 @@ export function instalarPreguntaDadoVidaSoul({ MOD, esPJ, soulCoins, preguntarSo
       if (!inicial || !debePreguntarDadoVida({
         tipoActor: this.type,
         esPJ: esPJ?.(this) === true,
-        activado: this.getFlag?.(MOD, "soulHitDiePrompt") === true,
         monedas: soulCoins?.(this) ?? 0
       })) return inicial;
 
@@ -100,12 +105,13 @@ export function ponerToggleDadoVidaSoul({ app, MOD } = {}) {
       ev.stopPropagation();
       boton.disabled = true;
       try {
-        const siguiente = actor.getFlag(MOD, "soulHitDiePrompt") !== true;
-        await actor.setFlag(MOD, "soulHitDiePrompt", siguiente);
+        const activo = actor.getFlag(MOD, "soulAutoReroll") === true;
+        const siguiente = !activo;
+        await actor.setFlag(MOD, "soulAutoReroll", siguiente);
         actualizar();
       } catch (err) {
         console.error(`${MOD} | interruptor de Moneda Antigua`, err);
-        ui.notifications?.error?.("No se pudo guardar el ajuste de repetición de dados de vida.");
+        ui.notifications?.error?.("No se pudo guardar el ajuste de repetición d20.");
       } finally {
         boton.disabled = false;
       }
@@ -114,15 +120,22 @@ export function ponerToggleDadoVidaSoul({ app, MOD } = {}) {
   }
 
   function actualizar() {
-    const activo = actor.getFlag(MOD, "soulHitDiePrompt") === true;
+    const activo = actor.getFlag(MOD, "soulAutoReroll") === true;
     boton.classList.toggle("activo", activo);
     boton.setAttribute("aria-pressed", String(activo));
     boton.dataset.tooltip = activo
-      ? "Activo: al tirar PG al subir de nivel, pregunta si quieres gastar una Moneda Antigua para repetir. No consume monedas sin confirmación."
-      : "Inactivo: no pregunta por repeticiones de Moneda Antigua al subir de nivel.";
+      ? "Activo: después de cada tirada d20 pregunta si quieres gastar una Moneda Antigua para repetir, aunque no sea un fallo. En la subida de nivel siempre pregunta. No consume monedas sin confirmación."
+      : "Inactivo: pregunta al subir de nivel y conserva el aviso antiguo para un 1 natural; no pregunta en los demás d20.";
     const texto = boton.querySelector("span");
-    if (texto) texto.textContent = activo ? "Repetir PG: Sí" : "Repetir PG: No";
+    if (texto) texto.textContent = activo ? "Repetir d20: Sí" : "Repetir d20: No";
   }
   actualizar();
   return true;
+}
+
+
+/** Reutiliza la tarjeta de muerte: apagado pregunta solo por 1 natural; encendido por toda tirada no terminal. */
+export function debePreguntarSalvacionMuerte({ tipoActor, esPJ = false, auto = false, monedas = 0, tarjeta = false, pifia = false, usada = false } = {}) {
+  if (tipoActor !== "character" || esPJ !== true || Number(monedas) < 1 || usada === true) return false;
+  return auto === true ? tarjeta === true : tarjeta === true && pifia === true;
 }
