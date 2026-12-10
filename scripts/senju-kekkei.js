@@ -4,9 +4,9 @@ export const SENJU_PROGRESION = {
   grados:{
     0:["sangre-senju-semilla"],1:["sangre-senju-muro-corteza"],2:["sangre-senju-raices-presa"],
     3:["sello-madera-raices"],4:["sangre-senju-lianas"],5:["sello-madera-prision"],
-    6:["sello-madera-dragon"],7:["sello-madera-bosque","modo-bosque"],
-    8:["sello-madera-flores","hilo-madera-coloso","puertas-dios"],
-    9:["sangre-senju-bosque-profundo"],10:["mil-brazos"],11:["brazos-corona"]
+    6:["sello-madera-dragon"],7:["sello-madera-bosque","quietud-modo-bosque"],
+    8:["sello-madera-flores","hilo-madera-coloso","quietud-puertas-dios"],
+    9:["sangre-senju-bosque-profundo"],10:["quietud-mil-brazos"],11:["quietud-brazos-corona"]
   }
 };
 export const SENJU_TECNICAS = [
