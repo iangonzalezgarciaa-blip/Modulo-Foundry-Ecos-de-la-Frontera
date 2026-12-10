@@ -23,7 +23,7 @@ export const HUECOS_DOTE = Object.freeze([
   { nivel: 13, cat: "ancestry" }, { nivel: 14, cat: "class" }, { nivel: 15, cat: "skill" }, { nivel: 17, cat: "ancestry" },
   { nivel: 18, cat: "class" }, { nivel: 20, cat: "skill" }
 ]);
-export const NOMBRE_CAT = { class: "De clase", ancestry: "De ascendencia", skill: "De habilidad", general: "General", herencia: "Herencia" };
+export const NOMBRE_CAT = { class: "De clase", ancestry: "De especie/linaje", skill: "De habilidad", general: "General", herencia: "Linaje" };
 /** Qué categorías de PF2e entran en cada hueco (un hueco general admite también las de habilidad, como en PF2e). */
 export const CATS_HUECO = { class: ["class"], ancestry: ["ancestry"], skill: ["skill"], general: ["general", "skill"] };
 export const CLASE_ES = { barbarian: "Bárbaro", bard: "Bardo", paladin: "Paladín", cleric: "Clérigo", druid: "Druida", fighter: "Guerrero", monk: "Monje",
@@ -44,34 +44,75 @@ export function huecosDe({ nivel = 1, herencia = false } = {}) {
 /** Los huecos que se abren al pasar de `antes` a `ahora`. Puro. */
 export const huecosNuevos = (antes, ahora) => HUECOS_DOTE.filter(h => h.nivel > (Number(antes) || 0) && h.nivel <= (Number(ahora) || 0));
 
-/** Especie de D&D → ascendencias de PF2e cuyas dotes puede tomar. */
-export const ASC_DND = {
-  dwarf: ["dwarf"], elf: ["elf"], gnome: ["gnome"], halfling: ["halfling"], human: ["human"], orc: ["orc"], dragonborn: ["dragonblood"],
-  aasimar: ["nephilim"], tiefling: ["nephilim"], goliath: ["jotunborn"], "half-elf": ["human", "elf", "aiuvarin"], "half-orc": ["human", "orc", "dromaar"],
-  goblin: ["goblin"], kobold: ["kobold"], hobgoblin: ["hobgoblin"], bugbear: ["bugbear"], lizardfolk: ["lizardfolk"], tabaxi: ["catfolk"], kenku: ["tengu"],
-  centaur: ["centaur"], minotaur: ["minotaur"], changeling: ["changeling"], warforged: ["automaton"], triton: ["azarketi"], owlin: ["strix"], shifter: ["beastkin"],
-  fairy: ["sprite"], genasi: ["sylph", "oread", "naari", "undine"]
+/**
+ * Compatibilidad entre especies D&D y rasgos de ascendencia/linaje PF2e.
+ *
+ * «Ascendencia» es una categoría del contenido fuente PF2e, no una categoría nativa
+ * de D&D 5e. En la interfaz se presenta como dote de especie/linaje y se filtra por
+ * la especie real del actor. Solo se aceptan identificadores y alias explícitos:
+ * nunca se infiere una ascendencia por encontrar una palabra dentro de un ID propio.
+ *
+ * Las correspondencias temáticas (warforged/automaton, triton/azarketi, etc.) son
+ * aproximaciones visibles en el catálogo; el DM puede añadir o retirar compatibilidad.
+ */
+export const ESPECIE_DND_A_LINAJES_PF2E = Object.freeze({
+  dwarf: ["dwarf"], "hill-dwarf": ["dwarf"], "mountain-dwarf": ["dwarf"], duergar: ["dwarf"], "gray-dwarf": ["dwarf"],
+  elf: ["elf"], "high-elf": ["elf"], "wood-elf": ["elf"], "dark-elf": ["elf"], drow: ["elf"],
+  "sea-elf": ["elf"], eladrin: ["elf"], "shadar-kai": ["elf"],
+  gnome: ["gnome"], "forest-gnome": ["gnome"], "rock-gnome": ["gnome"], "deep-gnome": ["gnome"], svirfneblin: ["gnome"],
+  halfling: ["halfling"], "lightfoot-halfling": ["halfling"], "stout-halfling": ["halfling"], "ghostwise-halfling": ["halfling"],
+  human: ["human"], "variant-human": ["human"],
+  orc: ["orc"],
+  dragonborn: ["dragonblood"], "chromatic-dragonborn": ["dragonblood"], "gem-dragonborn": ["dragonblood"], "metallic-dragonborn": ["dragonblood"],
+  aasimar: ["nephilim"], "fallen-aasimar": ["nephilim"], "protector-aasimar": ["nephilim"], "scourge-aasimar": ["nephilim"],
+  tiefling: ["nephilim"], "abyssal-tiefling": ["nephilim"], "chthonic-tiefling": ["nephilim"], "infernal-tiefling": ["nephilim"],
+  goliath: ["jotunborn"],
+  "half-elf": ["human", "elf", "aiuvarin"], "half-orc": ["human", "orc", "dromaar"],
+  goblin: ["goblin"], kobold: ["kobold"], hobgoblin: ["hobgoblin"], bugbear: ["bugbear"], lizardfolk: ["lizardfolk"],
+  tabaxi: ["catfolk"], kenku: ["tengu"], centaur: ["centaur"], minotaur: ["minotaur"],
+  warforged: ["automaton"], triton: ["azarketi"], owlin: ["strix"], shifter: ["beastkin"], fairy: ["sprite"],
+  "air-genasi": ["sylph"], "earth-genasi": ["oread"], "fire-genasi": ["naari"], "water-genasi": ["undine"],
+  aarakocra: ["strix"]
+});
+// Alias histórico para consumidores externos; el contenido sigue siendo el inventario PF2e.
+export const ASC_DND = ESPECIE_DND_A_LINAJES_PF2E;
+const ASC_ES = Object.freeze({
+  enano: "dwarf", "enano de las colinas": "hill-dwarf", "enano de las montanas": "mountain-dwarf",
+  elfo: "elf", "elfo alto": "high-elf", "elfo de los bosques": "wood-elf", "elfo oscuro": "dark-elf", drow: "drow", "elfo marino": "sea-elf",
+  gnomo: "gnome", "gnomo de los bosques": "forest-gnome", "gnomo de las rocas": "rock-gnome", "gnomo de las profundidades": "deep-gnome",
+  mediano: "halfling", "mediano ligero": "lightfoot-halfling", "mediano fornido": "stout-halfling",
+  humano: "human", orco: "orc", draconido: "dragonborn", "draconido cromatico": "chromatic-dragonborn",
+  aasimar: "aasimar", "aasimar caido": "fallen-aasimar", tiefling: "tiefling", tiflin: "tiefling", goliat: "goliath",
+  semielfo: "half-elf", semiorco: "half-orc", goblin: "goblin", kobold: "kobold", hobgoblin: "hobgoblin",
+  osgo: "bugbear", tabaxi: "tabaxi", kenku: "kenku", centauro: "centaur", minotauro: "minotaur",
+  forjado: "warforged", "forjado de guerra": "warforged", triton: "triton", "hombre buho": "owlin", owlin: "owlin",
+  cambiaformas: "shifter", shifter: "shifter", hada: "fairy", fairy: "fairy",
+  "genasi de aire": "air-genasi", "genasi de tierra": "earth-genasi", "genasi de fuego": "fire-genasi", "genasi de agua": "water-genasi",
+  "aarakocra": "aarakocra"
+});
+export const NOMBRE_ASC = {
+  dwarf: "Enano", elf: "Elfo", gnome: "Gnomo", halfling: "Mediano", human: "Humano", orc: "Orco",
+  dragonblood: "Linaje dracónico (dracónido)", nephilim: "Linaje nefilim (aasimar/tiefling)",
+  jotunborn: "Linaje gigante (goliat)", aiuvarin: "Linaje semielfo", dromaar: "Linaje semiorco",
+  automaton: "Autómata (forjado de guerra)", azarketi: "Linaje acuático (tritón)", strix: "Linaje aviar (owlin/aarakocra)",
+  beastkin: "Linaje cambiaformas (shifter)", sprite: "Linaje feérico", sylph: "Genasi de aire", oread: "Genasi de tierra",
+  naari: "Genasi de fuego", undine: "Genasi de agua"
 };
-const ASC_ES = { enano: "dwarf", elfo: "elf", gnomo: "gnome", mediano: "halfling", humano: "human", orco: "orc", draconido: "dragonborn", aasimar: "aasimar",
-  tiefling: "tiefling", tiflin: "tiefling", goliat: "goliath", semielfo: "half-elf", semiorco: "half-orc", goblin: "goblin", kobold: "kobold", hobgoblin: "hobgoblin",
-  osgo: "bugbear", tabaxi: "tabaxi", kenku: "kenku", centauro: "centaur", minotauro: "minotaur", cambiante: "changeling", forjado: "warforged", triton: "triton", genasi: "genasi" };
-export const NOMBRE_ASC = { dwarf: "Enano", elf: "Elfo", gnome: "Gnomo", halfling: "Mediano", human: "Humano", orc: "Orco", dragonblood: "Sangre de dragón",
-  nephilim: "Nefilim (aasimar y tiefling)", jotunborn: "Nacido de los gigantes (goliat)", aiuvarin: "Aiuvarin (semielfo)", dromaar: "Dromaar (semiorco)" };
 
-/** Las ascendencias de PF2e de un personaje: su especie, sus herencias versátiles y la que puso el DM a mano. Puro. */
+/** Devuelve los linajes PF2e compatibles con la especie D&D del actor y sus herencias versátiles. */
 export function slugsAscendencia({ raza = null, herencias = [], manual = null } = {}) {
   const s = new Set();
-  for (const m of [manual].flat()) if (m) s.add(String(m));
-  if (raza?.pf2e) s.add(String(raza.pf2e));
-  else if (raza) {
+  for (const m of [manual].flat()) if (m) s.add(slug(m));
+  if (raza?.pf2e) {
+    s.add(slug(raza.pf2e));
+  } else if (raza) {
     const id = slug(raza.identifier ?? "");
-    let clave = ASC_DND[id] ? id : id.split("-").reverse().find(p => ASC_DND[p]);
-    if (!clave) {
-      const n = sinTildes(raza.name ?? "");
-      const e = ASC_ES[n] ?? ASC_ES[n.split(/[\s(,-]/)[0]];
-      clave = e ?? (ASC_DND[slug(n)] ? slug(n) : null);
-    }
-    for (const x of ASC_DND[clave] ?? []) s.add(x);
+    const nombre = sinTildes(raza.name ?? "");
+    // Coincidencia exacta por identifier primero; luego alias de nombre en español.
+    const clave = Object.hasOwn(ESPECIE_DND_A_LINAJES_PF2E, id)
+      ? id
+      : ASC_ES[nombre] ?? null;
+    for (const x of ESPECIE_DND_A_LINAJES_PF2E[clave] ?? []) s.add(x);
   }
   for (const h of herencias) if (h?.versatil && h.nombre) s.add(slug(h.nombre));
   return [...s];
@@ -191,7 +232,7 @@ function metaDote(f) {
 }
 function textoHueco(actor, hueco) {
   if (!hueco) return `Asignar a mano a <b>${esc(actor.name)}</b>: cualquier dote de PF2e, sin hueco.`;
-  if (hueco.cat === "herencia") return `<b>Herencia</b> de ${esc(actor.name)} (nivel 1): las de su especie y las versátiles.`;
+  if (hueco.cat === "herencia") return `<b>Linaje</b> de ${esc(actor.name)} (nivel 1): opciones ligadas a su especie y linajes versátiles.`;
   return `Hueco de <b>nivel ${hueco.nivel}</b> · <b>${NOMBRE_CAT[hueco.cat]}</b> de ${esc(actor.name)}.`;
 }
 
@@ -355,8 +396,8 @@ function htmlPestana(actor) {
     ${gm ? `<div class="ecos-dotes-dm"><b><i class="fa-solid fa-crown"></i> DM</b>
       <button type="button" data-ecos-dotes="libre"><i class="fa-solid fa-hand-holding-medical"></i> Asignar una dote a mano</button>
       <button type="button" data-ecos-dotes="clase">Clase para las dotes: ${esc(fl.dotesClase ? CLASE_ES[fl.dotesClase] ?? fl.dotesClase : "la de su hoja")}</button>
-      <button type="button" data-ecos-dotes="ascendencia">Ascendencia: ${esc(fl.dotesAscendencia ? NOMBRE_ASC[fl.dotesAscendencia] ?? fl.dotesAscendencia : "la de su especie")}</button>
-      <button type="button" data-ecos-dotes="herencia">Hueco de herencia: ${tieneHuecoHerencia(actor) ? "sí" : "no"}</button></div>` : ""}`;
+      <button type="button" data-ecos-dotes="ascendencia">Compatibilidad de especie/linaje: ${esc(fl.dotesAscendencia ? NOMBRE_ASC[fl.dotesAscendencia] ?? fl.dotesAscendencia : "la de su especie")}</button>
+      <button type="button" data-ecos-dotes="herencia">Hueco de linaje: ${tieneHuecoHerencia(actor) ? "sí" : "no"}</button></div>` : ""}`;
 }
 async function clicPestana(ev, app) {
   const b = ev.target.closest("[data-ecos-dotes]"); if (!b) return;
@@ -382,8 +423,8 @@ async function clicPestana(ev, app) {
       if (e.f.tipo === "herencia" && e.f.versatil && e.f.nombre) nombres[slug(e.f.nombre)] ??= `${e.name} (herencia versátil)`;
     }
     const op = `<option value="">La de su especie</option>${Object.entries(nombres).sort((a, b) => a[1].localeCompare(b[1], "es")).map(([k, n]) => `<option value="${esc(k)}" ${actor.getFlag(MOD, "dotesAscendencia") === k ? "selected" : ""}>${esc(n)}</option>`).join("")}`;
-    const r = await foundry.applications.api.DialogV2.prompt({ window: { title: `Ascendencia para las dotes · ${actor.name}` }, rejectClose: false,
-      content: `<p>Para especies propias del mundo: elige de qué ascendencia de PF2e salen sus dotes de ascendencia (se suma a la de su especie).</p><select name="v">${op}</select>`, ok: { label: "Guardar", callback: (_e, bt) => bt.form.elements.v.value } });
+    const r = await foundry.applications.api.DialogV2.prompt({ window: { title: `Compatibilidad de especie/linaje · ${actor.name}` }, rejectClose: false,
+      content: `<p>Para especies propias del mundo o equivalencias especiales: añade un linaje PF2e compatible. Se suma a los que ya concede la especie.</p><select name="v">${op}</select>`, ok: { label: "Guardar", callback: (_e, bt) => bt.form.elements.v.value } });
     if (r == null) return;
     return r ? actor.setFlag(MOD, "dotesAscendencia", r) : actor.unsetFlag(MOD, "dotesAscendencia");
   }
@@ -448,9 +489,9 @@ export function guiaDotesHTML() {
 <h2>Cuándo</h2><p>En cada nivel <b>sin</b> Mejora de característica tienes un hueco. Si tu hoja ya pasó esos niveles, los huecos ya están ahí, vacíos.</p>
 <table><thead><tr><th>Nivel</th><th>Hueco</th></tr></thead><tbody>${HUECOS_DOTE.map(fila).join("")}</tbody></table>
 <ul><li><b>De clase</b>: de tu clase (si tienes varias, de cualquiera) y de nivel igual o menor que tus niveles en ella.</li>
-<li><b>De ascendencia</b>: de tu especie o de tu herencia versátil.</li><li><b>De habilidad</b>: piden competencia o pericia en una habilidad.</li>
+<li><b>De especie/linaje</b>: solo opciones vinculadas a tu especie D&amp;D o a un linaje compatible que hayas recibido.</li><li><b>De habilidad</b>: piden competencia o pericia en una habilidad.</li>
 <li><b>General</b>: generales o de habilidad.</li>
-<li><b>Herencia</b> (nivel 1): solo si tu especie viene de PF2e (o si el DM te la da).</li></ul>
+<li><b>Herencia</b> (nivel 1): solo si tu especie tiene opciones de linaje importadas (o si el DM te las habilita).</li></ul>
 <p>Si tu clase o tu especie no tienen dotes de PF2e, ese hueco admite una general o de habilidad (o el DM elige de dónde salen).</p>
 <h2>Paso a paso</h2><ol><li>Abre tu hoja: pestaña <b>Dotes</b> <i class="fa-solid fa-medal"></i> (el número rojo dice cuántos huecos tienes por llenar).</li>
 <li>Toca un hueco vacío. Se abre la lista de las que puedes tomar; toca una para leerla entera.</li>
