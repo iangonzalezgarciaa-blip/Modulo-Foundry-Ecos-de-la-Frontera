@@ -84,7 +84,7 @@ test("3.90 · usos tácticos de percepción, rastreo, escape y coordinación que
   for (const id of ids) {
     const t = D.tecnicas.find(x => x.id === id);
     assert.ok(t, `existe ${id}`);
-    assert.match(t.texto, /\\[APLICACIÓN TÁCTICA\\]/, `${id}: la segunda lectura queda en el texto del catálogo`);
+    assert.ok(t.texto.includes("[APLICACIÓN TÁCTICA]"), `${id}: la segunda lectura queda en el texto del catálogo`);
     assert.match(t.item.system.description.value, /APLICACIÓN TÁCTICA/, `${id}: la segunda lectura llega a la ficha visible`);
     const r = clasificarTecnica(t);
     assert.equal(r.combate, true, `${id}: tiene aplicación táctica`);
