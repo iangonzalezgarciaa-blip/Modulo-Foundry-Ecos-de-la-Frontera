@@ -37,7 +37,7 @@ function prepararDestinoSustitucion(actor) {
   const decoyActor = new MockActor(99);
   decoyActor.type = "npc";
   decoyActor.hasPlayerOwner = false;
-  decoyActor.system.attributes.hp = {value:12,max:12};
+  decoyActor.system.attributes.hp = {value:12,max:12}; V.estado(decoyActor).despierto = false;
   const decoyToken = makeToken("decoy-token", 100, decoyActor, true);
   actor.getActiveTokens = () => [userToken];
   globalThis.window = {addEventListener(){},removeEventListener(){}};
