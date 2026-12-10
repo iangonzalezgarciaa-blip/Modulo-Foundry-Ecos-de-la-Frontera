@@ -2,6 +2,18 @@
  * Integración de Monedas Antiguas con las tiradas de PG de subida de nivel.
  * Solo envuelve rollClassHitPoints: no afecta a los Dados de Golpe gastados en descansos.
  */
+/** Registra la Moneda Antigua como denominación propia de dnd5e; no se convierte a otras monedas. */
+export function registrarMonedaAntigua(config = globalThis.CONFIG) {
+  const currencies = config?.DND5E?.currencies;
+  if (!currencies || typeof currencies !== "object") return false;
+  const moneda = (currencies.soul ??= {});
+  moneda.label ??= "Moneda Antigua";
+  moneda.abbreviation ??= "MA";
+  moneda.icon ??= "modules/ecos-frontera/icons/soul-coin.svg";
+  moneda.conversion = null;
+  return true;
+}
+
 export function debePreguntarDadoVida({ tipoActor, esPJ = false, activado = false, monedas = 0 } = {}) {
   return tipoActor === "character" && esPJ === true && activado === true && Number(monedas) > 0;
 }
@@ -10,7 +22,7 @@ export function debePreguntarDadoVida({ tipoActor, esPJ = false, activado = fals
  * Envuelve el método de dnd5e que usa su asistente de nivel. Una repetición elegida
  * devuelve el nuevo Roll al asistente, por lo que ese resultado (no el inicial) suma PG.
  */
-export function instalarPreguntaDadoVidaSoul({ MOD, esPJ, soulCoins, preguntarSoul, modoActual, opcionesModo } = {}) {
+export function instalarPreguntaDadoVidaSoul({ MOD, esPJ, soulCoins, preguntarSoul, reembolsarSoul, modoActual, opcionesModo } = {}) {
   const ActorClass = globalThis.CONFIG?.Actor?.documentClass ?? globalThis.Actor;
   const proto = ActorClass?.prototype;
   if (!proto || typeof proto.rollClassHitPoints !== "function" || proto.rollClassHitPoints._ecosSoulHitDie) return false;
@@ -18,6 +30,7 @@ export function instalarPreguntaDadoVidaSoul({ MOD, esPJ, soulCoins, preguntarSo
   const original = proto.rollClassHitPoints;
   const wrapped = async function (item, options = {}) {
     const inicial = await original.call(this, item, options);
+    let monedaGastada = false;
     try {
       if (!inicial || !debePreguntarDadoVida({
         tipoActor: this.type,
@@ -28,12 +41,16 @@ export function instalarPreguntaDadoVidaSoul({ MOD, esPJ, soulCoins, preguntarSo
 
       const dado = item?.system?.hd?.denomination ?? "dado de vida";
       const texto = `<b>${this.name}</b> obtuvo <b>${inicial.total}</b> con ${dado} al subir de nivel como <b>${item?.name ?? "su clase"}</b>. ¿Gastas una Moneda Antigua para repetirlo? Puedes hacerlo aunque el resultado no sea un fallo.`;
-      if (!(await preguntarSoul?.(this, texto))) return inicial;
+      monedaGastada = (await preguntarSoul?.(this, texto)) === true;
+      if (!monedaGastada) return inicial;
 
       const repetida = await inicial.reroll();
-      if (!repetida) return inicial;
+      if (!repetida) {
+        await reembolsarSoul?.(this);
+        monedaGastada = false;
+        return inicial;
+      }
 
-      await game.dice3d?.showForRoll?.(repetida, game.user, true);
       await repetida.toMessage({
         title: `Dado de vida · ${item?.name ?? "clase"}: ${this.name}`,
         flavor: `Repetición con una Moneda Antigua (resultado anterior: ${inicial.total}). Este es el resultado que se aplica.`,
@@ -44,8 +61,15 @@ export function instalarPreguntaDadoVidaSoul({ MOD, esPJ, soulCoins, preguntarSo
           dnd5e: { roll: { type: "hitPoints" } }
         }
       }, opcionesModo?.(modoActual?.()));
+      try { await game.dice3d?.showForRoll?.(repetida, game.user, true); }
+      catch (err) { console.warn(`${MOD} | dados 3D del dado de vida repetido`, err); }
+      monedaGastada = false;
       return repetida;
     } catch (err) {
+      if (monedaGastada) {
+        try { await reembolsarSoul?.(this); monedaGastada = false; }
+        catch (refundErr) { console.error(`${MOD} | reembolso de Moneda Antigua`, refundErr); }
+      }
       console.error(`${MOD} | repetición del dado de vida`, err);
       return inicial;
     }
