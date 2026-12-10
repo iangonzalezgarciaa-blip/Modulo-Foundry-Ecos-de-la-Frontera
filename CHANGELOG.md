@@ -1,3 +1,6 @@
+## 3.91.8 — 2026-12-10
+
+- Actualización automática de Ecos desde main (081bf99): Automatizar Improvisación no entrenada en las skills. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.91.7 — 2026-12-10
 
 - Actualización automática de Ecos desde main (b08a4f8): Automatizar FastHealing PF2e al inicio del turno. Consulta los commits incluidos para el detalle de los cambios.
