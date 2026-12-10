@@ -19,6 +19,7 @@ test('las 778 técnicas anteriores conservan sus reglas estructuradas e identifi
  Object.assign(corregidas,Object.fromEntries(D.tecnicas.filter(t=>!corregidas[t.id]&&t.cambios?.length).map(t=>[t.id,t.cambios])));
  // 3.91: el acceso Senju amplía elegibilidad de técnicas de Madera/Hashirama sin modificar regla ni potencia.
  // 3.92.8: las técnicas preexistentes reciben accesos canónicos adicionales sin cambiar su identidad mecánica.
+ corregidas['sangre-arcilla-c2']=['3.92.8: la arcilla de Deidara queda bajo tradición Hiden arcilla, sin acceso hereditario automático; no cambia su efecto ni su potencia.'];
  corregidas['escarcha-espejos']=['3.92.8: se añade acceso hereditario Hyōton; no se altera la técnica ni su potencia.'];
  for (const id of ['sangre-varro-sauce','sangre-varro-camelia','sangre-varro-alerce','sangre-varro-clematide']) {
    corregidas[id]=['3.92.8: se añade acceso hereditario Shikotsumyaku además de Varro; no se sustituye su linaje ni su efecto.'];
