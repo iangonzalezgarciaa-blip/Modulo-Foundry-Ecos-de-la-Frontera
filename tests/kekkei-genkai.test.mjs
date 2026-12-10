@@ -16,6 +16,21 @@ test("inventario exhaustivo: 32 Kekkei Genkai distintas, una Tōta y Mōra separ
   assert.equal(KEKKEI_MORA_RELACIONADA.some(x => x.id === "rinne-sharingan" && x.excluirDeGenkai), true);
 });
 
+test("las 32 entradas tienen linaje/herencia, etiquetas canónicas y ambas progresiones", () => {
+  const D={linajes:[],herencias:[],miradas:[],tradicionesShinobi:[],hitosShinobi:[],combos:{},tecnicas:[]};
+  registrarKekkeiGenkai(D);
+  for(const x of KEKKEI_GENKAI){
+    const l=D.linajes.find(y=>y.id===x.lineageId);
+    assert.ok(l, `${x.id}: linaje`);
+    assert.ok(l.alias.includes(x.canon)&&l.alias.includes("(")&&l.alias.endsWith(")"), `${x.id}: etiqueta canónica entre paréntesis`);
+    assert.ok(l.kekkeiGenkaiTags.includes(x.canon), `${x.id}: etiqueta indexada`);
+    assert.equal(l.rangosKekkei.length,5, `${x.id}: rangos de sangre`);
+    assert.equal(l.gradosKekkei.length,12, `${x.id}: grados Verbe`);
+    assert.ok(D.herencias.some(h=>h.nombre===x.herencia), `${x.id}: herencia`);
+    if(x.eyeId)assert.ok(D.miradas.some(o=>o.id===x.eyeId), `${x.id}: dōjutsu`);
+  }
+});
+
 test("rangos de fuerza del addon y grados Verbe no se confunden con los rangos canónicos E–S", () => {
   assert.deepEqual(RANGOS_KEKKEI_ECOS.map(x => x.fuerza), ["rastro", "debil", "media", "plena", "plena"]);
   assert.deepEqual(RANGOS_KEKKEI_GRADOS.map(x => x.grado), Array.from({length:12},(_,i)=>i));
@@ -51,7 +66,9 @@ test("las etiquetas se añaden entre paréntesis sin renombrar IDs o borrar el a
   assert.equal(D.linajes.filter(x=>x.id==="aster").length,1);
   assert.equal(D.linajes.filter(x=>x.id==="ikkra").length,1);
   assert.equal(D.miradas.find(x=>x.id==="ikkra").etapas.some(x=>String(x).includes("Tenseigan")),true);
-  assert.equal(D.miradas.find(x=>x.id==="aster").etapas.some(x=>String(x).includes("Mangekyō")),false);
+  const aster=D.miradas.find(x=>x.id==="aster");
+  assert.equal(aster.etapas.some(x=>String(x).includes("Mangekyō")),true);
+  assert.deepEqual(aster.requisitosEtapa[4],{hito:"mangekyo-despertar",ojo:{id:"aster",etapa:3}});
 });
 
 test("Jinton es una tradición Tōta con hito de maestría, no una nueva sangre consanguínea", () => {
@@ -122,5 +139,6 @@ test("la arcilla de Deidara es Hiden y no concede por sí sola la herencia Bakut
   const bakuton=D.tecnicas[1].item.flags["ecos-frontera"].verbe;
   assert.equal(clay.acceso.tradicion,"arcilla");
   assert.equal(clay.acceso.herencia,undefined);
-  assert.equal(bakuton.acceso.herencia,"Detonación");
+  assert.equal(bakuton.acceso.herencia,undefined);
+  assert.ok(bakuton.acceso.herencias.includes("Detonación"));
 });

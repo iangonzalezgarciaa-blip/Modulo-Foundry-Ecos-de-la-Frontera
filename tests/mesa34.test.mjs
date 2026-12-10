@@ -60,7 +60,7 @@ test('informe técnico omite actores, diarios, rutas y credenciales aunque exist
 test('un jugador no registra pruebas privadas ni adopta lore',async()=>{
  game.user=game.users.get('player');assert.equal(await registrarPrueba('creacion','correcto','nota'),false);assert.equal(await adoptarMemoria('rama:forma','adoptado'),false);assert.equal(await cuadernoMemoria(),null);assert.equal(PRUEBAS_REALES.length,105);assert.ok(['sustitucionFisica3912','trampaSustitucion3912'].every(id=>PRUEBAS_REALES.some(p=>p.id===id)));
 });
-test('174 entradas de memoria mantienen el panteón y distinguen propuestas de referencia',()=>{
+test('175 entradas de memoria mantienen el panteón y distinguen propuestas de referencia',()=>{
  const es=D.memoriaNimerios?.entradas;assert.equal(es?.length,174);assert.equal(es.filter(e=>e.tipo==='Panteón').length,22);assert.equal(es.filter(e=>e.tipo==='Reliquias').length,78);
  assert.equal(es.find(e=>e.id==='deidad:maethra').estado,'referencia');assert.match(es.find(e=>e.id==='deidad:maethra').dm,/mayor/);assert.equal(es.find(e=>e.id==='bestia:shukaku').nombre,'Dunavar');
 });

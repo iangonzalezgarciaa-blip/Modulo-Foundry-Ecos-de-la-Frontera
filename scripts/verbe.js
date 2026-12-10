@@ -3857,7 +3857,8 @@ export function describir(tipo, v, actor = null, extra = {}) {
       ${l.jerarquia ? `<p><b>Jerarquía:</b> ${l.id==="maethra"?"La mayor de los Primigenios":({primordial:"Primigenio",menor:"Dios menor",sueno:"Sueño divinizado"})[l.jerarquia]}. ${escH(D.panteon?.find(d=>d.id===l.id)?.texto)}${l.propuesto?" <b>Ampliación propuesta: pendiente del lore.</b>":""}</p>`:""}
       ${l.jerarquia==="primordial"?tablaSangreHTML(l):""}
       <p>${escH(h?.rasgo ?? (typeof l.rasgo === "string" ? l.rasgo : "Sus facultades dependen de los dones indicados en su ficha y de la historia."))}</p>
-      <p>${l.nats?.length ? `Naturalezas concedidas: ${l.nats.map(nombreNat).join(", ")}. ` : ""}${l.maxMult ? `Reserva ×${l.maxMult}. ` : ""}${l.recMult ? `Recuperación ×${l.recMult} (también respeta el presupuesto de los cortos). ` : ""}${l.req ? `Abre Sangre con fuerza distinta de «Sin sangre» y permite técnicas que piden ${escH(l.req)}.` : l.id === LINAJE_ALA ? "<b>Su sangre también sostiene:</b> con cualquier fuerza distinta de «Sin sangre», el daño masivo no lo mata; queda Acechado por la Muerte con una Secuela −2. No desgasta la Barrera, no suma al Reloj y no tiene Eco." : "Este linaje no abre una herencia de Sangre por sí solo."}</p>
+      <p>${l.nats?.length ? `Naturalezas concedidas: ${l.nats.map(nombreNat).join(", ")}. ` : ""}${l.maxMult ? `Reserva ×${l.maxMult}. ` : ""}${l.recMult ? `Recuperación ×${l.recMult} (también respeta el presupuesto de los cortos). ` : ""}${l.req ? `Abre Sangre con fuerza distinta de «Sin sangre» y permite técnicas que piden ${escH(l.req)}.` : l.id === LINAJE_ALA ? "" : "Este linaje no abre una herencia de Sangre por sí solo."}</p>
+      ${l.id === LINAJE_ALA ? "<p><b>Su sangre también sostiene:</b> con cualquier fuerza distinta de «Sin sangre», el daño masivo no lo mata; queda Acechado por la Muerte con una Secuela −2. No desgasta la Barrera, no suma al Reloj y no tiene Eco.</p>" : ""}
       ${h?.despertar ? `<p><b>Despertar:</b> ${escH(h.despertar)}</p>` : ""}`;
   }
   if (tipo === "nat") {
@@ -3976,7 +3977,7 @@ ${h2("defensas", "Sustitución y otras defensas")}
 <ul><li><b>Sustitución</b>: el ataque falla y golpea un objeto. Cuesta 2 Verbe, y 2 más por cada grado que el ataque supere tu grado máximo. El grado de un ataque es el de su técnica o conjuro; si es un arma o una criatura, la mitad de su nivel o VD. Pide un objeto de tu tamaño o menor a 10 ft. No sirve contra áreas ni salvaciones, salvo con la dote Sustitución amplia.</li>
 <li>Las demás suben tu CA contra ese ataque o le dan desventaja.</li></ul>
 ${h2("dones-despertar", "Dones del despertar")}
-<p>Todo el que despierta tiene cuatro dones desde el primer día (Mejorar → Dotes, «Dones del despertar»). No cuestan nada y se mejoran con Trazos:</p>
+<p>Todo el que despierta recibe automáticamente <b>Moneda al Verbe</b>. Además, puede adquirir cuatro dones de nivel 1 y coste cero en Mejorar → Dotes, «Dones del despertar»: <b>Sentido, Cuerpo, Aliento y Paso</b>. Esos cuatro no se conceden automáticamente; sus mejoras se compran con Trazos:</p>
 <ul><li><b>Sentido del Verbe:</b> al tocar a alguien sabes si despertó, y notas el Verbe que se usa a 5 ft. Crece con Sentir el Verbe (30 ft) y Sentir más lejos (120 ft).</li>
 <li><b>Cuerpo despierto:</b> el sobreesfuerzo te cuesta menos (CD 9 + grado). II y III: más PG máximos.</li>
 <li><b>Aliento del Verbe:</b> cada Dado de Golpe que gastas al descansar te devuelve 1 de Verbe (2 con el II); con el III, además cura tu modificador de Verbe.</li>

@@ -19,6 +19,8 @@ test('las 778 técnicas anteriores conservan sus reglas estructuradas e identifi
  Object.assign(corregidas,Object.fromEntries(D.tecnicas.filter(t=>!corregidas[t.id]&&t.cambios?.length).map(t=>[t.id,t.cambios])));
  // 3.91: el acceso Senju amplía elegibilidad de técnicas de Madera/Hashirama sin modificar regla ni potencia.
  Object.assign(corregidas,Object.fromEntries(D.tecnicas.filter(t=>!corregidas[t.id]&&(t.item?.flags?.['ecos-frontera']?.verbe?.acceso?.herencias??[]).includes('Senju')).map(t=>[t.id,['3.91: se amplía el acceso hereditario al clan Senju sin modificar efecto, coste ni potencia.']])));
+ // 3.91.9: el espejo de hielo recibe acceso Hyōton; no cambia potencia, coste ni efecto.
+ corregidas['escarcha-espejos']=['3.91.9: se añade acceso hereditario Hyōton (Hielo) a una técnica de hielo ya existente; no altera su potencia ni identidad.'];
  assert.equal(Object.keys(anterior).length,778);
  for(const[id,huella]of Object.entries(anterior)){const t=D.tecnicas.find(t=>t.id===id);assert.ok(t,id);
   if(corregidas[id]){assert.ok(corregidas[id].length,id);assert.deepEqual(problemasTecnica(t).filter(p=>p.nivel==='error'),[],id);continue;}

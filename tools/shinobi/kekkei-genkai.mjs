@@ -120,6 +120,15 @@ export function registrarKekkeiGenkai(D){
           m.requisitosEtapa[4]={hito:"tensigan-despertar",ojo:{id:"ikkra",etapa:3}};
         }
       }
+      if(x.id==="mangekyo"&&x.stageOnly&&x.stage===4){
+        m.etapas??=[];m.trazos??=[];m.niveles??=[];
+        const etapaNombre="Mangekyō Sharingan · Ojo que registra";
+        if(!m.etapas.some(z=>String(z).includes("Mangekyō Sharingan"))){
+          m.etapas.push(etapaNombre);m.trazos.push(12);m.niveles.push(17);
+        }
+        m.requisitosEtapa??={};
+        m.requisitosEtapa[4]={hito:"mangekyo-despertar",ojo:{id:"aster",etapa:3}};
+      }
       const l=asegurarLinaje(D,{...x,herencia:x.herencia??x.canon});
       l.mirada=x.lineageId==="ikkra"&&x.id==="tensigan"?"ikkra":x.eyeId;
     }else if(x.lineageId)asegurarLinaje(D,x);
@@ -142,6 +151,7 @@ export function registrarKekkeiGenkai(D){
   D.hitosShinobi??=[];
   const hitosNuevos=[
     {id:"jinton-maestro",nombre:"Maestría de tres naturalezas (Jinton)",abreSangre:false,naturalezas:["tierra","viento","fuego"]},
+    {id:"mangekyo-despertar",nombre:"Despertar del Mangekyō Sharingan",abreSangre:false},
     {id:"tensigan-despertar",nombre:"Despertar del Tenseigan",abreSangre:false},
     {id:"kokugan-daikokuten",nombre:"Dominio de Daikokuten",abreSangre:false},
     {id:"senrigan-vision-pasada",nombre:"Lectura del pasado con Senrigan",abreSangre:false},
