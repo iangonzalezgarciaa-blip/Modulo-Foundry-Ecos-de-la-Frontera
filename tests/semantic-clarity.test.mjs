@@ -176,7 +176,7 @@ test('auditoría diagnóstica de cantidades explícitas de blancos frente a la f
     un:1, una:1, uno:1, dos:2, tres:3, cuatro:4, cinco:5,
     seis:6, siete:7, ocho:8, nueve:9, diez:10, once:11, doce:12
   };
-  const re = /\\bhasta\\s+(\\d+|un|una|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce)\\s+(criaturas?|objetivos?|blancos?|aliados?|enemigos?|personas?|seres?|objetos?)\\b/gi;
+  const re = /\bhasta\s+(\d+|un|una|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce)\s+(criaturas?|objetivos?|blancos?|aliados?|enemigos?|personas?|seres?|objetos?)\b/gi;
   const casos = [];
   for (const t of datos.tecnicas) {
     const texto = String(t.textoJ ?? t.texto ?? t.e ?? '');
