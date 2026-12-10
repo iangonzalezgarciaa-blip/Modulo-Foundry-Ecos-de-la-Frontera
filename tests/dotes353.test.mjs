@@ -25,6 +25,20 @@ test('3.53 · especies de D&D y de PF2e → ascendencias de PF2e', () => {
   assert.deepEqual(D.slugsAscendencia({ raza: { identifier: 'xyz', name: 'Especie propia' } }), []);
 });
 
+test('3.93 · correspondencias de especie D&D estrictas, sin inferir por fragmentos de identificador', () => {
+  assert.deepEqual(D.slugsAscendencia({ raza: { identifier: 'high-elf', name: 'High Elf' } }), ['elf']);
+  assert.deepEqual(D.slugsAscendencia({ raza: { identifier: 'drow', name: 'Drow' } }), ['elf']);
+  assert.deepEqual(D.slugsAscendencia({ raza: { identifier: '', name: 'Genasi' } }), []);
+  assert.deepEqual(D.slugsAscendencia({ raza: { identifier: 'fire-genasi', name: 'Fire Genasi' } }), ['naari']);
+  assert.deepEqual(D.slugsAscendencia({ raza: { identifier: 'air-genasi', name: 'Air Genasi' } }), ['sylph']);
+  assert.deepEqual(D.slugsAscendencia({ raza: { identifier: 'my-custom-elf', name: 'Elfo de la Corte' } }), []);
+  assert.deepEqual(D.slugsAscendencia({ raza: { identifier: 'changeling', name: 'Changeling' } }), []);
+  assert.deepEqual(D.slugsAscendencia({ raza: { identifier: 'warforged', name: 'Warforged' } }), ['automaton']);
+  assert.deepEqual(D.slugsAscendencia({ raza: { identifier: 'aasimar', name: 'Aasimar' } }), ['nephilim']);
+  assert.deepEqual(D.slugsAscendencia({ raza: { identifier: 'dragonborn', name: 'Dragonborn' } }), ['dragonblood']);
+  assert.deepEqual(D.slugsAscendencia({ raza: { identifier: '', name: 'Elfo de los bosques' } }), ['elf']);
+});
+
 test('3.53 · requisitos: competencia, pericia, nivel, característica y dotes previas', () => {
   const ctx = { nivel: 6, pericias: { ath: 1, ste: 2 }, car: { str: 14 }, arte: 1,
     conocidas: new Map([['lesser enhance venom', 'Veneno mejorado menor']]), dotesTomadas: new Set() };
@@ -57,9 +71,13 @@ test('3.53 · cada hueco filtra por categoría, clase, ascendencia y nivel', () 
   // Sin clase o especie con dotes de PF2e: el hueco admite generales y de habilidad.
   assert.equal(D.evaluarDote({ id: 'f', categoria: 'general', nivel: 1, req: {} }, { cat: 'class', nivel: 2 }, { ...ctx, sinClase: true }).ok, true);
   assert.equal(D.evaluarDote({ id: 'g', categoria: 'skill', nivel: 1, req: {} }, { cat: 'ancestry', nivel: 5 }, { ...ctx, sinAscendencia: true }).ok, true);
-  assert.equal(D.evaluarHerencia({ id: 'h', versatil: true }, ctx).ok, true);
+  assert.equal(D.evaluarHerencia({ id: 'h', nombre: 'Changeling', versatil: true }, ctx).ok, false);
+  assert.equal(D.evaluarHerencia({ id: 'h', nombre: 'Changeling', versatil: true }, { ...ctx, ascendencias: ['elf', 'changeling'] }).ok, true);
   assert.equal(D.evaluarHerencia({ id: 'i', ascendencia: 'elf' }, ctx).ok, true);
   assert.equal(D.evaluarHerencia({ id: 'j', ascendencia: 'kobold' }, ctx).fuera, true);
+  // Una herencia versátil no se ofrece a cualquier especie: Nephilim sí queda ligada a Aasimar/Tiefling.
+  const nephilim = D.slugsAscendencia({ raza: { identifier: 'tiefling', name: 'Tiefling' } });
+  assert.equal(D.evaluarHerencia({ id: 'n', nombre: 'Nephilim', versatil: true }, { ...ctx, ascendencias: nephilim }).ok, true);
 });
 
 test('3.53 · el contexto sale de la hoja y los huecos llenos de sus objetos', () => {
