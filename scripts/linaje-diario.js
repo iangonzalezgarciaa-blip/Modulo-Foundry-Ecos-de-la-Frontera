@@ -66,7 +66,7 @@ export async function ventanaLinaje(id, { D, resumen = "", pasos = [], actor = n
     ${ojos.length ? `<p><b>Ojo de esta sangre:</b> ${ojos.map(esc).join(", ")}.</p>` : ""}
     ${pasos.length ? `<details open><summary>Cómo dárselo</summary><ol>${pasos.map(x => `<li>${x}</li>`).join("")}</ol></details>` : ""}
     <p>${pagina ? `Su diario: <b>${esc(pagina.parent?.name)} · ${esc(pagina.name)}</b>. Cuenta el dios, cómo llegó a la sangre y todo lo que le dejó a su línea.`
-      : "Este linaje todavía no tiene una página en los diarios del mundo (busca la marca del linaje en «Las sangres de los dioses»)."}</p>
+      : esc(textoLinajeSinPagina(l))}</p>
   </div>`;
   const botones = [];
   if (pagina) botones.push({ action: "diario", label: "Abrir su diario", icon: "fa-solid fa-book-open", default: true, callback: () => abrirPagina(pagina) });
