@@ -1,9 +1,12 @@
 import fs from 'node:fs';
 import {PRUEBAS_REALES} from '../scripts/mesa-diagnostico.js';
 const version=JSON.parse(fs.readFileSync(new URL('../package.json',import.meta.url),'utf8')).version;
+const comandos=fs.readFileSync(new URL('./plantillas/guia-diagnostico-foundry.md',import.meta.url),'utf8').trim();
 const texto=`# Preparar la primera prueba real · ${version}
 
 Abre **Mesa Ecos → Diagnóstico y pruebas**. El módulo muestra versiones, integraciones disponibles y avisos. El informe técnico se descarga sin nombres, diarios, rutas locales o credenciales. El DM puede guardar cada resultado en un cuaderno privado; las notas no se incluyen en el informe técnico.
+
+${comandos}
 
 ## Antes de empezar
 
