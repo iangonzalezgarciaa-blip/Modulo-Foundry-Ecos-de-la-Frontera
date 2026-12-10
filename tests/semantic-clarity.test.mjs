@@ -222,6 +222,27 @@ test('las repeticiones de salvación, el daño recurrente y las acciones posteri
   }
 });
 
+test('las técnicas multiobjetivo estructuran todos los blancos que declaran', () => {
+  const casos = [
+    ['pacto-lechuzas', 3],
+    ['familia-voz-mente', 4],
+    ['sangre-cendra-horno', 6],
+    ['hilo-ultimo-titiritero', 3]
+  ];
+  for (const [id, cantidad] of casos) {
+    const t = tec(id);
+    assert.equal(Number(t.item.system.target.affects.count), cantidad, id);
+    assert.equal(Number(t.blancos), cantidad, id);
+  }
+  const titiritero = tec('hilo-ultimo-titiritero');
+  assert.match(titiritero.texto, /cada una de hasta tres criaturas/i);
+  assert.match(titiritero.texto, /cada criatura afectada repite la salvación al final de cada uno de sus turnos/i);
+  assert.deepEqual(
+    Object.values(titiritero.item.system.activities)[0].save.ability,
+    ['str']
+  );
+});
+
 test('auditoría diagnóstica de cantidades explícitas de blancos frente a la ficha estructurada', () => {
   const datos = readCatalog();
   agregarReaccionesRango01(datos);
