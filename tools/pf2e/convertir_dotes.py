@@ -276,21 +276,21 @@ def detectar_mecanicas_pf2e(texto):
          'Bonificador tipado PF2e: requiere definir reglas D&D de aplicación y acumulación.'),
         ('accion_paso', r'\b(?:dar un paso|un paso|step action|stride action|zancada)\b',
          'Acción de movimiento PF2e: definir coste y equivalencia con Movimiento, Correr o Destrabarse de D&D.'),
-        ('ataque_multiple', r'\b(?:penalizador|penalizacion) por ataques multiples\b|\bmulti-?attack penalty\b|\bmap de pf2e\b',
+        ('ataque_multiple', r'\b(?:penalizador|penalizacion) por ataques multiples\b|\bmultiple attack penalty|multi-?attack penalty\b|\bmap de pf2e\b',
          'Penalizador por ataques múltiples PF2e: D&D no usa MAP; rediseñar el efecto.'),
         ('actividad_exploracion', r'\b(?:actividad|modo) de exploracion\b|\bexploration activity\b|\bactividad de tiempo libre\b',
          'Actividad de exploración/tiempo libre PF2e: convertirla a una acción, actividad o procedimiento de D&D.'),
-        ('puntos_heroe', r'\\b(?:puntos? de heroe|hero points?)\\b',
+        ('puntos_heroe', r'\b(?:puntos? de heroe|hero points?)\b',
          'Puntos de Héroe PF2e: no son Inspiración Heroica de D&D por defecto; definir recurso y recuperación.'),
-        ('moribundo', r'\\b(?:moribundo|dying|wounded|doomed)\\b',
+        ('moribundo', r'\b(?:moribundo|dying|wounded|doomed)\b',
          'Reglas de Moribundo/Herido/Condenado PF2e: no sustituir las tiradas de muerte y estados de D&D sin rediseño.'),
-        ('desprevenido', r'\\b(?:desprevenido|off guard|flat-footed)\\b',
+        ('desprevenido', r'\b(?:desprevenido|off guard|flat-footed)\b',
          'Desprevenido/Off-Guard PF2e: definir qué penalización de D&D lo sustituye; no equipararlo a Sorprendido.'),
-        ('daño_persistente', r'\\b(?:dano persistente|persistent damage)\\b',
+        ('daño_persistente', r'\b(?:dano persistente|persistent damage)\b',
          'Daño persistente PF2e: definir duración, salvación y finalización en D&D.'),
-        ('estado_ocultacion', r'\\b(?:oculto|indetectable|hidden|undetected|unnoticed)\\b',
+        ('estado_ocultacion', r'\b(?:oculto|indetectable|hidden|undetected|unnoticed)\b',
          'Estados de detección PF2e: traducir a las reglas de Ocultarse y percepción de D&D.'),
-        ('habilidades_sin_equivalencia', r'\\b(?:sociedad|society|saber de|lore|ocultismo|occultism|artesania|crafting|latrocinio|thievery)\\b',
+        ('habilidades_sin_equivalencia', r'\b(?:sociedad|society|saber de|lore|ocultismo|occultism|artesania|crafting|latrocinio|thievery)\b',
          'Habilidad PF2e sin equivalencia directa: decidir si se usa una habilidad, herramienta o competencia concreta de D&D.'),
         ('economia_acciones', r'\b(?:accion gratuita|free action|dos acciones|tres acciones|two actions|three actions)\b',
          'Economía de acciones PF2e: definir el coste equivalente en D&D; no se convierte automáticamente en Acción adicional.')
@@ -389,7 +389,7 @@ def dote(d, es, ya_dnd):
     texto_fuente = t.get('description') or (s.get('description') or {}).get('value')
     cuerpo = nivelar(texto_fuente, nivel)
     cambios, automaticos, pendientes = traducir_reglas_dnd5e(s.get('rules') or [], pasiva=(act is None))
-    mecanicas_detectadas = detectar_mecanicas_pf2e(str(texto_fuente or '') + '\\n' + cuerpo)
+    mecanicas_detectadas = detectar_mecanicas_pf2e(str(texto_fuente or '') + '\n' + cuerpo)
     pendientes.extend(x['mensaje'] for x in mecanicas_detectadas)
     if req.get('otros'):
         pendientes.append('Requisitos de PF2e sin equivalencia automática en D&D: ' + '; '.join(req['otros']))
