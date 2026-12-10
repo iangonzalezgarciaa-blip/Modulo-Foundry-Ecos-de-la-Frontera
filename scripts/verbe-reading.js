@@ -85,6 +85,8 @@ export function resolucionTexto(t){
  }
  if(a?.type==='heal')return completar('Tira la curación de la ficha. Las heridas y otros estados pueden limitar los puntos de vida que recupera el objetivo.');
  if(a?.type==='damage')return completar('Tira los dados de daño de la ficha. Revisa las condiciones del efecto antes de aplicarlo.');
+ if(funcionTecnica(t)==='ataque')return completar('La actividad no hace esta tirada por ti: usa el ataque del arma o golpe indicado en «Qué hace» contra la Clase de Armadura del objetivo. Respeta el número de ataques y los dados adicionales que describe la técnica; no vuelvas a sumar bonificadores que ya incluya la tirada nativa. El DM resuelve los efectos que no aplique el módulo.');
+ if(funcionTecnica(t)==='reacción')return completar('Espera al disparador indicado en «Cómo se usa» y actívala en ese momento. La actividad muestra una tarjeta; el DM resuelve los pasos que no se apliquen automáticamente.');
  return completar('Sigue el efecto escrito. Esta actividad muestra una tarjeta; el DM resuelve lo que no se aplique automáticamente.');
 }
 export function referenciaHTML(t,{dm=false}={}){
@@ -117,16 +119,22 @@ const tiposDano=t=>Object.values(t.item?.system?.activities??{}).flatMap(a=>(a.d
 /** Para qué sirve una técnica (ataque, control, defensa…). Puro. */
 export function funcionTecnica(t){
  const s=t.item?.system??{},acts=Object.values(s.activities??{});
+ const narracion=textoClaro([t.textoJ,t.texto,t.e].filter(Boolean).join(' '));
  if(t.contra&&!t.sinChoque)return 'contratécnica';
- if(s.activation?.type==='reaction')return 'defensa';
- if(acts.some(a=>a.type==='heal')||/^cura/i.test(String(t.dmg??'')))return 'curación';
- if(acts.some(a=>a.type!=='heal'&&a.damage?.parts?.length))return acts.some(a=>a.type==='attack')?'ataque':'ataque con salvación';
+ // Algunas técnicas usan el ataque del arma o una secuencia manual: su actividad es utility
+ // porque la ficha no crea otra tirada de ataque, pero el jugador sí debe atacar.
+ const ataqueNarrativo=
+  /\\bataques? cuerpo a cuerpo\\b|\\bataques? con (?:un arma|ella|armas)\\b|\\b(?:haces|realizas|ejecutas|hace|realiza|ejecuta)\\s+(?:un|dos|tres|cuatro|cinco|seis|varios|\\d+)?\\s*(?:ataques?|golpes?\\s+sin armas)\\b|\\bataque con un arma\\b|\\bflota y ataca sola\\b/i.test(narracion);
+ if(acts.some(a=>a.type==='heal')||/^cura/i.test(String(t.dmg??''))||(/\\b(?:recuperas?|cura(?:s|n)?|restauras?)\\b/i.test(narracion)&&/\\b(?:PG|puntos de vida|puntos de golpe)\\b/i.test(narracion)))return 'curación';
+ if(acts.some(a=>a.type==='attack')||t.tir==='ataque'||ataqueNarrativo)return 'ataque';
+ if(acts.some(a=>a.type!=='heal'&&a.damage?.parts?.length))return 'ataque con salvación';
  if(acts.some(a=>a.type==='save')||t.tir&&t.tir!=='ataque')return 'control';
- if(/te mueves|teletransport|\bvuelas\b|vuelo \d|vuelves a él/i.test(String(t.texto??'')))return 'movimiento';
+ if(/te mueves|teletransport|\\bvuelas\\b|vuelo \\d|vuelves a él/i.test(narracion))return 'movimiento';
  if(t.alc==='yo'&&s.duration?.units&&s.duration.units!=='inst')return 'refuerzo';
+ if(s.activation?.type==='reaction')return 'reacción';
  return 'utilidad';
 }
-const FRASE_FUNCION={contratécnica:'una contratécnica: sirve para enfrentar otra técnica',defensa:'una defensa: se usa como reacción cuando algo te va a alcanzar',curación:'una curación',ataque:'un ataque: tiras contra la Clase de Armadura del objetivo',
+const FRASE_FUNCION={contratécnica:'una contratécnica: sirve para enfrentar otra técnica',defensa:'una defensa: se usa como reacción para protegerte o proteger a un aliado',reacción:'una reacción: se activa cuando ocurre el disparador descrito en la ficha',curación:'una curación',ataque:'un ataque: tiras contra la Clase de Armadura del objetivo',
  'ataque con salvación':'un ataque que el objetivo intenta evitar o resistir con una salvación',control:'un control: no busca el daño, sino dejar al objetivo en un estado o atarlo a una condición',movimiento:'un movimiento',refuerzo:'un refuerzo sobre ti',utilidad:'una utilidad: resuelve algo fuera de la pelea o la prepara'};
 /** «Qué es»: una línea con rama, grado y función. Puro. */
 export function queEsTexto(t){
@@ -134,7 +142,7 @@ export function queEsTexto(t){
  const extra=[t.sinChoque?'No choca: no intercepta técnicas ni se la intercepta.':'',t.nivelMin?`Se aprende desde nivel ${t.nivelMin}.`:''].filter(Boolean).join(' ');
  return `Técnica de ${rama} de grado ${t.g}: ${FRASE_FUNCION[f]}.${extra?` ${extra}`:''}`;
 }
-const ASPECTO_FUNCION={ataque:'Va directa contra el objetivo: el golpe se ve llegar.','ataque con salvación':'Cae sobre el objetivo o la zona y obliga a apartarse a tiempo.',control:'Atrapa al objetivo y no lo suelta mientras dura.','curación':'Deja una calidez que cierra la piel.',defensa:'Se interpone delante de ti un instante.',refuerzo:'Se queda en tu cuerpo como un brillo leve mientras dura.',movimiento:'Te mueve y deja un rastro breve en el aire.',utilidad:'Apenas se nota: un temblor del aire y nada más.','contratécnica':'Choca contra el Verbe ajeno y lo deshace en chispas.'};
+const ASPECTO_FUNCION={reacción:'Se desencadena en el instante indicado y produce su efecto.',ataque:'Va directa contra el objetivo: el golpe se ve llegar.','ataque con salvación':'Cae sobre el objetivo o la zona y obliga a apartarse a tiempo.',control:'Atrapa al objetivo y no lo suelta mientras dura.','curación':'Deja una calidez que cierra la piel.',defensa:'Se interpone delante de ti un instante.',refuerzo:'Se queda en tu cuerpo como un brillo leve mientras dura.',movimiento:'Te mueve y deja un rastro breve en el aire.',utilidad:'Apenas se nota: un temblor del aire y nada más.','contratécnica':'Choca contra el Verbe ajeno y lo deshace en chispas.'};
 /** La forma del área en la escena (esfera = radio, como en D&D). Puro. */
 export function formaArea(area){
  const m=String(area??'').match(/^(semiesfera|esfera|cono|línea|cubo|cilindro|muro|cuadrado|aura)\s+(.+)$/);if(!m)return null;
