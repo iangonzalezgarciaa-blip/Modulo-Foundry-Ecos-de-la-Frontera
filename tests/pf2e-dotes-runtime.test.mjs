@@ -1,0 +1,136 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  adaptarDotePF2e,
+  cambiosReglasPF2e,
+  VERSION_DATOS_PF2E,
+  VERSION_IMPORTADOR_PF2E
+} from "../scripts/pf2e-dotes.js";
+
+const crearDote = (reglas, accionFuente = "passive") => ({
+  _id: "pf2etest00000001",
+  name: "Dote de prueba",
+  type: "feat",
+  img: "icons/svg/book.svg",
+  effects: [],
+  system: { description: { value: "<p>Beneficio de prueba.</p><p class=\"ecos-pf2e-nota\"><em>Foundry no aplica automáticamente el beneficio mecánico de esta dote. El DM debe resolverla con la adaptación D&amp;D descrita; no se ejecutan literalmente sus reglas PF2e. La automatización indicada no certifica la compatibilidad completa.</em></p>" } },
+  flags: {
+    "ecos-frontera": {
+      pf2e: {
+        categoria: "general",
+        adaptacion: {
+          estado: "manual",
+          automaticos: [],
+          pendientes: ["La fuente no contiene Rule Elements que se puedan automatizar con seguridad."],
+          reglasFuente: reglas,
+          accionFuente
+        }
+      }
+    }
+  }
+});
+
+test("formato local y motor tienen versiones independientes", () => {
+  assert.equal(VERSION_DATOS_PF2E, 3);
+  assert.equal(VERSION_IMPORTADOR_PF2E, 4);
+});
+
+test("convierte bonificadores pasivos numéricos y sin predicados", () => {
+  const r = cambiosReglasPF2e([
+    { key: "FlatModifier", selector: ["athletics"], value: 2 },
+    { key: "FlatModifier", selector: "initiative", value: 1, type: "untyped" },
+    { key: "FlatModifier", selector: "saving-throw", value: 1, type: "untyped" }
+  ]);
+  assert.equal(r.cambios.length, 3);
+  assert.ok(r.cambios.some(c => c.key === "system.skills.ath.bonuses.check" && c.value === 2 && c.mode === 2));
+  assert.ok(r.cambios.some(c => c.key === "system.attributes.init.bonus" && c.value === 1));
+  assert.ok(r.cambios.some(c => c.key === "system.bonuses.abilities.save" && c.value === 1));
+  assert.deepEqual(r.pendientes, []);
+});
+
+test("no convierte predicados ni bonificadores PF2e tipados como si fueran permanentes", () => {
+  const r = cambiosReglasPF2e([
+    { key: "FlatModifier", selector: "athletics", value: 2, type: "circumstance" },
+    { key: "FlatModifier", selector: "perception", value: 1, predicate: ["action:search"] }
+  ]);
+  assert.equal(r.cambios.length, 0);
+  assert.equal(r.pendientes.length, 2);
+});
+
+test("convierte mejoras pasivas de competencia PF2e a competencia o pericia D&D", () => {
+  const r = cambiosReglasPF2e([
+    { key: "ActiveEffectLike", mode: "upgrade", path: "system.skills.athletics.rank", value: 1 },
+    { key: "ActiveEffectLike", mode: "upgrade", path: "system.skills.arcana.rank", value: 3 }
+  ]);
+  assert.deepEqual(r.cambios.map(c => [c.key, c.mode, c.value]), [
+    ["system.skills.ath.value", 4, 1],
+    ["system.skills.arc.value", 4, 2]
+  ]);
+  assert.deepEqual(r.pendientes, []);
+});
+
+test("convierte velocidades estáticas pasivas y conserva las velocidades mayores", () => {
+  const r = cambiosReglasPF2e([
+    { key: "BaseSpeed", selector: "climb", value: 15 },
+    { key: "BaseSpeed", selector: "fly", value: 30 }
+  ]);
+  assert.ok(r.cambios.some(c => c.key === "system.attributes.movement.speeds.climb" && c.mode === 4 && c.value === 15));
+  assert.ok(r.cambios.some(c => c.key === "system.attributes.movement.speeds.fly" && c.mode === 4 && c.value === 30));
+  assert.deepEqual(r.pendientes, []);
+});
+
+test("visión oscura se convierte a sentido D&D y avisa que falta configurar la visión del token", () => {
+  const r = cambiosReglasPF2e([{ key: "Sense", selector: "darkvision" }]);
+  assert.deepEqual(r.cambios, [{
+    key: "system.attributes.senses.ranges.darkvision", mode: 4, value: 60, priority: 20
+  }]);
+  assert.ok(r.pendientes.some(p => p.includes("visión del token")));
+});
+
+test("convierte tamaño estático e inmunidades de condición compatibles", () => {
+  const r = cambiosReglasPF2e([
+    { key: "CreatureSize", value: "large" },
+    { key: "Immunity", type: ["paralyzed", "sleep"] }
+  ]);
+  assert.ok(r.cambios.some(c => c.key === "system.traits.size" && c.mode === 5 && c.value === "lg"));
+  assert.ok(r.cambios.some(c => c.key === "system.traits.ci.value" && c.value === "paralyzed"));
+  assert.ok(r.pendientes.some(p => p.includes("sleep")));
+});
+
+test("no aplica reglas de dotes activas como efectos permanentes", () => {
+  const r = cambiosReglasPF2e([{ key: "BaseSpeed", selector: "fly", value: 20 }], "action");
+  assert.equal(r.cambios.length, 0);
+  assert.ok(r.pendientes[0].includes("vinculada a una activación"));
+});
+
+test("el importador adapta documentos exportados y mantiene las advertencias de compatibilidad", () => {
+  const original = crearDote([
+    { key: "BaseSpeed", selector: "swim", value: 20 },
+    { key: "Sense", selector: "darkvision" }
+  ]);
+  const resultado = adaptarDotePF2e(original);
+  const meta = resultado.flags["ecos-frontera"].pf2e.adaptacion;
+  assert.equal(meta.versionMotor, VERSION_IMPORTADOR_PF2E);
+  assert.equal(meta.estado, "parcial");
+  assert.equal(resultado.effects.length, 1);
+  assert.equal(resultado.effects[0].transfer, true);
+  assert.ok(resultado.effects[0].changes.some(c => c.key === "system.attributes.movement.speeds.swim"));
+  assert.ok(resultado.system.description.value.includes("Foundry aplica automáticamente solo"));
+  assert.equal(original.effects.length, 0, "no debe mutar el documento fuente");
+});
+
+test("las dotes con Rule Elements exclusivos PF2e siguen pendientes y sin efectos inventados", () => {
+  const original = crearDote([{ key: "AdjustDegreeOfSuccess", mode: "upgrade", selector: "saving-throw" }]);
+  const resultado = adaptarDotePF2e(original);
+  assert.equal(resultado.effects.length, 0);
+  assert.equal(resultado.flags["ecos-frontera"].pf2e.adaptacion.estado, "manual");
+  assert.ok(resultado.flags["ecos-frontera"].pf2e.adaptacion.pendientes.some(p => p.includes("AdjustDegreeOfSuccess")));
+});
+
+test("la misma exportación se puede volver a importar sin duplicar el Active Effect", () => {
+  const original = crearDote([{ key: "BaseSpeed", selector: "fly", value: 15 }]);
+  const primera = adaptarDotePF2e(original);
+  const segunda = adaptarDotePF2e(primera);
+  assert.equal(segunda.effects.length, 1);
+  assert.equal(segunda.flags["ecos-frontera"].pf2e.adaptacion.estado, "automatica");
+});
