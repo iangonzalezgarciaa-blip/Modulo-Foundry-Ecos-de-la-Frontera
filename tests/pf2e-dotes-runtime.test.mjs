@@ -114,7 +114,7 @@ test("adapta resistencias PF2e estáticas y deja pendientes sus excepciones", ()
   assert.ok(noAdaptada.flags["ecos-frontera"].pf2e.adaptacion.pendientes.some(x => x.includes("excepción")));
 });
 
-test("resistencia plana aplica el máximo por tipo una sola vez al paquete de daño y desaparece al retirar la dote", () => {
+test("resistencia plana elige solo la más alta por paquete, la descuenta del total y desaparece al retirar la dote", () => {
   const crearFeatResistencia = (tipo, valor, damageTypes) => ({
     type: "feat",
     flags: { "ecos-frontera": { pf2e: { adaptacion: {
@@ -139,8 +139,10 @@ test("resistencia plana aplica el máximo por tipo una sola vez al paquete de da
     { type: "bludgeoning", value: 3 },
     { type: "cold", value: 8 }
   ];
-  assert.equal(aplicarResistenciasPlanasPF2e(actor, damages), 7);
-  assert.deepEqual(damages.map(d => d.value), [0, 2, 0, 2, 8]);
+  // Fuego 5 supera a física 2: se aplica una resistencia, no ambas.
+  // Se descuenta primero del componente que activó la resistencia.
+  assert.equal(aplicarResistenciasPlanasPF2e(actor, damages), 5);
+  assert.deepEqual(damages.map(d => d.value), [0, 2, 1, 3, 8]);
 
   actor.items = [];
   const siguiente = [{ type: "fire", value: 10 }];
