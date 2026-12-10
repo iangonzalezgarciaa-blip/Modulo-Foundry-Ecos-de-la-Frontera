@@ -165,7 +165,7 @@ export function evaluarDote(f = {}, hueco = null, ctx = {}) {
   motivos.push(...r.faltan.map(x => `te falta ${x}`));
   return { ok: !motivos.length, fuera: false, motivos, dudas: r.dudas };
 }
-/** Herencias: las de su especie y las versátiles. Puro. */
+/** Linajes: los propios de la especie y los versátiles con compatibilidad expresa. Puro. */
 export function evaluarHerencia(f = {}, ctx = {}) {
   if (ctx.tomadas?.has?.(f.id)) return { ok: false, fuera: true, motivos: [], dudas: [] };
   const compatibles = ctx.especiesCompatibles ?? ctx.ascendencias ?? [];
