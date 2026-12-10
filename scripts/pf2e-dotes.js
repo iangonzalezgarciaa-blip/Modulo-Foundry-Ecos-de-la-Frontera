@@ -166,14 +166,19 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
         pendiente("FlatModifier PF2e dinámico o no numérico: requiere una fórmula D&D revisada.");
         continue;
       }
-      const claves = [...new Set(ss.map(s => claveFlatModifierPF2e(s, versionDnd5e)))];
-      if (!ss.length || claves.some(x => !x)) {
+      const destinos = ss.map(selector => ({ selector, key: claveFlatModifierPF2e(selector, versionDnd5e) }));
+      const validos = destinos.filter(x => x.key);
+      const desconocidos = destinos.filter(x => !x.key).map(x => x.selector);
+      if (!validos.length) {
         pendiente("Selector FlatModifier PF2e sin equivalencia inequívoca en D&D: " + ss.join(", "));
         continue;
       }
-      for (let i = 0; i < claves.length; i++) {
-        sumar(claves[i], 2, valor);
-        automaticos.push((valor >= 0 ? "+" : "") + valor + " en " + ss[i]);
+      for (const destino of validos) {
+        sumar(destino.key, 2, valor);
+        automaticos.push((valor >= 0 ? "+" : "") + valor + " en " + destino.selector);
+      }
+      if (desconocidos.length) {
+        pendiente("Se omitieron selectores FlatModifier PF2e sin equivalencia D&D: " + desconocidos.join(", "));
       }
       continue;
     }
