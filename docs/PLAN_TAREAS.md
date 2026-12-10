@@ -410,3 +410,8 @@ Estas tareas quedan en cola y **no forman parte de la implementación actual de 
 - Pruebas cubren niveles bajos, intermedios y altos, y personajes con/sin cada feat.
 - Actualizar la explicación del panel y la guía para jugadores; probar el flujo dentro de Foundry antes de darlo por terminado.
 
+
+
+## Proyecto nuevo · Cobertura completa de herencias Naruto/Boruto
+
+- [ ] **NARUTO-KG · Inventariar e implementar todas las Kekkei Genkai y Kekkei Tōta.** Fuente de trabajo: `docs/INVENTARIO_KEKKE_NARUTO.md`. Incluir manga, Boruto, anime, películas, novelas y videojuegos, etiquetando cada origen. Crear registros separados de linaje/herencia, progresión y técnicas; distinguir dōjutsu, fusiones de naturaleza y capacidades corporales. Mantener Kekkei Mōra separada y no convertir Hiden ni técnicas aprendibles en linajes. El único Kekkei Tōta confirmado en el inventario inicial es Jinton. No alterar los 21 legados originales de Nimerios ni reasignar automáticamente compras o personajes existentes. Implementar por lotes con pruebas de acceso, progresión, migración, ausencia de duplicados y validación del catálogo. Cada entrega de código que cambie versión debe completar el procedimiento de Release de `AGENTS.md`; el inventario documental no crea una versión. **Estado: inventario inicial creado; auditoría de cobertura e implementación pendientes.**
