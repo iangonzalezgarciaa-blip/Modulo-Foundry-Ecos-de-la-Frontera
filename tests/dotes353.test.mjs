@@ -105,6 +105,6 @@ test('3.53 · el contexto sale de la hoja y los huecos llenos de sus objetos', (
 
 test('3.53 · la guía nombra los huecos y cómo revertir', () => {
   const g = D.guiaDotesHTML();
-  for (const t of ['Dotes', 'Herencia', 'Deshacer', 'Pericia', 'Lo confirma el DM']) assert.ok(g.includes(t), t);
+  for (const t of ['Dotes', 'Linaje', 'Deshacer', 'Pericia', 'Lo confirma el DM']) assert.ok(g.includes(t), t);
   assert.ok(!/naruto|abyss|pathfinder society/i.test(g));
 });
