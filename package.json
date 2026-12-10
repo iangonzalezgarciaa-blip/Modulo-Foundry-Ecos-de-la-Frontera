@@ -1,11 +1,12 @@
 {
   "name": "ecos-frontera",
-  "version": "3.90.1",
+  "version": "3.90.4",
   "private": true,
   "type": "module",
   "description": "Herramientas de validación del módulo de Foundry VTT",
   "scripts": {
     "test": "node --test",
+    "test:pf2e": "python3 -m unittest discover -s tests -p 'test_pf2e_*.py' && node --test tests/pf2e-dotes-runtime.test.mjs",
     "check": "node tools/check.mjs && node tools/validate-techniques.mjs",
     "catalog:audit": "node tools/audit-catalog.mjs",
     "docs:catalog": "node tools/catalog-report.mjs",
