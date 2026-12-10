@@ -15,13 +15,13 @@ La revisión editorial de grados 0–1 procesa **239 técnicas en 13 ramas** y h
 | Mirada | 60 | 31 | 1 |
 | Sello | 78 | 43 | 1 |
 | Pacto | 63 | 33 | 1 |
-| Pulso | 55 | 31 | 1 |
+| Pulso | 55 | 29 | 1 |
 | Hilo | 71 | 17 | 1 |
 | Quietud | 55 | 29 | 1 |
 | Rastro | 56 | 46 | 2 |
 | Sangre | 88 | 32 | 4 |
 | Umbral | 40 | 30 | 1 |
-| Vasija | 51 | 20 | 1 |
+| Vasija | 51 | 19 | 1 |
 
 ## Técnicas
 
@@ -469,8 +469,8 @@ La revisión editorial de grados 0–1 procesa **239 técnicas en 13 ramas** y h
 | `pulso-regeneracion-prevista` | Herida anticipada | 3 | pulso | heal | 0 |
 | `pulso-centenar-sello` | Sello del centenar | 5 | pulso | utility | 0 |
 | `pulso-centenar-liberar` | Liberar el centenar | 5 | pulso | utility | 0 |
-| `pulso-creacion-renovacion` | Renovación celular | 6 | pulso | utility | 0 |
-| `pulso-renovacion-centenar` | Renovación del centenar | 8 | pulso | utility | 0 |
+| `pulso-creacion-renovacion` | Renovación celular | 6 | pulso | utility | 1 |
+| `pulso-renovacion-centenar` | Renovación del centenar | 8 | pulso | utility | 1 |
 | `pulso-curacion-red` | Red de curación de la babosa | 7 | pulso | heal | 0 |
 | `pulso-regeneracion-colectiva` | Círculo de regeneración | 6 | pulso | utility | 0 |
 | `pulso-don-vida` | Vida que pasa de manos | 9 | pulso | utility | 0 |
@@ -685,7 +685,7 @@ La revisión editorial de grados 0–1 procesa **239 técnicas en 13 ramas** y h
 | `vasija-avatar` | Avatar de la bestia | 8 | vasija | utility | 1 |
 | `vasija-bomba` | Esfera de la bestia | 9 | vasija | save | 0 |
 | `vasija-transferir` | Manto prestado al compañero | 5 | vasija | utility | 0 |
-| `vasija-regeneracion` | Pulso regenerador del huésped | 7 | vasija | utility | 0 |
+| `vasija-regeneracion` | Pulso regenerador del huésped | 7 | vasija | utility | 1 |
 | `vasija-kurama-chakra` | Manto del zorro de nueve colas | 7 | vasija | utility | 1 |
 | `vasija-kurama-amigo` | Avatar del zorro compañero | 9 | vasija | utility | 1 |
 | `vasija-modo-combinado` | El huésped y el mundo | 10 | vasija | utility | 1 |
