@@ -18,7 +18,7 @@ function prepararEscenaSustitucion(actor,{senueloX=100}={}){
   };
   const userToken=make(actor.id+"-token",0,actor);
   const npc=new MockActor(1,{}, {type:"npc",isOwner:false,hasPlayerOwner:false});
-  npc.name="Señuelo inerte";npc.system.attributes.hp={value:10,max:10};
+  npc.name="Señuelo inerte";npc.system.attributes.hp={value:10,max:10};V.estado(npc).despierto=false;
   const decoyToken=make(actor.id+"-senuelo",senueloX,npc,true);
   const scene={id:sceneId,grid:{distance:5},async updateEmbeddedDocuments(_type,changes){
     for(const change of changes){const token=[userToken,decoyToken].find(t=>t.id===change._id);if(!token)throw new Error("Token inexistente");
