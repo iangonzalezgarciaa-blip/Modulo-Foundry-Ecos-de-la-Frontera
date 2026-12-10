@@ -103,6 +103,11 @@ export function aplicarCambio(t, cambio, vacio = turnoVacio()) {
     default: return cambio && typeof cambio === "object" ? { ...x, ...cambio } : x;
   }
 }
+/** Actualiza un combatiente sin borrar los registros de turno de los demás. Función pura. */
+export function actualizarMapaTurnos(turnos, cid, cambio, vacio = turnoVacio()) {
+  if (!cid) return { ...(turnos ?? {}) };
+  return { ...(turnos ?? {}), [cid]: aplicarCambio(turnos?.[cid] ?? vacio, cambio, vacio) };
+}
 /** Escribe el turno de un combatiente (solo el DM activo; los demás se lo piden con un cambio que viaja). */
 export async function cambiarTurno(cid, cambio) {
   const combat = combateActivo();
@@ -112,7 +117,8 @@ export async function cambiarTurno(cid, cambio) {
     return game.socket.emit(`module.${MOD}`, { turno: "cambiar", combatId: combat.id, cid, cambio });
   }
   const vacio = turnoVacio(combat.round, combat.turn);
-  await combat.setFlag(MOD, "turnoDnD", { [cid]: aplicarCambio(datosTurno(combat, cid) ?? vacio, cambio, vacio) });
+  const turnos = combat.getFlag(MOD, "turnoDnD") ?? {};
+  await combat.setFlag(MOD, "turnoDnD", actualizarMapaTurnos(turnos, cid, cambio, vacio));
 }
 
 /* ---------- La barra del turno ---------- */
@@ -330,13 +336,14 @@ async function inicioTurno(combat) {
   const accionesUnidad = combat.getFlag(MOD, "unidadesAcciones") ?? {};
   const bloqueados = new Set(Array.isArray(accionesUnidad[String(combat.round)]) ? accionesUnidad[String(combat.round)] : []);
   if (bloqueados.has(c.id)) turnoInicial.accion = true;
-  await combat.setFlag(MOD, "turnoDnD", { [c.id]: turnoInicial });
+  // 3.35: a 0 PG (Acechado) no se levanta: se arrastra; y no tiene reacción.
+  if (actor.statuses?.has?.("acechado")) turnoInicial.reaccion = true;
+  const turnos = combat.getFlag(MOD, "turnoDnD") ?? {};
+  await combat.setFlag(MOD, "turnoDnD", actualizarMapaTurnos(turnos, c.id, { op: "reiniciar" }, turnoInicial));
   for (const x of combat.combatants) if (x.actor?.statuses?.has?.(DESENGANCHE) && x.id !== c.id) await x.actor.toggleStatusEffect(DESENGANCHE, { active: false }).catch(() => null);
   if (actor.statuses?.has?.(DESENGANCHE)) await actor.toggleStatusEffect(DESENGANCHE, { active: false }).catch(() => null);
   if (actor.statuses?.has?.("dodging")) await actor.toggleStatusEffect("dodging", { active: false }).catch(() => null); // Esquivar dura hasta tu turno
-  // 3.35: a 0 PG (Acechado) no se levanta: se arrastra; y no tiene reacción.
-  if (actor.statuses?.has?.("acechado")) await combat.setFlag(MOD, "turnoDnD", { [c.id]: { ...turnoInicial, reaccion: true } });
-  else if (derribado(actor) && leer("preguntarLevantarse", true)) {
+  if (!actor.statuses?.has?.("acechado") && derribado(actor) && leer("preguntarLevantarse", true)) {
     const u = duenoDe(actor);
     if (u?.isSelf) preguntarLevantarse(actor, c.id).catch(err => console.error(`${MOD} | levantarse`, err));
     else if (u) game.socket.emit(`module.${MOD}`, { turno: "levantarse", para: u.id, actorUuid: actor.uuid, cid: c.id });
