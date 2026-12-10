@@ -1,6 +1,10 @@
-## 3.92.2 — 2026-12-10
+## 3.92.3 — 2026-12-10
 
-- Actualización automática de Ecos desde main (24ebece): fix(squads): assign all selected tokens at once. Consulta los commits incluidos para el detalle de los cambios.
+- **IWR PF2e por instancia tipada:** inmunidad → debilidad → resistencia en cada entrada de daño, no sobre la lista completa.
+- **Inmunidades directas:** adapta inmunidades pasivas a tipos de daño D&D equivalentes, categorías físicas/todo el daño cuando corresponden y condiciones ya mapeadas. Excepciones, predicados, críticos, precisión, materiales y efectos de veneno no representados por daño siguen manuales.
+- **Debilidad y resistencia por instancia:** se aplica la mayor fuente de cada tipo a cada entrada tipada; retirar la dote elimina su contribución.
+- **Runtime PF2e v19:** añade metadatos, resumen y pruebas de orden, entradas múltiples, retirada e inmunidades parciales.
+
 ## 3.92.1 — 2026-12-10
 
 - **Dotes PF2e · Debilidades planas:** automatiza debilidades pasivas estáticas con equivalencia directa de daño. Selecciona la debilidad aplicable más alta por paquete y la añade una sola vez antes de resolver resistencias planas.
