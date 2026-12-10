@@ -32,6 +32,43 @@ class EspeciesYLinajes(unittest.TestCase):
         ancestry = {"_id": "pf2e-warforged", "name": "Warforged", "system": {}}
         self.assertIsNone(C.raza(ancestry, {}, {}, {}, {"warforged"}))
 
+    def test_herencia_automaton_se_presenta_como_forjado_de_guerra(self):
+        source = {
+            "_id": "pf2e-automaton-heritage",
+            "name": "Automaton Heritage",
+            "system": {
+                "ancestry": {"slug": "automaton", "name": "Automaton"},
+                "description": {"value": "You have an integrated tool."},
+            },
+        }
+        item = C.herencia(source, {}, set())
+        meta = item["flags"]["ecos-frontera"]["pf2e"]
+        self.assertTrue(meta["ascendenciaDnd"])
+        self.assertEqual(meta["especieDnd"], "Forjado de guerra")
+        self.assertEqual(item["system"]["requirements"], "Forjado de guerra")
+        self.assertIn("Forjado de guerra", item["system"]["description"]["value"])
+
+    def test_herencia_desconocida_y_versatil_no_se_presentan_como_universales(self):
+        desconocida = {
+            "_id": "pf2e-unknown-heritage",
+            "name": "Unknown Heritage",
+            "system": {
+                "ancestry": {"slug": "custom-ancestry", "name": "Custom Ancestry"},
+                "description": {"value": "A custom lineage benefit."},
+            },
+        }
+        versatil = {
+            "_id": "pf2e-versatile-heritage",
+            "name": "Versatile Heritage",
+            "system": {"ancestry": {}, "description": {"value": "A versatile benefit."}},
+        }
+        a = C.herencia(desconocida, {}, set())
+        b = C.herencia(versatil, {}, set())
+        self.assertFalse(a["flags"]["ecos-frontera"]["pf2e"]["ascendenciaDnd"])
+        self.assertIn("requiere compatibilidad del DM", a["system"]["requirements"])
+        self.assertFalse(b["flags"]["ecos-frontera"]["pf2e"]["ascendenciaDnd"])
+        self.assertIn("permiso del DM", b["system"]["requirements"])
+
     def test_dotes_de_ascendencia_se_presentan_como_especie_linaje_en_dnd(self):
         source = {
             "_id": "pf2e-elf-ancestry-feat",
