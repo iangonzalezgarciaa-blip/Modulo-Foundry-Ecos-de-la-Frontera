@@ -3969,11 +3969,12 @@ ${h2("defensas", "Sustitución y otras defensas")}
 <ul><li><b>Sustitución</b>: el ataque falla y golpea un objeto. Cuesta 2 Verbe, y 2 más por cada grado que el ataque supere tu grado máximo. El grado de un ataque es el de su técnica o conjuro; si es un arma o una criatura, la mitad de su nivel o VD. Pide un objeto de tu tamaño o menor a 10 ft. No sirve contra áreas ni salvaciones, salvo con la dote Sustitución amplia.</li>
 <li>Las demás suben tu CA contra ese ataque o le dan desventaja.</li></ul>
 ${h2("dones-despertar", "Dones del despertar")}
-<p>Todo el que despierta tiene cuatro dones desde el primer día (Mejorar → Dotes, «Dones del despertar»). No cuestan nada y se mejoran con Trazos:</p>
+<p>Al despertar recibes automáticamente cinco dones innatos: <b>Sentido del Verbe, Cuerpo despierto, Aliento del Verbe, Paso del Verbe y Moneda al Verbe</b>. Sus versiones iniciales no cuestan Trazos; las mejoras se compran con Trazos:</p>
 <ul><li><b>Sentido del Verbe:</b> al tocar a alguien sabes si despertó, y notas el Verbe que se usa a 5 ft. Crece con Sentir el Verbe (30 ft) y Sentir más lejos (120 ft).</li>
 <li><b>Cuerpo despierto:</b> el sobreesfuerzo te cuesta menos (CD 9 + grado). II y III: más PG máximos.</li>
 <li><b>Aliento del Verbe:</b> cada Dado de Golpe que gastas al descansar te devuelve 1 de Verbe (2 con el II); con el III, además cura tu modificador de Verbe.</li>
-<li><b>Paso del Verbe:</b> con al menos 1 de Verbe andas un turno por paredes o sobre agua quieta. II: +10 ft de velocidad y el agua movida también te sostiene. III: saltos triples y caídas sin daño.</li></ul>
+<li><b>Paso del Verbe:</b> con al menos 1 de Verbe andas un turno por paredes o sobre agua quieta. II: +10 ft de velocidad y el agua movida también te sostiene. III: saltos triples y caídas sin daño.</li>
+<li><b>Moneda al Verbe:</b> rompes una Moneda Antigua para recargar tu Verbe (2 × tu competencia; 3 × con Mano para las monedas). Fuera de combate es un momento; en combate gasta tu acción Verbe. Tienes el botón junto a tu barra de Verbe.</li></ul>
 ${h2("titeres-y-medicina", "Títeres y medicina")}
 <p>Dos artes finas de Control, con dotes en tres pasos (Mejorar → Dotes, «Títeres y medicina»):</p>
 <ul><li><b>Títeres (rama Hilo):</b> Titiritero, Titiritero de oficio y Maestro titiritero. Las marionetas se compran y se mejoran con oro (Equipo): blindaje, muelles, depósitos y ojos de vidrio.</li>

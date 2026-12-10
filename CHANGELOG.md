@@ -1,3 +1,8 @@
+## 3.92.7 — 2026-12-10
+
+- **Dones del despertar:** la ayuda enumera correctamente Sentido, Cuerpo, Aliento, Paso y Moneda al Verbe como los cinco dones innatos ya concedidos. Se añade una prueba que compara catálogo y tutorial.
+- **Auditoría FUT-V1:** se retira el informe anterior erróneo y se reemplaza por la revisión del catálogo base y de la expansión.
+- **CI:** en `main`, la sincronización y comprobación final de informes versionados queda a cargo de `release.yml`; las ramas y PR siguen validando los informes generados.
 ## 3.92.6 — 2026-12-10
 
 - **Dotes PF2e · Notes de habilidad:** muestra en el chat de las pruebas de habilidad las notas pasivas, estáticas e incondicionales cuyo selector tiene equivalencia directa en D&D.
