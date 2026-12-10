@@ -27,6 +27,31 @@ class SalidaFoundry(unittest.TestCase):
             self.assertTrue(os.path.isdir(destino))
 
 
+class EspeciesYLinajes(unittest.TestCase):
+    def test_no_duplica_una_especie_que_ya_esta_en_compendios_dnd(self):
+        ancestry = {"_id": "pf2e-warforged", "name": "Warforged", "system": {}}
+        self.assertIsNone(C.raza(ancestry, {}, {}, {}, {"warforged"}))
+
+    def test_dotes_de_ascendencia_se_presentan_como_especie_linaje_en_dnd(self):
+        source = {
+            "_id": "pf2e-elf-ancestry-feat",
+            "name": "Elf Lore",
+            "img": "icons/svg/book.svg",
+            "system": {
+                "category": "ancestry",
+                "traits": {"value": ["elf"], "rarity": "common"},
+                "level": {"value": 1},
+                "actionType": {"value": "passive"},
+                "rules": [],
+                "description": {"value": "You are trained in one skill."},
+            },
+        }
+        item, reason = C.dote(source, {}, set())
+        self.assertIsNone(reason)
+        self.assertIn("De especie/linaje", item["system"]["description"]["value"])
+        self.assertEqual(item["flags"]["ecos-frontera"]["pf2e"]["categoria"], "ancestry")
+
+
 class ActivacionYUsos(unittest.TestCase):
     def test_acciones_pf2e_no_se_convierten_en_accion_adicional(self):
         for n, esperado in (("1", "action"), ("2", "special"), ("3", "special")):
