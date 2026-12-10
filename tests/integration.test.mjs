@@ -22,12 +22,45 @@ async function usar(a, id, scaling = 0) {
   return usage.ecosVerbe;
 }
 function prepararDestinoSustitucion(actor) {
-  const token={id:actor.id+'-token',document:{x:0,y:0,async update(data){Object.assign(this,data);}}};
-  actor.getActiveTokens=()=>[token];
-  globalThis.window={addEventListener(){},removeEventListener(){}};
-  const stage={on(_tipo,fn){queueMicrotask(()=>fn({getLocalPosition:()=>({x:100,y:0})}));},off(){}};
-  globalThis.canvas={ready:true,grid:{size:100,getTopLeftPoint:p=>({x:Math.floor(p.x/100)*100,y:Math.floor(p.y/100)*100})},scene:{grid:{distance:5}},stage};
-  return token;
+  const sceneId = "scene-test";
+  const makeToken = (id, x, tokenActor, marked = false) => {
+    const document = {
+      id, _id:id, x, y:0, width:1, height:1, hidden:false, parent:{id:sceneId},
+      getFlag:(_scope,key)=>key === "senueloSustitucion" && marked
+    };
+    const token = {id, name:id, x, y:0, width:1, height:1, visible:true, actor, document,
+      center:{x:x+50,y:50}, combatant:null};
+    document.object = token;
+    return token;
+  };
+  const userToken = makeToken(actor.id + "-token", 0, actor, false);
+  const decoyActor = new MockActor(99);
+  decoyActor.type = "npc";
+  decoyActor.hasPlayerOwner = false;
+  decoyActor.system.attributes.hp = {value:12,max:12};
+  const decoyToken = makeToken("decoy-token", 100, decoyActor, true);
+  actor.getActiveTokens = () => [userToken];
+  globalThis.window = {addEventListener(){},removeEventListener(){}};
+  globalThis.canvas = {
+    ready:true,
+    grid:{size:100,units:"ft",measurePath:()=>({distance:5}),getTopLeftPoint:p=>({x:Math.floor(p.x/100)*100,y:Math.floor(p.y/100)*100})},
+    scene:{
+      id:sceneId,grid:{distance:5},
+      updateEmbeddedDocuments:async(_type,changes)=>{
+        for(const change of changes){
+          const token=[userToken,decoyToken].find(t=>t.id===change._id);
+          if(token){
+            Object.assign(token.document,{x:change.x,y:change.y});
+            Object.assign(token,{x:change.x,y:change.y,center:{x:change.x+50,y:change.y+50}});
+          }
+        }
+        return changes;
+      }
+    },
+    tokens:{placeables:[userToken,decoyToken],controlled:[]},
+    dimensions:{sceneRect:{x:0,y:0,width:1000,height:1000}}
+  };
+  return {userToken,decoyToken};
 }
 
 test('ningún corazón se compra sin su naturaleza, ni por aprobación obsoleta', async () => {
@@ -126,7 +159,7 @@ test('una reacción se consume una vez y vuelve al comienzo del turno', async ()
   prepararDestinoSustitucion(a);
   game.combat = { started: true, combatants: [{ actor: a }] };
   a.items.push(new MockItem(V.datosItem(a, tec('forma-sustitucion')), a));
-  assert.equal(await V.usarDefensa(a, 'forma-sustitucion'), true);
+  assert.equal(await V.usarDefensa(a, 'forma-sustitucion|decoy-token'), true);
   assert.equal(await V.usarDefensa(a, 'forma-sustitucion'), false);
   await V._prueba.inicioDeTurno({ combatant: { actor: a } });
   assert.ok(V.defensasDisponibles(a).length);
@@ -301,9 +334,10 @@ test('si falla guardar un Cerrojo, no queda su efecto ni se cobra Verbe', async 
 });
 test('si falla guardar una defensa, no queda protección gratuita ni reacción gastada', async () => {
   const a = new MockActor(3, { valor: 10 });
-  prepararDestinoSustitucion(a);
+  const {userToken,decoyToken} = prepararDestinoSustitucion(a);
   a.items.push(new MockItem(V.datosItem(a, tec('forma-sustitucion')), a)); a.failNextUpdate = true;
-  await assert.rejects(V.usarDefensa(a, 'forma-sustitucion', { grado: 1 }));
+  await assert.rejects(V.usarDefensa(a, 'forma-sustitucion|decoy-token', { grado: 1 }));
+  assert.equal(userToken.document.x, 0); assert.equal(decoyToken.document.x, 100, "el intercambio se revierte si falla el pago");
   assert.equal(a.effects.length, 0); assert.equal(V.estado(a).valor, 10); assert.ok(!V.estado(a).reaccionUsada);
 });
 test('las excepciones de balance no permiten formularios malformados', () => {
@@ -369,7 +403,7 @@ test('fuera de combate la reacción no se agota: Sustitución se ofrece cada vez
   const a = new MockActor(3, { valor: 18 });
   prepararDestinoSustitucion(a);
   a.items.push(new MockItem(V.datosItem(a, tec('forma-sustitucion')), a));
-  assert.equal(await V.usarDefensa(a, 'forma-sustitucion'), true);
+  assert.equal(await V.usarDefensa(a, 'forma-sustitucion|decoy-token'), true);
   assert.ok(V.defensasDisponibles(a).length);
 });
 
