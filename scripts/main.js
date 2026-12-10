@@ -2157,7 +2157,7 @@ function decideSoul(actor) {
   return (jugador ?? game.users.activeGM ?? null)?.id === game.user.id;
 }
 function soulAutoReroll(actor) {
-  return actor?.getFlag?.(MOD, "soulAutoReroll") === true || actor?.getFlag?.(MOD, "soulHitDiePrompt") === true;
+  return actor?.getFlag?.(MOD, "soulAutoReroll") === true;
 }
 const esD20Roll = r => !!r && (r.dice ?? []).some(d => Number(d.faces) === 20);
 const esUnoNatural = r => !!r && (r.dice?.[0]?.faces === 20) && (r.isFumble === true);
