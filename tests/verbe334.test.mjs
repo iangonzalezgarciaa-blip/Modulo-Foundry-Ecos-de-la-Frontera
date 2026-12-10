@@ -31,13 +31,17 @@ test('3.34 · catálogo: un escape por rama, la Moneda al Verbe es innata, lo qu
 });
 
 
-test('el tutorial distingue los dones automáticos de los dones opcionales de coste cero', () => {
-  const opcionales = ['innato-sentido', 'innato-cuerpo', 'innato-aliento', 'innato-paso'];
-  assert.ok(D.innatos.includes('moneda-al-verbe'), 'Moneda al Verbe debe concederse al despertar');
-  assert.deepEqual(opcionales.filter(id => D.innatos.includes(id)), [], 'los cuatro dones opcionales no se auto-conceden');
+test('los cinco dones del despertar están registrados como innatos y la ayuda los enumera', () => {
+  const dones = ['innato-sentido', 'innato-cuerpo', 'innato-aliento', 'innato-paso', 'moneda-al-verbe'];
+  for (const id of dones) {
+    assert.ok(D.innatos.includes(id), `${id} debe concederse al despertar`);
+    assert.equal(D.dotes.find(d => d.id === id)?.trazos, 0, `${id} debe tener coste inicial cero`);
+  }
   const guia = fs.readFileSync(new URL('../scripts/verbe.js', import.meta.url), 'utf8');
-  assert.ok(guia.includes('Al despertar se concede automáticamente <b>Moneda al Verbe</b>'));
-  assert.match(guia, /no se conceden automáticamente/);
-  assert.ok(guia.includes('<b>Moneda al Verbe:</b>'));
+  assert.ok(guia.includes('Al despertar recibes automáticamente cinco dones innatos'));
+  for (const nombre of ['Sentido del Verbe', 'Cuerpo despierto', 'Aliento del Verbe', 'Paso del Verbe', 'Moneda al Verbe']) {
+    assert.ok(guia.includes(nombre), `${nombre} debe aparecer en la ayuda`);
+  }
+  assert.doesNotMatch(guia, /no se conceden automáticamente/);
   assert.doesNotMatch(guia, /Todo el que despierta tiene cuatro dones/);
 });
