@@ -634,6 +634,14 @@ Una escuela de contrato: abeja conserva sus enseñanzas mediante cuadernos de pr
 
 Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
 
+## Dominio Tōta (Dust Release · Jinton · 塵遁) · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de dominio tōta (dust release · jinton · 塵遁) conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
 ## Fauces de la Marea · Artefactos del Verbe
 
 Estado: propuesta.
