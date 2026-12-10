@@ -1336,8 +1336,12 @@ if (globalThis.Hooks) {
     if (!aplicarBonoTipadoHabilidadAConfig(config, adicional)) return;
 
     const nombreSkill = globalThis.CONFIG?.DND5E?.skills?.[skillId]?.label ?? skillId;
+    const escapar = globalThis.foundry?.utils?.escapeHTML
+      ?? (valor => String(valor).replace(/[&<>"']/g, caracter => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[caracter]));
     const nota = "<p><b>Bonificadores PF2e tipados:</b> " +
-      (adicional > 0 ? "+" : "") + adicional + " a " + nombreSkill +
+      (adicional > 0 ? "+" : "") + adicional + " a " + escapar(nombreSkill) +
       " (acumulación por tipo).</p>";
     if (message && typeof message === "object") {
       message.data ??= {};
