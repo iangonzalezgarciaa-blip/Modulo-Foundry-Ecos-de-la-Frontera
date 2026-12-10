@@ -55,3 +55,6 @@ Estas fichas no deben presentarse todas como nombres canónicos:
 - Continuar con las técnicas 11–20 del mismo rango Novato antes de avanzar a Entrenado.
 
 No se marca el rango Novato como terminado: esta es solo su primera tanda de diez.
+## Nota de integridad del catálogo regenerado
+
+La regeneración completa del catálogo dejó una única diferencia estructurada respecto del archivo que estaba versionado en la rama base: el nombre visible del efecto de `Pulso · Escuchar el cuerpo`, de «Escuchar el cuerpo» a «Escuchando los cuerpos». Está declarado en los ajustes existentes de la tarea 3.61 y no cambia alcance, duración, concentración, objetivo, estados, actividades ni costes. La huella de esta versión se actualiza únicamente para registrar ese cambio de etiqueta. No se aceptaron diferencias adicionales: la comparación de todos los campos cubiertos por la huella encontró exactamente ese campo.
