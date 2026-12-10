@@ -20,6 +20,7 @@ class ActivacionYUsos(unittest.TestCase):
                 self.assertEqual(a["type"], "action")
         self.assertEqual(C.activacion({"actionType": {"value": "reaction"}})["type"], "reaction")
         self.assertEqual(C.activacion({"actionType": {"value": "free"}})["type"], "special")
+        self.assertEqual(C.activacion({"actionType": {"value": "unknown"}})["type"], "special")
         self.assertIsNone(C.activacion({"actionType": {"value": "passive"}}))
 
     def test_frecuencias_no_fingen_descanso_corto(self):
@@ -145,6 +146,11 @@ class TextAndPrerequisites(unittest.TestCase):
             self.assertIn(nombre, texto)
         self.assertNotIn("con desventaja", texto)
         self.assertNotIn("Envenenado", texto)
+
+    def test_bonificadores_tipados_pf2e_no_pierden_su_tipo_en_la_redaccion(self):
+        texto = C.nivelar("Bonificador +2 por circunstancia a Atletismo.")
+        self.assertIn("de PF2e por circunstancia", texto)
+        self.assertIn("la acumulación debe adaptarse a D&amp;D", texto)
 
     def test_alzar_escudo_no_duplica_el_bonificador_nativo_de_dnd(self):
         texto = C.nivelar("Alzar un escudo.")
