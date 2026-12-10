@@ -16,7 +16,7 @@ async function usar(a,id,extra={}){
 }
 test('repertorio: conserva 401, añade 353 y más del 90% queda fuera de Forma',()=>{
   const nuevos=D.tecnicas.filter(t=>t.item.flags['ecos-frontera'].verbe.shinobi);
-  assert.equal(D.tecnicas.length,754+(D.divinidad?.nuevas??0)+(D.vida?.nuevas??0)+(D.entrenamiento?.nuevas??0)+(D.contra?.nuevas??0)+(D.cargadas?.nuevas??0)+(D.clones?.tecnicas??0)+(D.formaPura?.nuevas??0)+(D.ruptura?.tecnicas??0)+(D.reglas334?.escapes??0)+9);assert.equal(nuevos.length,358);
+  assert.equal(D.tecnicas.length,754+(D.divinidad?.nuevas??0)+(D.vida?.nuevas??0)+(D.entrenamiento?.nuevas??0)+(D.contra?.nuevas??0)+(D.cargadas?.nuevas??0)+(D.clones?.tecnicas??0)+(D.formaPura?.nuevas??0)+(D.ruptura?.tecnicas??0)+(D.reglas334?.escapes??0)+9+(D.kekkeiNaruto?.tecnicas??0));assert.equal(nuevos.length,358+(D.kekkeiNaruto?.tecnicas??0));
   assert.ok(nuevos.filter(t=>t.rama!=='forma').length/nuevos.length>.9);
   assert.deepEqual(validateCatalog(D),[]);
 });
@@ -49,11 +49,18 @@ test('aprender no exige activar el ojo; usar sí exige ojo y etapa efectivos',()
   assert.equal(accesoShinobi(m,{estado:{miradas:{aster:3}},ojosAbiertos:['aster']}).ok,false);
 });
 test('abrir los nuevos ojos no exige tenerlos ya abiertos',async()=>{
-  for(const id of ['orbe','carmesi','brasa']){
+  for(const id of ['orbe','carmesi','brasa','sharingan','byakugan','jogan','kokugan','senrigan']){
     const a=actor({miradas:{[id]:1},linaje:id,fuerza:'plena'});
     assert.ok(await usar(a,`mirada-${id}-abrir`),id);
     assert.ok(a.effects.some(e=>e.getFlag('ecos-frontera','verbe')?.ojo===id),id);
   }
+});
+test('las técnicas Kekkei Tōta exigen cada naturaleza y el hito de despertar',()=>{
+  const t=tec('sangre-jinton-prisma'),m=t.item.flags['ecos-frontera'].verbe;
+  const base={estado:{nats:['tierra','viento','fuego'],hitosShinobi:['jinton-despertado']}};
+  assert.equal(accesoShinobi(m,{...base,estado:{...base.estado,nats:['tierra','viento']}}).ok,false);
+  assert.equal(accesoShinobi(m,{...base,estado:{...base.estado,hitosShinobi:[]}}).ok,false);
+  assert.equal(accesoShinobi(m,base).ok,true);
 });
 test('tradición, herencia, hito y huésped son requisitos distintos',()=>{
   assert.equal(accesoShinobi({acceso:{tradicion:'sombra'}},{estado:{tradiciones:['sombra']}}).ok,true);
