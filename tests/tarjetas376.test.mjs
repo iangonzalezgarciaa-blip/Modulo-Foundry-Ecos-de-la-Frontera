@@ -49,7 +49,7 @@ test('3.76 · las acciones de D&D también tienen tarjeta y el menú usa data-to
 test('3.93 · las acciones universales bloqueadas aparecen deshabilitadas y Mayús no cambia su coste', () => {
   const actor = { items: [], system: { spells: {} } };
   const h = htmlAcciones(actor, { filtro: 'accion', turno: { accion: true }, enCombate: true });
-  assert.match(h, /data-basica="correr" disabled aria-disabled="true"/);
+  assert.match(h, /disabled aria-disabled="true"[^>]*data-basica="correr"/);
   const tarjeta = tarjetaBasica(ACCIONES_BASICAS.find(a => a.id === 'correr'));
   assert.match(tarjeta, /Gasta:<\/b> tu Acción<\/p>/);
   assert.doesNotMatch(tarjeta, /Mayús/);
@@ -89,5 +89,5 @@ test('3.93 · las actividades de la ficha cuya Acción ya se gastó se deshabili
   const actor = { system: { spells: {} }, items: [{ id: 'feat1', name: 'Canalizar', type: 'feat', img: 'x', flags: {},
     system: { description: { value: '<p>Canaliza.</p>' }, activities: actividades } }] };
   const h = htmlAcciones(actor, { filtro: 'accion', turno: { accion: true }, enCombate: true });
-  assert.match(h, /data-usar="feat1\.act1" disabled aria-disabled="true"/);
+  assert.match(h, /disabled aria-disabled="true" data-usar="feat1\.act1"/);
 });
