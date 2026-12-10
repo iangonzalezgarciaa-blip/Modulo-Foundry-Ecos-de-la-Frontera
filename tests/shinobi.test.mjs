@@ -41,6 +41,11 @@ test('la regeneración crea su efecto en el catálogo y se aplica al actor al us
   const activo = a.effects.find(e => e.getFlag('ecos-frontera', 'verbe')?.regenera === '1d8');
   assert.ok(activo, 'el uso debe aplicar el efecto de regeneración sobre el actor');
   assert.equal(activo.getFlag('ecos-frontera', 'verbe').grupoModo, 'regeneracion');
+  const antes = Number(a.system.attributes.hp.value);
+  a.system.attributes.hp.value = Math.max(1, antes - 20);
+  const herido = Number(a.system.attributes.hp.value);
+  await V._prueba.inicioDeTurno({ combatant: { actor: a } });
+  assert.ok(Number(a.system.attributes.hp.value) > herido, 'el inicio del turno aplica el dado de regeneración marcado');
 });
 
 test('referencias, requisitos, dados, grados y unidades nativas son coherentes en toda la expansión',()=>{
