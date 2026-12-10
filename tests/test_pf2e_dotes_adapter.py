@@ -24,13 +24,17 @@ class SalidaFoundry(unittest.TestCase):
 
 class ActivacionYUsos(unittest.TestCase):
     def test_acciones_pf2e_no_se_convierten_en_accion_adicional(self):
-        for n in ("1", "2", "3"):
+        for n, esperado in (("1", "action"), ("2", "special"), ("3", "special")):
             with self.subTest(acciones=n):
                 a = C.activacion({"actionType": {"value": "action"}, "actions": {"value": n}})
-                self.assertEqual(a["type"], "action")
+                self.assertEqual(a["type"], esperado)
+                if n in ("2", "3"):
+                    self.assertIn("rediseñar", a["condition"])
         self.assertEqual(C.activacion({"actionType": {"value": "reaction"}})["type"], "reaction")
+        self.assertIn("desencadenante", C.activacion({"actionType": {"value": "reaction"}})["condition"])
         self.assertEqual(C.activacion({"actionType": {"value": "free"}})["type"], "special")
         self.assertEqual(C.activacion({"actionType": {"value": "unknown"}})["type"], "special")
+        self.assertEqual(C.activacion({"actionType": {"value": "action"}})["type"], "special")
         self.assertIsNone(C.activacion({"actionType": {"value": "passive"}}))
 
     def test_frecuencias_no_fingen_descanso_corto(self):
@@ -205,6 +209,82 @@ class TextAndPrerequisites(unittest.TestCase):
     def test_alzar_escudo_no_duplica_el_bonificador_nativo_de_dnd(self):
         texto = C.nivelar("Alzar un escudo.")
         self.assertIn("no sumes otro +2", texto)
+
+
+class SegundaPasada(unittest.TestCase):
+    def test_detecta_mecanicas_pf2e_que_no_deben_pasar_por_reglas_nativas_dnd(self):
+        texto = (
+            "El penalizador por ataques múltiples se aplica tras cada Strike. "
+            "El personaje queda Desprevenido y Moribundo 1. "
+            "Sufre daño persistente y usa una actividad de exploración."
+        )
+        codigos = {x["codigo"] for x in C.detectar_mecanicas_pf2e(texto)}
+        for codigo in ("ataque_multiple", "desprevenido", "moribundo", "daño_persistente", "actividad_exploracion"):
+            self.assertIn(codigo, codigos)
+
+    def test_detecta_habilidades_pf2e_sin_equivalencia_directa(self):
+        pendientes = C.detectar_mecanicas_textuales_pf2e("Sociedad, Ocultismo, Artesanía y Thievery.")
+        self.assertTrue(any("Habilidad PF2e sin equivalencia" in x for x in pendientes))
+
+    def test_una_dote_de_dos_acciones_no_se_registra_como_una_accion_dnd(self):
+        source = {
+            "_id": "pf2e-two-action-test", "name": "Two Action Feat",
+            "img": "icons/svg/book.svg",
+            "system": {
+                "category": "general",
+                "traits": {"value": [], "rarity": "common"},
+                "level": {"value": 1},
+                "actionType": {"value": "action"},
+                "actions": {"value": "2"},
+                "rules": [],
+                "description": {"value": "Make a special attack."},
+            },
+        }
+        item, reason = C.dote(source, {}, set())
+        self.assertIsNone(reason)
+        actividad = next(iter(item["system"]["activities"].values()))
+        self.assertEqual(actividad["activation"]["type"], "special")
+        adaptation = item["flags"]["ecos-frontera"]["pf2e"]["adaptacion"]
+        self.assertNotEqual(adaptation["estado"], "automatica")
+        self.assertTrue(any("2 acciones PF2e" in x for x in adaptation["pendientes"]))
+
+    def test_todos_los_documentos_declaran_revision_individual_pendiente(self):
+        source = {
+            "_id": "pf2e-audit-test", "name": "Simple Passive Feat",
+            "img": "icons/svg/book.svg",
+            "system": {
+                "category": "general", "traits": {"value": [], "rarity": "common"},
+                "level": {"value": 1}, "actionType": {"value": "passive"},
+                "rules": [{"key": "FlatModifier", "selector": ["athletics-check"], "value": 1, "type": "untyped"}],
+                "description": {"value": "You gain a +1 bonus to Athletics checks."},
+            },
+        }
+        item, reason = C.dote(source, {}, set())
+        self.assertIsNone(reason)
+        adaptation = item["flags"]["ecos-frontera"]["pf2e"]["adaptacion"]
+        self.assertEqual(adaptation["estado"], "automatica")
+        self.assertEqual(adaptation["revisionIndividual"], "pendiente")
+        self.assertEqual(adaptation["compatibilidadDnd"], "no-verificada")
+        self.assertIn("no certifica la compatibilidad completa", item["system"]["description"]["value"])
+
+    def test_reporte_individual_no_contiene_descripcion_licenciada(self):
+        source = {
+            "_id": "pf2e-audit-report", "name": "Simple Passive Feat",
+            "img": "icons/svg/book.svg",
+            "system": {
+                "category": "general", "traits": {"value": [], "rarity": "common"},
+                "level": {"value": 1}, "actionType": {"value": "passive"},
+                "rules": [{"key": "FlatModifier", "selector": ["athletics-check"], "value": 1, "type": "untyped"}],
+                "description": {"value": "Texto con licencia que no se incluye en el informe."},
+            },
+        }
+        item, reason = C.dote(source, {}, set())
+        self.assertIsNone(reason)
+        informe = C.resumen_revision_individual([item])
+        self.assertEqual(informe["total"], 1)
+        self.assertEqual(informe["pendientesRevisionIndividual"], 1)
+        self.assertNotIn("Texto con licencia", str(informe))
+        self.assertEqual(informe["dotes"][0]["revisionIndividual"], "pendiente")
 
 
 if __name__ == "__main__":
