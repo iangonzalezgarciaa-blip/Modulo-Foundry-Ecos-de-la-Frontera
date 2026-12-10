@@ -1032,6 +1032,7 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
         debilidadesPF2e: motorBase.debilidadesPF2e,
         inmunidadesPF2e: motorBase.inmunidadesPF2e,
         modificadoresTipadosHabilidadPF2e: motorBase.modificadoresTipadosHabilidadPF2e,
+        notasHabilidadPF2e: motorBase.notasHabilidadPF2e,
         pendientes: [
           ...motorBase.pendientes.filter(p => !p.startsWith("La fuente no contiene Rule Elements")),
           ...recetaTexto.pendientes
