@@ -325,6 +325,10 @@ def dote(d, es, ya_dnd):
     cuerpo = nivelar(t.get('description') or (s.get('description') or {}).get('value'), nivel)
     cambios, automaticos, pendientes = traducir_reglas_dnd5e(s.get('rules') or [], pasiva=(act is None))
     pendientes.extend(detectar_mecanicas_textuales_pf2e(cuerpo))
+    if 'flourish' in rasgos: pendientes.append('Rasgo Floritura: límite de una por turno anotado, pero requiere validar su aplicación en la actividad.')
+    if 'press' in rasgos: pendientes.append('Rasgo Presión: requisito de haber atacado anotado, pero requiere validación de su aplicación.')
+    if 'stance' in rasgos: pendientes.append('Rasgo Postura: exclusión mutua y duración anotadas, pero no se automatizan sin una condición D&D específica.')
+    if 'open' in rasgos: pendientes.append('Rasgo Apertura: requisito de no haber atacado anotado, pero requiere validación de su aplicación.')
     if uso_manual: pendientes.append('Recuperación de usos sin equivalente nativo de D&D')
     if act and act['type'] == 'special' and (s.get('actionType') or {}).get('value') not in ('free',):
         pendientes.append('Tipo de activación PF2e desconocido: requiere una acción D&D definida por el DM')
