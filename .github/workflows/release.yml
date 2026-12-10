@@ -94,5 +94,11 @@ jobs:
         with:
           script: |
             const publicar = require('./tools/publish-release.cjs');
-            const releaseContext = { ...context, sha: process.env.RELEASE_COMMIT_SHA || context.sha };
+            const [owner, repo] = (process.env.GITHUB_REPOSITORY || '').split('/');
+            if (!owner || !repo) throw new Error('GITHUB_REPOSITORY debe tener formato owner/repo.');
+            const releaseContext = {
+              ...context,
+              repo: { owner, repo },
+              sha: process.env.RELEASE_COMMIT_SHA || context.sha
+            };
             await publicar({ github, context: releaseContext, core });

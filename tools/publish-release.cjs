@@ -3,6 +3,17 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 
+function resolverRepo(context = {}, repositoryEnv = process.env.GITHUB_REPOSITORY) {
+  const delContexto = context?.repo ?? {};
+  const partes = String(repositoryEnv ?? "").trim().split("/");
+  const owner = delContexto.owner || partes[0];
+  const repo = delContexto.repo || partes[1];
+  if (!owner || !repo || partes.length > 2) {
+    throw new Error("No se pudo determinar el repositorio de GitHub; se esperaba context.repo o GITHUB_REPOSITORY=owner/repo.");
+  }
+  return { owner, repo };
+}
+
 module.exports = async function publicar({ github, context, core, root = process.cwd() }) {
   const manifestData = fs.readFileSync(path.join(root, 'module.json'));
   const manifest = JSON.parse(manifestData.toString('utf8'));
@@ -10,7 +21,7 @@ module.exports = async function publicar({ github, context, core, root = process
   const version = manifest.version;
   if (!/^\d+\.\d+\.\d+$/.test(version) || pkg.version !== version) throw Error('Versión inválida o distinta entre los manifiestos.');
   const tag = `v${version}`, nombre = `ecos-frontera-${version}.zip`;
-  const { owner, repo } = context.repo;
+  const { owner, repo } = resolverRepo(context);
   const origen = `https://github.com/${owner}/${repo}`;
   if (manifest.manifest !== `${origen}/releases/latest/download/module.json`
     || manifest.download !== `${origen}/releases/download/${tag}/${nombre}`) throw Error('El manifiesto no apunta al Release y ZIP de esta versión.');
@@ -52,3 +63,5 @@ module.exports = async function publicar({ github, context, core, root = process
   core.setOutput('url', release.html_url);
   return release.html_url;
 };
+
+module.exports.resolverRepo = resolverRepo;
