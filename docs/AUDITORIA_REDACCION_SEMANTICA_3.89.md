@@ -244,3 +244,27 @@ La revisión de los textos que dicen «regeneras», «recuperas PG» o «al comi
 
 **CI 817:** 645 pruebas superadas y 0 fallidas; `catalog:expand`, `check`, documentación, balance, vistas previas, auditorías textual/escritura/progresión/escena y empaquetado terminaron correctamente. La huella estructurada actual de 3.89.0 fue actualizada en `tools/text-baseline.json` tras verificar que el único cambio corresponde a los efectos de regeneración omitidos. 
 
+
+
+## 16. Actualización semántica 3.90 · blancos múltiples, control sostenido y Quebrado
+
+La pasada 3.90 contrasta el texto con el número de blancos, el tipo de actividad, el daño, los estados y la duración estructurada. Se corrigieron estas ambigüedades confirmadas, sin cambiar valores mecánicos:
+
+- **Cien pasos** (`cuerpo-cien-pasos`): la actividad admite cinco criaturas y el registro histórico de correcciones excluye al lanzador. La descripción ahora indica una salvación de Destreza independiente por criatura, hasta cinco, mitad de daño con éxito, daño completo con fallo y exclusión del usuario.
+- **La tierra se abre** (`tierra-quiebre`): ahora se precisa que los edificios que reciben 50 de daño por turno deben estar dentro de la esfera de 100 ft de radio.
+- **Presa de acero** (`cuerpo-presa`) y **Red eléctrica** (`rayo-red`): la ficha distingue salvación inicial, daño, estado de control y daño recurrente al inicio del turno de cada criatura mientras siga atrapada. Expone el máximo de 1 minuto y la Concentración ya declarados en la actividad. No se añadió una salvación de escape que los datos no contienen.
+- **Latido roto** (`pulso-latido-roto`), **Respiración ajena** (`quietud-respiracion-ajena`) y **Sello que destempla** (`sello-destempla`): la descripción identifica Constitución, 3d6 y tipo de daño, y deja claro que el fallo aplica Quebrado hasta el final del próximo turno del objetivo, mientras que el éxito evita el daño y el estado.
+
+Las regresiones de `tests/audit-redaccion.test.mjs` comprueban esas frases junto al máximo de cinco blancos y el estado de ruptura almacenado en los datos de la técnica. El detalle de los cambios y los casos que se mantienen abiertos está en `docs/REVISION_SEMANTICA_TECNICAS_3.90.md`.
+
+### Casos que siguen necesitando una decisión de reglas
+
+La relectura no cierra todavía estas preguntas del apartado 8: las siete técnicas que permiten liberarse con Fuerza o Constitución requieren confirmar si ese intento es una salvación o una prueba, cuándo ocurre y si consume acción. Las paredes/cristales que pueden romperse requieren confirmar si el ataque usa una acción y qué acciones pueden dañarlos. No se transforman esas frases en automatizaciones ni se les asigna un coste sin una regla aprobada.
+
+También siguen pendientes de decisión:
+- **Sombra que ata** (`familia-sombra-ata`): cómo se resuelve exactamente «copiar tus movimientos» cuando el usuario tiene velocidad 0.
+- **Ojos cerrados** (`velo-ojos`): qué termina exactamente cuando la salvación repetida tiene éxito.
+- **Cielo partido** (`viento-cielo-partido`): dirección del desplazamiento que expulsa al blanco del área.
+- **Empujón de Verbe**, **Esfera del huésped magnético** y **Sesenta y cuatro cauces** conservan sus decisiones expresamente manuales del DM.
+
+**Estado:** consistencia texto/ficha automatizada sobre 953 técnicas; siete aclaraciones de texto nuevas cubiertas por regresión. La lectura humana una por una de las 953 y las pruebas en Foundry siguen abiertas. No se certifica que Midi-QOL o el flujo nativo ejecuten por sí solos los pasos manuales recurrentes.
