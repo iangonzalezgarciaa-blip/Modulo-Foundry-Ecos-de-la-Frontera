@@ -13,7 +13,7 @@ Se añadió un aviso visible en los tres primeros pasos de bienvenida del jugado
 | Ramas normales | Mejorar → Especialidades → Abrir; 2 Trazos y 2 días buenos de entrenamiento con Control del Verbe CD 13. |
 | Pulso | Dote Control fino del Verbe. |
 | Mirada | Despertar un ojo. |
-| Sangre | Tener una herencia. |
+| Sangre | Tener una herencia o uno de los hitos de historia autorizados. |
 | Pacto | Obtener un pacto. |
 | Vasija | Vincular una bestia o alcanzar uno de los hitos de historia admitidos. |
 
