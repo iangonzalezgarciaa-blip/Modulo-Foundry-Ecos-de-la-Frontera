@@ -393,7 +393,7 @@ Respuestas del autor del 3 de noviembre de 2026 (ya no están abiertas):
 
 Estas tareas quedan en cola y **no forman parte de la implementación actual de Unidades de combate**. No cambiar reglas del Verbe ni crear dotes hasta abordar esta sección en una tarea propia.
 
-- [ ] **FUT-V1 · Revisar las acciones normales que recibe un personaje al Despertar el Verbe.** Auditar qué acciones/dones básicos se conceden actualmente al despertar, cómo se presentan en el tutorial y cómo se gastan por turno. Proponer el cambio al autor antes de alterar qué recibe cada personaje. Conservar las acciones especiales, de reacción y las reglas separadas de D&D si no se aprueba expresamente cambiarlas. (Dep.: auditoría de `scripts/verbe.js`, `scripts/verbe-progression.js`, `scripts/verbe-entreno.js` y `scripts/turno-tracker.js`).
+- [x] **FUT-V1 · Auditoría de acciones y dones al Despertar del Verbe** (hecha en `docs/AUDITORIA_DESPERTAR_VERBE.md`, v3.91.7): el código concede cinco dones innatos —los cuatro dones clásicos y Moneda al Verbe—, mientras las acciones normales de D&D y las acciones Verbe se registran por separado. Se corrige el texto de ayuda para mostrar los cinco. No se cambian acciones, límites ni reglas de turno.
 
 - [ ] **FUT-V2 · Recuperación primitiva de Verbe fuera de combate.** Diseñar una acción disponible fuera de combate para recuperar una cantidad modesta de Verbe mediante una actividad deliberada y muy lenta que consuma una parte importante del día de campaña. Debe ser una opción básica disponible sin feats; no debe competir con un Descanso Largo ni convertirse en recuperación instantánea o repetible sin límite. Definir duración, cantidad, interrupciones, agotamiento y condiciones de Santuario/intemperie antes de programarla. Integrarla con el tiempo de mundo y el historial de recursos.
 
@@ -401,6 +401,7 @@ Estas tareas quedan en cola y **no forman parte de la implementación actual de 
 
 - [ ] **FUT-V4 · Colocar los feats en la progresión de nivel y entrenamiento.** Revisar los huecos de dotes menores de `scripts/dotes-nivel.js`, la progresión de entrenamiento de `scripts/verbe-entreno.js` y `scripts/plan-sensei.js`. Asignar los nuevos feats a niveles y requisitos apropiados; mostrar cuándo se habilitan y qué entrenamiento necesitan. No alterar los huecos generales de dotes ni la progresión actual hasta tener la propuesta aprobada.
 
+- [ ] **HER-V1 · Revisión individual de los 231 beneficios de los 21 legados hereditarios.** Revisar requisitos, frecuencia, duración, economía de acciones/Verbe, daño, defensas, progresión y solapamientos. El catálogo actual y la matriz de linajes son un inventario, no una certificación de equilibrio. No reescribir ni rebalancear sin informe y aprobación del autor.
 ### Criterios de aceptación de FUT-V2–V4
 
 - La recuperación primitiva consume tiempo real de la jornada y deja un resultado visible en la hoja y en el historial.
