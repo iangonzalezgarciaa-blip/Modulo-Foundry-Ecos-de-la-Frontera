@@ -85,6 +85,7 @@ export function revisarRequisitos(req = {}, ctx = {}) {
     const pide = p.rango >= 2 ? 2 : 1;
     if (tiene < pide) faltan.push(`${pide === 2 ? "pericia" : "competencia"} en ${NOMBRE_PERICIA[p.skill] ?? p.skill}`);
     if (p.rango >= 3) dudas.push(`El rango ${p.rango === 3 ? "maestro" : "legendario"} de PF2e se adapta a Pericia de D&D; confirma esta equivalencia.`);
+    if (p.aproximada) dudas.push(`La habilidad PF2e de esta dote se ha aproximado a ${NOMBRE_PERICIA[p.skill] ?? p.skill}; confirma la equivalencia.`);
   }
   for (const [c, v] of Object.entries(req.car ?? {})) if ((ctx.car?.[c] ?? 10) < v) faltan.push(`${CAR_ES[c] ?? c} ${v}`);
   for (const o of req.otros ?? []) {
