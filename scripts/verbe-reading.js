@@ -42,13 +42,13 @@ export function resolucionTexto(t){
  const sistema=t.item?.system??{},actos=Object.values(sistema.activities??{}),a=actos[0];
  const narracion=textoClaro(t.textoJ??t.texto??t.e??'');
  const clausulas=narracion.split(/[.!?;]+/).map(s=>s.trim()).filter(Boolean);
- const patronTiempo=/\\b(?:al inicio|al comienzo|al principio|al empezar|al final|al terminar)\\s+(?:de\\s+)?(?:cada|su|el|tu)\\s+(?:turno|asalto)\\b|\\b(?:cada|por)\\s+(?:turno|asalto|minuto|hora|24 horas)\\b|\\buna vez por asalto\\b|\\bcada vez que recibe daño\\b|\\bal recibir daño\\b|\\bturno siguiente\\b|\\bturnos siguientes\\b/i;
- const salvacionSecundaria=/\\bsalvaci[oó]n\\s+de\\s+(?:Fuerza|Destreza|Constitución|Inteligencia|Sabiduría|Carisma)\\b/i.test(narracion)
+ const patronTiempo=/\b(?:al inicio|al comienzo|al principio|al empezar|al final|al terminar)\s+(?:de\s+)?(?:cada|su|el|tu)\s+(?:turno|asalto)\b|\b(?:cada|por)\s+(?:turno|asalto|minuto|hora|24 horas)\b|\buna vez por asalto\b|\bcada vez que recibe daño\b|\bal recibir daño\b|\bturno siguiente\b|\bturnos siguientes\b/i;
+ const salvacionSecundaria=/\bsalvaci[oó]n\s+de\s+(?:Fuerza|Destreza|Constitución|Inteligencia|Sabiduría|Carisma)\b/i.test(narracion)
    && !actos.some(x=>x.type==='save');
- const salvacionesRepetidas=/\\b(?:repite|repetir)\\b/i.test(narracion)&&/\\bsalvaci[oó]n\\b/i.test(narracion)
-   || patronTiempo.test(narracion)&&/\\bsalvaci[oó]n\\b/i.test(narracion);
- const verboCuracion=/\\b(?:cura|curan|curación|recupera|recuperas|recuperan|regenera|regeneras|regeneran|restaura|restauras|restauran)\\b/i;
- const destinoCuracion=/\\b(?:PG|puntos de vida|puntos de golpe|vida|salud)\\b/i;
+ const salvacionesRepetidas=/\b(?:repite|repetir)\b/i.test(narracion)&&/\bsalvaci[oó]n\b/i.test(narracion)
+   || patronTiempo.test(narracion)&&/\bsalvaci[oó]n\b/i.test(narracion);
+ const verboCuracion=/\b(?:cura|curan|curación|recupera|recuperas|recuperan|regenera|regeneras|regeneran|restaura|restauras|restauran)\b/i;
+ const destinoCuracion=/\b(?:PG|puntos de vida|puntos de golpe|vida|salud)\b/i;
  const curacionRecurrente=clausulas.some(s=>patronTiempo.test(s)&&verboCuracion.test(s)&&destinoCuracion.test(s));
  const efectos=Array.from(t.item?.effects?.contents??t.item?.effects??[]);
  const regeneracionAutomatica=String(
@@ -59,10 +59,10 @@ export function resolucionTexto(t){
  const curacionAutomatica=curacionRecurrente&&!!regeneracionAutomatica;
  const danoRecurrente=clausulas.some(s=>patronTiempo.test(s)
    && !verboCuracion.test(s)
-   && /\\b(?:daño|daña|dañan|inflige|infligen|recibe|reciben|sufre|sufren|pierde|pierden)\\b/i.test(s)
-   && (/\\b\\d+d\\d+\\b/i.test(s)||/\\bdaño\\b/i.test(s)));
+   && /\b(?:daño|daña|dañan|inflige|infligen|recibe|reciben|sufre|sufren|pierde|pierden)\b/i.test(s)
+   && (/\b\d+d\d+\b/i.test(s)||/\bdaño\b/i.test(s)));
  const accionesPorTurno=patronTiempo.test(narracion)
-   && /\\b(?:con una acción|usa una acción|usa su acción|puedes usar la acción|puede usar la acción|acciones posteriores)\\b/i.test(narracion);
+   && /\b(?:con una acción|usa una acción|usa su acción|puedes usar la acción|puede usar la acción|acciones posteriores)\b/i.test(narracion);
  const pasosPeriodicos=[];
  if(salvacionesRepetidas)pasosPeriodicos.push('salvaciones repetidas');
  if(danoRecurrente)pasosPeriodicos.push('daño recurrente');
