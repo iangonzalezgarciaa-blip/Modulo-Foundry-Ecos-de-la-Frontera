@@ -236,7 +236,7 @@ function selectorDamageDiceAplica(dado, actividad) {
 function carasDadoBasePF2e(partes) {
   const formulas = Array.isArray(partes) ? partes : [partes];
   for (const formula of formulas) {
-    const coincidencia = String(formula ?? "").match(/(?:^|[^\\w])(?:\\d+)?d(4|6|8|10|12)(?!\\d)/i);
+    const coincidencia = String(formula ?? "").match(/(?:^|[^\w])(?:\d+)?d(4|6|8|10|12)(?!\d)/i);
     if (coincidencia) return "d" + coincidencia[1];
   }
   return null;
