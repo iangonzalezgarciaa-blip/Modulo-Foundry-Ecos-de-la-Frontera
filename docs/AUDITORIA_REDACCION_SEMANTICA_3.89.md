@@ -337,3 +337,14 @@ El barrido dirigido del informe de 953 fichas detectó 41 técnicas cuyo escape 
 Se actualizó `scripts/verbe-reading.js` (`resolucionTexto`) para que la ficha visible avise de esa ambigüedad, indique si el momento ya está definido o si también falta, y pida al DM confirmar tipo de tirada y coste de acción. El texto no concede una salvación gratuita, no crea una acción nueva y no cambia la mecánica. Se añaden regresiones para ejemplos de los tres grupos y para comprobar que una repetición que sí dice «la salvación» no recibe el aviso falso.
 
 La lista completa, agrupada por momento, está en `docs/REVISION_SEMANTICA_TECNICAS_3.90.md`. Esta advertencia mejora la transparencia de la ficha; no sustituye la decisión de reglas para cada técnica ni marca la revisión humana como completada.
+
+
+### Recuento corregido de cobertura
+
+El barrido detecta 41 entradas que nombran una característica repetida. Cuatro declaran en otra parte que la repetición es una salvación, así que el aviso específico de ficha cubre **37**:
+
+- 17 con momento explícito (al final/inicio del turno), pero sin decidir si la tirada es salvación o prueba.
+- 17 que dicen «cada turno» pero no distinguen inicio o final.
+- 3 que no indican momento.
+
+Las cuatro exclusiones porque sí nombran la repetición como salvación son `pulso-nervios-desorden`, `divino-seyra-nudo`, `divino-nerys-canto` y `velo-coro-sabio`. La prueba `tests/auditoria367.test.mjs` recorre los 37 IDs y comprueba que no se señale por error a estas cuatro excepciones.
