@@ -46,8 +46,9 @@ test('3.89 · la función visible distingue los ataques manuales, las curaciones
   assert.equal(funcionTecnica(tid('forma-mano')), 'utilidad', 'la mano de Verbe no ataca');
   assert.equal(funcionTecnica(tid('cuerpo-patada')), 'refuerzo', 'la patada prepara el próximo golpe');
   assert.equal(funcionTecnica(tid('pulso-regeneracion-prevista')), 'curación');
-  auditarTecnicasGrado01(D);
-  const tresPuntas = tid('forma-tres-puntas');
+  const catalogoNormalizado = readCatalog();
+  auditarTecnicasGrado01(catalogoNormalizado);
+  const tresPuntas = catalogoNormalizado.tecnicas.find(t => t.id === 'forma-tres-puntas');
   assert.equal(funcionTecnica(tresPuntas), 'daño automático', 'la actividad causa daño sin ataque ni salvación');
   assert.match(queEsTexto(tresPuntas), /daño automático: no requiere tirada de ataque/);
   assert.match(textoClaro(tresPuntas.texto), /de uno a tres objetivos/i);
