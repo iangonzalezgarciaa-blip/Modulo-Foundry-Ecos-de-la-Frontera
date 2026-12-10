@@ -32,7 +32,7 @@ const crearDote = (reglas, accionFuente = "passive") => ({
 
 test("formato local y motor tienen versiones independientes", () => {
   assert.equal(VERSION_DATOS_PF2E, 3);
-  assert.equal(VERSION_IMPORTADOR_PF2E, 6);
+  assert.equal(VERSION_IMPORTADOR_PF2E, 7);
 });
 
 test("convierte bonificadores pasivos numéricos y sin predicados", () => {
@@ -173,6 +173,36 @@ test("convierte tamaño estático e inmunidades de condición compatibles", () =
   assert.ok(r.cambios.some(c => c.key === "system.traits.size" && c.mode === 5 && c.value === "lg"));
   assert.ok(r.cambios.some(c => c.key === "system.traits.ci.value" && c.value === "paralyzed"));
   assert.ok(r.pendientes.some(p => p.includes("sleep")));
+});
+
+test("adapta visión oscura permanente y explícita cuando la dote no trae Rule Elements", () => {
+  const original = crearDote([], "passive");
+  original.system.requirements = "visión con poca luz";
+  original.system.description.value = "<p>Obtienes visión en la oscuridad.</p>";
+  const resultado = adaptarDotePF2e(original, "6.0.6");
+  const adaptacion = resultado.flags["ecos-frontera"].pf2e.adaptacion;
+  assert.equal(adaptacion.estado, "parcial");
+  assert.equal(resultado.effects.length, 1);
+  assert.ok(resultado.effects[0].changes.some(c =>
+    c.key === "system.attributes.senses.ranges.darkvision" && c.mode === 4 && c.value === 60
+  ));
+  assert.ok(adaptacion.pendientes.some(p => p.includes("60 pies como estándar D&D 5e")));
+  assert.ok(resultado.system.description.value.includes("Foundry aplica automáticamente solo"));
+});
+
+test("no inventa visión oscura para efectos mayores, temporales o condicionados", () => {
+  const casos = [
+    "<p>Obtienes visión en la oscuridad mayor durante 1 minuto.</p>",
+    "<p>Obtienes visión en la oscuridad si tu ascendencia tiene visión nocturna.</p>",
+    "<p>Si aún no tienes visión en la oscuridad, la obtienes.</p>"
+  ];
+  for (const texto of casos) {
+    const original = crearDote([], "passive");
+    original.system.description.value = texto;
+    const resultado = adaptarDotePF2e(original, "6.0.6");
+    assert.equal(resultado.effects.length, 0, texto);
+    assert.equal(resultado.flags["ecos-frontera"].pf2e.adaptacion.estado, "manual", texto);
+  }
 });
 
 test("no aplica reglas de dotes activas como efectos permanentes", () => {
