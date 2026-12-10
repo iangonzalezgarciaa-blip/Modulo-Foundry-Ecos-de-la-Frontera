@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { asegurarHerenciaSenju } from "../scripts/linajes-shinobi.js";
 import { SENJU_PROGRESION, SENJU_TECNICAS } from "../scripts/senju-kekkei.js";
-import { debePreguntarDadoVida } from "../scripts/soul-hit-die.js";
+import { debePreguntarDadoVida, debePreguntarTiradaD20 } from "../scripts/soul-hit-die.js";
 import { accesoShinobi } from "../scripts/verbe-shinobi.js";
 
 test("Senju se incorpora como herencia de clan y no como sangre divina", () => {
@@ -32,13 +32,22 @@ test("las técnicas distinguen Senju de Savia en las venas", () => {
   assert.equal(accesoShinobi(meta, { estado: {}, herencia: "Savia en las venas" }).ok, false);
 });
 
-test("la repetición de PG solo pregunta si el interruptor está activo para un PJ con monedas", () => {
-  const base = { tipoActor: "character", esPJ: true, activado: true, monedas: 1 };
+test("la subida de nivel siempre pregunta si el PJ tiene una Moneda Antigua", () => {
+  const base = { tipoActor: "character", esPJ: true, monedas: 1 };
   assert.equal(debePreguntarDadoVida(base), true);
-  assert.equal(debePreguntarDadoVida({ ...base, activado: false }), false);
   assert.equal(debePreguntarDadoVida({ ...base, monedas: 0 }), false);
   assert.equal(debePreguntarDadoVida({ ...base, esPJ: false }), false);
   assert.equal(debePreguntarDadoVida({ ...base, tipoActor: "npc" }), false);
+});
+
+test("el interruptor pregunta por cualquier d20, no solo por fallos; apagado conserva el 1 natural", () => {
+  const base = { tipoActor: "character", esPJ: true, monedas: 1, esD20: true };
+  assert.equal(debePreguntarTiradaD20({ ...base, activado: true, unoNatural: false }), true);
+  assert.equal(debePreguntarTiradaD20({ ...base, activado: false, unoNatural: true }), true);
+  assert.equal(debePreguntarTiradaD20({ ...base, activado: false, unoNatural: false }), false);
+  assert.equal(debePreguntarTiradaD20({ ...base, activado: true, monedas: 0 }), false);
+  assert.equal(debePreguntarTiradaD20({ ...base, activado: true, esPJ: false }), false);
+  assert.equal(debePreguntarTiradaD20({ ...base, activado: true, esD20: false }), false);
 });
 
 
