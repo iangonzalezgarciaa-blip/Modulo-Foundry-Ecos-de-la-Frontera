@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { readCatalog } from './catalog.mjs';
 import { agregarReaccionesRango01, auditarTecnicasGrado01, textosAPies } from '../scripts/verbe-327.js';
-import { textoClaro, resolucionTexto, queEsTexto, aspectoTexto } from '../scripts/verbe-reading.js';
+import { textoClaro, resolucionTexto, queEsTexto, aspectoTexto, fichaLecturaHTML } from '../scripts/verbe-reading.js';
 
 const AMBIGUAS = [
   ['referente-vago', /\b(?:lo anterior|lo mismo|dicho efecto|esa cosa|esto(?: último)?|aquello|como antes|igual que arriba)\b/i,
@@ -19,6 +19,23 @@ const limpiar = x => String(x ?? '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g,
   .replace(/\s+/g, ' ').trim();
 const celda = x => String(x ?? '').replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
 const idTecnica = t => t.id ?? t.item?._id ?? '(sin-id)';
+
+const CIERRE_FICHA = '</details></div>';
+
+/** Prepara exactamente el texto y la ficha guiada que se evalúan en juego. */
+export function prepararCatalogoRedaccion(D) {
+  auditarTecnicasGrado01(D);
+  agregarReaccionesRango01(D);
+  textosAPies(D);
+  for (const t of D.tecnicas ?? []) {
+    const html = String(t.item?.system?.description?.value ?? '');
+    if (!html.startsWith('<div class="ev-lectura">')) continue;
+    const fin = html.indexOf(CIERRE_FICHA);
+    if (fin < 0) continue;
+    t.item.system.description.value = fichaLecturaHTML(t) + html.slice(fin + CIERRE_FICHA.length);
+  }
+  return D;
+}
 
 export function auditarRedaccionTecnica(t) {
   const issues = [];
