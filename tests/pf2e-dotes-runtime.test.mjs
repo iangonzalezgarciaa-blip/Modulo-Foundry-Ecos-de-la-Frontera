@@ -651,7 +651,7 @@ test("no convierte predicados ni bonificadores PF2e tipados como si fueran perma
     { type: "circumstance", value: 2, skills: ["ath"] }
   ]);
   assert.equal(r.pendientes.length, 1);
-  assert.ok(r.pendientes.some(p => p.includes("predicate")));
+  assert.ok(r.pendientes.some(p => p.includes("predicados PF2e")));
 });
 
 test("convierte mejoras pasivas de competencia PF2e a competencia o pericia D&D", () => {
