@@ -4577,7 +4577,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
       <aside class="ev-nota ev-ramas-ocultas">
         <p><b>Hay ramas que todavía están ocultas.</b> No todas aparecen al crear el personaje y subir de nivel no las desbloquea automáticamente. Primero eliges tu rama principal; después puedes abrir otras cuando tu historia y tu entrenamiento lo permitan.</p>
         <p><b>Ramas normales:</b> en <b>Mejorar → Especialidades</b>, pulsa «Abrir». Cuesta <b>2 Trazos</b> y exige <b>2 días buenos</b> de entrenamiento con <b>Control del Verbe CD 13</b>. Un maestro o el DM también puede abrir una rama cuando la historia lo justifique.</p>
-        <p><b>Ramas con un requisito especial:</b> <b>Pulso</b> necesita la dote Control fino; <b>Mirada</b>, despertar un ojo; <b>Sangre</b>, una herencia; <b>Pacto</b>, conseguir un pacto; y <b>Vasija</b>, vincular una bestia o alcanzar un hito de historia.</p>
+        <p><b>Ramas con un requisito especial:</b> <b>Pulso</b> necesita la dote Control fino; <b>Mirada</b>, despertar un ojo; <b>Sangre</b>, una herencia o uno de los hitos de historia que el DM puede conceder; <b>Pacto</b>, conseguir un pacto; y <b>Vasija</b>, vincular una bestia o alcanzar un hito especial.</p>
         <p><b>Tu etapa también pone un límite:</b> Aprendiz permite 1 rama, Practicante 2, Iniciado 4 y Pleno no tiene un límite por etapa. El DM abre las etapas cuando tu personaje encuentra a alguien que le enseñe.</p>
       </aside>` : "";
     let contenido;
