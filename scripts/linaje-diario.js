@@ -34,8 +34,11 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 
 /** Mensaje de ausencia de diario; los clanes mortales no se presentan como sangres divinas incompletas. */
 export function textoLinajeSinPagina(l) {
-  if (l?.id === "senju" || l?.kekkeiGenkai === "mokuton") {
+  if (l?.id === "senju" || l?.kekkeiGenkai === "Wood Release · Mokuton" || l?.kekkeiGenkai === "mokuton") {
     return "Clan mortal asociado a Maethra como patrona, no como antepasada divina. Su Kekkei Genkai es Mokuton · Madera, combinación hereditaria de Agua y Tierra. No necesita una página en «Las sangres de los dioses». Las técnicas se aprenden por grados; el Modo Sabio y las culminaciones mantienen sus requisitos propios.";
+  }
+  if (l?.kekkeiGenkai) {
+    return `Herencia shinobi clasificada como ${l.alias ?? l.nombre} (${l.kekkeiGenkai}). Medio de aparición: ${l.medioKekkei ?? "ver inventario maestro"}. El linaje no concede automáticamente todas sus técnicas: cada facultad se aprende y cumple sus requisitos. No es una sangre divina de Nimerios.`;
   }
   return "Este linaje todavía no tiene una página en los diarios del mundo (busca la marca del linaje en «Las sangres de los dioses»).";
 }
@@ -55,7 +58,7 @@ export async function ventanaLinaje(id, { D, resumen = "", pasos = [], actor = n
   const l = D?.linajes?.find(x => x.id === id);
   if (!l) return;
   const pagina = paginaDeLinaje(id), indice = paginaDeLinaje(INDICE);
-  const ojos = (D?.miradas ?? []).filter(m => m.linaje === id).map(m => m.nombre);
+  const ojos = (D?.miradas ?? []).filter(m => m.linaje === id).map(m => m.alias ?? m.nombre);
   const { DialogV2 } = foundry.applications.api;
   const previa = foundry.applications.instances?.get?.("ecos-linaje-diario");
   if (previa) await previa.close({ animate: false });
