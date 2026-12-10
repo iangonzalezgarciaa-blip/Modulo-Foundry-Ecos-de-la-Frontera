@@ -198,7 +198,7 @@ const USOS_TACTICOS_OFENSIVOS = Object.freeze({
  "rastro-tiro-paciente":"Puede practicar puntería o golpear un objeto expuesto con el ataque normal si es un blanco válido. No concede ventaja ni daño adicional por usarlo fuera de combate.",
  "sangre-latido-antiguo":"Puede revelar la manifestación descrita en una escena médica o de investigación solo bajo la salvación y límites de la técnica. No sustituye un diagnóstico ni permite alterar cuerpos sin riesgo.",
  "forma-pura-chispa":"Sirve para una práctica de precisión energética o para impactar un blanco inerte que pueda recibir ese tipo de daño. No activa mecanismos automáticamente.",
- "forma-pura-empujon":"Puede apartar un objeto suelto o liberar un paso estrecho si el blanco y el espacio permiten el desplazamiento. No empuja criaturas sin resolver la salvación y el efecto de la ficha."
+ "forma-pura-empujon":"Puede apartar un objeto suelto o liberar un paso estrecho si el blanco y el espacio permiten el desplazamiento. No empuja criaturas sin resolver la salvación y el efecto de la ficha.",
  "quietud-golpe":"Fuera de combate, puedes aplicar el golpe ya preparado contra un obstáculo físico expuesto que pueda recibir un ataque, como un tablón debilitado o escombro ligero. El DM usa las reglas de daño a objetos y decide si el material cede; no se abre automáticamente una puerta ni se rompe cualquier muro.",
 
 });
