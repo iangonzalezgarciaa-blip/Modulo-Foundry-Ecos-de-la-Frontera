@@ -21,6 +21,28 @@ test('repertorio: conserva 401, añade 353 y más del 90% queda fuera de Forma',
   assert.ok(nuevos.filter(t=>t.rama!=='forma').length/nuevos.length>.9);
   assert.deepEqual(validateCatalog(D),[]);
 });
+test('la regeneración crea su efecto en el catálogo y se aplica al actor al usarla', async () => {
+  const casos = [
+    ['pulso-creacion-renovacion', '1d8'],
+    ['pulso-renovacion-centenar', '2d8'],
+    ['vasija-regeneracion', '1d8']
+  ];
+  for (const [id, dados] of casos) {
+    const t = tec(id);
+    assert.ok(t, id);
+    const efecto = t.item.effects.find(e => e.flags?.['ecos-frontera']?.verbe?.regenera === dados);
+    assert.ok(efecto, `${id} debe generar un efecto con regenera=${dados}`);
+    assert.equal(efecto.flags['ecos-frontera'].verbe.aplicarUsuario, true, id);
+  }
+
+  const a = actor({ valor: 80 });
+  const uso = await usar(a, 'pulso-creacion-renovacion');
+  assert.ok(uso, 'Renovación celular debe poder usarse');
+  const activo = a.effects.find(e => e.getFlag('ecos-frontera', 'verbe')?.regenera === '1d8');
+  assert.ok(activo, 'el uso debe aplicar el efecto de regeneración sobre el actor');
+  assert.equal(activo.getFlag('ecos-frontera', 'verbe').grupoModo, 'regeneracion');
+});
+
 test('referencias, requisitos, dados, grados y unidades nativas son coherentes en toda la expansión',()=>{
   const nativos=new Set();
   for(const t of D.tecnicas.filter(t=>t.item.flags['ecos-frontera'].verbe.shinobi)){
