@@ -1,3 +1,9 @@
+## 3.92.0 — 2026-12-10
+
+- **Dotes PF2e · Resistencias planas:** automatiza resistencias pasivas estáticas con equivalencia directa de daño (incluidos daño físico y todo el daño), tomando el valor máximo por tipo y descontándolo una sola vez por paquete de daño. Se recalculan desde las dotes del actor en cada impacto y desaparecen al quitar la dote.
+- **Conservación de reglas:** resistencias condicionales, con excepciones, doble daño, materiales o tipos especiales quedan pendientes; no se convierten en resistencias de mitad de daño de D&D.
+- **Runtime PF2e v17:** pruebas de adaptación, aplicación, máximo entre fuentes, agrupación de componentes y retirada de dote.
+
 ## 3.91.9 — 2026-12-10
 
 - Actualización automática de Ecos desde main (cef4f81): feat(combat): balancear y filtrar reacciones universales. Consulta los commits incluidos para el detalle de los cambios.
