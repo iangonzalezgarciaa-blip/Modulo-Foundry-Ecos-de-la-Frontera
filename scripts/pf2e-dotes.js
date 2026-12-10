@@ -15,7 +15,7 @@ export const PACKS = {
 };
 // Incrementar VERSION_IMPORTADOR_PF2E para forzar la reimportación en la siguiente actualización del módulo.
 export const VERSION_DATOS_PF2E = 3;
-export const VERSION_IMPORTADOR_PF2E = 4;
+export const VERSION_IMPORTADOR_PF2E = 5;
 const VERSION_IMPORTADOR = VERSION_IMPORTADOR_PF2E;
 const VERSION_DATOS = VERSION_DATOS_PF2E;
 const CATEGORIA = { general: "Generales", skill: "De habilidad", ancestry: "De ascendencia", class: "De clase" };
@@ -30,11 +30,13 @@ const lista = x => Array.from(x?.contents ?? x ?? []);
  */
 const HABILIDADES_PF2E_DND = {
   acrobatics: "acr", arcana: "arc", athletics: "ath", deception: "dec",
-  diplomacy: "per", intimidation: "itm", medicine: "med", nature: "nat",
+  intimidation: "itm", medicine: "med", nature: "nat",
   performance: "prf", religion: "rel", stealth: "ste", survival: "sur",
-  perception: "prc",
-  // Equivalencias aproximadas; el motor deja advertencia en cada dote afectada.
-  society: "his", occultism: "arc", thievery: "slt"
+  perception: "prc"
+};
+const HABILIDADES_PF2E_AMBIGUAS = {
+  diplomacy: "Diplomacia", society: "Sociedad",
+  occultism: "Ocultismo", thievery: "Latrocinio"
 };
 const SALVACIONES_PF2E_DND = { fortitude: "con", reflex: "dex", will: "wis" };
 const INMUNIDADES_CONDICION_DND = {
@@ -146,6 +148,13 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
         continue;
       }
       const ss = selectoresPF2e(regla).map(x => String(x ?? ""));
+      const ambiguos = ss.filter(s => HABILIDADES_PF2E_AMBIGUAS[s]);
+      if (ambiguos.length) {
+        pendiente("Habilidad PF2e sin equivalencia directa para automatización D&D: " +
+          ambiguos.map(s => HABILIDADES_PF2E_AMBIGUAS[s]).join(", ") +
+          ". Requiere adaptación individual; no se aplica ningún bonificador automático.");
+        continue;
+      }
       const selectorHPNivel = ss.length === 1 && ss[0] === "hp" && String(regla.value).replace(/\s+/g, "") === "@actor.level";
       if (selectorHPNivel) {
         sumar("system.attributes.hp.bonuses.level", 2, 1);
@@ -166,25 +175,19 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
         sumar(claves[i], 2, valor);
         automaticos.push((valor >= 0 ? "+" : "") + valor + " en " + ss[i]);
       }
-      if (ss.includes("diplomacy")) {
-        pendiente("Diplomacia PF2e se aproximó a Persuasión D&D; confirmar que el contexto social sea equivalente.");
-      }
-      if (ss.includes("society")) {
-        pendiente("Sociedad PF2e se aproximó a Historia D&D; no cubre todas las pruebas de Sociedad.");
-      }
-      if (ss.includes("occultism")) {
-        pendiente("Ocultismo PF2e se aproximó a Arcanos D&D; el alcance de ambas habilidades no es idéntico.");
-      }
-      if (ss.includes("thievery")) {
-        pendiente("Latrocinio PF2e se aproximó a Juego de manos D&D; cerraduras y desactivación de dispositivos requieren resolución adicional.");
-      }
       continue;
     }
 
     if (key === "ActiveEffectLike") {
       const m = String(regla.path ?? "").match(/^system\.skills\.([a-z-]+)\.rank$/);
       const rango = numeroPF2e(regla.value);
+      const nombreAmbiguo = m ? HABILIDADES_PF2E_AMBIGUAS[m[1]] : null;
       const habilidad = m ? HABILIDADES_PF2E_DND[m[1]] : null;
+      if (nombreAmbiguo) {
+        pendiente("Habilidad PF2e sin equivalencia directa para automatización D&D: " + nombreAmbiguo +
+          ". Requiere adaptación individual; no se concede competencia ni pericia automática.");
+        continue;
+      }
       if (regla.mode !== "upgrade" || !habilidad || rango === null || rango < 1 || rango > 4) {
         pendiente("ActiveEffectLike PF2e no corresponde a una mejora simple de competencia en una habilidad D&D.");
         continue;
@@ -194,18 +197,6 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
       const competencia = rango === 1 ? 1 : 2;
       sumar("system.skills." + habilidad + ".value", 4, competencia);
       automaticos.push((competencia === 1 ? "Competencia en " : "Pericia en ") + m[1]);
-      if (m[1] === "diplomacy") {
-        pendiente("Diplomacia PF2e se aproximó a Persuasión D&D; confirmar que el requisito sea equivalente.");
-      }
-      if (m[1] === "society") {
-        pendiente("Sociedad PF2e se aproximó a Historia D&D; no cubre todas las pruebas de Sociedad.");
-      }
-      if (m[1] === "occultism") {
-        pendiente("Ocultismo PF2e se aproximó a Arcanos D&D; el alcance de ambas habilidades no es idéntico.");
-      }
-      if (m[1] === "thievery") {
-        pendiente("Latrocinio PF2e se aproximó a Juego de manos D&D; cerraduras y desactivación de dispositivos requieren resolución adicional.");
-      }
       continue;
     }
 
