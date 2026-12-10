@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from leveldb import leer_pack
 import convertir_conjuros as CC
 
-VERSION = 2
+VERSION = 3
 DATA = sys.argv[1] if len(sys.argv) > 1 else os.environ.get('FOUNDRY_DATA', os.path.expandvars(r'%LOCALAPPDATA%\FoundryVTT\Data'))
 PF = os.path.join(DATA, 'systems', 'pf2e', 'packs')
 ES = os.path.join(DATA, 'modules', 'pf2e-es', 'translation', 'es', 'compendium')
