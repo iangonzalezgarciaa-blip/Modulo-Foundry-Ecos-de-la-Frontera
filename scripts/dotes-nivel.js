@@ -109,9 +109,12 @@ export function slugsAscendencia({ raza = null, herencias = [], manual = null } 
     const id = slug(raza.identifier ?? "");
     const nombre = sinTildes(raza.name ?? "");
     // Coincidencia exacta por identifier primero; luego alias de nombre en español.
+    const nombreSlug = slug(raza.name ?? "");
     const clave = Object.hasOwn(ESPECIE_DND_A_LINAJES_PF2E, id)
       ? id
-      : ASC_ES[nombre] ?? null;
+      : Object.hasOwn(ESPECIE_DND_A_LINAJES_PF2E, nombreSlug)
+        ? nombreSlug
+        : ASC_ES[nombre] ?? null;
     for (const x of ESPECIE_DND_A_LINAJES_PF2E[clave] ?? []) s.add(x);
   }
   for (const h of herencias) if (h?.versatil && h.nombre) s.add(slug(h.nombre));
