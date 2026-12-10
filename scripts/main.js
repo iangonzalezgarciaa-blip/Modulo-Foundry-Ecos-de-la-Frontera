@@ -85,7 +85,7 @@ import { infoTirada, opcionesModo, modoDeMensaje, modoActual, modoNormal, modosN
 import { sistema } from "./sistema/index.js";
 import { etiquetasGenericas, esGenerico, planNombres } from "./nombres-tokens.js";
 import { sostenDeSangre } from "./sangre-sosten.js";
-import { instalarPreguntaDadoVidaSoul, ponerToggleDadoVidaSoul, registrarMonedaAntigua } from "./soul-hit-die.js";
+import { instalarPreguntaDadoVidaSoul, ponerToggleDadoVidaSoul, registrarMonedaAntigua, debePreguntarTiradaD20 } from "./soul-hit-die.js";
 
 const MOD = "ecos-frontera";
 const RUTA = `modules/${MOD}`;
@@ -2146,6 +2146,10 @@ function decideSoul(actor) {
   const jugador = game.users.find(u => u.active && !u.isGM && actor.testUserPermission(u, "OWNER"));
   return (jugador ?? game.users.activeGM ?? null)?.id === game.user.id;
 }
+function soulAutoReroll(actor) {
+  return actor?.getFlag?.(MOD, "soulAutoReroll") === true || actor?.getFlag?.(MOD, "soulHitDiePrompt") === true;
+}
+const esD20Roll = r => !!r && (r.dice ?? []).some(d => Number(d.faces) === 20);
 const esUnoNatural = r => !!r && (r.dice?.[0]?.faces === 20) && (r.isFumble === true);
 const TIPO_TIRADA = { attack: "ataque", save: "salvación", check: "prueba", skill: "prueba", tool: "prueba", ability: "prueba", concentration: "concentración", initiative: "iniciativa" };
 
@@ -2155,21 +2159,30 @@ const TIPO_TIRADA = { attack: "ataque", save: "salvación", check: "prueba", ski
  * en su propia tarjeta; la jornada de trabajo tiene su propio aviso.
  */
 async function soulPorUno(message) {
-  const f = message.flags ?? {};
-  if (f[MOD]?.sinSoul || f[MOD]?.soulDe) return;
-  const roll = (message.rolls ?? []).find(esUnoNatural);
-  if (!roll || roll.options?.[MOD]?.soulVisto) return;
+  const flags = message.flags ?? {};
+  if (flags[MOD]?.sinSoul || flags[MOD]?.soulDe) return;
   const tipo = infoTirada(message)?.tipo ?? "";
-  if (tipo === "death") return;
   const actor = ChatMessage.getSpeakerActor(message.speaker) ?? game.actors.get(message.speaker?.actor);
-  if (!esPJ(actor) || (soulCoins(actor) < 1) || !decideSoul(actor)) return;
-  const que = TIPO_TIRADA[tipo] ?? "tirada";
-  if (!(await ofrecerSoulCoin(actor, `<b>${actor.name}</b> saca un <b>1 natural</b> (${que}).`))) return;
+  if (!esPJ(actor) || soulCoins(actor) < 1 || !decideSoul(actor)) return;
+  const auto = soulAutoReroll(actor);
+  const roll = (message.rolls ?? []).find(r => debePreguntarTiradaD20({
+    tipoActor: actor.type, esPJ: true, activado: auto, monedas: soulCoins(actor),
+    esD20: esD20Roll(r), unoNatural: esUnoNatural(r)
+  }));
+  if (!roll || roll.options?.[MOD]?.soulVisto) return;
+  if (tipo === "death" && !auto) return;
+  const que = TIPO_TIRADA[tipo] ?? (tipo === "death" ? "salvación de muerte" : "tirada");
+  const antes = roll.total;
+  const texto = auto
+    ? "<b>" + actor.name + "</b> obtuvo <b>" + antes + "</b> en su " + que + ". ¿Quieres gastar una Moneda Antigua para repetirla? Puedes buscar otro resultado aunque este no haya fallado."
+    : "<b>" + actor.name + "</b> saca un <b>1 natural</b> (" + que + ").";
+  if (!(await ofrecerSoulCoin(actor, texto))) return;
   const nueva = await roll.reroll();
+  foundry.utils.setProperty(nueva, "options." + MOD, { soulVisto: true, sinSoul: true });
   const modo = modoDeMensaje(message);
   await nueva.toMessage({
     speaker: message.speaker,
-    flavor: `${message.flavor ? `${message.flavor} · ` : ""}<b>Repetida con una Moneda Antigua</b> (antes: 1 natural). Vale esta.`,
+    flavor: (message.flavor ? message.flavor + " · " : "") + "<b>Repetida con una Moneda Antigua</b> (antes: " + antes + "). Vale esta.",
     flags: { [MOD]: { soulDe: message.id } }
   }, opcionesModo(modo));
   if (tipo === "initiative") {
@@ -2184,7 +2197,7 @@ Hooks.on("createChatMessage", message => {
   if (!t?.pifia || t.usada) return;
   const actor = game.actors.get(t.actorId);
   if (!actor || (soulCoins(actor) < 1) || !decideSoul(actor)) return;
-  ofrecerSoulAMuerte(actor, message).catch(err => console.error(`${MOD} | Moneda Antigua`, err));
+  if (!soulAutoReroll(actor)) ofrecerSoulAMuerte(actor, message).catch(err => console.error(`${MOD} | Moneda Antigua`, err));
 });
 async function ofrecerSoulAMuerte(actor, message) {
   const { DialogV2 } = foundry.applications.api;
