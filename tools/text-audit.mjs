@@ -27,6 +27,35 @@ function cambiosPorId(antes,despues,proyectar=x=>x){
   return {id,estado:!x?'nuevo':!y?'retirado':'modificado',campos:keys,itemCampos:itemKeys};
  }).slice(0,100);
 }
+function diferenciasProfundas(a,b,ruta,out=[],limite=8){
+ const igual=JSON.stringify(ordenar(a))===JSON.stringify(ordenar(b));
+ if(igual||out.length>=limite)return out;
+ const esObjeto=x=>x&&typeof x==='object'&&!Array.isArray(x);
+ if(Array.isArray(a)&&Array.isArray(b)){
+  const porId=a.every(x=>esObjeto(x)&&x.id!==undefined)&&b.every(x=>esObjeto(x)&&x.id!==undefined);
+  if(porId){
+   const A=new Map(a.map(x=>[String(x.id),x])),B=new Map(b.map(x=>[String(x.id),x]));
+   for(const id of [...new Set([...A.keys(),...B.keys()])]){
+    if(out.length>=limite)break;
+    if(!A.has(id)||!B.has(id))out.push({ruta:`${ruta}[id=${id}]`,antes:A.has(id)?'presente':'ausente',despues:B.has(id)?'presente':'ausente'});
+    else diferenciasProfundas(A.get(id),B.get(id),`${ruta}[id=${id}]`,out,limite);
+   }
+  }else{
+   if(a.length!==b.length)out.push({ruta:`${ruta}.length`,antes:a.length,despues:b.length});
+   for(let i=0;i<Math.min(a.length,b.length)&&out.length<limite;i++)diferenciasProfundas(a[i],b[i],`${ruta}[${i}]`,out,limite);
+  }
+ }else if(esObjeto(a)&&esObjeto(b)){
+  for(const k of [...new Set([...Object.keys(a),...Object.keys(b)])]){
+   if(out.length>=limite)break;
+   if(!(k in a)||!(k in b))out.push({ruta:`${ruta}.${k}`,antes:k in a?'presente':'ausente',despues:k in b?'presente':'ausente'});
+   else diferenciasProfundas(a[k],b[k],`${ruta}.${k}`,out,limite);
+  }
+ }else{
+  const compact=x=>typeof x==='string'?x.slice(0,140):JSON.stringify(x)?.slice(0,180)??String(x);
+  out.push({ruta,antes:compact(a),despues:compact(b)});
+ }
+ return out;
+}
 function diagnosticoReglas(D,R){
  try{
   const anterior=decodeCatalog(execFileSync('git',['show','HEAD^:data/verbe.txt'],{encoding:'utf8'}));
@@ -34,9 +63,14 @@ function diagnosticoReglas(D,R){
   const tech=x=>({id:x.id,g:x.g,rama:x.rama,sec:x.sec,nat:x.nat,trazos:x.trazos,costo:x.costo,nivelMin:x.nivelMin,previa:x.previa,req:x.req,obtencion:x.obtencion,item:itemReglas(x.item)});
   const dote=x=>{const n=structuredClone(x);for(const k of ['texto','textoJ','mejora','automatizacion'])delete n[k];return n;};
   const hashA=huellasPartes(anterior,reliquiasAnteriores),hashB=huellasPartes(D,R);
+  const raices={};
+  for(const k of [...new Set([...Object.keys(anterior),...Object.keys(D)])]){
+   const delta=diferenciasProfundas(anterior[k],D[k],k,[],8);
+   if(delta.length)raices[k]=delta;
+  }
   const ids=Object.keys({...anterior.etiquetas,...D.etiquetas});
   const combos=Object.keys({...anterior.combos,...D.combos});
-  return {hashes:{antes:hashA,despues:hashB},cambios:{
+  return {hashes:{antes:hashA,despues:hashB},diferenciasProfundas:raices,cambios:{
    tecnicas:cambiosPorId(anterior.tecnicas,D.tecnicas,tech),
    dotes:cambiosPorId(anterior.dotes,D.dotes,dote),
    linajes:cambiosPorId(anterior.linajes,D.linajes),
