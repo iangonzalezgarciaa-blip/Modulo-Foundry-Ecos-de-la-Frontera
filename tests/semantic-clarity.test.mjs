@@ -102,6 +102,14 @@ test('la regeneración marcada se anuncia como automática en el inicio del turn
   }
 });
 
+test('los ataques encadenados avisan que los saltos secundarios son una segunda resolución', () => {
+  for (const id of ['rayo-salta', 'rayo-cadena', 'rayo-lanza-trueno']) {
+    const html = fichaLecturaHTML(tec(id));
+    assert.ok(html.includes('saltos a objetivos secundarios'), id);
+    assert.ok(html.includes('La actividad resuelve el objetivo inicial'), id);
+  }
+});
+
 test('la curación periódica sin efecto regenera se marca para resolución manual', () => {
   const manual = {
     texto: 'Al comienzo de cada turno recuperas 1d8 PG mientras mantengas el ritual.',
