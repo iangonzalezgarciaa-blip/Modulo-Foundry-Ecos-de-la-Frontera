@@ -54,8 +54,7 @@ El DM concede **tradiciones, hitos, bestia y vínculo, reliquias y permisos ritu
 
 ## Alcance del estudio y de la automatización
 
-Fuente mecánica principal: **Enciclopedia de Jutsus Naruto y Shippuden Ilustrada**, 47 páginas, junto al Atlas y manuales de Nimerios. El suplemento Kekkei se contrasta por separado con el índice de categorías de Narutopedia y sus fichas individuales. El inventario registra 32 entradas clasificadas como Kekkei Genkai, una Kekkei Tōta (Dust Release · Jinton · 塵遁) y una referencia Kekkei Mōra relacionada (Rinne Sharingan) que permanece fuera de los conteos Genkai/Tōta. No son 32 entradas de manga canon: el índice mezcla manga, anime, película, novela y videojuego; el medio y las incertidumbres se etiquetan por entrada en docs/INVENTARIO_KEKKE_NARUTO.md. No se presenta como una lista de todas las variantes o de cada capacidad mostrada en toda la franquicia. Swift Release se escribe Jinton (迅遁), distinto de Dust Release Jinton (塵遁); la romanización compartida no implica que sean la misma técnica. Las fusiones elementales solo exigen naturalezas cuando la fuente confirma su composición; Bakuton, Jiton y Shakuton no bloquean por composiciones meramente sugeridas.
-
+El inventario registra 32 entradas clasificadas como Kekkei Genkai, una Kekkei Tōta (Dust Release · Jinton · 塵遁) y nueve facultades Kekkei Mōra, todas separadas de los conteos Genkai/Tōta y sin crear linajes automáticos.
 Las etiquetas canónicas se muestran entre paréntesis sin renombrar los IDs o herencias propios de Nimerios. Las etapas Mangekyō y Tenseigan permanecen dentro de Aster/Ikkra, no crean linajes duplicados. Rinne Sharingan se mantiene como Mōra relacionada.
 
 Los hiden son tradiciones enseñadas, no herencia biológica por defecto. Ojos, cuerpos modificados, sangre, contratos y reliquias tienen requisitos separados. Los rituales narrativos conservan una ficha útil y límites de mesa en lugar de prometer una automatización que no existe.
