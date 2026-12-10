@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readCatalog } from "../tools/catalog.mjs";
+import { TECS_KEKKEI } from "../tools/shinobi/kekkei.mjs";
 import { clasificarTecnica } from "../tools/scene-use-rules.mjs";
 
 test("la auditoría distingue ataques, utilidades y técnicas con doble uso", () => {
