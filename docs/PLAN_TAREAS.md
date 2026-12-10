@@ -4,9 +4,16 @@
 
 ## Estado actualizado · 10-dic-2026
 
-- La rama D&D es el foco activo; `main` está en 3.91.4.
+- La rama D&D es el foco activo; `main` publicó v3.91.5 y esta rama prepara v3.91.6.
 - La compatibilidad nativa PF2e está **pausada por decisión del autor desde el 10-nov-2026**. Solo se mantienen los conjuros PF2e importados a D&D y las correcciones del importador D&D. Las tareas 5.2c–5.2e y la publicación 4.0.0 quedan en espera y no deben tratarse como trabajo autorizado mientras siga vigente esa decisión. La fuente de verdad es `docs/PF2E_ADAPTADOR.md`.
 - Las dotes PF2e importadas siguen requiriendo revisión individual en el entorno local; no se sube al repositorio el texto de Paizo ni los JSON locales derivados de sus packs.
+
+## Estado de 3.91.6 · 10-dic-2026
+
+- Integración candidata: facultades Irrefutables Aster con precios obligatorios, conservación de las tres técnicas Imparables preexistentes y choque para controles hostiles vinculados a efectos, incluso sin daño.
+- Se añaden ejemplos de aplicación táctica para 106 técnicas y límites documentales para los legados finales de Dhoren y Cazador; no se inventan activaciones ni se conceden dotes automáticamente.
+- La CI de la candidata completó **661 pruebas Node y 27 del adaptador PF2e**, ambas suites sin fallos, junto con las auditorías de texto, equilibrio y uso de escena y el empaquetado. No equivale a una prueba en un mundo Foundry real.
+- El test de integridad de texto requiere conservar la huella actual del catálogo: SHA-256 `69fb958ab1c8ca0dfbd4843ae6e5be512d1cf9aa14052a64c0eb0f610c33a032`. La referencia se conserva como baseline estructurada para 3.91.6; la huella sigue siendo idéntica a la aprobada en 3.91.5.
 
 ## 0. Cómo usar este documento
 
@@ -24,7 +31,7 @@
 
 ## 1. Contexto del proyecto
 
-- **Módulo:** «Ecos de la frontera · Reglas de la casa», id `ecos-frontera`, v3.91.4 (10-dic-2026), para Foundry VTT v13–14 y dnd5e 5.2.5 o superior. Repo: https://github.com/iangonzalezgarciaa-blip/Modulo-Foundry-Ecos-de-la-Frontera (rama main; público desde el 3-nov-2026, con actualización nativa de Foundry desde 3.9.1).
+- **Módulo:** «Ecos de la frontera · Reglas de la casa», id `ecos-frontera`, v3.91.6 (10-dic-2026), para Foundry VTT v13–14 y dnd5e 5.2.5 o superior. Repo: https://github.com/iangonzalezgarciaa-blip/Modulo-Foundry-Ecos-de-la-Frontera (rama main; público desde el 3-nov-2026, con actualización nativa de Foundry desde 3.9.1).
 
 - **Mundo de uso:** «Fantasy and Agony» (D&D 5e). Existe otro mundo, «Esperanza Oculta», de Pathfinder 2e, para una campaña futura. Módulos presentes en el mundo: midi-qol, Chris's Premades, Plutonium, Active Auras, JB2A, entre otros.
 
@@ -32,7 +39,7 @@
 
 - **Reglas escritas para jugadores:** en el mundo, diario «Reglas de la casa», página «10 · El Verbe · guía revisada». También README.md y docs/ del repo.
 
-- **Datos actuales (v3.91.4):** 958 técnicas, 510 dotes y 78 reliquias. Validación automatizada de la rama principal: 638 pruebas Node y 27 del adaptador PF2e (pruebas de código; no sustituyen el playtest real).
+- **Datos actuales (v3.91.4):** 958 técnicas, 510 dotes y 78 reliquias. Validación automatizada de la rama principal: 661 pruebas Node y 27 del adaptador PF2e (pruebas de código; no sustituyen el playtest real).
 
 ### Mapa de código (verificado el 1-nov-2026)
 
