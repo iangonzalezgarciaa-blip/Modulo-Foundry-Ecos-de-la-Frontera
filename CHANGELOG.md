@@ -1,4 +1,5 @@
 ## 3.92.10 — 2026-12-10
+- **Integridad del catálogo:** actualiza la huella para registrar el cambio de etiqueta «Escuchando los cuerpos» ya definido por la tarea 3.61; no cambian reglas ni efectos mecánicos.
 - **Técnicas Novato 1–10:** aclara los límites de automatización de las utilidades, la resolución de Réplica y el reparto de Tres puntas; las aclaraciones de grado 0–1 se aplican al catálogo persistido al regenerarlo.
 
 - **Bienvenida del Verbe:** el primer recorrido del jugador explica que existen ramas ocultas, cómo abrir las ramas normales, qué accesos dependen de historia y cuántas ramas permite cada etapa.
