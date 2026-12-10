@@ -120,7 +120,7 @@ export function registrarKekkeiNaruto(D){
  for(const [id,o] of Object.entries(OJOS)){
   let m=D.miradas.find(x=>x.id===id);
   if(!m){m={id,nombre:o.nombre,real:o.real,linaje:o.linaje,etapas:[...o.etapas],trazos:[...o.trazos],niveles:[...o.niveles]};D.miradas.push(m);}
-  m.linaje=o.linaje;m.etiquetaCanon=(GENKAI.find(e=>e.miradaId===id)?.tag)??GENKAI.find(e=>e.id===id)?.tag??m.etiquetaCanon;
+  m.linaje=o.linaje;m.etiquetaCanon=GENKAI.find(e=>e.id===id&&!e.esEtapa)?.tag??GENKAI.find(e=>e.miradaId===id&&!e.esEtapa)?.tag??m.etiquetaCanon;
   if(!D.linajes.some(l=>l.id===o.linaje)){
    const e=GENKAI.find(x=>x.lineageId===o.linaje);
    D.linajes.push({id:o.linaje,nombre:'Linaje '+o.real,real:o.real,alias:'Linaje '+o.real+' ('+(e?.tag??o.real)+')',req:e?.req??o.real,herencia:e?.req??o.real,mirada:id,shinobi:true});
