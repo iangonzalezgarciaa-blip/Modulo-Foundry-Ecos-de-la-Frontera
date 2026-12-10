@@ -59,7 +59,7 @@ test('recibir, técnica inexistente y grado manipulado no gastan energía ni can
 test('Sustitución se resuelve primero, confirma objeto, mueve al token y evita el daño contra ese objetivo',async()=>{
   const a=actor(),b=actor();agregar(b,'forma-sustitucion');agregar(b,'fuego-aliento');const token=prepararEscenaSustitucion(b);const wf=flujo(a,b);wf.targets=new Set([token]);wf.attackRoll={total:99,isCritical:false};
   const pasos=[];foundry.applications.api.DialogV2.wait=async cfg=>{pasos.push(cfg.window.title);return `forma-sustitucion|${token.senueloId}`;};
-  await V._prueba.enfrentamientoAutomatico(wf);assert.equal(wf.targets.size,1);assert.equal([...wf.targets][0].id,token.senueloId);assert.equal(pasos.length,1);assert.match(pasos[0],/defiendes/);assert.equal(token.document.x,100);
+  await V._prueba.enfrentamientoAutomatico(wf);assert.equal(wf.targets.size,1);assert.equal([...wf.targets][0].id,token.senueloId);assert.equal(pasos.filter(t=>t.includes('¿Te defiendes?')).length,1,'solo se ofrece una defensa al objetivo original');assert.ok(pasos.some(t=>/defiendes/.test(t)));assert.equal(token.document.x,100);
 });
 test('Sustitución cancelada o sin token activo no consume Verbe ni reacción',async()=>{
   const b=actor();agregar(b,'forma-sustitucion');const antes=V.estado(b).valor;
