@@ -88,3 +88,10 @@ El motor v20 adapta `FlatModifier` pasivos, estáticos y sin predicados de tipo 
 ### Runtime v21 · Notes de habilidad
 
 Las Notes pasivas, sin predicados, sin restricción de visibilidad ni grados de éxito, y con texto literal estático, se muestran en el mensaje de las pruebas de habilidad correspondientes. Se admiten `skill-check` y habilidades PF2e con equivalencia directa en dnd5e. Se vuelven a leer desde las dotes activas en cada tirada, por lo que desaparecen al retirar la dote. No se muestran automáticamente Notes condicionadas, con outcomes concretos, localización PF2e, HTML o referencias dinámicas.
+
+
+### Runtime v22 · DamageDice
+
+Los dados adicionales simples se aplican mediante los hooks previos al daño de dnd5e 5.2/6.x. Se admiten solo reglas pasivas, sin predicado, con selector `strike-damage`, cantidad fija y tipo de dado reconocido. Los dados forman una entrada separada y se resuelven en cada ataque, sin Active Effect persistente sobre el arma.
+
+Las reglas condicionadas, progresivas, dinámicas, de crítico especial, persistentes/splash, con overrides o tags se mantienen pendientes. La categoría `precision` de PF2e no tiene un equivalente categórico en D&D: el número de dados se automatiza, pero la adaptación se marca parcial.
