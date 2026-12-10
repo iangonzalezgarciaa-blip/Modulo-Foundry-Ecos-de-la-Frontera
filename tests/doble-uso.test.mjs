@@ -7,8 +7,11 @@ test('las 82 técnicas vida y los usos tácticos añadidos quedan cubiertos y ni
   const D=readCatalog();
   const ids=D.tecnicas.filter(t=>t.id.startsWith('vida-')).map(t=>t.id).sort();
   assert.equal(ids.length,82);
+  const idsVida = IDS_DOBLE_USO.filter(id => id.startsWith('vida-')).sort();
+  assert.equal(idsVida.length,82);
+  assert.deepEqual(idsVida,ids);
   assert.equal(IDS_DOBLE_USO.length,100);
-  assert.deepEqual([...IDS_DOBLE_USO].sort(),ids);
+  assert.equal(IDS_DOBLE_USO.filter(id => !id.startsWith('vida-')).length,18);
   const bolsillo = D.tecnicas.find(t => t.id === 'vida-umbral-bolsillo-mensajero');
   assert.ok(bolsillo?.usoTactico && bolsillo?.usoCotidiano);
   aplicarDobleUso(D);
