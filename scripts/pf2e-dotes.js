@@ -100,11 +100,55 @@ function claveFlatModifierPF2e(selector, versionDnd5e) {
     : "system.attributes.movement." + movimiento;
   return null;
 }
+const DANOS_STRIKE_PF2E_DND = Object.freeze({
+  acid: "acid", bludgeoning: "bludgeoning", piercing: "piercing", slashing: "slashing",
+  cold: "cold", fire: "fire", electricity: "lightning", sonic: "thunder",
+  vitality: "radiant", positive: "radiant", void: "necrotic", negative: "necrotic",
+  spirit: "force", force: "force", mental: "psychic", poison: "poison"
+});
+const NOMBRES_STRIKE_PF2E = Object.freeze({
+  tail: "Cola", jaws: "Mordisco", bite: "Mordisco", claw: "Garras",
+  fangs: "Colmillos", horn: "Cuerno", nectar: "Néctar", thorns: "Espinas"
+});
+function convertirStrikePF2e(regla) {
+  if (regla.fist === true) {
+    return { ok: false, mensaje: "Strike PF2e de puño: se conserva el Golpe desarmado nativo de D&D; no se crea un segundo ataque." };
+  }
+  if (regla.category !== "unarmed") {
+    return { ok: false, mensaje: "Strike PF2e: solo se automatizan ataques desarmados simples; las categorías de arma requieren una conversión de arma D&D." };
+  }
+  if (regla.range || regla.options || regla.alternate || regla.variants) {
+    return { ok: false, mensaje: "Strike PF2e con alcance, opción o variante: requiere una actividad de ataque D&D configurada específicamente." };
+  }
+  const rasgos = Array.isArray(regla.traits) ? regla.traits.map(x => String(x).toLowerCase()) : [];
+  const extras = rasgos.filter(x => x !== "unarmed");
+  if (extras.length) {
+    return { ok: false, mensaje: "Strike PF2e contiene rasgos especiales (" + extras.join(", ") + ") sin equivalencia automática fiel en D&D." };
+  }
+  const base = regla.damage?.base;
+  const dados = numeroPF2e(base?.dice);
+  const denominacion = Number.parseInt(String(base?.die ?? "").replace(/^d/i, ""), 10);
+  const tipo = DANOS_STRIKE_PF2E_DND[String(base?.damageType ?? "").toLowerCase()];
+  if (!Number.isInteger(dados) || dados < 1 || dados > 20 ||
+      ![4, 6, 8, 10, 12].includes(denominacion) || !tipo) {
+    return { ok: false, mensaje: "Strike PF2e: fórmula o tipo de daño sin una equivalencia estática segura en D&D." };
+  }
+  const slug = String(regla.slug ?? regla.baseType ?? "").toLowerCase();
+  return {
+    ok: true, slug,
+    nombre: NOMBRES_STRIKE_PF2E[slug] ?? "Ataque natural",
+    dados, denominacion, tipo,
+    automatico: "Ataque desarmado: " + (NOMBRES_STRIKE_PF2E[slug] ?? "ataque natural") +
+      " · " + dados + "d" + denominacion + " " + tipo + " + modificador de Fuerza"
+  };
+}
+
 /** Traduce únicamente reglas pasivas cuyo significado se puede conservar en D&D. */
 export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e = globalThis.game?.system?.version ?? "6.0.6") {
   const cambios = new Map();
   const automaticos = [];
   const pendientes = [];
+  const strikes = [];
   const sumar = (key, mode, value) => {
     const id = key + "|" + mode;
     const previo = cambios.get(id);
@@ -119,7 +163,7 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
   const pendiente = mensaje => pendientes.push(mensaje);
 
   if (!Array.isArray(reglas) || reglas.length === 0) {
-    return { cambios: [], automaticos, pendientes: ["La fuente no contiene Rule Elements que se puedan automatizar con seguridad."] };
+    return { cambios: [], automaticos, pendientes: ["La fuente no contiene Rule Elements que se puedan automatizar con seguridad."], strikes };
   }
 
   for (const regla of reglas) {
@@ -135,6 +179,17 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
     }
     if (tienePredicadoPF2e(regla)) {
       pendiente("Regla PF2e " + key + " condicionada por predicados PF2e: requiere una adaptación contextual.");
+      continue;
+    }
+
+    if (key === "Strike") {
+      const resultadoStrike = convertirStrikePF2e(regla);
+      if (resultadoStrike.ok) {
+        strikes.push(resultadoStrike);
+        automaticos.push(resultadoStrike.automatico);
+      } else {
+        pendiente(resultadoStrike.mensaje);
+      }
       continue;
     }
 
@@ -289,7 +344,54 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
   return {
     cambios: [...cambios.values()].filter(c => c.value !== 0),
     automaticos: [...new Set(automaticos)],
-    pendientes: [...new Set(pendientes)]
+    pendientes: [...new Set(pendientes)],
+    strikes
+  };
+}
+
+function actividadStrikeDnd5e(strike, documento, indice) {
+  const fuente = documento.flags?.["ecos-frontera"]?.pf2e?.id ?? documento._id ?? documento.name;
+  const idBase = String(fuente).replace(/[^a-z0-9]/gi, "").toLowerCase().slice(-10);
+  const id = ("stk" + idBase + Number(indice + 1).toString(16).padStart(3, "0")).slice(0, 16).padEnd(16, "0");
+  return {
+    _id: id,
+    type: "attack",
+    sort: 0,
+    name: "Ataque natural · " + strike.nombre,
+    activation: { type: "action", value: 1, override: false, condition: "" },
+    consumption: { targets: [], scaling: { allowed: false, max: "" }, spellSlot: false },
+    description: {
+      chatFlavor: "Ataque desarmado adaptado de un Strike pasivo de PF2e. Usa el modificador de Fuerza para el daño; aplica las reglas de ataque desarmado de D&D."
+    },
+    duration: { units: "inst", override: false },
+    effects: [],
+    range: { override: false },
+    target: {
+      prompt: false,
+      template: { contiguous: false, units: "ft" },
+      affects: { choice: false },
+      override: false
+    },
+    uses: { spent: 0, recovery: [], max: "" },
+    attack: {
+      critical: { threshold: null },
+      flat: false,
+      type: { value: "melee", classification: "unarmed" },
+      ability: "str",
+      bonus: ""
+    },
+    damage: {
+      critical: { bonus: "" },
+      includeBase: false,
+      parts: [{
+        number: strike.dados,
+        denomination: strike.denominacion,
+        bonus: "@mod",
+        types: [strike.tipo],
+        custom: { enabled: false, formula: "" },
+        scaling: { mode: "", number: null, formula: "" }
+      }]
+    }
   };
 }
 
@@ -375,12 +477,25 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
     ? {
         cambios: [...motorBase.cambios, ...recetaTexto.cambios],
         automaticos: [...motorBase.automaticos, ...recetaTexto.automaticos],
+        strikes: motorBase.strikes,
         pendientes: [
           ...motorBase.pendientes.filter(p => !p.startsWith("La fuente no contiene Rule Elements")),
           ...recetaTexto.pendientes
         ]
       }
     : motorBase;
+
+  // Reemplaza solo las actividades generadas por el motor anterior; no duplica ataques al reimportar.
+  const actividades = { ...(clon.system?.activities ?? {}) };
+  for (const id of adaptacion.runtimeActivityIds ?? []) delete actividades[id];
+  const runtimeActivityIds = [];
+  for (const [i, strike] of (motor.strikes ?? []).entries()) {
+    const actividad = actividadStrikeDnd5e(strike, clon, i);
+    actividades[actividad._id] = actividad;
+    runtimeActivityIds.push(actividad._id);
+  }
+  clon.system.activities = actividades;
+  adaptacion.runtimeActivityIds = runtimeActivityIds;
 
   // Sustituye únicamente los Active Effects que generó este adaptador.
   clon.effects = (clon.effects ?? []).filter(e =>
