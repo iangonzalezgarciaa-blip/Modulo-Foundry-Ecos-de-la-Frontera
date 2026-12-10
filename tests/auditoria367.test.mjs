@@ -27,6 +27,10 @@ test('3.90 · las vías de escape que solo nombran una característica piden acl
   const textoPlural = resolucionTexto(tid('quietud-materia-despierta'));
   assert.match(textoPlural, /no aclara si es una salvación o una prueba de característica/i);
 
+  const textoMomentoDel = resolucionTexto(tid('pacto-estomago-sapo'));
+  assert.match(textoMomentoDel, /el momento de la repetición está indicado en la descripción/i);
+  assert.match(textoMomentoDel, /no aclara si es una salvación o una prueba de característica/i);
+
   const textoSalvacion = resolucionTexto(tid('hilo-ata'));
   assert.doesNotMatch(textoSalvacion, /no aclara si es una salvación o una prueba de característica/i);
 });
