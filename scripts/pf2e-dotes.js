@@ -15,7 +15,7 @@ export const PACKS = {
 };
 // Incrementar VERSION_IMPORTADOR_PF2E para forzar la reimportación en la siguiente actualización del módulo.
 export const VERSION_DATOS_PF2E = 3;
-export const VERSION_IMPORTADOR_PF2E = 9;
+export const VERSION_IMPORTADOR_PF2E = 10;
 const VERSION_IMPORTADOR = VERSION_IMPORTADOR_PF2E;
 const VERSION_DATOS = VERSION_DATOS_PF2E;
 const CATEGORIA = { general: "Generales", skill: "De habilidad", ancestry: "De ascendencia", class: "De clase" };
@@ -429,6 +429,15 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
   return clon;
 }
 
+
+/**
+ * Adapta una colección completa usando explícitamente la versión instalada de dnd5e.
+ * Evita que Array.map entregue el índice como segundo argumento al adaptador.
+ */
+export function adaptarDotesPF2e(documentos, versionDnd5e = globalThis.game?.system?.version ?? "6.0.6") {
+  return lista(documentos).map(documento => adaptarDotePF2e(documento, versionDnd5e));
+}
+
 const soyDM = () => game.users.activeGM ? game.users.activeGM.isSelf : game.user.isGM;
 
 /** La carpeta de cada documento dentro de su compendio. Puro. */
@@ -476,7 +485,7 @@ export async function importarPF2e(tipo, { forzar = false, avisar = true } = {})
   const pack = game.packs.get(`world.${P.name}`) ?? await CC.createCompendium({ type: "Item", label: P.label, name: P.name });
   if (pack.locked) await pack.configure({ locked: false });
   const docsOrigen = datos[P.clave] ?? [];
-  const docs = tipo === "dotes" ? docsOrigen.map(adaptarDotePF2e) : docsOrigen;
+  const docs = tipo === "dotes" ? adaptarDotesPF2e(docsOrigen, game.system.version) : docsOrigen;
   const nuestros = new Set(docs.map(d => d._id));
   const borrar = lista(await pack.getIndex()).map(e => e._id).filter(id => nuestros.has(id));
   for (let i = 0; i < borrar.length; i += 250) await Item.implementation.deleteDocuments(borrar.slice(i, i + 250), { pack: pack.collection });
