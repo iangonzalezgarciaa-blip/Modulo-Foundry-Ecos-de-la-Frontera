@@ -95,13 +95,13 @@ TEXTO = [
     (r'en lugar de Avanzar', 'en lugar de moverte'), (r'\bAvanza dos veces\b', 'Te mueves hasta el doble de tu velocidad'), (r'\bAvanza\b', 'Te mueves'),
     (r'\bun Golpe\b', 'un ataque con arma'), (r'(?<!Puntos de )\bGolpes\b', 'ataques con arma'), (r'(?<!Puntos de )\bGolpe\b(?! sin armas)', 'ataque con arma'),
     (r'\b[Aa]vanzas? dos veces\b', 'te mueves hasta el doble de tu velocidad'), (r'\b[Aa]vanza(?:s|r)?\b', 'te mueves'), (r'\bZancada\b', 'movimiento'),
-    (r'\b(?:dar )?un Paso\b', 'moverte 1,5 m sin provocar ataques de oportunidad'),
-    (r'prueba plana(?: CD| de CD)? (\d+)', r'tirada de 1d20 sin modificadores (con \1 o más)'), (r'prueba plana', 'tirada de 1d20 sin modificadores'),
+    (r'\b(?:dar )?un Paso\b', 'desplazarte hasta 5 pies (1,5 m) sin provocar ataques de oportunidad (coste de acción por definir en D&amp;D)'),
+    (r'prueba plana(?: CD| de CD)? (\d+)', r'prueba plana de PF2e: tirada sin modificadores contra CD \1 (requiere una regla propia de Ecos)'), (r'prueba plana', 'prueba plana de PF2e (requiere una regla propia de Ecos)'),
     (r'rango de conjuro', 'nivel de conjuro'), (r'Puntos? de [Ff]oco', 'recurso de foco de PF2e (requiere una regla de recuperación propia en D&amp;D)'),
     (r'conjuros? de foco', 'conjuro de clase de PF2e (la recuperación debe adaptarse expresamente a D&amp;D)'), (r'\bReserva de foco\b', 'reserva de usos de PF2e (requiere adaptación)'),
-    (r'una vez (?:al|por) día', 'una vez por Descanso Largo'), (r'una vez por hora', 'una vez por hora de tiempo de juego (no equivale a un Descanso Corto)'),
+    (r'una vez (?:al|por) día', 'una vez por día de juego (la recuperación debe definirse para D&amp;D)'), (r'una vez por hora', 'una vez por hora de tiempo de juego (no equivale a un Descanso Corto)'),
     (r'una vez cada 10 minutos', 'una vez cada 10 minutos de tiempo de juego (no equivale a un Descanso Corto)'), (r'una vez cada (\d+) minutos', r'una vez cada \1 minutos de tiempo de juego (no equivale a un Descanso Corto)'),
-    (r'\bMantener (?:un conjuro|el conjuro)?\b', 'mantener el efecto con una Acción adicional (adaptación de Ecos; no crea Concentración ni sustituye sus reglas)'),
+    (r'\bMantener (?:un conjuro|el conjuro)?\b', 'mantener un conjuro (mecánica PF2e; coste, duración y Concentración deben rediseñarse para D&amp;D)'),
     (r'CD de clase', 'CD de clase de PF2e (requiere recalcularla con la fórmula propia de la clase en D&D; no asumas que es la CD de conjuros)'),
 
     # Estados PF2e con escala/efectos propios: se conservan como tales y no se falsea su equivalencia D&D.
@@ -143,23 +143,29 @@ def nota(extra=None, texto='', adaptacion=None):
             l.append('Foundry aplica automáticamente solo: ' + '; '.join(adaptacion.get('automaticos', [])) + '. Requiere resolución del DM: ' + '; '.join(adaptacion.get('pendientes', [])) + '.')
         else:
             l.append('Foundry no aplica automáticamente el beneficio mecánico de esta dote. El DM debe resolverla con la adaptación D&amp;D descrita; no se ejecutan literalmente sus reglas PF2e.')
+        l.append('La automatización indicada no certifica la compatibilidad completa: el texto, los requisitos, el coste y los desencadenantes de esta dote aún requieren revisión individual para D&amp;D 5e.')
     if extra: l += extra
     return '<p class="ecos-pf2e-nota"><em>' + ' '.join(l) + '</em></p>'
 
 # ---------- Activación, frecuencia y requisitos ----------
 def activacion(s):
-    """Las acciones de PF2e no son acciones adicionales de D&D."""
+    """Solo una acción PF2e puede representarse inicialmente como Acción D&D; 2/3 acciones requieren rediseño."""
     t = (s.get('actionType') or {}).get('value')
+    n = str((s.get('actions') or {}).get('value') or '')
     if t == 'passive' or not t: return None
-    if t == 'reaction': return {'type': 'reaction', 'value': None, 'override': False}
+    if t == 'reaction':
+        return {'type': 'reaction', 'value': None, 'override': False,
+                'condition': 'Reacción PF2e: el desencadenante debe reescribirse y validarse como Reacción D&D.'}
     if t == 'free':
         return {'type': 'special', 'value': None, 'override': False,
-                'condition': 'Activación gratuita de PF2e; el DM confirma el momento exacto en la economía de acciones de D&D.'}
-    if t == 'action':
-        # 1, 2 o 3 acciones PF2e se rediseñan como una Acción D&D; nunca como Acción adicional.
+                'condition': 'Activación gratuita de PF2e; no tiene equivalente universal en D&D. El DM define su coste y momento.'}
+    if t == 'action' and n == '1':
         return {'type': 'action', 'value': None, 'override': False}
+    if t == 'action' and n in ('2', '3'):
+        return {'type': 'special', 'value': None, 'override': False,
+                'condition': f'La activación consume {n} acciones de PF2e; el DM debe rediseñar su coste en la economía de D&D.'}
     return {'type': 'special', 'value': None, 'override': False,
-            'condition': f'Tipo de activación PF2e no reconocido ({t}); el DM debe decidir su equivalente en D&D.'}
+            'condition': f'Tipo o cantidad de activación PF2e no reconocido ({t or "sin tipo"} / {n or "sin cantidad"}); el DM debe definir su equivalente en D&D.'}
 
 COSTE_ES = {'reaction': 'Reacción', 'special': 'Acción especial', 'action': 'Acción'}
 
@@ -238,24 +244,67 @@ def traducir_reglas_dnd5e(reglas, pasiva=True):
             cambios.append({'key': k, 'mode': 2, 'value': f'{valor:+g}', 'priority': 20})
     return cambios, sorted(set(automaticos)), sorted(set(pendientes))
 
-def detectar_mecanicas_textuales_pf2e(texto):
-    """Detecta reglas que sobreviven solo en prosa y no deben marcarse como automáticas."""
-    t = str(texto or '')
+def _sin_acentos(texto):
+    return unicodedata.normalize('NFKD', str(texto or '')).encode('ascii', 'ignore').decode().lower()
+
+
+def detectar_mecanicas_pf2e(texto):
+    """Devuelve códigos de mecánicas PF2e que exigen una decisión de diseño D&D."""
+    t = _sin_acentos(texto)
     reglas = [
-        (r'éxito crítico|fallo crítico|critical success|critical failure', 'Grados de éxito PF2e: requieren rediseñar el resultado con reglas D&D.'),
-        (r'\b(?:resistencia|resistance)\s+\d+', 'Resistencia plana PF2e: requiere decidir su valor en D&D; no es resistencia a mitad de daño.'),
-        (r'\b(?:debilidad|weakness)\s+\d+', 'Debilidad plana PF2e: requiere decidir su valor en D&D; no es vulnerabilidad doble.'),
-        (r'\b(?:torpe|debilitado|anonadado|indispuesto|ralentizado|acelerado|fatigado|deslumbrado|drenado|aturdido)\b', 'Estado PF2e con escala propia: requiere conversión mecánica específica.'),
-        (r'\b(?:puntos? de foco|recurso de foco|focus points?|focus pool)\b', 'Recurso de foco PF2e: requiere diseñar capacidad y recuperación en D&D.'),
-        (r'\b(?:alzar un escudo|raise a shield)\b', 'Alzar un escudo PF2e: su acción y su beneficio deben rediseñarse para D&D.'),
-        (r'\b(?:mantener un conjuro|mantener el conjuro|sustain a spell)\b', 'Mantener un conjuro PF2e: requiere definir acción, duración y compatibilidad con Concentración de D&D.'),
-        (r'\bprueba plana\b|\bflat check\b|tirada de 1d20 sin modificadores', 'Prueba plana PF2e: necesita una resolución D&D explícita; no se convierte en una prueba de característica común.'),
-        (r'\bcd de clase(?: de pf2e)?\b|\bclass dc\b', 'CD de clase PF2e: debe recalcularse según la clase o capacidad D&D concreta.'),
-        (r'especialización crítica|critical specialization', 'Especialización crítica PF2e: no hereda automáticamente los efectos críticos de D&D.'),
-        (r'bonificador[^.]{0,100}de PF2e por (?:circunstancia|estatus|objeto)|penalizador[^.]{0,100}de PF2e por (?:circunstancia|estatus|objeto)', 'Bonificador tipado PF2e: conservar su tipo no resuelve la acumulación; necesita regla D&D específica.'),
-        (r'\b(?:dar un paso|un paso|step action|stride action|zancada)\b', 'Acción de movimiento PF2e: hay que decidir su equivalencia con Movimiento o Destrabarse de D&D.')
+        ('grados_exito', r'\b(?:exito critico|fallo critico|critical success|critical failure)\b',
+         'Grados de éxito PF2e: rediseñar el resultado con reglas D&D.'),
+        ('resistencia_plana', r'\b(?:resistencia|resistance)\s+\d+',
+         'Resistencia plana PF2e: decidir su valor en D&D; no equivale a reducir el daño a la mitad.'),
+        ('debilidad_plana', r'\b(?:debilidad|weakness)\s+\d+',
+         'Debilidad plana PF2e: decidir su valor en D&D; no equivale a vulnerabilidad doble.'),
+        ('estados_graduados', r'\b(?:torpe|debilitado|anonadado|indispuesto|ralentizado|acelerado|fatigado|deslumbrado|drenado|aturdido|asustado|desprevenido|condenado|fascinado|moribundo|herido|oculto|indetectable)\b',
+         'Estado PF2e con escala, duración o interacción propia: definir su efecto D&D; no convertirlo solo por similitud de nombre.'),
+        ('recurso_foco', r'\b(?:puntos? de foco|recurso de foco|focus points?|focus pool)\b',
+         'Recurso de foco PF2e: diseñar capacidad, límites y recuperación en D&D.'),
+        ('alzar_escudo', r'\b(?:alzar un escudo|raise a shield)\b',
+         'Alzar un escudo PF2e: rediseñar coste y beneficio; no duplicar el bonificador de un escudo D&D.'),
+        ('mantener_conjuro', r'\b(?:mantener un conjuro|mantener el conjuro|sustain a spell)\b',
+         'Mantener un conjuro PF2e: definir coste, duración y compatibilidad con Concentración de D&D.'),
+        ('prueba_plana', r'\bprueba plana\b|\\bflat check\\b|\\btirada sin modificadores contra cd\\b',
+         'Prueba plana PF2e: necesita una resolución D&D explícita, no una prueba de característica común.'),
+        ('cd_clase', r'\bcd de clase(?: de pf2e)?\b|\\bclass dc\\b',
+         'CD de clase PF2e: recalcular según la clase o capacidad D&D concreta.'),
+        ('especializacion_critica', r'especializacion critica|critical specialization',
+         'Especialización crítica PF2e: no hereda automáticamente los efectos críticos de D&D.'),
+        ('bonificador_tipado', r'(?:bonificador|penalizador)[^.]{0,120}(?:de pf2e por )?(?:circunstancia|estatus|objeto)',
+         'Bonificador tipado PF2e: requiere definir reglas D&D de aplicación y acumulación.'),
+        ('accion_paso', r'\\b(?:dar un paso|un paso|step action|stride action|zancada)\\b',
+         'Acción de movimiento PF2e: definir coste y equivalencia con Movimiento, Correr o Destrabarse de D&D.'),
+        ('ataque_multiple', r'\\b(?:penalizador|penalizacion) por ataques multiples\\b|\\bmulti-?attack penalty\\b|\\bmap de pf2e\\b',
+         'Penalizador por ataques múltiples PF2e: D&D no usa MAP; rediseñar el efecto.'),
+        ('actividad_exploracion', r'\\b(?:actividad|modo) de exploracion\\b|\\bexploration activity\\b|\\bactividad de tiempo libre\\b',
+         'Actividad de exploración/tiempo libre PF2e: convertirla a una acción, actividad o procedimiento de D&D.'),
+        ('puntos_heroe', r'\\b(?:puntos? de heroe|hero points?)\\b',
+         'Puntos de Héroe PF2e: no son Inspiración Heroica de D&D por defecto; definir recurso y recuperación.'),
+        ('moribundo', r'\\b(?:moribundo|dying|wounded|doomed)\\b',
+         'Reglas de Moribundo/Herido/Condenado PF2e: no sustituir las tiradas de muerte y estados de D&D sin rediseño.'),
+        ('desprevenido', r'\\b(?:desprevenido|off guard|flat-footed)\\b',
+         'Desprevenido/Off-Guard PF2e: definir qué penalización de D&D lo sustituye; no equipararlo a Sorprendido.'),
+        ('daño_persistente', r'\\b(?:dano persistente|persistent damage)\\b',
+         'Daño persistente PF2e: definir duración, salvación y finalización en D&D.'),
+        ('estado_ocultacion', r'\\b(?:oculto|indetectable|hidden|undetected|unnoticed)\\b',
+         'Estados de detección PF2e: traducir a las reglas de Ocultarse y percepción de D&D.'),
+        ('habilidades_sin_equivalencia', r'\\b(?:sociedad|society|saber de|lore|ocultismo|occultism|artesania|crafting|latrocinio|thievery)\\b',
+         'Habilidad PF2e sin equivalencia directa: decidir si se usa una habilidad, herramienta o competencia concreta de D&D.'),
+        ('economia_acciones', r'\\b(?:accion gratuita|free action|dos acciones|tres acciones|two actions|three actions)\\b',
+         'Economía de acciones PF2e: definir el coste equivalente en D&D; no se convierte automáticamente en Acción adicional.')
     ]
-    return sorted({mensaje for patron, mensaje in reglas if re.search(patron, t, re.I)})
+    encontrados = []
+    for codigo, patron, mensaje in reglas:
+        if re.search(patron, t, re.I):
+            encontrados.append({'codigo': codigo, 'mensaje': mensaje})
+    return encontrados
+
+
+def detectar_mecanicas_textuales_pf2e(texto):
+    """Compatibilidad con tests y consumidores previos: devuelve solo los mensajes."""
+    return sorted({x['mensaje'] for x in detectar_mecanicas_pf2e(texto)})
 
 
 def efectos_pasivos_dnd(d, cambios, automaticos):
@@ -320,36 +369,49 @@ def dote(d, es, ya_dnd):
     if txt_usos: cabecera.append(txt_usos)
     extra = []
     acciones_pf = str((s.get('actions') or {}).get('value') or '')
-    if act and acciones_pf in ('1', '2', '3'):
-        extra.append(f'La activación original de {acciones_pf} acción(es) PF2e se ha rediseñado como una Acción D&D; no conserva la economía de acciones PF2e.')
+    if act and acciones_pf == '1':
+        extra.append('La actividad de 1 acción PF2e se registra como Acción de D&D solo como punto de partida; el efecto, alcance y desencadenantes requieren validación individual.')
+    if act and acciones_pf in ('2', '3'):
+        extra.append(f'La actividad original de {acciones_pf} acciones PF2e no se ha convertido en una Acción D&D: su coste debe rediseñarse expresamente.')
+    if act and (s.get('actionType') or {}).get('value') == 'reaction':
+        extra.append('Reacción PF2e: el desencadenante debe escribirse de nuevo y validarse según las reglas de Reacción de D&D.')
     if act and (s.get('actionType') or {}).get('value') == 'free':
-        extra.append('La activación gratuita de PF2e no tiene un equivalente universal en D&D: el DM determina el momento válido de uso.')
-    if act and act['type'] == 'special' and (s.get('actionType') or {}).get('value') not in ('free',):
-        extra.append('El tipo de activación original no tiene equivalencia automática en D&D; el DM debe definir cuándo puede usarse.')
+        extra.append('La activación gratuita de PF2e no tiene un equivalente universal en D&D: el DM debe definir su coste y momento.')
+    if act and act['type'] == 'special' and (s.get('actionType') or {}).get('value') not in ('free', 'action'):
+        extra.append('El tipo o cantidad de activación PF2e no tiene equivalencia automática en D&D; el DM debe definirlo.')
     if uso_manual:
         extra.append('La frecuencia de PF2e no coincide con un descanso de D&D: Foundry registra el gasto, pero el DM recupera los usos manualmente.')
-    if 'flourish' in rasgos: extra.append('Floritura: máximo una por turno, adaptado como límite de uso de Ecos.')
-    if 'press' in rasgos: extra.append('Presión: solo se puede usar después de haber atacado en este turno.')
-    if 'stance' in rasgos: extra.append('Postura: solo una a la vez; dura hasta que la cambies o quedes Incapacitado.')
-    if 'open' in rasgos: extra.append('Apertura: solo se puede usar antes de realizar ataques en este turno.')
+    if 'flourish' in rasgos: extra.append('Floritura (rasgo PF2e): límite de una por turno; esta importación no implementa el límite, que debe rediseñarse como regla de Ecos.')
+    if 'press' in rasgos: extra.append('Presión (rasgo PF2e): requiere haber atacado antes; esta importación no valida ni impone ese requisito.')
+    if 'stance' in rasgos: extra.append('Postura (rasgo PF2e): requiere exclusión mutua y duración propias; no se implementan automáticamente.')
+    if 'open' in rasgos: extra.append('Apertura (rasgo PF2e): requiere no haber atacado antes; esta importación no impone ese requisito.')
 
     texto_fuente = t.get('description') or (s.get('description') or {}).get('value')
     cuerpo = nivelar(texto_fuente, nivel)
     cambios, automaticos, pendientes = traducir_reglas_dnd5e(s.get('rules') or [], pasiva=(act is None))
-    pendientes.extend(detectar_mecanicas_textuales_pf2e(str(texto_fuente or '') + '\\n' + cuerpo))
+    mecanicas_detectadas = detectar_mecanicas_pf2e(str(texto_fuente or '') + '\\n' + cuerpo)
+    pendientes.extend(x['mensaje'] for x in mecanicas_detectadas)
+    if req.get('otros'):
+        pendientes.append('Requisitos de PF2e sin equivalencia automática en D&D: ' + '; '.join(req['otros']))
     if 'flourish' in rasgos: pendientes.append('Rasgo Floritura: límite de una por turno anotado, pero requiere validar su aplicación en la actividad.')
     if 'press' in rasgos: pendientes.append('Rasgo Presión: requisito de haber atacado anotado, pero requiere validación de su aplicación.')
     if 'stance' in rasgos: pendientes.append('Rasgo Postura: exclusión mutua y duración anotadas, pero no se automatizan sin una condición D&D específica.')
     if 'open' in rasgos: pendientes.append('Rasgo Apertura: requisito de no haber atacado anotado, pero requiere validación de su aplicación.')
     if uso_manual: pendientes.append('Recuperación de usos sin equivalente nativo de D&D')
-    if act and act['type'] == 'special' and (s.get('actionType') or {}).get('value') not in ('free',):
-        pendientes.append('Tipo de activación PF2e desconocido: requiere una acción D&D definida por el DM')
+    if act and acciones_pf in ('2', '3'):
+        pendientes.append(f'Coste de {acciones_pf} acciones PF2e: requiere diseñar una activación D&D, no se presupone una Acción ni una Acción adicional.')
+    if act and (s.get('actionType') or {}).get('value') == 'reaction':
+        pendientes.append('Desencadenante de Reacción PF2e pendiente de reescritura y validación D&D.')
+    if act and act['type'] == 'special' and (s.get('actionType') or {}).get('value') not in ('free', 'action'):
+        pendientes.append('Tipo o cantidad de activación PF2e desconocido: requiere una activación D&D definida por el DM.')
     if act and s.get('rules'):
         pendientes.append('Los Rule Elements ligados a una activación no se aplican como bonificador permanente; necesitan conversión temporal expresa.')
     estado = 'automatica' if cambios and not pendientes else 'parcial' if cambios else 'manual'
     adaptacion = {
         'version': VERSION, 'estado': estado, 'automaticos': automaticos,
-        'pendientes': sorted(set(pendientes)), 'accionesPf2e': acciones_pf or None,
+        'pendientes': sorted(set(pendientes)), 'mecanicasDetectadas': mecanicas_detectadas,
+        'revisionIndividual': 'pendiente', 'compatibilidadDnd': 'no-verificada',
+        'accionesPf2e': acciones_pf or None,
         'accionFuente': (s.get('actionType') or {}).get('value'),
         'frecuenciaFuente': s.get('frequency') or None,
         'reglasFuente': s.get('rules') or [],
@@ -579,6 +641,28 @@ def objeto(e, es, ya_dnd):
     return {'_id': id16(e['_id'], 'objeto'), 'name': t.get('name') or nombre, 'type': item_tipo, 'img': e.get('img') or 'icons/svg/item-bag.svg',
             'system': sist, 'flags': {'ecos-frontera': {'pf2e': flags}}}, None
 
+def resumen_revision_individual(dotes):
+    """Informe sin texto de Paizo: prioriza dotes para la segunda pasada manual."""
+    filas = []
+    for item in dotes:
+        f = item.get('flags', {}).get('ecos-frontera', {}).get('pf2e', {})
+        a = f.get('adaptacion', {})
+        filas.append({
+            'id': f.get('id'), 'nombreFuente': f.get('nombre'), 'nombreDnd': item.get('name'),
+            'categoria': f.get('categoria'), 'nivel': f.get('nivel'), 'clase': f.get('clase'),
+            'estadoAutomatizacion': a.get('estado'), 'compatibilidadDnd': a.get('compatibilidadDnd'),
+            'revisionIndividual': a.get('revisionIndividual'), 'automaticos': a.get('automaticos', []),
+            'mecanicasDetectadas': a.get('mecanicasDetectadas', []), 'pendientes': a.get('pendientes', [])
+        })
+    filas.sort(key=lambda x: (x['estadoAutomatizacion'] != 'manual', x['nivel'] or 0, x['nombreDnd'] or ''))
+    return {
+        'version': VERSION, 'total': len(filas),
+        'resumen': dict(collections.Counter(x['estadoAutomatizacion'] for x in filas)),
+        'pendientesRevisionIndividual': len(filas),
+        'dotes': filas
+    }
+
+
 def main():
     motivos = collections.Counter()
     ya_dotes = nombres_dnd(['feats24', 'origins24', 'races', 'classfeatures', 'classes24'], {'feat'})
@@ -606,10 +690,14 @@ def main():
             json.dump({'version': VERSION, 'huella': h, 'total': len(lista), clave: lista}, archivo, ensure_ascii=False)
         return h
     guardar('dotes-dnd5e.json', 'dotes', dotes)
+    informe = resumen_revision_individual(dotes)
+    with open(os.path.join(salida, 'auditoria-dotes-dnd5e.json'), 'w', encoding='utf-8') as archivo:
+        json.dump(informe, archivo, ensure_ascii=False, indent=2)
     guardar('razas-dnd5e.json', 'razas', razas + herencias)
     guardar('objetos-dnd5e.json', 'objetos', objetos)
     c = collections.Counter(x['flags']['ecos-frontera']['pf2e']['categoria'] for x in dotes)
     print(f"dotes {len(dotes)} {dict(c)} · razas {len(razas)} · herencias {len(herencias)} · objetos {len(objetos)} {dict(collections.Counter(x['flags']['ecos-frontera']['pf2e']['grupo'] for x in objetos))}")
+    print(f"auditoría individual: {informe['pendientesRevisionIndividual']} dotes pendientes · {dict(collections.Counter(x['estadoAutomatizacion'] for x in informe['dotes']))} · {os.path.join(salida, 'auditoria-dotes-dnd5e.json')}")
     print('omitidos', dict(motivos))
 
 if __name__ == '__main__':
