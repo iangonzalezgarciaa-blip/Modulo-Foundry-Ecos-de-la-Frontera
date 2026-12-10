@@ -129,11 +129,11 @@ export function funcionTecnica(t){
  if(acts.some(a=>a.type==='attack')||t.tir==='ataque'||ataqueNarrativo)return 'ataque';
  if(acts.some(a=>a.type!=='heal'&&a.damage?.parts?.length))return 'ataque con salvación';
  if(s.activation?.type==='reaction'){
-  const defensiva=/\\b(?:Clase de Armadura|CA|resistencia al daño|resistencia a ese daño|reduce (?:ese )?daño|reduces? el daño|te va a impactar|va a impactarte|cuando te impacta|cuando recibes daño|se interpone|evita el daño|desventaja[^.!?]{0,55}ataque|ventaja[^.!?]{0,55}salvación|antes de aplicar el daño|puntos de golpe temporales|te cambias por|redirige el ataque|desvía el golpe|absorbe[^.!?]{0,35}daño|absorción)\\b/i.test(narracion);
+  const defensiva=/\b(?:Clase de Armadura|CA|resistencia al daño|resistencia a ese daño|reduce (?:ese )?daño|reduces? el daño|te va a impactar|va a impactarte|cuando te impacta|cuando recibes daño|se interpone|evita el daño|desventaja[^.!?]{0,55}ataque|ventaja[^.!?]{0,55}salvación|antes de aplicar el daño|puntos de golpe temporales|te cambias por|redirige el ataque|desvía el golpe|absorbe[^.!?]{0,35}daño|absorción)\b/i.test(narracion);
   return defensiva?'defensa':'reacción';
  }
  if(acts.some(a=>a.type==='save')||t.tir&&t.tir!=='ataque')return 'control';
- if(/te mueves|teletransport|\\bvuelas\\b|vuelo \\d|vuelves a él/i.test(narracion))return 'movimiento';
+ if(/te mueves|teletransport|\bvuelas\b|vuelo \d|vuelves a él/i.test(narracion))return 'movimiento';
  if(t.alc==='yo'&&s.duration?.units&&s.duration.units!=='inst')return 'refuerzo';
  return 'utilidad';
 }
