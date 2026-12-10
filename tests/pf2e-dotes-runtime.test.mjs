@@ -36,17 +36,6 @@ test("formato local y motor tienen versiones independientes", () => {
   assert.equal(VERSION_IMPORTADOR_PF2E, 10);
 });
 
-test("adapta la colección con la versión de dnd5e y no con el índice de Array.map", () => {
-  const original = crearDote([
-    { key: "FlatModifier", selector: "athletics", value: 2 }
-  ]);
-  const anterior = adaptarDotesPF2e([original], "5.2.5")[0];
-  const actual = adaptarDotesPF2e([original], "6.0.6")[0];
-  assert.ok(anterior.effects[0].changes.some(c => c.key === "system.skills.ath.bonuses.check"));
-  assert.ok(actual.effects[0].changes.some(c => c.key === "system.skills.ath.roll.bonus"));
-  assert.equal(original.effects.length, 0, "la colección fuente no debe mutar");
-});
-
 test("adapta colecciones usando la versión dnd5e y no el índice de Array.map", () => {
   const original = crearDote([
     { key: "FlatModifier", selector: "athletics", value: 2 }
