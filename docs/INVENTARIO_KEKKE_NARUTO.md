@@ -1,7 +1,7 @@
 # Inventario maestro · Kekkei Genkai y Kekkei Tōta
 
 **Módulo:** Ecos de la Frontera · base de auditoría v3.92.7.  
-**Inventario integrado:** 32 categorías Kekkei Genkai, una Kekkei Tōta y una referencia Kekkei Mōra relacionada separada.  
+**Inventario integrado:** 32 categorías Kekkei Genkai, una Kekkei Tōta y nueve facultades Kekkei Mōra relacionadas separadas.  
 **Alcance del canon:** el índice reúne apariciones de manga, anime, películas, novelas y videojuegos. No se presenta como «32 manga-canon» ni como transcripción exhaustiva de toda variación de la franquicia.
 
 ## Criterio
@@ -53,11 +53,21 @@ Las composiciones elementales solo se hacen requisito cuando están confirmadas 
 |---|---|---|
 | Dust Release · Jinton (塵遁) | Tierra + Viento + Fuego | Tradición concedida por DM y hito de maestría; no se cuenta entre las 32 Genkai. |
 
-## Kekkei Mōra relacionada · fuera de ambos conteos
+## Kekkei Mōra · nueve facultades, fuera de ambos conteos
 
-| Nombre | Tratamiento |
-|---|---|
-| Rinne Sharingan | Se registra como referencia Mōra relacionada; no se cuenta como Kekkei Genkai ni como Kekkei Tōta. |
+| Nombre canónico | Usuario/fuente | Tratamiento |
+|---|---|---|
+| All-Killing Ash Bones | Kaguya Ōtsutsuki | Facultad Mōra; no crea una línea de sangre Genkai. |
+| Amenominaka | Kaguya Ōtsutsuki | Facultad espacio-dimensional Mōra. |
+| Divine Deep Forest Emergence | Kaguya Ōtsutsuki | Técnica Mōra de madera/raíces; no se suma como Mokuton Genkai. |
+| Eighty Gods Vacuum Attack | Kaguya Ōtsutsuki | Facultad de combate Mōra. |
+| Expansive Truthseeker Orb | Kaguya Ōtsutsuki | Orbe Mōra; no es una progresión Genkai. |
+| Infinite Tsukuyomi | Kaguya Ōtsutsuki | Dōjutsu/facultad Mōra. |
+| Rabbit Hair Needle | Kaguya Ōtsutsuki | Facultad Mōra basada en el cabello. |
+| Rinne Sharingan | Kaguya Ōtsutsuki | Dōjutsu Mōra. |
+| Yomotsu Hirasaka | Kaguya Ōtsutsuki | Facultad espacio-dimensional Mōra. |
+
+Estas nueve entradas se mantienen fuera del conteo de 32 Genkai y de la Tōta; documentan poderes asociados a Mōra, no nuevos linajes ni accesos hereditarios para personajes jugadores.
 
 ## Progresión de Ecos de la Frontera
 
