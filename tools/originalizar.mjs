@@ -5,7 +5,7 @@ import {reemplazar,nombresReliquias} from './nimerios/nombres.mjs';
 import {fichaLecturaHTML,huellaTexto} from '../scripts/verbe-reading.js';
 const D=readCatalog(),compat=JSON.parse(fs.readFileSync(new URL('./nimerios/compatibilidad-3.2.1.json',import.meta.url),'utf8'));
 const extra={};
-// 3.11: las técnicas de sangre llevan como alias el nombre visible de su linaje («Sangre Antigua», «Sangre de aurora»…).
+// Los linajes Kekkei conservan su identidad interna; su nombre canónico está en las etiquetas, no se reescribe repetidamente.\nconst linajesKekkei=new Set((D.linajes??[]).filter(l=>l.kekkeiId||l.kekkeiGenkai||(l.kekkeiGenkaiTags??[]).length).map(l=>l.id));\n// 3.11: las técnicas de sangre llevan como alias el nombre visible de su linaje («Sangre Antigua», «Sangre de aurora»…).
 // Ese alias no es un nombre ajeno que traducir: si entra en el mapa, cualquier texto que diga «Sangre Antigua» pasa a
 // llamarse como la última técnica de Maethra. Pasaba desde 3.3 («Pide: Jardín del Primer Sueño»).
 const deLinaje=new Set(D.linajes.flatMap(l=>[l.alias,l.req,l.herencia]).filter(Boolean));
@@ -26,6 +26,7 @@ function recorrer(o){
  if(!o||typeof o!=='object')return;
  for(const [k,v]of Object.entries(o)){
   if(['acceso','flags','changes','origen','alias','kekkeiNaruto'].includes(k))continue;
+  if(k==='real'&&linajesKekkei.has(o.id))continue;
   if(typeof v==='string'&&!tecnicos.has(k))o[k]=reemplazar(v,extra);
   else if(v&&typeof v==='object')recorrer(v);
  }
@@ -40,7 +41,7 @@ for(const t of D.tecnicas){
  for(const ef of t.item.effects??[]){ef.name=t.n;if(ef.description)ef.description=reemplazar(ef.description,extra);}
 }
 // Nombres propios de entidades; solo cambian etiquetas, nunca sus ID ni permisos.
-for(const l of D.linajes){l.nombre=reemplazar(l.nombre);l.real=reemplazar(l.real);}
+for(const l of D.linajes){l.nombre=reemplazar(l.nombre);if(!linajesKekkei.has(l.id))l.real=reemplazar(l.real);}
 // Las etiquetas canónicas Kekkei son metadatos deliberados y deben sobrevivir a la traducción de Nimerios.
 for(const e of D.kekkeiNaruto?.genkai??[]){
  if(!e.miradaId)continue;
