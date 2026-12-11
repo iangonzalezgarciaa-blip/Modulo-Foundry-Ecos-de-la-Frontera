@@ -59,7 +59,7 @@ test('integridad de los 21 árboles y sus 231 beneficios de sangre', () => {
   }
 });
 
-test('la automatización declarada coincide con las cuatro excepciones de sangre probadas', () => {
+test('la automatización declarada coincide con los siete beneficios automáticos de sangre', () => {
   const automaticas = legado.filter(d => d.automatizacion?.startsWith('Automática:')).map(d => d.id).sort();
   const activas = legado.filter(d => d.automatizacion?.startsWith('Uso activo:')).map(d => d.id).sort();
 
