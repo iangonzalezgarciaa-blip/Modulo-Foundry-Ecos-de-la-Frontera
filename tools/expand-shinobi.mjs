@@ -12,6 +12,10 @@ import { asegurarHerenciaSenju } from '../scripts/linajes-shinobi.js';
 import { construirShinobi } from './build-shinobi.mjs';
 import { readCatalog,writeCatalog,validateCatalog } from './catalog.mjs';
 const D=readCatalog(), reparaciones=[];
+const aperturasDuplicadas=["kg-sharingan-abrir","kg-byakugan-abrir"];
+const totalAntesAperturas=D.tecnicas.length;
+D.tecnicas=D.tecnicas.filter(t=>!aperturasDuplicadas.includes(t.id));
+if(D.tecnicas.length!==totalAntesAperturas)reparaciones.push("Aperturas Aster/Ikkra migradas a sus identificadores históricos; se retiraron duplicados.");
 asegurarHerenciaSenju(D);
 const nuevoRama=(id,nombre,escuela,usa,jugador)=>{if(!D.ramas.some(r=>r.id===id))D.ramas.push({id,nombre,escuela,usa,lead:jugador,jugador});};
 nuevoRama('umbral','Umbral','vum','verbe','Espacio-tiempo: marcas, traslado e intercambio. Una marca y un destino seguro importan tanto como la energía. No crea copias ni dominios infinitos.');
@@ -64,7 +68,7 @@ const existentes={
  'familia-mente-saltar':['Shintenshin',26], 'familia-sombra-imita':['Kagemane no Jutsu',26], 'familia-sombra-aprieta':['Kage Kubi Shibari',26], 'familia-crecer':['Baika no Jutsu',27], 'familia-gigante':['Chō Baika',27],
  'familia-colmillo-doble':['Jūjin Bunshin',27], 'familia-enjambre-escudo':['Mushi Kame',27], 'familia-enjambre-nube':['Kikaichū',27], 'familia-tinta-dibujo':['Chōjū Giga',43],
  'pulso-cerrar':['Shōsen Jutsu',34], 'pulso-filo':['Chakura no Mesu',34], 'pulso-sacar-veneno':['Saikan Chūshutsu',34], 'pulso-cien':['Fuerza de Sakura y Tsunade',21],
- 'pacto-invocar':['Kuchiyose no Jutsu',32], 'quietud-estado':['Senjutsu',7], 'sangre-varro-bosque':['Sawarabi no Mai',18], 'sangre-ignis-cubo':['Genkai Hakuri no Jutsu',18],
+ 'pacto-invocar':['Kuchiyose no Jutsu',32], 'quietud-estado':['Senjutsu',7], 'sangre-varro-bosque':['Sawarabi no Mai',18], 'kg-tota-jinton-prisma':['Genkai Hakuri no Jutsu',18],
  'mirada-aster-copiar':['Sharingan',23], 'mirada-ikkra-abrir':['Byakugan',23], 'rayo-cuerpo':['Raiton no Yoroi',14], 'rayo-cielo':['Kirin',14],
  'fuego-gran-soplo':['Gōkakyū no Jutsu',11], 'fuego-brasas':['Hōsenka no Jutsu',11], 'fuego-fauces':['Gōryūka no Jutsu',11], 'fuego-humo-negro':['Haisekishō',11],
  'agua-fauces-rio':['Suiryūdan no Jutsu',12], 'agua-cascada':['Daibakufu no Jutsu',12], 'agua-cortina':['Suijinheki',12], 'agua-prision':['Suirō no Jutsu',12], 'agua-niebla':['Kirigakure no Jutsu',12],
