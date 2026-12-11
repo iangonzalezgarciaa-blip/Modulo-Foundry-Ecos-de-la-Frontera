@@ -2,7 +2,7 @@ import test,{beforeEach} from 'node:test';
 import assert from 'node:assert/strict';
 import {MockActor,MockItem,MockEffect,resetEnvironment,notices} from './helpers/foundry.mjs';
 import {readCatalog,validateCatalog} from '../tools/catalog.mjs';
-import {NIVEL_GRADO,maximoPorNivel,limiteEscalado,limiteDadosExtra,cuotasPoder,permisoCuota,permisoTurno,validarConcentraciones,permiteDosOceanos,pisoCosto} from '../scripts/verbe-progression.js';
+import {NIVEL_GRADO,maximoPorNivel,limiteEscalado,limiteDadosExtra,cuotasPoder,permisoCuota,permisoTurno,validarConcentraciones,permiteDosOceanos,pisoCosto,requisitoDote} from '../scripts/verbe-progression.js';
 import * as V from '../scripts/verbe.js';
 import {accesoShinobi} from '../scripts/verbe-shinobi.js';
 const D=readCatalog(),tec=id=>D.tecnicas.find(t=>t.id===id),dote=id=>D.dotes.find(d=>d.id===id);
@@ -76,8 +76,9 @@ test('ni múltiples descuentos ni el clima bajan los poderes altos a un punto de
   for(let g=1;g<=11;g++)assert.ok(V.costoUso(a,{id:'fuego-sol',rama:'forma',sec:'combo',nat:'fuego',g},g)>=pisoCosto(g,D.costo));
 });
 test('todos los bonos de dados se limitan y los de curación múltiple se reparten',()=>{
-  const a=actor(20,{afinidad:{fuego:3},dotes:[...todas,'forma-afilada','control-fino','manos-tibias','senda-pulso-2'],cultivos:{'fuego-aliento':{nivel:3,mejoras:['dado','dado','dado']}}});
+  const a=actor(20,{afinidad:{fuego:3},dotes:[...todas,'practica-control','forma-afilada','control-fino','manos-tibias','senda-pulso-2'],cultivos:{'fuego-aliento':{nivel:3,mejoras:['dado','dado','dado']}}});
   const m=tec('fuego-aliento').item.flags['ecos-frontera'].verbe;assert.ok(V.dadosExtraBrutos(a,m)>V.dadosExtra(a,m));assert.equal(V.dadosExtra(a,m),limiteDadosExtra(1));
+  assert.ok(V.efectosDotes(a).some(ef=>ef.cura?.pulso),'Pulso medido debe estar activo cuando sus requisitos se cumplen');
   const t=tec('pulso-curacion-red'),data=V.datosItem(a,t),act=Object.values(data.system.activities)[0];assert.match(act.healing.bonus,/floor\(\(@prof\) \/ 6\)/);
 });
 test('los rituales no se convierten en una acción al conservar un cultivo antiguo de rapidez',()=>{
@@ -177,7 +178,7 @@ test('Cuerpo de agua se recupera en Descanso Corto sin renovar los poderes diari
   assert.equal(V.estado(a).usosDote['segundo-aliento'],false,'el descanso largo restaura también los poderes diarios');
 });
 test('Renovación del centenar exige dieciséis puntos y los consume sin devolverlos',async()=>{
-  const a=actor(16,{valor:50,reservaSellada:15,dotes:[...todas,'control-fino']});
+  const a=actor(16,{valor:50,reservaSellada:15,dotes:[...todas,'practica-control','control-fino']});
   assert.equal(await usar(a,'pulso-renovacion-centenar'),false);assert.equal(V.estado(a).valor,50);
   V.estado(a).reservaSellada=16;const uso=await usar(a,'pulso-renovacion-centenar');assert.ok(uso);
   assert.equal(V.estado(a).reservaSellada,0);assert.equal(V.estado(a).valor,50-uso.costo);
@@ -238,4 +239,81 @@ test('repartirse cuesta: +1 Trazo por rango desde la tercera rama y +2 desde la 
   assert.equal(V.costoRango(a, 'hilo', 2), base(2) + 2);
   assert.equal(V.costoRango(a, 'sello', 1), base(1) + 2); // una rama nueva va al final: sexta
   assert.deepEqual([0, 1, 2, 3, 4, 7].map(V.recargoRama), [0, 0, 1, 1, 2, 2]);
+});
+
+test('auditoría de 510 dotes: todos los requisitos declarados se reconocen y tienen una ruta válida',()=>{
+  const ids=D.dotes.map(d=>d.id),tecnicas=D.tecnicas.map(t=>t.id);
+  const ramas=Object.fromEntries(D.ramas.map(r=>[r.id,4]));
+  const naturalezas=(D.naturalezas??[]).map(n=>n.id);
+  const hitos=[...new Set(D.dotes.map(d=>d.requisitos?.hito).filter(Boolean))];
+  const miradas=Object.fromEntries((D.miradas??[]).map(m=>[m.id,m.etapas.length]));
+  const baseEstado={
+    rangos:ramas,dotes:ids,hitosShinobi:hitos,miradas,
+    trasplantes:['ojo-auditado'],cerrojos:D.cerrojos?.length??8,
+    cultivos:{'tecnica-auditada':{nivel:3}},
+    afinidad:{fuego:99,agua:99,viento:99,tierra:99,rayo:99}
+  };
+  assert.equal(D.dotes.length,510);
+  for(const d of D.dotes){
+    const req=d.requisitos??{};
+    // Una ficha no puede pertenecer simultáneamente a todos los linajes exclusivos.
+    // La auditoría construye un personaje válido para cada dote, manteniendo satisfacibles
+    // el resto de sus requisitos sin falsear la semántica de req.linajes.
+    const fuerza=req.fuerzas?.includes('plena')?'plena':(req.fuerzas?.[0]??req.fuerzaMin??'plena');
+    const linaje=req.linajes?.[0]??'prueba-auditada';
+    const ctx={
+      nivel:20,conocidas:tecnicas,naturalezas,herencia:true,
+      estado:{...baseEstado,fuerza,linaje}
+    };
+    const r=requisitoDote(req,ctx);
+    assert.equal(r.ok,true,`${d.id}: ${r.motivo??'su conjunto de prerrequisitos debe poder satisfacerse'}`);
+    if(req.dm)assert.equal(r.pideDM,true,d.id);
+  }
+});
+
+test('requisitoDote bloquea cada familia de condición cuando falta y acepta alternativas OR',()=>{
+  const base={nivel:20,conocidas:['tecnica-previa'],naturalezas:['fuego','agua'],herencia:true,
+    estado:{rangos:{forma:2},dotes:['previa-a'],hitosShinobi:['hito-prueba'],miradas:{aster:4},
+      fuerza:'plena',trasplantes:['ojo'],cerrojos:1,cultivos:{tecnica:{nivel:3}},afinidad:{fuego:2}}};
+  const checks=[
+    [{nivel:21},{}],
+    [{ramas:{forma:3}},{}],
+    [{dotes:['previa-b']},{}],
+    [{tecnicas:['tecnica-ausente']},{}],
+    [{hito:'hito-ausente'},{}],
+    [{ojo:5},{}],
+    [{naturaleza:'rayo'},{}],
+    [{minNaturalezas:3},{}],
+    [{herencia:true},{herencia:false}],
+    [{fuerzas:['media']},{}],
+    [{linajes:['linaje-requerido']},{}],
+    [{fuerzaMin:'plena'},{estado:{...base.estado,fuerza:'media'}}],
+    [{trasplante:true},{estado:{...base.estado,trasplantes:[]} }],
+    [{cerrojo:2},{}],
+    [{propia:true},{estado:{...base.estado,cultivos:{}}}],
+    [{afinidad:3},{}]
+  ];
+  for(const [req,patch] of checks)assert.equal(requisitoDote(req,{...base,...patch}).ok,false,JSON.stringify(req));
+  assert.equal(requisitoDote({algunaDote:['senda-a','senda-b']},{...base,estado:{...base.estado,dotes:['senda-b']}}).ok,true);
+  assert.equal(requisitoDote({dm:true},base).pideDM,true);
+});
+
+test('los bloqueos de dote muestran exactamente las fuerzas y el número de naturalezas exigidos',()=>{
+  const e={fuerza:'rastro'};
+  const c={nivel:20,estado:e,naturalezas:[]};
+  const fuerza=requisitoDote({fuerzas:['media','plena']},c);
+  assert.equal(fuerza.ok,false);
+  assert.match(fuerza.motivo,/Media o Plena/);
+  const naturaleza=requisitoDote({minNaturalezas:3},{...c,naturalezas:['fuego','agua']});
+  assert.equal(naturaleza.ok,false);
+  assert.match(naturaleza.motivo,/3 naturalezas/);
+  assert.equal(requisitoDote({minNaturalezas:3},{...c,naturalezas:['fuego','agua','viento']}).ok,true);
+});
+
+test('los requisitos de linaje aceptan solo los IDs permitidos y fuerzan la sangre mínima',()=>{
+  const base={nivel:20,estado:{linaje:'varro',fuerza:'plena'}};
+  assert.equal(requisitoDote({linajes:['varro','senju']},base).ok,true);
+  assert.equal(requisitoDote({linajes:['senju']},base).ok,false);
+  assert.equal(requisitoDote({linajes:['varro'],fuerzaMin:'media'},base).ok,true);
+  assert.equal(requisitoDote({linajes:['varro'],fuerzaMin:'plena'},{...base,estado:{...base.estado,fuerza:'media'}}).ok,false);
 });

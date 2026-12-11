@@ -45,16 +45,72 @@ export function validateCatalog(D) {
       for (const ef of a.effects ?? []) if (!t.item.effects?.some(e => e._id === ef._id)) errors.push(`${t.id}: referencia a efecto inexistente`);
     }
   }
+  // Los recursos de carga temporales deben tener productor y consumidor.
+  // Así evitamos capacidades que anuncien una absorción sin forma de gastarla,
+  // o descargas que puedan ejecutarse sin generar antes su carga.
+  const cargasGeneradas = new Set(), cargasConsumidas = new Set();
+  for (const t of D.tecnicas) {
+    const meta = t.item?.flags?.["ecos-frontera"]?.verbe ?? {};
+    for (const [campo,conjunto] of [["cargaAbsorbida",cargasGeneradas],["consumirCarga",cargasConsumidas]]) {
+      const id = meta[campo];
+      if (id === undefined) continue;
+      if (typeof id !== "string" || !id.trim()) errors.push(`${t.id}: ${campo} inválida`);
+      else conjunto.add(id);
+    }
+  }
+  for (const id of cargasConsumidas) if (!cargasGeneradas.has(id))
+    errors.push(`Carga absorbida sin técnica productora: ${id}`);
+  for (const id of cargasGeneradas) if (!cargasConsumidas.has(id))
+    errors.push(`Carga absorbida sin técnica consumidora: ${id}`);
+
   const dotes = new Set();
+  const ramasDote = new Set(D.ramas.map(r => r.id));
+  const naturalezasDote = new Set((D.naturalezas ?? []).map(n => n.id));
+  const fuerzasDote = new Set(["ninguna","rastro","debil","media","plena"]);
+  const maxEtapaOcular = Math.max(0,...(D.miradas ?? []).map(m => Array.isArray(m.etapas) ? m.etapas.length : 0));
   for (const d of D.dotes) {
     if (!d.id || dotes.has(d.id)) errors.push(`Dote duplicada: ${d.id}`);
     dotes.add(d.id);
     if (!Number.isInteger(d.trazos) || d.trazos < 0) errors.push(`${d.id}: coste de dote inválido`);
-    for(const id of [...(d.requisitos?.dotes??[]),...(d.requisitos?.algunaDote??[])])if(!D.dotes.some(x=>x.id===id))errors.push(`${d.id}: dote previa inexistente ${id}`);
-    for(const id of d.requisitos?.tecnicas??[])if(!D.tecnicas.some(x=>x.id===id))errors.push(`${d.id}: técnica previa inexistente ${id}`);
-    if(d.requisitos?.nivel&&!Number.isInteger(d.requisitos.nivel)||d.requisitos?.nivel>20)errors.push(`${d.id}: nivel mínimo inválido`);
+    const r = d.requisitos ?? {};
+    for (const campo of ["dotes","algunaDote","tecnicas"]) {
+      if (r[campo] !== undefined && (!Array.isArray(r[campo]) || r[campo].some(x => typeof x !== "string" || !x.trim())))
+        errors.push(`${d.id}: requisito ${campo} debe ser una lista de identificadores`);
+    }
+    for(const id of [...(r.dotes??[]),...(r.algunaDote??[])])if(!D.dotes.some(x=>x.id===id))errors.push(`${d.id}: dote previa inexistente ${id}`);
+    for(const id of r.tecnicas??[])if(!D.tecnicas.some(x=>x.id===id))errors.push(`${d.id}: técnica previa inexistente ${id}`);
+    if (r.nivel !== undefined && (!Number.isInteger(r.nivel) || r.nivel < 1 || r.nivel > 20)) errors.push(`${d.id}: nivel mínimo inválido`);
+    if (r.ramas !== undefined && (!r.ramas || typeof r.ramas !== "object" || Array.isArray(r.ramas))) errors.push(`${d.id}: requisitos de rama inválidos`);
+    for (const [rama,n] of Object.entries(r.ramas ?? {}))
+      if (!ramasDote.has(rama) || !Number.isInteger(n) || n < 1 || n > D.rangos.length - 1) errors.push(`${d.id}: rango de rama inválido ${rama}=${n}`);
+    if (r.naturaleza !== undefined && !naturalezasDote.has(r.naturaleza)) errors.push(`${d.id}: naturaleza inexistente ${r.naturaleza}`);
+    if (r.minNaturalezas !== undefined && (!Number.isInteger(r.minNaturalezas) || r.minNaturalezas < 1 || r.minNaturalezas > naturalezasDote.size)) errors.push(`${d.id}: mínimo de naturalezas inválido`);
+    if (r.fuerzas !== undefined && (!Array.isArray(r.fuerzas) || !r.fuerzas.length || r.fuerzas.some(x => !fuerzasDote.has(x)))) errors.push(`${d.id}: fuerzas requeridas inválidas`);
+    if (r.linajes !== undefined && (!Array.isArray(r.linajes) || !r.linajes.length || r.linajes.some(x => typeof x !== "string" || !x.trim()))) errors.push(`${d.id}: linajes requeridos inválidos`);
+    for (const id of r.linajes ?? []) if (!D.linajes.some(l => l.id === id)) errors.push(`${d.id}: linaje requerido inexistente ${id}`);
+    if (r.fuerzaMin !== undefined && !["rastro","debil","media","plena"].includes(r.fuerzaMin)) errors.push(`${d.id}: fuerza mínima inválida ${r.fuerzaMin}`);
+    if (r.afinidad !== undefined && (!Number.isInteger(r.afinidad) || r.afinidad < 1)) errors.push(`${d.id}: afinidad mínima inválida`);
+    if (r.ojo !== undefined && (!Number.isInteger(r.ojo) || r.ojo < 1 || r.ojo > maxEtapaOcular)) errors.push(`${d.id}: etapa ocular inválida`);
+    if (r.cerrojo !== undefined && (!Number.isInteger(r.cerrojo) || r.cerrojo < 1 || r.cerrojo > (D.cerrojos?.length ?? 8))) errors.push(`${d.id}: Cerrojo requerido inválido`);
+    for (const campo of ["dm","herencia","trasplante","propia"]) if (r[campo] !== undefined && typeof r[campo] !== "boolean") errors.push(`${d.id}: requisito ${campo} debe ser booleano`);
+    if (r.hito !== undefined && (typeof r.hito !== "string" || !r.hito.trim())) errors.push(`${d.id}: hito requerido inválido`);
     if(d.poder&&(!Number.isSafeInteger(d.poder.costo)||d.poder.costo<0))errors.push(`${d.id}: coste de activación inválido`);
   }
+  // Un requisito obligatorio no puede formar ciclos de dotes. Las listas OR de varias
+  // sendas no crean aristas obligatorias; las alternativas se resuelven al adquirir.
+  const porIdDote = new Map(D.dotes.map(d => [d.id,d]));
+  const visitadasDote = new Set(), caminoDote = new Set();
+  const visitarDote = id => {
+    if (caminoDote.has(id)) { errors.push(`Ciclo de prerrequisitos de dotes en ${id}`); return; }
+    if (visitadasDote.has(id)) return;
+    caminoDote.add(id);
+    const r = porIdDote.get(id)?.requisitos ?? {};
+    const obligatorias = [...(r.dotes ?? []), ...((r.algunaDote?.length === 1) ? r.algunaDote : [])];
+    for (const previo of obligatorias) visitarDote(previo);
+    caminoDote.delete(id); visitadasDote.add(id);
+  };
+  for (const id of dotes) visitarDote(id);
+  for (const id of D.innatos ?? []) if (!dotes.has(id)) errors.push(`Dote innata inexistente: ${id}`);
   for (let g = 0; g <= 11; g++) if (!Number.isSafeInteger(D.costo[g]) || D.costo[g] < 0) errors.push(`Coste inválido de grado ${g}`);
   return errors;
 }

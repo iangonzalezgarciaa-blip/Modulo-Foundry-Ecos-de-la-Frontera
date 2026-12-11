@@ -5,7 +5,7 @@ const flag=m=>{const r=m?.getFlag?.(MOD,'resolucion')??m?.flags?.[MOD]?.resoluci
 const principal=()=>game.user.isGM&&(!game.users.activeGM||game.users.activeGM.isSelf);
 const serial=(id,fn)=>{const prev=colas.get(id)??Promise.resolve(),p=prev.catch(()=>{}).then(fn);colas.set(id,p);return p.finally(()=>{if(colas.get(id)===p)colas.delete(id);});};
 export function prepararRecibo(actor,item,v,e,meta){
- const complejo=v.grado>=6||v.despues<0||v.replica||meta.ritual||meta.familiaUso||meta.desgasteOjo||meta.sacrificarOjo||meta.costoPG||meta.dividirVerbe||meta.liberarReserva||meta.prestamo||e.reserva===meta.id;
+ const complejo=v.grado>=6||v.despues<0||v.replica||meta.ritual||meta.familiaUso||meta.desgasteOjo||meta.sacrificarOjo||meta.costoPG||meta.dividirVerbe||meta.liberarReserva||meta.prestamo||meta.cargaAbsorbida||meta.consumirCarga||e.reserva===meta.id;
  return {version:1,actorUuid:actor.uuid,itemId:item.id,nonce:v.nonce,ultimoUsoAnterior:e.ultimoUso??null,grado:v.grado,costo:v.costo,antes:v.antes,despues:v.despues,complejo:!!complejo,
   pasos:[{id:'coste',titulo:'Gasto preparado',detalle:`${v.costo} Verbe${v.control?` (incluye el derroche ${v.control.formula}: ${v.control.valor}${v.control.tope?', hasta tu límite':''})`:''}. Esperando confirmación del sistema.`}],manualResuelto:false,
   pendiente:'Comprueba objetivos, tiradas, estados y desplazamientos. Los efectos narrativos y movimientos que la ficha no automatice se resuelven en mesa.'};

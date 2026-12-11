@@ -195,6 +195,22 @@ test('los paneles de huésped, ojos, depósito y clones se renderizan y separan 
   game.user=game.users.get('player');p.pestana='jugar';html=await p._renderHTML();assert.match(html,/Usar desde réplica/);assert.match(html,/12 Verbe/);assert.doesNotMatch(html,/shinobiDM/);
   p.pestana='ramas';html=await p._renderHTML();assert.match(html,/Sello del centenar/);assert.match(html,/Aurenox/);
 });
+test('Meiton absorbe una sola carga validada por el DM y la descarga la consume',async()=>{
+  const a=actor({linaje:'kg-meiton',fuerza:'plena',linajeVisible:true});
+  assert.ok(await usar(a,'kg-meiton-absorber'));
+  assert.ok(V.estado(a).cargasShinobi?.meiton,'la reacción debe registrar una carga');
+  assert.equal(V.estado(a).cargasShinobi.meiton.grado,7,'la carga conserva el grado efectivo de la reacción');
+  assert.equal(await usar(a,'kg-meiton-absorber'),false,'no permite almacenar dos cargas');
+  assert.ok(await usar(a,'kg-meiton-devolver'),'el rebote consume la carga almacenada');
+  assert.equal(V.estado(a).cargasShinobi?.meiton,null);
+  assert.equal(await usar(a,'kg-meiton-devolver'),false,'no puede reflejar sin carga');
+  assert.equal(await usar(a,'kg-meiton-absorber'),false,'la absorción de alto grado solo se usa una vez por descanso largo');
+  await V.alDescansar(a,{}, {type:'long'});
+  assert.ok(await usar(a,'kg-meiton-absorber'),'el descanso largo renueva la absorción');
+  assert.ok(await usar(a,'kg-meiton-estallido'));
+  assert.equal(V.estado(a).cargasShinobi?.meiton,null);
+});
+
 test('la ficha explica requisitos estructurados aunque ya se cumplan',async()=>{
   const a=actor({linaje:'aster',fuerza:'plena',miradas:{aster:4}}),p=new V.PanelVerbe(a);let config;
   foundry.applications.api.DialogV2.wait=c=>{config=c;return Promise.resolve();};
