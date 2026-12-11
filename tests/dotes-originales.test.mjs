@@ -4,11 +4,11 @@ import fs from "node:fs";
 
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-originales.json", import.meta.url), "utf8"));
 
-test("el catálogo acumulado contiene 34 feats D&D y documentos Foundry sincronizados", () => {
+test("el catálogo acumulado contiene 64 feats D&D y documentos Foundry sincronizados", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 2);
-  assert.equal(catalog.etapa, 2);
-  assert.equal(catalog.dotes.length, 34);
+  assert.equal(catalog.version, 3);
+  assert.equal(catalog.etapa, 3);
+  assert.equal(catalog.dotes.length, 64);
   const ids = catalog.dotes.map(feat => feat.id);
   const foundryIds = catalog.dotes.map(feat => feat.item._id);
   assert.equal(new Set(ids).size, ids.length);
@@ -34,8 +34,8 @@ test("la etapa 2 conserva los 30 feats de habilidad elegidos y sus requisitos", 
     "lectura-labial", "vigia-meticuloso", "interrogador-paciente", "negociador-sereno",
     "codigo-de-senales", "red-de-senales"
   ];
-  assert.deepEqual(catalog.dotes.slice(4).map(feat => feat.id), esperados);
-  for (const feat of catalog.dotes.slice(4)) {
+  assert.deepEqual(catalog.dotes.slice(4, 34).map(feat => feat.id), esperados);
+  for (const feat of catalog.dotes.slice(4, 34)) {
     assert.equal(feat.categoria, "skill", feat.id);
     assert.ok([1, 4].includes(feat.nivel), feat.id);
   }
