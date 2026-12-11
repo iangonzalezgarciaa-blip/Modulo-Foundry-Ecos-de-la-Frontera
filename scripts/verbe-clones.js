@@ -19,18 +19,55 @@ export const CLONES = {
   "forma-clon-arena": { copias: 1, pg: 10, ca: 13, tipo: "solido" },
   "forma-clon-madera": { copias: 1, pg: 15, ca: 14, tipo: "solido", nat: "madera" }
 };
-/** Dotes que abaratan los clones (3.5d), en cadena. */
-export const DOTES_CLON = ["clon-economico", "clon-multiple", "clon-legion"];
+/** Progresión de clon de sombra. Los umbrales se comprueban además de la dote: una dote nunca adelanta nivel ni rango. */
+export const PROGRESION_SOMBRA = [
+  { etapa: 0, nombre: "Sombra efímera", nivel: 11, rango: 3, pg: 1, penalizacionCA: 8, grado: -1, clase: false, permanencia: "Un único golpe con arma; desaparece inmediatamente." },
+  { etapa: 1, dote: "clon-cuerpo-firme", nombre: "Sombra corpórea", nivel: 12, rango: 3, fraccionPG: 0.25, penalizacionCA: 5, grado: -1, clase: false, permanencia: "Puede permanecer hasta el final de la ronda y ejecutar acciones físicas." },
+  { etapa: 2, dote: "clon-canalizador", nombre: "Sombra canalizadora", nivel: 13, rango: 3, fraccionPG: 0.4, penalizacionCA: 4, grado: 2, clase: false, permanencia: "Puede gastar el Verbe que recibe en técnicas de grado 0–2." },
+  { etapa: 3, dote: "clon-combatiente", nombre: "Sombra combatiente", nivel: 15, rango: 3, fraccionPG: 0.6, penalizacionCA: 3, grado: 4, clase: false, permanencia: "Puede usar técnicas hasta grado 4 y sostener un combate breve." },
+  { etapa: 4, dote: "clon-veterano", nombre: "Sombra veterana", nivel: 16, rango: 3, fraccionPG: 0.7, penalizacionCA: 2, grado: 8, clase: false, permanencia: "Puede usar técnicas de Verbe hasta grado 8, respetando el presupuesto compartido de poderes mayores." },
+  { etapa: 5, dote: "clon-verdadero", nombre: "Clon verdadero", nivel: 18, rango: 4, fraccionPG: 0.8, penalizacionCA: 1, grado: 9, clase: true, permanencia: "Cuerpo autónomo ligeramente inferior al original; usa técnicas de Verbe y rasgos de clase con recursos compartidos." },
+  { etapa: 6, dote: "clon-trascendente", nombre: "Clon trascendente", nivel: 20, rango: 5, fraccionPG: 0.9, penalizacionCA: 1, grado: 11, clase: true, permanencia: "Copia casi completa del creador; puede usar técnicas de grado 11 y rasgos de clase con recursos compartidos." }
+];
+/** Valor común de un recurso: el menor saldo evita duplicarlo; solo el descanso del creador repone el grupo. */
+export function valorRecursoCompartido(valores, { reponer = false, maximo = null } = {}) {
+  if (reponer && maximo != null && Number.isFinite(Number(maximo))) return Math.max(0, Number(maximo));
+  const validos = (valores ?? []).map(Number).filter(n => Number.isFinite(n) && n >= 0);
+  return validos.length ? Math.min(...validos) : null;
+}
+/** Un uso activado por cualquier cuerpo queda gastado en todos; el descanso del creador limpia el grupo. */
+export function usosCompartidos(mapas, { reponer = false } = {}) {
+  const ids = new Set((mapas ?? []).flatMap(m => Object.keys(m ?? {})));
+  return Object.fromEntries([...ids].map(id => [id, reponer ? false : (mapas ?? []).some(m => !!m?.[id])]));
+}
+export const DOTES_CLON = ["clon-cuerpo-firme", "clon-canalizador", "clon-combatiente", "clon-veterano", "clon-verdadero", "clon-trascendente", "clon-economico", "clon-multiple", "clon-legion"];
+/** Calcula el escalón real del clon: nivel, rango y dote deben coincidir. */
+export function progresionClon({ nivel = 1, rango = 0, dotes = [], pgMax = 1, ca = 10, gradoMax = 11 } = {}) {
+  const posee = new Set(dotes);
+  let etapa = PROGRESION_SOMBRA[0];
+  for (const x of PROGRESION_SOMBRA.slice(1)) {
+    if (nivel >= x.nivel && rango >= x.rango && posee.has(x.dote)) etapa = x;
+  }
+  const pg = etapa.fraccionPG ? Math.max(1, Math.ceil(Math.max(1, Number(pgMax) || 1) * etapa.fraccionPG)) : etapa.pg;
+  const clase = Math.max(8, (Number(ca) || 10) - etapa.penalizacionCA);
+  return { etapa: etapa.etapa, nombre: etapa.nombre, pg, ca: clase, grado: etapa.grado < 0 ? -1 : Math.min(etapa.grado, Number(gradoMax) || 0), clase: etapa.clase, permanencia: etapa.permanencia };
+}
 export const clonDe = meta => CLONES[meta?.id] ?? (meta?.clon ? { copias: 1, pg: 1, tipo: "solido", ...meta.clon } : null);
 
 /** Cuántas copias puede crear como mucho y el Verbe mínimo por copia, según sus dotes y su competencia. */
-export function limitesClones(c, { dotes = [], competencia = 2 } = {}) {
+export function limitesClones(c, { dotes = [], competencia = 2, etapa = 4 } = {}) {
   if (!c) return null;
   const d = new Set(dotes);
   let copias = c.copias;
   if (d.has("clon-multiple")) copias += 1;
-  if (d.has("clon-legion") && c.tipo === "sombra") copias = Math.max(copias, competencia * 4);
-  return { copias: Math.max(1, copias), minimo: d.has("clon-economico") ? 1 : 2, descuento: d.has("clon-economico") ? 1 : 0 };
+  if (d.has("clon-legion") && c.tipo === "sombra") copias = Math.max(copias, Math.min(3, competencia));
+  // La cantidad de cuerpos también progresa: la técnica masiva no entrega cinco turnos adicionales al nivel 13.
+  if (c.tipo === "sombra") {
+    const tope = etapa >= 5 ? (d.has("clon-legion") ? 3 : 2) : etapa >= 3 ? 2 : etapa >= 2 && d.has("clon-multiple") ? 2 : 1;
+    copias = Math.min(copias, tope);
+  }
+  const economico = d.has("clon-economico") && etapa < 5;
+  return { copias: Math.max(1, copias), minimo: economico ? 1 : 2, descuento: economico ? 1 : 0 };
 }
 /** Valida el reparto pedido. */
 export function repartoClones({ copias, verbe }, { disponible, limites }) {
@@ -61,4 +98,22 @@ export function usarBancoClones(banco, dias) {
   const b = Math.max(0, Number(banco) || 0), d = Math.max(0, Number(dias) || 0);
   const usa = Math.min(b, Math.floor(d));
   return { usa, queda: b - usa, faltan: d - usa };
+}
+
+/** Acciones D&D compartidas por el creador y sus clones verdaderos durante una ronda. */
+export const ACCIONES_COMPARTIDAS_CLON = Object.freeze(["accion", "adicional", "reaccion"]);
+export function estadoAccionesCompartidasClon(actual, { combate, ronda } = {}) {
+  if (!combate) return { combate: null, ronda: null, accion: false, adicional: false, reaccion: false, registro: [] };
+  if (actual?.combate === combate && Number(actual.ronda) === Number(ronda))
+    return { combate, ronda: Number(ronda) || 0, accion: !!actual.accion, adicional: !!actual.adicional,
+      reaccion: !!actual.reaccion, registro: [...(actual.registro ?? [])] };
+  return { combate, ronda: Number(ronda) || 0, accion: false, adicional: false, reaccion: false, registro: [] };
+}
+export function puedeUsarAccionCompartidaClon(actual, tipo) {
+  return ACCIONES_COMPARTIDAS_CLON.includes(tipo) && !actual?.[tipo];
+}
+export function consumirAccionCompartidaClon(actual, tipo, actor = "") {
+  if (!puedeUsarAccionCompartidaClon(actual, tipo)) return { ok: false, estado: actual };
+  return { ok: true, estado: { ...actual, [tipo]: true,
+    registro: [...(actual.registro ?? []), { tipo, actor: String(actor || "") }].slice(-12) } };
 }
