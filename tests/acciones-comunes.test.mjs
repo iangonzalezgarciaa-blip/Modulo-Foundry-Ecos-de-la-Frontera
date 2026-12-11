@@ -321,6 +321,6 @@ test('3.95 · las nuevas reacciones de orientación están en Destreza y conserv
   assert.equal(por('interponerse').act, 'reaction');
   assert.match(por('interponerse').texto, /movimiento suficiente para alcanzar/);
   assert.match(por('cubrir-aliado').texto, /Desengancharse o Esquivar/);
-  assert.match(por('cubrir-aliado').texto, /no gasta su Acción ni su propia reacción/);
+  assert.match(por('cubrir-aliado').texto, /sin gastar su Acción ni su propia reacción/);
   assert.match(por('cambiar-objetivo-fijado').texto, /gastar tu reacción/);
 });
