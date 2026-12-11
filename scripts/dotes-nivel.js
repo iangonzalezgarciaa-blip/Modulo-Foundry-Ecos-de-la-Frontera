@@ -1,11 +1,10 @@
 /**
- * 3.53 · Dotes menores por nivel (pedido del autor, 12-nov-2026): el sistema de dotes de PF2e fundido con D&D.
- * En los niveles sin Mejora de característica cada PJ tiene un hueco de «dote menor» (de clase, de especie/linaje, de habilidad
- * o general) en la pestaña «Dotes» de su hoja. Al tocar un hueco vacío se abre la lista de las dotes que puede tomar
- * según su nivel, su clase, su especie y los requisitos. Las hojas que ya pasaron esos niveles reciben sus huecos vacíos.
- * Las especies de PF2e tienen además un hueco de linaje al nivel 1. Los PNJ suman dotes con un botón en Rasgos.
+ * Dotes menores por nivel · regla opcional de progresión de Ecos.
+ * Los feats normales jugables se cargan desde data/dotes-dnd5e-originales.json,
+ * incluido en el propio módulo y diseñado para D&D 5e. No depende de JSON locales.
+ * La distribución por huecos es una regla de campaña, no la progresión básica de D&D.
+ * Las opciones de linaje heredadas mantienen compatibilidad con los compendios antiguos.
  * Se revierte: «Quitar» en cada hueco o «Deshacer» en el chat; el ajuste del mundo apaga la pestaña.
- * El DM asigna a mano: «Sin filtros», «Asignar una dote a mano» y la clase/especie/linaje para las dotes de cada PJ.
  */
 import { PACKS } from "./pf2e-dotes.js";
 
@@ -16,7 +15,7 @@ const lista = x => Array.from(x?.contents ?? x ?? []);
 const sinTildes = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 export const slug = s => sinTildes(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-/** Los huecos: uno en cada nivel sin Mejora de característica, repartidos como en PF2e (clase, especie/linaje, habilidad, general). */
+/** Huecos de la regla opcional de Ecos, repartidos por categoría (clase, especie/linaje, habilidad y general). */
 export const HUECOS_DOTE = Object.freeze([
   { nivel: 2, cat: "class" }, { nivel: 3, cat: "general" }, { nivel: 5, cat: "ancestry" }, { nivel: 6, cat: "class" },
   { nivel: 7, cat: "skill" }, { nivel: 9, cat: "ancestry" }, { nivel: 10, cat: "class" }, { nivel: 11, cat: "general" },
@@ -24,7 +23,7 @@ export const HUECOS_DOTE = Object.freeze([
   { nivel: 18, cat: "class" }, { nivel: 20, cat: "skill" }
 ]);
 export const NOMBRE_CAT = { class: "De clase", ancestry: "De especie/linaje", skill: "De habilidad", general: "General", herencia: "Linaje" };
-/** Qué categorías de PF2e entran en cada hueco (un hueco general admite también las de habilidad, como en PF2e). */
+/** Categorías admitidas por los huecos opcionales de Ecos; no alteran las reglas de adquisición de feats de D&D. */
 export const CATS_HUECO = { class: ["class"], ancestry: ["ancestry"], skill: ["skill"], general: ["general", "skill"] };
 export const CLASE_ES = { barbarian: "Bárbaro", bard: "Bardo", paladin: "Paladín", cleric: "Clérigo", druid: "Druida", fighter: "Guerrero", monk: "Monje",
   ranger: "Explorador", rogue: "Pícaro", sorcerer: "Hechicero", wizard: "Mago", warlock: "Brujo" };
@@ -509,13 +508,13 @@ function htmlPestana(actor) {
       <span class="ecos-hueco-txt"><small>${NOMBRE_CAT[h.cat]}</small><b>${it ? esc(it.name) : h.abierto ? (duenio ? "Elegir…" : "Vacío") : `Nivel ${h.nivel}`}</b></span>
       ${it ? `<img src="${esc(it.img)}" alt=""><a data-ecos-dotes="ver" data-id="${it.id}" data-tooltip="Leer la dote"><i class="fa-solid fa-eye"></i></a>${duenio ? `<a data-ecos-dotes="quitar" data-id="${it.id}" data-tooltip="Quitar (deja el hueco libre)"><i class="fa-solid fa-xmark"></i></a>` : ""}` : ""}</div>`;
   };
-  const sueltas = lista(actor.items).filter(i => i.flags?.[MOD]?.dotePF2e && i.flags?.[MOD]?.huecoDote == null);
+  const sueltas = lista(actor.items).filter(i => (i.flags?.[MOD]?.dotePF2e || i.flags?.[MOD]?.doteOriginal) && i.flags?.[MOD]?.huecoDote == null);
   const fl = actor.flags?.[MOD] ?? {};
   return `<header class="ecos-dotes-cab"><h3><i class="fa-solid fa-medal"></i> Dotes menores</h3>
-    <p>En cada nivel sin Mejora de característica eliges una dote menor de PF2e, ya nivelada a D&amp;D. Toca un hueco vacío para ver las que puedes tomar según tu nivel, tu clase, tu especie y sus requisitos.</p>
+    <p>La regla opcional de Ecos ofrece un hueco de feat menor en determinados niveles. Los feats del catálogo están redactados como opciones originales para D&amp;D 5e. Toca un hueco vacío para ver las opciones disponibles según tu nivel, clase, especie y requisitos. Esta progresión adicional no forma parte de las reglas básicas de D&amp;D.</p>
     ${pend ? `<p class="ecos-dotes-pend"><i class="fa-solid fa-circle-exclamation"></i> ${pend} hueco${pend === 1 ? "" : "s"} por llenar.</p>` : ""}</header>
     <div class="ecos-dotes-huecos">${huecos.map(carta).join("")}</div>
-    ${sueltas.length ? `<div class="ecos-dotes-sueltas"><h4>Dotes de PF2e sin hueco (las dio el DM)</h4><ul>${sueltas.map(i => `<li><img src="${esc(i.img)}" alt=""> ${esc(i.name)} <a data-ecos-dotes="ver" data-id="${i.id}"><i class="fa-solid fa-eye"></i></a>${duenio ? ` <a data-ecos-dotes="quitar" data-id="${i.id}"><i class="fa-solid fa-xmark"></i></a>` : ""}</li>`).join("")}</ul></div>` : ""}
+    ${sueltas.length ? `<div class="ecos-dotes-sueltas"><h4>Feats sin hueco (asignados por el DM)</h4><ul>${sueltas.map(i => `<li><img src="${esc(i.img)}" alt=""> ${esc(i.name)} <a data-ecos-dotes="ver" data-id="${i.id}"><i class="fa-solid fa-eye"></i></a>${duenio ? ` <a data-ecos-dotes="quitar" data-id="${i.id}"><i class="fa-solid fa-xmark"></i></a>` : ""}</li>`).join("")}</ul></div>` : ""}
     ${gm ? `<div class="ecos-dotes-dm"><b><i class="fa-solid fa-crown"></i> DM</b>
       <button type="button" data-ecos-dotes="libre"><i class="fa-solid fa-hand-holding-medical"></i> Asignar una dote a mano</button>
       <button type="button" data-ecos-dotes="clase">Clase para las dotes: ${esc(fl.dotesClase ? CLASE_ES[fl.dotesClase] ?? fl.dotesClase : "la de su hoja")}</button>
@@ -579,8 +578,8 @@ function decorar(app) {
     const b = document.createElement("button");
     b.type = "button"; b.className = "ecos-dotes-boton";
     if (actor.type === "npc") {
-      b.innerHTML = '<i class="fa-solid fa-medal" inert></i> Sumar dotes de PF2e';
-      b.dataset.tooltip = "Buscar dotes de PF2e niveladas a D&D (de clase, especie/linaje, habilidad o generales) y sumarlas a este PNJ.";
+      b.innerHTML = '<i class="fa-solid fa-medal" inert></i> Sumar feats D&D';
+      b.dataset.tooltip = "Buscar feats originales de D&D 5e y sumarlos a este PNJ.";
       b.addEventListener("click", ev => { ev.preventDefault(); abrirSelector(actor, null).catch(err => console.error(`${MOD} | dotes`, err)); });
     } else {
       b.innerHTML = '<i class="fa-solid fa-medal" inert></i> Dotes menores';
@@ -608,14 +607,14 @@ async function avisarNivel(actor, antes, ahora) {
 export function guiaDotesHTML() {
   const fila = h => `<tr><td>${h.nivel}</td><td>${NOMBRE_CAT[h.cat]}</td></tr>`;
   return `<section class="mcp-journal"><h1>Dotes menores: cómo tomarlas</h1>
-<p><em>Las dotes de Pathfinder 2e, niveladas a D&amp;D. Son más chicas que una dote de D&amp;D: dan una opción táctica, un uso nuevo de una habilidad o un rasgo de tu especie.</em></p>
+<p><em>Los feats menores son opciones originales para D&amp;D 5e. Su tamaño y frecuencia de uso están pensados para la progresión opcional de Ecos; no sustituyen ni alteran los feats oficiales de D&amp;D.</em></p>
 <h2>Cuándo</h2><p>En cada nivel <b>sin</b> Mejora de característica tienes un hueco. Si tu hoja ya pasó esos niveles, los huecos ya están ahí, vacíos.</p>
 <table><thead><tr><th>Nivel</th><th>Hueco</th></tr></thead><tbody>${HUECOS_DOTE.map(fila).join("")}</tbody></table>
 <ul><li><b>De clase</b>: de tu clase (si tienes varias, de cualquiera) y de nivel igual o menor que tus niveles en ella.</li>
 <li><b>De especie/linaje</b>: solo opciones vinculadas a tu especie D&amp;D o a un linaje compatible que hayas recibido.</li><li><b>De habilidad</b>: piden competencia o pericia en una habilidad.</li>
 <li><b>General</b>: generales o de habilidad.</li>
 <li><b>Linaje</b> (nivel 1): solo si tu especie tiene opciones de linaje importadas (o si el DM te las habilita).</li></ul>
-<p>Si tu clase o tu especie no tienen dotes de PF2e, ese hueco admite una general o de habilidad (o el DM elige de dónde salen).</p>
+<p>Si tu clase o especie no tiene opciones en una categoría, ese hueco admite un feat general o de habilidad (o el DM elige una opción).</p>
 <h2>Paso a paso</h2><ol><li>Abre tu hoja: pestaña <b>Dotes</b> <i class="fa-solid fa-medal"></i> (el número rojo dice cuántos huecos tienes por llenar).</li>
 <li>Toca un hueco vacío. Se abre la lista de las que puedes tomar; toca una para leerla entera.</li>
 <li><b>Tomar</b>: la dote pasa a tu hoja (también la ves en Rasgos) y queda en el chat con <b>Deshacer</b>.</li>
@@ -627,7 +626,7 @@ export function guiaDotesHTML() {
 if (globalThis.Hooks) {
   Hooks.once("init", () => {
     const rehacer = () => { for (const a of foundry.applications.instances?.values?.() ?? []) if (a.document instanceof Actor && a.rendered) a.render(); };
-    game.settings.register(MOD, "dotesPorNivel", { name: "Dotes menores por nivel (PF2e)", hint: "Pestaña «Dotes» en las hojas de PJ con un hueco de dote menor en cada nivel sin Mejora de característica. Apágalo para quitar la pestaña (las dotes ya tomadas se quedan en la hoja).",
+    game.settings.register(MOD, "dotesPorNivel", { name: "Dotes menores por nivel (regla opcional de Ecos)", hint: "Pestaña «Dotes» en las hojas de PJ con huecos adicionales de feats en determinados niveles. Es una regla de progresión de campaña, no una regla básica de D&D. Apágalo para quitar la pestaña (los feats ya tomados se quedan en la hoja).",
       scope: "world", config: true, type: Boolean, default: true, onChange: rehacer });
     game.settings.register(MOD, "dotesRaras", { name: "Dotes poco comunes y raras sin pedirlas", hint: "Si está apagado, los jugadores ven las dotes poco comunes y raras pero no las pueden tomar solos: el DM las asigna.",
       scope: "world", config: true, type: Boolean, default: false });
