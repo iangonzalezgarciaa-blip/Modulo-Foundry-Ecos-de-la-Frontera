@@ -151,16 +151,100 @@ const escHitDie = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 })[ch]);
 
-function avancesGuardadosDeClase(clase) {
+function leerAvancesGuardadosDeClase(clase) {
   const source = clase?.toObject?.();
   const raw = source?.system?.advancement ?? clase?.system?.advancement;
-  if (Array.isArray(raw)) return raw.map((entry, index) => ({ entry: entry?.toObject?.() ?? entry, index }));
-  if (clase?.advancement?.byId) {
-    return Object.values(clase.advancement.byId).map((entry, index) => ({
-      entry: entry?.toObject?.() ?? entry, index
-    }));
+
+  // dnd5e 5.x guardaba Advancement como un arreglo; dnd5e 6.x lo guarda como
+  // un objeto indexado por ID y expone además la colección en advancement.byId.
+  if (Array.isArray(raw) && raw.length) {
+    return {
+      format: "array",
+      raw,
+      entries: raw.map((entry, index) => ({ entry: entry?.toObject?.() ?? entry, index, storageKey: null }))
+    };
   }
-  return [];
+
+  if (raw && typeof raw === "object" && !Array.isArray(raw)) {
+    const entries = Object.entries(raw).map(([storageKey, entry], index) => ({
+      entry: entry?.toObject?.() ?? entry,
+      index,
+      storageKey
+    }));
+    if (entries.length) return { format: "object", raw, entries };
+  }
+
+  // Algunas versiones exponen los avances solo a través de la colección del Item.
+  const byId = clase?.advancement?.byId;
+  if (byId) {
+    const entries = Object.entries(byId).map(([storageKey, entry], index) => ({
+      entry: entry?.toObject?.() ?? entry,
+      index,
+      storageKey
+    }));
+    if (entries.length) {
+      return {
+        format: "object",
+        raw: Object.fromEntries(entries.map(({ storageKey, entry }) => [storageKey, entry])),
+        entries
+      };
+    }
+  }
+
+  if (Array.isArray(raw)) return { format: "array", raw, entries: [] };
+  if (raw && typeof raw === "object") return { format: "object", raw, entries: [] };
+  return { format: null, raw: null, entries: [] };
+}
+
+function avancesGuardadosDeClase(clase) {
+  return leerAvancesGuardadosDeClase(clase).entries;
+}
+
+function encontrarAvanceGuardado(snapshot, disponible) {
+  if (!snapshot?.entries?.length) return null;
+  if (disponible?.advancementId) {
+    return snapshot.entries.find(({ entry, storageKey }) =>
+      entry?.type === "HitPoints"
+      && (entry?._id ?? entry?.id ?? storageKey) === disponible.advancementId
+    ) ?? null;
+  }
+  return snapshot.entries.find(({ entry, index }) =>
+    index === disponible?.advancementIndex && entry?.type === "HitPoints"
+  ) ?? null;
+}
+
+/** Actualiza solo el nivel elegido, usando la API nativa de dnd5e 6 cuando está disponible. */
+async function actualizarValorAvanceGuardado(clase, snapshot, registro, nivelKey, valor) {
+  const advancementId = registro?.entry?._id ?? registro?.entry?.id ?? registro?.storageKey;
+  const value = { ...registro.entry.value, [nivelKey]: valor };
+
+  // En dnd5e 6, updateAdvancement conserva la colección y persiste el pseudodocumento
+  // mediante el método oficial del Item. No se debe reemplazar system.advancement como arreglo.
+  if (advancementId && typeof clase?.updateAdvancement === "function") {
+    await clase.updateAdvancement(advancementId, { value });
+    return;
+  }
+
+  const clonar = globalThis.foundry?.utils?.deepClone ?? globalThis.structuredClone;
+  if (typeof clonar !== "function") throw new Error("No hay una función segura para copiar los avances de clase.");
+
+  if (snapshot?.format === "array" && Array.isArray(snapshot.raw)) {
+    const actualizados = clonar(snapshot.raw);
+    if (!actualizados[registro.index]) throw new Error("El avance seleccionado ya no existe.");
+    actualizados[registro.index] = { ...actualizados[registro.index], value };
+    await clase.update({ "system.advancement": actualizados });
+    return;
+  }
+
+  if (snapshot?.format === "object" && snapshot.raw && registro.storageKey) {
+    const actualizados = clonar(snapshot.raw);
+    if (!actualizados[registro.storageKey]) throw new Error("El avance seleccionado ya no existe.");
+    actualizados[registro.storageKey] = { ...actualizados[registro.storageKey], value };
+    await clase.update({ "system.advancement": actualizados });
+    return;
+  }
+
+  throw new Error("No se pudo determinar cómo guardar los avances de esta clase.");
 }
 
 /**
@@ -177,9 +261,9 @@ export function listarDadosVidaRepetibles(actor) {
     const dado = String(clase.system?.hd?.denomination ?? "");
     const caras = Number(dado.match(/\d+/)?.[0]);
     if (!classId || !Number.isInteger(caras) || caras < 2) continue;
-    for (const { entry, index } of avancesGuardadosDeClase(clase)) {
+    for (const { entry, index, storageKey } of avancesGuardadosDeClase(clase)) {
       if (entry?.type !== "HitPoints" || !entry.value || typeof entry.value !== "object") continue;
-      const advancementId = entry._id ?? entry.id ?? "";
+      const advancementId = entry._id ?? entry.id ?? storageKey ?? "";
       for (const [nivelRaw, resultado] of Object.entries(entry.value)) {
         const nivel = Number(nivelRaw);
         if (!Number.isInteger(nivel) || nivel < 1 || nivel > niveles) continue;
@@ -212,13 +296,10 @@ export async function repetirDadoVidaGuardado(actor, key, { MOD = "ecos-frontera
   const clase = [...(actor.items ?? [])].find(item => (item.id ?? item._id) === disponible.classId);
   if (!clase || typeof actor.rollClassHitPoints !== "function") throw new Error("No encuentro la clase o el método de tirada de PG.");
 
-  const source = clase.toObject?.();
-  const antesDeTirar = source?.system?.advancement ?? clase.system?.advancement;
-  if (!Array.isArray(antesDeTirar)) throw new Error("No puedo leer los avances guardados de esta clase.");
-  const indiceInicial = disponible.advancementId
-    ? antesDeTirar.findIndex(entry => (entry?._id ?? entry?.id) === disponible.advancementId && entry?.type === "HitPoints")
-    : disponible.advancementIndex;
-  const avanceInicial = antesDeTirar[indiceInicial];
+  const avancesIniciales = leerAvancesGuardadosDeClase(clase);
+  if (!avancesIniciales.entries.length) throw new Error("No puedo leer los avances guardados de esta clase.");
+  const registroInicial = encontrarAvanceGuardado(avancesIniciales, disponible);
+  const avanceInicial = registroInicial?.entry;
   const nivelKey = String(disponible.level);
   const anterior = avanceInicial?.type === "HitPoints" ? avanceInicial.value?.[nivelKey] : undefined;
   if (typeof anterior !== "number" || !Number.isInteger(anterior) || anterior !== disponible.result) {
@@ -234,18 +315,13 @@ export async function repetirDadoVidaGuardado(actor, key, { MOD = "ecos-frontera
   }
 
   // Vuelve a leer después de tirar para no pisar una modificación concurrente de la ficha.
-  const sourceActual = clase.toObject?.();
-  const originales = sourceActual?.system?.advancement ?? clase.system?.advancement;
-  if (!Array.isArray(originales)) throw new Error("No puedo volver a leer los avances de esta clase.");
-  const indice = disponible.advancementId
-    ? originales.findIndex(entry => (entry?._id ?? entry?.id) === disponible.advancementId && entry?.type === "HitPoints")
-    : disponible.advancementIndex;
-  const avanceActual = originales[indice];
+  const avancesActuales = leerAvancesGuardadosDeClase(clase);
+  if (!avancesActuales.entries.length) throw new Error("No puedo volver a leer los avances de esta clase.");
+  const registroActual = encontrarAvanceGuardado(avancesActuales, disponible);
+  const avanceActual = registroActual?.entry;
   if (avanceActual?.type !== "HitPoints" || avanceActual.value?.[nivelKey] !== anterior) {
     throw new Error("El resultado de ese nivel cambió mientras se tiraba el dado. No se sobrescribió ningún avance.");
   }
-  const clonar = globalThis.foundry?.utils?.deepClone ?? globalThis.structuredClone;
-  const avances = clonar(originales);
 
   const abilityId = CONFIG?.DND5E?.defaultAbilities?.hitPoints || "con";
   const modCon = Number(actor.system?.abilities?.[abilityId]?.mod) || 0;
@@ -255,14 +331,20 @@ export async function repetirDadoVidaGuardado(actor, key, { MOD = "ecos-frontera
   const pgAntes = Math.max(0, Number(actor.system?.attributes?.hp?.value) || 0);
   const pgDespues = Math.max(0, pgAntes + diferencia);
 
-  avances[indice].value = { ...avances[indice].value, [nivelKey]: nuevo };
   try {
-    await clase.update({ "system.advancement": avances });
+    await actualizarValorAvanceGuardado(clase, avancesActuales, registroActual, nivelKey, nuevo);
     try {
       await actor.update({ "system.attributes.hp.value": pgDespues }, { isAdvancement: true });
     } catch (error) {
-      try { await clase.update({ "system.advancement": originales }); }
-      catch (rollbackError) {
+      try {
+        const avancesParaRevertir = leerAvancesGuardadosDeClase(clase);
+        const registroParaRevertir = encontrarAvanceGuardado(avancesParaRevertir, disponible);
+        if (registroParaRevertir?.entry?.value?.[nivelKey] === nuevo) {
+          await actualizarValorAvanceGuardado(clase, avancesParaRevertir, registroParaRevertir, nivelKey, anterior);
+        } else {
+          throw new Error("El avance cambió antes de poder revertirlo.");
+        }
+      } catch (rollbackError) {
         console.error(MOD + " | No se pudo revertir el avance tras fallar el ajuste de PG", rollbackError);
       }
       throw error;
