@@ -453,3 +453,41 @@ test('Manos de aprendiz concede las 17 herramientas de artesano de D&D 5e sin su
   assert.equal(efectoAjeno?.changes.some(c=>c.key.startsWith('system.tools.')),false,
     'un personaje sin los requisitos no recibe las competencias de herramientas, aunque conserve otros efectos');
 });
+
+
+test('Alas concede vuelo igual a la velocidad caminando dinámica sin reducir otras fuentes',async()=>{
+  const id='legado-ashka-3-3';
+  const marca='legado-ashka-marca';
+  const anteriores=['legado-ashka-3-1','legado-ashka-3-2'];
+  const d=dote(id);
+  assert.ok(d,'Ashka conserva el último escalón de Aves');
+  assert.equal(d.nombre,'Alas');
+  assert.deepEqual(d.efecto.ae,[['system.attributes.movement.fly',5,'@attributes.movement.walk']],
+    'usa la fórmula dinámica oficial de dnd5e, no una velocidad fija');
+
+  const a=actor(13,{linaje:'ashka',fuerza:'plena',dotes:[marca,...anteriores,id]});
+  assert.equal(V.linajeDe(a)?.id,'ashka');
+  const permiso=V.cumpleReqDote(a,d);
+  assert.ok(permiso.ok, `Ashka cumple nivel, fuerza, cadena de Aves y concesión DM: ${permiso.motivo??'sin motivo'}`);
+  assert.ok(V.dotesActivas(a).includes(id));
+  await V._prueba.asegurarRasgos(a);
+  let agregado=a.effects.find(e=>e.getFlag('ecos-frontera','verbe')?.dotesAE);
+  let vuelo=agregado?.changes.find(c=>c.key==='system.attributes.movement.fly');
+  assert.ok(vuelo,'se aplica el efecto de vuelo pasivo');
+  assert.equal(Number(vuelo.mode),5,'usa Upgrade');
+  assert.equal(vuelo.value,'@attributes.movement.walk','la velocidad se resuelve desde el movimiento caminando actual');
+  assert.equal(agregado.changes.some(c=>/hover/i.test(c.key)),false,'no inventa vuelo estacionario');
+
+  V.estado(a).linaje='nerys';
+  await V._prueba.asegurarRasgos(a);
+  agregado=a.effects.find(e=>e.getFlag('ecos-frontera','verbe')?.dotesAE);
+  assert.equal(agregado?.changes.some(c=>c.key==='system.attributes.movement.fly'),false,
+    'el vuelo hereditario se retira al perder Ashka');
+
+  const sangreAjena=actor(13,{linaje:'varro',fuerza:'plena',dotes:[marca,...anteriores,id]});
+  assert.equal(V.dotesActivas(sangreAjena).includes(id),false,'una sangre ajena no activa Alas');
+  await V._prueba.asegurarRasgos(sangreAjena);
+  const ajeno=sangreAjena.effects.find(e=>e.getFlag('ecos-frontera','verbe')?.dotesAE);
+  assert.equal(ajeno?.changes.some(c=>c.key==='system.attributes.movement.fly'),false,
+    'una sangre ajena no recibe la velocidad de vuelo de Ashka');
+});
