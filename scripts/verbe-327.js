@@ -560,12 +560,39 @@ export function ajustarPlanPorTalento(plan, talento = TALENTO_NEUTRO) {
   };
 }
 
-/** La característica de una técnica de Cuerpo se determina por su función, no por la característica general del Verbe. */
+/** Clasificación explícita de técnicas conocidas de Cuerpo. Las nuevas pueden usar meta.atributoCuerpo. */
+const CUERPO_POR_FUERZA = new Set([
+  "cuerpo-golpe-hondo", "cuerpo-martillo", "cuerpo-lluvia", "cuerpo-patada", "cuerpo-pleno",
+  "cuerpo-terremoto", "cuerpo-ultimo", "cuerpo-codazo", "cuerpo-presa", "cuerpo-espiral",
+  "cuerpo-golpe-lejano", "cuerpo-parte-montanas", "cuerpo-combo-leon", "cuerpo-combo-replicas",
+  "cuerpo-loto-frontal", "cuerpo-loto-inverso", "cuerpo-pavo-alba", "cuerpo-tigre-mediodia",
+  "cuerpo-elefante-ocaso", "cuerpo-noche-ultima", "cuerpo-arhat", "cuerpo-lariat-rayo",
+  "cuerpo-palma-vacio", "cuerpo-doble-palma", "cuerpo-sesenta-cuatro", "cuerpo-ciento-veintiocho",
+  "cuerpo-rotacion-palmas", "cuerpo-leones-gemelos", "cuerpo-palma-rompe", "cuerpo-expansion-parcial",
+  "cuerpo-tanque-carne", "cuerpo-tanque-espinas", "cuerpo-bombardeo-mariposa", "cuerpo-dos-esferas",
+  "cuerpo-mil-esferas", "cuerpo-peso-extremo", "cuerpo-vapor-presion", "cuerpo-rodilla-aliento",
+  "cuerpo-patada-quiebre", "cuerpo-juntura", "vida-cuerpo-palma-estibador"
+]);
+const CUERPO_POR_DESTREZA = new Set([
+  "cuerpo-impulso", "cuerpo-postura", "cuerpo-ligero", "cuerpo-veloz", "cuerpo-salto",
+  "cuerpo-instinto", "cuerpo-cien-pasos", "cuerpo-sombra-danzante", "cuerpo-puno-ebrio",
+  "cuerpo-sesenta-cuatro", "cuerpo-ciento-veintiocho", "cuerpo-rotacion-palmas",
+  "cuerpo-nudos-libres", "cuerpo-cuerpo-flexible", "cuerpo-rostro-prestado", "cuerpo-peso-ligero",
+  "cuerpo-ligereza-grupo", "cuerpo-escape", "cuerpo-palma-desvia", "cuerpo-chidori",
+  "cuerpo-raikiri", "vida-cuerpo-paso-danzante"
+]);
+const CUERPO_POR_CONSTITUCION = new Set([
+  "cuerpo-guardia", "cuerpo-aguantar", "cuerpo-cerrado", "cuerpo-guardian-cauces",
+  "cuerpo-mariposa", "cuerpo-magma-coraza"
+]);
+
+/** La característica de una técnica de Cuerpo se determina por su función, nunca por la característica general del Verbe. */
 export function caracteristicaTecnicaCuerpo(tec, actor = null) {
   const meta = tec?.item?.flags?.["ecos-frontera"]?.verbe ?? tec?.meta ?? {};
   const explicita = meta.atributoCuerpo ?? meta.usaCuerpo ?? meta.usa;
   if (["str", "dex", "con"].includes(explicita)) return explicita;
-  if (explicita === "fisica") {
+  const id = String(meta.id ?? tec?.id ?? "");
+  if (explicita === "fisica" || id === "cuerpo-aguantar") {
     const str = Number(actor?.system?.abilities?.str?.mod) || 0;
     const dex = Number(actor?.system?.abilities?.dex?.mod) || 0;
     return dex > str ? "dex" : "str";
@@ -575,13 +602,17 @@ export function caracteristicaTecnicaCuerpo(tec, actor = null) {
   if (actividades.some(a => a?.type === "attack" && a?.attack?.type?.value === "ranged")) return "dex";
   if (actividades.some(a => a?.type === "attack" && /fin/i.test(String(a?.attack?.trait ?? "")))) return "dex";
 
-  const texto = [tec?.id, tec?.n, tec?.nombre, tec?.texto, tec?.item?.system?.description?.value]
+  if (CUERPO_POR_CONSTITUCION.has(id)) return "con";
+  if (CUERPO_POR_DESTREZA.has(id)) return "dex";
+  if (CUERPO_POR_FUERZA.has(id)) return "str";
+
+  const texto = [id, tec?.n, tec?.nombre, tec?.texto, tec?.item?.system?.description?.value]
     .filter(Boolean).join(" ").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
 
-  // Constitución: resistir, soportar, endurecer o sostener el propio cuerpo.
-  if (/aguant|resist|soport|endurec|coraza|proteg|absor|contener|sostener|fortalec|blind|inmovil|recibir dano|sin retroceder/.test(texto)) return "con";
-  // Destreza: velocidad, evasión, equilibrio, precisión y movimientos técnicos.
-  if (/esquiv|evas|acrob|salt|trep|veloz|rapidez|precis|punter|equilib|paso fugaz|desplaz|giro|voltereta|correr|agil|reflejo|danza|pirueta/.test(texto)) return "dex";
+  // Constitución: aguantar, endurecer, cubrirse, recuperar postura o mantener el cuerpo activo.
+  if (/aguant|resist|soport|endurec|coraza|proteg|absor|contener|sostener|fortalec|blind|inmovil|recibir dano|sin retroceder|armadura|regener|vitalidad|aliento/.test(texto)) return "con";
+  // Destreza: velocidad, evasión, equilibrio, precisión, coordinación y movimientos técnicos.
+  if (/esquiv|evas|acrob|salt|trep|veloz|rapidez|precis|punter|equilib|paso fugaz|desplaz|giro|voltereta|correr|agil|reflejo|danza|pirueta|flexible|nudo|sigilo|sombra/.test(texto)) return "dex";
   // Fuerza: golpes, agarres, empujes, embestidas y esfuerzo físico directo.
   return "str";
 }
