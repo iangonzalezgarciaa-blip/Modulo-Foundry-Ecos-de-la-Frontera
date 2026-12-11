@@ -1,3 +1,9 @@
+## 3.92.56 — 2026-12-11
+
+- **Tratamiento coordinado:** dote D&D original de nivel 4 que permite una tirada compartida de Medicina para dos pacientes; las CDs y el progreso de heridas se comparan individualmente. Naturaleza no activa este beneficio.
+- **Impresión colectiva:** integración en Influir con Persuasión, conversación de 10 minutos, límite PB + Carisma y uso único hasta Descanso Largo.
+- Se mantiene la compatibilidad separada de Items PF2e antiguos (Ward Medic e Impresión de grupo), sin aplicar sus topes heredados a las dotes D&D nuevas.
+
 ## 3.92.55 — 2026-12-11
 
 - **Metadatos corregidos:** el manifiesto del módulo identifica ahora el importador PF2e runtime v25, en sincronía con el código publicado en 3.92.54.
