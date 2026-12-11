@@ -2585,7 +2585,8 @@ async function terminarEntrenoDote(actor, id, nota = "") {
   const dote = doteOEntreno(actor, id), e = estado(actor);
   if (!dote || !e?.entrenosDote?.[id]) return false;
   const ramaEntreno = dote.rama ?? e.entrenosDote[id]?.rama;
-  if (ramaEntreno && talentoDe(e.talentos, ramaEntreno) === 0) return rechazar(`Tu talento innato en ${nombreRama(ramaEntreno)} es 0/20: no puedes completar el progreso de esta rama.`, "warn");
+  const esProgresoRama = dote.tipo === "rango" || id.startsWith("rango:") || id.startsWith("rama:");
+  if (esProgresoRama && ramaEntreno && talentoDe(e.talentos, ramaEntreno) === 0) return rechazar(`Tu talento innato en ${nombreRama(ramaEntreno)} es 0/20: no puedes completar el progreso de esta rama.`, "warn");
   await actor.update(Object.fromEntries([quitar(`flags.${MOD}.${F}.entrenosDote.${id}`)]));
   const e2 = estado(actor);
   if (dote.tipo === "rango") {
