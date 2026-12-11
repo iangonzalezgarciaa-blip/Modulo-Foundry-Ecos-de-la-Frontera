@@ -51,7 +51,7 @@ import "./reglas-dnd.js";
 import "./hoja-estilos.js";
 import "./pf2e-dotes.js";
 import "./dotes-nivel.js";
-import { habilidadesTratamiento, habilidadTratamientoPredeterminada, puedeUsarMedicinaNatural, maxPacientesMedicoSala } from "./dotes-habilidad.js";
+import { habilidadesTratamiento, habilidadTratamientoPredeterminada, puedeUsarMedicinaNatural, maxPacientesMedicoSala, tieneDoteOriginal } from "./dotes-habilidad.js";
 import "./dotes-habilidad-runtime.js";
 import "./medicina-batalla.js";
 import "./venenos.js";
@@ -1198,8 +1198,10 @@ async function nocheHeridas(actor, { santuario, sinRegistro = "saltar" } = {}) {
  * Médico de sala permite un único chequeo compartido para dos pacientes.
  * Cada herido conserva su CD, intento diario y progreso de HNT/Malherido.
  */
-async function seleccionarPacientesMedicoSala(sanador, principal) {
-  const limite = maxPacientesMedicoSala(sanador);
+async function seleccionarPacientesMedicoSala(sanador, principal, habilidad = "med") {
+  const limite = maxPacientesMedicoSala(sanador, habilidad);
+  const nombreDote = tieneDoteOriginal(sanador, "tratamiento-coordinado")
+    ? "Tratamiento coordinado" : "Médico de sala (compatibilidad heredada)";
   if (limite <= 1 || !principal) return principal ? [principal] : [];
   const adicionales = game.actors.filter(a =>
     a.id !== principal.id && esPJ(a) && necesitaCuidados(a) && !curaDeHoy(a)?.intento
@@ -1210,9 +1212,9 @@ async function seleccionarPacientesMedicoSala(sanador, principal) {
     `<label class="ecos-check"><input type="checkbox" name="paciente" value="${a.id}"> ${escH(a.name)} · CD ${cdTratamiento(a)}</label>`
   ).join("");
   const seleccion = await DialogV2.wait({
-    window: { title: `Médico de sala · ${sanador.name}`, icon: "fa-solid fa-users-medical" },
+    window: { title: `${nombreDote} · ${sanador.name}`, icon: "fa-solid fa-users-medical" },
     position: { width: 440 },
-    content: `<div class="ecos-dialogo"><p><b>${escH(principal.name)}</b> ya está seleccionado. Médico de sala permite añadir un segundo paciente a la misma tirada de Medicina.</p>${filas}<p class="ecos-nota">Se hace una sola tirada. Su total se compara por separado con la CD de cada paciente; cada herido conserva su propio intento diario y su progreso. Requiere Pericia en Medicina.</p></div>`,
+    content: `<div class="ecos-dialogo"><p><b>${escH(principal.name)}</b> ya está seleccionado. ${nombreDote} permite añadir un segundo paciente a la misma tirada de Medicina.</p>${filas}<p class="ecos-nota">Se hace una sola tirada de Sabiduría (Medicina). Su total se compara por separado con la CD de cada paciente; cada herido conserva su propio intento diario y su progreso. Requiere Pericia en Medicina. La sustitución por Naturaleza no activa este beneficio.</p></div>`,
     rejectClose: false,
     buttons: [
       { action: "solo", label: "Solo este paciente", icon: "fa-solid fa-user", default: true, callback: () => ({ pacientes: [] }) },
@@ -1224,7 +1226,7 @@ async function seleccionarPacientesMedicoSala(sanador, principal) {
   if (!seleccion || typeof seleccion === "string") return [principal];
   const ids = [...new Set(Array.isArray(seleccion.pacientes) ? seleccion.pacientes : [])];
   if (ids.length > limite - 1) {
-    ui.notifications.warn(`Médico de sala permite un máximo de ${limite} pacientes por tirada.`);
+    ui.notifications.warn(`${nombreDote} permite un máximo de ${limite} pacientes por tirada de Medicina.`);
     return [principal];
   }
   const elegidos = ids.map(id => game.actors.get(id));
@@ -1286,7 +1288,7 @@ async function dialogoTratamiento(actor) {
   if (habilidad === "med" && !competenteMedicina(sanador) && !esNessa(sanador) && !kit) {
     return ui.notifications.warn(`${sanador.name} necesita un kit de sanador para tratar sin competencia en Medicina.`);
   }
-  const pacientes = await seleccionarPacientesMedicoSala(sanador, actor);
+  const pacientes = await seleccionarPacientesMedicoSala(sanador, actor, habilidad);
   const cdGrupo = Math.max(...pacientes.map(p => cdTratamiento(p)));
   const bonoSilvestre = habilidad === "nat" && !!r.silvestre ? 2 : 0;
   const extra = bonoSilvestre ? { rolls: [{ parts: [String(bonoSilvestre)] }] } : {};
@@ -1357,7 +1359,7 @@ async function dialogoCurar(sanador) {
   if (!habilidades.includes(habilidad)) return ui.notifications.warn("La habilidad escogida no está disponible para esta dote.");
   const usarKit = habilidad === "med" && !!kit && (!comp || !!r.kit);
   if (habilidad === "nat" && !puedeUsarMedicinaNatural(sanador)) return ui.notifications.warn("Medicina natural requiere Naturaleza entrenada.");
-  const pacientes = await seleccionarPacientesMedicoSala(sanador, paciente);
+  const pacientes = await seleccionarPacientesMedicoSala(sanador, paciente, habilidad);
   const solo = pacientes.some(p => p.id === sanador.id);
   const dc = Math.max(...pacientes.map(p => cdTratamiento(p)));
   const apoyoAplicable = habilidad === "med" ? apoyo : { bono: 0, ventaja: false, texto: "" };
