@@ -67,6 +67,10 @@ test('las técnicas Kekkei Tōta exigen cada naturaleza y el hito de despertar',
   assert.equal(accesoShinobi(m,{...base,estado:{...base.estado,hitosShinobi:[]}}).ok,false);
   assert.deepEqual(accesoShinobi(m,base),{ok:true});
   assert.equal(D.hitosShinobi.find(h=>h.id==='jinton-maestro').abreSangre,true);
+  const maestro=actor({principal:'forma',hitosShinobi:['jinton-maestro']});
+  const sinHito=actor({principal:'forma',hitosShinobi:[]});
+  assert.equal(V.ramaAbierta(maestro,'sangre'),true);
+  assert.equal(V.ramaAbierta(sinHito,'sangre'),false);
 });
 test('tradición, herencia, hito y huésped son requisitos distintos',()=>{
   assert.equal(accesoShinobi({acceso:{tradicion:'sombra'}},{estado:{tradiciones:['sombra']}}).ok,true);
