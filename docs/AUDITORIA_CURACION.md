@@ -67,3 +67,10 @@ La dote de pícaro PF2e (ID `dNH8OHEvx3vI9NBQ`) se integra al hook de ataque dnd
 - La primera adaptación se limita intencionadamente a ataques de un solo objetivo con CA disponible; ataques multiobjetivo o sin CA conocida siguen su flujo normal y no muestran el prompt.
 
 La CI de la rama valida las reglas puras y los requisitos; todavía falta una prueba de mesa en Foundry con dos clientes conectados para comprobar el intercambio de socket, el consumo sincronizado de Reacción y la reanudación de la actividad.
+
+
+## Recuperación robusta y enfermedades (actualización 11-12-2026)
+
+La adaptación añade «Tratar veneno» para venenos por etapas. Recuperación robusta requiere Pericia en Medicina: el éxito normal del tratamiento concede +4 a la siguiente salvación contra ese veneno y un éxito en esa salvación cuenta como éxito crítico; el éxito crítico del tratamiento concede +4, y un fallo crítico resta 2. La bonificación queda en el efecto de veneno y se consume en la siguiente salvación; el tratamiento no elimina etapas ni sustituye la tirada.
+
+**Tratamiento de enfermedad no está automatizado todavía.** Ecos no dispone de un subsistema de enfermedades equivalente al de venenos por etapas. Por eso Recuperación robusta queda marcada como adaptación parcial y no se presenta como completamente funcional para enfermedades.
