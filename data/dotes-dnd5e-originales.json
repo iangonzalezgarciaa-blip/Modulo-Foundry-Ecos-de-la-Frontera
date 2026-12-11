@@ -1271,7 +1271,9 @@
         "car": {
           "wis": 13
         },
-        "otros": []
+        "otros": [
+          "disponer de un kit de sanador con al menos una carga"
+        ]
       },
       "requisitosTexto": "Sabiduría 13 y competencia en Medicina; disponer de un kit de sanador con al menos una carga.",
       "accion": {
@@ -1393,7 +1395,9 @@
           }
         ],
         "car": {},
-        "otros": []
+        "otros": [
+          "disponer de un kit de sanador con al menos una carga"
+        ]
       },
       "requisitosTexto": "Competencia en Medicina; disponer de un kit de sanador con al menos una carga.",
       "accion": {
