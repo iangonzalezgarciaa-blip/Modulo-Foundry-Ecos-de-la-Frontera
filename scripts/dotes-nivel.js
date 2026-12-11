@@ -203,7 +203,12 @@ export function evaluarDote(f = {}, hueco = null, ctx = {}) {
     const id = String(previo ?? "").trim();
     const clave = id.toLowerCase();
     if (id && !ctx.tomadas?.has?.(id) && !ctx.dotesTomadas?.has?.(clave)) {
-      motivos.push(`te falta la dote «${ctx.conocidas?.get?.(clave) ?? id}»`);
+      const indice = (f.prerrequisitosDotes ?? []).indexOf(previo);
+      const nombre = ctx.nombresDotes?.get?.(clave)
+        ?? ctx.conocidas?.get?.(clave)
+        ?? f.nombresPrerrequisitos?.[indice]
+        ?? id;
+      motivos.push(`te falta la dote «${nombre}»`);
     }
   }
   const r = revisarRequisitos(f.req, ctx);
