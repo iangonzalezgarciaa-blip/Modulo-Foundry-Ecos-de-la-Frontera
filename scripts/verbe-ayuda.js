@@ -1,3 +1,5 @@
+import { RAMAS_TALENTO, normalizarTalentos } from "./verbe-talento.js";
+
 /**
  * 3.31 · Explicaciones para el DM que no conoce el módulo (pedido del autor): cada desplegable del despertar y de la
  * pestaña DM dice qué es y qué significa la opción elegida para el jugador. Puro: solo textos, sin Foundry.
@@ -163,3 +165,51 @@ export const AYUDA_SECCION = {
   "Herramientas": "Atajos del DM: abrir un choque de técnicas, quitar el Verbe o revisar la ficha."
 };
 export const ayudaSeccionHTML = (titulo, esc = s => s) => AYUDA_SECCION[titulo] ? `<p class="ecos-ayuda-sec">${esc(AYUDA_SECCION[titulo])}</p>` : "";
+
+
+/** Muestra el resultado innato de las trece ramas sin confundir talento con acceso o rama abierta. */
+export function talentosHTML(actual = {}, esc = s => s) {
+  const talentos = normalizarTalentos(actual);
+  const filas = Object.entries(RAMAS_TALENTO).map(([id, nombre]) => {
+    const valor = talentos[id];
+    const estado = valor === 0 ? "No puede progresar en esta rama"
+      : valor === 20 ? "Genio"
+      : valor >= 15 ? "Talento alto"
+      : valor <= 5 ? "Talento bajo"
+      : valor === 10 ? "Equilibrado" : "Talento favorable";
+    return `<li><span><b>${esc(nombre)}</b><small>${esc(estado)}</small></span><strong>${valor}/20</strong></li>`;
+  }).join("");
+  return `<section class="ev-bienvenida ev-talentos"><h3>Tu talento innato por rama</h3>
+    <p>Al despertar se tira un d20 por cada rama, también por las que siguen cerradas. El resultado mide la facilidad natural para entrenarla; no la abre ni sustituye al maestro, la etapa o sus requisitos. Un 1 natural se convierte en talento 0 y bloquea el progreso en esa rama.</p>
+    <ul class="ev-talentos-lista">${filas}</ul>
+    <p class="ecos-nota">10/20 es neutral. Un talento alto reduce los días y la CD del entrenamiento; 20/20 es excepcional. El talento no sustituye los requisitos de linaje, Mirada, pacto, dotes o acceso.</p></section>`;
+}
+
+/** Recordatorio de reglas de campaña; no atribuye lore nuevo a especies, clanes o linajes. */
+export function recordatorioMaestroHTML(esc = s => s) {
+  const secciones = [
+    ["Ningyo", "Ningyo es una denominación de especie/ascendencia que puede aparecer en la ficha. Sus rasgos, cultura e historia se rigen por la ficha y el canon aprobado de la campaña; este recordatorio no añade características nuevas."],
+    ["Shinobi", "Shinobi es el camino de técnicas y entrenamiento especial del módulo. Puede coexistir con la especie y la clase D&D del personaje."],
+    ["Verbe", "Es la energía interior que el personaje aprende a sentir y moldear. Tiene una reserva que se gasta al usar técnicas y se recupera según las reglas de campaña."],
+    ["Control del Verbe", "Es la habilidad para conducir esa energía. Se usa en prácticas, aprendizaje, choques y pruebas de dominio; la característica depende de las reglas y dotes de la ficha."],
+    ["Trazos", "Son puntos de aprendizaje. Se pagan para aprender técnicas, subir rangos y adquirir dotes; no se gastan al activar cada técnica."],
+    ["Ramas", "Son especialidades del Verbe. Cada técnica pertenece a una rama; el talento innato influye en su aprendizaje, mientras que el rango y la etapa determinan qué puede aprenderse."],
+    ["Naturaleza", "Es el elemento del Verbe. No es una rama: una técnica de Forma puede, por ejemplo, emplear una naturaleza concreta."],
+    ["Grados y etapas", "El grado mide la potencia de la técnica. El nivel, el rango de rama y la etapa del personaje fijan límites distintos; subir de nivel no sustituye la enseñanza."],
+    ["Linaje y Sangre", "El linaje es un acceso hereditario concedido por el DM. La fuerza de sangre determina qué dones y técnicas pueden habilitarse; no concede automáticamente todo el repertorio."],
+    ["Hiden", "Es una tradición o escuela transmitida por enseñanza. No se debe confundir con herencia biológica: el acceso se concede y mantiene según la campaña."],
+    ["Kekkei Genkai", "Es una facultad hereditaria. El catálogo del módulo registra linajes, requisitos y técnicas relacionadas; recibir el linaje no enseña todas las técnicas de golpe."],
+    ["Kekkei Tōta", "Es una categoría hereditaria distinta de Kekkei Genkai. El catálogo del módulo separa las Tōta confirmadas y sus requisitos."],
+    ["Kekkei Mōra", "Se mantiene como categoría separada de Kekkei Genkai y Kekkei Tōta; no se debe convertir automáticamente cualquier facultad ocular o divina en una herencia."],
+    ["Mirada", "Es un camino de facultades oculares con etapas y requisitos propios. Despertar un ojo no concede automáticamente todas sus técnicas."],
+    ["Pacto", "Es un vínculo con una entidad o criatura. Habilita un camino de técnicas, sin eliminar sus costes, condiciones o límites."],
+    ["Vasija y bestia vinculada", "Vasija representa el camino del huésped. La criatura y el vínculo se conceden por la historia; no crean por sí solos un token, iniciativa o turnos independientes."],
+    ["Hito", "Es un acontecimiento de historia que el DM concede como permiso. No se compra con Trazos ni aparece automáticamente al subir de nivel."],
+    ["Artefacto o reliquia", "Es un objeto excepcional con sus propios requisitos. Equiparlo no enseña automáticamente todas sus técnicas o facultades."]
+  ];
+  return `<details class="ev-bienvenida ev-recordatorio-maestro">
+    <summary><b>Lo que tu maestro te enseñó · Recordatorio</b></summary>
+    <p>Consulta estas definiciones al preparar tu personaje. Los requisitos concretos siempre se muestran en la ficha y en cada técnica.</p>
+    ${secciones.map(([nombre, texto]) => `<p><b>${esc(nombre)}:</b> ${esc(texto)}</p>`).join("")}
+  </details>`;
+}
