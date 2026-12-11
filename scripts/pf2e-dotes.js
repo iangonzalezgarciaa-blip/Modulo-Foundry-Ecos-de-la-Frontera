@@ -1253,7 +1253,7 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
   if (meta.id === ID_LUCHADOR_TITANICO_PF2E) {
     motor.luchadorTitanico = true;
     motor.pendientes = (motor.pendientes ?? []).filter(p => !p.startsWith("La fuente no contiene Rule Elements"));
-    const textoAutomatico = "Luchador titánico: con Atletismo entrenado amplía Presa, Empujón y Zancadilla a dos categorías de tamaño mayores; con Pericia, tres";
+    const textoAutomatico = "Luchador titánico: con Atletismo entrenado amplía Presa, Desarmar, Empujón y Zancadilla a dos categorías de tamaño mayores; con Pericia, tres";
     if (!motor.automaticos.includes(textoAutomatico)) motor.automaticos.push(textoAutomatico);
   }
   if (meta.id === ID_ESQUIVA_AGIL_PF2E) {
