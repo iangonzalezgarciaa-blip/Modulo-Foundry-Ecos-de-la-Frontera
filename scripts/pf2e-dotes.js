@@ -1,4 +1,9 @@
-import { ID_EMPATIAVEGETAL_PF2E, ID_MEDICINA_BATALLA_PF2E, puedeUsarEmpatiaVegetal, tieneDotePF2e } from "./dotes-habilidad.js";
+import {
+  ID_EMPATIAVEGETAL_PF2E, ID_MEDICINA_BATALLA_PF2E,
+  ID_MEDICINA_NATURAL_PF2E, ID_RECUPERACION_ROBUSTA_PF2E,
+  ID_LUCHADOR_TITANICO_PF2E, ID_ESQUIVA_AGIL_PF2E,
+  puedeUsarEmpatiaVegetal, tieneDotePF2e
+} from "./dotes-habilidad.js";
 
 /**
  * 3.52 · Dotes, razas y objetos de PF2e nivelados a D&D (pedido del autor, 12-nov-2026).
@@ -1231,6 +1236,32 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
     if (!motor.automaticos.includes(textoAutomatico)) motor.automaticos.push(textoAutomatico);
   }
 
+  // Recetas de dotes de habilidad que se ejecutan desde los flujos propios de Ecos.
+  if (meta.id === ID_MEDICINA_NATURAL_PF2E) {
+    motor.medicinaNatural = true;
+    motor.pendientes = (motor.pendientes ?? []).filter(p => !p.startsWith("La fuente no contiene Rule Elements"));
+    const textoAutomatico = "Medicina natural: habilita Naturaleza entrenada como alternativa a Medicina solo en el botón Curar y el tratamiento de heridas de campaña";
+    if (!motor.automaticos.includes(textoAutomatico)) motor.automaticos.push(textoAutomatico);
+  }
+  if (meta.id === ID_RECUPERACION_ROBUSTA_PF2E) {
+    motor.recuperacionRobusta = true;
+    motor.pendientes = (motor.pendientes ?? []).filter(p => !p.startsWith("La fuente no contiene Rule Elements"));
+    const textoAutomatico = "Recuperación robusta: requiere Pericia en Medicina; mejora Tratamiento de veneno y la próxima salvación contra ese veneno";
+    if (!motor.automaticos.includes(textoAutomatico)) motor.automaticos.push(textoAutomatico);
+  }
+  if (meta.id === ID_LUCHADOR_TITANICO_PF2E) {
+    motor.luchadorTitanico = true;
+    motor.pendientes = (motor.pendientes ?? []).filter(p => !p.startsWith("La fuente no contiene Rule Elements"));
+    const textoAutomatico = "Luchador titánico: con Atletismo entrenado amplía Presa, Empujón y Zancadilla a dos categorías de tamaño mayores; con Pericia, tres";
+    if (!motor.automaticos.includes(textoAutomatico)) motor.automaticos.push(textoAutomatico);
+  }
+  if (meta.id === ID_ESQUIVA_AGIL_PF2E) {
+    motor.esquivaAgil = true;
+    motor.pendientes = (motor.pendientes ?? []).filter(p => !p.startsWith("La fuente no contiene Rule Elements"));
+    const textoAutomatico = "Esquiva ágil: pregunta al defensor y permite gastar Reacción para +2 CA contra ese ataque";
+    if (!motor.automaticos.includes(textoAutomatico)) motor.automaticos.push(textoAutomatico);
+  }
+
   // Reconoce también exportaciones anteriores por el identificador PF2e de la dote.
   if (meta.id === ID_DOTE_IMPROVISACION_NO_ENTRENADA_PF2E) {
     motor.improvisacionNoEntrenada = true;
@@ -1281,6 +1312,10 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
   adaptacion.improvisacionNoEntrenada = motor.improvisacionNoEntrenada === true;
   adaptacion.medicinaBatalla = motor.medicinaBatalla === true;
   adaptacion.empatiaVegetal = motor.empatiaVegetal === true;
+  adaptacion.medicinaNatural = motor.medicinaNatural === true;
+  adaptacion.recuperacionRobusta = motor.recuperacionRobusta === true;
+  adaptacion.luchadorTitanico = motor.luchadorTitanico === true;
+  adaptacion.esquivaAgil = motor.esquivaAgil === true;
   adaptacion.resistenciasPF2e = motor.resistenciasPF2e ?? [];
   adaptacion.debilidadesPF2e = motor.debilidadesPF2e ?? [];
   adaptacion.inmunidadesPF2e = motor.inmunidadesPF2e ?? [];
@@ -1295,6 +1330,10 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
     || adaptacion.improvisacionNoEntrenada
     || adaptacion.medicinaBatalla
     || adaptacion.empatiaVegetal
+    || adaptacion.medicinaNatural
+    || adaptacion.recuperacionRobusta
+    || adaptacion.luchadorTitanico
+    || adaptacion.esquivaAgil
     || adaptacion.resistenciasPF2e.length > 0
     || adaptacion.debilidadesPF2e.length > 0
     || adaptacion.inmunidadesPF2e.length > 0
