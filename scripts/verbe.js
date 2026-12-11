@@ -4878,7 +4878,9 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
         if (t.soloDM) return false;
         if (t.familia && !(e.tradiciones ?? []).includes(t.familia) && familiaDeSangre(D.linajes, e.linaje, e.fuerza) !== t.familia) return false; // 3.27/3.31: artes de familia: de nacimiento, es decir, de la sangre de su dios
         const esSangre = t.sec === "sangre" || D.linajes.some(l => l.req && l.req === t.req);
-        if (esSangre && !t.item.flags[MOD][F].shinobi && (!ve || !herenciaDe(a) || (t.req !== "una herencia" && herenciaDe(a).req !== t.req))) return false;
+        const herencia = herenciaDe(a);
+        if (esSangre && !t.item.flags[MOD][F].shinobi &&
+          (!ve || !herencia || !tecnicaSanguineaVisible(t, herencia.req, linajeDe(a)?.aliasHerencias ?? []))) return false;
         if (t.rama === "mirada" && !(e.miradas ?? {})[t.id.split("-")[1]]) return false;
       }
       return true;
