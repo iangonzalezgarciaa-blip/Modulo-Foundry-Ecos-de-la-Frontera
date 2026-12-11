@@ -59,7 +59,7 @@ D.ajustes375 = {
 };
 
 const errores = validateCatalog(D);
-if (errores.length) throw Error(errores.join('\\n'));
+if (errores.length) throw Error(errores.join('\n'));
 writeCatalog(D);
 
 // El índice consultable refleja el nombre, coste, requisitos y clasificación actual de cada legado.
@@ -85,5 +85,5 @@ for (const d of D.dotes) {
     sincronizadas++;
   }
 }
-writeFileSync(obtencionURL, JSON.stringify(obtencion, null, 2) + '\\n');
+writeFileSync(obtencionURL, JSON.stringify(obtencion, null, 2) + '\n');
 console.log(`3.75: ${DEFINICIONES.length} beneficios nativos; ${HERRAMIENTAS_ARTESANO.length} herramientas de artesano; ${sincronizadas} fichas de consulta sincronizadas; resumen ${JSON.stringify(D.ajustes374.dotes)}.`);
