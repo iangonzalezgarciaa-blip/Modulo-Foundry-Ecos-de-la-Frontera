@@ -65,7 +65,7 @@ No se cambian efectos, costes, frecuencia, duración ni canon en esta pasada. La
 
 - **Eco de la cosechada.** La sangre conserva el eco de una diosa cosechada y podría volver a cantar con sus juramentados. Es un disparador de campaña y no concede por sí solo un conjuro, invocación o resurrección.
 
-## Ashka · Legado de la Sangre de vendaval · 10 manuales + 1 automática
+## Ashka · Legado de la Sangre de vendaval · 9 manuales + 1 automática + 1 parcial
 
 ### Marca
 
