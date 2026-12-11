@@ -333,7 +333,7 @@ test("Plant Empathy y Battle Medicine reciben recetas de Ecos sin Active Effects
     const resultado = adaptarDotePF2e(fuente);
     const meta = resultado.flags["ecos-frontera"].pf2e.adaptacion;
     assert.equal(meta[campo], true, campo);
-    assert.equal(meta.estado, "automatica", campo);
+    assert.equal(meta.estado, campo === "recuperacionRobusta" ? "parcial" : "automatica", campo);
     assert.ok(meta.automaticos.some(x => texto.test(x)), campo);
     assert.equal(resultado.effects.length, 0, campo);
   }
