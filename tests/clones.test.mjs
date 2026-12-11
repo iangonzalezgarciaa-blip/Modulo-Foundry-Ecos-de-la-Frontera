@@ -38,7 +38,7 @@ test('copias y Verbe por clon: límites por dotes y por la reserva', () => {
   assert.deepEqual(repartoClones({ copias: 2, verbe: 5 }, { disponible: 10, limites: lim }), { ok: true, copias: 2, verbe: 5, total: 10 });
   assert.match(repartoClones({ copias: 2, verbe: 6 }, { disponible: 10, limites: lim }).motivo, /pide 12/);
   assert.match(repartoClones({ copias: 3, verbe: 2 }, { disponible: 10, limites: lim }).motivo, /de 1 a 2/);
-  assert.match(repartoClones({ copias: 1, verbe: 1 }, { disponible: 10, limites: lim }).motivo, /al menos 2/);
+  assert.deepEqual(repartoClones({ copias: 1, verbe: 1 }, { disponible: 10, limites: lim }), { ok: true, copias: 1, verbe: 1, total: 1 }, 'Clon económico reduce el mínimo a 1 antes de la etapa verdadera');
 });
 
 test('4.3: veinte formas sin elemento, grados 0 a 5, para quien no tiene naturaleza', () => {
