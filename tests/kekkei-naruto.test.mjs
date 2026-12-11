@@ -189,6 +189,8 @@ test('Jinton (塵遁) exige tradición Tōta, hito de maestría y las tres natur
   assert.equal(mi.acceso.herencia,'Disolución');
   assert.equal(mi.acceso.tradicion,undefined);
   assert.equal(mi.kekkeiTota,undefined);
+  assert.equal(ignis.origen.obra,'Nimerios');
+  assert.equal(ignis.origen.nombre,'Cubo de disolución');
 });
 
 test('Rinha y Ryūzetsu tienen facultades propias con límites de campaña',()=>{
