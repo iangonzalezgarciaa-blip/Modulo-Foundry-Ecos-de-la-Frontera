@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { RAMAS_OCULTAS, ramasOcultasHTML } from '../scripts/verbe-ayuda.js';
 import { metrosAPies, aPiesTexto, piesAMetros, planEstudio, practicar, naturalezaPorDado, reservaPorCon, recuperacionLargaCon, diasParaLlenar,
   gastoVerbe, economiaVerbe, esFamilia, familiaVisible, agregarReaccionesRango01, auditarTecnicasGrado01, aplicarTextosClaros01,
-  aplicarTextosDotesVerbe, corregirTargetsUtilidadVerbe, corregirDanoPozoVerbe } from '../scripts/verbe-327.js';
+  aplicarTextosDotesVerbe, corregirTargetsUtilidadVerbe, corregirDanoPozoVerbe, golpeDeTexto } from '../scripts/verbe-327.js';
 import { resetEnvironment } from './helpers/foundry.mjs';
 import { readCatalog } from '../tools/catalog.mjs';
 
@@ -123,7 +123,8 @@ test('primera tanda de Novato: las aclaraciones llegan al catálogo sin alterar 
   const D = readCatalog();
   const ids = ['forma-mano','forma-brillo','forma-sustitucion','forma-replica','forma-transformacion','forma-andar','forma-tres-puntas','fuego-brasa','fuego-soplo',
     'fuego-aliento','fuego-humo','agua-chorro','agua-mano','agua-ola','agua-cortina','viento-filo','viento-paso','viento-palmada','viento-pies',
-    'tierra-guijarro','tierra-barro','tierra-escudo','tierra-pozo','rayo-chispazo','rayo-aguja','rayo-arco','rayo-carrera','velo-susurro','velo-punzada'];
+    'tierra-guijarro','tierra-barro','tierra-escudo','tierra-pozo','rayo-chispazo','rayo-aguja','rayo-arco','rayo-carrera','velo-susurro','velo-punzada',
+    'velo-romper','velo-miedo','velo-parpados','velo-imagen','velo-amigo','velo-paso-falso','cuerpo-golpe-hondo','cuerpo-impulso','cuerpo-postura','cuerpo-martillo'];
   // La expansión del catálogo puede haber ejecutado ya estas aclaraciones; fuerza una entrada antigua de texto sin tocar mecánicas.
   for (const id of ids) {
     const t = D.tecnicas.find(x => x.id === id);
@@ -170,9 +171,29 @@ test('primera tanda de Novato: las aclaraciones llegan al catálogo sin alterar 
   assert.match(D.tecnicas.find(x=>x.id==='rayo-carrera').texto, /estado Desenganchado automáticamente/i);
   assert.match(D.tecnicas.find(x=>x.id==='velo-susurro').texto, /no crea el sonido o la imagen/i);
   assert.match(D.tecnicas.find(x=>x.id==='velo-punzada').texto, /no aplica el −1d4/i);
+  assert.match(D.tecnicas.find(x=>x.id==='velo-romper').texto, /no detecta ni elimina el efecto del Velo automáticamente/i);
+  assert.match(D.tecnicas.find(x=>x.id==='velo-miedo').texto, /huida de un animal o vigilante/i);
+  assert.match(D.tecnicas.find(x=>x.id==='velo-parpados').texto, /segunda salvación.*no convierte al objetivo en dormido/i);
+  assert.match(D.tecnicas.find(x=>x.id==='velo-imagen').texto, /no crea la imagen.*no bloquea línea de visión/i);
+  assert.match(D.tecnicas.find(x=>x.id==='velo-amigo').texto, /durante la hora completa/i);
+  assert.match(D.tecnicas.find(x=>x.id==='velo-paso-falso').texto, /no impone desventaja al ataque/i);
+  assert.match(D.tecnicas.find(x=>x.id==='cuerpo-golpe-hondo').texto, /siguiente ataque compatible/i);
+  assert.match(D.tecnicas.find(x=>x.id==='cuerpo-impulso').texto, /no modifica automáticamente la distancia de salto/i);
+  assert.match(D.tecnicas.find(x=>x.id==='cuerpo-postura').texto, /no se aplica un efecto global de ventaja/i);
+  assert.match(D.tecnicas.find(x=>x.id==='cuerpo-martillo').texto, /salvación de Fuerza.*no se resuelven automáticamente/i);
   assert.equal(aplicarTextosClaros01(D).revisadas, 0, 'la aplicación repetida es idempotente');
 });
 
+
+
+test('3.92.19 · el parser conserva los riders de un ataque con daño adicional', () => {
+  const texto = 'Haces un ataque con un arma cuerpo a cuerpo o un golpe sin armas. Si impacta, suma 2d6 de fuerza. El objetivo debe superar una salvación de Fuerza contra tu CD o queda Derribado. Sube: +1d6 fuerza.';
+  const resultado = golpeDeTexto(texto);
+  assert.equal(resultado.modo, 'ataque');
+  assert.deepEqual(resultado.dado, { n: 2, d: 6, tipo: 'force' });
+  assert.match(resultado.nota, /salvación de Fuerza.*Derribado/i);
+  assert.doesNotMatch(resultado.nota, /Sube:/i);
+});
 
 test('3.92.18 · Pozo aplica 1d6 contundente únicamente al fallar la salvación', () => {
   const datos = readCatalog();
