@@ -1248,6 +1248,7 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
     motor.pendientes = (motor.pendientes ?? []).filter(p => !p.startsWith("La fuente no contiene Rule Elements"));
     const textoAutomatico = "Recuperación robusta: requiere Pericia en Medicina; mejora Tratamiento de veneno y la próxima salvación contra ese veneno";
     if (!motor.automaticos.includes(textoAutomatico)) motor.automaticos.push(textoAutomatico);
+    motor.pendientes.push("La adaptación ejecuta Tratamiento de veneno; Tratamiento de enfermedad todavía no tiene un subsistema de aflicciones en Ecos.");
   }
   if (meta.id === ID_LUCHADOR_TITANICO_PF2E) {
     motor.luchadorTitanico = true;
