@@ -1,3 +1,6 @@
+## 3.92.49 — 2026-12-11
+
+- Actualización automática de Ecos desde main (3c155b4): Merge pull request #118 from iangonzalezgarciaa-blip/integration/varro-artisan-tools-main-3.92.48-2026-12-11. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.48 — 2026-12-11
 
 - Actualización automática de Ecos desde main (85ab468): fix: corregir orientación direccional y movimiento de Interponerse. Consulta los commits incluidos para el detalle de los cambios.
