@@ -333,10 +333,24 @@ test("Plant Empathy y Battle Medicine reciben recetas de Ecos sin Active Effects
     const resultado = adaptarDotePF2e(fuente);
     const meta = resultado.flags["ecos-frontera"].pf2e.adaptacion;
     assert.equal(meta[campo], true, campo);
-    assert.equal(meta.estado, campo === "recuperacionRobusta" ? "parcial" : "automatica", campo);
+    assert.equal(meta.estado, ["recuperacionRobusta", "luchadorTitanico"].includes(campo) ? "parcial" : "automatica", campo);
     assert.ok(meta.automaticos.some(x => texto.test(x)), campo);
     assert.equal(resultado.effects.length, 0, campo);
+    assert.match(resultado.system.description.value, /ecos-dote-adaptada/, campo);
+    const reimportada = adaptarDotePF2e(resultado);
+    assert.equal(
+      (reimportada.system.description.value.match(/ecos:dote:[^:]+:inicio/g) ?? []).length,
+      1,
+      campo + ": el resumen de Ecos no se duplica al reimportar"
+    );
   }
+  const improvisacion = crearDote([], "passive");
+  improvisacion.flags["ecos-frontera"].pf2e.id = ID_DOTE_IMPROVISACION_NO_ENTRENADA_PF2E;
+  const improvisada = adaptarDotePF2e(improvisacion);
+  assert.match(improvisada.system.description.value, /nivel −2/);
+  assert.match(improvisada.system.description.value, /no tienes competencia/);
+  assert.equal(improvisada.flags["ecos-frontera"].pf2e.adaptacion.improvisacionNoEntrenada, true);
+  assert.match(medicina.system.description.value, /Medicina de batalla · regla de Ecos/);
 });
 
 test("adapta colecciones usando la versión dnd5e y no el índice de Array.map", () => {
