@@ -23,6 +23,7 @@ const ALIAS_DOTES_PF2E = {
   "KxaYlC50zzHysJj8": ["Titan Wrestler", "Luchador titánico"],
   "dNH8OHEvx3vI9NBQ": ["Nimble Dodge", "Esquiva ágil", "Desvío instintivo"],
   "ahyQpMVDIqhvXkQ4": ["Plant Empathy", "Empatía vegetal", "Susurros de la hojarasca"],
+  "8c61nOIr5AM3KxZi": ["Ward Medic", "Médico de sala"],
   "9jGaBxLUtevZYcZO": ["Untrained Improvisation", "Improvisación no entrenada"]
 };
 
@@ -87,12 +88,31 @@ export const ID_HERBOLARIA_DE_CAMPANA = "herbolaria-de-campana";
 export const ID_DESVIO_INSTINTIVO = "desvio-instintivo";
 export const ID_SUSURROS_HOJARASCA = "susurros-de-la-hojarasca";
 export const ID_PRIMEROS_AUXILIOS_TACTICOS = "primeros-auxilios-tacticos";
+export const ID_TRATAMIENTO_COORDINADO = "tratamiento-coordinado";
+export const ID_IMPRESION_COLECTIVA = "impresion-colectiva";
 
-/** Capacidad equivalente de Impresión de grupo: entrenado 10 objetivos, pericia/expertise 20 en D&D. */
+/** Indica que la ficha posee la versión original D&D de Impresión colectiva. */
+export function esImpresionColectivaOriginal(actor) {
+  return tieneDoteOriginal(actor, ID_IMPRESION_COLECTIVA);
+}
+
+/**
+ * Capacidad de influencia grupal.
+ * La dote original D&D usa PB + modificador de Carisma y se recupera con Descanso Largo.
+ * Los Items PF2e heredados conservan temporalmente su límite de 10/20, sin contaminar la regla nueva.
+ */
 export function limiteImpresionGrupo(actor) {
-  if (!tieneDotePF2e(actor, ID_IMPRESION_GRUPO_PF2E)) return 0;
   const rango = Number(actor?.system?.skills?.per?.value) || 0;
   if (rango < 1) return 0;
+  if (esImpresionColectivaOriginal(actor)) {
+    const usada = actor?.getFlag?.(MOD, "impresionColectivaUsada")
+      ?? actor?.flags?.[MOD]?.impresionColectivaUsada;
+    if (usada === true) return 0;
+    const competencia = Math.max(2, Number(actor?.system?.attributes?.prof) || 2);
+    const carisma = Number(actor?.system?.abilities?.cha?.mod) || 0;
+    return Math.max(1, competencia + carisma);
+  }
+  if (!tieneDotePF2e(actor, ID_IMPRESION_GRUPO_PF2E)) return 0;
   return rango >= 2 ? 20 : 10;
 }
 
@@ -128,9 +148,12 @@ export function puedeUsarMedicinaNatural(actor) {
     && Number(actor?.system?.skills?.nat?.value) >= 1;
 }
 
-/** Ward Medic: permite tratar dos pacientes con una tirada compartida si hay Pericia en Medicina. */
-export function maxPacientesMedicoSala(actor) {
-  return tieneDotePF2e(actor, ID_MEDICO_SALA_PF2E)
+/** Tratamiento coordinado: dos pacientes con una prueba compartida de Medicina; legado Ward Medic conservado. */
+export function maxPacientesMedicoSala(actor, habilidad = "med") {
+  if (habilidad !== "med") return 1;
+  const tieneOriginal = tieneDoteOriginal(actor, ID_TRATAMIENTO_COORDINADO);
+  const tieneLegado = tieneDotePF2e(actor, ID_MEDICO_SALA_PF2E);
+  return (tieneOriginal || tieneLegado)
     && Number(actor?.system?.skills?.med?.value) >= 2 ? 2 : 1;
 }
 
