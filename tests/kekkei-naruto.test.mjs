@@ -353,6 +353,14 @@ test('Jiton/Magnetismo: las cuatro técnicas exigen la herencia, no la tradició
     'sangre-magnetismo-espinas':{g:7,tipo:'save',efecto:'ecosQuebrado',dano:true},
     'sangre-magnetismo-oro':{g:6,tipo:'save',efecto:'restrained',dano:false}
   };
+  const contextoSangrePlena={
+    estado:{fuerza:'plena'},
+    linaje:magnetismo.id,
+    nivel:20,
+    rangoSangre:5,
+    herencia:magnetismo.req,
+    aliasHerencias:magnetismo.aliasHerencias??[]
+  };
   for(const id of jiton.links){
     const t=tecnica(id);
     assert.ok(t,id+': técnica vinculada presente');
@@ -381,11 +389,13 @@ test('Jiton/Magnetismo: las cuatro técnicas exigen la herencia, no la tradició
       assert.ok(actitudes[0].effects.some(ref=>ref._id===efecto._id&&ref.onSave===false),id+': Apresado se aplica con salvación fallida');
     }
     assert.equal(tecnicaSanguineaVisible(t,'Hueso vivo'),false,id+': no se filtra a Shikotsumyaku');
-    assert.equal(accesoShinobi(meta,{estado:{},herencia:magnetismo.req,aliasHerencias:magnetismo.aliasHerencias}).ok,true,
-      id+': el motor admite la herencia Magnetismo');
-    assert.equal(accesoShinobi(meta,{estado:{tradiciones:['magnetismo']}}).ok,false,
+    assert.equal(accesoShinobi(meta,contextoSangrePlena).ok,true,
+      id+': el motor admite Magnetismo con fuerza activa y progresión suficiente');
+    assert.equal(accesoShinobi(meta,{...contextoSangrePlena,estado:{fuerza:'rastro'},rangoSangre:1}).ok,false,
+      id+': una sangre diluida no supera el tope de grado');
+    assert.equal(accesoShinobi(meta,{...contextoSangrePlena,herencia:null,aliasHerencias:[],estado:{fuerza:'plena',tradiciones:['magnetismo']}}).ok,false,
       id+': una tradición Hiden sin sangre no concede Jiton');
-    assert.equal(accesoShinobi(meta,{estado:{},herencia:'Hueso vivo'}).ok,false,
+    assert.equal(accesoShinobi(meta,{...contextoSangrePlena,herencia:'Hueso vivo',aliasHerencias:[]}).ok,false,
       id+': una sangre ajena no pasa el validador');
   }
 
