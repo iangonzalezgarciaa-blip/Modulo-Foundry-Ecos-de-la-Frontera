@@ -31,7 +31,7 @@ import { cargaDe, bonoCarga, cdInterrupcion, textoCarga } from "./verbe-canaliza
 import { botonDeshacer } from "./deshacer.js";
 import { clonDe, limitesClones, repartoClones, creditoEntrenamiento, usarBancoClones, HORAS_DIA_ENTRENO } from "./verbe-clones.js";
 import { iconoTecnica, iconoDote, esGenerico } from "./verbe-iconos.js";
-import { ventanaLinaje, linajeDeEleccion, pasosOjo } from "./linaje-diario.js";
+import { ventanaLinaje, linajeDeEleccion, pasosOjo, rotuloLinaje } from "./linaje-diario.js";
 import { linajePortador, LINAJE_ALA } from "./sangre-sosten.js";
 import { ESTADO_MANO_ROTA, ESTADO_IMPETU, consecuenciasDelChoque } from "./choque-consecuencias.js";
 import { ESTADOS_RUPTURA, DEFENSAS, defensaDe, ponerDefensa, bonoDefensa, defensaSugerida } from "./ruptura.js";
@@ -1481,10 +1481,10 @@ async function aprenderInterno(actor, tec, { gratis = false, nota = null, aproba
 const caracteristicaSugerida = actor => (CARS[sistema.caracteristicaConjuros(actor)] ? sistema.caracteristicaConjuros(actor) : "wis");
 const opciones = (pares, sel) => pares.map(([k, v]) => `<option value="${escH(k)}" ${String(k) === String(sel) ? "selected" : ""}>${escH(v)}</option>`).join("");
 /** Nombre de un linaje: el jugador ve el camuflado; el DM, los dos. */
-const nombreLinaje = l => (!l ? "" : dm() ? `${l.alias ?? l.nombre} · ${l.real ?? l.nombre}` : (l.alias ?? l.nombre));
+const nombreLinaje = l => rotuloLinaje(l, { dm: dm() });
 const paresLinaje = () => [["ninguno", "Sin linaje"], ...D.linajes.map(l => [l.id, `${nombreLinaje(l)}${l.herencia ? ` · ${l.herencia}` : ""}`])];
 /** 3.27: las sangres de guion (la de la Barrera, la del portador) no salen al azar: se dan por historia. */
-const opcionesLinaje = sel => paresLinaje().map(([k, v]) => `<option value="${escH(k)}" ${String(k) === String(sel) ? "selected" : ""} ${D.linajes.find(l => l.id === k)?.portador ? "data-no-azar" : ""}>${escH(v)}</option>`).join("");
+const opcionesLinaje = sel => paresLinaje().map(([k, v]) => `<option value="${escH(k)}" title="${escH(v)}" ${String(k) === String(sel) ? "selected" : ""} ${D.linajes.find(l => l.id === k)?.portador ? "data-no-azar" : ""}>${escH(v)}</option>`).join("");
 const ramasLibres = () => D.ramas.filter(r => !RAMAS_LINAJE.includes(r.id)).map(r => [r.id, r.nombre]);
 /** 3.26: al elegir un linaje o un ojo, el DM ve la ventana de esa sangre con el enlace a su diario. */
 function abrirSangre(campo, valor, actor = null) {
@@ -3390,7 +3390,17 @@ export async function despertarOjo(actor, ojo, etapa, trasplante = false) {
   const e = estado(actor);
   const m = D.miradas.find(x => x.id === ojo);
   if (!m || !Number.isInteger(etapa) || etapa<1 || etapa>m.etapas.length) return rechazar("La etapa de Mirada no existe.");
-  if (nivelDe(actor)<(m.niveles?.[etapa-1]||1)) return rechazar(`Esta etapa pide nivel ${m.niveles[etapa-1]}.`);
+  if (nivelDe(actor)<(m.niveles?.[etapa-1]||1)) return rechazar("Esta etapa pide nivel " + m.niveles[etapa-1] + ".");
+  const requisitoEtapa=m.requisitosEtapa?.[etapa];
+  if(requisitoEtapa?.ojo){
+    const nivelOjo=Number(e.miradas?.[requisitoEtapa.ojo.id])||0;
+    if(nivelOjo<Number(requisitoEtapa.ojo.etapa))
+      return rechazar("Esta etapa requiere primero " + requisitoEtapa.ojo.id + ", etapa " + requisitoEtapa.ojo.etapa + ".");
+  }
+  if(requisitoEtapa?.hito&&!(e.hitosShinobi??[]).includes(requisitoEtapa.hito)){
+    const nombreHito=D.hitosShinobi?.find(h=>h.id===requisitoEtapa.hito)?.nombre??requisitoEtapa.hito.replaceAll("-"," ");
+    return rechazar("Esta etapa requiere el hito de historia «" + nombreHito + "» concedido por el DM.");
+  }
   const antes = Number(e.miradas?.[ojo]) || 0;
   if (etapa <= antes) return rechazar(`Ya tiene ese ojo en la etapa ${antes}.`);
   const yaTrasplante = (e.trasplantes ?? []).includes(ojo);
@@ -3400,10 +3410,18 @@ export async function despertarOjo(actor, ojo, etapa, trasplante = false) {
   const texto = `${m?.nombre ?? ojo}: etapa ${etapa} (${costo} Trazos)`;
   await guardar(actor, { ...sangreOjo, miradas: { [ojo]: etapa }, trasplantes: trasplante ? [...new Set([...(e.trasplantes ?? []), ojo])] : (e.trasplantes ?? []),
     gastados: (Number(e.gastados) || 0) + costo, historial: hist(e, texto), compras: compra(e, "ojo", { ojo, antes, etapa }, costo, texto) });
-  for (const t of D.tecnicas.filter(x => x.rama === "mirada" && x.incl && x.id.startsWith(`mirada-${ojo}-`))) {
-    const n = Number(String(t.req ?? "").match(/etapa (\d)/)?.[1]) || 1;
-    if (n <= etapa && !conoce(actor, t.id)) await aprender(actor, t, { gratis: true, nota: "con la Mirada" });
-  }
+  const tecnicasIncluidas = D.tecnicas.filter(t => {
+    if(t.rama!=="mirada")return false;
+    const meta=t.item?.flags?.[MOD]?.[F]??t, accesoOjo=meta.acceso?.ojo;
+    if(!(t.incl||meta.incl))return false;
+    const prefijoHistorico=t.id.startsWith("mirada-"+ojo+"-");
+    const aperturaNueva=meta.abrirOjo&&accesoOjo?.id===ojo;
+    if(!prefijoHistorico&&!aperturaNueva)return false;
+    const etapaReq=Number(String(t.req??"").match(/etapa (\d)/i)?.[1])||Number(accesoOjo?.etapa)||1;
+    return etapaReq<=etapa;
+  });
+  for(const t of tecnicasIncluidas)if(!conoce(actor,t.id))
+    await aprender(actor,t,{gratis:true,nota:"con la Mirada"});
   const libres = trazos(actor).libres;
   await susurrarDM(`${escH(actor.name)}: ${escH(m?.nombre ?? ojo)}`, `<p>Etapa ${etapa}. Pagó ${costo} Trazos${libres < 0 ? ` y queda debiendo ${-libres} (los paga con los próximos)` : ""}.</p>`);
   aLaMesa(actor, "✦ Un ojo se abre", `<p>${escH(actor.name)}: ${escH(m?.nombre ?? ojo)}, etapa ${etapa}.</p>`, { soloDueno: true });
