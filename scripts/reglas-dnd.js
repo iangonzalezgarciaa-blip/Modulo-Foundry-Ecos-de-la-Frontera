@@ -15,7 +15,7 @@
 import { combateActivo, datosTurno, turnoVacio, cambiarTurno, ACCIONES_DND } from "./turno-tracker.js";
 import { botonDeshacer, fotografia } from "./deshacer.js";
 import { sincronizarBandoActor } from "./balance-encuentro.js";
-import { planObjetivosInfluir, limiteImpresionGrupo, limiteImpresionPerformance } from "./dotes-habilidad.js";
+import { planObjetivosInfluir, limiteImpresionGrupo, limiteImpresionPerformance, esImpresionColectivaOriginal } from "./dotes-habilidad.js";
 const MOD = "ecos-frontera";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -183,6 +183,7 @@ export async function influir(actor) {
   if (!npc || npc === actor) return ui.notifications.warn("Marca (T) a quien quieres convencer.");
   const c = combatienteDe(actor), t = turnoDe(c);
   if (t?.accion) return ui.notifications.warn(`${actor.name} ya gastó su ${ACCIONES_DND.accion}.`);
+  const impresionColectivaOriginal = esImpresionColectivaOriginal(actor);
   const limitePersuasion = limiteImpresionGrupo(actor);
   const limitePerformance = limiteImpresionPerformance(actor, 10);
   const incluyeGrupo = seleccionados.length > 1 && (limitePersuasion > 0 || limitePerformance > 0);
@@ -192,11 +193,12 @@ export async function influir(actor) {
     ? `<ul>${actitudes.map(x => `<li>${esc(x.tok.name)}: ${NOMBRE_ACTITUD[x.actitud]} (CD ${CD_ACTITUD[x.actitud]})</li>`).join("")}</ul>`
     : "<p>El DM sabe qué tan dispuestos están los objetivos.</p>";
   const reglasGrupo = [
-    limitePersuasion ? `<li><b>Impresión de grupo:</b> Persuasión a ${limitePersuasion} objetivos como máximo, con una única tirada.</li>` : "",
+    limitePersuasion ? `<li><b>${impresionColectivaOriginal ? "Impresión colectiva" : "Impresión de grupo"}:</b> Persuasión a ${limitePersuasion} objetivos como máximo, con una única tirada.</li>` : "",
     limitePerformance ? "<li><b>Interpretación impresionante:</b> Interpretación a un público presente durante toda la actuación: 10 min (10 objetivos), 1 h (20) o 2 h (50).</li>" : ""
   ].filter(Boolean).join("");
   const descripcionGrupo = incluyeGrupo ? `<p>Has marcado ${candidatos.length} objetivos. ${reglasGrupo ? "Dotes disponibles:" : ""}</p>${reglasGrupo ? `<ul>${reglasGrupo}</ul>` : ""}
     <label class="ecos-check"><input type="checkbox" name="grupo" checked> Aplicar una sola tirada de grupo a los objetivos marcados</label>
+    ${impresionColectivaOriginal && limitePersuasion ? '<label class="ecos-check"><input type="checkbox" name="conversacion10">Confirmo que conversé con todos los objetivos durante al menos 10 minutos.</label>' : ""}
     ${limitePerformance ? '<label>Duración de la actuación para Interpretación impresionante <select name="minutos"><option value="10">10 minutos</option><option value="60">1 hora</option><option value="120">2 horas</option></select></label>' : ""}`
     : "";
   const r = await foundry.applications.api.DialogV2.wait({
@@ -213,6 +215,12 @@ export async function influir(actor) {
   let objetivos = [primero], usarGrupo = false, textoGrupo = "";
   if (incluyeGrupo && r.grupo) {
     const minutos = Number(r.minutos) || 10;
+    if (impresionColectivaOriginal && r.skill === "per") {
+      const usada = actor?.getFlag?.(MOD, "impresionColectivaUsada") ?? actor?.flags?.[MOD]?.impresionColectivaUsada;
+      if (usada === true) return ui.notifications.warn("Impresión colectiva ya se utilizó; se recupera tras un Descanso Largo.");
+      if (game.combat?.started) return ui.notifications.warn("Impresión colectiva requiere una conversación de 10 minutos y no puede completarse durante un combate activo.");
+      if (r.conversacion10 !== "on") return ui.notifications.warn("Confirma que conversaste con todos los objetivos durante al menos 10 minutos.");
+    }
     const plan = planObjetivosInfluir(actor, seleccionados, { habilidad: r.skill, minutos });
     if (plan.motivo === "supera_limite") return ui.notifications.warn(`Esta dote permite hasta ${plan.limite} objetivos con esa habilidad y duración. Has marcado ${seleccionados.length}; reduce la selección antes de tirar.`);
     if (!plan.usaGrupo) return ui.notifications.warn("Para influir en grupo necesitas Impresión de grupo con Persuasión o Interpretación impresionante con Interpretación; revisa el requisito y la duración.");
@@ -221,12 +229,18 @@ export async function influir(actor) {
     usarGrupo = true;
     textoGrupo = r.skill === "prf"
       ? `Tras una actuación de ${minutos >= 120 ? "2 horas" : minutos >= 60 ? "1 hora" : "10 minutos"}; ${objetivos.length} miembros del público presentes toda la actuación.`
-      : `Impresión de grupo; ${objetivos.length} objetivos conversados.`;
+      : impresionColectivaOriginal
+        ? `Impresión colectiva: conversación de 10 minutos con ${objetivos.length} objetivos. Se compara la tirada por separado contra la CD de cada uno.`
+        : `Impresión de grupo; ${objetivos.length} objetivos conversados.`;
   }
   if (c) await cambiarTurno(c.id, { op: "gastar", clave: "accion" });
   const rolls = await actor.rollSkill?.({ skill: r.skill }, {}, {}).catch(() => null);
   const total = Array.isArray(rolls) ? rolls[0]?.total : rolls?.total;
   if (!Number.isFinite(total)) return;
+  if (usarGrupo && impresionColectivaOriginal && r.skill === "per") {
+    try { await actor.setFlag(MOD, "impresionColectivaUsada", true); }
+    catch (error) { console.error(`${MOD} | no se pudo registrar Impresión colectiva`, error); return ui.notifications.error("No se pudo registrar el uso de Impresión colectiva; no se aplicó el resultado."); }
+  }
   const resultados = objetivos.map(tok => {
     const actitud = actitudDe(tok.actor, tok);
     return { tok, actitud, ...resultadoInfluir(total, actitud, r.cd) };
@@ -234,6 +248,18 @@ export async function influir(actor) {
   const filas = resultados.map(res => `<li><b>${esc(res.tok.name)}</b> (${NOMBRE_ACTITUD[res.actitud]}): ${total} contra CD ${res.cd} → <b>${res.exito ? "lo logras" : "no lo logras"}${!res.exito && res.margen <= -5 ? " y puede empeorar su actitud" : ""}</b>.</li>`).join("");
   const controles = resultados.map(res => `<p><b>${esc(res.tok.name)}</b> · Cambiar actitud: ${Object.keys(CD_ACTITUD).map(k => `<button type="button" data-ecos-actitud="${docToken(res.tok)?.uuid ?? res.tok.actor.uuid}|${k}">${NOMBRE_ACTITUD[k]}</button>`).join(" ")}</p>`).join("");
   await decir(actor, `<div class="ecos-influir"><p><b>${esc(actor.name)}</b> intenta influir con ${r.skill === "per" ? "Persuasión" : r.skill === "dec" ? "Engaño" : r.skill === "itm" ? "Intimidación" : r.skill === "prf" ? "Interpretación" : "Trato con animales"} (${total}):</p><ul>${filas}</ul><p>${usarGrupo ? esc(textoGrupo) + " Una tirada; comparaciones individuales." : "Una sola persona."}</p>${controles}</div>`, { whisper: gms() });
+}
+
+/** Recupera Impresión colectiva solo al completar un Descanso Largo. */
+export async function restablecerImpresionColectivaEnDescanso(actor, resultado = {}, config = {}, { isGM = globalThis.game?.user?.isGM === true } = {}) {
+  const largo = resultado?.longRest === true || resultado?.type === "long"
+    || config?.type === "long" || config?.longRest === true;
+  if (!largo || !actor || !(isGM || actor.isOwner)) return false;
+  const usada = actor.getFlag?.(MOD, "impresionColectivaUsada")
+    ?? actor.flags?.[MOD]?.impresionColectivaUsada;
+  if (usada !== true || typeof actor.unsetFlag !== "function") return false;
+  await actor.unsetFlag(MOD, "impresionColectivaUsada");
+  return true;
 }
 
 /* 9 · Inspiración heroica */
@@ -256,6 +282,10 @@ async function repetirConInspiracion(msg) {
 }
 
 if (globalThis.Hooks) {
+  Hooks.on("dnd5e.restCompleted", (actor, resultado, config) => {
+    restablecerImpresionColectivaEnDescanso(actor, resultado, config)
+      .catch(error => console.warn(`${MOD} | recuperar Impresión colectiva`, error));
+  });
   Hooks.once("init", () => {
     const reg = (k, o) => game.settings.register(MOD, k, { scope: "world", config: true, type: Boolean, default: true, ...o });
     reg("coberturaAuto", { name: "Cobertura automática al atacar", hint: "Mira paredes y criaturas entre quien ataca y el blanco: −2 (media) o −5 (tres cuartos) al ataque. Se ve en la ventana de la tirada y se puede quitar." });
