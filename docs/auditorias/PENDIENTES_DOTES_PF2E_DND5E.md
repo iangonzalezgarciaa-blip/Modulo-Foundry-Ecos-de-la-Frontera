@@ -4,6 +4,14 @@ Estado: **en curso; no se certifica todavía el catálogo completo**.
 Fecha de referencia: 10-12-2026.  
 Versión base del módulo: 3.92.13.
 
+## Catálogo fuente online y actualización automática
+
+El catálogo fuente de dotes se mantiene en [pf2e-dotes-fuente.json](./pf2e-dotes-fuente.json). Ya no depende de la carpeta local Data ni de que el autor suba el archivo a una conversación. El workflow [Actualizar catálogo fuente de dotes PF2e](../../.github/workflows/refresh-pf2e-feats.yml) consulta cada lunes la última versión estable de PF2e, verifica la huella SHA-256 del paquete y regenera el JSON dentro de este repositorio. También admite ejecución manual y se ejecuta al integrar cambios del propio generador.
+
+El archivo conserva el ID PF2e, descripción original, traducción española cuando corresponde a la misma versión, categoría, nivel, rasgos, requisitos, activación, frecuencia, Rule Elements completos, publicación y licencia de cada entrada. Incluye dotes normales de especie/ascendencia, clase, habilidad y generales; excluye arquetipos y categorías especiales. Si una traducción no se puede emparejar con seguridad, mantiene el texto original en inglés.
+
+**Importante:** este catálogo es el registro fuente online para auditoría y reemplaza la necesidad de subir el JSON local para revisar dotes. No es una copia literal del antiguo exportador convertido a D&D 5e (Data/ecos-pf2e/dotes-dnd5e.json): conserva la fuente PF2e y sus reglas originales para que la adaptación se pueda contrastar sin perder información.
+
 ## Inventario y alcance real
 
 El snapshot local del 10-12-2026 registra 2.874 dotes convertidas: 1.613 de categoría PF2e `ancestry`, 1.002 de clase, 227 de habilidad y 32 generales. También registra 45 especies, 334 herencias y 5.723 objetos. La auditoría estructural de la exportación v3 halló 2.874 identificadores únicos y descripciones presentes; no certificó el balance ni la equivalencia de las reglas.
