@@ -73,7 +73,7 @@ Esta pasada implementa el mecanismo Imparable y su precio para las tres técnica
 
 La pasada de auditoría encontró que `docs/DOTES_Y_OBTENCION.json` conservaba requisitos antiguos para los 231 dones: faltaban los IDs de sangre, la fuerza mínima y la concesión del DM. `ajustes-374` ahora sincroniza nombre, coste, requisitos y clasificación de uso desde el catálogo expandido, y falla si falta una entrada hereditaria en el índice.
 
-La cobertura mecánica ahora distingue cuatro estados: **223 dones siguen siendo Texto/mesa; seis tienen lógica propia verificada por pruebas (`Marea que sube`, `Dos océanos`, `Presión`, `Un latido antes`, `Manos de aprendiz` y `Alas`); uno (`Cuerpo de agua`) tiene actividad propia; y uno (`Frío que canta`, Nerys) tiene automatización parcial**. Este último aplica resistencia al frío cuando la Marca está activa, pero su percepción del hielo continúa siendo narrativa/manual. No se presentan los 231 beneficios como plenamente automatizados.
+La cobertura mecánica distingue cuatro estados: **221 dones siguen siendo Texto/mesa; seis tienen lógica propia verificada por pruebas (`Marea que sube`, `Dos océanos`, `Presión`, `Un latido antes`, `Manos de aprendiz` y `Alas`); uno (`Cuerpo de agua`) tiene actividad propia; y tres tienen automatización parcial: `Frío que canta` (Nerys), el aumento de velocidad de `Paso del vendaval` (Ashka) y el nado de `Pulmón de marea` (Thalos)**. La percepción del hielo, la excepción de ataque de oportunidad por criatura y la respiración subacuática siguen siendo manuales. No se presentan los 231 beneficios como plenamente automatizados.
 
 
 ## Auditoría mecánica detallada · bloque 01
@@ -108,9 +108,9 @@ Alcance: **Maethra, Ikkra, Thalos e Ignis** (44 dones: cuatro Marcas, doce benef
 - **El ojo del sueño:** lectura de sueños a 9 m y visión del mapa de Verbe del valle; esta última facultad necesita alcance y nivel de detalle adjudicados por el DM, para evitar que signifique omnisciencia.
 - **Ala que vuelve:** retorno de alguien del camino de la muerte una vez en la vida; el precio es narrativo y necesita aprobación previa del DM, no una resurrección automática sin coste.
 
-### Thalos · 11/11, con 4 excepciones de runtime
+### Thalos · 11/11, con 5 excepciones de runtime
 
-- **Pulmón de marea:** respiración acuática y velocidad de nado igual a la de caminar. La Marca es Texto/mesa; no se agrega una velocidad fija si ya existe una más alta.
+- **Pulmón de marea (automatización parcial):** el módulo concede velocidad de nado igual a la velocidad caminando mediante `@attributes.movement.walk` y Active Effect Upgrade (modo 4), por lo que no reduce una velocidad de nado superior de otra fuente. Respirar bajo el agua sigue siendo manual; no se añade una propiedad ficticia ni inmunidad a ahogamiento.
 - **Marea que sube (lógica propia):** el runtime exige que el blanco ya tenga Empapado y que la técnica de Agua haga daño; entonces añade Grieta. No se activa si Empapado aparece después del impacto o si la técnica no causa daño.
 - **Cuerpo de agua (actividad propia):** Acción, 1 Descanso Corto, resistencia a contundente/perforante/cortante durante 1 asalto. La actividad propia y su recuperación están probadas; el paso por rendijas sigue siendo adjudicación espacial del DM.
 - **Dos océanos (lógica propia):** la excepción admite exactamente una Concentración anterior y ambas técnicas deben ser de Agua. No permite una tercera Concentración ni se aplica a otras naturalezas.
@@ -136,7 +136,7 @@ Alcance: **Maethra, Ikkra, Thalos e Ignis** (44 dones: cuatro Marcas, doce benef
 - **Brasa oculta:** permite almacenar una llama dentro de una criatura y liberarla como acción adicional para 6d6; falta procedimiento de implantación, salvación, duración, detección y alcance al liberarla.
 - **Heredero de la llama:** hito de historia; no concede automáticamente una criatura aliada ni un poder de combate.
 
-**Resultado del bloque:** no se modifican los 40 beneficios de mesa de Maethra, Ikkra e Ignis ni los siete beneficios manuales de Thalos sin una resolución de reglas aprobada. Las únicas modificaciones de efecto en este bloque son de redacción para que Presión describa la selección de objetivo que el código ya realiza. La prueba añadida garantiza que todos los sublinajes que cada árbol declara (por ejemplo, Cristal en Ikkra) pueden comprar sus once dones con sangre suficiente y permiso del DM.
+**Resultado del bloque:** Maethra, Ikkra e Ignis conservan sus 33 beneficios manuales. Thalos mantiene seis beneficios manuales; `Marea que sube`, `Dos océanos` y `Presión` tienen lógica automática; `Cuerpo de agua` tiene actividad propia; `Pulmón de marea` automatiza solo el nado y conserva manual la respiración acuática. Las pruebas comprueban los sublinajes permitidos, los requisitos y la retirada de efectos al perder la sangre.
 
 
 ## Verificación estructural y de herencias · 3.92.34
@@ -147,14 +147,14 @@ La prueba nueva verifica:
 - IDs únicos y la existencia de las 21 raíces, sus Marcas y Destinos.
 - Tres ramas por árbol, con escalones de nivel 3/7/13, fuerzas Débil/Media/Plena y costes 2/3/4 Trazos.
 - Cada escalón exige el anterior de su propia rama; el Destino exige nivel 17, fuerza Plena y un tercer escalón de cualquiera de las tres ramas. Todos los dones siguen siendo concedidos por el DM.
-- La clasificación de automatización coincide con las rutas verificadas: **225 en la mesa, 4 automáticas, 1 de automatización parcial y 1 de uso activo**.
+- La clasificación de automatización coincide con las rutas verificadas: **221 en la mesa, 6 automáticas, 3 de automatización parcial y 1 de uso activo**.
 - La familia que corresponde a cada raíz se transmite a todos sus sublinajes declarados; con fuerza «Sin sangre» no se hereda.
 
 La prueba de integración de «Dos océanos» usa ahora `forma-burbuja-transporte`, «Burbuja del viajero», una técnica real del catálogo que declara Agua y Concentración. Ya no cambia manualmente la naturaleza de una técnica ajena para simular el caso.
 
 Se precisa la frase de **Presión** para que coincida con el hook probado: se activa durante el turno propio en combate, sobre la primera criatura a la que la técnica de Agua cause daño, solo una por turno y nunca si no hubo daño. No se altera el efecto ni se añade una excepción nueva.
 
-Esta verificación estructural no convierte los 225 beneficios manuales en automatizaciones. La única automatización parcial nueva cubre la resistencia al frío de Nerys; las descripciones y decisiones abiertas por legado en el bloque mecánico siguen siendo las recogidas en esta auditoría.
+Esta verificación estructural no convierte los 221 beneficios manuales en automatizaciones. Las tres automatizaciones parciales cubren la resistencia al frío de Nerys, los 3 m de velocidad caminando de Ashka y el nado igual a caminar de Thalos; la percepción del hielo, la exención de ataque de oportunidad por criatura y la respiración acuática siguen siendo manuales.
 
 ## Validación al cambiar de linaje · 3.92.34
 

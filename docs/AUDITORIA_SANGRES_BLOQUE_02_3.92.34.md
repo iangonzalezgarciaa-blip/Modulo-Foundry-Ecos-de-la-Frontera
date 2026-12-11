@@ -5,9 +5,9 @@
 
 Esta pasada continúa la auditoría de los 21 árboles de sangre y revisa **44 beneficios**: las cuatro Marcas, las 36 facultades de sus nueve ramas y los cuatro Destinos de **Orun, Nerys, Ashka y Varro**. La fuente de reglas examinada es `tools/nimerios/legados.mjs`; los requisitos y la expansión se definen en `tools/expand-legados.mjs`.
 
-Los 44 beneficios de este bloque se reparten ahora en **40 de mesa, 3 automáticos y 1 parcialmente automático**. «Un latido antes» (Orun) aplica ventaja de iniciativa, «Manos de aprendiz» (Varro) concede las herramientas de artesano y «Alas» (Ashka) aplica vuelo igual al movimiento caminando; «Frío que canta» (Nerys) automatiza solo resistencia al frío. El resto conserva su adjudicación manual.
+Los 44 beneficios de este bloque se reparten ahora en **39 de mesa, 3 automáticos y 2 parcialmente automáticos**. «Un latido antes» (Orun) aplica ventaja de iniciativa, «Manos de aprendiz» (Varro) concede las herramientas de artesano y «Alas» (Ashka) aplica vuelo igual al movimiento caminando; «Frío que canta» (Nerys) automatiza solo resistencia al frío; «Paso del vendaval» (Ashka) suma 3 m al movimiento caminando. El resto conserva su adjudicación manual.
 
-No se cambian efectos, costes, frecuencia, duración ni canon en esta pasada. La regla de trabajo es no inventar una CD, salvación, acción, alcance, radio, límite de objetivo, duración o coste de activación que el texto no haya aprobado. La auditoría identifica qué decisión falta para poder implementar cada facultad sin alterar su identidad.
+No se alteran el texto de los beneficios, sus costes, frecuencia, duración ni canon. Las automatizaciones parciales solo aplican los componentes inequívocos: velocidad caminando de Paso del vendaval y resistencia al frío de Nerys; la exención de ataque de oportunidad sigue manual. La regla de trabajo es no inventar una CD, salvación, acción, alcance, radio, límite de objetivo, duración o coste de activación que el texto no haya aprobado.
 
 ## Orun · Legado de la Sangre que presiente · 10 manuales + 1 automática
 
@@ -65,7 +65,7 @@ No se cambian efectos, costes, frecuencia, duración ni canon en esta pasada. La
 
 - **Eco de la cosechada.** La sangre conserva el eco de una diosa cosechada y podría volver a cantar con sus juramentados. Es un disparador de campaña y no concede por sí solo un conjuro, invocación o resurrección.
 
-## Ashka · Legado de la Sangre de vendaval · 10 manuales + 1 automática
+## Ashka · Legado de la Sangre de vendaval · 9 manuales + 1 automática + 1 parcial
 
 ### Marca
 
@@ -73,7 +73,7 @@ No se cambian efectos, costes, frecuencia, duración ni canon en esta pasada. La
 
 ### Rama Viento
 
-- **Paso del vendaval.** Aumenta la velocidad 3 m y, una vez por turno, evita el ataque de oportunidad de una criatura a la que el portador haya atacado ese turno. El aumento de velocidad es medible, pero la segunda parte necesita decidir si se aplica solo al alejarse de esa criatura y si cubre todos los movimientos del turno. Podría implementarse con un efecto de velocidad más una regla puntual de movimiento, pero no basta con activar Desenganchado globalmente.
+- **Paso del vendaval (automatización parcial).** El módulo suma los 3 m a la velocidad caminando mediante un Active Effect aditivo; convierte la cantidad a 10 ft si la ficha usa unidades imperiales y lo retira al dejar de cumplir los requisitos de la dote. La otra parte permanece manual: evitar el ataque de oportunidad de la criatura atacada ese turno exige relacionar un ataque concreto con el movimiento posterior. No activa Desenganchado global ni concede inmunidad a ataques de oportunidad de otras criaturas.
 - **Tormenta en la mano.** Las técnicas de Viento y Rayo dejan además Desequilibrado. Falta determinar si se aplica al impactar, al causar daño o al fallar una salvación; si afecta a todos los objetivos o solo a uno; y si tiene límite por turno. No se amplía a otras naturalezas ni a toda técnica que produzca daño eléctrico por otro medio.
 - **Respuesta de la tormenta.** Una vez por Descanso Largo, una tormenta de 18 m sigue al portador durante 1 minuto, hace terreno difícil y causa 2d8 de relámpago a enemigos dentro al empezar su turno. Falta definir si 18 m es radio, diámetro o tamaño, si el daño se aplica en cada inicio de turno, si requiere salvación, si puede afectar a aliados neutrales o solo enemigos de otro bando, y cómo se mueve/termina la tormenta. Esas decisiones cambian sustancialmente el balance.
 
@@ -87,7 +87,7 @@ No se cambian efectos, costes, frecuencia, duración ni canon en esta pasada. La
 
 - **Ojos de pájaro.** El portador ve por los ojos de un ave a 1,5 km. Falta si debe ser un ave aliada/visible, si la distancia se mide entre ave y portador, si se comparte también oído, cuánto dura la conexión y qué ocurre si el ave se aleja o queda incapacitada. No se vincula automáticamente a cualquier ave del mapa.
 - **Bandada.** Una vez por Descanso Corto, una bandada ciega a criaturas en 6 m con salvación de CON durante un asalto. Faltan acción, radio exacto, si se elige un conjunto de objetivos, si los aliados pueden excluirse y si la bandada ocupa o bloquea espacios. La condición Cegado debe aplicarse solo a quienes fallen la salvación.
-- **Alas (automatizada).** Añade `system.attributes.movement.fly` mediante Active Effect Upgrade (modo 5) con la fórmula nativa `@attributes.movement.walk`. Así el vuelo sigue la velocidad caminando vigente, incluidos los cambios dinámicos, y no reduce una velocidad de vuelo superior de otra fuente. Solo funciona cuando la dote está activa: nivel 13, sangre Plena, linaje Ashka, Marca y dos escalones previos de Aves, con concesión del DM. Al perder esos requisitos, el agregador retira el vuelo hereditario. No concede hover, vuelo estacionario, armadura de vuelo ni otras capacidades no descritas.
+- **Alas (automatizada).** Añade `system.attributes.movement.fly` mediante Active Effect Upgrade (modo 4) con la fórmula nativa `@attributes.movement.walk`. Así el vuelo sigue la velocidad caminando vigente, incluidos los cambios dinámicos, y no reduce una velocidad de vuelo superior de otra fuente. Solo funciona cuando la dote está activa: nivel 13, sangre Plena, linaje Ashka, Marca y dos escalones previos de Aves, con concesión del DM. Al perder esos requisitos, el agregador retira el vuelo hereditario. No concede hover, vuelo estacionario, armadura de vuelo ni otras capacidades no descritas.
 
 ### Destino
 
@@ -101,7 +101,7 @@ No se cambian efectos, costes, frecuencia, duración ni canon en esta pasada. La
 
 ### Rama Oficio
 
-- **Manos de aprendiz (automatizada).** Concede competencia en las 17 herramientas de artesano de D&D 5e 5.2: alchemist, brewer, calligrapher, carpenter, cartographer, cobbler, cook, glassblower, jeweler, leatherworker, mason, painter, potter, smith, tinker, weaver y woodcarver. Se implementa con `system.tools.<id>.value` en modo Upgrade (5), valor 1: activa competencia si el valor era 0 y no reemplaza un grado superior, como pericia. No incluye instrumentos musicales, juegos, kits generales, herramientas de ladrón ni vehículos. Solo se aplica si la dote está concedida y el personaje cumple el linaje Varro o Magnetismo y la cadena de sangre; al dejar de cumplir requisitos el agregador retira el efecto sin tocar otras fuentes.
+- **Manos de aprendiz (automatizada).** Concede competencia en las 17 herramientas de artesano de D&D 5e 5.2: alchemist, brewer, calligrapher, carpenter, cartographer, cobbler, cook, glassblower, jeweler, leatherworker, mason, painter, potter, smith, tinker, weaver y woodcarver. Se implementa con `system.tools.<id>.value` en modo Upgrade (4), valor 1: activa competencia si el valor era 0 y no reemplaza un grado superior, como pericia. No incluye instrumentos musicales, juegos, kits generales, herramientas de ladrón ni vehículos. Solo se aplica si la dote está concedida y el personaje cumple el linaje Varro o Magnetismo y la cadena de sangre; al dejar de cumplir requisitos el agregador retira el efecto sin tocar otras fuentes.
 - **Obra maestra.** Una vez por semana mejora un arma o armadura en +1 hasta el próximo Descanso Largo. El texto mezcla un límite semanal con una duración hasta el siguiente Descanso Largo y no especifica si +1 significa ataque/daño de arma o CA de armadura, si el objeto debe ser no mágico, si el bono se acumula con mejoras existentes, ni cómo se elige/retira el objeto. No se crea una mejora de objeto hasta que estén fijados esos límites.
 - **Primer aprendiz.** Las técnicas de Sello cuestan 1 Verbe menos y duran el doble. Falta establecer coste mínimo, qué se considera técnica de Sello (rama, etiqueta, escuela o acceso), si afecta a costes de mantenimiento y a duraciones instantáneas/permanentes, y cómo interactúa con descuentos de otras fuentes. No se multiplica una duración sin límite.
 
@@ -124,8 +124,8 @@ No se cambian efectos, costes, frecuencia, duración ni canon en esta pasada. La
 ## Resultado del bloque 02
 
 - **44/44 beneficios revisados**: las 4 Marcas, 36 escalones de rama y 4 Destinos tienen una observación concreta de reglas o una clasificación narrativa.
-- **40/44 permanecen manuales, 3/44 son automáticas y 1/44 es parcialmente automática.** «Un latido antes» (Orun) se aplica a la iniciativa; «Manos de aprendiz» (Varro) añade las 17 herramientas de artesano; «Alas» (Ashka) concede velocidad de vuelo igual al movimiento caminando; «Frío que canta» (Nerys) aplica solo resistencia al frío y mantiene manual su facultad sensorial.
-- Candidato pendiente de implementación: **Alas** (velocidad de vuelo igual a caminar). Su velocidad depende de fuentes dinámicas y cambios en el movimiento base; no se debe fijar una cifra estática ni sustituir vuelo obtenido por otra fuente.
+- **39/44 permanecen manuales, 3/44 son automáticas y 2/44 son parcialmente automáticas.** «Un latido antes» (Orun) se aplica a la iniciativa; «Manos de aprendiz» (Varro) añade las 17 herramientas de artesano; «Alas» (Ashka) concede velocidad de vuelo igual al movimiento caminando; «Frío que canta» (Nerys) aplica solo resistencia al frío; «Paso del vendaval» (Ashka) suma 3 m al movimiento caminando y deja manual la exención de ataque de oportunidad por criatura.
+- La parte aún pendiente de implementar en este bloque es la exención puntual de ataque de oportunidad de **Paso del vendaval**. Requiere enlazar el movimiento con la criatura atacada en ese turno; no se activa como Desenganchado global.
 - Los restantes efectos requieren decisiones expresas sobre alcance, activación, objetivos, tiradas, duración, stacking o consecuencias. No se han inventado valores ni reducido el poder descrito.
 - Ningún Destino de este bloque debe concederse por alcanzar nivel 17 sin la intervención narrativa del DM.
 

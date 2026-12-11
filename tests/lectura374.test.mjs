@@ -28,5 +28,17 @@ test('3.74 · ninguna dote se queda con una nota vaga de cómo se usa', () => {
   assert.equal(frio.efecto.parcial, true);
   assert.deepEqual(frio.efecto.ae, [['system.traits.dr.value', 2, 'cold']]);
   assert.match(frio.automatizacion, /^Automática parcial:/);
-  assert.equal(cuenta.parcial, 1);
+
+  const vendaval = D.dotes.find(d => d.id === 'legado-ashka-1-1');
+  assert.equal(vendaval.efecto.parcial, true);
+  assert.deepEqual(vendaval.efecto.ae, [['system.attributes.movement.walk', 2, 3]]);
+  assert.match(vendaval.automatizacion, /^Automática parcial:/);
+  assert.match(vendaval.automatizacion, /ataque de oportunidad.*mesa/);
+
+  const pulmon = D.dotes.find(d => d.id === 'legado-thalos-marca');
+  assert.equal(pulmon.efecto.parcial, true);
+  assert.deepEqual(pulmon.efecto.ae, [['system.attributes.movement.swim', 4, '@attributes.movement.walk']]);
+  assert.match(pulmon.automatizacion, /^Automática parcial:/);
+  assert.match(pulmon.automatizacion, /Respirar bajo el agua sigue.*manual/);
+  assert.equal(cuenta.parcial, 3, 'Frío que canta, Paso del vendaval y Pulmón de marea son parciales');
 });
