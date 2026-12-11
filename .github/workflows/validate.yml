@@ -58,7 +58,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/AUDITORIA_3.1.md docs/COBERTURA_CATALOGO.md docs/PRUEBAS_REALES_3.4.md docs/preview/mesa.html docs/AUDITORIA_TEXTUAL_*.md
+          git add docs/AUDITORIA_3.1.md docs/COBERTURA_CATALOGO.md docs/PRUEBAS_REALES_3.4.md docs/preview/mesa.html docs/AUDITORIA_TEXTUAL_*.md docs/AUDITORIA_TECNICAS_KEKKEI_3.92.22.md
           if ! git diff --cached --quiet; then
             git commit -m "chore: regenerate audit reports and mesa preview"
             git push
@@ -71,5 +71,5 @@ jobs:
       - name: Comprobar informes regenerados
         # En main, release.yml sincroniza y verifica los documentos versionados antes de empaquetar.
         if: github.event_name == 'push' && github.ref != 'refs/heads/main'
-        run: git diff --exit-code -- docs/COBERTURA_CATALOGO.md docs/ESCENARIOS_BALANCE.md docs/PROGRESION_2.10.md docs/PROGRESION_3.1.md docs/AUDITORIA_3.1.md docs/AUDITORIA_TEXTUAL_3.2.1.md docs/AUDITORIA_TEXTUAL_3.3.0.md docs/AUDITORIA_TEXTUAL_3.4.0.md docs/ENSAYO_SESIONES_3.4.md docs/ENSAYO_SESIONES_3.4.json docs/PRUEBAS_REALES_3.4.md docs/preview/mesa.html
+        run: git diff --exit-code -- docs/COBERTURA_CATALOGO.md docs/ESCENARIOS_BALANCE.md docs/PROGRESION_2.10.md docs/PROGRESION_3.1.md docs/AUDITORIA_3.1.md docs/AUDITORIA_TEXTUAL_3.2.1.md docs/AUDITORIA_TEXTUAL_3.3.0.md docs/AUDITORIA_TEXTUAL_3.4.0.md docs/AUDITORIA_TECNICAS_KEKKEI_3.92.22.md docs/ENSAYO_SESIONES_3.4.md docs/ENSAYO_SESIONES_3.4.json docs/PRUEBAS_REALES_3.4.md docs/preview/mesa.html
       - run: npm run package
