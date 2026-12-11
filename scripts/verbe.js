@@ -34,7 +34,7 @@ import { iconoTecnica, iconoDote, esGenerico } from "./verbe-iconos.js";
 import { ventanaLinaje, linajeDeEleccion, pasosOjo, rotuloLinaje, descripcionBreveLinaje } from "./linaje-diario.js";
 import { linajePortador, LINAJE_ALA } from "./sangre-sosten.js";
 import { ESTADO_MANO_ROTA, ESTADO_IMPETU, consecuenciasDelChoque } from "./choque-consecuencias.js";
-import { ESTADOS_RUPTURA, DEFENSAS, defensaDe, ponerDefensa, bonoDefensa, defensaSugerida } from "./ruptura.js";
+import { ESTADOS_RUPTURA, DEFENSAS, defensaDe, ponerDefensa, bonoDefensa, defensaSugerida, configurarProveedorDotesActivas } from "./ruptura.js";
 import { DADOS_VERBE, dadoNivel, modoReserva, reservaBase, nivelesSinTirar } from "./verbe-reserva.js";
 import { ETAPAS, ETAPA_MAX, etapaDe, datosEtapa, permisoEtapa, DESCUBRIR, MODOS_NATURALEZA, MODOS_SEGUNDA, modoSegunda, modoNaturaleza, siguienteDescubrimiento, requisitoDescubrir, diasRestantes } from "./verbe-etapas.js";
 import { CAMPOS_TECNICA, CAMPOS_DOTE, leerCamposTecnica, leerCamposDote, diferencias, aplicarEdicionTecnica, catalogoConEdiciones } from "./verbe-ediciones.js";
@@ -684,7 +684,8 @@ function beneficiosDotes(actor){
   const resultado={catalogo:D.dotes,clave,activas,efectos};cacheBeneficios.set(actor,resultado);return resultado;
 }
 const doteActiva=(actor,d)=>beneficiosDotes(actor).activas.includes(d?.id);
-const dotesActivas=actor=>beneficiosDotes(actor).activas;
+export const dotesActivas=actor=>beneficiosDotes(actor).activas;
+configurarProveedorDotesActivas(dotesActivas);
 /** 3.73: ¿tiene esta dote y cumple lo que pide (rango, nivel, dote previa)? Para los estilos de combate automáticos. */
 export const estiloActivo=(actor,id)=>dotesActivas(actor).includes(id);
 const capacidadReplicas=actor=>gradoReplicas(dotesActivas(actor));
@@ -1760,8 +1761,11 @@ async function rasgoDote(actor, dote) {
   const actual=actor.items.find(i=>i.getFlag(MOD,F)?.dote===dote.id);
   const nace = (D.innatos ?? []).includes(dote.id);
   const p=dote.poder,aid=idFijo(`d${firma(dote.id)}actividad`),eid=idFijo(`d${firma(dote.id)}efecto`);
+  const avisoLegadoInactivo=dote.legado&&!doteActiva(actor,dote)
+    ? '<p class="ecos-nota"><b>Legado inactivo:</b> este don permanece registrado, pero no aplica su beneficio mientras tu linaje, fuerza o progresión no cumplan sus requisitos.</p>'
+    : '';
   const data={ name:dote.nombre,type:'feat',img:iconoDote(dote),effects:[],
-    system:{description:{value:`${queEsDoteHTML(dote)}<h3>Qué ganas</h3>${efectoHTML(dote.textoJ??dote.texto)}<h3>Cómo se usa</h3><p>${escH(dote.automatizacion??'Consulta las condiciones en mesa.')}</p><p><b>Para aprender esta dote:</b> ${escH(requisitosDoteTexto(dote))}</p>${nace?'<p>Del despertar, sin coste de Trazos.</p>':''}`}},flags:{[MOD]:{[F]:{dote:dote.id}}}};
+    system:{description:{value:`${queEsDoteHTML(dote)}<h3>Qué ganas</h3>${efectoHTML(dote.textoJ??dote.texto)}${avisoLegadoInactivo}<h3>Cómo se usa</h3><p>${escH(dote.automatizacion??'Consulta las condiciones en mesa.')}</p><p><b>Para aprender esta dote:</b> ${escH(requisitosDoteTexto(dote))}</p>${nace?'<p>Del despertar, sin coste de Trazos.</p>':''}`}},flags:{[MOD]:{[F]:{dote:dote.id}}}};
   if(dote.id===ID_CUERPO_DESPIERTO_III){
     // Midi-QOL lee el identificador del objeto de dote para consumir la misma carga que D&D 5e.
     data.system.identifier=dote.id;
@@ -1842,14 +1846,15 @@ function permisoConcentracion(actor,item,usage,grado){
   });
   const activas=existentes.filter(x=>!terminar.includes(x.id));
   const metaActual=metaConExcepcion(item.getFlag(MOD,F));
-  const dosOceanos=permiteDosOceanos({
-    herencia:tieneDote(actor,'legado-thalos-1-3'),
+  const dosOceanos=doteActiva(actor,D.dotes.find(d=>d.id==='legado-thalos-1-3'))&&permiteDosOceanos({
+    herencia:true,
     naturaleza:metaActual?.nat,
     existentes:activas
   });
+  const dosHilos=doteActiva(actor,D.dotes.find(d=>d.id==='dos-hilos'));
   return validarConcentraciones({
     existentes,terminar,grado,nivel:nivelDe(actor),
-    doble:tieneDote(actor,'dos-hilos')||dosOceanos,
+    doble:dosHilos||dosOceanos,
     dobleSinLimite:dosOceanos
   });
 }
