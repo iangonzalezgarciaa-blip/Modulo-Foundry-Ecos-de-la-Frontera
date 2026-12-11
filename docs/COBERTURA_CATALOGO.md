@@ -1021,32 +1021,32 @@ La revisión editorial de grados 0–1 procesa **245 técnicas en 13 ramas** y h
 
 ## Dotes
 
-Campos mecánicos registrados: se consumen por distintos adaptadores del módulo. Su presencia no implica que todos los beneficios del texto se resuelvan automáticamente. «Texto/mesa» significa que no tiene un objeto `efecto` declarado.
+Campos mecánicos registrados: se consumen por distintos adaptadores del módulo. «lógica propia» indica una comprobación específica del runtime; «actividad propia», un botón; «Texto/mesa», un beneficio que el DM resuelve sin ruta automática declarada.
 
 | ID | Nombre | Trazos | Requisitos | Campos de efecto |
 |---|---|---:|---|---|
-| `control-fino` | Control fino del Verbe | 3 | Práctica de Control; nivel 3 | Texto/mesa |
-| `maestria-control` | Maestría del Control | 4 | Control fino; nivel 11 | Texto/mesa |
-| `control-legendario` | Control legendario | 4 | Maestría del Control; nivel 17 | Texto/mesa |
-| `reserva-profunda` | Reserva profunda | 2 | — | Texto/mesa |
-| `eco-sangre` | Eco de la sangre | 3 | sangre plena o media | Texto/mesa |
-| `aliento-soldado` | Aliento de soldado | 2 | — | Texto/mesa |
-| `aguante-verbe` | Aguante del Verbe | 2 | — | Texto/mesa |
+| `control-fino` | Control fino del Verbe | 3 | Práctica de Control; nivel 3 | lógica propia |
+| `maestria-control` | Maestría del Control | 4 | Control fino; nivel 11 | lógica propia |
+| `control-legendario` | Control legendario | 4 | Maestría del Control; nivel 17 | lógica propia |
+| `reserva-profunda` | Reserva profunda | 2 | — | lógica propia |
+| `eco-sangre` | Eco de la sangre | 3 | sangre plena o media | lógica propia |
+| `aliento-soldado` | Aliento de soldado | 2 | — | lógica propia |
+| `aguante-verbe` | Aguante del Verbe | 2 | — | lógica propia |
 | `meditador` | Meditador | 2 | rama Quietud | Texto/mesa |
 | `veterano-quietud` | Veterano de la Quietud | 3 | rama Quietud | Texto/mesa |
-| `naturaleza-combinada` | Naturaleza combinada | 3 | nivel 9 y un maestro de esa combinación | Texto/mesa |
-| `tercera-naturaleza` | Tercera naturaleza | 4 | nivel 7 y un maestro | Texto/mesa |
-| `naturaleza-afilada` | Naturaleza afilada | 3 | — | Texto/mesa |
-| `piel-naturaleza` | Piel de tu naturaleza | 2 | nivel 5 | Texto/mesa |
-| `rama-segunda` | Rama segunda | 4 | nivel 5 | Texto/mesa |
+| `naturaleza-combinada` | Naturaleza combinada | 3 | nivel 9 y un maestro de esa combinación | lógica propia |
+| `tercera-naturaleza` | Tercera naturaleza | 4 | nivel 7 y un maestro | lógica propia |
+| `naturaleza-afilada` | Naturaleza afilada | 3 | — | lógica propia |
+| `piel-naturaleza` | Piel de tu naturaleza | 2 | nivel 5 | lógica propia |
+| `rama-segunda` | Rama segunda | 4 | nivel 5 | lógica propia |
 | `sellos-mente` | Sellos en la mente | 3 | nivel 7 | Texto/mesa |
 | `cuatro-manos` | Cuatro manos | 2 | cuatro brazos | Texto/mesa |
 | `sellos-rapidos` | Sellos rápidos | 3 | — | Texto/mesa |
 | `arma-tecnica` | Arma y técnica | 3 | nivel 5 | Texto/mesa |
-| `tecnica-reserva` | Técnica de reserva | 3 | — | Texto/mesa |
-| `sustitucion-refleja` | Sustitución refleja | 2 | Sustitución | Texto/mesa |
+| `tecnica-reserva` | Técnica de reserva | 3 | — | lógica propia |
+| `sustitucion-refleja` | Sustitución refleja | 2 | Sustitución | lógica propia |
 | `golpe-verbe` | Golpe de Verbe | 2 | — | Texto/mesa |
-| `choque-perfecto` | Choque perfecto | 2 | Leer el flujo; nivel 3 | Texto/mesa |
+| `choque-perfecto` | Choque perfecto | 2 | Leer el flujo; nivel 3 | lógica propia |
 | `pulso-largo` | Pulso largo | 2 | — | Texto/mesa |
 | `concentracion-hierro` | Concentración de hierro | 2 | — | Texto/mesa |
 | `mente-hierro` | Mente de hierro | 2 | — | Texto/mesa |
@@ -1056,13 +1056,13 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 | `andar-sin-huella` | Andar sin huella | 1 | Andar por muros | Texto/mesa |
 | `pergamino-guardado` | Pergamino guardado | 3 | rama Sello, Entrenado | Texto/mesa |
 | `pacto-doble` | Pacto doble | 3 | rama Pacto, Experto | Texto/mesa |
-| `injerto-aceptado` | Injerto aceptado | 3 | una Mirada trasplantada | Texto/mesa |
-| `combinacion-dominada` | Combinación dominada | 3 | Naturaleza combinada | Texto/mesa |
-| `elemento-complejo` | Elemento complejo | 4 | Naturaleza combinada; nivel 13 | Texto/mesa |
-| `infusion-rapida` | Infusión rápida | 2 | afinidad Entrenada | Texto/mesa |
+| `injerto-aceptado` | Injerto aceptado | 3 | una Mirada trasplantada | lógica propia |
+| `combinacion-dominada` | Combinación dominada | 3 | Naturaleza combinada | lógica propia |
+| `elemento-complejo` | Elemento complejo | 4 | Naturaleza combinada; nivel 13 | lógica propia |
+| `infusion-rapida` | Infusión rápida | 2 | afinidad Entrenada | lógica propia |
 | `pareja-tecnica` | Pareja de técnica | 2 | — | Texto/mesa |
-| `juramento-casa` | Juramento de la casa | 2 | un maestro de esa escuela | Texto/mesa |
-| `tecnica-firmada` | Técnica firmada | 2 | — | Texto/mesa |
+| `juramento-casa` | Juramento de la casa | 2 | un maestro de esa escuela | lógica propia |
+| `tecnica-firmada` | Técnica firmada | 2 | — | lógica propia |
 | `pozo-sin-fondo` | Pozo sin fondo | 4 | Reserva profunda; nivel 11 | max |
 | `caudal-firme` | Caudal firme | 2 | — | max |
 | `respiro` | Respiro | 2 | — | corto |
@@ -1088,7 +1088,7 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 | `corazon-fuego` | Corazón de fuego | 2 | naturaleza Fuego; nivel 9 | Texto/mesa |
 | `corazon-agua` | Corazón de agua | 2 | naturaleza Agua | ae |
 | `corazon-viento` | Corazón de viento | 2 | naturaleza Viento | ae |
-| `corazon-tierra` | Corazón de tierra | 2 | naturaleza Tierra | Texto/mesa |
+| `corazon-tierra` | Corazón de tierra | 2 | naturaleza Tierra | lógica propia |
 | `corazon-rayo` | Corazón de rayo | 2 | naturaleza Rayo | ae |
 | `estado-hondo` | Estado hondo | 3 | afinidad Entrenada; nivel 9 | Texto/mesa |
 | `maestro-cruces` | Maestro de cruces | 3 | dos naturalezas | Texto/mesa |
@@ -1098,7 +1098,7 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 | `ciclo-a-favor` | Ciclo a favor | 2 | — | Texto/mesa |
 | `sin-debilidad` | Sin debilidad | 3 | nivel 9 | Texto/mesa |
 | `combinacion-preparada` | Combinación preparada | 2 | Naturaleza combinada | costo |
-| `afinidad-natural` | Afinidad natural | 2 | nivel 5 | Texto/mesa |
+| `afinidad-natural` | Afinidad natural | 2 | nivel 5 | lógica propia |
 | `tecnica-callada` | Técnica callada | 2 | — | Texto/mesa |
 | `alcance-largo` | Alcance largo | 2 | — | alcance |
 | `area-ancha` | Área ancha | 3 | nivel 5 | area |
@@ -1125,9 +1125,9 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 | `golpe-firme` | Golpe firme | 3 | nivel 5 | ae |
 | `castigo-del-verbe` | Castigo del Verbe | 3 | nivel 5 | Texto/mesa |
 | `sin-retroceso` | Sin retroceso | 2 | — | Texto/mesa |
-| `sustitucion-amplia` | Sustitución amplia | 3 | Sustitución; nivel 5 | Texto/mesa |
-| `sustitucion-lejana` | Sustitución lejana | 2 | Sustitución | Texto/mesa |
-| `sustitucion-trampa` | Sustitución con trampa | 3 | Sustitución; nivel 5 | Texto/mesa |
+| `sustitucion-amplia` | Sustitución amplia | 3 | Sustitución; nivel 5 | lógica propia |
+| `sustitucion-lejana` | Sustitución lejana | 2 | Sustitución | lógica propia |
+| `sustitucion-trampa` | Sustitución con trampa | 3 | Sustitución; nivel 5 | lógica propia |
 | `guardia-alta` | Guardia alta | 2 | — | Texto/mesa |
 | `reflejo-verbe` | Reflejo del Verbe | 3 | — | Texto/mesa |
 | `doble-reflejo` | Doble reflejo | 4 | nivel 11 | Texto/mesa |
@@ -1154,11 +1154,11 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 | `llamado-rapido` | Llamado rápido | 2 | rama Pacto | Texto/mesa |
 | `manos-tibias` | Manos tibias | 2 | rama Pulso | cura |
 | `hilo-largo` | Hilo largo | 2 | rama Hilo | alcanceRama |
-| `respirar-mundo` | Respirar el mundo | 3 | rama Quietud, Entrenado | Texto/mesa |
+| `respirar-mundo` | Respirar el mundo | 3 | rama Quietud, Entrenado | lógica propia |
 | `huella-fresca` | Huella fresca | 2 | rama Rastro | Texto/mesa |
-| `parpado-firme` | Párpado firme | 2 | una Mirada | Texto/mesa |
-| `sangre-callada` | Sangre callada | 2 | una herencia | Texto/mesa |
-| `heredero-arte` | Heredero del arte | 2 | un arte de familia | Texto/mesa |
+| `parpado-firme` | Párpado firme | 2 | una Mirada | lógica propia |
+| `sangre-callada` | Sangre callada | 2 | una herencia | lógica propia |
+| `heredero-arte` | Heredero del arte | 2 | un arte de familia | lógica propia |
 | `aprendiz-muchos` | Aprendiz de muchos | 3 | nivel 7 | repartirse |
 | `discipulo` | Discípulo | 1 | — | Texto/mesa |
 | `maestro-tecnica` | Maestro de una técnica | 3 | una técnica Propia | Texto/mesa |
@@ -1247,60 +1247,60 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 | `clon-economico` | Clones económicos | 3 | Clon de sombra o una técnica de clones | Texto/mesa |
 | `clon-multiple` | Clones múltiples | 4 | Clones económicos | Texto/mesa |
 | `clon-legion` | Legión | 6 | Clones múltiples y Clon de sombra | Texto/mesa |
-| `muerde-elemento` | Elemento que muerde | 2 | rama Forma | Texto/mesa |
-| `golpe-al-quiebre` | Golpe al quiebre | 2 | rama Cuerpo | Texto/mesa |
-| `filo-que-abre` | Filo que abre | 2 | rama Hilo | Texto/mesa |
-| `sello-de-la-grieta` | Sello de la grieta | 2 | rama Sello | Texto/mesa |
-| `miedo-que-agrieta` | Miedo que agrieta | 2 | rama Velo | Texto/mesa |
-| `latido-que-rompe` | Latido que rompe | 2 | rama Pulso (Experto) | Texto/mesa |
-| `paso-por-la-herida` | Paso por la herida | 2 | rama Umbral | Texto/mesa |
-| `huella-abierta` | Huella abierta | 2 | rama Rastro | Texto/mesa |
-| `mordida-que-rompe` | Mordida que rompe | 2 | rama Pacto | Texto/mesa |
-| `golpe-en-el-vacio` | Golpe en el vacío | 2 | rama Quietud | Texto/mesa |
-| `sangre-que-hiende` | Sangre que hiende | 2 | rama Sangre | Texto/mesa |
-| `peso-del-huesped` | Peso del huésped | 2 | rama Vasija | Texto/mesa |
-| `cadena-de-ruptura` | Cadena de ruptura | 3 | nivel 7 | Texto/mesa |
+| `muerde-elemento` | Elemento que muerde | 2 | rama Forma | lógica propia |
+| `golpe-al-quiebre` | Golpe al quiebre | 2 | rama Cuerpo | lógica propia |
+| `filo-que-abre` | Filo que abre | 2 | rama Hilo | lógica propia |
+| `sello-de-la-grieta` | Sello de la grieta | 2 | rama Sello | lógica propia |
+| `miedo-que-agrieta` | Miedo que agrieta | 2 | rama Velo | lógica propia |
+| `latido-que-rompe` | Latido que rompe | 2 | rama Pulso (Experto) | lógica propia |
+| `paso-por-la-herida` | Paso por la herida | 2 | rama Umbral | lógica propia |
+| `huella-abierta` | Huella abierta | 2 | rama Rastro | lógica propia |
+| `mordida-que-rompe` | Mordida que rompe | 2 | rama Pacto | lógica propia |
+| `golpe-en-el-vacio` | Golpe en el vacío | 2 | rama Quietud | lógica propia |
+| `sangre-que-hiende` | Sangre que hiende | 2 | rama Sangre | lógica propia |
+| `peso-del-huesped` | Peso del huésped | 2 | rama Vasija | lógica propia |
+| `cadena-de-ruptura` | Cadena de ruptura | 3 | nivel 7 | lógica propia |
 | `rompeguardias` | Rompeguardias | 3 | nivel 3 | Texto/mesa |
-| `ver-la-grieta` | Ver la grieta | 2 | rama Mirada | Texto/mesa |
+| `ver-la-grieta` | Ver la grieta | 2 | rama Mirada | lógica propia |
 | `moneda-al-verbe` | Moneda al Verbe | 0 | — | Texto/mesa |
-| `tacto-archivero` | Tacto del archivero | 1 | rama Rastro | Texto/mesa |
-| `control-instinto` | Control por instinto | 2 | — | Texto/mesa |
-| `control-presencia` | Control por presencia | 2 | Práctica de Control | Texto/mesa |
+| `tacto-archivero` | Tacto del archivero | 1 | rama Rastro | lógica propia |
+| `control-instinto` | Control por instinto | 2 | — | lógica propia |
+| `control-presencia` | Control por presencia | 2 | Práctica de Control | lógica propia |
 | `estilo-forma` | Forma certera | 2 | rama Forma, Entrenado | Texto/mesa |
-| `estilo-forma-2` | Forma que estalla | 3 | Forma certera; nivel 5; rama Forma, Experto | Texto/mesa |
+| `estilo-forma-2` | Forma que estalla | 3 | Forma certera; nivel 5; rama Forma, Experto | lógica propia |
 | `oficio-forma` | Elemento en la mano | 2 | rama Forma, Entrenado | Texto/mesa |
-| `estilo-velo` | La duda que queda | 2 | rama Velo, Entrenado | Texto/mesa |
+| `estilo-velo` | La duda que queda | 2 | rama Velo, Entrenado | lógica propia |
 | `estilo-velo-2` | Velo que no suelta | 3 | La duda que queda; nivel 5; rama Velo, Experto | Texto/mesa |
 | `oficio-velo` | Rostro prestado | 2 | rama Velo, Entrenado | Texto/mesa |
 | `estilo-cuerpo` | Golpe y paso | 2 | rama Cuerpo, Entrenado | Texto/mesa |
-| `estilo-cuerpo-2` | Golpe salvaje | 3 | Golpe y paso; nivel 5; rama Cuerpo, Experto | Texto/mesa |
+| `estilo-cuerpo-2` | Golpe salvaje | 3 | Golpe y paso; nivel 5; rama Cuerpo, Experto | lógica propia |
 | `oficio-cuerpo` | Cuerpo de atleta | 2 | rama Cuerpo, Entrenado | ae |
 | `estilo-mirada` | Leer el golpe | 2 | rama Mirada, Entrenado | Texto/mesa |
-| `estilo-mirada-2` | Ojo que anticipa | 3 | Leer el golpe; nivel 5; rama Mirada, Experto | Texto/mesa |
+| `estilo-mirada-2` | Ojo que anticipa | 3 | Leer el golpe; nivel 5; rama Mirada, Experto | lógica propia |
 | `oficio-mirada` | Ver lo oculto | 2 | rama Mirada, Entrenado | Texto/mesa |
 | `estilo-sello` | Barrera atenta | 2 | rama Sello, Entrenado | Texto/mesa |
-| `estilo-sello-2` | Sello que corta | 3 | Barrera atenta; nivel 5; rama Sello, Experto | Texto/mesa |
+| `estilo-sello-2` | Sello que corta | 3 | Barrera atenta; nivel 5; rama Sello, Experto | lógica propia |
 | `oficio-sello` | Inscriptor | 2 | rama Sello, Entrenado | Texto/mesa |
 | `estilo-pacto` | Codo a codo | 2 | rama Pacto, Entrenado | Texto/mesa |
 | `estilo-pacto-2` | Llamada firme | 3 | Codo a codo; nivel 5; rama Pacto, Experto | Texto/mesa |
 | `oficio-pacto` | Mensajero del pacto | 2 | rama Pacto, Entrenado | Texto/mesa |
-| `estilo-pulso` | Manos que cierran | 2 | rama Pulso, Entrenado | Texto/mesa |
-| `estilo-pulso-2` | Pulso que hiere | 3 | Manos que cierran; nivel 5; rama Pulso, Experto | Texto/mesa |
+| `estilo-pulso` | Manos que cierran | 2 | rama Pulso, Entrenado | lógica propia |
+| `estilo-pulso-2` | Pulso que hiere | 3 | Manos que cierran; nivel 5; rama Pulso, Experto | lógica propia |
 | `oficio-pulso` | Sanador | 2 | rama Pulso, Entrenado | ae |
-| `estilo-hilo` | Mano de lanzador | 2 | rama Hilo, Entrenado | Texto/mesa |
+| `estilo-hilo` | Mano de lanzador | 2 | rama Hilo, Entrenado | lógica propia |
 | `estilo-hilo-2` | Puntería del hilo | 3 | Mano de lanzador; nivel 5; rama Hilo, Experto | Texto/mesa |
 | `oficio-hilo` | Mecánico de marionetas | 2 | rama Hilo, Entrenado | Texto/mesa |
 | `estilo-quietud` | Centinela del mundo | 2 | rama Quietud, Entrenado | Texto/mesa |
 | `estilo-quietud-2` | Contragolpe | 3 | Centinela del mundo; nivel 5; rama Quietud, Experto | Texto/mesa |
 | `oficio-quietud` | Lengua de lo salvaje | 2 | rama Quietud, Entrenado | ae |
-| `estilo-rastro` | Presa marcada | 2 | rama Rastro, Entrenado | Texto/mesa |
-| `estilo-rastro-2` | El punto débil | 3 | Presa marcada; nivel 5; rama Rastro, Experto | Texto/mesa |
+| `estilo-rastro` | Presa marcada | 2 | rama Rastro, Entrenado | lógica propia |
+| `estilo-rastro-2` | El punto débil | 3 | Presa marcada; nivel 5; rama Rastro, Experto | lógica propia |
 | `oficio-rastro` | Rastreador | 2 | rama Rastro, Entrenado | ae |
-| `estilo-umbral` | Paso que golpea | 2 | rama Umbral, Entrenado | Texto/mesa |
+| `estilo-umbral` | Paso que golpea | 2 | rama Umbral, Entrenado | lógica propia |
 | `estilo-umbral-2` | Cambio de lugar | 3 | Paso que golpea; nivel 5; rama Umbral, Experto | Texto/mesa |
 | `oficio-umbral` | Viajero de umbrales | 2 | rama Umbral, Entrenado | Texto/mesa |
-| `estilo-vasija` | Furia de la bestia | 2 | rama Vasija, Entrenado | Texto/mesa |
-| `estilo-vasija-2` | Aguante de la bestia | 3 | Furia de la bestia; nivel 5; rama Vasija, Experto | Texto/mesa |
+| `estilo-vasija` | Furia de la bestia | 2 | rama Vasija, Entrenado | lógica propia |
+| `estilo-vasija-2` | Aguante de la bestia | 3 | Furia de la bestia; nivel 5; rama Vasija, Experto | lógica propia |
 | `oficio-vasija` | Sentidos de la bestia | 2 | rama Vasija, Entrenado | Texto/mesa |
 | `legado-maethra-marca` | Hija del primer sueño | 1 | sangre Rastro o más de este legado; lo concede el DM | Texto/mesa |
 | `legado-maethra-1-1` | Raíz que sostiene | 2 | nivel 3; sangre Débil o más; la Marca del legado; lo concede el DM | Texto/mesa |
@@ -1325,11 +1325,11 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 | `legado-ikkra-3-3` | El ojo del sueño | 4 | nivel 13; sangre Plena o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
 | `legado-ikkra-destino` | Ala que vuelve | 6 | nivel 17; sangre Plena; el último escalón de una rama; lo concede el DM | Texto/mesa |
 | `legado-thalos-marca` | Pulmón de marea | 1 | sangre Rastro o más de este legado; lo concede el DM | Texto/mesa |
-| `legado-thalos-1-1` | Marea que sube | 2 | nivel 3; sangre Débil o más; la Marca del legado; lo concede el DM | Texto/mesa |
+| `legado-thalos-1-1` | Marea que sube | 2 | nivel 3; sangre Débil o más; la Marca del legado; lo concede el DM | lógica propia |
 | `legado-thalos-1-2` | Cuerpo de agua | 3 | nivel 7; sangre Media o más; el escalón anterior de la rama; lo concede el DM | actividad propia |
-| `legado-thalos-1-3` | Dos océanos | 4 | nivel 13; sangre Plena o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
+| `legado-thalos-1-3` | Dos océanos | 4 | nivel 13; sangre Plena o más; el escalón anterior de la rama; lo concede el DM | lógica propia |
 | `legado-thalos-2-1` | Peso del fondo | 2 | nivel 3; sangre Débil o más; la Marca del legado; lo concede el DM | Texto/mesa |
-| `legado-thalos-2-2` | Presión | 3 | nivel 7; sangre Media o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
+| `legado-thalos-2-2` | Presión | 3 | nivel 7; sangre Media o más; el escalón anterior de la rama; lo concede el DM | lógica propia |
 | `legado-thalos-2-3` | Lo que el mar guarda | 4 | nivel 13; sangre Plena o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
 | `legado-thalos-3-1` | Voz de los ahogados | 2 | nivel 3; sangre Débil o más; la Marca del legado; lo concede el DM | Texto/mesa |
 | `legado-thalos-3-2` | Brazo del ahogado | 3 | nivel 7; sangre Media o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
@@ -1539,6 +1539,7 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 ## Automatización y alcance actual
 
 - Sendas de dotes y ascensiones: acceso escalonado, topes de dados/CD, precio mínimo por grado y presupuestos compartidos de técnicas altas. Recuperaciones y dotes con actividad propia: coste y uso diario.
+- Legados de sangre (231 dones): 227 Texto/mesa, 3 con lógica propia y 1 con actividad propia.
 - Sangre divina: 24 técnicas nuevas, seis Primeros con potencial diferenciado y Maethra como la mayor; fuerza de sangre, nivel y permisos se verifican también al usar.
 - Choques: disparador por técnica dirigida, defensas primero, intercepción independiente de la reacción y sin ataque gratuito adicional. Ver Ayuda rápida.
 - Reliquias: catálogo separado de 78 perfiles con cargos nativos, nivel, sintonía, permisos rituales, usos compartidos y procedencia. Las utilidades narrativas se resuelven con el DM.
