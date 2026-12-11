@@ -1357,7 +1357,7 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 | `legado-orun-3-2` | Tiempo prestado | 3 | nivel 7; sangre Media o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
 | `legado-orun-3-3` | Fragmento del cielo anterior | 4 | nivel 13; sangre Plena o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
 | `legado-orun-destino` | Semilla del regreso | 6 | nivel 17; sangre Plena; el último escalón de una rama; lo concede el DM | Texto/mesa |
-| `legado-nerys-marca` | Frío que canta | 1 | sangre Rastro o más de este legado; lo concede el DM | Texto/mesa |
+| `legado-nerys-marca` | Frío que canta | 1 | sangre Rastro o más de este legado; lo concede el DM | ae |
 | `legado-nerys-1-1` | Escarcha del juramento | 2 | nivel 3; sangre Débil o más; la Marca del legado; lo concede el DM | Texto/mesa |
 | `legado-nerys-1-2` | Hielo que canta | 3 | nivel 7; sangre Media o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
 | `legado-nerys-1-3` | Glaciar | 4 | nivel 13; sangre Plena o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
@@ -1377,10 +1377,10 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 | `legado-ashka-2-3` | Lo que el viento oye | 4 | nivel 13; sangre Plena o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
 | `legado-ashka-3-1` | Ojos de pájaro | 2 | nivel 3; sangre Débil o más; la Marca del legado; lo concede el DM | Texto/mesa |
 | `legado-ashka-3-2` | Bandada | 3 | nivel 7; sangre Media o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
-| `legado-ashka-3-3` | Alas | 4 | nivel 13; sangre Plena o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
+| `legado-ashka-3-3` | Alas | 4 | nivel 13; sangre Plena o más; el escalón anterior de la rama; lo concede el DM | vueloIgualCaminar |
 | `legado-ashka-destino` | La voz que queda | 6 | nivel 17; sangre Plena; el último escalón de una rama; lo concede el DM | Texto/mesa |
 | `legado-varro-marca` | Medida justa | 1 | sangre Rastro o más de este legado; lo concede el DM | Texto/mesa |
-| `legado-varro-1-1` | Manos de aprendiz | 2 | nivel 3; sangre Débil o más; la Marca del legado; lo concede el DM | Texto/mesa |
+| `legado-varro-1-1` | Manos de aprendiz | 2 | nivel 3; sangre Débil o más; la Marca del legado; lo concede el DM | ae |
 | `legado-varro-1-2` | Obra maestra | 3 | nivel 7; sangre Media o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
 | `legado-varro-1-3` | Primer aprendiz | 4 | nivel 13; sangre Plena o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
 | `legado-varro-2-1` | Hueso vivo | 2 | nivel 3; sangre Débil o más; la Marca del legado; lo concede el DM | Texto/mesa |
@@ -1539,7 +1539,7 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 ## Automatización y alcance actual
 
 - Sendas de dotes y ascensiones: acceso escalonado, topes de dados/CD, precio mínimo por grado y presupuestos compartidos de técnicas altas. Recuperaciones y dotes con actividad propia: coste y uso diario.
-- Legados de sangre (231 dones): 226 Texto/mesa, 4 con lógica propia y 1 con actividad propia.
+- Legados de sangre (231 dones): 223 Texto/mesa, 7 con lógica propia y 1 con actividad propia.
 - Sangre divina: 24 técnicas nuevas, seis Primeros con potencial diferenciado y Maethra como la mayor; fuerza de sangre, nivel y permisos se verifican también al usar.
 - Choques: disparador por técnica dirigida, defensas primero, intercepción independiente de la reacción y sin ataque gratuito adicional. Ver Ayuda rápida.
 - Reliquias: catálogo separado de 78 perfiles con cargos nativos, nivel, sintonía, permisos rituales, usos compartidos y procedencia. Las utilidades narrativas se resuelven con el DM.
