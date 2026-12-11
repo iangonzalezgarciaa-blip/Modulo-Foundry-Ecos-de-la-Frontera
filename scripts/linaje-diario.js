@@ -13,7 +13,8 @@ export function rotuloLinaje(l, { dm = false } = {}) {
   if (!l) return "";
   const alias = l.alias ?? l.nombre ?? "Linaje";
   if (!dm) return alias;
-  const real = l.real && l.real !== alias ? l.real : null;
+  const aliasPlano = String(alias).toLocaleLowerCase();
+  const real = l.real && l.real !== alias && !aliasPlano.includes(String(l.real).toLocaleLowerCase()) ? l.real : null;
   const referencia = l.referenciaDM ? "Referencia: " + l.referenciaDM : null;
   return [alias, real, referencia].filter(Boolean).join(" · ");
 }
@@ -49,8 +50,10 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
  */
 export function descripcionBreveLinaje(l, D) {
   if (!l) return "";
-  const h = D?.herencias?.find(x => x?.nombre === l.herencia || x?.sangre === l.id || x?.sangre === l.herencia);
-  const panteon = D?.panteon?.find(x => x?.id === l.id);
+  const herencia = typeof l.herencia === 'string' && l.herencia.trim() ? l.herencia : null;
+  const id = typeof l.id === 'string' && l.id.trim() ? l.id : null;
+  const h = D?.herencias?.find(x => (herencia && x?.nombre === herencia) || (id && x?.sangre === id) || (herencia && x?.sangre === herencia));
+  const panteon = id ? D?.panteon?.find(x => x?.id === id) : null;
   const fuente = [h?.rasgo, typeof l.rasgo === "string" ? l.rasgo : null, panteon?.texto]
     .find(x => typeof x === "string" && x.trim());
   if (fuente) {

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readCatalog } from '../tools/catalog.mjs';
@@ -59,4 +60,30 @@ test('3.31 · los desplegables nuevos se explican y avisan si la familia no es d
   assert.doesNotMatch(explicarOpcion('familia', 'sombra', { ...ctx, linaje: 'nocta' }), /Ojo:/);
   for (const k of ['car', 'etapa', 'linaje', 'familia', 'fuerza', 'principal', 'reservaModo']) assert.ok(AYUDA_CAMPO[k]);
   assert.ok(Object.keys(AYUDA_SECCION).length >= 12);
+});
+
+test('el índice de obtención refleja requisitos y automatización reales de los 231 dones de sangre', () => {
+  const guia = JSON.parse(readFileSync(new URL('../docs/DOTES_Y_OBTENCION.json', import.meta.url), 'utf8'));
+  const porId = new Map((guia.dotesDetalle ?? []).map(d => [d.id, d]));
+  const legados = D.dotes.filter(d => d.legado);
+  assert.equal(legados.length, D.legados.legados * 11);
+  for (const d of legados) {
+    const detalle = porId.get(d.id);
+    assert.ok(detalle, `${d.id}: falta en el índice de obtención`);
+    assert.equal(detalle.nombre, d.nombre, `${d.id}: nombre desincronizado`);
+    assert.equal(detalle.trazos, d.trazos, `${d.id}: coste desincronizado`);
+    assert.deepEqual(detalle.requisitos, d.requisitos, `${d.id}: requisitos desincronizados`);
+    assert.equal(detalle.automatizacion, d.automatizacion, `${d.id}: clasificación de uso desincronizada`);
+  }
+  assert.equal(legados.filter(d => d.requisitos?.dm === true).length, legados.length);
+  assert.equal(legados.filter(d => (d.requisitos?.linajes ?? []).length > 0 && d.requisitos?.fuerzaMin).length, legados.length);
+});
+test('las excepciones de legado distinguen lógica de runtime, botón y beneficios de mesa', () => {
+  const legados = D.dotes.filter(d => d.legado);
+  const logica = legados.filter(d => String(d.automatizacion ?? '').startsWith('Automática:')).map(d => d.id).sort();
+  const activos = legados.filter(d => !!d.poder);
+  const mesa = legados.filter(d => String(d.automatizacion ?? '').startsWith('En la mesa:'));
+  assert.deepEqual(logica, ['legado-thalos-1-1', 'legado-thalos-1-3', 'legado-thalos-2-2']);
+  assert.deepEqual(activos.map(d => d.id), ['legado-thalos-1-2']);
+  assert.equal(mesa.length, 227);
 });
