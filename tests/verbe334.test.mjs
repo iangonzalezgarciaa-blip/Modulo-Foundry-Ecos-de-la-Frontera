@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { readCatalog } from '../tools/catalog.mjs';
-import './helpers/foundry.mjs';
-import { textoForzarse, alcanceSustitucion, piesEscape, pruebaEscape, usaManos } from '../scripts/verbe-334.js';
+import { MockActor } from './helpers/foundry.mjs';
+import { textoForzarse, alcanceSustitucion, piesEscape, pruebaEscape, usaManos, recargarConMoneda } from '../scripts/verbe-334.js';
 const D = readCatalog();
 
 test('3.34 · forzarse explica la CD, el Agotamiento y cómo recuperarse', () => {
@@ -42,4 +42,32 @@ test('los cinco dones se conceden al despertar y la ayuda los enumera', () => {
     assert.ok(guia.includes(nombre), `${nombre} debe aparecer en la ayuda`);
   }
   assert.doesNotMatch(guia, /Todo el que despierta tiene cuatro dones/);
+});
+
+
+test('la Moneda Antigua no se consume si la acción Verbe deja de estar disponible antes del pago', async () => {
+  const actor = new MockActor(5, { dotes: ['moneda-al-verbe'], turnoTecnicas: { combate: 'combate-prueba', acciones: 0 } });
+  const getFlag = actor.getFlag.bind(actor);
+  let lecturas = 0;
+  actor.getFlag = (mod, clave) => {
+    if (mod === 'ecos-frontera' && clave === 'verbe') {
+      lecturas++;
+      const actual = getFlag(mod, clave);
+      // Simula que otra resolución consume la acción entre la comprobación previa y el gasto.
+      if (lecturas >= 3) return { ...actual, turnoTecnicas: { combate: 'combate-prueba', acciones: 1 } };
+      return actual;
+    }
+    return getFlag(mod, clave);
+  };
+  const anterior = game.combat;
+  game.combat = { id: 'combate-prueba', started: true, combatants: [{ actor, actorId: actor.id }] };
+  try {
+    const monedasAntes = actor.system.currency.soul;
+    const resultado = await recargarConMoneda(actor);
+    assert.equal(resultado, false);
+    assert.equal(actor.system.currency.soul, monedasAntes, 'la moneda permanece intacta');
+    assert.ok(lecturas >= 3, 'la acción se volvió a consultar durante el gasto');
+  } finally {
+    game.combat = anterior;
+  }
 });
