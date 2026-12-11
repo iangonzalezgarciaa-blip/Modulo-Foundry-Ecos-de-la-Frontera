@@ -1,3 +1,6 @@
+## 3.92.26 — 2026-12-11
+
+- Actualización automática de Ecos desde main (c63b848): Corregir detección del compendio PF2e. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.25 — 2026-12-11
 
 - Actualización automática de Ecos desde main (6fe433d): Automatizar catálogo fuente de dotes PF2e. Consulta los commits incluidos para el detalle de los cambios.
