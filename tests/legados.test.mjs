@@ -70,8 +70,10 @@ test('Varro: sus 11 dones respetan sangre, fuerza, niveles, cadena de rama y con
   assert.equal(marca.trazos, 1);
   assert.equal(marca.requisitos.nivel, 1);
   assert.equal(marca.requisitos.fuerzaMin, 'rastro');
-  assert.deepEqual(marca.requisitos.linajes, ['varro']);
+  assert.deepEqual(marca.requisitos.linajes, ['varro','magnetica']);
   assert.equal(requisitoDote(marca.requisitos, {nivel:1,estado:{linaje:'varro',fuerza:'rastro',dotes:[]}}).ok, true);
+  assert.equal(requisitoDote(marca.requisitos, {nivel:1,estado:{linaje:'magnetica',fuerza:'rastro',dotes:[]}}).ok, true,
+    'Magnetismo pertenece al legado de Varro como sublinaje reconocido');
   assert.equal(requisitoDote(marca.requisitos, {nivel:1,estado:{linaje:'kg-kaguya',fuerza:'plena',dotes:[]}}).ok, false,
     'Shikotsumyaku se relaciona con Varro, pero no recibe automáticamente el legado divino de Varro');
 
@@ -84,7 +86,7 @@ test('Varro: sus 11 dones respetan sangre, fuerza, niveles, cadena de rama y con
       assert.equal(d.trazos, trazos, id + ': coste en Trazos');
       assert.equal(d.requisitos.nivel, nivel, id + ': nivel');
       assert.equal(d.requisitos.fuerzaMin, fuerza, id + ': fuerza mínima');
-      assert.deepEqual(d.requisitos.linajes, ['varro'], id + ': linaje exacto');
+      assert.deepEqual(d.requisitos.linajes, ['varro','magnetica'], id + ': linajes del legado Varro');
       assert.deepEqual(d.requisitos.dotes, [anteriores.at(-1)], id + ': prerequisito de la misma rama');
       const contexto = {nivel,estado:{linaje:'varro',fuerza,dotes:[...anteriores]}};
       const acceso = requisitoDote(d.requisitos,contexto);
