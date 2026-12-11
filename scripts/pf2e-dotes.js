@@ -22,7 +22,7 @@ export const PACKS = {
 };
 // Incrementar VERSION_IMPORTADOR_PF2E para forzar la reimportación en la siguiente actualización del módulo.
 export const VERSION_DATOS_PF2E = 3;
-export const VERSION_IMPORTADOR_PF2E = 24;
+export const VERSION_IMPORTADOR_PF2E = 25;
 const VERSION_IMPORTADOR = VERSION_IMPORTADOR_PF2E;
 const VERSION_DATOS = VERSION_DATOS_PF2E;
 const CATEGORIA = { general: "Generales", skill: "De habilidad", ancestry: "De especie/linaje", class: "De clase" };
@@ -852,14 +852,13 @@ export function cambiosReglasPF2e(reglas, accionFuente = "passive", versionDnd5e
 
     if (esFlatImprovisacionNoEntrenada(regla)) {
       improvisacionNoEntrenada = true;
-      automaticos.push("Improvisación no entrenada: bonificador dinámico a todas las pruebas de habilidad sin competencia");
+      automaticos.push("Aptitud polivalente: mitad del bonificador de competencia en pruebas de habilidades sin competencia, sin acumularse con otra fuente de competencia");
       continue;
     }
 
     if (esGrantImprovisacionNoEntrenada(regla)) {
       improvisacionNoEntrenada = true;
-      automaticos.push("Concede Improvisación no entrenada: bonificador dinámico a las pruebas de habilidad sin competencia");
-      pendiente("Las acciones de habilidad que exigen entrenamiento en PF2e requieren revisar cada acción concreta; D&D no tiene una equivalencia general por rango de habilidad.");
+      automaticos.push("Concede Aptitud polivalente: mitad del bonificador de competencia en pruebas de habilidades sin competencia");
       continue;
     }
 
@@ -1199,7 +1198,7 @@ function resumenDoteEcos(meta) {
     "3ZerjLH8ls3JT6cD": `<section class="ecos-dote-adaptada"><h3>Resistencia antitóxica · equivalencia de migración</h3><p><b>Requisitos nuevos:</b> Protocolo antitóxico y Pericia en Medicina.</p><p>Después de tratar un veneno con éxito, la siguiente salvación de Constitución recibe el bono correspondiente. Resistencia antitóxica añade +2; no convierte tiradas en éxitos especiales ni penaliza resultados naturales bajos.</p><p>Los documentos antiguos que guardan esta dote se reconocen temporalmente para migración. El DM debe conceder también Protocolo antitóxico al actualizar el personaje. No afecta a enfermedades ni a la curación de heridas.</p></section>`,
     "KxaYlC50zzHysJj8": `<section class="ecos-dote-adaptada"><h3>Presa de coloso · equivalencia de migración</h3><p><b>Requisitos nuevos:</b> Fuerza 13 y competencia en Atletismo.</p><p>La adaptación D&amp;D conserva solo las maniobras <b>apresar y empujar</b>. Presa de coloso permite objetivos hasta dos categorías mayores; Dominio de colosos exige el feat base y Pericia en Atletismo para ampliar a tres.</p><p>Desarmar y Zancadilla conservan sus límites propios. Los Items PF2e antiguos se reconocen temporalmente; no se les conceden maniobras adicionales.</p></section>`,
     "dNH8OHEvx3vI9NBQ": `<section class="ecos-dote-adaptada"><h3>Esquiva ágil · regla de Ecos</h3><p>Cuando un ataque de una sola víctima te tiene por objetivo y puedes ver al atacante, el módulo te pregunta si quieres gastar tu Reacción para obtener +2 CA contra ese ataque solamente. Si rechazas, el ataque continúa sin modificar y conservas tu Reacción. No aumenta tu CA permanente.</p><p>La adaptación exige que puedas reaccionar, no estés encumbrado y tengas al menos 1 PG. En esta versión solo intercepta ataques de un objetivo con CA disponible.</p></section>`,
-    "9jGaBxLUtevZYcZO": `<section class="ecos-dote-adaptada"><h3>Improvisación no entrenada · regla de Ecos</h3><p>Cuando haces una prueba de una habilidad en la que no tienes competencia, sumas un bonificador según tu nivel: nivel −2 en los niveles 3–4, nivel −1 en los niveles 5–6 y tu nivel completo desde nivel 7. No se aplica a habilidades en las que ya eres competente ni te concede competencia.</p></section>`
+    "9jGaBxLUtevZYcZO": `<section class="ecos-dote-adaptada"><h3>Aptitud polivalente · equivalencia D&D 5e de Ecos</h3><p>Esta ficha antigua se reconoce como <b>Aptitud polivalente</b>. Cuando haces una prueba de característica basada en una habilidad en la que no tienes competencia, añades la mitad de tu bonificador de competencia, redondeada hacia abajo.</p><p>La equivalencia D&D sustituye la progresión por nivel del texto heredado. No se acumula con otro rasgo que ya añada parte o todo tu bonificador de competencia a esa misma prueba. No se aplica a salvaciones, ataques, herramientas ni habilidades en las que ya eres competente.</p></section>`
   };
   return bloques[id] ?? "";
 }
@@ -1373,8 +1372,11 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
 
   let descripcion = insertarResumenDoteEcos(clon.system?.description?.value, meta);
   if (typeof descripcion === "string" && adaptacion.improvisacionNoEntrenada) {
-    // En Player Core la fórmula es nivel−2, nivel−1 desde nivel 5 y nivel completo desde nivel 7.
-    descripcion = descripcion.replace(/igual a la mitad de tu nivel\s*-\s*2/i, "igual a tu nivel menos 2");
+    // No se conserva el escalado por nivel del origen: la equivalencia jugable es Aptitud polivalente.
+    descripcion = descripcion.replace(
+      /Tu bonificador por competencia para las pruebas de habilidades no entrenadas es igual a la mitad de tu nivel\s*-\s*2\./i,
+      "Esta ficha antigua usa la equivalencia D&D Aptitud polivalente: mitad del bonificador de competencia en pruebas de habilidades sin competencia."
+    );
   }
   if (typeof descripcion === "string") {
     const estado = tieneEfectosAutomaticos
@@ -1458,15 +1460,7 @@ export function tieneDoteImprovisacionNoEntrenada(items) {
   });
 }
 
-/** Player Core: nivel−2; nivel−1 desde nivel 5; nivel completo desde nivel 7. */
-export function bonoImprovisacionNoEntrenadaPorNivel(nivel) {
-  const n = Number(nivel);
-  if (!Number.isFinite(n) || n < 3) return 0;
-  const nivelEntero = Math.floor(n);
-  return nivelEntero + Math.max(-2, Math.min(0, Math.floor((nivelEntero - 7) / 2)));
-}
-
-/** Devuelve el bono solo si la skill no cuenta como competente en D&D. */
+/** D&D 5e: Aptitud polivalente añade medio bonificador de competencia a skills no competentes. */
 export function bonoSkillImprovisacionNoEntrenada(actor, skillId) {
   if (!actor || !skillId || !tieneDoteImprovisacionNoEntrenada(actor.items)) return 0;
   const skill = actor.system?.skills?.[skillId];
@@ -1493,8 +1487,11 @@ export function bonoSkillImprovisacionNoEntrenada(actor, skillId) {
     if (!Number.isFinite(multiplicador)) return 0;
   }
 
-  if (multiplicador >= 1) return 0;
-  return bonoImprovisacionNoEntrenadaPorNivel(actor.system?.details?.level);
+  // No se acumula con Jack of All Trades ni con otra fuente de competencia parcial o total.
+  if (multiplicador > 0) return 0;
+  const pb = Number(actor.system?.attributes?.prof);
+  if (!Number.isFinite(pb) || pb < 2) return 0;
+  return Math.floor(pb / 2);
 }
 
 /** Suma el bono sin borrar el bono adicional que ya llevara la tirada. */
@@ -1671,25 +1668,28 @@ export async function importarTodoPF2e(opciones = {}) {
   for (const t of Object.keys(PACKS)) r[t] = await importarPF2e(t, opciones).catch(err => ({ ok: false, motivo: err.message }));
   return r;
 }
+
+/** Callback de los hooks V1/V2 de D&D 5e. Modifica la tirada actual, no la ficha. */
+export function aplicarImprovisacionEnTirada(config, _dialog, message) {
+  const actor = config?.subject?.actor ?? config?.subject;
+  const skillId = String(config?.skill ?? "");
+  const adicional = bonoSkillImprovisacionNoEntrenada(actor, skillId);
+  if (!aplicarBonoImprovisacionAConfig(config, adicional)) return false;
+
+  const nombreSkill = globalThis.CONFIG?.DND5E?.skills?.[skillId]?.label ?? skillId;
+  const escapar = globalThis.foundry?.utils?.escapeHTML
+    ?? (valor => String(valor).replace(/[&<>"']/g, caracter => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[caracter]));
+  if (message && typeof message === "object") {
+    message.data ??= {};
+    const nota = "<p><b>Aptitud polivalente:</b> +" + adicional + " a " + escapar(nombreSkill) + " (sin competencia).</p>";
+    message.data.flavor = [message.data.flavor, nota].filter(Boolean).join(" ");
+  }
+  return true;
+}
+
 if (globalThis.Hooks) {
-  const aplicarImprovisacionEnTirada = (config, _dialog, message) => {
-    const actor = config?.subject?.actor ?? config?.subject;
-    const skillId = String(config?.skill ?? "");
-    const adicional = bonoSkillImprovisacionNoEntrenada(actor, skillId);
-    if (!aplicarBonoImprovisacionAConfig(config, adicional)) return;
-
-    const nombreSkill = globalThis.CONFIG?.DND5E?.skills?.[skillId]?.label ?? skillId;
-    const escapar = globalThis.foundry?.utils?.escapeHTML
-      ?? (valor => String(valor).replace(/[&<>"']/g, caracter => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      })[caracter]));
-    if (message && typeof message === "object") {
-      message.data ??= {};
-      const nota = "<p><b>Improvisación no entrenada:</b> +" + adicional + " a " + escapar(nombreSkill) + " (sin competencia).</p>";
-      message.data.flavor = [message.data.flavor, nota].filter(Boolean).join(" ");
-    }
-  };
-
   const aplicarEmpatiaVegetalEnTirada = (config, _dialog, message) => {
     const actor = config?.subject?.actor ?? config?.subject;
     if (String(config?.skill ?? "") !== "per") return;
