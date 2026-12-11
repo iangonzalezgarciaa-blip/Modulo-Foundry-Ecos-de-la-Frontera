@@ -289,13 +289,34 @@ export function listarDadosVidaRepetibles(actor) {
  * Actualiza los PG actuales por la diferencia real entre las aportaciones (incluida CON),
  * conservando el porcentaje/daño ya sufrido y sin tocar los Dados de Golpe de descanso.
  */
-export async function repetirDadoVidaGuardado(actor, key, { MOD = "ecos-frontera" } = {}) {
-  const disponible = listarDadosVidaRepetibles(actor).find(entry => entry.key === key);
-  if (!disponible) throw new Error("Ese resultado ya no está disponible para repetirlo. Actualiza la ficha y vuelve a elegir.");
+function saldoSoul(actor, soulCoins) {
+  return Math.max(0, Math.trunc(Number(soulCoins?.(actor) ?? actor?.system?.currency?.soul) || 0));
+}
 
+async function descontarSoul(actor, { soulCoins, gastarSoul } = {}) {
+  if (saldoSoul(actor, soulCoins) < 1) throw new Error("Necesitas 1 Moneda Antigua para repetir este dado de PG.");
+  if (typeof gastarSoul === "function") {
+    if (await gastarSoul(actor) !== true) throw new Error("No se pudo gastar la Moneda Antigua. No se repitió el dado.");
+  } else {
+    const saldo = saldoSoul(actor, soulCoins);
+    await actor.update({ "system.currency.soul": saldo - 1 });
+  }
+  return true;
+}
+
+async function reembolsarSoulFallido(actor, { soulCoins, reembolsarSoul } = {}) {
+  if (typeof reembolsarSoul === "function") return reembolsarSoul(actor);
+  const saldo = saldoSoul(actor, soulCoins);
+  return actor.update({ "system.currency.soul": saldo + 1 });
+}
+
+/**
+ * Aplica un resultado numérico a un nivel concreto, actualiza solo ese avance y
+ * ajusta los PG actuales por la diferencia real (incluida Constitución).
+ */
+async function aplicarResultadoDadoVidaGuardado(actor, disponible, nuevo, { MOD = "ecos-frontera" } = {}) {
   const clase = [...(actor.items ?? [])].find(item => (item.id ?? item._id) === disponible.classId);
-  if (!clase || typeof actor.rollClassHitPoints !== "function") throw new Error("No encuentro la clase o el método de tirada de PG.");
-
+  if (!clase) throw new Error("No encuentro la clase cuyo dado quieres modificar.");
   const avancesIniciales = leerAvancesGuardadosDeClase(clase);
   if (!avancesIniciales.entries.length) throw new Error("No puedo leer los avances guardados de esta clase.");
   const registroInicial = encontrarAvanceGuardado(avancesIniciales, disponible);
@@ -305,22 +326,23 @@ export async function repetirDadoVidaGuardado(actor, key, { MOD = "ecos-frontera
   if (typeof anterior !== "number" || !Number.isInteger(anterior) || anterior !== disponible.result) {
     throw new Error("El nivel seleccionado ya no contiene esa tirada. Actualiza la ficha y vuelve a elegir.");
   }
-
-  // Este es el método nativo usado por el asistente de subida de nivel. El flag evita
-  // que nuestro wrapper vuelva a preguntar por Moneda Antigua en esta repetición manual.
-  const roll = await actor.rollClassHitPoints(clase, { chatMessage: false, ecosSkipSoulHitDie: true });
-  const nuevo = Number(roll?.total);
-  if (!Number.isFinite(nuevo) || !Number.isInteger(nuevo) || nuevo < 1) {
-    throw new Error("La repetición no produjo un resultado válido. Se conserva el dado original.");
+  const caras = Number(String(disponible.die).match(/\d+/)?.[0]);
+  if (!Number.isInteger(nuevo) || nuevo < 1 || nuevo > caras) {
+    throw new Error(`El resultado debe ser un número entero entre 1 y ${caras}.`);
+  }
+  if (nuevo === anterior) {
+    return { className: clase.name, level: disponible.level, die: disponible.die, previous: anterior, result: nuevo,
+      hpDifference: 0, hpBefore: Math.max(0, Number(actor.system?.attributes?.hp?.value) || 0),
+      hpAfter: Math.max(0, Number(actor.system?.attributes?.hp?.value) || 0), unchanged: true };
   }
 
-  // Vuelve a leer después de tirar para no pisar una modificación concurrente de la ficha.
+  // Relee después de cualquier tirada/espera para no pisar modificaciones concurrentes.
   const avancesActuales = leerAvancesGuardadosDeClase(clase);
   if (!avancesActuales.entries.length) throw new Error("No puedo volver a leer los avances de esta clase.");
   const registroActual = encontrarAvanceGuardado(avancesActuales, disponible);
   const avanceActual = registroActual?.entry;
   if (avanceActual?.type !== "HitPoints" || avanceActual.value?.[nivelKey] !== anterior) {
-    throw new Error("El resultado de ese nivel cambió mientras se tiraba el dado. No se sobrescribió ningún avance.");
+    throw new Error("El resultado de ese nivel cambió mientras se procesaba. No se sobrescribió ningún avance.");
   }
 
   const abilityId = CONFIG?.DND5E?.defaultAbilities?.hitPoints || "con";
@@ -350,77 +372,192 @@ export async function repetirDadoVidaGuardado(actor, key, { MOD = "ecos-frontera
       throw error;
     }
   } catch (error) {
-    console.error(MOD + " | reroll de dado de vida guardado", error);
+    console.error(MOD + " | edición del dado de vida guardado", error);
     throw new Error("No se pudo guardar el nuevo dado de vida. Se conservó el resultado anterior.");
   }
 
-  try {
-    await roll.toMessage({
-      title: "Dado de PG repetido · " + clase.name + ": " + actor.name,
-      flavor: "Nivel " + disponible.level + " de " + clase.name + ". Resultado anterior: " + anterior + "; nuevo resultado aplicado: " + nuevo + ". No consume Moneda Antigua.",
-      speaker: ChatMessage.getSpeaker({ actor }),
-      type: "hitPoints",
-      flags: {
-        [MOD]: { hitDieReroll: { classId: disponible.classId, advancementId: disponible.advancementId, level: disponible.level, previous: anterior, result: nuevo } },
-        dnd5e: { roll: { type: "hitPoints" } }
-      }
-    });
-  } catch (error) {
-    console.warn(MOD + " | no se pudo publicar la tarjeta del reroll de PG", error);
-  }
-  try { await game.dice3d?.showForRoll?.(roll, game.user, true); }
-  catch (error) { console.warn(MOD + " | dados 3D del reroll de PG", error); }
+  return { className: clase.name, level: disponible.level, die: disponible.die, previous: anterior, result: nuevo,
+    hpDifference: diferencia, hpBefore: pgAntes, hpAfter: pgDespues, advancementId: disponible.advancementId };
+}
 
-  return { className: clase.name, level: disponible.level, die: disponible.die, previous: anterior, result: nuevo, hpDifference: diferencia, hpBefore: pgAntes, hpAfter: pgDespues };
+/**
+ * Repite un resultado guardado. Consume una Moneda Antigua antes de tirar y la
+ * devuelve si la tirada o el guardado fallan. Los Dados de Golpe de descanso no intervienen.
+ */
+export async function repetirDadoVidaGuardado(actor, key, { MOD = "ecos-frontera", soulCoins, gastarSoul, reembolsarSoul } = {}) {
+  if (actor?.type !== "character" || !(actor.isOwner || game.user?.isGM)) {
+    throw new Error("No tienes permiso para repetir dados de PG de este personaje.");
+  }
+  const disponible = listarDadosVidaRepetibles(actor).find(entry => entry.key === key);
+  if (!disponible) throw new Error("Ese resultado ya no está disponible para repetirlo. Actualiza la ficha y vuelve a elegir.");
+  if (typeof actor.rollClassHitPoints !== "function") throw new Error("No encuentro el método nativo de tirada de PG.");
+
+  let monedaGastada = false;
+  try {
+    await descontarSoul(actor, { soulCoins, gastarSoul });
+    monedaGastada = true;
+
+    const roll = await actor.rollClassHitPoints(
+      [...(actor.items ?? [])].find(item => (item.id ?? item._id) === disponible.classId),
+      { chatMessage: false, ecosSkipSoulHitDie: true }
+    );
+    const nuevo = Number(roll?.total);
+    if (!Number.isFinite(nuevo) || !Number.isInteger(nuevo) || nuevo < 1 || nuevo > Number(String(disponible.die).match(/\d+/)?.[0])) {
+      throw new Error("La repetición no produjo un resultado válido. Se conserva el dado original.");
+    }
+
+    const aplicado = await aplicarResultadoDadoVidaGuardado(actor, disponible, nuevo, { MOD });
+    monedaGastada = false; // El nuevo resultado ya quedó guardado.
+    try {
+      await roll.toMessage({
+        title: "Dado de PG repetido · " + aplicado.className + ": " + actor.name,
+        flavor: "Nivel " + aplicado.level + " de " + aplicado.className + ". Resultado anterior: " + aplicado.previous + "; nuevo resultado aplicado: " + aplicado.result + ". Coste: 1 Moneda Antigua.",
+        speaker: ChatMessage.getSpeaker({ actor }),
+        type: "hitPoints",
+        flags: {
+          [MOD]: { hitDieReroll: { classId: disponible.classId, advancementId: disponible.advancementId, level: disponible.level, previous: aplicado.previous, result: aplicado.result } },
+          dnd5e: { roll: { type: "hitPoints" } }
+        }
+      });
+    } catch (error) { console.warn(MOD + " | no se pudo publicar la tarjeta del reroll de PG", error); }
+    try { await game.dice3d?.showForRoll?.(roll, game.user, true); }
+    catch (error) { console.warn(MOD + " | dados 3D del reroll de PG", error); }
+    return { ...aplicado, monedasGastadas: 1 };
+  } catch (error) {
+    if (monedaGastada) {
+      try { await reembolsarSoulFallido(actor, { soulCoins, reembolsarSoul }); }
+      catch (refundError) { console.error(MOD + " | reembolso de Moneda Antigua", refundError); }
+    }
+    throw error;
+  }
+}
+
+/** Solo el DM puede escribir un resultado manual; no consume Monedas Antiguas. */
+export async function editarDadoVidaGuardado(actor, key, valor, { MOD = "ecos-frontera" } = {}) {
+  if (game.user?.isGM !== true) throw new Error("Solo el DM puede modificar directamente un resultado de dado de PG.");
+  if (actor?.type !== "character") throw new Error("Solo puedes editar dados de PG de un personaje.");
+  const disponible = listarDadosVidaRepetibles(actor).find(entry => entry.key === key);
+  if (!disponible) throw new Error("Ese resultado ya no está disponible. Actualiza la ficha y vuelve a elegir.");
+  const nuevo = Number(valor);
+  const resultado = await aplicarResultadoDadoVidaGuardado(actor, disponible, nuevo, { MOD });
+  if (!resultado.unchanged) {
+    try {
+      await ChatMessage.create({
+        content: `<p>El DM ajusta el dado de PG de <b>${escHitDie(actor.name)}</b>: ${escHitDie(resultado.className)}, nivel ${resultado.level}. Resultado anterior: <b>${resultado.previous}</b>; nuevo resultado: <b>${resultado.result}</b>. PG actuales: ${resultado.hpAfter}.</p>`,
+        speaker: ChatMessage.getSpeaker({ actor }),
+        flags: { [MOD]: { hitDieManualEdit: { classId: disponible.classId, advancementId: disponible.advancementId, level: disponible.level, previous: resultado.previous, result: resultado.result } } }
+      });
+    } catch (error) { console.warn(MOD + " | no se pudo publicar el ajuste manual del dado de PG", error); }
+  }
+  return resultado;
 }
 
 /** Abre el selector del resultado guardado que se va a sustituir. */
-export async function abrirSelectorRerollDadoVida(actor, MOD = "ecos-frontera") {
+export async function abrirSelectorRerollDadoVida(actor, MOD = "ecos-frontera", deps = {}) {
   const registros = listarDadosVidaRepetibles(actor);
   if (!registros.length) {
     ui.notifications?.info?.("No hay dados de PG numéricos guardados para repetir. Los valores Máximo y Promedio no son tiradas.");
     return null;
   }
-  const options = registros.map(entry =>
-    '<option value="' + escHitDie(entry.key) + '">' + escHitDie(entry.className) + " · nivel " + entry.level + " · " + escHitDie(entry.die) + " · resultado actual " + entry.result + "</option>"
-  ).join("");
+  const monedas = saldoSoul(actor, deps.soulCoins);
+  const esDM = game.user?.isGM === true;
+  const options = registros.map(entry => {
+    const caras = Number(String(entry.die).match(/\d+/)?.[0]);
+    return '<option value="' + escHitDie(entry.key) + '" data-current-result="' + entry.result + '" data-die-faces="' + caras + '">'
+      + escHitDie(entry.className) + " · nivel " + entry.level + " · " + escHitDie(entry.die) + " · resultado actual " + entry.result + "</option>";
+  }).join("");
+  const editar = esDM ? '<section class="ecos-hp-manual-edit"><h4>Corrección manual · Solo DM</h4>'
+    + '<label for="ecos-hp-manual-result">Nuevo resultado del dado</label>'
+    + '<input id="ecos-hp-manual-result" type="number" min="1" max="20" step="1" value="' + registros[0].result + '" data-ecos-hp-manual-result>'
+    + '<p class="notes">El DM puede corregir el valor guardado directamente. Se ajustan los PG actuales por la diferencia exacta, incluida Constitución. No cuesta Monedas Antiguas.</p>'
+    + '<button type="button" data-ecos-hp-manual-apply><i class="fa-solid fa-pen-to-square"></i> Guardar corrección</button></section>' : "";
   const dlg = new foundry.applications.api.DialogV2({
-    window: { title: "Repetir dado de PG · " + actor.name, icon: "fa-solid fa-dice" },
-    position: { width: 520 },
-    content: '<div class="ecos-hp-reroll-dialog">' +
-      "<p>Elige qué resultado de subida de nivel quieres sustituir. Cada opción corresponde a un nivel concreto de una clase.</p>" +
-      '<label for="ecos-hp-reroll-choice">Dado guardado</label>' +
-      '<select id="ecos-hp-reroll-choice" data-ecos-hp-reroll-choice>' + options + "</select>" +
-      '<p class="notes">Se conserva tu modificador de Constitución y se ajustan tus PG actuales por la diferencia exacta. No consume Monedas Antiguas ni afecta los Dados de Golpe de descanso.</p>' +
-      '<button type="button" data-ecos-hp-reroll-apply><i class="fa-solid fa-dice"></i> Repetir el dado seleccionado</button>' +
-    "</div>",
+    window: { title: (esDM ? "Repetir o editar dado de PG · " : "Repetir dado de PG · ") + actor.name, icon: "fa-solid fa-dice" },
+    position: { width: 540 },
+    content: '<div class="ecos-hp-reroll-dialog">'
+      + "<p>Elige qué resultado de subida de nivel quieres sustituir. Cada opción corresponde a un nivel concreto de una clase.</p>"
+      + '<label for="ecos-hp-reroll-choice">Dado guardado</label>'
+      + '<select id="ecos-hp-reroll-choice" data-ecos-hp-reroll-choice>' + options + "</select>"
+      + '<label class="ecos-hp-soul-cost"><input type="checkbox" data-ecos-hp-reroll-soul ' + (monedas > 0 ? "checked" : "") + ' ' + (monedas > 0 ? "" : "disabled") + '> Gastar 1 Moneda Antigua para repetir (disponibles: ' + monedas + ')</label>'
+      + '<p class="notes">Repetir cuesta 1 Moneda Antigua. Si el reroll o el guardado falla, la moneda se devuelve. Se conserva tu modificador de Constitución y se ajustan tus PG actuales. Los Dados de Golpe de descanso no se modifican.</p>'
+      + '<button type="button" data-ecos-hp-reroll-apply ' + (monedas > 0 ? "" : "disabled") + '><i class="fa-solid fa-dice"></i> Repetir el dado seleccionado</button>'
+      + editar
+      + "</div>",
     buttons: [{ action: "cerrar", label: "Cerrar", default: true }]
   });
   await dlg.render(true);
   const root = dlg.element?.[0] ?? dlg.element;
-  root?.addEventListener?.("click", async event => {
-    const button = event.target?.closest?.("[data-ecos-hp-reroll-apply]");
-    if (!button) return;
+  if (!root?.addEventListener) return dlg;
+
+  const selector = root.querySelector?.("[data-ecos-hp-reroll-choice]");
+  const inputManual = root.querySelector?.("[data-ecos-hp-manual-result]");
+  const actualizarLimites = () => {
+    const selected = selector?.selectedOptions?.[0] ?? selector?.options?.[selector.selectedIndex];
+    if (!selected || !inputManual) return;
+    const max = Number(selected.dataset?.dieFaces) || 20;
+    const actual = Number(selected.dataset?.currentResult) || 1;
+    inputManual.min = "1";
+    inputManual.max = String(max);
+    inputManual.value = String(actual);
+  };
+  selector?.addEventListener?.("change", actualizarLimites);
+
+  root.addEventListener("click", async event => {
+    const rerollButton = event.target?.closest?.("[data-ecos-hp-reroll-apply]");
+    const manualButton = event.target?.closest?.("[data-ecos-hp-manual-apply]");
+    if (!rerollButton && !manualButton) return;
     event.preventDefault();
     event.stopPropagation();
-    const choice = root.querySelector?.("[data-ecos-hp-reroll-choice]")?.value;
+    const choice = selector?.value;
     if (!choice) return;
-    button.disabled = true;
+
+    if (manualButton) {
+      if (!esDM) {
+        ui.notifications?.error?.("Solo el DM puede modificar directamente un dado de PG.");
+        return;
+      }
+      const value = Number(inputManual?.value);
+      manualButton.disabled = true;
+      try {
+        const result = await editarDadoVidaGuardado(actor, choice, value, { MOD });
+        ui.notifications?.info?.(result.unchanged
+          ? "El resultado ya tenía ese valor; no se realizaron cambios."
+          : result.className + ", nivel " + result.level + ": " + result.previous + " → " + result.result + ". PG actuales: " + result.hpAfter + ".");
+        await dlg.close();
+      } catch (error) {
+        console.error(MOD + " | corrección manual de dado de PG", error);
+        ui.notifications?.error?.(error.message || "No se pudo modificar el dado de PG.");
+        manualButton.disabled = false;
+      }
+      return;
+    }
+
+    const pago = root.querySelector?.("[data-ecos-hp-reroll-soul]");
+    if (!pago?.checked) {
+      ui.notifications?.warn?.("Marca «Gastar 1 Moneda Antigua» para repetir el dado.");
+      return;
+    }
+    if (saldoSoul(actor, deps.soulCoins) < 1) {
+      ui.notifications?.warn?.("No tienes Monedas Antiguas para repetir este dado.");
+      return;
+    }
+    rerollButton.disabled = true;
     try {
-      const result = await repetirDadoVidaGuardado(actor, choice, { MOD });
-      ui.notifications?.info?.(result.className + ", nivel " + result.level + ": " + result.previous + " → " + result.result + ". PG actuales: " + result.hpAfter + ".");
+      const result = await repetirDadoVidaGuardado(actor, choice, { MOD, ...deps });
+      ui.notifications?.info?.(result.className + ", nivel " + result.level + ": " + result.previous + " → " + result.result + ". Coste: 1 Moneda Antigua. PG actuales: " + result.hpAfter + ".");
       await dlg.close();
     } catch (error) {
       console.error(MOD + " | selector de reroll de dado de vida", error);
       ui.notifications?.error?.(error.message || "No se pudo repetir el dado de PG.");
-      button.disabled = false;
+      rerollButton.disabled = false;
     }
   });
+  actualizarLimites();
   return dlg;
 }
 
 /** Coloca el botón en la cabecera del bloque de PG, junto al máximo que muestra la ficha. */
-export function ponerBotonRerollDadoVida({ app, MOD = "ecos-frontera" } = {}) {
+export function ponerBotonRerollDadoVida({ app, MOD = "ecos-frontera", soulCoins, gastarSoul, reembolsarSoul } = {}) {
   const actor = app?.document ?? app?.actor;
   if (!actor || actor.type !== "character" || !(actor.isOwner || game.user?.isGM)) return false;
   const root = app?.element?.querySelector ? app.element : app?.element?.[0];
@@ -441,19 +578,23 @@ export function ponerBotonRerollDadoVida({ app, MOD = "ecos-frontera" } = {}) {
     button = document.createElement("button");
     button.type = "button";
     button.className = "ecos-hp-reroll-button";
-    button.innerHTML = '<i class="fa-solid fa-dice" aria-hidden="true"></i> Repetir dado de PG';
+    button.innerHTML = game.user?.isGM === true
+      ? '<i class="fa-solid fa-dice" aria-hidden="true"></i> Repetir / editar dado de PG'
+      : '<i class="fa-solid fa-dice" aria-hidden="true"></i> Repetir dado de PG';
     button.addEventListener("click", async event => {
       event.preventDefault();
       event.stopPropagation();
       button.disabled = true;
-      try { await abrirSelectorRerollDadoVida(actor, MOD); }
+      try { await abrirSelectorRerollDadoVida(actor, MOD, { soulCoins, gastarSoul, reembolsarSoul }); }
       catch (error) {
         console.error(MOD + " | botón de reroll de PG", error);
         ui.notifications?.error?.("No se pudo abrir el selector de dados de PG.");
       } finally { button.disabled = false; }
     });
   }
-  button.dataset.tooltip = "Repite un resultado numérico ya guardado al subir de nivel. Elige la clase y el nivel; no consume Monedas Antiguas.";
+  button.dataset.tooltip = game.user?.isGM === true
+    ? "Puedes repetir un resultado (cuesta 1 Moneda Antigua) o corregir su valor manualmente. La edición manual solo está disponible para el DM."
+    : "Repite un resultado numérico guardado al subir de nivel. Cuesta 1 Moneda Antigua; si falla el guardado, la moneda se devuelve.";
   if (button.parentElement !== label) label.append(button);
   return true;
 }

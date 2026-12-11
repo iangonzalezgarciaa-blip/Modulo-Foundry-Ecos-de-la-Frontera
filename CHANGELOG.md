@@ -1,3 +1,10 @@
+## 3.92.51 — 2026-12-11
+
+- **Dados de PG guardados:** repetir un resultado numérico de subida de nivel cuesta 1 Moneda Antigua. La moneda se devuelve si la tirada o el guardado no se completan; la repetición conserva el resultado original ante error.
+- **Corrección manual del DM:** el DM puede editar directamente un resultado guardado entre 1 y las caras del dado. La ficha ajusta los PG actuales por la diferencia exacta, incluida Constitución, sin consumir moneda.
+- **Protección del registro:** se mantiene la comprobación de selección obsoleta, la escritura nativa de dnd5e 6 por ID y la reversión del avance si falla la actualización de PG.
+- Los Dados de Golpe usados en Descansos no cambian; el coste solo afecta a repetir una tirada de nivel ya guardada.
+
 ## 3.92.50 — 2026-12-11
 
 - **Talento innato en trece ramas:** el Despertar registra un d20 por rama, incluso si está cerrada. Un 1 natural equivale a 0 y bloquea el progreso; las fichas anteriores se migran a 10/20 sin repetir tiradas ni alterar compras.
