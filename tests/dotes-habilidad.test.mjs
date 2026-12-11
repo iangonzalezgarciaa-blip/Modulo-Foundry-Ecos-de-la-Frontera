@@ -1,0 +1,63 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  ID_MEDICINA_NATURAL_PF2E, ID_ESQUIVA_AGIL_PF2E,
+  tieneDotePF2e, puedeUsarMedicinaNatural, habilidadesTratamiento,
+  habilidadTratamientoPredeterminada, actorEncumbrado, puedeEsquivaAgil,
+  acConEsquivaAgil
+} from "../scripts/dotes-habilidad.js";
+
+const MOD = "ecos-frontera";
+function actor({ feats = [], med = 0, nat = 0, hp = 20, statuses = [], encumbrance = null } = {}) {
+  return {
+    items: feats.map(id => ({ type: "feat", flags: { [MOD]: { pf2e: { id } } } })),
+    system: {
+      skills: { med: { value: med, mod: med * 3 }, nat: { value: nat, mod: nat * 3 } },
+      attributes: { hp: { value: hp }, ...(encumbrance ? { encumbrance } : {}) }
+    },
+    statuses: new Set(statuses)
+  };
+}
+
+test("Medicina natural solo habilita Naturaleza si la dote y el entrenamiento existen", () => {
+  const completo = actor({ feats: [ID_MEDICINA_NATURAL_PF2E], nat: 1 });
+  assert.equal(tieneDotePF2e(completo, ID_MEDICINA_NATURAL_PF2E), true);
+  assert.equal(puedeUsarMedicinaNatural(completo), true);
+  assert.deepEqual(habilidadesTratamiento(completo), ["nat"]);
+
+  const sinEntrenamiento = actor({ feats: [ID_MEDICINA_NATURAL_PF2E] });
+  assert.equal(puedeUsarMedicinaNatural(sinEntrenamiento), false);
+  assert.deepEqual(habilidadesTratamiento(sinEntrenamiento), []);
+});
+
+test("Medicina natural no reemplaza Medicina: ofrece ambas opciones cuando corresponden", () => {
+  const ambos = actor({ feats: [ID_MEDICINA_NATURAL_PF2E], med: 1, nat: 2 });
+  assert.deepEqual(habilidadesTratamiento(ambos), ["med", "nat"]);
+  assert.equal(habilidadTratamientoPredeterminada(ambos, ["med", "nat"]), "nat");
+  assert.deepEqual(habilidadesTratamiento(actor({ med: 1 })), ["med"]);
+  assert.deepEqual(habilidadesTratamiento(actor(), { kit: true }), ["med"]);
+  assert.deepEqual(habilidadesTratamiento(actor(), { nessa: true }), ["med"]);
+});
+
+test("Esquiva ágil requiere la dote, no estar encumbrado y tener Reacción disponible", () => {
+  const listo = actor({ feats: [ID_ESQUIVA_AGIL_PF2E] });
+  assert.equal(tieneDotePF2e(listo, ID_ESQUIVA_AGIL_PF2E), true);
+  assert.equal(puedeEsquivaAgil(listo), true);
+  assert.equal(puedeEsquivaAgil(listo, { reaccion: true }), false);
+  assert.equal(puedeEsquivaAgil(actor()), false);
+  assert.equal(puedeEsquivaAgil(actor({ feats: [ID_ESQUIVA_AGIL_PF2E], statuses: ["surprised"] })), false);
+  assert.equal(puedeEsquivaAgil(actor({ feats: [ID_ESQUIVA_AGIL_PF2E], hp: 0 })), false);
+});
+
+test("Esquiva ágil aplica el +2 solo al cálculo de CA de la tirada disparadora", () => {
+  assert.equal(acConEsquivaAgil(17), 19);
+  assert.equal(acConEsquivaAgil(17, 3), 20);
+  assert.equal(acConEsquivaAgil(null), null);
+  assert.equal(acConEsquivaAgil(17, 0), null);
+});
+
+test("el requisito de no estar encumbrado detecta estado y sobrecarga", () => {
+  assert.equal(actorEncumbrado(actor({ statuses: ["encumbered"] })), true);
+  assert.equal(actorEncumbrado(actor({ encumbrance: { value: 101, max: 100 } })), true);
+  assert.equal(actorEncumbrado(actor({ encumbrance: { value: 90, max: 100 } })), false);
+});
