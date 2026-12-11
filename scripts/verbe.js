@@ -1311,10 +1311,12 @@ export function datosItem(actor, tec) {
   }
   // Los estados de naturaleza llevan su mecánica, y con afinidad Entrenada duran el doble.
   const doble = afinidadDe(actor, inf || meta.nat) >= 2;
+  const corazonAgua = dotesActivas(actor).includes("corazon-agua");
   if (meta.shinobi && sistema.velocidad(actor).pies) for (const ef of data.effects ?? []) for (const c of ef.changes ?? []) if (/^system\.attributes\.movement\./.test(c.key) && Number.isFinite(Number(c.value))) c.value = String(Number(c.value) / 0.3);
   data.effects = (data.effects ?? []).map(ef => {
     if (!ESTADOS[ef.statuses?.[0]]) return ef;
-    const normal = efectoEstado(ef.statuses[0], ef._id, doble);
+    const dobleEfecto = doble || (corazonAgua && ef.statuses?.includes("empapado"));
+    const normal = efectoEstado(ef.statuses[0], ef._id, dobleEfecto);
     if (meta.universal && ef.duration?.seconds) normal.duration = { ...ef.duration, seconds: ef.duration.seconds * (doble ? 2 : 1) };
     return normal;
   });
@@ -2617,7 +2619,9 @@ async function subirAfinidadInterno(actor, nat, { aprobado = false } = {}) {
   if (nivelDe(actor) < nivelMin) return rechazar(`Pide nivel ${nivelMin}.`, "warn");
   const { libres } = trazos(actor);
   if (libres < costo) return rechazar(`Cuesta ${costo} Trazos y tiene ${libres}.`, "warn");
-  if (!game.user.isGM) return pedirAlDM(actor, "afinidad", { nat }, `afinidad ${a === 1 ? "Entrenada" : "Maestra"} en ${NATS[nat]}`, `Pide un maestro de ${NATS[nat]}. Cuesta ${costo} Trazos.`);
+  // Afinidad natural permite entrenar sin maestro solo la primera subida de la naturaleza de nacimiento.
+  const sinMaestro = a === 1 && nat === naturalezaPropia(actor) && dotesActivas(actor).includes("afinidad-natural");
+  if (!game.user.isGM && !sinMaestro) return pedirAlDM(actor, "afinidad", { nat }, `afinidad ${a === 1 ? "Entrenada" : "Maestra"} en ${NATS[nat]}`, `Pide un maestro de ${NATS[nat]}. Cuesta ${costo} Trazos.`);
   const texto = `Afinidad ${NATS[nat]} ${a === 1 ? "Entrenada" : "Maestra"} (${costo} Trazos)`;
   await guardar(actor, { afinidad: { [nat]: a + 1 }, gastados: (Number(e.gastados) || 0) + costo, historial: hist(e, texto),
     compras: compra(e, "afinidad", { nat, a: a + 1 }, costo, texto) });
@@ -4774,7 +4778,10 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
     }).join("");
     const af = [...natsDe(a)].map(n => {
       const v = Number(e.afinidad?.[n]) || 1;
-      return `<li><b>${NATS[n] ?? n}</b>: ${["", "Despierta", "Entrenada", "Maestra"][v]} ${v < 3 ? `<button type="button" data-action="afinidad" data-nat="${n}" data-tooltip="${v === 1 ? "+1 dado a sus técnicas e infusiones, y sus estados duran el doble" : "+2 dados en vez de +1, y quien falla contra ella no resiste su daño"}">Subir a ${v === 1 ? "Entrenada" : "Maestra"} · ${v === 1 ? 2 : 4} Trazos (nivel ${v === 1 ? 5 : 11}, pide un maestro)</button>` : ""}</li>`;
+      const sinMaestro = v === 1 && n === naturalezaPropia(a) && dotesActivas(a).includes("afinidad-natural");
+      const detalle = v === 1 ? `+1 dado a sus técnicas e infusiones, y sus estados duran el doble${sinMaestro ? "; Afinidad natural permite esta subida sin maestro" : ""}` : "+2 dados en vez de +1, y quien falla contra ella no resiste su daño";
+      const requisito = sinMaestro ? "sin maestro por Afinidad natural" : "pide un maestro";
+      return `<li><b>${NATS[n] ?? n}</b>: ${["", "Despierta", "Entrenada", "Maestra"][v]} ${v < 3 ? `<button type="button" data-action="afinidad" data-nat="${n}" data-tooltip="${escH(detalle)}">Subir a ${v === 1 ? "Entrenada" : "Maestra"} · ${v === 1 ? 2 : 4} Trazos (nivel ${v === 1 ? 5 : 11}, ${requisito})</button>` : ""}</li>`;
     }).join("");
     const ctl = sistema.control(a);
     const cerr = Number(e.cerrojos) || 0;
