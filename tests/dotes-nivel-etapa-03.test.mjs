@@ -137,5 +137,7 @@ test("los cuatro feats generales aparecen en el hueco general, sin convertir el 
     const evaluacion = evaluarDote(feat, { cat: "general", nivel: 11 }, contexto);
     assert.equal(evaluacion.fuera, false, feat.id);
   }
-  assert.equal(evaluarDote(porId("presa-de-coloso"), { cat: "general", nivel: 11 }, contexto).fuera, true);
+  assert.equal(evaluarDote(porId("presa-de-coloso"), { cat: "general", nivel: 11 }, contexto).fuera, false);
+  const deClase = { id:"feat-clase-prueba", categoria:"class", clase:["fighter"], nivel:1, req:{} };
+  assert.equal(evaluarDote(deClase, { cat:"general", nivel:11 }, contexto).fuera, true);
 });

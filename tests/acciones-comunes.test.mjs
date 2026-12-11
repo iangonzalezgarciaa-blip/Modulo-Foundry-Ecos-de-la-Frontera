@@ -94,7 +94,7 @@ test('3.85 · crecen solo las acciones adicionales y las reacciones, con efectos
 });
 
 test('3.81 · el repertorio universal sube de versión para migrar también las hojas antiguas', () => {
-  assert.equal(VERSION_ACCIONES, 11);
+  assert.equal(VERSION_ACCIONES, 12);
 });
 
 test('3.94 · compatibilidad de Titan Wrestler heredado: solo Grapple y Shove', () => {
