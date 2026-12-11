@@ -25,7 +25,8 @@ test("la cuadrícula cuadrada distingue frente, flanco y espalda", () => {
   assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 22.4 }), "flanco");
   assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 22.6 }), "frente");
   assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 337.5 }), "espalda");
-  assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 337.4 }), "flanco");
+  assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 337.4 }), "espalda");
+  assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 337.6 }), "flanco");
   assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 0 }), "flanco");
   assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 180 }), "flanco");
   assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 270 }), "espalda");
