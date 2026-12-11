@@ -139,57 +139,58 @@ function dibujar(token) {
   try {
     const enabled = game.settings.get(MOD, "orientacionCombate") !== false
       && game.settings.get(MOD, "marcasOrientacion") !== false;
-    let c = token.ecosOrientacion;
-    if (!enabled || !token.visible || !token.document) {
-      if (c && !c.destroyed) c.visible = false;
+    let g = token.ecosOrientacion;
+    if (!enabled || !token.visible || !token.document || !canvas?.tokens) {
+      if (g && !g.destroyed) g.visible = false;
       return;
     }
-    if (!c || c.destroyed) {
-      c = new PIXI.Container();
-      c.interactive = false;
-      if ("eventMode" in c) c.eventMode = "none";
-      c.name = "Ecos · orientación";
-      c.graphics = new PIXI.Graphics();
-      c.addChild(c.graphics);
-      token.addChild(c);
-      token.ecosOrientacion = c;
+    if (!g || g.destroyed) {
+      g = new PIXI.Graphics();
+      g.eventMode = "none";
+      g.interactive = false;
+      g.name = "Ecos · orientación";
+      // Gráfico hermano del token: el lockRotation no arrastra ni duplica su rotación.
+      const parent = token.parent ?? canvas.tokens;
+      const index = parent.getChildIndex?.(token);
+      if (Number.isInteger(index) && parent.addChildAt) parent.addChildAt(g, index + 1);
+      else parent.addChild(g);
+      token.ecosOrientacion = g;
+    } else if (g.parent !== (token.parent ?? canvas.tokens)) {
+      g.parent?.removeChild?.(g);
+      const parent = token.parent ?? canvas.tokens, index = parent.getChildIndex?.(token);
+      if (Number.isInteger(index) && parent.addChildAt) parent.addChildAt(g, index + 1);
+      else parent.addChild(g);
     }
-    const g = c.graphics, cx = token.w / 2, cy = token.h / 2;
-    // El giro del contorno debe pivotar sobre el centro del token, no sobre su esquina superior.
-    c.pivot.set(cx, cy);
-    c.position.set(cx, cy);
+    const cx = token.x + token.w / 2, cy = token.y + token.h / 2;
     const r = Math.min(token.w, token.h) / 2 + 3;
     const hex = !!(canvas.grid?.isHexagonal || canvas.grid?.grid?.isHexagonal);
-    const half = (hex ? 30 : 45) * Math.PI / 180, front = Math.PI / 2;
+    const half = (hex ? 30 : 45) * Math.PI / 180;
+    const front = (90 + (Number(token.document.rotation) || 0)) * Math.PI / 180;
     g.clear();
     const arc = (a, b, color, alpha) => {
       g.lineStyle(1.35, color, alpha);
       g.arc(cx, cy, r, a, b);
     };
-    // Frente (una dirección hex / tres cuadradas), dos flancos y espalda. Solo borde, sin conos.
+    // Frente, flancos y espalda: trazos perimetrales discretos, sin conos.
     arc(front - half, front + half, 0x62c9c5, 0.40);
     arc(front + half, front + Math.PI - half, 0xc5b178, 0.26);
     arc(front + Math.PI - half, front + Math.PI + half, 0xd77b79, 0.36);
     const leftStart = front + Math.PI + half, leftEnd = front + 2 * Math.PI - half;
-    if (leftStart < 2 * Math.PI) arc(leftStart, Math.min(leftEnd, 2 * Math.PI), 0xc5b178, 0.26);
-    if (leftEnd > 2 * Math.PI) arc(0, leftEnd - 2 * Math.PI, 0xc5b178, 0.26);
+    if (leftEnd - leftStart > 0) arc(leftStart, leftEnd, 0xc5b178, 0.26);
     g.lineStyle(1.6, 0x75d5d0, 0.43);
-    g.moveTo(cx, cy + r - 4);
-    g.lineTo(cx, cy + r + 2);
-    const rotation = (Number(token.document.rotation) || 0) * Math.PI / 180;
-    c.rotation = token.document.lockRotation ? rotation : rotation - (Number(token.rotation) || 0);
-    c.visible = true;
+    g.moveTo(cx + Math.cos(front) * (r - 4), cy + Math.sin(front) * (r - 4));
+    g.lineTo(cx + Math.cos(front) * (r + 2), cy + Math.sin(front) * (r + 2));
+    g.visible = true;
   } catch (error) { console.debug(`${MOD} | marcas de orientación`, error); }
 }
 function quitarDibujo(token) {
-  const c = token?.ecosOrientacion;
-  if (c && !c.destroyed) {
-    c.parent?.removeChild?.(c);
-    c.destroy?.();
+  const g = token?.ecosOrientacion;
+  if (g && !g.destroyed) {
+    g.parent?.removeChild?.(g);
+    g.destroy?.();
   }
   if (token) token.ecosOrientacion = null;
 }
-
 const OBJETIVOS_PERMITIDOS = new Set();
 const lista = x => Array.from(x?.contents ?? x ?? []);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
