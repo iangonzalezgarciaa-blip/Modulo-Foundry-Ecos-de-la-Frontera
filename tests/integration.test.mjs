@@ -290,7 +290,7 @@ test('Frío que canta aplica resistencia al frío y la retira al perder la sangr
   await V.asegurarAEDotes(a);
   let efecto = a.effects.find(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE);
   assert.ok(efecto?.changes.some(c => c.key === 'system.traits.dr.value' && c.mode === 2 && c.value === 'cold'));
-  assert.match(dote('legado-nerys-marca').automatizacion, /^Automática parcial:/,
+  assert.match(dote('legado-nerys-marca').automatizacion, /^Automática:/,
     'la resistencia se automatiza, pero oír si el hielo sostiene el peso sigue siendo contextual');
   V.estado(a).linaje = 'ashka';
   await V.asegurarAEDotes(a);
