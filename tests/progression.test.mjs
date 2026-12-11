@@ -462,7 +462,7 @@ test('Alas concede vuelo igual a la velocidad caminando dinámica sin reducir ot
   const d=dote(id);
   assert.ok(d,'Ashka conserva el último escalón de Aves');
   assert.equal(d.nombre,'Alas');
-  assert.deepEqual(d.efecto.ae,[['system.attributes.movement.fly',5,'@attributes.movement.walk']],
+  assert.deepEqual(d.efecto.ae,[['system.attributes.movement.fly',4,'@attributes.movement.walk']],
     'usa la fórmula dinámica oficial de dnd5e, no una velocidad fija');
 
   const a=actor(13,{linaje:'ashka',fuerza:'plena',dotes:[marca,...anteriores,id]});
@@ -474,7 +474,7 @@ test('Alas concede vuelo igual a la velocidad caminando dinámica sin reducir ot
   let agregado=a.effects.find(e=>e.getFlag('ecos-frontera','verbe')?.dotesAE);
   let vuelo=agregado?.changes.find(c=>c.key==='system.attributes.movement.fly');
   assert.ok(vuelo,'se aplica el efecto de vuelo pasivo');
-  assert.equal(Number(vuelo.mode),5,'usa Upgrade');
+  assert.equal(Number(vuelo.mode),4,'usa Upgrade; mode 5 sería Override');
   assert.equal(vuelo.value,'@attributes.movement.walk','la velocidad se resuelve desde el movimiento caminando actual');
   assert.equal(agregado.changes.some(c=>/hover/i.test(c.key)),false,'no inventa vuelo estacionario');
 
@@ -547,7 +547,7 @@ test('Pulmón de marea concede nado dinámico igual a caminar y mantiene manual 
   assert.ok(d,'Thalos conserva Pulmón de marea');
   assert.equal(d.nombre,'Pulmón de marea');
   assert.equal(d.efecto.parcial,true);
-  assert.deepEqual(d.efecto.ae,[['system.attributes.movement.swim',5,'@attributes.movement.walk']]);
+  assert.deepEqual(d.efecto.ae,[['system.attributes.movement.swim',4,'@attributes.movement.walk']]);
   assert.match(d.automatizacion,/Automática parcial/);
   assert.match(d.automatizacion,/Respirar bajo el agua sigue siendo una facultad manual/);
 
@@ -567,7 +567,7 @@ test('Pulmón de marea concede nado dinámico igual a caminar y mantiene manual 
     assert.ok(agregado,linaje+': el efecto heredado se agrega a la ficha');
     const nado=agregado.changes.find(x=>x.key==='system.attributes.movement.swim');
     assert.ok(nado,linaje+': la velocidad de nado está presente');
-    assert.equal(Number(nado.mode),5,'Upgrade no reduce una velocidad de nado superior');
+    assert.equal(Number(nado.mode),4,'Upgrade no reduce una velocidad de nado superior');
     assert.equal(nado.value,'@attributes.movement.walk','el nado sigue el movimiento caminando actual');
     assert.ok(a.effects.includes(externo),'el agregador conserva la fuente externa de nado');
 
