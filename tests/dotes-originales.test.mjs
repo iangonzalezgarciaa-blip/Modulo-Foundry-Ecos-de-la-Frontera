@@ -5,10 +5,11 @@ import { evaluarDote } from "../scripts/dotes-nivel.js";
 
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-originales.json", import.meta.url), "utf8"));
 
-test("la etapa 1 contiene cuatro feats originales de D&D y sus documentos Foundry", () => {
+test("las etapas 1 y 2 contienen 34 feats originales de D&D y sus documentos Foundry", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.etapa, 1);
-  assert.equal(catalog.dotes.length, 4);
+  assert.equal(catalog.version, 2);
+  assert.equal(catalog.etapa, 2);
+  assert.equal(catalog.dotes.length, 34);
   const ids = catalog.dotes.map(feat => feat.id);
   assert.equal(new Set(ids).size, ids.length);
   for (const feat of catalog.dotes) {
