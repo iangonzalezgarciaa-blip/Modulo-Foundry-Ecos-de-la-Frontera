@@ -75,6 +75,56 @@ El catálogo acumulado contiene 34 feats originales: los cuatro de la etapa 1 y 
 - Susurros de la hojarasca no equivale a *Hablar con las plantas*: la información depende de la percepción limitada del organismo.
 - Primeros auxilios tácticos no usa grados de éxito. Una prueba de habilidad de D&D solo tiene éxito si iguala o supera la CD. Un 1 o 20 natural no cambia automáticamente el resultado de una prueba de habilidad. No trata Herida No Tratada, Malherido ni Secuelas.
 
+
+
+## Etapa 3 · 30 feats originales adicionales
+
+La tercera etapa incorpora otros 30 diseños originales: **26 dotes de habilidad y 4 generales**. El catálogo jugable pasa a **64 feats D&D 5e**. Cada entrada es una redacción nueva; las fuentes PF2 sirven solo para detectar un concepto de diseño, nunca para copiar texto, identificadores o estructuras.
+
+| Feat original | Nivel | Efecto de D&D 5e |
+|---|---:|---|
+| **Presa de coloso** | 4 | Amplía a dos categorías el límite de tamaño para apresar o empujar mediante la acción de Ataque. |
+| **Dominio de colosos** | 8 | Exige Presa de coloso y Pericia en Atletismo; amplía ese límite a tres categorías. |
+| **Protocolo antitóxico** | 4 | Tras una prueba exitosa de Medicina al tratar un veneno, el objetivo suma el bonificador de competencia del sanador a su próxima salvación de Constitución contra ese veneno. |
+| **Resistencia antitóxica** | 8 | Exige Protocolo antitóxico y Pericia en Medicina; añade +2 a la salvación posterior tras un tratamiento exitoso. |
+| **Intérprete acrobático** | 1 | Permite usar Acrobacias para actuaciones centradas en proezas físicas. |
+| **Tácticas de emboscada** | 4 | Tras 10 minutos de preparación, un grupo oculto obtiene ventaja en su primera iniciativa. |
+| **Disfraz de reserva** | 1 | Facilita adoptar una identidad ya preparada, sin crear ilusiones ni documentos. |
+| **Comentario oportuno** | 1 | Crea una distracción social para facilitar una prueba de Sigilo de un aliado. |
+| **Planificador de batallas** | 4 | Un plan previo concede el bonificador de competencia a iniciativa de un grupo limitado. |
+| **Ojo biográfico** | 4 | Una conversación permite deducir un dato observable y no secreto sobre una persona. |
+| **Trepador de combate** | 4 | Reacción para sumar competencia a una prueba destinada a evitar una caída mientras trepas. |
+| **Confabulador** | 4 | Una vez por Descanso Largo permite reformular una explicación social con ventaja en una nueva prueba de Engaño. |
+| **Contactos del submundo** | 4 | Busca un contacto clandestino en un asentamiento; el DM define precio, riesgo y disponibilidad. |
+| **Falsa devoción** | 1 | Permite usar Religión en vez de Engaño al representar una fe que conoces. |
+| **Indagación discreta** | 1 | Una conversación cuidadosa concede ventaja en una prueba de investigación social. |
+| **Interpretación distractora** | 4 | Una actuación crea una oportunidad limitada para que aliados crucen una zona con Sigilo. |
+| **Conocimiento incierto** | 1 | Tras fallar Arcanos, el DM ofrece una pista plausible que se marca como no verificada. |
+| **Palabras de aliento** | 4 | Acción para conceder PG temporales a un aliado, una vez por Descanso Corto. |
+| **Impresión colectiva** | 4 | Extiende una prueba de Persuasión a un grupo, comparando la CD de cada objetivo por separado. |
+| **Intimidación colectiva** | 4 | Aplica una prueba de Intimidación a varios objetivos sin imponer la condición Asustado. |
+| **Confraternizador** | 1 | Facilita reunir rumores públicos tras convivir en un asentamiento. |
+| **Herramienta improvisada** | 1 | Permite resolver una manipulación sencilla con materiales comunes, sin conceder competencia con herramientas. |
+| **Inoculación de campaña** | 4 | Con Medicina y kit concede ventaja en la próxima salvación contra una enfermedad no mágica específica. |
+| **Ojos de la ciudad** | 4 | Busca pistas públicas recientes sobre el paso de una persona conocida en un asentamiento. |
+| **Ojo para cantidades** | 1 | Estima cantidades de objetos que se ven claramente. |
+| **Mirada intimidante** | 1 | Permite amenazar de forma no verbal a una criatura que te vea, aunque no compartáis idioma. |
+| **Presencia intimidante** | 4 | Una demostración física concede competencia adicional a una prueba posterior de Intimidación. |
+| **Trepador líder** | 4 | Ayuda a aliados a escalar la misma ruta, concediendo ventaja en una prueba de Atletismo. |
+| **Dado fiable** | 4 | Una vez por Descanso Largo puede fijar en 10 una prueba de Investigación antes de tirar. |
+| **Explorador de rutas** | 1 | Preparación breve concede ventaja a una prueba de Supervivencia para evitar perderse. |
+
+### Cadenas nuevas de prerrequisitos y migración
+
+- **Presa de coloso → Dominio de colosos.** La base amplía a dos categorías de tamaño únicamente las maniobras de D&D **apresar** y **empujar**. La avanzada exige el feat base, Fuerza 15 y Pericia en Atletismo; amplía el límite a tres categorías. No se trasladan Desarmar, Zancadilla ni Reposicionar como acciones universales de D&D.
+- **Protocolo antitóxico → Resistencia antitóxica.** La base usa una prueba binaria de Sabiduría (Medicina); si tiene éxito, aplica el bonificador de competencia del sanador a la siguiente salvación de Constitución del paciente contra ese veneno. La avanzada exige el feat base y Pericia en Medicina; añade +2 a ese mismo bono. No usa éxitos críticos, fallos críticos ni la regla de ±10.
+
+Los Items PF2e antiguos que representaban «Luchador titánico» se migran primero a **Presa de coloso**. Si el personaje tenía Pericia en Atletismo, el DM puede conceder **Dominio de colosos** para conservar la capacidad ampliada. «Recuperación robusta» se sustituye por **Protocolo antitóxico** más **Resistencia antitóxica**; los personajes que ya tenían el Item antiguo deben recibir el feat base además de la avanzada al migrar. No se borran Items antiguos hasta completar una migración reversible de fichas.
+
+### Límite explícito del subsistema de venenos
+
+El tratamiento de venenos del feat se resuelve con éxito/fallo de D&D, sin mejorar grados ni penalizar un 1 natural. La progresión por etapas y cuatro resultados del veneno continúa siendo una **regla casera de campaña de Ecos**, separada del catálogo de feats y de las reglas básicas de D&D 5e. No se declara que ese subsistema completo sea regla oficial de D&D.
+
 ## Integración y publicación
 
 El catálogo está versionado en `data/dotes-dnd5e-originales.json`, dentro del repositorio y del paquete del módulo. Foundry debe leer este archivo incluido en el módulo; no se debe pedir al DM que exporte, coloque o suba JSON desde su carpeta local. GitHub Actions valida esquema, identificadores, requisitos, acciones y términos prohibidos. La publicación de una nueva versión en `main` activa el Release de GitHub y el actualizador nativo de Foundry.

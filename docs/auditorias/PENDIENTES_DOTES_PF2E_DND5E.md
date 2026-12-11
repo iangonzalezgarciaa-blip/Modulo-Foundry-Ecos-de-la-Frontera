@@ -106,3 +106,18 @@ El catálogo original de 34 feats D&D ya no carga feats PF2e como opciones jugab
 La primera etapa ya ofrece equivalentes D&D originales para dos prioridades conocidas: **Esquiva ágil → Desvío instintivo** y **Battle Medicine → Primeros auxilios tácticos**. Todavía requieren auditoría individual opciones como **Luchador titánico** y **Recuperación robusta**; no se consideran certificadas solo porque exista código del importador antiguo. La siguiente tanda debe incluir el diseño D&D, los prerrequisitos originales que resulten necesarios, las pruebas y el plan de migración de fichas.
 
 El catálogo fuente online elimina la dependencia del disco local del DM, pero no convierte automáticamente un Item PF2e preexistente en un Item D&D. Esa migración es una tarea separada, explícita y reversible.
+
+
+## Etapa 3 · 11-12-2026
+
+Se amplía el catálogo jugable a **64 feats D&D 5e originales**, tras añadir 30 diseños de habilidad/general. Las entradas principales incluyen nuevas herramientas sociales, de exploración, investigación, liderazgo y preparación, además de dos cadenas de prerrequisitos.
+
+**Migración de Luchador titánico:**
+- **Presa de coloso** (Fuerza 13, Atletismo competente) permite apresar o empujar criaturas hasta dos categorías de tamaño mayores.
+- **Dominio de colosos** (Fuerza 15, Pericia en Atletismo y Presa de coloso) permite llegar a tres categorías. Solo modifica las acciones D&D Grapple/Shove; no habilita Desarmar, Zancadilla ni Reposicionar.
+
+**Migración de Recuperación robusta:**
+- **Protocolo antitóxico** (Constitución 13, Medicina competente y kit con una carga) sustituye el bono normal de +2 a la siguiente salvación contra el veneno por el bonificador de competencia del sanador, tras una prueba de Medicina exitosa.
+- **Resistencia antitóxica** (Constitución 13, Pericia en Medicina y Protocolo antitóxico) añade +2 a esa salvación. El motor ya no aplica éxitos críticos, fallos críticos ni penalización por un 1 natural al tratamiento; utiliza una prueba binaria D&D.
+
+La antigua dote se reconoce temporalmente para compatibilidad heredada. Al migrar fichas se otorga la nueva base y la avanzada según corresponda; no se borran Items antiguos hasta verificar una migración reversible. El veneno por etapas permanece señalado como regla casera de campaña, separada de los feats originales.
