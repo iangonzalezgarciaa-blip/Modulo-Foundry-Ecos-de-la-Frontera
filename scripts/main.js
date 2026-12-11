@@ -23,7 +23,6 @@
 
 import "./mesa-propio.js";
 import "./turno-tracker.js";
-import "./orientacion-combate.js";
 import "./verbe-334.js";
 import "./accion-estandar.js";
 import "./reliquias-almacen.js";
@@ -40,6 +39,7 @@ import "./traducir-fichas.js";
 import "./sucesos-dia.js";
 import "./relojes-faccion.js";
 import "./token-vista.js";
+import "./orientacion-token.js";
 import "./viajes.js";
 import "./balance-encuentro.js";
 import "./unidades-combate.js";

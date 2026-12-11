@@ -1,0 +1,69 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  normalizarAngulo, diferenciaAngular, zonaPorAngulo, zonaEntreTokens,
+  penalizacionPorZona, aplicarPenalizacionOrientacion, fijarObjetivo
+} from "../scripts/orientacion-token.js";
+
+const grid = { size: 100, sizeX: 100, sizeY: 100, distance: 5, isHexagonal: false };
+const defensor = { x: 0, y: 0, width: 1, height: 1, rotation: 0 };
+const alFrente = { x: 0, y: 100, width: 1, height: 1, rotation: 0 };
+const alFlanco = { x: 100, y: 0, width: 1, height: 1, rotation: 0 };
+const aEspaldas = { x: 0, y: -100, width: 1, height: 1, rotation: 0 };
+
+test("normaliza ángulos y calcula diferencias circulares", () => {
+  assert.equal(normalizarAngulo(-10), 350);
+  assert.equal(normalizarAngulo(725), 5);
+  assert.equal(diferenciaAngular(350, 10), -20);
+});
+
+test("la cuadrícula cuadrada distingue frente, flanco y espalda", () => {
+  assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 90 }), "frente");
+  assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 0 }), "flanco");
+  assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 180 }), "flanco");
+  assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 270 }), "espalda");
+  assert.equal(zonaEntreTokens(defensor, alFrente, { grid }), "frente");
+  assert.equal(zonaEntreTokens(defensor, alFlanco, { grid }), "flanco");
+  assert.equal(zonaEntreTokens(defensor, aEspaldas, { grid }), "espalda");
+});
+
+test("la cuadrícula hexagonal usa sectores de 120/60/120 grados", () => {
+  assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 30, hexagonal: true }), "frente");
+  assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 0, hexagonal: true }), "flanco");
+  assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 210, hexagonal: true }), "espalda");
+});
+
+test("el frente no penaliza; flanco y espalda facilitan el ataque al reducir la defensa", () => {
+  assert.equal(penalizacionPorZona("frente"), 0);
+  assert.equal(penalizacionPorZona("flanco"), 2);
+  assert.equal(penalizacionPorZona("espalda"), 5);
+  const frontRoll = { parts: [] };
+  const flankRoll = { parts: [] };
+  const backRoll = { parts: [] };
+  assert.deepEqual(aplicarPenalizacionOrientacion(frontRoll, defensor, alFrente, { grid }), { zona: "frente", penalizacion: 0 });
+  assert.deepEqual(aplicarPenalizacionOrientacion(flankRoll, defensor, alFlanco, { grid }), { zona: "flanco", penalizacion: 2 });
+  assert.deepEqual(aplicarPenalizacionOrientacion(backRoll, defensor, aEspaldas, { grid }), { zona: "espalda", penalizacion: 5 });
+  assert.deepEqual(frontRoll.parts, []);
+  assert.deepEqual(flankRoll.parts, ["2"], "atacar desde flanco debe sumar +2, no restar");
+  assert.deepEqual(backRoll.parts, ["5"], "atacar desde espalda debe sumar +5, no restar");
+});
+
+test("fijar la mirada solo actualiza la rotación; no mueve las coordenadas del token", async () => {
+  let actualizacion = null;
+  const token = {
+    x: 10, y: 20, width: 1, height: 1, uuid: "Scene.scene.Token.defensor",
+    update: async cambios => { actualizacion = cambios; return true; }
+  };
+  const objetivo = { x: 110, y: 20, width: 1, height: 1, uuid: "Scene.scene.Token.objetivo" };
+  assert.equal(await fijarObjetivo(token, objetivo), true);
+  assert.equal(actualizacion.rotation, 270);
+  assert.equal(actualizacion.x, undefined);
+  assert.equal(actualizacion.y, undefined);
+  assert.equal(actualizacion["flags.ecos-frontera.objetivoFijado"], objetivo.uuid);
+});
+
+test("no permite orientar un token hacia sí mismo ni hacia un objetivo sin identidad", async () => {
+  const token = { x: 0, y: 0, uuid: "same", update: async () => { throw new Error("no debe actualizar"); } };
+  assert.equal(await fijarObjetivo(token, { x: 0, y: 0, uuid: "same" }), false);
+  assert.equal(await fijarObjetivo(token, { x: 0, y: 0 }), false);
+});
