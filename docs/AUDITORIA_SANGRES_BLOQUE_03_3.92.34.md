@@ -5,9 +5,9 @@
 
 Esta pasada continúa la revisión de los 21 árboles y cubre **44 beneficios**: cuatro Marcas, 36 facultades de rama y cuatro Destinos. Se contrasta la definición fuente en `tools/nimerios/legados.mjs` con las rutas de ejecución disponibles en el módulo.
 
-Los 44 beneficios de este bloque se encuentran en la categoría general de **beneficio de mesa**; no se les atribuye automatización que el runtime no realiza. La dote aprendida y la consecuencia resuelta por el DM siguen siendo pasos distintos. No se inventan acciones, CDs, salvaciones, radios, duraciones, límites de objetivos, compatibilidad con objetos ni reglas de concentración ausentes.
+Los 44 beneficios de este bloque se reparten en **43 de mesa y 1 automático**. «Piel escamosa» (Vhaeros) añade +1 CA como bonificador aditivo pasivo, condicionado por el linaje, la fuerza, la Marca y la concesión del DM. Los otros 43 beneficios mantienen su adjudicación manual; no se inventan acciones, CDs, salvaciones, radios, duraciones, límites de objetivos, compatibilidad con objetos ni reglas de concentración ausentes.
 
-## Vhaeros · Legado de la Sangre del alba · 11/11 manuales
+## Vhaeros · Legado de la Sangre del alba · 10 manuales + 1 automática
 
 ### Marca
 
@@ -15,7 +15,7 @@ Los 44 beneficios de este bloque se encuentran en la categoría general de **ben
 
 ### Rama Escama
 
-- **Piel escamosa.** Aumenta la CA en 1. El efecto es cuantificable y es candidato a un modificador pasivo de CA. La implementación debe probar que se suma exactamente una vez mientras la dote está aprendida, desaparece al retirarla y no duplica un beneficio transferido a otra ficha. No se interpreta como CA natural ni como una fórmula alternativa.
+- **Piel escamosa (automatizada).** Añade `+1` a `system.attributes.ac.bonus` en modo ADD (2). Es un bonificador aditivo: no sustituye la CA de armadura/escudo, no define CA natural y no se aplica dos veces. Solo está activo cuando el personaje tiene la dote concedida, nivel 3, fuerza Débil o superior y linaje Vhaeros o Calor seco; el agregador elimina la contribución al perder esos requisitos.
 - **Coraza del alba.** Una vez por Descanso Corto otorga resistencia a todo daño durante un asalto. Falta definir la acción de activación, cuándo empieza y termina el asalto, si «todo daño» incluye daño especial/no tipado y cómo interactúa con inmunidad, vulnerabilidad y otras resistencias. No se implementa como inmunidad.
 - **Dragón del amanecer.** Una vez por Descanso Largo, se transforma en dragón joven durante 1 minuto y obtiene aliento de fuego 8d6 en cono de 9 m. «Dragón joven» necesita un bloque de estadísticas o una lista explícita de rasgos; también faltan acción de transformación, tamaño, movimiento, CA, PG, sentidos, equipo, conservación de Verbe/técnicas y salvación del aliento. No se importa un bloque de monstruo por el nombre ni se inventa CD.
 
@@ -122,8 +122,8 @@ Los 44 beneficios de este bloque se encuentran en la categoría general de **ben
 ## Resultado del bloque 03
 
 - **44/44 beneficios revisados**: cuatro Marcas, 36 escalones y cuatro Destinos, con la ambigüedad o la condición narrativa identificada.
-- **44/44 siguen siendo beneficios de mesa en el runtime actual**. Esta pasada no encontró una ruta automática ya existente que estuviera fallando en estos cuatro árboles.
-- Candidatos para una implementación posterior, siempre con pruebas de adquisición y retirada: **Piel escamosa** (+1 CA), **Cuerpo de piedra** (resistencia contundente) y **Plegaria del que aguanta** (quedar a 1 PG una vez por Descanso Largo). **Muralla viva** requiere una condición de movimiento durante el turno y es menos directa; debe probarse en combate antes de automatizarse.
+- **43/44 siguen siendo beneficios de mesa; 1/44 es automático**: «Piel escamosa» añade +1 CA de forma pasiva y aditiva cuando se cumplen sus requisitos.
+- Candidatos para una implementación posterior, siempre con pruebas de adquisición y retirada: **Cuerpo de piedra** (resistencia contundente) y **Plegaria del que aguanta** (quedar a 1 PG una vez por Descanso Largo). **Muralla viva** requiere una condición de movimiento durante el turno y es menos directa; debe probarse en combate antes de automatizarse.
 - Los poderes de invocación, ilusión/recuerdo, invisibilidad, barreras, juramentos y control de terreno necesitan especificaciones adicionales. No se cambian sus reglas ni se reduce su alcance conceptual por conveniencia de programación.
 - Los Destinos conservan su función narrativa y requieren intervención del DM; no se conceden automáticamente por nivel.
 
