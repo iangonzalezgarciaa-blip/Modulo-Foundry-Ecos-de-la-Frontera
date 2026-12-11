@@ -36,6 +36,7 @@ import { linajePortador, LINAJE_ALA } from "./sangre-sosten.js";
 import { ESTADO_MANO_ROTA, ESTADO_IMPETU, consecuenciasDelChoque } from "./choque-consecuencias.js";
 import { ESTADOS_RUPTURA, DEFENSAS, defensaDe, ponerDefensa, bonoDefensa, defensaSugerida, configurarProveedorDotesActivas } from "./ruptura.js";
 import { DADOS_VERBE, dadoNivel, modoReserva, reservaBase, nivelesSinTirar } from "./verbe-reserva.js";
+import { RAMAS_TALENTO_IDS, normalizarTalentos, talentosDesdeResultados, ajustarPlanPorTalento, talentoDe, caracteristicaTecnicaCuerpo, NOMBRE_CARACTERISTICA_CUERPO } from "./verbe-talento.js";
 import { ETAPAS, ETAPA_MAX, etapaDe, datosEtapa, permisoEtapa, DESCUBRIR, MODOS_NATURALEZA, MODOS_SEGUNDA, modoSegunda, modoNaturaleza, siguienteDescubrimiento, requisitoDescubrir, diasRestantes } from "./verbe-etapas.js";
 import { CAMPOS_TECNICA, CAMPOS_DOTE, leerCamposTecnica, leerCamposDote, diferencias, aplicarEdicionTecnica, catalogoConEdiciones } from "./verbe-ediciones.js";
 import { MEJORAS, opcionesCultivo, aplicarCultivoUtilidad } from "./verbe-training.js";
@@ -50,7 +51,7 @@ import { alcanceSustitucion, validarSustituto, medirDistanciaSustitucion, puntoF
 import { disponibilidadTrampaSustitucion, evaluarDisparoTrampaSustitucion, resultadoTrampaSustitucion, FORMULA_TRAMPA_SUSTITUCION, efectoCondicionNativa } from "./verbe-sustitucion-trampa.js";
 import { aplicarEnUsuario } from "./mesa-propio.js";
 import { ESTADO_DESENGANCHE } from "./turno-tracker.js";
-import { ayudaCampoHTML, ayudaSeccionHTML, explicarOpcion, etapaJugadorHTML, familiaSugerida, RAMAS_PRIMERO, ramasOcultasHTML } from "./verbe-ayuda.js";
+import { ayudaCampoHTML, ayudaSeccionHTML, explicarOpcion, etapaJugadorHTML, familiaSugerida, RAMAS_PRIMERO, ramasOcultasHTML, talentosHTML, recordatorioMaestroHTML } from "./verbe-ayuda.js";
 import { MONEDAS_POR_TRAZO, TRAZOS_POR_NIVEL } from "./mercader.js";
 import { VERSION_REGLAS, recuperarReserva, evaluarGasto, requisitoNatural, crearCola,
   resultadoChoque, desempateChoque, presupuestoTecnica, validarCreacion, LIMITES_CREACION } from "./verbe-core.js";
@@ -776,6 +777,8 @@ export function trazos(actor) {
 /** Ramas que piden algo para tener siquiera el Novato. */
 export function ramaAbierta(actor, rama) {
   const e = estado(actor) ?? {};
+  // El talento 0 bloquea el desarrollo incluso si la rama ya tenía acceso o rango.
+  if (talentoDe(e.talentos, rama) === 0) return false;
   if ((e.abiertas ?? []).includes(rama)) return true;
   if (rama === "pulso") return doteCumpleRequisitosSinRamas(actor, "control-fino");
   if (rama === "mirada") return Object.values(e.miradas ?? {}).some(v => Number(v) > 0);
@@ -805,16 +808,19 @@ export const PLAN_RAMA = { unidad: "dias", bloque: 1, exitos: 2, cd: 13, trazos:
 export function abrirRama(actor, rama) { return serializarActor(actor, async () => {
   const e = estado(actor), r = D.ramas.find(x => x.id === rama);
   if (!r || ramaAbierta(actor, rama)) return rechazar("Esa rama ya está abierta.", "warn");
+  const talento = talentoDe(e.talentos, rama);
+  if (talento === 0) return rechazar(`Tu talento innato en ${r.nombre} es 0/20: no puedes abrirla ni progresarla.`, "warn");
   if (["pulso", "mirada", "sangre", "vasija", "pacto"].includes(rama)) return rechazar("Esa rama se abre por su camino propio (dote, ojo, herencia o pacto).", "warn");
   const id = `rama:${rama}`;
   if (e.entrenosDote?.[id]) return rechazar("Ya estás entrenando para abrirla: sigue en «Entrenando».", "warn");
   const pe = permisoEtapa(e, { rama, grado: 0, ramasDeTecnicas: itemsTecnica(actor).map(i => i.getFlag(MOD, F)?.rama) });
   if (!pe.ok) return rechazar(pe.motivo, "warn");
+  const plan = ajustarPlanPorTalento(PLAN_RAMA, talento);
   if (trazos(actor).libres < PLAN_RAMA.trazos) return rechazar(`Abrir una rama cuesta ${PLAN_RAMA.trazos} Trazos.`, "warn");
   const texto = `Empieza a entrenar para abrir la rama ${r.nombre} (${PLAN_RAMA.trazos} Trazos)`;
-  await guardar(actor, { gastados: (Number(e.gastados) || 0) + PLAN_RAMA.trazos, entrenosDote: { [id]: { id, nombre: `Abrir la rama ${r.nombre}`, rama, ...PLAN_RAMA, progreso: 0, intentos: 0, desde: Number(game.time?.worldTime) || 0 } },
+  await guardar(actor, { gastados: (Number(e.gastados) || 0) + PLAN_RAMA.trazos, entrenosDote: { [id]: { id, nombre: `Abrir la rama ${r.nombre}`, rama, ...plan, progreso: 0, intentos: 0, desde: Number(game.time?.worldTime) || 0 } },
     historial: hist(e, texto), compras: compra(e, "rama", { rama }, PLAN_RAMA.trazos, texto) });
-  aLaMesa(actor, "✦ Abre una rama", `<p>${escH(actor.name)} paga ${PLAN_RAMA.trazos} Trazos y empieza a entrenar para abrir <b>${escH(r.nombre)}</b>: 2 días buenos, Control del Verbe CD 13. Un 20 natural la abre al instante.</p>`);
+  aLaMesa(actor, "✦ Abre una rama", `<p>${escH(actor.name)} paga ${PLAN_RAMA.trazos} Trazos y empieza a entrenar para abrir <b>${escH(r.nombre)}</b>: ${plan.exitos} día(s) bueno(s), Control del Verbe CD ${plan.cd}. Tu talento es ${talento}/20.</p>`);
   refrescarPanel(actor.id);
   return true;
 }); }
@@ -1001,9 +1007,11 @@ export function requisitos(actor, tec) {
   const e = estado(actor);
   if (!e?.despierto) return { ok: false, motivo: "No despertó." };
   if (conoce(actor, tec.id)) return { ok: false, motivo: "Ya la sabe." };
-  if (e.estudios?.[tec.id]) return { ok: false, estudio: true, motivo: "La está estudiando: practica un día más desde Aprender." };
   const etapa = permisoEtapa(e, { rama: tec.rama, grado: Number(tec.g) || 0, ramasDeTecnicas: itemsTecnica(actor).map(i => i.getFlag(MOD, F)?.rama) });
   if (!etapa.ok) return etapa;
+  const talentoRama = talentoDe(e.talentos, tec.rama);
+  if (talentoRama === 0) return { ok: false, motivo: `Tu talento innato en ${nombreRama(tec.rama)} es 0/20: no puedes aprender nuevas técnicas ni progresar en esta rama.` };
+  if (e.estudios?.[tec.id]) return { ok: false, estudio: true, motivo: "La está estudiando: practica un día más desde Aprender." };
   const acceso = accesoShinobi(tec.item?.flags?.[MOD]?.[F] ?? tec, contextoShinobi(actor), false);
   if (!acceso.ok) return acceso;
   const obtencion=accesoObtencion(tec.item.flags[MOD][F],{nivel:nivelDe(actor),dotes:dotesActivas(actor)});
@@ -1265,7 +1273,9 @@ export function datosItem(actor, tec) {
   const e = estado(actor) ?? {};
   const inf = e.infusiones?.[tec.id] ?? null;
   const cul = e.cultivos?.[tec.id] ?? null;
-  data.system.ability = habilidadTecnica(actor, meta);
+  const atributoCuerpo = meta.rama === "cuerpo" ? caracteristicaTecnicaCuerpo(tec) : null;
+  if (atributoCuerpo) meta.atributoCuerpo = atributoCuerpo;
+  data.system.ability = atributoCuerpo && atributoCuerpo !== "strDex" ? atributoCuerpo : habilidadTecnica(actor, meta);
   const extra = Math.floor(dadosExtra(actor, meta, inf) / (Number(meta.divisorDados) || 1));
   const mej = cul?.mejoras ?? [];
   const max = Math.max(0, gradoUsable(actor, meta) - tec.g);
@@ -1275,6 +1285,10 @@ export function datosItem(actor, tec) {
     act.consumption.spellSlot = false;
     if (tec.g >= 6) act.consumption.targets = [{ type: "itemUses", target: "", value: "1", scaling: { mode: "", formula: "" } }];
     const partes = act.damage?.parts ?? (act.healing ? [act.healing] : []);
+    if (atributoCuerpo && atributoCuerpo !== "strDex") {
+      if (act.attack) act.attack.ability = atributoCuerpo;
+      if (act.check) act.check.ability = atributoCuerpo;
+    }
     partes.forEach((p, i) => {
       if (i === 0 && p.number && !p.custom?.enabled) p.number += extra;
       if (inf && (meta.rama !== "velo") && !act.healing) p.types = [TIPO_NAT[inf] ?? "force"];
@@ -1290,6 +1304,12 @@ export function datosItem(actor, tec) {
     if (cd) {
       if (act.type === "save") act.save.dc = { calculation: "", formula: `8 + @prof + @abilities.${data.system.ability}.mod + ${cd}` };
       if (act.type === "attack") act.attack.bonus = String(ataqueCultivo);
+    }
+    if (atributoCuerpo && atributoCuerpo !== "strDex") {
+      if (act.type === "save") act.save.dc = { calculation: "", formula: `8 + @prof + @abilities.${atributoCuerpo}.mod${cd ? ` + ${cd}` : ""}` };
+      if (["attack", "damage"].includes(act.type) && act.attack?.type?.classification !== "weapon" && partes[0]?.number && !partes[0].custom?.enabled) {
+        partes[0].bonus = [partes[0].bonus, "@mod"].filter(Boolean).join(" + ");
+      }
     }
   }
   if (mej.includes("rapida")) {
@@ -1358,7 +1378,8 @@ export function datosItem(actor, tec) {
   }
   meta.infusion = inf;
   meta.cultivo = cul?.nivel ?? 0;
-  data.system.description.value = (data.system.description.value ?? "") + fichaCarga(meta) + notaPersonal(actor, tec, extra, inf, cul);
+  const notaAtributoCuerpo = atributoCuerpo ? `<p><b>Característica de Cuerpo:</b> ${escH(NOMBRE_CARACTERISTICA_CUERPO[atributoCuerpo] ?? atributoCuerpo)}. Las tiradas de esta técnica usan ese modificador cuando corresponde.</p>` : "";
+  data.system.description.value = (data.system.description.value ?? "") + notaAtributoCuerpo + fichaCarga(meta) + notaPersonal(actor, tec, extra, inf, cul);
   medidasDelMundo(data);
   textosAPies(data.system); textosAPies(data.effects ?? []); // 3.27: lo que se lee, en pies
   if (esGenerico(data.img)) data.img = iconoTecnica(data) ?? data.img;
@@ -1451,7 +1472,7 @@ async function aprenderInterno(actor, tec, { gratis = false, nota = null, aproba
   }
   if (!gratis && !instantaneo && aprenderPorDias(actor)) {
     // 3.27: pagar los Trazos es el primer paso; después, días de práctica con una tirada diaria.
-    const e0 = estado(actor), costo0 = Number(tec.trazos) || 0, plan = planEstudio(tec.g);
+    const e0 = estado(actor), costo0 = Number(tec.trazos) || 0, plan = planEstudioTecnica(actor, tec);
     const est = { id: tec.id, g: tec.g, ...plan, progreso: 0, dias: 0, desde: Number(game.time?.worldTime) || 0, trazos: costo0 };
     const texto0 = `Empieza a estudiar ${tec.n} (${costo0} Trazos)${nota ? ` · ${nota}` : ""}`;
     await guardar(actor, { gastados: (Number(e0.gastados) || 0) + costo0, estudios: { [tec.id]: est }, historial: hist(e0, texto0),
@@ -1652,24 +1673,43 @@ export async function despertar(actor, o) {
   let oculta = o.oculta || null;
   if (oculta && oculta === nat) oculta = otraNat(nat);
   const etapa = Math.max(1, Math.min(ETAPA_MAX, Math.trunc(Number(o.etapa)) || 1));
+  const tiradaTalento = await new Roll(`${RAMAS_TALENTO_IDS.length}d20`).evaluate();
+  let resultadosTalento = (tiradaTalento.dice ?? []).flatMap(d => (d.results ?? []).filter(x => x.active !== false).map(x => Number(x.result)));
+  if (resultadosTalento.length !== RAMAS_TALENTO_IDS.length) {
+    resultadosTalento = [];
+    for (let i = 0; i < RAMAS_TALENTO_IDS.length; i++) {
+      const tiradaIndividual = await new Roll("1d20").evaluate();
+      resultadosTalento.push(Number(tiradaIndividual.dice?.[0]?.results?.find(x => x.active !== false)?.result ?? tiradaIndividual.total));
+    }
+  }
+  const talentos = talentosDesdeResultados(resultadosTalento);
+  const principal = o.principal && Number(talentos[o.principal]) > 0 ? o.principal : null;
+  const resumenTalentos = RAMAS_TALENTO_IDS.map(rama => `${nombreRama(rama)} ${talentos[rama]}/20`).join(" · ");
+  try {
+    if (typeof tiradaTalento.toMessage === "function") {
+      const susurro = (game.users?.filter?.(u => u.isGM || actor.testUserPermission?.(u, "OWNER")) ?? []).map(u => u.id);
+      await tiradaTalento.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `Talento innato por rama · ${resumenTalentos}`, whisper: susurro });
+    }
+  } catch (error) { console.warn(`${MOD} | no se pudo publicar la tirada de talento`, error); }
   const e = {
     despierto: true, car: o.car || caracteristicaSugerida(actor), nats: natModo === "visible" && nat ? [nat] : [], oc: revolver(oculta, actor.id), descubierta: false,
     natModo, oc1: natModo === "secreta" ? revolver(nat, actor.id) : null, etapa, maestros: [], segundaModo: o.segundaModo === "fija" ? "fija" : "dado", estudios: {},
     dadosVerbe: o.reservaModo === "promedio" ? { modo: "promedio", version: 1 } : { modo: "dados", fijoHasta: 0, tiradas: {}, version: 1 },
     tradiciones: esFamilia(o.familia) ? [o.familia] : [], familiaNacimiento: esFamilia(o.familia) ? o.familia : null,
-    probadas: [], linaje: o.linaje || "ninguno", fuerza: o.fuerza || "ninguna", linajeVisible: !!o.linajeVisible, principal: o.principal || null,
+    probadas: [], talentos, linaje: o.linaje || "ninguno", fuerza: o.fuerza || "ninguna", linajeVisible: !!o.linajeVisible, principal,
     segunda: null, maestria: null, escuela: null, rangos: {}, ordenRamas: [], abiertas: [], afinidad: {}, trazosExtra: 0, gastados: 0,
     dotes: [...(D.innatos ?? [])], natsExtra: [], combos: [], miradas: {}, trasplantes: [], pactos: [], cerrojos: 0, cultivos: {}, infusiones: {}, propias: [],
     monedas: {}, reserva: null, reservaUsada: false, despertarLibre: false, nivel: o.nivel ? Number(o.nivel) : null, valor: 0,
-    historial: [`Despierta en el nivel ${nivelDe(actor)} · etapa ${datosEtapa(etapa).nombre}`]
+    historial: [`Despierta en el nivel ${nivelDe(actor)} · etapa ${datosEtapa(etapa).nombre}`, `Talento innato: ${resumenTalentos}`]
   };
   if (e.principal) { e.rangos[e.principal] = 1; e.ordenRamas.push(e.principal); }
   await actor.update({ [`flags.${MOD}.${F}`]: e });
   await asegurarTiradasVerbe(actor);
   if (o.lleno) await actor.update({ [`flags.${MOD}.${F}.valor`]: maxVerbe(actor) });
   await asegurarRasgos(actor);
+  await refrescar(actor);
   const lin = linajeDe(actor);
-  await susurrarDM(`${escH(actor.name)} despierta`, `<p>Etapa <b>${datosEtapa(etapa).nombre}</b> · ${CARS[e.car]} · naturaleza ${NATS[nat] ?? "por elegir"} (${{ secreta: "secreta: la descubre entrenando", elige: "la elige al descubrirla", visible: "la sabe" }[natModo]}) · oculta <b>${NATS[oculta] ?? "—"}</b> · linaje ${escH(lin ? `${lin.alias ?? lin.nombre} (${lin.real ?? lin.nombre})` : "ninguno")} (${FUERZA[e.fuerza].nombre}${e.linajeVisible ? "" : ", no lo sabe"}) · rama principal ${e.principal ? nombreRama(e.principal) : "por elegir"}.</p><p>Reserva ${maxVerbe(actor)} · ${trazos(actor).libres} Trazos para gastar en su panel.</p>`);
+  await susurrarDM(`${escH(actor.name)} despierta`, `<p>Etapa <b>${datosEtapa(etapa).nombre}</b> · ${CARS[e.car]} · naturaleza ${NATS[nat] ?? "por elegir"} (${{ secreta: "secreta: la descubre entrenando", elige: "la elige al descubrirla", visible: "la sabe" }[natModo]}) · oculta <b>${NATS[oculta] ?? "—"}</b> · linaje ${escH(lin ? `${lin.alias ?? lin.nombre} (${lin.real ?? lin.nombre})` : "ninguno")} (${FUERZA[e.fuerza].nombre}${e.linajeVisible ? "" : ", no lo sabe"}) · rama principal ${e.principal ? nombreRama(e.principal) : "por elegir"}.</p><p><b>Talentos innatos:</b> ${escH(resumenTalentos)}</p><p>Reserva ${maxVerbe(actor)} · ${trazos(actor).libres} Trazos para gastar en su panel.</p>`);
   if (MODO === "activo") aLaMesa(actor, `✦ ${escH(actor.name)}`, "<p>Algo se abre por dentro y empieza a correr. Su hoja tiene ahora el panel del Verbe (botón «Verbe» arriba de la hoja).</p>", { soloDueno: true });
   await asegurarGuia();
   return e;
@@ -1678,6 +1718,12 @@ export async function despertar(actor, o) {
 /** El rasgo «El Verbe» y el pasivo de la herencia, en la hoja. */
 async function asegurarRasgos(actor) {
   let e = estado(actor);
+  const talentosNormalizados = normalizarTalentos(e.talentos);
+  if (JSON.stringify(e.talentos ?? {}) !== JSON.stringify(talentosNormalizados) && soyGM()) {
+    await guardar(actor, { talentos: talentosNormalizados, historial: hist(e, "Migración de talento innato: las ramas antiguas reciben 10/20 neutral sin volver a tirar ni alterar compras.") });
+    e = estado(actor);
+    await refrescar(actor);
+  }
   if ((Number(e.reglasVersion) || 0) < VERSION_REGLAS && soyGM()) {
     await guardar(actor, { reglasVersion: VERSION_REGLAS, recResto: 0, reaccionUsada: false,
       cerrojosHoy: { ciclo: 0, veces: 0 }, historial: hist(e, "Base estable 2.8: deuda unificada y Cerrojos por Descanso Largo; compras conservadas.") });
@@ -2388,6 +2434,8 @@ async function aprobarInterno(pid, si = true) {
 export function subirRango(actor, ...args) { return serializarActor(actor, () => subirRangoInterno(actor, ...args)); }
 async function subirRangoInterno(actor, rama, { aprobadoYa = false } = {}) {
   if (!D.ramas.some(r => r.id === rama)) return false;
+  const talento = talentoDe(estado(actor)?.talentos, rama);
+  if (talento === 0) return rechazar(`Tu talento innato en ${nombreRama(rama)} es 0/20: no puedes progresar en esta rama.`, "warn");
   const r = rangoDe(actor, rama);
   if (r >= ultimoRango()) return rechazar(`Ya es ${nombreRango(r)}: es el rango más alto.`);
   if (!ramaAbierta(actor, rama)) return rechazar("Esa rama está cerrada.", "warn");
@@ -2397,7 +2445,8 @@ async function subirRangoInterno(actor, rama, { aprobadoYa = false } = {}) {
   const { libres } = trazos(actor);
   if (libres < c) return rechazar(`Cuesta ${c} Trazos y tiene ${libres}.`, "warn");
   if (estado(actor)?.entrenosDote?.[`rango:${rama}`]) return rechazar("Ya está entrenando ese rango: sigue en «Entrenando».", "warn");
-  if (entrenarConTrazos() && !aprobadoYa) return empezarEntreno(actor, `rango:${rama}`, { nombre: `${nombreRama(rama)}: ${sig.nombre}`, plan: planRango(r + 1), trazos: c, extra: { rama, a: r + 1 },
+  const plan = ajustarPlanPorTalento(planRango(r + 1), talento);
+  if (entrenarConTrazos() && !aprobadoYa) return empezarEntreno(actor, `rango:${rama}`, { nombre: `${nombreRama(rama)}: ${sig.nombre}`, plan, trazos: c, extra: { rama, a: r + 1 },
     texto: `Empieza a entrenar ${nombreRama(rama)} ${sig.nombre} (${c} Trazos)`, mesa: `paga ${c} Trazos y empieza a entrenar el rango ${sig.nombre} en ${nombreRama(rama)}` });
   const e = estado(actor);
   const orden = [...(e.ordenRamas ?? [])];
@@ -2537,6 +2586,9 @@ export function entrenarDote(actor, id, { modo = null } = {}) { return serializa
 async function terminarEntrenoDote(actor, id, nota = "") {
   const dote = doteOEntreno(actor, id), e = estado(actor);
   if (!dote || !e?.entrenosDote?.[id]) return false;
+  const ramaEntreno = dote.rama ?? e.entrenosDote[id]?.rama;
+  const esProgresoRama = dote.tipo === "rango" || id.startsWith("rango:") || id.startsWith("rama:");
+  if (esProgresoRama && ramaEntreno && talentoDe(e.talentos, ramaEntreno) === 0) return rechazar(`Tu talento innato en ${nombreRama(ramaEntreno)} es 0/20: no puedes completar el progreso de esta rama.`, "warn");
   await actor.update(Object.fromEntries([quitar(`flags.${MOD}.${F}.entrenosDote.${id}`)]));
   const e2 = estado(actor);
   if (dote.tipo === "rango") {
@@ -2813,12 +2865,16 @@ export async function pedirTiradaNaturaleza(actor, tipo = null) {
 /* ---------- 3.27: aprender por días ---------- */
 /** Ajuste del mundo: ¿se aprende por días? (si no, al pagar como antes). Y por personaje, el DM puede ponerlo «al instante». */
 const aprenderPorDias = actor => ajuste("verbeAprenderDias", true) && !estado(actor)?.aprenderAlInstante;
+const planEstudioTecnica = (actor, tec) => ajustarPlanPorTalento(planEstudio(tec?.g), talentoDe(estado(actor)?.talentos, tec?.rama));
 export const estudioDe = (actor, id) => estado(actor)?.estudios?.[id] ?? null;
 /** Termina un estudio: la técnica pasa a «Mis técnicas» (los Trazos ya se pagaron al empezar). */
 async function terminarEstudio(actor, id, nota = "") {
   const e = estado(actor), est = e.estudios?.[id];
   const tec = tecnicaPorId(id, actor);
   if (!est || !tec) return false;
+  if (talentoDe(e.talentos, tec.rama) === 0) {
+    return rechazar(`Tu talento innato en ${nombreRama(tec.rama)} es 0/20: no puedes completar este estudio.`, "warn");
+  }
   const data = datosItem(actor, tec);
   data.sort = (tec.g * 100000) + (itemsTecnica(actor).length * 10);
   await actor.createEmbeddedDocuments("Item", [data], { keepEmbeddedIds: true });
@@ -2832,6 +2888,9 @@ async function terminarEstudio(actor, id, nota = "") {
 export function practicarEstudio(actor, id, { modo = null } = {}) { return serializarActor(actor, async () => {
   const est = estudioDe(actor, id), tec = tecnicaPorId(id, actor);
   if (!est || !tec) return rechazar("No está estudiando esa técnica.", "warn");
+  if (talentoDe(estado(actor)?.talentos, tec.rama) === 0) {
+    return rechazar(`Tu talento innato en ${nombreRama(tec.rama)} es 0/20: no puedes continuar este estudio.`, "warn");
+  }
   const dia = diaMundo();
   if (est.ultimoDia === dia) return rechazar("Hoy ya practicó esta técnica: mañana (en el calendario del mundo) puede seguir.", "warn");
   // 3.65 (regla del autor): se aprende con Control, con Sabiduría por instinto o, con guía, con la característica elegida.
@@ -3813,10 +3872,14 @@ export async function ajustar(actor, campo, valor, clave = null) {
     if (oc === valor) oc = otraNat(valor);
     await guardar(actor, { nats: [valor, ...(e.nats ?? []).slice(1).filter(n => n !== valor)], oc: revolver(oc, actor.id), historial: nota(`naturaleza ${NATS[valor]}`) });
   } else if (campo === "principal") {
+    if (talentoDe(e.talentos, valor) === 0) return rechazar(`Su talento innato en ${nombreRama(valor)} es 0/20: no puede ser su rama principal.`, "warn");
     await guardar(actor, { principal: valor, rangos: { [valor]: Math.max(1, rangoDe(actor, valor)) },
       ordenRamas: [valor, ...(e.ordenRamas ?? []).filter(x => x !== valor)], historial: nota(`rama principal ${nombreRama(valor)}`) });
   } else if (campo === "rango") {
     const n = Math.clamp(Number(valor) || 0, 0, ultimoRango());
+    if (n > rangoDe(actor, clave) && talentoDe(e.talentos, clave) === 0) {
+      return rechazar(`Su talento innato en ${nombreRama(clave)} es 0/20: no puede progresar en esta rama.`, "warn");
+    }
     const orden = (e.ordenRamas ?? []).filter(x => x !== clave);
     await guardar(actor, { rangos: { [clave]: n }, ordenRamas: (n > 0 || e.principal === clave) ? [...orden, clave] : orden, historial: nota(`${nombreRama(clave)} ${nombreRango(n)}`) });
   } else if (campo === "afinidad") await guardar(actor, { afinidad: { [clave]: Math.clamp(Number(valor) || 1, 1, 3) }, historial: nota(`afinidad ${NATS[clave]} ${valor}`) });
@@ -4639,7 +4702,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
     const titulos = ["", "¿Qué elemento responde a ti?", "¿Cómo quieres usar tu poder?", "Aprende tu primera técnica", "Ya puedes entrar en acción"];
     let contenido;
     if (paso === 1) contenido = `<p>Elige el primer elemento que manejará tu personaje. Aquí «naturaleza» significa elemento. Funciona con cualquier especialidad y no te enseña técnicas por sí solo. Verás una confirmación antes de guardarlo.</p><div class="ev-elecciones">${Object.entries(NATS).map(([n, nombre]) => `<button type="button" class="ev-eleccion ${n}" data-action="elegir" data-campo="nat" data-valor="${n}"><span class="ev-elemento" aria-hidden="true">${({ fuego: "✦", agua: "≈", viento: "≋", tierra: "◆", rayo: "ϟ" })[n]}</span><strong>${nombre}</strong><small>${escH(ESTADOS[ESTADO_NAT[n][0]].texto)}</small><span>Elegir ${nombre} →</span></button>`).join("")}</div>`;
-    else if (paso === 2) contenido = `<p>Tu especialidad se llama <b>rama principal</b>. Empiezas con el rango Entrenado sin gastar Trazos. Este rango amplía qué técnicas puedes aprender; las técnicas se compran por separado.</p>\n      ${ramasOcultasHTML(escH)}\n      <div class="ev-elecciones ramas">${ramasLibres().map(([id, nombre]) => {
+    else if (paso === 2) contenido = `<p>Tu especialidad se llama <b>rama principal</b>. Empiezas con el rango Entrenado sin gastar Trazos. Este rango amplía qué técnicas puedes aprender; las técnicas se compran por separado.</p>\n      ${ramasOcultasHTML(escH)}\n      <div class="ev-elecciones ramas">${ramasLibres().filter(([id]) => talentoDe(e.talentos, id) > 0).map(([id, nombre]) => {
       const [icon, rol, desc] = ROLES_RAMA[id] ?? ["sparkles", nombre, "Explora sus técnicas."];
       return `<button type="button" class="ev-eleccion" data-action="elegir" data-campo="principal" data-valor="${id}"><i class="fa-solid fa-${icon}" aria-hidden="true"></i><strong>${nombre}</strong><b>${rol}</b><small>${desc}</small><span>Elegir ${nombre} →</span></button>`;
     }).join("")}</div>`;
@@ -4652,7 +4715,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
         <p><button type="button" data-action="pestana" data-p="tienda">Explorar todas las técnicas</button> <small>Puedes guardar Trazos para más adelante.</small></p>`;
     } else contenido = `<p>Conoces <b>${tecnicas} ${tecnicas === 1 ? "técnica" : "técnicas"}</b>. Abre tu repertorio, elige qué hacer y usa el botón de la técnica.</p><div class="ev-acciones"><button type="button" class="ev-principal" data-action="pestana" data-p="jugar"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Usar mis técnicas</button><button type="button" data-action="pestana" data-p="tienda">Aprender algo nuevo</button></div>
       <div class="ev-mini-pasos"><span><b>1</b> Marca el objetivo, si hace falta</span><span><b>2</b> Pulsa «Usar técnica»</span><span><b>3</b> Confirma el uso y resuelve la tirada</span></div><p class="ev-nota">El gasto se comprueba al confirmar el uso. La posición, la visibilidad y los efectos narrativos se resuelven con el DM.</p>`;
-    return `${avisosJugadorHTML(a)}${progresoHTML(paso)}<section class="ev-bienvenida"><span class="ev-kicker">${paso < 4 ? `TU SIGUIENTE PASO · ${paso} DE 3` : "TU REPERTORIO ESTÁ PREPARADO"}</span><h2>${titulos[paso]}</h2>${contenido}</section>`;
+    return `${avisosJugadorHTML(a)}${talentosHTML(e.talentos, escH)}${recordatorioMaestroHTML(escH)}${progresoHTML(paso)}<section class="ev-bienvenida"><span class="ev-kicker">${paso < 4 ? `TU SIGUIENTE PASO · ${paso} DE 3` : "TU REPERTORIO ESTÁ PREPARADO"}</span><h2>${titulos[paso]}</h2>${contenido}</section>`;
   }
 
   #jugar() {
@@ -4802,6 +4865,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
         <td>${i >= 2 ? `${i - 1} dado${i > 2 ? "s" : ""} más en sus técnicas que dañan o curan, y su ${ORD_DON[i - 2].toLowerCase()} don` : "—"}</td></tr>`).join("")}</table>`;
     const filas = D.ramas.map(r => {
       const vePropia = r.id !== "sangre" || veLinaje(a);
+      const talento = talentoDe(e.talentos, r.id);
       const abierta = vePropia && ramaAbierta(a, r.id);
       const rg = rangoDe(a, r.id);
       const principal = e.principal === r.id;
@@ -4818,22 +4882,26 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
         const cuando = tiene ? "ya lo tienes" : `llega cuando subas a ${llega}${principal ? " (un rango antes, por ser tu rama principal)" : ""}`;
         return `<li class="${tiene ? "tiene" : ""}"><b>${ORD_DON[i]} don · ${escH(nombre)}</b> <span class="ecos-nota">${cuando}</span><br>${escH(texto)}</li>`;
       }).join("") : "";
-      const cerradaPor = { pulso: "Se abre con la dote Control fino del Verbe (Mejorar → Dotes).", mirada: "Se abre si despierta un ojo, en la historia.",
-        pacto: "Se abre con un pacto que se gana en la historia.", sangre: "Se abre con una herencia de sangre. No tienes manera de saber si la tienes; si es así, la historia lo dirá." }[r.id]
-        ?? (e.entrenosDote?.[`rama:${r.id}`] ? "Estás entrenando para abrirla: sigue en «Entrenando»." : `Se abre entrenando (2 Trazos, 2 días buenos, CD 13), con una dote o con un maestro. <button type="button" data-action="abrirRama" data-rama="${r.id}" ${trazos(a).libres < PLAN_RAMA.trazos ? "disabled" : ""}>Abrir · ${PLAN_RAMA.trazos} Trazos</button>`);
+      const planApertura = ajustarPlanPorTalento(PLAN_RAMA, talento);
+      const cerradaPor = talento === 0
+        ? "Tu talento innato en esta rama es 0/20. No puedes abrirla, aprender técnicas nuevas ni progresar en sus rangos."
+        : ({ pulso: "Se abre con la dote Control fino del Verbe (Mejorar → Dotes).", mirada: "Se abre si despierta un ojo, en la historia.",
+          pacto: "Se abre con un pacto que se gana en la historia.", sangre: "Se abre con una herencia de sangre. No tienes manera de saber si la tienes; si es así, la historia lo dirá." }[r.id]
+          ?? (e.entrenosDote?.[`rama:${r.id}`] ? "Estás entrenando para abrirla: sigue en «Entrenando»." : `Se abre entrenando (${planApertura.exitos} días buenos, CD ${planApertura.cd}), con una dote o con un maestro. <button type="button" data-action="abrirRama" data-rama="${r.id}" ${trazos(a).libres < PLAN_RAMA.trazos ? "disabled" : ""}>Abrir · ${PLAN_RAMA.trazos} Trazos</button>`));
       const rec = (c !== null && !principal) ? recargoRama(ordenRama(a, r.id)) : 0;
       const extra = rec ? ` (incluye ${rec} de más por ser tu ${ordenRama(a, r.id) >= 4 ? "quinta" : "tercera"} rama o más)` : "";
       const ahora = abierta
         ? `Rango <b>${nombreRango(rg)}</b> · por nivel y rango llegas hasta <b>grado ${Math.min(gradoMax(a), rangoGrado(rg))}</b>${rg >= 2 ? ` · +${rg - 1} dado${rg > 2 ? "s" : ""} al dañar o curar` : ""}.`
-        : "<b>Cerrada</b>.";
+        : talento === 0 ? "<b>Bloqueada por talento 0</b>." : "<b>Cerrada</b>.";
       const ayudaSig = sig ? `${sig.nombre}: aprendes hasta grado ${sig.grado}${rg + 1 >= 2 ? `, sus técnicas que dañan o curan tiran ${rg} dado${rg > 1 ? "s" : ""} más` : ""}. Pide nivel ${sig.nivel}. Cuesta ${c} Trazo${c === 1 ? "" : "s"}${extra}.` : "";
       const entR = e.entrenosDote?.[`rango:${r.id}`];
-      const boton = entR ? `<span class="ecos-verbe-pill">Entrenando ${escH(entR.nombre ?? "")} ${entR.progreso}/${entR.exitos}</span> <button type="button" data-action="entrenarDote" data-id="rango:${r.id}">Entrenar</button>`
-        : (sig && abierta) ? `<button type="button" data-action="rango" data-rama="${r.id}" ${puede ? "" : "disabled"} data-tooltip="${escH(ayudaSig)}">Subir a ${sig.nombre} · ${c} Trazo${c === 1 ? "" : "s"}</button>${faltaNivel ? ` <span class="ecos-nota">Necesitas nivel ${sig.nivel}.</span>` : faltanTrazos ? ` <span class="ecos-nota">Te faltan ${faltanTrazos} Trazos.</span>` : ""}`
+      const boton = talento === 0 ? `<span class="ecos-verbe-no">Talento 0 · progreso bloqueado</span>`
+        : entR ? `<span class="ecos-verbe-pill">Entrenando ${escH(entR.nombre ?? "")} ${entR.progreso}/${entR.exitos}</span> <button type="button" data-action="entrenarDote" data-id="rango:${r.id}">Entrenar</button>`
+          : (sig && abierta) ? `<button type="button" data-action="rango" data-rama="${r.id}" ${puede ? "" : "disabled"} data-tooltip="${escH(ayudaSig)}">Subir a ${sig.nombre} · ${c} Trazo${c === 1 ? "" : "s"}</button>${faltaNivel ? ` <span class="ecos-nota">Necesitas nivel ${sig.nivel}.</span>` : faltanTrazos ? ` <span class="ecos-nota">Te faltan ${faltanTrazos} Trazos.</span>` : ""}`
         : (abierta ? `<span class="ecos-nota">Es el rango más alto.</span>` : "");
       return `<section class="ecos-verbe-rama ${abierta ? "" : "cerrada"}">
         <header><b>${r.nombre}</b>${principal ? " <span class='ecos-verbe-pill'>principal</span>" : ""}${e.segunda === r.id ? " <span class='ecos-verbe-pill'>segunda</span>" : ""}
-          <span>${ahora}</span>${boton}</header><p class="ecos-nota">${abierta?"El rango abre un límite de aprendizaje; no enseña automáticamente las técnicas. Desde grado 6 también necesitas las dotes de senda indicadas en cada ficha.":""}</p>
+          <span>Talento <b>${talento}/20</b> · ${ahora}</span>${boton}</header><p class="ecos-nota">${abierta?"El rango abre un límite de aprendizaje; no enseña automáticamente las técnicas. Desde grado 6 también necesitas las dotes de senda indicadas en cada ficha.":""}</p>
         <p class="ecos-nota">${abierta || r.id !== "sangre" ? escH(leadDe(r)) : ""} ${abierta ? "" : `<b>${cerradaPor}</b>`}</p>${vePropia && !["sangre", "mirada"].includes(r.id) ? `<p><button type="button" data-action="vistazo" data-rama="${r.id}" data-tooltip="Mira todas las técnicas de la rama, también las de grados que todavía no alcanzas (sin las de familia ni de linaje)"><i class="fa-solid fa-binoculars"></i> Echa un vistazo a niveles superiores</button></p>` : ""}${dones ? `<details class="ev-dones"><summary>Qué dones gano en esta rama</summary><ul class="ecos-verbe-dones">${dones}</ul></details>` : ""}</section>`;
     }).join("");
     const af = [...natsDe(a)].map(n => {
@@ -4931,12 +4999,14 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
     const chocaTec = x => { try { return tecnicaChocable({ getFlag: (m, k) => x.item?.flags?.[m]?.[k], flags: x.item?.flags, system: x.item?.system, name: x.n, type: x.item?.type, actor: this.actor }); } catch { return false; } };
     const est = r.estudio ? estudioDe(this.actor, t.id) : null;
     const hoy = diaMundo();
-    const btn = est ? `<span class="ecos-verbe-estudio"><b>Estudiando:</b> ${est.progreso}/${est.exitos} días buenos · CD ${est.cd}</span>
+    const talento = talentoDe(estado(this.actor)?.talentos, t.rama);
+    const btn = talento === 0 && !sabe ? `<span class="ecos-verbe-no" data-tooltip="Tu talento innato en esta rama es 0/20. No puedes aprender técnicas ni continuar un estudio de ella.">Talento 0 · rama bloqueada</span>`
+      : est ? `<span class="ecos-verbe-estudio"><b>Estudiando:</b> ${est.progreso}/${est.exitos} días buenos · CD ${est.cd}</span>
         ${est.ultimoDia === hoy ? `<small>Hoy ya practicó: mañana sigue.</small>` : `<button type="button" data-action="practicar" data-id="${t.id}" data-tooltip="Una tirada de Control del Verbe por día del calendario"><i class="fa-solid fa-dice-d20"></i> Practicar hoy</button>`}
         ${dm() ? `<button type="button" data-action="aprenderYa" data-id="${t.id}" data-tooltip="DM: darla por aprendida ya">DM: aprender ya</button>` : ""}`
       : sabe ? '<button type="button" data-action="pestana" data-p="jugar">Aprendida · ir a Mis técnicas</button>'
       : r.ok && r.probar ? `<button type="button" data-action="probar" data-id="${t.id}" data-tooltip="Si tu Verbe responde, la descubres y aprendes. Si no, no pierdes Trazos">Probar · ${t.trazos} ${t.trazos === 1 ? "Trazo" : "Trazos"} si responde</button>`
-        : r.ok ? `<button type="button" data-action="aprender" data-id="${t.id}" data-tooltip="${aprenderPorDias(this.actor) ? `Pagas los Trazos y empiezas a estudiarla: ${planEstudio(t.g).exitos} día(s) bueno(s) de práctica, Control CD ${planEstudio(t.g).cd}` : "Pagas los Trazos y la sabes ya"}">${r.pideDM && !game.user.isGM ? "Pedir al DM" : aprenderPorDias(this.actor) ? "Estudiar" : "Aprender"} · ${t.trazos} Trazo${t.trazos === 1 ? "" : "s"}</button>`
+        : r.ok ? `<button type="button" data-action="aprender" data-id="${t.id}" data-tooltip="${aprenderPorDias(this.actor) ? `Pagas los Trazos y empiezas a estudiarla: ${planEstudioTecnica(this.actor, t).exitos} día(s) bueno(s) de práctica, Control CD ${planEstudioTecnica(this.actor, t).cd}` : "Pagas los Trazos y la sabes ya"}">${r.pideDM && !game.user.isGM ? "Pedir al DM" : aprenderPorDias(this.actor) ? "Estudiar" : "Aprender"} · ${t.trazos} Trazo${t.trazos === 1 ? "" : "s"}</button>`
           : `<span class="ecos-verbe-no" data-tooltip="${escH(r.motivo)}">${escH(textoClaro(r.motivo))}</span>`;
     const tiempo = TIEMPO_L[t.t] ?? t.t ?? "";
     const meta = itemsDe(this.actor, t.id)[0]?.getFlag(MOD, F) ?? { ...t.item.flags[MOD][F], infusion: estado(this.actor)?.infusiones?.[t.id] ?? null };

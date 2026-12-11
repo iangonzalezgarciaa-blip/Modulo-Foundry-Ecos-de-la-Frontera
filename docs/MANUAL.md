@@ -1,3 +1,25 @@
+# Novedades de 3.92.43 · Talentos, enseñanza y dados de PG
+
+## Talento innato por rama
+
+Al despertar se tiran **trece d20**, uno por cada rama: Forma, Velo, Cuerpo, Sello, Hilo, Quietud, Rastro, Umbral, Mirada, Pacto, Pulso, Sangre y Vasija. El orden de la tirada se guarda en la ficha; no importa que una rama esté cerrada. El resultado **1 natural equivale a talento 0**. Un cero impide abrir esa rama mediante entrenamiento, aprender técnicas de ella y subir sus rangos. Los demás resultados se conservan como puntuación de talento sobre 20: 10 es neutral, los valores altos reducen el esfuerzo y los bajos lo aumentan. Se aplica a los días de práctica y a la CD del entrenamiento de técnicas, rangos y apertura de ramas.
+
+Los personajes que ya habían despertado antes de esta actualización reciben **10/20 neutral** en las ramas que no tenían puntuación. No se vuelve a tirar y no se alteran técnicas aprendidas, Trazos, rangos o compras existentes.
+
+## Recordatorio del maestro
+
+La página inicial del panel reúne los conceptos que el personaje ya aprendió antes de despertar: la diferencia entre Ningyo (origen/pueblo acuático) y Shinobi (formación y tradición); Verbe, reserva y Control; Trazos, técnicas, ramas, naturalezas, grados y etapas; así como las vías del complemento —Hiden, Kekkei Genkai, Kekkei Tōta, Kekkei Mōra, Miradas, Pactos, Vasijas, bestias vinculadas, hitos y artefactos—. El recordatorio distingue herencia, enseñanza y permisos de historia. Los detalles concretos de Ningyo deben seguir la ficha y el canon de la campaña; el repositorio no tenía una descripción racial extensa previa que pudiera copiarse literalmente.
+
+## Característica de las técnicas de Cuerpo
+
+Las técnicas de Cuerpo eligen su característica de ejecución según lo que hacen: **Fuerza** para golpes, agarres y proezas de potencia; **Destreza** para saltos, equilibrio, velocidad, coordinación, precisión y evasión; **Constitución** para aguante, resistencia y posturas defensivas sostenidas. «Aguantar el golpe» conserva la regla ya descrita en su técnica: utiliza el mayor modificador entre Fuerza y Destreza. La tabla explícita y la prueba de cobertura obligan a clasificar cada técnica nueva de esta rama.
+
+## Dados de PG guardados
+
+El botón de reroll sigue seleccionando un resultado numérico de una clase y nivel concretos. Para repetirlo se debe marcar la opción de gastar **1 Moneda Antigua**. La moneda se devuelve si la repetición o el guardado no pueden completarse. El nuevo valor sustituye solo ese nivel y los PG actuales se ajustan por la diferencia exacta, incluido el modificador de Constitución. Los Dados de Golpe gastados durante descansos no cambian.
+
+El DM ve además una herramienta para editar directamente el resultado numérico entre 1 y el máximo del dado. Esta corrección manual no consume moneda; no se muestra a los jugadores y queda registrada en el chat. Los jugadores conservan únicamente la opción de reroll con Moneda Antigua.
+
 ## Sustitución física y señuelos (3.91.2)
 
 El DM puede marcar un token de escenografía mediante la herramienta de tokens **Marcar/desmarcar objeto señuelo para Sustitución**. El señuelo debe ser visible, tener ficha NPC sin propietario y PG disponibles, no participar en combate y estar en la misma escena. El personaje y el señuelo intercambian físicamente sus posiciones; el sistema vuelve a validar alcance, tamaño, colisiones y límites de escena antes de pagar la defensa.
