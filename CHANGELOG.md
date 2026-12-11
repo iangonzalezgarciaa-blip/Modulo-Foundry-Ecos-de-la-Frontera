@@ -6,6 +6,8 @@
 - **Linajes versátiles:** dejan de ser elegibles para cualquier especie por defecto; requieren correspondencia explícita o permiso del DM.
 - **Importación de especies:** omite duplicados que ya existen en los compendios D&D instalados. El texto generado utiliza «linaje».
 - **Auditoría:** se documenta el plan de revisión individual de las 2.874 dotes y las mecánicas que requieren adaptación específica. La revisión completa del contenido local sigue abierta.
+- **Medicina natural:** Naturaleza entrenada reemplaza Medicina únicamente en el botón Curar y en el tratamiento diario de Santuario; reutiliza el motor HNT/Malherido/Secuelas, con +2 silvestre opcional del DM y sin cambiar estabilización ni otras pruebas de Medicina.
+- **Esquiva ágil:** la reacción PF2e de pícaro se pregunta al objetivo antes de un ataque unitario visible; si acepta, gasta Reacción y aplica +2 CA solo contra ese ataque; si no, el ataque continúa sin coste.
 
 ## 3.92.10 — 2026-12-10
 
