@@ -1,7 +1,7 @@
 {
   "base": 401,
-  "total": 961,
-  "nuevas": 389,
+  "total": 963,
+  "nuevas": 391,
   "ramas": [
     {
       "id": "forma",
@@ -66,8 +66,8 @@
     {
       "id": "sangre",
       "nombre": "Sangre",
-      "total": 91,
-      "nuevas": 61
+      "total": 93,
+      "nuevas": 63
     },
     {
       "id": "umbral",
@@ -2817,6 +2817,20 @@
       "pagina": 23,
       "rama": "mirada",
       "grado": 7
+    },
+    {
+      "id": "kg-rinha-reflejo",
+      "referencia": "Rinha Clan's Kekkei Genkai",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 5
+    },
+    {
+      "id": "kg-ryuzetsu-renacimiento",
+      "referencia": "Ryūzetsu's Kekkei Genkai",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 11
     }
   ]
 }
