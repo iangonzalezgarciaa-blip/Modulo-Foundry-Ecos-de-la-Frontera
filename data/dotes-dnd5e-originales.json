@@ -86,14 +86,14 @@
       "requisitosTexto": "Destreza 13 y competencia en Acrobacias.",
       "accion": {
         "tipo": "reaction",
-        "disparador": "Una criatura que puedas ver te impacta con una tirada de ataque."
+        "disparador": "Una criatura que puedas ver te elige como objetivo de una tirada de ataque, antes de que tire."
       },
       "regla": {
         "tipo": "reaccion-defensiva",
         "bonusCA": 2,
         "objetivo": "ataque-disparador"
       },
-      "descripcion": "<p>Tu lectura del movimiento rival te permite apartarte en el último instante. Cuando una criatura que puedas ver te impacta con una tirada de ataque, puedes usar tu Reacción antes de recibir el daño para obtener un bonificador de +2 a tu CA contra ese ataque solamente.</p><p>Si el nuevo valor de CA iguala o supera la tirada de ataque, el ataque falla. Debes poder usar Reacciones. Este beneficio no se aplica a efectos que no hagan una tirada de ataque.</p>",
+      "descripcion": "<p>Tu lectura del movimiento rival te permite anticipar su trayectoria. Cuando una criatura que puedas ver te elige como objetivo de una tirada de ataque, antes de que tire puedes usar tu Reacción para obtener un bonificador de +2 a tu CA contra ese ataque solamente.</p><p>Si el resultado de la tirada no alcanza tu nueva CA, el ataque falla. Debes poder usar Reacciones. Este beneficio no se aplica a efectos que no hagan una tirada de ataque.</p>",
       "img": "icons/svg/shield.svg",
       "item": {
         "_id": "f5e8d2c17a904b63",
