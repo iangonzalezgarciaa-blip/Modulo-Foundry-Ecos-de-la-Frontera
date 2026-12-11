@@ -4,22 +4,22 @@ Generado con `npm run docs:catalog`. Inventario estático completo: no certifica
 
 Una actividad proporciona tiradas o una tarjeta; un efecto declarado aporta solo sus cambios y estados. La geometría, los objetivos válidos, las repeticiones de salvación, las decisiones narrativas y las reglas especiales requieren revisión en mesa salvo automatización explícita.
 
-El catálogo reúne **991 técnicas y 510 dotes**.
-La revisión editorial de grados 0–1 procesa **247 técnicas en 13 ramas** y ha reescrito **34 descripciones** con efectos o disparadores imprecisos. Hay **24 reacciones** de estos grados.
+El catálogo reúne **990 técnicas y 510 dotes**.
+La revisión editorial de grados 0–1 procesa **245 técnicas en 13 ramas** y ha reescrito **34 descripciones** con efectos o disparadores imprecisos. Hay **24 reacciones** de estos grados.
 
 | Rama | Técnicas | Solo utilidad, sin efectos | Reacciones de grado 0–1 |
 |---|---:|---:|---:|
 | Forma | 206 | 47 | 3 |
 | Velo | 59 | 25 | 3 |
 | Cuerpo | 71 | 25 | 2 |
-| Mirada | 69 | 34 | 1 |
+| Mirada | 67 | 32 | 1 |
 | Sello | 78 | 43 | 1 |
 | Pacto | 63 | 33 | 1 |
 | Pulso | 55 | 31 | 1 |
 | Hilo | 71 | 17 | 1 |
 | Quietud | 55 | 29 | 1 |
 | Rastro | 56 | 46 | 2 |
-| Sangre | 117 | 37 | 6 |
+| Sangre | 118 | 37 | 6 |
 | Umbral | 40 | 30 | 1 |
 | Vasija | 51 | 20 | 1 |
 
@@ -157,8 +157,8 @@ La revisión editorial de grados 0–1 procesa **247 técnicas en 13 ramas** y h
 | `cuerpo-cerrado` | Cuerpo cerrado | 4 | cuerpo | utility | 0 |
 | `cuerpo-terremoto` | Puño del terremoto | 5 | cuerpo | save | 2 |
 | `cuerpo-ultimo` | Golpe del último aliento | 7 | cuerpo | utility | 0 |
-| `mirada-aster-abrir` | Abrir el Ojo que registra | 0 | mirada | utility | 0 |
-| `mirada-ikkra-abrir` | Abrir el Ojo de vidrio | 0 | mirada | utility | 0 |
+| `mirada-aster-abrir` | Abrir el Ojo que registra | 0 | mirada | utility | 1 |
+| `mirada-ikkra-abrir` | Abrir el Ojo de vidrio | 0 | mirada | utility | 1 |
 | `mirada-nocta-abrir` | Abrir el Ojo que arropa | 0 | mirada | utility | 0 |
 | `mirada-madre-abrir` | Abrir el Ojo de los caminos | 0 | mirada | utility | 0 |
 | `mirada-aster-leer` | Leer el golpe | 1 | mirada | utility | 0 |
@@ -981,8 +981,6 @@ La revisión editorial de grados 0–1 procesa **247 técnicas en 13 ramas** y h
 | `sangre-senju-raices-presa` | Raíces de presa | 2 | sangre | save | 1 |
 | `sangre-senju-lianas` | Lianas del guardabosque | 4 | sangre | save | 1 |
 | `sangre-senju-bosque-profundo` | Bosque profundo de contención | 9 | sangre | save | 1 |
-| `kg-sharingan-abrir` | Abrir el Ojo que registra | 0 | mirada | utility | 1 |
-| `kg-byakugan-abrir` | Abrir el Ojo de vidrio | 0 | mirada | utility | 1 |
 | `kg-jogan-abrir` | Abrir el Jōgan | 0 | mirada | utility | 1 |
 | `kg-kokugan-abrir` | Abrir el Kokugan | 0 | mirada | utility | 1 |
 | `kg-senrigan-abrir` | Abrir el Senrigan | 0 | mirada | utility | 1 |
@@ -1014,6 +1012,7 @@ La revisión editorial de grados 0–1 procesa **247 técnicas en 13 ramas** y h
 | `kg-tensigan-orbe` | Orbes de la búsqueda | 7 | mirada | utility | 1 |
 | `kg-rinha-reflejo` | Reflejo espiritual | 5 | sangre | save | 0 |
 | `kg-ryuzetsu-renacimiento` | Reencarnación del dragón de vida | 11 | sangre | utility | 0 |
+| `kg-tota-jinton-prisma` | Prisma del polvo | 9 | sangre | save | 1 |
 | `sello-resguardo` | Sello de resguardo | 1 | sello | utility | 0 |
 | `pulso-amortiguador` | Pulso amortiguador | 1 | pulso | utility | 0 |
 | `umbral-paso-fugaz` | Paso fugaz | 1 | umbral | utility | 0 |
