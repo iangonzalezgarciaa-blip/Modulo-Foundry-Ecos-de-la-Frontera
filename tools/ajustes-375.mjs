@@ -22,7 +22,7 @@ const DEFINICIONES = [
     efecto: {
       ae: [['system.traits.dr.value', 2, 'cold']]
     },
-    automatizacion: 'Automática parcial: el módulo añade resistencia al frío a la hoja mientras la dote esté activa. Oír el hielo y saber si sostiene tu peso depende del hielo presente y se resuelve en mesa.'
+    automatizacion: 'Automática: el módulo añade resistencia al frío a tu hoja mientras la dote esté activa. Oír el hielo y saber si sostiene tu peso depende del hielo presente y se resuelve en mesa.'
   },
   {
     id: 'legado-ashka-3-1',
