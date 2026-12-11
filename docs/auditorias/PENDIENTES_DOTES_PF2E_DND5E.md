@@ -130,3 +130,8 @@ La antigua dote se reconoce temporalmente para compatibilidad heredada. Al migra
 La equivalencia jugable ya no reproduce el escalado por nivel del sistema de origen. Se publica como una dote original general D&D 5e: **Aptitud polivalente**, nivel 4. Concede la mitad del bonificador de competencia real a las pruebas de característica basadas en habilidades no competentes. Se excluyen las pruebas que ya incluyen cualquier fracción de competencia, las habilidades competentes, las salvaciones, los ataques y las herramientas.
 
 La compatibilidad con Items antiguos conserva su reconocimiento, pero aplica la misma regla D&D. Los hooks V1 y V2 de dnd5e modifican solo la tirada actual; no guardan cambios permanentes en la ficha. Retirar la dote elimina el beneficio en la siguiente tirada. Las pruebas cubren la suma, la no acumulación con media competencia y la idempotencia entre ambos hooks.
+
+## Actualización de adaptación · 3.92.56
+
+- **Ward Medic / Médico de sala**: las fichas antiguas siguen siendo reconocidas, pero la opción jugable nueva es **Tratamiento coordinado** D&D 5e, con Pericia en Medicina. Solo permite dos pacientes con Medicina; Naturaleza no activa el beneficio.
+- **Impresión colectiva**: el feat D&D original queda integrado al botón Influir con PB + Carisma, conversación de 10 minutos, comparación individual de CDs y uso por Descanso Largo. Impresión de grupo PF2e conserva una ruta de compatibilidad separada.
