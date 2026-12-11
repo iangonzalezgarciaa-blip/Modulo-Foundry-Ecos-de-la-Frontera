@@ -173,6 +173,15 @@ test("las 19 técnicas de Mokuton conservan ambos accesos hereditarios sin perde
     assert.equal(t.item.system.level, t.g, id + ": nivel nativo sincronizado");
     assert.ok(t.item.system.activation?.type, id + ": tiene activación nativa");
     assert.ok(Object.keys(t.item.system.activities ?? {}).length, id + ": tiene actividad nativa");
+    const contextoCompleto = {
+      estado: { fuerza: "plena", nats: ["madera"] },
+      herencia: "Senju",
+      naturalezas: ["agua", "tierra", "madera"],
+      modos: ["sabio", "mil-brazos"]
+    };
+    assert.equal(accesoShinobi(meta, contextoCompleto).ok, true, id + ": sus puertas aceptan un Senju con sus requisitos cubiertos");
+    assert.equal(accesoShinobi(meta, { ...contextoCompleto, herencia: "Savia en las venas" }).ok, true, id + ": conserva el acceso de Savia");
+    assert.equal(accesoShinobi(meta, { ...contextoCompleto, herencia: "Sangre Antigua" }).ok, false, id + ": bloquea herencias ajenas");
   }
 
   const modoBosque = D.tecnicas.find(t => t.id === "quietud-modo-bosque");
