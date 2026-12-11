@@ -5,6 +5,7 @@ import { SENJU_PROGRESION, SENJU_TECNICAS } from "../scripts/senju-kekkei.js";
 import { debePreguntarDadoVida, debePreguntarTiradaD20 } from "../scripts/soul-hit-die.js";
 import { accesoShinobi } from "../scripts/verbe-shinobi.js";
 import { readCatalog } from "../tools/catalog.mjs";
+import { construirShinobi } from "../tools/build-shinobi.mjs";
 
 test("Senju se incorpora como herencia de clan y no como sangre divina", () => {
   const catalogo = { linajes: [], herencias: [] };
@@ -95,4 +96,58 @@ test("las técnicas de sangre solo se muestran a quien cumple una de sus herenci
   assert.equal(tecnicaSanguineaVisible(tecnica, "Savia en las venas"), true);
   assert.equal(tecnicaSanguineaVisible(tecnica, "Sangre Antigua"), false);
   assert.equal(tecnicaSanguineaVisible(tecnica, null), false);
+});
+
+
+test("Mokuton: el generador construye actividades nativas, costes y efectos de sus cinco técnicas desarrolladas", () => {
+  const D = readCatalog();
+  const construidas = new Map(SENJU_TECNICAS.map(s => [s.id, construirShinobi({ ...s, rama: "sangre", acceso: { herencia: "Senju" } }, D)]));
+  assert.equal(construidas.size, 5, "cada definición desarrollada debe tener ID único");
+  for (const [id, t] of construidas) {
+    const fuente = SENJU_TECNICAS.find(x => x.id === id);
+    const actividades = Object.values(t.item.system.activities ?? {});
+    assert.equal(t.g, fuente.g, id + ": conserva su grado");
+    assert.equal(t.item.system.level, fuente.g, id + ": el nivel del conjuro coincide con el grado");
+    assert.equal(t.costo, D.costo[fuente.g], id + ": coste de Verbe según su grado");
+    assert.equal(t.trazos, Math.max(1, fuente.g), id + ": coste de aprendizaje");
+    assert.equal(actividades.length, 1, id + ": una actividad nativa principal");
+    assert.ok(["attack", "save", "damage", "heal", "utility"].includes(actividades[0].type), id + ": tipo de actividad dnd5e válido");
+    assert.equal(actividades[0].activation.type, fuente.t === "R" ? "reaction" : "action", id + ": tipo de acción");
+    assert.match(t.item.system.description.value, /Límites:/, id + ": límites visibles en la descripción");
+    assert.match(t.item.system.description.value, /En Foundry:/, id + ": indica qué resuelve Foundry");
+  }
+
+  const semilla = construidas.get("sangre-senju-semilla");
+  assert.equal(Object.values(semilla.item.system.activities)[0].type, "utility");
+  assert.equal(semilla.item.system.range.units, "self");
+  assert.equal(semilla.item.system.duration.units, "minute");
+
+  const corteza = construidas.get("sangre-senju-muro-corteza");
+  assert.equal(Object.values(corteza.item.system.activities)[0].type, "utility");
+  assert.equal(corteza.item.system.activation.type, "reaction");
+  assert.ok(corteza.item.effects.some(e => e.changes?.some(c => c.key === "system.attributes.ac.bonus" && Number(c.value) === 2)));
+
+  const raices = construidas.get("sangre-senju-raices-presa");
+  const raicesAct = Object.values(raices.item.system.activities)[0];
+  assert.equal(raicesAct.type, "save");
+  assert.deepEqual(raicesAct.save.ability, ["str"]);
+  assert.ok(raices.item.effects.some(e => e.statuses?.includes("restrained")));
+  assert.equal(raices.item.system.range.value, 9);
+
+  const lianas = construidas.get("sangre-senju-lianas");
+  const lianasAct = Object.values(lianas.item.system.activities)[0];
+  assert.equal(lianasAct.type, "save");
+  assert.deepEqual(lianasAct.save.ability, ["dex"]);
+  assert.ok(lianas.item.system.properties.includes("concentration"));
+  assert.equal(lianas.item.system.target.template.size, 3);
+  assert.equal(lianas.item.system.duration.value, 1);
+
+  const bosque = construidas.get("sangre-senju-bosque-profundo");
+  const bosqueAct = Object.values(bosque.item.system.activities)[0];
+  assert.equal(bosqueAct.type, "save");
+  assert.deepEqual(bosqueAct.save.ability, ["str"]);
+  assert.equal(bosque.item.system.target.template.size, 12);
+  assert.equal(bosque.item.system.range.value, 45);
+  assert.equal(bosque.item.system.uses.max, "1");
+  assert.deepEqual(bosque.item.system.uses.recovery, [{ period: "lr", type: "recoverAll" }]);
 });
