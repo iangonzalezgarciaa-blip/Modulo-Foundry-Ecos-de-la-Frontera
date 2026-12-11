@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 3,
+  "version": 4,
   "sistema": "dnd5e",
   "titulo": "Dotes originales para D&D 5.ª edición",
-  "etapa": 3,
+  "etapa": 4,
   "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego.",
   "dotes": [
     {
@@ -3901,6 +3901,64 @@
             "doteOriginal": {
               "id": "explorador-de-rutas",
               "version": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "tratamiento-coordinado",
+      "nombre": "Tratamiento coordinado",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "med",
+            "rango": 2
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Pericia en Medicina.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "tratamiento-multiple-campana",
+        "objetivos": 2,
+        "prueba": "una única prueba de Sabiduría (Medicina), comparada por separado con la CD de cada paciente",
+        "ambito": "tratamiento-diario-de-heridas-en-santuario"
+      },
+      "descripcion": "<p>Has aprendido a organizar el trabajo de una enfermería sin descuidar a nadie. Cuando realizas el procedimiento diario de tratamiento de heridas de esta campaña en el Santuario, puedes atender hasta a dos personajes jugadores elegibles en una misma sesión de tratamiento.</p><p>Realiza una única prueba de Sabiduría (Medicina). Su total se compara por separado con la CD de cada paciente. Cada personaje conserva su propio intento diario, resultado, progreso de Herida No Tratada, Malherido, Secuelas e infección. Debes tener Pericia en Medicina.</p><p>Esta dote solo amplía el procedimiento diario de heridas de campaña: no permite repetir el tratamiento de un paciente, tratar enfermedades o venenos, estabilizar criaturas ni duplicar los efectos de objetos o magia. Si eliges Naturaleza mediante Herbolaria de campaña, esta dote no añade un segundo paciente.</p>",
+      "img": "icons/svg/health.svg",
+      "item": {
+        "_id": "e03x000000000065",
+        "name": "Tratamiento coordinado",
+        "type": "feat",
+        "img": "icons/svg/health.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a organizar el trabajo de una enfermería sin descuidar a nadie. Cuando realizas el procedimiento diario de tratamiento de heridas de esta campaña en el Santuario, puedes atender hasta a dos personajes jugadores elegibles en una misma sesión de tratamiento.</p><p>Realiza una única prueba de Sabiduría (Medicina). Su total se compara por separado con la CD de cada paciente. Cada personaje conserva su propio intento diario, resultado, progreso de Herida No Tratada, Malherido, Secuelas e infección. Debes tener Pericia en Medicina.</p><p>Esta dote solo amplía el procedimiento diario de heridas de campaña: no permite repetir el tratamiento de un paciente, tratar enfermedades o venenos, estabilizar criaturas ni duplicar los efectos de objetos o magia. Si eliges Naturaleza mediante Herbolaria de campaña, esta dote no añade un segundo paciente.</p>"
+          },
+          "requirements": "Pericia en Medicina.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "tratamiento-coordinado",
+              "version": 1
             }
           }
         }
