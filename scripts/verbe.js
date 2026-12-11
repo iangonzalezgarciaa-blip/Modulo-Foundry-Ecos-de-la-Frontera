@@ -2162,7 +2162,7 @@ async function ponerOjo(actor, ojo) {
   const etapa = Number(estado(actor).miradas?.[ojo]) || 1;
   const da = (m?.etapas ?? []).slice(0, etapa).map((t, i) => `<p><b>Etapa ${i + 1}:</b> ${escH(t)}</p>`).join("");
   await actor.createEmbeddedDocuments("ActiveEffect", [{ name: `${m?.nombre ?? "Ojo"} · abierto`, img: "systems/dnd5e/icons/svg/schools/divination.svg",
-    duration: { seconds: (tieneDote(actor,"parpado-firme")||efectosDotes(actor).some(ef=>ef.ojoMinutos)?120:60), rounds: (tieneDote(actor,"parpado-firme")||efectosDotes(actor).some(ef=>ef.ojoMinutos)?20:10) }, description: `${da}<p>Mantenerlo abierto exige volver a usar «Abrir» al vencer su duración.</p>`,
+    duration: { seconds: (doteActiva(actor,{id:"parpado-firme"})||efectosDotes(actor).some(ef=>ef.ojoMinutos)?120:60), rounds: (tieneDote(actor,"parpado-firme")||efectosDotes(actor).some(ef=>ef.ojoMinutos)?20:10) }, description: `${da}<p>Mantenerlo abierto exige volver a usar «Abrir» al vencer su duración.</p>`,
     flags: { [MOD]: { [F]: { ojo,shinobi:!!D.shinobi } } } }]);
 }
 
@@ -3544,7 +3544,7 @@ export function ganaCiclo(a, b) {
   return 0;
 }
 /** Ventaja en Control en los choques: la dote, o una Mirada cuya etapa lo diga. */
-const ventajaChoque = actor => !!actor && (tieneDote(actor, "choque-perfecto")
+const ventajaChoque = actor => !!actor && (doteActiva(actor, {id:"choque-perfecto"})
   || Object.entries(estado(actor)?.miradas ?? {}).some(([ojo, n]) => (D.miradas.find(m => m.id === ojo)?.etapas ?? []).slice(0, Number(n)).some(t => /choques/.test(t))));
 
 export async function dialogoChoque() {
@@ -4689,7 +4689,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
     const pasos = this.#inicio();
     const el = [];
     if (tieneDote(a, "rama-segunda") && !e.segunda) el.push(this.#elegirSimple("segunda", "Rama segunda: elige tu segunda rama principal (sus rangos cuestan 1 Trazo menos).", ramasLibres().filter(([k]) => k !== e.principal), "rama"));
-    if (tieneDote(a, "maestria-control") && !e.maestria) el.push(this.#elegirSimple("maestria", "Maestría del Control: elige la rama cuyas técnicas te cuestan 1 Verbe menos.", D.ramas.filter(r => ramaAbierta(a, r.id)).map(r => [r.id, r.nombre]), "rama"));
+    if (doteActiva(a, {id:"maestria-control"}) && !e.maestria) el.push(this.#elegirSimple("maestria", "Maestría del Control: elige la rama cuyas técnicas te cuestan 1 Verbe menos.", D.ramas.filter(r => ramaAbierta(a, r.id)).map(r => [r.id, r.nombre]), "rama"));
     if (tieneDote(a, "tecnica-reserva") && !e.reserva) {
       const topeR = nivelDe(a) >= 9 ? 3 : (nivelDe(a) >= 5 ? 2 : 1);
       const ops = itemsTecnica(a).map(i => tecnicaPorId(i.getFlag(MOD, F).id, a)).filter(x => x && x.g >= 1 && x.g <= topeR).map(x => [x.id, x.n]);
