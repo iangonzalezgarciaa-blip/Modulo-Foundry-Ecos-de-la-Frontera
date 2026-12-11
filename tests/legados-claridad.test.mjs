@@ -60,3 +60,18 @@ test('el ajuste de claridad no cambia las reglas de adquisición ni convierte be
     assert.match(d.automatizacion, /^En la mesa:/, `${id}: no se debe afirmar automatización inexistente`);
   }
 });
+
+import { LEGADOS } from '../tools/nimerios/legados.mjs';
+import { dotesDeLegado } from '../tools/expand-legados.mjs';
+
+test('el catálogo persistido refleja los 21 árboles de la fuente de legados', () => {
+  const fuentes = LEGADOS.flatMap(legado => dotesDeLegado(legado));
+  assert.equal(LEGADOS.length, 21, 'deben existir 21 árboles de legados');
+  assert.equal(fuentes.length, 21 * 11, 'cada árbol aporta Marca, nueve dones y Destino');
+  for (const fuente of fuentes) {
+    const guardada = D.dotes.find(d => d.id === fuente.id);
+    assert.ok(guardada, `falta en data/verbe.txt: ${fuente.id}`);
+    assert.equal(guardada.texto, fuente.texto, `${fuente.id}: texto fuente no regenerado`);
+    assert.deepEqual(guardada.requisitos, fuente.requisitos, `${fuente.id}: requisitos fuente no regenerados`);
+  }
+});
