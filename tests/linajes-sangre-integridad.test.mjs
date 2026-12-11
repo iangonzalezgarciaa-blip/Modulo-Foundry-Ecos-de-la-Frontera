@@ -11,7 +11,8 @@ const idsAuto = [
   'legado-thalos-1-1',
   'legado-thalos-1-3',
   'legado-thalos-2-2',
-  'legado-varro-1-1'
+  'legado-varro-1-1',
+  'legado-ashka-3-3'
 ].sort();
 const idsUsoActivo = ['legado-thalos-1-2'];
 
@@ -63,7 +64,7 @@ test('la automatización declarada distingue cinco excepciones automáticas, una
 
   assert.deepEqual(automaticas, idsAuto);
   assert.deepEqual(activas, idsUsoActivo);
-  assert.equal(legado.filter(d => d.automatizacion?.startsWith('En la mesa:')).length, 224);
+  assert.equal(legado.filter(d => d.automatizacion?.startsWith('En la mesa:')).length, 223);
   const parciales = legado.filter(d => d.automatizacion?.startsWith('Automática parcial:')).map(d => d.id);
   assert.deepEqual(parciales, ['legado-nerys-marca']);
 
