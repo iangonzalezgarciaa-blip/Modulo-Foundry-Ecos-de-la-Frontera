@@ -232,6 +232,25 @@ test('3.92.18 · Aliento del Verbe III aclara que un modificador cero o negativo
   assert.deepEqual(aplicarTextosDotesVerbe(datos), { revisadas: 0 }, 'es idempotente');
 });
 
+
+test('3.92.19 · los Corazones y Paso II declaran su automatización real, sin prometer funciones ausentes', () => {
+  const ids = ['innato-paso-2','afinidad-natural','corazon-agua','corazon-fuego','corazon-rayo'];
+  const datos = { dotes: readCatalog().dotes.filter(d => ids.includes(d.id) || d.id === 'innato-aliento-3').map(d => structuredClone(d)) };
+  for (const id of ids) datos.dotes.find(d => d.id === id).automatizacion = 'texto desactualizado';
+  const aliento = datos.dotes.find(d => d.id === 'innato-aliento-3');
+  aliento.texto = 'texto previo de prueba';
+  assert.deepEqual(aplicarTextosDotesVerbe(datos), { revisadas: 6 });
+  const auto = id => datos.dotes.find(d => d.id === id).automatizacion;
+  assert.match(auto('innato-paso-2'), /Active Effect añade \+3 m/i);
+  assert.match(auto('afinidad-natural'), /sin maestro/i);
+  assert.match(auto('corazon-agua'), /duplica la duración.*Empapado/i);
+  assert.match(auto('corazon-agua'), /Respirar bajo el agua no se automatiza/i);
+  assert.match(auto('corazon-fuego'), /Manual/i);
+  assert.match(auto('corazon-rayo'), /\+2 a iniciativa/i);
+  assert.match(auto('corazon-rayo'), /Ignorar media cobertura.*manual/i);
+  assert.deepEqual(aplicarTextosDotesVerbe(datos), { revisadas: 0 }, 'es idempotente');
+});
+
 test('3.92.18 · Mano de agua no presenta una criatura como objetivo de su manipulación', () => {
   const datos = readCatalog();
   const t = datos.tecnicas.find(x => x.id === 'agua-mano');
