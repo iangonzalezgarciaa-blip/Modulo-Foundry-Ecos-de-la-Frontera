@@ -116,3 +116,17 @@ test("una herencia genérica permite ver técnicas sin requisito hereditario esp
   assert.equal(tecnicaSanguineaVisible(especifica, "Senju"), false);
   assert.equal(tecnicaSanguineaVisible(especifica, "Savia en las venas"), true);
 });
+
+test("el validador de uso y la lista de la tienda aceptan las mismas herencias compartidas", () => {
+  const meta = { acceso: { herencias: ["Hueso vivo", "Shikotsumyaku"] } };
+  const varro = { estado: {}, herencia: "Varro", aliasHerencias: ["Shikotsumyaku"] };
+  const kaguya = { estado: {}, herencia: "Hueso vivo", aliasHerencias: ["Shikotsumyaku"] };
+  const ajena = { estado: {}, herencia: "Sangre Antigua" };
+
+  assert.equal(tecnicaSanguineaVisible({ acceso: meta.acceso }, varro.herencia, varro.aliasHerencias), true);
+  assert.equal(accesoShinobi(meta, varro).ok, true);
+  assert.equal(tecnicaSanguineaVisible({ acceso: meta.acceso }, kaguya.herencia, kaguya.aliasHerencias), true);
+  assert.equal(accesoShinobi(meta, kaguya).ok, true);
+  assert.equal(tecnicaSanguineaVisible({ acceso: meta.acceso }, ajena.herencia), false);
+  assert.equal(accesoShinobi(meta, ajena).ok, false);
+});
