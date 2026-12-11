@@ -7,6 +7,7 @@ import { FAMILIAS, familiaDeSangre } from '../scripts/verbe-327.js';
 const D = readCatalog();
 const legado = D.dotes.filter(d => d.legado);
 const idsAuto = [
+  'legado-orun-3-1',
   'legado-thalos-1-1',
   'legado-thalos-1-3',
   'legado-thalos-2-2'
@@ -55,13 +56,13 @@ test('integridad de los 21 árboles y sus 231 beneficios de sangre', () => {
   }
 });
 
-test('la automatización declarada coincide con las cuatro excepciones de sangre probadas', () => {
+test('la automatización declarada coincide con los beneficios de sangre probados', () => {
   const automaticas = legado.filter(d => d.automatizacion?.startsWith('Automática:')).map(d => d.id).sort();
   const activas = legado.filter(d => d.automatizacion?.startsWith('Uso activo:')).map(d => d.id).sort();
 
   assert.deepEqual(automaticas, idsAuto);
   assert.deepEqual(activas, idsUsoActivo);
-  assert.equal(legado.filter(d => d.automatizacion?.startsWith('En la mesa:')).length, 227);
+  assert.equal(legado.filter(d => d.automatizacion?.startsWith('En la mesa:')).length, 226);
 
   for (const d of legado) assert.ok(d.automatizacion, `${d.id}: no declara cómo se aplica`);
 });
