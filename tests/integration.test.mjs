@@ -407,6 +407,20 @@ test('3.92.19 · Rostro amigo aplica Hechizado durante la hora completa de la t�
   assert.equal(hechizado.duration.rounds, 600);
 });
 
+test('3.92.19 · Golpe hondo y Golpe de martillo entran en el flujo del próximo ataque', () => {
+  const hondo = golpeDeTexto(tec('cuerpo-golpe-hondo').texto);
+  const martillo = golpeDeTexto(tec('cuerpo-martillo').texto);
+  assert.ok(hondo, 'Golpe hondo se reconoce como ataque reforzado');
+  assert.ok(martillo, 'Golpe de martillo se reconoce como ataque reforzado');
+  assert.equal(hondo.dado?.n, 1);
+  assert.equal(hondo.dado?.d, 6);
+  assert.equal(hondo.dado?.tipo, 'force');
+  assert.equal(martillo.dado?.n, 2);
+  assert.equal(martillo.dado?.d, 6);
+  assert.equal(martillo.dado?.tipo, 'force');
+  assert.match(martillo.nota, /salvación de Fuerza|Derribado/i);
+});
+
 test('3.92.19 · el parser conserva las consecuencias tras el daño de un ataque reforzado', () => {
   const texto = 'Haces un ataque con un arma cuerpo a cuerpo o un golpe sin armas. Si impacta, suma 2d6 de fuerza. El objetivo debe superar una salvación de Fuerza contra tu CD o queda Derribado. Sube: +1d6 fuerza.';
   const resultado = golpeDeTexto(texto);
