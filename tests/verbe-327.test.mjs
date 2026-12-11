@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { RAMAS_OCULTAS, ramasOcultasHTML } from '../scripts/verbe-ayuda.js';
 import { metrosAPies, aPiesTexto, piesAMetros, planEstudio, practicar, naturalezaPorDado, reservaPorCon, recuperacionLargaCon, diasParaLlenar,
   gastoVerbe, economiaVerbe, esFamilia, familiaVisible, agregarReaccionesRango01, auditarTecnicasGrado01, aplicarTextosClaros01,
-  aplicarTextosDotesVerbe, corregirTargetsUtilidadVerbe } from '../scripts/verbe-327.js';
+  aplicarTextosDotesVerbe, corregirTargetsUtilidadVerbe, corregirDanoPozoVerbe } from '../scripts/verbe-327.js';
 import { resetEnvironment } from './helpers/foundry.mjs';
 import { readCatalog } from '../tools/catalog.mjs';
 
@@ -122,7 +122,8 @@ test('la bienvenida explica cómo se abren las ramas ocultas y sus vías especia
 test('primera tanda de Novato: las aclaraciones llegan al catálogo sin alterar sus mecánicas', () => {
   const D = readCatalog();
   const ids = ['forma-mano','forma-brillo','forma-sustitucion','forma-replica','forma-transformacion','forma-andar','forma-tres-puntas','fuego-brasa','fuego-soplo',
-    'fuego-aliento','fuego-humo','agua-chorro','agua-mano','agua-ola','agua-cortina','viento-filo','viento-paso','viento-palmada','viento-pies'];
+    'fuego-aliento','fuego-humo','agua-chorro','agua-mano','agua-ola','agua-cortina','viento-filo','viento-paso','viento-palmada','viento-pies',
+    'tierra-guijarro','tierra-barro','tierra-escudo','tierra-pozo','rayo-chispazo','rayo-aguja','rayo-arco','rayo-carrera','velo-susurro','velo-punzada'];
   // La expansión del catálogo puede haber ejecutado ya estas aclaraciones; fuerza una entrada antigua de texto sin tocar mecánicas.
   for (const id of ids) {
     const t = D.tecnicas.find(x => x.id === id);
@@ -159,7 +160,44 @@ test('primera tanda de Novato: las aclaraciones llegan al catálogo sin alterar 
   assert.match(D.tecnicas.find(x=>x.id==='viento-palmada').texto, /empujón.*mesa/i);
   assert.match(D.tecnicas.find(x=>x.id==='viento-pies').texto, /10 minutos/i);
   assert.doesNotMatch(D.tecnicas.find(x=>x.id==='viento-pies').texto, /hasta el final del turno/i);
+  assert.match(D.tecnicas.find(x=>x.id==='tierra-guijarro').texto, /no aplica la reducción de velocidad/i);
+  assert.match(D.tecnicas.find(x=>x.id==='tierra-barro').texto, /no excava ni modifica el mapa/i);
+  assert.match(D.tecnicas.find(x=>x.id==='tierra-escudo').texto, /no aplica el \+5 CA.*automáticamente/i);
+  assert.match(D.tecnicas.find(x=>x.id==='tierra-pozo').texto, /la actividad aplica ambos resultados/i);
+  assert.match(D.tecnicas.find(x=>x.id==='rayo-chispazo').texto, /no concede ventaja contra armaduras metálicas/i);
+  assert.match(D.tecnicas.find(x=>x.id==='rayo-aguja').texto, /no descuenta el bonificador de CA de un escudo/i);
+  assert.match(D.tecnicas.find(x=>x.id==='rayo-arco').texto, /no ofrece una segunda actividad/i);
+  assert.match(D.tecnicas.find(x=>x.id==='rayo-carrera').texto, /estado Desenganchado automáticamente/i);
+  assert.match(D.tecnicas.find(x=>x.id==='velo-susurro').texto, /no crea el sonido o la imagen/i);
+  assert.match(D.tecnicas.find(x=>x.id==='velo-punzada').texto, /no aplica el −1d4/i);
   assert.equal(aplicarTextosClaros01(D).revisadas, 0, 'la aplicación repetida es idempotente');
+});
+
+
+test('3.92.18 · Pozo aplica 1d6 contundente únicamente al fallar la salvación', () => {
+  const datos = readCatalog();
+  const t = datos.tecnicas.find(x => x.id === 'tierra-pozo');
+  assert.ok(t);
+  const actividad = Object.values(t.item.system.activities).find(a => a.type === 'save');
+  assert.ok(actividad);
+  actividad.damage ??= { onSave: 'none', parts: [] };
+  actividad.damage.onSave = 'none';
+  actividad.damage.parts = [];
+  const grado = t.g, trazos = t.trazos, costo = t.costo;
+  const antes = structuredClone(actividad);
+  assert.deepEqual(corregirDanoPozoVerbe(datos), { revisadas: 1 });
+  assert.deepEqual(actividad, {
+    ...antes,
+    damage: {
+      ...antes.damage,
+      onSave: 'none',
+      parts: [{ number: 1, denomination: 6, bonus: '', types: ['bludgeoning'],
+        custom: { enabled: false, formula: '' }, scaling: { mode: '', number: 0, formula: '' } }]
+    }
+  });
+  assert.equal(t.g, grado); assert.equal(t.trazos, trazos); assert.equal(t.costo, costo);
+  assert.ok(t.cambios.some(x => /3\.92\.18: Pozo incorpora 1d6 contundente/i.test(x)));
+  assert.deepEqual(corregirDanoPozoVerbe(datos), { revisadas: 0 }, 'es idempotente');
 });
 
 test('3.92.18 · Aliento del Verbe III aclara que un modificador cero o negativo no resta curación', () => {
