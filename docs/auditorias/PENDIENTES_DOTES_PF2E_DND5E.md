@@ -106,3 +106,12 @@ El catálogo original de 34 feats D&D ya no carga feats PF2e como opciones jugab
 La primera etapa ya ofrece equivalentes D&D originales para dos prioridades conocidas: **Esquiva ágil → Desvío instintivo** y **Battle Medicine → Primeros auxilios tácticos**. Todavía requieren auditoría individual opciones como **Luchador titánico** y **Recuperación robusta**; no se consideran certificadas solo porque exista código del importador antiguo. La siguiente tanda debe incluir el diseño D&D, los prerrequisitos originales que resulten necesarios, las pruebas y el plan de migración de fichas.
 
 El catálogo fuente online elimina la dependencia del disco local del DM, pero no convierte automáticamente un Item PF2e preexistente en un Item D&D. Esa migración es una tarea separada, explícita y reversible.
+
+
+## Actualización · 11-dic-2026 · Etapa 3
+
+El catálogo jugable suma **64 feats originales D&D 5e** (4 + 30 + 30), incluidos **Presa de coloso → Dominio de colosos** y **Protocolo antitóxico → Resistencia antitóxica**. Ver `docs/auditorias/FEATS_DND5E_ETAPA_03.md`.
+
+La exportación local `Data/ecos-pf2e/dotes-dnd5e.json` deja de alimentar los feats normales: el importador se desactiva; el catálogo jugable se carga desde `data/dotes-dnd5e-originales.json` dentro del módulo. Items antiguos se conservan para migración reversible, sin borrado en masa.
+
+El índice PF2e de GitHub es referencia de investigación, no catálogo jugable D&D. No se declara convertida cada entrada; el trabajo continúa por tandas, pruebas y CI.

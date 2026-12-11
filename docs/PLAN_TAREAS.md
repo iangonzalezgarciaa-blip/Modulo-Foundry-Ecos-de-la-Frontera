@@ -1,3 +1,11 @@
+## Estado actualizado · 11-dic-2026
+
+- Fuente jugable de feats normales: `data/dotes-dnd5e-originales.json` en GitHub; GitHub Actions valida y empaqueta en Releases, y Foundry actualiza desde el manifiesto.
+- El catálogo alcanza 64 feats originales D&D en etapa 3. PF2e sirve solo de inspiración; no se copian textos ni mecánicas.
+- La importación local de feats PF2e queda desactivada; Items heredados se conservan para migración reversible. La importación de especies/objetos permanece separada.
+- Cadenas con prerrequisitos nuevos: **Presa de coloso → Dominio de colosos** y **Protocolo antitóxico → Resistencia antitóxica**.
+- La etapa 4 seguirá con unos 30 conceptos; el índice entero no se considera convertido.
+
 # Ecos de la Frontera · Programa de tareas
 
 *Plan del 1 de noviembre de 2026, preparado para Ian (autor del módulo). Está escrito para que cualquier IA o persona lo retome sin más contexto.*
