@@ -1,4 +1,4 @@
-import { ID_EMPATIAVEGETAL_PF2E, ID_MEDICINA_BATALLA_PF2E, puedeUsarEmpatiaVegetal } from "./dotes-habilidad.js";
+import { ID_EMPATIAVEGETAL_PF2E, ID_MEDICINA_BATALLA_PF2E, puedeUsarEmpatiaVegetal, tieneDotePF2e } from "./dotes-habilidad.js";
 
 /**
  * 3.52 · Dotes, razas y objetos de PF2e nivelados a D&D (pedido del autor, 12-nov-2026).
@@ -1377,7 +1377,9 @@ const soyDM = () => game.users.activeGM ? game.users.activeGM.isSelf : game.user
 
 /** Detecta la dote directa y las dotes de especie/linaje que la conceden. */
 export function tieneDoteImprovisacionNoEntrenada(items) {
-  return lista(items).some(item => {
+  const documentos = lista(items);
+  if (tieneDotePF2e({ items: documentos }, ID_DOTE_IMPROVISACION_NO_ENTRENADA_PF2E)) return true;
+  return documentos.some(item => {
     if (item?.type !== "feat") return false;
     const meta = item.flags?.[MOD]?.pf2e;
     const adaptacion = meta?.adaptacion ?? {};
