@@ -70,7 +70,7 @@ Además, la revisión estructural identificó 1.343 dotes con Rule Elements, 1.5
 
 ## Qué se puede certificar hoy
 
-El runtime ya contiene adaptaciones selectivas para modificadores de habilidades, Notes, Improvisación no entrenada, curación rápida, ataques simples, bonificadores y defensas de daño estáticas, e incrementos DamageDice con límites documentados. Cada una tiene exclusiones explícitas y pruebas sintéticas. Que una parte de una dote se automatice no certifica el resto de su descripción ni su equilibrio.
+El runtime ya contiene adaptaciones selectivas para modificadores de habilidades, Notes, Aptitud polivalente (compatibilidad de Items antiguos), curación rápida, ataques simples, bonificadores y defensas de daño estáticas, e incrementos DamageDice con límites documentados. Cada una tiene exclusiones explícitas y pruebas sintéticas. Que una parte de una dote se automatice no certifica el resto de su descripción ni su equilibrio.
 
 **Pendiente para la revisión íntegra:** contrastar cada descripción y `reglasFuente` del JSON local `Data/ecos-pf2e/dotes-dnd5e.json`. Ese archivo contiene texto de origen de los packs instalados y no se publica en este repositorio; el snapshot de auditoría público contiene metadatos y alertas, no las descripciones completas. No se debe declarar cerrada la revisión individual hasta disponer de ese contenido y comprobar el resultado del importador en Foundry.
 
