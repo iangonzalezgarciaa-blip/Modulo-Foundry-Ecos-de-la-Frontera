@@ -1,0 +1,141 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { contextoDe, evaluarDote, metadataDoteOriginal } from "../scripts/dotes-nivel.js";
+
+const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-originales.json", import.meta.url), "utf8"));
+const idsEtapa3 = [
+  "presa-de-coloso",
+  "dominio-de-colosos",
+  "protocolo-antitoxico",
+  "resistencia-antitoxica",
+  "interprete-acrobatico",
+  "tacticas-de-emboscada",
+  "disfraz-de-reserva",
+  "comentario-agudo",
+  "planificador-de-batallas",
+  "ojo-biografico",
+  "trepador-de-combate",
+  "confabulador",
+  "conexiones-criminales",
+  "falsa-devocion",
+  "indagacion-discreta",
+  "interpretacion-distractora",
+  "conocimiento-incierto",
+  "palabras-de-aliento",
+  "impresion-colectiva",
+  "intimidacion-colectiva",
+  "confraternizador",
+  "herramienta-improvisada",
+  "inoculacion-de-campana",
+  "ojos-de-la-ciudad",
+  "ojo-para-cantidades",
+  "mirada-intimidante",
+  "presencia-intimidante",
+  "trepador-lider",
+  "dado-fiable",
+  "explorador-de-rutas"
+];
+const porId = id => catalog.dotes.find(feat => feat.id === id);
+
+function actorBase(items = []) {
+  const skills = Object.fromEntries(["acr","arc","ath","dec","itm","med","nat","prf","rel","ste","sur","prc","per","his","slt","ins","inv","ani"].map(id => [id, { value: 2 }]));
+  const abilities = Object.fromEntries(["str","dex","con","int","wis","cha"].map(id => [id, { value: 18 }]));
+  return {
+    name: "Personaje de prueba",
+    system: {
+      details: { level: 20 },
+      skills,
+      abilities,
+      attributes: { prof: 6 },
+      traits: { size: "med" }
+    },
+    items,
+    flags: {}
+  };
+}
+const dote = id => ({
+  type: "feat",
+  name: porId(id)?.nombre ?? id,
+  flags: { "ecos-frontera": { doteOriginal: { id } } }
+});
+const kit = () => ({
+  type: "equipment", name: "Healer's Kit",
+  system: { identifier: "healers-kit", uses: { max: 10, value: 5, spent: 5 }, quantity: 1 }
+});
+
+test("la etapa 3 incorpora treinta feats nuevos y mantiene 64 originales D&D", () => {
+  assert.equal(catalog.sistema, "dnd5e");
+  assert.equal(catalog.version, 3);
+  assert.equal(catalog.etapa, 3);
+  assert.equal(catalog.dotes.length, 64);
+  assert.equal(idsEtapa3.length, 30);
+  assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, 64);
+  for (const id of idsEtapa3) {
+    const feat = porId(id);
+    assert.ok(feat, id);
+    assert.equal(feat.item.type, "feat");
+    assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, id);
+    assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.version, 3);
+    assert.equal(feat.item.system.description.value, feat.descripcion);
+    assert.equal(feat.item.system.requirements, feat.requisitosTexto);
+    assert.ok(["skill","general"].includes(feat.categoria), id);
+    assert.doesNotMatch(feat.descripcion, /pathfinder|pf2e|éxito crítico|fallo crítico|grados? de éxito|ataques múltiples|puntos de foco|reposicionar/i, id);
+  }
+});
+
+test("Presa de coloso y Dominio de colosos forman una cadena de reglas D&D", () => {
+  const base = porId("presa-de-coloso");
+  const avanzada = porId("dominio-de-colosos");
+  assert.deepEqual(avanzada.prerrequisitosDotes, ["presa-de-coloso"]);
+  assert.equal(base.req.pericias[0].skill, "ath");
+  assert.equal(base.req.pericias[0].rango, 1);
+  assert.equal(avanzada.req.pericias[0].rango, 2);
+  assert.deepEqual(base.regla.maniobras, ["grapple","shove"]);
+  assert.deepEqual(avanzada.regla.maniobras, ["grapple","shove"]);
+
+  const sinBase = contextoDe(actorBase());
+  assert.equal(evaluarDote(avanzada, { cat: "skill", nivel: 8 }, sinBase).ok, false);
+  const conBase = contextoDe(actorBase([dote("presa-de-coloso")]));
+  assert.equal(evaluarDote(avanzada, { cat: "skill", nivel: 8 }, conBase).ok, true);
+  const metadata = metadataDoteOriginal(avanzada, new Map(catalog.dotes.map(x => [x.id,x.nombre])));
+  assert.deepEqual(metadata.prerrequisitosDotes, ["presa-de-coloso"]);
+  assert.deepEqual(metadata.nombresPrerrequisitos, ["Presa de coloso"]);
+});
+
+test("Protocolo antitóxico y Resistencia antitóxica exigen kit, Medicina y la dote base", () => {
+  const base = porId("protocolo-antitoxico");
+  const avanzada = porId("resistencia-antitoxica");
+  assert.deepEqual(avanzada.prerrequisitosDotes, ["protocolo-antitoxico"]);
+  assert.deepEqual(base.req.objetos, [{id:"healers-kit",cargas:1,etiqueta:"un kit de sanador con al menos una carga"}]);
+  assert.equal(base.req.pericias[0].skill, "med");
+  assert.equal(avanzada.req.pericias[0].rango, 2);
+  assert.equal(base.regla.objetivo, "siguiente salvación de Constitución contra el veneno tratado");
+  const sinBase = contextoDe(actorBase([kit()]));
+  assert.equal(evaluarDote(avanzada, { cat: "skill", nivel: 8 }, sinBase).ok, false);
+  const conBase = contextoDe(actorBase([kit(),dote("protocolo-antitoxico")]));
+  assert.equal(evaluarDote(avanzada, { cat: "skill", nivel: 8 }, conBase).ok, true);
+});
+
+test("el adaptador de selección conserva los prerrequisitos de ambas cadenas", () => {
+  const nombres = new Map(catalog.dotes.map(feat => [feat.id, feat.nombre]));
+  for (const [avanzada,base] of [["dominio-de-colosos","presa-de-coloso"],["resistencia-antitoxica","protocolo-antitoxico"]]) {
+    const meta = metadataDoteOriginal(porId(avanzada), nombres);
+    assert.deepEqual(meta.prerrequisitosDotes, [base]);
+    assert.equal(meta.nombresPrerrequisitos[0], porId(base).nombre);
+  }
+});
+
+
+test("los cuatro feats generales aparecen en el hueco general, sin convertir el resto en categorías generales", () => {
+  const generales = catalog.dotes.filter(feat => feat.categoria === "general");
+  assert.deepEqual(generales.map(feat => feat.id), [
+    "conexiones-criminales","palabras-de-aliento","herramienta-improvisada","dado-fiable"
+  ]);
+  const contexto = contextoDe(actorBase());
+  for (const feat of generales) {
+    const evaluacion = evaluarDote(feat, { cat: "general", nivel: 11 }, contexto);
+    assert.equal(evaluacion.fuera, false, feat.id);
+  }
+  assert.equal(evaluarDote(porId("presa-de-coloso"), { cat: "general", nivel: 11 }, contexto).fuera, true);
+});
