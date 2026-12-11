@@ -434,7 +434,7 @@ test('Manos de aprendiz concede las 17 herramientas de artesano de D&D 5e sin su
     await V._prueba.asegurarRasgos(a);
     const agregado=a.effects.find(e=>e.getFlag('ecos-frontera','verbe')?.dotesAE);
     assert.ok(agregado,`${linaje}: el agregador aplica las competencias`);
-    assert.deepEqual(agregado.changes.map(c=>[c.key,Number(c.mode),Number(c.value)]),esperadas);
+    assert.deepEqual(agregado.changes.filter(c=>c.key.startsWith('system.tools.')).map(c=>[c.key,Number(c.mode),Number(c.value)]),esperadas, 'compara únicamente las 17 competencias de herramientas, no los efectos agregados de otras dotes');
     assert.equal(agregado.changes.find(c=>c.key==='system.tools.smith.value').mode,5,
       'Smithing usa Upgrade, por lo que una pericia preexistente de valor 2 no se sustituye');
   }
