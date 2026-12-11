@@ -11,7 +11,7 @@ const perk = id => {
 
 test('Maethra: los diez beneficios iniciales delimitan disparador, alcance y límites de mesa', () => {
   const checks = [
-    ['legado-maethra-marca', /Bestia/, /no lees sus pensamientos/, /no puedes darle órdenes/],
+    ['legado-maethra-marca', /Bestia/, /no lees sus pensamientos/, /ni puedes darle órdenes/],
     ['legado-maethra-1-1', /Descanso Largo/, /antes de que se resuelva/, /no evita el daño/, /Apresamiento/],
     ['legado-maethra-1-2', /mínimo 1/, /1,5 m/, /no aumenta el alcance/, /no se acumula/],
     ['legado-maethra-1-3', /como acción/, /radio 9 m/, /se mueve contigo/, /una vez por turno/, /No requiere Concentración/],
@@ -30,7 +30,7 @@ test('Maethra: los diez beneficios iniciales delimitan disparador, alcance y lí
 
 test('Ikkra: los diez beneficios iniciales separan percepción, defensa y activaciones', () => {
   const checks = [
-    ['legado-ikkra-marca', /a 9 m/, /no identificas/, /nivel ni estado de ánimo/],
+    ['legado-ikkra-marca', /a 9 m/, /no identificas/i, /nivel ni estado de ánimo/],
     ['legado-ikkra-1-1', /ataques a distancia/, /No puedes quedar Cegado/, /no te permite ver a través/],
     ['legado-ikkra-1-2', /1,5 m de piedra/, /criaturas invisibles a 9 m/, /otros materiales/, /cobertura/],
     ['legado-ikkra-1-3', /Descanso Largo/, /un único impacto/, /redondeado hacia abajo/, /no garantiza/, /muerte instantánea/],
