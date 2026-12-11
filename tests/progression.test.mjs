@@ -246,20 +246,27 @@ test('auditoría de 510 dotes: todos los requisitos declarados se reconocen y ti
   const naturalezas=(D.naturalezas??[]).map(n=>n.id);
   const hitos=[...new Set(D.dotes.map(d=>d.requisitos?.hito).filter(Boolean))];
   const miradas=Object.fromEntries((D.miradas??[]).map(m=>[m.id,m.etapas.length]));
-  const ctx={
-    nivel:20,conocidas:tecnicas,naturalezas,herencia:true,
-    estado:{
-      rangos:ramas,dotes:ids,hitosShinobi:hitos,miradas,
-      fuerza:'plena',linaje:'prueba-auditada',trasplantes:['ojo-auditado'],
-      cerrojos:D.cerrojos?.length??8,cultivos:{'tecnica-auditada':{nivel:3}},
-      afinidad:{fuego:99,agua:99,viento:99,tierra:99,rayo:99}
-    }
+  const baseEstado={
+    rangos:ramas,dotes:ids,hitosShinobi:hitos,miradas,
+    trasplantes:['ojo-auditado'],cerrojos:D.cerrojos?.length??8,
+    cultivos:{'tecnica-auditada':{nivel:3}},
+    afinidad:{fuego:99,agua:99,viento:99,tierra:99,rayo:99}
   };
   assert.equal(D.dotes.length,510);
   for(const d of D.dotes){
-    const r=requisitoDote(d.requisitos??{},ctx);
+    const req=d.requisitos??{};
+    // Una ficha no puede pertenecer simultáneamente a todos los linajes exclusivos.
+    // La auditoría construye un personaje válido para cada dote, manteniendo satisfacibles
+    // el resto de sus requisitos sin falsear la semántica de req.linajes.
+    const fuerza=req.fuerzas?.includes('plena')?'plena':(req.fuerzas?.[0]??req.fuerzaMin??'plena');
+    const linaje=req.linajes?.[0]??'prueba-auditada';
+    const ctx={
+      nivel:20,conocidas:tecnicas,naturalezas,herencia:true,
+      estado:{...baseEstado,fuerza,linaje}
+    };
+    const r=requisitoDote(req,ctx);
     assert.equal(r.ok,true,`${d.id}: ${r.motivo??'su conjunto de prerrequisitos debe poder satisfacerse'}`);
-    if(d.requisitos?.dm)assert.equal(r.pideDM,true,d.id);
+    if(req.dm)assert.equal(r.pideDM,true,d.id);
   }
 });
 
