@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { contextoDe, evaluarDote, revisarRequisitos } from "../scripts/dotes-nivel.js";
+import { contextoDe, evaluarDote, revisarRequisitos, metadataDoteOriginal } from "../scripts/dotes-nivel.js";
 
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-originales.json", import.meta.url), "utf8"));
 
@@ -53,8 +53,12 @@ test("el inventario reconoce nombres localizados, identificadores y cargas de ki
   assert.equal(contextoDe(actorBase([kit(0)])).objetos["healers-kit"], 0);
 });
 
-test("Red de señales bloquea su elección hasta tener Código de señales", () => {
-  const red = porId("red-de-senales");
+test("el adaptador del selector conserva y muestra el prerrequisito de Red de señales", () => {
+  const nombres = new Map(catalog.dotes.map(feat => [feat.id, feat.nombre]));
+  const red = metadataDoteOriginal(porId("red-de-senales"), nombres);
+  assert.deepEqual(red.prerrequisitosDotes, ["codigo-de-senales"]);
+  assert.deepEqual(red.nombresPrerrequisitos, ["Código de señales"]);
+
   const sinCodigo = contextoDe(actorBase());
   const bloqueada = evaluarDote(red, { cat: "skill", nivel: 15 }, sinCodigo);
   assert.equal(bloqueada.ok, false);

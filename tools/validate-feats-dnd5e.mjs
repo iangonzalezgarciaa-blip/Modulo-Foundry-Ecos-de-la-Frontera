@@ -62,11 +62,43 @@ for (const feat of catalog.dotes ?? []) {
     if (!slug.test(prerequisite)) errors.push(label + ": prerrequisito de feat inválido: " + prerequisite);
   }
 }
+const featsPorId = new Map((catalog.dotes ?? []).map(feat => [feat.id, feat]));
 for (const feat of catalog.dotes ?? []) {
   for (const prerequisite of feat.prerrequisitosDotes ?? []) {
-    if (!ids.has(prerequisite)) errors.push((feat.id ?? "(sin ID)") + ": el prerrequisito no existe en el catálogo: " + prerequisite);
+    const base = featsPorId.get(prerequisite);
+    if (!base) {
+      errors.push((feat.id ?? "(sin ID)") + ": el prerrequisito no existe en el catálogo: " + prerequisite);
+    } else if (base.id === feat.id) {
+      errors.push((feat.id ?? "(sin ID)") + ": una dote no puede exigirse a sí misma.");
+    } else if (Number(base.nivel) >= Number(feat.nivel)) {
+      errors.push((feat.id ?? "(sin ID)") + ": el prerrequisito «" + prerequisite + "» debe tener un nivel inferior.");
+    }
   }
 }
+
+// El catálogo no puede publicar cadenas circulares de dependencia entre feats.
+const estado = new Map();
+const ciclos = new Set();
+function revisarCiclo(id, ruta = []) {
+  if (estado.get(id) === 2) return;
+  if (estado.get(id) === 1) {
+    const comienzo = ruta.indexOf(id);
+    const ciclo = [...ruta.slice(comienzo < 0 ? 0 : comienzo), id].join(" -> ");
+    if (!ciclos.has(ciclo)) {
+      ciclos.add(ciclo);
+      errors.push("Cadena circular de prerrequisitos: " + ciclo);
+    }
+    return;
+  }
+  const feat = featsPorId.get(id);
+  if (!feat) return;
+  estado.set(id, 1);
+  for (const prerequisite of feat.prerrequisitosDotes ?? []) {
+    if (featsPorId.has(prerequisite)) revisarCiclo(prerequisite, [...ruta, id]);
+  }
+  estado.set(id, 2);
+}
+for (const feat of catalog.dotes ?? []) revisarCiclo(feat.id);
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exitCode = 1;
