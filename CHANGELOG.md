@@ -1,3 +1,6 @@
+## 3.92.43 — 2026-12-11
+
+- Actualización automática de Ecos desde main (852b2a6): Merge pull request #103 from iangonzalezgarciaa-blip/integration/facing-zones-tested-main-2026-12-11. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.42 — 2026-12-11
 
 - Actualización automática de Ecos desde main (9bbc982): feat(bloodlines): expose active lineage benefits to combat hooks. Consulta los commits incluidos para el detalle de los cambios.
