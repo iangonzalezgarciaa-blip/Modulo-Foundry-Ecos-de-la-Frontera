@@ -1,3 +1,6 @@
+## 3.92.28 — 2026-12-11
+
+- Actualización automática de Ecos desde main (9973446): Merge pull request #70 from iangonzalezgarciaa-blip/integration/linaje-descriptions-main-sync-2026-12-11. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.27 — 2026-12-11
 
 - Actualización automática de Ecos desde main (3cdff9f): feat: integrar feats originales D&D 5e etapa 1 (#68). Consulta los commits incluidos para el detalle de los cambios.
