@@ -1,3 +1,9 @@
+## 3.92.24 — 2026-12-11
+
+- Corrige la descripción del manifiesto para anunciar el motor PF2e runtime v24 ya incluido en el código de v3.92.23.
+- El manifiesto enumera las automatizaciones de feats médicos y de combate que se incorporaron en v3.92.23 y mantiene visible que el catálogo PF2e completo requiere revisión individual.
+- Esta actualización corrige metadatos y notas de publicación; no altera las reglas de juego ya publicadas en v3.92.23.
+
 ## 3.92.23 — 2026-12-11
 
 - Actualización automática de Ecos desde main (03630ef): feat: auditar y reforzar integración de feats médicos y normales. Consulta los commits incluidos para el detalle de los cambios.
