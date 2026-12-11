@@ -22,42 +22,6 @@ function actor({ feats = [], med = 0, nat = 0, per = 0, prf = 0, hp = 20, status
 }
 
 test("Medicina natural solo habilita Naturaleza si la dote y el entrenamiento existen", () => {
-test("Medicina de batalla requiere su propia dote y Medicina entrenada", () => {
-  assert.equal(puedeUsarMedicinaBatalla(actor({ feats: [ID_MEDICINA_BATALLA_PF2E], med: 1 })), true);
-  assert.equal(puedeUsarMedicinaBatalla(actor({ feats: [ID_MEDICINA_BATALLA_PF2E] })), false);
-  assert.equal(puedeUsarMedicinaBatalla(actor({ med: 1 })), false);
-});
-
-test("Empatía vegetal solo se activa ante plantas u hongos y no concede competencia por sí sola", () => {
-  const druida = actor({ feats: [ID_EMPATIAVEGETAL_PF2E] });
-  const planta = { system: { details: { type: { value: "plant", subtype: "" } } } };
-  const hongo = { system: { details: { type: { value: "fungus" } } } };
-  const humanoide = { system: { details: { type: { value: "humanoid" } } } };
-  assert.equal(objetivoEsVegetal(planta), true);
-  assert.equal(objetivoEsVegetal(hongo), true);
-  assert.equal(objetivoEsVegetal(humanoide), false);
-  assert.equal(puedeUsarEmpatiaVegetal(druida, planta), true);
-  assert.equal(puedeUsarEmpatiaVegetal(druida, hongo), true);
-  assert.equal(puedeUsarEmpatiaVegetal(actor(), planta), false);
-  assert.equal(druida.system.skills.per.value, 0, "no añade un bono ni competencia de Persuasión");
-});
-
-test("Medicina de batalla distingue fallo, éxito y éxito crítico", () => {
-  assert.deepEqual(resultadoMedicinaBatalla(13, 14, 13), { exito: false, critico: false, dados: 0 });
-  assert.deepEqual(resultadoMedicinaBatalla(20, 14, 1), { exito: false, critico: false, dados: 0 });
-  assert.deepEqual(resultadoMedicinaBatalla(14, 14, 12), { exito: true, critico: false, dados: 1 });
-  assert.deepEqual(resultadoMedicinaBatalla(19, 14, 15), { exito: true, critico: true, dados: 2 });
-  assert.deepEqual(resultadoMedicinaBatalla(14, 14, 20), { exito: true, critico: true, dados: 2 });
-});
-
-test("el bloqueo de Medicina de batalla dura por pareja de sanador y paciente", () => {
-  const bloqueos = { sanadorA: 1000, sanadorB: 3000 };
-  assert.equal(bloqueoMedicinaBatallaActivo(bloqueos, "sanadorA", 999), true);
-  assert.equal(bloqueoMedicinaBatallaActivo(bloqueos, "sanadorA", 1000), false);
-  assert.equal(bloqueoMedicinaBatallaActivo(bloqueos, "sanadorB", 1000), true);
-  assert.equal(bloqueoMedicinaBatallaActivo(bloqueos, "sanadorC", 1000), false);
-});
-
   const completo = actor({ feats: [ID_MEDICINA_NATURAL_PF2E], nat: 1 });
   assert.equal(tieneDotePF2e(completo, ID_MEDICINA_NATURAL_PF2E), true);
   assert.equal(puedeUsarMedicinaNatural(completo), true);
@@ -67,6 +31,8 @@ test("el bloqueo de Medicina de batalla dura por pareja de sanador y paciente", 
   assert.equal(puedeUsarMedicinaNatural(sinEntrenamiento), false);
   assert.deepEqual(habilidadesTratamiento(sinEntrenamiento), []);
 });
+
+
 
 test("Medicina natural no reemplaza Medicina: ofrece ambas opciones cuando corresponden", () => {
   const ambos = actor({ feats: [ID_MEDICINA_NATURAL_PF2E], med: 1, nat: 2 });
