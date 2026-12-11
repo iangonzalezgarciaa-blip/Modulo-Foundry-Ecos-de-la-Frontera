@@ -503,7 +503,8 @@ test('Paso del vendaval automatiza solo +3 m de velocidad y conserva manual su e
   assert.match(d.automatizacion,/Automática parcial/);
   assert.match(d.automatizacion,/ataque de oportunidad.*mesa/);
 
-  const a=actor(3,{linaje:'ashka',fuerza:'debil',dotes:['legado-ashka-marca',id]});
+  const rangosSinBonoCuerpo={...Object.fromEntries(D.ramas.map(r=>[r.id,5])),cuerpo:0};
+  const a=actor(3,{linaje:'ashka',fuerza:'debil',dotes:['legado-ashka-marca',id],rangos:rangosSinBonoCuerpo});
   assert.equal(V.linajeDe(a)?.id,'ashka');
   assert.ok(V.cumpleReqDote(a,d).ok,'Ashka, Débil, nivel 3, Marca y concesión DM cumplen el requisito');
   assert.ok(V.dotesActivas(a).includes(id),'la parte automática solo se activa con el beneficio activo');
