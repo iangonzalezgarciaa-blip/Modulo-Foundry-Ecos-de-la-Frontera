@@ -12,6 +12,10 @@ import { asegurarHerenciaSenju } from '../scripts/linajes-shinobi.js';
 import { construirShinobi } from './build-shinobi.mjs';
 import { readCatalog,writeCatalog,validateCatalog } from './catalog.mjs';
 const D=readCatalog(), reparaciones=[];
+const aperturasDuplicadas=["kg-sharingan-abrir","kg-byakugan-abrir"];
+const totalAntesAperturas=D.tecnicas.length;
+D.tecnicas=D.tecnicas.filter(t=>!aperturasDuplicadas.includes(t.id));
+if(D.tecnicas.length!==totalAntesAperturas)reparaciones.push("Aperturas Aster/Ikkra migradas a sus identificadores históricos; se retiraron duplicados.");
 asegurarHerenciaSenju(D);
 const nuevoRama=(id,nombre,escuela,usa,jugador)=>{if(!D.ramas.some(r=>r.id===id))D.ramas.push({id,nombre,escuela,usa,lead:jugador,jugador});};
 nuevoRama('umbral','Umbral','vum','verbe','Espacio-tiempo: marcas, traslado e intercambio. Una marca y un destino seguro importan tanto como la energía. No crea copias ni dominios infinitos.');
@@ -19,7 +23,7 @@ nuevoRama('vasija','Vasija','vva','verbe','Técnicas del huésped de una bestia.
 D.combos.tormenta.de=['agua','rayo'];
 D.combos.madera={nombre:'Madera',de:['agua','tierra']};
 D.tradicionesShinobi=[
- ['rayo-negro','Rayo negro'],['cuervo','Cuervos del contrato','Cuervos del contrato'],['sombra','Atadura de sombra'],['mente','Cambio de mente'],['expansion','Expansión corporal'],['enjambre','Colonia de insectos','Enjambre simbiótico'],['colmillo','Manada de colmillos','Manada de colmillos'],['marioneta','Marionetismo'],['tinta','Tinta viva'],['papel','Arte del papel'],['arcilla','Escultura explosiva'],['sonido','Genjutsu sonoro'],['arena','Control de arena'],['magnetismo','Magnetismo'],['sellado','Fórmulas de sellado'],['barrera','Formaciones de barrera'],['medicina-avanzada','Medicina avanzada'],['alma','Artes del alma'],['sensor','Sensor especializado'],['sabio-sapo','Maestría sabia de los sapos','Sapos sabios'],['sabio-serpiente','Maestría sabia de las serpientes','Serpientes sabias'],['invocacion-inversa','Invocación inversa','Contrato de retorno'],
+ ['rayo-negro','Rayo negro'],['cuervo','Cuervos del contrato','Cuervos del contrato'],['sombra','Atadura de sombra'],['mente','Cambio de mente'],['expansion','Expansión corporal'],['enjambre','Colonia de insectos','Enjambre simbiótico'],['colmillo','Manada de colmillos','Manada de colmillos'],['marioneta','Marionetismo'],['tinta','Tinta viva'],['papel','Arte del papel'],['arcilla','Escultura explosiva'],['sonido','Genjutsu sonoro'],['arena','Control de arena'],['sellado','Fórmulas de sellado'],['barrera','Formaciones de barrera'],['medicina-avanzada','Medicina avanzada'],['alma','Artes del alma'],['sensor','Sensor especializado'],['sabio-sapo','Maestría sabia de los sapos','Sapos sabios'],['sabio-serpiente','Maestría sabia de las serpientes','Serpientes sabias'],['invocacion-inversa','Invocación inversa','Contrato de retorno'],
  ...['sapo','serpiente','babosa','perro','mono','halcon','tortuga','comadreja','salamandra','almeja','abeja'].map(id=>[id,`Contrato: ${id}`,`Contrato de ${id}`])
 ].map(([id,nombre,pacto])=>({id,nombre,...(pacto?{pacto}:{})}));
 for(const t of D.tradicionesShinobi)if(t.pacto&&!D.pactos.some(p=>p.linaje===t.pacto))D.pactos.push({linaje:t.pacto,tamano:"Variable",mov:"Según técnica",dano:"Según técnica",rasgo:"Contrato o simbiosis de historia. Una formación comparte acciones y no crea reservas."});
