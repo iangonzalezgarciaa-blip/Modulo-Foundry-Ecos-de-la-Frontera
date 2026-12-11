@@ -89,7 +89,7 @@ export function textoTalentoInnato(rama, talento) {
   return `Talento ${nombre}: 10/20. Tu aptitud innata en esta rama es equilibrada.`;
 }
 
-const normalizar = s => String(s ?? "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
+const normalizar = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
 /**
  * Revisión explícita de las técnicas corporales del catálogo:
