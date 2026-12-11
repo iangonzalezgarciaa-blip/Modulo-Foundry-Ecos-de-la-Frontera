@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 3,
+  "version": 4,
   "sistema": "dnd5e",
   "titulo": "Dotes originales para D&D 5.ª edición",
-  "etapa": 3,
+  "etapa": 4,
   "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego.",
   "dotes": [
     {
@@ -3901,6 +3901,59 @@
             "doteOriginal": {
               "id": "explorador-de-rutas",
               "version": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "aptitud-polivalente",
+      "nombre": "Aptitud polivalente",
+      "categoria": "general",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Nivel 4.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "bono-habilidad-no-competente",
+        "bonus": "mitad-del-bonificador-de-competencia-redondeada-hacia-abajo",
+        "ambito": "pruebas-de-caracteristica-basadas-en-habilidades-sin-competencia",
+        "noAcumulaCon": "cualquier-rasgo-que-ya-anada-competencia-parcial-o-completa"
+      },
+      "descripcion": "<p>Tu experiencia con tareas variadas te permite improvisar incluso sin formación específica. Cuando realizas una prueba de característica basada en una habilidad en la que no tienes competencia, añade la mitad de tu bonificador de competencia (redondeada hacia abajo) al resultado.</p><p>No recibes este beneficio si otro rasgo ya añade cualquier parte de tu bonificador de competencia a esa misma prueba. No se aplica a tiradas de salvación, tiradas de ataque ni pruebas con herramientas; tampoco te concede competencia ni afecta a las habilidades en las que ya eres competente.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000065",
+        "name": "Aptitud polivalente",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Tu experiencia con tareas variadas te permite improvisar incluso sin formación específica. Cuando realizas una prueba de característica basada en una habilidad en la que no tienes competencia, añade la mitad de tu bonificador de competencia (redondeada hacia abajo) al resultado.</p><p>No recibes este beneficio si otro rasgo ya añade cualquier parte de tu bonificador de competencia a esa misma prueba. No se aplica a tiradas de salvación, tiradas de ataque ni pruebas con herramientas; tampoco te concede competencia ni afecta a las habilidades en las que ya eres competente.</p>"
+          },
+          "requirements": "Nivel 4.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "aptitud-polivalente",
+              "version": 1
             }
           }
         }
