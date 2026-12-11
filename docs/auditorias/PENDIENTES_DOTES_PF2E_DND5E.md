@@ -123,3 +123,11 @@ Se amplía el catálogo jugable a **64 feats D&D 5e originales**, tras añadir 3
 La antigua dote se reconoce temporalmente para compatibilidad heredada. Al migrar fichas se otorga la nueva base y la avanzada según corresponda; no se borran Items antiguos hasta verificar una migración reversible. El veneno por etapas permanece señalado como regla casera de campaña, separada de los feats originales.
 
 **Pendiente para la revisión íntegra:** contrastar individualmente cada descripción y regla fuente usando `docs/auditorias/pf2e-dotes-fuente.json`, el catálogo de investigación versionado en GitHub y actualizado diariamente mediante Actions. Este recurso sustituye la dependencia del JSON local `Data/ecos-pf2e/dotes-dnd5e.json`; no contiene el catálogo jugable D&D ni autoriza copiar textos/IDs fuente. No se debe declarar cerrada la revisión individual hasta contrastar requisitos, efecto completo y resultado del importador en Foundry.
+
+
+## Actualización etapa 4 · 11-12-2026
+
+- La dote original D&D **Tratamiento coordinado** sustituye la necesidad de adquirir Médico de sala como opción PF2e para fichas nuevas. Exige Pericia en Medicina y permite hasta dos pacientes en una misma prueba del tratamiento diario en Santuario. Solo se activa al escoger Medicina, nunca por la sustitución de Naturaleza de Herbolaria de campaña.
+- El runtime conserva el reconocimiento del antiguo Médico de sala por ID/nombre para no romper hojas existentes. No incorpora los cuatro/ocho objetivos de rangos PF2e que D&D no tiene.
+- La dote original **Impresión colectiva** del catálogo ya se enlaza al botón Influir con su límite de PB + Carisma, requisito de 10 minutos, Persuasión exclusiva y un uso por Descanso Largo. El antiguo Group Impression PF2e se mantiene separado como compatibilidad heredada.
+- La compatibilidad antigua no certifica automáticamente las demás partes de la dote fuente. No se ha cerrado la revisión individual de los 6.469 registros del catálogo de investigación.
