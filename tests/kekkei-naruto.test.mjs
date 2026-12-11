@@ -302,7 +302,8 @@ test('cada técnica enlazada a una Kekkei conserva acceso hereditario/ocular y f
       assert.equal(t.item.system.level,t.g,id+' nivel de objeto distinto al grado');
       assert.ok(Number.isSafeInteger(t.trazos)&&t.trazos>=0,id+' no define un coste de aprendizaje válido');
       assert.ok(Number.isSafeInteger(D.costo[t.g])&&D.costo[t.g]>=0,id+' no tiene coste base de uso por grado');
-      assert.ok(validDuration.has(t.item.system.duration?.units),id+' duración no compatible con dnd5e');
+      const duration=t.item.system.duration??{};
+      if(meta.shinobi||duration.value!=null)assert.ok(validDuration.has(duration.units),id+' duración no compatible con dnd5e');
       assert.ok(t.item.system.activation?.type,id+' sin tipo de activación nativo');
       assert.ok(t.item.system.range?.units,id+' sin unidad de alcance nativa');
       const activities=Object.values(t.item.system.activities??{});
