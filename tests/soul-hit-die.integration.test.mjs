@@ -362,6 +362,7 @@ test("rechaza selección obsoleta y devuelve la moneda si falla el guardado de P
 
 test("el selector muestra cada clase, nivel y resultado guardado individualmente", async () => {
   const x = prepararActor();
+  game.user.isGM = false;
   x.actor.items = [claseConDados(), claseConDados({ id: "mago", name: "Mago", levels: 2, values: { "1": "max", "2": 2 }, denomination: "d6" })];
   let options;
   class FakeDialog {
