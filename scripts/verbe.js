@@ -859,7 +859,7 @@ export const combosDe = actor => new Set(estado(actor)?.combos ?? []);
 
 function contextoShinobi(actor) {
   const activas=(actor?.effects??[]).filter(e=>!e.disabled).map(e=>e.getFlag(MOD,F)).filter(Boolean);
-  return {etiquetas:D?.etiquetas??{},estado:estado(actor)??{},linaje:linajeDe(actor)?.id,familiasSangre:[familiaDeSangre(D?.linajes,estado(actor)?.linaje,estado(actor)?.fuerza)].filter(Boolean),nivel:nivelDe(actor),rangoSangre:rangoDon(actor,"sangre"),herencia:herenciaDe(actor)?.req,cerrojoActivo:Math.max(0,...activas.map(e=>Number(e.cerrojo)||0)),
+  return {etiquetas:D?.etiquetas??{},estado:estado(actor)??{},linaje:linajeDe(actor)?.id,familiasSangre:[familiaDeSangre(D?.linajes,estado(actor)?.linaje,estado(actor)?.fuerza)].filter(Boolean),nivel:nivelDe(actor),rangoSangre:rangoDon(actor,"sangre"),herencia:herenciaDe(actor)?.req,aliasHerencias:[...(linajeDe(actor)?.aliasHerencias??[])],cerrojoActivo:Math.max(0,...activas.map(e=>Number(e.cerrojo)||0)),
     ojosAbiertos:activas.map(e=>e.ojo).filter(Boolean),modos:activas.flatMap(e=>[e.modo,...(e.modosConcedidos??[])]).filter(Boolean),
     limiteDesgaste:6+sumaEf(actor,ef=>ef.desgasteExtra),artefactos:(actor?.items??[]).filter(i=>i.system?.equipped).map(i=>i.getFlag(MOD,F)?.artefacto).filter(Boolean)};
 }

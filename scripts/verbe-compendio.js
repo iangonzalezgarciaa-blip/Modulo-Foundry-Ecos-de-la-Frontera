@@ -73,7 +73,7 @@ export function compendioDMHTML(D) {
     return [`<strong>${esc(r.nombre)}</strong>`, ...grados.map(g => { const c = ts.filter(t => t.g === g).length; return c ? String(c) : "·"; }), `<strong>${ts.length}</strong>`];
   });
   const linaje = id => lista(D.linajes).find(l => l.id === id || l.id === String(id ?? "").replace(/-/g, ""));
-  const miradas = lista(D.miradas).map(m => [`<strong>${esc(m.nombre)}</strong>`, esc(m.real ?? ""), esc(linaje(m.linaje)?.real ?? linaje(m.linaje)?.nombre ?? "— (no viene de un dios)"), esc(lista(m.etapas).length)]);
+  const miradas = lista(D.miradas).map(m => [`<strong>${esc(m.nombre)}</strong>`, esc([m.real ?? "", ...(m.kekkeiGenkaiTags ?? []).map(x => `(${x})`)].filter(Boolean).join(" ")), esc(linaje(m.linaje)?.alias ?? linaje(m.linaje)?.nombre ?? "— (no viene de un dios)"), esc(lista(m.etapas).length)]);
   const sec = (titulo, nota, mapa, filas) => filas.length ? `<h3>${titulo} <small>(${filas.length})</small></h3><p>${nota}</p>${tabla(["Nombre", "Técnicas que abre"], filas.map(x => [esc(x.nombre ?? x.id), esc(mapa.get(x.id) ?? 0)]))}` : "";
   const dotesDM = lista(D.dotes).filter(d => d.requisitos?.dm);
   return `<section class="ecos-compendio-dm"><h1>Compendio del Verbe (solo DM)</h1>
@@ -82,6 +82,13 @@ export function compendioDMHTML(D) {
 <ul><li><strong>Sangre o herencia:</strong> una por personaje, con su fuerza (rastro, débil, media o plena). Pestaña DM → linaje.</li><li><strong>Mirada:</strong> heredada (es su sangre) o trasplantada (no lo es). Despierta etapa a etapa; cada etapa se paga en un hito.</li><li><strong>Pacto:</strong> un contrato con un linaje de criaturas que se gana en una misión.</li><li><strong>Tradición, hito, bestia o artefacto:</strong> los concedes tú en el «Archivo del Verbe» de la pestaña DM cuando pasen en la historia. Sin eso, sus técnicas no aparecen.</li><li><strong>Naturaleza secreta:</strong> si la primera naturaleza es secreta, la fijas tú y el jugador la descubre entrenando.</li></ul>
 <h2>Miradas</h2>
 ${tabla(["Lo que ve el jugador", "De verdad", "Linaje", "Etapas"], miradas)}
+<h2>Kekkei Genkai (32)</h2>
+<p>Registro de herencias y facultades clasificadas por su origen. Las etiquetas entre paréntesis identifican el nombre de referencia; el medio indica qué obra las presenta. La progresión usa rangos del Verbe, no rangos E–S de Naruto.</p>
+${tabla(["Identidad de Nimerios / etiqueta canónica", "Categoría", "Medio / estatus", "Técnicas registradas"], lista(D.kekkeiNaruto?.genkai).map(e => [`<strong>${esc(lista(D.linajes).find(l => l.id === e.lineageId)?.alias ?? e.nombre)}</strong><br><small>${esc(e.tag)}</small>`, esc(e.tipo), esc(`${e.medio} · ${e.estado}`), esc(lista(e.tecnicas).length)]))}
+<h2>Kekkei Tōta</h2>
+${tabla(["Herencia", "Composición", "Usuarios de referencia", "Requisito"], lista(D.kekkeiNaruto?.touta).map(e => [`<strong>${esc(e.nombre)} (${esc(e.tag)})</strong>`, esc(e.componentes.map(x => x[0].toUpperCase()+x.slice(1)).join(" + ")), esc(e.usuarios.join(", ")), esc(`Hito ${e.hito} y ${e.componentes.length} naturalezas`)]))}
+${tabla(["Grado de técnica", "Rango del Verbe", "Nivel mínimo"], lista(D.kekkeiNaruto?.rangoPorGrado).map(x => [esc(x.grado), esc(x.rango), esc(x.nivelMin)]))}
+<p><strong>Separaciones:</strong> Kekkei Mōra (incluido Rinne Sharingan), Hiden de clan, evoluciones del Sharingan y las capacidades hereditarias relacionadas que no forman parte del inventario estricto no se cuentan como una nueva Kekkei Genkai/Tōta. La hidratación del clan Hōzuki permanece como herencia suplementaria.</p>
 <h2>Pactos</h2>
 ${tabla(["Linaje de criaturas", "Tamaño", "Movimiento", "Daño", "Rasgo"], lista(D.pactos).map(p => [`<strong>${esc(p.linaje)}</strong>`, esc(p.tamano), esc(p.mov), esc(p.dano), esc(p.rasgo)]))}
 <h2>Escuelas</h2>

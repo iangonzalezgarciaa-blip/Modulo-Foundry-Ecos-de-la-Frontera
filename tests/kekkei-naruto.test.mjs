@@ -1,0 +1,184 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readCatalog,validateCatalog} from '../tools/catalog.mjs';
+import {
+  KEKKEI_GENKAI, KEKKEI_TOTA, KEKKEI_MORA_RELACIONADA,
+  RANGOS_KEKKEI_ECOS, RANGOS_KEKKEI_GRADOS, TECNICAS_KEKKEI
+} from '../tools/shinobi/kekkei.mjs';
+import {accesoShinobi} from '../scripts/verbe-shinobi.js';
+
+const D=readCatalog();
+const K=D.kekkeiNaruto;
+const tecnica=id=>D.tecnicas.find(t=>t.id===id);
+const linaje=id=>D.linajes.find(l=>l.id===id);
+
+
+test('las equivalencias enlazan las técnicas existentes y no crean clones con otro ID',()=>{
+  for(const id of ['sangre-vapor-bruma','sangre-oscuridad-absorcion','mirada-jogan-umbral','mirada-kokugan-sukunahikona','mirada-senrigan-vision','sangre-rinha-absorcion','sangre-ryuzetsu-renacimiento','sangre-jinton-prisma']){
+    assert.ok(tecnica(id),id+' debe conservar su ID');
+  }
+  for(const id of ['kg-futton-niebla','kg-meiton-absorber','kg-jogan-percibir','kg-kokugan-encoger','kg-senrigan-presente','kg-rinha-absorber','kg-ryuzetsu-renacer','kg-jinton-desintegrar','kg-kaguya-astillas']){
+    assert.equal(tecnica(id),undefined,id+' duplicaría una técnica existente');
+  }
+  for(const id of ['futton','meiton','jogan','kokugan','senrigan','rinha','ryuzetsu']){
+    const e=K.genkai.find(x=>x.id===id);
+    assert.ok(e?.tecnicas?.length,id+' no enlaza técnica equivalente');
+  }
+  const faltantes=K.genkai.flatMap(x=>x.tecnicasFaltantes??[]);
+  assert.deepEqual(faltantes,[]);
+});
+
+test('el inventario tiene 32 Kekkei Genkai distintas, una Tōta y nueve Mōra separadas',()=>{
+  assert.equal(KEKKEI_GENKAI.length,32);
+  assert.equal(new Set(KEKKEI_GENKAI.map(x=>x.id)).size,32);
+  assert.equal(KEKKEI_TOTA.length,1);
+  assert.equal(KEKKEI_TOTA[0].id,'jinton');
+  assert.deepEqual(KEKKEI_TOTA[0].naturalezas,['tierra','viento','fuego']);
+  assert.equal(KEKKEI_MORA_RELACIONADA.length,9);
+  assert.equal(K.genkai.length,32);
+  assert.equal(K.touta.length,1);
+  assert.equal(K.mora.length,9);
+  assert.equal(K.mora.every(x=>x.excluirDeGenkai),true);
+});
+
+test('cada entrada conserva categoría, procedencia y etiqueta canónica entre paréntesis',()=>{
+  for(const e of KEKKEI_GENKAI){
+    const l=linaje(e.lineageId);
+    assert.ok(l, e.id+' sin linaje');
+    assert.ok(l.alias.includes(e.canon), e.id+' sin etiqueta canónica');
+    assert.match(l.alias, /\([^)]*\)/, e.id+' sin paréntesis');
+    assert.ok(l.kekkeiGenkaiTags.includes(e.canon), e.id+' sin índice de equivalencia');
+    assert.ok(e.tipo && e.medio, e.id+' sin clasificación/procedencia');
+    if(e.eyeId) assert.ok(D.miradas.some(m=>m.id===e.eyeId),e.id+' sin Mirada');
+  }
+  assert.deepEqual(validateCatalog(D),[]);
+});
+
+test('los rangos de sangre y los grados de técnica son escalas distintas',()=>{
+  assert.deepEqual(RANGOS_KEKKEI_ECOS.map(x=>x.nombre),['Rastro','Débil','Media','Plena','Plena · maestría trascendente']);
+  assert.deepEqual(RANGOS_KEKKEI_ECOS.map(x=>x.nivel),[1,5,11,16,20]);
+  assert.deepEqual(RANGOS_KEKKEI_ECOS.map(x=>x.gradoMaximo),[1,3,5,8,11]);
+  assert.deepEqual(RANGOS_KEKKEI_GRADOS.map(x=>x.grado),Array.from({length:12},(_,i)=>i));
+  assert.deepEqual(RANGOS_KEKKEI_GRADOS.map(x=>x.nivel),[1,1,3,5,7,9,11,13,16,18,19,20]);
+  assert.equal(K.rangoPorGrado.length,12);
+  assert.ok(TECNICAS_KEKKEI.every(x=>Number.isInteger(x.g)&&x.g>=0&&x.g<=11));
+});
+
+test('Sharingan y Mangekyō reutilizan Aster; Byakugan y Tenseigan reutilizan Ikkra; Rinnegan reutiliza Orbe',()=>{
+  const sharingan=KEKKEI_GENKAI.find(x=>x.id==='sharingan');
+  const mangekyo=KEKKEI_GENKAI.find(x=>x.id==='mangekyo');
+  const byakugan=KEKKEI_GENKAI.find(x=>x.id==='byakugan');
+  const tenseigan=KEKKEI_GENKAI.find(x=>x.id==='tensigan');
+  const rinnegan=KEKKEI_GENKAI.find(x=>x.id==='rinnegan');
+  assert.equal(sharingan.lineageId,'aster');
+  assert.equal(mangekyo.lineageId,'aster');
+  assert.equal(mangekyo.stageOnly,true);
+  assert.equal(byakugan.lineageId,'ikkra');
+  assert.equal(tenseigan.lineageId,'ikkra');
+  assert.equal(tenseigan.stageOnly,true);
+  assert.equal(rinnegan.lineageId,'orbe');
+  assert.equal(D.linajes.filter(x=>x.id==='aster').length,1);
+  assert.equal(D.linajes.filter(x=>x.id==='ikkra').length,1);
+  assert.equal(D.linajes.filter(x=>x.id==='orbe').length,1);
+  assert.ok(linaje('aster').alias.includes('Sharingan'));
+  assert.ok(linaje('ikkra').alias.includes('Byakugan'));
+  assert.ok(linaje('orbe').alias.includes('Rinnegan'));
+  const aster=D.miradas.find(x=>x.id==='aster');
+  const ikkra=D.miradas.find(x=>x.id==='ikkra');
+  assert.ok(aster.etapas.some(x=>String(x).includes('Mangekyō')));
+  assert.ok(ikkra.etapas.some(x=>String(x).includes('Tenseigan')));
+  assert.deepEqual(aster.requisitosEtapa[4],{hito:'mangekyo-despertar',ojo:{id:'aster',etapa:3}});
+  assert.deepEqual(ikkra.requisitosEtapa[4],{hito:'tensigan-despertar',ojo:{id:'ikkra',etapa:3}});
+});
+
+test('reutiliza también Carmesí, Brasa, Cristal, Humo, Detonación, Magnetismo, Calor seco y Sueño corpóreo',()=>{
+  const expected={
+    ketsuryugan:'carmesi',ranmaru:'brasa',shoton:'cristal',iburi:'humo',
+    bakuton:'detonacion',jiton:'magnetica',shakuton:'calorseco',kurama:'onirica',
+    jugo:'mutable',sakonu:'gemela'
+  };
+  for(const [id,lineageId] of Object.entries(expected)){
+    assert.equal(KEKKEI_GENKAI.find(x=>x.id===id).lineageId,lineageId,id);
+    assert.ok(linaje(lineageId),lineageId+' no existe');
+  }
+});
+
+test('Varro mantiene su linaje y técnicas óseas; Shikotsumyaku se añade como requisito compatible',()=>{
+  assert.ok(linaje('varro'));
+  assert.match(linaje('varro').alias,/Shikotsumyaku/);
+  for(const id of ['sangre-varro-sauce','sangre-varro-camelia','sangre-varro-alerce','sangre-varro-clematide']){
+    const t=tecnica(id);
+    assert.ok(t,id+' no existe');
+    const a=t.item.flags['ecos-frontera'].verbe.acceso;
+    assert.ok(a.herencia==='Shikotsumyaku'||(a.herencias??[]).includes('Shikotsumyaku'),id+' no reconoce Shikotsumyaku');
+    assert.ok(t.id.startsWith('sangre-varro-'),id+' perdió su identidad de Varro');
+  }
+  assert.ok(linaje('kg-kaguya').kekkeiGenkaiTags.includes('Shikotsumyaku'));
+  assert.ok(linaje('kg-kaguya').aliasHerencias.includes('Hueso vivo'));
+});
+
+test('Hōzuki permanece relacionado y no se duplica como una 33.ª Genkai; Hiden y Mōra quedan separados',()=>{
+  assert.ok(K.relacionadas.some(x=>x.id==='fluyente'));
+  assert.equal(KEKKEI_GENKAI.some(x=>x.lineageId==='fluyente'),false);
+  assert.ok(K.exclusiones.some(x=>x.nombre==='Kekkei Mōra'));
+  assert.ok(K.exclusiones.some(x=>x.nombre==='Hiden'));
+  const arcilla=tecnica('sangre-arcilla-c1');
+  assert.ok(arcilla);
+  const acceso=arcilla.item.flags['ecos-frontera'].verbe.acceso;
+  assert.equal(acceso.tradicion,'arcilla');
+  assert.equal(acceso.herencia,undefined);
+});
+
+test('Jinton (塵遁) exige tradición Tōta, hito de maestría y las tres naturalezas; Swift (迅遁) es distinto',()=>{
+  const t=tecnica('sangre-jinton-prisma');
+  assert.ok(t);
+  const m=t.item.flags['ecos-frontera'].verbe;
+  const contexto=(nats,tradiciones=['jinton'],hitos=['jinton-maestro'])=>({
+    estado:{nats,tradiciones,hitosShinobi:hitos},
+    naturalezas:nats,
+    familiasSangre:[]
+  });
+  assert.equal(accesoShinobi(m,contexto(['tierra','viento'])).ok,false);
+  assert.equal(accesoShinobi(m,contexto(['tierra','fuego'])).ok,false);
+  assert.equal(accesoShinobi(m,contexto(['viento','fuego'])).ok,false);
+  assert.equal(accesoShinobi(m,contexto(['tierra','viento','fuego'],[],['jinton-maestro'])).ok,false);
+  assert.equal(accesoShinobi(m,contexto(['tierra','viento','fuego'],['jinton'],[])).ok,false);
+  assert.equal(accesoShinobi(m,contexto(['tierra','viento','fuego'])).ok,true);
+  const swift=KEKKEI_GENKAI.find(x=>x.id==='swift');
+  assert.ok(swift.canon.includes('迅遁'));
+  assert.ok(KEKKEI_TOTA[0].canon.includes('塵遁'));
+  assert.ok(!tecnica('kg-jinton-desintegrar'),'no se crea una segunda técnica para la Tōta');
+  assert.notEqual(swift.canon,KEKKEI_TOTA[0].canon);
+});
+
+test('la tradición de arcilla no concede Bakuton y Magnetismo no se registra como Hiden',()=>{
+  assert.ok(KEKKEI_GENKAI.find(x=>x.id==='bakuton'));
+  assert.equal(D.tradicionesShinobi.some(x=>x.id==='magnetica'),false);
+  const bakuton=tecnica('sangre-detonacion-contacto');
+  assert.ok(bakuton);
+  const a=bakuton.item.flags['ecos-frontera'].verbe.acceso;
+  assert.ok(a.herencia==='Detonación'||(a.herencias??[]).includes('Detonación'));
+});
+
+test('las composiciones elementales solo se imponen cuando están documentadas',()=>{
+  const by=id=>KEKKEI_GENKAI.find(x=>x.id===id);
+  assert.deepEqual(by('futton').naturalezas,['fuego','agua']);
+  assert.deepEqual(by('hyoton').naturalezas,['agua','viento']);
+  assert.deepEqual(by('yoton').naturalezas,['fuego','tierra']);
+  assert.deepEqual(by('mokuton').naturalezas,['agua','tierra']);
+  assert.deepEqual(by('ranton').naturalezas,['agua','rayo']);
+  for(const id of ['bakuton','jiton','shakuton','shoton','meiton','koton','swift','taifuton']) {
+    assert.equal(by(id).naturalezas,null,id+' no debe exigir una combinación no confirmada');
+  }
+});
+
+test('las aperturas oculares nuevas son técnicas funcionales y cada ojo conserva su etapa',()=>{
+  for(const [eye,id] of [['jogan','kg-jogan-abrir'],['kokugan','kg-kokugan-abrir'],['senrigan','kg-senrigan-abrir']]){
+    const t=tecnica(id);
+    assert.ok(t,id+' sin técnica de apertura');
+    const meta=t.item.flags['ecos-frontera'].verbe;
+    assert.equal(meta.abrirOjo,true);
+    assert.equal(meta.acceso.ojo.id,eye);
+    assert.equal(meta.acceso.ojo.etapa,1);
+  }
+});
