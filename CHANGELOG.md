@@ -1,3 +1,6 @@
+## 3.92.31 — 2026-12-11
+
+- Actualización automática de Ecos desde main (ce42fac): Merge PR #76: conectar prerrequisitos del selector y actualizar auditoría. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.30 — 2026-12-11
 
 - Añade 30 feats originales de habilidad D&D 5e (etapa 2): Acrobacias, Atletismo, Supervivencia, Naturaleza, Trato con animales, Medicina, Historia, Investigación, Percepción y habilidades sociales. El selector comprueba requisitos de kit y prerrequisitos entre feats.
