@@ -97,3 +97,16 @@ test('3.96 · Recuperación robusta mejora el tratamiento y eleva el siguiente �
   assert.equal(V.gradoSalvacionConTratamiento(12, 14, 12, { bono: 2, mejoraExito: false }), 'exito');
   assert.equal(V.gradoSalvacionConTratamiento(4, 14, 1, { bono: -2, mejoraExito: false }), 'pifia');
 });
+
+test('3.97 · Recuperación robusta beneficia al sanador o al paciente, sin exigir que ambos la tengan', () => {
+  const feat = { type: 'feat', flags: { 'ecos-frontera': { pf2e: { id: '3ZerjLH8ls3JT6cD' } } } };
+  const sanador = { items: [feat], system: { skills: { med: { value: 2 } } } };
+  const paciente = { items: [], system: { skills: { med: { value: 0 } } } };
+  const pacienteRobusto = { items: [feat], system: { skills: { med: { value: 2 } } } };
+  assert.equal(V.recuperacionRobustaActiva(sanador, paciente), true);
+  assert.equal(V.recuperacionRobustaActiva({ items: [], system: { skills: { med: { value: 0 } } } }, pacienteRobusto), true);
+  assert.equal(V.recuperacionRobustaActiva(
+    { items: [], system: { skills: { med: { value: 0 } } } },
+    { items: [], system: { skills: { med: { value: 2 } } } }
+  ), false);
+});
