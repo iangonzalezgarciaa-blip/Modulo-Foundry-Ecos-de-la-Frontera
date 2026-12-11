@@ -292,8 +292,7 @@ test('Frío que canta aplica resistencia al frío y la retira al perder la sangr
   assert.ok(efecto?.changes.some(c => c.key === 'system.traits.dr.value' && c.mode === 2 && c.value === 'cold'));
   assert.match(dote('legado-nerys-marca').automatizacion, /^Automática:/,
     'la resistencia se automatiza, pero oír si el hielo sostiene el peso sigue siendo contextual');
-  V.estado(a).linaje = 'ashka';
-  await V.asegurarAEDotes(a);
+  await V.guardar(a, { linaje: 'ashka' });
   assert.equal(a.effects.some(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE), false,
     'la resistencia hereditaria se retira cuando deja de cumplir el linaje');
 });
@@ -317,11 +316,14 @@ test('Alas usa la velocidad de caminar dinámica tanto en dnd5e 5 como en dnd5e 
   efecto = nueva.effects.find(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE);
   assert.ok(efecto?.changes.some(c => c.key === 'system.attributes.movement.speeds.fly' && c.mode === 4
     && c.value === '@attributes.movement.speed'), 'dnd5e 6 referencia su velocidad caminando actual');
+  await V.guardar(nueva, { linaje: 'nerys' });
+  assert.equal(nueva.effects.some(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE), false,
+    'el vuelo se retira cuando deja de estar activa la sangre de Ashka');
 });
 
 test('Manos de aprendiz concede las 17 herramientas de artesano sin quitar pericias y se retira al cambiar de sangre', async () => {
   const a = new MockActor(3, {
-    linaje: 'varro', fuerza: 'debil',
+    linaje: 'magnetica', fuerza: 'debil',
     dotes: ['legado-varro-marca', 'legado-varro-1-1']
   });
   await V.asegurarAEDotes(a);
@@ -339,8 +341,7 @@ test('Manos de aprendiz concede las 17 herramientas de artesano sin quitar peric
     assert.equal(c?.value, '1', `${id}: concede competencia normal`);
   }
   assert.match(dote('legado-varro-1-1').automatizacion, /^Automática:/);
-  V.estado(a).linaje = 'nerys';
-  await V.asegurarAEDotes(a);
+  await V.guardar(a, { linaje: 'nerys' });
   assert.equal(a.effects.some(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE), false,
     'las herramientas concedidas por la sangre desaparecen cuando la dote queda inactiva');
 });
