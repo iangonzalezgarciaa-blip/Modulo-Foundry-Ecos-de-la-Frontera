@@ -583,6 +583,15 @@ async function aplicarBloqueoRotacion(enabled) {
 function marcaTurno(combat, combatant) {
   return `${combat?.id}:${combat?.round}:${combat?.turn}:${combatant?.id}`;
 }
+
+/** Solo el dueño activo del token puede fijar su mirada desde este cliente. */
+export function puedeFijarObjetivoLocal(actor, usuario) {
+  if (!actor || !usuario?.id) return false;
+  const propietarioActivo = actor.activeOwner?.id;
+  if (propietarioActivo) return propietarioActivo === usuario.id;
+  if (usuario.isGM) return actor.hasPlayerOwner !== true;
+  return actor.isOwner === true;
+}
 function esGMActivo() {
   return !!game.user?.isGM && (!game.users?.activeGM || game.users.activeGM.id === game.user.id);
 }
@@ -631,7 +640,8 @@ function instalar() {
   Hooks.on("targetToken", async (user, target, targeted) => {
     if (!targeted || user?.id !== game.user?.id) return;
     const combat = combateActivo(), combatant = combat?.combatant;
-    if (!combat?.started || !combatant?.actor?.isOwner || combatant.actor.statuses?.has?.("incapacitated")) return;
+    if (!combat?.started || !puedeFijarObjetivoLocal(combatant?.actor, user)
+      || combatant.actor.statuses?.has?.("incapacitated")) return;
     const own = tokenDeActor(combatant.actor, combat);
     const ownDoc = getDoc(own), targetDoc = getDoc(target);
     if (!ownDoc || !targetDoc?.uuid || ownDoc.uuid === targetDoc.uuid || OBJETIVOS_PERMITIDOS.has(ownDoc.uuid)) return;
@@ -704,6 +714,19 @@ function instalar() {
         doc.unsetFlag(MOD, "objetivoFijadoTurno").catch(() => null);
         doc.unsetFlag(MOD, "objetivoFijado").catch(() => null);
       }
+
+      // Si el jugador ya tenía un único blanco marcado al comenzar su turno,
+      // ese blanco pasa a ser el objetivo fijado de este turno. No depende de
+      // que vuelva a pulsar T sobre el mismo token (lo que no dispara targetToken).
+      if (doc && puedeFijarObjetivoLocal(actual.actor, game.user)) {
+        const marcado = objetivoUnico();
+        const marcadoDoc = getDoc(marcado);
+        if (marcadoDoc?.uuid && marcadoDoc.uuid !== doc.uuid) {
+          fijarObjetivo(doc, marcadoDoc, { combat, combatant: actual })
+            .catch(error => console.warn(`${MOD} | fijar objetivo al iniciar turno`, error));
+        }
+      }
+
       // La protección nueva expira al empezar el siguiente turno del aliado.
       for (const actor of game.actors ?? []) for (const effect of actor.effects ?? []) {
         const marca = effect.getFlag?.(MOD, "orientacionProtegido");
