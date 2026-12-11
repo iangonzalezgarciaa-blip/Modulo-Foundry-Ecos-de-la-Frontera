@@ -63,6 +63,7 @@ export function puedeEsquivaAgil(actor, turno = null) {
 
 /** Aumenta la CA solo para la resolución del ataque que disparó la reacción. */
 export function acConEsquivaAgil(ca, bonus = 2) {
+  if (ca === null || ca === undefined || ca === "") return null;
   const valor = Number(ca), extra = Number(bonus);
   if (!Number.isFinite(valor) || !Number.isFinite(extra) || extra <= 0) return null;
   return valor + extra;
