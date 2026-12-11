@@ -302,5 +302,11 @@
   ],
   "sangre-arcilla-cero": [
     "3.92.12: las técnicas de arcilla son Hiden y requieren su tradición; no requieren la herencia genética Bakuton/Detonación. Se conservan coste, dados, efectos e identificadores."
+  ],
+  "mirada-aster-abrir": [
+    "3.92.12: metadata de apertura ocular marca abrirOjo y vincula la ficha a Aster; conserva actividad, coste y efecto."
+  ],
+  "mirada-ikkra-abrir": [
+    "3.92.12: metadata de apertura ocular marca abrirOjo y vincula la ficha a Ikkra; conserva actividad, coste y efecto."
   ]
 }
