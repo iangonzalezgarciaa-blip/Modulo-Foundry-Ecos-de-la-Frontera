@@ -1317,7 +1317,11 @@ export function datosItem(actor, tec) {
     if (!ESTADOS[ef.statuses?.[0]]) return ef;
     const dobleEfecto = doble || (corazonAgua && ef.statuses?.includes("empapado"));
     const normal = efectoEstado(ef.statuses[0], ef._id, dobleEfecto);
-    if (meta.universal && ef.duration?.seconds) normal.duration = { ...ef.duration, seconds: ef.duration.seconds * (doble ? 2 : 1) };
+    if (meta.universal && ef.duration?.seconds) {
+      const factor = dobleEfecto ? 2 : 1;
+      normal.duration = { ...ef.duration, seconds: ef.duration.seconds * factor,
+        ...(Number.isFinite(Number(ef.duration.rounds)) ? { rounds: Number(ef.duration.rounds) * factor } : {}) };
+    }
     return normal;
   });
   // «Tu próximo golpe suma…»: el efecto lleva los dados de más por rango, afinidad o cultivo.
