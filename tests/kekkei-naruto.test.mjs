@@ -286,6 +286,110 @@ test('la tradición de arcilla no concede Bakuton y Magnetismo no se registra co
   assert.ok(a.herencia==='Detonación'||(a.herencias??[]).includes('Detonación'));
 });
 
+test('Meiton: el circuito de carga conserva herencia, costes, límites y actividades nativas',()=>{
+  const meiton=K.genkai.find(x=>x.id==='meiton');
+  const oscuridad=linaje('kg-meiton');
+  assert.ok(meiton);
+  assert.ok(oscuridad);
+  assert.equal(meiton.lineageId,'kg-meiton');
+  assert.equal(meiton.newLineage,true);
+  assert.equal(meiton.req,'Oscuridad (Meiton)');
+  assert.equal(oscuridad.req,'Oscuridad (Meiton)');
+  assert.equal(meiton.naturalezas,null,'Meiton no exige una composición elemental no documentada');
+  assert.equal(meiton.tecnicasFaltantes?.length??0,0);
+  assert.deepEqual(meiton.tecnicas,[
+    'kg-meiton-absorber',
+    'kg-meiton-devolver',
+    'kg-meiton-estallido'
+  ]);
+
+  const contextoPleno={
+    estado:{fuerza:'plena'},
+    linaje:'kg-meiton',
+    nivel:20,
+    rangoSangre:5,
+    herencia:oscuridad.req,
+    aliasHerencias:oscuridad.aliasHerencias??[]
+  };
+  const expected={
+    'kg-meiton-absorber':{g:7,type:'utility',activation:'reaction'},
+    'kg-meiton-devolver':{g:5,type:'attack',activation:'action'},
+    'kg-meiton-estallido':{g:7,type:'save',activation:'action'}
+  };
+  for(const id of meiton.tecnicas){
+    const t=tecnica(id);
+    assert.ok(t,id+': documento nativo presente');
+    const meta=t.item.flags['ecos-frontera'].verbe;
+    const activities=Object.values(t.item.system.activities);
+    assert.equal(t.g,expected[id].g,id+': grado');
+    assert.equal(t.item.system.level,t.g,id+': nivel de conjuro sincronizado');
+    assert.equal(t.costo,D.costo[t.g],id+': coste de Verbe por grado');
+    assert.equal(t.trazos,Math.max(1,t.g)+(t.rara?1:0),id+': coste de aprendizaje');
+    assert.equal(meta.acceso.herencia,'Oscuridad (Meiton)',id+': acceso hereditario');
+    assert.equal(tecnicaSanguineaVisible(t,'Oscuridad (Meiton)'),true,id+': filtro de visibilidad');
+    assert.equal(tecnicaSanguineaVisible(t,'Hueso vivo'),false,id+': no se abre a una sangre ajena');
+    assert.equal(accesoShinobi(meta,contextoPleno).ok,true,id+': motor permite la herencia Meiton plena');
+    assert.equal(accesoShinobi(meta,{...contextoPleno,herencia:'Hueso vivo',aliasHerencias:[]}).ok,false,
+      id+': motor rechaza una herencia ajena');
+    assert.equal(activities.length,1,id+': una actividad Foundry');
+    assert.equal(activities[0].type,expected[id].type,id+': tipo de Activity');
+    assert.equal(t.item.system.activation.type,expected[id].activation,id+': activación del objeto');
+  }
+
+  const absorber=tecnica('kg-meiton-absorber');
+  const absorberMeta=absorber.item.flags['ecos-frontera'].verbe;
+  const absorberAct=Object.values(absorber.item.system.activities)[0];
+  assert.equal(absorber.item.system.range.units,'self','absorber: alcance personal');
+  assert.equal(absorber.item.system.target.affects.type,'self','absorber: no selecciona un objetivo ajeno');
+  assert.equal(absorber.item.system.uses.max,'1','absorber: un uso por Descanso Largo');
+  assert.deepEqual(absorber.item.system.uses.recovery,[{period:'lr',type:'recoverAll'}]);
+  assert.equal(absorber.item.effects.length,0,'absorber: no inventa un estado automático de absorción');
+  assert.equal(absorberAct.damage,undefined,'absorber: no causa daño');
+  assert.equal(absorberMeta.cargaAbsorbida,'meiton');
+  assert.match(absorber.item.system.activation.condition,/técnica de energía válida/i);
+  assert.match(absorber.automatizacion,/DM confirma/i);
+  assert.match(absorber.automatizacion,/No absorbe taijutsu, materia/i);
+  assert.match(absorber.automatizacion,/no reduce automáticamente el daño/i);
+
+  const devolver=tecnica('kg-meiton-devolver');
+  const devolverMeta=devolver.item.flags['ecos-frontera'].verbe;
+  const devolverAct=Object.values(devolver.item.system.activities)[0];
+  assert.equal(devolver.item.system.range.value,18,'devolver: alcance 18 m');
+  assert.equal(devolver.item.system.target.affects.type,'creature','devolver: apunta a criatura');
+  assert.equal(devolver.item.system.target.affects.count,'1','devolver: un objetivo');
+  assert.equal(devolver.item.system.uses.max,'','devolver: no añade una cuota diaria aparte de la carga');
+  assert.equal(devolverAct.attack.type.value,'ranged','devolver: ataque a distancia');
+  assert.deepEqual(devolverAct.damage.parts[0].types,['force'],'devolver: daño de fuerza');
+  assert.equal(devolverMeta.consumirCarga,'meiton');
+  assert.equal(devolver.rupturaAuto.tipo,'ecosGrieta','devolver: el daño de Fuerza sigue la regla de Grieta de rama Sangre');
+  assert.equal(devolver.rupturaAuto.factor,0.7,'devolver: recorte global de dados');
+  assert.ok(devolver.item.effects.some(e=>e.statuses.includes('ecosGrieta')),'devolver: Grieta aplicada');
+  assert.ok(devolverAct.effects.some(e=>e._id===devolver.item.effects[0]._id&&e.onSave===false),
+    'devolver: Grieta se enlaza al impacto');
+  assert.match(devolver.automatizacion,/El DM limita el daño/i);
+  assert.match(devolver.automatizacion,/no duplica el daño/i);
+
+  const estallido=tecnica('kg-meiton-estallido');
+  const estallidoMeta=estallido.item.flags['ecos-frontera'].verbe;
+  const estallidoAct=Object.values(estallido.item.system.activities)[0];
+  assert.equal(estallido.item.system.range.value,18,'estallido: alcance 18 m');
+  assert.equal(estallido.item.system.target.template.type,'sphere','estallido: plantilla esférica');
+  assert.equal(estallido.item.system.target.template.size,6,'estallido: radio 6 m');
+  assert.deepEqual(estallidoAct.save.ability,['dex'],'estallido: salvación DES');
+  assert.equal(estallidoAct.damage.onSave,'half','estallido: mitad al superar');
+  assert.deepEqual(estallidoAct.damage.parts[0].types,['force'],'estallido: daño de fuerza');
+  assert.equal(estallido.item.system.uses.max,'1','estallido: un uso por Descanso Largo');
+  assert.deepEqual(estallido.item.system.uses.recovery,[{period:'lr',type:'recoverAll'}]);
+  assert.equal(estallidoMeta.consumirCarga,'meiton');
+  assert.equal(estallido.rupturaAuto.tipo,'ecosQuebrado','estallido: el grado 7 aplica Quebrado');
+  assert.equal(estallido.rupturaAuto.factor,0.7,'estallido: conserva el recorte global de dados');
+  assert.ok(estallido.item.effects.some(e=>e.statuses.includes('ecosQuebrado')),'estallido: Quebrado aplicado');
+  assert.ok(estallidoAct.effects.some(e=>e._id===estallido.item.effects[0]._id&&e.onSave===false),
+    'estallido: Quebrado se aplica cuando falla la salvación');
+  assert.match(estallido.automatizacion,/El DM limita el área y el daño/i);
+  assert.match(estallido.automatizacion,/no absorbe ni devuelve una técnica ilimitada/i);
+});
+
 test('Meiton tiene productor y consumidores de carga; no hay absorción ni reflejo ilimitados',()=>{
   const meiton=K.genkai.find(x=>x.id==='meiton');
   assert.ok(meiton);
