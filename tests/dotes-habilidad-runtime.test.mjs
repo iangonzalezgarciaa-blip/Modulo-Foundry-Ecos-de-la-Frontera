@@ -76,7 +76,8 @@ test("Esquiva ágil intercepta una sola vez el ataque y consulta al dueño del o
     scenes: { current: scene },
     socket: { emit: (channel, payload) => peticiones.push({ channel, payload }), on: (channel, fn) => socketHandlers.set(channel, fn) }
   };
-  globalThis.foundry = { utils: { randomID: () => "test-request", deepClone: structuredClone } };
+  let nonce = 0;
+  globalThis.foundry = { utils: { randomID: () => `test-request-${++nonce}`, deepClone: structuredClone } };
   globalThis.ui = { notifications: { warn() {}, error() {} } };
   try {
     const runtime = await import("../scripts/dotes-habilidad-runtime.js");
@@ -94,14 +95,23 @@ test("Esquiva ágil intercepta una sola vez el ataque y consulta al dueño del o
     assert.equal(peticiones[0].payload.combatantId, combatant.id);
     const canal = socketHandlers.get("module.ecos-frontera");
     assert.equal(typeof canal, "function");
-    canal({ nimbleDodge: "respuesta", id: "test-request", para: "attacker", accepted: false, from: "defender" });
-    assert.equal(reanudados.length, 0, "un cliente no GM no puede falsificar un rechazo");
-    canal({ nimbleDodge: "respuesta", id: "test-request", para: "attacker", accepted: true, from: "gm" });
-    assert.equal(reanudados.length, 1);
-    assert.equal(reanudados[0].config.target, 17);
+    canal({ nimbleDodge: "respuesta", id: "test-request-1", para: "attacker", accepted: false, from: "attacker" });
+    assert.equal(reanudados.length, 0, "otro cliente no puede falsificar el rechazo del defensor");
+    canal({ nimbleDodge: "respuesta", id: "test-request-1", para: "attacker", accepted: false, from: "defender" });
+    assert.equal(reanudados.length, 1, "el dueño del defensor puede rechazar sin gastar reacción");
+    assert.equal(reanudados[0].config.target, 15);
     assert.equal(reanudados[0].config.customOption, "conservar");
-    assert.equal(reanudados[0].config.ecosNimbleDodgeBypass, true);
-    assert.equal(reanudados[0].message.data.system.targets[0].ac, 17);
+
+    const segunda = runtime._interceptarAtaqueParaPruebas(config, {}, message);
+    assert.equal(segunda, false);
+    canal({ nimbleDodge: "respuesta", id: "test-request-2", para: "attacker", accepted: true, from: "defender" });
+    assert.equal(reanudados.length, 1, "la aceptación del cliente no se aplica sin validación del GM");
+    canal({ nimbleDodge: "respuesta", id: "test-request-2", para: "attacker", accepted: true, from: "gm" });
+    assert.equal(reanudados.length, 2);
+    assert.equal(reanudados[1].config.target, 17);
+    assert.equal(reanudados[1].config.customOption, "conservar");
+    assert.equal(reanudados[1].config.ecosNimbleDodgeBypass, true);
+    assert.equal(reanudados[1].message.data.system.targets[0].ac, 17);
   } finally {
     globalThis.setTimeout = oldTimeout;
     globalThis.clearTimeout = oldClearTimeout;

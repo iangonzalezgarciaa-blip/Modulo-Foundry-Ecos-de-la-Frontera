@@ -176,7 +176,8 @@ function interceptarAtaque(config, dialog, message) {
   const id = foundry.utils.randomID();
   pendientes.set(id, {
     activity: config.subject, config: { ...config }, dialog, message,
-    rolls: config.rolls ?? [], targetAC: Number(config.target)
+    rolls: config.rolls ?? [], targetAC: Number(config.target),
+    defensor: propietario.id, actorUuid: objetivo.uuid
   });
   const expira = Date.now() + 45000;
   esperar.set(id, setTimeout(() => responderAtacante(id, false), 45000));
@@ -219,8 +220,16 @@ if (globalThis.Hooks) {
         });
       }
       if (d.nimbleDodge === "respuesta" && d.para === game.user.id) {
-        // Tanto aceptación como rechazo deben venir del GM activo; evita respuestas falsificadas por otro cliente.
-        if (game.users?.get?.(d.from)?.isGM !== true || game.users?.activeGM?.id !== d.from) return;
+        const pendiente = pendientes.get(d.id);
+        if (!pendiente) return;
+        const emisor = game.users?.get?.(d.from);
+        const esGMConfirmado = emisor?.isGM === true && game.users?.activeGM?.id === d.from;
+        const defensor = tokenDesdeUuid(pendiente.actorUuid);
+        const esDuenoDefensor = d.from === pendiente.defensor
+          && emisor?.active === true
+          && defensor?.testUserPermission?.(emisor, "OWNER") === true;
+        // Rechazar no gasta recursos y lo decide el dueño del defensor; aceptar exige confirmación del GM activo.
+        if (d.accepted ? !esGMConfirmado : !(esGMConfirmado || esDuenoDefensor)) return;
         responderAtacante(d.id, d.accepted);
       }
     });
