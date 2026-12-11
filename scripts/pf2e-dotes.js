@@ -1191,6 +1191,31 @@ function recetaTextoSinReglasPF2e(documento, adaptacion, versionDnd5e) {
   };
 }
 
+function resumenDoteEcos(meta) {
+  const id = meta?.id;
+  const bloques = {
+    "WC4xLBGmBsdOdHWu": `<section class="ecos-dote-adaptada"><h3>Medicina natural · regla de Ecos</h3><p><b>Requisito:</b> Naturaleza entrenada.</p><p>En el botón <b>Curar</b> y en el tratamiento del Santuario puedes escoger Naturaleza en lugar de Medicina. El resultado usa el mismo motor de heridas de la campaña: no altera los días de Herida No Tratada, Malherido, Secuelas ni sus consecuencias. El +2 por remedios silvestres solo se aplica cuando el DM marca la casilla correspondiente.</p><p>Esta sustitución solo vale para el tratamiento de heridas de campaña; no sustituye Medicina para estabilizar, diagnosticar, tratar venenos ni cumplir requisitos de otras dotes. En esta adaptación de Ecos, Naturaleza entrenada mediante esta dote no exige kit; Medicina sin competencia sí.</p></section>`,
+    "wYerMk6F1RZb0Fwt": `<section class="ecos-dote-adaptada"><h3>Medicina de batalla · regla de Ecos</h3><p><b>Requisito:</b> Medicina entrenada y kit de sanador con una carga.</p><p>Durante tu turno de combate puedes gastar una Acción para tratar a un aliado no hostil a 5 pies o menos. Tira Medicina contra CD 10 + el nivel del paciente. Con éxito cura 1d8 + tu modificador de Sabiduría; con éxito crítico, 2d8 + Sabiduría. Consume una carga del kit incluso si fallas y el mismo sanador no puede volver a tratar a ese paciente durante 24 horas de tiempo de juego.</p><p>Es una cura de emergencia de PG: no trata Herida No Tratada, Malherido ni Secuelas, y no sustituye el botón Curar.</p></section>`,
+    "3ZerjLH8ls3JT6cD": `<section class="ecos-dote-adaptada"><h3>Recuperación robusta · regla de Ecos</h3><p><b>Requisito:</b> Pericia en Medicina.</p><p>Cuando tú tratas un veneno o alguien te trata a ti, un tratamiento exitoso concede +4 a la siguiente salvación contra ese veneno. Si esa salvación tiene éxito, cuenta como éxito crítico. Un fallo crítico en el tratamiento conserva la penalización de −2.</p><p>En Ecos, el módulo lo aplica en <b>Tratar veneno</b>: guarda el beneficio en el efecto y lo consume después de la próxima salvación. No elimina etapas ni se mezcla con la curación de heridas. El tratamiento de enfermedades todavía no está automatizado.</p></section>`,
+    "KxaYlC50zzHysJj8": `<section class="ecos-dote-adaptada"><h3>Luchador titánico · regla de Ecos</h3><p><b>Requisito:</b> Atletismo entrenado.</p><p>Presa, Desarmar, Empujón y Zancadilla pueden usarse contra criaturas hasta dos categorías de tamaño mayores que tú; con Pericia en Atletismo, hasta tres. El módulo comprueba el tamaño del objetivo al usar esas actividades.</p><p>La maniobra Reposition de PF2e aún no tiene una acción equivalente propia en las acciones universales de Ecos; no se considera automatizada.</p></section>`,
+    "dNH8OHEvx3vI9NBQ": `<section class="ecos-dote-adaptada"><h3>Esquiva ágil · regla de Ecos</h3><p>Cuando un ataque de una sola víctima te tiene por objetivo y puedes ver al atacante, el módulo te pregunta si quieres gastar tu Reacción para obtener +2 CA contra ese ataque solamente. Si rechazas, el ataque continúa sin modificar y conservas tu Reacción. No aumenta tu CA permanente.</p><p>La adaptación exige que puedas reaccionar, no estés encumbrado y tengas al menos 1 PG. En esta versión solo intercepta ataques de un objetivo con CA disponible.</p></section>`,
+    "9jGaBxLUtevZYcZO": `<section class="ecos-dote-adaptada"><h3>Improvisación no entrenada · regla de Ecos</h3><p>Cuando haces una prueba de una habilidad en la que no tienes competencia, sumas un bonificador según tu nivel: nivel −2 en los niveles 3–4, nivel −1 en los niveles 5–6 y tu nivel completo desde nivel 7. No se aplica a habilidades en las que ya eres competente ni te concede competencia.</p></section>`
+  };
+  return bloques[id] ?? "";
+}
+
+/** Añade una explicación original de la adaptación sin borrar la descripción importada ni duplicarla al reimportar. */
+function insertarResumenDoteEcos(descripcion, meta) {
+  const bloque = resumenDoteEcos(meta);
+  if (!bloque || typeof descripcion !== "string") return descripcion;
+  const inicio = "<!-- ecos:dote:" + meta.id + ":inicio -->";
+  const fin = "<!-- ecos:dote:" + meta.id + ":fin -->";
+  let base = descripcion;
+  const desde = base.indexOf(inicio), hasta = base.indexOf(fin);
+  if (desde >= 0 && hasta >= desde) base = base.slice(0, desde) + base.slice(hasta + fin.length);
+  return inicio + bloque + fin + base;
+}
+
 export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.system?.version ?? "6.0.6") {
   if (!documento || documento.type !== "feat") return documento;
   const clonar = globalThis.foundry?.utils?.deepClone ?? (x => JSON.parse(JSON.stringify(x)));
@@ -1255,6 +1280,7 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
     motor.pendientes = (motor.pendientes ?? []).filter(p => !p.startsWith("La fuente no contiene Rule Elements"));
     const textoAutomatico = "Luchador titánico: con Atletismo entrenado amplía Presa, Desarmar, Empujón y Zancadilla a dos categorías de tamaño mayores; con Pericia, tres";
     if (!motor.automaticos.includes(textoAutomatico)) motor.automaticos.push(textoAutomatico);
+    motor.pendientes.push("Reposition todavía no tiene una acción equivalente propia en las acciones universales de Ecos; Disarm, Grapple, Shove y Trip están cubiertas.");
   }
   if (meta.id === ID_ESQUIVA_AGIL_PF2E) {
     motor.esquivaAgil = true;
@@ -1345,7 +1371,7 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
     ? (adaptacion.pendientes.length ? "parcial" : "automatica")
     : "manual";
 
-  let descripcion = clon.system?.description?.value;
+  let descripcion = insertarResumenDoteEcos(clon.system?.description?.value, meta);
   if (typeof descripcion === "string" && adaptacion.improvisacionNoEntrenada) {
     // En Player Core la fórmula es nivel−2, nivel−1 desde nivel 5 y nivel completo desde nivel 7.
     descripcion = descripcion.replace(/igual a la mitad de tu nivel\s*-\s*2/i, "igual a tu nivel menos 2");
