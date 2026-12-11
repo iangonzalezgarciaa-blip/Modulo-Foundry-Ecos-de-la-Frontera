@@ -1,3 +1,8 @@
+## 3.92.53 — 2026-12-11
+
+- **Consentimiento explícito del reroll de PG:** la casilla «Gastar 1 Moneda Antigua» aparece desmarcada por defecto. El jugador debe marcarla expresamente para autorizar el gasto; si no la marca, el resultado guardado no se repite ni se consume moneda.
+- Se mantiene el reembolso automático cuando falla la repetición o la persistencia del avance y el ajuste de PG.
+
 ## 3.92.52 — 2026-12-11
 
 - **Bloqueo íntegro por talento 0:** una rama con talento 0 deja de contar como abierta aunque el personaje ya la hubiera desbloqueado; no permite aprender, abrir, subir rangos ni terminar estudios anteriores.

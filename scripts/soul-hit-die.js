@@ -478,7 +478,7 @@ export async function abrirSelectorRerollDadoVida(actor, MOD = "ecos-frontera", 
       + "<p>Elige qué resultado de subida de nivel quieres sustituir. Cada opción corresponde a un nivel concreto de una clase.</p>"
       + '<label for="ecos-hp-reroll-choice">Dado guardado</label>'
       + '<select id="ecos-hp-reroll-choice" data-ecos-hp-reroll-choice>' + options + "</select>"
-      + '<label class="ecos-hp-soul-cost"><input type="checkbox" data-ecos-hp-reroll-soul ' + (monedas > 0 ? "checked" : "") + ' ' + (monedas > 0 ? "" : "disabled") + '> Gastar 1 Moneda Antigua para repetir (disponibles: ' + monedas + ')</label>'
+      + '<label class="ecos-hp-soul-cost"><input type="checkbox" data-ecos-hp-reroll-soul ' + "" + ' ' + (monedas > 0 ? "" : "disabled") + '> Gastar 1 Moneda Antigua para repetir (disponibles: ' + monedas + ')</label>'
       + '<p class="notes">Repetir cuesta 1 Moneda Antigua. Si el reroll o el guardado falla, la moneda se devuelve. Se conserva tu modificador de Constitución y se ajustan tus PG actuales. Los Dados de Golpe de descanso no se modifican.</p>'
       + '<button type="button" data-ecos-hp-reroll-apply ' + (monedas > 0 ? "" : "disabled") + '><i class="fa-solid fa-dice"></i> Repetir el dado seleccionado</button>'
       + editar
