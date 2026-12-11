@@ -23,6 +23,12 @@ const efectoEscalon = (id, nombre) => {
   if (id === 'ashka' && nombre === 'Alas') {
     return { efecto: { ae: [['system.attributes.movement.fly', 5, '@attributes.movement.walk']] } };
   }
+  // Paso del vendaval: automatiza solo el aumento medible de 3 m.
+  // La exención de ataque de oportunidad depende de qué criatura fue atacada este turno,
+  // por lo que sigue expresamente manual y no se convierte en Desenganchado global.
+  if (id === 'ashka' && nombre === 'Paso del vendaval') {
+    return { efecto: { parcial: true, ae: [['system.attributes.movement.walk', 2, 3]] } };
+  }
   return {};
 };
 export function dotesDeLegado([id, alias, familia, subs, cosechado, marca, ramas, destino]) {
