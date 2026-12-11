@@ -4418,7 +4418,7 @@
         ],
         "fuerzaMin": "rastro"
       },
-      "automatizacion": "En la mesa: el módulo no lo puede ver solo. Cuando se cumpla lo que dice, avísale al DM y él lo aplica."
+      "automatizacion": "Automática parcial: el módulo te concede velocidad de nado igual a tu velocidad caminando mediante la fórmula dinámica de D&D 5e, sin reducir un nado superior de otra fuente. Respirar bajo el agua sigue siendo una facultad manual en esta versión."
     },
     {
       "id": "legado-thalos-1-1",
