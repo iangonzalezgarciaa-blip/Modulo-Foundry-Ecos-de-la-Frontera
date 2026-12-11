@@ -427,7 +427,7 @@ def dote(d, es, ya_dnd):
     if accion_ecos:
         pendientes = [p for p in pendientes if not p.startswith('La fuente no contiene Rule Elements')]
         etiquetas_ecos = {
-            'medicina-batalla': 'Medicina de batalla: acción de combate con kit y bloqueo temporal por paciente',
+            'medicina-batalla': 'Primeros auxilios tácticos: acción D&D 5e, CD 12, 1d6 + competencia y bloqueo hasta Descanso Largo',
             'empatia-vegetal': 'Empatía vegetal: comunicación simple con plantas y hongos, sin bono numérico'
         }
         automaticos.append('Integración específica de Ecos: ' + etiquetas_ecos.get(accion_ecos, accion_ecos))
