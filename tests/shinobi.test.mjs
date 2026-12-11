@@ -204,6 +204,11 @@ test('Meiton absorbe una sola carga validada por el DM y la descarga la consume'
   assert.ok(await usar(a,'kg-meiton-devolver'),'el rebote consume la carga almacenada');
   assert.equal(V.estado(a).cargasShinobi?.meiton,null);
   assert.equal(await usar(a,'kg-meiton-devolver'),false,'no puede reflejar sin carga');
+  await a.update({'flags.ecos-frontera.verbe.cargasShinobi.meiton':{nonce:'carga-baja',tecnica:'fixture',grado:3}});
+  assert.equal(await usar(a,'kg-meiton-devolver'),false,'una carga de grado 3 no alimenta una descarga de grado 5');
+  assert.equal(await usar(a,'kg-meiton-estallido'),false,'una carga de grado 3 no alimenta una descarga de grado 7');
+  assert.equal(V.estado(a).cargasShinobi.meiton.grado,3,'el intento fallido no consume ni eleva la carga existente');
+  await a.update({'flags.ecos-frontera.verbe.cargasShinobi.meiton':null});
   assert.equal(await usar(a,'kg-meiton-absorber'),false,'la absorción de alto grado solo se usa una vez por descanso largo');
   await V.alDescansar(a,{}, {type:'long'});
   assert.ok(await usar(a,'kg-meiton-absorber'),'el descanso largo renueva la absorción');
