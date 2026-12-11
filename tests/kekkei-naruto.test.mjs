@@ -6,6 +6,7 @@ import {
   RANGOS_KEKKEI_ECOS, RANGOS_KEKKEI_GRADOS, TECNICAS_KEKKEI
 } from '../tools/shinobi/kekkei.mjs';
 import {accesoShinobi} from '../scripts/verbe-shinobi.js';
+import {tecnicaSanguineaVisible} from '../scripts/linajes-shinobi.js';
 
 const D=readCatalog();
 const K=D.kekkeiNaruto;
@@ -111,6 +112,7 @@ test('Varro mantiene su linaje y técnicas óseas; Shikotsumyaku se añade como 
     assert.ok(t,id+' no existe');
     const a=t.item.flags['ecos-frontera'].verbe.acceso;
     assert.ok(a.herencia==='Shikotsumyaku'||(a.herencias??[]).includes('Shikotsumyaku'),id+' no reconoce Shikotsumyaku');
+    assert.ok(tecnicaSanguineaVisible(t,'Varro',['Shikotsumyaku']),id+' no es visible para Varro mediante su alias');
     assert.ok(t.id.startsWith('sangre-varro-'),id+' perdió su identidad de Varro');
   }
   assert.ok(linaje('kg-kaguya').kekkeiGenkaiTags.includes('Shikotsumyaku'));

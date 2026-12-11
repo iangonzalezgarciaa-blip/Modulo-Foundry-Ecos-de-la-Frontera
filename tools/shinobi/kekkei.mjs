@@ -14,42 +14,42 @@ export const RANGOS_KEKKEI_ECOS = Object.freeze([
 
 const e=(id,canon,tipo,medio,etiqueta,herencia,extra={})=>({id,canon,tipo,medio,etiqueta,herencia,...extra});
 export const KEKKEI_GENKAI = [
-  e("futton","Boil Release · Futton","naturaleza","manga/anime","Ebullición","Ebullición (Futton)",{naturalezas:["fuego","agua"],lineageId:"kg-futton",newLineage:true,links:["sangre-vapor-bruma"]}),
-  e("byakugan","Byakugan","dojutsu","manga/anime","Ojo de vidrio","Byakugan",{lineageId:"ikkra",eyeId:"ikkra",existingLineage:true,sinHerencia:true,links:["mirada-ikkra-abrir","mirada-ikkra-lejos","mirada-ikkra-cortar","mirada-byakugan-abrir","mirada-byakugan-palma"],stageNote:"Ojo heredado; no equivale a un trasplante."}),
+  e("futton","Boil Release · Futton","naturaleza","manga/anime","Ebullición","Ebullición (Futton)",{naturalezas:["fuego","agua"],lineageId:"kg-futton",newLineage:true,links:[]}),
+  e("byakugan","Byakugan","dojutsu","manga/anime","Ojo de vidrio","Byakugan",{lineageId:"ikkra",eyeId:"ikkra",existingLineage:true,sinHerencia:true,links:["mirada-ikkra-abrir","mirada-ikkra-lejos","mirada-ikkra-cortar"],stageNote:"Ojo heredado; no equivale a un trasplante."}),
   e("shoton","Crystal Release · Shōton","naturaleza","anime","Cristal vivo","Cristal vivo",{lineageId:"cristal",existingLineage:true,naturalezas:null,links:["sangre-cristal-armadura","sangre-cristal-dragon","sangre-cristal-laberinto"]}),
-  e("meiton","Dark Release · Meiton","naturaleza","película","Oscuridad","Oscuridad (Meiton)",{lineageId:"kg-meiton",newLineage:true,links:["sangre-oscuridad-absorcion"],naturalezas:null}),
+  e("meiton","Dark Release · Meiton","naturaleza","película","Oscuridad","Oscuridad (Meiton)",{lineageId:"kg-meiton",newLineage:true,links:[],naturalezas:null}),
   e("bakuton","Explosion Release · Bakuton","naturaleza","manga/anime","Detonación","Detonación",{lineageId:"detonacion",existingLineage:true,naturalezas:null,compositionStatus:"no confirmada",links:["sangre-detonacion-contacto"]}),
   e("iburi","Iburi Clan's Kekkei Genkai","corporal","anime","Humo vivo","Humo vivo",{lineageId:"humo",existingLineage:true,links:["sangre-humo-cuerpo"]}),
-  e("hyoton","Ice Release · Hyōton","naturaleza","manga/anime","Hielo","Hielo (Hyōton)",{lineageId:"kg-hyoton",newLineage:true,naturalezas:["agua","viento"],links:["escarcha-espejos","sangre-hielo-espejo"]}),
-  e("jogan","Jōgan","dojutsu","anime Boruto; alcance en manga no resuelto","Ojo de la pureza","Jōgan",{lineageId:"kg-jogan",eyeId:"jogan",newLineage:true,links:["mirada-jogan-abrir","mirada-jogan-umbral"],uncertainty:"Clasificación y alcance de sus facultades todavía no están completamente aclarados en el manga."}),
+  e("hyoton","Ice Release · Hyōton","naturaleza","manga/anime","Hielo","Hielo (Hyōton)",{lineageId:"kg-hyoton",newLineage:true,naturalezas:["agua","viento"],links:["escarcha-espejos"]}),
+  e("jogan","Jōgan","dojutsu","anime Boruto; alcance en manga no resuelto","Ojo de la pureza","Jōgan",{lineageId:"kg-jogan",eyeId:"jogan",newLineage:true,links:[],uncertainty:"Clasificación y alcance de sus facultades todavía no están completamente aclarados en el manga."}),
   e("jugo","Jūgo's Clan's Kekkei Genkai","corporal","manga/anime","Cuerpo mutable","Cuerpo mutable",{lineageId:"mutable",existingLineage:true,links:["sangre-mutable-despertar","sangre-mutable-propulsion"]}),
   e("ketsuryugan","Ketsuryūgan","dojutsu","novela/anime","Ojo carmesí","Ketsuryūgan",{lineageId:"carmesi",eyeId:"carmesi",existingLineage:true,sinHerencia:true,links:["mirada-carmesi-abrir","mirada-carmesi-ilusion","mirada-carmesi-sangre"]}),
-  e("kokugan","Kokugan","dojutsu","manga/anime Boruto","Ojo negro","Kokugan",{lineageId:"kg-kokugan",eyeId:"kokugan",newLineage:true,links:["mirada-kokugan-abrir","mirada-kokugan-sukunahikona"]}),
-  e("kurama","Kurama Clan's Kekkei Genkai","genjutsu hereditario","anime","Sueño corpóreo","Sueño corpóreo",{lineageId:"onirica",existingLineage:true,links:["velo-sueno-corporeo","mirada-kurama-ilusion"]}),
-  e("yoton","Lava Release · Yōton","naturaleza","manga/anime","Magma corrosivo","Fusión (Yōton)",{lineageId:"kg-yoton",newLineage:true,naturalezas:["fuego","tierra"],links:["forma-magma-corrosivo","cuerpo-magma-coraza","sangre-yoton-erupcion"]}),
-  e("jiton","Magnet Release · Jiton","naturaleza","manga/anime/novela","Magnetismo","Magnetismo",{lineageId:"magnetica",existingLineage:true,naturalezas:null,compositionStatus:"no confirmada",links:["sangre-magnetismo-lluvia","sangre-magnetismo-forma","sangre-magnetismo-espinas","sangre-magnetismo-oro","sangre-jiton-atraer","sangre-jiton-manto","sangre-jiton-espinas"]}),
+  e("kokugan","Kokugan","dojutsu","manga/anime Boruto","Ojo negro","Kokugan",{lineageId:"kg-kokugan",eyeId:"kokugan",newLineage:true,links:[]}),
+  e("kurama","Kurama Clan's Kekkei Genkai","genjutsu hereditario","anime","Sueño corpóreo","Sueño corpóreo",{lineageId:"onirica",existingLineage:true,links:["velo-sueno-corporeo"]}),
+  e("yoton","Lava Release · Yōton","naturaleza","manga/anime","Magma corrosivo","Fusión (Yōton)",{lineageId:"kg-yoton",newLineage:true,naturalezas:["fuego","tierra"],links:["forma-magma-corrosivo","cuerpo-magma-coraza"]}),
+  e("jiton","Magnet Release · Jiton","naturaleza","manga/anime/novela","Magnetismo","Magnetismo",{lineageId:"magnetica",existingLineage:true,naturalezas:null,compositionStatus:"no confirmada",links:["sangre-magnetismo-lluvia","sangre-magnetismo-forma","sangre-magnetismo-espinas","sangre-magnetismo-oro"]}),
   e("mangekyo","Mangekyō Sharingan","dojutsu · etapa del Sharingan","manga/anime","Ojo que registra","Mangekyō Sharingan",{lineageId:"aster",eyeId:"aster",existingLineage:true,sinHerencia:true,stageOnly:true,stage:4}),
-  e("deiton","Mud Release · Deiton","naturaleza","novela","Barro","Barro (Deiton)",{lineageId:"kg-deiton",newLineage:true,naturalezas:["tierra","agua"],links:["sangre-barro-prision"]}),
+  e("deiton","Mud Release · Deiton","naturaleza","novela","Barro","Barro (Deiton)",{lineageId:"kg-deiton",newLineage:true,naturalezas:["tierra","agua"],links:[]}),
   e("ranmaru","Ranmaru's Kekkei Genkai","dojutsu","anime","Ojo de la brasa oculta","Dōjutsu de Ranmaru",{lineageId:"brasa",eyeId:"brasa",existingLineage:true,sinHerencia:true,links:["mirada-brasa-abrir"]}),
-  e("rinha","Rinha Clan's Kekkei Genkai","absorción/copia corporal","videojuego","Rastro de Rinha","Kekkei Genkai del clan Rinha",{lineageId:"kg-rinha",newLineage:true,links:["sangre-rinha-absorcion"]}),
+  e("rinha","Rinha Clan's Kekkei Genkai","absorción/copia corporal","videojuego","Rastro de Rinha","Kekkei Genkai del clan Rinha",{lineageId:"kg-rinha",newLineage:true,links:["kg-rinha-reflejo"]}),
   e("rinnegan","Rinnegan","dojutsu","manga/anime","Ojo de los umbrales","Rinnegan",{lineageId:"orbe",eyeId:"orbe",existingLineage:true,sinHerencia:true,links:["mirada-orbe-abrir","mirada-orbe-atraer","mirada-orbe-repeler","mirada-orbe-absorber","mirada-orbe-asura","mirada-orbe-proyectiles","mirada-orbe-humano","mirada-orbe-animal","mirada-orbe-naraka","mirada-orbe-receptores","mirada-orbe-seis-cuerpos","mirada-orbe-luna","mirada-orbe-retorno","mirada-orbe-estatua","mirada-orbe-limbo","mirada-orbe-domar-bestia"]}),
-  e("ryuzetsu","Ryūzetsu's Kekkei Genkai","corporal/ritual","película","Reencarnación del dragón","Kekkei Genkai de Ryūzetsu",{lineageId:"kg-ryuzetsu",newLineage:true,links:["sangre-ryuzetsu-renacimiento"],uncertainty:"Habilidad sin nombre; solo se ha mostrado su uso para Reencarnación de la Vida del Dragón."}),
+  e("ryuzetsu","Ryūzetsu's Kekkei Genkai","corporal/ritual","película","Reencarnación del dragón","Kekkei Genkai de Ryūzetsu",{lineageId:"kg-ryuzetsu",newLineage:true,links:["kg-ryuzetsu-renacimiento"],uncertainty:"Habilidad sin nombre; solo se ha mostrado su uso para Reencarnación de la Vida del Dragón."}),
   e("sakonu","Sakon and Ukon's Kekkei Genkai","corporal","manga/anime","Gemelos de la misma carne","Gemelos de la misma carne",{lineageId:"gemela",existingLineage:true,links:["sangre-gemelo-fusion"]}),
-  e("shakuton","Scorch Release · Shakuton","naturaleza","manga/anime","Calor seco","Calor seco",{lineageId:"calorseco",existingLineage:true,naturalezas:null,compositionStatus:"no confirmada",links:["sangre-calor-esferas","sangre-shakuton-esferas"]}),
-  e("senrigan","Senrigan","dojutsu/percepción","manga Boruto","Ojo de la visión distante","Senrigan",{lineageId:"kg-senrigan",eyeId:"senrigan",newLineage:true,links:["mirada-senrigan-abrir","mirada-senrigan-vision"]}),
+  e("shakuton","Scorch Release · Shakuton","naturaleza","manga/anime","Calor seco","Calor seco",{lineageId:"calorseco",existingLineage:true,naturalezas:null,compositionStatus:"no confirmada",links:["sangre-calor-esferas"]}),
+  e("senrigan","Senrigan","dojutsu/percepción","manga Boruto","Ojo de la visión distante","Senrigan",{lineageId:"kg-senrigan",eyeId:"senrigan",newLineage:true,links:[]}),
   e("sharingan","Sharingan","dojutsu","manga/anime","Ojo que registra","Sharingan",{lineageId:"aster",eyeId:"aster",existingLineage:true,sinHerencia:true,links:["mirada-aster-copiar","mirada-aster-luna","mirada-aster-llama-negra","mirada-aster-forma-llama","mirada-aster-voluntad","mirada-aster-izanagi","mirada-aster-izanami","mirada-aster-costillas","mirada-aster-guerrero","mirada-aster-armadura","mirada-aster-perfecto","mirada-aster-magatama","mirada-aster-arco","mirada-aster-indra"]}),
-  e("shikotsumyaku","Shikotsumyaku","corporal/esquelético","manga/anime","Hueso vivo","Shikotsumyaku",{lineageId:"kg-kaguya",newLineage:true,relatedLineageId:"varro",links:["sangre-varro-sauce","sangre-varro-camelia","sangre-varro-alerce","sangre-varro-clematide","sangre-kaguya-sauce","sangre-kaguya-camelia","sangre-kaguya-alerce","sangre-kaguya-clematide"]}),
-  e("koton","Steel Release · Kōton","naturaleza/corporal","película/novela/videojuego","Acero","Acero (Kōton)",{lineageId:"kg-koton",newLineage:true,naturalezas:null,links:["sangre-acero-coraza"]}),
-  e("ranton","Storm Release · Ranton","naturaleza","manga/anime","Tormenta","Tormenta (Ranton)",{lineageId:"kg-ranton",newLineage:true,naturalezas:["agua","rayo"],links:["sangre-tormenta-arco"]}),
-  e("swift","Swift Release · Jinton (迅遁)","corporal/velocidad","película","Velocidad","Velocidad (Swift Release)",{lineageId:"kg-swift",newLineage:true,naturalezas:null,links:["sangre-velocidad-impulso"],uncertainty:"La lectura Jinton (迅遁) es distinta de Dust Release · Jinton (塵遁), aunque comparten romanización."}),
-  e("tensigan","Tenseigan","dojutsu · evolución de Byakugan","película/anime","Ojo del Alba Interior","Tenseigan",{lineageId:"ikkra",eyeId:"ikkra",existingLineage:true,sinHerencia:true,stageOnly:true,stage:4,links:["mirada-tensigan-abrir","mirada-tensigan-manto"],stageNote:"Etapa avanzada del ojo Byakugan/Ikkra; exige hito del DM y no crea una segunda sangre."}),
-  e("taifuton","Typhoon Release","naturaleza","anime","Tifón","Tifón (Typhoon Release)",{lineageId:"kg-taifuton",newLineage:true,naturalezas:null,links:["sangre-tifon-vortice"],uncertainty:"No se asigna una composición elemental que las fuentes no confirman."}),
+  e("shikotsumyaku","Shikotsumyaku","corporal/esquelético","manga/anime","Hueso vivo","Shikotsumyaku",{lineageId:"kg-kaguya",newLineage:true,relatedLineageId:"varro",links:["sangre-varro-sauce","sangre-varro-camelia","sangre-varro-alerce","sangre-varro-clematide"]}),
+  e("koton","Steel Release · Kōton","naturaleza/corporal","película/novela/videojuego","Acero","Acero (Kōton)",{lineageId:"kg-koton",newLineage:true,naturalezas:null,links:[]}),
+  e("ranton","Storm Release · Ranton","naturaleza","manga/anime","Tormenta","Tormenta (Ranton)",{lineageId:"kg-ranton",newLineage:true,naturalezas:["agua","rayo"],links:[]}),
+  e("swift","Swift Release · Jinton (迅遁)","corporal/velocidad","película","Velocidad","Velocidad (Swift Release)",{lineageId:"kg-swift",newLineage:true,naturalezas:null,links:[],uncertainty:"La lectura Jinton (迅遁) es distinta de Dust Release · Jinton (塵遁), aunque comparten romanización."}),
+  e("tensigan","Tenseigan","dojutsu · evolución de Byakugan","película/anime","Ojo del Alba Interior","Tenseigan",{lineageId:"ikkra",eyeId:"ikkra",existingLineage:true,sinHerencia:true,stageOnly:true,stage:4,links:[],stageNote:"Etapa avanzada del ojo Byakugan/Ikkra; exige hito del DM y no crea una segunda sangre."}),
+  e("taifuton","Typhoon Release","naturaleza","anime","Tifón","Tifón (Typhoon Release)",{lineageId:"kg-taifuton",newLineage:true,naturalezas:null,links:[],uncertainty:"No se asigna una composición elemental que las fuentes no confirman."}),
   e("mokuton","Wood Release · Mokuton","naturaleza","manga/anime","Sangre Senju","Senju",{lineageId:"senju",existingLineage:true,naturalezas:["agua","tierra"],links:["sangre-senju-semilla","sangre-senju-muro-corteza","sangre-senju-raices-presa","sangre-senju-lianas","sangre-senju-bosque-profundo","madera-estacas","madera-casa","sello-madera-raices","madera-muro","sello-madera-prision","forma-clon-madera","sello-madera-dragon","sello-madera-bosque","quietud-modo-bosque","sello-madera-flores","hilo-madera-coloso","quietud-puertas-dios","quietud-mil-brazos","quietud-brazos-corona"]}),
-  e("yanaru","Yanaru's Kekkei Genkai","comunicación mental","videojuego","Enlace de los clones","Kekkei Genkai de Yanaru",{lineageId:"kg-yanaru",newLineage:true,links:["sangre-yanaru-vinculo"]})
+  e("yanaru","Yanaru's Kekkei Genkai","comunicación mental","videojuego","Enlace de los clones","Kekkei Genkai de Yanaru",{lineageId:"kg-yanaru",newLineage:true,links:[]})
 ];
 
 export const KEKKEI_TOTA = [
-  {id:"jinton",canon:"Dust Release · Jinton (塵遁)",nombre:"Dominio Tōta (Dust Release · Jinton · 塵遁)",medio:"manga/anime",naturalezas:["tierra","viento","fuego"],tradicion:"jinton"}
+  {id:"jinton",canon:"Dust Release · Jinton (塵遁)",nombre:"Dominio Tōta (Dust Release · Jinton · 塵遁)",medio:"manga/anime",naturalezas:["tierra","viento","fuego"],tradicion:"jinton",links:["sangre-ignis-cubo"]}
 ];
 
 export const KEKKEI_MORA_RELACIONADA = [
@@ -124,7 +124,7 @@ export function registrarKekkeiGenkai(D){
       if(x.id==="tensigan"&&x.stageOnly&&x.stage===4){
         m.etapas??=[];m.trazos??=[];m.niveles??=[];
         const etapaNombre="Tenseigan · Ojo del Alba Interior";
-        if(!(m.kekkeiEtapasRegistradas??[]).includes("tensigan")){
+        if(!(m.etapas??[]).some(x=>String(x).includes("Tenseigan"))){
           m.etapas.push(etapaNombre);m.trazos.push(12);m.niveles.push(17);
           m.kekkeiEtapasRegistradas=[...new Set([...(m.kekkeiEtapasRegistradas??[]),"tensigan"])];
         }
@@ -136,7 +136,7 @@ export function registrarKekkeiGenkai(D){
       if(x.id==="mangekyo"&&x.stageOnly&&x.stage===4){
         m.etapas??=[];m.trazos??=[];m.niveles??=[];
         const etapaNombre="Mangekyō Sharingan · Ojo que registra";
-        if(!(m.kekkeiEtapasRegistradas??[]).includes("mangekyo")){
+        if(!(m.etapas??[]).some(x=>String(x).includes("Mangekyō"))){
           m.etapas.push(etapaNombre);m.trazos.push(12);m.niveles.push(17);
           m.kekkeiEtapasRegistradas=[...new Set([...(m.kekkeiEtapasRegistradas??[]),"mangekyo"])];
         }
@@ -193,27 +193,26 @@ function agregarHerencia(meta,nombre){
   meta.acceso.herencias=[...actuales,nombre];
   delete meta.acceso.herencia;
 }
-const LEGACY_KEKKEI_IDS = [
-  "sangre-vapor-bruma","sangre-oscuridad-absorcion","sangre-hielo-espejo","sangre-barro-prision","sangre-acero-coraza",
-  "sangre-velocidad-impulso","sangre-tifon-vortice","sangre-tormenta-arco","sangre-yoton-erupcion","sangre-jinton-prisma",
-  "mirada-sharingan-abrir","mirada-sharingan-copiar","mirada-sharingan-prever","mirada-sharingan-amaterasu","mirada-sharingan-tsukuyomi","mirada-sharingan-susanoo",
-  "mirada-byakugan-abrir","mirada-byakugan-palma","mirada-jogan-abrir","mirada-jogan-umbral","mirada-kokugan-abrir","mirada-kokugan-sukunahikona",
-  "mirada-kurama-ilusion","mirada-brasa-vision","mirada-rinha-absorcion","sangre-ryuzetsu-renacimiento",
-  "mirada-senrigan-abrir","mirada-senrigan-vision","mirada-tensigan-abrir","mirada-tensigan-manto",
-  "sangre-kaguya-sauce","sangre-kaguya-camelia","sangre-kaguya-alerce","sangre-kaguya-clematide",
-  "sangre-yanaru-vinculo","sangre-jiton-atraer","sangre-jiton-manto","sangre-jiton-espinas","sangre-shakuton-esferas"
-];
 export function vincularKekkeiTecnicas(D){
   // Los enlaces son metadatos. Las técnicas ya presentes conservan acceso, coste, potencia y efectos.
   const addAliases=(id,aliases)=>{
     const l=D.linajes.find(x=>x.id===id);if(l)l.aliasHerencias=[...new Set([...(l.aliasHerencias??[]),...aliases])];
   };
   addAliases("varro",["Shikotsumyaku"]);
-  addAliases("kg-kaguya",["Hueso vivo"]);
+  addAliases("kg-kaguya",["Hueso vivo","Shikotsumyaku"]);
+  for(const id of ["sangre-varro-sauce","sangre-varro-camelia","sangre-varro-alerce","sangre-varro-clematide"]){
+    const t=D.tecnicas.find(x=>x.id===id),meta=t?.item?.flags?.["ecos-frontera"]?.verbe;
+    if(!meta)continue;
+    meta.acceso??={};
+    const actuales=[...(meta.acceso.herencias??[]),...(meta.acceso.herencia?[meta.acceso.herencia]:[])];
+    meta.acceso.herencias=[...new Set([...actuales,"Hueso vivo","Shikotsumyaku"])];
+    delete meta.acceso.herencia;
+    t.acceso=meta.acceso;
+  }
   addAliases("aster",["Sharingan","Mangekyō Sharingan"]);
   addAliases("ikkra",["Byakugan","Tenseigan"]);
   addAliases("orbe",["Rinnegan"]);
-  const prisma=D.tecnicas.find(x=>x.id==="sangre-jinton-prisma");
+  const prisma=D.tecnicas.find(x=>x.id==="sangre-ignis-cubo");
   const metaPrisma=prisma?.item?.flags?.["ecos-frontera"]?.verbe;
   if(metaPrisma){
     metaPrisma.acceso??={};
@@ -235,7 +234,7 @@ export function vincularKekkeiTecnicas(D){
       t.acceso=meta.acceso;
     }
   }
-  const legacy=new Set(LEGACY_KEKKEI_IDS.filter(id=>D.tecnicas.some(t=>t.id===id)));
+  const legacy=new Set(KEKKEI_GENKAI.flatMap(x=>x.links??[]).filter(id=>D.tecnicas.some(t=>t.id===id)));
   const nuevas=new Set(TECNICAS_KEKKEI.map(t=>t.id));
   const links=new Set(KEKKEI_GENKAI.flatMap(e=>e.links??[]));
   const bajas=new Set([...links,...legacy,...nuevas].filter(id=>{
@@ -288,6 +287,9 @@ export const TECNICAS_KEKKEI = [
   m("kg-kokugan-daikokuten","Daikokuten · depósito temporal","Kokugan",8,"utility","Almacenas o recuperas objetos no vivos previamente reducidos desde un espacio inaccesible al tiempo ordinario.",{t:"A",duracion:0,acceso:{ojo:{id:"kokugan",etapa:2},hito:"kokugan-daikokuten"},limite:"No almacena criaturas vivas ni detiene el tiempo de una criatura. El DM controla el número de objetos y el espacio disponible."}),
   m("kg-senrigan-pasado","Memoria de lo ocurrido","Senrigan",7,"utility","Observas un suceso pasado relacionado con un lugar o una persona cuya firma conozcas.",{t:"1 min",duracion:60,conc:true,acceso:{ojo:{id:"senrigan",etapa:2},hito:"senrigan-vision-pasada"},limite:"La visión no altera el pasado y puede ser incompleta; el DM decide qué recuerdos o escenas son legibles."}),
   m("kg-tensigan-orbe","Orbes de la búsqueda","Tenseigan",7,"buff","Un conjunto de orbes de energía te rodea y puede protegerte mientras mantengas la concentración.",{duracion:60,conc:true,acceso:{ojo:{id:"ikkra",etapa:4},hito:"tensigan-despertar"},cambios:[["system.attributes.ac.bonus",2,"2"]],grupoModo:"orbes-tensigan",limite:"Los orbes no añaden ataques ni reacciones automáticas; su uso ofensivo se resuelve mediante técnicas aprendidas."}),
+  m("kg-tensigan-orbe","Orbes de la búsqueda","Tenseigan",7,"buff","Un conjunto de orbes de energía te rodea y puede protegerte mientras mantengas la concentración.",{duracion:60,conc:true,acceso:{ojo:{id:"ikkra",etapa:4},hito:"tensigan-despertar"},cambios:[["system.attributes.ac.bonus",2,"2"]],grupoModo:"orbes-tensigan",limite:"Los orbes no añaden ataques ni reacciones automáticas; su uso ofensivo se resuelve mediante técnicas aprendidas."}),
+  h("kg-rinha-reflejo","Reflejo espiritual","Rinha Clan's Kekkei Genkai",5,"control","Absorbes una muestra de chakra de una persona y reproduces su apariencia y recuerdos relevantes para la escena.",{t:"A",alcance:1.5,salv:"con",self:true,duracion:86400,grupoModo:"reflejo-rinha",limite:"El objetivo puede resistirse con CON. Solo registra un objetivo por uso. Copia apariencia y recuerdos que el DM determine accesibles; no copia nivel, atributos, habilidades, dotes, técnicas, equipo, permisos ni secretos no conocidos. El drenaje no genera Verbe ni permite superar la reserva máxima."}),
+  h("kg-ryuzetsu-renacimiento","Reencarnación del dragón de vida","Ryūzetsu's Kekkei Genkai",11,"ritual","Transfieres tu propia fuerza vital a una criatura muerta para devolverla a la vida y restaurar su cuerpo.",{t:"8 h",alcance:1.5,soloDM:true,ritual:true,acceso:{herencia:"Kekkei Genkai de Ryūzetsu",hito:"ryuzetsu-sacrificio"},limite:"El precio es la vida del usuario original y no puede pagarlo una réplica, un depósito, un aliado ni una reserva ajena. Requiere alma y cuerpo válidos y autorización del DM; no restaura a cualquiera ni revierte consecuencias de historia automáticamente."})
 ];
 
 
@@ -327,7 +329,7 @@ function sincronizarRegistroNaruto(D) {
       tecnicasFaltantes:tecnicas.filter(id => !ids.has(id))
     };
   });
-  const legacyIds=LEGACY_KEKKEI_IDS.filter(id=>ids.has(id));
+  const legacyIds=[...new Set(KEKKEI_GENKAI.flatMap(x=>x.links??[]))].filter(id=>ids.has(id));
   const countLow=new Set([...legacyIds,...TECNICAS_KEKKEI.map(t=>t.id)].filter(id=>{
     const t=D.tecnicas.find(x=>x.id===id);
     return t&&!t.retirada&&Number(t.g)<=1;
@@ -344,7 +346,7 @@ function sincronizarRegistroNaruto(D) {
       componentes:[...x.naturalezas],
       usuarios:["Mū","Ōnoki"],
       hito:"jinton-maestro",
-      tecnicas:["sangre-jinton-prisma"]
+      tecnicas:[...(x.links??["sangre-ignis-cubo"])]
     })),
     relacionadas:[{
       id:"fluyente",
