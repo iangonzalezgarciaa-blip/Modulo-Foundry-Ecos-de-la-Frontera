@@ -73,7 +73,7 @@ Esta pasada implementa el mecanismo Imparable y su precio para las tres técnica
 
 La pasada de auditoría encontró que `docs/DOTES_Y_OBTENCION.json` conservaba requisitos antiguos para los 231 dones: faltaban los IDs de sangre, la fuerza mínima y la concesión del DM. `ajustes-374` ahora sincroniza nombre, coste, requisitos y clasificación de uso desde el catálogo expandido, y falla si falta una entrada hereditaria en el índice.
 
-La cobertura mecánica se distingue en tres capas: **226 dones siguen siendo Texto/mesa, cuatro tienen lógica propia verificada por pruebas (`Marea que sube`, `Dos océanos`, `Presión` y `Un latido antes`) y uno (`Cuerpo de agua`) tiene actividad propia**. No se convierten los beneficios manuales en automáticos; se corrige el inventario para que describa las rutas que sí existen.
+La cobertura mecánica ahora distingue cuatro estados: **225 dones siguen siendo Texto/mesa; cuatro tienen lógica propia verificada por pruebas (`Marea que sube`, `Dos océanos`, `Presión` y `Un latido antes`); uno (`Cuerpo de agua`) tiene actividad propia; y uno (`Frío que canta`, Nerys) tiene automatización parcial**. Este último aplica resistencia al frío cuando la Marca está activa, pero su percepción del hielo continúa siendo narrativa/manual. No se presentan los 231 beneficios como plenamente automatizados.
 
 
 ## Auditoría mecánica detallada · bloque 01
@@ -147,14 +147,14 @@ La prueba nueva verifica:
 - IDs únicos y la existencia de las 21 raíces, sus Marcas y Destinos.
 - Tres ramas por árbol, con escalones de nivel 3/7/13, fuerzas Débil/Media/Plena y costes 2/3/4 Trazos.
 - Cada escalón exige el anterior de su propia rama; el Destino exige nivel 17, fuerza Plena y un tercer escalón de cualquiera de las tres ramas. Todos los dones siguen siendo concedidos por el DM.
-- La clasificación de automatización coincide con las rutas verificadas: **226 en la mesa, 4 automáticas y 1 de uso activo**.
+- La clasificación de automatización coincide con las rutas verificadas: **225 en la mesa, 4 automáticas, 1 de automatización parcial y 1 de uso activo**.
 - La familia que corresponde a cada raíz se transmite a todos sus sublinajes declarados; con fuerza «Sin sangre» no se hereda.
 
 La prueba de integración de «Dos océanos» usa ahora `forma-burbuja-transporte`, «Burbuja del viajero», una técnica real del catálogo que declara Agua y Concentración. Ya no cambia manualmente la naturaleza de una técnica ajena para simular el caso.
 
 Se precisa la frase de **Presión** para que coincida con el hook probado: se activa durante el turno propio en combate, sobre la primera criatura a la que la técnica de Agua cause daño, solo una por turno y nunca si no hubo daño. No se altera el efecto ni se añade una excepción nueva.
 
-Esta verificación estructural no convierte los 226 beneficios manuales en automatizaciones. Las descripciones y decisiones abiertas por legado en el bloque mecánico siguen siendo las recogidas en esta auditoría.
+Esta verificación estructural no convierte los 225 beneficios manuales en automatizaciones. La única automatización parcial nueva cubre la resistencia al frío de Nerys; las descripciones y decisiones abiertas por legado en el bloque mecánico siguen siendo las recogidas en esta auditoría.
 
 ## Validación al cambiar de linaje · 3.92.34
 
