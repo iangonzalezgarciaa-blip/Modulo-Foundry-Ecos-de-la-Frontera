@@ -166,33 +166,45 @@ export function registrarKekkeiGenkai(D){
   for(const [id,nombre,de] of combos)if(!D.combos[id])D.combos[id]={nombre,de};
   D.hitosShinobi??=[];
   const hitosNuevos=[
-    {id:"jinton-maestro",nombre:"Maestría de tres naturalezas (Jinton)",abreSangre:false,naturalezas:["tierra","viento","fuego"]},
-    {id:"mangekyo-despertar",nombre:"Despertar del Mangekyō Sharingan",abreSangre:false},
-    {id:"tensigan-despertar",nombre:"Despertar del Tenseigan",abreSangre:false},
+    {id:"jinton-maestro",nombre:"Maestría de tres naturalezas (Dominio Tōta)",abreSangre:true,naturalezas:["tierra","viento","fuego"]},
+    {id:"mangekyo-despertar",nombre:"Despertar de la Corona del Recuerdo",abreSangre:false},
+    {id:"tensigan-despertar",nombre:"Despertar del Ojo del Alba Interior",abreSangre:false},
     {id:"kokugan-daikokuten",nombre:"Dominio de Daikokuten",abreSangre:false},
-    {id:"senrigan-vision-pasada",nombre:"Lectura del pasado con Senrigan",abreSangre:false},
+    {id:"senrigan-vision-pasada",nombre:"Lectura del pasado con el Ojo de la visión distante",abreSangre:false},
     {id:"ryuzetsu-sacrificio",nombre:"Autorización del rito de Ryūzetsu",abreSangre:false}
   ];
-  for(const h of hitosNuevos)if(!D.hitosShinobi.some(x=>x.id===h.id))D.hitosShinobi.push(h);
+  for(const h of hitosNuevos){
+    const existente=D.hitosShinobi.find(x=>x.id===h.id);
+    if(existente)Object.assign(existente,h);
+    else D.hitosShinobi.push({...h});
+  }
   const ikkra=D.miradas.find(m=>m.id==="ikkra");
   if(ikkra){
     ikkra.requisitosEtapa??={};ikkra.requisitosEtapa[4]={hito:"tensigan-despertar",ojo:{id:"ikkra",etapa:3}};
     agregarTagsKekkei(ikkra,"Byakugan");
   }
-  // Normaliza etapas duplicadas de migraciones anteriores, preservando progresión y costes base.
-  for(const [id,cantidad,etapaAvanzada,etapaFinal] of [
-    ["aster",5,"Ojo del dolor despierto (Corona del Recuerdo · Mangekyō Sharingan)","Ojo eterno (Mangekyō Sharingan eterno)"],
-    ["ikkra",4,"Ojo del Alba Interior (Tenseigan)",null]
-  ]){
+  // Normaliza etapas duplicadas de migraciones anteriores sin reescribir las tres etapas base.
+  // Los nombres ya usan el vocabulario de Nimerios para que el paso de identidad no los duplique.
+  for(const id of ["aster","ikkra"]){
     const m=D.miradas.find(x=>x.id===id);if(!m)continue;
-    m.etapas=[...(m.etapas??[]).slice(0,cantidad)];
-    while(m.etapas.length<cantidad)m.etapas.push("");
-    m.etapas[3]=etapaAvanzada;if(etapaFinal)m.etapas[4]=etapaFinal;
-    m.trazos=[...(m.trazos??[]).slice(0,cantidad)];
-    while(m.trazos.length<cantidad)m.trazos.push(m.trazos.at(-1)??12);
-    m.niveles=[...(m.niveles??[]).slice(0,cantidad)];
-    while(m.niveles.length<cantidad)m.niveles.push(m.niveles.at(-1)??17);
-    m.kekkeiEtapasRegistradas=[...new Set([...(m.kekkeiEtapasRegistradas??[]),id==="aster"?"mangekyo":"tensigan"])];
+    const baseEtapas=[...(m.etapas??[]).slice(0,3)];
+    while(baseEtapas.length<3)baseEtapas.push("");
+    if(id==="aster"){
+      m.etapas=[...baseEtapas,
+        "Ojo del dolor despierto (Corona del Recuerdo): permite aprender facultades oculares excepcionales. Cada uso marcado suma desgaste hasta obtener la etapa eterna.",
+        "Ojo eterno: las facultades marcadas dejan de generar desgaste nuevo. No concede por sí solo las Sendas del Firmamento ni todas las técnicas de otro usuario."
+      ];
+      m.trazos=[3,5,8,8,10];
+      m.niveles=[1,1,1,11,17];
+      m.kekkeiEtapasRegistradas=[...new Set([...(m.kekkeiEtapasRegistradas??[]),"mangekyo"])];
+    }else{
+      m.etapas=[...baseEtapas,
+        "Ojo del Alba Interior: evolución avanzada de Ikkra; requiere el hito del DM."
+      ];
+      m.trazos=[3,5,8,12];
+      m.niveles=[1,3,7,17];
+      m.kekkeiEtapasRegistradas=[...new Set([...(m.kekkeiEtapasRegistradas??[]),"tensigan"])];
+    }
   }
   const senju=D.linajes.find(l=>l.id==="senju");if(senju)agregarTagsKekkei(senju,"Wood Release · Mokuton");
   const varro=D.linajes.find(l=>l.id==="varro");if(varro){agregarTagsKekkei(varro,"Shikotsumyaku");varro.aliasHerencias=[...new Set([...(varro.aliasHerencias??[]),"Shikotsumyaku"])];}
