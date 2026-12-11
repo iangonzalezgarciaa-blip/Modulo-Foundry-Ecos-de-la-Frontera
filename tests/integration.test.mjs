@@ -285,6 +285,76 @@ test('Cuerpo templado se aplica y convierte sus metros a pies', async () => {
   assert.ok(a.effects[0].changes.some(c => c.key === 'system.attributes.ac.bonus' && c.value === '+ 1'));
   assert.ok(a.effects[0].changes.some(c => c.key === 'system.attributes.movement.walk' && Number(c.value) === 10));
 });
+test('Frío que canta aplica resistencia al frío y retira su Active Effect al perder Nerys', async () => {
+  const a = new MockActor(1, { linaje: 'nerys', fuerza: 'rastro', dotes: ['legado-nerys-marca'] });
+  await V.asegurarAEDotes(a);
+  const efecto = a.effects.find(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE);
+  assert.ok(efecto?.changes.some(c => c.key === 'system.traits.dr.value' && c.mode === 2 && c.value === 'cold'));
+  assert.match(dote('legado-nerys-marca').automatizacion, /^Automática:/,
+    'la resistencia se automatiza; la percepción del hielo sigue siendo contextual');
+  await V.guardar(a, { linaje: 'ashka' });
+  assert.equal(a.effects.some(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE), false,
+    'la resistencia se retira cuando ya no cumple el linaje');
+});
+
+test('Alas no concede vuelo antes del nivel 13, sangre Plena y los dos escalones previos', async () => {
+  const temprana = new MockActor(3, {
+    linaje: 'ashka', fuerza: 'debil',
+    dotes: ['legado-ashka-marca', 'legado-ashka-3-1']
+  });
+  assert.equal(V.dotesActivas(temprana).includes('legado-ashka-3-3'), false);
+  await V.asegurarAEDotes(temprana);
+  assert.equal(temprana.effects.some(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE), false,
+    'el primer escalón de Aves no concede vuelo');
+
+  const antigua = new MockActor(13, {
+    linaje: 'ashka', fuerza: 'plena',
+    dotes: ['legado-ashka-marca', 'legado-ashka-3-1', 'legado-ashka-3-2', 'legado-ashka-3-3']
+  });
+  await V.asegurarAEDotes(antigua);
+  let efecto = antigua.effects.find(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE);
+  assert.ok(efecto?.changes.some(c => c.key === 'system.attributes.movement.fly' && c.mode === 4
+    && c.value === '@attributes.movement.walk'), 'dnd5e 5 referencia la velocidad caminando');
+
+  const nueva = new MockActor(13, {
+    linaje: 'ashka', fuerza: 'plena',
+    dotes: ['legado-ashka-marca', 'legado-ashka-3-1', 'legado-ashka-3-2', 'legado-ashka-3-3']
+  });
+  nueva.system.attributes.movement.speeds = { walk: 30 };
+  await V.asegurarAEDotes(nueva);
+  efecto = nueva.effects.find(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE);
+  assert.ok(efecto?.changes.some(c => c.key === 'system.attributes.movement.speeds.fly' && c.mode === 4
+    && c.value === '@attributes.movement.speed'), 'dnd5e 6 referencia la velocidad caminando');
+  await V.guardar(nueva, { linaje: 'nerys' });
+  assert.equal(nueva.effects.some(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE), false,
+    'el vuelo se retira al perder la sangre de Ashka');
+});
+
+test('Manos de aprendiz concede las 17 herramientas de artesano y conserva pericias superiores', async () => {
+  const a = new MockActor(3, {
+    linaje: 'magnetica', fuerza: 'debil',
+    dotes: ['legado-varro-marca', 'legado-varro-1-1']
+  });
+  await V.asegurarAEDotes(a);
+  const efecto = a.effects.find(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE);
+  const artesano = [
+    'alchemist', 'brewer', 'calligrapher', 'carpenter', 'cartographer',
+    'cobbler', 'cook', 'glassblower', 'jeweler', 'leatherworker',
+    'mason', 'painter', 'potter', 'smith', 'tinker', 'weaver', 'woodcarver'
+  ];
+  const changes = efecto?.changes.filter(c => c.key.startsWith('system.tools.'));
+  assert.equal(changes?.length, 17);
+  for (const id of artesano) {
+    const c = changes.find(x => x.key === `system.tools.${id}.value`);
+    assert.equal(c?.mode, 4, `${id}: Upgrade no reduce competencias superiores`);
+    assert.equal(c?.value, '1', `${id}: concede competencia, no pericia`);
+  }
+  assert.match(dote('legado-varro-1-1').automatizacion, /^Automática:/);
+  await V.guardar(a, { linaje: 'nerys' });
+  assert.equal(a.effects.some(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE), false,
+    'las competencias hereditarias se retiran al cambiar de sangre');
+});
+
 test('Cuerpo templado se retira al llevar armadura pesada', async () => {
   const a = new MockActor(1, { principal: 'cuerpo', rangos: { cuerpo: 1 } });
   await V.asegurarAEDotes(a);
