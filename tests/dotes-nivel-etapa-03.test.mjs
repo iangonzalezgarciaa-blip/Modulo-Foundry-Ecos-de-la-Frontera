@@ -64,13 +64,13 @@ const kit = () => ({
   system: { identifier: "healers-kit", uses: { max: 10, value: 5, spent: 5 }, quantity: 1 }
 });
 
-test("la etapa 3 incorpora treinta feats nuevos y mantiene 64 originales D&D", () => {
+test("la etapa 4 conserva los treinta feats de la etapa 3 y suma 65 dotes originales D&D", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 3);
-  assert.equal(catalog.etapa, 3);
-  assert.equal(catalog.dotes.length, 64);
+  assert.equal(catalog.version, 4);
+  assert.equal(catalog.etapa, 4);
+  assert.equal(catalog.dotes.length, 65);
   assert.equal(idsEtapa3.length, 30);
-  assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, 64);
+  assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, 65);
   for (const id of idsEtapa3) {
     const feat = porId(id);
     assert.ok(feat, id);
@@ -127,10 +127,10 @@ test("el adaptador de selección conserva los prerrequisitos de ambas cadenas", 
 });
 
 
-test("los cuatro feats generales aparecen en el hueco general, sin convertir el resto en categorías generales", () => {
+test("los cinco feats generales aparecen en el hueco general, sin convertir el resto en categorías generales", () => {
   const generales = catalog.dotes.filter(feat => feat.categoria === "general");
   assert.deepEqual(generales.map(feat => feat.id), [
-    "conexiones-criminales","palabras-de-aliento","herramienta-improvisada","dado-fiable"
+    "conexiones-criminales","palabras-de-aliento","herramienta-improvisada","dado-fiable","aptitud-polivalente"
   ]);
   const contexto = contextoDe(actorBase());
   for (const feat of generales) {

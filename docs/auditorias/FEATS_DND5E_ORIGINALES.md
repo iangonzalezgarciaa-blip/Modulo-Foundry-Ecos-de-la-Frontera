@@ -79,7 +79,7 @@ El catálogo acumulado contiene 34 feats originales: los cuatro de la etapa 1 y 
 
 ## Etapa 3 · 30 feats originales adicionales
 
-La tercera etapa incorpora otros 30 diseños originales: **26 dotes de habilidad y 4 generales**. El catálogo jugable pasa a **64 feats D&D 5e**. Cada entrada es una redacción nueva; las fuentes PF2 sirven solo para detectar un concepto de diseño, nunca para copiar texto, identificadores o estructuras.
+La tercera etapa incorpora otros 30 diseños originales: **26 dotes de habilidad y 4 generales**. El catálogo jugable pasa a **65 feats D&D 5e**. Cada entrada es una redacción nueva; las fuentes PF2 sirven solo para detectar un concepto de diseño, nunca para copiar texto, identificadores o estructuras.
 
 | Feat original | Nivel | Efecto de D&D 5e |
 |---|---:|---|
@@ -129,4 +129,15 @@ El tratamiento de venenos del feat se resuelve con éxito/fallo de D&D, sin mejo
 
 El catálogo está versionado en `data/dotes-dnd5e-originales.json`, dentro del repositorio y del paquete del módulo. Foundry debe leer este archivo incluido en el módulo; no se debe pedir al DM que exporte, coloque o suba JSON desde su carpeta local. GitHub Actions valida esquema, identificadores, requisitos, acciones y términos prohibidos. La publicación de una nueva versión en `main` activa el Release de GitHub y el actualizador nativo de Foundry.
 
-Cada etapa se considera lista solo cuando sus feats, integración en la hoja, pruebas y paquete pasan CI. Las etapas 1, 2 y 3 cubren 64 diseños originales; la revisión del inventario completo de feats continúa por etapas.
+Cada etapa se considera lista solo cuando sus feats, integración en la hoja, pruebas y paquete pasan CI. Las etapas 1–4 cubren 65 diseños originales; la revisión del inventario completo de feats continúa por etapas.
+
+
+## Etapa 4 · Aptitud polivalente
+
+El catálogo suma **65 dotes originales D&D 5e**. **Aptitud polivalente** es una dote general de nivel 4, redactada desde cero:
+
+- En una prueba de característica basada en una habilidad en la que no tienes competencia, añade la mitad de tu bonificador de competencia, redondeada hacia abajo.
+- No se acumula con otra fuente que ya añada cualquier parte de tu bonificador de competencia a esa misma prueba (incluida media competencia).
+- No se aplica a salvaciones, ataques, pruebas con herramientas ni habilidades competentes.
+- El runtime consulta el bonificador de competencia vigente de D&D 5e en cada tirada; no crea un Active Effect fijo. Al retirar la dote, el siguiente chequeo deja de aplicar el bono.
+- Los Items antiguos de **Improvisación no entrenada** se reconocen como compatibilidad y reciben esta misma regla D&D. Se abandona la fórmula por nivel de PF2e; no se traslada al catálogo jugable ni a la hoja D&D.

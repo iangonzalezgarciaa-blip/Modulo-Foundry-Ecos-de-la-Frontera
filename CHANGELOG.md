@@ -1,3 +1,10 @@
+## 3.92.54 — 2026-12-11
+
+- **Aptitud polivalente:** nueva dote general original de D&D 5e. Añade la mitad del bonificador de competencia a pruebas basadas en habilidades sin competencia; no se acumula con media o plena competencia ya concedida.
+- El runtime aplica el bono en cada tirada D&D 5.2/6 y no deja modificadores permanentes en la ficha. Retirar la dote elimina el bono.
+- Los Items antiguos de «Improvisación no entrenada» conservan su reconocimiento, pero usan la equivalencia D&D; se elimina del juego la fórmula de progresión por nivel PF2e.
+- El importador PF2e sube a v25 para actualizar los resúmenes de las fichas heredadas.
+
 ## 3.92.53 — 2026-12-11
 
 - **Consentimiento explícito del reroll de PG:** la casilla «Gastar 1 Moneda Antigua» aparece desmarcada por defecto. El jugador debe marcarla expresamente para autorizar el gasto; si no la marca, el resultado guardado no se repite ni se consume moneda.
