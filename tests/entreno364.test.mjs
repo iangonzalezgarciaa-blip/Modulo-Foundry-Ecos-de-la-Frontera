@@ -152,6 +152,29 @@ test('3.92 · Elemento complejo y Combinación dominada no sobreviven a Naturale
 });
 
 
+
+test('3.92 · los requisitos oculares, afinidad y técnicas previas revalidan dotes derivadas',async()=>{
+  const H=await import('./helpers/foundry.mjs');
+  const V=await import('../scripts/verbe.js');
+  H.resetEnvironment();V.usarDatos(D,'activo');
+  const a=new H.MockActor(20,{dotes:['parpado-firme','infusion-rapida','sustitucion-lejana','sustitucion-amplia'],
+    afinidad:{fuego:1},miradas:{},nats:['fuego']});
+  assert.equal(V.estiloActivo(a,'parpado-firme'),false,'Párpado firme pide una Mirada despierta');
+  assert.equal(V.estiloActivo(a,'infusion-rapida'),false,'Infusión rápida pide afinidad Entrenada');
+  const sustitucion=D.tecnicas.find(t=>t.id==='forma-sustitucion');
+  assert.ok(sustitucion,'existe la técnica que habilita las mejoras de Sustitución');
+  const item=new H.MockItem(V.datosItem(a,sustitucion),a);a.items.push(item);
+  assert.equal(V.estiloActivo(a,'sustitucion-lejana'),true);
+  assert.equal(V.estiloActivo(a,'sustitucion-amplia'),true);
+  V.estado(a).miradas={aster:1};V.estado(a).afinidad={fuego:2};
+  assert.equal(V.estiloActivo(a,'parpado-firme'),true);
+  assert.equal(V.estiloActivo(a,'infusion-rapida'),true);
+  a.items.splice(a.items.indexOf(item),1);
+  assert.equal(V.estiloActivo(a,'sustitucion-lejana'),false,'la mejora cae al olvidar la técnica previa');
+  assert.equal(V.estiloActivo(a,'sustitucion-amplia'),false,'Sustitución amplia no queda colgando');
+});
+
+
 test('3.65 · Control con INT, dotes de instinto y presencia, y el árbol de Control', async () => {
   const D2 = readCatalog();
   const de = id => D2.dotes.find(d => d.id === id);
