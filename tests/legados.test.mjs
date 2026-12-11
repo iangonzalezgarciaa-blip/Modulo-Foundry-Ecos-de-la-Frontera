@@ -79,3 +79,13 @@ test('el índice de obtención refleja requisitos y automatización reales de lo
   assert.equal(legados.filter(d => d.requisitos?.dm === true).length, legados.length);
   assert.equal(legados.filter(d => (d.requisitos?.linajes ?? []).length > 0 && d.requisitos?.fuerzaMin).length, legados.length);
 });
+
+test('las excepciones de legado distinguen lógica de runtime, botón y beneficios de mesa', () => {
+  const legados = D.dotes.filter(d => d.legado);
+  const logica = legados.filter(d => String(d.automatizacion ?? '').startsWith('Automática:')).map(d => d.id).sort();
+  const activos = legados.filter(d => !!d.poder);
+  const mesa = legados.filter(d => String(d.automatizacion ?? '').startsWith('En la mesa:'));
+  assert.deepEqual(logica, ['legado-thalos-1-1', 'legado-thalos-1-3', 'legado-thalos-2-2']);
+  assert.deepEqual(activos.map(d => d.id), ['legado-thalos-1-2']);
+  assert.equal(mesa.length, 227);
+});
