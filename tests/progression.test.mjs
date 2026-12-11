@@ -285,6 +285,7 @@ test('requisitoDote bloquea cada familia de condición cuando falta y acepta alt
     [{minNaturalezas:3},{}],
     [{herencia:true},{herencia:false}],
     [{fuerzas:['media']},{}],
+    [{linajes:['linaje-requerido']},{}],
     [{fuerzaMin:'plena'},{estado:{...base.estado,fuerza:'media'}}],
     [{trasplante:true},{estado:{...base.estado,trasplantes:[]} }],
     [{cerrojo:2},{}],
@@ -294,4 +295,12 @@ test('requisitoDote bloquea cada familia de condición cuando falta y acepta alt
   for(const [req,patch] of checks)assert.equal(requisitoDote(req,{...base,...patch}).ok,false,JSON.stringify(req));
   assert.equal(requisitoDote({algunaDote:['senda-a','senda-b']},{...base,estado:{...base.estado,dotes:['senda-b']}}).ok,true);
   assert.equal(requisitoDote({dm:true},base).pideDM,true);
+});
+
+test('los requisitos de linaje aceptan solo los IDs permitidos y fuerzan la sangre mínima',()=>{
+  const base={nivel:20,estado:{linaje:'varro',fuerza:'plena'}};
+  assert.equal(requisitoDote({linajes:['varro','senju']},base).ok,true);
+  assert.equal(requisitoDote({linajes:['senju']},base).ok,false);
+  assert.equal(requisitoDote({linajes:['varro'],fuerzaMin:'media'},base).ok,true);
+  assert.equal(requisitoDote({linajes:['varro'],fuerzaMin:'plena'},{...base,estado:{...base.estado,fuerza:'media'}}).ok,false);
 });
