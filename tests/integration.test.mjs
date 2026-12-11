@@ -298,18 +298,18 @@ test('Frío que canta aplica resistencia al frío y la retira al perder la sangr
 });
 
 test('Alas usa la velocidad de caminar dinámica tanto en dnd5e 5 como en dnd5e 6', async () => {
-  const antigua = new MockActor(3, {
-    linaje: 'ashka', fuerza: 'debil',
-    dotes: ['legado-ashka-marca', 'legado-ashka-3-1']
+  const antigua = new MockActor(13, {
+    linaje: 'ashka', fuerza: 'plena',
+    dotes: ['legado-ashka-marca', 'legado-ashka-3-1', 'legado-ashka-3-2', 'legado-ashka-3-3']
   });
   await V.asegurarAEDotes(antigua);
   let efecto = antigua.effects.find(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE);
   assert.ok(efecto?.changes.some(c => c.key === 'system.attributes.movement.fly' && c.mode === 4
     && c.value === '@attributes.movement.walk'), 'dnd5e 5 toma la velocidad de caminar de la hoja');
 
-  const nueva = new MockActor(3, {
-    linaje: 'ashka', fuerza: 'debil',
-    dotes: ['legado-ashka-marca', 'legado-ashka-3-1']
+  const nueva = new MockActor(13, {
+    linaje: 'ashka', fuerza: 'plena',
+    dotes: ['legado-ashka-marca', 'legado-ashka-3-1', 'legado-ashka-3-2', 'legado-ashka-3-3']
   });
   nueva.system.attributes.movement.speeds = { walk: 30 };
   await V.asegurarAEDotes(nueva);
