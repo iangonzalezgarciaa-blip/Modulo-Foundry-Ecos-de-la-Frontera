@@ -5,7 +5,7 @@ const issues=[];
 const validDuration=new Set(['inst','round','minute','hour','day']);
 const validActivation=new Set(['action','bonus','reaction','minute','hour','special']);
 let total=0;
-for(const entry of D.kekkeiNaruto?.genkai??[]){
+for(const entry of [...(D.kekkeiNaruto?.genkai??[]),...(D.kekkeiNaruto?.touta??[])]){
   for(const id of entry.tecnicas??[]){
     const t=D.tecnicas.find(x=>x.id===id);
     if(!t){issues.push({id,reason:'enlace sin técnica en el catálogo'});continue;}
