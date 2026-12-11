@@ -10,7 +10,8 @@ const idsAuto = [
   'legado-orun-3-1',
   'legado-thalos-1-1',
   'legado-thalos-1-3',
-  'legado-thalos-2-2'
+  'legado-thalos-2-2',
+  'legado-varro-1-1'
 ].sort();
 const idsUsoActivo = ['legado-thalos-1-2'];
 
@@ -56,13 +57,13 @@ test('integridad de los 21 árboles y sus 231 beneficios de sangre', () => {
   }
 });
 
-test('la automatización declarada distingue cuatro excepciones automáticas, una parcial y una activa', () => {
+test('la automatización declarada distingue cinco excepciones automáticas, una parcial y una activa', () => {
   const automaticas = legado.filter(d => d.automatizacion?.startsWith('Automática:')).map(d => d.id).sort();
   const activas = legado.filter(d => d.automatizacion?.startsWith('Uso activo:')).map(d => d.id).sort();
 
   assert.deepEqual(automaticas, idsAuto);
   assert.deepEqual(activas, idsUsoActivo);
-  assert.equal(legado.filter(d => d.automatizacion?.startsWith('En la mesa:')).length, 225);
+  assert.equal(legado.filter(d => d.automatizacion?.startsWith('En la mesa:')).length, 224);
   const parciales = legado.filter(d => d.automatizacion?.startsWith('Automática parcial:')).map(d => d.id);
   assert.deepEqual(parciales, ['legado-nerys-marca']);
 
