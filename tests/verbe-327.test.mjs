@@ -188,6 +188,7 @@ test('3.92.18 · Mano de agua no presenta una criatura como objetivo de su manip
   const antes = structuredClone(t.item.system.target);
   assert.deepEqual(corregirTargetsUtilidadVerbe(datos), { revisadas: 1 });
   assert.deepEqual(t.item.system.target.affects, { ...antes.affects, count: '', type: '', special: '' });
+  assert.ok(t.cambios.some(x => /3\.92\.18: se elimina el objetivo de criatura/i.test(x)), 'deja trazabilidad de la corrección estructural');
   assert.equal(t.item.system.activities[Object.keys(t.item.system.activities)[0]].target.override, false);
   assert.deepEqual(corregirTargetsUtilidadVerbe(datos), { revisadas: 0 }, 'es idempotente');
 });
