@@ -78,9 +78,18 @@ test("el adaptador del selector conserva y muestra el prerrequisito de Red de se
 
 test("los feats de etapa 2 se pueden filtrar por sus huecos de habilidad y nivel", () => {
   const ctx = contextoDe(actorBase([kit(1)]));
-  for (const feat of catalog.dotes.slice(4)) {
+  for (const feat of catalog.dotes.slice(4, 34)) {
     const evaluacion = evaluarDote(feat, { cat: "skill", nivel: 15 }, ctx);
     if (feat.id === "red-de-senales") continue;
     assert.equal(evaluacion.fuera, false, feat.id + " debe pertenecer al hueco de habilidad");
   }
+});
+
+
+test("el hueco general no mezcla feats de habilidad", () => {
+  const contexto = contextoDe(actorBase());
+  const habilidad = evaluarDote(porId("codigo-de-senales"), { cat: "general", nivel: 15 }, contexto);
+  assert.equal(habilidad.fuera, true, "un feat skill no debe aparecer en un hueco general");
+  const general = { id:"general-prueba",nombre:"Feat general de prueba",categoria:"general",nivel:1,req:{},accion:{tipo:"passive"},rareza:"common" };
+  assert.equal(evaluarDote(general,{cat:"general",nivel:15},contexto).fuera,false);
 });

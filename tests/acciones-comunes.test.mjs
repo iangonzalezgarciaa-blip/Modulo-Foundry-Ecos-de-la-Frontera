@@ -210,7 +210,7 @@ test('Titan Wrestler bloquea en preUseActivity un blanco demasiado grande y no a
     });
     assert.equal(_validarTamanoEnUsoParaPruebas(activity(titan)), false,
       'Atletismo entrenado + Titan permite dos categorías, no cuatro');
-    assert.match(avisos.at(-1), /Luchador titánico/);
+    assert.match(avisos.at(-1), /Presa de coloso/);
     assert.equal(_validarTamanoEnUsoParaPruebas(activity(sinDote)), false,
       'sin Titan, ni Pericia basta para cambiar el límite base');
     assert.equal(_validarTamanoEnUsoParaPruebas({
@@ -221,3 +221,90 @@ test('Titan Wrestler bloquea en preUseActivity un blanco demasiado grande y no a
     if (oldUi === undefined) delete globalThis.ui; else globalThis.ui = oldUi;
   }
 });
+
+test('3.94 · Presa de coloso amplía solo Grapple y Shove; Dominio de colosos amplía a tres tamaños', () => {
+  const crearActor = (atletismo, feats = []) => ({
+    items: feats.map(id => ({
+      type: 'feat',
+      flags: { 'ecos-frontera': { doteOriginal: { id } } }
+    })),
+    system: { skills: { ath: { value: atletismo } }, traits: { size: 'med' } }
+  });
+  const entrenado = crearActor(1, ['presa-de-coloso']);
+  const items = planAcciones([], {}, entrenado).crear;
+  const fuerza = items.find(item => item.flags['ecos-frontera'].accionComun.id === 'str');
+  const act = nombre => Object.values(fuerza.system.activities).find(activity => activity.name === nombre);
+  assert.match(act('Presa').description.chatFlavor, /dos categorías de tamaño mayor/);
+  assert.match(act('Empujón: derribar').description.chatFlavor, /dos categorías de tamaño mayor/);
+  assert.match(act('Empujón: apartar').description.chatFlavor, /dos categorías de tamaño mayor/);
+
+  const destreza = items.find(item => item.flags['ecos-frontera'].accionComun.id === 'dex');
+  const desarmar = Object.values(destreza.system.activities).find(activity => activity.name === 'Desarmar');
+  const zancadilla = Object.values(destreza.system.activities).find(activity => activity.name === 'Zancadilla');
+  assert.match(desarmar.description.chatFlavor, /no sea más de una categoría de tamaño mayor/);
+  assert.match(zancadilla.description.chatFlavor, /no sea más de una categoría de tamaño mayor/);
+
+  const enorme = { system: { traits: { size: 'huge' } } };
+  const gargantuesco = { system: { traits: { size: 'grg' } } };
+  assert.equal(objetivoCumpleTamanoManiobra(entrenado, enorme, 'presa'), true);
+  assert.equal(objetivoCumpleTamanoManiobra(entrenado, enorme, 'derribar'), true);
+  assert.equal(objetivoCumpleTamanoManiobra(entrenado, enorme, 'apartar'), true);
+  assert.equal(objetivoCumpleTamanoManiobra(entrenado, gargantuesco, 'presa'), false);
+  assert.equal(objetivoCumpleTamanoManiobra(entrenado, enorme, 'desarmar'), true,
+    'el límite propio de Desarmar no se amplía');
+  assert.equal(objetivoCumpleTamanoManiobra(entrenado, enorme, 'zancadilla'), true,
+    'el límite propio de Zancadilla no se amplía');
+
+  const experto = crearActor(2, ['presa-de-coloso', 'dominio-de-colosos']);
+  const expertos = planAcciones([], {}, experto).crear;
+  const fuerzaExperta = expertos.find(item => item.flags['ecos-frontera'].accionComun.id === 'str');
+  assert.match(Object.values(fuerzaExperta.system.activities).find(activity => activity.name === 'Presa').description.chatFlavor,
+    /tres categorías de tamaño mayor/);
+  assert.equal(objetivoCumpleTamanoManiobra(experto, gargantuesco, 'apartar'), true);
+
+  const normal = crearActor(2, []);
+  const accionesNormales = planAcciones([], {}, normal).crear;
+  const fuerzaNormal = accionesNormales.find(item => item.flags['ecos-frontera'].accionComun.id === 'str');
+  assert.match(Object.values(fuerzaNormal.system.activities).find(activity => activity.name === 'Presa').description.chatFlavor,
+    /no sea más de una categoría de tamaño mayor/);
+  assert.equal(objetivoCumpleTamanoManiobra(normal, enorme, 'presa'), false);
+
+  const vieja = items.map(item => ({
+    ...item,
+    flags: { 'ecos-frontera': { accionComun: { ...item.flags['ecos-frontera'].accionComun, v: 11, tamanoManiobra: 1 } } }
+  }));
+  const migrada = planAcciones(vieja, {}, entrenado);
+  assert.equal(migrada.actualizar.length, 7, 'migra los seis rasgos con las descripciones corregidas y el golpe sin armas');
+});
+
+test('3.96 · el hook de actividad bloquea solo Presa y Empujón cuando exceden el nuevo límite', () => {
+  const oldGame = globalThis.game;
+  const oldUi = globalThis.ui;
+  const avisos = [];
+  const actor = {
+    items: [{ type: 'feat', flags: { 'ecos-frontera': { doteOriginal: { id: 'presa-de-coloso' } } } }],
+    system: { skills: { ath: { value: 1 } }, traits: { size: 'med' } }
+  };
+  const normal = { items: [], system: { skills: { ath: { value: 2 } }, traits: { size: 'med' } } };
+  const gargantuesco = { system: { traits: { size: 'grg' } } };
+  globalThis.ui = { notifications: { warn: mensaje => avisos.push(mensaje) } };
+  try {
+    globalThis.game = { user: { targets: new Set([{ actor: gargantuesco }]) } };
+    const activity = (who, name) => ({
+      item: { flags: { 'ecos-frontera': { accionComun: { id: 'str' } } } },
+      name, actor: who
+    });
+    assert.equal(_validarTamanoEnUsoParaPruebas(activity(actor, 'Presa')), false);
+    assert.match(avisos.at(-1), /Presa de coloso/);
+    assert.equal(_validarTamanoEnUsoParaPruebas(activity(actor, 'Empujón: derribar')), false);
+    assert.equal(_validarTamanoEnUsoParaPruebas(activity(actor, 'Empujón: apartar')), false);
+    assert.equal(_validarTamanoEnUsoParaPruebas(activity(actor, 'Zancadilla')), undefined);
+    assert.equal(_validarTamanoEnUsoParaPruebas(activity(actor, 'Desarmar')), undefined);
+    assert.equal(_validarTamanoEnUsoParaPruebas(activity(normal, 'Presa')), false);
+    assert.equal(_validarTamanoEnUsoParaPruebas(activity(actor, 'Parlamentar')), undefined);
+  } finally {
+    if (oldGame === undefined) delete globalThis.game; else globalThis.game = oldGame;
+    if (oldUi === undefined) delete globalThis.ui; else globalThis.ui = oldUi;
+  }
+});
+

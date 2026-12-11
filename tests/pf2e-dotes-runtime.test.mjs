@@ -323,8 +323,8 @@ test("Plant Empathy y Battle Medicine reciben recetas de Ecos sin Active Effects
 
   const recetas = [
     ["WC4xLBGmBsdOdHWu", "medicinaNatural", /Medicina natural/],
-    ["3ZerjLH8ls3JT6cD", "recuperacionRobusta", /Recuperación robusta/],
-    ["KxaYlC50zzHysJj8", "luchadorTitanico", /Luchador titánico/],
+    ["3ZerjLH8ls3JT6cD", "recuperacionRobusta", /Resistencia antitóxica/],
+    ["KxaYlC50zzHysJj8", "luchadorTitanico", /Presa de coloso/],
     ["dNH8OHEvx3vI9NBQ", "esquivaAgil", /Esquiva ágil/]
   ];
   for (const [id, campo, texto] of recetas) {

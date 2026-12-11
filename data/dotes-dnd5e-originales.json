@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 2,
+  "version": 3,
   "sistema": "dnd5e",
   "titulo": "Dotes originales para D&D 5.ª edición",
-  "etapa": 2,
+  "etapa": 3,
   "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego.",
   "dotes": [
     {
@@ -202,7 +202,14 @@
           }
         ],
         "car": {},
-        "otros": []
+        "otros": [],
+        "objetos": [
+          {
+            "id": "healers-kit",
+            "cargas": 1,
+            "etiqueta": "un kit de sanador con al menos una carga"
+          }
+        ]
       },
       "requisitosTexto": "Competencia en Medicina y disponer de un kit de sanador con al menos una carga.",
       "accion": {
@@ -2062,6 +2069,1845 @@
             "doteOriginal": {
               "id": "red-de-senales",
               "version": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "presa-de-coloso",
+      "nombre": "Presa de coloso",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ath",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "str": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Fuerza 13 y competencia en Atletismo.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "limite-tamano-maniobras",
+        "maniobras": [
+          "grapple",
+          "shove"
+        ],
+        "limite": "dos categorías de tamaño mayor",
+        "motor": "pruebas normales de D&D"
+      },
+      "descripcion": "<p>Tu fuerza y técnica te permiten controlar criaturas mucho mayores que tú. Cuando utilizas la acción de Ataque para intentar apresar o empujar a una criatura, puedes elegir como objetivo a una criatura de hasta dos categorías de tamaño mayor que la tuya.</p><p>La prueba enfrentada o la tirada de salvación se resuelve con las reglas normales de D&D y el objetivo conserva todas sus oportunidades habituales para resistirse. Esta dote solo modifica el límite de tamaño de las maniobras de apresar y empujar; no crea maniobras nuevas ni altera su coste.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000001",
+        "name": "Presa de coloso",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Tu fuerza y técnica te permiten controlar criaturas mucho mayores que tú. Cuando utilizas la acción de Ataque para intentar apresar o empujar a una criatura, puedes elegir como objetivo a una criatura de hasta dos categorías de tamaño mayor que la tuya.</p><p>La prueba enfrentada o la tirada de salvación se resuelve con las reglas normales de D&D y el objetivo conserva todas sus oportunidades habituales para resistirse. Esta dote solo modifica el límite de tamaño de las maniobras de apresar y empujar; no crea maniobras nuevas ni altera su coste.</p>"
+          },
+          "requirements": "Fuerza 13 y competencia en Atletismo.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "presa-de-coloso",
+              "version": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dominio-de-colosos",
+      "nombre": "Dominio de colosos",
+      "categoria": "skill",
+      "nivel": 8,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ath",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "str": 15
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Fuerza 15, Pericia en Atletismo y la dote Presa de coloso.",
+      "prerrequisitosDotes": [
+        "presa-de-coloso"
+      ],
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "limite-tamano-maniobras",
+        "maniobras": [
+          "grapple",
+          "shove"
+        ],
+        "limite": "tres categorías de tamaño mayor",
+        "prerrequisito": "presa-de-coloso"
+      },
+      "descripcion": "<p>Has perfeccionado la técnica necesaria para aprovechar el peso y el impulso de criaturas enormes. Cuando utilizas la acción de Ataque para intentar apresar o empujar a una criatura, puedes elegir como objetivo a una criatura de hasta tres categorías de tamaño mayor que la tuya.</p><p>Debes poseer Presa de coloso y tener Pericia en Atletismo. Todas las pruebas, salvaciones, costes de movimiento y consecuencias se resuelven con las reglas normales de D&D; esta dote solo amplía el límite de tamaño para apresar y empujar.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000002",
+        "name": "Dominio de colosos",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has perfeccionado la técnica necesaria para aprovechar el peso y el impulso de criaturas enormes. Cuando utilizas la acción de Ataque para intentar apresar o empujar a una criatura, puedes elegir como objetivo a una criatura de hasta tres categorías de tamaño mayor que la tuya.</p><p>Debes poseer Presa de coloso y tener Pericia en Atletismo. Todas las pruebas, salvaciones, costes de movimiento y consecuencias se resuelven con las reglas normales de D&D; esta dote solo amplía el límite de tamaño para apresar y empujar.</p>"
+          },
+          "requirements": "Fuerza 15, Pericia en Atletismo y la dote Presa de coloso.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "dominio-de-colosos",
+              "version": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "protocolo-antitoxico",
+      "nombre": "Protocolo antitóxico",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "med",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "con": 13
+        },
+        "otros": [],
+        "objetos": [
+          {
+            "id": "healers-kit",
+            "cargas": 1,
+            "etiqueta": "un kit de sanador con al menos una carga"
+          }
+        ]
+      },
+      "requisitosTexto": "Constitución 13, competencia en Medicina y un kit de sanador con al menos una carga.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "la prueba de Medicina del tratamiento de veneno",
+        "requisitoUso": "healersKit"
+      },
+      "regla": {
+        "tipo": "bonificador-salvacion-veneno",
+        "bono": "bonificador de competencia",
+        "objetivo": "siguiente salvación de Constitución contra el veneno tratado",
+        "frecuencia": "una vez antes de la siguiente salvación",
+        "consumible": "una carga de kit de sanador"
+      },
+      "descripcion": "<p>Has desarrollado un procedimiento de limpieza y cuidado para quienes han sufrido una intoxicación. Cuando utilizas la acción de campaña <b>Tratar veneno</b> y superas la prueba de Sabiduría (Medicina), el objetivo suma tu bonificador de competencia a su siguiente tirada de salvación de Constitución contra ese mismo veneno.</p><p>El procedimiento consume una carga del kit de sanador y solo puede aplicarse una vez antes de la siguiente salvación contra ese veneno. No elimina la intoxicación, no detiene por sí mismo sus efectos y no altera la duración ni las etapas del veneno.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000003",
+        "name": "Protocolo antitóxico",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has desarrollado un procedimiento de limpieza y cuidado para quienes han sufrido una intoxicación. Cuando utilizas la acción de campaña <b>Tratar veneno</b> y superas la prueba de Sabiduría (Medicina), el objetivo suma tu bonificador de competencia a su siguiente tirada de salvación de Constitución contra ese mismo veneno.</p><p>El procedimiento consume una carga del kit de sanador y solo puede aplicarse una vez antes de la siguiente salvación contra ese veneno. No elimina la intoxicación, no detiene por sí mismo sus efectos y no altera la duración ni las etapas del veneno.</p>"
+          },
+          "requirements": "Constitución 13, competencia en Medicina y un kit de sanador con al menos una carga.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "protocolo-antitoxico",
+              "version": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "resistencia-antitoxica",
+      "nombre": "Resistencia antitóxica",
+      "categoria": "skill",
+      "nivel": 8,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "med",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "con": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Constitución 13, Pericia en Medicina y la dote Protocolo antitóxico.",
+      "prerrequisitosDotes": [
+        "protocolo-antitoxico"
+      ],
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "mejora-bonificador-salvacion-veneno",
+        "bonoAdicional": 2,
+        "objetivo": "siguiente salvación de Constitución contra el veneno tratado",
+        "puedePoseer": "sanador o paciente"
+      },
+      "descripcion": "<p>Has aprendido a reconocer cómo responde el organismo a un tratamiento antitóxico y a reforzar sus efectos. Cuando tú o el sanador que te atiende poseéis esta dote y el tratamiento de veneno tiene éxito, el objetivo suma 2 adicionales a la siguiente tirada de salvación de Constitución contra ese veneno, además del bonificador que proporcione Protocolo antitóxico.</p><p>Debes poseer Protocolo antitóxico y Pericia en Medicina. Este beneficio no convierte una tirada en un éxito especial, no elimina el veneno y no modifica sus etapas. Solo se aplica a la siguiente salvación después de un tratamiento exitoso.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000004",
+        "name": "Resistencia antitóxica",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a reconocer cómo responde el organismo a un tratamiento antitóxico y a reforzar sus efectos. Cuando tú o el sanador que te atiende poseéis esta dote y el tratamiento de veneno tiene éxito, el objetivo suma 2 adicionales a la siguiente tirada de salvación de Constitución contra ese veneno, además del bonificador que proporcione Protocolo antitóxico.</p><p>Debes poseer Protocolo antitóxico y Pericia en Medicina. Este beneficio no convierte una tirada en un éxito especial, no elimina el veneno y no modifica sus etapas. Solo se aplica a la siguiente salvación después de un tratamiento exitoso.</p>"
+          },
+          "requirements": "Constitución 13, Pericia en Medicina y la dote Protocolo antitóxico.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "resistencia-antitoxica",
+              "version": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "interprete-acrobatico",
+      "nombre": "Intérprete acrobático",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "acr",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Competencia en Acrobacias.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "sustituir-habilidad-interpretacion",
+        "por": "Acrobacias",
+        "ambito": "actuación física basada principalmente en equilibrio, giros y piruetas"
+      },
+      "descripcion": "<p>Has convertido tus proezas físicas en parte de tu repertorio escénico. Cuando realizas una actuación cuyo atractivo principal sean saltos, equilibrios, giros o acrobacias, puedes hacer una prueba de Destreza (Acrobacias) en lugar de Carisma (Interpretación).</p><p>Esta sustitución no se aplica a discursos, música, actuación dramática ni a intentos de engañar o influir mediante palabras.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000005",
+        "name": "Intérprete acrobático",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has convertido tus proezas físicas en parte de tu repertorio escénico. Cuando realizas una actuación cuyo atractivo principal sean saltos, equilibrios, giros o acrobacias, puedes hacer una prueba de Destreza (Acrobacias) en lugar de Carisma (Interpretación).</p><p>Esta sustitución no se aplica a discursos, música, actuación dramática ni a intentos de engañar o influir mediante palabras.</p>"
+          },
+          "requirements": "Competencia en Acrobacias.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "interprete-acrobatico",
+              "version": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "tacticas-de-emboscada",
+      "nombre": "Tácticas de emboscada",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "sur",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "wis": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Sabiduría 13 y competencia en Supervivencia.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "10 minutos"
+      },
+      "regla": {
+        "tipo": "preparar-emboscada",
+        "aliados": "hasta tu bonificador de competencia",
+        "bono": "ventaja en la primera prueba de iniciativa",
+        "frecuencia": "una vez por Descanso Largo",
+        "condicion": "grupo oculto y posiciones elegidas por el explorador"
+      },
+      "descripcion": "<p>Dedicas 10 minutos a estudiar el terreno, elegir coberturas y acordar señales con hasta un número de aliados igual a tu bonificador de competencia. Si el grupo permanece oculto y la situación permite iniciar una emboscada, tú y esos aliados tenéis ventaja en la primera prueba de iniciativa de ese encuentro.</p><p>La preparación termina si cambiáis de posición de forma evidente o si un enemigo descubre al grupo antes de que comience el encuentro. No concede el estado Sorprendido ni impide que una criatura actúe si las reglas normales no la consideran sorprendida. Puedes usar esta dote una vez por Descanso Largo.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000006",
+        "name": "Tácticas de emboscada",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Dedicas 10 minutos a estudiar el terreno, elegir coberturas y acordar señales con hasta un número de aliados igual a tu bonificador de competencia. Si el grupo permanece oculto y la situación permite iniciar una emboscada, tú y esos aliados tenéis ventaja en la primera prueba de iniciativa de ese encuentro.</p><p>La preparación termina si cambiáis de posición de forma evidente o si un enemigo descubre al grupo antes de que comience el encuentro. No concede el estado Sorprendido ni impide que una criatura actúe si las reglas normales no la consideran sorprendida. Puedes usar esta dote una vez por Descanso Largo.</p>"
+          },
+          "requirements": "Sabiduría 13 y competencia en Supervivencia.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "tacticas-de-emboscada",
+              "version": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "disfraz-de-reserva",
+      "nombre": "Disfraz de reserva",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "dec",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "cha": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Carisma 13 y competencia en Engaño.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "una Acción",
+        "requisitoUso": "disfraz preparado"
+      },
+      "regla": {
+        "tipo": "cambiar-disfraz-preparado",
+        "duracion": "10 minutos",
+        "frecuencia": "una vez por Descanso Corto",
+        "limite": "cambios de ropa, accesorios, peinado y postura; sin ilusiones"
+      },
+      "descripcion": "<p>Mantienes preparado un segundo aspecto con ropa y accesorios adecuados. Siempre que tengas ese conjunto a mano, puedes emplear una Acción para cambiar rápidamente tu apariencia y adoptar la identidad que preparaste; el cambio dura lo necesario para completar el disfraz, con un máximo de 10 minutos de preparación.</p><p>Una vez por Descanso Corto, tienes ventaja en la primera prueba de Carisma (Engaño) que hagas para mantener esa identidad durante la siguiente hora. El disfraz no altera tu voz por magia, no crea documentos y no engaña automáticamente a alguien que conozca tu identidad.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000007",
+        "name": "Disfraz de reserva",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Mantienes preparado un segundo aspecto con ropa y accesorios adecuados. Siempre que tengas ese conjunto a mano, puedes emplear una Acción para cambiar rápidamente tu apariencia y adoptar la identidad que preparaste; el cambio dura lo necesario para completar el disfraz, con un máximo de 10 minutos de preparación.</p><p>Una vez por Descanso Corto, tienes ventaja en la primera prueba de Carisma (Engaño) que hagas para mantener esa identidad durante la siguiente hora. El disfraz no altera tu voz por magia, no crea documentos y no engaña automáticamente a alguien que conozca tu identidad.</p>"
+          },
+          "requirements": "Carisma 13 y competencia en Engaño.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "disfraz-de-reserva",
+              "version": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "comentario-agudo",
+      "nombre": "Comentario oportuno",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "per",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "cha": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Carisma 13 y competencia en Persuasión.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "una Acción"
+      },
+      "regla": {
+        "tipo": "distraccion-social",
+        "objetivo": "una criatura que te oiga y comprenda a 30 pies",
+        "beneficio": "un aliado tiene ventaja en la siguiente prueba de Destreza (Sigilo) para apartarse de la atención del objetivo",
+        "frecuencia": "una vez por Descanso Corto"
+      },
+      "descripcion": "<p>Sabes interrumpir una conversación con una observación precisa y dirigir la atención hacia el detalle equivocado. Como Acción, elige una criatura a 30 pies o menos que pueda oírte y comprenderte. Haz una prueba de Carisma (Persuasión) enfrentada a Sabiduría (Perspicacia) del objetivo.</p><p>Si tienes éxito, elige un aliado que pueda verte u oírte: tiene ventaja en la siguiente prueba de Destreza (Sigilo) que haga antes del final de tu próximo turno para apartarse de la atención de esa criatura. Esta dote no impone condiciones ni funciona si el objetivo ya conoce la maniobra. Puedes usarla una vez por Descanso Corto.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000008",
+        "name": "Comentario oportuno",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Sabes interrumpir una conversación con una observación precisa y dirigir la atención hacia el detalle equivocado. Como Acción, elige una criatura a 30 pies o menos que pueda oírte y comprenderte. Haz una prueba de Carisma (Persuasión) enfrentada a Sabiduría (Perspicacia) del objetivo.</p><p>Si tienes éxito, elige un aliado que pueda verte u oírte: tiene ventaja en la siguiente prueba de Destreza (Sigilo) que haga antes del final de tu próximo turno para apartarse de la atención de esa criatura. Esta dote no impone condiciones ni funciona si el objetivo ya conoce la maniobra. Puedes usarla una vez por Descanso Corto.</p>"
+          },
+          "requirements": "Carisma 13 y competencia en Persuasión.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "comentario-agudo",
+              "version": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "planificador-de-batallas",
+      "nombre": "Planificador de batallas",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "his",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "int": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Inteligencia 13 y competencia en Historia.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "10 minutos"
+      },
+      "regla": {
+        "tipo": "plan-de-combate",
+        "aliados": "hasta tu bonificador de competencia",
+        "bono": "bonificador de competencia a iniciativa",
+        "frecuencia": "una vez por Descanso Largo",
+        "condicion": "conocen el plan y comienzan juntos"
+      },
+      "descripcion": "<p>Cuando tienes al menos 10 minutos para estudiar el terreno o la información disponible sobre una amenaza, puedes preparar un plan sencillo para ti y hasta un número de aliados igual a tu bonificador de competencia.</p><p>Si esos aliados conocen el plan y comienzan el encuentro cerca de ti, cada uno suma tu bonificador de competencia a su primera prueba de iniciativa de ese encuentro. El plan no se aplica si el grupo es sorprendido o si el combate comienza en circunstancias sustancialmente distintas a las previstas. Puedes preparar un plan una vez por Descanso Largo.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000009",
+        "name": "Planificador de batallas",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Cuando tienes al menos 10 minutos para estudiar el terreno o la información disponible sobre una amenaza, puedes preparar un plan sencillo para ti y hasta un número de aliados igual a tu bonificador de competencia.</p><p>Si esos aliados conocen el plan y comienzan el encuentro cerca de ti, cada uno suma tu bonificador de competencia a su primera prueba de iniciativa de ese encuentro. El plan no se aplica si el grupo es sorprendido o si el combate comienza en circunstancias sustancialmente distintas a las previstas. Puedes preparar un plan una vez por Descanso Largo.</p>"
+          },
+          "requirements": "Inteligencia 13 y competencia en Historia.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "planificador-de-batallas",
+              "version": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ojo-biografico",
+      "nombre": "Ojo biográfico",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ins",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "int": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Inteligencia 13 y competencia en Perspicacia.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "1 minuto"
+      },
+      "regla": {
+        "tipo": "observar-biografia",
+        "prueba": "Sabiduría (Perspicacia)",
+        "cd": 13,
+        "resultado": "un dato observable y no secreto sobre procedencia, oficio o entorno habitual",
+        "frecuencia": "una vez por criatura por Descanso Largo"
+      },
+      "descripcion": "<p>Una conversación breve basta para que repares en el acento, el desgaste de la ropa, las herramientas que lleva y otros detalles cotidianos. Tras observar y conversar con una criatura durante 1 minuto, puedes hacer una prueba de Sabiduría (Perspicacia) CD 13.</p><p>Con éxito, el DM revela un dato no secreto que pueda deducirse de sus señales visibles, como un oficio probable, una región de procedencia aproximada o un entorno en el que se mueve. No descubres recuerdos, intenciones ni información que la criatura haya ocultado sin dejar señales.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000010",
+        "name": "Ojo biográfico",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Una conversación breve basta para que repares en el acento, el desgaste de la ropa, las herramientas que lleva y otros detalles cotidianos. Tras observar y conversar con una criatura durante 1 minuto, puedes hacer una prueba de Sabiduría (Perspicacia) CD 13.</p><p>Con éxito, el DM revela un dato no secreto que pueda deducirse de sus señales visibles, como un oficio probable, una región de procedencia aproximada o un entorno en el que se mueve. No descubres recuerdos, intenciones ni información que la criatura haya ocultado sin dejar señales.</p>"
+          },
+          "requirements": "Inteligencia 13 y competencia en Perspicacia.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "ojo-biografico",
+              "version": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "trepador-de-combate",
+      "nombre": "Trepador de combate",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ath",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "str": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Fuerza 13 y competencia en Atletismo.",
+      "accion": {
+        "tipo": "reaction",
+        "disparador": "una criatura o efecto te obliga a realizar una prueba para no caer mientras trepas"
+      },
+      "regla": {
+        "tipo": "aferrarse-trepando",
+        "bono": "bonificador de competencia",
+        "frecuencia": "una vez por Descanso Corto",
+        "condicion": "al menos una mano libre"
+      },
+      "descripcion": "<p>Has aprendido a conservar el agarre incluso cuando recibes un golpe o la superficie se mueve. Cuando un ataque, impacto o movimiento brusco te obliga a realizar una prueba de Fuerza (Atletismo) o Destreza (Acrobacias) para no caer mientras trepas, puedes usar tu Reacción para sumar tu bonificador de competencia a esa prueba.</p><p>Debes tener al menos una mano libre y estar trepando una superficie capaz de sostenerte. Puedes usar este beneficio una vez por Descanso Corto.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000011",
+        "name": "Trepador de combate",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a conservar el agarre incluso cuando recibes un golpe o la superficie se mueve. Cuando un ataque, impacto o movimiento brusco te obliga a realizar una prueba de Fuerza (Atletismo) o Destreza (Acrobacias) para no caer mientras trepas, puedes usar tu Reacción para sumar tu bonificador de competencia a esa prueba.</p><p>Debes tener al menos una mano libre y estar trepando una superficie capaz de sostenerte. Puedes usar este beneficio una vez por Descanso Corto.</p>"
+          },
+          "requirements": "Fuerza 13 y competencia en Atletismo.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "trepador-de-combate",
+              "version": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "confabulador",
+      "nombre": "Confabulador",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "dec",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "cha": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Carisma 13 y competencia en Engaño.",
+      "accion": {
+        "tipo": "reaction",
+        "disparador": "una criatura cuestiona una afirmación o descubre una contradicción en tu historia"
+      },
+      "regla": {
+        "tipo": "reformular-coartada",
+        "beneficio": "ventaja en una nueva prueba de Engaño para explicar la contradicción",
+        "frecuencia": "una vez por Descanso Largo",
+        "limite": "debe aportar una explicación alternativa plausible"
+      },
+      "descripcion": "<p>Cuando alguien cuestiona una parte de tu historia, sabes reconocer la contradicción y cambiar el enfoque antes de que la conversación termine. Como Reacción, puedes ofrecer una explicación alternativa y hacer una nueva prueba de Carisma (Engaño) con ventaja.</p><p>La nueva explicación debe ser distinta y plausible; no borra pruebas físicas ni obliga al interlocutor a aceptar una historia imposible. Puedes usar esta dote una vez por Descanso Largo.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000012",
+        "name": "Confabulador",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Cuando alguien cuestiona una parte de tu historia, sabes reconocer la contradicción y cambiar el enfoque antes de que la conversación termine. Como Reacción, puedes ofrecer una explicación alternativa y hacer una nueva prueba de Carisma (Engaño) con ventaja.</p><p>La nueva explicación debe ser distinta y plausible; no borra pruebas físicas ni obliga al interlocutor a aceptar una historia imposible. Puedes usar esta dote una vez por Descanso Largo.</p>"
+          },
+          "requirements": "Carisma 13 y competencia en Engaño.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "confabulador",
+              "version": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "conexiones-criminales",
+      "nombre": "Contactos del submundo",
+      "categoria": "general",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "dec",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "cha": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Carisma 13 y competencia en Engaño.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "1 hora"
+      },
+      "regla": {
+        "tipo": "contacto-criminal",
+        "resultado": "el DM presenta un contacto o una pista apropiada al asentamiento",
+        "frecuencia": "una vez por asentamiento por Descanso Largo",
+        "coste": "el DM puede exigir pago o un favor"
+      },
+      "descripcion": "<p>Sabes encontrar intermediarios, mensajeros y comerciantes que trabajan al margen de las instituciones. Si pasas al menos 1 hora en un asentamiento donde exista actividad clandestina, puedes buscar un contacto adecuado a una necesidad concreta.</p><p>El DM determina si hay alguien disponible y qué precio, favor o riesgo exige. Esta dote no garantiza objetos ilegales, información verdadera ni ayuda gratuita, y no crea una organización criminal donde no existe.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000013",
+        "name": "Contactos del submundo",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Sabes encontrar intermediarios, mensajeros y comerciantes que trabajan al margen de las instituciones. Si pasas al menos 1 hora en un asentamiento donde exista actividad clandestina, puedes buscar un contacto adecuado a una necesidad concreta.</p><p>El DM determina si hay alguien disponible y qué precio, favor o riesgo exige. Esta dote no garantiza objetos ilegales, información verdadera ni ayuda gratuita, y no crea una organización criminal donde no existe.</p>"
+          },
+          "requirements": "Carisma 13 y competencia en Engaño.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "conexiones-criminales",
+              "version": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "falsa-devocion",
+      "nombre": "Falsa devoción",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "rel",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Competencia en Religión.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "sustituir-habilidad",
+        "habilidadOriginal": "Decepción",
+        "habilidadSustituta": "Religión",
+        "ambito": "representar a un seguidor de una fe que conoces"
+      },
+      "descripcion": "<p>Conoces los gestos, símbolos y fórmulas habituales de una tradición religiosa que hayas estudiado. Cuando intentas pasar por un seguidor corriente de esa fe y la situación depende de reconocer sus prácticas, puedes hacer una prueba de Inteligencia (Religión) en lugar de Carisma (Engaño).</p><p>Debes conocer la religión y no puedes usar esta sustitución para fingir milagros, ocultar una blasfemia evidente ni engañar a un miembro experto sobre cuestiones doctrinales complejas.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000014",
+        "name": "Falsa devoción",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Conoces los gestos, símbolos y fórmulas habituales de una tradición religiosa que hayas estudiado. Cuando intentas pasar por un seguidor corriente de esa fe y la situación depende de reconocer sus prácticas, puedes hacer una prueba de Inteligencia (Religión) en lugar de Carisma (Engaño).</p><p>Debes conocer la religión y no puedes usar esta sustitución para fingir milagros, ocultar una blasfemia evidente ni engañar a un miembro experto sobre cuestiones doctrinales complejas.</p>"
+          },
+          "requirements": "Competencia en Religión.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "falsa-devocion",
+              "version": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "indagacion-discreta",
+      "nombre": "Indagación discreta",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "dec",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Competencia en Engaño.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "10 minutos"
+      },
+      "regla": {
+        "tipo": "reunir-informacion-discreto",
+        "beneficio": "ventaja en una prueba para reunir información sin revelar el tema exacto",
+        "frecuencia": "una vez por Descanso Corto"
+      },
+      "descripcion": "<p>Sabes mezclar preguntas relevantes con conversación cotidiana para no revelar qué estás investigando. Tras conversar durante al menos 10 minutos en un entorno donde sea posible obtener información, tienes ventaja en una prueba de característica que el DM solicite para reunir datos sobre un tema concreto.</p><p>La dote no crea testigos ni información, y no garantiza que las personas quieran hablar. Puedes usarla una vez por Descanso Corto.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000015",
+        "name": "Indagación discreta",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Sabes mezclar preguntas relevantes con conversación cotidiana para no revelar qué estás investigando. Tras conversar durante al menos 10 minutos en un entorno donde sea posible obtener información, tienes ventaja en una prueba de característica que el DM solicite para reunir datos sobre un tema concreto.</p><p>La dote no crea testigos ni información, y no garantiza que las personas quieran hablar. Puedes usarla una vez por Descanso Corto.</p>"
+          },
+          "requirements": "Competencia en Engaño.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "indagacion-discreta",
+              "version": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "interpretacion-distractora",
+      "nombre": "Interpretación distractora",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "prf",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "cha": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Carisma 13 y competencia en Interpretación.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "1 minuto"
+      },
+      "regla": {
+        "tipo": "distraccion-publico",
+        "aliados": "hasta tu bonificador de competencia",
+        "beneficio": "ventaja en una prueba de Sigilo para cruzar entre el público",
+        "duracion": "mientras continúe la actuación"
+      },
+      "descripcion": "<p>Tu actuación atrae las miradas y crea un instante de distracción. Si actúas durante 1 minuto ante un grupo de criaturas que puedan verte y escucharte, puedes favorecer a un número de aliados igual a tu bonificador de competencia.</p><p>Mientras mantengas la atención del público, esos aliados tienen ventaja en una prueba de Destreza (Sigilo) cada uno para cruzar una zona visible sin llamar la atención. No vuelven invisibles, no pueden atravesar una zona vigilada individualmente y el efecto termina si la actuación se interrumpe.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000016",
+        "name": "Interpretación distractora",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Tu actuación atrae las miradas y crea un instante de distracción. Si actúas durante 1 minuto ante un grupo de criaturas que puedan verte y escucharte, puedes favorecer a un número de aliados igual a tu bonificador de competencia.</p><p>Mientras mantengas la atención del público, esos aliados tienen ventaja en una prueba de Destreza (Sigilo) cada uno para cruzar una zona visible sin llamar la atención. No vuelven invisibles, no pueden atravesar una zona vigilada individualmente y el efecto termina si la actuación se interrumpe.</p>"
+          },
+          "requirements": "Carisma 13 y competencia en Interpretación.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "interpretacion-distractora",
+              "version": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "conocimiento-incierto",
+      "nombre": "Conocimiento incierto",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "arc",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "int": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Inteligencia 13 y competencia en Arcanos.",
+      "accion": {
+        "tipo": "reaction",
+        "disparador": "fallas una prueba de Inteligencia (Arcanos) para recordar información"
+      },
+      "regla": {
+        "tipo": "pista-no-verificada",
+        "beneficio": "el DM puede ofrecer una pista plausible pero expresamente incierta",
+        "frecuencia": "una vez por Descanso Largo",
+        "limite": "no convierte el fallo en éxito ni garantiza que la pista sea correcta"
+      },
+      "descripcion": "<p>Incluso cuando tus conocimientos no alcanzan para resolver una cuestión, sabes identificar una teoría que podría explicar lo que observas. Una vez por Descanso Largo, cuando fallas una prueba de Inteligencia (Arcanos) para recordar información, puedes pedir al DM una pista plausible relacionada con el tema.</p><p>La pista puede ser incompleta o equivocada y el DM debe dejar claro que no está verificada. Esta dote no cambia el resultado de la prueba ni convierte una suposición en un hecho.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000017",
+        "name": "Conocimiento incierto",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Incluso cuando tus conocimientos no alcanzan para resolver una cuestión, sabes identificar una teoría que podría explicar lo que observas. Una vez por Descanso Largo, cuando fallas una prueba de Inteligencia (Arcanos) para recordar información, puedes pedir al DM una pista plausible relacionada con el tema.</p><p>La pista puede ser incompleta o equivocada y el DM debe dejar claro que no está verificada. Esta dote no cambia el resultado de la prueba ni convierte una suposición en un hecho.</p>"
+          },
+          "requirements": "Inteligencia 13 y competencia en Arcanos.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "conocimiento-incierto",
+              "version": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "palabras-de-aliento",
+      "nombre": "Palabras de aliento",
+      "categoria": "general",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "per",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "cha": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Carisma 13 y competencia en Persuasión.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "una Acción"
+      },
+      "regla": {
+        "tipo": "puntos-golpe-temporales",
+        "formula": "bonificador de competencia + modificador de Carisma",
+        "objetivo": "una criatura voluntaria que te oiga a 30 pies",
+        "frecuencia": "una vez por Descanso Corto"
+      },
+      "descripcion": "<p>Como Acción, animas a una criatura voluntaria a 30 pies o menos que pueda oírte. Esa criatura obtiene puntos de golpe temporales iguales a tu bonificador de competencia más tu modificador de Carisma (mínimo 1).</p><p>Los puntos de golpe temporales no se acumulan con otros puntos de golpe temporales: el objetivo conserva el valor más alto entre los que tenga y los nuevos. Esta dote no restaura puntos de golpe, no cura heridas y solo puede usarse una vez por Descanso Corto.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000018",
+        "name": "Palabras de aliento",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Como Acción, animas a una criatura voluntaria a 30 pies o menos que pueda oírte. Esa criatura obtiene puntos de golpe temporales iguales a tu bonificador de competencia más tu modificador de Carisma (mínimo 1).</p><p>Los puntos de golpe temporales no se acumulan con otros puntos de golpe temporales: el objetivo conserva el valor más alto entre los que tenga y los nuevos. Esta dote no restaura puntos de golpe, no cura heridas y solo puede usarse una vez por Descanso Corto.</p>"
+          },
+          "requirements": "Carisma 13 y competencia en Persuasión.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "palabras-de-aliento",
+              "version": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "impresion-colectiva",
+      "nombre": "Impresión colectiva",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "per",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "cha": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Carisma 13 y competencia en Persuasión.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "10 minutos"
+      },
+      "regla": {
+        "tipo": "persuasion-multiple",
+        "objetivos": "hasta tu bonificador de competencia + modificador de Carisma (mínimo 1)",
+        "prueba": "una prueba de Carisma (Persuasión), comparada por separado con la CD de cada objetivo",
+        "frecuencia": "una vez por Descanso Largo"
+      },
+      "descripcion": "<p>Cuando dispones de 10 minutos para conversar con un grupo, puedes intentar causar una buena impresión a varias personas a la vez. Elige hasta un número de criaturas igual a tu bonificador de competencia más tu modificador de Carisma (mínimo 1) que hayan participado en la conversación.</p><p>Haz una única prueba de Carisma (Persuasión); el DM compara el resultado por separado con la CD de cada criatura y determina su reacción según las reglas de interacción social. Esta dote no obliga a nadie a aceptar una petición ni a cambiar de actitud contra sus intereses. Puedes usarla una vez por Descanso Largo.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000019",
+        "name": "Impresión colectiva",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Cuando dispones de 10 minutos para conversar con un grupo, puedes intentar causar una buena impresión a varias personas a la vez. Elige hasta un número de criaturas igual a tu bonificador de competencia más tu modificador de Carisma (mínimo 1) que hayan participado en la conversación.</p><p>Haz una única prueba de Carisma (Persuasión); el DM compara el resultado por separado con la CD de cada criatura y determina su reacción según las reglas de interacción social. Esta dote no obliga a nadie a aceptar una petición ni a cambiar de actitud contra sus intereses. Puedes usarla una vez por Descanso Largo.</p>"
+          },
+          "requirements": "Carisma 13 y competencia en Persuasión.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "impresion-colectiva",
+              "version": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "intimidacion-colectiva",
+      "nombre": "Intimidación colectiva",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "itm",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "cha": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Carisma 13 y competencia en Intimidación.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "1 minuto"
+      },
+      "regla": {
+        "tipo": "intimidar-multiple",
+        "objetivos": "hasta tu bonificador de competencia",
+        "prueba": "una prueba de Carisma (Intimidación), comparada por separado con la CD de cada objetivo",
+        "resultado": "actitud cautelosa si el DM considera que procede"
+      },
+      "descripcion": "<p>Puedes dirigir una advertencia o demostración de fuerza a un pequeño grupo. Tras hablar o exhibir tu poder durante 1 minuto, elige hasta un número de criaturas igual a tu bonificador de competencia que puedan verte y oírte.</p><p>Haz una prueba de Carisma (Intimidación); el DM compara el resultado con la CD de cada objetivo por separado y decide la reacción apropiada. La dote no impone la condición Asustado ni obliga a una criatura a obedecerte, huir o actuar contra sus intereses.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000020",
+        "name": "Intimidación colectiva",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Puedes dirigir una advertencia o demostración de fuerza a un pequeño grupo. Tras hablar o exhibir tu poder durante 1 minuto, elige hasta un número de criaturas igual a tu bonificador de competencia que puedan verte y oírte.</p><p>Haz una prueba de Carisma (Intimidación); el DM compara el resultado con la CD de cada objetivo por separado y decide la reacción apropiada. La dote no impone la condición Asustado ni obliga a una criatura a obedecerte, huir o actuar contra sus intereses.</p>"
+          },
+          "requirements": "Carisma 13 y competencia en Intimidación.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "intimidacion-colectiva",
+              "version": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "confraternizador",
+      "nombre": "Confraternizador",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "per",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Competencia en Persuasión.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "1 hora"
+      },
+      "regla": {
+        "tipo": "investigar-ambiente-social",
+        "beneficio": "ventaja en una prueba para reunir rumores de acceso público",
+        "frecuencia": "una vez por asentamiento por Descanso Largo"
+      },
+      "descripcion": "<p>Te integras con facilidad en tabernas, mercados y reuniones públicas. Después de pasar al menos 1 hora conversando en un asentamiento, tienes ventaja en una prueba de Carisma (Persuasión) para reunir rumores de acceso público sobre ese lugar.</p><p>El DM determina qué información circula y quién está dispuesto a compartirla. Esta dote no revela secretos privados ni garantiza que los rumores sean verdaderos.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000021",
+        "name": "Confraternizador",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Te integras con facilidad en tabernas, mercados y reuniones públicas. Después de pasar al menos 1 hora conversando en un asentamiento, tienes ventaja en una prueba de Carisma (Persuasión) para reunir rumores de acceso público sobre ese lugar.</p><p>El DM determina qué información circula y quién está dispuesto a compartirla. Esta dote no revela secretos privados ni garantiza que los rumores sean verdaderos.</p>"
+          },
+          "requirements": "Competencia en Persuasión.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "confraternizador",
+              "version": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "herramienta-improvisada",
+      "nombre": "Herramienta improvisada",
+      "categoria": "general",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "inv",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "int": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Inteligencia 13 y competencia en Investigación.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "10 minutos"
+      },
+      "regla": {
+        "tipo": "herramienta-improvisada",
+        "beneficio": "usar materiales y objetos comunes para una prueba sencilla de reparación o manipulación",
+        "limite": "no sustituye herramientas especializadas ni permite elaborar objetos"
+      },
+      "descripcion": "<p>Sabes aprovechar clavos, alambre, madera, tela y otros materiales corrientes para resolver problemas sencillos. Si dispones de materiales adecuados y dedicas 10 minutos, puedes improvisar un instrumento para una prueba de característica destinada a abrir, ajustar o reparar un objeto no mágico sencillo.</p><p>El DM determina la CD y si la tarea es posible. La improvisación no concede competencia con herramientas, no reemplaza un kit especializado, no repara objetos destruidos y no sirve para elaborar objetos nuevos.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000022",
+        "name": "Herramienta improvisada",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Sabes aprovechar clavos, alambre, madera, tela y otros materiales corrientes para resolver problemas sencillos. Si dispones de materiales adecuados y dedicas 10 minutos, puedes improvisar un instrumento para una prueba de característica destinada a abrir, ajustar o reparar un objeto no mágico sencillo.</p><p>El DM determina la CD y si la tarea es posible. La improvisación no concede competencia con herramientas, no reemplaza un kit especializado, no repara objetos destruidos y no sirve para elaborar objetos nuevos.</p>"
+          },
+          "requirements": "Inteligencia 13 y competencia en Investigación.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "herramienta-improvisada",
+              "version": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "inoculacion-de-campana",
+      "nombre": "Inoculación de campaña",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "med",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "con": 13
+        },
+        "otros": [],
+        "objetos": [
+          {
+            "id": "healers-kit",
+            "cargas": 1,
+            "etiqueta": "un kit de sanador con al menos una carga"
+          }
+        ]
+      },
+      "requisitosTexto": "Constitución 13, competencia en Medicina y un kit de sanador con al menos una carga.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "10 minutos",
+        "requisitoUso": "healersKit"
+      },
+      "regla": {
+        "tipo": "prevencion-enfermedad",
+        "prueba": "Sabiduría (Medicina)",
+        "cd": 13,
+        "beneficio": "ventaja en la siguiente salvación contra una enfermedad no mágica específica",
+        "duracion": "24 horas",
+        "frecuencia": "una vez por Descanso Largo",
+        "consumible": "una carga de kit de sanador"
+      },
+      "descripcion": "<p>Dedicas 10 minutos a revisar a una criatura voluntaria y aplicar medidas preventivas. Consume una carga de tu kit de sanador y haz una prueba de Sabiduría (Medicina) CD 13. Con éxito, el objetivo tiene ventaja en la siguiente tirada de salvación que haga durante las próximas 24 horas contra una enfermedad no mágica concreta que haya encontrado o pueda encontrar.</p><p>La dote no cura una enfermedad activa, no neutraliza una toxina y no protege contra otros agentes. El DM determina si la enfermedad puede prevenirse mediante cuidados ordinarios.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000023",
+        "name": "Inoculación de campaña",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Dedicas 10 minutos a revisar a una criatura voluntaria y aplicar medidas preventivas. Consume una carga de tu kit de sanador y haz una prueba de Sabiduría (Medicina) CD 13. Con éxito, el objetivo tiene ventaja en la siguiente tirada de salvación que haga durante las próximas 24 horas contra una enfermedad no mágica concreta que haya encontrado o pueda encontrar.</p><p>La dote no cura una enfermedad activa, no neutraliza una toxina y no protege contra otros agentes. El DM determina si la enfermedad puede prevenirse mediante cuidados ordinarios.</p>"
+          },
+          "requirements": "Constitución 13, competencia en Medicina y un kit de sanador con al menos una carga.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "inoculacion-de-campana",
+              "version": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ojos-de-la-ciudad",
+      "nombre": "Ojos de la ciudad",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "per",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "wis": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Sabiduría 13 y competencia en Percepción.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "1 hora"
+      },
+      "regla": {
+        "tipo": "rastrear-en-asentamiento",
+        "resultado": "una pista reciente y pública sobre el paso o presencia de una persona conocida",
+        "frecuencia": "una vez por Descanso Largo"
+      },
+      "descripcion": "<p>Sabes identificar patrones en las calles, los puestos de vigilancia y las rutinas de los habitantes. Si pasas al menos 1 hora buscando información en un asentamiento, puedes intentar una prueba de Sabiduría (Percepción) para descubrir una pista reciente y pública sobre el paso de una persona cuyo aspecto o identidad conozcas.</p><p>El DM determina si existen testigos o señales y qué información puede obtenerse. Esta dote no revela la ubicación exacta de alguien que no haya dejado rastro ni permite localizar criaturas mediante magia.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000024",
+        "name": "Ojos de la ciudad",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Sabes identificar patrones en las calles, los puestos de vigilancia y las rutinas de los habitantes. Si pasas al menos 1 hora buscando información en un asentamiento, puedes intentar una prueba de Sabiduría (Percepción) para descubrir una pista reciente y pública sobre el paso de una persona cuyo aspecto o identidad conozcas.</p><p>El DM determina si existen testigos o señales y qué información puede obtenerse. Esta dote no revela la ubicación exacta de alguien que no haya dejado rastro ni permite localizar criaturas mediante magia.</p>"
+          },
+          "requirements": "Sabiduría 13 y competencia en Percepción.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "ojos-de-la-ciudad",
+              "version": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ojo-para-cantidades",
+      "nombre": "Ojo para cantidades",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "inv",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Competencia en Investigación.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "estimar-cantidad",
+        "precision": "aproximación razonable al número de objetos semejantes visibles",
+        "limite": "no identifica objetos ocultos ni distingue unidades superpuestas"
+      },
+      "descripcion": "<p>Tu vista y experiencia te permiten estimar con rapidez la cantidad de objetos semejantes que puedes observar. Cuando examinas un grupo visible de objetos, el DM te proporciona una estimación razonable de su número sin que necesites contarlos uno por uno.</p><p>La estimación puede ser aproximada si los objetos están amontonados, parcialmente ocultos o se mueven. No revela elementos que no puedas ver.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000025",
+        "name": "Ojo para cantidades",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Tu vista y experiencia te permiten estimar con rapidez la cantidad de objetos semejantes que puedes observar. Cuando examinas un grupo visible de objetos, el DM te proporciona una estimación razonable de su número sin que necesites contarlos uno por uno.</p><p>La estimación puede ser aproximada si los objetos están amontonados, parcialmente ocultos o se mueven. No revela elementos que no puedas ver.</p>"
+          },
+          "requirements": "Competencia en Investigación.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "ojo-para-cantidades",
+              "version": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "mirada-intimidante",
+      "nombre": "Mirada intimidante",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "itm",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Competencia en Intimidación.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "intimidacion-visual",
+        "ambito": "amenazas no verbales a una criatura que pueda verte",
+        "limite": "no transmite instrucciones ni supera inmunidad al miedo"
+      },
+      "descripcion": "<p>Tu expresión y lenguaje corporal comunican una amenaza incluso cuando no puedes hablar. Cuando una prueba de Carisma (Intimidación) se basa en una advertencia visual o una demostración silenciosa de fuerza, puedes realizarla aunque el objetivo no comparta tu idioma, siempre que pueda verte y comprenda que lo estás amenazando.</p><p>Esta dote no transmite palabras, no impone la condición Asustado y no sustituye una prueba que dependa de explicar una amenaza compleja.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000026",
+        "name": "Mirada intimidante",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Tu expresión y lenguaje corporal comunican una amenaza incluso cuando no puedes hablar. Cuando una prueba de Carisma (Intimidación) se basa en una advertencia visual o una demostración silenciosa de fuerza, puedes realizarla aunque el objetivo no comparta tu idioma, siempre que pueda verte y comprenda que lo estás amenazando.</p><p>Esta dote no transmite palabras, no impone la condición Asustado y no sustituye una prueba que dependa de explicar una amenaza compleja.</p>"
+          },
+          "requirements": "Competencia en Intimidación.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "mirada-intimidante",
+              "version": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "presencia-intimidante",
+      "nombre": "Presencia intimidante",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "itm",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "str": 15
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Fuerza 15 y competencia en Intimidación.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "bono-intimidacion-fisica",
+        "bono": "bonificador de competencia",
+        "frecuencia": "una vez por Descanso Corto",
+        "condicion": "el objetivo ha presenciado tu demostración física de fuerza"
+      },
+      "descripcion": "<p>Cuando una criatura presencia cómo rompes, levantas o desplazas algo mediante fuerza física, puedes aprovechar esa demostración para respaldar una amenaza. Una vez por Descanso Corto, sumas tu bonificador de competencia a una prueba de Carisma (Intimidación) dirigida a una criatura que haya presenciado esa proeza durante el último minuto.</p><p>La proeza debe ser real y estar a la vista del objetivo; no basta con afirmarlo. La dote no obliga a la criatura a obedecer ni le impone una condición.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000027",
+        "name": "Presencia intimidante",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Cuando una criatura presencia cómo rompes, levantas o desplazas algo mediante fuerza física, puedes aprovechar esa demostración para respaldar una amenaza. Una vez por Descanso Corto, sumas tu bonificador de competencia a una prueba de Carisma (Intimidación) dirigida a una criatura que haya presenciado esa proeza durante el último minuto.</p><p>La proeza debe ser real y estar a la vista del objetivo; no basta con afirmarlo. La dote no obliga a la criatura a obedecer ni le impone una condición.</p>"
+          },
+          "requirements": "Fuerza 15 y competencia en Intimidación.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "presencia-intimidante",
+              "version": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "trepador-lider",
+      "nombre": "Trepador líder",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ath",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "str": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Fuerza 13 y competencia en Atletismo.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "1 minuto"
+      },
+      "regla": {
+        "tipo": "guiar-escalada",
+        "aliados": "hasta tu bonificador de competencia",
+        "beneficio": "ventaja en una prueba de Atletismo para escalar la misma ruta",
+        "frecuencia": "una vez por Descanso Corto"
+      },
+      "descripcion": "<p>Después de superar una escalada, puedes dedicar 1 minuto a señalar apoyos, agarres y puntos seguros para tus compañeros. Hasta un número de aliados igual a tu bonificador de competencia que siga la misma ruta tiene ventaja en la siguiente prueba de Fuerza (Atletismo) que haga para escalarla.</p><p>La ruta debe conservar sus condiciones y soportar el peso de cada criatura. Puedes guiar una escalada de esta forma una vez por Descanso Corto.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000028",
+        "name": "Trepador líder",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Después de superar una escalada, puedes dedicar 1 minuto a señalar apoyos, agarres y puntos seguros para tus compañeros. Hasta un número de aliados igual a tu bonificador de competencia que siga la misma ruta tiene ventaja en la siguiente prueba de Fuerza (Atletismo) que haga para escalarla.</p><p>La ruta debe conservar sus condiciones y soportar el peso de cada criatura. Puedes guiar una escalada de esta forma una vez por Descanso Corto.</p>"
+          },
+          "requirements": "Fuerza 13 y competencia en Atletismo.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "trepador-lider",
+              "version": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dado-fiable",
+      "nombre": "Dado fiable",
+      "categoria": "general",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "inv",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "int": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Inteligencia 13 y competencia en Investigación.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "resultado-minimo-d20",
+        "valor": 10,
+        "habilidad": "Investigación",
+        "frecuencia": "una vez por Descanso Largo",
+        "momento": "antes de tirar"
+      },
+      "descripcion": "<p>Una vez por Descanso Largo, cuando hagas una prueba de Inteligencia (Investigación), puedes decidir antes de tirar el d20 que el resultado del dado sea 10.</p><p>Debes declarar el uso antes de conocer el resultado. No puedes usar esta dote en ataques, tiradas de salvación ni pruebas de otra habilidad. Si tienes ventaja o desventaja, no puedes elegir esta opción para esa prueba.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000029",
+        "name": "Dado fiable",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Una vez por Descanso Largo, cuando hagas una prueba de Inteligencia (Investigación), puedes decidir antes de tirar el d20 que el resultado del dado sea 10.</p><p>Debes declarar el uso antes de conocer el resultado. No puedes usar esta dote en ataques, tiradas de salvación ni pruebas de otra habilidad. Si tienes ventaja o desventaja, no puedes elegir esta opción para esa prueba.</p>"
+          },
+          "requirements": "Inteligencia 13 y competencia en Investigación.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "dado-fiable",
+              "version": 3
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "explorador-de-rutas",
+      "nombre": "Explorador de rutas",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "sur",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "wis": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Sabiduría 13 y competencia en Supervivencia.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "1 minuto"
+      },
+      "regla": {
+        "tipo": "orientacion-campo",
+        "beneficio": "ventaja en la siguiente prueba de Supervivencia para evitar perderse",
+        "duracion": "8 horas",
+        "frecuencia": "una vez por Descanso Largo"
+      },
+      "descripcion": "<p>Dedicas 1 minuto a estudiar el sol, el relieve, los cursos de agua y las señales del terreno. Tienes ventaja en la siguiente prueba de Sabiduría (Supervivencia) que hagas durante las próximas 8 horas para evitar perderte en un entorno natural.</p><p>La dote no revela caminos que no hayas observado ni protege contra alteraciones mágicas, cambios deliberados del terreno o fenómenos sobrenaturales.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000030",
+        "name": "Explorador de rutas",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Dedicas 1 minuto a estudiar el sol, el relieve, los cursos de agua y las señales del terreno. Tienes ventaja en la siguiente prueba de Sabiduría (Supervivencia) que hagas durante las próximas 8 horas para evitar perderte en un entorno natural.</p><p>La dote no revela caminos que no hayas observado ni protege contra alteraciones mágicas, cambios deliberados del terreno o fenómenos sobrenaturales.</p>"
+          },
+          "requirements": "Sabiduría 13 y competencia en Supervivencia.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "explorador-de-rutas",
+              "version": 3
             }
           }
         }
