@@ -408,3 +408,48 @@ test('Frío que canta no se activa con otra sangre ni con fuerza inferior a Rast
   assert.equal(V.dotesActivas(ajeno).includes('legado-nerys-marca'),false);
   assert.equal(V.dotesActivas(debil).includes('legado-nerys-marca'),false);
 });
+
+
+test('Manos de aprendiz concede las 17 herramientas de artesano de D&D 5e sin sustituir competencias superiores',async()=>{
+  const id='legado-varro-1-1';
+  const herramientas=[
+    'alchemist','brewer','calligrapher','carpenter','cartographer','cobbler',
+    'cook','glassblower','jeweler','leatherworker','mason','painter',
+    'potter','smith','tinker','weaver','woodcarver'
+  ];
+  const esperadas=herramientas.map(h=>[`system.tools.${h}.value`,5,1]);
+  const d=dote(id);
+  assert.ok(d,'Varro conserva la dote Manos de aprendiz');
+  assert.equal(d.nombre,'Manos de aprendiz');
+  assert.deepEqual(d.efecto.ae,esperadas,'solo concede las 17 herramientas de artesano; no juegos, instrumentos, kits generales o vehículos');
+
+  for(const linaje of ['varro','magnetica']){
+    const a=actor(7,{linaje,fuerza:'debil',dotes:['legado-varro-marca',id]});
+    assert.equal(V.linajeDe(a)?.id,linaje,`${linaje}: el catálogo reconoce el linaje del actor`);
+    const permiso=V.cumpleReqDote(a,d);
+    assert.ok(permiso.ok,`${linaje}: requisitos de Manos de aprendiz: ${permiso.motivo??'sin motivo'}; estado=${JSON.stringify(V.estado(a))}`);
+    assert.ok(V.dotesActivas(a).includes(id),`${linaje}: la dote se activa para los linajes admitidos con sangre suficiente y concedida por el DM`);
+    // Una competencia superior existente se conserva porque los cambios usan Upgrade, no Override.
+    a.system.tools={smith:{value:2},alchemist:{value:0}};
+    await V._prueba.asegurarRasgos(a);
+    const agregado=a.effects.find(e=>e.getFlag('ecos-frontera','verbe')?.dotesAE);
+    assert.ok(agregado,`${linaje}: el agregador aplica las competencias`);
+    assert.deepEqual(agregado.changes.filter(c=>c.key.startsWith('system.tools.')).map(c=>[c.key,Number(c.mode),Number(c.value)]),esperadas, 'compara únicamente las 17 competencias de herramientas, no los efectos agregados de otras dotes');
+    assert.equal(agregado.changes.find(c=>c.key==='system.tools.smith.value').mode,5,
+      'Smithing usa Upgrade, por lo que una pericia preexistente de valor 2 no se sustituye');
+
+    // Al perder el linaje, el agregador retira solo estas competencias hereditarias.
+    V.estado(a).linaje='nerys';
+    await V._prueba.asegurarRasgos(a);
+    const restante=a.effects.find(e=>e.getFlag('ecos-frontera','verbe')?.dotesAE);
+    assert.equal(restante?.changes.some(c=>c.key.startsWith('system.tools.')),false,
+      'las herramientas dejan de concederse al perder Varro/Magnetismo');
+  }
+
+  const sangreAjena=actor(7,{linaje:'nerys',fuerza:'plena',dotes:['legado-varro-marca',id]});
+  assert.equal(V.dotesActivas(sangreAjena).includes(id),false,'un linaje ajeno no recibe la dote de Varro');
+  await V._prueba.asegurarRasgos(sangreAjena);
+  const efectoAjeno=sangreAjena.effects.find(e=>e.getFlag('ecos-frontera','verbe')?.dotesAE);
+  assert.equal(efectoAjeno?.changes.some(c=>c.key.startsWith('system.tools.')),false,
+    'un personaje sin los requisitos no recibe las competencias de herramientas, aunque conserve otros efectos');
+});
