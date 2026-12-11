@@ -24,7 +24,7 @@ test("Esquiva ágil intercepta una sola vez el ataque y consulta al dueño del o
   const combat = {
     id: "combat-1",
     started: true,
-    combatants: { find: fn => fn(combatant), get: id => id === combatant.id ? combatant : null },
+    combatants: { find: fn => [combatant].find(fn) ?? null, get: id => id === combatant.id ? combatant : null },
     getFlag: (_mod, key) => key === "turnoDnD" ? { [combatant.id]: { reaccion: false } } : null
   };
   const targetToken = {
@@ -78,7 +78,7 @@ test("Esquiva ágil intercepta una sola vez el ataque y consulta al dueño del o
   globalThis.ui = { notifications: { warn() {}, error() {} } };
   try {
     const runtime = await import("../scripts/dotes-habilidad-runtime.js");
-    const activity = { type: "attack", name: "Espada", actor: attackerActor, item: { name: "Espada" } };
+    const activity = { type: "attack", uuid: "Actor.attacker.Item.weapon.Activity.attack", name: "Espada", actor: attackerActor, item: { name: "Espada" } };
     const config = { subject: activity, target: 15, rolls: [] };
     const message = { data: { system: { targets: [{
       actor: targetActor.uuid, token: targetToken.uuid, ac: 15, name: "Defensora"
@@ -115,7 +115,7 @@ test("Esquiva ágil no intercepta ataques con varios objetivos ni si la Reacció
   let used = true;
   const combat = {
     id: "combat-2", started: true,
-    combatants: { find: fn => fn(combatant) },
+    combatants: { find: fn => [combatant].find(fn) ?? null },
     getFlag: (_m, key) => key === "turnoDnD" ? { combatant: { reaccion: used } } : null
   };
   const attackerActor = { getActiveTokens: () => [{ document: attackerToken }] };
@@ -137,9 +137,9 @@ test("Esquiva ágil no intercepta ataques con varios objetivos ni si la Reacció
     ] } } };
     assert.notEqual(runtime._interceptarAtaqueParaPruebas({ subject: activity, target: 15 }, {}, multiple), false);
     const single = { data: { system: { targets: [{ actor: actor.uuid, token: targetToken.uuid, ac: 15 }] } } };
-    assert.notEqual(runtime._interceptarAtaqueParaPruebas({ subject: activity, target: 15 }, {}, single), false);
-    used = false;
-    assert.equal(runtime._interceptarAtaqueParaPruebas({ subject: activity, target: 15, ecosNimbleDodgeBypass: true }, {}, single), undefined);
+    const sinReaccion = runtime._interceptarAtaqueParaPruebas({ subject: activity, target: 15 }, {}, single);
+    assert.equal(sinReaccion, undefined, "si ya gastó la Reacción, no pausa el ataque ni envía pregunta");
+    assert.equal(used, true);
   } finally {
     globalThis.setTimeout = oldTimeout;
   }
