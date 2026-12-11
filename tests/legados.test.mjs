@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readCatalog } from '../tools/catalog.mjs';
+import { LEGADOS } from '../tools/nimerios/legados.mjs';
 import { requisitoDote } from '../scripts/verbe-progression.js';
 import { FAMILIAS, familiaDeSangre } from '../scripts/verbe-327.js';
 import { explicarOpcion, familiaSugerida, etapaJugadorHTML, AYUDA_CAMPO, AYUDA_SECCION, ETAPAS_JUGADOR } from '../scripts/verbe-ayuda.js';
@@ -86,4 +87,27 @@ test('las excepciones de legado distinguen lógica de runtime, botón y benefici
   assert.deepEqual(logica, ['legado-thalos-1-1', 'legado-thalos-1-3', 'legado-thalos-2-2']);
   assert.deepEqual(activos.map(d => d.id), ['legado-thalos-1-2']);
   assert.equal(mesa.length, 227);
+});
+
+test('cada legado reconoce sus sublinajes declarados al adquirir las 11 dotes del árbol', () => {
+  for (const [id, alias, familia, sublinajes] of LEGADOS) {
+    const dotes = D.dotes.filter(d => d.legado === id);
+    const ids = dotes.map(d => d.id);
+    assert.equal(dotes.length, 11, `${id}: árbol incompleto`);
+    for (const linaje of [id, ...(sublinajes ?? [])]) {
+      for (const d of dotes) {
+        const resultado = requisitoDote(d.requisitos, {
+          nivel: 20,
+          estado: { linaje, fuerza: 'plena', dotes: ids }
+        });
+        assert.equal(resultado.ok, true, `${id}/${linaje}/${d.id}: ${resultado.motivo ?? 'no reconoce el linaje'}`);
+        assert.equal(resultado.pideDM, true, `${d.id}: el DM debe conceder el legado`);
+      }
+    }
+  }
+});
+test('Presión identifica que solo la primera criatura dañada por Agua en el turno recibe Desequilibrado', () => {
+  const presion = D.dotes.find(d => d.id === 'legado-thalos-2-2');
+  assert.match(presion.texto, /la primera criatura a la que dañes con una técnica de Agua/);
+  assert.match(presion.automatizacion, /^Automática:/);
 });

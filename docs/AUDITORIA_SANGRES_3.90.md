@@ -74,3 +74,66 @@ Esta pasada implementa el mecanismo Imparable y su precio para las tres técnica
 La pasada de auditoría encontró que `docs/DOTES_Y_OBTENCION.json` conservaba requisitos antiguos para los 231 dones: faltaban los IDs de sangre, la fuerza mínima y la concesión del DM. `ajustes-374` ahora sincroniza nombre, coste, requisitos y clasificación de uso desde el catálogo expandido, y falla si falta una entrada hereditaria en el índice.
 
 La cobertura mecánica se distingue en tres capas: **227 dones siguen siendo Texto/mesa, tres tienen lógica propia verificada por pruebas (`Marea que sube`, `Dos océanos` y `Presión`) y uno (`Cuerpo de agua`) tiene actividad propia**. No se convierten los beneficios manuales en automáticos; se corrige el inventario para que describa las rutas que sí existen.
+
+
+## Auditoría mecánica detallada · bloque 01
+
+Alcance: **Maethra, Ikkra, Thalos e Ignis** (44 dones: cuatro Marcas, doce beneficios por árbol contando tres ramas y Destino). La prueba de requisitos recorre cada árbol y cada sublinaje declarado, comprobando que las once dotes del árbol sean adquiribles por cualquiera de los linajes admitidos, con sangre Plena para satisfacer el mínimo más alto y sin quitar la concesión expresa del DM.
+
+### Maethra · 11/11 Texto/mesa
+
+- **Hija del primer sueño:** «no te atacan primero» protege frente a una iniciativa hostil espontánea, pero no define si se aplica a una bestia que defiende crías, territorio o una orden. No equivale a amistad ni control.
+- **Raíz que sostiene:** especifica dos disparadores (Derribado y desplazamiento forzado), pero no determina si puede negarse a ambos efectos de un mismo ataque a la vez, ni si teletransporte cuenta como desplazamiento forzado.
+- **Bosque en la sangre:** el coste mínimo de 1 Verbe evita técnicas gratuitas; falta precisar si el aumento de 1,5 m se añade a cada dimensión de la plantilla o solo al radio/longitud principal.
+- **Jardín de la Madre:** círculo de 9 m durante 1 minuto; falta decir si 9 m es radio y si la curación 1d8 ocurre una vez por turno de cada aliado o una sola vez por ronda.
+- **Lengua de las bestias:** se describe «como el conjuro, siempre», pero falta decir si el legado permite iniciar el diálogo sin límite de usos y si reproduce el conjuro completo o solo comprensión verbal.
+- **Manada prestada:** VD máximo = mitad del nivel y duración de 1 hora; faltan número máximo de criaturas, perfil de estadísticas (criatura local o bloque de VD equivalente) y el modo de mando.
+- **Forma de la Madre:** VD máximo = nivel ÷ 3 y conserva Verbe/técnicas de Cuerpo; falta delimitar qué rasgos físicos/acciones de la bestia sí se obtienen, equipo, PG y si una transformación termina al quedar Incapacitado.
+- **Dormir sin miedo:** Dado de Golpe extra al dormir y protección contra Hechizado; «nadie te encanta» debe distinguir inmunidad a la condición de protección frente a todo efecto que pueda encantar.
+- **Paso por el sueño:** exige tocar a una criatura dormida; faltan duración de la conversación, si el objetivo puede resistirse y qué ocurre si despierta durante la visita.
+- **El sueño que te sueña:** al caer a 0 PG vuelve con PG iguales al nivel, una vez por Descanso Corto; falta aclarar si se dispara antes de comprobar muerte instantánea y qué ocurre con estados/efectos que ya estaban activos.
+- **Despertar a la Madre:** sigue siendo un hito narrativo del DM; no se concede un poder numérico automático por comprarlo.
+
+### Ikkra · 11/11 Texto/mesa
+
+- **Ojo facetado:** detecta a 9 m quién tiene el Verbe despierto; falta precisar si necesita línea de visión y si atraviesa cobertura total.
+- **Ala de vidrio:** +1 CA contra ataques a distancia y protección frente a Cegado por humo/destello; falta identificar expresamente ataques de arma y conjuro a distancia, y si la protección es inmunidad a Cegado o solo a esas fuentes concretas.
+- **Mil facetas:** visión a través de 1,5 m de piedra y detección de invisible a 9 m; falta delimitar piedra trabajada/natural, capas sucesivas y diferencia entre ver la criatura y descubrir a una criatura escondida. No debería interpretarse como visión a través de otros materiales.
+- **El vidrio no se rompe:** el disparador es un golpe que dejaría a 0 PG y recibe la mitad del daño; falta indicar si el daño reducido aún puede dejar al usuario a 0 PG y cómo se resuelve el redondeo.
+- **Colonia que escucha:** la alerta de insectos evita la sorpresa y da ventaja para encontrar escondidos; falta definir si funciona en sitios sin insectos y si la ventaja requiere una prueba de Percepción/Investigación.
+- **Enjambre de vidrio:** 2d6 cortante a enemigos a 1,5 m al inicio de su turno por 1 minuto; falta fijar si el enjambre se mueve contigo, si cada criatura recibe daño en cada inicio de turno y cómo termina antes de tiempo.
+- **Reina de la colonia:** descuento de 2 Verbe y dos enjambres simultáneos; falta fijar coste mínimo y si dos es el límite total, no dos adicionales.
+- **Guardia sin sueño:** seis horas de guardia para un Descanso Largo; falta aclarar si sustituye al sueño o al bloque completo de descanso que exige la campaña.
+- **Ver venir:** PB usos por Descanso Largo, sin gastar reacción; la elección debe quedar situada antes de la tirada de ataque. Falta aclarar si se puede usar contra ataques de área o ataques que no te eligen como blanco.
+- **El ojo del sueño:** lectura de sueños a 9 m y visión del mapa de Verbe del valle; esta última facultad necesita alcance y nivel de detalle adjudicados por el DM, para evitar que signifique omnisciencia.
+- **Ala que vuelve:** retorno de alguien del camino de la muerte una vez en la vida; el precio es narrativo y necesita aprobación previa del DM, no una resurrección automática sin coste.
+
+### Thalos · 11/11, con 4 excepciones de runtime
+
+- **Pulmón de marea:** respiración acuática y velocidad de nado igual a la de caminar. La Marca es Texto/mesa; no se agrega una velocidad fija si ya existe una más alta.
+- **Marea que sube (lógica propia):** el runtime exige que el blanco ya tenga Empapado y que la técnica de Agua haga daño; entonces añade Grieta. No se activa si Empapado aparece después del impacto o si la técnica no causa daño.
+- **Cuerpo de agua (actividad propia):** Acción, 1 Descanso Corto, resistencia a contundente/perforante/cortante durante 1 asalto. La actividad propia y su recuperación están probadas; el paso por rendijas sigue siendo adjudicación espacial del DM.
+- **Dos océanos (lógica propia):** la excepción admite exactamente una Concentración anterior y ambas técnicas deben ser de Agua. No permite una tercera Concentración ni se aplica a otras naturalezas.
+- **Peso del fondo:** añade 1,5 m a empujones y derribos; falta aclarar si afecta solo al desplazamiento forzado causado por el usuario o también a efectos de terceros.
+- **Presión (lógica propia):** el runtime reserva una única activación por turno del portador, solo en combate y con una técnica de Agua que haga daño. En una técnica que daña varios blancos, la primera criatura procesada por el hook recibe Desequilibrado; el texto se ajusta para explicitar ese límite.
+- **Lo que el mar guarda:** afecta a enemigos a 9 m con salvación de FUE; falta CD, si 9 m es radio y duración concreta de Quebrado.
+- **Voz de los ahogados:** permite hablar con muertos que murieron en el agua; falta definir si requiere cadáver/espíritu presente y si la conversación tiene límite de preguntas.
+- **Brazo del ahogado:** Apresado con salvación de FUE a 9 m durante 1 minuto; falta definir la repetición de la salvación y cómo se rompe el agarre.
+- **Marea de los que vuelven:** aliados ahogados combaten 1 minuto; faltan cantidad, bloques de estadísticas, iniciativa, órdenes y número máximo.
+- **Lo que se oculta en el fondo:** destino narrativo. No se traduce a invocación automática ni a una criatura concreta.
+
+### Ignis · 11/11 Texto/mesa
+
+- **Calor ordenado:** resistencia al fuego y no recibir daño del fuego que el propio portador prende; falta precisar si cubre solo llamas originadas por él o también técnicas de otros que él haya preparado.
+- **Fuego que ordena:** agrega Brecha si el blanco ya tenía Brecha; falta decir si el segundo efecto se acumula, prolonga o renueva la existente. La Brecha básica se consume al recibir el siguiente daño, por lo que la diferencia cambia su potencia.
+- **Sentencia:** ignora resistencia al fuego durante 1 minuto contra una criatura marcada; no ignora inmunidad. Faltan acción y alcance de marcado.
+- **El que encabeza:** aliados a 9 m suman el bono de competencia a salvaciones contra miedo y fuego; falta delimitar qué salvaciones de fuego incluye y evitar duplicar el bono de competencia si ya se suma.
+- **Mano de fragua:** ofrece elegir entre desventaja o 1d6 de fuego por turno al calentar metal; falta acción, duración, salvación y qué tiradas reciben desventaja. No se presupone el conjuro Heat Metal.
+- **Detonación:** 4d6 de fuego en 3 m sobre algo tocado el turno anterior; falta definir si 3 m es radio, salvación de DES, si el objeto se destruye y si el usuario puede excluir aliados.
+- **La forja del mundo:** «técnicas pesadas de Fuego no abren tu guardia» necesita una definición exacta de qué estado/penalización elimina y qué se considera técnica pesada.
+- **Fuego del hogar ajeno:** detecta fuego a 1,5 km; falta distinguir una llama pequeña de una fuente grande y si requiere línea de visión.
+- **Luz que guía:** una llama propia conduce a una criatura elegida durante un día; falta definir si entrega dirección/distancia o camino transitable, y si necesita que la llama siga encendida.
+- **Brasa oculta:** permite almacenar una llama dentro de una criatura y liberarla como acción adicional para 6d6; falta procedimiento de implantación, salvación, duración, detección y alcance al liberarla.
+- **Heredero de la llama:** hito de historia; no concede automáticamente una criatura aliada ni un poder de combate.
+
+**Resultado del bloque:** no se modifican los 40 beneficios de mesa de Maethra, Ikkra e Ignis ni los siete beneficios manuales de Thalos sin una resolución de reglas aprobada. Las únicas modificaciones de efecto en este bloque son de redacción para que Presión describa la selección de objetivo que el código ya realiza. La prueba añadida garantiza que todos los sublinajes que cada árbol declara (por ejemplo, Cristal en Ikkra) pueden comprar sus once dones con sangre suficiente y permiso del DM.
