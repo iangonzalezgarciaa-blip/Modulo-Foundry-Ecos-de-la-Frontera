@@ -1,3 +1,10 @@
+## 3.92.43 — 2026-12-11
+
+- **Talento innato en las trece ramas:** al despertar se tiran 13d20, uno para cada rama, incluidas las cerradas y Sangre. Un 1 natural se convierte en talento 0 e impide abrir, aprender técnicas o progresar en esa rama. El talento modifica días y CD de aprendizaje y entrenamiento. Los personajes ya despiertos reciben 10/20 neutral al migrar, sin volver a tirar ni alterar compras.
+- **Panel inicial y enseñanza:** muestra los trece niveles de talento y un recordatorio del maestro sobre Ningyo, Shinobi, Verbe, Control, reserva, Trazos, naturalezas, ramas, grados, etapas, Hiden, Kekkei, Miradas, Pactos, Vasijas, bestias vinculadas, hitos y artefactos.
+- **Técnicas de Cuerpo:** asigna Fuerza, Destreza o Constitución según la maniobra. Aguantar conserva su regla específica del mayor modificador entre Fuerza y Destreza. Se añade cobertura de prueba para que toda técnica nueva de Cuerpo reciba una clasificación.
+- **Dados de PG guardados:** repetir un resultado de subida de nivel cuesta 1 Moneda Antigua; el coste se devuelve si falla la tirada o el guardado. El DM dispone de edición numérica directa, sin coste; los jugadores solo ven el reroll. Se conserva el ajuste de PG actuales por Constitución y no se modifican los Dados de Golpe de los descansos.
+
 ## 3.92.42 — 2026-12-11
 
 - Actualización automática de Ecos desde main (9bbc982): feat(bloodlines): expose active lineage benefits to combat hooks. Consulta los commits incluidos para el detalle de los cambios.
