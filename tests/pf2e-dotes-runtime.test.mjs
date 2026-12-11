@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { ID_APTITUD_POLIVALENTE } from "../scripts/dotes-habilidad.js";
 import {
   adaptarDotePF2e,
   adaptarDotesPF2e,
@@ -9,10 +10,10 @@ import {
   calcularCuracionRapidaPF2e,
   claveTurnoCuracionRapidaPF2e,
   tieneDoteImprovisacionNoEntrenada,
-  bonoImprovisacionNoEntrenadaPorNivel,
   bonoSkillImprovisacionNoEntrenada,
   sumarBonoExtraHabilidad,
   aplicarBonoImprovisacionAConfig,
+  aplicarImprovisacionEnTirada,
   resistenciasPlanasPF2eDeItems,
   aplicarResistenciasPlanasPF2e,
   inmunidadesPlanasPF2eDeItems,
@@ -683,15 +684,7 @@ test("bonos tipados se recalculan al adquirir/retirar dotes y se añaden una vez
   assert.equal(bonoTipadoHabilidadPF2e(actor, "ath"), 0);
 });
 
-test("Improvisación no entrenada sigue los tramos exactos de Player Core", () => {
-  assert.equal(bonoImprovisacionNoEntrenadaPorNivel(2), 0);
-  assert.equal(bonoImprovisacionNoEntrenadaPorNivel(3), 1);
-  assert.equal(bonoImprovisacionNoEntrenadaPorNivel(4), 2);
-  assert.equal(bonoImprovisacionNoEntrenadaPorNivel(5), 4);
-  assert.equal(bonoImprovisacionNoEntrenadaPorNivel(6), 5);
-  assert.equal(bonoImprovisacionNoEntrenadaPorNivel(7), 7);
-  assert.equal(bonoImprovisacionNoEntrenadaPorNivel(10), 10);
-});
+
 
 test("reconoce la dote directa y las dotes de ascendencia que la conceden", () => {
   const directa = {
@@ -716,6 +709,8 @@ test("reconoce la dote directa y las dotes de ascendencia que la conceden", () =
     flags: { "ecos-frontera": { pf2e: { id: "otra", adaptacion: {} } } }
   };
   assert.equal(tieneDoteImprovisacionNoEntrenada([directa]), true);
+  assert.equal(tieneDoteImprovisacionNoEntrenada([{ type: "feat", flags: { "ecos-frontera": { doteOriginal: { id: ID_APTITUD_POLIVALENTE } } } }]), true,
+    "Aptitud polivalente es la identidad D&D de la dote heredada");
   assert.equal(tieneDoteImprovisacionNoEntrenada([concedida]), true);
   assert.equal(tieneDoteImprovisacionNoEntrenada([cualquiera]), false);
   assert.equal(tieneDoteImprovisacionNoEntrenada([{ ...directa, type: "weapon" }]), false);
@@ -723,54 +718,29 @@ test("reconoce la dote directa y las dotes de ascendencia que la conceden", () =
     "una hoja antigua sin metadatos del importador conserva la dote por su nombre exacto");
 });
 
-test("el bono se aplica a toda skill sin competencia y se actualiza con el nivel", () => {
-  const feat = {
-    type: "feat",
-    flags: { "ecos-frontera": { pf2e: {
-      id: ID_DOTE_IMPROVISACION_NO_ENTRENADA_PF2E,
-      adaptacion: {}
-    } } }
-  };
+test("Aptitud polivalente usa medio bonificador de competencia D&D y desaparece al retirar la dote", () => {
+  const feat = { type: "feat", flags: { "ecos-frontera": { doteOriginal: { id: ID_APTITUD_POLIVALENTE, version: 1 } } } };
   const actor = {
     items: [feat],
-    system: {
-      details: { level: 3 },
-      skills: {
-        arc: { effectValue: 0, ability: "int" },
-        ath: { effectValue: 0, ability: "str" },
-        ste: { effectValue: 1, ability: "dex" }
-      }
-    }
+    system: { attributes: { prof: 3 }, details: { level: 20 },
+      skills: { arc: { effectValue: 0, ability: "int" }, ath: { effectValue: 0, ability: "str" }, ste: { effectValue: 1, ability: "dex" } } }
   };
+  assert.equal(tieneDoteImprovisacionNoEntrenada(actor.items), true);
   assert.equal(bonoSkillImprovisacionNoEntrenada(actor, "arc"), 1);
   assert.equal(bonoSkillImprovisacionNoEntrenada(actor, "ath"), 1);
-  assert.equal(bonoSkillImprovisacionNoEntrenada(actor, "ste"), 0, "una skill competente no recibe el bono");
-
-  actor.system.details.level = 5;
-  assert.equal(bonoSkillImprovisacionNoEntrenada(actor, "arc"), 4, "se actualiza al subir de nivel");
-  actor.system.details.level = 7;
-  assert.equal(bonoSkillImprovisacionNoEntrenada(actor, "ath"), 7);
-
+  assert.equal(bonoSkillImprovisacionNoEntrenada(actor, "ste"), 0);
+  actor.system.attributes.prof = 5;
+  assert.equal(bonoSkillImprovisacionNoEntrenada(actor, "arc"), 2, "usa PB, no nivel");
   actor.items = [];
-  assert.equal(bonoSkillImprovisacionNoEntrenada(actor, "arc"), 0, "al retirar la dote desaparece el bono");
+  assert.equal(bonoSkillImprovisacionNoEntrenada(actor, "arc"), 0, "retirar la dote elimina el bono");
 });
 
-test("si no se puede verificar el rango de una skill, no inventa el bono", () => {
-  const feat = {
-    type: "feat",
-    flags: { "ecos-frontera": { pf2e: {
-      id: ID_DOTE_IMPROVISACION_NO_ENTRENADA_PF2E,
-      adaptacion: {}
-    } } }
-  };
-  const actor = {
-    items: [feat],
-    system: { details: { level: 4 }, skills: {
-      arc: { effectValue: 0, ability: "int" },
-      ath: { ability: "str" }
-    } }
-  };
-  assert.equal(bonoSkillImprovisacionNoEntrenada(actor, "arc"), 2);
+test("Aptitud polivalente no inventa el bono si faltan competencia o PB verificables", () => {
+  const feat = { type: "feat", name: "Improvisación no entrenada" };
+  const actor = { items: [feat], system: { attributes: {}, skills: {
+    arc: { effectValue: 0, ability: "int" }, ath: { ability: "str" }
+  } } };
+  assert.equal(bonoSkillImprovisacionNoEntrenada(actor, "arc"), 0);
   assert.equal(bonoSkillImprovisacionNoEntrenada(actor, "ath"), 0);
   assert.equal(bonoSkillImprovisacionNoEntrenada(actor, "missing"), 0);
 });
@@ -796,6 +766,7 @@ test("el cálculo oficial de competencia distingue pericia, competencia y media 
       items: [feat],
       system: {
         details: { level: 6 },
+        attributes: { prof: 6 },
         skills: {
           arc: { ability: "int" },
           ath: { ability: "str" },
@@ -803,9 +774,9 @@ test("el cálculo oficial de competencia distingue pericia, competencia y media 
         }
       }
     };
-    assert.equal(bonoSkillImprovisacionNoEntrenada(actor, "arc"), 5);
+    assert.equal(bonoSkillImprovisacionNoEntrenada(actor, "arc"), 3);
     assert.equal(bonoSkillImprovisacionNoEntrenada(actor, "ath"), 0);
-    assert.equal(bonoSkillImprovisacionNoEntrenada(actor, "ste"), 5);
+    assert.equal(bonoSkillImprovisacionNoEntrenada(actor, "ste"), 0);
   } finally {
     if (old === undefined) delete globalThis.dnd5e;
     else globalThis.dnd5e = old;
@@ -826,6 +797,26 @@ test("el bono se suma al bono actual de la tirada y no se duplica entre hooks V1
   assert.equal(sumarBonoExtraHabilidad(1, 2), 3);
 });
 
+test("el callback de habilidad aplica Aptitud polivalente a la tirada D&D y es idempotente", () => {
+  const feat = { type: "feat", flags: { "ecos-frontera": { doteOriginal: { id: ID_APTITUD_POLIVALENTE, version: 1 } } } };
+  const actor = { items: [feat], system: { attributes: { prof: 4 }, skills: { arc: { effectValue: 0, ability: "int" } } } };
+  const config = { subject: { actor }, skill: "arc", bonus: 2 };
+  const message = { data: { flavor: "Prueba de Arcanos." } };
+  const oldConfig = globalThis.CONFIG;
+  globalThis.CONFIG = { DND5E: { skills: { arc: { label: "Arcanos" } } } };
+  try {
+    assert.equal(aplicarImprovisacionEnTirada(config, null, message), true);
+    assert.equal(config.bonus, 4);
+    assert.match(message.data.flavor, /Aptitud polivalente/);
+    assert.match(message.data.flavor, /\+2 a Arcanos/);
+    assert.equal(aplicarImprovisacionEnTirada(config, null, message), false);
+    assert.equal(config.bonus, 4);
+  } finally {
+    if (oldConfig === undefined) delete globalThis.CONFIG;
+    else globalThis.CONFIG = oldConfig;
+  }
+});
+
 test("la regla fuente de Improvisación no entrenada se convierte sin Active Effect fijo", () => {
   const documento = crearDote([{
     key: "FlatModifier",
@@ -844,9 +835,9 @@ test("la regla fuente de Improvisación no entrenada se convierte sin Active Eff
   assert.equal(meta.improvisacionNoEntrenada, true);
   assert.equal(meta.estado, "automatica");
   assert.equal(meta.versionMotor, VERSION_IMPORTADOR_PF2E);
-  assert.ok(meta.automaticos.some(t => t.includes("Improvisación no entrenada")));
-  assert.ok(adaptada.system.description.value.includes("igual a tu nivel menos 2"));
-  assert.ok(adaptada.system.description.value.includes("Foundry aplica automáticamente"));
+  assert.ok(meta.automaticos.some(t => t.includes("Aptitud polivalente")));
+  assert.ok(adaptada.system.description.value.includes("Aptitud polivalente"));
+  assert.ok(adaptada.system.description.value.includes("mitad del bonificador de competencia"));
   assert.equal(adaptada.effects.length, 0, "se calcula en cada tirada y no se escribe en todas las skills");
 });
 
@@ -858,9 +849,9 @@ test("una dote de ascendencia que concede Improvisación no entrenada queda reco
   const adaptada = adaptarDotePF2e(documento, "6.0.6");
   const meta = adaptada.flags["ecos-frontera"].pf2e.adaptacion;
   assert.equal(meta.improvisacionNoEntrenada, true);
-  assert.equal(meta.estado, "parcial");
-  assert.ok(meta.automaticos.some(x => x.includes("Improvisación no entrenada")));
-  assert.ok(meta.pendientes.some(x => x.includes("acciones de habilidad que exigen entrenamiento")));
+  assert.equal(meta.estado, "automatica");
+  assert.ok(meta.automaticos.some(x => x.includes("Aptitud polivalente")));
+  assert.deepEqual(meta.pendientes, [], "GrantItem usa la equivalencia D&D original");
 });
 
 test("convierte FastHealing pasivo, numérico y positivo sin inventar otras reglas", () => {
