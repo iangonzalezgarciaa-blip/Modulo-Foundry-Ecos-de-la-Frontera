@@ -19,6 +19,9 @@ test('la etapa limita cuántas ramas y qué grado se aprende', () => {
   assert.match(permisoEtapa(e, { rama: 'forma', grado: 2 }).motivo, /Aprendiz.*grado 1/);
   assert.match(permisoEtapa(e, { rama: 'cuerpo', grado: 1 }).motivo, /permite 1 rama/);
   assert.equal(permisoEtapa({ etapa: 2, ordenRamas: ['forma'] }, { rama: 'cuerpo', grado: 3 }).ok, true);
+  const iniciadoCompleto = { etapa: 3, ordenRamas: ['forma', 'cuerpo', 'sello', 'quietud'] };
+  assert.match(permisoEtapa(iniciadoCompleto, { rama: 'velo', grado: 6 }).motivo, /Iniciado.*permite 4 ramas/);
+  assert.equal(permisoEtapa({ etapa: 3, ordenRamas: ['forma', 'cuerpo', 'sello'] }, { rama: 'velo', grado: 6 }).ok, true);
   assert.equal(permisoEtapa({ etapa: 4 }, { rama: 'sello', grado: 11 }).ok, true);
 });
 
