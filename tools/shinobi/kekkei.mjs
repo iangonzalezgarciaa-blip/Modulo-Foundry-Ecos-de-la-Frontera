@@ -299,7 +299,7 @@ export function vincularKekkeiTecnicas(D){
   ]){
     const t=D.tecnicas.find(x=>x.id===id),meta=t?.item?.flags?.["ecos-frontera"]?.verbe;
     if(!meta)continue;
-    meta.shinobi=true;meta.id??=t.id;meta.rama??=t.rama;meta.g??=t.g;
+    meta.g??=t.g;
     meta.acceso??={};meta.acceso.ojo={id:eyeId,etapa:1};meta.abrirOjo=true;t.acceso=meta.acceso;
     t.item.effects??=[];
     const has=t.item.effects.some(f=>f.flags?.["ecos-frontera"]?.verbe?.ojo===eyeId&&f.flags?.["ecos-frontera"]?.verbe?.aplicarUsuario);
