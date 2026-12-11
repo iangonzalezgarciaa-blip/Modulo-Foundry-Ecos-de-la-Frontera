@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   normalizarAngulo, diferenciaAngular, zonaPorAngulo, zonaEntreTokens,
-  penalizacionPorZona, aplicarPenalizacionOrientacion, fijarObjetivo
+  penalizacionPorZona, aplicarPenalizacionOrientacion, fijarObjetivo, buscarPosicionInterponerse
 } from "../scripts/orientacion-token.js";
 
 const grid = { size: 100, sizeX: 100, sizeY: 100, distance: 5, isHexagonal: false };
@@ -27,10 +27,13 @@ test("la cuadrícula cuadrada distingue frente, flanco y espalda", () => {
   assert.equal(zonaEntreTokens(defensor, aEspaldas, { grid }), "espalda");
 });
 
-test("la cuadrícula hexagonal usa sectores de 120/60/120 grados", () => {
-  assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 30, hexagonal: true }), "frente");
-  assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 0, hexagonal: true }), "flanco");
-  assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 210, hexagonal: true }), "espalda");
+test("la cuadrícula hexagonal usa una dirección frontal, cuatro flancos y una trasera", () => {
+  assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 90, hexagonal: true }), "frente");
+  assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 30, hexagonal: true }), "flanco");
+  assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 150, hexagonal: true }), "flanco");
+  assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 210, hexagonal: true }), "flanco");
+  assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 330, hexagonal: true }), "flanco");
+  assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 270, hexagonal: true }), "espalda");
 });
 
 test("el frente no penaliza; flanco y espalda facilitan el ataque al reducir la defensa", () => {
@@ -66,4 +69,22 @@ test("no permite orientar un token hacia sí mismo ni hacia un objetivo sin iden
   const token = { x: 0, y: 0, uuid: "same", update: async () => { throw new Error("no debe actualizar"); } };
   assert.equal(await fijarObjetivo(token, { x: 0, y: 0, uuid: "same" }), false);
   assert.equal(await fijarObjetivo(token, { x: 0, y: 0 }), false);
+});
+
+
+test("Interponerse encuentra una celda libre adyacente en la geometría nativa de la cuadrícula", () => {
+  const grid = {
+    size: 100, distance: 5,
+    getOffset: () => ({ i: 0, j: 0 }),
+    getAdjacentOffsets: () => [{ i: 1, j: 0 }, { i: -1, j: 0 }, { i: 0, j: 1 }],
+    getCenterPoint: offset => ({ x: 150 + offset.i * 100, y: 150 + offset.j * 100 }),
+    measurePath: points => ({ distance: Math.hypot(points[1].x - points[0].x, points[1].y - points[0].y) / 100 * 5 })
+  };
+  const atacante = { x: 100, y: 100, width: 1, height: 1, uuid: "atacante" };
+  const interponedor = { x: 0, y: 0, width: 1, height: 1, uuid: "interponedor" };
+  const posicion = buscarPosicionInterponerse(interponedor, atacante, { grid, tokens: [], movimiento: 30 });
+  assert.ok(posicion);
+  assert.ok(posicion.coste <= 30);
+  assert.equal(Number.isFinite(posicion.x), true);
+  assert.equal(Number.isFinite(posicion.y), true);
 });
