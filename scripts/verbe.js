@@ -4895,8 +4895,9 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
         : talento === 0 ? "<b>Bloqueada por talento 0</b>." : "<b>Cerrada</b>.";
       const ayudaSig = sig ? `${sig.nombre}: aprendes hasta grado ${sig.grado}${rg + 1 >= 2 ? `, sus técnicas que dañan o curan tiran ${rg} dado${rg > 1 ? "s" : ""} más` : ""}. Pide nivel ${sig.nivel}. Cuesta ${c} Trazo${c === 1 ? "" : "s"}${extra}.` : "";
       const entR = e.entrenosDote?.[`rango:${r.id}`];
-      const boton = entR ? `<span class="ecos-verbe-pill">Entrenando ${escH(entR.nombre ?? "")} ${entR.progreso}/${entR.exitos}</span> <button type="button" data-action="entrenarDote" data-id="rango:${r.id}">Entrenar</button>`
-        : (sig && abierta) ? `<button type="button" data-action="rango" data-rama="${r.id}" ${puede ? "" : "disabled"} data-tooltip="${escH(ayudaSig)}">Subir a ${sig.nombre} · ${c} Trazo${c === 1 ? "" : "s"}</button>${faltaNivel ? ` <span class="ecos-nota">Necesitas nivel ${sig.nivel}.</span>` : faltanTrazos ? ` <span class="ecos-nota">Te faltan ${faltanTrazos} Trazos.</span>` : ""}`
+      const boton = talento === 0 ? `<span class="ecos-verbe-no">Talento 0 · progreso bloqueado</span>`
+        : entR ? `<span class="ecos-verbe-pill">Entrenando ${escH(entR.nombre ?? "")} ${entR.progreso}/${entR.exitos}</span> <button type="button" data-action="entrenarDote" data-id="rango:${r.id}">Entrenar</button>`
+          : (sig && abierta) ? `<button type="button" data-action="rango" data-rama="${r.id}" ${puede ? "" : "disabled"} data-tooltip="${escH(ayudaSig)}">Subir a ${sig.nombre} · ${c} Trazo${c === 1 ? "" : "s"}</button>${faltaNivel ? ` <span class="ecos-nota">Necesitas nivel ${sig.nivel}.</span>` : faltanTrazos ? ` <span class="ecos-nota">Te faltan ${faltanTrazos} Trazos.</span>` : ""}`
         : (abierta ? `<span class="ecos-nota">Es el rango más alto.</span>` : "");
       return `<section class="ecos-verbe-rama ${abierta ? "" : "cerrada"}">
         <header><b>${r.nombre}</b>${principal ? " <span class='ecos-verbe-pill'>principal</span>" : ""}${e.segunda === r.id ? " <span class='ecos-verbe-pill'>segunda</span>" : ""}
