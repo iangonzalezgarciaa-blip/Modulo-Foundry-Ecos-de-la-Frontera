@@ -25,7 +25,7 @@ const DEFINICIONES = [
     automatizacion: 'Automática: el módulo añade resistencia al frío a tu hoja mientras la dote esté activa. Oír el hielo y saber si sostiene tu peso depende del hielo presente y se resuelve en mesa.'
   },
   {
-    id: 'legado-ashka-3-1',
+    id: 'legado-ashka-3-3',
     efecto: { vueloIgualCaminar: true },
     automatizacion: 'Automática: el módulo concede velocidad de vuelo igual a tu velocidad de caminar mediante una referencia dinámica de D&D 5e. Una velocidad de vuelo superior de otra fuente se conserva.'
   },
