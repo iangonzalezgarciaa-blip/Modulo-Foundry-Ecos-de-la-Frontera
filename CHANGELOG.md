@@ -1,3 +1,6 @@
+## 3.92.41 — 2026-12-11
+
+- Actualización automática de Ecos desde main (0e88360): Merge pull request #101: audit Kekkei and Mokuton bloodlines. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.40 — 2026-12-11
 
 - Actualización automática de Ecos desde main (4ba6e58): Merge pull request #99 from iangonzalezgarciaa-blip/integration/legados-maethra-ikkra-clarity-main-2026-12-11-v2. Consulta los commits incluidos para el detalle de los cambios.
