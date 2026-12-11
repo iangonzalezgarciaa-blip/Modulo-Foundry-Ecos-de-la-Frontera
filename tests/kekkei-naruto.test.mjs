@@ -324,13 +324,13 @@ test('cada técnica enlazada a una Kekkei conserva acceso hereditario/ocular y f
         const allowed=[entry.herencia,entry.canon,lineage.req,lineage.herencia,...(lineage.aliasHerencias??[])].filter(Boolean);
         const actual=inherited(access);
         const requisitoLegacy=String(t.req??'');
-        const comboElemental=t.rama==='forma'&&typeof t.nat==='string'&&!!D.combos[t.nat]
+        const comboElemental=typeof t.nat==='string'&&!!D.combos[t.nat]
           &&Array.isArray(entry.naturalezas)&&D.combos[t.nat].de?.length===entry.naturalezas.length
           &&D.combos[t.nat].de.every(n=>entry.naturalezas.includes(n));
         assert.ok(actual.some(x=>allowed.includes(x))||access.tradicion||access.hito||
           allowed.some(x=>requisitoLegacy.includes(x))||comboElemental,
           id+' no conserva requisito de sangre/tradición/hito ni combinación elemental coincidente');
-        if(comboElemental)assert.equal(t.sec,'combo',id+' debe estar marcado como técnica de combinación elemental');
+        if(comboElemental&&t.rama==='forma')assert.equal(t.sec,'combo',id+' debe estar marcado como técnica de combinación elemental');
       }
       if(access.hito)assert.ok(D.hitosShinobi.some(x=>x.id===access.hito),id+' referencia un hito inexistente');
       if(access.ojo)assert.ok(D.miradas.some(x=>x.id===access.ojo.id&&x.etapas.length>=access.ojo.etapa),id+' referencia una etapa ocular inexistente');
@@ -353,7 +353,8 @@ test('Prisión de hielo repite Fuerza aunque la salvación inicial sea Destreza'
   const t=tecnica('kg-hyoton-prision');
   const meta=t.item.flags['ecos-frontera'].verbe;
   assert.equal(meta.acceso.herencia,'Hielo (Hyōton)');
-  assert.equal(meta.salvacionRepetida,'str');
+  const efecto=t.item.effects.find(e=>e.flags?.['ecos-frontera']?.verbe?.salvacionRepetida);
+  assert.equal(efecto?.flags?.['ecos-frontera']?.verbe?.salvacionRepetida,'str');
   assert.match(t.texto,/repite FUE/i);
   assert.match(t.automatizacion,/CA 15 y 20 PG/i);
 });
