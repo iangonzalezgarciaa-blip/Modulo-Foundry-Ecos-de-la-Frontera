@@ -5,6 +5,7 @@ import { readCatalog } from '../tools/catalog.mjs';
 import * as V from '../scripts/verbe.js';
 import * as FX from '../scripts/verbe-effects.js';
 import { tipoCuracionVerbe, tratarHeridaConPulso } from '../scripts/verbe-medicina.js';
+import { golpeDeTexto } from '../scripts/verbe-327.js';
 const D = readCatalog();
 beforeEach(() => { resetEnvironment(); delete globalThis.canvas; delete globalThis.window; V.usarDatos(D, 'activo'); });
 const tec = id => D.tecnicas.find(t => t.id === id);
@@ -397,6 +398,24 @@ test('actualizar la versión de reglas conserva compras, deuda y objetos existen
   assert.equal(V.estado(a).valor, -2); assert.equal(V.estado(a).cerrojosHoy.veces, 0);
   assert.equal(a.items.get(item.id), item);
 });
+test('3.92.19 · Rostro amigo aplica Hechizado durante la hora completa de la técnica', () => {
+  const datos = V.datosItem(new MockActor(5), tec('velo-amigo'));
+  assert.equal(datos.system.duration.units, 'hour');
+  const hechizado = datos.effects.find(e => e.statuses?.includes('charmed'));
+  assert.ok(hechizado);
+  assert.equal(hechizado.duration.seconds, 3600);
+  assert.equal(hechizado.duration.rounds, 600);
+});
+
+test('3.92.19 · el parser conserva las consecuencias tras el daño de un ataque reforzado', () => {
+  const texto = 'Haces un ataque con un arma cuerpo a cuerpo o un golpe sin armas. Si impacta, suma 2d6 de fuerza. El objetivo debe superar una salvación de Fuerza contra tu CD o queda Derribado. Sube: +1d6 fuerza.';
+  const resultado = golpeDeTexto(texto);
+  assert.equal(resultado.modo, 'ataque');
+  assert.deepEqual(resultado.dado, { n: 2, d: 6, tipo: 'force' });
+  assert.match(resultado.nota, /salvación de Fuerza.*Derribado/i);
+  assert.doesNotMatch(resultado.nota, /Sube:/i);
+});
+
 test('todas las técnicas generan datos y costes válidos en los seis niveles de control', () => {
   for (const level of [1, 3, 5, 11, 17, 20]) {
     const a = new MockActor(level);
