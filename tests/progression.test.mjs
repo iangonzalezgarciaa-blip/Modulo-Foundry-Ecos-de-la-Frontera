@@ -424,7 +424,7 @@ test('Manos de aprendiz concede las 17 herramientas de artesano de D&D 5e sin su
   assert.deepEqual(d.efecto.ae,esperadas,'solo concede las 17 herramientas de artesano; no juegos, instrumentos, kits generales o vehículos');
 
   for(const linaje of ['varro','magnetica']){
-    const a=actor(7,{linaje,fuerza:'rastro',dotes:['legado-varro-marca',id]});
+    const a=actor(7,{linaje,fuerza:'debil',dotes:['legado-varro-marca',id]});
     assert.ok(V.dotesActivas(a).includes(id),`${linaje}: la dote se activa para los linajes admitidos con sangre suficiente y concedida por el DM`);
     // Una competencia superior existente se conserva porque los cambios usan Upgrade, no Override.
     a.system.tools={smith:{value:2},alchemist:{value:0}};
