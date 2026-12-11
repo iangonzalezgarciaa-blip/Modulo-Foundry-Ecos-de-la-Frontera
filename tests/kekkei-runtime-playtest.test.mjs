@@ -9,7 +9,12 @@ const entries=[...(D.kekkeiNaruto?.genkai??[]),...(D.kekkeiNaruto?.touta??[])];
 const links=entries.flatMap(entry=>(entry.tecnicas??[]).map(id=>({entry,id})));
 const uniqueIds=new Set(links.map(x=>x.id));
 const tecnica=id=>D.tecnicas.find(t=>t.id===id);
-beforeEach(()=>{resetEnvironment();V.usarDatos(D,"activo");});
+beforeEach(()=>{
+  resetEnvironment();
+  V.usarDatos(D,"activo");
+  // El clon es una decisión opcional del usuario; el simulador elige «Ninguno».
+  foundry.applications.api.DialogV2.wait=async()=>null;
+});
 
 function prepararActor(entry,t){
   const meta=t.item?.flags?.[MOD]?.[FLAG]??{};
@@ -31,7 +36,7 @@ function prepararActor(entry,t){
     ojosSacrificados:{},desgasteOcular:{},trasplantes:[],
     vasija:{bestia:access.bestia??D.bestiasShinobi?.[0]?.id??null,vinculo:3},
     permisosRituales:{[t.id]:true},reservaSellada:250,
-    cargasShinobi:access.consumirCarga?{[access.consumirCarga]:{grado:11,nonce:"simulado"}}:{},
+    cargasShinobi:meta.consumirCarga?{[meta.consumirCarga]:{grado:11,nonce:"simulado"}}:{},
     usosFamilia:{},estudios:{},gastados:0
   });
   for(const eye of D.miradas){
