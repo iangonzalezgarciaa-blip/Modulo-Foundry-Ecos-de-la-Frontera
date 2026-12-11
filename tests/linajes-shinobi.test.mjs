@@ -151,3 +151,34 @@ test("Mokuton: el generador construye actividades nativas, costes y efectos de s
   assert.equal(bosque.item.system.uses.max, "1");
   assert.deepEqual(bosque.item.system.uses.recovery, [{ period: "lr", type: "recoverAll" }]);
 });
+
+
+test("las 19 técnicas de Mokuton conservan ambos accesos hereditarios sin perder los requisitos propios", () => {
+  const D = readCatalog();
+  const ids = Object.values(SENJU_PROGRESION.grados).flat();
+  for (const id of ids) {
+    const t = D.tecnicas.find(x => x.id === id);
+    assert.ok(t, id + ": técnica presente");
+    const meta = t.item.flags["ecos-frontera"].verbe;
+    const herencias = [...(meta.acceso?.herencias ?? []), ...(meta.acceso?.herencia ? [meta.acceso.herencia] : [])];
+    assert.ok(herencias.includes("Senju"), id + ": reconoce al clan Senju");
+    assert.ok(herencias.includes("Savia en las venas"), id + ": conserva la herencia Savia");
+    assert.equal(tecnicaSanguineaVisible(t, "Senju"), true, id + ": visible para Senju");
+    assert.equal(tecnicaSanguineaVisible(t, "Savia en las venas"), true, id + ": visible para Savia");
+    assert.equal(tecnicaSanguineaVisible(t, "Sangre Antigua"), false, id + ": no se abre a una tercera sangre");
+    assert.ok(Number.isSafeInteger(t.trazos) && t.trazos >= 0, id + ": coste de aprendizaje válido");
+    assert.ok(Number.isSafeInteger(t.costo) && t.costo >= 0, id + ": coste de Verbe válido");
+    assert.equal(meta.id, id, id + ": identificador de metadatos sincronizado");
+    assert.equal(meta.g, t.g, id + ": grado de metadatos sincronizado");
+    assert.equal(t.item.system.level, t.g, id + ": nivel nativo sincronizado");
+    assert.ok(t.item.system.activation?.type, id + ": tiene activación nativa");
+    assert.ok(Object.keys(t.item.system.activities ?? {}).length, id + ": tiene actividad nativa");
+  }
+
+  for (const id of ["quietud-modo-bosque", "quietud-puertas-dios", "quietud-mil-brazos", "quietud-brazos-corona"]) {
+    const meta = D.tecnicas.find(t => t.id === id).item.flags["ecos-frontera"].verbe;
+    assert.equal(meta.acceso.modo, "sabio", id + ": conserva el requisito del Modo Sabio");
+  }
+  assert.equal(D.tecnicas.find(t => t.id === "quietud-mil-brazos").item.flags["ecos-frontera"].verbe.familiaUso, "avatar-sabio");
+  assert.equal(D.tecnicas.find(t => t.id === "quietud-brazos-corona").item.flags["ecos-frontera"].verbe.familiaUso, "remate-sabio");
+});
