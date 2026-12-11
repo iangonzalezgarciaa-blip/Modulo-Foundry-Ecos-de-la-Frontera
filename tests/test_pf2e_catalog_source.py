@@ -1,8 +1,12 @@
+import json
 import unittest
+from io import BytesIO
+from zipfile import ZipFile
 
 from tools.pf2e.actualizar_catalogo_dotes import (
     build_catalog,
     make_feat_record,
+    select_feat_pack,
     validate_catalog,
 )
 
@@ -100,6 +104,48 @@ class PF2eSourceCatalogTests(unittest.TestCase):
         )
         self.assertTrue(catalog["dotes"][0]["traduccionDisponible"])
         self.assertEqual(catalog["dotes"][0]["nombre"], "Medicina natural")
+
+
+    def test_detects_feat_pack_by_document_contents_not_literal_name(self):
+        archive_bytes = BytesIO()
+        source_docs = [
+            feat("a", "Feat A", "general"),
+            feat("b", "Feat B", "class"),
+            feat("c", "Feat C", "skill"),
+        ]
+        with ZipFile(archive_bytes, "w") as archive:
+            archive.writestr(
+                "packs/pf2e.miscellaneous.json",
+                json.dumps([feat("x", "One misc", "general")]),
+            )
+            archive.writestr("packs/pf2e.main-source.json", json.dumps(source_docs))
+
+        manifest = {
+            "packs": [
+                {"name": "some-other-id", "path": "packs/pf2e.miscellaneous"},
+                {"name": "pf2e.main-source", "path": "packs/pf2e.main-source"},
+            ]
+        }
+        selected, documents = select_feat_pack(
+            archive_bytes.getvalue(), manifest, min_expected=2
+        )
+        self.assertEqual(selected["name"], "pf2e.main-source")
+        self.assertEqual(len(documents), 3)
+
+    def test_feat_pack_selection_rejects_ambiguous_equal_inventories(self):
+        archive_bytes = BytesIO()
+        documents = [feat("a", "Feat A", "general")]
+        with ZipFile(archive_bytes, "w") as archive:
+            archive.writestr("packs/one.json", json.dumps(documents))
+            archive.writestr("packs/two.json", json.dumps(documents))
+        manifest = {
+            "packs": [
+                {"name": "one", "path": "packs/one"},
+                {"name": "two", "path": "packs/two"},
+            ]
+        }
+        with self.assertRaisesRegex(RuntimeError, "ambigua"):
+            select_feat_pack(archive_bytes.getvalue(), manifest, min_expected=1)
 
     def test_validation_rejects_duplicate_ids(self):
         item = {
