@@ -13,7 +13,7 @@ function itemsDe(actor) {
 }
 
 const normalizarNombreDote = valor => String(valor ?? "")
-  .normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+  .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
   .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
 const ALIAS_DOTES_PF2E = {
