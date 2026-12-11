@@ -31,7 +31,7 @@ import { cargaDe, bonoCarga, cdInterrupcion, textoCarga } from "./verbe-canaliza
 import { botonDeshacer } from "./deshacer.js";
 import { clonDe, limitesClones, repartoClones, creditoEntrenamiento, usarBancoClones, HORAS_DIA_ENTRENO } from "./verbe-clones.js";
 import { iconoTecnica, iconoDote, esGenerico } from "./verbe-iconos.js";
-import { ventanaLinaje, linajeDeEleccion, pasosOjo, rotuloLinaje } from "./linaje-diario.js";
+import { ventanaLinaje, linajeDeEleccion, pasosOjo, rotuloLinaje, descripcionBreveLinaje } from "./linaje-diario.js";
 import { linajePortador, LINAJE_ALA } from "./sangre-sosten.js";
 import { ESTADO_MANO_ROTA, ESTADO_IMPETU, consecuenciasDelChoque } from "./choque-consecuencias.js";
 import { ESTADOS_RUPTURA, DEFENSAS, defensaDe, ponerDefensa, bonoDefensa, defensaSugerida } from "./ruptura.js";
@@ -1482,9 +1482,16 @@ const caracteristicaSugerida = actor => (CARS[sistema.caracteristicaConjuros(act
 const opciones = (pares, sel) => pares.map(([k, v]) => `<option value="${escH(k)}" ${String(k) === String(sel) ? "selected" : ""}>${escH(v)}</option>`).join("");
 /** Nombre de un linaje: el jugador ve el camuflado; el DM, los dos. */
 const nombreLinaje = l => rotuloLinaje(l, { dm: dm() });
-const paresLinaje = () => [["ninguno", "Sin linaje"], ...D.linajes.map(l => [l.id, `${nombreLinaje(l)}${l.herencia ? ` · ${l.herencia}` : ""}`])];
+const paresLinaje = () => [["ninguno", "Sin linaje"], ...D.linajes.map(l => {
+  const resena = dm() ? descripcionBreveLinaje(l, D) : "";
+  return [l.id, `${nombreLinaje(l)}${l.herencia ? ` · ${l.herencia}` : ""}${resena ? ` — ${resena}` : ""}`];
+})];
 /** 3.27: las sangres de guion (la de la Barrera, la del portador) no salen al azar: se dan por historia. */
-const opcionesLinaje = sel => paresLinaje().map(([k, v]) => `<option value="${escH(k)}" title="${escH(v)}" ${String(k) === String(sel) ? "selected" : ""} ${D.linajes.find(l => l.id === k)?.portador ? "data-no-azar" : ""}>${escH(v)}</option>`).join("");
+const opcionesLinaje = sel => paresLinaje().map(([k, v]) => {
+  const l = D.linajes.find(x => x.id === k);
+  const resena = dm() && l ? descripcionBreveLinaje(l, D) : "";
+  return `<option value="${escH(k)}" title="${escH(resena)}" ${String(k) === String(sel) ? "selected" : ""} ${l?.portador ? "data-no-azar" : ""}>${escH(v)}</option>`;
+}).join("");
 const ramasLibres = () => D.ramas.filter(r => !RAMAS_LINAJE.includes(r.id)).map(r => [r.id, r.nombre]);
 /** 3.26: al elegir un linaje o un ojo, el DM ve la ventana de esa sangre con el enlace a su diario. */
 function abrirSangre(campo, valor, actor = null) {
