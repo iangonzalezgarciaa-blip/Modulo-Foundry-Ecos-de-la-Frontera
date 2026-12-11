@@ -348,10 +348,10 @@ test('Jiton/Magnetismo: las cuatro técnicas exigen la herencia, no la tradició
   assert.equal(D.tradicionesShinobi.some(x=>x.id==='magnetismo'),true);
 
   const esperadas={
-    'sangre-magnetismo-lluvia':{g:4,tipo:'save',efectos:0},
-    'sangre-magnetismo-forma':{g:5,tipo:'attack',efectos:0},
-    'sangre-magnetismo-espinas':{g:7,tipo:'save',efectos:0},
-    'sangre-magnetismo-oro':{g:6,tipo:'save',efectos:1}
+    'sangre-magnetismo-lluvia':{g:4,tipo:'save',efecto:'ecosBrecha',dano:true},
+    'sangre-magnetismo-forma':{g:5,tipo:'attack',efecto:'ecosBrecha',dano:true},
+    'sangre-magnetismo-espinas':{g:7,tipo:'save',efecto:'ecosQuebrado',dano:true},
+    'sangre-magnetismo-oro':{g:6,tipo:'save',efecto:'restrained',dano:false}
   };
   for(const id of jiton.links){
     const t=tecnica(id);
@@ -366,8 +366,20 @@ test('Jiton/Magnetismo: las cuatro técnicas exigen la herencia, no la tradició
     assert.equal(meta.acceso.tradicion,undefined,id+': no depende de tradición');
     assert.equal(actitudes.length,1,id+': una actividad nativa');
     assert.equal(actitudes[0].type,esperadas[id].tipo,id+': actividad Foundry');
-    assert.equal(t.item.effects.length,esperadas[id].efectos,id+': cantidad de efectos; declarados='+JSON.stringify(t.item.effects));
+    assert.equal(t.item.effects.length,1,id+': un único efecto nativo; declarados='+JSON.stringify(t.item.effects));
+    const efecto=t.item.effects[0];
+    assert.ok(efecto.statuses.includes(esperadas[id].efecto),id+': estado esperado');
     assert.equal(tecnicaSanguineaVisible(t,'Magnetismo'),true,id+': visible para su herencia');
+    if(esperadas[id].dano){
+      assert.equal(t.rupturaAuto.tipo,esperadas[id].efecto,id+': ruptura automática por daño/grado');
+      assert.equal(t.rupturaAuto.factor,0.7,id+': recorte de dados de la regla de ruptura');
+      assert.ok(t.texto.includes('Ablanda:'),id+': descripción explica el desencadenante de ruptura');
+      assert.ok(actitudes[0].effects.some(ref=>ref._id===efecto._id&&ref.onSave===false),id+': efecto enlazado a actividad solo al fallar/impactar');
+    } else {
+      assert.equal(t.rupturaAuto,undefined,id+': control sin daño no recibe ruptura automática');
+      assert.ok(efecto.statuses.includes('restrained'),id+': el control conserva Apresado');
+      assert.ok(actitudes[0].effects.some(ref=>ref._id===efecto._id&&ref.onSave===false),id+': Apresado se aplica con salvación fallida');
+    }
     assert.equal(tecnicaSanguineaVisible(t,'Hueso vivo'),false,id+': no se filtra a Shikotsumyaku');
     assert.equal(accesoShinobi(meta,{estado:{},herencia:magnetismo.req,aliasHerencias:magnetismo.aliasHerencias}).ok,true,
       id+': el motor admite la herencia Magnetismo');
