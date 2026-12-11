@@ -26,9 +26,11 @@ Este documento registra adaptaciones concretas del catálogo de dotes de habilid
 
 - ID PF2e: `KxaYlC50zzHysJj8`.
 - Requiere Atletismo entrenado.
-- Se aplica a Presa, Empujón: derribar, Empujón: apartar y Zancadilla de las acciones universales.
+- Se aplica a Presa, Desarmar, Empujón: derribar, Empujón: apartar y Zancadilla de las acciones universales.
 - La adaptación D&D permite maniobras contra objetivos hasta dos categorías mayores con Atletismo entrenado; con Pericia, hasta tres.
 - No se aplica a Desarmar ni a Lanzar a quien sujetas, porque esos usos no corresponden al conjunto de maniobras cubiertas por Titan Wrestler en esta adaptación.
+- La validación de uso bloquea el objetivo si supera el máximo de tamaño permitido para la ficha y la pericia actual.
+- Reposition todavía no tiene una acción equivalente propia en el repertorio D&D de Ecos, por lo que esa maniobra queda como límite pendiente de esta adaptación.
 - La versión de los seis rasgos sube a 11 y reescribe las fichas existentes; no se deja el límite antiguo en hojas ya creadas.
 
 ## Esquiva ágil · Nimble Dodge
