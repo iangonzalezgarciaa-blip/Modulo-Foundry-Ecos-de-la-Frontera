@@ -209,7 +209,8 @@ export async function recargarConMoneda(actor) {
   if (combat?.combatants?.some?.(c => c.actor === actor || c.actorId === actor.id)) {
     const tv = V.turnoVerbe?.(actor);
     if (tv && !tv.accionLibre) return ui.notifications.warn("En combate, recargar con una Moneda gasta tu acción Verbe, y ya la usaste este turno.");
-    await V.gastarAccionVerbe?.(actor);
+    const accionGastada = await V.gastarAccionVerbe?.(actor);
+    if (accionGastada !== true) return false;
   }
   return V.gastarMoneda(actor, "verbe");
 }
