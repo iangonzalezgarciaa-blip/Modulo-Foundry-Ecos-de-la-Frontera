@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buscarPaginaLinaje, linajeDeEleccion, pasosOjo, textoLinajeSinPagina, rotuloLinaje, descripcionBreveLinaje, INDICE } from '../scripts/linaje-diario.js';
+import { buscarPaginaLinaje, linajeDeEleccion, pasosOjo, textoLinajeSinPagina, rotuloLinaje, descripcionBreveLinaje, opcionLinajeTexto, INDICE } from '../scripts/linaje-diario.js';
 
 const D = {
   linajes: [{ id: 'a', alias: 'Sangre A', req: 'A' }, { id: 'b', alias: 'Linaje del ojo B', mirada: 'ojo-b' }],
@@ -80,4 +80,25 @@ test('una herencia sin clave no puede contaminar la reseña de otro linaje', () 
     { herencias: [{ rasgo: 'Texto de una herencia ajena sin identificador.' }] }
   );
   assert.equal(texto, 'Kekkei Genkai · Mokuton');
+});
+
+test('el selector solo entrega herencia y referencia canónica al DM, nunca al jugador', () => {
+  const catalogo = {
+    herencias: [{ nombre: 'Clan reservado', sangre: 'linaje-prueba', rasgo: 'Herencia reservada del clan. Su facultad es única.' }]
+  };
+  const l = {
+    id: 'linaje-prueba',
+    alias: 'Sangre velada',
+    real: 'Nombre canónico',
+    referenciaDM: 'Clan reservado (personaje de referencia)',
+    herencia: 'Clan reservado'
+  };
+  const jugador = opcionLinajeTexto(l, catalogo, { dm: false });
+  const dm = opcionLinajeTexto(l, catalogo, { dm: true });
+  assert.equal(jugador, 'Sangre velada');
+  assert.doesNotMatch(jugador, /Nombre canónico|Clan reservado|Referencia:/);
+  assert.match(dm, /Sangre velada/);
+  assert.match(dm, /Nombre canónico/);
+  assert.match(dm, /Referencia: Clan reservado/);
+  assert.match(dm, /Herencia reservada del clan/);
 });
