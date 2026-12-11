@@ -5,7 +5,7 @@
 import { idEstable } from "./acciones-comunes.js";
 import {
   DESENGANCHE, cambiarTurno, datosTurno, movimientoRestante, turnoVacio,
-  combateActivo, provocaOportunidad, separacionPies, alAlcance
+  combateActivo, provocaOportunidad
 } from "./turno-tracker.js";
 
 const MOD = "ecos-frontera";
@@ -209,25 +209,22 @@ function bandoToken(token) {
     ?? ({ 1: "aliados", 0: "neutrales", "-1": "enemigos", "-2": "secretos" }[String(doc?.disposition ?? 0)] ?? "neutrales");
 }
 const mismoBando = (a, b) => !!a && !!b && bandoToken(a) === bandoToken(b);
-function distanciaPies(a, b) {
+function offsetsOcupados(token) {
+  const grid = canvas?.grid, doc = getDoc(token);
+  if (!grid || !doc) return [];
+  const offsets = doc.getOccupiedGridSpaceOffsets?.();
+  return offsets?.length ? offsets : [grid.getOffset?.(tokenCentro(token))].filter(Boolean);
+}
+function tokensAdyacentes(a, b) {
   const grid = canvas?.grid;
-  if (!grid) return Infinity;
-  // Se mide el espacio entre los bordes, no entre centros: los tokens grandes también cuentan como adyacentes.
-  try {
-    return separacionPies(
-      tokenRect(a), tokenRect(b),
-      Number(grid.size) || 100,
-      medidaCasilla()
-    );
-  } catch {
-    const ca = tokenCentro(a), cb = tokenCentro(b);
-    try {
-      const measured = grid.measurePath?.([ca, cb]);
-      const n = Number(measured?.distance ?? measured?.cost);
-      if (Number.isFinite(n)) return n;
-    } catch { /* sin medida */ }
-    return Infinity;
+  if (!grid?.getAdjacentOffsets) return false;
+  const bOffsets = offsetsOcupados(b), keys = new Set(bOffsets.map(o => `${o.i}:${o.j}:${o.k ?? 0}`));
+  for (const offset of offsetsOcupados(a)) {
+    for (const vecino of grid.getAdjacentOffsets(offset) ?? []) {
+      if (keys.has(`${vecino.i}:${vecino.j}:${vecino.k ?? 0}`)) return true;
+    }
   }
+  return false;
 }
 const medidaCasilla = () => Number(canvas?.scene?.grid?.distance ?? canvas?.grid?.distance) || 5;
 function reaccionDisponible(actor) {
@@ -253,13 +250,13 @@ function aliadosCercanos(actor) {
   return actoresEnEscena().filter(t => t !== token && t.actor && mismoBando(t, token)
     && combatanteActor(combat, t.actor)
     && !t.actor.statuses?.has?.("dead") && !t.actor.statuses?.has?.("incapacitated")
-    && alAlcance(distanciaPies(token, t), medidaCasilla()));
+    && tokensAdyacentes(token, t));
 }
 function amenazasDeAliado(aliado, tokenFuente) {
   return actoresEnEscena().filter(t => t !== aliado && t !== tokenFuente && t.actor
     && !mismoBando(t, aliado) && !t.actor.statuses?.has?.("dead")
     && !t.actor.statuses?.has?.("incapacitated")
-    && alAlcance(distanciaPies(t, aliado), medidaCasilla()));
+    && tokensAdyacentes(t, aliado));
 }
 function opcionesInterponerse(actor) {
   const combat = combateActivo(), c = combatanteActor(combat, actor);
