@@ -426,7 +426,13 @@ def dote(d, es, ya_dnd):
     if uso_manual: pendientes.append('Recuperación de usos sin equivalente nativo de D&D')
     if accion_ecos:
         pendientes = [p for p in pendientes if not p.startswith('La fuente no contiene Rule Elements')]
-        automaticos.append('Integración específica de Ecos: ' + accion_ecos)
+        etiquetas_accion_ecos = {
+            'empatia-vegetal': 'Empatía vegetal: nota contextual en Persuasión ante plantas u hongos identificados; no concede bono ni cooperación automática.',
+            'medicina-batalla': 'Medicina de batalla: acción de combate propia de Ecos con validación del DM, kit, alcance, Acción y bloqueo por paciente.'
+        }
+        automaticos.append(etiquetas_accion_ecos.get(
+            accion_ecos, 'Integración específica de Ecos: ' + accion_ecos
+        ))
     if act and acciones_pf in ('2', '3'):
         pendientes.append(f'Coste de {acciones_pf} acciones PF2e: requiere diseñar una activación D&D, no se presupone una Acción ni una Acción adicional.')
     if act and (s.get('actionType') or {}).get('value') == 'reaction':
