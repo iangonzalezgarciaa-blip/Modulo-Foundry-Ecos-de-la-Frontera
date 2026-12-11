@@ -219,6 +219,12 @@ export function vincularKekkeiTecnicas(D){
     delete metaPrisma.acceso.herencia;
     delete metaPrisma.acceso.herencias;
     Object.assign(metaPrisma.acceso,{tradicion:"jinton",hito:"jinton-maestro",naturalezas:["tierra","viento","fuego"]});
+    delete metaPrisma.acceso.herencia;
+    delete metaPrisma.acceso.herencias;
+    // No es una sangre divina ni hereditaria: es una Tōta adquirida mediante maestría.
+    metaPrisma.sec="kekkei-tota";
+    prisma.sec="kekkei-tota";
+    prisma.req=null;
     prisma.acceso=metaPrisma.acceso;
     metaPrisma.kekkeiTota="Dust Release · Jinton (塵遁)";
   }

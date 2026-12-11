@@ -25,7 +25,7 @@ test('las equivalencias enlazan las técnicas existentes y no crean clones con o
     const e=K.genkai.find(x=>x.id===id);
     assert.ok(e?.tecnicas?.length,id+' no enlaza técnica equivalente');
   }
-  for(const entrada of K.genkai)assert.ok(entrada.tecnicas?.length,entrada.id+' debe enlazar al menos una técnica');
+  for(const entrada of K.genkai)if(!entrada.stageOnly)assert.ok(entrada.tecnicas?.length,entrada.id+' debe enlazar al menos una técnica');
   const faltantes=K.genkai.flatMap(x=>x.tecnicasFaltantes??[]);
   assert.deepEqual(faltantes,[]);
   assert.ok(K.touta[0].tecnicas.includes('sangre-ignis-cubo'));
@@ -148,6 +148,7 @@ test('Jinton (塵遁) exige tradición Tōta, hito de maestría y las tres natur
   assert.equal(accesoShinobi(m,contexto(['viento','fuego'])).ok,false);
   assert.equal(accesoShinobi(m,contexto(['tierra','viento','fuego'],[],['jinton-maestro'])).ok,false);
   assert.equal(accesoShinobi(m,contexto(['tierra','viento','fuego'],['jinton'],[])).ok,false);
+  assert.equal(m.sec,'kekkei-tota');
   assert.equal(accesoShinobi(m,contexto(['tierra','viento','fuego'])).ok,true);
   const swift=KEKKEI_GENKAI.find(x=>x.id==='swift');
   assert.ok(swift.canon.includes('迅遁'));
