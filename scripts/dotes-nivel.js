@@ -24,7 +24,7 @@ export const HUECOS_DOTE = Object.freeze([
 ]);
 export const NOMBRE_CAT = { class: "De clase", ancestry: "De especie/linaje", skill: "De habilidad", general: "General", herencia: "Linaje" };
 /** Categorías admitidas por los huecos opcionales de Ecos; no alteran las reglas de adquisición de feats de D&D. */
-export const CATS_HUECO = { class: ["class"], ancestry: ["ancestry"], skill: ["skill"], general: ["general", "skill"] };
+export const CATS_HUECO = { class: ["class"], ancestry: ["ancestry"], skill: ["skill"], general: ["general"] };
 export const CLASE_ES = { barbarian: "Bárbaro", bard: "Bardo", paladin: "Paladín", cleric: "Clérigo", druid: "Druida", fighter: "Guerrero", monk: "Monje",
   ranger: "Explorador", rogue: "Pícaro", sorcerer: "Hechicero", wizard: "Mago", warlock: "Brujo" };
 const NOMBRE_PERICIA = { acr: "Acrobacias", arc: "Arcanos", ath: "Atletismo", dec: "Engaño", per: "Persuasión", itm: "Intimidación", med: "Medicina",
