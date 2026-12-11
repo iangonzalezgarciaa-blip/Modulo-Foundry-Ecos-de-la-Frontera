@@ -91,6 +91,59 @@ def normalize_source_description(value: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def select_feat_pack(
+    zip_bytes: bytes,
+    manifest: dict[str, Any],
+    min_expected: int = MIN_EXPECTED_FEATS,
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Find the main feat pack from its actual documents, not a versioned name."""
+    packs = [
+        item for item in manifest.get("packs", [])
+        if isinstance(item, dict) and item.get("path")
+    ]
+    preferred = [
+        item for item in packs
+        if "feat" in f"{item.get('name', '')} {item.get('path', '')}".casefold()
+    ]
+    ordered = preferred + [item for item in packs if item not in preferred]
+    evaluated: list[tuple[int, dict[str, Any], list[dict[str, Any]]]] = []
+    errors: list[str] = []
+
+    for pack in ordered:
+        try:
+            documents = locate_pack_json(zip_bytes, str(pack["path"]))
+        except (RuntimeError, KeyError, ValueError, UnicodeDecodeError) as error:
+            errors.append(f"{pack.get('name', '?')} ({pack.get('path')}): {error}")
+            continue
+
+        count = sum(
+            1 for document in documents
+            if document.get("type") == "feat"
+            and (document.get("system") or {}).get("category") in INCLUDED_CATEGORIES
+        )
+        if count >= min_expected:
+            evaluated.append((count, pack, documents))
+
+    if not evaluated:
+        details = "; ".join(errors[:8])
+        raise RuntimeError(
+            "No se encontró un compendio con al menos "
+            f"{min_expected} dotes normales. Paquetes candidatos examinados: "
+            f"{len(ordered)}. {details}"
+        )
+
+    highest = max(entry[0] for entry in evaluated)
+    winners = [entry for entry in evaluated if entry[0] == highest]
+    if len(winners) != 1:
+        names = ", ".join(
+            f"{entry[1].get('name')} ({entry[1].get('path')}): {entry[0]}"
+            for entry in winners
+        )
+        raise RuntimeError(f"Selección ambigua de compendio de dotes: {names}.")
+    _, pack, documents = winners[0]
+    return pack, documents
+
+
 def make_feat_record(
     document: dict[str, Any],
     translation: dict[str, Any] | None,
@@ -254,10 +307,7 @@ def main() -> None:
     manifest = json.loads(fetch_bytes(manifest_asset["browser_download_url"], token).decode("utf-8-sig"))
     if manifest.get("id") != "pf2e" or manifest.get("version") != version:
         raise RuntimeError("El manifiesto no corresponde a la versión PF2e elegida.")
-    pack = next((item for item in manifest.get("packs", []) if item.get("name") == "feats"), None)
-    if not pack or not pack.get("path"):
-        raise RuntimeError("El manifiesto PF2e no contiene el compendio principal feats.")
-    source_documents = locate_pack_json(zip_bytes, pack["path"])
+    pack, source_documents = select_feat_pack(zip_bytes, manifest)
 
     translation_meta = fetch_json(API_MANIFEST)
     translated_version = str(translation_meta.get("version") or "")
