@@ -72,6 +72,17 @@ test('las técnicas Kekkei Tōta exigen cada naturaleza y el hito de despertar',
   assert.equal(V.ramaAbierta(maestro,'sangre'),true);
   assert.equal(V.ramaAbierta(sinHito,'sangre'),false);
 });
+test('las ramas especiales de Mirada, Vasija y Pacto respetan sus puertas de acceso',()=>{
+  const sin=actor({abiertas:[],miradas:{},vasija:{},pactos:[],hitosShinobi:[]});
+  assert.equal(V.ramaAbierta(sin,'mirada'),false);
+  assert.equal(V.ramaAbierta(actor({miradas:{aster:0}}),'mirada'),false);
+  assert.equal(V.ramaAbierta(actor({miradas:{aster:1}}),'mirada'),true);
+  assert.equal(V.ramaAbierta(sin,'vasija'),false);
+  assert.equal(V.ramaAbierta(actor({vasija:{bestia:'kurama'}}),'vasija'),true);
+  assert.equal(V.ramaAbierta(actor({hitosShinobi:['seis-caminos']}),'vasija'),true);
+  assert.equal(V.ramaAbierta(sin,'pacto'),false);
+  assert.equal(V.ramaAbierta(actor({pactos:[{id:'pacto-test'}]}),'pacto'),true);
+});
 test('tradición, herencia, hito y huésped son requisitos distintos',()=>{
   assert.equal(accesoShinobi({acceso:{tradicion:'sombra'}},{estado:{tradiciones:['sombra']}}).ok,true);
   assert.equal(accesoShinobi({acceso:{herencia:'Hueso vivo'}},{estado:{tradiciones:['sombra']}}).ok,false);
