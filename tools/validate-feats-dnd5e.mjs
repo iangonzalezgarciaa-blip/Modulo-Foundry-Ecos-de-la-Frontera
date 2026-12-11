@@ -62,6 +62,11 @@ for (const feat of catalog.dotes ?? []) {
     if (!slug.test(prerequisite)) errors.push(label + ": prerrequisito de feat inválido: " + prerequisite);
   }
 }
+for (const feat of catalog.dotes ?? []) {
+  for (const prerequisite of feat.prerrequisitosDotes ?? []) {
+    if (!ids.has(prerequisite)) errors.push((feat.id ?? "(sin ID)") + ": el prerrequisito no existe en el catálogo: " + prerequisite);
+  }
+}
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exitCode = 1;
