@@ -291,7 +291,7 @@ test('auditoría de 510 dotes: todos los requisitos declarados se reconocen y ti
     cultivos:{'tecnica-auditada':{nivel:3}},
     afinidad:{fuego:99,agua:99,viento:99,tierra:99,rayo:99}
   };
-  assert.equal(D.dotes.length,510);
+  assert.equal(D.dotes.length,516, '510 dotes originales + 6 dotes de progresión de clones en este catálogo');
   for(const d of D.dotes){
     const req=d.requisitos??{};
     // Una ficha no puede pertenecer simultáneamente a todos los linajes exclusivos.
