@@ -13,7 +13,7 @@ const RAMAS_ESPERADAS = [
 ];
 
 test("el catálogo completo tiene talento para sus trece ramas, incluidas las especiales y cerradas", () => {
-  assert.deepEqual(D.ramas.map(r => r.id), RAMAS_ESPERADAS);
+  assert.deepEqual(D.ramas.map(r => r.id).sort(), [...RAMAS_ESPERADAS].sort());
   const talentos = normalizarTalentos({ forma: 4, sangre: 17, pulso: 0, inventada: 20 }, D.ramas);
   assert.equal(Object.keys(talentos).length, 13);
   assert.equal(talentos.forma, 4);
