@@ -72,3 +72,8 @@ test('3.94 · Un latido antes da ventaja hereditaria y respeta la cancelación n
   assert.deepEqual(opcionesIniciativa('normal', { ventajaExistente: true, desventajaExistente: true }),
     { advantage: true, disadvantage: true }, 'conserva otras fuentes que ya marcó la tirada');
 });
+
+test('3.95 · el Desenganche concedido antes del turno del aliado permanece y se consume al comenzar ese turno', () => {
+  assert.deepEqual(transicionDesenganchePendiente(true), { conservarEstado: true, consumirMarca: true });
+  assert.deepEqual(transicionDesenganchePendiente(false), { conservarEstado: false, consumirMarca: false });
+});
