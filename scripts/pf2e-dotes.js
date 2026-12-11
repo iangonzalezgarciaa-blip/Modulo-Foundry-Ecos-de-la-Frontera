@@ -1,7 +1,7 @@
 /**
  * 3.52 · Dotes, razas y objetos de PF2e nivelados a D&D (pedido del autor, 12-nov-2026).
  * `tools/pf2e/convertir_dotes.py` deja en el PC del autor, en `Data/ecos-pf2e/`, tres archivos ya en formato dnd5e:
- *   dotes-dnd5e.json   dotes menores (generales, de habilidad, de ascendencia y de clase), con nivel y requisitos en flags
+ *   dotes-dnd5e.json   dotes menores (generales, de habilidad, de especie/linaje y de clase), con nivel y requisitos en flags
  *   razas-dnd5e.json   especies nuevas (las de D&D se omiten) y sus herencias
  *   objetos-dnd5e.json objetos nuevos: venenos por etapas, alquímicos, pociones, armas, armaduras, equipo y tesoros
  * El DM los lleva a tres compendios del mundo (solo, al cargar, si cambiaron; o con el botón de la Mesa).
@@ -18,7 +18,7 @@ export const VERSION_DATOS_PF2E = 3;
 export const VERSION_IMPORTADOR_PF2E = 22;
 const VERSION_IMPORTADOR = VERSION_IMPORTADOR_PF2E;
 const VERSION_DATOS = VERSION_DATOS_PF2E;
-const CATEGORIA = { general: "Generales", skill: "De habilidad", ancestry: "De ascendencia", class: "De clase" };
+const CATEGORIA = { general: "Generales", skill: "De habilidad", ancestry: "De especie/linaje", class: "De clase" };
 const CLASE_ES = { barbarian: "Bárbaro", bard: "Bardo", paladin: "Paladín", cleric: "Clérigo", druid: "Druida", fighter: "Guerrero", monk: "Monje",
   ranger: "Explorador", rogue: "Pícaro", sorcerer: "Hechicero", wizard: "Mago", warlock: "Brujo" };
 const lista = x => Array.from(x?.contents ?? x ?? []);
@@ -561,7 +561,7 @@ function esFlatImprovisacionNoEntrenada(regla) {
     && formula === "@actor.level+clamp(-2,floor((@actor.level-7)/2),0)";
 }
 
-/** Una dote de ascendencia que concede la dote general. */
+/** Una dote de especie/linaje que concede la dote general. */
 function esGrantImprovisacionNoEntrenada(regla) {
   return regla?.key === "GrantItem"
     && String(regla?.uuid ?? "").endsWith(".Item." + ID_DOTE_IMPROVISACION_NO_ENTRENADA_PF2E);
@@ -1355,7 +1355,7 @@ export function resumenAdaptacionDotesPF2e(documentos) {
 
 const soyDM = () => game.users.activeGM ? game.users.activeGM.isSelf : game.user.isGM;
 
-/** Detecta la dote directa y las dotes de ascendencia que la conceden. */
+/** Detecta la dote directa y las dotes de especie/linaje que la conceden. */
 export function tieneDoteImprovisacionNoEntrenada(items) {
   return lista(items).some(item => {
     if (item?.type !== "feat") return false;
@@ -1513,7 +1513,7 @@ export function carpetaDe(tipo, doc) {
     if (f.categoria === "ancestry") return [c, (f.ascendencia?.[0] ?? "varias").replace(/^./, x => x.toUpperCase())];
     return [c, `Nivel ${f.nivel ?? 1}`];
   }
-  if (tipo === "razas") return [f.tipo === "herencia" ? (f.versatil ? "Herencias versátiles" : "Herencias") : "Especies"];
+  if (tipo === "razas") return [f.tipo === "herencia" ? (f.versatil ? "Linajes versátiles" : "Linajes") : "Especies"];
   return [f.grupo ?? "Otros"];
 }
 

@@ -29,4 +29,25 @@ Qué hay, cómo se enlaza y qué faltaba. Fuentes: `scripts/main.js` (heridas de
 - Superar la CD por 5 o más: dos días de tratamiento.
 - Magia curativa con el ajuste «Heridas graves piden reposo» (encendido por defecto): cuenta como el tratamiento del día y avanza dos días, sin borrar un nivel de golpe. Apagado vuelve a lo de antes.
 
-Sin probar en Foundry real: probarlo con el caso «curacion36» del Diagnóstico.
+## Compatibilidad con Medicina natural (PF2e)
+
+La dote PF2e **Natural Medicine** (ID `WC4xLBGmBsdOdHWu`) permite usar Naturaleza en vez de Medicina para tratar heridas; exige Naturaleza entrenada. En Ecos se integra con el procedimiento de heridas existente:
+
+- Se ofrece como habilidad alternativa en el botón «Curar» y en el tratamiento que se abre después del Descanso Largo en Santuario.
+- El resultado entra en el mismo `aplicarTratamiento`: HNT, Malherido, Secuelas, límite de un intento diario, infección con 1 natural, interrupciones por combate/viaje/trabajo pesado, avance de dos días por cura excelente y salvación nocturna no cambian.
+- Naturaleza no sustituye Medicina para estabilizar, diagnosticar ni para ninguna otra tirada. Tampoco modifica requisitos de otras dotes.
+- La dote exige Naturaleza entrenada; si no la tiene, el selector no la ofrece. Si el actor también tiene Medicina, puede escoger cualquiera.
+- El posible +2 circunstancial de PF2e en entorno silvestre se deja como casilla explícita a criterio del DM; no se deduce que todo lugar fuera del Santuario sea silvestre.
+- El bono y la ventaja propios de Médico del Verbe se mantienen ligados a Medicina; no se trasladan a Naturaleza. Un kit sigue siendo necesario para usar Medicina sin competencia, pero no para quien usa Naturaleza entrenada mediante la dote.
+
+## Esquiva ágil (Nimble Dodge)
+
+La dote de pícaro PF2e (ID `dNH8OHEvx3vI9NBQ`) se integra al hook de ataque dnd5e:
+
+- Cuando un ataque de una sola víctima con CA conocida apunta al poseedor, el defensor ve al atacante y conserva su Reacción, aparece una pregunta para gastar la Reacción.
+- Al aceptar, el módulo consume la Reacción del combatiente mediante el mismo registro `turnoDnD` y reanuda la actividad con +2 CA para ese ataque. No deja un Active Effect ni sube la CA permanente.
+- Al rechazar o cerrar, el ataque se reanuda sin bonificador y sin consumir Reacción.
+- Se comprueban la dote, la carga, la visibilidad del atacante, los estados que impiden reaccionar, los PG y la Reacción de la ronda.
+- La primera adaptación se limita intencionadamente a ataques de un solo objetivo con CA disponible; ataques multiobjetivo o sin CA conocida siguen su flujo normal y no muestran el prompt.
+
+La CI de la rama valida las reglas puras y los requisitos; todavía falta una prueba de mesa en Foundry con dos clientes conectados para comprobar el intercambio de socket, el consumo sincronizado de Reacción y la reanudación de la actividad.
