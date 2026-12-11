@@ -49,6 +49,8 @@ test("el talento cero bloquea técnicas y rangos, también en ramas hereditarias
   assert.match(sangre.motivo, /Sangre es 0\/20/);
 
   assert.equal(await V.subirRango(a, "cuerpo"), false);
+  assert.equal(await V.ajustar(a, "rango", 2, "cuerpo"), false,
+    "ni siquiera la corrección manual del DM puede aumentar un rango bloqueado por talento 0");
   assert.equal(V.rangoDe(a, "cuerpo"), 1, "el rango no avanza");
 });
 
