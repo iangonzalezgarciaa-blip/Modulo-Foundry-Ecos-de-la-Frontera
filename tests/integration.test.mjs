@@ -70,6 +70,43 @@ test('ningún corazón se compra sin su naturaleza, ni por aprobación obsoleta'
   assert.equal(V.estado(a).gastados, 0);
   assert.ok(!V.estado(a).dotes.includes('corazon-fuego'));
 });
+
+test('Afinidad natural permite solo la primera subida sin maestro, no la Maestría ni otra naturaleza', async () => {
+  const a = new MockActor(5, { nats: ['agua', 'fuego'], afinidad: { agua: 1, fuego: 1 }, dotes: ['afinidad-natural'] });
+  game.user = game.users.get('player');
+  assert.equal(await V.subirAfinidad(a, 'agua'), true);
+  assert.equal(V.estado(a).afinidad.agua, 2);
+  assert.equal(V.estado(a).gastados, 2);
+  await V.subirAfinidad(a, 'fuego');
+  assert.equal(V.estado(a).afinidad.fuego, 1, 'la segunda naturaleza sigue requiriendo maestro');
+  await V.subirAfinidad(a, 'agua');
+  assert.equal(V.estado(a).afinidad.agua, 2, 'la subida a Maestra sigue requiriendo maestro');
+});
+
+test('Corazón de agua duplica Empapado que aplican sus técnicas y conserva su velocidad de nado', async () => {
+  const a = new MockActor(5, { nats: ['agua'], dotes: ['corazon-agua'] });
+  const base = V.datosItem(new MockActor(5, { nats: ['agua'] }), tec('agua-chorro'));
+  const mejorado = V.datosItem(a, tec('agua-chorro'));
+  const baseEmpapado = base.effects.find(e => e.statuses?.includes('empapado'));
+  const empapado = mejorado.effects.find(e => e.statuses?.includes('empapado'));
+  assert.ok(baseEmpapado); assert.ok(empapado);
+  assert.equal(baseEmpapado.duration.seconds, 60);
+  assert.equal(empapado.duration.seconds, 120);
+  await V.asegurarAEDotes(a);
+  const beneficios = a.effects.find(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE);
+  assert.ok(beneficios?.changes.some(c => c.key === 'system.attributes.movement.swim' && c.value === '9'));
+});
+
+test('Paso del Verbe II y Corazón de rayo aplican solo sus bonificaciones de hoja configuradas', async () => {
+  const paso = new MockActor(3, { nats: ['agua'], dotes: ['innato-paso', 'innato-paso-2'] });
+  await V.asegurarAEDotes(paso);
+  const pasoAE = paso.effects.find(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE);
+  assert.ok(pasoAE?.changes.some(c => c.key === 'system.attributes.movement.walk' && c.value === '3'));
+  const rayo = new MockActor(5, { nats: ['rayo'], dotes: ['corazon-rayo'] });
+  await V.asegurarAEDotes(rayo);
+  const rayoAE = rayo.effects.find(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE);
+  assert.ok(rayoAE?.changes.some(c => c.key === 'system.attributes.init.bonus' && c.value === '+ 2'));
+});
 test('los requisitos de Mirada, herencia y Cerrojo son efectivos', () => {
   const a = new MockActor(20);
   for (const id of ['injerto-aceptado','parpado-firme','sangre-callada','cerrojo-temprano','maestro-tecnica']) {
