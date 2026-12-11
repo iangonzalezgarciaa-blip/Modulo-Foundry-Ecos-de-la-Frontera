@@ -24,4 +24,9 @@ test('3.74 · ninguna dote se queda con una nota vaga de cómo se usa', () => {
   }
   const cuenta = D.ajustes374.dotes;
   assert.ok(cuenta.auto > 50 && cuenta.mesa > 100 && cuenta.poder > 10);
+  const frio = D.dotes.find(d => d.id === 'legado-nerys-marca');
+  assert.equal(frio.efecto.parcial, true);
+  assert.deepEqual(frio.efecto.ae, [['system.traits.dr.value', 2, 'cold']]);
+  assert.match(frio.automatizacion, /^Automática parcial:/);
+  assert.equal(cuenta.parcial, 1);
 });

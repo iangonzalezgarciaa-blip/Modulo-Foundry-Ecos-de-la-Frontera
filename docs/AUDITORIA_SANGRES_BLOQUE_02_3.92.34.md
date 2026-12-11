@@ -37,11 +37,11 @@ No se cambian efectos, costes, frecuencia, duración ni canon en esta pasada. La
 
 - **Semilla del regreso.** Reunir los fragmentos dispersos del dios cosechado podría devolverlo al cielo a lo largo de una campaña. Es un hito de historia condicionado por el mundo y el DM, no una resurrección automática al comprar la dote ni un poder numérico que deba activarse desde la ficha.
 
-## Nerys · Legado de la Sangre de aurora · 11/11 manuales
+## Nerys · Legado de la Sangre de aurora · 10 manuales + 1 parcial
 
 ### Marca
 
-- **Frío que canta.** La resistencia al frío tiene una traducción mecánica clara y podría aplicarse como resistencia al tipo de daño frío. La otra parte —oír el hielo y saber si sostiene— es información contextual: debe conservarse como facultad narrativa. Una futura automatización parcial debe declarar expresamente que solo automatiza la resistencia y no afirmar que resuelve toda la Marca.
+- **Frío que canta (automatización parcial).** La Marca concede resistencia al daño frío mediante el efecto pasivo agregado de dotes. Solo se aplica cuando la dote está activa: el linaje debe ser Nerys, la fuerza debe alcanzar Rastro y la Marca debe haber sido concedida por el DM. El efecto se retira al perder esos requisitos y no altera efectos de otras fuentes. La otra parte —oír el hielo y saber si sostiene— continúa siendo información contextual y se resuelve en la mesa; el módulo no la automatiza ni afirma resolver toda la Marca.
 
 ### Rama Hielo
 
@@ -124,8 +124,8 @@ No se cambian efectos, costes, frecuencia, duración ni canon en esta pasada. La
 ## Resultado del bloque 02
 
 - **44/44 beneficios revisados**: las 4 Marcas, 36 escalones de rama y 4 Destinos tienen una observación concreta de reglas o una clasificación narrativa.
-- **43/44 permanecen manuales y 1/44 es automática**. «Un latido antes» (Orun) ya se aplica en la iniciativa desde el hook de dnd5e, condicionado a que la dote esté activa por linaje, fuerza, nivel, Marca y concesión del DM.
-- Candidatos que siguen pendientes de implementación parcial, sin cambiar el texto: **Frío que canta** (resistencia al frío, dejando explícita la parte sensorial manual), **Alas** (velocidad de vuelo igual a caminar) y **Manos de aprendiz** (competencia en herramientas de artesano). Antes de incorporarlos hay que añadir pruebas de adquisición/retirada y comprobar que no reemplacen beneficios de otra fuente.
+- **42/44 permanecen manuales, 1/44 es automática y 1/44 es parcialmente automática.** «Un latido antes» (Orun) sigue aplicándose en la iniciativa desde el hook de dnd5e; «Frío que canta» (Nerys) aplica únicamente resistencia al frío como pasivo, mientras su facultad sensorial permanece narrativa.
+- Candidatos pendientes de implementación parcial: **Alas** (velocidad de vuelo igual a caminar) y **Manos de aprendiz** (competencia en herramientas de artesano). Antes de automatizarlos se deben resolver sus fuentes dinámicas y las reglas de no sustitución de otros beneficios.
 - Los restantes efectos requieren decisiones expresas sobre alcance, activación, objetivos, tiradas, duración, stacking o consecuencias. No se han inventado valores ni reducido el poder descrito.
 - Ningún Destino de este bloque debe concederse por alcanzar nivel 17 sin la intervención narrativa del DM.
 

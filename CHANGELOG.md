@@ -1,3 +1,6 @@
+## 3.92.47 — 2026-12-11
+
+- Actualización automática de Ecos desde main (8c869be): Merge pull request #115 from iangonzalezgarciaa-blip/integration/nerys-cold-resistance-passive-2026-12-11. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.46 — 2026-12-11
 
 - Actualización automática de Ecos desde main (4d54016): fix(kekkei): alinear tienda y vistazo con herencias compartidas. Consulta los commits incluidos para el detalle de los cambios.

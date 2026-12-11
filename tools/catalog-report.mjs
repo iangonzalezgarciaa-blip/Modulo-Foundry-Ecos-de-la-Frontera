@@ -8,15 +8,17 @@ const rango01 = D.tecnicas.filter(t => Number(t.g) <= 1);
 const reacciones01 = rango01.filter(t => t.t === 'R');
 const esc = s => String(s ?? '—').replaceAll('|', '\\|').replaceAll('\n', ' ');
 const camposDote = d => {
-  const declarados = Object.keys(d.efecto ?? {});
+  const declarados = Object.keys(d.efecto ?? {}).filter(k => !['parcial', 'ae'].includes(k));
+  if (d.efecto?.ae?.length) declarados.push('efecto pasivo');
   if (d.poder) declarados.push('actividad propia');
-  else if (!declarados.length && String(d.automatizacion ?? '').startsWith('Automática:')) declarados.push('lógica propia');
+  else if (!declarados.length && !d.efecto?.ae?.length && String(d.automatizacion ?? '').startsWith('Automática:')) declarados.push('lógica propia');
   return declarados;
 };
 const legados = D.dotes.filter(d => d.legado);
+const legadosParciales = legados.filter(d => String(d.automatizacion ?? '').startsWith('Automática parcial:'));
 const legadosAutomaticos = legados.filter(d => String(d.automatizacion ?? '').startsWith('Automática:'));
 const legadosActivos = legados.filter(d => !!d.poder);
-const legadosMesa = legados.length - legadosAutomaticos.length - legadosActivos.length;
+const legadosMesa = legados.length - legadosAutomaticos.length - legadosParciales.length - legadosActivos.length;
 const version=JSON.parse(fs.readFileSync(new URL('../package.json',import.meta.url),'utf8')).version;
 const lines = [`# Cobertura declarada del catálogo ${version}`, '',
   'Generado con `npm run docs:catalog`. Inventario estático completo: no certifica que el texto de cada poder esté automatizado.', '',
@@ -38,7 +40,7 @@ lines.push('', '## Dotes', '',
 for (const d of D.dotes) lines.push(`| \`${d.id}\` | ${esc(d.nombre ?? d.n)} | ${d.trazos} | ${esc(d.req)} | ${esc(camposDote(d).join(', ') || 'Texto/mesa')} |`);
 lines.push('', '## Automatización y alcance actual', '',
   '- Sendas de dotes y ascensiones: acceso escalonado, topes de dados/CD, precio mínimo por grado y presupuestos compartidos de técnicas altas. Recuperaciones y dotes con actividad propia: coste y uso diario.',
-  `- Legados de sangre (${legados.length} dones): ${legadosMesa} Texto/mesa, ${legadosAutomaticos.length} con lógica propia y ${legadosActivos.length} con actividad propia.`,
+  `- Legados de sangre (${legados.length} dones): ${legadosMesa} Texto/mesa, ${legadosParciales.length} parcialmente automáticos, ${legadosAutomaticos.length} con lógica propia y ${legadosActivos.length} con actividad propia.`,
   '- Sangre divina: 24 técnicas nuevas, seis Primeros con potencial diferenciado y Maethra como la mayor; fuerza de sangre, nivel y permisos se verifican también al usar.',
   '- Choques: disparador por técnica dirigida, defensas primero, intercepción independiente de la reacción y sin ataque gratuito adicional. Ver Ayuda rápida.',
   '- Reliquias: catálogo separado de 78 perfiles con cargos nativos, nivel, sintonía, permisos rituales, usos compartidos y procedencia. Las utilidades narrativas se resuelven con el DM.',

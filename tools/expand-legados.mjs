@@ -9,7 +9,12 @@ import { LEGADOS, DOTES_MAESTRO } from './nimerios/legados.mjs';
 const NIVEL = [3, 7, 13], FUERZA = ['debil', 'media', 'plena'], TRAZOS = [2, 3, 4], ESCALON = ['Débil', 'Media', 'Plena'];
 export function dotesDeLegado([id, alias, familia, subs, cosechado, marca, ramas, destino]) {
   const linajes = [id, ...subs], base = { cat: `legado-${id}`, mejora: [], legado: id, automatizacion: 'Beneficio de mesa: el DM lo confirma al concederla.' };
-  const out = [{ ...base, id: `legado-${id}-marca`, nombre: marca[0], texto: marca[1], trazos: 1, req: 'sangre Rastro o más de este legado; lo concede el DM',
+  // Nerys: la resistencia al frío es un pasivo claro; oír el hielo y saber si sostiene una carga
+  // continúa siendo una facultad narrativa que el DM interpreta en la escena.
+  const efectoMarca = id === 'nerys'
+    ? { efecto: { parcial: true, ae: [['system.traits.dr.value', 2, 'cold']] } }
+    : {};
+  const out = [{ ...base, ...efectoMarca, id: `legado-${id}-marca`, nombre: marca[0], texto: marca[1], trazos: 1, req: 'sangre Rastro o más de este legado; lo concede el DM',
     requisitos: { nivel: 1, ramas: {}, dotes: [], tecnicas: [], dm: true, linajes, fuerzaMin: 'rastro' }, escalon: 0 }];
   ramas.forEach(([rama, ...esc], r) => esc.forEach(([n, t], k) => out.push({ ...base, id: `legado-${id}-${r + 1}-${k + 1}`, nombre: n, texto: t, trazos: TRAZOS[k], rama,
     req: `nivel ${NIVEL[k]}; sangre ${ESCALON[k]} o más; ${k ? 'el escalón anterior de la rama' : 'la Marca del legado'}; lo concede el DM`,
