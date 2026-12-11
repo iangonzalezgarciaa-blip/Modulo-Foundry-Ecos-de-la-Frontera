@@ -7,7 +7,7 @@ Esta pasada continúa la auditoría de los 21 árboles de sangre y revisa **44 b
 
 Los 44 beneficios de este bloque se reparten ahora en **39 de mesa, 3 automáticos y 2 parcialmente automáticos**. «Un latido antes» (Orun) aplica ventaja de iniciativa, «Manos de aprendiz» (Varro) concede las herramientas de artesano y «Alas» (Ashka) aplica vuelo igual al movimiento caminando; «Frío que canta» (Nerys) automatiza solo resistencia al frío; «Paso del vendaval» (Ashka) suma 3 m al movimiento caminando. El resto conserva su adjudicación manual.
 
-No se cambian efectos, costes, frecuencia, duración ni canon en esta pasada. La regla de trabajo es no inventar una CD, salvación, acción, alcance, radio, límite de objetivo, duración o coste de activación que el texto no haya aprobado. La auditoría identifica qué decisión falta para poder implementar cada facultad sin alterar su identidad.
+No se alteran el texto de los beneficios, sus costes, frecuencia, duración ni canon. Las automatizaciones parciales solo aplican los componentes inequívocos: velocidad caminando de Paso del vendaval y resistencia al frío de Nerys; la exención de ataque de oportunidad sigue manual. La regla de trabajo es no inventar una CD, salvación, acción, alcance, radio, límite de objetivo, duración o coste de activación que el texto no haya aprobado.
 
 ## Orun · Legado de la Sangre que presiente · 10 manuales + 1 automática
 
@@ -65,7 +65,7 @@ No se cambian efectos, costes, frecuencia, duración ni canon en esta pasada. La
 
 - **Eco de la cosechada.** La sangre conserva el eco de una diosa cosechada y podría volver a cantar con sus juramentados. Es un disparador de campaña y no concede por sí solo un conjuro, invocación o resurrección.
 
-## Ashka · Legado de la Sangre de vendaval · 10 manuales + 1 automática
+## Ashka · Legado de la Sangre de vendaval · 9 manuales + 1 automática + 1 parcial
 
 ### Marca
 
