@@ -86,6 +86,9 @@ test("Medicina natural no reemplaza Medicina: ofrece ambas opciones cuando corre
   assert.equal(habilidadTratamientoPredeterminada(ambos, ["med", "nat"]), "nat");
   assert.deepEqual(habilidadesTratamiento(actor({ med: 1 })), ["med"]);
   assert.deepEqual(habilidadesTratamiento(actor(), { kit: true }), ["med"]);
+  assert.deepEqual(habilidadesTratamiento(
+    actor({ feats: [ID_MEDICINA_NATURAL_PF2E], nat: 1 }), { kit: true }
+  ), ["med", "nat"], "con kit y Medicina natural el jugador puede elegir cualquiera de las dos vías");
   assert.deepEqual(habilidadesTratamiento(actor(), { nessa: true }), ["med"]);
 });
 
