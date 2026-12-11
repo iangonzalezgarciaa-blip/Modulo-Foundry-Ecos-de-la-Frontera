@@ -55,6 +55,11 @@ export const COMO = {
   mesa: 'En la mesa: el módulo no lo puede ver solo. Cuando se cumpla lo que dice, avísale al DM y él lo aplica.',
   parcial: 'Automática parcial: el módulo aplica resistencia al frío; oír el hielo y saber si sostiene una carga sigue siendo una facultad narrativa que se resuelve con el DM.'
 };
+// Cada pasivo parcial enumera exactamente qué parte sí automatiza y qué parte sigue en mesa.
+const PARCIALES = {
+  'legado-nerys-marca': COMO.parcial,
+  'legado-ashka-1-1': 'Automática parcial: el módulo suma 3 m (10 ft en fichas configuradas en pies) a tu velocidad caminando. Evitar el ataque de oportunidad de una criatura a la que atacaste este turno sigue siendo una facultad de mesa.'
+};
 const codigo = readdirSync('scripts').filter(f => f.endsWith('.js')).map(f => readFileSync(`scripts/${f}`, 'utf8')).join('\n');
 const enCodigo = id => codigo.includes(`"${id}"`) || codigo.includes(`'${id}'`);
 const base = a => String(a ?? '').replace(/\s*Equivale a «[^»]*» de D&D\.\s*$/, '').trim();
@@ -63,11 +68,17 @@ for (const d of D.dotes) {
   const actual = base(d.automatizacion);
   if (d.automatizacion && !VAGAS.includes(actual) && !Object.values(COMO).includes(actual)) continue;
   const tipo = d.poder ? 'poder' : d.efecto?.parcial ? 'parcial' : (d.efecto && Object.keys(d.efecto).length) || enCodigo(d.id) ? 'auto' : 'mesa';
-  const nueva = `${COMO[tipo]}${d.dnd ? ` Equivale a «${d.dnd}» de D&D.` : ''}`;
+  const descripcion = tipo === 'parcial' ? (PARCIALES[d.id] ?? COMO.parcial) : COMO[tipo];
+  const nueva = `${descripcion}${d.dnd ? ` Equivale a «${d.dnd}» de D&D.` : ''}`;
   if (d.automatizacion !== nueva) { d.automatizacion = nueva; dotes++; }
 }
 
-const cuenta = Object.fromEntries(Object.entries(COMO).map(([k, v]) => [k, D.dotes.filter(d => base(d.automatizacion) === v).length]));
+const cuenta = {
+  auto: D.dotes.filter(d => base(d.automatizacion).startsWith('Automática:')).length,
+  poder: D.dotes.filter(d => base(d.automatizacion).startsWith('Uso activo:')).length,
+  mesa: D.dotes.filter(d => base(d.automatizacion).startsWith('En la mesa:')).length,
+  parcial: D.dotes.filter(d => base(d.automatizacion).startsWith('Automática parcial:')).length
+};
 D.ajustes374 = { aspectos: D.tecnicas.filter(t => !t.retirada).length, dotes: cuenta };
 const errores = validateCatalog(D); if (errores.length) throw Error(errores.join('\n'));
 writeCatalog(D);
