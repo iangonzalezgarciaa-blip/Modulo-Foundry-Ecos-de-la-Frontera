@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  ID_MEDICINA_NATURAL_PF2E, ID_MEDICINA_BATALLA_PF2E, ID_EMPATIAVEGETAL_PF2E,
+  ID_MEDICINA_NATURAL_PF2E, ID_MEDICINA_BATALLA_PF2E, ID_EMPATIAVEGETAL_PF2E, ID_MEDICO_SALA_PF2E,
   ID_ESQUIVA_AGIL_PF2E, ID_IMPRESION_GRUPO_PF2E, ID_IMPRESION_PERFORMANCE_PF2E,
-  tieneDotePF2e, puedeUsarMedicinaNatural, puedeUsarMedicinaBatalla,
+  tieneDotePF2e, puedeUsarMedicinaNatural, puedeUsarMedicinaBatalla, maxPacientesMedicoSala,
   objetivoEsVegetal, puedeUsarEmpatiaVegetal, resultadoMedicinaBatalla, bloqueoMedicinaBatallaActivo, habilidadesTratamiento,
   habilidadTratamientoPredeterminada, actorEncumbrado, puedeEsquivaAgil, limiteImpresionGrupo,
   planObjetivosImpresionGrupo, limiteImpresionPerformance, planObjetivosInfluir, acConEsquivaAgil
@@ -55,6 +55,15 @@ test("el bloqueo de Medicina de batalla dura por pareja de sanador y paciente", 
   assert.equal(bloqueoMedicinaBatallaActivo(bloqueos, "sanadorA", 1000), false);
   assert.equal(bloqueoMedicinaBatallaActivo(bloqueos, "sanadorB", 1000), true);
   assert.equal(bloqueoMedicinaBatallaActivo(bloqueos, "sanadorC", 1000), false);
+});
+
+test("Médico de sala exige Pericia en Medicina y limita el tratamiento conjunto a dos pacientes", () => {
+  assert.equal(maxPacientesMedicoSala(actor()), 1);
+  assert.equal(maxPacientesMedicoSala(actor({ feats: [ID_MEDICO_SALA_PF2E], med: 1 })), 1);
+  assert.equal(maxPacientesMedicoSala(actor({ feats: [ID_MEDICO_SALA_PF2E], med: 2 })), 2);
+  assert.equal(maxPacientesMedicoSala(actor({ med: 2 })), 1);
+  assert.equal(maxPacientesMedicoSala(actor({ feats: [ID_MEDICO_SALA_PF2E, ID_MEDICINA_NATURAL_PF2E], med: 2, nat: 1 })), 2);
+  assert.equal(maxPacientesMedicoSala(actor({ feats: [ID_MEDICO_SALA_PF2E, ID_MEDICINA_NATURAL_PF2E], nat: 2 })), 1);
 });
 
 test("Medicina natural solo habilita Naturaleza si la dote y el entrenamiento existen", () => {

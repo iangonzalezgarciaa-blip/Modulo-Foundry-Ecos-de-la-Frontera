@@ -50,7 +50,7 @@ import "./reglas-dnd.js";
 import "./hoja-estilos.js";
 import "./pf2e-dotes.js";
 import "./dotes-nivel.js";
-import { habilidadesTratamiento, habilidadTratamientoPredeterminada, puedeUsarMedicinaNatural } from "./dotes-habilidad.js";
+import { habilidadesTratamiento, habilidadTratamientoPredeterminada, puedeUsarMedicinaNatural, maxPacientesMedicoSala } from "./dotes-habilidad.js";
 import "./dotes-habilidad-runtime.js";
 import "./medicina-batalla.js";
 import "./venenos.js";
@@ -1193,6 +1193,47 @@ async function nocheHeridas(actor, { santuario, sinRegistro = "saltar" } = {}) {
   return [`<b>Herida sin tratar:</b> salvación de Constitución ${roll.total} contra CD ${dc}: <b>falla</b>. La herida se agrava: <b>+1 Agotamiento</b> (${exh} → ${nuevo}).`];
 }
 
+/**
+ * Médico de sala permite un único chequeo compartido para dos pacientes.
+ * Cada herido conserva su CD, intento diario y progreso de HNT/Malherido.
+ */
+async function seleccionarPacientesMedicoSala(sanador, principal) {
+  const limite = maxPacientesMedicoSala(sanador);
+  if (limite <= 1 || !principal) return principal ? [principal] : [];
+  const adicionales = game.actors.filter(a =>
+    a.id !== principal.id && esPJ(a) && necesitaCuidados(a) && !curaDeHoy(a)?.intento
+  );
+  if (!adicionales.length) return [principal];
+  const { DialogV2 } = foundry.applications.api;
+  const filas = adicionales.map(a =>
+    `<label class="ecos-check"><input type="checkbox" name="paciente" value="${a.id}"> ${escH(a.name)} · CD ${cdTratamiento(a)}</label>`
+  ).join("");
+  const seleccion = await DialogV2.wait({
+    window: { title: `Médico de sala · ${sanador.name}`, icon: "fa-solid fa-users-medical" },
+    position: { width: 440 },
+    content: `<div class="ecos-dialogo"><p><b>${escH(principal.name)}</b> ya está seleccionado. Médico de sala permite añadir un segundo paciente a la misma tirada de Medicina.</p>${filas}<p class="ecos-nota">Se hace una sola tirada. Su total se compara por separado con la CD de cada paciente; cada herido conserva su propio intento diario y su progreso. Requiere Pericia en Medicina.</p></div>`,
+    rejectClose: false,
+    buttons: [
+      { action: "solo", label: "Solo este paciente", icon: "fa-solid fa-user", default: true, callback: () => ({ pacientes: [] }) },
+      { action: "grupo", label: "Tratar a los seleccionados", icon: "fa-solid fa-user-group", callback: (_ev, boton) => ({
+        pacientes: Array.from(boton?.form?.querySelectorAll?.('input[name="paciente"]:checked') ?? []).map(x => x.value)
+      }) }
+    ]
+  });
+  if (!seleccion || typeof seleccion === "string") return [principal];
+  const ids = [...new Set(Array.isArray(seleccion.pacientes) ? seleccion.pacientes : [])];
+  if (ids.length > limite - 1) {
+    ui.notifications.warn(`Médico de sala permite un máximo de ${limite} pacientes por tirada.`);
+    return [principal];
+  }
+  const elegidos = ids.map(id => game.actors.get(id));
+  if (elegidos.some(a => !a || a.id === principal.id || !esPJ(a) || !necesitaCuidados(a) || curaDeHoy(a)?.intento)) {
+    ui.notifications.warn("Uno de los pacientes seleccionados ya no está disponible para tratamiento hoy.");
+    return [principal];
+  }
+  return [principal, ...elegidos];
+}
+
 /** Tratamiento de la mañana en el Santuario (lo abre el DM después del descanso): elige sanador y tira. */
 /** Tratamiento de la mañana en el Santuario. Medicina natural puede sustituir Medicina solo en este procedimiento. */
 async function dialogoTratamiento(actor) {
@@ -1244,18 +1285,22 @@ async function dialogoTratamiento(actor) {
   if (habilidad === "med" && !competenteMedicina(sanador) && !esNessa(sanador) && !kit) {
     return ui.notifications.warn(`${sanador.name} necesita un kit de sanador para tratar sin competencia en Medicina.`);
   }
+  const pacientes = await seleccionarPacientesMedicoSala(sanador, actor);
+  const cdGrupo = Math.max(...pacientes.map(p => cdTratamiento(p)));
   const bonoSilvestre = habilidad === "nat" && !!r.silvestre ? 2 : 0;
   const extra = bonoSilvestre ? { rolls: [{ parts: [String(bonoSilvestre)] }] } : {};
   const roll = await tiradaConSoul(sanador,
-    m => sistema.tirarHabilidad(sanador, habilidad, { target: dc, ...extra }, { configure: false }, m),
+    m => sistema.tirarHabilidad(sanador, habilidad, { target: cdGrupo, ...extra }, { configure: false }, m),
     habilidad === "nat" ? "Naturaleza (Medicina natural)" : "Medicina");
   if (!roll) return;
   if (kit && habilidad === "med") await gastarUso(kit);
-  return aplicarTratamiento(actor, {
-    sanador: sanador.name, total: roll.total, cd: dc, fumble: !!roll.isFumble,
-    kit: !!(kit && habilidad === "med"), habilidad, bonoSilvestre,
-    santuario: enSantuario(), cobrar: !!r.cobrar && esNessa(sanador)
-  });
+  for (const paciente of pacientes) {
+    await aplicarTratamiento(paciente, {
+      sanador: sanador.name, total: roll.total, cd: cdTratamiento(paciente), fumble: !!roll.isFumble,
+      kit: !!(kit && habilidad === "med"), habilidad, bonoSilvestre,
+      santuario: enSantuario(), cobrar: !!r.cobrar && esNessa(sanador)
+    });
+  }
 }
 
 /** Botón «Curar» de la hoja: Medicina natural sustituye Medicina solo para tratar heridas de campaña. */
@@ -1311,8 +1356,9 @@ async function dialogoCurar(sanador) {
   if (!habilidades.includes(habilidad)) return ui.notifications.warn("La habilidad escogida no está disponible para esta dote.");
   const usarKit = habilidad === "med" && !!kit && (!comp || !!r.kit);
   if (habilidad === "nat" && !puedeUsarMedicinaNatural(sanador)) return ui.notifications.warn("Medicina natural requiere Naturaleza entrenada.");
-  const solo = paciente.id === sanador.id;
-  const dc = cdTratamiento(paciente);
+  const pacientes = await seleccionarPacientesMedicoSala(sanador, paciente);
+  const solo = pacientes.some(p => p.id === sanador.id);
+  const dc = Math.max(...pacientes.map(p => cdTratamiento(p)));
   const apoyoAplicable = habilidad === "med" ? apoyo : { bono: 0, ventaja: false, texto: "" };
   const bonoSilvestre = habilidad === "nat" && !!r.silvestre ? 2 : 0;
   const bonos = [apoyoAplicable.bono, bonoSilvestre].filter(n => Number(n) > 0);
@@ -1326,11 +1372,14 @@ async function dialogoCurar(sanador) {
     nombreHabilidad);
   if (!roll) return;
   if (usarKit) await gastarUso(kit);
-  return alDM({
-    accion: "tratamiento", actorId: paciente.id, sanador: sanador.name, total: roll.total, cd: dc,
-    fumble: !!roll.isFumble, kit: usarKit, habilidad, bonoSilvestre,
-    santuario: enSantuario(), cobrar: esNessa(sanador), solo
-  });
+  for (const pacienteTratado of pacientes) {
+    await alDM({
+      accion: "tratamiento", actorId: pacienteTratado.id, sanador: sanador.name,
+      total: roll.total, cd: cdTratamiento(pacienteTratado),
+      fumble: !!roll.isFumble, kit: usarKit, habilidad, bonoSilvestre,
+      santuario: enSantuario(), cobrar: esNessa(sanador), solo
+    });
+  }
 }
 
 /* ------------------------------------------------------------------ */
