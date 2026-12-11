@@ -226,8 +226,8 @@ export function contextoDe(actor, { conocidas = new Map(), raras = false } = {})
   const herencias = items.map(i => i.flags?.[MOD]?.pf2e).filter(p => p?.tipo === "herencia");
   const especiesCompatibles = slugsAscendencia({ raza: raza ? { identifier: raza.system?.identifier, name: raza.name, pf2e: raza.flags?.[MOD]?.pf2e?.slug } : null,
     herencias: herencias.map(h => ({ versatil: h.versatil, nombre: h.nombre })), manual: fl.dotesAscendencia, nivel });
-  const tomadas = new Set(items.map(i => i.flags?.[MOD]?.pf2e?.id).filter(Boolean));
-  const dotesTomadas = new Set(items.flatMap(i => [i.flags?.[MOD]?.pf2e?.nombre, i.flags?.babele?.originalName, i.name]).filter(Boolean).map(s => String(s).toLowerCase().trim()));
+  const tomadas = new Set(items.flatMap(i => [i.flags?.[MOD]?.pf2e?.id, i.flags?.[MOD]?.doteOriginal?.id]).filter(Boolean));
+  const dotesTomadas = new Set(items.flatMap(i => [i.flags?.[MOD]?.pf2e?.nombre, i.flags?.[MOD]?.doteOriginal?.id, i.flags?.babele?.originalName, i.name]).filter(Boolean).map(s => String(s).toLowerCase().trim()));
   return { nivel, clases, pericias, arte, car, especiesCompatibles, ascendencias: especiesCompatibles,
     sinClase: !Object.keys(clases).some(c => c in CLASE_ES), sinEspecieCompatible: !especiesCompatibles.length,
     sinAscendencia: !especiesCompatibles.length, tomadas, dotesTomadas, conocidas, raras };
@@ -245,8 +245,48 @@ export function itemsPorHueco(actor) {
 const leer = (k, d) => { try { return game.settings.get(MOD, k); } catch { return d; } };
 const activo = () => leer("dotesPorNivel", true) !== false && game.system?.id === "dnd5e";
 const CACHE = {};
-/** El índice de un compendio de PF2e (dotes o razas), con sus banderas. */
+/** Carga feats originales desde el JSON incluido en el propio módulo; no usa Data local ni compendios PF2e. */
+async function indiceDotesOriginales() {
+  const c = CACHE.dotesOriginales;
+  if (c?.hora > Date.now() - 5 * 60e3) return c.lista;
+  const url = `modules/${MOD}/data/dotes-dnd5e-originales.json`;
+  const response = await fetch(url, { cache: "no-store" });
+  if (!response.ok) throw new Error(`No se pudo leer el catálogo integrado de feats (${response.status}).`);
+  const catalogo = await response.json();
+  if (catalogo?.sistema !== "dnd5e" || !Array.isArray(catalogo.dotes)) {
+    throw new Error("El catálogo integrado de feats no tiene un esquema D&D 5e válido.");
+  }
+  const l = catalogo.dotes.map(item => ({
+    _id: item.item?._id,
+    name: item.nombre,
+    img: item.img ?? item.item?.img,
+    req: item.requisitosTexto ?? "",
+    descripcion: item.descripcion ?? item.item?.system?.description?.value ?? "",
+    item: item.item,
+    f: {
+      id: item.id,
+      nombre: item.nombre,
+      categoria: item.categoria,
+      nivel: item.nivel,
+      clase: item.clase ?? [],
+      ascendencia: item.ascendencia ?? [],
+      req: item.req ?? {},
+      rareza: item.rareza ?? "common",
+      tipo: "dote",
+      originalDnd: true,
+      adaptacion: { estado: "completa" }
+    }
+  }));
+  if (l.some(e => !e._id || !e.name || !e.item || !e.f.id)) {
+    throw new Error("Hay feats originales incompletos en el catálogo integrado.");
+  }
+  CACHE.dotesOriginales = { hora: Date.now(), lista: l };
+  return l;
+}
+
+/** El catálogo de feats es propio de D&D; solo el índice de linajes conserva el compendio heredado. */
 export async function indicePF2e(tipo) {
+  if (tipo === "dotes") return indiceDotesOriginales();
   const pack = game.packs.get(`world.${PACKS[tipo].name}`);
   if (!pack) return null;
   const c = CACHE[tipo];
@@ -271,12 +311,15 @@ function metaDote(f) {
   if (f.rareza === "uncommon") p.push("Poco común"); else if (f.rareza === "rare") p.push("Rara");
   if (f.tipo === "dote") {
     const estado = f.adaptacion?.estado;
-    p.push(estado === "automatica" ? "Efecto automático en ficha · falta validación individual" : estado === "parcial" ? "Automatización parcial · falta adaptación D&D" : "Efecto manual · adaptar a D&D");
+    p.push(f.originalDnd && estado === "completa"
+      ? "Diseño original · compatible con D&D 5e"
+      : estado === "automatica" ? "Efecto automático en ficha · falta validación individual"
+        : estado === "parcial" ? "Automatización parcial · falta adaptación D&D" : "Efecto manual · adaptar a D&D");
   }
   return p.filter(Boolean).join(" · ");
 }
 function textoHueco(actor, hueco) {
-  if (!hueco) return `Asignar a mano a <b>${esc(actor.name)}</b>: cualquier dote de PF2e, sin hueco.`;
+  if (!hueco) return `Asignar a mano a <b>${esc(actor.name)}</b>: cualquier feat original de D&D, sin hueco.`;
   if (hueco.cat === "herencia") return `<b>Linaje</b> de ${esc(actor.name)} (nivel 1): opciones ligadas a su especie y linajes versátiles.`;
   return `Hueco de <b>nivel ${hueco.nivel}</b> · <b>${NOMBRE_CAT[hueco.cat]}</b> de ${esc(actor.name)}.`;
 }
@@ -287,7 +330,7 @@ function claseSelector() {
   Selector = class SelectorDotes extends foundry.applications.api.ApplicationV2 {
     static DEFAULT_OPTIONS = { classes: ["ecos-selector-dotes"], window: { icon: "fa-solid fa-medal", resizable: true }, position: { width: 880, height: 680 } };
     constructor(actor, hueco, datos) {
-      super({ id: `ecos-dotes-${actor.id}-${hueco?.clave ?? "libre"}`, window: { title: hueco ? `Elegir ${hueco.cat === "herencia" ? "linaje" : "dote"} · ${actor.name}` : `Sumar dotes de PF2e · ${actor.name}` } });
+      super({ id: `ecos-dotes-${actor.id}-${hueco?.clave ?? "libre"}`, window: { title: hueco ? `Elegir ${hueco.cat === "herencia" ? "linaje" : "dote"} · ${actor.name}` : `Sumar feats originales D&D · ${actor.name}` } });
       this.actor = actor; this.hueco = hueco; this.datos = datos;
       this.f = { texto: "", todas: false, sinFiltros: false, cat: "", nivel: hueco ? "" : String(contextoDe(actor).nivel) };
       this.sel = null;
@@ -361,9 +404,12 @@ function claseSelector() {
       this.sel = e._id;
       this.element.querySelectorAll(".ecos-sd-fila.sel").forEach(x => x.classList.remove("sel")); li.classList.add("sel");
       const aside = this.element.querySelector(".ecos-sd-detalle"); if (!aside) return;
-      const doc = await game.packs.get(`world.${PACKS[this.datos.tipo].name}`)?.getDocument(e._id);
+      const doc = this.datos.tipo === "dotes"
+        ? e.item
+        : await game.packs.get(`world.${PACKS[this.datos.tipo].name}`)?.getDocument(e._id);
       const TE = foundry.applications?.ux?.TextEditor?.implementation ?? globalThis.TextEditor;
-      const html = await TE.enrichHTML(doc?.system?.description?.value ?? "", { relativeTo: doc });
+      const descripcion = this.datos.tipo === "dotes" ? e.descripcion : (doc?.system?.description?.value ?? "");
+      const html = await TE.enrichHTML(descripcion, { relativeTo: doc?.uuid ? doc : null });
       if (this.sel !== e._id) return;
       aside.innerHTML = `<h3><img src="${esc(e.img)}" alt=""> ${esc(e.name)}</h3><p class="ecos-sd-meta">${esc(metaDote(e.f))}</p>${html}`;
     }
@@ -392,13 +438,15 @@ export async function abrirSelector(actor, hueco = null) {
 export async function tomarDote(actor, hueco, entrada, { tipo = "dotes" } = {}) {
   if (!actor?.isOwner) return null;
   if (hueco && itemsPorHueco(actor).has(hueco.clave)) { ui.notifications.warn("Ese hueco ya tiene una dote: quítala primero."); return null; }
-  const doc = await game.packs.get(`world.${PACKS[tipo].name}`)?.getDocument(entrada._id);
-  if (!doc) { ui.notifications.warn("No encontré esa dote en el compendio."); return null; }
+  const doc = tipo === "dotes"
+    ? entrada?.item
+    : await game.packs.get(`world.${PACKS[tipo].name}`)?.getDocument(entrada._id);
+  if (!doc) { ui.notifications.warn(tipo === "dotes" ? "No encontré ese feat en el catálogo integrado." : "No encontré esa opción en el compendio."); return null; }
   // La asignación se vuelve a validar al guardar: no dependemos solo del filtro visual del selector.
   if (hueco && !game.user.isGM) {
     const conocidas = await conocidasPF2e();
     const ctx = contextoDe(actor, { conocidas, raras: leer("dotesRaras", false) });
-    const meta = doc.flags?.[MOD]?.pf2e ?? {};
+    const meta = tipo === "dotes" ? entrada.f : (doc.flags?.[MOD]?.pf2e ?? {});
     const ev = hueco.cat === "herencia" ? evaluarHerencia(meta, ctx) : evaluarDote(meta, hueco, ctx);
     if (!puedeTomarDoteComoJugador(ev)) {
       const detalle = [...(ev.motivos ?? []), ...(ev.dudas ?? [])].join(" · ")
@@ -409,9 +457,14 @@ export async function tomarDote(actor, hueco, entrada, { tipo = "dotes" } = {}) 
       return null;
     }
   }
-  const data = game.items.fromCompendium(doc, { clearFolder: true });
+  const data = tipo === "dotes" ? foundry.utils.deepClone(doc) : game.items.fromCompendium(doc, { clearFolder: true });
   foundry.utils.setProperty(data, `flags.${MOD}.huecoDote`, hueco?.clave ?? null);
-  foundry.utils.setProperty(data, `flags.${MOD}.dotePF2e`, { por: game.user.id, fecha: Date.now() });
+  if (tipo === "dotes") {
+    foundry.utils.setProperty(data, `flags.${MOD}.doteOriginal.elegidaPor`, game.user.id);
+    foundry.utils.setProperty(data, `flags.${MOD}.doteOriginal.fechaEleccion`, Date.now());
+  } else {
+    foundry.utils.setProperty(data, `flags.${MOD}.dotePF2e`, { por: game.user.id, fecha: Date.now() });
+  }
   const [it] = await actor.createEmbeddedDocuments("Item", [data]);
   if (!it) return null;
   const donde = hueco ? (hueco.cat === "herencia" ? "linaje" : `hueco de nivel ${hueco.nivel} · ${NOMBRE_CAT[hueco.cat]}`) : "asignada a mano";
