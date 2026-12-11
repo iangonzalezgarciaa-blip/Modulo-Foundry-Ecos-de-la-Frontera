@@ -8,7 +8,7 @@ import {
   puedeUsarProtocoloAntitoxico, puedeUsarResistenciaAntitoxica,
   limiteCategoriasTamanoManiobra, puedeManiobrarPorTamano, maxPacientesMedicoSala,
   objetivoEsVegetal, puedeUsarEmpatiaVegetal, resultadoMedicinaBatalla, bloqueoMedicinaBatallaActivo, habilidadesTratamiento,
-  habilidadTratamientoPredeterminada, actorEncumbrado, puedeEsquivaAgil, limiteImpresionGrupo,
+  habilidadTratamientoPredeterminada, actorEncumbrado, puedeEsquivaAgil, limiteImpresionGrupo, esImpresionColectivaOriginal,
   planObjetivosImpresionGrupo, limiteImpresionPerformance, planObjetivosInfluir, acConEsquivaAgil
 } from "../scripts/dotes-habilidad.js";
 
@@ -19,7 +19,8 @@ function actor({ feats = [], med = 0, nat = 0, ath = 0, per = 0, prf = 0, hp = 2
     system: {
       skills: { med: { value: med, mod: med * 3 }, nat: { value: nat, mod: nat * 3 }, ath: { value: ath, mod: ath * 3 }, per: { value: per, mod: per * 3 }, prf: { value: prf, mod: prf * 3 } },
       traits: { size },
-      attributes: { hp: { value: hp }, ...(encumbrance ? { encumbrance } : {}) }
+      attributes: { hp: { value: hp }, prof: 2, ...(encumbrance ? { encumbrance } : {}) },
+      abilities: { cha: { mod: 2 } }
     },
     statuses: new Set(statuses)
   };
@@ -59,10 +60,18 @@ test("Primeros auxilios tácticos deja un bloqueo por paciente hasta su Descanso
   assert.equal(bloqueoMedicinaBatallaActivo({}), false);
 });
 
-test("Médico de sala exige Pericia en Medicina y limita el tratamiento conjunto a dos pacientes", () => {
+test("Tratamiento coordinado y Médico de sala heredado requieren Pericia en Medicina", () => {
   assert.equal(maxPacientesMedicoSala(actor()), 1);
   assert.equal(maxPacientesMedicoSala(actor({ feats: [ID_MEDICO_SALA_PF2E], med: 1 })), 1);
   assert.equal(maxPacientesMedicoSala(actor({ feats: [ID_MEDICO_SALA_PF2E], med: 2 })), 2);
+  const dnd = actor({ med: 2 });
+  dnd.items.push({ type: "feat", flags: { [MOD]: { doteOriginal: { id: "tratamiento-coordinado" } } } });
+  assert.equal(maxPacientesMedicoSala(dnd), 2);
+  assert.equal(maxPacientesMedicoSala(dnd, "nat"), 1, "Herbolaria no convierte Naturaleza en tratamiento conjunto");
+  assert.equal(maxPacientesMedicoSala(actor({ feats: [ID_MEDICO_SALA_PF2E], med: 2 }), "nat"), 1);
+  const nombreAntiguo = actor({ med: 2 });
+  nombreAntiguo.items.push({ type: "feat", name: "Médico de sala" });
+  assert.equal(maxPacientesMedicoSala(nombreAntiguo), 2, "mantiene compatibilidad con fichas heredadas localizadas");
   assert.equal(maxPacientesMedicoSala(actor({ med: 2 })), 1);
   assert.equal(maxPacientesMedicoSala(actor({ feats: [ID_MEDICO_SALA_PF2E, ID_MEDICINA_NATURAL_PF2E], med: 2, nat: 1 })), 2);
   assert.equal(maxPacientesMedicoSala(actor({ feats: [ID_MEDICO_SALA_PF2E, ID_MEDICINA_NATURAL_PF2E], nat: 2 })), 1);
@@ -122,7 +131,7 @@ test("el requisito de no estar encumbrado detecta estado y sobrecarga", () => {
   assert.equal(actorEncumbrado(actor({ encumbrance: { value: 90, max: 100 } })), false);
 });
 
-test("Impresión de grupo requiere Persuasión entrenada y amplía el tope con pericia", () => {
+test("Impresión de grupo heredada requiere Persuasión entrenada y mantiene sus límites de compatibilidad", () => {
   assert.equal(limiteImpresionGrupo(actor()), 0);
   assert.equal(limiteImpresionGrupo(actor({ feats: [ID_IMPRESION_GRUPO_PF2E] })), 0);
   assert.equal(limiteImpresionGrupo(actor({ feats: [ID_IMPRESION_GRUPO_PF2E], per: 1 })), 10);
@@ -274,3 +283,17 @@ test("Presa de coloso y Dominio de colosos solo amplían apresar y empujar", () 
   assert.equal(puedeManiobrarPorTamano(base, actor({ size: "grg" }), "grapple"), true);
 });
 
+
+test("Impresión colectiva D&D usa PB + Carisma y solo se recupera con Descanso Largo", () => {
+  const conDote = actor({ per: 1 });
+  conDote.items.push({ type: "feat", flags: { [MOD]: { doteOriginal: { id: "impresion-colectiva" } } } });
+  assert.equal(limiteImpresionGrupo(conDote), 4, "PB 2 + modificador de Carisma 2");
+  const senior = actor({ per: 1 });
+  senior.system.attributes.prof = 3;
+  senior.system.abilities.cha.mod = 4;
+  senior.items.push({ type: "feat", flags: { [MOD]: { doteOriginal: { id: "impresion-colectiva" } } } });
+  assert.equal(limiteImpresionGrupo(senior), 7);
+  conDote.flags = { [MOD]: { impresionColectivaUsada: true } };
+  assert.equal(limiteImpresionGrupo(conDote), 0, "no permite un segundo uso antes del Descanso Largo");
+  assert.equal(esImpresionColectivaOriginal(conDote), true);
+});
