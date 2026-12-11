@@ -9,6 +9,30 @@ const D = readCatalog();
 const tec = id => D.tecnicas.find(x => x.id === id);
 beforeEach(() => { resetEnvironment(); V.usarDatos(D, "activo"); });
 
+test("el talento cero cierra una rama previamente abierta y detiene estudios que ya estaban pagados", async () => {
+  const talentos = normalizarTalentos({ forma: 10, cuerpo: 0 });
+  const estudio = {
+    id: "cuerpo-codazo", g: 1, unidad: "dias", exitos: 3, cd: 13,
+    progreso: 1, dias: 1, trazos: 1
+  };
+  const a = new MockActor(20, {
+    etapa: 4, principal: "forma", ordenRamas: ["forma", "cuerpo"],
+    abiertas: ["cuerpo"], rangos: { forma: 5, cuerpo: 1 },
+    talentos, estudios: { "cuerpo-codazo": estudio }
+  });
+
+  assert.equal(V.ramaAbierta(a, "cuerpo"), false,
+    "un acceso anterior no puede anular el talento 0");
+  assert.equal(V.requisitos(a, tec("cuerpo-codazo")).ok, false,
+    "no puede seguir aprendiendo una técnica de la rama");
+  assert.equal(await V.practicarEstudio(a, "cuerpo-codazo"), false,
+    "no puede avanzar en un estudio que quedó bloqueado");
+  assert.equal(await V.aprenderYa(a, "cuerpo-codazo"), false,
+    "el botón de finalización del DM tampoco debe saltarse el talento 0");
+  assert.deepEqual(a.getFlag("ecos-frontera", "verbe").estudios["cuerpo-codazo"], estudio,
+    "el estudio pagado no se borra ni se modifica automáticamente");
+});
+
 test("el talento cero bloquea técnicas y rangos, también en ramas hereditarias", async () => {
   const talentos = normalizarTalentos({ forma: 10, cuerpo: 0, sangre: 0, pulso: 0 });
   const a = new MockActor(20, {
