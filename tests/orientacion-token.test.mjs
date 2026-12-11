@@ -20,6 +20,13 @@ test("normaliza ángulos y calcula diferencias circulares", () => {
 
 test("la cuadrícula cuadrada distingue frente, flanco y espalda", () => {
   assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 90 }), "frente");
+  assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 22.5 }), "frente");
+  assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 157.5 }), "frente");
+  assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 22.4 }), "flanco");
+  assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 22.6 }), "frente");
+  assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 337.5 }), "espalda");
+  assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 337.4 }), "espalda");
+  assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 337.6 }), "flanco");
   assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 0 }), "flanco");
   assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 180 }), "flanco");
   assert.equal(zonaPorAngulo({ rotacion: 0, bearing: 270 }), "espalda");
@@ -73,7 +80,7 @@ test("no permite orientar un token hacia sí mismo ni hacia un objetivo sin iden
 });
 
 
-test("Interponerse encuentra una celda libre adyacente en la geometría nativa de la cuadrícula", () => {
+test("Interponerse encuentra una celda libre adyacente en la geometría nativa de la cuadrícula", async () => {
   const grid = {
     size: 100, distance: 5,
     getOffset: () => ({ i: 0, j: 0 }),
@@ -83,7 +90,7 @@ test("Interponerse encuentra una celda libre adyacente en la geometría nativa d
   };
   const atacante = { x: 100, y: 100, width: 1, height: 1, uuid: "atacante" };
   const interponedor = { x: 0, y: 0, width: 1, height: 1, uuid: "interponedor" };
-  const posicion = buscarPosicionInterponerse(interponedor, atacante, { grid, tokens: [], movimiento: 30 });
+  const posicion = await buscarPosicionInterponerse(interponedor, atacante, { grid, tokens: [], movimiento: 30 });
   assert.ok(posicion);
   assert.ok(posicion.coste <= 30);
   assert.equal(Number.isFinite(posicion.x), true);
@@ -122,4 +129,90 @@ test("solo fija automáticamente el objetivo desde el cliente que controla el co
   assert.equal(puedeFijarObjetivoLocal(jugador, { id: "gm-1", isGM: true }), false);
   assert.equal(puedeFijarObjetivoLocal(npc, { id: "gm-1", isGM: true }), true);
   assert.equal(puedeFijarObjetivoLocal(jugadorDormido, { id: "gm-1", isGM: true }), false);
+});
+
+
+test("Interponerse prioriza el coste real de ruta sobre la distancia geométrica", async () => {
+  const grid = {
+    size: 100, sizeX: 100, sizeY: 100, distance: 5,
+    getOffset: () => ({ i: 0, j: 0 }),
+    getAdjacentOffsets: () => [{ i: 1, j: 0 }],
+    getCenterPoint: offset => ({ x: 50 + offset.i * 100, y: 50 + offset.j * 100 })
+  };
+  const amenaza = { x: 0, y: 0, width: 1, height: 1, uuid: "amenaza" };
+  const tokenDoc = { x: 200, y: 0, width: 1, height: 1, uuid: "protegido", elevation: 0 };
+  const ruta = [{ x: 200, y: 0, elevation: 0 }, { x: 100, y: 0, elevation: 0 }];
+  const placeable = {
+    document: tokenDoc,
+    findMovementPath: () => ({ promise: Promise.resolve(ruta) }),
+    createTerrainMovementPath: waypoints => waypoints,
+    measureMovementPath: () => ({ distance: 5, cost: 15 })
+  };
+  assert.equal(await buscarPosicionInterponerse(tokenDoc, amenaza, {
+    grid, tokens: [placeable], movimiento: 10, token: placeable
+  }), null, "15 ft reales no caben en 10 aunque la distancia sea 5");
+  const posible = await buscarPosicionInterponerse(tokenDoc, amenaza, {
+    grid, tokens: [placeable], movimiento: 20, token: placeable
+  });
+  assert.equal(posible.coste, 15);
+  assert.deepEqual(posible.ruta, ruta);
+});
+
+test("Interponerse rechaza rutas parciales que no alcanzan la casilla destino", async () => {
+  const grid = {
+    size: 100, sizeX: 100, sizeY: 100, distance: 5,
+    getOffset: () => ({ i: 0, j: 0 }),
+    getAdjacentOffsets: () => [{ i: 1, j: 0 }],
+    getCenterPoint: offset => ({ x: 50 + offset.i * 100, y: 50 + offset.j * 100 })
+  };
+  const amenaza = { x: 0, y: 0, width: 1, height: 1, uuid: "amenaza" };
+  const tokenDoc = { x: 200, y: 0, width: 1, height: 1, uuid: "protegido", elevation: 0 };
+  const parcial = [{ x: 200, y: 0, elevation: 0 }, { x: 150, y: 0, elevation: 0 }];
+  const placeable = { document: tokenDoc, findMovementPath: () => ({ promise: Promise.resolve(parcial) }) };
+  assert.equal(await buscarPosicionInterponerse(tokenDoc, amenaza, {
+    grid, tokens: [placeable], movimiento: 30, token: placeable
+  }), null);
+});
+
+test("Interponerse encuentra una posición libre para un token 2x2 sin solapar al atacante", async () => {
+  const grid = {
+    size: 100, sizeX: 100, sizeY: 100, distance: 5,
+    getOffset: () => ({ i: 0, j: 0 }),
+    getAdjacentOffsets: () => [{ i: 1, j: 0 }],
+    getCenterPoint: offset => ({ x: 50 + offset.i * 100, y: 50 + offset.j * 100 })
+  };
+  const amenaza = { x: 0, y: 0, width: 1, height: 1, uuid: "amenaza" };
+  const tokenDoc = { x: 200, y: 0, width: 2, height: 2, uuid: "protegido-grande", elevation: 0 };
+  const posicion = await buscarPosicionInterponerse(tokenDoc, amenaza, {
+    grid, tokens: [], movimiento: 30
+  });
+  assert.ok(posicion);
+  assert.equal(posicion.x, 100);
+  assert.equal(posicion.y, 0);
+});
+
+
+test("Interponerse permite a un token Grande ocupar el lado libre sin solapar al atacante", async () => {
+  const grid = {
+    size: 100, sizeX: 100, sizeY: 100, distance: 5,
+    getOffset: () => ({ i: 0, j: 0 }),
+    getAdjacentOffsets: () => [{ i: 1, j: 0 }],
+    getCenterPoint: offset => ({ x: 50 + offset.i * 100, y: 50 + offset.j * 100 }),
+    getTopLeftPoint: offset => ({ x: offset.i * 100, y: offset.j * 100 })
+  };
+  const amenaza = { x: 0, y: 0, width: 1, height: 1, uuid: "amenaza-grande-test" };
+  const tokenDoc = { x: -200, y: 0, width: 2, height: 2, uuid: "guardián-grande", elevation: 0 };
+  const ruta = [{ x: -200, y: 0, elevation: 0 }, { x: 100, y: 0, elevation: 0 }];
+  const placeable = {
+    document: tokenDoc,
+    findMovementPath: () => ({ promise: Promise.resolve(ruta) }),
+    measureMovementPath: () => ({ cost: 15, distance: 15 })
+  };
+  const posicion = await buscarPosicionInterponerse(tokenDoc, amenaza, {
+    grid, tokens: [placeable], movimiento: 20, token: placeable
+  });
+  assert.ok(posicion);
+  assert.equal(posicion.x, 100);
+  assert.equal(posicion.y, 0);
+  assert.equal(posicion.coste, 15);
 });

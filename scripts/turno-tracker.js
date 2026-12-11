@@ -61,6 +61,11 @@ export function separacionPies(a, b, gridPx = 100, gridPies = 5) {
 export function transicionDesenganchePendiente(pendiente) {
   return { conservarEstado: pendiente === true, consumirMarca: pendiente === true };
 }
+
+/** El movimiento normal solo se cobra en el turno activo; Interponerse también gasta movimiento fuera de turno. */
+export function movimientoDebeDescontarse(turnoActualId, combatienteId, { interponerse = false } = {}) {
+  return interponerse === true || (!!combatienteId && turnoActualId === combatienteId);
+}
 /** ¿Lo tiene al alcance? (alcance 5 ft = casillas adyacentes). */
 export const alAlcance = (sep, alcance = 5) => sep < Math.max(5, Number(alcance) || 5);
 /**
@@ -323,7 +328,7 @@ function revisarMovimiento(doc, destino, opciones = {}, medida = null) {
 const DESDE = new Map();
 async function contarMovimiento(doc, pies, medida = null) {
   const combat = combateActivo(), c = combatienteDe(combat, doc);
-  if (!c || combat.combatant?.id !== c.id || !pies) return;
+  if (!c || !movimientoDebeDescontarse(combat?.combatant?.id, c.id, { interponerse: medida?.interponerse === true }) || !pies) return;
   const arr = arrastrados(doc);
   const costo = costoReal({ distancia: pies, costo: medida?.cost ?? null, derribado: derribado(doc.actor), accion: medida?.accion ?? doc.movementAction,
     terrenoManual: doc.actor?.statuses?.has?.(TERRENO), arrastra: arr.some(a => a.cuesta) });
@@ -510,7 +515,8 @@ if (globalThis.Hooks) {
     const pies = Number(movement?.passed?.distance ?? movement?.passed?.cost) || 0, w = movement?.passed?.waypoints ?? [];
     const o = movement?.origin ?? {}, d = movement?.destination ?? {};
     contarMovimiento(doc, pies, { cost: movement?.passed?.cost, accion: w.at?.(-1)?.action ?? d.action ?? doc.movementAction,
-      dx: (Number(d.x) || 0) - (Number(o.x) || 0), dy: (Number(d.y) || 0) - (Number(o.y) || 0) }).catch(err => console.error(`${MOD} | movimiento`, err));
+      dx: (Number(d.x) || 0) - (Number(o.x) || 0), dy: (Number(d.y) || 0) - (Number(o.y) || 0),
+      interponerse: movement?.updateOptions?.ecosInterponerse === true }).catch(err => console.error(`${MOD} | movimiento`, err));
   });
   Hooks.on("updateToken", (doc, cambios, opciones) => {
     if (hayMove || !gmActivo() || !("x" in cambios || "y" in cambios) || opciones?.ecosArrastre) return;

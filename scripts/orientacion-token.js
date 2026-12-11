@@ -14,12 +14,13 @@ export function diferenciaAngular(a, b) { return ((normalizarAngulo(a) - normali
 export function bearingEntre(a, b) { return normalizarAngulo(Math.atan2(Number(b.y) - Number(a.y), Number(b.x) - Number(a.x)) * 180 / Math.PI); }
 export function rotacionHacia(a, b) { return normalizarAngulo(bearingEntre(a, b) - 90); }
 
-/** 0° de Foundry mira al sur. En hex: seis sectores iguales; en cuadrado: frente de 90°. */
+/** 0° de Foundry mira al sur. En cuadrado, frente/espalda abarcan 3 de 8 direcciones; en hex, 1 de 6. */
 export function zonaPorAngulo({ rotacion = 0, bearing = 90, hexagonal = false } = {}) {
   const delta = Math.abs(diferenciaAngular(bearing, normalizarAngulo(rotacion + 90)));
-  // En hexágonos: una dirección frontal, cuatro laterales y una trasera.
-  if (delta <= (hexagonal ? 30 : 45)) return "frente";
-  if (delta >= (hexagonal ? 150 : 135)) return "espalda";
+  // Hex: frente ±30°, espalda desde 150°. Cuadrado: frente ±67,5°, espalda desde 112,5°.
+  const semiancho = hexagonal ? 30 : 67.5;
+  if (delta <= semiancho) return "frente";
+  if (delta >= 180 - semiancho) return "espalda";
   return "flanco";
 }
 function centro(doc, grid = globalThis.canvas?.grid) {
@@ -98,43 +99,91 @@ export function movimientoLibreDe(actor, combat = globalThis.game?.combat) {
 const overlaps = (a, b) => a.x < b.x + b.w - 0.01 && a.x + a.w > b.x + 0.01 && a.y < b.y + b.h - 0.01 && a.y + a.h > b.y + 0.01;
 
 /** Busca una casilla vacía contigua al aliado usando los vecinos oficiales de la cuadrícula cuadrada o hexagonal. */
-export function buscarPosicionInterponerse(tokenDoc, aliadoDoc, { grid = globalThis.canvas?.grid,
-  tokens = globalThis.canvas?.tokens?.placeables ?? [], movimiento = Infinity } = {}) {
-  if (!tokenDoc || !aliadoDoc || !grid?.getOffset || !grid?.getAdjacentOffsets || !grid?.getCenterPoint) return null;
+/**
+ * Busca una casilla adyacente al atacante y calcula una ruta REAL del token.
+ * El pathfinder respeta muros; la medición incorpora costes de movimiento y regiones de Foundry.
+ */
+export async function buscarPosicionInterponerse(tokenDoc, amenazaDoc, {
+  grid = globalThis.canvas?.grid,
+  tokens = globalThis.canvas?.tokens?.placeables ?? [],
+  movimiento = Infinity,
+  token = null
+} = {}) {
+  if (!tokenDoc || !amenazaDoc || !grid?.getOffset || !grid?.getAdjacentOffsets || !grid?.getCenterPoint) return null;
+  const placeable = token ?? globalThis.canvas?.tokens?.get?.(tokenDoc.id)
+    ?? (tokens ?? []).find(t => (t.document ?? t)?.uuid === tokenDoc.uuid) ?? null;
   const sx = Number(grid.sizeX ?? grid.size) || 100, sy = Number(grid.sizeY ?? grid.size) || 100;
   const w = Math.max(1, Number(tokenDoc.width) || 1), h = Math.max(1, Number(tokenDoc.height) || 1);
-  const targetOffsets = aliadoDoc.getOccupiedGridSpaceOffsets?.() ?? [grid.getOffset(centro(aliadoDoc, grid))];
-  const occupiedKeys = new Set(targetOffsets.map(o => `${o.i}:${o.j}:${o.k ?? 0}`)), candidates = new Map();
-  for (const o of targetOffsets) for (const n of grid.getAdjacentOffsets(o) ?? []) {
-    const k = `${n.i}:${n.j}:${n.k ?? 0}`;
-    if (!occupiedKeys.has(k)) candidates.set(k, n);
+  const amenazaRect = {
+    x: Number(amenazaDoc.x), y: Number(amenazaDoc.y),
+    w: (Number(amenazaDoc.width) || 1) * sx, h: (Number(amenazaDoc.height) || 1) * sy
+  };
+  const targetOffsets = amenazaDoc.getOccupiedGridSpaceOffsets?.() ?? [grid.getOffset(centro(amenazaDoc, grid))];
+  const candidates = new Map();
+  for (const offset of targetOffsets) for (const neighbor of grid.getAdjacentOffsets(offset) ?? []) {
+    candidates.set(`${neighbor.i}:${neighbor.j}:${neighbor.k ?? 0}`, neighbor);
   }
-  const origin = centro(tokenDoc, grid), found = [];
+
+  const found = [];
   for (const offset of candidates.values()) {
-    const p = grid.getCenterPoint(offset), x = p.x - w * sx / 2, y = p.y - h * sy / 2;
+    const topLeft = grid.getTopLeftPoint?.(offset);
+    const center = topLeft ? null : grid.getCenterPoint(offset);
+    // Token.x/y anclan la esquina superior izquierda de su huella, no el centro de todo el token.
+    // Para tokens 2x2 o mayores, centrar su tamaño completo sobre una sola casilla provoca solapamientos falsos.
+    const x = Number(topLeft?.x ?? (Number(center.x) - sx / 2));
+    const y = Number(topLeft?.y ?? (Number(center.y) - sy / 2));
     const rect = { x, y, w: w * sx, h: h * sy };
-    const blocked = tokens.some(placeable => {
-      const d = placeable?.document ?? placeable;
-      if (!d || d.uuid === tokenDoc.uuid || d.uuid === aliadoDoc.uuid || d.hidden) return false;
-      return overlaps(rect, { x: Number(d.x), y: Number(d.y), w: (Number(d.width) || 1) * sx, h: (Number(d.height) || 1) * sy });
+
+    // Un token grande no puede ocupar la casilla del atacante ni la de otra criatura.
+    if (overlaps(rect, amenazaRect)) continue;
+    const blocked = (tokens ?? []).some(placeableToken => {
+      const doc = placeableToken?.document ?? placeableToken;
+      if (!doc || doc.uuid === tokenDoc.uuid || doc.hidden || placeableToken?.visible === false) return false;
+      return overlaps(rect, {
+        x: Number(doc.x), y: Number(doc.y),
+        w: (Number(doc.width) || 1) * sx, h: (Number(doc.height) || 1) * sy
+      });
     });
     if (blocked) continue;
-    let cost = NaN;
-    try {
-      const dest = { x: x + w * sx / 2, y: y + h * sy / 2 };
-      const measure = grid.measurePath?.([{ x: origin.x, y: origin.y }, dest]);
-      cost = Number(measure?.distance ?? measure?.cost);
-    } catch { /* fallback geométrico */ }
-    if (!Number.isFinite(cost)) {
-      const dest = { x: x + w * sx / 2, y: y + h * sy / 2 };
-      cost = Math.hypot(dest.x - origin.x, dest.y - origin.y) / Math.max(sx, sy) * (Number(grid.distance) || 5);
+
+    let route = null, cost = NaN;
+    if (placeable?.findMovementPath) {
+      try {
+        const job = placeable.findMovementPath(
+          [{ x, y, elevation: Number(tokenDoc.elevation) || 0 }],
+          { ignoreWalls: false, ignoreCost: false, history: false }
+        );
+        route = await job?.promise;
+      } catch { route = null; }
+      if (!Array.isArray(route) || !route.length) continue;
+      const last = route[route.length - 1];
+      // Foundry puede devolver rutas parciales cuando un muro bloquea el destino: se rechazan.
+      if (Math.abs(Number(last?.x) - x) > 0.5 || Math.abs(Number(last?.y) - y) > 0.5) continue;
+      try {
+        const pathWithTerrain = placeable.createTerrainMovementPath?.(route) ?? route;
+        const measurement = placeable.measureMovementPath?.(pathWithTerrain)
+          ?? tokenDoc.measureMovementPath?.(pathWithTerrain);
+        cost = Number(measurement?.cost ?? measurement?.distance);
+      } catch { cost = NaN; }
+    } else {
+      // Compatibilidad con pruebas y entornos sin pathfinder: solo mide el tramo directo.
+      const origin = centro(tokenDoc, grid), destination = { x: x + w * sx / 2, y: y + h * sy / 2 };
+      try {
+        const measurement = grid.measurePath?.([origin, destination]);
+        cost = Number(measurement?.cost ?? measurement?.distance);
+      } catch { cost = NaN; }
+      if (!Number.isFinite(cost)) {
+        cost = Math.hypot(destination.x - origin.x, destination.y - origin.y)
+          / Math.max(sx, sy) * (Number(grid.distance) || 5);
+      }
+      route = [{ x, y, elevation: Number(tokenDoc.elevation) || 0 }];
     }
-    if (cost <= Number(movimiento) + 0.01) found.push({ x, y, coste: cost, offset });
+    if (!Number.isFinite(cost) || cost < 0 || cost > Number(movimiento) + 0.01) continue;
+    found.push({ x, y, coste: cost, offset, ruta: route });
   }
   found.sort((a, b) => a.coste - b.coste);
   return found[0] ?? null;
 }
-
 function dibujar(token) {
   try {
     const enabled = game.settings.get(MOD, "orientacionCombate") !== false
@@ -164,7 +213,7 @@ function dibujar(token) {
     const cx = token.x + token.w / 2, cy = token.y + token.h / 2;
     const r = Math.min(token.w, token.h) / 2 + 3;
     const hex = !!(canvas.grid?.isHexagonal || canvas.grid?.grid?.isHexagonal);
-    const half = (hex ? 30 : 45) * Math.PI / 180;
+    const half = (hex ? 30 : 67.5) * Math.PI / 180;
     const front = (90 + (Number(token.document.rotation) || 0)) * Math.PI / 180;
     g.clear();
     const arc = (a, b, color, alpha) => {
@@ -254,12 +303,15 @@ function aliadosCercanos(actor) {
     && tokensAdyacentes(token, t));
 }
 function amenazasDeAliado(aliado, tokenFuente) {
+  const combat = combateActivo();
+  if (!combat) return [];
   return actoresEnEscena().filter(t => t !== aliado && t !== tokenFuente && t.actor
+    && combatanteActor(combat, t.actor)
     && !mismoBando(t, aliado) && !t.actor.statuses?.has?.("dead")
     && !t.actor.statuses?.has?.("incapacitated")
     && tokensAdyacentes(t, aliado));
 }
-function opcionesInterponerse(actor) {
+async function opcionesInterponerse(actor) {
   const combat = combateActivo(), c = combatanteActor(combat, actor);
   const token = tokenActor(actor);
   if (!combat || !c || !token) return [];
@@ -270,10 +322,11 @@ function opcionesInterponerse(actor) {
   const opciones = [];
   for (const aliado of aliadosCercanos(actor)) {
     for (const amenaza of amenazasDeAliado(aliado, token)) {
-      const destino = buscarPosicionInterponerse(getDoc(token), getDoc(amenaza), {
+      const destino = await buscarPosicionInterponerse(getDoc(token), getDoc(amenaza), {
         grid: canvas.grid,
         tokens: canvas.tokens.placeables,
-        movimiento: disponible
+        movimiento: disponible,
+        token
       });
       if (destino) opciones.push({ aliado, amenaza, destino });
     }
@@ -286,10 +339,13 @@ function tokenRect(token) {
   return { x: Number(d.x), y: Number(d.y), w: (Number(d.width) || 1) * sx, h: (Number(d.height) || 1) * sy };
 }
 function enemigosQuePuedenAtacarOportunidad(tokenFuente) {
-  return actoresEnEscena().filter(t => t !== tokenFuente && t.actor && !mismoBando(t, tokenFuente)
+  const combat = combateActivo();
+  if (!combat) return [];
+  return actoresEnEscena().filter(t => t !== tokenFuente && t.actor && combatanteActor(combat, t.actor)
+    && !mismoBando(t, tokenFuente)
     && !t.actor.statuses?.has?.("dead") && !t.actor.statuses?.has?.("incapacitated")
     && !t.actor.statuses?.has?.("acechado")).map(t => {
-      const combat = combateActivo(), c = combatanteActor(combat, t.actor);
+      const c = combatanteActor(combat, t.actor);
       const turno = c ? datosTurno(combat, c.id) ?? turnoVacio(combat.round, combat.turn) : null;
       return { id: t.id, nombre: t.document?.name ?? t.name, rect: tokenRect(t),
         alcance: Number(t.actor.getFlag?.(MOD, "alcance")) || 5,
@@ -352,7 +408,7 @@ function solicitarAlDM(op, fuente, objetivo, extra = {}) {
   return true;
 }
 async function resolverInterponerse(activity) {
-  const actor = activity.actor, opciones = opcionesInterponerse(actor);
+  const actor = activity.actor, opciones = await opcionesInterponerse(actor);
   if (!opciones.length) {
     ui.notifications?.warn?.("No queda movimiento suficiente para llegar a una casilla libre junto a quien amenaza a un aliado.");
     await reembolsarReaccion(actor);
@@ -380,8 +436,8 @@ async function resolverInterponerse(activity) {
   if (!token || !c) { await reembolsarReaccion(actor); return; }
   const turno = datosTurno(combat, c.id) ?? turnoVacio(combat.round, combat.turn);
   const disponible = movimientoRestante(turno, Number(actor.system?.attributes?.movement?.walk) || 0);
-  const destino = buscarPosicionInterponerse(getDoc(token), getDoc(seleccionado.amenaza), {
-    grid: canvas.grid, tokens: canvas.tokens.placeables, movimiento: disponible
+  const destino = await buscarPosicionInterponerse(getDoc(token), getDoc(seleccionado.amenaza), {
+    grid: canvas.grid, tokens: canvas.tokens.placeables, movimiento: disponible, token
   });
   if (!destino || destino.coste > disponible + 0.01) {
     ui.notifications?.warn?.("Tu movimiento cambió y ya no alcanza para interponerte.");
@@ -401,11 +457,23 @@ async function resolverInterponerse(activity) {
       });
       game.modules.get(MOD)?.api?.pedirAtaqueOportunidad?.(oportunidades.map(e => e.id).filter(Boolean), getDoc(token).uuid);
     }
-    await getDoc(token).update({ x: destino.x, y: destino.y }, {
-      ecosMovOk: true, ecosArrastre: true, ecosInterponerse: true
-    });
-    // updateToken se marca como movimiento asistido; aquí se descuenta exactamente una vez.
-    await cambiarTurno(c.id, { op: "mover", pies: destino.coste });
+    const doc = getDoc(token);
+    if (typeof doc.move === "function" && Array.isArray(destino.ruta) && destino.ruta.length) {
+      const movido = await doc.move(destino.ruta, {
+        autoRotate: false,
+        showRuler: false,
+        method: "api",
+        pan: false,
+        ecosMovOk: true,
+        ecosInterponerse: true,
+        constrainOptions: { ignoreWalls: false, ignoreCost: false }
+      });
+      if (!movido) throw new Error("Foundry interrumpió o impidió la ruta hacia el atacante.");
+      // moveToken pasa ecosInterponerse al rastreador para cobrar este movimiento aunque sea fuera de turno.
+    } else {
+      await doc.update({ x: destino.x, y: destino.y }, { ecosMovOk: true, ecosArrastre: true, ecosInterponerse: true });
+      await cambiarTurno(c.id, { op: "mover", pies: destino.coste });
+    }
     const protegido = await aplicarProteccion(seleccionado.aliado.actor, actor);
     if (!protegido) solicitarAlDM("protegerAliado", actor, seleccionado.aliado.actor);
     await ChatMessage.create({
@@ -514,9 +582,16 @@ function validarActividadOrientacion(activity) {
   if (!["Interponerse", "Cubrir la retirada", "Cambiar objetivo fijado"].includes(action)) return;
   if (!activity?.item?.flags?.[MOD]?.accionComun) return;
   if (!reaccionDisponible(activity.actor)) return false;
-  if (action === "Interponerse" && !opcionesInterponerse(activity.actor).length) {
-    ui.notifications?.warn?.("No tienes movimiento suficiente para alcanzar a quien amenaza a un aliado.");
-    return false;
+  if (action === "Interponerse") {
+    const combat = combateActivo(), combatant = combatanteActor(combat, activity.actor);
+    const turno = combatant ? datosTurno(combat, combatant.id) ?? turnoVacio(combat.round, combat.turn) : null;
+    const velocidad = Number(activity.actor.system?.attributes?.movement?.walk) || 0;
+    const token = tokenActor(activity.actor);
+    const hayAmenaza = token && aliadosCercanos(activity.actor).some(a => amenazasDeAliado(a, token).length);
+    if (!combatant || movimientoRestante(turno, velocidad) <= 0 || !hayAmenaza) {
+      ui.notifications?.warn?.("Necesitas movimiento y un aliado adyacente amenazado por una criatura del combate.");
+      return false;
+    }
   }
   if (action === "Cubrir la retirada" && !aliadosCercanos(activity.actor).length) {
     ui.notifications?.warn?.("Necesitas un aliado a 5 ft para cubrir su retirada.");
@@ -703,46 +778,50 @@ function instalar() {
     }
   });
 
-  Hooks.on("updateCombat", (combat, cambios) => {
+  Hooks.on("updateCombat", async (combat, cambios) => {
     if (!("turn" in cambios || "round" in cambios) || !combat.started) return;
     const actual = combat.combatant;
+    let doc = null;
     if (actual) {
       const token = actual.token?.object ?? tokenDeActor(actual.actor, combat);
-      const doc = getDoc(token);
+      doc = getDoc(token);
       const fijo = doc?.getFlag?.(MOD, "objetivoFijadoTurno");
-      if (fijo?.combatantId === actual.id) {
-        doc.unsetFlag(MOD, "objetivoFijadoTurno").catch(() => null);
-        doc.unsetFlag(MOD, "objetivoFijado").catch(() => null);
+      if (fijo?.combatantId === actual.id && doc) {
+        // Evita que una limpieza asíncrona borre la nueva marca del turno recién iniciado.
+        await doc.unsetFlag(MOD, "objetivoFijadoTurno").catch(() => null);
+        await doc.unsetFlag(MOD, "objetivoFijado").catch(() => null);
       }
 
-      // Si el jugador ya tenía un único blanco marcado al comenzar su turno,
-      // ese blanco pasa a ser el objetivo fijado de este turno. No depende de
-      // que vuelva a pulsar T sobre el mismo token (lo que no dispara targetToken).
+      // Si ya había exactamente un blanco marcado, se adopta como objetivo de este turno.
       if (doc && puedeFijarObjetivoLocal(actual.actor, game.user)) {
-        const marcado = objetivoUnico();
-        const marcadoDoc = getDoc(marcado);
+        const marcadoDoc = getDoc(objetivoUnico());
         if (marcadoDoc?.uuid && marcadoDoc.uuid !== doc.uuid) {
-          fijarObjetivo(doc, marcadoDoc, { combat, combatant: actual })
+          await fijarObjetivo(doc, marcadoDoc, { combat, combatant: actual })
             .catch(error => console.warn(`${MOD} | fijar objetivo al iniciar turno`, error));
         }
       }
+    }
 
-      // La protección nueva expira al empezar el siguiente turno del aliado.
-      for (const actor of game.actors ?? []) for (const effect of actor.effects ?? []) {
-        const marca = effect.getFlag?.(MOD, "orientacionProtegido");
-        if (marca?.combatId === combat.id && marca?.expiresCombatantId === actual.id) {
-          effect.delete().catch(() => null);
-        }
+    // Incluir Actors sintéticos de tokens no vinculados al expirar la protección.
+    const actores = new Set([
+      ...(game.actors ?? []),
+      ...(combat.combatants ?? []).map(c => c.actor).filter(Boolean)
+    ]);
+    for (const actor of actores) for (const effect of actor.effects ?? []) {
+      const marca = effect.getFlag?.(MOD, "orientacionProtegido");
+      if (marca?.combatId === combat.id && marca?.expiresCombatantId === actual?.id) {
+        await effect.delete().catch(() => null);
       }
     }
-    // Los efectos heredados de cobertura siguen expirando al terminar el turno marcado en su flag.
+
     const previousId = combat.previous?.combatantId;
-    if (previousId) for (const actor of game.actors ?? []) for (const effect of actor.effects ?? []) {
+    if (previousId) for (const actor of actores) for (const effect of actor.effects ?? []) {
       if (effect.getFlag?.(MOD, "desapareceAlTerminarTurnoObjetivo")
-        && effect.getFlag?.(MOD, "turnCombatantId") === previousId) effect.delete().catch(() => null);
+        && effect.getFlag?.(MOD, "turnCombatantId") === previousId) {
+        await effect.delete().catch(() => null);
+      }
     }
   });
-
   Hooks.once("ready", () => {
     game.socket?.on?.(`module.${MOD}`, data => {
       if (data?.orientacionCombate) manejarSolicitudDM(data);
