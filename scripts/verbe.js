@@ -12,6 +12,7 @@
 import { VERSION_PROGRESION, NIVEL_GRADO, limiteEscalado, accesoObtencion, permisoCuota, cuotasPoder, pisoCosto, limiteDadosExtra, requisitoDote, validarConcentraciones, accionesVerbePorTurno, permisoTurno, gradoReplicas, permiteDosOceanos } from "./verbe-progression.js";
 import { abrirReliquias } from "./relics.js";
 import { actoresPresentes } from './mesa-actores.js';
+import { fichaDnd6 } from './mesa-core.js';
 import { prepararRecibo, registrarPaso } from "./mesa-resolucion.js";
 import {avanceTexto,efectoHTML,textoClaro,resolucionTexto,duracionTexto,referenciaHTML,glosarioHTML,escTexto,tablaSangreHTML,huellaTexto,queEsTexto,fichaLecturaHTML} from "./verbe-reading.js";
 import {datosTarjeta,tarjetaHTML as tarjetaAccionHTML,frases} from "./accion-estandar.js";
@@ -1410,6 +1411,11 @@ export async function refrescar(actor) {
 export async function guardar(actor, cambios, otrosCambios = {}) {
   const e = foundry.utils.mergeObject(foundry.utils.deepClone(estado(actor) ?? {}), cambios, { inplace: false });
   await actor.update({ ...otrosCambios, [`flags.${MOD}.${F}`]: e });
+  // Recalcula efectos hereditarios al variar sangre, fuerza o dotes: los efectos
+  // del linaje anterior no permanecen pegados a la ficha tras la decisión del DM.
+  if (["linaje", "fuerza", "dotes", "nivel"].some(k => Object.hasOwn(cambios, k))) {
+    await asegurarAEDotes(actor);
+  }
   return e;
 }
 
@@ -1733,7 +1739,18 @@ async function asegurarRasgos(actor) {
 
 /** Lo que las dotes suman a la hoja (CA, ataques, velocidad...), en un solo efecto del actor. */
 export async function asegurarAEDotes(actor) {
-  const changes = efectosDotes(actor).flatMap(ef => (ef.ae ?? []).map(([key, mode, value]) => ({ key, mode, value })));
+  const cambiosDotes = efectosDotes(actor).flatMap(ef => [
+    ...(ef.ae ?? []).map(([key, mode, value]) => ({ key, mode, value })),
+    ...(ef.vueloIgualCaminar ? [{
+      // dnd5e 5.x usa movement.fly / @attributes.movement.walk;
+      // dnd5e 6.x usa movement.speeds.fly / @attributes.movement.speed.
+      // Upgrade conserva una velocidad de vuelo mayor que ya provenga de otra fuente.
+      key: fichaDnd6(actor) ? "system.attributes.movement.speeds.fly" : "system.attributes.movement.fly",
+      mode: 4,
+      value: fichaDnd6(actor) ? "@attributes.movement.speed" : "@attributes.movement.walk"
+    }] : [])
+  ]);
+  const changes = cambiosDotes;
   const pesada = actor.items.some(i => i.system?.equipped && (i.system?.armor?.type === "heavy" || i.system?.type?.value === "heavy"));
   if (rangoDon(actor, "cuerpo") >= 2 && !pesada) changes.push(
     { key: "system.attributes.ac.bonus", mode: 2, value: "+ 1" },
