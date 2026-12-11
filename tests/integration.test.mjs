@@ -71,6 +71,37 @@ test('ningún corazón se compra sin su naturaleza, ni por aprobación obsoleta'
   assert.equal(V.estado(a).gastados, 0);
   assert.ok(!V.estado(a).dotes.includes('corazon-fuego'));
 });
+
+test('un legado de sangre no se cobra ni concede al jugador antes de la aprobación expresa del DM', async () => {
+  const id = 'legado-thalos-marca';
+  const a = new MockActor(5, { linaje: 'thalos', fuerza: 'rastro', linajeVisible: true });
+  const permiso = V.cumpleReqDote(a, dote(id));
+  assert.equal(permiso.ok, true);
+  assert.equal(permiso.pideDM, true);
+
+  game.user = game.users.get('player');
+  let enviado = null;
+  game.socket = { emit: (canal, datos) => { enviado = { canal, datos }; } };
+  await V.comprarDote(a, id);
+
+  assert.equal(V.estado(a).dotes.includes(id), false, 'no la concede directamente el cliente');
+  assert.equal(V.estado(a).gastados, 0, 'no cobra Trazos antes de la aprobación');
+  assert.equal(enviado?.canal, 'module.ecos-frontera');
+  assert.equal(enviado?.datos?.accion, 'capaVPedir');
+  assert.equal(enviado?.datos?.tipo, 'dote');
+  assert.deepEqual(enviado?.datos?.datos, { id });
+
+  await V._prueba.manejar(enviado.datos);
+  const pendiente = settings.get('capaVPendientes');
+  assert.equal(pendiente.length, 1);
+  assert.equal(pendiente[0].actorId, a.id);
+
+  game.user = game.users.get('gm');
+  assert.equal(await V.aprobar(pendiente[0].id, true), true);
+  assert.ok(V.estado(a).dotes.includes(id), 'el DM sí concede el legado al aprobarlo');
+  assert.equal(V.estado(a).gastados, 1);
+});
+
 test('los requisitos de Mirada, herencia y Cerrojo son efectivos', () => {
   const a = new MockActor(20);
   for (const id of ['injerto-aceptado','parpado-firme','sangre-callada','cerrojo-temprano','maestro-tecnica']) {
