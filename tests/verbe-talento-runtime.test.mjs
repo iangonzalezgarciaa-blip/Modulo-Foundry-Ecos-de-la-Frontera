@@ -25,6 +25,8 @@ test("el talento cero bloquea técnicas y rangos, también en ramas hereditarias
   assert.match(sangre.motivo, /Sangre es 0\/20/);
 
   assert.equal(await V.subirRango(a, "cuerpo"), false);
+  assert.equal(await V.ajustar(a, "rango", 2, "cuerpo"), false,
+    "ni siquiera la corrección manual del DM puede aumentar un rango bloqueado por talento 0");
   assert.equal(V.rangoDe(a, "cuerpo"), 1, "el rango no avanza");
 });
 
@@ -83,3 +85,47 @@ test("todas las técnicas de Cuerpo del catálogo tienen atributo explícito o e
     assert.ok(["str", "dex", "con", "strDex"].includes(caracteristicaTecnicaCuerpo(t)), t.id);
   }
 });
+
+test("el talento cero cierra una rama previamente abierta y detiene estudios que ya estaban pagados", async () => {
+  const talentos = normalizarTalentos({ forma: 10, cuerpo: 0 });
+  const estudio = {
+    id: "cuerpo-codazo", g: 1, unidad: "dias", exitos: 3, cd: 13,
+    progreso: 1, dias: 1, trazos: 1
+  };
+  const a = new MockActor(20, {
+    etapa: 4, principal: "forma", ordenRamas: ["forma", "cuerpo"],
+    abiertas: ["cuerpo"], rangos: { forma: 5, cuerpo: 1 },
+    talentos, estudios: { "cuerpo-codazo": estudio }
+  });
+
+  assert.equal(V.ramaAbierta(a, "cuerpo"), false,
+    "un acceso anterior no puede anular el talento 0");
+  assert.equal(V.requisitos(a, tec("cuerpo-codazo")).ok, false,
+    "no puede seguir aprendiendo una técnica de la rama");
+  assert.equal(await V.practicarEstudio(a, "cuerpo-codazo"), false,
+    "no puede avanzar en un estudio que quedó bloqueado");
+  assert.equal(await V.aprenderYa(a, "cuerpo-codazo"), false,
+    "el botón de finalización del DM tampoco debe saltarse el talento 0");
+  assert.deepEqual(a.getFlag("ecos-frontera", "verbe").estudios["cuerpo-codazo"], estudio,
+    "el estudio pagado no se borra ni se modifica automáticamente");
+});
+
+
+test("el panel de ramas enseña las trece puntuaciones y deja claro el bloqueo", async () => {
+  const talentos = normalizarTalentos({ forma: 10, cuerpo: 0, sangre: 0, vasija: 20 });
+  const a = new MockActor(20, {
+    etapa: 4, principal: "forma", ordenRamas: ["forma"],
+    rangos: { forma: 5, cuerpo: 1 }, abiertas: ["cuerpo"], talentos
+  });
+  const panel = new V.PanelVerbe(a);
+  panel.pestana = "ramas";
+  const html = await panel._renderHTML();
+  for (const nombre of ["Forma", "Velo", "Cuerpo", "Sello", "Hilo", "Quietud", "Rastro", "Umbral", "Mirada", "Pacto", "Pulso", "Sangre", "Vasija"]) {
+    assert.ok(html.includes(nombre), `el panel de ramas omite ${nombre}`);
+  }
+  assert.match(html, /Talento <b>0\/20<\/b>/);
+  assert.match(html, /Bloqueada por talento 0/);
+  assert.match(html, /No puedes abrirla, aprender técnicas nuevas ni progresar/i);
+  assert.doesNotMatch(html, /data-action="rango" data-rama="cuerpo"/);
+});
+

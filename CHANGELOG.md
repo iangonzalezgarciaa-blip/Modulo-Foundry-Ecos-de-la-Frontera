@@ -1,3 +1,10 @@
+## 3.92.52 — 2026-12-11
+
+- **Bloqueo íntegro por talento 0:** una rama con talento 0 deja de contar como abierta aunque el personaje ya la hubiera desbloqueado; no permite aprender, abrir, subir rangos ni terminar estudios anteriores.
+- **Práctica pagada protegida:** una técnica cuyo talento pase a 0 no puede seguir practicándose ni darse por aprendida por el DM. El estudio pagado se conserva sin borrarlo ni modificar sus Trazos.
+- **Corrección DM protegida:** el DM puede reducir o retirar un rango, pero no elevarlo por encima del que tiene una rama cuyo talento es 0; tampoco puede asignarla como rama principal.
+- **Pestaña Ramas:** muestra el talento de cada especialidad y explica cuándo queda bloqueada por talento 0.
+
 ## 3.92.51 — 2026-12-11
 
 - **Dados de PG guardados:** repetir un resultado numérico de subida de nivel cuesta 1 Moneda Antigua. La moneda se devuelve si la tirada o el guardado no se completan; la repetición conserva el resultado original ante error.
