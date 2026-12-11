@@ -1,5 +1,7 @@
 ## 3.92.30 — 2026-12-11
 
+- Refuerza la validez de prerrequisitos entre feats D&D (sin autorreferencias, ciclos, duplicados ni saltos de nivel); conserva la auditoría estática del bloque Novato 31–40 con límites de automatización explícitos.
+
 - Añade 30 feats originales de habilidad D&D 5e (etapa 2): Acrobacias, Atletismo, Supervivencia, Naturaleza, Trato con animales, Medicina, Historia, Investigación, Percepción y habilidades sociales. El selector comprueba requisitos de kit y prerrequisitos entre feats.
 
 ## 3.92.29 — 2026-12-11
