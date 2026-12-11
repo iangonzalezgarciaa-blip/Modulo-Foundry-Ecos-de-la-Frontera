@@ -76,7 +76,7 @@ test('3.14: lo que ya es de D&D se resuelve como en el Manual y lo de Ecos usa l
 });
 
 test('3.85 · crecen solo las acciones adicionales y las reacciones, con efectos enlazados', () => {
-  assert.equal(VERSION_ACCIONES, 11);
+  assert.equal(VERSION_ACCIONES, 12);
   assert.equal(ACCIONES_PLANAS.filter(a => a.act === 'bonus').length, 8);
   assert.equal(ACCIONES_PLANAS.filter(a => a.act === 'reaction').length, 13);
   const ids = ['preparar-esfuerzo', 'guardia-cerrada', 'vigilar-flanco', 'desviar-proyectil', 'aferrar-arma', 'mantener-concentracion', 'instinto-protector'];
@@ -97,52 +97,56 @@ test('3.81 · el repertorio universal sube de versión para migrar también las 
   assert.equal(VERSION_ACCIONES, 11);
 });
 
-test('3.94 · Luchador titánico amplía las maniobras en la ficha y migra hojas antiguas', () => {
-  const crearActor = (atletismo, withFeat = true) => ({
+test('3.94 · compatibilidad de Titan Wrestler heredado: solo Grapple y Shove', () => {
+  const crearActor = (ath, withFeat = true) => ({
     items: withFeat ? [{
       type: 'feat',
       flags: { 'ecos-frontera': { pf2e: { id: ID_LUCHADOR_TITANICO_PF2E } } }
     }] : [],
-    system: { skills: { ath: { value: atletismo } }, traits: { size: 'med' } }
+    system: { skills: { ath: { value: ath } }, traits: { size: 'med' } }
   });
-  const entrenado = crearActor(1);
-  const items = planAcciones([], {}, entrenado).crear;
+  const legado = crearActor(1);
+  const items = planAcciones([], {}, legado).crear;
   const fuerza = items.find(item => item.flags['ecos-frontera'].accionComun.id === 'str');
-  const presa = Object.values(fuerza.system.activities).find(activity => activity.name === 'Presa');
-  const derribar = Object.values(fuerza.system.activities).find(activity => activity.name === 'Empujón: derribar');
-  assert.match(presa.description.chatFlavor, /dos categorías de tamaño mayor/);
-  assert.match(derribar.description.chatFlavor, /dos categorías de tamaño mayor/);
-  const desarmar = items.find(item => item.flags['ecos-frontera'].accionComun.id === 'dex');
-  const actividadDesarmar = Object.values(desarmar.system.activities).find(activity => activity.name === 'Desarmar');
-  assert.match(actividadDesarmar.description.chatFlavor, /dos categorías de tamaño mayor/);
-  assert.equal(objetivoCumpleTamanoManiobra(entrenado, { system: { traits: { size: 'huge' } } }, 'desarmar'), true);
-  assert.equal(objetivoCumpleTamanoManiobra(crearActor(2, false), { system: { traits: { size: 'huge' } } }, 'desarmar'), false);
-  assert.equal(objetivoCumpleTamanoManiobra(entrenado, { system: { traits: { size: 'grg' } } }, 'presa'), false);
-  assert.equal(objetivoCumpleTamanoManiobra(entrenado, { system: { traits: { size: 'huge' } } }, 'parlamentar'), true,
-    'otras acciones no quedan bloqueadas por Titan Wrestler');
-  assert.match(fuerza.system.description.value, /Luchador titánico/);
-  assert.equal(fuerza.flags['ecos-frontera'].accionComun.tamanoManiobra, 2);
+  const actividad = nombre => Object.values(fuerza.system.activities).find(a => a.name === nombre);
+  assert.match(actividad('Presa').description.chatFlavor, /dos categorías de tamaño mayor/);
+  assert.match(actividad('Empujón: derribar').description.chatFlavor, /dos categorías de tamaño mayor/);
+  assert.match(actividad('Empujón: apartar').description.chatFlavor, /dos categorías de tamaño mayor/);
+
+  const destreza = items.find(item => item.flags['ecos-frontera'].accionComun.id === 'dex');
+  assert.match(Object.values(destreza.system.activities).find(a => a.name === 'Desarmar').description.chatFlavor,
+    /no sea más de una categoría de tamaño mayor/);
+  assert.match(Object.values(destreza.system.activities).find(a => a.name === 'Zancadilla').description.chatFlavor,
+    /no sea más de una categoría de tamaño mayor/);
+
+  const enorme = { system: { traits: { size: 'huge' } } };
+  const gargantuesco = { system: { traits: { size: 'grg' } } };
+  assert.equal(objetivoCumpleTamanoManiobra(legado, enorme, 'presa'), true);
+  assert.equal(objetivoCumpleTamanoManiobra(legado, enorme, 'derribar'), true);
+  assert.equal(objetivoCumpleTamanoManiobra(legado, enorme, 'apartar'), true);
+  assert.equal(objetivoCumpleTamanoManiobra(legado, gargantuesco, 'presa'), false);
+  assert.equal(objetivoCumpleTamanoManiobra(legado, enorme, 'desarmar'), true);
+  assert.equal(objetivoCumpleTamanoManiobra(legado, enorme, 'zancadilla'), true);
 
   const experto = crearActor(2);
-  const expertos = planAcciones([], {}, experto).crear;
-  const fuerzaExperta = expertos.find(item => item.flags['ecos-frontera'].accionComun.id === 'str');
-  assert.match(Object.values(fuerzaExperta.system.activities).find(activity => activity.name === 'Presa').description.chatFlavor,
+  const fuerzaExperta = planAcciones([], {}, experto).crear.find(item => item.flags['ecos-frontera'].accionComun.id === 'str');
+  assert.match(Object.values(fuerzaExperta.system.activities).find(a => a.name === 'Presa').description.chatFlavor,
     /tres categorías de tamaño mayor/);
-  assert.equal(fuerzaExperta.flags['ecos-frontera'].accionComun.tamanoManiobra, 3);
+  assert.equal(objetivoCumpleTamanoManiobra(experto, gargantuesco, 'apartar'), true);
 
   const normal = crearActor(2, false);
-  const accionesNormales = planAcciones([], {}, normal).crear;
-  const fuerzaNormal = accionesNormales.find(item => item.flags['ecos-frontera'].accionComun.id === 'str');
-  assert.match(Object.values(fuerzaNormal.system.activities).find(activity => activity.name === 'Presa').description.chatFlavor,
-    /una categoría de tamaño mayor/);
-  assert.equal(fuerzaNormal.flags['ecos-frontera'].accionComun.tamanoManiobra, 1);
+  const fuerzaNormal = planAcciones([], {}, normal).crear.find(item => item.flags['ecos-frontera'].accionComun.id === 'str');
+  assert.match(Object.values(fuerzaNormal.system.activities).find(a => a.name === 'Presa').description.chatFlavor,
+    /no sea más de una categoría de tamaño mayor/);
+  assert.equal(objetivoCumpleTamanoManiobra(normal, enorme, 'presa'), false);
 
   const vieja = items.map(item => ({
     ...item,
     flags: { 'ecos-frontera': { accionComun: { ...item.flags['ecos-frontera'].accionComun, v: 10, tamanoManiobra: 1 } } }
   }));
-  const migrada = planAcciones(vieja, {}, entrenado);
-  assert.equal(migrada.actualizar.length, 7, 'migra el golpe sin armas y los seis rasgos con la nueva versión');
+  const migrada = planAcciones(vieja, {}, legado);
+  assert.equal(migrada.actualizar.length, 7, 'migra los seis rasgos y el golpe sin armas');
+  assert.equal(VERSION_ACCIONES, 12);
 });
 
 
