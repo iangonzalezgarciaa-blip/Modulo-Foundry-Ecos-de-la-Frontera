@@ -1,3 +1,6 @@
+## 3.92.42 — 2026-12-11
+
+- Actualización automática de Ecos desde main (9bbc982): feat(bloodlines): expose active lineage benefits to combat hooks. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.41 — 2026-12-11
 
 - Actualización automática de Ecos desde main (0e88360): Merge pull request #101: audit Kekkei and Mokuton bloodlines. Consulta los commits incluidos para el detalle de los cambios.
