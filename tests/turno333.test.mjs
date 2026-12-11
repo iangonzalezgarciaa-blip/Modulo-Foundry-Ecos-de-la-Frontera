@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { turnoVacio, movimientoRestante, costoTramo, separacionPies, alAlcance, provocaOportunidad, tipoActivacion, DESENGANCHE_ADICIONAL, actualizarMapaTurnos, opcionesIniciativa, DOTE_INICIATIVA_ORUN, transicionDesenganchePendiente } from '../scripts/turno-tracker.js';
+import { turnoVacio, movimientoRestante, costoTramo, separacionPies, alAlcance, provocaOportunidad, tipoActivacion, DESENGANCHE_ADICIONAL, actualizarMapaTurnos, opcionesIniciativa, DOTE_INICIATIVA_ORUN, transicionDesenganchePendiente, movimientoDebeDescontarse } from '../scripts/turno-tracker.js';
 
 const r = (cx, cy, n = 1) => ({ x: cx * 100, y: cy * 100, w: 100 * n, h: 100 * n });
 test('3.33 · el movimiento se descuenta y Correr suma la velocidad', () => {
@@ -76,4 +76,12 @@ test('3.94 · Un latido antes da ventaja hereditaria y respeta la cancelación n
 test('3.95 · el Desenganche concedido antes del turno del aliado permanece y se consume al comenzar ese turno', () => {
   assert.deepEqual(transicionDesenganchePendiente(true), { conservarEstado: true, consumirMarca: true });
   assert.deepEqual(transicionDesenganchePendiente(false), { conservarEstado: false, consumirMarca: false });
+});
+
+
+test('3.96 · Interponerse descuenta movimiento aunque no sea el turno del combatiente', () => {
+  assert.equal(movimientoDebeDescontarse('combatiente-activo', 'combatiente-activo'), true);
+  assert.equal(movimientoDebeDescontarse('combatiente-activo', 'combatiente-reaccion'), false);
+  assert.equal(movimientoDebeDescontarse('combatiente-activo', 'combatiente-reaccion', { interponerse: true }), true);
+  assert.equal(movimientoDebeDescontarse(null, 'combatiente-reaccion', { interponerse: true }), true);
 });
