@@ -32,7 +32,9 @@ const DND5E_ORIGINALES_POR_PF2E = Object.freeze({
   "WC4xLBGmBsdOdHWu": "herbolaria-de-campana",
   "wYerMk6F1RZb0Fwt": "primeros-auxilios-tacticos",
   "dNH8OHEvx3vI9NBQ": "desvio-instintivo",
-  "ahyQpMVDIqhvXkQ4": "susurros-de-la-hojarasca"
+  "ahyQpMVDIqhvXkQ4": "susurros-de-la-hojarasca",
+  "3ZerjLH8ls3JT6cD": "resistencia-antitoxica",
+  "KxaYlC50zzHysJj8": "presa-de-coloso"
 });
 
 /**
@@ -40,6 +42,14 @@ const DND5E_ORIGINALES_POR_PF2E = Object.freeze({
  * que perdieron las banderas del importador, por su nombre/identifier exacto.
  * No usa coincidencias parciales para evitar conceder dotes por texto parecido.
  */
+/** Reconoce únicamente feats originales de Ecos; nunca infiere identidad por el nombre visible. */
+export function tieneDoteOriginal(actor, id) {
+  if (!actor || !id) return false;
+  return itemsDe(actor).some(item => item?.type === "feat"
+    && (item.flags?.[MOD]?.doteOriginal?.id
+      ?? item.getFlag?.(MOD, "doteOriginal")?.id) === id);
+}
+
 export function tieneDotePF2e(actor, id) {
   if (!actor || !id) return false;
   const alias = new Set((ALIAS_DOTES_PF2E[id] ?? []).map(normalizarNombreDote));
@@ -130,33 +140,58 @@ export function puedeUsarMedicinaBatalla(actor) {
     && Number(actor?.system?.skills?.med?.value) >= 1;
 }
 
-/** Robust Recovery requiere Pericia en Medicina en la adaptación D&D. */
+/** Protocolo antitóxico solo se activa con el feat original y Medicina entrenada. */
+export function puedeUsarProtocoloAntitoxico(actor) {
+  return tieneDoteOriginal(actor, "protocolo-antitoxico")
+    && Number(actor?.system?.skills?.med?.value) >= 1;
+}
+
+/** Resistencia antitóxica: el feat nuevo exige el protocolo base; el ID heredado se conserva para migraciones. */
+export function puedeUsarResistenciaAntitoxica(actor) {
+  const medicinaExperta = Number(actor?.system?.skills?.med?.value) >= 2;
+  if (!medicinaExperta) return false;
+  if (tieneDoteOriginal(actor, "resistencia-antitoxica")) {
+    return tieneDoteOriginal(actor, "protocolo-antitoxico");
+  }
+  return tieneDotePF2e(actor, ID_RECUPERACION_ROBUSTA_PF2E);
+}
+
+/** Alias de compatibilidad para llamadas antiguas del motor de venenos. */
 export function puedeUsarRecuperacionRobusta(actor) {
-  return tieneDotePF2e(actor, ID_RECUPERACION_ROBUSTA_PF2E)
-    && Number(actor?.system?.skills?.med?.value) >= 2;
+  return puedeUsarResistenciaAntitoxica(actor);
 }
 
 /**
- * Luchador titánico: la competencia en Atletismo abre dos categorías de tamaño;
- * Pericia (equivalente D&D conservador del rango legendario) permite tres.
- * Sin la dote se conserva el límite base de D&D: una categoría.
+ * Límite de tamaño para las dos maniobras especiales de D&D: apresar y empujar.
+ * Los feats nuevos usan una cadena explícita; el ID PF2e antiguo conserva su equivalencia
+ * histórica durante la migración de fichas, pero no vuelve a habilitar maniobras ajenas a D&D.
  */
 export function limiteCategoriasTamanoManiobra(actor) {
-  if (!tieneDotePF2e(actor, ID_LUCHADOR_TITANICO_PF2E)
-      || Number(actor?.system?.skills?.ath?.value) < 1) return 1;
-  return Number(actor?.system?.skills?.ath?.value) >= 2 ? 3 : 2;
+  const atletismo = Number(actor?.system?.skills?.ath?.value) || 0;
+  const base = tieneDoteOriginal(actor, "presa-de-coloso");
+  const avanzada = tieneDoteOriginal(actor, "dominio-de-colosos");
+  if (base && avanzada && atletismo >= 2) return 3;
+  if (base && atletismo >= 1) return 2;
+
+  // Compatibilidad temporal de Items PF2e ya existentes: el DM debe migrarlos a la cadena nueva.
+  if (!base && tieneDotePF2e(actor, ID_LUCHADOR_TITANICO_PF2E) && atletismo >= 1) {
+    return atletismo >= 2 ? 3 : 2;
+  }
+  return 1;
 }
 
 const INDICE_TAMANO_DND5E = { tiny: 0, sm: 1, med: 2, lg: 3, huge: 4, grg: 5 };
 
-/** Valida el tamaño de un objetivo para las maniobras de Atletismo cubiertas por la dote. */
-export function puedeManiobrarPorTamano(actor, objetivo) {
+/** Valida exclusivamente apresar (grapple) y empujar (shove), no maniobras importadas de PF2e. */
+export function puedeManiobrarPorTamano(actor, objetivo, maniobra = "grapple") {
+  if (!["grapple", "shove"].includes(maniobra)) return false;
   const tamanoActor = actor?.system?.traits?.size;
   const tamanoObjetivo = (objetivo?.actor ?? objetivo)?.system?.traits?.size;
   const origen = INDICE_TAMANO_DND5E[tamanoActor];
   const destino = INDICE_TAMANO_DND5E[tamanoObjetivo];
   if (origen === undefined || destino === undefined) return false;
-  return destino - origen <= limiteCategoriasTamanoManiobra(actor);
+  const categorias = limiteCategoriasTamanoManiobra(actor);
+  return destino - origen <= categorias;
 }
 
 /** Reconoce solo tipos vegetales u hongos declarados en la ficha, no nombres ni apariencia del token. */
