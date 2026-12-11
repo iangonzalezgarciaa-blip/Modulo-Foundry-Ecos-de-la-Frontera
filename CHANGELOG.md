@@ -1,3 +1,6 @@
+## 3.92.36 — 2026-12-11
+
+- Actualización automática de Ecos desde main (2108c3e): Merge pull request #90 from iangonzalezgarciaa-blip/integration/dnd5e-feats-etapa03-main-sync-2026-12-11. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.35 — 2026-12-11
 
 - Actualización automática de Ecos desde main (f84a1e2): Merge pull request #82 from iangonzalezgarciaa-blip/audit/legados-primer-bloque-2026-12-11. Consulta los commits incluidos para el detalle de los cambios.
