@@ -33,6 +33,12 @@ for (const feat of catalog.dotes ?? []) {
   if (!feat.descripcion || !feat.item || feat.item.type !== "feat" || feat.item.name !== feat.nombre) {
     errors.push(label + ": documento D&D incompleto.");
   }
+  if (feat.item?.system?.description?.value !== feat.descripcion) {
+    errors.push(label + ": la descripción del objeto Foundry no coincide con el catálogo.");
+  }
+  if (feat.item?.system?.requirements !== feat.requisitosTexto) {
+    errors.push(label + ": los requisitos del objeto Foundry no coinciden con el catálogo.");
+  }
   if (feat.item?._id?.length !== 16 || feat.item?.flags?.["ecos-frontera"]?.doteOriginal?.id !== feat.id) {
     errors.push(label + ": ID Foundry o bandera de autoría originales inválidos.");
   }
@@ -46,6 +52,11 @@ for (const feat of catalog.dotes ?? []) {
       errors.push(label + ": habilidad D&D desconocida: " + skill.skill);
     }
     if (![1,2].includes(skill.rango)) errors.push(label + ": el requisito de habilidad debe usar competencia o pericia D&D.");
+  }
+  for (const objeto of feat.req?.objetos ?? []) {
+    if (!slug.test(objeto?.id ?? "") || !Number.isInteger(objeto?.cargas ?? 1) || (objeto?.cargas ?? 1) < 1 || !objeto?.etiqueta) {
+      errors.push(label + ": requisito de objeto/cargas inválido.");
+    }
   }
   for (const prerequisite of feat.prerrequisitosDotes ?? []) {
     if (!slug.test(prerequisite)) errors.push(label + ": prerrequisito de feat inválido: " + prerequisite);
