@@ -7,6 +7,7 @@ import thresholds from './shinobi/threshold-hosts.mjs';
 import addenda from './shinobi/addenda.mjs';
 import elements from './shinobi/elements.mjs';
 import senju from './shinobi/senju.mjs';
+import { registrarKekkeiNaruto, vincularTecnicasKekkei, TECS_KEKKEI } from './shinobi/kekkei.mjs';
 import { asegurarHerenciaSenju } from '../scripts/linajes-shinobi.js';
 import { construirShinobi } from './build-shinobi.mjs';
 import { readCatalog,writeCatalog,validateCatalog } from './catalog.mjs';
@@ -22,7 +23,7 @@ D.tradicionesShinobi=[
  ...['sapo','serpiente','babosa','perro','mono','halcon','tortuga','comadreja','salamandra','almeja','abeja'].map(id=>[id,`Contrato: ${id}`,`Contrato de ${id}`])
 ].map(([id,nombre,pacto])=>({id,nombre,...(pacto?{pacto}:{})}));
 for(const t of D.tradicionesShinobi)if(t.pacto&&!D.pactos.some(p=>p.linaje===t.pacto))D.pactos.push({linaje:t.pacto,tamano:"Variable",mov:"Según técnica",dano:"Según técnica",rasgo:"Contrato o simbiosis de historia. Una formación comparte acciones y no crea reservas."});
-const hitos=[...new Set([...arts,...crafts,...eyesBlood,...thresholds,...addenda,...elements].map(t=>t.acceso?.hito).filter(Boolean))];
+const hitos=[...new Set([...arts,...crafts,...eyesBlood,...thresholds,...addenda,...elements,...TECS_KEKKEI].map(t=>t.acceso?.hito).filter(Boolean))];
 D.hitosShinobi=hitos.map(id=>({id,nombre:id.replaceAll('-',' '),abreSangre:['corazones-vinculados','ritual-jashin','transferencia-corporal','cuerpo-esporas','division-corporal','meteorito','organismo-acuatico'].includes(id)}));
 D.bestiasShinobi=[['shukaku','Shukaku · una cola'],['matatabi','Matatabi · dos colas'],['isobu','Isobu · tres colas'],['son-goku','Son Gokū · cuatro colas'],['kokuo','Kokuō · cinco colas'],['saiken','Saiken · seis colas'],['chomei','Chōmei · siete colas'],['gyuki','Gyūki · ocho colas'],['kurama','Kurama · nueve colas'],['juubi','Jūbi · receptáculo mayor'],['sora','Pseudohuésped residual (anime)']].map(([id,nombre])=>({id,nombre}));
 const herencias=[['fluyente','Cuerpo fluyente','Hidratación corporal; rayo especialmente peligroso.'],['mutable','Cuerpo mutable','Anatomía alterada por energía natural; requiere equilibrio y conlleva inestabilidad.'],['gemela','Gemelos de la misma carne','Dos cuerpos compatibles pueden integrarse sin crear turnos extra.'],['humo','Humo vivo','Transformación en humo, vulnerable a dispersión; exclusivo del anime.'],['detonacion','Detonación','Energía explosiva sin composición elemental canónica confirmada.'],['calorseco','Calor seco','Facultad de quemadura y deshidratación; no equivale a Ceniza de campaña.'],['magnetica','Magnetismo','Control de material preparado; no se impone una combinación de elementos no confirmada.'],['cristal','Cristal vivo','Cristalización y construcciones; exclusivo del anime.'],['onirica','Sueño corpóreo','Ilusiones hereditarias excepcionalmente peligrosas; exclusivo del anime.']];
@@ -36,12 +37,13 @@ for(const[id,nombre,etapas,trazos,niveles]of[
  if(!D.miradas.some(m=>m.id===id))D.miradas.push({id,nombre,real:nombre,linaje:id,etapas,trazos,niveles});
  if(!D.linajes.some(l=>l.id===id))D.linajes.push({id,nombre,alias:`Linaje del ${nombre.toLowerCase()}`,mirada:id,real:nombre,shinobi:true});
 }
+registrarKekkeiNaruto(D);
 // Ocho puertas: el antiguo séptimo era la puerta fatal. La migración conserva a quien ya la conocía.
 if(D.cerrojos.length===7){D.cerrojos[6]={n:7,nombre:'La conmoción',grado:9,da:'+4d6 al daño y crítico con 18 a 20; requiere un cuerpo capaz de soportarlo.',pg:16,cierre:'3 Agotamiento'};D.cerrojos.push({n:8,nombre:'La muerte',grado:11,da:'+4d6 adicionales al daño; no caes por daño ordinario mientras dure. No es inmunidad a efectos letales.',pg:0,cierre:'El usuario original muere al terminar salvo una intervención excepcional del DM.'});}
 for(const r of D.ramas)for(const k of ['lead','jugador'])if(r[k])r[k]=r[k].replaceAll('Siete Cerrojos','Ocho Cerrojos');
 const artefactos = {samehada:'Samehada',kubikiribocho:'Kubikiribōchō',hiramekarei:'Hiramekarei',kiba:'Kiba',shibuki:'Shibuki',nuibari:'Nuibari',kabutowari:'Kabutowari',kusanagi:'Kusanagi',gunbai:'Gunbai',bashosen:'Bashōsen',totsuka:'Espada de Totsuka',yata:'Espejo de Yata',benihisago:'Benihisago',kokinjo:'Kōkinjō',shichiseiken:'Shichiseiken',kohaku:'Kohaku no Jōhei','marioneta-kazekage':'Marioneta del Tercer Kazekage'};
 D.artefactosShinobi=Object.entries(artefactos).map(([id,nombre])=>({id,nombre,texto:'Artefacto excepcional del estudio, pp. 24, 32–33. Su adquisición, voluntad y conservación pertenecen a la historia. Sus acciones especiales exigen aprender las técnicas de la reliquia y pagar sus costes.'}));
-const definiciones=[...arts,...crafts,...eyesBlood,...thresholds,...addenda,...elements,...senju];
+const definiciones=[...arts,...crafts,...eyesBlood,...thresholds,...addenda,...elements,...senju,...TECS_KEKKEI];
 const ids=new Set();for(const s of definiciones){if(ids.has(s.id))throw Error(`Duplicada ${s.id}`);ids.add(s.id);}
 for(const s of definiciones){
  if(s.id==='cuerpo-mariposa')s.modo='mariposa';
@@ -52,6 +54,7 @@ for(const s of definiciones){
  if(i>=0 && !D.tecnicas[i].item.flags['ecos-frontera'].verbe.shinobi)throw Error(`No se sustituye una técnica anterior: ${t.id}`);
  if(i>=0)D.tecnicas[i]=t;else D.tecnicas.push(t);
 }
+vincularTecnicasKekkei(D);
 asegurarHerenciaSenju(D);
 // Referencias a técnicas que ya existían: no se infla el catálogo con duplicados de nombre.
 const existentes={

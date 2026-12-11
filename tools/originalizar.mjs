@@ -25,7 +25,7 @@ const tecnicos=new Set(['id','_id','identifier','previa','key','value','modo','g
 function recorrer(o){
  if(!o||typeof o!=='object')return;
  for(const [k,v]of Object.entries(o)){
-  if(['acceso','flags','changes','origen','alias'].includes(k))continue;
+  if(['acceso','flags','changes','origen','alias','kekkeiNaruto','kekkeiGenkai','kekkeiTota','kekkeiMoraRelacionada','kekkeiAliasBase','kekkeiGenkaiTags','aliasHerencias','kekkeiId','tipoKekkei','medioKekkei','rangosKekkei','gradosKekkei','componentesKekkei','kekkeiEtapasRegistradas','etiquetaCanon'].includes(k))continue;
   if(typeof v==='string'&&!tecnicos.has(k))o[k]=reemplazar(v,extra);
   else if(v&&typeof v==='object')recorrer(v);
  }
@@ -41,6 +41,7 @@ for(const t of D.tecnicas){
 }
 // Nombres propios de entidades; solo cambian etiquetas, nunca sus ID ni permisos.
 for(const l of D.linajes){l.nombre=reemplazar(l.nombre);l.real=reemplazar(l.real);}
+// Las etiquetas canónicas permanecen en metadatos y en el compendio del DM; no se anexan a nombres de etapa.
 for(const x of D.bestiasShinobi??[])x.nombre=reemplazar(x.nombre);
 for(const x of D.artefactosShinobi??[]){x.nombre=reemplazar(x.nombre);x.texto='Reliquia excepcional del Archivo del Verbe de Nimerios. Su adquisición, voluntad y conservación pertenecen a la historia. Sus acciones especiales exigen aprender sus técnicas y pagar sus costes.';}
 D.identidad={version:1,compatibilidad:compat.tecnicas,artefactos:compat.artefactos};

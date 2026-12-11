@@ -275,5 +275,32 @@
   ],
   "forma-clon-madera": [
     "3.90: el acceso Mokuton es hereditario y se comparte entre Senju y Savia en las venas; no cambia el efecto ni el presupuesto."
+  ],
+  "sangre-varro-sauce": [
+    "3.92.12: ampliar de forma retrocompatible el acceso a Shikotsumyaku; se conserva Varro, sus identificadores, costes, dados y efectos."
+  ],
+  "sangre-varro-camelia": [
+    "3.92.12: ampliar de forma retrocompatible el acceso a Shikotsumyaku; se conserva Varro, sus identificadores, costes, dados y efectos."
+  ],
+  "sangre-varro-alerce": [
+    "3.92.12: ampliar de forma retrocompatible el acceso a Shikotsumyaku; se conserva Varro, sus identificadores, costes, dados y efectos."
+  ],
+  "sangre-varro-clematide": [
+    "3.92.12: ampliar de forma retrocompatible el acceso a Shikotsumyaku; se conserva Varro, sus identificadores, costes, dados y efectos."
+  ],
+  "sangre-arcilla-c1": [
+    "3.92.12: las técnicas de arcilla son Hiden y requieren su tradición; no requieren la herencia genética Bakuton/Detonación. Se conservan coste, dados, efectos e identificadores."
+  ],
+  "sangre-arcilla-c2": [
+    "3.92.12: las técnicas de arcilla son Hiden y requieren su tradición; no requieren la herencia genética Bakuton/Detonación. Se conservan coste, dados, efectos e identificadores."
+  ],
+  "sangre-arcilla-c3": [
+    "3.92.12: las técnicas de arcilla son Hiden y requieren su tradición; no requieren la herencia genética Bakuton/Detonación. Se conservan coste, dados, efectos e identificadores."
+  ],
+  "sangre-arcilla-c4": [
+    "3.92.12: las técnicas de arcilla son Hiden y requieren su tradición; no requieren la herencia genética Bakuton/Detonación. Se conservan coste, dados, efectos e identificadores."
+  ],
+  "sangre-arcilla-cero": [
+    "3.92.12: las técnicas de arcilla son Hiden y requieren su tradición; no requieren la herencia genética Bakuton/Detonación. Se conservan coste, dados, efectos e identificadores."
   ]
 }

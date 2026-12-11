@@ -26,8 +26,17 @@ test('4.5b: el compendio de jugadores no revela dioses, linajes ni secretos del 
     ...(D.artefactosShinobi ?? []).map(x => x.nombre),
     'Ilvarn', 'Vorrh', 'Fisura', 'Durmiente', 'solo DM', 'Solo DM'
   ].filter(s => s && s.length > 3);
-  const fugas = [...new Set(secretos)].filter(s => t.includes(s));
+  // Los nombres de combinaciones elementales son información pública del compendio.
+  // Si una herencia reservada comparte nombre con una combinación visible (p. ej. Tormenta),
+  // no es una fuga mostrar la combinación: lo que no debe aparecer son sus etiquetas/canon.
+  const nombresPublicos = new Set([
+    ...(D.naturalezas ?? []).map(x => x.nombre),
+    ...Object.values(D.combos ?? {}).map(x => x.nombre)
+  ]);
+  const fugas = [...new Set(secretos)].filter(s => t.includes(s) && !nombresPublicos.has(s));
   assert.deepEqual(fugas, []);
+  assert.ok(t.includes(D.combos.tormenta.nombre), 'la combinación pública Tormenta debe seguir visible');
+  assert.doesNotMatch(t, /Ranton|Storm Release/, 'la etiqueta de la herencia no se revela a jugadores');
 });
 
 test('4.5c: el compendio del DM trae Miradas, pactos, escuelas, lo que concede y el recuento por grado', () => {
