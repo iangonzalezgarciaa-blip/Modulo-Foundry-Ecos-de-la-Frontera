@@ -1,5 +1,5 @@
 /**
- * Esquiva ágil (Nimble Dodge) · reacción de PF2e ejecutada dentro del flujo de ataques dnd5e.
+ * Desvío instintivo · reacción defensiva original para D&D 5e.
  *
  * Se intercepta antes de tirar, se pregunta al dueño del objetivo y se reanuda la actividad:
  * aceptar consume la reacción y eleva +2 la CA de ese único ataque; rechazar repite sin cambios.
@@ -72,7 +72,7 @@ function responderAtacante(id, accepted) {
   esperar.delete(id);
   const nuevoTarget = accepted ? acConEsquivaAgil(item.targetAC) : item.targetAC;
   if (!Number.isFinite(nuevoTarget)) {
-    ui.notifications?.warn?.("Esquiva ágil: no se pudo determinar la CA del objetivo; repite el ataque manualmente.");
+    ui.notifications?.warn?.("Desvío instintivo: no se pudo determinar la CA del objetivo; repite el ataque manualmente.");
     return;
   }
   const config = {
@@ -91,7 +91,7 @@ function responderAtacante(id, accepted) {
   } catch { /* la CA de la tirada sigue protegida por config.target */ }
   Promise.resolve(item.activity.rollAttack(config, item.dialog, message))
     .catch(error => {
-      console.error(`${MOD} | Esquiva ágil al reanudar el ataque`, error);
+      console.error(`${MOD} | Desvío instintivo al reanudar el ataque`, error);
       ui.notifications?.error?.("No se pudo reanudar el ataque. Selecciona de nuevo la actividad y vuelve a tirarla.");
     });
 }
@@ -134,12 +134,12 @@ async function mostrarPregunta(request) {
   }
   const { DialogV2 } = foundry.applications.api;
   const resultado = await DialogV2.wait({
-    window: { title: "Esquiva ágil", icon: "fa-solid fa-person-running" },
+    window: { title: "Desvío instintivo", icon: "fa-solid fa-person-running" },
     position: { width: 430 },
-    content: `<div class="ecos-dialogo"><p><b>${esc(request.atacanteNombre)}</b> te ataca con <b>${esc(request.ataqueNombre)}</b>.</p><p>¿Usas tu Reacción para ganar <b>+2 a la CA contra este ataque solamente</b>?</p><p class="ecos-nota">Requiere que puedas ver al atacante, no estés encumbrado y conserves tu Reacción.</p></div>`,
+    content: `<div class="ecos-dialogo"><p><b>${esc(request.atacanteNombre)}</b> te ataca con <b>${esc(request.ataqueNombre)}</b>.</p><p>¿Usas tu Reacción para ganar <b>+2 a la CA contra este ataque solamente</b>?</p><p class="ecos-nota">Requiere que puedas ver al atacante y conservar tu Reacción.</p></div>`,
     rejectClose: false,
     buttons: [
-      { action: "usar", label: "Esquiva ágil · usar Reacción", icon: "fa-solid fa-person-running", default: true, callback: () => ({ usar: true }) },
+      { action: "usar", label: "Desvío instintivo · usar Reacción", icon: "fa-solid fa-person-running", default: true, callback: () => ({ usar: true }) },
       { action: "no", label: "No gastar Reacción", icon: "fa-solid fa-xmark", callback: () => ({ usar: false }) }
     ]
   });
@@ -150,7 +150,7 @@ async function mostrarPregunta(request) {
   const aprobacion = { ...request, nimbleDodge: "aceptar", from: game.user.id };
   if (esGMActivo()) {
     const aceptada = await aprobarEnGM(aprobacion).catch(error => {
-      console.error(`${MOD} | Esquiva ágil al consumir Reacción`, error);
+      console.error(`${MOD} | Desvío instintivo al consumir Reacción`, error);
       return false;
     });
     emitirRespuesta(request, aceptada);
@@ -189,7 +189,7 @@ function interceptarAtaque(config, dialog, message) {
     ataqueNombre: config.subject.name ?? config.subject.item?.name ?? "un ataque"
   };
   if (propietario.id === game.user.id) mostrarPregunta(request).catch(error => {
-    console.error(`${MOD} | Esquiva ágil · pregunta local`, error);
+    console.error(`${MOD} | Desvío instintivo · pregunta local`, error);
     responderAtacante(id, false);
   });
   else game.socket.emit(CANAL, request);
@@ -203,7 +203,7 @@ if (globalThis.Hooks) {
       if (!d?.nimbleDodge) return;
       if (d.nimbleDodge === "pedir" && d.para === game.user.id) {
         mostrarPregunta(d).catch(error => {
-          console.error(`${MOD} | Esquiva ágil · pregunta`, error);
+          console.error(`${MOD} | Desvío instintivo · pregunta`, error);
           emitirRespuesta(d, false);
         });
       }
@@ -213,7 +213,7 @@ if (globalThis.Hooks) {
           if (d.atacante === game.user.id) responderAtacante(d.id, ok);
           else game.socket.emit(CANAL, respuesta);
         }).catch(error => {
-          console.error(`${MOD} | Esquiva ágil · aprobación`, error);
+          console.error(`${MOD} | Desvío instintivo · aprobación`, error);
           const respuesta = { nimbleDodge: "respuesta", id: d.id, para: d.atacante, accepted: false, from: game.user.id };
           if (d.atacante === game.user.id) responderAtacante(d.id, false);
           else game.socket.emit(CANAL, respuesta);

@@ -9,7 +9,6 @@ import { cambiarTurno, combateActivo, datosTurno, turnoVacio } from "./turno-tra
 const MOD = "ecos-frontera";
 const CANAL = "module." + MOD;
 const ACCION = "medicinaBatalla";
-const DURACION_BLOQUEO = 24 * 60 * 60;
 const RE_KIT = /healer'?s kit|kit de sanador|equipo de sanador|kit de curandero|kit m[eé]dico|botiqu/i;
 const pendientes = new Set();
 const lista = valor => Array.from(valor?.contents ?? valor ?? []);
@@ -41,7 +40,7 @@ function avisar(d, mensaje) {
   if (d?.userId === game.user.id) ui.notifications.warn(mensaje);
   else {
     const whisper = [d?.userId, game.users?.activeGM?.id].filter(Boolean);
-    ChatMessage.create({ whisper: [...new Set(whisper)], content: "<p><b>Medicina de batalla:</b> " + esc(mensaje) + "</p>" });
+    ChatMessage.create({ whisper: [...new Set(whisper)], content: "<p><b>Primeros auxilios tácticos:</b> " + esc(mensaje) + "</p>" });
   }
 }
 async function gastarKit(item) {
@@ -64,22 +63,14 @@ function aliadoValido(origen, destino) {
   const b = Number(destino.document?.disposition ?? destino.disposition ?? 0);
   return a === hostil ? b === hostil : b !== hostil;
 }
-function cooldownDe(paciente, sanadorId) {
-  return paciente?.getFlag?.(MOD, "medicinaBatalla") ?? {};
+function cooldownDe(paciente) {
+  return paciente?.getFlag?.(MOD, "medicinaBatalla") ?? false;
 }
 function actorSano(actor) {
   const pg = sistema.pg(actor);
   const maximo = Number(pg.maxEfectivo ?? pg.max);
   return Number.isFinite(maximo) && Number(pg.valor) >= maximo;
 }
-function naturalDeTirada(roll) {
-  const d20 = (roll?.dice ?? []).find(dado => Number(dado.faces) === 20);
-  const resultado = d20?.results?.find(r => r?.active !== false);
-  const natural = Number(resultado?.result ?? d20?.total);
-  if (Number.isInteger(natural) && natural >= 1 && natural <= 20) return natural;
-  return roll?.isFumble ? 1 : null;
-}
-
 async function resolverSolicitud(d) {
   if (!esGMActivo() || d?.accion !== ACCION) return { ok: false, motivo: "No hay un DM activo que pueda resolverla." };
   const clave = String(d.sanadorId ?? "") + ":" + String(d.pacienteId ?? "");
@@ -97,7 +88,7 @@ async function resolverSolicitud(d) {
       return { ok: false, motivo };
     }
     if (!puedeUsarMedicinaBatalla(sanador)) {
-      const motivo = "El sanador necesita la dote Medicina de batalla y competencia en Medicina.";
+      const motivo = "El sanador necesita la dote Primeros auxilios tácticos y competencia en Medicina.";
       avisar(d, motivo);
       return { ok: false, motivo };
     }
@@ -122,7 +113,7 @@ async function resolverSolicitud(d) {
       c.id === d.combatienteId && c.actorId === sanador.id && c.tokenId === tokenSanador.id
     );
     if (!combatiente || combate.combatant?.id !== combatiente.id) {
-      const motivo = "Medicina de batalla solo puede usarse durante el turno del sanador.";
+      const motivo = "Primeros auxilios tácticos solo puede usarse durante el turno del sanador.";
       avisar(d, motivo);
       return { ok: false, motivo };
     }
@@ -145,15 +136,14 @@ async function resolverSolicitud(d) {
       avisar(d, motivo);
       return { ok: false, motivo };
     }
-    const ahora = Number(game.time?.worldTime) || 0;
-    const bloqueos = cooldownDe(paciente, sanador.id);
-    if (bloqueoMedicinaBatallaActivo(bloqueos, sanador.id, ahora)) {
-      const motivo = "Este sanador ya usó Medicina de batalla en ese paciente durante las últimas 24 horas de juego.";
+    const bloqueo = cooldownDe(paciente);
+    if (bloqueoMedicinaBatallaActivo(bloqueo)) {
+      const motivo = "Este paciente ya recibió Primeros auxilios tácticos desde su último Descanso Largo.";
       avisar(d, motivo);
       return { ok: false, motivo };
     }
-    const cd = 10 + Math.max(1, Number(sistema.nivel(paciente)) || 1);
-    // El DM tira en su propio cliente: el socket del jugador solo solicita la acción y nunca decide el total.
+    const cd = 12;
+    // El DM tira en su propio cliente; el socket del jugador solo solicita la acción y nunca decide el total.
     const tirada = await sistema.tirarHabilidad(sanador, "med", { target: cd }, { configure: false }, {});
     if (!tirada || !Number.isFinite(Number(tirada.total))) {
       const motivo = "No se pudo resolver la prueba de Medicina.";
@@ -161,42 +151,32 @@ async function resolverSolicitud(d) {
       return { ok: false, motivo };
     }
     const total = Number(tirada.total);
-    const natural = naturalDeTirada(tirada);
-    if (!Number.isInteger(natural) || natural < 1 || natural > 20) {
-      const motivo = "La prueba de Medicina no contiene un d20 válido.";
-      avisar(d, motivo);
-      return { ok: false, motivo };
-    }
-    const resultado = resultadoMedicinaBatalla(total, cd, natural);
+    const resultado = resultadoMedicinaBatalla(total, cd);
     await gastarKit(kit);
     await cambiarTurno(combatiente.id, { op: "gastar", clave: "accion" });
-    await paciente.setFlag(MOD, "medicinaBatalla", {
-      ...bloqueos,
-      [sanador.id]: ahora + DURACION_BLOQUEO
-    });
+    await paciente.setFlag(MOD, "medicinaBatalla", { usada: true, version: 2 });
 
     let curacion = 0, formula = "—";
     if (resultado.exito) {
-      const sabiduria = Number(sanador.system?.abilities?.wis?.mod) || 0;
-      formula = String(resultado.dados) + "d8" + (sabiduria > 0 ? " + " + sabiduria : sabiduria < 0 ? " - " + Math.abs(sabiduria) : "");
+      const competencia = Math.max(2, Number(sanador.system?.attributes?.prof) || 2);
+      formula = "1d6 + " + competencia;
       const roll = await new Roll(formula).evaluate();
       await game.dice3d?.showForRoll?.(roll, game.user, true);
       const antes = Number(sistema.pg(paciente).valor) || 0;
       await sistema.curar(paciente, Math.max(0, Math.floor(roll.total)));
       curacion = Math.max(0, (Number(sistema.pg(paciente).valor) || 0) - antes);
     }
-    const estado = !resultado.exito ? "fallo: no recupera PG"
-      : resultado.critico ? "éxito crítico" : "éxito";
-    const contenido = "<section class=\"ecos-tarjeta\"><h3>🩺 Medicina de batalla</h3><p><b>" +
-      esc(sanador.name) + "</b> trata a <b>" + esc(paciente.name) + "</b>: Medicina " + total +
+    const estado = resultado.exito ? "éxito" : "fallo: no recupera PG";
+    const contenido = "<section class=\"ecos-tarjeta\"><h3>🩺 Primeros auxilios tácticos</h3><p><b>" +
+      esc(sanador.name) + "</b> atiende a <b>" + esc(paciente.name) + "</b>: Medicina " + total +
       " contra CD " + cd + " — <b>" + estado + "</b>.</p>" +
       (resultado.exito ? "<p>Curación " + esc(formula) + ": <b>" + curacion + " PG</b> aplicados.</p>" : "") +
-      "<p class=\"ecos-nota\">Consume una Acción y una carga del kit. Este uso no cuenta como tratamiento diario: no avanza Heridas No Tratadas, no trata Malherido ni devuelve Secuelas. El mismo sanador no puede volver a tratar a este paciente durante 24 horas de tiempo de juego.</p></section>";
+      "<p class=\"ecos-nota\">Consume una Acción y una carga del kit, incluso si fallas. El paciente no puede beneficiarse otra vez hasta terminar un Descanso Largo. Esto no cuenta como tratamiento diario: no avanza Heridas No Tratadas, no trata Malherido ni devuelve Secuelas.</p></section>";
     await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: sanador }), content: contenido });
-    return { ok: true, exito: resultado.exito, critico: resultado.critico, curacion };
+    return { ok: true, exito: resultado.exito, curacion };
   } catch (error) {
-    console.error(MOD + " | Medicina de batalla", error);
-    const motivo = "No se pudo completar Medicina de batalla. El DM debe revisar el chat y los consumos.";
+    console.error(MOD + " | Primeros auxilios tácticos", error);
+    const motivo = "No se pudo completar Primeros auxilios tácticos. El DM debe revisar el chat y los consumos.";
     avisar(d, motivo);
     return { ok: false, motivo };
   } finally {
@@ -206,12 +186,12 @@ async function resolverSolicitud(d) {
 
 export async function dialogoMedicinaBatalla(sanador) {
   if (!sanador?.isOwner || !puedeUsarMedicinaBatalla(sanador)) {
-    ui.notifications.warn("Necesitas Medicina de batalla y competencia en Medicina.");
+    ui.notifications.warn("Necesitas Primeros auxilios tácticos y competencia en Medicina.");
     return;
   }
   const combate = combateActivo();
   if (!combate?.combatant || combate.combatant.actorId !== sanador.id) {
-    ui.notifications.warn("Medicina de batalla requiere que sea tu turno en combate.");
+    ui.notifications.warn("Primeros auxilios tácticos requiere que sea tu turno en combate.");
     return;
   }
   const turno = datosTurno(combate, combate.combatant.id) ?? turnoVacio(combate.round, combate.turn);
@@ -229,18 +209,17 @@ export async function dialogoMedicinaBatalla(sanador) {
     ui.notifications.warn("No encuentro tu token visible en esta escena.");
     return;
   }
-  const ahora = Number(game.time?.worldTime) || 0;
   const hostil = globalThis.CONST?.TOKEN_DISPOSITIONS?.HOSTILE ?? -1;
   const objetivos = (canvas.tokens.placeables ?? []).filter(token => {
     if (!token?.actor || token.document.hidden || token.document.parent?.id !== canvas.scene?.id) return false;
     const disposicion = Number(token.document.disposition ?? 0);
     if (Number(tokenSanador.document.disposition) === hostil ? disposicion !== hostil : disposicion === hostil) return false;
     if (actorSano(token.actor)) return false;
-    if (bloqueoMedicinaBatallaActivo(cooldownDe(token.actor, sanador.id), sanador.id, ahora)) return false;
+    if (bloqueoMedicinaBatallaActivo(cooldownDe(token.actor))) return false;
     return distanciaEnPies(tokenSanador, token) <= 5;
   });
   if (!objetivos.length) {
-    ui.notifications.info("No hay aliados heridos a 5 pies o menos que puedan recibir Medicina de batalla de este sanador.");
+    ui.notifications.info("No hay aliados heridos a 5 pies o menos que puedan recibir Primeros auxilios tácticos de este sanador.");
     return;
   }
   const filas = objetivos.map((token, i) =>
@@ -250,11 +229,11 @@ export async function dialogoMedicinaBatalla(sanador) {
   ).join("");
   const { DialogV2 } = foundry.applications.api;
   const eleccion = await DialogV2.wait({
-    window: { title: "Medicina de batalla · " + sanador.name, icon: "fa-solid fa-kit-medical" },
+    window: { title: "Primeros auxilios tácticos · " + sanador.name, icon: "fa-solid fa-kit-medical" },
     position: { width: 460 },
-    content: "<div class=\"ecos-dialogo\"><p>Elige un aliado a 5 pies o menos. La prueba es Medicina contra CD 10 + nivel del paciente.</p>" +
+    content: "<div class=\"ecos-dialogo\"><p>Elige un aliado a 5 pies o menos. La prueba es Sabiduría (Medicina) CD 12.</p>" +
       "<label>Paciente<select name=\"paciente\">" + filas + "</select></label>" +
-      "<p class=\"ecos-nota\">Consume tu Acción y una carga del kit incluso si fallas. Éxito: 1d8 + Sabiduría; éxito crítico: 2d8 + Sabiduría. No reemplaza el tratamiento diario de heridas.</p></div>",
+      "<p class=\"ecos-nota\">Consume tu Acción y una carga del kit incluso si fallas. Con éxito: 1d6 + tu bonificador de competencia en PG. El paciente no puede beneficiarse otra vez hasta terminar un Descanso Largo. No reemplaza el tratamiento diario de heridas.</p></div>",
     rejectClose: false,
     buttons: [
       { action: "usar", label: "Tirar Medicina", icon: "fa-solid fa-dice-d20", default: true,
@@ -286,14 +265,14 @@ function decorarHoja(app, html) {
     if (!actor || !actor.isOwner || !["character", "npc"].includes(actor.type) || !puedeUsarMedicinaBatalla(actor)) return;
     const raiz = app.element instanceof HTMLElement ? app.element : (app.element?.[0] ?? html?.[0] ?? html);
     const cabecera = raiz?.querySelector?.(".window-header");
-    if (!cabecera || cabecera.querySelector(".ecos-medicina-batalla")) return;
+    if (!cabecera || cabecera.querySelector(".ecos-primeros-auxilios-tacticos")) return;
     const antes = cabecera.querySelector("[data-action=\"close\"], .close, [data-action=\"toggleControls\"]");
     const boton = document.createElement(app.element instanceof HTMLElement ? "button" : "a");
     if (boton.tagName === "BUTTON") boton.type = "button";
-    boton.className = "header-control ecos-cabecera ecos-medicina-batalla";
-    boton.dataset.tooltip = "Medicina de batalla: Acción, kit de sanador, 5 pies y bloqueo de 24 horas por paciente";
+    boton.className = "header-control ecos-cabecera ecos-primeros-auxilios-tacticos";
+    boton.dataset.tooltip = "Primeros auxilios tácticos: Acción, kit de sanador, 5 pies y un uso por paciente hasta su Descanso Largo";
     boton.setAttribute("aria-label", boton.dataset.tooltip);
-    boton.innerHTML = "<i class=\"fa-solid fa-kit-medical\"></i><span>Medicina de batalla</span>";
+    boton.innerHTML = "<i class=\"fa-solid fa-kit-medical\"></i><span>Primeros auxilios tácticos</span>";
     boton.addEventListener("click", ev => {
       ev.preventDefault();
       ev.stopPropagation();
@@ -302,17 +281,22 @@ function decorarHoja(app, html) {
     boton.addEventListener("pointerdown", ev => ev.stopPropagation());
     cabecera.insertBefore(boton, antes ?? null);
   } catch (error) {
-    console.warn(MOD + " | botón Medicina de batalla", error);
+    console.warn(MOD + " | botón Primeros auxilios tácticos", error);
   }
 }
 
 if (globalThis.Hooks) {
   Hooks.on("renderActorSheetV2", decorarHoja);
   Hooks.on("renderActorSheet", decorarHoja);
+  Hooks.on("dnd5e.restCompleted", (actor, resultado, config) => {
+    const descansoLargo = resultado?.longRest === true || resultado?.type === "long" || config?.type === "long";
+    if (!descansoLargo || !actor?.isOwner || !actor.getFlag?.(MOD, "medicinaBatalla")) return;
+    actor.unsetFlag(MOD, "medicinaBatalla").catch(error => console.warn(MOD + " | limpiar Primeros auxilios tácticos", error));
+  });
   Hooks.once("ready", () => {
     game.socket.on(CANAL, data => {
       if (data?.accion !== ACCION || !esGMActivo()) return;
-      resolverSolicitud(data).catch(error => console.error(MOD + " | Medicina de batalla · socket", error));
+      resolverSolicitud(data).catch(error => console.error(MOD + " | Primeros auxilios tácticos · socket", error));
     });
   });
 }

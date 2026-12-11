@@ -1,0 +1,59 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = fileURLToPath(new URL("..", import.meta.url));
+const source = path.join(root, "data/dotes-dnd5e-originales.json");
+const catalog = JSON.parse(fs.readFileSync(source, "utf8"));
+const errors = [];
+const allowedCategories = new Set(["class", "ancestry", "skill", "general"]);
+const allowedActions = new Set(["passive", "action", "bonusAction", "reaction"]);
+const ids = new Set();
+const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const forbidden = [
+  /pathfinder/i, /pf2e/i, /grado(?:s)? de éxito/i, /éxito crítico/i, /fallo crítico/i,
+  /ataques múltiples/i, /multiple attack penalty/i, /acción(?:es)? de tres tiempos/i,
+  /bonificador tipado/i, /CD de clase/i, /puntos? de foco/i, /alzar un escudo/i,
+  /mecánica de cuatro grados/i
+];
+
+if (catalog.schemaVersion !== 1 || catalog.sistema !== "dnd5e" || !Array.isArray(catalog.dotes)) {
+  errors.push("Cabecera o esquema del catálogo inválidos.");
+}
+for (const feat of catalog.dotes ?? []) {
+  const label = feat?.id ?? feat?.nombre ?? "(sin ID)";
+  if (!slug.test(feat?.id ?? "")) errors.push(label + ": ID estable no válido.");
+  if (ids.has(feat.id)) errors.push(label + ": ID duplicado.");
+  ids.add(feat.id);
+  if (!feat.nombre || !allowedCategories.has(feat.categoria)) errors.push(label + ": nombre o categoría inválidos.");
+  if (!Number.isInteger(feat.nivel) || feat.nivel < 1 || feat.nivel > 20) errors.push(label + ": nivel fuera del rango D&D.");
+  if (!feat.req || !Array.isArray(feat.req.pericias) || !feat.accion || !allowedActions.has(feat.accion.tipo)) {
+    errors.push(label + ": faltan requisitos estructurados o un tipo de acción D&D permitido.");
+  }
+  if (!feat.descripcion || !feat.item || feat.item.type !== "feat" || feat.item.name !== feat.nombre) {
+    errors.push(label + ": documento D&D incompleto.");
+  }
+  if (feat.item?._id?.length !== 16 || feat.item?.flags?.["ecos-frontera"]?.doteOriginal?.id !== feat.id) {
+    errors.push(label + ": ID Foundry o bandera de autoría originales inválidos.");
+  }
+  if (feat.item?.flags?.["ecos-frontera"]?.pf2e || feat.pf2eId || feat.documentoFuenteCompleto || feat.reglasFuente) {
+    errors.push(label + ": el documento jugable contiene metadatos o reglas fuente PF2e.");
+  }
+  const text = [feat.nombre, feat.requisitosTexto, feat.descripcion, feat.item?.system?.description?.value].join("\n");
+  for (const pattern of forbidden) if (pattern.test(text)) errors.push(label + ": contiene un concepto o término PF2e sin convertir (" + pattern + ").");
+  for (const skill of feat.req?.pericias ?? []) {
+    if (!["acr","arc","ath","dec","itm","med","nat","prf","rel","ste","sur","prc","per","his","slt","ins","inv","ani"].includes(skill.skill)) {
+      errors.push(label + ": habilidad D&D desconocida: " + skill.skill);
+    }
+    if (![1,2].includes(skill.rango)) errors.push(label + ": el requisito de habilidad debe usar competencia o pericia D&D.");
+  }
+  for (const prerequisite of feat.prerrequisitosDotes ?? []) {
+    if (!slug.test(prerequisite)) errors.push(label + ": prerrequisito de feat inválido: " + prerequisite);
+  }
+}
+if (errors.length) {
+  console.error(errors.join("\n"));
+  process.exitCode = 1;
+} else {
+  console.log("Catálogo de feats originales válido: " + catalog.dotes.length + " feats de D&D 5e.");
+}

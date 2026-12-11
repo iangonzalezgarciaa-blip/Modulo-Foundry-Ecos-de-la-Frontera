@@ -44,20 +44,18 @@ test("Empatía vegetal solo se activa ante plantas u hongos y no concede compete
   assert.equal(druida.system.skills.per.value, 0, "no añade un bono ni competencia de Persuasión");
 });
 
-test("Medicina de batalla distingue fallo, éxito y éxito crítico", () => {
-  assert.deepEqual(resultadoMedicinaBatalla(13, 14, 13), { exito: false, critico: false, dados: 0 });
-  assert.deepEqual(resultadoMedicinaBatalla(14, 14, 1), { exito: true, critico: false, dados: 1 });
-  assert.deepEqual(resultadoMedicinaBatalla(14, 14, 12), { exito: true, critico: false, dados: 1 });
-  assert.deepEqual(resultadoMedicinaBatalla(19, 14, 15), { exito: true, critico: true, dados: 2 });
-  assert.deepEqual(resultadoMedicinaBatalla(14, 14, 20), { exito: true, critico: true, dados: 2 });
+test("Primeros auxilios tácticos resuelve pruebas de habilidad D&D solo con éxito o fallo", () => {
+  assert.deepEqual(resultadoMedicinaBatalla(11, 12), { exito: false, dados: 0 });
+  assert.deepEqual(resultadoMedicinaBatalla(12, 12), { exito: true, dados: 1 });
+  assert.deepEqual(resultadoMedicinaBatalla(12, 12, 1), { exito: true, dados: 1 }, "un 1 natural no anula un total suficiente");
+  assert.deepEqual(resultadoMedicinaBatalla(11, 12, 20), { exito: false, dados: 0 }, "un 20 natural no supera por sí solo la CD");
 });
 
-test("el bloqueo de Medicina de batalla dura por pareja de sanador y paciente", () => {
-  const bloqueos = { sanadorA: 1000, sanadorB: 3000 };
-  assert.equal(bloqueoMedicinaBatallaActivo(bloqueos, "sanadorA", 999), true);
-  assert.equal(bloqueoMedicinaBatallaActivo(bloqueos, "sanadorA", 1000), false);
-  assert.equal(bloqueoMedicinaBatallaActivo(bloqueos, "sanadorB", 1000), true);
-  assert.equal(bloqueoMedicinaBatallaActivo(bloqueos, "sanadorC", 1000), false);
+test("Primeros auxilios tácticos deja un bloqueo por paciente hasta su Descanso Largo", () => {
+  assert.equal(bloqueoMedicinaBatallaActivo({ usada: true, version: 2 }), true);
+  assert.equal(bloqueoMedicinaBatallaActivo({ sanadorA: 1000 }), true, "el bloqueo antiguo permanece hasta que el paciente descanse");
+  assert.equal(bloqueoMedicinaBatallaActivo(false), false);
+  assert.equal(bloqueoMedicinaBatallaActivo({}), false);
 });
 
 test("Médico de sala exige Pericia en Medicina y limita el tratamiento conjunto a dos pacientes", () => {
@@ -92,7 +90,7 @@ test("Medicina natural no reemplaza Medicina: ofrece ambas opciones cuando corre
   assert.deepEqual(habilidadesTratamiento(actor(), { nessa: true }), ["med"]);
 });
 
-test("Esquiva ágil requiere la dote, no estar encumbrado y tener Reacción disponible", () => {
+test("Desvío instintivo usa la Reacción D&D y no hereda la penalización PF2e por carga", () => {
   const listo = actor({ feats: [ID_ESQUIVA_AGIL_PF2E] });
   assert.equal(tieneDotePF2e(listo, ID_ESQUIVA_AGIL_PF2E), true);
   assert.equal(puedeEsquivaAgil(listo), true);
@@ -100,9 +98,13 @@ test("Esquiva ágil requiere la dote, no estar encumbrado y tener Reacción disp
   assert.equal(puedeEsquivaAgil(actor()), false);
   const legacy = actor();
   legacy.items.push({ type: "feat", name: "Esquiva ágil" });
-  assert.equal(puedeEsquivaAgil(legacy), true, "la hoja antigua conserva la reacción por nombre exacto");
+  assert.equal(puedeEsquivaAgil(legacy), true, "las hojas antiguas conservan compatibilidad");
+  const nuevo = actor();
+  nuevo.items.push({ type: "feat", name: "Desvío instintivo", flags: { [MOD]: { doteOriginal: { id: "desvio-instintivo" } } } });
+  assert.equal(puedeEsquivaAgil(nuevo), true, "el feat original se reconoce sin banderas PF2e");
   assert.equal(puedeEsquivaAgil(actor({ feats: [ID_ESQUIVA_AGIL_PF2E], statuses: ["surprised"] })), false);
   assert.equal(puedeEsquivaAgil(actor({ feats: [ID_ESQUIVA_AGIL_PF2E], hp: 0 })), false);
+  assert.equal(puedeEsquivaAgil(actor({ feats: [ID_ESQUIVA_AGIL_PF2E], encumbrance: { value: 101, max: 100 } })), true);
 });
 
 test("Esquiva ágil aplica el +2 solo al cálculo de CA de la tirada disparadora", () => {
@@ -209,4 +211,19 @@ test("Luchador titánico amplía las maniobras a dos tamaños y a tres con Peric
   assert.equal(puedeManiobrarPorTamano(base, actor({ size: "huge" })), false);
   assert.equal(limiteCategoriasTamanoManiobra(actor({ feats: [ID_LUCHADOR_TITANICO_PF2E], size: "med" })), 1,
     "la dote sin Atletismo entrenado no concede el beneficio");
+});
+
+test("los cuatro feats originales se reconocen por sus IDs propios, sin metadatos PF2e", () => {
+  const herbolario = actor({ nat: 1 });
+  herbolario.items.push({ type: "feat", flags: { [MOD]: { doteOriginal: { id: "herbolaria-de-campana" } } } });
+  assert.equal(puedeUsarMedicinaNatural(herbolario), true);
+
+  const sanitario = actor({ med: 1 });
+  sanitario.items.push({ type: "feat", flags: { [MOD]: { doteOriginal: { id: "primeros-auxilios-tacticos" } } } });
+  assert.equal(puedeUsarMedicinaBatalla(sanitario), true);
+
+  const druida = actor();
+  druida.items.push({ type: "feat", flags: { [MOD]: { doteOriginal: { id: "susurros-de-la-hojarasca" } } } });
+  const planta = { system: { details: { type: { value: "plant" } } } };
+  assert.equal(puedeUsarEmpatiaVegetal(druida, planta), true);
 });

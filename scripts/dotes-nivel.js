@@ -1,11 +1,10 @@
 /**
- * 3.53 · Dotes menores por nivel (pedido del autor, 12-nov-2026): el sistema de dotes de PF2e fundido con D&D.
- * En los niveles sin Mejora de característica cada PJ tiene un hueco de «dote menor» (de clase, de especie/linaje, de habilidad
- * o general) en la pestaña «Dotes» de su hoja. Al tocar un hueco vacío se abre la lista de las dotes que puede tomar
- * según su nivel, su clase, su especie y los requisitos. Las hojas que ya pasaron esos niveles reciben sus huecos vacíos.
- * Las especies de PF2e tienen además un hueco de linaje al nivel 1. Los PNJ suman dotes con un botón en Rasgos.
+ * Dotes menores por nivel · regla opcional de progresión de Ecos.
+ * Los feats normales jugables se cargan desde data/dotes-dnd5e-originales.json,
+ * incluido en el propio módulo y diseñado para D&D 5e. No depende de JSON locales.
+ * La distribución por huecos es una regla de campaña, no la progresión básica de D&D.
+ * Las opciones de linaje heredadas mantienen compatibilidad con los compendios antiguos.
  * Se revierte: «Quitar» en cada hueco o «Deshacer» en el chat; el ajuste del mundo apaga la pestaña.
- * El DM asigna a mano: «Sin filtros», «Asignar una dote a mano» y la clase/especie/linaje para las dotes de cada PJ.
  */
 import { PACKS } from "./pf2e-dotes.js";
 
@@ -16,7 +15,7 @@ const lista = x => Array.from(x?.contents ?? x ?? []);
 const sinTildes = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 export const slug = s => sinTildes(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-/** Los huecos: uno en cada nivel sin Mejora de característica, repartidos como en PF2e (clase, especie/linaje, habilidad, general). */
+/** Huecos de la regla opcional de Ecos, repartidos por categoría (clase, especie/linaje, habilidad y general). */
 export const HUECOS_DOTE = Object.freeze([
   { nivel: 2, cat: "class" }, { nivel: 3, cat: "general" }, { nivel: 5, cat: "ancestry" }, { nivel: 6, cat: "class" },
   { nivel: 7, cat: "skill" }, { nivel: 9, cat: "ancestry" }, { nivel: 10, cat: "class" }, { nivel: 11, cat: "general" },
@@ -24,7 +23,7 @@ export const HUECOS_DOTE = Object.freeze([
   { nivel: 18, cat: "class" }, { nivel: 20, cat: "skill" }
 ]);
 export const NOMBRE_CAT = { class: "De clase", ancestry: "De especie/linaje", skill: "De habilidad", general: "General", herencia: "Linaje" };
-/** Qué categorías de PF2e entran en cada hueco (un hueco general admite también las de habilidad, como en PF2e). */
+/** Categorías admitidas por los huecos opcionales de Ecos; no alteran las reglas de adquisición de feats de D&D. */
 export const CATS_HUECO = { class: ["class"], ancestry: ["ancestry"], skill: ["skill"], general: ["general", "skill"] };
 export const CLASE_ES = { barbarian: "Bárbaro", bard: "Bardo", paladin: "Paladín", cleric: "Clérigo", druid: "Druida", fighter: "Guerrero", monk: "Monje",
   ranger: "Explorador", rogue: "Pícaro", sorcerer: "Hechicero", wizard: "Mago", warlock: "Brujo" };
@@ -226,8 +225,8 @@ export function contextoDe(actor, { conocidas = new Map(), raras = false } = {})
   const herencias = items.map(i => i.flags?.[MOD]?.pf2e).filter(p => p?.tipo === "herencia");
   const especiesCompatibles = slugsAscendencia({ raza: raza ? { identifier: raza.system?.identifier, name: raza.name, pf2e: raza.flags?.[MOD]?.pf2e?.slug } : null,
     herencias: herencias.map(h => ({ versatil: h.versatil, nombre: h.nombre })), manual: fl.dotesAscendencia, nivel });
-  const tomadas = new Set(items.map(i => i.flags?.[MOD]?.pf2e?.id).filter(Boolean));
-  const dotesTomadas = new Set(items.flatMap(i => [i.flags?.[MOD]?.pf2e?.nombre, i.flags?.babele?.originalName, i.name]).filter(Boolean).map(s => String(s).toLowerCase().trim()));
+  const tomadas = new Set(items.flatMap(i => [i.flags?.[MOD]?.pf2e?.id, i.flags?.[MOD]?.doteOriginal?.id]).filter(Boolean));
+  const dotesTomadas = new Set(items.flatMap(i => [i.flags?.[MOD]?.pf2e?.nombre, i.flags?.[MOD]?.doteOriginal?.id, i.flags?.babele?.originalName, i.name]).filter(Boolean).map(s => String(s).toLowerCase().trim()));
   return { nivel, clases, pericias, arte, car, especiesCompatibles, ascendencias: especiesCompatibles,
     sinClase: !Object.keys(clases).some(c => c in CLASE_ES), sinEspecieCompatible: !especiesCompatibles.length,
     sinAscendencia: !especiesCompatibles.length, tomadas, dotesTomadas, conocidas, raras };
@@ -245,8 +244,48 @@ export function itemsPorHueco(actor) {
 const leer = (k, d) => { try { return game.settings.get(MOD, k); } catch { return d; } };
 const activo = () => leer("dotesPorNivel", true) !== false && game.system?.id === "dnd5e";
 const CACHE = {};
-/** El índice de un compendio de PF2e (dotes o razas), con sus banderas. */
+/** Carga feats originales desde el JSON incluido en el propio módulo; no usa Data local ni compendios PF2e. */
+async function indiceDotesOriginales() {
+  const c = CACHE.dotesOriginales;
+  if (c?.hora > Date.now() - 5 * 60e3) return c.lista;
+  const url = `modules/${MOD}/data/dotes-dnd5e-originales.json`;
+  const response = await fetch(url, { cache: "no-store" });
+  if (!response.ok) throw new Error(`No se pudo leer el catálogo integrado de feats (${response.status}).`);
+  const catalogo = await response.json();
+  if (catalogo?.sistema !== "dnd5e" || !Array.isArray(catalogo.dotes)) {
+    throw new Error("El catálogo integrado de feats no tiene un esquema D&D 5e válido.");
+  }
+  const l = catalogo.dotes.map(item => ({
+    _id: item.item?._id,
+    name: item.nombre,
+    img: item.img ?? item.item?.img,
+    req: item.requisitosTexto ?? "",
+    descripcion: item.descripcion ?? item.item?.system?.description?.value ?? "",
+    item: item.item,
+    f: {
+      id: item.id,
+      nombre: item.nombre,
+      categoria: item.categoria,
+      nivel: item.nivel,
+      clase: item.clase ?? [],
+      ascendencia: item.ascendencia ?? [],
+      req: item.req ?? {},
+      rareza: item.rareza ?? "common",
+      tipo: "dote",
+      originalDnd: true,
+      adaptacion: { estado: "completa" }
+    }
+  }));
+  if (l.some(e => !e._id || !e.name || !e.item || !e.f.id)) {
+    throw new Error("Hay feats originales incompletos en el catálogo integrado.");
+  }
+  CACHE.dotesOriginales = { hora: Date.now(), lista: l };
+  return l;
+}
+
+/** El catálogo de feats es propio de D&D; solo el índice de linajes conserva el compendio heredado. */
 export async function indicePF2e(tipo) {
+  if (tipo === "dotes") return indiceDotesOriginales();
   const pack = game.packs.get(`world.${PACKS[tipo].name}`);
   if (!pack) return null;
   const c = CACHE[tipo];
@@ -261,7 +300,7 @@ async function conocidasPF2e() {
   for (const t of ["dotes", "razas"]) for (const e of (await indicePF2e(t).catch(() => null)) ?? []) if (e.f?.nombre) m.set(String(e.f.nombre).toLowerCase().trim(), e.name);
   return m;
 }
-const SIN_DATOS = "Las dotes de PF2e todavía no están en el mundo: el DM las carga en Menú del DM → «PF2e: dotes, especies y objetos».";
+const SIN_DATOS = "No se pudo cargar el catálogo de feats originales incluido en el módulo. Comprueba que la versión instalada contiene data/dotes-dnd5e-originales.json y avisa al DM.";
 
 function metaDote(f) {
   const p = [`Nivel ${f.nivel ?? 1}`, NOMBRE_CAT[f.categoria] ?? ""];
@@ -271,12 +310,15 @@ function metaDote(f) {
   if (f.rareza === "uncommon") p.push("Poco común"); else if (f.rareza === "rare") p.push("Rara");
   if (f.tipo === "dote") {
     const estado = f.adaptacion?.estado;
-    p.push(estado === "automatica" ? "Efecto automático en ficha · falta validación individual" : estado === "parcial" ? "Automatización parcial · falta adaptación D&D" : "Efecto manual · adaptar a D&D");
+    p.push(f.originalDnd && estado === "completa"
+      ? "Diseño original · compatible con D&D 5e"
+      : estado === "automatica" ? "Efecto automático en ficha · falta validación individual"
+        : estado === "parcial" ? "Automatización parcial · falta adaptación D&D" : "Efecto manual · adaptar a D&D");
   }
   return p.filter(Boolean).join(" · ");
 }
 function textoHueco(actor, hueco) {
-  if (!hueco) return `Asignar a mano a <b>${esc(actor.name)}</b>: cualquier dote de PF2e, sin hueco.`;
+  if (!hueco) return `Asignar a mano a <b>${esc(actor.name)}</b>: cualquier feat original de D&D, sin hueco.`;
   if (hueco.cat === "herencia") return `<b>Linaje</b> de ${esc(actor.name)} (nivel 1): opciones ligadas a su especie y linajes versátiles.`;
   return `Hueco de <b>nivel ${hueco.nivel}</b> · <b>${NOMBRE_CAT[hueco.cat]}</b> de ${esc(actor.name)}.`;
 }
@@ -287,7 +329,7 @@ function claseSelector() {
   Selector = class SelectorDotes extends foundry.applications.api.ApplicationV2 {
     static DEFAULT_OPTIONS = { classes: ["ecos-selector-dotes"], window: { icon: "fa-solid fa-medal", resizable: true }, position: { width: 880, height: 680 } };
     constructor(actor, hueco, datos) {
-      super({ id: `ecos-dotes-${actor.id}-${hueco?.clave ?? "libre"}`, window: { title: hueco ? `Elegir ${hueco.cat === "herencia" ? "linaje" : "dote"} · ${actor.name}` : `Sumar dotes de PF2e · ${actor.name}` } });
+      super({ id: `ecos-dotes-${actor.id}-${hueco?.clave ?? "libre"}`, window: { title: hueco ? `Elegir ${hueco.cat === "herencia" ? "linaje" : "dote"} · ${actor.name}` : `Sumar feats originales D&D · ${actor.name}` } });
       this.actor = actor; this.hueco = hueco; this.datos = datos;
       this.f = { texto: "", todas: false, sinFiltros: false, cat: "", nivel: hueco ? "" : String(contextoDe(actor).nivel) };
       this.sel = null;
@@ -361,9 +403,12 @@ function claseSelector() {
       this.sel = e._id;
       this.element.querySelectorAll(".ecos-sd-fila.sel").forEach(x => x.classList.remove("sel")); li.classList.add("sel");
       const aside = this.element.querySelector(".ecos-sd-detalle"); if (!aside) return;
-      const doc = await game.packs.get(`world.${PACKS[this.datos.tipo].name}`)?.getDocument(e._id);
+      const doc = this.datos.tipo === "dotes"
+        ? e.item
+        : await game.packs.get(`world.${PACKS[this.datos.tipo].name}`)?.getDocument(e._id);
       const TE = foundry.applications?.ux?.TextEditor?.implementation ?? globalThis.TextEditor;
-      const html = await TE.enrichHTML(doc?.system?.description?.value ?? "", { relativeTo: doc });
+      const descripcion = this.datos.tipo === "dotes" ? e.descripcion : (doc?.system?.description?.value ?? "");
+      const html = await TE.enrichHTML(descripcion, { relativeTo: doc?.uuid ? doc : null });
       if (this.sel !== e._id) return;
       aside.innerHTML = `<h3><img src="${esc(e.img)}" alt=""> ${esc(e.name)}</h3><p class="ecos-sd-meta">${esc(metaDote(e.f))}</p>${html}`;
     }
@@ -379,7 +424,13 @@ function claseSelector() {
 export async function abrirSelector(actor, hueco = null) {
   if (!actor?.isOwner) return null;
   const tipo = hueco?.cat === "herencia" ? "razas" : "dotes";
-  const indice = await indicePF2e(tipo);
+  let indice;
+  try { indice = await indicePF2e(tipo); }
+  catch (error) {
+    console.error(`${MOD} | cargar feats originales`, error);
+    ui.notifications.error(SIN_DATOS);
+    return null;
+  }
   if (!indice) { ui.notifications.warn(SIN_DATOS); return null; }
   const datos = { tipo, indice, conocidas: await conocidasPF2e() };
   const C = claseSelector();
@@ -392,13 +443,15 @@ export async function abrirSelector(actor, hueco = null) {
 export async function tomarDote(actor, hueco, entrada, { tipo = "dotes" } = {}) {
   if (!actor?.isOwner) return null;
   if (hueco && itemsPorHueco(actor).has(hueco.clave)) { ui.notifications.warn("Ese hueco ya tiene una dote: quítala primero."); return null; }
-  const doc = await game.packs.get(`world.${PACKS[tipo].name}`)?.getDocument(entrada._id);
-  if (!doc) { ui.notifications.warn("No encontré esa dote en el compendio."); return null; }
+  const doc = tipo === "dotes"
+    ? entrada?.item
+    : await game.packs.get(`world.${PACKS[tipo].name}`)?.getDocument(entrada._id);
+  if (!doc) { ui.notifications.warn(tipo === "dotes" ? "No encontré ese feat en el catálogo integrado." : "No encontré esa opción en el compendio."); return null; }
   // La asignación se vuelve a validar al guardar: no dependemos solo del filtro visual del selector.
   if (hueco && !game.user.isGM) {
     const conocidas = await conocidasPF2e();
     const ctx = contextoDe(actor, { conocidas, raras: leer("dotesRaras", false) });
-    const meta = doc.flags?.[MOD]?.pf2e ?? {};
+    const meta = tipo === "dotes" ? entrada.f : (doc.flags?.[MOD]?.pf2e ?? {});
     const ev = hueco.cat === "herencia" ? evaluarHerencia(meta, ctx) : evaluarDote(meta, hueco, ctx);
     if (!puedeTomarDoteComoJugador(ev)) {
       const detalle = [...(ev.motivos ?? []), ...(ev.dudas ?? [])].join(" · ")
@@ -409,9 +462,14 @@ export async function tomarDote(actor, hueco, entrada, { tipo = "dotes" } = {}) 
       return null;
     }
   }
-  const data = game.items.fromCompendium(doc, { clearFolder: true });
+  const data = tipo === "dotes" ? foundry.utils.deepClone(doc) : game.items.fromCompendium(doc, { clearFolder: true });
   foundry.utils.setProperty(data, `flags.${MOD}.huecoDote`, hueco?.clave ?? null);
-  foundry.utils.setProperty(data, `flags.${MOD}.dotePF2e`, { por: game.user.id, fecha: Date.now() });
+  if (tipo === "dotes") {
+    foundry.utils.setProperty(data, `flags.${MOD}.doteOriginal.elegidaPor`, game.user.id);
+    foundry.utils.setProperty(data, `flags.${MOD}.doteOriginal.fechaEleccion`, Date.now());
+  } else {
+    foundry.utils.setProperty(data, `flags.${MOD}.dotePF2e`, { por: game.user.id, fecha: Date.now() });
+  }
   const [it] = await actor.createEmbeddedDocuments("Item", [data]);
   if (!it) return null;
   const donde = hueco ? (hueco.cat === "herencia" ? "linaje" : `hueco de nivel ${hueco.nivel} · ${NOMBRE_CAT[hueco.cat]}`) : "asignada a mano";
@@ -450,13 +508,13 @@ function htmlPestana(actor) {
       <span class="ecos-hueco-txt"><small>${NOMBRE_CAT[h.cat]}</small><b>${it ? esc(it.name) : h.abierto ? (duenio ? "Elegir…" : "Vacío") : `Nivel ${h.nivel}`}</b></span>
       ${it ? `<img src="${esc(it.img)}" alt=""><a data-ecos-dotes="ver" data-id="${it.id}" data-tooltip="Leer la dote"><i class="fa-solid fa-eye"></i></a>${duenio ? `<a data-ecos-dotes="quitar" data-id="${it.id}" data-tooltip="Quitar (deja el hueco libre)"><i class="fa-solid fa-xmark"></i></a>` : ""}` : ""}</div>`;
   };
-  const sueltas = lista(actor.items).filter(i => i.flags?.[MOD]?.dotePF2e && i.flags?.[MOD]?.huecoDote == null);
+  const sueltas = lista(actor.items).filter(i => (i.flags?.[MOD]?.dotePF2e || i.flags?.[MOD]?.doteOriginal) && i.flags?.[MOD]?.huecoDote == null);
   const fl = actor.flags?.[MOD] ?? {};
   return `<header class="ecos-dotes-cab"><h3><i class="fa-solid fa-medal"></i> Dotes menores</h3>
-    <p>En cada nivel sin Mejora de característica eliges una dote menor de PF2e, ya nivelada a D&amp;D. Toca un hueco vacío para ver las que puedes tomar según tu nivel, tu clase, tu especie y sus requisitos.</p>
+    <p>La regla opcional de Ecos ofrece un hueco de feat menor en determinados niveles. Los feats del catálogo están redactados como opciones originales para D&amp;D 5e. Toca un hueco vacío para ver las opciones disponibles según tu nivel, clase, especie y requisitos. Esta progresión adicional no forma parte de las reglas básicas de D&amp;D.</p>
     ${pend ? `<p class="ecos-dotes-pend"><i class="fa-solid fa-circle-exclamation"></i> ${pend} hueco${pend === 1 ? "" : "s"} por llenar.</p>` : ""}</header>
     <div class="ecos-dotes-huecos">${huecos.map(carta).join("")}</div>
-    ${sueltas.length ? `<div class="ecos-dotes-sueltas"><h4>Dotes de PF2e sin hueco (las dio el DM)</h4><ul>${sueltas.map(i => `<li><img src="${esc(i.img)}" alt=""> ${esc(i.name)} <a data-ecos-dotes="ver" data-id="${i.id}"><i class="fa-solid fa-eye"></i></a>${duenio ? ` <a data-ecos-dotes="quitar" data-id="${i.id}"><i class="fa-solid fa-xmark"></i></a>` : ""}</li>`).join("")}</ul></div>` : ""}
+    ${sueltas.length ? `<div class="ecos-dotes-sueltas"><h4>Feats sin hueco (asignados por el DM)</h4><ul>${sueltas.map(i => `<li><img src="${esc(i.img)}" alt=""> ${esc(i.name)} <a data-ecos-dotes="ver" data-id="${i.id}"><i class="fa-solid fa-eye"></i></a>${duenio ? ` <a data-ecos-dotes="quitar" data-id="${i.id}"><i class="fa-solid fa-xmark"></i></a>` : ""}</li>`).join("")}</ul></div>` : ""}
     ${gm ? `<div class="ecos-dotes-dm"><b><i class="fa-solid fa-crown"></i> DM</b>
       <button type="button" data-ecos-dotes="libre"><i class="fa-solid fa-hand-holding-medical"></i> Asignar una dote a mano</button>
       <button type="button" data-ecos-dotes="clase">Clase para las dotes: ${esc(fl.dotesClase ? CLASE_ES[fl.dotesClase] ?? fl.dotesClase : "la de su hoja")}</button>
@@ -520,8 +578,8 @@ function decorar(app) {
     const b = document.createElement("button");
     b.type = "button"; b.className = "ecos-dotes-boton";
     if (actor.type === "npc") {
-      b.innerHTML = '<i class="fa-solid fa-medal" inert></i> Sumar dotes de PF2e';
-      b.dataset.tooltip = "Buscar dotes de PF2e niveladas a D&D (de clase, especie/linaje, habilidad o generales) y sumarlas a este PNJ.";
+      b.innerHTML = '<i class="fa-solid fa-medal" inert></i> Sumar feats D&D';
+      b.dataset.tooltip = "Buscar feats originales de D&D 5e y sumarlos a este PNJ.";
       b.addEventListener("click", ev => { ev.preventDefault(); abrirSelector(actor, null).catch(err => console.error(`${MOD} | dotes`, err)); });
     } else {
       b.innerHTML = '<i class="fa-solid fa-medal" inert></i> Dotes menores';
@@ -549,14 +607,14 @@ async function avisarNivel(actor, antes, ahora) {
 export function guiaDotesHTML() {
   const fila = h => `<tr><td>${h.nivel}</td><td>${NOMBRE_CAT[h.cat]}</td></tr>`;
   return `<section class="mcp-journal"><h1>Dotes menores: cómo tomarlas</h1>
-<p><em>Las dotes de Pathfinder 2e, niveladas a D&amp;D. Son más chicas que una dote de D&amp;D: dan una opción táctica, un uso nuevo de una habilidad o un rasgo de tu especie.</em></p>
+<p><em>Los feats menores son opciones originales para D&amp;D 5e. Su tamaño y frecuencia de uso están pensados para la progresión opcional de Ecos; no sustituyen ni alteran los feats oficiales de D&amp;D.</em></p>
 <h2>Cuándo</h2><p>En cada nivel <b>sin</b> Mejora de característica tienes un hueco. Si tu hoja ya pasó esos niveles, los huecos ya están ahí, vacíos.</p>
 <table><thead><tr><th>Nivel</th><th>Hueco</th></tr></thead><tbody>${HUECOS_DOTE.map(fila).join("")}</tbody></table>
 <ul><li><b>De clase</b>: de tu clase (si tienes varias, de cualquiera) y de nivel igual o menor que tus niveles en ella.</li>
 <li><b>De especie/linaje</b>: solo opciones vinculadas a tu especie D&amp;D o a un linaje compatible que hayas recibido.</li><li><b>De habilidad</b>: piden competencia o pericia en una habilidad.</li>
 <li><b>General</b>: generales o de habilidad.</li>
 <li><b>Linaje</b> (nivel 1): solo si tu especie tiene opciones de linaje importadas (o si el DM te las habilita).</li></ul>
-<p>Si tu clase o tu especie no tienen dotes de PF2e, ese hueco admite una general o de habilidad (o el DM elige de dónde salen).</p>
+<p>Si tu clase o especie no tiene opciones en una categoría, ese hueco admite un feat general o de habilidad (o el DM elige una opción).</p>
 <h2>Paso a paso</h2><ol><li>Abre tu hoja: pestaña <b>Dotes</b> <i class="fa-solid fa-medal"></i> (el número rojo dice cuántos huecos tienes por llenar).</li>
 <li>Toca un hueco vacío. Se abre la lista de las que puedes tomar; toca una para leerla entera.</li>
 <li><b>Tomar</b>: la dote pasa a tu hoja (también la ves en Rasgos) y queda en el chat con <b>Deshacer</b>.</li>
@@ -568,7 +626,7 @@ export function guiaDotesHTML() {
 if (globalThis.Hooks) {
   Hooks.once("init", () => {
     const rehacer = () => { for (const a of foundry.applications.instances?.values?.() ?? []) if (a.document instanceof Actor && a.rendered) a.render(); };
-    game.settings.register(MOD, "dotesPorNivel", { name: "Dotes menores por nivel (PF2e)", hint: "Pestaña «Dotes» en las hojas de PJ con un hueco de dote menor en cada nivel sin Mejora de característica. Apágalo para quitar la pestaña (las dotes ya tomadas se quedan en la hoja).",
+    game.settings.register(MOD, "dotesPorNivel", { name: "Dotes menores por nivel (regla opcional de Ecos)", hint: "Pestaña «Dotes» en las hojas de PJ con huecos adicionales de feats en determinados niveles. Es una regla de progresión de campaña, no una regla básica de D&D. Apágalo para quitar la pestaña (los feats ya tomados se quedan en la hoja).",
       scope: "world", config: true, type: Boolean, default: true, onChange: rehacer });
     game.settings.register(MOD, "dotesRaras", { name: "Dotes poco comunes y raras sin pedirlas", hint: "Si está apagado, los jugadores ven las dotes poco comunes y raras pero no las pueden tomar solos: el DM las asigna.",
       scope: "world", config: true, type: Boolean, default: false });

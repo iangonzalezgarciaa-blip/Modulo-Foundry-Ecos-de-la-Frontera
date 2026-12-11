@@ -17,13 +17,23 @@ const normalizarNombreDote = valor => String(valor ?? "")
   .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
 const ALIAS_DOTES_PF2E = {
-  "WC4xLBGmBsdOdHWu": ["Natural Medicine", "Medicina natural"],
-  "wYerMk6F1RZb0Fwt": ["Battle Medicine", "Medicina de batalla"],
+  "WC4xLBGmBsdOdHWu": ["Natural Medicine", "Medicina natural", "Herbolaria de campaña"],
+  "wYerMk6F1RZb0Fwt": ["Battle Medicine", "Medicina de batalla", "Primeros auxilios tácticos"],
   "3ZerjLH8ls3JT6cD": ["Robust Recovery", "Recuperación robusta", "Medicina robusta"],
   "KxaYlC50zzHysJj8": ["Titan Wrestler", "Luchador titánico"],
-  "dNH8OHEvx3vI9NBQ": ["Nimble Dodge", "Esquiva ágil"],
+  "dNH8OHEvx3vI9NBQ": ["Nimble Dodge", "Esquiva ágil", "Desvío instintivo"],
+  "ahyQpMVDIqhvXkQ4": ["Plant Empathy", "Empatía vegetal", "Susurros de la hojarasca"],
   "9jGaBxLUtevZYcZO": ["Untrained Improvisation", "Improvisación no entrenada"]
 };
+
+// Puente de compatibilidad para hojas que ya tenían una dote seleccionada.
+// Los feats nuevos guardan solo su ID original de Ecos, nunca el ID ni las reglas de la fuente.
+const DND5E_ORIGINALES_POR_PF2E = Object.freeze({
+  "WC4xLBGmBsdOdHWu": "herbolaria-de-campana",
+  "wYerMk6F1RZb0Fwt": "primeros-auxilios-tacticos",
+  "dNH8OHEvx3vI9NBQ": "desvio-instintivo",
+  "ahyQpMVDIqhvXkQ4": "susurros-de-la-hojarasca"
+});
 
 /**
  * Reconoce la identidad de una dote por su ID persistente o, en documentos antiguos
@@ -37,7 +47,9 @@ export function tieneDotePF2e(actor, id) {
     if (item?.type !== "feat") return false;
     const metaId = item.flags?.[MOD]?.pf2e?.id
       ?? item.getFlag?.(MOD, "pf2e")?.id;
-    if (metaId === id) return true;
+    const idOriginal = item.flags?.[MOD]?.doteOriginal?.id
+      ?? item.getFlag?.(MOD, "doteOriginal")?.id;
+    if (metaId === id || (DND5E_ORIGINALES_POR_PF2E[id] && idOriginal === DND5E_ORIGINALES_POR_PF2E[id])) return true;
     const sourceId = item.flags?.core?.sourceId ?? item.flags?.[MOD]?.pf2e?.sourceId;
     if (typeof sourceId === "string" && sourceId.includes(".Item." + id)) return true;
     if (!alias.size) return false;
@@ -61,6 +73,10 @@ export const ID_RECUPERACION_ROBUSTA_PF2E = "3ZerjLH8ls3JT6cD";
 export const ID_LUCHADOR_TITANICO_PF2E = "KxaYlC50zzHysJj8";
 export const ID_IMPRESION_GRUPO_PF2E = "KpFetnUqTiweypZk";
 export const ID_IMPRESION_PERFORMANCE_PF2E = "xqAdXRd2gSQcqp5E";
+export const ID_HERBOLARIA_DE_CAMPANA = "herbolaria-de-campana";
+export const ID_DESVIO_INSTINTIVO = "desvio-instintivo";
+export const ID_SUSURROS_HOJARASCA = "susurros-de-la-hojarasca";
+export const ID_PRIMEROS_AUXILIOS_TACTICOS = "primeros-auxilios-tacticos";
 
 /** Capacidad equivalente de Impresión de grupo: entrenado 10 objetivos, pericia/expertise 20 en D&D. */
 export function limiteImpresionGrupo(actor) {
@@ -160,22 +176,19 @@ export function puedeUsarEmpatiaVegetal(actor, objetivo) {
   return tieneDotePF2e(actor, ID_EMPATIAVEGETAL_PF2E) && objetivoEsVegetal(objetivo);
 }
 
-/** Resolución de la adaptación D&D: un fallo crítico no cura; +5 o 20 natural es éxito crítico. */
-export function resultadoMedicinaBatalla(total, cd, natural = null) {
-  const t = Number(total), dificultad = Number(cd), n = Number(natural);
-  if (!Number.isFinite(t) || !Number.isFinite(dificultad)) {
-    return { exito: false, critico: false, dados: 0 };
-  }
-  // En D&D 5e un 1 natural no falla automáticamente una prueba de habilidad.
+/** Prueba de Medicina con la resolución binaria normal de D&D: solo se compara el total con la CD. */
+export function resultadoMedicinaBatalla(total, cd) {
+  const t = Number(total), dificultad = Number(cd);
+  if (!Number.isFinite(t) || !Number.isFinite(dificultad)) return { exito: false, dados: 0 };
   const exito = t >= dificultad;
-  const critico = exito && (n === 20 || t >= dificultad + 5);
-  return { exito, critico, dados: exito ? (critico ? 2 : 1) : 0 };
+  return { exito, dados: exito ? 1 : 0 };
 }
 
-/** El bloqueo se almacena por pareja sanador/paciente, con hora de juego en segundos. */
-export function bloqueoMedicinaBatallaActivo(bloqueos, sanadorId, ahora) {
-  const vence = Number(bloqueos?.[sanadorId]) || 0;
-  return vence > (Number(ahora) || 0);
+/** Un paciente no puede beneficiarse de nuevo hasta completar su próximo Descanso Largo. */
+export function bloqueoMedicinaBatallaActivo(bloqueo) {
+  if (bloqueo === true) return true;
+  if (!bloqueo || typeof bloqueo !== "object") return false;
+  return bloqueo.usada === true || Object.keys(bloqueo).length > 0;
 }
 
 /** Opciones para el procedimiento de tratamiento de heridas de la campaña. */
@@ -204,7 +217,7 @@ export function actorEncumbrado(actor) {
 
 /** Esquiva ágil exige dote, no estar encumbered y conservar la capacidad de reaccionar. */
 export function puedeEsquivaAgil(actor, turno = null) {
-  if (!tieneDotePF2e(actor, ID_ESQUIVA_AGIL_PF2E) || actorEncumbrado(actor)) return false;
+  if (!tieneDotePF2e(actor, ID_ESQUIVA_AGIL_PF2E)) return false;
   const estados = actor?.statuses;
   if (["surprised", "acechado", "incapacitated", "unconscious", "stunned", "paralyzed"]
     .some(estado => estados?.has?.(estado))) return false;

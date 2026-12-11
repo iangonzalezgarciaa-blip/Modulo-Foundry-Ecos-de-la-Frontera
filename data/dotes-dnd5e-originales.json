@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "sistema": "dnd5e",
+  "titulo": "Dotes originales para D&D 5.ª edición",
+  "etapa": 1,
+  "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego.",
+  "dotes": [
+    {
+      "id": "herbolaria-de-campana",
+      "nombre": "Herbolaria de campaña",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "nat",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Competencia en Naturaleza.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "sustitucion-de-habilidad",
+        "habilidad": "nat",
+        "ambito": "tratamiento-de-heridas-campana"
+      },
+      "descripcion": "<p>Has aprendido a tratar heridas mediante plantas medicinales, cataplasmas y cuidados de campo. Cuando se resuelve el procedimiento de tratamiento de heridas de esta campaña, puedes elegir una prueba de Sabiduría (Naturaleza) en lugar de Sabiduría (Medicina).</p><p>Debes tener competencia en Naturaleza. Esta sustitución solo se aplica al procedimiento de tratamiento de heridas de campaña: no permite estabilizar criaturas, diagnosticar enfermedades, tratar venenos ni sustituir Medicina en otras pruebas. Al elegir Naturaleza no necesitas un kit de sanador; al elegir Medicina se aplican sus requisitos normales. Esta dote no concede competencia en Naturaleza.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e5b7a1c04d2f9011",
+        "name": "Herbolaria de campaña",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a tratar heridas mediante plantas medicinales, cataplasmas y cuidados de campo. Cuando se resuelve el procedimiento de tratamiento de heridas de esta campaña, puedes elegir una prueba de Sabiduría (Naturaleza) en lugar de Sabiduría (Medicina).</p><p>Debes tener competencia en Naturaleza. Esta sustitución solo se aplica al procedimiento de tratamiento de heridas de campaña: no permite estabilizar criaturas, diagnosticar enfermedades, tratar venenos ni sustituir Medicina en otras pruebas. Al elegir Naturaleza no necesitas un kit de sanador; al elegir Medicina se aplican sus requisitos normales. Esta dote no concede competencia en Naturaleza.</p>"
+          },
+          "requirements": "Competencia en Naturaleza.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "herbolaria-de-campana",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "desvio-instintivo",
+      "nombre": "Desvío instintivo",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "acr",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "dex": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Destreza 13 y competencia en Acrobacias.",
+      "accion": {
+        "tipo": "reaction",
+        "disparador": "Una criatura que puedas ver te impacta con una tirada de ataque."
+      },
+      "regla": {
+        "tipo": "reaccion-defensiva",
+        "bonusCA": 2,
+        "objetivo": "ataque-disparador"
+      },
+      "descripcion": "<p>Tu lectura del movimiento rival te permite apartarte en el último instante. Cuando una criatura que puedas ver te impacta con una tirada de ataque, puedes usar tu Reacción antes de recibir el daño para obtener un bonificador de +2 a tu CA contra ese ataque solamente.</p><p>Si el nuevo valor de CA iguala o supera la tirada de ataque, el ataque falla. Debes poder usar Reacciones. Este beneficio no se aplica a efectos que no hagan una tirada de ataque.</p>",
+      "img": "icons/svg/shield.svg",
+      "item": {
+        "_id": "f5e8d2c17a904b63",
+        "name": "Desvío instintivo",
+        "type": "feat",
+        "img": "icons/svg/shield.svg",
+        "system": {
+          "description": {
+            "value": "<p>Tu lectura del movimiento rival te permite apartarte en el último instante. Cuando una criatura que puedas ver te impacta con una tirada de ataque, puedes usar tu Reacción antes de recibir el daño para obtener un bonificador de +2 a tu CA contra ese ataque solamente.</p><p>Si el nuevo valor de CA iguala o supera la tirada de ataque, el ataque falla. Debes poder usar Reacciones. Este beneficio no se aplica a efectos que no hagan una tirada de ataque.</p>"
+          },
+          "requirements": "Destreza 13 y competencia en Acrobacias.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "desvio-instintivo",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "susurros-de-la-hojarasca",
+      "nombre": "Susurros de la hojarasca",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "nat",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "wis": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Sabiduría 13 y competencia en Naturaleza.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "1 minuto",
+        "frecuencia": "longRest"
+      },
+      "regla": {
+        "tipo": "comunicacion-limitada",
+        "usos": 1,
+        "recuperacion": "longRest",
+        "alcancePies": 10,
+        "duracionMinutos": 1
+      },
+      "descripcion": "<p>Puedes intercambiar impresiones sencillas —como peligro, calma, agua, fuego, presencia o dirección— con plantas y hongos no mágicos, así como con criaturas vegetales. No los controlas ni los obligas a colaborar, y no adquieren inteligencia, sentidos ni capacidad de movimiento por esta comunicación.</p><p>Una vez por Descanso Largo, puedes dedicar 1 minuto a escuchar una planta u hongo que esté a 10 pies o menos y formular una pregunta sencilla sobre algo que haya podido percibir en sus inmediaciones durante el último día. El DM responde con una impresión sensorial limitada a lo que ese organismo pudo percibir; una planta no puede informar de hechos que ocurrieron fuera de su alcance o percepción.</p>",
+      "img": "icons/svg/leaf.svg",
+      "item": {
+        "_id": "a47e1c9d2b63f805",
+        "name": "Susurros de la hojarasca",
+        "type": "feat",
+        "img": "icons/svg/leaf.svg",
+        "system": {
+          "description": {
+            "value": "<p>Puedes intercambiar impresiones sencillas —como peligro, calma, agua, fuego, presencia o dirección— con plantas y hongos no mágicos, así como con criaturas vegetales. No los controlas ni los obligas a colaborar, y no adquieren inteligencia, sentidos ni capacidad de movimiento por esta comunicación.</p><p>Una vez por Descanso Largo, puedes dedicar 1 minuto a escuchar una planta u hongo que esté a 10 pies o menos y formular una pregunta sencilla sobre algo que haya podido percibir en sus inmediaciones durante el último día. El DM responde con una impresión sensorial limitada a lo que ese organismo pudo percibir; una planta no puede informar de hechos que ocurrieron fuera de su alcance o percepción.</p>"
+          },
+          "requirements": "Sabiduría 13 y competencia en Naturaleza.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "susurros-de-la-hojarasca",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "primeros-auxilios-tacticos",
+      "nombre": "Primeros auxilios tácticos",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "med",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Competencia en Medicina y disponer de un kit de sanador con al menos una carga.",
+      "accion": {
+        "tipo": "action",
+        "frecuencia": "targetLongRest",
+        "requisitoUso": "healersKit"
+      },
+      "regla": {
+        "tipo": "curacion-de-combate",
+        "accion": "action",
+        "cd": 12,
+        "curacion": "1d6 + proficiencyBonus",
+        "alcancePies": 5,
+        "consumible": "healersKit",
+        "usosPorObjetivo": 1,
+        "recuperacion": "longRest"
+      },
+      "descripcion": "<p>Sabes atender una herida sin abandonar el combate. Durante tu turno, puedes usar una Acción para atender a una criatura aliada a 5 pies o menos. Consume una carga de un kit de sanador y realiza una prueba de Sabiduría (Medicina) CD 12.</p><p>Con éxito, el objetivo recupera 1d6 + tu bonificador de competencia puntos de golpe. Con un fallo no recupera puntos de golpe. La carga del kit y la Acción se consumen tanto si tienes éxito como si fallas. Una criatura no puede beneficiarse de esta dote de nuevo hasta terminar un Descanso Largo.</p><p>Este auxilio recupera puntos de golpe, pero no elimina ni avanza Herida No Tratada, Malherido o Secuelas; esos estados siguen el procedimiento médico diario de la campaña.</p>",
+      "img": "icons/svg/heal.svg",
+      "item": {
+        "_id": "b0c4d8e21f6a9375",
+        "name": "Primeros auxilios tácticos",
+        "type": "feat",
+        "img": "icons/svg/heal.svg",
+        "system": {
+          "description": {
+            "value": "<p>Sabes atender una herida sin abandonar el combate. Durante tu turno, puedes usar una Acción para atender a una criatura aliada a 5 pies o menos. Consume una carga de un kit de sanador y realiza una prueba de Sabiduría (Medicina) CD 12.</p><p>Con éxito, el objetivo recupera 1d6 + tu bonificador de competencia puntos de golpe. Con un fallo no recupera puntos de golpe. La carga del kit y la Acción se consumen tanto si tienes éxito como si fallas. Una criatura no puede beneficiarse de esta dote de nuevo hasta terminar un Descanso Largo.</p><p>Este auxilio recupera puntos de golpe, pero no elimina ni avanza Herida No Tratada, Malherido o Secuelas; esos estados siguen el procedimiento médico diario de la campaña.</p>"
+          },
+          "requirements": "Competencia en Medicina y disponer de un kit de sanador con al menos una carga.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "primeros-auxilios-tacticos",
+              "version": 1
+            }
+          }
+        }
+      }
+    }
+  ]
+}
