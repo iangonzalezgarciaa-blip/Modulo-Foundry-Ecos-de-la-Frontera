@@ -180,6 +180,9 @@ export function evaluarDote(f = {}, hueco = null, ctx = {}) {
   if (f.rareza && f.rareza !== "common" && !ctx.raras) motivos.push(f.rareza === "rare" ? "rara: con permiso del DM" : "poco común: con permiso del DM");
   const r = revisarRequisitos(f.req, ctx);
   motivos.push(...r.faltan.map(x => `te falta ${x}`));
+  for (const id of f.prerrequisitosDotes ?? []) {
+    if (!ctx.tomadas?.has?.(id)) motivos.push(`requiere la dote «${ctx.nombresDotes?.get?.(id) ?? id}»`);
+  }
   return { ok: !motivos.length, fuera: false, motivos, dudas: r.dudas };
 }
 /** Solo una dote sin dudas ni requisitos incumplidos se puede tomar directamente por un jugador. */
@@ -209,7 +212,7 @@ export function evaluarHerencia(f = {}, ctx = {}) {
 }
 
 /** Lo que la hoja aporta para elegir: nivel, clases, pericias, características, especie, dotes ya tomadas. */
-export function contextoDe(actor, { conocidas = new Map(), raras = false } = {}) {
+export function contextoDe(actor, { conocidas = new Map(), raras = false, nombresDotes = new Map() } = {}) {
   const sys = actor?.system ?? {}, items = lista(actor?.items), fl = actor?.flags?.[MOD] ?? {};
   const nivel = Number(sys.details?.level) || Math.max(1, Math.ceil(Number(sys.details?.cr) || 1));
   const clases = {};
@@ -229,7 +232,7 @@ export function contextoDe(actor, { conocidas = new Map(), raras = false } = {})
   const dotesTomadas = new Set(items.flatMap(i => [i.flags?.[MOD]?.pf2e?.nombre, i.flags?.[MOD]?.doteOriginal?.id, i.flags?.babele?.originalName, i.name]).filter(Boolean).map(s => String(s).toLowerCase().trim()));
   return { nivel, clases, pericias, arte, car, especiesCompatibles, ascendencias: especiesCompatibles,
     sinClase: !Object.keys(clases).some(c => c in CLASE_ES), sinEspecieCompatible: !especiesCompatibles.length,
-    sinAscendencia: !especiesCompatibles.length, tomadas, dotesTomadas, conocidas, raras };
+    sinAscendencia: !especiesCompatibles.length, tomadas, dotesTomadas, conocidas, raras, nombresDotes };
 }
 /** ¿Esta hoja tiene hueco de herencia? Las especies importadas de PF2e sí; las demás si el DM habilita el hueco. */
 export const tieneHuecoHerencia = actor => !!(lista(actor?.items).find(i => i.type === "race")?.flags?.[MOD]?.pf2e?.tipo === "raza" || actor?.flags?.[MOD]?.dotesHuecoHerencia);
@@ -270,6 +273,7 @@ async function indiceDotesOriginales() {
       clase: item.clase ?? [],
       ascendencia: item.ascendencia ?? [],
       req: item.req ?? {},
+      prerrequisitosDotes: item.prerrequisitosDotes ?? [],
       rareza: item.rareza ?? "common",
       tipo: "dote",
       originalDnd: true,
@@ -335,7 +339,7 @@ function claseSelector() {
       this.sel = null;
     }
     filas() {
-      const ctx = contextoDe(this.actor, { conocidas: this.datos.conocidas, raras: leer("dotesRaras", false) || game.user.isGM });
+      const ctx = contextoDe(this.actor, { conocidas: this.datos.conocidas, raras: leer("dotesRaras", false) || game.user.isGM, nombresDotes: this.datos.nombresDotes });
       const herencia = this.hueco?.cat === "herencia", libre = !this.hueco || this.f.sinFiltros;
       const out = [];
       for (const e of this.datos.indice) {
@@ -432,7 +436,9 @@ export async function abrirSelector(actor, hueco = null) {
     return null;
   }
   if (!indice) { ui.notifications.warn(SIN_DATOS); return null; }
-  const datos = { tipo, indice, conocidas: await conocidasPF2e() };
+  const indiceNombresDotes = tipo === "dotes" ? indice : (await indicePF2e("dotes")) ?? [];
+  const nombresDotes = new Map(indiceNombresDotes.filter(e => e.f?.id && e.f?.nombre).map(e => [e.f.id, e.f.nombre]));
+  const datos = { tipo, indice, conocidas: await conocidasPF2e(), nombresDotes };
   const C = claseSelector();
   const ya = foundry.applications.instances?.get?.(`ecos-dotes-${actor.id}-${hueco?.clave ?? "libre"}`);
   if (ya) { ya.datos = datos; return ya.render({ force: true }); }
@@ -450,7 +456,9 @@ export async function tomarDote(actor, hueco, entrada, { tipo = "dotes" } = {}) 
   // La asignación se vuelve a validar al guardar: no dependemos solo del filtro visual del selector.
   if (hueco && !game.user.isGM) {
     const conocidas = await conocidasPF2e();
-    const ctx = contextoDe(actor, { conocidas, raras: leer("dotesRaras", false) });
+    const indiceOriginales = await indicePF2e("dotes") ?? [];
+    const nombresDotes = new Map(indiceOriginales.filter(e => e.f?.id && e.f?.nombre).map(e => [e.f.id, e.f.nombre]));
+    const ctx = contextoDe(actor, { conocidas, raras: leer("dotesRaras", false), nombresDotes });
     const meta = tipo === "dotes" ? entrada.f : (doc.flags?.[MOD]?.pf2e ?? {});
     const ev = hueco.cat === "herencia" ? evaluarHerencia(meta, ctx) : evaluarDote(meta, hueco, ctx);
     if (!puedeTomarDoteComoJugador(ev)) {
