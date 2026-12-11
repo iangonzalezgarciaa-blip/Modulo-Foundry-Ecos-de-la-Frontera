@@ -4,11 +4,11 @@ import fs from "node:fs";
 
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-originales.json", import.meta.url), "utf8"));
 
-test("el catálogo acumulado contiene 34 feats D&D y documentos Foundry sincronizados", () => {
+test("el catálogo acumulado contiene 65 feats D&D y documentos Foundry sincronizados", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 3);
-  assert.equal(catalog.etapa, 3);
-  assert.equal(catalog.dotes.length, 64);
+  assert.equal(catalog.version, 4);
+  assert.equal(catalog.etapa, 4);
+  assert.equal(catalog.dotes.length, 65);
   const ids = catalog.dotes.map(feat => feat.id);
   const foundryIds = catalog.dotes.map(feat => feat.item._id);
   assert.equal(new Set(ids).size, ids.length);
@@ -75,4 +75,17 @@ test("la salida jugable no incluye IDs ni Rule Elements fuente", () => {
     assert.equal("documentoFuenteCompleto" in feat, false);
     assert.equal("pf2e" in feat.item.flags["ecos-frontera"], false);
   }
+});
+
+test("Tratamiento coordinado es una dote D&D original y restringe el tratamiento conjunto", () => {
+  const feat = catalog.dotes.find(item => item.id === "tratamiento-coordinado");
+  assert.ok(feat);
+  assert.equal(feat.categoria, "skill");
+  assert.equal(feat.nivel, 4);
+  assert.deepEqual(feat.req.pericias, [{ skill: "med", rango: 2 }]);
+  assert.equal(feat.accion.tipo, "passive");
+  assert.equal(feat.regla.objetivos, 2);
+  assert.match(feat.descripcion, /una única prueba de Sabiduría \\(Medicina\\)/);
+  assert.match(feat.descripcion, /Naturaleza no añade un segundo paciente/);
+  assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
 });
