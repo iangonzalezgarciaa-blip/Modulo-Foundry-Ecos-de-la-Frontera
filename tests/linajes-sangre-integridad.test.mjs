@@ -58,15 +58,15 @@ test('integridad de los 21 árboles y sus 231 beneficios de sangre', () => {
   }
 });
 
-test('la automatización declarada distingue seis excepciones automáticas, dos parciales y una activa', () => {
+test('la automatización declarada distingue seis excepciones automáticas, tres parciales y una activa', () => {
   const automaticas = legado.filter(d => d.automatizacion?.startsWith('Automática:')).map(d => d.id).sort();
   const activas = legado.filter(d => d.automatizacion?.startsWith('Uso activo:')).map(d => d.id).sort();
 
   assert.deepEqual(automaticas, idsAuto);
   assert.deepEqual(activas, idsUsoActivo);
-  assert.equal(legado.filter(d => d.automatizacion?.startsWith('En la mesa:')).length, 222);
+  assert.equal(legado.filter(d => d.automatizacion?.startsWith('En la mesa:')).length, 221);
   const parciales = legado.filter(d => d.automatizacion?.startsWith('Automática parcial:')).map(d => d.id).sort();
-  assert.deepEqual(parciales, ['legado-ashka-1-1', 'legado-nerys-marca']);
+  assert.deepEqual(parciales, ['legado-ashka-1-1', 'legado-nerys-marca', 'legado-thalos-marca']);
 
   for (const d of legado) assert.ok(d.automatizacion, `${d.id}: no declara cómo se aplica`);
 });
