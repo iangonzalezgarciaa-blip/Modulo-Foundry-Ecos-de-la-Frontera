@@ -5,7 +5,7 @@ Generado con `npm run docs:catalog`. Inventario estático completo: no certifica
 Una actividad proporciona tiradas o una tarjeta; un efecto declarado aporta solo sus cambios y estados. La geometría, los objetivos válidos, las repeticiones de salvación, las decisiones narrativas y las reglas especiales requieren revisión en mesa salvo automatización explícita.
 
 El catálogo reúne **990 técnicas y 510 dotes**.
-La revisión editorial de grados 0–1 procesa **245 técnicas en 13 ramas** y ha reescrito **19 descripciones** con efectos o disparadores imprecisos. Hay **24 reacciones** de estos grados.
+La revisión editorial de grados 0–1 procesa **245 técnicas en 13 ramas** y ha reescrito **22 descripciones** con efectos o disparadores imprecisos. Hay **24 reacciones** de estos grados.
 
 | Rama | Técnicas | Solo utilidad, sin efectos | Reacciones de grado 0–1 |
 |---|---:|---:|---:|
@@ -78,7 +78,7 @@ La revisión editorial de grados 0–1 procesa **245 técnicas en 13 ramas** y h
 | `tierra-guijarro` | Guijarro | 0 | forma | attack | 0 |
 | `tierra-barro` | Barro y piedra | 0 | forma | utility | 0 |
 | `tierra-escudo` | Escudo de piedra | 1 | forma | utility | 0 |
-| `tierra-pozo` | Pozo | 1 | forma | save | 1 |
+| `tierra-pozo` | Pozo | 1 | forma | save | 2 |
 | `tierra-muro-barro` | Muro de barro | 2 | forma | utility | 0 |
 | `tierra-puas` | Púas de tierra | 2 | forma | utility | 0 |
 | `tierra-mano` | Mano de la tierra | 3 | forma | save | 3 |
