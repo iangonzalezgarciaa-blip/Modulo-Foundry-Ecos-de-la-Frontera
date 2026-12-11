@@ -104,12 +104,11 @@ export const piesAMetros = ft => Math.round(Number(ft) * 0.3 * 100) / 100;
 
 /* ---------- 3. Aprender por días ---------- */
 /** Días de práctica y CD de la tirada diaria para aprender una técnica de ese grado. */
-export function planEstudio(grado) {
-  // 3.89: el aprendizaje exige una inversión real y escala con el grado.
-  // Grado 0: 3 días buenos / CD 13. Grado 1: 5 / CD 14. Grado 7+: CD 20.
-  // La CD se limita a 20 para que la dificultad crezca sin volver imposible la práctica.
+export function planEstudio(grado, talento = TALENTO_NEUTRO) {
+  // 3.89: el aprendizaje escala con el grado. El talento innato modifica el tiempo y la CD.
   const g = Math.max(0, Math.floor(Number(grado) || 0));
-  return { exitos: 3 + (2 * g), cd: 13 + Math.min(g, 7) };
+  const base = { exitos: 3 + (2 * g), cd: 13 + Math.min(g, 7) };
+  return ajustarPlanPorTalento(base, talento);
 }
 /**
  * Resultado de una práctica diaria. `natural` es el d20. Puro.
@@ -511,4 +510,78 @@ export function armaSirve(req, a) {
   if (req === "cacLigera") return !!(a.melee || a.unarmed || a.light);
   if (req === "arrojadiza") return !!a.thrown;
   return true;
+}
+
+
+/* ---------- Talento innato de las trece ramas ---------- */
+/** 10 es un talento corriente. Los personajes despertados antes de esta regla se migran a 10 sin repetir dados. */
+export const TALENTO_NEUTRO = 10;
+export const TALENTO_MAXIMO = 20;
+
+/** El 1 natural se convierte en talento 0; el resto conserva el resultado del d20. */
+export function talentoDesdeD20(resultado) {
+  const n = Number(resultado);
+  if (!Number.isInteger(n) || n < 1 || n > 20) throw new RangeError("El talento innato necesita un resultado entre 1 y 20.");
+  return n === 1 ? 0 : n;
+}
+
+/** Garantiza una puntuación para cada rama del catálogo, incluso las cerradas. */
+export function normalizarTalentos(actual = {}, ramas = []) {
+  return Object.fromEntries(ramas.map(r => {
+    const id = typeof r === "string" ? r : r?.id;
+    if (!id) return null;
+    const valor = Number(actual?.[id]);
+    return [id, Number.isInteger(valor) && valor >= 0 && valor <= TALENTO_MAXIMO ? valor : TALENTO_NEUTRO];
+  }).filter(Boolean));
+}
+
+export function talentoDeRama(talentos = {}, rama) {
+  const valor = Number(talentos?.[rama]);
+  return Number.isInteger(valor) && valor >= 0 && valor <= TALENTO_MAXIMO ? valor : TALENTO_NEUTRO;
+}
+
+/** Ajusta cualquier plan de aprendizaje: bajo talento tarda más; talento alto, menos. */
+export function ajustarPlanPorTalento(plan, talento = TALENTO_NEUTRO) {
+  const puntuacion = Number(talento);
+  if (!Number.isInteger(puntuacion) || puntuacion < 0 || puntuacion > TALENTO_MAXIMO) {
+    throw new RangeError("El talento debe estar entre 0 y 20.");
+  }
+  if (puntuacion === 0) return { ...plan, bloqueada: true, motivo: "Sacaste un 1: tu talento en esta rama es 0 y no puedes desarrollarla." };
+  if (puntuacion === TALENTO_MAXIMO) return {
+    ...plan, exitos: 1, cd: Math.max(10, Number(plan.cd) - 4), bloqueada: false, genio: true
+  };
+  const diferencia = TALENTO_NEUTRO - puntuacion;
+  return {
+    ...plan,
+    exitos: Math.max(1, Number(plan.exitos) + diferencia),
+    cd: Math.max(10, Math.min(20, Number(plan.cd) + Math.trunc(diferencia / 2))),
+    bloqueada: false,
+    genio: false
+  };
+}
+
+/** La característica de una técnica de Cuerpo se determina por su función, no por la característica general del Verbe. */
+export function caracteristicaTecnicaCuerpo(tec, actor = null) {
+  const meta = tec?.item?.flags?.["ecos-frontera"]?.verbe ?? tec?.meta ?? {};
+  const explicita = meta.atributoCuerpo ?? meta.usaCuerpo ?? meta.usa;
+  if (["str", "dex", "con"].includes(explicita)) return explicita;
+  if (explicita === "fisica") {
+    const str = Number(actor?.system?.abilities?.str?.mod) || 0;
+    const dex = Number(actor?.system?.abilities?.dex?.mod) || 0;
+    return dex > str ? "dex" : "str";
+  }
+
+  const actividades = Object.values(tec?.item?.system?.activities ?? {});
+  if (actividades.some(a => a?.type === "attack" && a?.attack?.type?.value === "ranged")) return "dex";
+  if (actividades.some(a => a?.type === "attack" && /fin/i.test(String(a?.attack?.trait ?? "")))) return "dex";
+
+  const texto = [tec?.id, tec?.n, tec?.nombre, tec?.texto, tec?.item?.system?.description?.value]
+    .filter(Boolean).join(" ").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
+
+  // Constitución: resistir, soportar, endurecer o sostener el propio cuerpo.
+  if (/aguant|resist|soport|endurec|coraza|proteg|absor|contener|sostener|fortalec|blind|inmovil|recibir dano|sin retroceder/.test(texto)) return "con";
+  // Destreza: velocidad, evasión, equilibrio, precisión y movimientos técnicos.
+  if (/esquiv|evas|acrob|salt|trep|veloz|rapidez|precis|punter|equilib|paso fugaz|desplaz|giro|voltereta|correr|agil|reflejo|danza|pirueta/.test(texto)) return "dex";
+  // Fuerza: golpes, agarres, empujes, embestidas y esfuerzo físico directo.
+  return "str";
 }
