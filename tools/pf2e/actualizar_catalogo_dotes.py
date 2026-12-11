@@ -124,6 +124,7 @@ def make_feat_record(
         },
         "reglas": system.get("rules") or [],
         "efectoPropio": system.get("selfEffect"),
+        "documentoFuenteCompleto": document,
         "publicacion": system.get("publication") or {},
         "traduccionDisponible": use_translation,
         "traduccionEstado": "verificada-con-fuente" if use_translation else (
@@ -198,6 +199,7 @@ def build_catalog(
             "repositorio": "https://github.com/foundryvtt/pf2e",
             "pack": pack_path,
             "licenciasPorDote": True,
+            "notaIntegridad": "Cada registro incluye documentoFuenteCompleto sin recortar, además de campos normalizados para búsqueda y lectura.",
         },
         "traduccion": {
             "repositorio": "https://github.com/allnnde/pf2e-esp-translation",
