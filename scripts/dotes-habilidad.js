@@ -19,6 +19,8 @@ export function tieneDotePF2e(actor, id) {
 }
 
 export const ID_MEDICINA_NATURAL_PF2E = "WC4xLBGmBsdOdHWu";
+export const ID_MEDICINA_BATALLA_PF2E = "wYerMk6F1RZb0Fwt";
+export const ID_EMPATIAVEGETAL_PF2E = "ahyQpMVDIqhvXkQ4";
 export const ID_ESQUIVA_AGIL_PF2E = "dNH8OHEvx3vI9NBQ";
 export const ID_IMPRESION_GRUPO_PF2E = "KpFetnUqTiweypZk";
 export const ID_IMPRESION_PERFORMANCE_PF2E = "xqAdXRd2gSQcqp5E";
@@ -61,6 +63,45 @@ export function planObjetivosImpresionGrupo(actor, tokens = []) {
 export function puedeUsarMedicinaNatural(actor) {
   return tieneDotePF2e(actor, ID_MEDICINA_NATURAL_PF2E)
     && Number(actor?.system?.skills?.nat?.value) >= 1;
+}
+
+/** Medicina de batalla requiere la dote PF2e y competencia real en Medicina. El kit se valida aparte. */
+export function puedeUsarMedicinaBatalla(actor) {
+  return tieneDotePF2e(actor, ID_MEDICINA_BATALLA_PF2E)
+    && Number(actor?.system?.skills?.med?.value) >= 1;
+}
+
+/** Reconoce solo tipos vegetales u hongos declarados en la ficha, no nombres ni apariencia del token. */
+export function objetivoEsVegetal(objetivo) {
+  const actor = objetivo?.actor ?? objetivo;
+  if (!actor) return false;
+  const tipo = actor.system?.details?.type ?? actor.system?.type ?? {};
+  const valores = [
+    tipo?.value, tipo?.subtype, tipo?.custom, actor.system?.details?.creatureType
+  ].filter(Boolean).join(" ").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  return /(^|[^a-z])(plant|plants|vegetal|vegetales|fungus|fungi|hongo|hongos|mushroom|mushrooms)([^a-z]|$)/.test(valores);
+}
+
+/** Plant Empathy solo habilita comunicación narrativa con plantas y hongos. No añade un bono a Persuasión. */
+export function puedeUsarEmpatiaVegetal(actor, objetivo) {
+  return tieneDotePF2e(actor, ID_EMPATIAVEGETAL_PF2E) && objetivoEsVegetal(objetivo);
+}
+
+/** Resolución de la adaptación D&D: un fallo crítico no cura; +5 o 20 natural es éxito crítico. */
+export function resultadoMedicinaBatalla(total, cd, natural = null) {
+  const t = Number(total), dificultad = Number(cd), n = Number(natural);
+  if (!Number.isFinite(t) || !Number.isFinite(dificultad)) {
+    return { exito: false, critico: false, dados: 0 };
+  }
+  const exito = n !== 1 && t >= dificultad;
+  const critico = exito && (n === 20 || t >= dificultad + 5);
+  return { exito, critico, dados: exito ? (critico ? 2 : 1) : 0 };
+}
+
+/** El bloqueo se almacena por pareja sanador/paciente, con hora de juego en segundos. */
+export function bloqueoMedicinaBatallaActivo(bloqueos, sanadorId, ahora) {
+  const vence = Number(bloqueos?.[sanadorId]) || 0;
+  return vence > (Number(ahora) || 0);
 }
 
 /** Opciones para el procedimiento de tratamiento de heridas de la campaña. */

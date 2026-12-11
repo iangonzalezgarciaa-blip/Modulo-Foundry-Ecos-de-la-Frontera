@@ -1,6 +1,10 @@
 # Dotes, especies y objetos de PF2e a D&D (3.90)
 
 ## Adaptación de la categoría de especie/linaje a D&D (3.93 · en revisión)
+## Firbolg de D&D y ascendencias PF2e
+
+Firbolg se incorpora como correspondencia exacta del identificador/nombre de especie D&D `firbolg`. El compendio PF2e estándar usado por el conversor no aporta una ascendencia Firbolg propia; por eso no se inventa una raza, una lista de herencias ni dotes nuevas, y tampoco se equipara Firbolg con Goliat (`jotunborn`) o Leshy. El selector solo podrá ofrecer dotes de ascendencia con el rasgo/slug personalizado `firbolg` si el catálogo local del DM las contiene. Las opciones especiales de campaña también pueden añadirse mediante el control manual «Compatibilidad de especie/linaje» de la ficha. El conversor omite una raza Firbolg duplicada si aparece en un compendio D&D instalado.
+
 
 La categoría interna PF2e `ancestry` se presenta en D&D como **dote de especie/linaje**. No se muestra al jugador como una categoría nativa de D&D. Se conservan los identificadores y metadatos PF2e para que los compendios ya importados sigan siendo compatibles.
 

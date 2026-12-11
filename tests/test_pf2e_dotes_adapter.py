@@ -28,6 +28,61 @@ class SalidaFoundry(unittest.TestCase):
 
 
 class EspeciesYLinajes(unittest.TestCase):
+    def test_firbolg_es_especie_dnd_y_no_se_duplica_en_el_compendio(self):
+        self.assertIn("firbolg", C.DND_RAZAS)
+        self.assertEqual(C.ESPECIE_DND_POR_LINAJE["firbolg"], "Firbolg")
+        ancestry = {"_id": "pf2e-firbolg", "name": "Firbolg", "system": {}}
+        self.assertIsNone(C.raza(ancestry, {}, {}, {}, set()))
+
+    def test_herencia_personalizada_firbolg_conserva_su_especie(self):
+        source = {
+            "_id": "pf2e-firbolg-heritage",
+            "name": "Firbolg Heritage",
+            "system": {
+                "ancestry": {"slug": "firbolg", "name": "Firbolg"},
+                "description": {"value": "A custom Firbolg heritage."},
+            },
+        }
+        item = C.herencia(source, {}, set())
+        meta = item["flags"]["ecos-frontera"]["pf2e"]
+        self.assertTrue(meta["ascendenciaDnd"])
+        self.assertEqual(meta["especieDnd"], "Firbolg")
+        self.assertEqual(item["system"]["requirements"], "Firbolg")
+
+    def test_plant_empathy_y_battle_medicine_tienen_integracion_de_ecos(self):
+        plant = {
+            "_id": C.ID_DOTE_EMPATIAVEGETAL_PF2E,
+            "name": "Plant Empathy",
+            "system": {
+                "category": "class", "traits": {"value": ["druid"], "rarity": "common"},
+                "level": {"value": 1}, "actionType": {"value": "passive"},
+                "rules": [], "description": {"value": "You can communicate simply with plants and fungi and use Diplomacy to make requests."},
+            },
+        }
+        empatia, reason = C.dote(plant, {}, set())
+        self.assertIsNone(reason)
+        meta = empatia["flags"]["ecos-frontera"]["pf2e"]
+        self.assertEqual(meta["accionEcos"], "empatia-vegetal")
+        self.assertEqual(meta["adaptacion"]["estado"], "automatica")
+        self.assertTrue(any("Empatía vegetal" in x for x in meta["adaptacion"]["automaticos"]))
+
+        battle = {
+            "_id": C.ID_DOTE_MEDICINA_BATALLA_PF2E,
+            "name": "Battle Medicine",
+            "system": {
+                "category": "skill", "traits": {"value": ["general", "healing", "skill"], "rarity": "common"},
+                "level": {"value": 1}, "actionType": {"value": "action"}, "actions": {"value": "1"},
+                "prerequisites": {"value": [{"value": "trained in Medicine"}]},
+                "rules": [], "description": {"value": "You can patch up wounds, even in combat."},
+            },
+        }
+        medicina, reason = C.dote(battle, {}, {"healer"})
+        self.assertIsNone(reason, "Battle Medicine no es un sinónimo de la dote Healer de D&D")
+        meta = medicina["flags"]["ecos-frontera"]["pf2e"]
+        self.assertEqual(meta["accionEcos"], "medicina-batalla")
+        self.assertEqual(meta["adaptacion"]["estado"], "automatica")
+        self.assertEqual(medicina["system"]["activities"], {})
+
     def test_no_duplica_una_especie_que_ya_esta_en_compendios_dnd(self):
         ancestry = {"_id": "pf2e-warforged", "name": "Warforged", "system": {}}
         self.assertIsNone(C.raza(ancestry, {}, {}, {}, {"warforged"}))

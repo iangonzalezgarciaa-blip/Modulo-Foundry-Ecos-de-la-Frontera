@@ -299,7 +299,27 @@ test("DamageDice solo se aplica a actividades Attack y no a conjuros/actividades
 
 test("formato local y motor tienen versiones independientes", () => {
   assert.equal(VERSION_DATOS_PF2E, 3);
-  assert.equal(VERSION_IMPORTADOR_PF2E, 22);
+  assert.equal(VERSION_IMPORTADOR_PF2E, 23);
+});
+
+test("Plant Empathy y Battle Medicine reciben recetas de Ecos sin Active Effects permanentes", () => {
+  const planta = crearDote([], "passive");
+  planta.flags["ecos-frontera"].pf2e.id = "ahyQpMVDIqhvXkQ4";
+  const empatia = adaptarDotePF2e(planta);
+  const metaEmpatia = empatia.flags["ecos-frontera"].pf2e.adaptacion;
+  assert.equal(metaEmpatia.empatiaVegetal, true);
+  assert.equal(metaEmpatia.estado, "automatica");
+  assert.ok(metaEmpatia.automaticos.some(x => /Empatía vegetal/.test(x)));
+  assert.equal(empatia.effects.length, 0);
+
+  const batalla = crearDote([], "action");
+  batalla.flags["ecos-frontera"].pf2e.id = "wYerMk6F1RZb0Fwt";
+  const medicina = adaptarDotePF2e(batalla);
+  const metaMedicina = medicina.flags["ecos-frontera"].pf2e.adaptacion;
+  assert.equal(metaMedicina.medicinaBatalla, true);
+  assert.equal(metaMedicina.estado, "automatica");
+  assert.ok(metaMedicina.automaticos.some(x => /Medicina de batalla/.test(x)));
+  assert.equal(medicina.effects.length, 0);
 });
 
 test("adapta colecciones usando la versión dnd5e y no el índice de Array.map", () => {

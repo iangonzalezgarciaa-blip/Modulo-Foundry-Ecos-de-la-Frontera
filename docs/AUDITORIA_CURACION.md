@@ -30,6 +30,22 @@ Qué hay, cómo se enlaza y qué faltaba. Fuentes: `scripts/main.js` (heridas de
 - Magia curativa con el ajuste «Heridas graves piden reposo» (encendido por defecto): cuenta como el tratamiento del día y avanza dos días, sin borrar un nivel de golpe. Apagado vuelve a lo de antes.
 
 ## Compatibilidad con Medicina natural (PF2e)
+## Medicina de batalla (Battle Medicine · PF2e)
+
+La dote fuente **Battle Medicine** (ID `wYerMk6F1RZb0Fwt`) no equivale a la dote Healer de D&D. El conversor ya no la descarta como sinónimo: el importador la reconoce y la hoja muestra una acción propia de Ecos.
+
+- Requiere la dote, Medicina entrenada y un kit de sanador con una carga.
+- Se usa durante el turno del sanador, consume su Acción y exige un aliado no hostil a 5 pies o menos.
+- Prueba Medicina contra CD 10 + nivel del paciente. En éxito cura 1d8 + modificador de Sabiduría; con 20 natural o al superar la CD por 5 cura 2d8 + Sabiduría. Un fallo natural 1 o una prueba inferior a la CD no cura.
+- Cada intento consume una carga del kit y deja al paciente inmune a Medicina de batalla de ese sanador durante 24 horas de tiempo de juego, incluso si falla.
+- Es una cura de emergencia de PG, no un tratamiento diario. No marca `cura`, no avanza Herida No Tratada, no trata Malherido ni recupera Secuelas. La curación sigue pasando por la API normal de D&D y respeta el tope de PG efectivo de la campaña.
+
+La fórmula de dados es una adaptación de Ecos para D&D; no pretende reproducir literalmente los grados de competencia ni las cantidades de curación de PF2e. El alcance, consumo, Acción y bloqueo por paciente sí tienen validación propia en el servidor DM.
+
+## Revisión de Empatía vegetal (Plant Empathy · PF2e)
+
+**Empatía vegetal** (ID `ahyQpMVDIqhvXkQ4`) es una dote de clase de **Druida, nivel 1**, no una dote de ascendencia Firbolg. El runtime reconoce su ID y añade una nota contextual a las pruebas de Persuasión dirigidas a actores cuyo tipo de criatura esté declarado como planta u hongo. No concede competencia ni un bono numérico, no funciona contra humanoides que solo tengan aspecto vegetal y no garantiza que el objetivo coopere. La dote sigue siendo elegible por su categoría de clase de druida.
+
 
 La dote PF2e **Natural Medicine** (ID `WC4xLBGmBsdOdHWu`) permite usar Naturaleza en vez de Medicina para tratar heridas; exige Naturaleza entrenada. En Ecos se integra con el procedimiento de heridas existente:
 

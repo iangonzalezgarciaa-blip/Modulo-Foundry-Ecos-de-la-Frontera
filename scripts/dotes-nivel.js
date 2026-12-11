@@ -66,7 +66,7 @@ export const ESPECIE_DND_A_LINAJES_PF2E = Object.freeze({
   dragonborn: ["dragonblood"], "chromatic-dragonborn": ["dragonblood"], "gem-dragonborn": ["dragonblood"], "metallic-dragonborn": ["dragonblood"],
   aasimar: ["nephilim"], "fallen-aasimar": ["nephilim"], "protector-aasimar": ["nephilim"], "scourge-aasimar": ["nephilim"],
   tiefling: ["nephilim"], "abyssal-tiefling": ["nephilim"], "chthonic-tiefling": ["nephilim"], "infernal-tiefling": ["nephilim"],
-  goliath: ["jotunborn"],
+  goliath: ["jotunborn"], firbolg: ["firbolg"],
   "half-elf": ["human", "elf", "aiuvarin"], "half-orc": ["human", "orc", "dromaar"],
   goblin: ["goblin"], kobold: ["kobold"], hobgoblin: ["hobgoblin"], bugbear: ["bugbear"], lizardfolk: ["lizardfolk"],
   tabaxi: ["catfolk"], kenku: ["tengu"], centaur: ["centaur"], minotaur: ["minotaur"],
@@ -99,7 +99,7 @@ const ASC_ES = Object.freeze({
   forjado: "warforged", "forjado de guerra": "warforged", triton: "triton", "hombre buho": "owlin", owlin: "owlin",
   cambiaformas: "shifter", shifter: "shifter", hada: "fairy", fairy: "fairy",
   "genasi de aire": "air-genasi", "genasi de tierra": "earth-genasi", "genasi de fuego": "fire-genasi", "genasi de agua": "water-genasi",
-  "aarakocra": "aarakocra"
+  "aarakocra": "aarakocra", firbolg: "firbolg"
 });
 export const NOMBRE_ASC = {
   dwarf: "Enano", elf: "Elfo", gnome: "Gnomo", halfling: "Mediano", human: "Humano", orc: "Orco",
@@ -112,7 +112,7 @@ export const NOMBRE_ASC = {
   anadi: "Anadi (artrópodo y veneno)", kholo: "Kholo (incluye la herencia Ant Kholo)", grippli: "Grippli (agilidad y salto)",
   lizardfolk: "Iruxi (hombre lagarto)", vishkanya: "Vishkanya (toxinas)", kashrishi: "Kashrishi (rasgos psiónicos e insectiles)",
   catfolk: "Tabaxi/catfolk", tengu: "Kenku/tengu",
-  centaur: "Centauro", minotaur: "Minotauro", changeling: "Linaje cambiante", dhampir: "Linaje dhampir",
+  centaur: "Centauro", minotaur: "Minotauro", changeling: "Linaje cambiante", dhampir: "Linaje dhampir", firbolg: "Firbolg",
   duskwalker: "Linaje del umbral", fetchling: "Linaje sombrío"
 };
 

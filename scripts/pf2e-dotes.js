@@ -1,3 +1,5 @@
+import { ID_EMPATIAVEGETAL_PF2E, ID_MEDICINA_BATALLA_PF2E, puedeUsarEmpatiaVegetal } from "./dotes-habilidad.js";
+
 /**
  * 3.52 · Dotes, razas y objetos de PF2e nivelados a D&D (pedido del autor, 12-nov-2026).
  * `tools/pf2e/convertir_dotes.py` deja en el PC del autor, en `Data/ecos-pf2e/`, tres archivos ya en formato dnd5e:
@@ -15,7 +17,7 @@ export const PACKS = {
 };
 // Incrementar VERSION_IMPORTADOR_PF2E para forzar la reimportación en la siguiente actualización del módulo.
 export const VERSION_DATOS_PF2E = 3;
-export const VERSION_IMPORTADOR_PF2E = 22;
+export const VERSION_IMPORTADOR_PF2E = 23;
 const VERSION_IMPORTADOR = VERSION_IMPORTADOR_PF2E;
 const VERSION_DATOS = VERSION_DATOS_PF2E;
 const CATEGORIA = { general: "Generales", skill: "De habilidad", ancestry: "De especie/linaje", class: "De clase" };
@@ -1215,6 +1217,20 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
       }
     : motorBase;
 
+  // Recetas con interacción de mesa: no son bonos permanentes, pero el módulo ejecuta su beneficio.
+  if (meta.id === ID_MEDICINA_BATALLA_PF2E) {
+    motor.medicinaBatalla = true;
+    motor.pendientes = (motor.pendientes ?? []).filter(p => !p.startsWith("La fuente no contiene Rule Elements"));
+    const textoAutomatico = "Medicina de batalla: acción propia de combate de Ecos, con kit, alcance y bloqueo diario por paciente";
+    if (!motor.automaticos.includes(textoAutomatico)) motor.automaticos.push(textoAutomatico);
+  }
+  if (meta.id === ID_EMPATIAVEGETAL_PF2E) {
+    motor.empatiaVegetal = true;
+    motor.pendientes = (motor.pendientes ?? []).filter(p => !p.startsWith("La fuente no contiene Rule Elements"));
+    const textoAutomatico = "Empatía vegetal: comunicación simple con plantas y hongos; nota contextual en pruebas de Persuasión dirigidas a ellos";
+    if (!motor.automaticos.includes(textoAutomatico)) motor.automaticos.push(textoAutomatico);
+  }
+
   // Reconoce también exportaciones anteriores por el identificador PF2e de la dote.
   if (meta.id === ID_DOTE_IMPROVISACION_NO_ENTRENADA_PF2E) {
     motor.improvisacionNoEntrenada = true;
@@ -1263,6 +1279,8 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
   adaptacion.automaticos = motor.automaticos;
   adaptacion.curacionRapida = Number(motor.curacionRapida) || 0;
   adaptacion.improvisacionNoEntrenada = motor.improvisacionNoEntrenada === true;
+  adaptacion.medicinaBatalla = motor.medicinaBatalla === true;
+  adaptacion.empatiaVegetal = motor.empatiaVegetal === true;
   adaptacion.resistenciasPF2e = motor.resistenciasPF2e ?? [];
   adaptacion.debilidadesPF2e = motor.debilidadesPF2e ?? [];
   adaptacion.inmunidadesPF2e = motor.inmunidadesPF2e ?? [];
@@ -1275,6 +1293,8 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
     || (motor.strikes?.length ?? 0) > 0
     || adaptacion.curacionRapida > 0
     || adaptacion.improvisacionNoEntrenada
+    || adaptacion.medicinaBatalla
+    || adaptacion.empatiaVegetal
     || adaptacion.resistenciasPF2e.length > 0
     || adaptacion.debilidadesPF2e.length > 0
     || adaptacion.inmunidadesPF2e.length > 0
@@ -1600,6 +1620,23 @@ if (globalThis.Hooks) {
     }
   };
 
+  const aplicarEmpatiaVegetalEnTirada = (config, _dialog, message) => {
+    const actor = config?.subject?.actor ?? config?.subject;
+    if (String(config?.skill ?? "") !== "per") return;
+    const objetivos = Array.from(globalThis.game?.user?.targets ?? [])
+      .map(token => token?.actor ?? token)
+      .filter(objetivo => puedeUsarEmpatiaVegetal(actor, objetivo));
+    if (!objetivos.length || !message || typeof message !== "object") return;
+    message.data ??= {};
+    const nombres = [...new Set(objetivos.map(objetivo => objetivo.name).filter(Boolean))];
+    const nota = "<p><b>Empatía vegetal:</b> puedes comunicarte de forma simple con " +
+      (nombres.length ? nombres.map(nombre => globalThis.foundry?.utils?.escapeHTML?.(nombre) ?? String(nombre)).join(", ") : "este ser vegetal") +
+      ". La prueba de Persuasión expresa tu petición, pero no garantiza cooperación ni concede un bono.</p>";
+    if (!String(message.data.flavor ?? "").includes("Empatía vegetal:")) {
+      message.data.flavor = [message.data.flavor, nota].filter(Boolean).join(" ");
+    }
+  };
+
   const aplicarNotasHabilidadEnTirada = (config, _dialog, message) => {
     const actor = config?.subject?.actor ?? config?.subject;
     const skillId = String(config?.skill ?? "");
@@ -1630,6 +1667,8 @@ if (globalThis.Hooks) {
   Hooks.on("dnd5e.preRollSkillV2", aplicarBonosTipadosEnTirada);
   Hooks.on("dnd5e.preRollSkill", aplicarNotasHabilidadEnTirada);
   Hooks.on("dnd5e.preRollSkillV2", aplicarNotasHabilidadEnTirada);
+  Hooks.on("dnd5e.preRollSkill", aplicarEmpatiaVegetalEnTirada);
+  Hooks.on("dnd5e.preRollSkillV2", aplicarEmpatiaVegetalEnTirada);
 
   const aplicarDadosDanoPF2eEnTirada = config => {
     try {

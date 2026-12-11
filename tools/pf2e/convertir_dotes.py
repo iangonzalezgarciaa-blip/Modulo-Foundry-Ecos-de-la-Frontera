@@ -43,6 +43,8 @@ def trad(nombre):
     except FileNotFoundError: return {}
 
 # ---------- Lo que D&D ya tiene ----------
+ID_DOTE_MEDICINA_BATALLA_PF2E = 'wYerMk6F1RZb0Fwt'
+ID_DOTE_EMPATIAVEGETAL_PF2E = 'ahyQpMVDIqhvXkQ4'
 DND_FEATS = {norm(n) for n in '''Alert;Magic Initiate;Savage Attacker;Skilled;Ability Score Improvement;Actor;Athlete;Charger;Chef;Crossbow Expert;Crusher;
 Defensive Duelist;Dual Wielder;Durable;Elemental Adept;Fey Touched;Grappler;Great Weapon Master;Heavily Armored;Heavy Armor Master;Inspiring Leader;
 Keen Mind;Lightly Armored;Mage Slayer;Martial Weapon Training;Medium Armor Master;Moderately Armored;Mounted Combatant;Observant;Piercer;Poisoner;
@@ -50,9 +52,9 @@ Polearm Master;Resilient;Ritual Caster;Sentinel;Shadow Touched;Sharpshooter;Shie
 Telepathic;War Caster;Weapon Master;Crafter;Healer;Lucky;Musician;Tavern Brawler;Tough;Archery;Defense;Great Weapon Fighting;Two-Weapon Fighting'''.replace('\n', '').split(';')}
 # Mismo efecto con otro nombre en PF2e.
 SINONIMO_DOTE = {'toughness': 'tough', 'fleet': 'speedy', 'incredible initiative': 'alert', 'armor proficiency': 'lightly armored',
-                 'weapon proficiency': 'martial weapon training', 'canny acumen': 'resilient', 'battle medicine': 'healer',
+                 'weapon proficiency': 'martial weapon training', 'canny acumen': 'resilient',
                  'skill training': 'skilled', 'diehard': 'durable', 'ride': 'mounted combatant', 'improved unarmed strike': 'tavern brawler'}
-DND_RAZAS = {norm(n) for n in ['Aasimar', 'Dragonborn', 'Dwarf', 'Elf', 'Gnome', 'Goliath', 'Halfling', 'Human', 'Orc', 'Tiefling']}
+DND_RAZAS = {norm(n) for n in ['Aasimar', 'Dragonborn', 'Dwarf', 'Elf', 'Firbolg', 'Gnome', 'Goliath', 'Halfling', 'Human', 'Orc', 'Tiefling']}
 # Linajes de PF2e con equivalencia temática explícita en especies D&D.
 ESPECIE_DND_POR_LINAJE = {
     'dwarf': 'Enano', 'elf': 'Elfo', 'gnome': 'Gnomo', 'halfling': 'Mediano',
@@ -62,7 +64,7 @@ ESPECIE_DND_POR_LINAJE = {
     'catfolk': 'Tabaxi', 'tengu': 'Kenku', 'automaton': 'Forjado de guerra',
     'azarketi': 'Tritón', 'strix': 'Owlin/Aarakocra', 'beastkin': 'Shifter',
     'sprite': 'Hada', 'sylph': 'Genasi de aire', 'oread': 'Genasi de tierra',
-    'naari': 'Genasi de fuego', 'undine': 'Genasi de agua'
+    'naari': 'Genasi de fuego', 'undine': 'Genasi de agua', 'firbolg': 'Firbolg'
 }
 # Clases de PF2e con equivalente en D&D (las demás dependen de mecánicas que D&D no tiene: se omiten).
 CLASE_DND = {'barbarian': 'barbarian', 'bard': 'bard', 'champion': 'paladin', 'cleric': 'cleric', 'druid': 'druid', 'fighter': 'fighter',
@@ -383,6 +385,15 @@ def dote(d, es, ya_dnd):
     if act: cabecera.append(COSTE_ES[act['type']])
     if txt_usos: cabecera.append(txt_usos)
     extra = []
+    accion_ecos = None
+    if d['_id'] == ID_DOTE_MEDICINA_BATALLA_PF2E:
+        # La actividad genérica importada no ejecutaría el sistema de combate de Ecos.
+        accion_ecos = 'medicina-batalla'
+        act = None
+        extra.append('Acción de Ecos: usa el botón «Medicina de batalla» durante tu turno, a 5 pies del paciente, con Medicina entrenada y un kit de sanador. Consume una Acción y una carga del kit; el mismo sanador no puede volver a aplicarla al mismo paciente durante 24 horas de tiempo de juego. Esta curación de combate no trata Heridas No Tratadas, Malherido ni Secuelas.')
+    elif d['_id'] == ID_DOTE_EMPATIAVEGETAL_PF2E:
+        accion_ecos = 'empatia-vegetal'
+        extra.append('Adaptación de Ecos: al hacer una prueba de Persuasión dirigida a una planta o hongo, el chat recuerda que puedes comunicarte con él de forma simple. No concede un bono, no garantiza cooperación y no revela información que el ser vegetal no conozca.')
     acciones_pf = str((s.get('actions') or {}).get('value') or '')
     if act and acciones_pf == '1':
         extra.append('La actividad de 1 acción PF2e se registra como Acción de D&D solo como punto de partida; el efecto, alcance y desencadenantes requieren validación individual.')
@@ -413,6 +424,9 @@ def dote(d, es, ya_dnd):
     if 'stance' in rasgos: pendientes.append('Rasgo Postura: exclusión mutua y duración anotadas, pero no se automatizan sin una condición D&D específica.')
     if 'open' in rasgos: pendientes.append('Rasgo Apertura: requisito de no haber atacado anotado, pero requiere validación de su aplicación.')
     if uso_manual: pendientes.append('Recuperación de usos sin equivalente nativo de D&D')
+    if accion_ecos:
+        pendientes = [p for p in pendientes if not p.startswith('La fuente no contiene Rule Elements')]
+        automaticos.append('Integración específica de Ecos: ' + accion_ecos)
     if act and acciones_pf in ('2', '3'):
         pendientes.append(f'Coste de {acciones_pf} acciones PF2e: requiere diseñar una activación D&D, no se presupone una Acción ni una Acción adicional.')
     if act and (s.get('actionType') or {}).get('value') == 'reaction':
@@ -421,9 +435,10 @@ def dote(d, es, ya_dnd):
         pendientes.append('Tipo o cantidad de activación PF2e desconocido: requiere una activación D&D definida por el DM.')
     if act and s.get('rules'):
         pendientes.append('Los Rule Elements ligados a una activación no se aplican como bonificador permanente; necesitan conversión temporal expresa.')
-    estado = 'automatica' if cambios and not pendientes else 'parcial' if cambios else 'manual'
+    tiene_receta_ecos = bool(accion_ecos)
+    estado = 'automatica' if (cambios or tiene_receta_ecos) and not pendientes else 'parcial' if (cambios or tiene_receta_ecos) else 'manual'
     adaptacion = {
-        'version': VERSION, 'estado': estado, 'automaticos': automaticos,
+        'version': VERSION, 'estado': estado, 'automaticos': automaticos, 'accionEcos': accion_ecos,
         'pendientes': sorted(set(pendientes)), 'mecanicasDetectadas': mecanicas_detectadas,
         'revisionIndividual': 'pendiente', 'compatibilidadDnd': 'no-verificada',
         'accionesPf2e': acciones_pf or None,

@@ -52,6 +52,7 @@ import "./pf2e-dotes.js";
 import "./dotes-nivel.js";
 import { habilidadesTratamiento, habilidadTratamientoPredeterminada, puedeUsarMedicinaNatural } from "./dotes-habilidad.js";
 import "./dotes-habilidad-runtime.js";
+import "./medicina-batalla.js";
 import "./venenos.js";
 import "./taller.js";
 import "./sorpresa.js";
