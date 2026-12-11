@@ -227,6 +227,17 @@ export function vincularKekkeiTecnicas(D){
   addAliases("aster",["Sharingan","Mangekyō Sharingan"]);
   addAliases("ikkra",["Byakugan","Tenseigan"]);
   addAliases("orbe",["Rinnegan"]);
+  // Repara datos migrados antes de separar Jinton de la sangre de Ignis.
+  // Cubo de disolución es una técnica de Disolución de Nimerios, no una Tōta.
+  const ignis=D.tecnicas.find(x=>x.id==="sangre-ignis-cubo");
+  const metaIgnis=ignis?.item?.flags?.["ecos-frontera"]?.verbe;
+  if(ignis&&metaIgnis){
+    ignis.sec="sangre";ignis.req="Disolución";
+    delete ignis.acceso;
+    metaIgnis.sec="sangre";
+    metaIgnis.acceso={herencia:"Disolución"};
+    delete metaIgnis.kekkeiTota;
+  }
   const jinton=D.tecnicas.find(x=>x.id==="kg-tota-jinton-prisma");
   const metaJinton=jinton?.item?.flags?.["ecos-frontera"]?.verbe;
   if(metaJinton){
