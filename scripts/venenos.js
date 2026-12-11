@@ -50,6 +50,11 @@ export function resultadoTratarVeneno(total, cd, natural = null, robusta = false
   };
 }
 
+/** Robust Recovery se aplica tanto si lo posee quien trata como si lo posee el paciente tratado. */
+export function recuperacionRobustaActiva(sanador, paciente) {
+  return puedeUsarRecuperacionRobusta(sanador) || puedeUsarRecuperacionRobusta(paciente);
+}
+
 /** CD efectiva de la siguiente salvación; el registro se consume al resolverla. */
 export function cdSalvacionConTratamiento(cd, tratamiento = null) {
   const base = Number(cd);
@@ -302,7 +307,7 @@ export async function resolverTratamiento(d) {
       notificarSolicitudVeneno(d, motivo);
       return { ok: false, motivo };
     }
-    const robusta = puedeUsarRecuperacionRobusta(sanador);
+    const robusta = recuperacionRobustaActiva(sanador, paciente);
     const resultado = resultadoTratarVeneno(Number(tirada.total), Number(veneno.cd), natural, robusta);
     await consumirCargaKitMedico(kit);
     const tratamiento = {
