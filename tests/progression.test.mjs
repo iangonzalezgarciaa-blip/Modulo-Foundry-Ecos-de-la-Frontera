@@ -107,13 +107,19 @@ test('Dos océanos permite una segunda concentración de grado alto solo si amba
   assert.equal(validarConcentraciones({existentes:agua,grado:9,nivel:16,doble:true,dobleSinLimite:true}).ok,true,'no aplica el tope de Dos hilos');
   assert.equal(validarConcentraciones({existentes:[...agua,{id:'otro',grado:2,nat:'agua'}],grado:9,nivel:20,doble:true,dobleSinLimite:true}).ok,false,'nunca permite una tercera concentración');
 });
-test('Dos océanos aplica en el consumo nativo a dos técnicas de Agua',()=>{
-  const a=actor(16,{dotes:[...todas,'legado-thalos-1-3'],tradiciones:['sabio-sapo']});
-  const anterior=agregar(a,'quietud-modo-sapo');anterior.getFlag('ecos-frontera','verbe').nat='agua';
-  const actual=agregar(a,'quietud-modo-sapo');actual.getFlag('ecos-frontera','verbe').nat='agua';
+test('Dos océanos aplica en el consumo nativo con una técnica real de Agua y Concentración',()=>{
+  const agua=tec('forma-burbuja-transporte');
+  assert.ok(agua,'Burbuja del viajero debe existir en el catálogo');
+  assert.equal(agua.item.flags['ecos-frontera'].verbe.nat,'agua','la naturaleza debe proceder del catálogo, no de un parche de prueba');
+  assert.ok(agua.item.system.properties.includes('concentration'),'la ficha real debe declarar Concentración');
+  const a=actor(16,{dotes:[...todas,'legado-thalos-1-3']});
+  const anterior=agregar(a,'forma-burbuja-transporte');
+  const actual=agregar(a,'forma-burbuja-transporte');
+  assert.equal(anterior.getFlag('ecos-frontera','verbe').nat,'agua');
+  assert.equal(actual.getFlag('ecos-frontera','verbe').nat,'agua');
   a.effects.push(new MockEffect({statuses:['concentrating'],flags:{dnd5e:{item:{id:anterior.id}}}},a));
   const usage={},updates={};
-  assert.notEqual(V.alConsumir({actor:a,item:actual},usage,{},updates),false,'el legado debe autorizar la segunda concentración de Agua');
+  assert.notEqual(V.alConsumir({actor:a,item:actual},usage,{},updates),false,'Dos océanos debe permitir la segunda Concentración de Agua sin falsificar la naturaleza');
 });
 test('el consumo nativo rechaza una concentración incompatible y conserva la reserva',async()=>{
   const a=actor(16,{dotes:[...todas,'dos-hilos'],tradiciones:['sabio-sapo']});const it=new MockItem({type:'spell',system:{level:7}},a);a.items.push(it);
