@@ -62,7 +62,7 @@ class EspeciesYLinajes(unittest.TestCase):
         empatia, reason = C.dote(plant, {}, set())
         self.assertIsNone(reason)
         meta = empatia["flags"]["ecos-frontera"]["pf2e"]
-        self.assertEqual(meta["accionEcos"], "empatia-vegetal")
+        self.assertEqual(meta["adaptacion"]["accionEcos"], "empatia-vegetal")
         self.assertEqual(meta["adaptacion"]["estado"], "automatica")
         self.assertTrue(any("Empatía vegetal" in x for x in meta["adaptacion"]["automaticos"]))
 
@@ -79,7 +79,7 @@ class EspeciesYLinajes(unittest.TestCase):
         medicina, reason = C.dote(battle, {}, {"healer"})
         self.assertIsNone(reason, "Battle Medicine no es un sinónimo de la dote Healer de D&D")
         meta = medicina["flags"]["ecos-frontera"]["pf2e"]
-        self.assertEqual(meta["accionEcos"], "medicina-batalla")
+        self.assertEqual(meta["adaptacion"]["accionEcos"], "medicina-batalla")
         self.assertEqual(meta["adaptacion"]["estado"], "automatica")
         self.assertEqual(medicina["system"]["activities"], {})
 

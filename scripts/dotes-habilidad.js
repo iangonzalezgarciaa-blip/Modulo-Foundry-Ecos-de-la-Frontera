@@ -75,9 +75,10 @@ export function puedeUsarMedicinaBatalla(actor) {
 export function objetivoEsVegetal(objetivo) {
   const actor = objetivo?.actor ?? objetivo;
   if (!actor) return false;
-  const tipo = actor.system?.details?.type ?? actor.system?.type ?? {};
+  const tipoBruto = actor.system?.details?.type ?? actor.system?.type ?? {};
+  const tipo = typeof tipoBruto === "string" ? { value: tipoBruto } : tipoBruto;
   const valores = [
-    tipo?.value, tipo?.subtype, tipo?.custom, actor.system?.details?.creatureType
+    tipoBruto, tipo?.value, tipo?.subtype, tipo?.custom, actor.system?.details?.creatureType
   ].filter(Boolean).join(" ").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   return /(^|[^a-z])(plant|plants|vegetal|vegetales|fungus|fungi|hongo|hongos|mushroom|mushrooms)([^a-z]|$)/.test(valores);
 }
@@ -93,7 +94,8 @@ export function resultadoMedicinaBatalla(total, cd, natural = null) {
   if (!Number.isFinite(t) || !Number.isFinite(dificultad)) {
     return { exito: false, critico: false, dados: 0 };
   }
-  const exito = n !== 1 && t >= dificultad;
+  // En D&D 5e un 1 natural no falla automáticamente una prueba de habilidad.
+  const exito = t >= dificultad;
   const critico = exito && (n === 20 || t >= dificultad + 5);
   return { exito, critico, dados: exito ? (critico ? 2 : 1) : 0 };
 }

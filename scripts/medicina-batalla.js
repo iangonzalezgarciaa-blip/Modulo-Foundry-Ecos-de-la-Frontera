@@ -152,14 +152,21 @@ async function resolverSolicitud(d) {
       avisar(d, motivo);
       return { ok: false, motivo };
     }
-    const total = Number(d.total);
-    const natural = Number(d.natural);
-    if (!Number.isFinite(total) || !Number.isInteger(natural) || natural < 1 || natural > 20) {
-      const motivo = "La prueba de Medicina no contiene un resultado válido.";
+    const cd = 10 + Math.max(1, Number(sistema.nivel(paciente)) || 1);
+    // El DM tira en su propio cliente: el socket del jugador solo solicita la acción y nunca decide el total.
+    const tirada = await sistema.tirarHabilidad(sanador, "med", { target: cd }, { configure: false }, {});
+    if (!tirada || !Number.isFinite(Number(tirada.total))) {
+      const motivo = "No se pudo resolver la prueba de Medicina.";
       avisar(d, motivo);
       return { ok: false, motivo };
     }
-    const cd = 10 + Math.max(1, Number(sistema.nivel(paciente)) || 1);
+    const total = Number(tirada.total);
+    const natural = naturalDeTirada(tirada);
+    if (!Number.isInteger(natural) || natural < 1 || natural > 20) {
+      const motivo = "La prueba de Medicina no contiene un d20 válido.";
+      avisar(d, motivo);
+      return { ok: false, motivo };
+    }
     const resultado = resultadoMedicinaBatalla(total, cd, natural);
     await gastarKit(kit);
     await cambiarTurno(combatiente.id, { op: "gastar", clave: "accion" });
@@ -259,21 +266,17 @@ export async function dialogoMedicinaBatalla(sanador) {
   const tokenPaciente = tokenDesdeUuid(eleccion.tokenPacienteUuid);
   const paciente = tokenPaciente?.actor;
   if (!paciente) return ui.notifications.warn("No se encontró al paciente elegido.");
-  const cd = 10 + Math.max(1, Number(sistema.nivel(paciente)) || 1);
-  const roll = (await sistema.tirarHabilidad(sanador, "med", { target: cd }, { configure: false }, {}))?.[0];
-  if (!roll) return;
   const d = {
     accion: ACCION, userId: game.user.id, sanadorId: sanador.id, pacienteId: paciente.id,
     tokenSanadorUuid: tokenSanador.document.uuid, tokenPacienteUuid: tokenPaciente.uuid,
-    combateId: combate.id, combatienteId: combate.combatant.id, kitId: kit.id,
-    total: roll.total, natural: naturalDeTirada(roll)
+    combateId: combate.id, combatienteId: combate.combatant.id, kitId: kit.id
   };
   if (esGMActivo()) {
     const res = await resolverSolicitud(d);
     if (!res.ok) ui.notifications.warn(res.motivo);
   } else {
     game.socket.emit(CANAL, d);
-    ui.notifications.info("Prueba enviada al DM para validar consumos y aplicar la curación.");
+    ui.notifications.info("Solicitud enviada al DM; allí se resolverá la prueba y se aplicarán los consumos.");
   }
 }
 
