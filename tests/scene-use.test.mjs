@@ -50,9 +50,8 @@ test("el catálogo tiene técnicas activas de grado 0–1 en las trece ramas", (
   const activas = D.tecnicas.filter(t => !t.retirada && Number(t.g) <= 1);
   const ramas = new Set(activas.map(t => t.rama));
   assert.equal(ramas.size, 13);
-  const enlaces = new Set(D.kekkeiNaruto.genkai.flatMap(e => e.tecnicas ?? []));
-  const bajas = D.tecnicas.filter(t => enlaces.has(t.id) && !t.retirada && Number(t.g) <= 1);
-  assert.equal(activas.length, 214 + bajas.length);
+  const bajas = D.kekkeiNaruto.tecnicasGradoBajo;
+  assert.equal(activas.length, 214 + bajas);
   const mano = activas.find(t => t.id === "forma-mano");
   assert.ok(mano, "Mano de Verbe debe estar presente");
   const clasificacion = clasificarTecnica(mano);
