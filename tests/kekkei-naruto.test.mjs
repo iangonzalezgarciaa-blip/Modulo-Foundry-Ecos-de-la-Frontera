@@ -418,7 +418,7 @@ test('Varro y Shikotsumyaku comparten las cuatro técnicas óseas sin fusionar s
   assert.ok(clematide.item.effects.some(e=>e.statuses?.includes('restrained')),'clematide: Apresado');
   assert.equal(clematide.item.system.range.value,9);
   assert.match(clematide.item.system.description.value,/Repite Fuerza cada turno/);
-}
+});
 
 test('Meiton: el circuito de carga conserva herencia, costes, límites y actividades nativas',()=>{
   const meiton=K.genkai.find(x=>x.id==='meiton');
@@ -522,7 +522,7 @@ test('Meiton: el circuito de carga conserva herencia, costes, límites y activid
     'estallido: Quebrado se aplica cuando falla la salvación');
   assert.match(estallido.automatizacion,/El DM limita el área y el daño/i);
   assert.match(estallido.automatizacion,/no absorbe ni devuelve una técnica ilimitada/i);
-}
+});
 
 test('Jiton/Magnetismo: las cuatro técnicas exigen la herencia, no la tradición Hiden, y conservan sus datos nativos',()=>{
   const jiton=KEKKEI_GENKAI.find(x=>x.id==='jiton');
@@ -634,7 +634,7 @@ test('Jiton/Magnetismo: las cuatro técnicas exigen la herencia, no la tradició
   assert.match(oro.item.system.description.value,/Repite Fuerza cada turno/,'oro: repetición de Fuerza explicada');
   assert.equal(oro.item.effects[0].flags['ecos-frontera'].verbe.salvacionRepetida,'str','oro: deja registrada la salvación repetida de Fuerza');
   assert.match(oro.automatizacion,/Repeticiones de salvación.*DM/i,'oro: aclara que las salvaciones repetidas las adjudica el DM');
-}
+});
 
 test('Shōton/Cristal vivo: las cuatro técnicas están enlazadas, tienen acceso sanguíneo y sus actividades respetan sus efectos reales',()=>{
   const shoton=K.genkai.find(x=>x.id==='shoton');
@@ -744,4 +744,4 @@ test('Shōton/Cristal vivo: las cuatro técnicas están enlazadas, tienen acceso
   assert.match(laberinto.texto,/El DM dibuja rutas y muros/,'laberinto: colocación manual');
   assert.match(laberinto.automatizacion,/no crea tokens ni cambia el escenario automáticamente/i,
     'laberinto: advierte que no modifica el escenario');
-}
+});
