@@ -8,7 +8,8 @@ export function accesoShinobi(meta, contexto, usar = false) {
   const divino=accesoDivino(meta,{...contexto,fuerza:e.fuerza});if(!divino.ok)return divino;
   if (a.tradicion && !(e.tradiciones ?? []).includes(a.tradicion) && !(contexto.familiasSangre ?? []).includes(a.tradicion)) return { ok:false, familia: esFamilia(a.tradicion), motivo: esFamilia(a.tradicion) ? `Arte de familia (${FAMILIAS[a.tradicion].nombre}): solo la aprende quien nació en esa familia.` : `Pide la tradición ${etiqueta(a.tradicion)}, concedida por el DM.` };
   const herencias = [...new Set([...(a.herencias ?? []), ...(a.herencia ? [a.herencia] : [])])];
-  if (herencias.length && !herencias.includes(contexto.herencia)) return { ok:false, motivo:`Pide una de estas herencias: ${herencias.join(" o ")}.` };
+  const herenciasDisponibles = new Set([contexto.herencia, ...(contexto.aliasHerencias ?? []), ...(contexto.herencias ?? [])].filter(Boolean));
+  if (herencias.length && !herencias.some(x => herenciasDisponibles.has(x))) return { ok:false, motivo:`Pide una de estas herencias: ${herencias.join(" o ")}.` };
   const requeridas = a.naturalezas ?? [];
   const disponibles = new Set([...(contexto.naturalezas ?? []), ...(e.nats ?? []), ...(e.natsExtra ?? [])]);
   const faltantes = requeridas.filter(id => !disponibles.has(id));
