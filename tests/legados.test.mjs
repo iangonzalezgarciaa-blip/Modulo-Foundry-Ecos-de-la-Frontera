@@ -106,8 +106,11 @@ test('cada legado reconoce sus sublinajes declarados al adquirir las 11 dotes de
     }
   }
 });
-test('Presión identifica que solo la primera criatura dañada por Agua en el turno recibe Desequilibrado', () => {
+test('Presión limita Desequilibrado al primer daño de Agua durante el turno de combate', () => {
   const presion = D.dotes.find(d => d.id === 'legado-thalos-2-2');
-  assert.match(presion.texto, /la primera criatura a la que dañes con una técnica de Agua/);
+  assert.match(presion.texto, /Durante tu turno de combate/);
+  assert.match(presion.texto, /la primera criatura/);
+  assert.match(presion.texto, /Solo afecta a una criatura por turno/);
+  assert.match(presion.texto, /no se activa fuera de combate ni si el uso no causa daño/);
   assert.match(presion.automatizacion, /^Automática:/);
 });
