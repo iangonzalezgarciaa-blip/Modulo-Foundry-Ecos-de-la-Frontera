@@ -86,6 +86,9 @@ export function validateCatalog(D) {
     if (r.naturaleza !== undefined && !naturalezasDote.has(r.naturaleza)) errors.push(`${d.id}: naturaleza inexistente ${r.naturaleza}`);
     if (r.minNaturalezas !== undefined && (!Number.isInteger(r.minNaturalezas) || r.minNaturalezas < 1 || r.minNaturalezas > naturalezasDote.size)) errors.push(`${d.id}: mínimo de naturalezas inválido`);
     if (r.fuerzas !== undefined && (!Array.isArray(r.fuerzas) || !r.fuerzas.length || r.fuerzas.some(x => !fuerzasDote.has(x)))) errors.push(`${d.id}: fuerzas requeridas inválidas`);
+    if (r.linajes !== undefined && (!Array.isArray(r.linajes) || !r.linajes.length || r.linajes.some(x => typeof x !== "string" || !x.trim()))) errors.push(`${d.id}: linajes requeridos inválidos`);
+    for (const id of r.linajes ?? []) if (!D.linajes.some(l => l.id === id)) errors.push(`${d.id}: linaje requerido inexistente ${id}`);
+    if (r.fuerzaMin !== undefined && !["rastro","debil","media","plena"].includes(r.fuerzaMin)) errors.push(`${d.id}: fuerza mínima inválida ${r.fuerzaMin}`);
     if (r.afinidad !== undefined && (!Number.isInteger(r.afinidad) || r.afinidad < 1)) errors.push(`${d.id}: afinidad mínima inválida`);
     if (r.ojo !== undefined && (!Number.isInteger(r.ojo) || r.ojo < 1 || r.ojo > maxEtapaOcular)) errors.push(`${d.id}: etapa ocular inválida`);
     if (r.cerrojo !== undefined && (!Number.isInteger(r.cerrojo) || r.cerrojo < 1 || r.cerrojo > (D.cerrojos?.length ?? 8))) errors.push(`${d.id}: Cerrojo requerido inválido`);
