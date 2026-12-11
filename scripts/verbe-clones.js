@@ -61,11 +61,15 @@ export function limitesClones(c, { dotes = [], competencia = 2, etapa = 0 } = {}
   if (!c) return null;
   const d = new Set(dotes);
   let copias = c.copias;
-  if (d.has("clon-multiple")) copias += 1;
-  if (d.has("clon-legion") && c.tipo === "sombra") copias = Math.max(copias, Math.min(3, competencia));
+  const canalizador = d.has("clon-canalizador") && d.has("clon-cuerpo-firme");
+  const multiple = etapa >= 2 && canalizador && d.has("clon-economico") && d.has("clon-multiple");
+  const legion = etapa >= 5 && d.has("clon-veterano") && d.has("clon-verdadero")
+    && d.has("clon-economico") && d.has("clon-multiple") && d.has("clon-legion");
+  if (multiple) copias += 1;
+  if (legion && c.tipo === "sombra") copias = Math.max(copias, Math.min(3, competencia));
   // La cantidad de cuerpos también progresa: la técnica masiva no entrega cinco turnos adicionales al nivel 13.
   if (c.tipo === "sombra") {
-    const tope = etapa >= 5 ? (d.has("clon-legion") ? 3 : 2) : etapa >= 3 ? 2 : etapa >= 2 && d.has("clon-multiple") ? 2 : 1;
+    const tope = etapa >= 5 ? (legion ? 3 : 2) : etapa >= 3 ? 2 : etapa >= 2 && multiple ? 2 : 1;
     copias = Math.min(copias, tope);
   }
   const economico = d.has("clon-economico") && etapa < 5;
