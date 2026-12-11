@@ -60,3 +60,22 @@ test('3.31 · los desplegables nuevos se explican y avisan si la familia no es d
   for (const k of ['car', 'etapa', 'linaje', 'familia', 'fuerza', 'principal', 'reservaModo']) assert.ok(AYUDA_CAMPO[k]);
   assert.ok(Object.keys(AYUDA_SECCION).length >= 12);
 });
+
+import { readFileSync } from 'node:fs';
+
+test('el índice de obtención refleja requisitos y automatización reales de los 231 dones de sangre', () => {
+  const guia = JSON.parse(readFileSync(new URL('../docs/DOTES_Y_OBTENCION.json', import.meta.url), 'utf8'));
+  const porId = new Map((guia.dotesDetalle ?? []).map(d => [d.id, d]));
+  const legados = D.dotes.filter(d => d.legado);
+  assert.equal(legados.length, D.legados.legados * 11);
+  for (const d of legados) {
+    const detalle = porId.get(d.id);
+    assert.ok(detalle, `${d.id}: falta en el índice de obtención`);
+    assert.equal(detalle.nombre, d.nombre, `${d.id}: nombre desincronizado`);
+    assert.equal(detalle.trazos, d.trazos, `${d.id}: coste desincronizado`);
+    assert.deepEqual(detalle.requisitos, d.requisitos, `${d.id}: requisitos desincronizados`);
+    assert.equal(detalle.automatizacion, d.automatizacion, `${d.id}: clasificación de uso desincronizada`);
+  }
+  assert.equal(legados.filter(d => d.requisitos?.dm === true).length, legados.length);
+  assert.equal(legados.filter(d => (d.requisitos?.linajes ?? []).length > 0 && d.requisitos?.fuerzaMin).length, legados.length);
+});
