@@ -80,14 +80,28 @@ test("3.39 · el entrenamiento de los clones cuenta días con tope diario", asyn
 });
 
 test('los recursos de clones verdaderos comparten el saldo menor y solo el creador los repone', async () => {
-  const { valorRecursoCompartido, usosCompartidos } = await import('../scripts/verbe-clones.js');
+  const { valorRecursoCompartido, usosCompartidos, puedeReponerRecursosClon, actividadPermitidaPorEtapa } = await import('../scripts/verbe-clones.js');
   assert.equal(valorRecursoCompartido([4, 2, 3]), 2);
   assert.equal(valorRecursoCompartido([0, 2, 3]), 0);
-  assert.equal(valorRecursoCompartido([1, 0], { reponer: true, maximo: 5 }), 5);
-  assert.equal(valorRecursoCompartido([1, 0], { reponer: false, maximo: 5 }), 0);
-  assert.equal(valorRecursoCompartido([1, 0], { reponer: true }), 0);
+  // Poner un recurso al máximo manualmente nunca repone los clones: prevalece el saldo menor.
+  assert.equal(valorRecursoCompartido([5, 2, 3], { valorCreador: 5 }), 2);
+  assert.equal(puedeReponerRecursosClon({ descansoCompletado: false, actorEsCreador: true }), false);
+  assert.equal(puedeReponerRecursosClon({ descansoCompletado: true, actorEsCreador: false }), false);
+  assert.equal(puedeReponerRecursosClon({ descansoCompletado: true, actorEsCreador: true }), true);
+  assert.equal(valorRecursoCompartido([1, 0], { descansoCompletado: true, actorEsCreador: true, valorCreador: 4 }), 4);
+  assert.equal(valorRecursoCompartido([1, 0], { descansoCompletado: true, actorEsCreador: false, valorCreador: 4 }), 0);
   assert.deepEqual(usosCompartidos([{ a: true, b: false }, { a: false, c: true }]), { a: true, b: false, c: true });
-  assert.deepEqual(usosCompartidos([{ a: true }, { a: true, b: true }], { reponer: true }), { a: false, b: false });
+  assert.deepEqual(usosCompartidos([{ a: false }, { a: true, b: true }]), { a: true, b: true });
+  assert.deepEqual(usosCompartidos([{ a: true }, { a: true, b: true }], { descansoCompletado: true, actorEsCreador: true, usosCreador: { a: false, b: false } }), { a: false, b: false });
+  assert.equal(actividadPermitidaPorEtapa({ etapa: 0, tipoItem: "weapon" }), true);
+  assert.equal(actividadPermitidaPorEtapa({ etapa: 0, tipoItem: "feat", esTecnicaVerbe: true, grado: 0 }), false);
+  assert.equal(actividadPermitidaPorEtapa({ etapa: 1, tipoItem: "weapon" }), true);
+  assert.equal(actividadPermitidaPorEtapa({ etapa: 1, tipoItem: "spell", esTecnicaVerbe: true, grado: 0 }), false);
+  assert.equal(actividadPermitidaPorEtapa({ etapa: 2, tipoItem: "feat", esTecnicaVerbe: true, grado: 2 }), true);
+  assert.equal(actividadPermitidaPorEtapa({ etapa: 2, tipoItem: "feat", esTecnicaVerbe: true, grado: 3 }), false);
+  assert.equal(actividadPermitidaPorEtapa({ etapa: 4, tipoItem: "feat", esTecnicaVerbe: true, grado: 8 }), true);
+  assert.equal(actividadPermitidaPorEtapa({ etapa: 4, tipoItem: "feat", esTecnicaVerbe: true, grado: 9 }), false);
+  assert.equal(actividadPermitidaPorEtapa({ etapa: 5, tipoItem: "feat" }), true);
 });
 test('progresión de clones: nivel, rango y dote deben coincidir', () => {
   assert.equal(PROGRESION_SOMBRA.at(-1).nivel, 20);
