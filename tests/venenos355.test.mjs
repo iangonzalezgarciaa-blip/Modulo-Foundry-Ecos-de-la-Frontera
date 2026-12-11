@@ -90,6 +90,9 @@ test('3.96 · Tratamiento de veneno aplica los grados de éxito y el bono correc
 test('3.96 · Recuperación robusta mejora el tratamiento y eleva el siguiente éxito', () => {
   assert.deepEqual(V.resultadoTratarVeneno(14, 14, 12, true),
     { grado: 'exito', bono: 4, mejoraExito: true });
+  assert.equal(V.cdSalvacionConTratamiento(14, { bono: 4 }), 10);
+  assert.equal(V.cdSalvacionConTratamiento(14, { bono: -2 }), 16);
+  assert.equal(V.cdSalvacionConTratamiento(14, null), 14);
   assert.equal(V.gradoSalvacionConTratamiento(10, 14, 12, { bono: 4, mejoraExito: true }), 'critico');
   assert.equal(V.gradoSalvacionConTratamiento(12, 14, 12, { bono: 2, mejoraExito: false }), 'exito');
   assert.equal(V.gradoSalvacionConTratamiento(4, 14, 1, { bono: -2, mejoraExito: false }), 'pifia');
