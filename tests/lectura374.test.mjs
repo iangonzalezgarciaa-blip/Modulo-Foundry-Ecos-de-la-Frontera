@@ -33,5 +33,10 @@ test('3.74 · ninguna dote se queda con una nota vaga de cómo se usa', () => {
   assert.deepEqual(vendaval.efecto.ae, [['system.attributes.movement.walk', 2, 3]]);
   assert.match(vendaval.automatizacion, /^Automática parcial:/);
   assert.match(vendaval.automatizacion, /ataque de oportunidad.*mesa/);
-  assert.equal(cuenta.parcial, 2);
+  const pulmon = D.dotes.find(d => d.id === 'legado-thalos-marca');
+  assert.equal(pulmon.efecto.parcial, true);
+  assert.deepEqual(pulmon.efecto.ae, [['system.attributes.movement.swim', 5, '@attributes.movement.walk']]);
+  assert.match(pulmon.automatizacion, /^Automática parcial:/);
+  assert.match(pulmon.automatizacion, /Respirar bajo el agua sigue.*manual/);
+  assert.equal(cuenta.parcial, 3);
 });
