@@ -1,3 +1,6 @@
+## 3.92.38 — 2026-12-11
+
+- Actualización automática de Ecos desde main (c551740): Merge pull request #94 from iangonzalezgarciaa-blip/integration/general-feat-slot-fix-main-2026-12-11-v3. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.37 — 2026-12-11
 
 - Actualización automática de Ecos desde main (412366e): fix(linajes): ocultar referencias internas en el selector de jugadores (#92). Consulta los commits incluidos para el detalle de los cambios.
