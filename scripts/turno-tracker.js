@@ -71,6 +71,27 @@ export function provocaOportunidad(antes, despues, enemigos, { gridPx = 100, gri
 /** El tipo de acción de D&D de una activación de dnd5e. */
 export const tipoActivacion = t => ({ action: "accion", bonus: "adicional", reaction: "reaccion" })[t] ?? null;
 
+/** Dote de Orun: concede ventaja permanente en la tirada de iniciativa mientras siga activa. */
+export const DOTE_INICIATIVA_ORUN = "legado-orun-3-1";
+
+/** Combina la elección del combate con la ventaja hereditaria y otras fuentes ya presentes. */
+export function opcionesIniciativa(modo = "normal", {
+  ventajaHeredada = false, ventajaExistente = false, desventajaExistente = false
+} = {}) {
+  return {
+    advantage: !!ventajaExistente || modo === "ventaja" || !!ventajaHeredada,
+    disadvantage: !!desventajaExistente || modo === "desventaja"
+  };
+}
+
+/** Consulta solo dotes que cumplen ahora linaje, fuerza, nivel y prerrequisitos. */
+function tieneVentajaLegado(actor) {
+  try {
+    const activas = game.modules.get(MOD)?.api?.verbe?.dotesActivas;
+    return typeof activas === "function" && activas(actor)?.includes(DOTE_INICIATIVA_ORUN) === true;
+  } catch { return false; }
+}
+
 /* ---------------- Foundry ---------------- */
 const leer = (k, def) => { try { return game.settings.get(MOD, k); } catch { return def; } };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -363,9 +384,11 @@ async function preguntarLevantarse(actor, cid) {
 async function preguntarIniciativa(combatant) {
   const actor = combatant?.actor;
   if (!actor) return;
+  const heredada = tieneVentajaLegado(actor);
+  const notaHerencia = heredada ? '<p class="ecos-nota"><b>Un latido antes:</b> tu sangre te concede ventaja en iniciativa. Si eliges desventaja, ambas se cancelan según las reglas normales.</p>' : "";
   const r = await foundry.applications.api.DialogV2.wait({ window: { title: `Iniciativa · ${actor.name}`, icon: "fa-solid fa-dice-d20" },
-    content: `<p>Empieza un combate. ¿Cómo tira <b>${esc(actor.name)}</b> su iniciativa?</p><p class="ecos-nota">Ventaja si algo te ayuda a reaccionar antes (un rasgo, el DM, haber visto venir el peligro). Desventaja si te sorprendieron o estás aturdido. Si no sabes, Normal.</p>`,
-    buttons: [{ action: "ventaja", label: "Con ventaja", icon: "fa-solid fa-angles-up" }, { action: "normal", label: "Normal", default: true }, { action: "desventaja", label: "Con desventaja", icon: "fa-solid fa-angles-down" }],
+    content: `<p>Empieza un combate. ¿Cómo tira <b>${esc(actor.name)}</b> su iniciativa?</p>${notaHerencia}<p class="ecos-nota">Ventaja si algo te ayuda a reaccionar antes (un rasgo, el DM, haber visto venir el peligro). Desventaja si te sorprendieron o estás aturdido. Si no sabes, Normal.</p>`,
+    buttons: [{ action: "ventaja", label: "Con ventaja", icon: "fa-solid fa-angles-up", default: heredada }, { action: "normal", label: "Normal", default: !heredada }, { action: "desventaja", label: "Con desventaja", icon: "fa-solid fa-angles-down" }],
     rejectClose: false });
   if (r && combatant.isOwner) await combatant.setFlag(MOD, "iniciativa", r);
 }
@@ -377,9 +400,12 @@ export async function preguntarIniciativas(soloPNJ = false) {
   const lista = combat.combatants.filter(c => c.actor && (c.initiative === null || c.initiative === undefined) && (!soloPNJ || !c.actor.hasPlayerOwner));
   const tirar = () => (soloPNJ ? combat.rollNPC() : combat.rollAll());
   if (!lista.length) return tirar();
-  const op = (c, k, n) => `<label><input type="radio" name="${c.id}" value="${k}" ${(c.getFlag(MOD, "iniciativa") ?? "normal") === k ? "checked" : ""}> ${n}</label>`;
+  const modoInicial = c => c.getFlag(MOD, "iniciativa") ?? (tieneVentajaLegado(c.actor) ? "ventaja" : "normal");
+  const op = (c, k, n) => `<label><input type="radio" name="${c.id}" value="${k}" ${modoInicial(c) === k ? "checked" : ""}> ${n}</label>`;
+  const avisoHerencia = lista.some(c => tieneVentajaLegado(c.actor))
+    ? '<p class="ecos-nota">Los combatientes con «Un latido antes» ya tienen ventaja hereditaria; una desventaja elegida la cancela.</p>' : "";
   const r = await foundry.applications.api.DialogV2.wait({ window: { title: "Iniciativa", icon: "fa-solid fa-dice-d20" }, position: { width: 520 },
-    content: `<div class="ecos-dialogo ecos-ini"><p>¿Cómo tira cada uno? (lo que eligieron los jugadores ya viene marcado)</p>
+    content: `<div class="ecos-dialogo ecos-ini"><p>¿Cómo tira cada uno? (lo que eligieron los jugadores ya viene marcado)</p>${avisoHerencia}
       ${lista.map(c => `<div class="ecos-ini-fila"><b>${esc(c.name)}</b>${op(c, "ventaja", "Ventaja")}${op(c, "normal", "Normal")}${op(c, "desventaja", "Desventaja")}</div>`).join("")}</div>`,
     buttons: [{ action: "ok", label: "Tirar", icon: "fa-solid fa-dice-d20", default: true, callback: (_e, b) => Object.fromEntries(lista.map(c => [c.id, b.form.elements[c.id]?.value ?? "normal"])) },
       { action: "sin", label: "Tirar sin preguntar" }, { action: "no", label: "Cancelar" }], rejectClose: false });
@@ -492,9 +518,14 @@ if (globalThis.Hooks) {
   });
   Hooks.on("dnd5e.preConfigureInitiative", (actor, cfg) => {
     const c = game.combat?.combatants?.find?.(x => x.actor === actor || x.actorId === actor?.id);
-    const m = c?.getFlag?.(MOD, "iniciativa");
-    if (!m || !cfg?.options) return;
-    cfg.options.advantage = m === "ventaja"; cfg.options.disadvantage = m === "desventaja";
+    const m = c?.getFlag?.(MOD, "iniciativa") ?? "normal";
+    const heredada = tieneVentajaLegado(actor);
+    if (!cfg?.options || (!c && !heredada)) return;
+    Object.assign(cfg.options, opcionesIniciativa(m, {
+      ventajaHeredada: heredada,
+      ventajaExistente: cfg.options.advantage,
+      desventajaExistente: cfg.options.disadvantage
+    }));
   });
   // Tirada desde la hoja: la ventana de dnd5e (Normal / Ventaja / Desventaja) siempre sale.
   Hooks.on("dnd5e.preRollInitiativeDialogV2", (config, dialog) => { if (leer("iniciativaPregunta", true) && dialog) dialog.configure = true; });
