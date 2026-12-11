@@ -29,7 +29,7 @@ import { aplicarNombresMundo, nombresDelMundo } from "./nombres-mundo.js";
 import { tramoReserva, tramoFuerza, tramoVida, queVe } from "./verbe-lectura.js";
 import { cargaDe, bonoCarga, cdInterrupcion, textoCarga } from "./verbe-canalizar.js";
 import { botonDeshacer } from "./deshacer.js";
-import { clonDe, limitesClones, repartoClones, creditoEntrenamiento, usarBancoClones, HORAS_DIA_ENTRENO } from "./verbe-clones.js";
+import { clonDe, limitesClones, repartoClones, creditoEntrenamiento, usarBancoClones, HORAS_DIA_ENTRENO, progresionClon, actividadPermitidaPorEtapa } from "./verbe-clones.js";
 import { iconoTecnica, iconoDote, esGenerico } from "./verbe-iconos.js";
 import { ventanaLinaje, linajeDeEleccion, pasosOjo, rotuloLinaje, descripcionBreveLinaje, opcionLinajeTexto } from "./linaje-diario.js";
 import { linajePortador, LINAJE_ALA } from "./sangre-sosten.js";
@@ -485,10 +485,28 @@ export async function rearmarMundo() {
 }
 /* ---------- Clones del Verbe (3.5) ---------- */
 const esClon = a => !!a?.getFlag?.(MOD, F)?.clon;
+function perfilSombraDe(actor) {
+  const pg = sistema.pg(actor);
+  return progresionClon({
+    nivel: nivelDe(actor),
+    rango: rangoDe(actor, "forma"),
+    dotes: dotesActivas(actor),
+    pgMax: Number(pg?.max ?? pg?.maximo ?? pg?.valor ?? 1),
+    ca: Number(sistema.ca(actor)) || 10,
+    gradoMax: gradoMax(actor)
+  });
+}
+function puedeCrearSombra(actor) {
+  return nivelDe(actor) >= 11 && rangoDe(actor, "forma") >= 3;
+}
 /** Al usar una técnica de clones: pregunta (si quiere) cuántas copias y cuánto Verbe le da a cada una. */
 async function pedirClones(actor, item, meta) {
   if (!actor?.isOwner) return;
-  const c = clonDe(meta), lim = limitesClones(c, { dotes: dotesActivas(actor), competencia: competencia(actor) });
+  const c = clonDe(meta);
+  if (!c) return;
+  if (c.tipo === "sombra" && !puedeCrearSombra(actor)) return rechazar("La Sombra efímera requiere nivel 11 y rango 3 de Forma.", "warn");
+  const perfil = c.tipo === "sombra" ? perfilSombraDe(actor) : null;
+  const lim = limitesClones(c, { dotes: dotesActivas(actor), competencia: competencia(actor), etapa: perfil?.etapa ?? 0 });
   const disp = Math.max(0, Number(estado(actor)?.valor) || 0);
   const sugerido = Math.max(lim.minimo, Math.min(disp, Math.floor(disp / (lim.copias + 1)) || lim.minimo));
   const r = await foundry.applications.api.DialogV2.wait({
@@ -507,10 +525,20 @@ async function pedirClones(actor, item, meta) {
 }
 /** Lo hace el DM: descuenta el Verbe y crea las fichas y los tokens junto al creador. */
 async function crearClones(creador, d) {
-  if (!soyGM()) return false;
+  if (!soyGM() || !creador || esClon(creador)) {
+    if (creador && esClon(creador)) await susurrarDM("Clones", `<p>${escH(creador.name)} es un clon: no puede crear otros clones.</p>`);
+    return false;
+  }
   const meta = itemsDe(creador, d.tecnica)[0]?.getFlag(MOD, F) ?? tecnicaPorId(d.tecnica, creador)?.item?.flags?.[MOD]?.[F];
   const c = clonDe(meta); if (!c) return false;
-  const lim = limitesClones(c, { dotes: dotesActivas(creador), competencia: competencia(creador) }), e = estado(creador);
+  if (c.tipo === "sombra" && !puedeCrearSombra(creador)) {
+    await susurrarDM("Clones", `<p>${escH(creador.name)} necesita nivel 11 y rango 3 de Forma para crear una Sombra efímera.</p>`);
+    return false;
+  }
+  const perfil = c.tipo === "sombra" ? perfilSombraDe(creador) : null;
+  const etapa = perfil?.etapa ?? 6;
+  const lim = limitesClones(c, { dotes: dotesActivas(creador), competencia: competencia(creador), etapa });
+  const e = estado(creador);
   const ok = repartoClones(d, { disponible: Math.max(0, Number(e.valor) || 0), limites: lim });
   if (!ok.ok) { await susurrarDM("Clones", `<p>${escH(creador.name)}: ${escH(ok.motivo)}</p>`); return false; }
   await guardar(creador, { valor: (Number(e.valor) || 0) - ok.total, historial: hist(e, `Crea ${ok.copias} clon${ok.copias > 1 ? "es" : ""} (${ok.verbe} Verbe cada uno)`) });
@@ -521,12 +549,53 @@ async function crearClones(creador, d) {
   base.ownership = foundry.utils.deepClone(creador.ownership ?? creador.baseActor?.ownership ?? { default: 0 });
   base.folder = carpeta?.id ?? null;
   const nonce = foundry.utils.randomID();
+  const combatNow = game.combat?.started ? game.combat : null;
   const datos = Array.from({ length: ok.copias }, (_, i) => {
     const x = foundry.utils.deepClone(base);
     x.name = `Clon de ${creador.name}${ok.copias > 1 ? ` ${i + 1}` : ""}`;
-    for (const [k, v] of Object.entries({ ...sistema.datosPg(c.pg, { max: c.pg, temp: 0 }), ...(c.ca ? sistema.datosCaFija(c.ca) : {}) })) foundry.utils.setProperty(x, k, v);
+    const pg = perfil?.pg ?? c.pg;
+    const ca = perfil?.ca ?? c.ca;
+    for (const [k, v] of Object.entries({ ...sistema.datosPg(pg, { max: pg, temp: 0 }), ...(ca ? sistema.datosCaFija(ca) : {}) })) foundry.utils.setProperty(x, k, v);
+
+    // Los cuerpos en desarrollo solo heredan equipo físico; las técnicas de Verbe llegan con Canalizador.
+    const fuentes = Array.isArray(x.items) ? x.items : [];
+    const permitidos = fuentes.filter(it => {
+      if (etapa >= 5) return true;
+      if (it.type === "weapon") return true;
+      if (etapa >= 1 && it.type === "equipment") return true;
+      if (etapa >= 2) {
+        const im = it.flags?.[MOD]?.[F] ?? {};
+        return !!im.id && Number.isFinite(Number(im.g)) && !!tecnicaPorId(im.id, creador);
+      }
+      return false;
+    });
+    const idsPermitidos = new Set(permitidos.map(it => String(it._id ?? it.id ?? "")).filter(Boolean));
+    x.items = permitidos.map(it => {
+      const copia = foundry.utils.deepClone(it);
+      foundry.utils.setProperty(copia, `flags.${MOD}.clonEquipo`, nonce);
+      foundry.utils.setProperty(copia, `flags.${MOD}.clonOrigenItemId`, String(it._id ?? it.id ?? ""));
+      return copia;
+    });
+    x.effects = (x.effects ?? []).filter(ef => {
+      const origen = String(ef.origin ?? "");
+      const m = origen.match(/\.Item\.([^.]+)$/);
+      return !m || idsPermitidos.has(m[1]);
+    });
+    // El clon no duplica la moneda del original.
+    for (const k of Object.keys(foundry.utils.getProperty(x, "system.currency") ?? {}))
+      foundry.utils.setProperty(x, `system.currency.${k}`, 0);
+
     const v = foundry.utils.deepClone(x.flags?.[MOD]?.[F] ?? {});
-    Object.assign(v, { valor: ok.verbe, compras: [], historial: [`Clon de ${creador.name}`], clon: { de: creador.uuid, deNombre: creador.name, tecnica: d.tecnica, verbe: ok.verbe, nonce, creado: Date.now(), creadoMundo: Number(game.time?.worldTime) || 0, registro: [] } });
+    Object.assign(v, {
+      valor: ok.verbe, compras: [], historial: [`Clon de ${creador.name}`],
+      clon: {
+        de: creador.uuid, deNombre: creador.name, tecnica: d.tecnica, verbe: ok.verbe,
+        nonce, creado: Date.now(), creadoMundo: Number(game.time?.worldTime) || 0,
+        creadoCombate: combatNow?.id ?? null, creadoRonda: combatNow?.round ?? null,
+        progresion: perfil ? foundry.utils.deepClone(perfil) : { etapa: 6, nombre: c.tipo, grado: 11, clase: true },
+        registro: []
+      }
+    });
     foundry.utils.setProperty(x, `flags.${MOD}.${F}`, v);
     foundry.utils.setProperty(x, `flags.${MOD}.pj`, false);
     if (x.prototypeToken) { x.prototypeToken.name = x.name; x.prototypeToken.actorLink = true; delete x.prototypeToken.actorId; }
@@ -544,7 +613,8 @@ async function crearClones(creador, d) {
     }
     await escena.createEmbeddedDocuments("Token", tokens);
   }
-  aLaMesa(creador, "✦ Clones", `<p>${escH(creador.name)} crea <b>${ok.copias}</b> clon${ok.copias > 1 ? "es" : ""} con <b>${ok.verbe} Verbe</b> cada uno (${ok.total} en total). Cada uno tiene ${c.pg} PG. Si los destruyen, ese Verbe se pierde.</p>`);
+  const nombreEtapa = perfil?.nombre ?? c.tipo;
+  aLaMesa(creador, "✦ Clones", `<p>${escH(creador.name)} crea <b>${ok.copias}</b> clon${ok.copias > 1 ? "es" : ""} con <b>${ok.verbe} Verbe</b> cada uno (${ok.total} en total). Etapa: <b>${escH(nombreEtapa)}</b>; cada uno tiene ${perfil?.pg ?? c.pg} PG. ${perfil?.permanencia ? escH(perfil.permanencia) : ""} Si los destruyen, ese Verbe se pierde.</p>`);
   return creados;
 }
 /** 3.39: usa los días que entrenaron sus clones para cubrir un entrenamiento. */
@@ -1141,7 +1211,7 @@ export function costoUso(actor, meta, grado, { infusion = null } = {}) {
   c += ajusteClima(nat, meta);
   // Tu naturaleza de nacimiento (la primera) te sale más natural: 1 Verbe menos, mínimo 1.
   if (nat && nat === naturalezaPropia(actor) && c > 1) c -= 1;
-  if (clonDe(meta) && tieneDote(actor, "clon-economico")) c -= 1;
+  if (clonDe(meta) && !esClon(actor) && tieneDote(actor, "clon-economico") && perfilSombraDe(actor).etapa < 5) c -= 1;
   if (grado > 0) c = Math.max(pisoCosto(grado,D.costo), c);
   // Abrir un ojo cuesta 1 por minuto; quien lo lleva trasplantado paga el doble.
   if (meta.rama === "mirada") {
@@ -1166,6 +1236,12 @@ export function costoUso(actor, meta, grado, { infusion = null } = {}) {
 export function previsualizarUso(actor, meta, grado = Number(meta?.g) || 0, {replica=false,choque=false} = {}) {
   meta = metaConExcepcion(meta);
   const e = estado(actor) ?? {};
+  if (esClon(actor)) {
+    if (clonDe(meta)) return { ok: false, costo: 0, motivo: "Un clon no puede crear otros clones." };
+    const perfil = e.clon?.progresion;
+    if (perfil && Number(perfil.etapa) < 2) return { ok: false, costo: 0, motivo: "Este cuerpo aún no puede canalizar técnicas de Verbe." };
+    if (perfil && Number(grado) > Number(perfil.grado ?? -1)) return { ok: false, costo: 0, motivo: `Este clon solo ha desarrollado técnicas hasta grado ${Number(perfil.grado)}.` };
+  }
   const extra = meta?.fuerte ? extraContraFuerte(actor).extra : 0;
   const costo = costoUso(actor, meta, grado, { infusion: meta.infusion }) + extra;
   const acceso = accesoShinobi(meta, contextoShinobi(actor), true);
