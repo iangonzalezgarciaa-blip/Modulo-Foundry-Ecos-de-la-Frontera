@@ -1,4 +1,6 @@
 ## 3.93.0 — en preparación
+- **Moneda Antigua:** si el gasto de la acción Verbe falla al recargar, se cancela la operación y no se consume la moneda; se añade una prueba de regresión.
+- **Catálogo reproducible:** la expansión elimina solo registros de herencia completamente idénticos y conserva variantes con datos distintos; una segunda ejecución no vuelve a modificar `data/verbe.txt`.
 
 - **Dotes PF2e · categoría de especie/linaje:** la interfaz D&D deja de presentar la categoría fuente `ancestry` como una categoría nativa. Se conservan IDs y metadatos anteriores.
 - **Compatibilidad de especie:** el selector usa alias explícitos, exactos y probados; evita inferir especies desde fragmentos de IDs personalizados. Genasi se separa por elemento y Changeling no se equipara solo por compartir nombre.

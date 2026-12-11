@@ -58,3 +58,28 @@ export function validateCatalog(D) {
   for (let g = 0; g <= 11; g++) if (!Number.isSafeInteger(D.costo[g]) || D.costo[g] < 0) errors.push(`Coste inválido de grado ${g}`);
   return errors;
 }
+
+
+/** Retira solo herencias cuyos registros completos son idénticos; conserva variantes con cualquier dato distinto. */
+function serializarEstable(valor) {
+  if (Array.isArray(valor)) return `[${valor.map(serializarEstable).join(",")}]`;
+  if (valor && typeof valor === "object") {
+    return `{${Object.keys(valor).sort().map(clave => `${JSON.stringify(clave)}:${serializarEstable(valor[clave])}`).join(",")}}`;
+  }
+  return JSON.stringify(valor);
+}
+
+export function deduplicarHerenciasExactas(catalogo) {
+  if (!Array.isArray(catalogo?.herencias)) return 0;
+  const vistas = new Set();
+  const unicas = [];
+  for (const herencia of catalogo.herencias) {
+    const firma = serializarEstable(herencia);
+    if (vistas.has(firma)) continue;
+    vistas.add(firma);
+    unicas.push(herencia);
+  }
+  const eliminadas = catalogo.herencias.length - unicas.length;
+  if (eliminadas) catalogo.herencias = unicas;
+  return eliminadas;
+}
