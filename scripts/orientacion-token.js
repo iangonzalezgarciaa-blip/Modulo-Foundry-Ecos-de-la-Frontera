@@ -335,10 +335,13 @@ function tokenRect(token) {
   return { x: Number(d.x), y: Number(d.y), w: (Number(d.width) || 1) * sx, h: (Number(d.height) || 1) * sy };
 }
 function enemigosQuePuedenAtacarOportunidad(tokenFuente) {
-  return actoresEnEscena().filter(t => t !== tokenFuente && t.actor && !mismoBando(t, tokenFuente)
+  const combat = combateActivo();
+  if (!combat) return [];
+  return actoresEnEscena().filter(t => t !== tokenFuente && t.actor && combatanteActor(combat, t.actor)
+    && !mismoBando(t, tokenFuente)
     && !t.actor.statuses?.has?.("dead") && !t.actor.statuses?.has?.("incapacitated")
     && !t.actor.statuses?.has?.("acechado")).map(t => {
-      const combat = combateActivo(), c = combatanteActor(combat, t.actor);
+      const c = combatanteActor(combat, t.actor);
       const turno = c ? datosTurno(combat, c.id) ?? turnoVacio(combat.round, combat.turn) : null;
       return { id: t.id, nombre: t.document?.name ?? t.name, rect: tokenRect(t),
         alcance: Number(t.actor.getFlag?.(MOD, "alcance")) || 5,
