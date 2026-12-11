@@ -210,7 +210,7 @@ test('Titan Wrestler bloquea en preUseActivity un blanco demasiado grande y no a
     });
     assert.equal(_validarTamanoEnUsoParaPruebas(activity(titan)), false,
       'Atletismo entrenado + Titan permite dos categorías, no cuatro');
-    assert.match(avisos.at(-1), /Luchador titánico/);
+    assert.match(avisos.at(-1), /Presa de coloso/);
     assert.equal(_validarTamanoEnUsoParaPruebas(activity(sinDote)), false,
       'sin Titan, ni Pericia basta para cambiar el límite base');
     assert.equal(_validarTamanoEnUsoParaPruebas({
@@ -220,4 +220,19 @@ test('Titan Wrestler bloquea en preUseActivity un blanco demasiado grande y no a
     if (oldGame === undefined) delete globalThis.game; else globalThis.game = oldGame;
     if (oldUi === undefined) delete globalThis.ui; else globalThis.ui = oldUi;
   }
+});
+
+test('Presa de coloso restringe tamaño solo en Presa y Empujón', () => {
+  const actor = { items: [{ type: 'feat', flags: { 'ecos-frontera': { doteOriginal: { id: 'presa-de-coloso' } } } }],
+    system: { skills: { ath: { value: 1 } }, traits: { size: 'med' } } };
+  const huge = { system: { traits: { size: 'huge' } } };
+  const gargantuan = { system: { traits: { size: 'grg' } } };
+  assert.equal(objetivoCumpleTamanoManiobra(actor, huge, 'presa'), true);
+  assert.equal(objetivoCumpleTamanoManiobra(actor, huge, 'derribar'), true);
+  assert.equal(objetivoCumpleTamanoManiobra(actor, huge, 'apartar'), true);
+  assert.equal(objetivoCumpleTamanoManiobra(actor, gargantuan, 'presa'), false);
+  assert.equal(objetivoCumpleTamanoManiobra(actor, gargantuan, 'derribar'), false);
+  assert.equal(objetivoCumpleTamanoManiobra(actor, gargantuan, 'apartar'), false);
+  assert.equal(objetivoCumpleTamanoManiobra(actor, gargantuan, 'zancadilla'), true);
+  assert.equal(objetivoCumpleTamanoManiobra(actor, gargantuan, 'desarmar'), true);
 });
