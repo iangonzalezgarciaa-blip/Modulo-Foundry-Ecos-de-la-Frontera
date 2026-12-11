@@ -62,7 +62,7 @@ test("el adaptador del selector conserva y muestra el prerrequisito de Red de se
   const sinCodigo = contextoDe(actorBase());
   const bloqueada = evaluarDote(red, { cat: "skill", nivel: 15 }, sinCodigo);
   assert.equal(bloqueada.ok, false);
-  assert.ok(bloqueada.motivos.some(x => /codigo-de-senales/i.test(x)));
+  assert.ok(bloqueada.motivos.some(x => /Código de señales/.test(x)));
 
   const codigo = {
     type: "feat",
