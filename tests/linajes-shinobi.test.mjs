@@ -149,7 +149,7 @@ test("Mokuton: el generador construye actividades nativas, costes y efectos de s
   assert.equal(bosque.item.system.range.value, 45);
   assert.equal(bosque.item.system.uses.max, "1");
   assert.deepEqual(bosque.item.system.uses.recovery, [{ period: "lr", type: "recoverAll" }]);
-}
+});
 
 test("las 19 técnicas de Mokuton conservan ambos accesos hereditarios, costes, actividad y efectos", () => {
   const D = readCatalog();
@@ -229,4 +229,4 @@ test("las 19 técnicas de Mokuton conservan ambos accesos hereditarios, costes, 
   const corona = D.tecnicas.find(t => t.id === "quietud-brazos-corona").item.flags["ecos-frontera"].verbe;
   assert.deepEqual(corona.acceso.modos, ["sabio", "mil-brazos"], "corona: exige el modo sabio y el avatar activo");
   assert.equal(corona.familiaUso, "remate-sabio");
-}
+});
