@@ -183,6 +183,11 @@ test('Jinton (塵遁) exige tradición Tōta, hito de maestría y las tres natur
   assert.equal(accesoShinobi(m,contexto(['tierra','viento','fuego'],['jinton'],[])).ok,false);
   assert.equal(m.sec,'kekkei-tota');
   assert.equal(accesoShinobi(m,contexto(['tierra','viento','fuego'])).ok,true);
+  assert.equal(t.rupturaAuto.tipo,'ecosQuebrado');
+  assert.deepEqual(t.rupturaAuto.antes,[14]);
+  assert.equal(t.dmg,'10d6');
+  assert.match(t.texto,/deja Quebrado/);
+  assert.ok(t.item.effects.some(e=>e.statuses?.includes('ecosQuebrado')&&e.duration?.rounds===1));
   const swift=KEKKEI_GENKAI.find(x=>x.id==='swift');
   assert.ok(swift.canon.includes('迅遁'));
   assert.ok(KEKKEI_TOTA[0].canon.includes('塵遁'));
