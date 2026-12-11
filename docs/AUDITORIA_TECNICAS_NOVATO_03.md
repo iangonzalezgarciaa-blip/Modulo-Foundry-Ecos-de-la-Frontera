@@ -1,7 +1,7 @@
 # Auditoría de técnicas · Rango Novato · Bloque 3 (21–30)
 
 **Base:** catálogo Verbe 3.92.18, rama de auditoría sobre el main posterior al PR #56.  
-**Cobertura:** 245 técnicas de grado 0–1 en el catálogo revisado.  
+**Cobertura:** 241 técnicas de grado 0–1 en el catálogo revisado.  
 **Alcance:** las fichas 21–30 del orden del catálogo; esta pasada no equivale a auditar las 241.
 
 ## Criterios
