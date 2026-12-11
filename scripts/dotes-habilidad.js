@@ -3,6 +3,7 @@
  * Funciones puras compartidas por los flujos de campaña y el runtime de combate.
  */
 const MOD = "ecos-frontera";
+export const ID_APTITUD_POLIVALENTE = "aptitud-polivalente";
 
 function itemsDe(actor) {
   const items = actor?.items;
@@ -23,7 +24,7 @@ const ALIAS_DOTES_PF2E = {
   "KxaYlC50zzHysJj8": ["Titan Wrestler", "Luchador titánico"],
   "dNH8OHEvx3vI9NBQ": ["Nimble Dodge", "Esquiva ágil", "Desvío instintivo"],
   "ahyQpMVDIqhvXkQ4": ["Plant Empathy", "Empatía vegetal", "Susurros de la hojarasca"],
-  "9jGaBxLUtevZYcZO": ["Untrained Improvisation", "Improvisación no entrenada"]
+  "9jGaBxLUtevZYcZO": ["Untrained Improvisation", "Improvisación no entrenada", "Aptitud polivalente"]
 };
 
 // Puente de compatibilidad para hojas que ya tenían una dote seleccionada.
@@ -34,7 +35,8 @@ const DND5E_ORIGINALES_POR_PF2E = Object.freeze({
   "dNH8OHEvx3vI9NBQ": "desvio-instintivo",
   "ahyQpMVDIqhvXkQ4": "susurros-de-la-hojarasca",
   "3ZerjLH8ls3JT6cD": "resistencia-antitoxica",
-  "KxaYlC50zzHysJj8": "presa-de-coloso"
+  "KxaYlC50zzHysJj8": "presa-de-coloso",
+  "9jGaBxLUtevZYcZO": ID_APTITUD_POLIVALENTE
 });
 
 /**
