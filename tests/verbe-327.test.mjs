@@ -171,6 +171,10 @@ test('3.92.18 · Mano de agua no presenta una criatura como objetivo de su manip
   const datos = readCatalog();
   const t = datos.tecnicas.find(x => x.id === 'agua-mano');
   assert.ok(t);
+  assert.equal(t.item.system.target.affects.type, '', 'el catálogo regenerado ya no pide una criatura');
+  assert.equal(t.item.system.target.affects.count, '');
+  t.item.system.target.affects.type = 'creature';
+  t.item.system.target.affects.count = '1';
   const antes = structuredClone(t.item.system.target);
   assert.deepEqual(corregirTargetsUtilidadVerbe(datos), { revisadas: 1 });
   assert.deepEqual(t.item.system.target.affects, { ...antes.affects, count: '', type: '', special: '' });
