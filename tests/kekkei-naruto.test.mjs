@@ -441,3 +441,114 @@ test('Jiton/Magnetismo: las cuatro técnicas exigen la herencia, no la tradició
   assert.equal(oro.item.effects[0].flags['ecos-frontera'].verbe.salvacionRepetida,'str','oro: deja registrada la salvación repetida de Fuerza');
   assert.match(oro.automatizacion,/Repeticiones de salvación.*DM/i,'oro: aclara que las salvaciones repetidas las adjudica el DM');
 });
+
+
+test('Shōton/Cristal vivo: las cuatro técnicas están enlazadas, tienen acceso sanguíneo y sus actividades respetan sus efectos reales',()=>{
+  const shoton=K.genkai.find(x=>x.id==='shoton');
+  const cristal=linaje('cristal');
+  assert.ok(shoton,'Shōton registrado');
+  assert.ok(cristal,'linaje Cristal vivo registrado');
+  assert.equal(shoton.lineageId,'cristal');
+  assert.equal(cristal.req,'Cristal vivo');
+  assert.deepEqual(shoton.links,[
+    'sangre-cristal-armadura',
+    'sangre-cristal-prision',
+    'sangre-cristal-dragon',
+    'sangre-cristal-laberinto'
+  ]);
+  const contextoCristalPlena={
+    estado:{fuerza:'plena'},
+    linaje:cristal.id,
+    nivel:20,
+    rangoSangre:5,
+    herencia:cristal.req,
+    aliasHerencias:cristal.aliasHerencias??[]
+  };
+  const esperadas={
+    'sangre-cristal-armadura':{g:4,type:'utility'},
+    'sangre-cristal-prision':{g:5,type:'save'},
+    'sangre-cristal-dragon':{g:6,type:'save'},
+    'sangre-cristal-laberinto':{g:7,type:'utility'}
+  };
+  for(const id of shoton.links){
+    const t=tecnica(id);
+    assert.ok(t,id+': técnica presente en catálogo');
+    const meta=t.item.flags['ecos-frontera'].verbe;
+    const activity=Object.values(t.item.system.activities)[0];
+    assert.equal(t.g,esperadas[id].g,id+': grado');
+    assert.equal(t.item.system.level,t.g,id+': nivel de item sincronizado');
+    assert.equal(t.costo,D.costo[t.g],id+': coste Verbe');
+    assert.equal(t.trazos,Math.max(1,t.g)+(t.rara?1:0),id+': coste Trazos');
+    assert.equal(meta.acceso.herencia,'Cristal vivo',id+': requisito de herencia');
+    assert.equal(Object.keys(t.item.system.activities).length,1,id+': una actividad nativa');
+    assert.equal(activity.type,esperadas[id].type,id+': tipo de actividad Foundry');
+    assert.equal(tecnicaSanguineaVisible(t,'Cristal vivo'),true,id+': visible con Cristal vivo');
+    assert.equal(accesoShinobi(meta,contextoCristalPlena).ok,true,id+': motor autoriza a Cristal vivo con sangre plena');
+    assert.equal(accesoShinobi(meta,{...contextoCristalPlena,herencia:'Hueso vivo',aliasHerencias:[]}).ok,false,
+      id+': bloquea una sangre ajena');
+    assert.equal(accesoShinobi(meta,{...contextoCristalPlena,estado:{fuerza:'rastro'},rangoSangre:1}).ok,false,
+      id+': bloquea fuerza sanguínea diluida para este grado');
+  }
+
+  const armadura=tecnica('sangre-cristal-armadura');
+  const armaduraEffect=armadura.item.effects[0];
+  assert.equal(armadura.item.system.activation.type,'bonus','armadura: acción adicional');
+  assert.equal(armadura.item.system.duration.units,'minute','armadura: unidad minuto');
+  assert.equal(armadura.item.system.duration.value,1,'armadura: duración de un minuto');
+  assert.ok(armadura.item.system.properties.includes('concentration'),'armadura: Concentración');
+  assert.equal(armadura.item.effects.length,1,'armadura: efecto único');
+  assert.ok(armaduraEffect.changes.some(c=>c.key==='system.attributes.ac.bonus'&&c.value==='2'),
+    'armadura: +2 CA nativo');
+  assert.equal(armaduraEffect.duration.seconds,60,'armadura: expiración del efecto 60 segundos');
+  assert.equal(armaduraEffect.flags['ecos-frontera'].verbe.grupoModo,'guardia','armadura: grupo no acumulable');
+  assert.equal(armaduraEffect.flags['ecos-frontera'].verbe.aplicarUsuario,true,'armadura: efecto aplicado al lanzador');
+  assert.equal(armadura.item.system.uses.max,'','armadura: no tiene límite de usos inventado');
+
+  const prision=tecnica('sangre-cristal-prision');
+  const prisionAct=Object.values(prision.item.system.activities)[0];
+  const prisionEffect=prision.item.effects[0];
+  assert.equal(prisionAct.type,'save','prisión: Activity de salvación');
+  assert.deepEqual(prisionAct.save.ability,['con'],'prisión: salvación inicial CON');
+  assert.ok(prisionEffect.statuses.includes('restrained'),'prisión: aplica Apresado al fallar');
+  assert.ok(prisionAct.effects.some(e=>e._id===prisionEffect._id&&e.onSave===false),
+    'prisión: enlace del Active Effect solo cuando falla la salvación');
+  assert.equal(prisionEffect.flags['ecos-frontera'].verbe.salvacionRepetida,'str',
+    'prisión: el seguimiento usa Fuerza, no repite Constitución');
+  assert.match(prision.item.system.description.value,/Repite FUE cada turno/,'prisión: ficha explica repetición de Fuerza');
+  assert.match(prision.automatizacion,/Repeticiones de salvación.*DM/i,
+    'prisión: repetición queda adjudicada al DM, no se declara automatizada');
+
+  const dragon=tecnica('sangre-cristal-dragon');
+  const dragonAct=Object.values(dragon.item.system.activities)[0];
+  const dragonEffect=dragon.item.effects[0];
+  assert.deepEqual(dragonAct.save.ability,['dex'],'dragón: salvación DES');
+  assert.equal(dragonAct.damage.onSave,'half','dragón: mitad de daño al superar');
+  assert.equal(dragonAct.damage.parts[0].number,8,'dragón: ocho dados');
+  assert.equal(dragonAct.damage.parts[0].denomination,6,'dragón: d6');
+  assert.ok(dragonAct.damage.parts[0].types.includes('piercing'),'dragón: daño perforante');
+  assert.equal(dragon.item.system.range.units,'self','dragón: origen en el usuario');
+  assert.equal(dragon.item.system.target.template.type,'line','dragón: plantilla lineal');
+  assert.equal(dragon.item.system.target.template.size,18,'dragón: línea de 18 m');
+  assert.equal(dragon.item.system.uses.max,'1','dragón: un uso por descanso');
+  assert.deepEqual(dragon.item.system.uses.recovery,[{period:'lr',type:'recoverAll'}],
+    'dragón: recarga en Descanso Largo');
+  assert.ok(dragonEffect.statuses.includes('ecosBrecha'),'dragón: ruptura Brecha');
+  assert.equal(dragon.rupturaAuto.tipo,'ecosBrecha','dragón: ruptura automática');
+  assert.equal(dragon.rupturaAuto.factor,0.7,'dragón: recorte de dados reglado');
+  assert.ok(dragonAct.effects.some(e=>e._id===dragonEffect._id&&e.onSave===false),
+    'dragón: Brecha solo cuando falla la salvación');
+
+  const laberinto=tecnica('sangre-cristal-laberinto');
+  assert.equal(laberinto.item.system.range.value,36,'laberinto: alcance 36 m');
+  assert.equal(laberinto.item.system.duration.units,'minute','laberinto: unidad minuto');
+  assert.equal(laberinto.item.system.duration.value,10,'laberinto: duración diez minutos');
+  assert.ok(laberinto.item.system.properties.includes('concentration'),'laberinto: Concentración');
+  assert.equal(laberinto.item.system.uses.max,'1','laberinto: un uso');
+  assert.deepEqual(laberinto.item.system.uses.recovery,[{period:'lr',type:'recoverAll'}],
+    'laberinto: recarga en Descanso Largo');
+  assert.equal(laberinto.item.effects.length,0,'laberinto: no finge crear efectos de escena');
+  assert.match(laberinto.texto,/CA 16 y 30 PG por tramo de 3 m/,'laberinto: parámetros de cada tramo');
+  assert.match(laberinto.texto,/El DM dibuja rutas y muros/,'laberinto: colocación manual');
+  assert.match(laberinto.automatizacion,/no crea tokens ni cambia el escenario automáticamente/i,
+    'laberinto: advierte que no modifica el escenario');
+});
