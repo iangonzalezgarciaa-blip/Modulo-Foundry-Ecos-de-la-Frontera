@@ -558,7 +558,7 @@ export async function abrirSelectorRerollDadoVida(actor, MOD = "ecos-frontera", 
 }
 
 /** Coloca el botón en la cabecera del bloque de PG, junto al máximo que muestra la ficha. */
-export function ponerBotonRerollDadoVida({ app, MOD = "ecos-frontera" } = {}) {
+export function ponerBotonRerollDadoVida({ app, MOD = "ecos-frontera", soulCoins, gastarSoul, reembolsarSoul } = {}) {
   const actor = app?.document ?? app?.actor;
   if (!actor || actor.type !== "character" || !(actor.isOwner || game.user?.isGM)) return false;
   const root = app?.element?.querySelector ? app.element : app?.element?.[0];
@@ -579,19 +579,23 @@ export function ponerBotonRerollDadoVida({ app, MOD = "ecos-frontera" } = {}) {
     button = document.createElement("button");
     button.type = "button";
     button.className = "ecos-hp-reroll-button";
-    button.innerHTML = '<i class="fa-solid fa-dice" aria-hidden="true"></i> Repetir dado de PG';
+    button.innerHTML = game.user?.isGM === true
+      ? '<i class="fa-solid fa-dice" aria-hidden="true"></i> Repetir / editar dado de PG'
+      : '<i class="fa-solid fa-dice" aria-hidden="true"></i> Repetir dado de PG';
     button.addEventListener("click", async event => {
       event.preventDefault();
       event.stopPropagation();
       button.disabled = true;
-      try { await abrirSelectorRerollDadoVida(actor, MOD); }
+      try { await abrirSelectorRerollDadoVida(actor, MOD, { soulCoins, gastarSoul, reembolsarSoul }); }
       catch (error) {
         console.error(MOD + " | botón de reroll de PG", error);
         ui.notifications?.error?.("No se pudo abrir el selector de dados de PG.");
       } finally { button.disabled = false; }
     });
   }
-  button.dataset.tooltip = "Repite un resultado numérico ya guardado al subir de nivel. Elige la clase y el nivel; no consume Monedas Antiguas.";
+  button.dataset.tooltip = game.user?.isGM === true
+    ? "Puedes repetir un resultado (cuesta 1 Moneda Antigua) o corregir su valor manualmente. La edición manual solo está disponible para el DM."
+    : "Repite un resultado numérico guardado al subir de nivel. Cuesta 1 Moneda Antigua; si falla el guardado, la moneda se devuelve.";
   if (button.parentElement !== label) label.append(button);
   return true;
 }
