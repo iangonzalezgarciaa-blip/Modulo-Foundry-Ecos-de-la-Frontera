@@ -463,7 +463,7 @@ export function golpeDeTexto(texto) {
     const como = (ataque[2] ?? "").toLowerCase();
     const arma = /arrojadiza/.test(como) ? "arrojadiza" : /golpe sin armas/.test(como) ? "cac" : /sin armas/.test(como) || /golpes sin armas/i.test(t) ? "sinArmas" : /cuerpo a cuerpo/.test(como) ? "cac" : "arma";
     const m = t.match(new RegExp(`Si impacta, suma ${DADO} de ${TIPO}`, "i"));
-    return { modo: "ataque", veces, arma, dado: m ? { n: Number(m[1]), d: Number(m[2]), tipo: TIPO_DANO[m[3].toLowerCase()] } : null, niveles, sube: sube ? { n: Number(sube[1]), d: Number(sube[2]) } : null, nota: "" };
+    const resto = m ? t.slice(m.index + m[0].length).replace(/\s*Sube:.*$/i, "").replace(/\s*Sube un dado.*$/i, "").replace(/\s*Pide:.*$/i, "").replace(/^[\s,.:y]+/, "").trim() : "";\n    return { modo: "ataque", veces, arma, dado: m ? { n: Number(m[1]), d: Number(m[2]), tipo: TIPO_DANO[m[3].toLowerCase()] } : null, niveles, sube: sube ? { n: Number(sube[1]), d: Number(sube[2]) } : null, nota: resto };
   }
   const sig = t.match(/Tu próximo (golpe|ataque)( cuerpo a cuerpo o con arma ligera| cuerpo a cuerpo| con arma)?( que impacte)?( este turno| en el próximo minuto)?/i);
   if (!sig) {
