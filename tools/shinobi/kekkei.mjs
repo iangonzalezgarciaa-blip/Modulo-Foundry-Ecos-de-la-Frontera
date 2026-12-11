@@ -123,22 +123,24 @@ export function registrarKekkeiGenkai(D){
       m.gradosKekkei=RANGOS_KEKKEI_GRADOS;
       if(x.id==="tensigan"&&x.stageOnly&&x.stage===4){
         m.etapas??=[];m.trazos??=[];m.niveles??=[];
-        const etapaNombre="Tenseigan · Ojo del Alba Interior";
-        if(!(m.etapas??[]).some(x=>String(x).includes("Tenseigan"))){
-          m.etapas.push(etapaNombre);m.trazos.push(12);m.niveles.push(17);
-          m.kekkeiEtapasRegistradas=[...new Set([...(m.kekkeiEtapasRegistradas??[]),"tensigan"])];
+        const registradas=new Set(m.kekkeiEtapasRegistradas??[]);
+        if(!registradas.has("tensigan")){
+          if(m.etapas.length<x.stage){
+            m.etapas.push("Tenseigan · Ojo del Alba Interior");m.trazos.push(12);m.niveles.push(17);
+          }
+          m.kekkeiEtapasRegistradas=[...registradas,"tensigan"];
         }
-        if(x.id==="tensigan"){
-          m.requisitosEtapa??={};
-          m.requisitosEtapa[4]={hito:"tensigan-despertar",ojo:{id:"ikkra",etapa:3}};
-        }
+        m.requisitosEtapa??={};
+        m.requisitosEtapa[4]={hito:"tensigan-despertar",ojo:{id:"ikkra",etapa:3}};
       }
       if(x.id==="mangekyo"&&x.stageOnly&&x.stage===4){
         m.etapas??=[];m.trazos??=[];m.niveles??=[];
-        const etapaNombre="Mangekyō Sharingan · Ojo que registra";
-        if(!(m.etapas??[]).some(x=>String(x).includes("Mangekyō"))){
-          m.etapas.push(etapaNombre);m.trazos.push(12);m.niveles.push(17);
-          m.kekkeiEtapasRegistradas=[...new Set([...(m.kekkeiEtapasRegistradas??[]),"mangekyo"])];
+        const registradas=new Set(m.kekkeiEtapasRegistradas??[]);
+        if(!registradas.has("mangekyo")){
+          if(m.etapas.length<x.stage){
+            m.etapas.push("Mangekyō Sharingan · Ojo que registra");m.trazos.push(12);m.niveles.push(17);
+          }
+          m.kekkeiEtapasRegistradas=[...registradas,"mangekyo"];
         }
         m.requisitosEtapa??={};
         m.requisitosEtapa[4]={hito:"mangekyo-despertar",ojo:{id:"aster",etapa:3}};
