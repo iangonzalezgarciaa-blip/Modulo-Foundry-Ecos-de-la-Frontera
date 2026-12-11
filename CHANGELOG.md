@@ -1,3 +1,6 @@
+## 3.92.32 — 2026-12-11
+
+- Actualización automática de Ecos desde main (50f7d33): Merge PR #78: validar prerrequisitos y auditar técnicas Novato. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.31 — 2026-12-11
 
 - Actualización automática de Ecos desde main (ce42fac): Merge PR #76: conectar prerrequisitos del selector y actualizar auditoría. Consulta los commits incluidos para el detalle de los cambios.
