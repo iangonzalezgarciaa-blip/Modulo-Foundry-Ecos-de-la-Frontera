@@ -370,8 +370,16 @@ async function aplicarEfectoProtegido(actor, fuente) {
   } catch { return false; }
 }
 
+async function marcarDesenganchePendiente(objetivo) {
+  const combat = combateActivo(), c = combatienteActor(combat, objetivo);
+  if (combat && c && combat.combatant?.id !== c.id) {
+    await objetivo.setFlag(MOD, "reaccionDesenganchePendiente", true);
+  }
+}
+
 async function aplicarEstadoAliado(actor, objetivo, estado) {
   try {
+    if (estado === DESENGANCHE) await marcarDesenganchePendiente(objetivo);
     await objetivo.toggleStatusEffect(estado, { active: true });
     return true;
   } catch {
@@ -515,6 +523,7 @@ async function manejarSolicitudDM(data) {
   if (!tokenFuente || !mismoBando(tokenFuente, tokenObjetivo)) return;
   if (data.op === "estadoAliado") {
     if (![DESENGANCHE, "dodging"].includes(data.estado)) return;
+    if (data.estado === DESENGANCHE) await marcarDesenganchePendiente(objetivo);
     await objetivo.toggleStatusEffect(data.estado, { active: true });
   } else {
     await aplicarEfectoProtegido(objetivo, fuente);
