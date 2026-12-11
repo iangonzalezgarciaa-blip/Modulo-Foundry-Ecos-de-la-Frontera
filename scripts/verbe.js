@@ -836,7 +836,7 @@ export function recargoRama(orden) {
 export function costoRango(actor, rama, nuevo) {
   const e = estado(actor) ?? {};
   let c = D.rangos[nuevo]?.trazos ?? 99;
-  if (e.principal === rama || (tieneDote(actor, "rama-segunda") && e.segunda === rama)) c -= 1;
+  if (e.principal === rama || (doteActiva(actor, {id:"rama-segunda"}) && e.segunda === rama)) c -= 1;
   if (rama === "sangre") c += FUERZA[e.fuerza ?? "plena"]?.extra ?? 0;
   // Repartirse cuesta: +1 Trazo por rango desde la tercera rama y +2 desde la quinta (la dote que lo permite perdona la tercera).
   const orden = ordenRama(actor, rama);
@@ -2162,7 +2162,7 @@ async function ponerOjo(actor, ojo) {
   const etapa = Number(estado(actor).miradas?.[ojo]) || 1;
   const da = (m?.etapas ?? []).slice(0, etapa).map((t, i) => `<p><b>Etapa ${i + 1}:</b> ${escH(t)}</p>`).join("");
   await actor.createEmbeddedDocuments("ActiveEffect", [{ name: `${m?.nombre ?? "Ojo"} · abierto`, img: "systems/dnd5e/icons/svg/schools/divination.svg",
-    duration: { seconds: (doteActiva(actor,{id:"parpado-firme"})||efectosDotes(actor).some(ef=>ef.ojoMinutos)?120:60), rounds: (tieneDote(actor,"parpado-firme")||efectosDotes(actor).some(ef=>ef.ojoMinutos)?20:10) }, description: `${da}<p>Mantenerlo abierto exige volver a usar «Abrir» al vencer su duración.</p>`,
+    duration: { seconds: (doteActiva(actor,{id:"parpado-firme"})||efectosDotes(actor).some(ef=>ef.ojoMinutos)?120:60), rounds: (doteActiva(actor,{id:"parpado-firme"})||efectosDotes(actor).some(ef=>ef.ojoMinutos)?20:10) }, description: `${da}<p>Mantenerlo abierto exige volver a usar «Abrir» al vencer su duración.</p>`,
     flags: { [MOD]: { [F]: { ojo,shinobi:!!D.shinobi } } } }]);
 }
 
@@ -3528,7 +3528,7 @@ async function inicioDeTurno(combat) {
     const valor = breve.valor;
     aLaMesa(actor, "Verbe", `<p>${escH(actor.name)} obtiene ${breve.cantidad} puntos de recuperación de Verbe (${valor}); consume presupuesto breve.</p>`, { soloDueno: true });
   }
-  if(tieneDote(actor,'respirar-mundo')&&(contextoShinobi(actor).modos.includes('sabio')||efectoV(actor,'quietud'))){
+  if(doteActiva(actor,{id:'respirar-mundo'})&&(contextoShinobi(actor).modos.includes('sabio')||efectoV(actor,'quietud'))){
     const breve=recuperacionBreve(actor,1);if(breve.cantidad)await guardar(actor,{valor:breve.valor,recResto:breve.recResto,recCortos:breve.recCortos});
   }
 }
@@ -4688,7 +4688,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
     const natsTxt = [...natsDe(a)].map(n => `${NATS[n] ?? n}${afinidadDe(a, n) > 1 ? ` (${["", "", "Entrenada", "Maestra"][afinidadDe(a, n)]})` : ""}`).join(", ");
     const pasos = this.#inicio();
     const el = [];
-    if (tieneDote(a, "rama-segunda") && !e.segunda) el.push(this.#elegirSimple("segunda", "Rama segunda: elige tu segunda rama principal (sus rangos cuestan 1 Trazo menos).", ramasLibres().filter(([k]) => k !== e.principal), "rama"));
+    if (doteActiva(a, {id:"rama-segunda"}) && !e.segunda) el.push(this.#elegirSimple("segunda", "Rama segunda: elige tu segunda rama principal (sus rangos cuestan 1 Trazo menos).", ramasLibres().filter(([k]) => k !== e.principal), "rama"));
     if (doteActiva(a, {id:"maestria-control"}) && !e.maestria) el.push(this.#elegirSimple("maestria", "Maestría del Control: elige la rama cuyas técnicas te cuestan 1 Verbe menos.", D.ramas.filter(r => ramaAbierta(a, r.id)).map(r => [r.id, r.nombre]), "rama"));
     if (tieneDote(a, "tecnica-reserva") && !e.reserva) {
       const topeR = nivelDe(a) >= 9 ? 3 : (nivelDe(a) >= 5 ? 2 : 1);
