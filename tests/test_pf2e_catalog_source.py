@@ -36,7 +36,7 @@ class PF2eSourceCatalogTests(unittest.TestCase):
         self.assertFalse(stale["traduccionDisponible"])
         self.assertEqual(stale["descripcion"], "<p>Rule text</p>")
 
-    def test_catalog_only_includes_normal_feat_categories(self):
+    def test_catalog_only_includes_normal_feat_categories_and_feat_documents(self):
         documents = [
             feat("a", "Ancestry feat", "ancestry"),
             feat("b", "Class feat", "class"),
@@ -46,18 +46,35 @@ class PF2eSourceCatalogTests(unittest.TestCase):
             feat("f", "Not a feat", "general"),
         ]
         documents[-1]["type"] = "action"
-        with self.assertRaises(RuntimeError):
-            build_catalog(documents, {}, "8.7.2", "8.7.2", "pf2e-8.7.2", "", "packs/feats")
+        catalog = build_catalog(
+            documents, {}, "8.7.2", "8.7.1", "pf2e-8.7.2", "", "packs/feats",
+            min_expected=4,
+        )
+        self.assertEqual(catalog["alcance"]["total"], 4)
+        self.assertEqual(
+            set(catalog["alcance"]["porCategoria"]),
+            {"ancestry", "class", "skill", "general"},
+        )
+        self.assertEqual(
+            {item["nombreFuente"] for item in catalog["dotes"]},
+            {"Ancestry feat", "Class feat", "Skill feat", "General feat"},
+        )
 
     def test_duplicate_names_do_not_receive_ambiguous_translation(self):
-        first = feat("abc123", "Shared Name")
-        second = feat("def456", "Shared Name", "class")
-        translated = {"Shared Name": {"name": "Nombre compartido", "description": "Texto"}}
-        first_result = make_feat_record(first, None, True)
-        self.assertEqual(first_result["nombre"], "Shared Name")
-        # El constructor del catálogo debe aplicar la misma regla para homónimos.
-        self.assertFalse(first_result["traduccionDisponible"])
-        self.assertIsNotNone(second)
+        documents = [
+            feat("abc123", "Shared Name", "general"),
+            feat("def456", "Shared Name", "class"),
+        ]
+        translated = {
+            "Shared Name": {"name": "Nombre compartido", "description": "<p>Texto</p>"}
+        }
+        catalog = build_catalog(
+            documents, translated, "8.7.2", "8.7.1", "pf2e-8.7.2", "", "packs/feats",
+            min_expected=2,
+        )
+        self.assertEqual(catalog["alcance"]["conTraduccionVigente"], 0)
+        self.assertTrue(all(item["nombre"] == "Shared Name" for item in catalog["dotes"]))
+        self.assertTrue(all(not item["traduccionDisponible"] for item in catalog["dotes"]))
 
     def test_validation_rejects_duplicate_ids(self):
         item = {
@@ -69,7 +86,17 @@ class PF2eSourceCatalogTests(unittest.TestCase):
         }
         catalog = {"dotes": [item, dict(item)]}
         with self.assertRaises(ValueError):
-            validate_catalog(catalog)
+            validate_catalog(catalog, min_expected=2)
+
+    def test_validation_rejects_missing_rule_arrays(self):
+        item = {
+            "pf2eId": "unique",
+            "categoria": "general",
+            "nombreFuente": "Example",
+            "descripcionFuente": "<p>Text</p>",
+        }
+        with self.assertRaises(ValueError):
+            validate_catalog({"dotes": [item]}, min_expected=1)
 
 
 if __name__ == "__main__":
