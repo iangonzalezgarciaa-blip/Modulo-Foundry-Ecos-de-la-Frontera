@@ -9,6 +9,29 @@ const D=readCatalog(), tec=id=>D.tecnicas.find(t=>t.id===id);
 beforeEach(()=>{resetEnvironment();V.usarDatos(D,'activo');});
 const actor=(patch={})=>new MockActor(20,{valor:80,principal:'umbral',rangos:Object.fromEntries(D.ramas.map(r=>[r.id,5])),...patch});
 const agregar=(a,id)=>{const it=new MockItem(V.datosItem(a,tec(id)),a);a.items.push(it);return it;};
+
+test('el vistazo de sangre oculta técnicas al jugador hasta que el DM revela su linaje',async()=>{
+  const tecnicaOsea=tec('sangre-varro-sauce');
+  assert.ok(tecnicaOsea,'la técnica ósea de Varro debe existir');
+  const a=actor({linaje:'varro',fuerza:'plena',linajeVisible:false});
+  let config=null;
+  const waitOriginal=foundry.applications.api.DialogV2.wait;
+  foundry.applications.api.DialogV2.wait=async opciones=>{config=opciones;return null;};
+  try{
+    await V.vistazoRama(a,'sangre');
+    assert.ok(config?.content,'el vistazo debe abrirse');
+    assert.equal(config.content.includes(tecnicaOsea.n),false,'no revela técnicas antes de que el personaje conozca su sangre');
+
+    await a.update({'flags.ecos-frontera.verbe.linajeVisible':true});
+    config=null;
+    await V.vistazoRama(a,'sangre');
+    assert.ok(config?.content,'el vistazo debe poder abrirse tras revelar la sangre');
+    assert.equal(config.content.includes(tecnicaOsea.n),true,'la técnica aparece al revelar la sangre');
+  } finally {
+    if(waitOriginal===undefined) delete foundry.applications.api.DialogV2.wait;
+    else foundry.applications.api.DialogV2.wait=waitOriginal;
+  }
+});
 async function usar(a,id,extra={}){
   const it=a.items.find(i=>i.getFlag('ecos-frontera','verbe')?.id===id)??agregar(a,id),activity={item:it,actor:a},usage={...extra},updates={};
   if(V.alConsumir(activity,usage,{},updates)===false)return false;
