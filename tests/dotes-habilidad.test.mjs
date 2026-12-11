@@ -3,13 +3,13 @@ import assert from "node:assert/strict";
 import {
   ID_MEDICINA_NATURAL_PF2E, ID_MEDICINA_BATALLA_PF2E, ID_EMPATIAVEGETAL_PF2E, ID_MEDICO_SALA_PF2E,
   ID_ESQUIVA_AGIL_PF2E, ID_IMPRESION_GRUPO_PF2E, ID_IMPRESION_PERFORMANCE_PF2E,
-  ID_RECUPERACION_ROBUSTA_PF2E, ID_LUCHADOR_TITANICO_PF2E,
+  ID_RECUPERACION_ROBUSTA_PF2E, ID_LUCHADOR_TITANICO_PF2E, ID_TRATAMIENTO_COORDINADO, ID_IMPRESION_COLECTIVA_ORIGINAL,
   tieneDotePF2e, tieneDoteOriginal, puedeUsarMedicinaNatural, puedeUsarMedicinaBatalla, puedeUsarRecuperacionRobusta,
   puedeUsarProtocoloAntitoxico, puedeUsarResistenciaAntitoxica,
   limiteCategoriasTamanoManiobra, puedeManiobrarPorTamano, maxPacientesMedicoSala,
   objetivoEsVegetal, puedeUsarEmpatiaVegetal, resultadoMedicinaBatalla, bloqueoMedicinaBatallaActivo, habilidadesTratamiento,
   habilidadTratamientoPredeterminada, actorEncumbrado, puedeEsquivaAgil, limiteImpresionGrupo,
-  planObjetivosImpresionGrupo, limiteImpresionPerformance, planObjetivosInfluir, acConEsquivaAgil
+  planObjetivosImpresionGrupo, limiteImpresionPerformance, planObjetivosInfluir, acConEsquivaAgil, esImpresionColectivaOriginal
 } from "../scripts/dotes-habilidad.js";
 
 const MOD = "ecos-frontera";
@@ -274,3 +274,47 @@ test("Presa de coloso y Dominio de colosos solo amplían apresar y empujar", () 
   assert.equal(puedeManiobrarPorTamano(base, actor({ size: "grg" }), "grapple"), true);
 });
 
+
+
+test("Tratamiento coordinado solo amplía a dos pacientes con Medicina y Pericia", () => {
+  const medicoDnd = actor({ med: 2 });
+  medicoDnd.items.push({ type: "feat", flags: { [MOD]: { doteOriginal: { id: ID_TRATAMIENTO_COORDINADO } } } });
+  assert.equal(maxPacientesMedicoSala(medicoDnd, "med"), 2);
+  assert.equal(maxPacientesMedicoSala(medicoDnd, "nat"), 1,
+    "Herbolaria de campaña no habilita tratar a dos pacientes con Naturaleza");
+  assert.equal(maxPacientesMedicoSala(actor({ med: 1, feats: [ID_MEDICO_SALA_PF2E] }), "med"), 1,
+    "el Item Ward Medic heredado conserva el requisito de Pericia");
+  assert.equal(maxPacientesMedicoSala(actor({ med: 2, feats: [ID_MEDICO_SALA_PF2E] }), "med"), 2,
+    "compatibilidad temporal con el Item Ward Medic ya concedido");
+  assert.equal(maxPacientesMedicoSala(actor({ med: 2 }), "med"), 1);
+});
+
+test("Impresión colectiva usa PB + Carisma, exige Persuasión y se recupera por flag", () => {
+  const actorDnd = {
+    items: [{ type: "feat", flags: { [MOD]: { doteOriginal: { id: ID_IMPRESION_COLECTIVA_ORIGINAL } } } }],
+    system: { skills: { per: { value: 1 } }, attributes: { prof: 4 }, abilities: { cha: { mod: 2 } } },
+    flags: {},
+    getFlag(mod, key) { return this.flags?.[mod]?.[key]; }
+  };
+  assert.equal(esImpresionColectivaOriginal(actorDnd), true);
+  assert.equal(limiteImpresionGrupo(actorDnd), 6);
+  const tokens = Array.from({ length: 6 }, (_, i) => ({ actor: { id: "npc-" + i } }));
+  const plan = planObjetivosInfluir(actorDnd, tokens, { habilidad: "per" });
+  assert.equal(plan.ok, true);
+  assert.equal(plan.usaGrupo, true);
+  assert.equal(plan.objetivos.length, 6);
+  const demasiados = planObjetivosInfluir(actorDnd, [...tokens, { actor: { id: "npc-6" } }], { habilidad: "per" });
+  assert.equal(demasiados.ok, false);
+  assert.equal(demasiados.motivo, "supera_limite");
+
+  actorDnd.flags[MOD] = { impresionColectivaUsada: true };
+  assert.equal(limiteImpresionGrupo(actorDnd), 0,
+    "el beneficio original no se puede volver a usar antes del Descanso Largo");
+  assert.equal(planObjetivosInfluir(actorDnd, tokens, { habilidad: "per" }).limite, 0);
+
+  const legacy = actor({ feats: [ID_IMPRESION_GRUPO_PF2E], per: 1 });
+  assert.equal(limiteImpresionGrupo(legacy), 10,
+    "el Item PF2e antiguo mantiene compatibilidad sin convertir su escala a PB + Carisma");
+  const legacyExpert = actor({ feats: [ID_IMPRESION_GRUPO_PF2E], per: 2 });
+  assert.equal(limiteImpresionGrupo(legacyExpert), 20);
+});
