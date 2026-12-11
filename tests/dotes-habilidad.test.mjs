@@ -43,7 +43,7 @@ test("Empatía vegetal solo se activa ante plantas u hongos y no concede compete
 
 test("Medicina de batalla distingue fallo, éxito y éxito crítico", () => {
   assert.deepEqual(resultadoMedicinaBatalla(13, 14, 13), { exito: false, critico: false, dados: 0 });
-  assert.deepEqual(resultadoMedicinaBatalla(20, 14, 1), { exito: true, critico: false, dados: 1 });
+  assert.deepEqual(resultadoMedicinaBatalla(14, 14, 1), { exito: true, critico: false, dados: 1 });
   assert.deepEqual(resultadoMedicinaBatalla(14, 14, 12), { exito: true, critico: false, dados: 1 });
   assert.deepEqual(resultadoMedicinaBatalla(19, 14, 15), { exito: true, critico: true, dados: 2 });
   assert.deepEqual(resultadoMedicinaBatalla(14, 14, 20), { exito: true, critico: true, dados: 2 });

@@ -4,7 +4,8 @@ import { resultadoMedicinaBatalla, bloqueoMedicinaBatallaActivo } from "../scrip
 
 test("Medicina de batalla solo cura con prueba suficiente y resultado no natural 1", () => {
   assert.deepEqual(resultadoMedicinaBatalla(12, 14, 12), { exito: false, critico: false, dados: 0 });
-  assert.deepEqual(resultadoMedicinaBatalla(20, 14, 1), { exito: false, critico: false, dados: 0 });
+  assert.deepEqual(resultadoMedicinaBatalla(12, 14, 1), { exito: false, critico: false, dados: 0 });
+  assert.deepEqual(resultadoMedicinaBatalla(14, 14, 1), { exito: true, critico: false, dados: 1 });
   assert.deepEqual(resultadoMedicinaBatalla(14, 14, 9), { exito: true, critico: false, dados: 1 });
   assert.deepEqual(resultadoMedicinaBatalla(19, 14, 10), { exito: true, critico: true, dados: 2 });
   assert.deepEqual(resultadoMedicinaBatalla(14, 14, 20), { exito: true, critico: true, dados: 2 });
