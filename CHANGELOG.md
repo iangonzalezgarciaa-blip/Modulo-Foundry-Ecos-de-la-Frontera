@@ -1,3 +1,6 @@
+## 3.92.18 — 2026-12-11
+
+- Actualización automática de Ecos desde main (834bf1d): Merge pull request #56 from iangonzalezgarciaa-blip/integration/verbe-feats-novato-sync-main-3.92.17. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.17 — 2026-12-11
 
 - Actualización automática de Ecos desde main (c4c1747): fix: compatible reroll de PG con avances dnd5e 6. Consulta los commits incluidos para el detalle de los cambios.
