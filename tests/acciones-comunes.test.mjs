@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ACCIONES, ACCIONES_PLANAS, datosRasgosComunes, datosGolpe, planAcciones, dadoDeClase, tieneGolpePropio, guiaAccionesHTML, idEstable, VERSION_ACCIONES } from '../scripts/acciones-comunes.js';
 import { ID_LUCHADOR_TITANICO_PF2E } from '../scripts/dotes-habilidad.js';
+import { objetivoCumpleTamanoManiobra } from '../scripts/acciones-comunes.js';
 
 test('3.12: seis rasgos, uno por característica, con todas las acciones pedidas', () => {
   assert.deepEqual(ACCIONES.map(g => g.car), ['str', 'dex', 'con', 'int', 'wis', 'cha']);
@@ -111,6 +112,14 @@ test('3.94 · Luchador titánico amplía las maniobras en la ficha y migra hojas
   const derribar = Object.values(fuerza.system.activities).find(activity => activity.name === 'Empujón: derribar');
   assert.match(presa.description.chatFlavor, /dos categorías de tamaño mayor/);
   assert.match(derribar.description.chatFlavor, /dos categorías de tamaño mayor/);
+  const desarmar = items.find(item => item.flags['ecos-frontera'].accionComun.id === 'dex');
+  const actividadDesarmar = Object.values(desarmar.system.activities).find(activity => activity.name === 'Desarmar');
+  assert.match(actividadDesarmar.description.chatFlavor, /dos categorías de tamaño mayor/);
+  assert.equal(objetivoCumpleTamanoManiobra(entrenado, { system: { traits: { size: 'huge' } } }, 'desarmar'), true);
+  assert.equal(objetivoCumpleTamanoManiobra(crearActor(2, false), { system: { traits: { size: 'huge' } } }, 'desarmar'), false);
+  assert.equal(objetivoCumpleTamanoManiobra(entrenado, { system: { traits: { size: 'grg' } } }, 'presa'), false);
+  assert.equal(objetivoCumpleTamanoManiobra(entrenado, { system: { traits: { size: 'huge' } } }, 'parlamentar'), true,
+    'otras acciones no quedan bloqueadas por Titan Wrestler');
   assert.match(fuerza.system.description.value, /Luchador titánico/);
   assert.equal(fuerza.flags['ecos-frontera'].accionComun.tamanoManiobra, 2);
 
