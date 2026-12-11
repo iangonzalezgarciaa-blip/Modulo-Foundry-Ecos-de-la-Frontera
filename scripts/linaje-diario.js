@@ -32,6 +32,32 @@ export const paginaDeLinaje = id => buscarPaginaLinaje(todasLasPaginas(), id);
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
+/**
+ * Reseña breve y segura para el selector exclusivo del DM.
+ * Se alimenta de la descripción ya escrita en el catálogo; nunca inventa equivalencias de lore.
+ */
+export function descripcionBreveLinaje(l, D) {
+  if (!l) return "";
+  const h = D?.herencias?.find(x => x?.nombre === l.herencia || x?.sangre === l.id || x?.sangre === l.herencia);
+  const panteon = D?.panteon?.find(x => x?.id === l.id);
+  const fuente = [h?.rasgo, typeof l.rasgo === "string" ? l.rasgo : null, panteon?.texto]
+    .find(x => typeof x === "string" && x.trim());
+  if (fuente) {
+    const texto = fuente.replace(/<[^>]*>/g, " ").replace(/&nbsp;/gi, " ").replace(/\s+/g, " ").trim();
+    const primera = texto.split(/(?<=[.!?])\s+/u)[0] || texto;
+    if (primera.length <= 76) return primera;
+    const corte = primera.slice(0, 73);
+    const espacio = corte.lastIndexOf(" ");
+    return (espacio > 48 ? corte.slice(0, espacio) : corte).trimEnd() + "…";
+  }
+  if (l.kekkeiGenkai) return `Kekkei Genkai · ${l.kekkeiGenkai}`;
+  if (l.jerarquia) return ({ primordial: "Sangre de Primigenio", menor: "Sangre de dios menor", sueno: "Linaje de sueño divinizado" })[l.jerarquia] ?? "Linaje divino";
+  if (l.shinobi) return "Herencia de clan shinobi";
+  if (l.portador) return "Sangre especial concedida por historia";
+  if (Array.isArray(l.nats) && l.nats.length) return `Naturaleza heredada: ${l.nats.join(" + ")}`;
+  return "Herencia sanguínea; sus dones dependen del despertar y la historia.";
+}
+
 /** Mensaje de ausencia de diario; los clanes mortales no se presentan como sangres divinas incompletas. */
 export function textoLinajeSinPagina(l) {
   if (l?.id === "senju" || l?.kekkeiGenkai === "mokuton") {
