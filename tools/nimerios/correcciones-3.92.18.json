@@ -1,0 +1,8 @@
+{
+  "agua-mano": [
+    "3.92.18: la utilidad manipula hasta 1,5 m³ de agua; se elimina el objetivo de criatura y se vacían tipo/recuento de objetivo. No cambia alcance, acción, coste ni actividad."
+  ],
+  "tierra-pozo": [
+    "3.92.18: se incorpora 1d6 contundente a la actividad de salvación con onSave=none, porque el texto de Pozo ya imponía ese daño únicamente cuando la criatura fallaba. No cambia grado, coste, alcance, CD ni efecto Derribado."
+  ]
+}
