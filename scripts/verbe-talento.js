@@ -92,23 +92,104 @@ export function textoTalentoInnato(rama, talento) {
 const normalizar = s => String(s ?? "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase();
 
 /**
+ * Revisión explícita de las técnicas corporales del catálogo:
+ * - Fuerza: impacto, golpes, agarres, presión ejercida y ataques de potencia.
+ * - Destreza: salto, equilibrio, velocidad, coordinación, precisión y evasión.
+ * - Constitución: aguante, resistencia, endurecimiento y sostener una postura defensiva.
+ * Los IDs explícitos evitan que una palabra aislada (p. ej. «postura» o «paso») cambie por error la característica.
+ */
+export const ATRIBUTO_CUERPO_POR_ID = Object.freeze({
+  // Fuerza
+  "cuerpo-golpe-hondo": "str",
+  "cuerpo-martillo": "str",
+  "cuerpo-lluvia": "str",
+  "cuerpo-patada": "str",
+  "cuerpo-remolino": "str",
+  "cuerpo-pleno": "str",
+  "cuerpo-terremoto": "str",
+  "cuerpo-ultimo": "str",
+  "cuerpo-presa": "str",
+  "cuerpo-golpe-lejano": "str",
+  "cuerpo-parte-montanas": "str",
+  "cuerpo-combo-leon": "str",
+  "cuerpo-loto-frontal": "str",
+  "cuerpo-loto-inverso": "str",
+  "cuerpo-tigre-mediodia": "str",
+  "cuerpo-elefante-ocaso": "str",
+  "cuerpo-noche-ultima": "str",
+  "cuerpo-arhat": "str",
+  "cuerpo-lariat-rayo": "str",
+  "cuerpo-leones-gemelos": "str",
+  "cuerpo-palma-rompe": "str",
+  "cuerpo-expansion-parcial": "str",
+  "cuerpo-peso-extremo": "str",
+  "cuerpo-dos-esferas": "str",
+  "cuerpo-patada-quiebre": "str",
+  "cuerpo-rodilla-aliento": "str",
+  "vida-cuerpo-palma-estibador": "str",
+  "familia-crecer": "str",
+  "familia-gigante": "str",
+  "familia-mano-gigante": "str",
+
+  // Destreza
+  "cuerpo-impulso": "dex",
+  "cuerpo-postura": "dex",
+  "cuerpo-ligero": "dex",
+  "cuerpo-veloz": "dex",
+  "cuerpo-salto": "dex",
+  "cuerpo-instinto": "dex",
+  "cuerpo-cien-pasos": "dex",
+  "cuerpo-espiral": "dex",
+  "cuerpo-sombra-danzante": "dex",
+  "cuerpo-combo-replicas": "dex",
+  "cuerpo-puno-ebrio": "dex",
+  "cuerpo-palma-vacio": "dex",
+  "cuerpo-sesenta-cuatro": "dex",
+  "cuerpo-ciento-veintiocho": "dex",
+  "cuerpo-rotacion-palmas": "dex",
+  "cuerpo-guardian-cauces": "dex",
+  "cuerpo-bombardeo-mariposa": "dex",
+  "cuerpo-chidori": "dex",
+  "cuerpo-raikiri": "dex",
+  "cuerpo-nudos-libres": "dex",
+  "cuerpo-cuerpo-flexible": "dex",
+  "cuerpo-rostro-prestado": "dex",
+  "cuerpo-peso-ligero": "dex",
+  "cuerpo-ligereza-grupo": "dex",
+  "vida-cuerpo-paso-danzante": "dex",
+  "cuerpo-escape": "dex",
+  "cuerpo-palma-desvia": "dex",
+  "cuerpo-juntura": "dex",
+  "cuerpo-pavo-alba": "dex",
+  "cuerpo-mil-esferas": "dex",
+
+  // Constitución
+  "cuerpo-guardia": "con",
+  "cuerpo-cerrado": "con",
+  "cuerpo-sin-techo": "con",
+  "cuerpo-doble-palma": "con",
+  "cuerpo-tanque-carne": "con",
+  "cuerpo-tanque-espinas": "con",
+  "cuerpo-mariposa": "con",
+  "cuerpo-magma-coraza": "con",
+  "cuerpo-vapor-presion": "con",
+  "cuerpo-hierro": "con"
+});
+
+/**
  * Elige el modificador que gobierna una técnica de Cuerpo según su ejecución.
- * - FUE: golpes, agarres, impactos y proezas de fuerza (opción por defecto).
- * - DES: velocidad, saltos, equilibrio, precisión, evasión y coordinación.
- * - CON: resistencia, aguante, endurecimiento y defensa sostenida.
- * «strDex» conserva técnicas cuya regla ya usa expresamente el mayor entre FUE y DES.
+ * Aguantar es la excepción del propio texto: usa el mayor modificador entre Fuerza y Destreza.
+ * Para una técnica futura no catalogada todavía, se aplica una heurística por descripción; el valor por defecto
+ * es Fuerza porque representa la ejecución física directa.
  */
 export function caracteristicaTecnicaCuerpo(tec = {}) {
   const id = normalizar(tec.id);
-  const texto = normalizar(`${tec.nombre ?? ""} ${tec.texto ?? ""} ${tec.req ?? ""}`);
-  // Excepción ya definida por la regla de Aguantar el golpe: el mayor modificador de Fuerza o Destreza.
   if (id === "cuerpo-aguantar") return "strDex";
-  // Aguante, resistencia, postura defensiva y técnicas que soportan daño o presión.
-  if (/^cuerpo-(mariposa|magma-coraza|vapor-presion|tanque-carne|tanque-espinas|sin-techo)$/.test(id)) return "con";
-  if (/(guardia|aguantar|postura|tanque|coraza|hierro|cuerpo-cerrado|resist|aguante|endurec|blind|sostener|soportar|presion|magma|vapor|recibir dano|absorber)/.test(`${id} ${texto}`)) return "con";
-  // Velocidad, equilibrio, coordinación, precisión y maniobras acrobáticas.
-  if (/^cuerpo-(salto|impulso|ligero|veloz|escape|sombra-danzante|nudos-libres|cuerpo-flexible|peso-ligero|ligereza-grupo|cien-pasos|rotacion-palmas|sesenta-cuatro|ciento-veintiocho|guardian-cauces|loto-frontal|loto-inverso|puno-ebrio|espiral)$/.test(id)) return "dex";
-  if (/(impulso|ligero|veloz|salto|paso|sombra|danza|danzante|flexible|nudos|giro|rotacion|espiral|escape|acrob|cien pasos|esquiva|desplaz)/.test(`${id} ${texto}`)) return "dex";
+  const asignada = ATRIBUTO_CUERPO_POR_ID[id];
+  if (asignada) return asignada;
+  const texto = normalizar(`${tec.nombre ?? ""} ${tec.texto ?? ""} ${tec.req ?? ""}`);
+  if (/(equilibr|salto|veloz|liger|precis|coordin|agil|esquiva|acrob|destreza)/.test(texto)) return "dex";
+  if (/(aguante|resist|endurec|defens|coraza|blind|sostener|soportar|recibir dano|absorber|vital|resistencia)/.test(texto)) return "con";
   return "str";
 }
 
