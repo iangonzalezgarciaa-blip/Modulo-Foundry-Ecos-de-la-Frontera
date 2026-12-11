@@ -15,8 +15,8 @@ const linaje=id=>D.linajes.find(l=>l.id===id);
 
 
 test('las equivalencias enlazan las técnicas existentes y no crean clones con otro ID',()=>{
-  for(const id of ['sangre-vapor-bruma','sangre-oscuridad-absorcion','mirada-jogan-umbral','mirada-kokugan-sukunahikona','mirada-senrigan-vision','sangre-rinha-absorcion','sangre-ryuzetsu-renacimiento','sangre-jinton-prisma']){
-    assert.ok(tecnica(id),id+' debe conservar su ID');
+  for(const id of ['sangre-ignis-cubo','sangre-varro-sauce','sangre-arcilla-c1','mirada-aster-luna','mirada-ikkra-abrir','kg-rinha-reflejo','kg-ryuzetsu-renacimiento']){
+    assert.ok(tecnica(id),id+' debe conservar o implementar su identidad');
   }
   for(const id of ['kg-futton-niebla','kg-meiton-absorber','kg-jogan-percibir','kg-kokugan-encoger','kg-senrigan-presente','kg-rinha-absorber','kg-ryuzetsu-renacer','kg-jinton-desintegrar','kg-kaguya-astillas']){
     assert.equal(tecnica(id),undefined,id+' duplicaría una técnica existente');
@@ -25,8 +25,10 @@ test('las equivalencias enlazan las técnicas existentes y no crean clones con o
     const e=K.genkai.find(x=>x.id===id);
     assert.ok(e?.tecnicas?.length,id+' no enlaza técnica equivalente');
   }
+  for(const entrada of K.genkai)assert.ok(entrada.tecnicas?.length,entrada.id+' debe enlazar al menos una técnica');
   const faltantes=K.genkai.flatMap(x=>x.tecnicasFaltantes??[]);
   assert.deepEqual(faltantes,[]);
+  assert.ok(K.touta[0].tecnicas.includes('sangre-ignis-cubo'));
 });
 
 test('el inventario tiene 32 Kekkei Genkai distintas, una Tōta y nueve Mōra separadas',()=>{
@@ -86,8 +88,8 @@ test('Sharingan y Mangekyō reutilizan Aster; Byakugan y Tenseigan reutilizan Ik
   assert.ok(linaje('orbe').alias.includes('Rinnegan'));
   const aster=D.miradas.find(x=>x.id==='aster');
   const ikkra=D.miradas.find(x=>x.id==='ikkra');
-  assert.ok(aster.etapas.some(x=>String(x).includes('Mangekyō')));
-  assert.ok(ikkra.etapas.some(x=>String(x).includes('Tenseigan')));
+  assert.ok(aster.etapas.length>=5);assert.ok(aster.kekkeiGenkaiTags.includes('Mangekyō Sharingan'));
+  assert.ok(ikkra.etapas.length>=4);assert.ok(ikkra.kekkeiGenkaiTags.includes('Tenseigan'));
   assert.deepEqual(aster.requisitosEtapa[4],{hito:'mangekyo-despertar',ojo:{id:'aster',etapa:3}});
   assert.deepEqual(ikkra.requisitosEtapa[4],{hito:'tensigan-despertar',ojo:{id:'ikkra',etapa:3}});
 });
@@ -129,10 +131,11 @@ test('Hōzuki permanece relacionado y no se duplica como una 33.ª Genkai; Hiden
   const acceso=arcilla.item.flags['ecos-frontera'].verbe.acceso;
   assert.equal(acceso.tradicion,'arcilla');
   assert.equal(acceso.herencia,undefined);
+  assert.deepEqual(acceso.herencias??[],[]);
 });
 
 test('Jinton (塵遁) exige tradición Tōta, hito de maestría y las tres naturalezas; Swift (迅遁) es distinto',()=>{
-  const t=tecnica('sangre-jinton-prisma');
+  const t=tecnica('sangre-ignis-cubo');
   assert.ok(t);
   const m=t.item.flags['ecos-frontera'].verbe;
   const contexto=(nats,tradiciones=['jinton'],hitos=['jinton-maestro'])=>({
@@ -151,6 +154,17 @@ test('Jinton (塵遁) exige tradición Tōta, hito de maestría y las tres natur
   assert.ok(KEKKEI_TOTA[0].canon.includes('塵遁'));
   assert.ok(!tecnica('kg-jinton-desintegrar'),'no se crea una segunda técnica para la Tōta');
   assert.notEqual(swift.canon,KEKKEI_TOTA[0].canon);
+});
+
+test('Rinha y Ryūzetsu tienen facultades propias con límites de campaña',()=>{
+  const rinha=tecnica('kg-rinha-reflejo'),ryu=tecnica('kg-ryuzetsu-renacimiento');
+  assert.ok(rinha);assert.ok(ryu);
+  assert.equal(rinha.item.flags['ecos-frontera'].verbe.acceso.herencia,'Kekkei Genkai del clan Rinha');
+  assert.equal(ryu.item.flags['ecos-frontera'].verbe.acceso.herencia,'Kekkei Genkai de Ryūzetsu');
+  assert.equal(ryu.item.flags['ecos-frontera'].verbe.acceso.hito,'ryuzetsu-sacrificio');
+  assert.equal(ryu.item.flags['ecos-frontera'].verbe.soloDM,true);
+  assert.match(rinha.texto,/apariencia y recuerdos/i);
+  assert.match(ryu.texto,/vida del usuario original/i);
 });
 
 test('la tradición de arcilla no concede Bakuton y Magnetismo no se registra como Hiden',()=>{

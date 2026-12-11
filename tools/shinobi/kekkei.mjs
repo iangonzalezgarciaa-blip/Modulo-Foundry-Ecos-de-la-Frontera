@@ -329,7 +329,7 @@ function sincronizarRegistroNaruto(D) {
     };
   });
   const legacyIds=[...new Set(KEKKEI_GENKAI.flatMap(x=>x.links??[]))].filter(id=>ids.has(id));
-  const countLow=new Set([...legacyIds,...TECNICAS_KEKKEI.map(t=>t.id)].filter(id=>{
+  const countLow=new Set(TECNICAS_KEKKEI.map(t=>t.id).filter(id=>{
     const t=D.tecnicas.find(x=>x.id===id);
     return t&&!t.retirada&&Number(t.g)<=1;
   })).size;

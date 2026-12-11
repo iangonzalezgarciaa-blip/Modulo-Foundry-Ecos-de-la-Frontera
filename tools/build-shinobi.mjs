@@ -23,14 +23,14 @@ export function construirShinobi(s,D) {
   else if(s.tipo==='damage')Object.assign(act,{type:'damage',damage:{critical:{allow:false},parts:[p]}});
   else Object.assign(act,{type:'utility',roll:{formula:'',name:'',prompt:false,visible:false}});
   const efectos=[];
-  if(autoEstados.length||s.cambios?.length||s.modo||s.tipo==='summon'||(s.rama==='mirada'&&s.id.endsWith('-abrir'))){
-    const eid=idNativo(s.id+':efecto'),self=['buff','summon'].includes(s.tipo)||!!s.self||(s.rama==='mirada'&&s.id.endsWith('-abrir'));
+  if(autoEstados.length||s.cambios?.length||s.modo||s.tipo==='summon'||(s.rama==='mirada'&&s.id.startsWith('kg-')&&s.id.endsWith('-abrir'))){
+    const eid=idNativo(s.id+':efecto'),self=['buff','summon'].includes(s.tipo)||!!s.self||(s.rama==='mirada'&&s.id.startsWith('kg-')&&s.id.endsWith('-abrir'));
     const cambios=(s.cambios??[]).map(([key,mode,value])=>({key,mode,value:String(value)}));
     efectos.push({_id:eid,name:s.nombre,img:'systems/dnd5e/icons/svg/items/feature.svg',statuses:autoEstados,changes:cambios,
       duration:dur?{seconds:dur,rounds:Math.ceil(dur/6)}:{seconds:6,rounds:1},transfer:false,disabled:false,
       description:`<p>${esc(s.texto)}</p><p>${esc(s.fin??'Termina al vencer su duración o perder Concentración, cuando proceda.')}</p>`,
       flags:{'ecos-frontera':{verbe:{shinobi:true,aplicarUsuario:self,...(s.regenera?{regenera:s.regenera}:{}),modo:s.modo??null,grupoModo:s.grupoModo??s.modo??(s.tipo==='summon'?'manifestaciones':null),
-        ...(s.tipo==='control'?{salvacionRepetida:s.salv??'wis'}:{}),...(s.rama==='mirada'&&s.id.endsWith('-abrir')&&s.acceso?.ojo?.id?{ojo:s.acceso.ojo.id}:{}),...(s.tipo==='summon'?{manifestacion:{max:s.cantidad??1,perfil:s.perfil??'apoyo',sinRecursosPropios:true}}:{})}}}});
+        ...(s.tipo==='control'?{salvacionRepetida:s.salv??'wis'}:{}),...(s.rama==='mirada'&&s.id.startsWith('kg-')&&s.id.endsWith('-abrir')&&s.acceso?.ojo?.id?{ojo:s.acceso.ojo.id}:{}),...(s.tipo==='summon'?{manifestacion:{max:s.cantidad??1,perfil:s.perfil??'apoyo',sinRecursosPropios:true}}:{})}}}});
     if(!self)act.effects.push({_id:eid,onSave:false});
   }
   const alcance=s.alcance??(s.tipo==='buff'||s.tipo==='summon'?0:18);
