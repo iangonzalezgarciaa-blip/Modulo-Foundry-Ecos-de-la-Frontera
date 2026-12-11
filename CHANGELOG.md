@@ -1,3 +1,6 @@
+## 3.92.56 — 2026-12-11
+
+- Actualización automática de Ecos desde main (7c35079): feat(bloodlines): partial Ashka and Thalos movement benefits. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.55 — 2026-12-11
 
 - **Metadatos corregidos:** el manifiesto del módulo identifica ahora el importador PF2e runtime v25, en sincronía con el código publicado en 3.92.54.
