@@ -1,0 +1,49 @@
+name: Actualizar catálogo fuente de dotes PF2e
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 23 * * *"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/refresh-pf2e-feats.yml"
+      - "tools/pf2e/actualizar_catalogo_dotes.py"
+      - "tests/test_pf2e_catalog_source.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualizar-catalogo-pf2e
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Probar generador
+        run: python -m unittest discover -s tests -p "test_pf2e_catalog_source.py"
+      - name: Descargar PF2e estable y regenerar catálogo
+        run: python tools/pf2e/actualizar_catalogo_dotes.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Publicar cambios del catálogo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/auditorias/pf2e-dotes-fuente.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh PF2e source feat catalog"
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
+          else
+            echo "El catálogo ya está actualizado; no hay cambios que publicar."
+          fi
