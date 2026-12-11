@@ -30,17 +30,18 @@ Qué hay, cómo se enlaza y qué faltaba. Fuentes: `scripts/main.js` (heridas de
 - Magia curativa con el ajuste «Heridas graves piden reposo» (encendido por defecto): cuenta como el tratamiento del día y avanza dos días, sin borrar un nivel de golpe. Apagado vuelve a lo de antes.
 
 ## Compatibilidad con Medicina natural (PF2e)
-## Medicina de batalla (Battle Medicine · PF2e)
+## Primeros auxilios tácticos · regla D&D 5e activa (v3.92.27)
 
-La dote fuente **Battle Medicine** (ID `wYerMk6F1RZb0Fwt`) no equivale a la dote Healer de D&D. El conversor ya no la descarta como sinónimo: el importador la reconoce y la hoja muestra una acción propia de Ecos.
+La adaptación anterior de **Battle Medicine** PF2e con 1d8 + Sabiduría, grados de éxito y recuperación a las 24 horas quedó sustituida por la dote original de D&D 5e **Primeros auxilios tácticos**. El ID PF2e `wYerMk6F1RZb0Fwt` se conserva únicamente para reconocer fichas importadas; sus valores de curación y frecuencia no son la regla activa de Ecos.
 
-- Requiere la dote, Medicina entrenada y un kit de sanador con una carga.
-- Se usa durante el turno del sanador, consume su Acción y exige un aliado no hostil a 5 pies o menos.
-- Prueba Medicina contra CD 10 + nivel del paciente. En éxito cura 1d8 + modificador de Sabiduría; con 20 natural o al superar la CD por 5 cura 2d8 + Sabiduría. Un fallo natural 1 o una prueba inferior a la CD no cura.
-- Cada intento consume una carga del kit y deja al paciente inmune a Medicina de batalla de ese sanador durante 24 horas de tiempo de juego, incluso si falla.
-- Es una cura de emergencia de PG, no un tratamiento diario. No marca `cura`, no avanza Herida No Tratada, no trata Malherido ni recupera Secuelas. La curación sigue pasando por la API normal de D&D y respeta el tope de PG efectivo de la campaña.
+- Requiere la dote, competencia en Medicina y un kit de sanador con al menos una carga.
+- Durante el turno del sanador, consume su Acción y atiende a un aliado no hostil a 5 pies o menos. La prueba de Sabiduría (Medicina) tiene CD fija 12.
+- Con éxito cura `1d6 + bonificador de competencia` PG. Con fallo no cura. No hay éxito crítico automático por 20 natural ni por superar la CD por 5: se usa la resolución binaria normal de D&D.
+- La Acción y una carga del kit se consumen tanto si tiene éxito como si falla.
+- El bloqueo se guarda en la ficha del paciente: ese paciente no puede beneficiarse de nuevo hasta completar un Descanso Largo. No es un bloqueo de 24 horas ni depende de que lo atienda el mismo sanador.
+- Es una cura de emergencia de PG. No marca `cura`, no avanza Herida No Tratada, no trata Malherido ni recupera Secuelas. La curación pasa por la API normal de D&D y respeta el tope de PG efectivo de la campaña.
 
-La fórmula de dados es una adaptación de Ecos para D&D; no pretende reproducir literalmente los grados de competencia ni las cantidades de curación de PF2e. El alcance, consumo, Acción y bloqueo por paciente sí tienen validación propia en el servidor DM.
+El adaptador de dotes PF2e debe mostrar esta regla D&D como la regla de Ecos y señalar expresamente que sustituye el efecto fuente; no debe volver a presentar la fórmula antigua como si siguiera activa.
 
 ## Revisión de Empatía vegetal (Plant Empathy · PF2e)
 
