@@ -4,22 +4,22 @@ Generado con `npm run docs:catalog`. Inventario estático completo: no certifica
 
 Una actividad proporciona tiradas o una tarjeta; un efecto declarado aporta solo sus cambios y estados. La geometría, los objetivos válidos, las repeticiones de salvación, las decisiones narrativas y las reglas especiales requieren revisión en mesa salvo automatización explícita.
 
-El catálogo reúne **958 técnicas y 510 dotes**.
-La revisión editorial de grados 0–1 procesa **241 técnicas en 13 ramas** y ha reescrito **34 descripciones** con efectos o disparadores imprecisos. Hay **23 reacciones** de estos grados.
+El catálogo reúne **991 técnicas y 510 dotes**.
+La revisión editorial de grados 0–1 procesa **247 técnicas en 13 ramas** y ha reescrito **34 descripciones** con efectos o disparadores imprecisos. Hay **24 reacciones** de estos grados.
 
 | Rama | Técnicas | Solo utilidad, sin efectos | Reacciones de grado 0–1 |
 |---|---:|---:|---:|
 | Forma | 206 | 47 | 3 |
 | Velo | 59 | 25 | 3 |
 | Cuerpo | 71 | 25 | 2 |
-| Mirada | 60 | 31 | 1 |
+| Mirada | 69 | 34 | 1 |
 | Sello | 78 | 43 | 1 |
 | Pacto | 63 | 33 | 1 |
 | Pulso | 55 | 31 | 1 |
 | Hilo | 71 | 17 | 1 |
 | Quietud | 55 | 29 | 1 |
 | Rastro | 56 | 46 | 2 |
-| Sangre | 93 | 33 | 5 |
+| Sangre | 117 | 37 | 6 |
 | Umbral | 40 | 30 | 1 |
 | Vasija | 51 | 20 | 1 |
 
@@ -981,6 +981,39 @@ La revisión editorial de grados 0–1 procesa **241 técnicas en 13 ramas** y h
 | `sangre-senju-raices-presa` | Raíces de presa | 2 | sangre | save | 1 |
 | `sangre-senju-lianas` | Lianas del guardabosque | 4 | sangre | save | 1 |
 | `sangre-senju-bosque-profundo` | Bosque profundo de contención | 9 | sangre | save | 1 |
+| `kg-sharingan-abrir` | Abrir el Ojo que registra | 0 | mirada | utility | 1 |
+| `kg-byakugan-abrir` | Abrir el Ojo de vidrio | 0 | mirada | utility | 1 |
+| `kg-jogan-abrir` | Abrir el Jōgan | 0 | mirada | utility | 1 |
+| `kg-kokugan-abrir` | Abrir el Kokugan | 0 | mirada | utility | 1 |
+| `kg-senrigan-abrir` | Abrir el Senrigan | 0 | mirada | utility | 1 |
+| `kg-futton-presion` | Presión hirviente | 4 | sangre | utility | 1 |
+| `kg-futton-aliento` | Aliento de vapor corrosivo | 6 | sangre | save | 1 |
+| `kg-meiton-devolver` | Rebote de oscuridad | 5 | sangre | attack | 1 |
+| `kg-meiton-estallido` | Descarga de energía robada | 7 | sangre | save | 1 |
+| `kg-hyoton-aguja` | Agujas de hielo | 2 | sangre | attack | 1 |
+| `kg-hyoton-prision` | Prisión de hielo | 4 | sangre | save | 1 |
+| `kg-yoton-muro` | Muro de lava | 3 | sangre | utility | 0 |
+| `kg-yoton-oleada` | Oleada de fusión | 6 | sangre | save | 1 |
+| `kg-deiton-hoyo` | Pozo de barro sin fondo | 2 | sangre | save | 1 |
+| `kg-deiton-deslizamiento` | Deslizamiento de lodo | 4 | sangre | save | 1 |
+| `kg-deiton-muro` | Muro de barro endurecido | 1 | sangre | utility | 0 |
+| `kg-koton-coraza` | Coraza de acero | 4 | sangre | utility | 1 |
+| `kg-koton-proyectil` | Proyectil de acero | 3 | sangre | attack | 1 |
+| `kg-koton-muro` | Escudo de acero | 5 | sangre | utility | 1 |
+| `kg-ranton-circus` | Circo de rayos | 3 | sangre | attack | 1 |
+| `kg-ranton-laser` | Láser de tormenta | 5 | sangre | attack | 1 |
+| `kg-ranton-red` | Red de luz tormentosa | 7 | sangre | save | 1 |
+| `kg-hayaton-impulso` | Impulso de velocidad | 2 | sangre | utility | 1 |
+| `kg-hayaton-impacto` | Golpe relámpago | 4 | sangre | attack | 1 |
+| `kg-taifuton-vortice` | Vórtice de tifón | 3 | sangre | save | 1 |
+| `kg-taifuton-tormenta` | Tormenta envolvente | 6 | sangre | save | 1 |
+| `kg-yanaru-enlace` | Enlace mental de los clones | 2 | sangre | utility | 0 |
+| `kg-jogan-rastro` | Rastro de la ruptura dimensional | 5 | mirada | utility | 0 |
+| `kg-kokugan-daikokuten` | Daikokuten · depósito temporal | 8 | mirada | utility | 0 |
+| `kg-senrigan-pasado` | Memoria de lo ocurrido | 7 | mirada | utility | 0 |
+| `kg-tensigan-orbe` | Orbes de la búsqueda | 7 | mirada | utility | 1 |
+| `kg-rinha-reflejo` | Reflejo espiritual | 5 | sangre | save | 0 |
+| `kg-ryuzetsu-renacimiento` | Reencarnación del dragón de vida | 11 | sangre | utility | 0 |
 | `sello-resguardo` | Sello de resguardo | 1 | sello | utility | 0 |
 | `pulso-amortiguador` | Pulso amortiguador | 1 | pulso | utility | 0 |
 | `umbral-paso-fugaz` | Paso fugaz | 1 | umbral | utility | 0 |
