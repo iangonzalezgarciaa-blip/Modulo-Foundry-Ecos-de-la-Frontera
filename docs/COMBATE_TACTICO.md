@@ -164,6 +164,6 @@ Los valores iniciales son −2 para flanco y −5 para espalda; quedan centraliz
 
 **Objetivo fijado:** durante tu turno, el primer objetivo que marcas fija tu atención y hace girar el token hacia él. Cambiarlo libremente por otro durante ese mismo turno no está permitido. Para cambiar el objetivo fijado como reacción, usa **Cambiar objetivo fijado**: eliges otra criatura visible, el token gira hacia ella y pasa a ser tu nueva referencia hasta que empiece tu siguiente turno.
 
-**Cubrir la retirada:** como reacción, marca a un aliado a 5 ft y elige si lo ayudas a **Desengancharse** o **Esquivar**. Tú gastas la reacción; el aliado no gasta su Acción ni su propia reacción.
+**Cubrir la retirada:** es una reacción distinta de Interponerse. Elige un aliado cercano y permite que **Desenganche** o **Esquive** gratis. Tú gastas la reacción; el aliado no gasta su Acción ni su propia reacción. El Desenganche concedido fuera de su turno permanece hasta que pueda moverse en el suyo.
 
 **Interponerse:** marca al aliado amenazado y usa tu reacción. Debes conservar movimiento suficiente para alcanzar una casilla libre adyacente al atacante. El módulo calcula el destino alcanzable de menor coste, te desplaza junto a quien amenaza y descuenta ese movimiento. El aliado recibe +1 a la CA hasta el inicio de su siguiente turno. La regla funciona tanto en cuadrícula cuadrada como hexagonal.
