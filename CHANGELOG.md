@@ -1,3 +1,6 @@
+## 3.92.25 — 2026-12-11
+
+- Actualización automática de Ecos desde main (6fe433d): Automatizar catálogo fuente de dotes PF2e. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.24 — 2026-12-11
 
 - Corrige la descripción del manifiesto para anunciar el motor PF2e runtime v24 ya incluido en el código de v3.92.23.
