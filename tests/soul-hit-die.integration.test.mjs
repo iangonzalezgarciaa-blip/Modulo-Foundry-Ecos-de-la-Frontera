@@ -6,6 +6,7 @@ import {
   ponerToggleDadoVidaSoul,
   listarDadosVidaRepetibles,
   repetirDadoVidaGuardado,
+  editarDadoVidaGuardado,
   abrirSelectorRerollDadoVida,
   ponerBotonRerollDadoVida,
   registrarMonedaAntigua,
@@ -14,6 +15,14 @@ import {
 
 const MOD = "ecos-frontera";
 const itemClase = { type: "class", name: "Guerrero", system: { hd: { denomination: "d10" } } };
+
+function soulDeps(actor) {
+  return {
+    soulCoins: a => a.coins,
+    gastarSoul: async a => { if (a.coins < 1) return false; a.coins--; return true; },
+    reembolsarSoul: async a => { a.coins++; return true; }
+  };
+}
 
 class FakeRoll {
   constructor(total, next = null, { failReroll = false, failMessage = false } = {}) {
@@ -301,50 +310,54 @@ test("lista solo resultados numéricos guardados de cada nivel y excluye Máximo
   assert.equal(lista.length, 3);
 });
 
-test("el reroll sustituye solo el nivel seleccionado, ajusta PG por la diferencia con CON y no consume Moneda Antigua", async () => {
+test("el reroll sustituye solo el nivel seleccionado, ajusta PG con CON y consume una Moneda Antigua", async () => {
   const repeticion = new FakeRoll(9);
-  const x = prepararActor({ coins: 2, roll: repeticion, prompt: async () => { throw new Error("No debe pedir Moneda Antigua"); } });
+  const x = prepararActor({ coins: 2, roll: repeticion, prompt: async () => { throw new Error("No debe activar el prompt de subida de nivel"); } });
   const guerrero = claseConDados();
   x.actor.items = [guerrero];
   x.actor.system = { attributes: { hp: { value: 15 } }, abilities: { con: { mod: 2 } } };
   x.actor.update = async changes => { x.actor.system.attributes.hp.value = changes["system.attributes.hp.value"]; return x.actor; };
   const entrada = listarDadosVidaRepetibles(x.actor).find(d => d.level === 2);
-  const resultado = await repetirDadoVidaGuardado(x.actor, entrada.key, { MOD });
+  const resultado = await repetirDadoVidaGuardado(x.actor, entrada.key, { MOD, ...soulDeps(x.actor) });
   assert.equal(resultado.previous, 4);
   assert.equal(resultado.result, 9);
   assert.equal(resultado.hpDifference, 5);
   assert.equal(resultado.hpBefore, 15);
   assert.equal(resultado.hpAfter, 20);
+  assert.equal(resultado.monedasGastadas, 1);
   assert.equal(x.actor.system.attributes.hp.value, 20);
   assert.equal(guerrero.system.advancement[0].value["2"], 9);
   assert.equal(guerrero.system.advancement[0].value["1"], "max");
   assert.equal(guerrero.system.advancement[0].value["3"], "avg");
   assert.equal(guerrero.system.advancement[0].value["4"], 6);
-  assert.equal(x.actor.coins, 2);
+  assert.equal(x.actor.coins, 1);
   assert.equal(x.asks.length, 0);
   assert.equal(x.actor.originalOptions.ecosSkipSoulHitDie, true);
   assert.equal(repeticion.messages.length, 1);
+  assert.match(repeticion.messages[0].data.flavor, /Coste: 1 Moneda Antigua/);
   assert.equal(repeticion.messages[0].data.flags[MOD].hitDieReroll.level, 2);
   assert.equal(repeticion.messages[0].data.flags[MOD].hitDieReroll.previous, 4);
 });
 
-test("rechaza una selección obsoleta y revierte el avance si falla el ajuste de PG", async () => {
-  const x = prepararActor({ roll: new FakeRoll(8) });
+test("rechaza selección obsoleta y devuelve la moneda si falla el guardado de PG", async () => {
+  const x = prepararActor({ coins: 1, roll: new FakeRoll(8) });
   const guerrero = claseConDados();
   x.actor.items = [guerrero];
   x.actor.system = { attributes: { hp: { value: 12 } }, abilities: { con: { mod: 1 } } };
   x.actor.update = async () => { throw new Error("fallo de escritura"); };
   const entrada = listarDadosVidaRepetibles(x.actor).find(d => d.level === 2);
   guerrero.system.advancement[0].value["2"] = 7;
-  await assert.rejects(() => repetirDadoVidaGuardado(x.actor, entrada.key, { MOD }), /ya no está disponible/);
+  await assert.rejects(() => repetirDadoVidaGuardado(x.actor, entrada.key, { MOD, ...soulDeps(x.actor) }), /ya no está disponible/);
   assert.equal(x.actor.originalCalls, 0);
+  assert.equal(x.actor.coins, 1, "la selección obsoleta no consume moneda");
 
   const actual = listarDadosVidaRepetibles(x.actor).find(d => d.level === 2);
   const oldError = console.error; console.error = () => {};
   try {
-    await assert.rejects(() => repetirDadoVidaGuardado(x.actor, actual.key, { MOD }), /No se pudo guardar/);
+    await assert.rejects(() => repetirDadoVidaGuardado(x.actor, actual.key, { MOD, ...soulDeps(x.actor) }), /No se pudo guardar/);
   } finally { console.error = oldError; }
   assert.equal(guerrero.system.advancement[0].value["2"], 7);
+  assert.equal(x.actor.coins, 1, "la moneda se devuelve cuando falla el ajuste de PG");
 });
 
 test("el selector muestra cada clase, nivel y resultado guardado individualmente", async () => {
@@ -362,7 +375,10 @@ test("el selector muestra cada clase, nivel y resultado guardado individualmente
   assert.match(options.content, /Guerrero · nivel 2 · d10 · resultado actual 4/);
   assert.match(options.content, /Mago · nivel 2 · d6 · resultado actual 2/);
   assert.match(options.content, /data-ecos-hp-reroll-choice/);
+  assert.match(options.content, /data-ecos-hp-reroll-soul/);
+  assert.match(options.content, /Gastar 1 Moneda Antigua/);
   assert.match(options.content, /data-ecos-hp-reroll-apply/);
+  assert.doesNotMatch(options.content, /ecos-hp-manual-edit/, "el jugador no ve el editor del DM");
 });
 
 test("el botón se inserta en la cabecera del bloque de PG y no se duplica al re-renderizar", () => {
@@ -450,7 +466,7 @@ test("el reroll funciona con el almacenamiento por ID de dnd5e 6 y usa updateAdv
 
   const entrada = listarDadosVidaRepetibles(x.actor).find(d => d.level === 2);
   assert.ok(entrada, "debe detectar el HitPoints guardado dentro del mapa de dnd5e 6");
-  const resultado = await repetirDadoVidaGuardado(x.actor, entrada.key, { MOD });
+  const resultado = await repetirDadoVidaGuardado(x.actor, entrada.key, { MOD, ...soulDeps(x.actor) });
 
   assert.equal(resultado.previous, 4);
   assert.equal(resultado.result, 9);
@@ -463,5 +479,25 @@ test("el reroll funciona con el almacenamiento por ID de dnd5e 6 y usa updateAdv
   assert.equal(guerrero.updateAdvancementCalls[0].id, "avance-pg");
   assert.equal(guerrero.updateAdvancementCalls[0].updates.value["2"], 9);
   assert.equal(x.actor.system.attributes.hp.value, 20);
-  assert.equal(x.actor.coins, 2, "el reroll manual no consume Monedas Antiguas");
+  assert.equal(x.actor.coins, 1, "el reroll consume exactamente una Moneda Antigua");
+});
+
+
+test("solo el DM puede editar directamente el resultado y no gasta Moneda Antigua", async () => {
+  const x = prepararActor({ coins: 3 });
+  const guerrero = claseConDados();
+  x.actor.items = [guerrero];
+  x.actor.system = { attributes: { hp: { value: 15 } }, abilities: { con: { mod: 2 } } };
+  x.actor.update = async changes => { x.actor.system.attributes.hp.value = changes["system.attributes.hp.value"]; return x.actor; };
+  const entrada = listarDadosVidaRepetibles(x.actor).find(d => d.level === 2);
+  game.user.isGM = false;
+  await assert.rejects(() => editarDadoVidaGuardado(x.actor, entrada.key, 8, { MOD }), /Solo el DM/);
+  game.user.isGM = true;
+  const resultado = await editarDadoVidaGuardado(x.actor, entrada.key, 8, { MOD });
+  assert.equal(resultado.previous, 4);
+  assert.equal(resultado.result, 8);
+  assert.equal(resultado.hpDifference, 4);
+  assert.equal(resultado.hpAfter, 19);
+  assert.equal(guerrero.system.advancement[0].value["2"], 8);
+  assert.equal(x.actor.coins, 3);
 });
