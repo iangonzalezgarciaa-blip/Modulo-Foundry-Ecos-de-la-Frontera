@@ -1,8 +1,8 @@
 # Auditoría de técnicas · Rango Novato · Bloque 2 (11–20)
 
 **Base:** `main` 3.92.18 (con PR #56 integrado)
-**Cobertura del rango:** 245 técnicas Novato (grados 0–1).
-**Alcance de esta pasada:** fichas 11–20 del orden del catálogo; no representa la auditoría completa de las 245.
+**Cobertura del rango:** 241 técnicas Novato (grados 0–1).
+**Alcance de esta pasada:** fichas 11–20 del orden del catálogo; no representa la auditoría completa de las 241.
 
 ## Criterio
 
