@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { RAMAS_OCULTAS, ramasOcultasHTML } from '../scripts/verbe-ayuda.js';
 import { metrosAPies, aPiesTexto, piesAMetros, planEstudio, practicar, naturalezaPorDado, reservaPorCon, recuperacionLargaCon, diasParaLlenar,
-  gastoVerbe, economiaVerbe, esFamilia, familiaVisible, agregarReaccionesRango01, auditarTecnicasGrado01, aplicarTextosClaros01 } from '../scripts/verbe-327.js';
+  gastoVerbe, economiaVerbe, esFamilia, familiaVisible, agregarReaccionesRango01, auditarTecnicasGrado01, aplicarTextosClaros01 , aplicarTextosDotesVerbe, corregirTargetsUtilidadVerbe, corregirDanoPozoVerbe } from '../scripts/verbe-327.js';
+import { golpeDeTexto } from '../scripts/verbe-327.js';
 import { resetEnvironment } from './helpers/foundry.mjs';
 import { readCatalog } from '../tools/catalog.mjs';
 
@@ -120,7 +121,21 @@ test('la bienvenida explica cómo se abren las ramas ocultas y sus vías especia
 
 test('primera tanda de Novato: las aclaraciones llegan al catálogo sin alterar sus mecánicas', () => {
   const D = readCatalog();
-  const ids = ['forma-mano','forma-brillo','forma-sustitucion','forma-replica','forma-transformacion','forma-andar','forma-tres-puntas','fuego-brasa','fuego-soplo'];
+  const ids = ['forma-mano','forma-brillo','forma-sustitucion','forma-replica','forma-transformacion','forma-andar','forma-tres-puntas','fuego-brasa','fuego-soplo',
+    'fuego-aliento','fuego-humo','agua-chorro','agua-mano','agua-ola','agua-cortina','viento-filo','viento-paso','viento-palmada','viento-pies',
+    'tierra-guijarro','tierra-barro','tierra-escudo','tierra-pozo','rayo-chispazo','rayo-aguja','rayo-arco','rayo-carrera','velo-susurro','velo-punzada',
+    'velo-romper','velo-miedo','velo-parpados','velo-imagen','velo-amigo','velo-paso-falso','cuerpo-golpe-hondo','cuerpo-impulso','cuerpo-postura','cuerpo-martillo'];
+  // La expansión del catálogo puede haber ejecutado ya estas aclaraciones; fuerza una entrada antigua de texto sin tocar mecánicas.
+  const idsConReemplazoCompleto = ids.filter(id => ![
+    'velo-romper','velo-miedo','velo-parpados','velo-imagen','velo-amigo','velo-paso-falso',
+    'cuerpo-golpe-hondo','cuerpo-impulso','cuerpo-postura','cuerpo-martillo'
+  ].includes(id));
+  for (const id of idsConReemplazoCompleto) {
+    const t = D.tecnicas.find(x => x.id === id);
+    t.texto = 'texto previo de prueba';
+    if (Object.hasOwn(t, 'textoJ')) t.textoJ = 'texto previo de prueba';
+    if (Object.hasOwn(t, 'e')) t.e = 'texto previo de prueba';
+  }
   const originales = Object.fromEntries(ids.map(id => {
     const t = D.tecnicas.find(x => x.id === id);
     return [id, { g:t.g, trazos:t.trazos, costo:t.costo, item:structuredClone(t.item) }];
@@ -139,5 +154,137 @@ test('primera tanda de Novato: las aclaraciones llegan al catálogo sin alterar 
   assert.match(D.tecnicas.find(x=>x.id==='forma-replica').texto, /Foundry no crea la copia/i);
   assert.match(D.tecnicas.find(x=>x.id==='forma-andar').texto, /no modifica la elevación/i);
   assert.match(D.tecnicas.find(x=>x.id==='forma-tres-puntas').texto, /no distribuye esos impactos por separado/i);
+  assert.match(D.tecnicas.find(x=>x.id==='fuego-aliento').texto, /2d6 de fuego/i, 'la ficha no anuncia más daño que la actividad');
+  assert.match(D.tecnicas.find(x=>x.id==='fuego-aliento').texto, /daño periódico.*DM/i);
+  assert.match(D.tecnicas.find(x=>x.id==='fuego-humo').texto, /no crea humo.*por sí solo/i);
+  assert.match(D.tecnicas.find(x=>x.id==='agua-chorro').texto, /Empapado durante 1 asalto/i);
+  assert.match(D.tecnicas.find(x=>x.id==='agua-mano').texto, /no mueve el agua/i);
+  assert.match(D.tecnicas.find(x=>x.id==='agua-ola').texto, /no desplaza el token/i);
+  assert.match(D.tecnicas.find(x=>x.id==='agua-cortina').texto, /no aplica el \+3 a la CA.*automáticamente/i);
+  assert.match(D.tecnicas.find(x=>x.id==='viento-filo').texto, /media cobertura.*manualmente/i);
+  assert.match(D.tecnicas.find(x=>x.id==='viento-palmada').texto, /empujón.*mesa/i);
+  assert.match(D.tecnicas.find(x=>x.id==='viento-pies').texto, /10 minutos/i);
+  assert.doesNotMatch(D.tecnicas.find(x=>x.id==='viento-pies').texto, /hasta el final del turno/i);
+  assert.match(D.tecnicas.find(x=>x.id==='tierra-guijarro').texto, /no aplica la reducción de velocidad/i);
+  assert.match(D.tecnicas.find(x=>x.id==='tierra-barro').texto, /no excava ni modifica el mapa/i);
+  assert.match(D.tecnicas.find(x=>x.id==='tierra-escudo').texto, /no aplica el \+5 CA.*automáticamente/i);
+  assert.match(D.tecnicas.find(x=>x.id==='tierra-pozo').texto, /la actividad aplica ambos resultados/i);
+  assert.match(D.tecnicas.find(x=>x.id==='rayo-chispazo').texto, /no concede ventaja contra armaduras metálicas/i);
+  assert.match(D.tecnicas.find(x=>x.id==='rayo-aguja').texto, /no descuenta el bonificador de CA de un escudo/i);
+  assert.match(D.tecnicas.find(x=>x.id==='rayo-arco').texto, /no ofrece una segunda actividad/i);
+  assert.match(D.tecnicas.find(x=>x.id==='rayo-carrera').texto, /estado Desenganchado automáticamente/i);
+  assert.match(D.tecnicas.find(x=>x.id==='velo-susurro').texto, /no crea el sonido o la imagen/i);
+  assert.match(D.tecnicas.find(x=>x.id==='velo-punzada').texto, /no aplica el −1d4/i);
+  assert.match(D.tecnicas.find(x=>x.id==='velo-romper').texto, /no detecta ni elimina el efecto del Velo automáticamente/i);
+  assert.match(D.tecnicas.find(x=>x.id==='velo-miedo').texto, /huida de un animal o vigilante/i);
+  assert.match(D.tecnicas.find(x=>x.id==='velo-parpados').texto, /segunda salvación.*ni convierte al objetivo en dormido/i);
+  assert.match(D.tecnicas.find(x=>x.id==='velo-imagen').texto, /no crea la imagen.*no bloquea línea de visión/i);
+  assert.match(D.tecnicas.find(x=>x.id==='velo-amigo').texto, /durante la hora completa/i);
+  assert.match(D.tecnicas.find(x=>x.id==='velo-paso-falso').texto, /no impone desventaja al ataque/i);
+  assert.match(D.tecnicas.find(x=>x.id==='cuerpo-golpe-hondo').texto, /siguiente ataque compatible/i);
+  assert.match(D.tecnicas.find(x=>x.id==='cuerpo-impulso').texto, /no modifica automáticamente la distancia de salto/i);
+  assert.match(D.tecnicas.find(x=>x.id==='cuerpo-postura').texto, /no se aplica un efecto global de ventaja/i);
+  assert.match(D.tecnicas.find(x=>x.id==='cuerpo-martillo').texto, /salvación de Fuerza.*no se resuelven automáticamente/i);
   assert.equal(aplicarTextosClaros01(D).revisadas, 0, 'la aplicación repetida es idempotente');
 });
+
+test('3.92.19 · el parser conserva los riders de un ataque con daño adicional', () => {
+  const texto = 'Haces un ataque con un arma cuerpo a cuerpo o un golpe sin armas. Si impacta, suma 2d6 de fuerza. El objetivo debe superar una salvación de Fuerza contra tu CD o queda Derribado. Sube: +1d6 fuerza.';
+  const resultado = golpeDeTexto(texto);
+  assert.equal(resultado.modo, 'ataque');
+  assert.deepEqual(resultado.dado, { n: 2, d: 6, tipo: 'force' });
+  assert.match(resultado.nota, /salvación de Fuerza.*Derribado/i);
+  assert.doesNotMatch(resultado.nota, /Sube:/i);
+});
+
+test('3.92.18 · Pozo aplica 1d6 contundente únicamente al fallar la salvación', () => {
+  const datos = readCatalog();
+  const t = datos.tecnicas.find(x => x.id === 'tierra-pozo');
+  assert.ok(t);
+  const actividad = Object.values(t.item.system.activities).find(a => a.type === 'save');
+  assert.ok(actividad);
+  actividad.damage ??= { onSave: 'none', parts: [] };
+  actividad.damage.onSave = 'none';
+  actividad.damage.parts = [];
+  const grado = t.g, trazos = t.trazos, costo = t.costo;
+  const antes = structuredClone(actividad);
+  assert.deepEqual(corregirDanoPozoVerbe(datos), { revisadas: 1 });
+  assert.deepEqual(actividad, {
+    ...antes,
+    damage: {
+      ...antes.damage,
+      onSave: 'none',
+      parts: [{ number: 1, denomination: 6, bonus: '', types: ['bludgeoning'],
+        custom: { enabled: false, formula: '' }, scaling: { mode: '', number: 0, formula: '' } }]
+    }
+  });
+  assert.equal(t.g, grado); assert.equal(t.trazos, trazos); assert.equal(t.costo, costo);
+  assert.ok(t.cambios.some(x => /3\.92\.18: Pozo incorpora 1d6 contundente/i.test(x)));
+  assert.deepEqual(corregirDanoPozoVerbe(datos), { revisadas: 0 }, 'es idempotente');
+});
+
+test('3.92.18 · Pozo enlaza Brecha al fallo, sin aplicarla al superar la salvación', () => {
+  const tecnica = readCatalog().tecnicas.find(x => x.id === 'tierra-pozo');
+  assert.ok(tecnica);
+  assert.equal(tecnica.rupturaAuto?.tipo, 'ecosBrecha');
+  const efecto = tecnica.item.effects.find(e => e.flags?.['ecos-frontera']?.verbe?.rupturaAuto);
+  assert.ok(efecto);
+  assert.equal(efecto.name, 'Brecha');
+  assert.deepEqual(efecto.changes, [{ key: 'system.attributes.ac.bonus', mode: 2, value: '-2' }]);
+  assert.equal(efecto.duration.seconds, 60);
+  const actividad = Object.values(tecnica.item.system.activities).find(a => a.type === 'save');
+  assert.ok(actividad.effects.some(e => e._id === efecto._id && e.onSave === false));
+  assert.equal(actividad.damage.onSave, 'none');
+  assert.equal(actividad.damage.parts[0].number, 1);
+  assert.equal(actividad.damage.parts[0].denomination, 6);
+});
+
+test('3.92.18 · Aliento del Verbe III aclara que un modificador cero o negativo no resta curación', () => {
+  const original = structuredClone(readCatalog().dotes.find(d => d.id === 'innato-aliento-3'));
+  const dote = structuredClone(original);
+  dote.texto = 'texto previo de prueba';
+  if (Object.hasOwn(dote, 'textoJ')) dote.textoJ = 'texto previo de prueba';
+  if (Object.hasOwn(dote, 'e')) dote.e = 'texto previo de prueba';
+  const datos = { dotes: [dote] };
+  assert.deepEqual(aplicarTextosDotesVerbe(datos), { revisadas: 1 });
+  assert.match(dote.texto, /solo si es positivo/i);
+  assert.match(dote.texto, /si el modificador es 0 o negativo, añades 0/i);
+  const limpiar = d => { delete d.texto; delete d.textoJ; delete d.e; return d; };
+  assert.deepEqual(limpiar(structuredClone(dote)), limpiar(structuredClone(original)), 'solo cambia el texto visible');
+  assert.deepEqual(aplicarTextosDotesVerbe(datos), { revisadas: 0 }, 'es idempotente');
+});
+
+test('3.92.19 · los Corazones y Paso II declaran su automatización real, sin prometer funciones ausentes', () => {
+  const ids = ['innato-paso-2','afinidad-natural','corazon-agua','corazon-fuego','corazon-rayo'];
+  const datos = { dotes: readCatalog().dotes.filter(d => ids.includes(d.id) || d.id === 'innato-aliento-3').map(d => structuredClone(d)) };
+  for (const id of ids) datos.dotes.find(d => d.id === id).automatizacion = 'texto desactualizado';
+  const aliento = datos.dotes.find(d => d.id === 'innato-aliento-3');
+  aliento.texto = 'texto previo de prueba';
+  assert.deepEqual(aplicarTextosDotesVerbe(datos), { revisadas: 6 });
+  const auto = id => datos.dotes.find(d => d.id === id).automatizacion;
+  assert.match(auto('innato-paso-2'), /Active Effect añade \+3 m/i);
+  assert.match(auto('afinidad-natural'), /sin maestro/i);
+  assert.match(auto('corazon-agua'), /duplica la duración.*Empapado/i);
+  assert.match(auto('corazon-agua'), /Respirar bajo el agua no se automatiza/i);
+  assert.match(auto('corazon-fuego'), /Manual/i);
+  assert.match(auto('corazon-rayo'), /\+2 a iniciativa/i);
+  assert.match(auto('corazon-rayo'), /Ignorar media cobertura.*manual/i);
+  assert.deepEqual(aplicarTextosDotesVerbe(datos), { revisadas: 0 }, 'es idempotente');
+});
+
+test('3.92.18 · Mano de agua no presenta una criatura como objetivo de su manipulación', () => {
+  const datos = readCatalog();
+  const t = datos.tecnicas.find(x => x.id === 'agua-mano');
+  assert.ok(t);
+  assert.equal(t.item.system.target.affects.type, '', 'el catálogo regenerado ya no pide una criatura');
+  assert.equal(t.item.system.target.affects.count, '');
+  t.item.system.target.affects.type = 'creature';
+  t.item.system.target.affects.count = '1';
+  const antes = structuredClone(t.item.system.target);
+  assert.deepEqual(corregirTargetsUtilidadVerbe(datos), { revisadas: 1 });
+  assert.deepEqual(t.item.system.target.affects, { ...antes.affects, count: '', type: '', special: '' });
+  assert.ok(t.cambios.some(x => /3\.92\.18: se elimina el objetivo de criatura/i.test(x)), 'deja trazabilidad de la corrección estructural');
+  assert.equal(t.item.system.activities[Object.keys(t.item.system.activities)[0]].target.override, false);
+  assert.deepEqual(corregirTargetsUtilidadVerbe(datos), { revisadas: 0 }, 'es idempotente');
+});
+

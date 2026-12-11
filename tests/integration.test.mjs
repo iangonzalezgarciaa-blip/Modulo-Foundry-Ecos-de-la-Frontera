@@ -4,6 +4,7 @@ import { MockActor, MockEffect, MockItem, resetEnvironment, settings, events, me
 import { readCatalog } from '../tools/catalog.mjs';
 import * as V from '../scripts/verbe.js';
 import * as FX from '../scripts/verbe-effects.js';
+import { golpeDeTexto } from '../scripts/verbe-327.js';
 import { tipoCuracionVerbe, tratarHeridaConPulso } from '../scripts/verbe-medicina.js';
 const D = readCatalog();
 beforeEach(() => { resetEnvironment(); delete globalThis.canvas; delete globalThis.window; V.usarDatos(D, 'activo'); });
@@ -440,3 +441,79 @@ test('el DM devuelve Verbe a mano: no pasa del máximo y queda anotado', async (
   assert.equal(V.estado(a).valor, max); assert.equal(lleno.cantidad, max - 7);
   assert.equal((await V.devolverVerbe(a, 1)).ok, false);
 });
+
+test('Afinidad natural permite solo la primera subida sin maestro, no la Maestría ni otra naturaleza', async () => {
+  const a = new MockActor(5, { nats: ['agua', 'fuego'], afinidad: { agua: 1, fuego: 1 }, dotes: ['afinidad-natural'] });
+  game.user = game.users.get('player');
+  assert.equal(await V.subirAfinidad(a, 'agua'), true);
+  assert.equal(V.estado(a).afinidad.agua, 2);
+  assert.equal(V.estado(a).gastados, 2);
+  await V.subirAfinidad(a, 'fuego');
+  assert.equal(V.estado(a).afinidad.fuego, 1, 'la segunda naturaleza sigue requiriendo maestro');
+  await V.subirAfinidad(a, 'agua');
+  assert.equal(V.estado(a).afinidad.agua, 2, 'la subida a Maestra sigue requiriendo maestro');
+});
+
+test('Corazón de agua duplica Empapado que aplican sus técnicas y conserva su velocidad de nado', async () => {
+  const a = new MockActor(5, { nats: ['agua'], dotes: ['corazon-agua'] });
+  const base = V.datosItem(new MockActor(5, { nats: ['agua'] }), tec('agua-chorro'));
+  const mejorado = V.datosItem(a, tec('agua-chorro'));
+  const baseEmpapado = base.effects.find(e => e.statuses?.includes('empapado'));
+  const empapado = mejorado.effects.find(e => e.statuses?.includes('empapado'));
+  assert.ok(baseEmpapado); assert.ok(empapado);
+  assert.equal(baseEmpapado.duration.seconds, 60);
+  assert.equal(empapado.duration.seconds, 120);
+  const universal = structuredClone(tec('agua-chorro'));
+  universal.item.flags['ecos-frontera'].verbe.universal = true;
+  const baseUniversal = V.datosItem(new MockActor(5, { nats: ['agua'] }), universal).effects.find(e => e.statuses?.includes('empapado'));
+  const empapadoUniversal = V.datosItem(a, universal).effects.find(e => e.statuses?.includes('empapado'));
+  assert.equal(baseUniversal.duration.seconds, 6);
+  assert.equal(empapadoUniversal.duration.seconds, 12, 'la excepción universal también conserva el doble');
+  await V.asegurarAEDotes(a);
+  const beneficios = a.effects.find(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE);
+  assert.ok(beneficios?.changes.some(c => c.key === 'system.attributes.movement.swim' && c.value === '9'));
+});
+
+test('Paso del Verbe II y Corazón de rayo aplican solo sus bonificaciones de hoja configuradas', async () => {
+  const paso = new MockActor(3, { nats: ['agua'], dotes: ['innato-paso', 'innato-paso-2'] });
+  await V.asegurarAEDotes(paso);
+  const pasoAE = paso.effects.find(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE);
+  assert.ok(pasoAE?.changes.some(c => c.key === 'system.attributes.movement.walk' && c.value === '3'));
+  const rayo = new MockActor(5, { nats: ['rayo'], dotes: ['corazon-rayo'] });
+  await V.asegurarAEDotes(rayo);
+  const rayoAE = rayo.effects.find(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE);
+  assert.ok(rayoAE?.changes.some(c => c.key === 'system.attributes.init.bonus' && c.value === '+ 2'));
+});
+
+test('3.92.19 · Rostro amigo aplica Hechizado durante la hora completa de la técnica', () => {
+  const datos = V.datosItem(new MockActor(5), tec('velo-amigo'));
+  assert.equal(datos.system.duration.units, 'hour');
+  const hechizado = datos.effects.find(e => e.statuses?.includes('charmed'));
+  assert.ok(hechizado);
+  assert.equal(hechizado.duration.seconds, 3600);
+  assert.equal(hechizado.duration.rounds, 600);
+});
+
+test('3.92.19 · Golpe hondo y Golpe de martillo entran en el flujo del próximo ataque', () => {
+  const hondo = golpeDeTexto(tec('cuerpo-golpe-hondo').texto);
+  const martillo = golpeDeTexto(tec('cuerpo-martillo').texto);
+  assert.ok(hondo, 'Golpe hondo se reconoce como ataque reforzado');
+  assert.ok(martillo, 'Golpe de martillo se reconoce como ataque reforzado');
+  assert.equal(hondo.dado?.n, 1);
+  assert.equal(hondo.dado?.d, 6);
+  assert.equal(hondo.dado?.tipo, 'force');
+  assert.equal(martillo.dado?.n, 2);
+  assert.equal(martillo.dado?.d, 6);
+  assert.equal(martillo.dado?.tipo, 'force');
+  assert.match(martillo.nota, /salvación de Fuerza|Derribado/i);
+});
+
+test('3.92.19 · el parser conserva las consecuencias tras el daño de un ataque reforzado', () => {
+  const texto = 'Haces un ataque con un arma cuerpo a cuerpo o un golpe sin armas. Si impacta, suma 2d6 de fuerza. El objetivo debe superar una salvación de Fuerza contra tu CD o queda Derribado. Sube: +1d6 fuerza.';
+  const resultado = golpeDeTexto(texto);
+  assert.equal(resultado.modo, 'ataque');
+  assert.deepEqual(resultado.dado, { n: 2, d: 6, tipo: 'force' });
+  assert.match(resultado.nota, /salvación de Fuerza.*Derribado/i);
+  assert.doesNotMatch(resultado.nota, /Sube:/i);
+});
+

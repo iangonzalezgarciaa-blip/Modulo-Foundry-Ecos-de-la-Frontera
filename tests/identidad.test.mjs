@@ -9,6 +9,8 @@ test('las 778 técnicas anteriores conservan sus reglas estructuradas e identifi
  const anterior=JSON.parse(fs.readFileSync(new URL('../tools/nimerios/potencia-3.2.1.json',import.meta.url)));
  // Las corregidas a propósito en 3.5.0 (plantillas y objetivos, tarea 1.2) quedan registradas con su motivo y sin errores.
  const corregidas=JSON.parse(fs.readFileSync(new URL('../tools/nimerios/correcciones-3.5.0.json',import.meta.url)));
+ const correccionesRecientes=JSON.parse(fs.readFileSync(new URL('../tools/nimerios/correcciones-3.92.18.json',import.meta.url)));
+ Object.assign(corregidas,correccionesRecientes);
  // 3.30 (pedido del autor): las que hacen daño pierden un 30 % de dados y dejan una ruptura; se registran con su motivo.
  Object.assign(corregidas,Object.fromEntries(D.tecnicas.filter(t=>t.rupturaAuto&&!corregidas[t.id]).map(t=>[t.id,[`3.30: re-nivelado táctico (dados ×0,7 y ${t.rupturaAuto.tipo})`]])));
  // 3.32: las que reciben un efecto propio (se pone en quien la usa) también quedan registradas.
