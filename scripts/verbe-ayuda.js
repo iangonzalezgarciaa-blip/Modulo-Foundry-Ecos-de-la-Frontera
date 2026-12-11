@@ -134,6 +134,18 @@ export const RAMAS_OCULTAS = {
   nota: "Subir de nivel no abre automáticamente una rama ni elimina sus requisitos. Si todavía no puedes acceder a una, pregúntale al DM qué camino existe para descubrirla."
 };
 
+/** Aviso completo del primer menú: las ramas cerradas y sus caminos de acceso. */
+export function ramasOcultasHTML(esc = s => s) {
+  return `<details class="ev-ramas-primero" open>
+    <summary><b>Importante: existen ramas que todavía están ocultas</b></summary>
+    <p>${esc(RAMAS_OCULTAS.resumen)}</p>
+    <p>${esc(RAMAS_OCULTAS.normales)}</p>
+    <p><b>Ramas con requisitos especiales:</b></p>
+    <ul>${RAMAS_OCULTAS.especiales.map(([nombre, requisito]) => `<li><b>${esc(nombre)}:</b> ${esc(requisito)}</li>`).join("")}</ul>
+    <p>${esc(RAMAS_OCULTAS.nota)}</p>
+  </details>`;
+}
+
 /** Qué hace cada sección de la pestaña DM del panel (para quien no conoce el módulo). */
 export const AYUDA_SECCION = {
   "Reorientar un cultivo sin volver a cobrar": "Si cambiaste cómo funciona una técnica y el jugador ya la había mejorado en «Entrenar técnicas», aquí cambias su última mejora por otra sin cobrarle de nuevo.",
