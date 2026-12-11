@@ -29,7 +29,7 @@ import { aplicarNombresMundo, nombresDelMundo } from "./nombres-mundo.js";
 import { tramoReserva, tramoFuerza, tramoVida, queVe } from "./verbe-lectura.js";
 import { cargaDe, bonoCarga, cdInterrupcion, textoCarga } from "./verbe-canalizar.js";
 import { botonDeshacer } from "./deshacer.js";
-import { clonDe, limitesClones, repartoClones, creditoEntrenamiento, usarBancoClones, HORAS_DIA_ENTRENO } from "./verbe-clones.js";
+import { clonDe, limitesClones, repartoClones, progresionClon, valorRecursoCompartido, usosCompartidos, creditoEntrenamiento, usarBancoClones, HORAS_DIA_ENTRENO, estadoAccionesCompartidasClon, puedeUsarAccionCompartidaClon, consumirAccionCompartidaClon } from "./verbe-clones.js";
 import { iconoTecnica, iconoDote, esGenerico } from "./verbe-iconos.js";
 import { ventanaLinaje, linajeDeEleccion, pasosOjo, rotuloLinaje } from "./linaje-diario.js";
 import { linajePortador, LINAJE_ALA } from "./sangre-sosten.js";
@@ -507,10 +507,16 @@ async function pedirClones(actor, item, meta) {
 }
 /** Lo hace el DM: descuenta el Verbe y crea las fichas y los tokens junto al creador. */
 async function crearClones(creador, d) {
-  if (!soyGM()) return false;
+  if (!soyGM() || esClon(creador)) return false;
   const meta = itemsDe(creador, d.tecnica)[0]?.getFlag(MOD, F) ?? tecnicaPorId(d.tecnica, creador)?.item?.flags?.[MOD]?.[F];
-  const c = clonDe(meta); if (!c) return false;
-  const lim = limitesClones(c, { dotes: dotesActivas(creador), competencia: competencia(creador) }), e = estado(creador);
+  const baseClon = clonDe(meta); if (!baseClon) return false;
+  const dotesCreador = dotesActivas(creador);
+  const progresion = baseClon.tipo === "sombra" ? progresionClon({
+    nivel: nivelDe(creador), rango: rangoDe(creador, "forma"), dotes: dotesCreador,
+    pgMax: Number(creador.system?.attributes?.hp?.max) || 1, ca: Number(creador.system?.attributes?.ac?.value) || 10, gradoMax: Number(D.gradoMax?.[nivelDe(creador)]) || 0
+  }) : null;
+  const c = progresion ? { ...baseClon, pg: progresion.pg, ca: progresion.ca } : baseClon;
+  const lim = limitesClones(c, { dotes: dotesCreador, competencia: competencia(creador), etapa: progresion?.etapa ?? 4 }), e = estado(creador);
   const ok = repartoClones(d, { disponible: Math.max(0, Number(e.valor) || 0), limites: lim });
   if (!ok.ok) { await susurrarDM("Clones", `<p>${escH(creador.name)}: ${escH(ok.motivo)}</p>`); return false; }
   await guardar(creador, { valor: (Number(e.valor) || 0) - ok.total, historial: hist(e, `Crea ${ok.copias} clon${ok.copias > 1 ? "es" : ""} (${ok.verbe} Verbe cada uno)`) });
@@ -524,9 +530,21 @@ async function crearClones(creador, d) {
   const datos = Array.from({ length: ok.copias }, (_, i) => {
     const x = foundry.utils.deepClone(base);
     x.name = `Clon de ${creador.name}${ok.copias > 1 ? ` ${i + 1}` : ""}`;
+    // Hasta la culminación, un clon no hereda gratuitamente conjuros, dotes ni rasgos de clase.
+    // En el escalón canalizador solo conserva las técnicas del Verbe; el cuerpo verdadero sí copia la ficha completa.
+    if (progresion && progresion.etapa < 5) {
+      x.items = (x.items ?? []).filter(item => {
+        const equipo = item.type === "weapon" || (item.type === "equipment" && !!item.system?.armor);
+        const tecnicaVerbe = !!item.flags?.[MOD]?.[F];
+        return equipo || (progresion.etapa >= 2 && tecnicaVerbe);
+      });
+    }
+    if (x.system?.currency) for (const moneda of Object.keys(x.system.currency)) x.system.currency[moneda] = 0;
+    const equipoNonce = foundry.utils.randomID();
+    for (const item of x.items ?? []) foundry.utils.setProperty(item, `flags.${MOD}.${F}.clonEquipo`, equipoNonce);
     for (const [k, v] of Object.entries({ ...sistema.datosPg(c.pg, { max: c.pg, temp: 0 }), ...(c.ca ? sistema.datosCaFija(c.ca) : {}) })) foundry.utils.setProperty(x, k, v);
     const v = foundry.utils.deepClone(x.flags?.[MOD]?.[F] ?? {});
-    Object.assign(v, { valor: ok.verbe, compras: [], historial: [`Clon de ${creador.name}`], clon: { de: creador.uuid, deNombre: creador.name, tecnica: d.tecnica, verbe: ok.verbe, nonce, creado: Date.now(), creadoMundo: Number(game.time?.worldTime) || 0, registro: [] } });
+    Object.assign(v, { valor: ok.verbe, compras: [], historial: [`Clon de ${creador.name}`], clon: { de: creador.uuid, deNombre: creador.name, tecnica: d.tecnica, verbe: ok.verbe, nonce, equipoNonce, creado: Date.now(), creadoMundo: Number(game.time?.worldTime) || 0, creadoCombate: game.combat?.started ? game.combat.id : null, creadoRonda: game.combat?.started ? Number(game.combat.round) || 0 : null, registro: [], ...(progresion ? { progresion } : {}) } });
     foundry.utils.setProperty(x, `flags.${MOD}.${F}`, v);
     foundry.utils.setProperty(x, `flags.${MOD}.pj`, false);
     if (x.prototypeToken) { x.prototypeToken.name = x.name; x.prototypeToken.actorLink = true; delete x.prototypeToken.actorId; }
@@ -544,7 +562,8 @@ async function crearClones(creador, d) {
     }
     await escena.createEmbeddedDocuments("Token", tokens);
   }
-  aLaMesa(creador, "✦ Clones", `<p>${escH(creador.name)} crea <b>${ok.copias}</b> clon${ok.copias > 1 ? "es" : ""} con <b>${ok.verbe} Verbe</b> cada uno (${ok.total} en total). Cada uno tiene ${c.pg} PG. Si los destruyen, ese Verbe se pierde.</p>`);
+  const perfilAviso = progresion ? `<p><b>${escH(progresion.nombre)}</b> · ${c.pg} PG · CA ${c.ca}. ${escH(progresion.permanencia)}</p>` : `<p>Cada copia tiene ${c.pg} PG.</p>`;
+  aLaMesa(creador, "✦ Clones", `<p>${escH(creador.name)} crea <b>${ok.copias}</b> clon${ok.copias > 1 ? "es" : ""} con <b>${ok.verbe} Verbe</b> cada uno (${ok.total} en total).</p>${perfilAviso}<p>Si los destruyen, ese Verbe se pierde; si los disipas, recuperas el resto.</p>`);
   return creados;
 }
 /** 3.39: usa los días que entrenaron sus clones para cubrir un entrenamiento. */
@@ -597,6 +616,216 @@ export async function disiparClon(clon, { destruido = false } = {}) {
   await clon.delete();
   return true;
 }
+const SINCRONIZANDO_RECURSOS_CLON = new Set();
+// Equipo de los clones: puede usarse en combate, pero no transferirse para duplicarlo.
+Hooks.on("preCreateItem", (item, _data, _options, _userId) => {
+  if (!activo()) return;
+  const nonce = item?.getFlag?.(MOD, F)?.clonEquipo ?? foundry.utils.getProperty(item, `flags.${MOD}.${F}.clonEquipo`);
+  const destino = item.parent ?? item.actor ?? null;
+  const clonDestino = estado(destino)?.clon;
+  if (esClon(destino) && clonDestino?.equipoNonce) {
+    if (nonce && clonDestino.equipoNonce !== nonce) {
+      avisoUso("No puedes mover equipo de un clon a otro: cada objeto está vinculado a un único cuerpo.");
+      return false;
+    }
+    if (nonce && clonDestino.equipoNonce === nonce) return;
+    if (!nonce) return;
+  }
+  if (!nonce) return;
+  avisoUso("El equipo de un clon no puede transferirse al creador ni a otra ficha: ya está representado en su inventario y moverlo duplicaría el equipo.");
+  return false;
+});
+Hooks.on("dnd5e.dropCreateItems", (_sheet, items) => {
+  if (!activo() || !Array.isArray(items)) return;
+  if (!items.some(item => esClon(item?.parent) || (item?.getFlag?.(MOD, F)?.clonEquipo ?? foundry.utils.getProperty(item, `flags.${MOD}.${F}.clonEquipo`)))) return;
+  avisoUso("No puedes transferir equipo desde una ficha de clon. Sus objetos son copias de combate vinculadas a ese cuerpo.");
+  return false;
+});
+function grupoClonVerdadero(actor) {
+  let creador = actor;
+  if (esClon(actor)) {
+    let doc = null;
+    try { doc = fromUuidSync(String(estado(actor)?.clon?.de ?? "")); } catch { doc = null; }
+    creador = doc instanceof Actor ? doc : doc?.actor ?? null;
+  }
+  if (!(creador instanceof Actor)) return [];
+  const clones = (game.actors ?? []).filter(x => esClon(x)
+    && estado(x)?.clon?.de === creador.uuid && estado(x)?.clon?.progresion?.clase === true);
+  return clones.length ? [creador, ...clones] : [];
+}
+
+const USOS_ACCION_CLON = new Map();
+function contextoAccionCompartidaClon(activity) {
+  const actor = activity?.actor ?? activity?.item?.actor ?? activity?.item?.parent;
+  if (!(actor instanceof Actor)) return null;
+  const grupo = grupoClonVerdadero(actor);
+  if (grupo.length < 2) return null;
+  const activation = activity?.activation?.type ?? activity?.system?.activation?.type
+    ?? activity?.item?.system?.activities?.[activity?.id]?.activation?.type
+    ?? activity?.item?.system?.activation?.type;
+  const tipo = ({ action: "accion", bonus: "adicional", reaction: "reaccion" })[activation];
+  return tipo ? { actor, creador: grupo[0], tipo } : null;
+}
+function estadoAccionCompartidaActual(creador) {
+  const combate = game.combat;
+  return estadoAccionesCompartidasClon(estado(creador)?.accionesClon, {
+    combate: combate?.id ?? null, ronda: Number(combate?.round) || 0
+  });
+}
+function avisarAccionClonAgotada(tipo) {
+  const nombre = ({ accion: "la Acción", adicional: "la Acción adicional", reaccion: "la Reacción" })[tipo] ?? "esa acción";
+  avisoUso(`El creador y sus clones verdaderos comparten ${nombre} durante la ronda. Ya se gastó con otro cuerpo; puedes mover este clon, pero no volver a usar esa categoría hasta la próxima ronda.`);
+}
+/** Rechaza el segundo uso de Acción, Acción adicional o Reacción del grupo en una misma ronda. */
+Hooks.on("dnd5e.preUseActivity", activity => {
+  if (!activo() || !game.combat?.started) return;
+  const ctx = contextoAccionCompartidaClon(activity);
+  if (!ctx) return;
+  const { creador, tipo } = ctx;
+  const guardado = estadoAccionCompartidaActual(creador);
+  const memoria = USOS_ACCION_CLON.get(creador.uuid);
+  const actual = memoria?.combate === guardado.combate && memoria?.ronda === guardado.ronda ? memoria : guardado;
+  if (!puedeUsarAccionCompartidaClon(actual, tipo)) {
+    avisarAccionClonAgotada(tipo);
+    return false;
+  }
+});
+/** El consumo confirmado marca el presupuesto compartido y lo persiste en el actor original vía el DM. */
+Hooks.on("dnd5e.postUseActivity", activity => {
+  if (!activo() || !game.combat?.started) return;
+  const ctx = contextoAccionCompartidaClon(activity);
+  if (!ctx) return;
+  const { actor, creador, tipo } = ctx;
+  const guardado = estadoAccionCompartidaActual(creador);
+  const memoria = USOS_ACCION_CLON.get(creador.uuid);
+  const actual = memoria?.combate === guardado.combate && memoria?.ronda === guardado.ronda ? memoria : guardado;
+  const r = consumirAccionCompartidaClon(actual, tipo, actor.name);
+  if (!r.ok) return;
+  USOS_ACCION_CLON.set(creador.uuid, r.estado);
+  alDM({ accion: "capaVAccionClon", actorId: creador.id, tipo, combate: r.estado.combate, ronda: r.estado.ronda, cuerpo: actor.name });
+});
+const cambioRutaRecurso = (cambios, ruta) => Object.keys(cambios ?? {}).some(k => k === ruta || k.startsWith(`${ruta}.`))
+  || foundry.utils.getProperty(cambios, ruta) !== undefined;
+const cambioRecursoActor = cambios => cambioRutaRecurso(cambios, "system.spells") || cambioRutaRecurso(cambios, "system.resources");
+async function sincronizarRecursosClon(actor, cambios) {
+  if (!activo() || !cambioRecursoActor(cambios) || !sincronizadorClones(actor)) return;
+  const grupo = grupoClonVerdadero(actor);
+  if (grupo.length < 2) return;
+  const creador = grupo[0], clave = creador.uuid;
+  if (SINCRONIZANDO_RECURSOS_CLON.has(clave)) return;
+  SINCRONIZANDO_RECURSOS_CLON.add(clave);
+  try {
+    const rutas = new Set();
+    for (const a of grupo) {
+      for (const [id, x] of Object.entries(a.system?.spells ?? {})) if (x && x.value != null) rutas.add(`system.spells.${id}.value`);
+      for (const [id, x] of Object.entries(a.system?.resources ?? {})) if (x && x.value != null) rutas.add(`system.resources.${id}.value`);
+    }
+    const pendientes = [];
+    for (const ruta of rutas) {
+      const valores = grupo.map(a => Number(foundry.utils.getProperty(a, ruta)));
+      const fuente = Number(foundry.utils.getProperty(actor, ruta));
+      const maxBruto = foundry.utils.getProperty(actor, ruta.replace(/\.value$/, ".max"));
+      const maximo = maxBruto == null ? NaN : Number(maxBruto);
+      const recarga = actor === creador && cambioRutaRecurso(cambios, ruta) && Number.isFinite(maximo) && Number.isFinite(fuente) && fuente >= maximo;
+      const comun = valorRecursoCompartido(valores, { reponer: recarga, maximo });
+      if (comun == null) continue;
+      for (const a of grupo) {
+        const actual = Number(foundry.utils.getProperty(a, ruta));
+        if (Number.isFinite(actual) && actual !== comun) {
+          let cambio = pendientes.find(x => x.actor === a);
+          if (!cambio) { cambio = { actor: a, datos: {} }; pendientes.push(cambio); }
+          foundry.utils.setProperty(cambio.datos, ruta, comun);
+        }
+      }
+    }
+    for (const p of pendientes) await p.actor.update(p.datos);
+  } finally { SINCRONIZANDO_RECURSOS_CLON.delete(clave); }
+}
+function sincronizadorClones(actor) {
+  const gmActivo = (game.users ?? []).some(u => u.isGM && u.active);
+  return gmActivo ? soyGM() : !!actor?.isOwner;
+}
+async function sincronizarUsosLimitadosClon(actor, cambios) {
+  const campos = ["usosDote", "usosFamilia"].filter(k => cambioRutaRecurso(cambios, `flags.${MOD}.${F}.${k}`));
+  if (!activo() || !campos.length || !sincronizadorClones(actor)) return;
+  const grupo = grupoClonVerdadero(actor);
+  if (grupo.length < 2) return;
+  const creador = grupo[0], clave = creador.uuid;
+  if (SINCRONIZANDO_RECURSOS_CLON.has(clave)) return;
+  SINCRONIZANDO_RECURSOS_CLON.add(clave);
+  try {
+    for (const campo of campos) {
+      const mapas = grupo.map(a => estado(a)?.[campo] ?? {});
+      const origen = estado(actor)?.[campo] ?? {};
+      const reponer = actor === creador && Object.values(origen).every(v => !v);
+      const comun = usosCompartidos(mapas, { reponer });
+      for (const a of grupo) {
+        const actual = estado(a)?.[campo] ?? {};
+        if (JSON.stringify(actual) !== JSON.stringify(comun))
+          await a.update({ [`flags.${MOD}.${F}.${campo}`]: comun });
+      }
+    }
+  } finally { SINCRONIZANDO_RECURSOS_CLON.delete(clave); }
+}
+async function sincronizarUsosItemClon(item, cambios) {
+  if (!activo() || !item?.actor || !sincronizadorClones(item.actor)) return;
+  const campos = [];
+  if (item.system?.uses?.value != null && cambioRutaRecurso(cambios, "system.uses.value"))
+    campos.push({ ruta: "system.uses.value", max: "system.uses.max", recarga: true });
+  if (item.system?.quantity != null && cambioRutaRecurso(cambios, "system.quantity"))
+    campos.push({ ruta: "system.quantity", max: null, recarga: false });
+  if (!campos.length) return;
+  const grupo = grupoClonVerdadero(item.actor);
+  if (grupo.length < 2) return;
+  const creador = grupo[0], clave = creador.uuid;
+  if (SINCRONIZANDO_RECURSOS_CLON.has(clave)) return;
+  const id = item.id, docs = grupo.map(a => a.items?.get?.(id) ?? a.items?.find?.(x => x.name === item.name && x.type === item.type)).filter(Boolean);
+  if (docs.length < 2) return;
+  SINCRONIZANDO_RECURSOS_CLON.add(clave);
+  try {
+    for (const campo of campos) {
+      const valores = docs.map(x => Number(foundry.utils.getProperty(x, campo.ruta)));
+      const fuente = Number(foundry.utils.getProperty(item, campo.ruta));
+      const maxBruto = campo.max ? foundry.utils.getProperty(item, campo.max) : null;
+      const maximo = maxBruto == null ? NaN : Number(maxBruto);
+      const recarga = campo.recarga && item.actor === creador && cambioRutaRecurso(cambios, campo.ruta)
+        && Number.isFinite(maximo) && Number.isFinite(fuente) && fuente >= maximo;
+      const comun = valorRecursoCompartido(valores, { reponer: recarga, maximo });
+      if (comun == null) continue;
+      for (const doc of docs) {
+        const actual = Number(foundry.utils.getProperty(doc, campo.ruta));
+        if (Number.isFinite(actual) && actual !== comun) {
+          const cambio = {}; foundry.utils.setProperty(cambio, campo.ruta, comun); await doc.update(cambio);
+        }
+      }
+    }
+  } finally { SINCRONIZANDO_RECURSOS_CLON.delete(clave); }
+}
+
+// Un clon efímero se disipa al terminar su único ataque con arma. El DM ejecuta la eliminación.
+const SOLICITUDES_DISIPACION_CLON = new Set();
+function pedirDisipacionTrasAtaque(actor, item) {
+  if (!activo() || !esClon(actor) || Number(estado(actor)?.clon?.progresion?.etapa) !== 0 || item?.type !== "weapon") return;
+  if (!soyGM() && !game.users?.activeGM) return;
+  if (SOLICITUDES_DISIPACION_CLON.has(actor.uuid)) return;
+  SOLICITUDES_DISIPACION_CLON.add(actor.uuid);
+  alDM({ accion: "capaVDisipar", actorUuid: actor.uuid });
+}
+Hooks.on("midi-qol.RollComplete", workflow => {
+  if (!workflow?.attackRoll) return;
+  pedirDisipacionTrasAtaque(workflow.actor, workflow.item);
+});
+// Respaldo nativo: funciona sin Midi-QOL y se dispara al resolver el ataque, incluso si falla.
+function disiparClonTrasAtaqueNativo(_rolls, datos) {
+  if (game.modules.get("midi-qol")?.active) return;
+  const actividad = datos?.subject ?? datos?.activity;
+  const item = actividad?.item ?? datos?.item;
+  const actor = actividad?.actor ?? item?.actor ?? actividad?.parent;
+  pedirDisipacionTrasAtaque(actor, item);
+}
+Hooks.on("dnd5e.rollAttackV2", disiparClonTrasAtaqueNativo);
+Hooks.on("dnd5e.rollAttack", disiparClonTrasAtaqueNativo);
+
 export async function revisarSangres() {
   if (!soyGM() || !D) return [];
   const conflictos = [];
@@ -1196,6 +1425,11 @@ export async function usarTecnica(actor, id, { replica = false } = {}) {
   if (!item) return rechazar("Primero debes aprender esa técnica.");
   if (D.defensas?.[id]) return rechazar("Esta defensa se ofrece cuando recibes un ataque con midi-qol. Sin esa integración, acuerda el uso y el coste con el DM antes de resolver el golpe.");
   const meta = item.getFlag(MOD, F);
+  if (esClon(actor)) {
+    const perfil = estado(actor)?.clon?.progresion;
+    if (perfil && Number(meta.g) > Number(perfil.grado ?? -1))
+      return rechazar("Este clon aún no ha desarrollado la capacidad para canalizar una técnica de ese grado.");
+  }
   const estadoUso = previsualizarUso(actor, meta,Number(meta.g)||0,{replica});
   if (!estadoUso.ok) return rechazar(estadoUso.motivo);
   const fuente = item.system?.activities;
@@ -2284,8 +2518,8 @@ async function manejarInterno(d, { interno = false } = {}) {
     const actor = d.actorId ? game.actors.get(d.actorId) : null;
     const remitente = game.users.get?.(d.de) ?? game.users.find(u => u.id === d.de);
     const propio = remitente && actor?.testUserPermission(remitente, "OWNER");
-    if (!interno && !["capaVPedir", "capaVMetal", "capaVClones", "capaVDisipar"].includes(d.accion)) return;
-    if (!interno && d.accion === "capaVPedir" && !propio) return;
+    if (!interno && !["capaVPedir", "capaVMetal", "capaVClones", "capaVDisipar", "capaVAccionClon"].includes(d.accion)) return;
+    if (!interno && ["capaVPedir", "capaVAccionClon"].includes(d.accion) && !propio) return;
     const api = game.modules.get(MOD)?.api;
     if (d.accion === "capaVBarrera" && actor) {
       if (!herenciaDe(actor)?.barrera || Number(estado(actor)?.valor) >= 0) return;
@@ -2301,6 +2535,14 @@ async function manejarInterno(d, { interno = false } = {}) {
       const atacante = game.actors.get(d.atacanteId);
       if (!remitente || !atacante?.testUserPermission(remitente, "OWNER")) return;
       await consumirMetal(actor, Array.isArray(d.efectoIds) ? d.efectoIds.slice(0, 20).map(String) : []);
+    } else if (d.accion === "capaVAccionClon" && actor) {
+      const tipo = String(d.tipo ?? "");
+      const combate = String(d.combate ?? "").slice(0, 120), ronda = Number(d.ronda);
+      if (!["accion", "adicional", "reaccion"].includes(tipo) || !combate || !Number.isInteger(ronda) || ronda < 0) return;
+      const actual = estadoAccionesCompartidasClon(estado(actor)?.accionesClon, { combate, ronda });
+      const r = consumirAccionCompartidaClon(actual, tipo, String(d.cuerpo ?? "").slice(0, 100));
+      if (r.ok) await guardar(actor, { accionesClon: r.estado,
+        historial: hist(estado(actor), "El grupo de clones gasta " + (tipo === "accion" ? "Acción" : tipo === "adicional" ? "Acción adicional" : "Reacción") + " en " + String(d.cuerpo ?? "un cuerpo").slice(0, 100)) });
     } else if (d.accion === "capaVClones" || d.accion === "capaVDisipar") {
       // El que pide debe ser dueño del creador (o del clon que disipa).
       let doc = null; try { doc = fromUuidSync(String(d.actorUuid ?? "")); } catch { doc = null; }
@@ -6164,6 +6406,8 @@ Hooks.on("preUpdateActor", (actor, cambios, opciones) => {
 });
 Hooks.on("updateActor", (actor, cambios, opciones) => {
   if (!activo()) return;
+  sincronizarRecursosClon(actor, cambios).catch(err => console.error(`${MOD} | recursos de clones`, err));
+  sincronizarUsosLimitadosClon(actor, cambios).catch(err => console.error(`${MOD} | usos de dotes de clones`, err));
   if (soyGM() && esClon(actor) && Number(foundry.utils.getProperty(cambios, sistema.RUTAS.pg)) <= 0) disiparClon(actor, { destruido: true }).catch(err => console.error(`${MOD} | clon`, err));
   if (soyGM() && opciones?.ecosDanoCanal > 0) golpeCanalizando(actor, opciones.ecosDanoCanal).catch(err => console.error(`${MOD} | canalizar`, err));
   if (soyGM() && modoReserva(estado(actor)) === "dados" && (foundry.utils.hasProperty(cambios, sistema.RUTAS.nivel) || foundry.utils.hasProperty(cambios, `flags.${MOD}.${F}.nivel`)))
@@ -6179,6 +6423,7 @@ Hooks.on("updateActor", (actor, cambios, opciones) => {
   }
 });
 Hooks.on("updateItem", (item, cambios) => {
+  sincronizarUsosItemClon(item, cambios).catch(err => console.error(`${MOD} | usos de clones`, err));
   if (!activo() || item.type !== "class" || !foundry.utils.hasProperty(cambios, "system.levels")) return;
   const actor = item.actor;
   if (!despierto(actor) || !actor.isOwner) return;
