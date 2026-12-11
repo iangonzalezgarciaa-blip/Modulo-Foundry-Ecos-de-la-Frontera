@@ -67,6 +67,17 @@ for (const d of D.dotes) {
   if (d.automatizacion !== nueva) { d.automatizacion = nueva; dotes++; }
 }
 
+// Beneficios hereditarios con integración nativa específica; no usar la etiqueta genérica.
+const AUTOMATIZACIONES_LINAJE = {
+  'legado-ashka-3-3': 'Automática: el módulo concede velocidad de vuelo igual a tu velocidad de caminar mediante una referencia dinámica de D&D 5e. Si otra fuente te concede más vuelo, lo conserva.',
+  'legado-varro-1-1': 'Automática: el módulo concede competencia normal con las 17 herramientas de artesano de D&D 5e; no concede pericia y conserva competencias superiores de otras fuentes.'
+};
+for (const [id, texto] of Object.entries(AUTOMATIZACIONES_LINAJE)) {
+  const d = D.dotes.find(x => x.id === id);
+  if (!d?.efecto) throw Error(`Falta el efecto nativo en ${id}; revisa tools/expand-legados.mjs.`);
+  d.automatizacion = texto;
+}
+
 const cuenta = Object.fromEntries(Object.entries(COMO).map(([k, v]) => [k, D.dotes.filter(d => base(d.automatizacion) === v).length]));
 D.ajustes374 = { aspectos: D.tecnicas.filter(t => !t.retirada).length, dotes: cuenta };
 const errores = validateCatalog(D); if (errores.length) throw Error(errores.join('\n'));
