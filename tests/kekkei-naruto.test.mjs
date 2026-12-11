@@ -328,3 +328,92 @@ test('las aperturas oculares nuevas son técnicas funcionales y cada ojo conserv
     assert.equal(meta.acceso.ojo.etapa,1);
   }
 });
+
+
+test('Jiton/Magnetismo: las cuatro técnicas exigen la herencia, no la tradición Hiden, y conservan sus datos nativos',()=>{
+  const jiton=KEKKEI_GENKAI.find(x=>x.id==='jiton');
+  const magnetismo=linaje('magnetica');
+  assert.ok(jiton);
+  assert.ok(magnetismo);
+  assert.equal(jiton.lineageId,'magnetica');
+  assert.deepEqual(jiton.links,[
+    'sangre-magnetismo-lluvia',
+    'sangre-magnetismo-forma',
+    'sangre-magnetismo-espinas',
+    'sangre-magnetismo-oro'
+  ]);
+  assert.equal(magnetismo.req,'Magnetismo');
+  assert.equal(magnetismo.dios,'varro','Magnetismo es sublinaje del legado Varro');
+  assert.equal(D.tradicionesShinobi.some(x=>x.id==='magnetica'),false);
+  assert.equal(D.tradicionesShinobi.some(x=>x.id==='magnetismo'),true);
+
+  const esperadas={
+    'sangre-magnetismo-lluvia':{g:4,tipo:'save',efectos:0},
+    'sangre-magnetismo-forma':{g:5,tipo:'attack',efectos:0},
+    'sangre-magnetismo-espinas':{g:7,tipo:'save',efectos:0},
+    'sangre-magnetismo-oro':{g:6,tipo:'save',efectos:1}
+  };
+  for(const id of jiton.links){
+    const t=tecnica(id);
+    assert.ok(t,id+': técnica vinculada presente');
+    const meta=t.item.flags['ecos-frontera'].verbe;
+    const actitudes=Object.values(t.item.system.activities);
+    assert.equal(t.g,esperadas[id].g,id+': grado esperado');
+    assert.equal(t.item.system.level,t.g,id+': nivel nativo sincronizado');
+    assert.equal(t.costo,D.costo[t.g],id+': coste de Verbe por grado');
+    assert.equal(t.trazos,Math.max(1,t.g)+(t.rara?1:0),id+': Trazos por grado y rareza');
+    assert.equal(meta.acceso.herencia,'Magnetismo',id+': requisito de sangre');
+    assert.equal(meta.acceso.tradicion,undefined,id+': no depende de tradición');
+    assert.equal(actitudes.length,1,id+': una actividad nativa');
+    assert.equal(actitudes[0].type,esperadas[id].tipo,id+': actividad Foundry');
+    assert.equal(t.item.effects.length,esperadas[id].efectos,id+': cantidad de efectos');
+    assert.equal(tecnicaSanguineaVisible(t,'Magnetismo'),true,id+': visible para su herencia');
+    assert.equal(tecnicaSanguineaVisible(t,'Hueso vivo'),false,id+': no se filtra a Shikotsumyaku');
+    assert.equal(accesoShinobi(meta,{estado:{},herencia:magnetismo.req,aliasHerencias:magnetismo.aliasHerencias}).ok,true,
+      id+': el motor admite la herencia Magnetismo');
+    assert.equal(accesoShinobi(meta,{estado:{tradiciones:['magnetismo']}}).ok,false,
+      id+': una tradición Hiden sin sangre no concede Jiton');
+    assert.equal(accesoShinobi(meta,{estado:{},herencia:'Hueso vivo'}).ok,false,
+      id+': una sangre ajena no pasa el validador');
+  }
+
+  const lluvia=tecnica('sangre-magnetismo-lluvia');
+  const lluviaAct=Object.values(lluvia.item.system.activities)[0];
+  assert.deepEqual(lluviaAct.save.ability,['dex'],'lluvia: salvación DES');
+  assert.equal(lluviaAct.damage.onSave,'half','lluvia: mitad con éxito');
+  assert.ok(lluviaAct.damage.parts[0].types.includes('piercing'),'lluvia: daño perforante');
+  assert.equal(lluvia.item.system.range.units,'self','lluvia: parte de quien la usa');
+  assert.equal(lluvia.item.system.target.template.type,'line','lluvia: plantilla lineal');
+  assert.equal(lluvia.item.system.target.template.size,18,'lluvia: longitud de 18 m');
+
+  const forma=tecnica('sangre-magnetismo-forma');
+  const formaAct=Object.values(forma.item.system.activities)[0];
+  assert.equal(forma.item.system.range.value,18,'forma: alcance 18 m');
+  assert.equal(forma.item.system.target.affects.count,'1','forma: un solo objetivo');
+  assert.equal(formaAct.attack.type.value,'ranged','forma: ataque a distancia nativo');
+  assert.ok(formaAct.damage.parts[0].types.includes('piercing'),'forma: daño perforante');
+
+  const espinas=tecnica('sangre-magnetismo-espinas');
+  const espinasAct=Object.values(espinas.item.system.activities)[0];
+  assert.deepEqual(espinasAct.save.ability,['dex'],'espinas: salvación DES');
+  assert.equal(espinasAct.damage.onSave,'half','espinas: mitad con éxito');
+  assert.ok(espinasAct.damage.parts[0].types.includes('piercing'),'espinas: daño perforante');
+  assert.equal(espinas.item.system.range.value,36,'espinas: alcance 36 m');
+  assert.equal(espinas.item.system.target.template.type,'sphere','espinas: plantilla esférica');
+  assert.equal(espinas.item.system.target.template.size,9,'espinas: radio 9 m');
+  assert.equal(espinas.item.system.uses.max,'1','espinas: un uso');
+  assert.deepEqual(espinas.item.system.uses.recovery,[{period:'lr',type:'recoverAll'}],'espinas: recupera con Descanso Largo');
+
+  const oro=tecnica('sangre-magnetismo-oro');
+  const oroAct=Object.values(oro.item.system.activities)[0];
+  assert.deepEqual(oroAct.save.ability,['str'],'oro: salvación FUE');
+  assert.equal(oro.item.system.range.value,36,'oro: alcance 36 m');
+  assert.equal(oro.item.system.target.affects.count,'2','oro: hasta dos blancos');
+  assert.ok(oro.item.system.properties.includes('concentration'),'oro: Concentración');
+  assert.equal(oro.item.system.duration.value,1,'oro: duración de un minuto');
+  assert.equal(oro.item.system.duration.units,'minute','oro: unidad de duración nativa');
+  assert.equal(oro.item.system.uses.max,'1','oro: un uso');
+  assert.deepEqual(oro.item.system.uses.recovery,[{period:'lr',type:'recoverAll'}],'oro: recupera con Descanso Largo');
+  assert.ok(oro.item.effects.some(e=>e.statuses?.includes('restrained')),'oro: estado Apresado');
+  assert.match(oro.item.system.description.value,/Repite FUE cada turno/,'oro: repetición de FUE explicada');
+});
