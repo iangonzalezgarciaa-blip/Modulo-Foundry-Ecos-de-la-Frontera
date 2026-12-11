@@ -532,8 +532,8 @@ test('Paso del vendaval automatiza solo +3 m de velocidad y conserva manual su e
   V.estado(a).dotes=V.estado(a).dotes.filter(x=>x!==id);
   await V._prueba.asegurarRasgos(a);
   let restante=a.effects.find(e=>e.getFlag('ecos-frontera','verbe')?.dotesAE);
-  assert.equal(restante?.changes.some(c=>c.key==='system.attributes.movement.walk'),false,
-    'olvidar Paso del vendaval retira sus 3 m');
+  assert.ok(!restante||!restante.changes.some(c=>c.key==='system.attributes.movement.walk'),
+    'olvidar Paso del vendaval retira sus 3 m (el agregado se borra si ya no tiene más cambios)');
   assert.ok(a.effects.includes(ajeno),'la retirada conserva el movimiento concedido por otra fuente');
 
   // Tener la dote registrada no basta si se cambia a una sangre ajena.
@@ -541,7 +541,7 @@ test('Paso del vendaval automatiza solo +3 m de velocidad y conserva manual su e
   assert.equal(V.dotesActivas(ajena).includes(id),false);
   await V._prueba.asegurarRasgos(ajena);
   const efectoAjeno=ajena.effects.find(e=>e.getFlag('ecos-frontera','verbe')?.dotesAE);
-  assert.equal(efectoAjeno?.changes.some(c=>c.key==='system.attributes.movement.walk'),false,
+  assert.ok(!efectoAjeno||!efectoAjeno.changes.some(c=>c.key==='system.attributes.movement.walk'),
     'otra sangre no recibe el aumento de Ashka');
 });
 
@@ -581,8 +581,8 @@ test('Pulmón de marea concede nado dinámico igual a caminar y mantiene manual 
     V.estado(a).linaje='ikkra';
     await V._prueba.asegurarRasgos(a);
     const restante=a.effects.find(e=>e.getFlag('ecos-frontera','verbe')?.dotesAE);
-    assert.equal(restante?.changes.some(c=>c.key==='system.attributes.movement.swim'),false,
-      'cambiar de sangre retira la velocidad de nado hereditaria');
+    assert.ok(!restante||!restante.changes.some(c=>c.key==='system.attributes.movement.swim'),
+      'cambiar de sangre retira la velocidad de nado hereditaria (el agregado se borra si ya no tiene más cambios)');
     assert.ok(a.effects.includes(externo),'la retirada no elimina la velocidad de otra fuente');
   }
 
