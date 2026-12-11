@@ -91,7 +91,7 @@ test("Tratamiento coordinado exige Pericia en Medicina y conserva el límite de 
   assert.equal(feat.regla.progresoIndividual, true);
   assert.deepEqual(feat.regla.excluye, ["naturaleza", "primeros-auxilios-tacticos"]);
   assert.match(feat.descripcion, /Pericia en Medicina/);
-  assert.match(feat.descripcion, /misma prueba/);
+  assert.match(feat.descripcion, /una sola prueba de Medicina/);
   assert.match(feat.descripcion, /CD de cada paciente/);
 });
 
@@ -101,5 +101,5 @@ test("Impresión colectiva D&D mantiene conversación de 10 minutos, PB + Carism
   assert.match(feat.regla.objetivos, /bonificador de competencia \+ modificador de Carisma/);
   assert.match(feat.regla.frecuencia, /Descanso Largo/);
   assert.match(feat.descripcion, /10 minutos/);
-  assert.match(feat.descripcion, /comparada por separado con la CD de cada objetivo/);
+  assert.match(feat.descripcion, /compara el resultado por separado con la CD de cada criatura/);
 });
