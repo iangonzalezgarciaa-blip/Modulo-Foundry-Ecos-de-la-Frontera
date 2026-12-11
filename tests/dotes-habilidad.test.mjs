@@ -95,6 +95,9 @@ test("Esquiva ágil requiere la dote, no estar encumbrado y tener Reacción disp
   assert.equal(puedeEsquivaAgil(listo), true);
   assert.equal(puedeEsquivaAgil(listo, { reaccion: true }), false);
   assert.equal(puedeEsquivaAgil(actor()), false);
+  const legacy = actor();
+  legacy.items.push({ type: "feat", name: "Esquiva ágil" });
+  assert.equal(puedeEsquivaAgil(legacy), true, "la hoja antigua conserva la reacción por nombre exacto");
   assert.equal(puedeEsquivaAgil(actor({ feats: [ID_ESQUIVA_AGIL_PF2E], statuses: ["surprised"] })), false);
   assert.equal(puedeEsquivaAgil(actor({ feats: [ID_ESQUIVA_AGIL_PF2E], hp: 0 })), false);
 });
