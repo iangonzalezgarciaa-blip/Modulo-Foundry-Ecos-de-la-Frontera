@@ -137,6 +137,10 @@
     "la plantilla ya no apunta al lanzador",
     "el área excluye al lanzador"
   ],
+  "kg-tota-jinton-prisma": [
+    "3.92.14: técnica propia de Kekkei Tōta Jinton; exige la tradición y maestría de tres naturalezas; mantiene límites de alcance, volumen y salvación.",
+    "Quebrado se aplica por la regla general de técnicas de grado 7 o superior y queda explicado por la ficha guiada."
+  ],
   "madera-casa": [
     "3.90: el acceso Mokuton es hereditario y se comparte entre Senju y Savia en las venas; no cambia el efecto ni el presupuesto."
   ],
@@ -232,6 +236,9 @@
   "sangre-cristal-dragon": [
     "la plantilla ya no apunta al lanzador",
     "el área excluye al lanzador"
+  ],
+  "sangre-ignis-cubo": [
+    "3.92.14: restaura su identidad de campaña y requisito Disolución; se separa del Jinton Tōta, que tiene su propia técnica kg-tota-jinton-prisma."
   ],
   "sangre-magnetismo-lluvia": [
     "la plantilla ya no apunta al lanzador",
