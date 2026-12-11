@@ -8,7 +8,7 @@ import {
 test('la rotación de Foundry usa 0 grados como sur y se normaliza a 0–360', () => {
   assert.equal(normalizarRotacion(720), 0);
   assert.equal(normalizarRotacion(-90), 270);
-  assert.deepEqual(vectorFrente(0), { x: -0, y: 1 });
+  assert.deepEqual(vectorFrente(0), { x: 0, y: 1 });
   assert.equal(rotacionHacia({ x: 0, y: 0 }, { x: 0, y: 100 }), 0);
   assert.equal(rotacionHacia({ x: 0, y: 0 }, { x: 100, y: 0 }), 270);
   assert.deepEqual(vectorFrente(270), { x: 1, y: 0 });
