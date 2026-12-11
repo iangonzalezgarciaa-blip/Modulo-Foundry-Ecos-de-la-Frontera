@@ -1,3 +1,6 @@
+## 3.92.21 — 2026-12-11
+
+- Actualización automática de Ecos desde main (50fe85c): Merge pull request #61 from iangonzalezgarciaa-blip/integration/novato-11-20-main-sync-2026-12-11. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.20 — 2026-12-11
 
 - Actualización automática de Ecos desde main (4e64ca6): Merge pull request #60 from iangonzalezgarciaa-blip/integration/kekkei-post43-main-sync-2026-12-10. Consulta los commits incluidos para el detalle de los cambios.
