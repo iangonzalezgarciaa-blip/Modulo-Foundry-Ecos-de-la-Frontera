@@ -5,7 +5,7 @@ Generado con `npm run docs:catalog`. Inventario estático completo: no certifica
 Una actividad proporciona tiradas o una tarjeta; un efecto declarado aporta solo sus cambios y estados. La geometría, los objetivos válidos, las repeticiones de salvación, las decisiones narrativas y las reglas especiales requieren revisión en mesa salvo automatización explícita.
 
 El catálogo reúne **990 técnicas y 510 dotes**.
-La revisión editorial de grados 0–1 procesa **245 técnicas en 13 ramas** y ha reescrito **34 descripciones** con efectos o disparadores imprecisos. Hay **24 reacciones** de estos grados.
+La revisión editorial de grados 0–1 procesa **245 técnicas en 13 ramas** y ha reescrito **16 descripciones** con efectos o disparadores imprecisos. Hay **24 reacciones** de estos grados.
 
 | Rama | Técnicas | Solo utilidad, sin efectos | Reacciones de grado 0–1 |
 |---|---:|---:|---:|
