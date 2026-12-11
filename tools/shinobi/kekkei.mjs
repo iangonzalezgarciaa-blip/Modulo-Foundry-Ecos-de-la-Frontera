@@ -43,6 +43,7 @@ const REFERENCIAS_LINAJE_DM = Object.freeze({
   "kg-ranton":"Darui (Tormenta)",
   "kg-swift":"Hiruko (Velocidad, película)",
   "kg-taifuton":"Anime · usuario individual no confirmado",
+  "kg-yanaru":"Yanaru (videojuego; clan/personaje sin más detalle confirmado)",
   "senju":"Clan Senju (Hashirama)"
 });
 export const KEKKEI_GENKAI = [
@@ -298,6 +299,7 @@ export function vincularKekkeiTecnicas(D){
   ]){
     const t=D.tecnicas.find(x=>x.id===id),meta=t?.item?.flags?.["ecos-frontera"]?.verbe;
     if(!meta)continue;
+    meta.shinobi=true;meta.id??=t.id;meta.rama??=t.rama;meta.g??=t.g;
     meta.acceso??={};meta.acceso.ojo={id:eyeId,etapa:1};meta.abrirOjo=true;t.acceso=meta.acceso;
     t.item.effects??=[];
     const has=t.item.effects.some(f=>f.flags?.["ecos-frontera"]?.verbe?.ojo===eyeId&&f.flags?.["ecos-frontera"]?.verbe?.aplicarUsuario);
