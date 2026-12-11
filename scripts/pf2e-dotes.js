@@ -1291,7 +1291,7 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
   // Reconoce también exportaciones anteriores por el identificador PF2e de la dote.
   if (meta.id === ID_DOTE_IMPROVISACION_NO_ENTRENADA_PF2E) {
     motor.improvisacionNoEntrenada = true;
-    const textoAutomatico = "Improvisación no entrenada: bonificador dinámico a todas las pruebas de habilidad sin competencia";
+    const textoAutomatico = "Aptitud polivalente: mitad del bonificador de competencia en habilidades sin competencia, sin acumular con competencia parcial o completa";
     if (!motor.automaticos.includes(textoAutomatico)) motor.automaticos.push(textoAutomatico);
   }
 
