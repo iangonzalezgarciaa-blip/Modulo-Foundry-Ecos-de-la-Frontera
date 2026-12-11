@@ -1,6 +1,7 @@
 ## 3.92.32 — 2026-12-11
 
 - Actualización automática de Ecos desde main (50f7d33): Merge PR #78: validar prerrequisitos y auditar técnicas Novato. Consulta los commits incluidos para el detalle de los cambios.
+- Sincroniza las 510 fichas del índice de obtención con el catálogo; los 231 dones hereditarios muestran sangre, fuerza mínima y concesión del DM. Clasifica con precisión 227 efectos de mesa, tres con lógica de runtime y uno con botón. Corrige referencias duplicadas y evita reseñas de herencia cruzadas.
 ## 3.92.31 — 2026-12-11
 
 - Actualización automática de Ecos desde main (ce42fac): Merge PR #76: conectar prerrequisitos del selector y actualizar auditoría. Consulta los commits incluidos para el detalle de los cambios.
