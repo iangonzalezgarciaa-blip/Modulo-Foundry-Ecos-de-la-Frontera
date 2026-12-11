@@ -5,7 +5,7 @@
  * cuadrada y hexagonal sin dibujar conos invasivos.
  */
 import {
-  DESENGANCHE, combateActivo, cambiarTurno, datosTurno, movimientoRestante, turnoVacio
+  DESENGANCHE, combateActivo, cambiarTurno, datosTurno, movimientoRestante, turnoVacio, provocaOportunidad
 } from "./turno-tracker.js";
 
 const MOD = "ecos-frontera";
@@ -72,8 +72,8 @@ export function elegirDestinoAlcanzable(destinos, medirRuta, movimientoDisponibl
 
 const lista = x => Array.from(x?.contents ?? x ?? []);
 const activo = () => { try { return game.settings.get(MOD, "orientacionCombate") !== false; } catch { return true; } };
-const esGMActivo = () => !!game.user?.isGM && (game.users?.activeGM ? game.users.activeGM.isSelf : true);
-const gridHexagonal = () => !!(canvas?.grid?.isHexagonal ?? canvas?.grid?.grid?.isHexagonal);
+const esGMActivo = () => !!game.user?.isGM && (!game.users?.activeGM || game.users.activeGM.id === game.user.id);
+const gridHexagonal = () => !!(canvas?.grid?.isHexagonal || canvas?.grid?.grid?.isHexagonal);
 const medidaCasilla = () => Number(canvas?.scene?.grid?.distance) || 5;
 const tokenCenter = token => token?.center ?? {
   x: Number(token?.document?.x ?? token?.x ?? 0) + Number(token?.w ?? (token?.document?.width ?? 1) * (canvas?.grid?.size ?? 100)) / 2,
@@ -87,7 +87,8 @@ const combatienteActor = (combat, actor) => combat?.combatants?.find(c => c.acto
 const rectToken = token => {
   const d = tokenDoc(token), size = Number(canvas?.grid?.size) || 100;
   return { x: Number(d?.x ?? token?.x ?? 0), y: Number(d?.y ?? token?.y ?? 0),
-    w: Number(token?.w ?? d?.width * size ?? size), h: Number(token?.h ?? d?.height * size ?? size) };
+    w: Number(token?.w ?? ((Number(d?.width) || 1) * size)),
+    h: Number(token?.h ?? ((Number(d?.height) || 1) * size)) };
 };
 const rectsSeCruzan = (a, b) => a.x < b.x + b.w - 1 && a.x + a.w > b.x + 1
   && a.y < b.y + b.h - 1 && a.y + a.h > b.y + 1;
@@ -441,6 +442,38 @@ async function resolverInterponerse(activity) {
     return reembolsarReaccion(actor);
   }
   try {
+    // Interponerse también puede abandonar el alcance de otros enemigos. Conservamos sus
+    // ataques de oportunidad, igual que en un movimiento normal, antes de cambiar de casilla.
+    const amenazas = (canvas?.tokens?.placeables ?? []).filter(t =>
+      t !== token && t.actor && !t.document?.hidden && !mismoBando(t, token)
+      && !t.actor.statuses?.has?.("dead") && !t.actor.statuses?.has?.("incapacitated")
+      && !t.actor.statuses?.has?.("unconscious")
+    ).map(t => {
+      const enemigoCombatiente = combatienteActor(combat, t.actor);
+      const turnoEnemigo = enemigoCombatiente
+        ? datosTurno(combat, enemigoCombatiente.id) ?? turnoVacio(combat.round, combat.turn)
+        : null;
+      return {
+        id: t.id,
+        nombre: t.document?.name ?? t.name,
+        rect: rectToken(t),
+        alcance: Number(t.actor.getFlag?.(MOD, "alcance")) || 5,
+        reaccionLibre: !turnoEnemigo?.reaccion && !t.actor.statuses?.has?.("surprised")
+      };
+    });
+    const oportunidades = provocaOportunidad(
+      rectToken(token),
+      { ...rectToken(token), x: seleccionado.destino.x, y: seleccionado.destino.y },
+      amenazas,
+      { gridPx: Number(canvas?.grid?.size) || 100, gridPies: medidaCasilla() }
+    );
+    if (oportunidades.length) {
+      await ChatMessage.create({
+        speaker: ChatMessage.getSpeaker({ actor }),
+        content: `<p class="ecos-oportunidad">⚔ Al interponerte, ${oportunidades.map(e => `<b>${esc(e.nombre)}</b>`).join(", ")} ${oportunidades.length > 1 ? "pueden" : "puede"} hacerte un <b>ataque de oportunidad</b> con su reacción.</p>`
+      });
+      game.modules.get(MOD)?.api?.pedirAtaqueOportunidad?.(oportunidades.map(e => e.id), token.document.uuid);
+    }
     await token.document.update({ x: seleccionado.destino.x, y: seleccionado.destino.y }, {
       ecosMovOk: true, ecosArrastre: true, ecosInterponerse: true
     });
