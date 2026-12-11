@@ -83,7 +83,7 @@ El inventario sigue siendo de **2.874 dotes** (1.613 de especie/linaje, 1.002 de
 
 | Dote | Integración actual | Límite que se mantiene visible |
 |---|---|---|
-| Improvisación no entrenada | Fórmula por nivel en pruebas de habilidad no competentes; reconocimiento de ID y nombre exacto en hojas antiguas. | No se suma a habilidades competentes ni se convierte en competencia. |
+| Aptitud polivalente (compatibilidad con Improvisación no entrenada) | Añade la mitad del bonificador de competencia D&D a pruebas de habilidades sin competencia. El bono se calcula en cada tirada y desaparece al retirar la dote. | No se acumula con otra fuente de competencia parcial o completa; no se traslada la fórmula por nivel de PF2e. |
 | Medicina natural | Naturaleza entrenada se ofrece en «Curar» y en tratamiento matinal del Santuario; comparte el motor de HNT, Malherido y Secuelas. | No sustituye otras pruebas de Medicina. Sigue exigiendo Naturaleza entrenada; si también hay Medicina, se puede escoger una u otra. |
 | Luchador titánico | Aumenta el límite de tamaño que describen Presa, Desarmar, Empujón (derribar/apartar) y Zancadilla; migra los seis rasgos de acciones de cualquier hoja. | La adaptación D&D usa Atletismo entrenado para dos categorías mayores y Pericia para tres. El texto de la actividad y la hoja hacen visible el límite y la acción lo bloquea automáticamente si el objetivo lo supera. Reposition no tiene aún una acción equivalente propia en el repertorio D&D de Ecos. |
 | Esquiva ágil | Pregunta al defensor antes del ataque, consume su Reacción al aceptar y da +2 CA solo contra ese ataque. | Se limita a ataques de un objetivo con CA disponible; la interacción entre dos clientes todavía requiere prueba de mesa en un mundo Foundry. |
@@ -123,3 +123,10 @@ Se amplía el catálogo jugable a **64 feats D&D 5e originales**, tras añadir 3
 La antigua dote se reconoce temporalmente para compatibilidad heredada. Al migrar fichas se otorga la nueva base y la avanzada según corresponda; no se borran Items antiguos hasta verificar una migración reversible. El veneno por etapas permanece señalado como regla casera de campaña, separada de los feats originales.
 
 **Pendiente para la revisión íntegra:** contrastar individualmente cada descripción y regla fuente usando `docs/auditorias/pf2e-dotes-fuente.json`, el catálogo de investigación versionado en GitHub y actualizado diariamente mediante Actions. Este recurso sustituye la dependencia del JSON local `Data/ecos-pf2e/dotes-dnd5e.json`; no contiene el catálogo jugable D&D ni autoriza copiar textos/IDs fuente. No se debe declarar cerrada la revisión individual hasta contrastar requisitos, efecto completo y resultado del importador en Foundry.
+
+
+## Actualización · Aptitud polivalente D&D 5e · 11-12-2026
+
+La equivalencia jugable ya no reproduce el escalado por nivel del sistema de origen. Se publica como una dote original general D&D 5e: **Aptitud polivalente**, nivel 4. Concede la mitad del bonificador de competencia real a las pruebas de característica basadas en habilidades no competentes. Se excluyen las pruebas que ya incluyen cualquier fracción de competencia, las habilidades competentes, las salvaciones, los ataques y las herramientas.
+
+La compatibilidad con Items antiguos conserva su reconocimiento, pero aplica la misma regla D&D. Los hooks V1 y V2 de dnd5e modifican solo la tirada actual; no guardan cambios permanentes en la ficha. Retirar la dote elimina el beneficio en la siguiente tirada. Las pruebas cubren la suma, la no acumulación con media competencia y la idempotencia entre ambos hooks.
