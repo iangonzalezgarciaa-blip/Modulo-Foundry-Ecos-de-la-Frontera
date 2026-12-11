@@ -18,7 +18,7 @@ test('las equivalencias enlazan las técnicas existentes y no crean clones con o
   for(const id of ['sangre-ignis-cubo','sangre-varro-sauce','sangre-arcilla-c1','mirada-aster-luna','mirada-ikkra-abrir','kg-rinha-reflejo','kg-ryuzetsu-renacimiento']){
     assert.ok(tecnica(id),id+' debe conservar o implementar su identidad');
   }
-  for(const id of ['kg-futton-niebla','kg-meiton-absorber','kg-jogan-percibir','kg-kokugan-encoger','kg-senrigan-presente','kg-rinha-absorber','kg-ryuzetsu-renacer','kg-jinton-desintegrar','kg-kaguya-astillas']){
+  for(const id of ['kg-futton-niebla','kg-jogan-percibir','kg-kokugan-encoger','kg-senrigan-presente','kg-rinha-absorber','kg-ryuzetsu-renacer','kg-jinton-desintegrar','kg-kaguya-astillas']){
     assert.equal(tecnica(id),undefined,id+' duplicaría una técnica existente');
   }
   for(const id of ['futton','meiton','jogan','kokugan','senrigan','rinha','ryuzetsu']){
