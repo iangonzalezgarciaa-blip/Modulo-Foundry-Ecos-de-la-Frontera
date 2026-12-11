@@ -124,7 +124,7 @@ export function registrarKekkeiGenkai(D){
       if(x.id==="tensigan"&&x.stageOnly&&x.stage===4){
         m.etapas??=[];m.trazos??=[];m.niveles??=[];
         const etapaNombre="Tenseigan · Ojo del Alba Interior";
-        if(!m.etapas.some(z=>String(z).includes(etapaNombre))){
+        if(!(m.kekkeiEtapasRegistradas??[]).includes("tensigan")){
           m.etapas.push(etapaNombre);m.trazos.push(12);m.niveles.push(17);
           m.kekkeiEtapasRegistradas=[...new Set([...(m.kekkeiEtapasRegistradas??[]),"tensigan"])];
         }
@@ -174,11 +174,6 @@ export function registrarKekkeiGenkai(D){
   for(const h of hitosNuevos)if(!D.hitosShinobi.some(x=>x.id===h.id))D.hitosShinobi.push(h);
   const ikkra=D.miradas.find(m=>m.id==="ikkra");
   if(ikkra){
-    ikkra.etapas??=[];ikkra.trazos??=[];ikkra.niveles??[];
-    if(!ikkra.etapas.some(s=>String(s).includes("Tenseigan"))){
-      ikkra.etapas.push("Tenseigan · Ojo del Alba Interior (requiere hito del DM)");
-      ikkra.trazos.push(12);ikkra.niveles.push(17);
-    }
     ikkra.requisitosEtapa??={};ikkra.requisitosEtapa[4]={hito:"tensigan-despertar",ojo:{id:"ikkra",etapa:3}};
     agregarTagsKekkei(ikkra,"Byakugan");
   }
