@@ -13,7 +13,7 @@ import { cambio } from "./compat.js";
 import { limiteCategoriasTamanoManiobra, puedeManiobrarPorTamano } from "./dotes-habilidad.js";
 
 const MOD = "ecos-frontera";
-export const VERSION_ACCIONES = 11; // Incrementar también al revisar textos: migra los seis rasgos en fichas existentes.
+export const VERSION_ACCIONES = 12; // Incrementar también al revisar textos: migra los seis rasgos en fichas existentes.
 const DESPREVENIDO = "ecosDesprevenido";
 const S = "systems/dnd5e/icons/svg/";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -241,7 +241,7 @@ export function bonosDeClase(items) {
 }
 const huellaBonos = b => Object.entries(b ?? {}).map(([k, v]) => `${k}+${v.cd}`).sort().join(",");
 function textoAccion(a, tamanoManiobra = 1) {
-  if (!["presa", "derribar", "apartar", "zancadilla", "desarmar"].includes(a?.id)) return a.texto;
+  if (!["presa", "derribar", "apartar"].includes(a?.id)) return a.texto;
   const limite = Math.max(1, Math.min(3, Number(tamanoManiobra) || 1));
   const complemento = limite === 1 ? "una categoría" : (limite === 2 ? "dos categorías" : "tres categorías");
   return a.texto.replaceAll(
@@ -273,28 +273,29 @@ function actividadDe(grupo, a, bonos = {}, tamanoManiobra = 1) {
 
 /** Descripción de un rasgo de características: cada acción con lo que pide y lo que hace. */
 export function descripcionGrupoHTML(g, tamanoManiobra = 1) {
-  const notaTitan = tamanoManiobra > 1
-    ? `<p><strong>Luchador titánico:</strong> Atletismo entrenado permite Presa, Derribar, Apartar y Zancadilla contra criaturas hasta ${tamanoManiobra} categorías de tamaño mayores; con Pericia en Atletismo, hasta tres.</p>`
+  const notaColoso = tamanoManiobra > 1 && g.car === "str"
+    ? `<p><strong>Presa de coloso:</strong> Atletismo entrenado permite apresar y empujar criaturas hasta ${tamanoManiobra} categorías de tamaño mayores. <strong>Dominio de colosos</strong>, con Pericia en Atletismo y el feat base, amplía ese límite a tres.</p>`
     : "";
   return `<p><em>Lo que cualquiera puede intentar con su ${NOMBRE_CAR[g.car]}. Las que ya están en el Manual se resuelven como en el Manual; las de Ecos se suman sin quitar nada. Las CD salen de tus números.</em></p>
-${notaTitan}
+${notaColoso}
 <ul>${g.acciones.filter(a => a.id !== "plan").map(a => `<li><strong>${esc(a.nombre)}</strong> <small>(${esc(resumenAccion(a, g.car))})</small>. ${esc(textoAccion(a, tamanoManiobra))}</li>`).join("")}</ul>`;
 }
 
 /**
- * Valida solo las maniobras cubiertas por Titan Wrestler. Las demás acciones conservan
- * su resolución original y la regla base de tamaño que ya tengan.
+ * Presa de coloso solo amplía maniobras D&D: Presa (Grapple) y las dos opciones
+ * de Empujón (derribar/apartar). Zancadilla y Desarmar no reciben este beneficio.
  */
-const MANIOBRAS_TITAN = new Set(["presa", "derribar", "apartar", "zancadilla", "desarmar"]);
+const MANIOBRAS_COLOSO = new Set(["presa", "derribar", "apartar"]);
 export function objetivoCumpleTamanoManiobra(actor, objetivo, accionId) {
-  return !MANIOBRAS_TITAN.has(accionId) || puedeManiobrarPorTamano(actor, objetivo);
+  if (!MANIOBRAS_COLOSO.has(accionId)) return true;
+  return puedeManiobrarPorTamano(actor, objetivo, accionId === "presa" ? "grapple" : "shove");
 }
 
 function validarTamanoEnUso(activity) {
   const marca = activity?.item?.flags?.[MOD]?.accionComun;
   if (!marca) return;
   const accion = ACCIONES_PLANAS.find(a => a.nombre === activity.name);
-  if (!accion || !MANIOBRAS_TITAN.has(accion.id)) return;
+  if (!accion || !MANIOBRAS_COLOSO.has(accion.id)) return;
   const objetivos = Array.from(game.user?.targets ?? []);
   if (objetivos.length !== 1) return;
   const objetivo = objetivos[0]?.actor;
@@ -302,8 +303,8 @@ function validarTamanoEnUso(activity) {
   const limite = limiteCategoriasTamanoManiobra(activity.actor);
   const cantidad = limite === 1 ? "una categoría" : limite === 2 ? "dos categorías" : "tres categorías";
   const motivo = limite > 1
-    ? `Luchador titánico permite hasta ${cantidad} mayor(es) con tu Atletismo actual.`
-    : "Sin Luchador titánico y Atletismo entrenado, el límite base es una categoría de tamaño mayor.";
+    ? `Presa de coloso permite hasta ${cantidad} mayor(es) con tu Atletismo actual; Dominio de colosos amplía el límite a tres.`
+    : "Sin Presa de coloso, el límite base de D&D es una categoría de tamaño mayor.";
   ui.notifications.warn(`No puedes usar ${accion.nombre} contra una criatura de ese tamaño. ${motivo}`);
   return false;
 }
