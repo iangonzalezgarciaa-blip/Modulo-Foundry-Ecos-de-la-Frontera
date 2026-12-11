@@ -65,7 +65,7 @@ No se cambian efectos, costes, frecuencia, duración ni canon en esta pasada. La
 
 - **Eco de la cosechada.** La sangre conserva el eco de una diosa cosechada y podría volver a cantar con sus juramentados. Es un disparador de campaña y no concede por sí solo un conjuro, invocación o resurrección.
 
-## Ashka · Legado de la Sangre de vendaval · 11/11 manuales
+## Ashka · Legado de la Sangre de vendaval · 10/11 manuales, 1 automático
 
 ### Marca
 
@@ -87,13 +87,13 @@ No se cambian efectos, costes, frecuencia, duración ni canon en esta pasada. La
 
 - **Ojos de pájaro.** El portador ve por los ojos de un ave a 1,5 km. Falta si debe ser un ave aliada/visible, si la distancia se mide entre ave y portador, si se comparte también oído, cuánto dura la conexión y qué ocurre si el ave se aleja o queda incapacitada. No se vincula automáticamente a cualquier ave del mapa.
 - **Bandada.** Una vez por Descanso Corto, una bandada ciega a criaturas en 6 m con salvación de CON durante un asalto. Faltan acción, radio exacto, si se elige un conjunto de objetivos, si los aliados pueden excluirse y si la bandada ocupa o bloquea espacios. La condición Cegado debe aplicarse solo a quienes fallen la salvación.
-- **Alas.** Concede velocidad de vuelo igual a la velocidad caminando. Es candidata a automatización de movimiento, pero antes hay que comprobar cómo se calcula la velocidad de vuelo cuando la velocidad caminando cambia por efectos, cargas o condiciones, y si el beneficio es permanente o depende de mantener el legado activo. No añade vuelo estacionario, hover, armadura de vuelo ni otras capacidades que el texto no menciona.
+- **Alas (Ashka).** Concede vuelo igual a la velocidad de caminar mediante referencia dinámica de la hoja en dnd5e 5.x y 6.x. El efecto utiliza Upgrade para no reducir una velocidad de vuelo mayor de otra fuente. Requiere Aves III (`legado-ashka-3-3`), nivel 13, sangre Plena, los dos escalones anteriores y concesión del DM. No añade vuelo estacionario ni hover.
 
 ### Destino
 
 - **La voz que queda.** El personaje forma parte de la última voz de una diosa cosechada; reunirla quizá permita que el viento vuelva a hablar. Es un hito narrativo de campaña, no un efecto automático ni una invocación.
 
-## Varro · Legado de la Sangre de hueso · 11/11 manuales
+## Varro · Legado de la Sangre de hueso · 10/11 manuales, 1 automático
 
 ### Marca
 
@@ -101,7 +101,7 @@ No se cambian efectos, costes, frecuencia, duración ni canon en esta pasada. La
 
 ### Rama Oficio
 
-- **Manos de aprendiz.** Concede competencia con todas las herramientas de artesano. Hay que acotar la categoría: herramientas de artesano no son automáticamente instrumentos musicales, vehículos ni juegos. Una implementación futura debe conceder competencia en el conjunto exacto reconocido por dnd5e y retirar el beneficio al quitar la dote, sin alterar competencias de otros orígenes.
+- **Manos de aprendiz (Varro).** Concede competencia normal con las 17 herramientas de artesano de dnd5e. No concede pericia, instrumentos musicales, vehículos ni juegos. Upgrade conserva una competencia o pericia superior que provenga de otra fuente; el efecto se retira cuando la dote deja de estar activa.
 - **Obra maestra.** Una vez por semana mejora un arma o armadura en +1 hasta el próximo Descanso Largo. El texto mezcla un límite semanal con una duración hasta el siguiente Descanso Largo y no especifica si +1 significa ataque/daño de arma o CA de armadura, si el objeto debe ser no mágico, si el bono se acumula con mejoras existentes, ni cómo se elige/retira el objeto. No se crea una mejora de objeto hasta que estén fijados esos límites.
 - **Primer aprendiz.** Las técnicas de Sello cuestan 1 Verbe menos y duran el doble. Falta establecer coste mínimo, qué se considera técnica de Sello (rama, etiqueta, escuela o acceso), si afecta a costes de mantenimiento y a duraciones instantáneas/permanentes, y cómo interactúa con descuentos de otras fuentes. No se multiplica una duración sin límite.
 
@@ -124,8 +124,8 @@ No se cambian efectos, costes, frecuencia, duración ni canon en esta pasada. La
 ## Resultado del bloque 02
 
 - **44/44 beneficios revisados**: las 4 Marcas, 36 escalones de rama y 4 Destinos tienen una observación concreta de reglas o una clasificación narrativa.
-- **42/44 permanecen manuales, 1/44 es automática y 1/44 es parcialmente automática.** «Un latido antes» (Orun) sigue aplicándose en la iniciativa desde el hook de dnd5e; «Frío que canta» (Nerys) aplica únicamente resistencia al frío como pasivo, mientras su facultad sensorial permanece narrativa.
-- Candidatos pendientes de implementación parcial: **Alas** (velocidad de vuelo igual a caminar) y **Manos de aprendiz** (competencia en herramientas de artesano). Antes de automatizarlos se deben resolver sus fuentes dinámicas y las reglas de no sustitución de otros beneficios.
+- **40/44 permanecen manuales, 3/44 son automáticas y 1/44 es parcialmente automática.** «Un latido antes» (Orun), «Alas» (Ashka) y «Manos de aprendiz» (Varro) se aplican solo mientras sus requisitos de sangre, fuerza, nivel, escalón previo y concesión del DM estén activos. «Frío que canta» (Nerys) automatiza solo la resistencia al frío; su facultad sensorial permanece narrativa.
+- Los otros dones de estos cuatro árboles siguen siendo manuales cuando requieren interpretación sensorial, narrativa o decisiones del DM sobre alcance, objetivos y límites aún no definidos.
 - Los restantes efectos requieren decisiones expresas sobre alcance, activación, objetivos, tiradas, duración, stacking o consecuencias. No se han inventado valores ni reducido el poder descrito.
 - Ningún Destino de este bloque debe concederse por alcanzar nivel 17 sin la intervención narrativa del DM.
 
