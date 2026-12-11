@@ -4683,10 +4683,32 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
   #inicio() {
     const a = this.actor, e = estado(a), tecnicas = itemsTecnica(a).length;
     const paso = pasoInicial({ naturalezas: [...natsDe(a)], principal: e.principal, tecnicas, natOculta: modoNaturaleza(e) !== "visible" });
+    const talentos = normalizarTalentos(e.talentos ?? {}, D.ramas ?? []);
+    const talentosHTML = `<section class="ev-talentospanel"><h3>Tu talento innato en las ramas</h3>
+      <div class="ev-talentos-grid">${D.ramas.map(r => {
+        const v = talentoDeRama(talentos, r.id);
+        const etiqueta = v === 0 ? "Bloqueada" : v === 20 ? "Excepcional" : v === TALENTO_NEUTRO ? "Corriente" : v >= 15 ? "Alto" : v <= 5 ? "Bajo" : "Innato";
+        return `<div class="ev-talento ${v === 0 ? "bloqueado" : ""}"><b>${escH(r.nombre)}</b><span>${v}/20 · ${etiqueta}</span></div>`;
+      }).join("")}</div>
+      <p class="ecos-nota">El resultado se determina al despertar con un d20 por rama, incluso las que están cerradas. Un 1 natural da talento 0 y bloquea esa rama; 10 es el valor corriente y 20 el máximo.</p></section>`;
+    const recordatorioMaestro = `<details class="ev-recordatorio-maestro" open><summary><b>Lo que tu maestro te enseñó: guía rápida del Verbe</b></summary>
+      <p><b>Shinobi:</b> una persona formada en las artes de combate, movimiento, percepción, infiltración y control. Es una formación, no una rama del Verbe.</p>
+      <p><b>Ningyō:</b> en esta ambientación, el término se usa para las marionetas o cuerpos artificiales. El manejo de un ningyō es una disciplina/equipo de combate; no es una rama adicional ni equivale al Verbe del usuario.</p>
+      <p><b>Verbe:</b> la energía interna que canalizas para realizar técnicas. La barra representa tu reserva disponible; usar técnicas la consume y la recuperación es lenta. <b>Trazos</b> son puntos de aprendizaje: se pagan una vez para aprender técnicas, rangos y dotes.</p>
+      <p><b>Control del Verbe:</b> mide tu capacidad para dirigir esa energía. Interviene en las pruebas de aprendizaje, entrenamiento y choques. Tu característica principal del Verbe sirve para calcular sus ataques y dificultades, pero no sustituye los atributos físicos que use una técnica de Cuerpo.</p>
+      <p><b>Nivel, grado y rango:</b> el nivel pertenece al personaje; el grado mide la potencia de una técnica; el rango mide cuánto has entrenado una rama y hasta qué grado puedes aprender en ella. <b>Talento</b> es tu aptitud innata de 0 a 20 para cada rama: influye en el esfuerzo de aprendizaje y desarrollo, pero no abre por sí solo una rama de acceso especial.</p>
+      <p><b>Naturaleza:</b> afinidad elemental como Fuego, Agua, Viento, Tierra o Rayo; no es una rama. <b>Sangre o linaje:</b> herencia que puede conceder técnicas y dones propios. <b>Mirada:</b> poder ligado al despertar de un ojo. <b>Pacto:</b> vínculo formal con otra entidad. <b>Vasija:</b> relación con un huésped o bestia vinculada.</p>
+      <p><b>Las ramas:</b> ${D.ramas.map(r => {
+        const rol = ROLES_RAMA[r.id]?.[1] ?? r.nombre;
+        const desc = ROLES_RAMA[r.id]?.[2] ?? "Una especialidad concreta del Verbe.";
+        return `<b>${escH(r.nombre)}:</b> ${escH(desc)}`;
+      }).join(" ")}</p>
+      <p><b>Acciones:</b> las acciones y reacciones del Verbe se contabilizan aparte de las acciones y reacciones normales de D&amp;D. Mira siempre el tiempo de activación, el coste y el efecto de la técnica; elegirla no la ejecuta automáticamente.</p>
+    </details>`;
     const titulos = ["", "¿Qué elemento responde a ti?", "¿Cómo quieres usar tu poder?", "Aprende tu primera técnica", "Ya puedes entrar en acción"];
     let contenido;
     if (paso === 1) contenido = `<p>Elige el primer elemento que manejará tu personaje. Aquí «naturaleza» significa elemento. Funciona con cualquier especialidad y no te enseña técnicas por sí solo. Verás una confirmación antes de guardarlo.</p><div class="ev-elecciones">${Object.entries(NATS).map(([n, nombre]) => `<button type="button" class="ev-eleccion ${n}" data-action="elegir" data-campo="nat" data-valor="${n}"><span class="ev-elemento" aria-hidden="true">${({ fuego: "✦", agua: "≈", viento: "≋", tierra: "◆", rayo: "ϟ" })[n]}</span><strong>${nombre}</strong><small>${escH(ESTADOS[ESTADO_NAT[n][0]].texto)}</small><span>Elegir ${nombre} →</span></button>`).join("")}</div>`;
-    else if (paso === 2) contenido = `<p>Tu especialidad se llama <b>rama principal</b>. Empiezas con el rango Entrenado sin gastar Trazos. Este rango amplía qué técnicas puedes aprender; las técnicas se compran por separado.</p>\n      ${ramasOcultasHTML(escH)}\n      <div class="ev-elecciones ramas">${ramasLibres().map(([id, nombre]) => {
+    else if (paso === 2) contenido = `<p>Tu especialidad se llama <b>rama principal</b>. Empiezas con el rango Entrenado sin gastar Trazos. Este rango amplía qué técnicas puedes aprender; las técnicas se compran por separado.</p>\n      ${ramasOcultasHTML(escH)}\n      <div class="ev-elecciones ramas">${ramasLibres().filter(([id]) => talentoDeRama(talentos, id) > 0).map(([id, nombre]) => {
       const [icon, rol, desc] = ROLES_RAMA[id] ?? ["sparkles", nombre, "Explora sus técnicas."];
       return `<button type="button" class="ev-eleccion" data-action="elegir" data-campo="principal" data-valor="${id}"><i class="fa-solid fa-${icon}" aria-hidden="true"></i><strong>${nombre}</strong><b>${rol}</b><small>${desc}</small><span>Elegir ${nombre} →</span></button>`;
     }).join("")}</div>`;
@@ -4699,7 +4721,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
         <p><button type="button" data-action="pestana" data-p="tienda">Explorar todas las técnicas</button> <small>Puedes guardar Trazos para más adelante.</small></p>`;
     } else contenido = `<p>Conoces <b>${tecnicas} ${tecnicas === 1 ? "técnica" : "técnicas"}</b>. Abre tu repertorio, elige qué hacer y usa el botón de la técnica.</p><div class="ev-acciones"><button type="button" class="ev-principal" data-action="pestana" data-p="jugar"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Usar mis técnicas</button><button type="button" data-action="pestana" data-p="tienda">Aprender algo nuevo</button></div>
       <div class="ev-mini-pasos"><span><b>1</b> Marca el objetivo, si hace falta</span><span><b>2</b> Pulsa «Usar técnica»</span><span><b>3</b> Confirma el uso y resuelve la tirada</span></div><p class="ev-nota">El gasto se comprueba al confirmar el uso. La posición, la visibilidad y los efectos narrativos se resuelven con el DM.</p>`;
-    return `${avisosJugadorHTML(a)}${progresoHTML(paso)}<section class="ev-bienvenida"><span class="ev-kicker">${paso < 4 ? `TU SIGUIENTE PASO · ${paso} DE 3` : "TU REPERTORIO ESTÁ PREPARADO"}</span><h2>${titulos[paso]}</h2>${contenido}</section>`;
+    return `${avisosJugadorHTML(a)}${progresoHTML(paso)}${talentosHTML}<section class="ev-bienvenida"><span class="ev-kicker">${paso < 4 ? `TU SIGUIENTE PASO · ${paso} DE 3` : "TU REPERTORIO ESTÁ PREPARADO"}</span><h2>${titulos[paso]}</h2>${contenido}</section>${recordatorioMaestro}`;
   }
 
   #jugar() {
