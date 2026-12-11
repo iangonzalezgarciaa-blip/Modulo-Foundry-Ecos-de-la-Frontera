@@ -33,11 +33,25 @@ test('las equivalencias enlazan las técnicas existentes y no crean clones con o
 });
 
 test('el inventario tiene 32 Kekkei Genkai distintas, una Tōta y nueve Mōra separadas',()=>{
+  const idsGenkaiEsperados = [
+    'futton','byakugan','shoton','meiton','bakuton','iburi','hyoton','jogan',
+    'jugo','ketsuryugan','kokugan','kurama','yoton','jiton','mangekyo','deiton',
+    'ranmaru','rinha','rinnegan','ryuzetsu','sakonu','shakuton','senrigan',
+    'sharingan','shikotsumyaku','koton','ranton','swift','tensigan','taifuton',
+    'mokuton','yanaru'
+  ];
+  assert.deepEqual(KEKKEI_GENKAI.map(x=>x.id).sort(),idsGenkaiEsperados.sort());
   assert.equal(KEKKEI_GENKAI.length,32);
   assert.equal(new Set(KEKKEI_GENKAI.map(x=>x.id)).size,32);
   assert.equal(KEKKEI_TOTA.length,1);
   assert.equal(KEKKEI_TOTA[0].id,'jinton');
   assert.deepEqual(KEKKEI_TOTA[0].naturalezas,['tierra','viento','fuego']);
+  const idsMoraEsperados = [
+    'all-killing-ash-bones','amenominaka','divine-deep-forest-emergence',
+    'eighty-gods-vacuum-attack','expansive-truthseeker-orb','infinite-tsukuyomi',
+    'rabbit-hair-needle','rinne-sharingan','yomotsu-hirasaka'
+  ];
+  assert.deepEqual(KEKKEI_MORA_RELACIONADA.map(x=>x.id).sort(),idsMoraEsperados.sort());
   assert.equal(KEKKEI_MORA_RELACIONADA.length,9);
   assert.equal(K.genkai.length,32);
   assert.equal(K.touta.length,1);
