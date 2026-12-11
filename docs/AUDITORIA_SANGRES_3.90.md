@@ -137,3 +137,29 @@ Alcance: **Maethra, Ikkra, Thalos e Ignis** (44 dones: cuatro Marcas, doce benef
 - **Heredero de la llama:** hito de historia; no concede automáticamente una criatura aliada ni un poder de combate.
 
 **Resultado del bloque:** no se modifican los 40 beneficios de mesa de Maethra, Ikkra e Ignis ni los siete beneficios manuales de Thalos sin una resolución de reglas aprobada. Las únicas modificaciones de efecto en este bloque son de redacción para que Presión describa la selección de objetivo que el código ya realiza. La prueba añadida garantiza que todos los sublinajes que cada árbol declara (por ejemplo, Cristal en Ikkra) pueden comprar sus once dones con sangre suficiente y permiso del DM.
+
+
+## Verificación estructural y de herencias · 3.92.34
+
+La verificación automatizada de este corte comprueba **21 árboles y 231 beneficios de legado** (11 por árbol: Marca, nueve escalones y Destino). El total de 231 se refiere a los beneficios de los árboles; el resumen del expansor suma además las dos dotes de enseñanza del Verbe, por lo que su mensaje global muestra 233.
+
+La prueba nueva verifica:
+- IDs únicos y la existencia de las 21 raíces, sus Marcas y Destinos.
+- Tres ramas por árbol, con escalones de nivel 3/7/13, fuerzas Débil/Media/Plena y costes 2/3/4 Trazos.
+- Cada escalón exige el anterior de su propia rama; el Destino exige nivel 17, fuerza Plena y un tercer escalón de cualquiera de las tres ramas. Todos los dones siguen siendo concedidos por el DM.
+- La clasificación de automatización coincide con las rutas verificadas: **227 en la mesa, 3 automáticas y 1 de uso activo**.
+- La familia que corresponde a cada raíz se transmite a todos sus sublinajes declarados; con fuerza «Sin sangre» no se hereda.
+
+La prueba de integración de «Dos océanos» usa ahora `forma-burbuja-transporte`, «Burbuja del viajero», una técnica real del catálogo que declara Agua y Concentración. Ya no cambia manualmente la naturaleza de una técnica ajena para simular el caso.
+
+Se precisa la frase de **Presión** para que coincida con el hook probado: se activa durante el turno propio en combate, sobre la primera criatura a la que la técnica de Agua cause daño, solo una por turno y nunca si no hubo daño. No se altera el efecto ni se añade una excepción nueva.
+
+Esta verificación estructural no convierte los 227 beneficios manuales en automatizaciones. Las descripciones y decisiones abiertas por legado en el bloque mecánico siguen siendo las recogidas en esta auditoría.
+
+## Validación al cambiar de linaje · 3.92.34
+
+La revisión de runtime detectó que algunas rutas consultaban la lista bruta de dotes guardadas, en vez de la lista que sigue cumpliendo sus requisitos actuales. Esto podía dejar activa una excepción de Thalos después de que el DM sustituyera la sangre del personaje.
+
+La corrección no borra compras ni decisiones anteriores: las dotes de la sangre anterior permanecen registradas en la ficha. Sin embargo, las rutas de ruptura (Marea que sube y Presión) reciben ahora la lista validada por `dotesActivas`, y el permiso de Concentración de Dos océanos comprueba `doteActiva`, incluyendo sangre, fuerza mínima y prerrequisitos de la rama. Al cambiar de linaje, sus efectos dejan de aplicarse; no reaparecen hasta que la ficha vuelva a cumplir los requisitos. La prueba de integración cambia un personaje de Thalos a Ikkra y verifica que ya no pueda sostener una segunda Concentración de Agua de grado alto ni gastar Verbe en el intento.
+
+Este comportamiento conserva la dote aprendida como registro histórico y evita otorgar simultáneamente beneficios incompatibles. No se confiscan Trazos ni se elimina una dote de la hoja por un cambio narrativo del DM.

@@ -15,6 +15,26 @@
 import { sistema } from "./sistema/index.js";
 
 const MOD = "ecos-frontera";
+let fuenteDotesActivas = null;
+
+/** Recibe desde la capa Verbe la lista filtrada por sangre, fuerza y prerrequisitos. */
+export function configurarProveedorDotesActivas(proveedor) {
+  fuenteDotesActivas = typeof proveedor === "function" ? proveedor : null;
+}
+
+/** Si Verbe ya está inicializado, jamás usa dotes hereditarias obsoletas del estado bruto. */
+export function dotesDe(actor) {
+  if (fuenteDotesActivas) {
+    try {
+      const activas = fuenteDotesActivas(actor);
+      return Array.isArray(activas) ? activas : [];
+    } catch (error) {
+      console.error(`${MOD} | no se pudieron validar las dotes activas`, error);
+      return [];
+    }
+  }
+  return actor?.getFlag?.(MOD, "verbe")?.dotes ?? actor?.flags?.[MOD]?.verbe?.dotes ?? [];
+}
 export const BRECHA = "ecosBrecha", GRIETA = "ecosGrieta", QUEBRADO = "ecosQuebrado";
 export const TOPE_RUPTURA = 3;
 const S = "systems/dnd5e/icons/svg/";
@@ -394,7 +414,7 @@ export function reservarPresionThalos({ actor, dotes = [], naturaleza = null, ha
   return true;
 }
 
-const dotesDe = actor => actor?.getFlag?.(MOD, "verbe")?.dotes ?? actor?.flags?.[MOD]?.verbe?.dotes ?? [];
+
 const autorDe = options => { const m = options?.originatingMessage; return m?.getAssociatedActor?.() ?? (m?.speaker?.actor ? game.actors?.get(m.speaker.actor) : null); };
 
 function prepararSinergias(actor, damages, options) {

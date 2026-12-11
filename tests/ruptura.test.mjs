@@ -1,9 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { tramoVD, bonoDefensa, bonoDefensaNPC, defensaSugerida, defensaDe, defensasActivasDe, fichaPuedeTenerDefensas, npcPuedeTenerDefensas, efectosDefensaNPC, efectoDefensa, efectoBrechaManual, efectoRuptura, brechaSeProlonga, cabeRuptura, ESTADOS_RUPTURA, BRECHA, GRIETA, QUEBRADO, claveTurnoPresion, puedePresionThalos, reservarPresionThalos, aplicarPresionThalos } from '../scripts/ruptura.js';
+import { tramoVD, bonoDefensa, bonoDefensaNPC, defensaSugerida, defensaDe, defensasActivasDe, fichaPuedeTenerDefensas, npcPuedeTenerDefensas, efectosDefensaNPC, efectoDefensa, efectoBrechaManual, efectoRuptura, brechaSeProlonga, cabeRuptura, ESTADOS_RUPTURA, BRECHA, GRIETA, QUEBRADO, claveTurnoPresion, puedePresionThalos, reservarPresionThalos, aplicarPresionThalos, configurarProveedorDotesActivas, dotesDe } from '../scripts/ruptura.js';
 import { pideDefensa, esAccionBasica, textoAmenaza, seSalva } from '../scripts/defensa-pedida.js';
 import { ACCIONES_PLANAS, datosRasgosComunes } from '../scripts/acciones-comunes.js';
 
+test('ruptura consume la lista de dotes activas, no las dotes hereditarias brutas de la ficha', () => {
+  const actor={flags:{'ecos-frontera':{verbe:{dotes:['legado-thalos-1-1','legado-thalos-2-2','dote-comun']}}}};
+  configurarProveedorDotesActivas(()=>['dote-comun']);
+  assert.deepEqual(dotesDe(actor),['dote-comun']);
+  configurarProveedorDotesActivas(null);
+  assert.deepEqual(dotesDe(actor),['legado-thalos-1-1','legado-thalos-2-2','dote-comun'],'sin proveedor conserva el modo aislado de las pruebas puras');
+});
 test('3.90 · Presión solo puede activarse una vez en el turno del usuario y con Agua', async () => {
   const combate = {
     id: 'combate-presion',

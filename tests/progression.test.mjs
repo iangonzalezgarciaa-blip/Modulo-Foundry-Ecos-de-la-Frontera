@@ -107,13 +107,51 @@ test('Dos océanos permite una segunda concentración de grado alto solo si amba
   assert.equal(validarConcentraciones({existentes:agua,grado:9,nivel:16,doble:true,dobleSinLimite:true}).ok,true,'no aplica el tope de Dos hilos');
   assert.equal(validarConcentraciones({existentes:[...agua,{id:'otro',grado:2,nat:'agua'}],grado:9,nivel:20,doble:true,dobleSinLimite:true}).ok,false,'nunca permite una tercera concentración');
 });
-test('Dos océanos aplica en el consumo nativo a dos técnicas de Agua',()=>{
-  const a=actor(16,{dotes:[...todas,'legado-thalos-1-3'],tradiciones:['sabio-sapo']});
-  const anterior=agregar(a,'quietud-modo-sapo');anterior.getFlag('ecos-frontera','verbe').nat='agua';
-  const actual=agregar(a,'quietud-modo-sapo');actual.getFlag('ecos-frontera','verbe').nat='agua';
+test('Dos océanos aplica en el consumo nativo con una técnica real de Agua y Concentración',()=>{
+  const agua=tec('forma-burbuja-transporte');
+  assert.ok(agua,'Burbuja del viajero debe existir en el catálogo');
+  assert.equal(agua.item.flags['ecos-frontera'].verbe.nat,'agua','la naturaleza debe proceder del catálogo, no de un parche de prueba');
+  assert.ok(agua.item.system.properties.includes('concentration'),'la ficha real debe declarar Concentración');
+  const a=actor(16,{linaje:'thalos',fuerza:'plena',dotes:[...todas,'legado-thalos-marca','legado-thalos-1-1','legado-thalos-1-2','legado-thalos-1-3'],tradiciones:['sabio-sapo']});
+  const anterior=agregar(a,'forma-burbuja-transporte');
+  const actual=agregar(a,'forma-burbuja-transporte');
+  assert.equal(anterior.getFlag('ecos-frontera','verbe').nat,'agua');
+  assert.equal(actual.getFlag('ecos-frontera','verbe').nat,'agua');
   a.effects.push(new MockEffect({statuses:['concentrating'],flags:{dnd5e:{item:{id:anterior.id}}}},a));
   const usage={},updates={};
-  assert.notEqual(V.alConsumir({actor:a,item:actual},usage,{},updates),false,'el legado debe autorizar la segunda concentración de Agua');
+  assert.notEqual(V.alConsumir({actor:a,item:actual},usage,{},updates),false,'Dos océanos debe permitir la segunda Concentración de Agua sin falsificar la naturaleza');
+});
+test('Dos océanos se desactiva cuando el DM cambia la sangre del portador',()=>{
+  const a=actor(16,{
+    linaje:'thalos',
+    fuerza:'plena',
+    dotes:[...todas,'legado-thalos-marca','legado-thalos-1-1','legado-thalos-1-2','legado-thalos-1-3'],
+    tradiciones:['sabio-sapo']
+  });
+  assert.ok(V.dotesActivas(a).includes('legado-thalos-1-3'),'el linaje y la cadena completa activan Dos océanos');
+  const anterior=agregar(a,'forma-burbuja-transporte');
+  const actual=agregar(a,'forma-burbuja-transporte');
+  a.effects.push(new MockEffect({statuses:['concentrating'],flags:{dnd5e:{item:{id:anterior.id}}}},a));
+  V.estado(a).linaje='ikkra';
+  assert.equal(V.dotesActivas(a).includes('legado-thalos-1-3'),false,'el cambio de sangre invalida el legado anterior');
+  const antes=V.estado(a).valor,usage={},updates={};
+  assert.equal(V.alConsumir({actor:a,item:actual},usage,{},updates),false,'no conserva una excepción de concentración de la sangre anterior');
+  assert.equal(V.estado(a).valor,antes,'el intento incompatible no cobra Verbe');
+});
+test('una dote hereditaria conservada en el historial se marca inactiva al cambiar de sangre',async()=>{
+  const arbol=['legado-thalos-marca','legado-thalos-1-1','legado-thalos-1-2','legado-thalos-1-3'];
+  const a=actor(16,{linaje:'thalos',fuerza:'plena',dotes:[...todas,...arbol]});
+  await V._prueba.asegurarRasgos(a);
+  const id='legado-thalos-1-3';
+  let item=a.items.find(i=>i.getFlag('ecos-frontera','verbe')?.dote===id);
+  assert.ok(item);
+  assert.doesNotMatch(item.system.description.value,/Legado inactivo/);
+  V.estado(a).linaje='ikkra';
+  await V._prueba.asegurarRasgos(a);
+  item=a.items.find(i=>i.getFlag('ecos-frontera','verbe')?.dote===id);
+  assert.ok(item,'no se elimina la dote histórica');
+  assert.match(item.system.description.value,/Legado inactivo/);
+  assert.ok(V.estado(a).dotes.includes(id),'no se borra la compra del historial');
 });
 test('el consumo nativo rechaza una concentración incompatible y conserva la reserva',async()=>{
   const a=actor(16,{dotes:[...todas,'dos-hilos'],tradiciones:['sabio-sapo']});const it=new MockItem({type:'spell',system:{level:7}},a);a.items.push(it);
