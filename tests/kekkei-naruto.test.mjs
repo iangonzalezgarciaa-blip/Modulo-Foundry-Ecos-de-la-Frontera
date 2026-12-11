@@ -50,7 +50,7 @@ test('cada entrada conserva categoría, procedencia y etiqueta canónica entre p
     const l=linaje(e.lineageId);
     assert.ok(l, e.id+' sin linaje');
     assert.ok(l.alias.includes(e.canon), e.id+' sin etiqueta canónica');
-    assert.match(l.alias, /\([^)]*\)/, e.id+' sin paréntesis');
+    assert.ok(l.alias.includes(`(${e.canon})`), e.id+' sin etiqueta canónica entre paréntesis');
     assert.ok(l.kekkeiGenkaiTags.includes(e.canon), e.id+' sin índice de equivalencia');
     assert.ok(e.tipo && e.medio, e.id+' sin clasificación/procedencia');
     if(e.eyeId) assert.ok(D.miradas.some(m=>m.id===e.eyeId),e.id+' sin Mirada');
