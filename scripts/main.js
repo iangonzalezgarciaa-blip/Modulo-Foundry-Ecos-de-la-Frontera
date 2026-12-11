@@ -1335,9 +1335,9 @@ async function dialogoCurar(sanador) {
     <div class="form-group"><label>Herido</label><select name="paciente">${filas}</select></div>
     <div class="form-group"><label>Habilidad para el tratamiento</label><select name="habilidad">${opcionesHabilidad}</select></div>
     ${habilidades.includes("nat") ? '<label class="ecos-check"><input type="checkbox" name="silvestre"> Entorno silvestre con remedios disponibles (+2 a Naturaleza; lo determina el DM)</label>' : ""}
-    ${kit ? `<label class="ecos-check"><input type="checkbox" name="kit" ${comp ? "" : "checked disabled"}> Usar ${escH(kit.name)} (quedan ${usosRestantes(kit)}${comp ? "" : "; sin competencia en Medicina, hace falta"})</label>` : ""}
+    ${kit ? `<label class="ecos-check"><input type="checkbox" name="kit" ${comp ? "" : "checked disabled"}> Usar ${escH(kit.name)} al elegir Medicina (quedan ${usosRestantes(kit)}${comp ? "; opcional" : "; obligatorio para Medicina sin competencia"})</label>` : ""}
     ${estados}
-    <p class="ecos-nota">Una vez por día por herido (entre un descanso y el siguiente). Medicina natural permite usar Naturaleza en este tratamiento y nada más: no cambia estabilizar, diagnóstico ni otras pruebas de Medicina. Éxito: el día cuenta para Herida No Tratada, Malherido queda tratado y esa noche no empeora. Superar la CD por 5 o más cuenta dos días. Fallo: esa noche tira Constitución. 1 natural: la herida se infecta.</p>
+    <p class="ecos-nota">Una vez por día por herido (entre un descanso y el siguiente). El kit solo se consume si eliges Medicina y corresponde usarlo; al elegir Naturaleza mediante Medicina natural no se gasta una carga. Medicina natural permite usar Naturaleza en este tratamiento y nada más: no cambia estabilizar, diagnóstico ni otras pruebas de Medicina. Éxito: el día cuenta para Herida No Tratada, Malherido queda tratado y esa noche no empeora. Superar la CD por 5 o más cuenta dos días. Fallo: esa noche tira Constitución. 1 natural: la herida se infecta.</p>
   </div>`;
   const r = await DialogV2.wait({
     window: { title: `Curar · ${sanador.name}`, icon: "fa-solid fa-kit-medical" },
