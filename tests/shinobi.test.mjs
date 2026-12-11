@@ -16,7 +16,7 @@ async function usar(a,id,extra={}){
 }
 test('repertorio: conserva 401, añade 353 y más del 90% queda fuera de Forma',()=>{
   const nuevos=D.tecnicas.filter(t=>t.item.flags['ecos-frontera'].verbe.shinobi);
-  assert.equal(D.tecnicas.length,754+(D.divinidad?.nuevas??0)+(D.vida?.nuevas??0)+(D.entrenamiento?.nuevas??0)+(D.contra?.nuevas??0)+(D.cargadas?.nuevas??0)+(D.clones?.tecnicas??0)+(D.formaPura?.nuevas??0)+(D.ruptura?.tecnicas??0)+(D.reglas334?.escapes??0)+9+(D.kekkeiNaruto?.tecnicas??0));assert.equal(nuevos.length,358+(D.kekkeiNaruto?.tecnicas??0));
+  assert.equal(D.tecnicas.length,754+(D.divinidad?.nuevas??0)+(D.vida?.nuevas??0)+(D.entrenamiento?.nuevas??0)+(D.contra?.nuevas??0)+(D.cargadas?.nuevas??0)+(D.clones?.tecnicas??0)+(D.formaPura?.nuevas??0)+(D.ruptura?.tecnicas??0)+(D.reglas334?.escapes??0)+9+(D.kekkeiNaruto?.tecnicas??0)+(D.kekkeiNaruto?.tecnicasLegadas??0));assert.equal(nuevos.length,358+(D.kekkeiNaruto?.tecnicas??0)+(D.kekkeiNaruto?.tecnicasLegadas??0));
   assert.ok(nuevos.filter(t=>t.rama!=='forma').length/nuevos.length>.9);
   assert.deepEqual(validateCatalog(D),[]);
 });
@@ -50,8 +50,8 @@ test('aprender no exige activar el ojo; usar sí exige ojo y etapa efectivos',()
 });
 test('abrir los nuevos ojos no exige tenerlos ya abiertos',async()=>{
   for(const [id,tecnicaId] of [
-    ['orbe','mirada-orbe-abrir'],['carmesi','carmesi-abrir'],['brasa','brasa-abrir'],
-    ['aster','mirada-aster-abrir'],['ikkra','mirada-ikkra-abrir'],
+    ['orbe','mirada-orbe-abrir'],['carmesi','mirada-carmesi-abrir'],['brasa','mirada-brasa-abrir'],
+    ['aster','kg-sharingan-abrir'],['ikkra','kg-byakugan-abrir'],
     ['jogan','kg-jogan-abrir'],['kokugan','kg-kokugan-abrir'],['senrigan','kg-senrigan-abrir']
   ]){
     const a=actor({miradas:{[id]:1},linaje:id,fuerza:'plena'});
@@ -62,7 +62,7 @@ test('abrir los nuevos ojos no exige tenerlos ya abiertos',async()=>{
 test('las técnicas Kekkei Tōta exigen cada naturaleza y el hito de despertar',()=>{
   const t=tec('sangre-jinton-prisma'),m=t.item.flags['ecos-frontera'].verbe;
   const base={estado:{nats:['tierra','viento','fuego'],tradiciones:['jinton'],hitosShinobi:['jinton-maestro']},naturalezas:['tierra','viento','fuego'],familiasSangre:[]};
-  assert.equal(accesoShinobi(m,{...base,naturalezas:['tierra','viento']}).ok,false);
+  assert.equal(accesoShinobi(m,{...base,estado:{...base.estado,nats:['tierra','viento']},naturalezas:['tierra','viento']}).ok,false);
   assert.equal(accesoShinobi(m,{...base,estado:{...base.estado,tradiciones:[]}}).ok,false);
   assert.equal(accesoShinobi(m,{...base,estado:{...base.estado,hitosShinobi:[]}}).ok,false);
   assert.equal(accesoShinobi(m,base).ok,true);
