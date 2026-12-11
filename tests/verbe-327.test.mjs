@@ -123,6 +123,13 @@ test('primera tanda de Novato: las aclaraciones llegan al catálogo sin alterar 
   const D = readCatalog();
   const ids = ['forma-mano','forma-brillo','forma-sustitucion','forma-replica','forma-transformacion','forma-andar','forma-tres-puntas','fuego-brasa','fuego-soplo',
     'fuego-aliento','fuego-humo','agua-chorro','agua-mano','agua-ola','agua-cortina','viento-filo','viento-paso','viento-palmada','viento-pies'];
+  // La expansión del catálogo puede haber ejecutado ya estas aclaraciones; fuerza una entrada antigua de texto sin tocar mecánicas.
+  for (const id of ids) {
+    const t = D.tecnicas.find(x => x.id === id);
+    t.texto = 'texto previo de prueba';
+    if (Object.hasOwn(t, 'textoJ')) t.textoJ = 'texto previo de prueba';
+    if (Object.hasOwn(t, 'e')) t.e = 'texto previo de prueba';
+  }
   const originales = Object.fromEntries(ids.map(id => {
     const t = D.tecnicas.find(x => x.id === id);
     return [id, { g:t.g, trazos:t.trazos, costo:t.costo, item:structuredClone(t.item) }];
@@ -158,6 +165,9 @@ test('primera tanda de Novato: las aclaraciones llegan al catálogo sin alterar 
 test('3.92.18 · Aliento del Verbe III aclara que un modificador cero o negativo no resta curación', () => {
   const original = structuredClone(readCatalog().dotes.find(d => d.id === 'innato-aliento-3'));
   const dote = structuredClone(original);
+  dote.texto = 'texto previo de prueba';
+  if (Object.hasOwn(dote, 'textoJ')) dote.textoJ = 'texto previo de prueba';
+  if (Object.hasOwn(dote, 'e')) dote.e = 'texto previo de prueba';
   const datos = { dotes: [dote] };
   assert.deepEqual(aplicarTextosDotesVerbe(datos), { revisadas: 1 });
   assert.match(dote.texto, /solo si es positivo/i);
