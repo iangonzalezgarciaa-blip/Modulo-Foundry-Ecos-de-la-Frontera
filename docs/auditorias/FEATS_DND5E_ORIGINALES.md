@@ -80,3 +80,8 @@ El catálogo acumulado contiene 34 feats originales: los cuatro de la etapa 1 y 
 El catálogo está versionado en `data/dotes-dnd5e-originales.json`, dentro del repositorio y del paquete del módulo. Foundry debe leer este archivo incluido en el módulo; no se debe pedir al DM que exporte, coloque o suba JSON desde su carpeta local. GitHub Actions valida esquema, identificadores, requisitos, acciones y términos prohibidos. La publicación de una nueva versión en `main` activa el Release de GitHub y el actualizador nativo de Foundry.
 
 Cada etapa se considera lista solo cuando sus feats, integración en la hoja, pruebas y paquete pasan CI. Las etapas 1 y 2 cubren 34 diseños originales; la revisión del inventario completo de feats continúa por etapas.
+
+
+## Etapa 3 · 11-dic-2026
+
+Se incorpora una tanda de 30 feats originales D&D, para un total de 64. Los nuevos prerrequisitos son **Presa de coloso → Dominio de colosos** y **Protocolo antitóxico → Resistencia antitóxica**. Auditoría: [FEATS_DND5E_ETAPA_03.md](./FEATS_DND5E_ETAPA_03.md). Los Items antiguos se conservan para migración reversible.
