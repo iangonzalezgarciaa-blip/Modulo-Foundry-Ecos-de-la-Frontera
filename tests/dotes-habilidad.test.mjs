@@ -69,3 +69,25 @@ test("Impresión de grupo requiere Persuasión entrenada y amplía el tope con p
   assert.equal(limiteImpresionGrupo(actor({ feats: [ID_IMPRESION_GRUPO_PF2E], per: 2 })), 20);
   assert.equal(limiteImpresionGrupo(actor({ feats: [ID_IMPRESION_GRUPO_PF2E], per: 0, med: 2, nat: 2 })), 0);
 });
+
+test("Impresión de grupo limita los objetivos, conserva un único blanco sin la dote y no trunca selecciones excesivas", () => {
+  const actorSinDote = actor();
+  const actorConDote = actor({ feats: [ID_IMPRESION_GRUPO_PF2E], per: 1 });
+  const objetivos = Array.from({ length: 11 }, (_, i) => ({ actor: { id: "npc-" + i } }));
+  const sinDote = planObjetivosImpresionGrupo(actorSinDote, objetivos);
+  assert.equal(sinDote.ok, true);
+  assert.equal(sinDote.usaGrupo, false);
+  assert.equal(sinDote.objetivos.length, 1);
+  const dos = planObjetivosImpresionGrupo(actorConDote, objetivos.slice(0, 2));
+  assert.equal(dos.ok, true);
+  assert.equal(dos.usaGrupo, true);
+  assert.equal(dos.objetivos.length, 2);
+  const excesivo = planObjetivosImpresionGrupo(actorConDote, objetivos);
+  assert.deepEqual({ ok: excesivo.ok, motivo: excesivo.motivo, limite: excesivo.limite }, {
+    ok: false, motivo: "supera_limite", limite: 10
+  });
+  const expertise = actor({ feats: [ID_IMPRESION_GRUPO_PF2E], per: 2 });
+  assert.equal(planObjetivosImpresionGrupo(expertise, objetivos.concat(
+    Array.from({ length: 9 }, (_, i) => ({ actor: { id: "npc-extra-" + i } }))
+  )).objetivos.length, 20);
+});
