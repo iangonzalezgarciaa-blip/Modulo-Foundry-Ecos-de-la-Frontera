@@ -377,6 +377,8 @@ test("el selector muestra cada clase, nivel y resultado guardado individualmente
   assert.match(options.content, /Mago · nivel 2 · d6 · resultado actual 2/);
   assert.match(options.content, /data-ecos-hp-reroll-choice/);
   assert.match(options.content, /data-ecos-hp-reroll-soul/);
+  assert.doesNotMatch(options.content, /data-ecos-hp-reroll-soul checked/,
+    "la casilla debe empezar desmarcada; el jugador autoriza el coste expresamente");
   assert.match(options.content, /Gastar 1 Moneda Antigua/);
   assert.match(options.content, /data-ecos-hp-reroll-apply/);
   assert.doesNotMatch(options.content, /ecos-hp-manual-edit/, "el jugador no ve el editor del DM");
