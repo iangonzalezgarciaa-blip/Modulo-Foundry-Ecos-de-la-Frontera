@@ -12,6 +12,12 @@ import { asegurarHerenciaSenju } from '../scripts/linajes-shinobi.js';
 import { construirShinobi } from './build-shinobi.mjs';
 import { readCatalog,writeCatalog,validateCatalog } from './catalog.mjs';
 const D=readCatalog(), reparaciones=[];
+// Migración: se retiran las dos aperturas paralelas añadidas por la integración inicial.
+// Los IDs persistentes de Aster e Ikkra son las fichas canónicas; no duplicar actividades.
+const aperturasDuplicadas = new Set(['kg-sharingan-abrir','kg-byakugan-abrir']);
+const totalAntesAperturas = D.tecnicas.length;
+D.tecnicas = D.tecnicas.filter(t => !aperturasDuplicadas.has(t.id));
+if (D.tecnicas.length !== totalAntesAperturas) reparaciones.push('aperturas Kekkei duplicadas migradas a Aster/Ikkra');
 asegurarHerenciaSenju(D);
 const nuevoRama=(id,nombre,escuela,usa,jugador)=>{if(!D.ramas.some(r=>r.id===id))D.ramas.push({id,nombre,escuela,usa,lead:jugador,jugador});};
 nuevoRama('umbral','Umbral','vum','verbe','Espacio-tiempo: marcas, traslado e intercambio. Una marca y un destino seguro importan tanto como la energía. No crea copias ni dominios infinitos.');
