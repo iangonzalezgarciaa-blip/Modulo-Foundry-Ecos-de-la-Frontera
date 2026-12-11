@@ -58,7 +58,8 @@ import { configurarAtaque, configurarSalvacion, despuesAtaque, normalizarHielo,
   revisarEstados, consumirMetal, metrosEnHoja } from "./verbe-effects.js";
 import { pasoInicial, progresoHTML, estadoUsoHTML, tarjetaHTML, avisosJugadorHTML, ROLES_RAMA } from "./verbe-ui.js";
 import { FAMILIAS, esFamilia, familiaDeSangre, marcarFamilias, familiaDeTecnica, aPiesTexto, textosAPies, piesAMetros, planEstudio, practicar, naturalezaPorDado,
-  reservaPorCon, recuperacionLargaCon, golpeDeTexto, dadosGolpe, armaSirve, diasParaLlenar, gastoVerbe, economiaVerbe, TIEMPOS_EXPLICADOS, agregarReaccionesRango01, auditarTecnicasGrado01 } from "./verbe-327.js";
+  reservaPorCon, recuperacionLargaCon, golpeDeTexto, dadosGolpe, armaSirve, diasParaLlenar, gastoVerbe, economiaVerbe, TIEMPOS_EXPLICADOS, agregarReaccionesRango01, auditarTecnicasGrado01,
+  TALENTO_NEUTRO, normalizarTalentos, talentoDesdeD20, talentoDeRama, ajustarPlanPorTalento, caracteristicaTecnicaCuerpo } from "./verbe-327.js";
 
 const MOD = "ecos-frontera";
 const F = "verbe";
@@ -776,6 +777,8 @@ export function trazos(actor) {
 /** Ramas que piden algo para tener siquiera el Novato. */
 export function ramaAbierta(actor, rama) {
   const e = estado(actor) ?? {};
+  // El talento 0 bloquea el desarrollo de una rama aunque ya cumpla su requisito narrativo.
+  if (talentoDeRama(e.talentos, rama) === 0) return false;
   if ((e.abiertas ?? []).includes(rama)) return true;
   if (rama === "pulso") return doteCumpleRequisitosSinRamas(actor, "control-fino");
   if (rama === "mirada") return Object.values(e.miradas ?? {}).some(v => Number(v) > 0);
@@ -811,10 +814,13 @@ export function abrirRama(actor, rama) { return serializarActor(actor, async () 
   const pe = permisoEtapa(e, { rama, grado: 0, ramasDeTecnicas: itemsTecnica(actor).map(i => i.getFlag(MOD, F)?.rama) });
   if (!pe.ok) return rechazar(pe.motivo, "warn");
   if (trazos(actor).libres < PLAN_RAMA.trazos) return rechazar(`Abrir una rama cuesta ${PLAN_RAMA.trazos} Trazos.`, "warn");
+  const talento = talentoDeRama(e.talentos, rama);
+  if (talento === 0) return rechazar(`Tu talento innato en ${r.nombre} es 0: no puedes desarrollar esta rama.`, "warn");
+  const plan = ajustarPlanPorTalento(PLAN_RAMA, talento);
   const texto = `Empieza a entrenar para abrir la rama ${r.nombre} (${PLAN_RAMA.trazos} Trazos)`;
-  await guardar(actor, { gastados: (Number(e.gastados) || 0) + PLAN_RAMA.trazos, entrenosDote: { [id]: { id, nombre: `Abrir la rama ${r.nombre}`, rama, ...PLAN_RAMA, progreso: 0, intentos: 0, desde: Number(game.time?.worldTime) || 0 } },
-    historial: hist(e, texto), compras: compra(e, "rama", { rama }, PLAN_RAMA.trazos, texto) });
-  aLaMesa(actor, "✦ Abre una rama", `<p>${escH(actor.name)} paga ${PLAN_RAMA.trazos} Trazos y empieza a entrenar para abrir <b>${escH(r.nombre)}</b>: 2 días buenos, Control del Verbe CD 13. Un 20 natural la abre al instante.</p>`);
+  await guardar(actor, { gastados: (Number(e.gastados) || 0) + PLAN_RAMA.trazos, entrenosDote: { [id]: { id, nombre: `Abrir la rama ${r.nombre}`, rama, ...plan, trazos: PLAN_RAMA.trazos, talento, progreso: 0, intentos: 0, desde: Number(game.time?.worldTime) || 0 } },
+    historial: hist(e, texto), compras: compra(e, "rama", { rama, talento }, PLAN_RAMA.trazos, texto) });
+  aLaMesa(actor, "✦ Abre una rama", `<p>${escH(actor.name)} paga ${PLAN_RAMA.trazos} Trazos y empieza a entrenar para abrir <b>${escH(r.nombre)}</b>: ${plan.exitos} día(s) bueno(s), Control del Verbe CD ${plan.cd}. Talento innato: ${talento}/20. Un 20 natural en la práctica la abre al instante.</p>`);
   refrescarPanel(actor.id);
   return true;
 }); }
@@ -1015,6 +1021,7 @@ export function requisitos(actor, tec) {
   if (tec.soloDM && !dm()) return { ok: false, motivo: "La da el DM." };
   if (tec.g > gradoMax(actor)) return { ok: false, motivo: `Pide nivel ${nivelParaGrado(tec.g)}.` };
   if (!ramaAbierta(actor, tec.rama)) {
+    if (talentoDeRama(estado(actor)?.talentos, tec.rama) === 0) return { ok: false, motivo: `Tu talento innato en ${nombreRama(tec.rama)} es 0: no puedes aprender ni desarrollar técnicas de esta rama.` };
     const por = { pulso: "la dote Control fino del Verbe", mirada: "una Mirada", sangre: "una herencia", pacto: "un pacto" }[tec.rama] ?? "que el DM la abra";
     return { ok: false, motivo: `La rama ${nombreRama(tec.rama)} pide ${por}.` };
   }
@@ -1056,8 +1063,9 @@ export function requisitos(actor, tec) {
   return { ok: true, probar, pideDM };
 }
 
-export function habilidadTecnica(actor, meta) {
+export function habilidadTecnica(actor, meta, tec = null) {
   const e = estado(actor) ?? {};
+  if (meta?.rama === "cuerpo") return caracteristicaTecnicaCuerpo(tec ?? { meta }, actor);
   if (meta.usa === "fisica") return modDe(actor, "dex") > modDe(actor, "str") ? "dex" : "str";
   if (CARS[meta.usa]) return meta.usa;
   return e.car || "wis";
@@ -1265,12 +1273,17 @@ export function datosItem(actor, tec) {
   const e = estado(actor) ?? {};
   const inf = e.infusiones?.[tec.id] ?? null;
   const cul = e.cultivos?.[tec.id] ?? null;
-  data.system.ability = habilidadTecnica(actor, meta);
+  const habilidad = habilidadTecnica(actor, meta, tec);
+  data.system.ability = habilidad;
   const extra = Math.floor(dadosExtra(actor, meta, inf) / (Number(meta.divisorDados) || 1));
   const mej = cul?.mejoras ?? [];
   const max = Math.max(0, gradoUsable(actor, meta) - tec.g);
   for (const act of Object.values(data.system.activities)) {
     act.consumption ??= { targets: [], scaling: {}, spellSlot: false };
+    if (meta.rama === "cuerpo" && act.type === "attack") {
+      act.attack ??= {};
+      act.attack.ability = habilidad;
+    }
     act.consumption.scaling = { allowed: (tec.g > 0) && (max > 0), max: String(max + 1) };
     act.consumption.spellSlot = false;
     if (tec.g >= 6) act.consumption.targets = [{ type: "itemUses", target: "", value: "1", scaling: { mode: "", formula: "" } }];
@@ -1451,7 +1464,8 @@ async function aprenderInterno(actor, tec, { gratis = false, nota = null, aproba
   }
   if (!gratis && !instantaneo && aprenderPorDias(actor)) {
     // 3.27: pagar los Trazos es el primer paso; después, días de práctica con una tirada diaria.
-    const e0 = estado(actor), costo0 = Number(tec.trazos) || 0, plan = planEstudio(tec.g);
+    const e0 = estado(actor), costo0 = Number(tec.trazos) || 0, talento = talentoDeRama(e0?.talentos, tec.rama), plan = planEstudio(tec.g, talento);
+    if (plan.bloqueada) return rechazar(`Tu talento innato en ${nombreRama(tec.rama)} es 0: no puedes estudiar esta técnica.`, "warn");
     const est = { id: tec.id, g: tec.g, ...plan, progreso: 0, dias: 0, desde: Number(game.time?.worldTime) || 0, trazos: costo0 };
     const texto0 = `Empieza a estudiar ${tec.n} (${costo0} Trazos)${nota ? ` · ${nota}` : ""}`;
     await guardar(actor, { gastados: (Number(e0.gastados) || 0) + costo0, estudios: { [tec.id]: est }, historial: hist(e0, texto0),
@@ -1652,12 +1666,22 @@ export async function despertar(actor, o) {
   let oculta = o.oculta || null;
   if (oculta && oculta === nat) oculta = otraNat(nat);
   const etapa = Math.max(1, Math.min(ETAPA_MAX, Math.trunc(Number(o.etapa)) || 1));
+  // Se tira un d20 por cada rama real del catálogo, sin excluir las que empiezan cerradas.
+  const ramasTalento = D.ramas ?? [];
+  const tiradaTalento = ramasTalento.length ? await new Roll(`${ramasTalento.length}d20`).evaluate() : null;
+  const dadosTalento = (tiradaTalento?.dice ?? []).flatMap(d => d.results ?? []).filter(x => x.active !== false).map(x => Number(x.result));
+  if (ramasTalento.length && dadosTalento.length !== ramasTalento.length) {
+    throw new Error(`La tirada de talento no devolvió los ${ramasTalento.length} resultados esperados.`);
+  }
+  const talentos = normalizarTalentos(Object.fromEntries(ramasTalento.map((r, i) => [r.id, talentoDesdeD20(dadosTalento[i])])), ramasTalento);
+  const principalElegida = o.principal || null;
+  const principal = principalElegida && talentoDeRama(talentos, principalElegida) > 0 ? principalElegida : null;
   const e = {
     despierto: true, car: o.car || caracteristicaSugerida(actor), nats: natModo === "visible" && nat ? [nat] : [], oc: revolver(oculta, actor.id), descubierta: false,
     natModo, oc1: natModo === "secreta" ? revolver(nat, actor.id) : null, etapa, maestros: [], segundaModo: o.segundaModo === "fija" ? "fija" : "dado", estudios: {},
     dadosVerbe: o.reservaModo === "promedio" ? { modo: "promedio", version: 1 } : { modo: "dados", fijoHasta: 0, tiradas: {}, version: 1 },
     tradiciones: esFamilia(o.familia) ? [o.familia] : [], familiaNacimiento: esFamilia(o.familia) ? o.familia : null,
-    probadas: [], linaje: o.linaje || "ninguno", fuerza: o.fuerza || "ninguna", linajeVisible: !!o.linajeVisible, principal: o.principal || null,
+    probadas: [], linaje: o.linaje || "ninguno", fuerza: o.fuerza || "ninguna", linajeVisible: !!o.linajeVisible, principal, talentos,
     segunda: null, maestria: null, escuela: null, rangos: {}, ordenRamas: [], abiertas: [], afinidad: {}, trazosExtra: 0, gastados: 0,
     dotes: [...(D.innatos ?? [])], natsExtra: [], combos: [], miradas: {}, trasplantes: [], pactos: [], cerrojos: 0, cultivos: {}, infusiones: {}, propias: [],
     monedas: {}, reserva: null, reservaUsada: false, despertarLibre: false, nivel: o.nivel ? Number(o.nivel) : null, valor: 0,
@@ -1665,6 +1689,19 @@ export async function despertar(actor, o) {
   };
   if (e.principal) { e.rangos[e.principal] = 1; e.ordenRamas.push(e.principal); }
   await actor.update({ [`flags.${MOD}.${F}`]: e });
+  if (tiradaTalento) {
+    const filasTalento = ramasTalento.map(r => {
+      const valor = talentos[r.id];
+      return `<li><b>${escH(r.nombre)}</b>: <b>${valor}/20</b>${valor === 0 ? " · bloqueada" : valor === 20 ? " · talento excepcional" : ""}</li>`;
+    }).join("");
+    await tiradaTalento.toMessage({
+      speaker: ChatMessage.getSpeaker({ actor }),
+      flavor: `<h3>Talento innato · despertar de ${escH(actor.name)}</h3><p>Un d20 por cada rama, incluidas las que todavía están cerradas. El 1 natural se convierte en talento 0; 20 es el máximo.</p><ul>${filasTalento}</ul>`
+    });
+  }
+  if (principalElegida && !principal) {
+    ui.notifications.warn(`La rama principal elegida (${nombreRama(principalElegida)}) obtuvo talento 0. No se asignó ese rango inicial; elige otra rama con talento positivo en Inicio.`);
+  }
   await asegurarTiradasVerbe(actor);
   if (o.lleno) await actor.update({ [`flags.${MOD}.${F}.valor`]: maxVerbe(actor) });
   await asegurarRasgos(actor);
@@ -1678,6 +1715,15 @@ export async function despertar(actor, o) {
 /** El rasgo «El Verbe» y el pasivo de la herencia, en la hoja. */
 async function asegurarRasgos(actor) {
   let e = estado(actor);
+  // Los personajes despertados con versiones anteriores reciben 10 neutral por rama.
+  // No se vuelven a tirar dados ni se modifica su entrenamiento ya comprado.
+  if (soyGM()) {
+    const normalizados = normalizarTalentos(e.talentos ?? {}, D.ramas ?? []);
+    if (JSON.stringify(normalizados) !== JSON.stringify(e.talentos ?? {})) {
+      await guardar(actor, { talentos: normalizados, historial: hist(e, e.talentos ? "Se normalizan los talentos de rama sin repetir dados ni alterar progresos." : "Migración de talentos: se asigna el valor neutral 10 a cada rama por ser un despertar anterior a esta regla.") });
+      e = estado(actor);
+    }
+  }
   if ((Number(e.reglasVersion) || 0) < VERSION_REGLAS && soyGM()) {
     await guardar(actor, { reglasVersion: VERSION_REGLAS, recResto: 0, reaccionUsada: false,
       cerrojosHoy: { ciclo: 0, veces: 0 }, historial: hist(e, "Base estable 2.8: deuda unificada y Cerrojos por Descanso Largo; compras conservadas.") });
@@ -2390,6 +2436,7 @@ async function subirRangoInterno(actor, rama, { aprobadoYa = false } = {}) {
   if (!D.ramas.some(r => r.id === rama)) return false;
   const r = rangoDe(actor, rama);
   if (r >= ultimoRango()) return rechazar(`Ya es ${nombreRango(r)}: es el rango más alto.`);
+  if (talentoDeRama(estado(actor)?.talentos, rama) === 0) return rechazar(`Tu talento innato en ${nombreRama(rama)} es 0: no puedes subir sus rangos.`, "warn");
   if (!ramaAbierta(actor, rama)) return rechazar("Esa rama está cerrada.", "warn");
   const sig = D.rangos[r + 1];
   if (nivelDe(actor) < sig.nivel) return rechazar(`${sig.nombre} pide nivel ${sig.nivel}.`, "warn");
@@ -2397,7 +2444,7 @@ async function subirRangoInterno(actor, rama, { aprobadoYa = false } = {}) {
   const { libres } = trazos(actor);
   if (libres < c) return rechazar(`Cuesta ${c} Trazos y tiene ${libres}.`, "warn");
   if (estado(actor)?.entrenosDote?.[`rango:${rama}`]) return rechazar("Ya está entrenando ese rango: sigue en «Entrenando».", "warn");
-  if (entrenarConTrazos() && !aprobadoYa) return empezarEntreno(actor, `rango:${rama}`, { nombre: `${nombreRama(rama)}: ${sig.nombre}`, plan: planRango(r + 1), trazos: c, extra: { rama, a: r + 1 },
+  if (entrenarConTrazos() && !aprobadoYa) return empezarEntreno(actor, `rango:${rama}`, { nombre: `${nombreRama(rama)}: ${sig.nombre}`, plan: ajustarPlanPorTalento(planRango(r + 1), talentoDeRama(estado(actor)?.talentos, rama)), trazos: c, extra: { rama, a: r + 1, talento: talentoDeRama(estado(actor)?.talentos, rama) },
     texto: `Empieza a entrenar ${nombreRama(rama)} ${sig.nombre} (${c} Trazos)`, mesa: `paga ${c} Trazos y empieza a entrenar el rango ${sig.nombre} en ${nombreRama(rama)}` });
   const e = estado(actor);
   const orden = [...(e.ordenRamas ?? [])];
