@@ -1,3 +1,6 @@
+## 3.92.45 — 2026-12-11
+
+- Actualización automática de Ecos desde main (4864afb): fix: fijar automáticamente el objetivo al inicio del turno. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.44 — 2026-12-11
 
 - Actualización automática de Ecos desde main (2f999f2): feat: orientación de combate y reacciones de guardia. Consulta los commits incluidos para el detalle de los cambios.
