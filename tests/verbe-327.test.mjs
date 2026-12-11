@@ -200,6 +200,23 @@ test('3.92.18 · Pozo aplica 1d6 contundente únicamente al fallar la salvación
   assert.deepEqual(corregirDanoPozoVerbe(datos), { revisadas: 0 }, 'es idempotente');
 });
 
+
+test('3.92.18 · Pozo enlaza Brecha al fallo, sin aplicarla al superar la salvación', () => {
+  const tecnica = readCatalog().tecnicas.find(x => x.id === 'tierra-pozo');
+  assert.ok(tecnica);
+  assert.equal(tecnica.rupturaAuto?.tipo, 'ecosBrecha');
+  const efecto = tecnica.item.effects.find(e => e.flags?.['ecos-frontera']?.verbe?.rupturaAuto);
+  assert.ok(efecto);
+  assert.equal(efecto.name, 'Brecha');
+  assert.deepEqual(efecto.changes, [{ key: 'system.attributes.ac.bonus', mode: 2, value: '-2' }]);
+  assert.equal(efecto.duration.seconds, 60);
+  const actividad = Object.values(tecnica.item.system.activities).find(a => a.type === 'save');
+  assert.ok(actividad.effects.some(e => e._id === efecto._id && e.onSave === false));
+  assert.equal(actividad.damage.onSave, 'none');
+  assert.equal(actividad.damage.parts[0].number, 1);
+  assert.equal(actividad.damage.parts[0].denomination, 6);
+});
+
 test('3.92.18 · Aliento del Verbe III aclara que un modificador cero o negativo no resta curación', () => {
   const original = structuredClone(readCatalog().dotes.find(d => d.id === 'innato-aliento-3'));
   const dote = structuredClone(original);
