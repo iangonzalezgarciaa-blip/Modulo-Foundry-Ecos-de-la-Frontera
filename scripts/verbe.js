@@ -1411,6 +1411,11 @@ export async function refrescar(actor) {
 export async function guardar(actor, cambios, otrosCambios = {}) {
   const e = foundry.utils.mergeObject(foundry.utils.deepClone(estado(actor) ?? {}), cambios, { inplace: false });
   await actor.update({ ...otrosCambios, [`flags.${MOD}.${F}`]: e });
+  // Recalcula efectos hereditarios al variar sangre, fuerza o dotes: los efectos
+  // del linaje anterior no permanecen pegados a la ficha tras la decisión del DM.
+  if (["linaje", "fuerza", "dotes", "nivel"].some(k => Object.hasOwn(cambios, k))) {
+    await asegurarAEDotes(actor);
+  }
   return e;
 }
 
