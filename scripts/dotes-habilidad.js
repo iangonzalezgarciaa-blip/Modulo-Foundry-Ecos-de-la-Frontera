@@ -32,7 +32,9 @@ const DND5E_ORIGINALES_POR_PF2E = Object.freeze({
   "WC4xLBGmBsdOdHWu": "herbolaria-de-campana",
   "wYerMk6F1RZb0Fwt": "primeros-auxilios-tacticos",
   "dNH8OHEvx3vI9NBQ": "desvio-instintivo",
-  "ahyQpMVDIqhvXkQ4": "susurros-de-la-hojarasca"
+  "ahyQpMVDIqhvXkQ4": "susurros-de-la-hojarasca",
+  "3ZerjLH8ls3JT6cD": "resistencia-antitoxica",
+  "KxaYlC50zzHysJj8": "presa-de-coloso"
 });
 
 /**
@@ -40,6 +42,14 @@ const DND5E_ORIGINALES_POR_PF2E = Object.freeze({
  * que perdieron las banderas del importador, por su nombre/identifier exacto.
  * No usa coincidencias parciales para evitar conceder dotes por texto parecido.
  */
+/** Reconoce exclusivamente un feat original de Ecos por su ID persistente. */
+export function tieneDoteOriginal(actor, id) {
+  if (!actor || !id) return false;
+  return itemsDe(actor).some(item => item?.type === "feat"
+    && (item.flags?.[MOD]?.doteOriginal?.id
+      ?? item.getFlag?.(MOD, "doteOriginal")?.id) === id);
+}
+
 export function tieneDotePF2e(actor, id) {
   if (!actor || !id) return false;
   const alias = new Set((ALIAS_DOTES_PF2E[id] ?? []).map(normalizarNombreDote));
@@ -130,31 +140,42 @@ export function puedeUsarMedicinaBatalla(actor) {
     && Number(actor?.system?.skills?.med?.value) >= 1;
 }
 
-/** Robust Recovery requiere Pericia en Medicina en la adaptación D&D. */
-export function puedeUsarRecuperacionRobusta(actor) {
-  return tieneDotePF2e(actor, ID_RECUPERACION_ROBUSTA_PF2E)
-    && Number(actor?.system?.skills?.med?.value) >= 2;
+/** Protocolo antitóxico requiere el feat original y Medicina entrenada. */
+export function puedeUsarProtocoloAntitoxico(actor) {
+  return tieneDoteOriginal(actor, "protocolo-antitoxico")
+    && Number(actor?.system?.skills?.med?.value) >= 1;
 }
 
-/**
- * Luchador titánico: la competencia en Atletismo abre dos categorías de tamaño;
- * Pericia (equivalente D&D conservador del rango legendario) permite tres.
- * Sin la dote se conserva el límite base de D&D: una categoría.
- */
+/** Resistencia antitóxica exige Protocolo y Pericia; conserva el ID PF2e para migraciones antiguas. */
+export function puedeUsarResistenciaAntitoxica(actor) {
+  if (Number(actor?.system?.skills?.med?.value) < 2) return false;
+  if (tieneDoteOriginal(actor, "resistencia-antitoxica")) return tieneDoteOriginal(actor, "protocolo-antitoxico");
+  return tieneDotePF2e(actor, ID_RECUPERACION_ROBUSTA_PF2E);
+}
+
+export function puedeUsarRecuperacionRobusta(actor) {
+  return puedeUsarResistenciaAntitoxica(actor);
+}
+
+/** Presa de coloso amplía Grapple/Shove; Dominio de colosos exige Atletismo experto. */
 export function limiteCategoriasTamanoManiobra(actor) {
-  if (!tieneDotePF2e(actor, ID_LUCHADOR_TITANICO_PF2E)
-      || Number(actor?.system?.skills?.ath?.value) < 1) return 1;
-  return Number(actor?.system?.skills?.ath?.value) >= 2 ? 3 : 2;
+  const atletismo = Number(actor?.system?.skills?.ath?.value) || 0;
+  const base = tieneDoteOriginal(actor, "presa-de-coloso");
+  const avanzada = tieneDoteOriginal(actor, "dominio-de-colosos");
+  if (base && avanzada && atletismo >= 2) return 3;
+  if (base && atletismo >= 1) return 2;
+  // Compatibilidad temporal para Items PF2e ya importados.
+  if (!base && tieneDotePF2e(actor, ID_LUCHADOR_TITANICO_PF2E) && atletismo >= 1) return atletismo >= 2 ? 3 : 2;
+  return 1;
 }
 
 const INDICE_TAMANO_DND5E = { tiny: 0, sm: 1, med: 2, lg: 3, huge: 4, grg: 5 };
 
-/** Valida el tamaño de un objetivo para las maniobras de Atletismo cubiertas por la dote. */
-export function puedeManiobrarPorTamano(actor, objetivo) {
-  const tamanoActor = actor?.system?.traits?.size;
-  const tamanoObjetivo = (objetivo?.actor ?? objetivo)?.system?.traits?.size;
-  const origen = INDICE_TAMANO_DND5E[tamanoActor];
-  const destino = INDICE_TAMANO_DND5E[tamanoObjetivo];
+/** Solo se amplían apresar y empujar; trip y disarm mantienen sus límites propios. */
+export function puedeManiobrarPorTamano(actor, objetivo, maniobra = "grapple") {
+  if (!["grapple", "shove"].includes(maniobra)) return false;
+  const origen = INDICE_TAMANO_DND5E[actor?.system?.traits?.size];
+  const destino = INDICE_TAMANO_DND5E[(objetivo?.actor ?? objetivo)?.system?.traits?.size];
   if (origen === undefined || destino === undefined) return false;
   return destino - origen <= limiteCategoriasTamanoManiobra(actor);
 }

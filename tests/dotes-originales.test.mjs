@@ -6,9 +6,9 @@ const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-original
 
 test("el catálogo acumulado contiene 34 feats D&D y documentos Foundry sincronizados", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 2);
-  assert.equal(catalog.etapa, 2);
-  assert.equal(catalog.dotes.length, 34);
+  assert.equal(catalog.version, 3);
+  assert.equal(catalog.etapa, 3);
+  assert.equal(catalog.dotes.length, 64);
   const ids = catalog.dotes.map(feat => feat.id);
   const foundryIds = catalog.dotes.map(feat => feat.item._id);
   assert.equal(new Set(ids).size, ids.length);
@@ -34,8 +34,8 @@ test("la etapa 2 conserva los 30 feats de habilidad elegidos y sus requisitos", 
     "lectura-labial", "vigia-meticuloso", "interrogador-paciente", "negociador-sereno",
     "codigo-de-senales", "red-de-senales"
   ];
-  assert.deepEqual(catalog.dotes.slice(4).map(feat => feat.id), esperados);
-  for (const feat of catalog.dotes.slice(4)) {
+  assert.deepEqual(catalog.dotes.slice(4, 34).map(feat => feat.id), esperados);
+  for (const feat of catalog.dotes.slice(4, 34)) {
     assert.equal(feat.categoria, "skill", feat.id);
     assert.ok([1, 4].includes(feat.nivel), feat.id);
   }
@@ -52,6 +52,12 @@ test("Desvío instintivo se declara antes de tirar y solo modifica ese ataque", 
   assert.match(feat.descripcion, /antes de que tire/);
   assert.match(feat.descripcion, /no alcanza tu nueva CA/);
   assert.doesNotMatch(feat.descripcion, /te impacta con una tirada de ataque/);
+});
+
+test("Primeros auxilios tácticos exige el kit al usarlo, no para aprender la dote", () => {
+  const feat = catalog.dotes.find(item => item.id === "primeros-auxilios-tacticos");
+  assert.equal(Object.hasOwn(feat.req, "objetos"), false);
+  assert.match(feat.descripcion, /Consume una carga de un kit de sanador/i);
 });
 
 test("Primeros auxilios tácticos usa solo éxito/fallo, una CD fija y un Descanso Largo", () => {

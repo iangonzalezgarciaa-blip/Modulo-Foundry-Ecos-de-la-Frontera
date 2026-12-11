@@ -70,8 +70,15 @@ La dote de pícaro PF2e (ID `dNH8OHEvx3vI9NBQ`) se integra al hook de ataque dnd
 La CI de la rama valida las reglas puras y los requisitos; todavía falta una prueba de mesa en Foundry con dos clientes conectados para comprobar el intercambio de socket, el consumo sincronizado de Reacción y la reanudación de la actividad.
 
 
-## Recuperación robusta y enfermedades (actualización 11-12-2026)
+## Resistencia antitóxica y enfermedades (actualización de etapa 3 · 11-12-2026)
 
-La adaptación añade «Tratar veneno» para venenos por etapas. Recuperación robusta requiere Pericia en Medicina en quien posee la dote: tanto si la tiene quien trata como si la tiene el paciente, el éxito del tratamiento concede +4 a la siguiente salvación contra ese veneno y un éxito en esa salvación cuenta como éxito crítico; un fallo crítico del tratamiento resta 2. La bonificación queda en el efecto de veneno y se consume en la siguiente salvación; el tratamiento no elimina etapas ni sustituye la tirada.
+La adaptación anterior llamada **Recuperación robusta** ha sido sustituida por dos feats originales D&D 5e:
 
-**Tratamiento de enfermedad no está automatizado todavía.** Ecos no dispone de un subsistema de enfermedades equivalente al de venenos por etapas. Por eso Recuperación robusta queda marcada como adaptación parcial y no se presenta como completamente funcional para enfermedades.
+- **Protocolo antitóxico**: exige Constitución 13, competencia en Medicina y un kit de sanador con una carga. Después de una prueba de Sabiduría (Medicina) contra la CD del veneno, si el sanador tiene éxito, el objetivo suma el bonificador de competencia del sanador a su siguiente salvación de Constitución contra ese veneno.
+- **Resistencia antitóxica**: exige Constitución 13, Pericia en Medicina y Protocolo antitóxico. Si la posee el sanador o el paciente, añade +2 a la misma salvación después de un tratamiento exitoso.
+
+El motor de tratamiento utiliza éxito/fallo binario de D&D: igualar o superar la CD concede el efecto; no alcanzarla no concede bono ni penalización. No aplica éxitos críticos, fallos críticos, regla de ±10 ni penalización por un 1 natural. La carga del kit se consume tanto si el tratamiento tiene éxito como si falla.
+
+El tratamiento no elimina el veneno ni modifica sus etapas. El motor de progresión por etapas y resultados ampliados sigue siendo una **regla casera de campaña** que se debe auditar por separado; no se presenta como regla básica de D&D 5e.
+
+**Tratamiento de enfermedades no está automatizado.** Ecos no dispone de un subsistema de enfermedades equivalente al de venenos por etapas. Las dos dotes nuevas se limitan expresamente a venenos y no se anuncian como protección o cura de enfermedades.

@@ -1196,8 +1196,8 @@ function resumenDoteEcos(meta) {
   const bloques = {
     "WC4xLBGmBsdOdHWu": `<section class="ecos-dote-adaptada"><h3>Medicina natural · regla de Ecos</h3><p><b>Requisito:</b> Naturaleza entrenada.</p><p>En el botón <b>Curar</b> y en el tratamiento del Santuario puedes escoger Naturaleza en lugar de Medicina. El resultado usa el mismo motor de heridas de la campaña: no altera los días de Herida No Tratada, Malherido, Secuelas ni sus consecuencias. El +2 por remedios silvestres solo se aplica cuando el DM marca la casilla correspondiente.</p><p>Esta sustitución solo vale para el tratamiento de heridas de campaña; no sustituye Medicina para estabilizar, diagnosticar, tratar venenos ni cumplir requisitos de otras dotes. En esta adaptación de Ecos, Naturaleza entrenada mediante esta dote no exige kit; Medicina sin competencia sí.</p></section>`,
     "wYerMk6F1RZb0Fwt": `<section class="ecos-dote-adaptada"><h3>Primeros auxilios tácticos · regla D&D 5e de Ecos</h3><p><b>Requisito:</b> Medicina entrenada y un kit de sanador con al menos una carga.</p><p>Durante tu turno puedes gastar una Acción para atender a un aliado no hostil a 5 pies o menos. Haz una prueba de Sabiduría (Medicina) CD 12. Con éxito, recupera 1d6 + tu bonificador de competencia PG; con un fallo no recupera PG. No hay éxito crítico por sacar 20 natural ni por superar la CD en 5.</p><p>La Acción y una carga del kit se consumen incluso si fallas. El paciente no puede beneficiarse otra vez hasta completar un Descanso Largo; el bloqueo se guarda en su ficha y se limpia al finalizar ese descanso. Esta regla D&D reemplaza el efecto de combate PF2e del texto fuente (incluidos sus dados y su ventana de 24 horas). No trata Herida No Tratada, Malherido ni Secuelas.</p></section>`,
-    "3ZerjLH8ls3JT6cD": `<section class="ecos-dote-adaptada"><h3>Recuperación robusta · regla de Ecos</h3><p><b>Requisito:</b> Pericia en Medicina.</p><p>Cuando tú tratas un veneno o alguien te trata a ti, un tratamiento exitoso concede +4 a la siguiente salvación contra ese veneno. Si esa salvación tiene éxito, cuenta como éxito crítico. Un fallo crítico en el tratamiento conserva la penalización de −2.</p><p>En Ecos, el módulo lo aplica en <b>Tratar veneno</b>: guarda el beneficio en el efecto y lo consume después de la próxima salvación. No elimina etapas ni se mezcla con la curación de heridas. El tratamiento de enfermedades todavía no está automatizado.</p></section>`,
-    "KxaYlC50zzHysJj8": `<section class="ecos-dote-adaptada"><h3>Luchador titánico · regla de Ecos</h3><p><b>Requisito:</b> Atletismo entrenado.</p><p>Presa, Desarmar, Empujón y Zancadilla pueden usarse contra criaturas hasta dos categorías de tamaño mayores que tú; con Pericia en Atletismo, hasta tres. El módulo comprueba el tamaño del objetivo al usar esas actividades.</p><p>La maniobra Reposition de PF2e aún no tiene una acción equivalente propia en las acciones universales de Ecos; no se considera automatizada.</p></section>`,
+    "3ZerjLH8ls3JT6cD": `<section class="ecos-dote-adaptada"><h3>Resistencia antitóxica · equivalencia de migración</h3><p><b>Requisitos nuevos:</b> Protocolo antitóxico y Pericia en Medicina.</p><p>Después de tratar un veneno con éxito, la siguiente salvación de Constitución recibe el bono correspondiente. Resistencia antitóxica añade +2; no convierte tiradas en éxitos especiales ni penaliza resultados naturales bajos.</p><p>Los documentos antiguos que guardan esta dote se reconocen temporalmente para migración. El DM debe conceder también Protocolo antitóxico al actualizar el personaje. No afecta a enfermedades ni a la curación de heridas.</p></section>`,
+    "KxaYlC50zzHysJj8": `<section class="ecos-dote-adaptada"><h3>Presa de coloso · equivalencia de migración</h3><p><b>Requisitos nuevos:</b> Fuerza 13 y competencia en Atletismo.</p><p>La adaptación D&amp;D conserva solo las maniobras <b>apresar y empujar</b>. Presa de coloso permite objetivos hasta dos categorías mayores; Dominio de colosos exige el feat base y Pericia en Atletismo para ampliar a tres.</p><p>Desarmar y Zancadilla conservan sus límites propios. Los Items PF2e antiguos se reconocen temporalmente; no se les conceden maniobras adicionales.</p></section>`,
     "dNH8OHEvx3vI9NBQ": `<section class="ecos-dote-adaptada"><h3>Esquiva ágil · regla de Ecos</h3><p>Cuando un ataque de una sola víctima te tiene por objetivo y puedes ver al atacante, el módulo te pregunta si quieres gastar tu Reacción para obtener +2 CA contra ese ataque solamente. Si rechazas, el ataque continúa sin modificar y conservas tu Reacción. No aumenta tu CA permanente.</p><p>La adaptación exige que puedas reaccionar, no estés encumbrado y tengas al menos 1 PG. En esta versión solo intercepta ataques de un objetivo con CA disponible.</p></section>`,
     "9jGaBxLUtevZYcZO": `<section class="ecos-dote-adaptada"><h3>Improvisación no entrenada · regla de Ecos</h3><p>Cuando haces una prueba de una habilidad en la que no tienes competencia, sumas un bonificador según tu nivel: nivel −2 en los niveles 3–4, nivel −1 en los niveles 5–6 y tu nivel completo desde nivel 7. No se aplica a habilidades en las que ya eres competente ni te concede competencia.</p></section>`
   };
@@ -1271,16 +1271,16 @@ export function adaptarDotePF2e(documento, versionDnd5e = globalThis.game?.syste
   if (meta.id === ID_RECUPERACION_ROBUSTA_PF2E) {
     motor.recuperacionRobusta = true;
     motor.pendientes = (motor.pendientes ?? []).filter(p => !p.startsWith("La fuente no contiene Rule Elements"));
-    const textoAutomatico = "Recuperación robusta: requiere Pericia en Medicina; mejora Tratamiento de veneno y la próxima salvación contra ese veneno";
+    const textoAutomatico = "Resistencia antitóxica: requiere Protocolo antitóxico y Pericia en Medicina; añade +2 a la siguiente salvación de Constitución contra el veneno tratado";
     if (!motor.automaticos.includes(textoAutomatico)) motor.automaticos.push(textoAutomatico);
-    motor.pendientes.push("La adaptación ejecuta Tratamiento de veneno; Tratamiento de enfermedad todavía no tiene un subsistema de aflicciones en Ecos.");
+    motor.pendientes.push("Al migrar un personaje debe conservarse Protocolo antitóxico como prerrequisito; el tratamiento de enfermedades no está automatizado.");
   }
   if (meta.id === ID_LUCHADOR_TITANICO_PF2E) {
     motor.luchadorTitanico = true;
     motor.pendientes = (motor.pendientes ?? []).filter(p => !p.startsWith("La fuente no contiene Rule Elements"));
-    const textoAutomatico = "Luchador titánico: con Atletismo entrenado amplía Presa, Desarmar, Empujón y Zancadilla a dos categorías de tamaño mayores; con Pericia, tres";
+    const textoAutomatico = "Presa de coloso: con Atletismo entrenado amplía solo apresar y empujar a dos categorías de tamaño mayores; Dominio de colosos exige el feat base y Pericia para tres";
     if (!motor.automaticos.includes(textoAutomatico)) motor.automaticos.push(textoAutomatico);
-    motor.pendientes.push("Reposition todavía no tiene una acción equivalente propia en las acciones universales de Ecos; Disarm, Grapple, Shove y Trip están cubiertas.");
+    motor.pendientes.push("Migrar el Item a Presa de coloso. Si tiene Pericia en Atletismo, el DM puede conceder Dominio de colosos. No migrar Desarmar ni Zancadilla.");
   }
   if (meta.id === ID_ESQUIVA_AGIL_PF2E) {
     motor.esquivaAgil = true;
@@ -1620,6 +1620,8 @@ async function carpeta(pack, ruta, cache) {
 /** Lleva un archivo a su compendio (rehace lo del módulo; lo que el DM agregó a mano en ese compendio se queda). */
 export async function importarPF2e(tipo, { forzar = false, avisar = true } = {}) {
   if (!soyDM()) return { ok: false, motivo: "Solo el DM." };
+  if (tipo === "dotes") return { ok: true, omitido: true, total: 0,
+    motivo: "Importación local retirada: los feats D&D se cargan desde data/dotes-dnd5e-originales.json dentro del módulo." };
   const P = PACKS[tipo];
   let datos;
   try {
