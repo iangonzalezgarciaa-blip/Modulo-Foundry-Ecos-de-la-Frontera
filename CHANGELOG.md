@@ -1,3 +1,6 @@
+## 3.92.23 — 2026-12-11
+
+- Actualización automática de Ecos desde main (03630ef): feat: auditar y reforzar integración de feats médicos y normales. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.22 — 2026-12-11
 
 - El selector de linajes del DM añade una referencia breve de clan/personaje/procedencia; el rótulo no se muestra a los jugadores.
