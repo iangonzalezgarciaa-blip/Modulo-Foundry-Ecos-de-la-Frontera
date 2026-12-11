@@ -74,6 +74,7 @@ test('Meiton absorbe una sola carga validada por el DM y la descarga la consume'
   const a=actor({linaje:'kg-meiton',fuerza:'plena',linajeVisible:true});
   assert.ok(await usar(a,'kg-meiton-absorber'));
   assert.ok(V.estado(a).cargasShinobi?.meiton,'la reacción debe registrar una carga');
+  assert.equal(V.estado(a).cargasShinobi.meiton.grado,7,'la carga conserva el grado efectivo de la reacción');
   assert.equal(await usar(a,'kg-meiton-absorber'),false,'no permite almacenar dos cargas');
   assert.ok(await usar(a,'kg-meiton-devolver'),'el rebote consume la carga almacenada');
   assert.equal(V.estado(a).cargasShinobi?.meiton,null);
