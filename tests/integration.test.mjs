@@ -285,6 +285,66 @@ test('Cuerpo templado se aplica y convierte sus metros a pies', async () => {
   assert.ok(a.effects[0].changes.some(c => c.key === 'system.attributes.ac.bonus' && c.value === '+ 1'));
   assert.ok(a.effects[0].changes.some(c => c.key === 'system.attributes.movement.walk' && Number(c.value) === 10));
 });
+test('Frío que canta aplica resistencia al frío y la retira al perder la sangre de Nerys', async () => {
+  const a = new MockActor(1, { linaje: 'nerys', fuerza: 'rastro', dotes: ['legado-nerys-marca'] });
+  await V.asegurarAEDotes(a);
+  let efecto = a.effects.find(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE);
+  assert.ok(efecto?.changes.some(c => c.key === 'system.traits.dr.value' && c.mode === 2 && c.value === 'cold'));
+  assert.match(dote('legado-nerys-marca').automatizacion, /^Automática parcial:/,
+    'la resistencia se automatiza, pero oír si el hielo sostiene el peso sigue siendo contextual');
+  V.estado(a).linaje = 'ashka';
+  await V.asegurarAEDotes(a);
+  assert.equal(a.effects.some(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE), false,
+    'la resistencia hereditaria se retira cuando deja de cumplir el linaje');
+});
+
+test('Alas usa la velocidad de caminar dinámica tanto en dnd5e 5 como en dnd5e 6', async () => {
+  const antigua = new MockActor(3, {
+    linaje: 'ashka', fuerza: 'debil',
+    dotes: ['legado-ashka-marca', 'legado-ashka-3-1']
+  });
+  await V.asegurarAEDotes(antigua);
+  let efecto = antigua.effects.find(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE);
+  assert.ok(efecto?.changes.some(c => c.key === 'system.attributes.movement.fly' && c.mode === 4
+    && c.value === '@attributes.movement.walk'), 'dnd5e 5 toma la velocidad de caminar de la hoja');
+
+  const nueva = new MockActor(3, {
+    linaje: 'ashka', fuerza: 'debil',
+    dotes: ['legado-ashka-marca', 'legado-ashka-3-1']
+  });
+  nueva.system.attributes.movement.speeds = { walk: 30 };
+  await V.asegurarAEDotes(nueva);
+  efecto = nueva.effects.find(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE);
+  assert.ok(efecto?.changes.some(c => c.key === 'system.attributes.movement.speeds.fly' && c.mode === 4
+    && c.value === '@attributes.movement.speed'), 'dnd5e 6 referencia su velocidad caminando actual');
+});
+
+test('Manos de aprendiz concede las 17 herramientas de artesano sin quitar pericias y se retira al cambiar de sangre', async () => {
+  const a = new MockActor(3, {
+    linaje: 'varro', fuerza: 'debil',
+    dotes: ['legado-varro-marca', 'legado-varro-1-1']
+  });
+  await V.asegurarAEDotes(a);
+  const efecto = a.effects.find(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE);
+  const artesano = [
+    'alchemist', 'brewer', 'calligrapher', 'carpenter', 'cartographer',
+    'cobbler', 'cook', 'glassblower', 'jeweler', 'leatherworker',
+    'mason', 'painter', 'potter', 'smith', 'tinker', 'weaver', 'woodcarver'
+  ];
+  const changes = efecto?.changes.filter(c => c.key.startsWith('system.tools.'));
+  assert.equal(changes?.length, 17);
+  for (const id of artesano) {
+    const c = changes.find(x => x.key === `system.tools.${id}.value`);
+    assert.equal(c?.mode, 4, `${id}: mejora la competencia sin reducir pericia`);
+    assert.equal(c?.value, '1', `${id}: concede competencia normal`);
+  }
+  assert.match(dote('legado-varro-1-1').automatizacion, /^Automática:/);
+  V.estado(a).linaje = 'nerys';
+  await V.asegurarAEDotes(a);
+  assert.equal(a.effects.some(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE), false,
+    'las herramientas concedidas por la sangre desaparecen cuando la dote queda inactiva');
+});
+
 test('Cuerpo templado se retira al llevar armadura pesada', async () => {
   const a = new MockActor(1, { principal: 'cuerpo', rangos: { cuerpo: 1 } });
   await V.asegurarAEDotes(a);
