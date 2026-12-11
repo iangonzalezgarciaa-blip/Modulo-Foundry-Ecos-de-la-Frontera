@@ -60,8 +60,8 @@ test('informe técnico omite actores, diarios, rutas y credenciales aunque exist
 test('un jugador no registra pruebas privadas ni adopta lore',async()=>{
  game.user=game.users.get('player');assert.equal(await registrarPrueba('creacion','correcto','nota'),false);assert.equal(await adoptarMemoria('rama:forma','adoptado'),false);assert.equal(await cuadernoMemoria(),null);assert.equal(PRUEBAS_REALES.length,105);assert.ok(['sustitucionFisica3912','trampaSustitucion3912'].every(id=>PRUEBAS_REALES.some(p=>p.id===id)));
 });
-test('174 entradas de memoria mantienen el panteón y distinguen propuestas de referencia',()=>{
- const es=D.memoriaNimerios?.entradas;assert.equal(es?.length,174);assert.equal(es.filter(e=>e.tipo==='Panteón').length,22);assert.equal(es.filter(e=>e.tipo==='Reliquias').length,78);
+test('175 entradas de memoria mantienen el panteón y distinguen propuestas de referencia',()=>{
+ const es=D.memoriaNimerios?.entradas;assert.equal(es?.length,175);assert.equal(es.filter(e=>e.tipo==='Panteón').length,22);assert.equal(es.filter(e=>e.tipo==='Reliquias').length,78);
  assert.equal(es.find(e=>e.id==='deidad:maethra').estado,'referencia');assert.match(es.find(e=>e.id==='deidad:maethra').dm,/mayor/);assert.equal(es.find(e=>e.id==='bestia:shukaku').nombre,'Dunavar');
 });
 test('un recibo registra pasos sin duplicarlos y no vuelve a aplicar daño o efectos',async()=>{
@@ -78,6 +78,16 @@ test('la corrección restaura solo Verbe y bloquea repetición o un uso posterio
  const u2={},up2={};V.alConsumir(act,u2,{},up2);await a.update(up2.actor);await V._prueba.despuesDeUsar(act,u2);V.estado(a).valor--;
  assert.equal((await V.corregirGastoSimple(a,V.estado(a).ultimoRecibo)).ok,false);
 });
+test('absorber o consumir una carga Meiton invalida la corrección simple del recibo',()=>{
+ const a=new MockActor(),item=new MockItem({name:'Meiton'},a),v={nonce:'meiton',grado:3,costo:4,antes:20,despues:16};
+ const productor=prepararRecibo(a,item,v,V.estado(a),{id:'kg-meiton-absorber',cargaAbsorbida:'meiton'});
+ const consumidor=prepararRecibo(a,item,v,V.estado(a),{id:'kg-meiton-devolver',consumirCarga:'meiton'});
+ assert.equal(productor.complejo,true);
+ assert.equal(consumidor.complejo,true);
+ assert.doesNotMatch(reciboHTML(productor),/Corregir solo gasto de Verbe/);
+ assert.doesNotMatch(reciboHTML(consumidor),/Corregir solo gasto de Verbe/);
+});
+
 test('poderes complejos y jugadores no pueden usar la corrección automática',async()=>{
  const a=new MockActor();const m=mensaje(prepararRecibo(a,{id:'i'},{nonce:'n',grado:6,antes:9,despues:1,costo:8},V.estado(a),{id:'t'}));assert.equal((await corregirGasto(m)).ok,false);
  game.user=game.users.get('player');assert.equal((await corregirGasto(m)).ok,false);
@@ -90,8 +100,8 @@ function diariosSimulados(){
  globalThis.JournalEntry={create:async data=>{const j=doc(data);j.pages=collection((data.pages??[]).map(doc));j.createEmbeddedDocuments=async(_tipo,ds)=>{const ps=ds.map(doc);j.pages.push(...ps);return ps;};game.journal.push(j);return j;}};
 }
 test('el cuaderno de identidad preserva texto personalizado y repara permisos privados',async()=>{
- diariosSimulados();const j=await cuadernoMemoria();assert.equal(j.pages.length,174);const pagina=j.pages[0];pagina.text.content='<p>Mi canon propio.</p>';pagina.ownership.player=3;
- await cuadernoMemoria();assert.equal(j.pages.length,174);assert.equal(pagina.text.content,'<p>Mi canon propio.</p>');assert.equal(pagina.ownership.player,0);
+ diariosSimulados();const j=await cuadernoMemoria();assert.equal(j.pages.length,175);const pagina=j.pages[0];pagina.text.content='<p>Mi canon propio.</p>';pagina.ownership.player=3;
+ await cuadernoMemoria();assert.equal(j.pages.length,175);assert.equal(pagina.text.content,'<p>Mi canon propio.</p>');assert.equal(pagina.ownership.player,0);
  await adoptarMemoria('rama:forma','adoptado');assert.equal(j.getFlag(MOD,'memoriaEstado')['rama:forma'].estado,'adoptado');assert.equal(await adoptarMemoria('deidad:maethra','descartado'),false);
 });
 test('el registro de pruebas reales empieza pendiente y guarda resultados solo en el diario privado',async()=>{

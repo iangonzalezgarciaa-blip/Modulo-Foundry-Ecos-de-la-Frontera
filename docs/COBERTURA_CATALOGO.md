@@ -4,7 +4,7 @@ Generado con `npm run docs:catalog`. Inventario estático completo: no certifica
 
 Una actividad proporciona tiradas o una tarjeta; un efecto declarado aporta solo sus cambios y estados. La geometría, los objetivos válidos, las repeticiones de salvación, las decisiones narrativas y las reglas especiales requieren revisión en mesa salvo automatización explícita.
 
-El catálogo reúne **990 técnicas y 510 dotes**.
+El catálogo reúne **991 técnicas y 510 dotes**.
 La revisión editorial de grados 0–1 procesa **245 técnicas en 13 ramas** y ha reescrito **16 descripciones** con efectos o disparadores imprecisos. Hay **24 reacciones** de estos grados.
 
 | Rama | Técnicas | Solo utilidad, sin efectos | Reacciones de grado 0–1 |
@@ -19,7 +19,7 @@ La revisión editorial de grados 0–1 procesa **245 técnicas en 13 ramas** y h
 | Hilo | 71 | 17 | 1 |
 | Quietud | 55 | 29 | 1 |
 | Rastro | 56 | 46 | 2 |
-| Sangre | 118 | 37 | 6 |
+| Sangre | 119 | 38 | 6 |
 | Umbral | 40 | 30 | 1 |
 | Vasija | 51 | 20 | 1 |
 
@@ -1013,6 +1013,7 @@ La revisión editorial de grados 0–1 procesa **245 técnicas en 13 ramas** y h
 | `kg-rinha-reflejo` | Reflejo espiritual | 5 | sangre | save | 0 |
 | `kg-ryuzetsu-renacimiento` | Reencarnación del dragón de vida | 11 | sangre | utility | 0 |
 | `kg-tota-jinton-prisma` | Prisma del polvo | 9 | sangre | save | 1 |
+| `kg-meiton-absorber` | Palma de absorción oscura | 7 | sangre | utility | 0 |
 | `sello-resguardo` | Sello de resguardo | 1 | sello | utility | 0 |
 | `pulso-amortiguador` | Pulso amortiguador | 1 | pulso | utility | 0 |
 | `umbral-paso-fugaz` | Paso fugaz | 1 | umbral | utility | 0 |

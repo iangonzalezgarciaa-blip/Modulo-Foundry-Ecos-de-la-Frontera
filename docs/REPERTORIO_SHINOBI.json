@@ -1,7 +1,7 @@
 {
   "base": 401,
-  "total": 962,
-  "nuevas": 390,
+  "total": 963,
+  "nuevas": 391,
   "ramas": [
     {
       "id": "forma",
@@ -66,8 +66,8 @@
     {
       "id": "sangre",
       "nombre": "Sangre",
-      "total": 94,
-      "nuevas": 64
+      "total": 95,
+      "nuevas": 65
     },
     {
       "id": "umbral",
@@ -2636,6 +2636,13 @@
       "pagina": 18,
       "rama": "sangre",
       "grado": 6
+    },
+    {
+      "id": "kg-meiton-absorber",
+      "referencia": "Dark Release · Meiton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 7
     },
     {
       "id": "kg-meiton-devolver",

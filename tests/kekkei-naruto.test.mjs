@@ -18,7 +18,7 @@ test('las equivalencias enlazan las técnicas existentes y no crean clones con o
   for(const id of ['sangre-ignis-cubo','sangre-varro-sauce','sangre-arcilla-c1','mirada-aster-luna','mirada-ikkra-abrir','kg-rinha-reflejo','kg-ryuzetsu-renacimiento']){
     assert.ok(tecnica(id),id+' debe conservar o implementar su identidad');
   }
-  for(const id of ['kg-futton-niebla','kg-meiton-absorber','kg-jogan-percibir','kg-kokugan-encoger','kg-senrigan-presente','kg-rinha-absorber','kg-ryuzetsu-renacer','kg-jinton-desintegrar','kg-kaguya-astillas']){
+  for(const id of ['kg-futton-niebla','kg-jogan-percibir','kg-kokugan-encoger','kg-senrigan-presente','kg-rinha-absorber','kg-ryuzetsu-renacer','kg-jinton-desintegrar','kg-kaguya-astillas']){
     assert.equal(tecnica(id),undefined,id+' duplicaría una técnica existente');
   }
   for(const id of ['futton','meiton','jogan','kokugan','senrigan','rinha','ryuzetsu']){
@@ -239,6 +239,26 @@ test('la tradición de arcilla no concede Bakuton y Magnetismo no se registra co
   assert.ok(bakuton);
   const a=bakuton.item.flags['ecos-frontera'].verbe.acceso;
   assert.ok(a.herencia==='Detonación'||(a.herencias??[]).includes('Detonación'));
+});
+
+test('Meiton tiene productor y consumidores de carga; no hay absorción ni reflejo ilimitados',()=>{
+  const meiton=K.genkai.find(x=>x.id==='meiton');
+  assert.ok(meiton);
+  for(const id of ['kg-meiton-absorber','kg-meiton-devolver','kg-meiton-estallido'])
+    assert.ok(meiton.tecnicas.includes(id),id+' debe estar enlazada al registro');
+  assert.deepEqual(meiton.tecnicasFaltantes??[],[]);
+  const absorber=tecnica('kg-meiton-absorber');
+  const devolver=tecnica('kg-meiton-devolver');
+  const estallido=tecnica('kg-meiton-estallido');
+  assert.equal(absorber.item.system.activation.type,'reaction');
+  assert.equal(absorber.g,7,'la absorción de grado 7 establece el techo del circuito');
+  assert.equal(absorber.item.system.uses.max,'1','una absorción potente por descanso largo');
+  assert.equal(absorber.item.system.range.units,'self','la reacción solo protege al propio usuario');
+  assert.equal(absorber.item.flags['ecos-frontera'].verbe.cargaAbsorbida,'meiton');
+  assert.equal(devolver.item.flags['ecos-frontera'].verbe.consumirCarga,'meiton');
+  assert.equal(estallido.item.flags['ecos-frontera'].verbe.consumirCarga,'meiton');
+  assert.match(absorber.automatizacion,/DM confirma/i);
+  assert.deepEqual(validateCatalog(D),[]);
 });
 
 test('las composiciones elementales solo se imponen cuando están documentadas',()=>{
