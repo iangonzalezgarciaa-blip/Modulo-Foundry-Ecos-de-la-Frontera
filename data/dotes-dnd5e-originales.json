@@ -202,7 +202,14 @@
           }
         ],
         "car": {},
-        "otros": []
+        "otros": [],
+        "objetos": [
+          {
+            "id": "healers-kit",
+            "cargas": 1,
+            "etiqueta": "un kit de sanador con al menos una carga"
+          }
+        ]
       },
       "requisitosTexto": "Competencia en Medicina y disponer de un kit de sanador con al menos una carga.",
       "accion": {

@@ -125,3 +125,17 @@ test("el adaptador de selección conserva los prerrequisitos de ambas cadenas", 
     assert.equal(meta.nombresPrerrequisitos[0], porId(base).nombre);
   }
 });
+
+
+test("los cuatro feats generales aparecen en el hueco general, sin convertir el resto en categorías generales", () => {
+  const generales = catalog.dotes.filter(feat => feat.categoria === "general");
+  assert.deepEqual(generales.map(feat => feat.id), [
+    "conexiones-criminales","palabras-de-aliento","herramienta-improvisada","dado-fiable"
+  ]);
+  const contexto = contextoDe(actorBase());
+  for (const feat of generales) {
+    const evaluacion = evaluarDote(feat, { cat: "general", nivel: 11 }, contexto);
+    assert.equal(evaluacion.fuera, false, feat.id);
+  }
+  assert.equal(evaluarDote(porId("presa-de-coloso"), { cat: "general", nivel: 11 }, contexto).fuera, true);
+});

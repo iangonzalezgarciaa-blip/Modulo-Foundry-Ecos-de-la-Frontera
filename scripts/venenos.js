@@ -361,7 +361,7 @@ export async function dialogoTratarVeneno(sanador) {
   const seleccion = await DialogV2.wait({
     window: { title: `Tratar veneno · ${sanador.name}`, icon: "fa-solid fa-kit-medical" },
     position: { width: 480 },
-    content: `<div class="ecos-dialogo"><p>Elige a quién tratar. Haz una prueba de Medicina contra la CD del veneno.</p><label>Paciente y veneno<select name="objetivo">${filas}</select></label><p class="ecos-nota">Éxito: +2 a la próxima salvación contra ese veneno. Éxito crítico: +4. Fallo crítico: −2. Recuperación robusta concede +4 en un éxito y convierte un éxito de la siguiente salvación en éxito crítico. No se puede repetir el tratamiento antes de esa salvación.</p></div>`,
+    content: `<div class="ecos-dialogo"><p>Elige a quién tratar. Haz una prueba de Medicina contra la CD del veneno.</p><label>Paciente y veneno<select name="objetivo">${filas}</select></label><p class="ecos-nota">Si superas la prueba de Medicina, la siguiente salvación de Constitución contra ese veneno recibe +2. Protocolo antitóxico sustituye ese +2 por tu bonificador de competencia; Resistencia antitóxica añade +2 más. Si fallas, no hay bonificador ni penalización. El kit consume una carga con cualquier resultado.</p></div>`,
     rejectClose: false,
     buttons: [
       { action: "tratar", label: "Tratar veneno", icon: "fa-solid fa-dice-d20", default: true,

@@ -54,6 +54,11 @@ test("Desvío instintivo se declara antes de tirar y solo modifica ese ataque", 
   assert.doesNotMatch(feat.descripcion, /te impacta con una tirada de ataque/);
 });
 
+test("Primeros auxilios tácticos declara el kit como requisito estructurado de inventario", () => {
+  const feat = catalog.dotes.find(item => item.id === "primeros-auxilios-tacticos");
+  assert.deepEqual(feat.req.objetos, [{id:"healers-kit",cargas:1,etiqueta:"un kit de sanador con al menos una carga"}]);
+});
+
 test("Primeros auxilios tácticos usa solo éxito/fallo, una CD fija y un Descanso Largo", () => {
   const feat = catalog.dotes.find(item => item.id === "primeros-auxilios-tacticos");
   assert.equal(feat.accion.tipo, "action");
