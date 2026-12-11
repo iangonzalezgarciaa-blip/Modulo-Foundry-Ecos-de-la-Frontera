@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ACCIONES, ACCIONES_PLANAS, datosRasgosComunes, datosGolpe, planAcciones, dadoDeClase, tieneGolpePropio, guiaAccionesHTML, idEstable, VERSION_ACCIONES } from '../scripts/acciones-comunes.js';
 import { ID_LUCHADOR_TITANICO_PF2E } from '../scripts/dotes-habilidad.js';
-import { objetivoCumpleTamanoManiobra } from '../scripts/acciones-comunes.js';
+import { objetivoCumpleTamanoManiobra, _validarTamanoEnUsoParaPruebas } from '../scripts/acciones-comunes.js';
 
 test('3.12: seis rasgos, uno por característica, con todas las acciones pedidas', () => {
   assert.deepEqual(ACCIONES.map(g => g.car), ['str', 'dex', 'con', 'int', 'wis', 'cha']);
@@ -184,4 +184,40 @@ test('3.93 · las 27 acciones normales tienen instrucciones claras y nombran qui
   }
   assert.match(ACCIONES_PLANAS.find(a => a.id === 'serenarse').texto, /salvación original/);
   assert.match(ACCIONES_PLANAS.find(a => a.id === 'parlamentar').texto, /puntuación de Inteligencia/);
+});
+
+
+test('Titan Wrestler bloquea en preUseActivity un blanco demasiado grande y no altera otras acciones', () => {
+  const oldGame = globalThis.game;
+  const oldUi = globalThis.ui;
+  const avisos = [];
+  const titan = {
+    items: [{ type: 'feat', flags: { 'ecos-frontera': { pf2e: { id: ID_LUCHADOR_TITANICO_PF2E } } } }],
+    system: { skills: { ath: { value: 1 } }, traits: { size: 'med' } }
+  };
+  const sinDote = {
+    items: [],
+    system: { skills: { ath: { value: 2 } }, traits: { size: 'med' } }
+  };
+  const enorme = { system: { traits: { size: 'grg' } } };
+  globalThis.ui = { notifications: { warn: mensaje => avisos.push(mensaje) } };
+  try {
+    globalThis.game = { user: { targets: new Set([{ actor: enorme }]) } };
+    const activity = actor => ({
+      item: { flags: { 'ecos-frontera': { accionComun: { id: 'str' } } } },
+      name: 'Presa',
+      actor
+    });
+    assert.equal(_validarTamanoEnUsoParaPruebas(activity(titan)), false,
+      'Atletismo entrenado + Titan permite dos categorías, no cuatro');
+    assert.match(avisos.at(-1), /Luchador titánico/);
+    assert.equal(_validarTamanoEnUsoParaPruebas(activity(sinDote)), false,
+      'sin Titan, ni Pericia basta para cambiar el límite base');
+    assert.equal(_validarTamanoEnUsoParaPruebas({
+      ...activity(titan), name: 'Parlamentar'
+    }), undefined, 'otras actividades no se bloquean por tamaño');
+  } finally {
+    if (oldGame === undefined) delete globalThis.game; else globalThis.game = oldGame;
+    if (oldUi === undefined) delete globalThis.ui; else globalThis.ui = oldUi;
+  }
 });
