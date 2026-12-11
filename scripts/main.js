@@ -2174,6 +2174,15 @@ async function tirarOficio(actor, prueba, cd, extras, { ventaja = false, flavor 
 /* ---------- Monedas Antiguas: repetir una tirada que salió mal ---------- */
 const soulCoins = monedas;
 
+/** El reroll de un dado de PG guardado cuesta una Moneda Antigua. */
+async function gastarSoulParaRerollPG(actor) {
+  const saldo = soulCoins(actor);
+  if (saldo < 1) return false;
+  await actor.update(sistema.datosMoneda(saldo - 1));
+  return true;
+}
+const reembolsarSoulRerollPG = actor => actor.update(sistema.datosMoneda(soulCoins(actor) + 1));
+
 /** Pregunta al que tira si gasta una Moneda Antigua para repetir. Devuelve true si la gastó. */
 async function ofrecerSoulCoin(actor, texto) {
   const n = soulCoins(actor);
@@ -2407,11 +2416,11 @@ Hooks.once("ready", () => instalarPreguntaDadoVidaSoul({
 }));
 Hooks.on("renderActorSheetV2", app => {
   ponerToggleDadoVidaSoul({ app, MOD });
-  ponerBotonRerollDadoVida({ app, MOD });
+  ponerBotonRerollDadoVida({ app, MOD, soulCoins, gastarSoul: gastarSoulParaRerollPG, reembolsarSoul: reembolsarSoulRerollPG });
 });
 Hooks.on("renderActorSheet", app => {
   ponerToggleDadoVidaSoul({ app, MOD });
-  ponerBotonRerollDadoVida({ app, MOD });
+  ponerBotonRerollDadoVida({ app, MOD, soulCoins, gastarSoul: gastarSoulParaRerollPG, reembolsarSoul: reembolsarSoulRerollPG });
 });
 
 
