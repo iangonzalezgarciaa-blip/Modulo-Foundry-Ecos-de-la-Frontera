@@ -39,6 +39,7 @@ import "./traducir-fichas.js";
 import "./sucesos-dia.js";
 import "./relojes-faccion.js";
 import "./token-vista.js";
+import "./orientacion-token.js";
 import "./viajes.js";
 import "./balance-encuentro.js";
 import "./unidades-combate.js";
