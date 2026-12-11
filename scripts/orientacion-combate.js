@@ -242,6 +242,20 @@ function rutasAAdyacencia(mover, amenaza) {
   return destinos;
 }
 
+function reaccionDisponible(actor) {
+  const combat = combateActivo(), c = combatienteActor(combat, actor);
+  if (!combat || !c) {
+    notificar("Esta reacción solo puede usarse durante un combate.");
+    return false;
+  }
+  const turno = datosTurno(combat, c.id) ?? turnoVacio(combat.round, combat.turn);
+  if (turno.reaccion) {
+    notificar(`${actor.name} ya gastó su reacción y la recupera al comenzar su siguiente turno.`);
+    return false;
+  }
+  return true;
+}
+
 function candidatosInterponerse(actor, aliado) {
   const combat = combateActivo();
   const combatiente = combatienteActor(combat, actor);
@@ -300,6 +314,7 @@ function validarObjetivoAliado(activity, { exigeCercania = true } = {}) {
 function validarActividadPrevia(activity) {
   if (!activity?.item?.flags?.[MOD]?.accionComun) return;
   if (activity.name === "Interponerse") {
+    if (!reaccionDisponible(activity.actor)) return false;
     const aliado = validarObjetivoAliado(activity);
     if (!aliado) return false;
     if (!candidatosInterponerse(activity.actor, aliado).length) {
@@ -308,7 +323,7 @@ function validarActividadPrevia(activity) {
     }
   }
   if (activity.name === "Cubrir la retirada") {
-    if (!validarObjetivoAliado(activity)) return false;
+    if (!reaccionDisponible(activity.actor) || !validarObjetivoAliado(activity)) return false;
   }
   if (activity.name === "Cambiar objetivo fijado") {
     const token = actorToken(activity.actor), combat = combateActivo();
@@ -517,7 +532,12 @@ function instalarGanchos() {
         name: "Orientación: frente, flancos y espalda",
         hint: "Activa las zonas de orientación, la defensa direccional y las reacciones de guardia. El arte del token no gira.",
         scope: "world", config: true, type: Boolean, default: true,
-        onChange: () => (canvas?.tokens?.placeables ?? []).forEach(refrescarOrientacion)
+        onChange: enabled => {
+          (canvas?.tokens?.placeables ?? []).forEach(refrescarOrientacion);
+          if (esGMActivo()) for (const token of canvas?.tokens?.placeables ?? []) {
+            if (token.document) token.document.update({ lockRotation: enabled === true }, { ecosOrientacionSetup: true }).catch(() => null);
+          }
+        }
       });
     } catch { /* el ajuste ya existe */ }
   });
@@ -553,8 +573,13 @@ function instalarGanchos() {
       const anterior = buscarToken(fijo.targetUuid);
       if (anterior) {
         OBJETIVOS_PERMITIDOS.add(mio.document.uuid);
-        game.user.updateTokenTargets?.([anterior.id]).finally?.(() =>
-          setTimeout(() => OBJETIVOS_PERMITIDOS.delete(mio.document.uuid), 700));
+        try {
+          const actualizado = game.user.updateTokenTargets?.([anterior.id]);
+          if (actualizado?.finally) actualizado.finally(() => OBJETIVOS_PERMITIDOS.delete(mio.document.uuid));
+          else setTimeout(() => OBJETIVOS_PERMITIDOS.delete(mio.document.uuid), 700);
+        } catch {
+          OBJETIVOS_PERMITIDOS.delete(mio.document.uuid);
+        }
       }
       notificar("Ya fijaste tu atención en otro objetivo este turno. Para cambiarlo debes gastar tu reacción: «Cambiar objetivo fijado».");
       return;
@@ -569,8 +594,11 @@ function instalarGanchos() {
     const fijo = token.document.getFlag(MOD, "objetivoFijado");
     if (fijo?.reaction) {
       token.document.unsetFlag(MOD, "objetivoFijado").catch(() => null);
+      const marcado = targetUnico();
+      if (marcado) girarToken(token, marcado, { fijar: true }).catch(() => null);
     } else {
-      const objetivo = fijo?.targetUuid ? buscarToken(fijo.targetUuid) : null;
+      const marcado = targetUnico();
+      const objetivo = marcado ?? (fijo?.targetUuid ? buscarToken(fijo.targetUuid) : null);
       if (objetivo) girarToken(token, objetivo, { fijar: true }).catch(() => null);
     }
   });
