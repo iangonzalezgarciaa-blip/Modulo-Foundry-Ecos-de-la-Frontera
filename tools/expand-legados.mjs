@@ -19,9 +19,9 @@ const efectoEscalon = (id, nombre) => {
     return { efecto: { ae: HERRAMIENTAS_ARTESANO.map(h => [`system.tools.${h}.value`, 5, 1]) } };
   }
   // D&D 5e: la fórmula nativa hace que el vuelo siga la velocidad caminando actual.
-  // Upgrade (5) evita reducir una velocidad de vuelo mayor que provenga de otra fuente.
+  // Upgrade (4) evita reducir una velocidad de vuelo mayor que provenga de otra fuente.
   if (id === 'ashka' && nombre === 'Alas') {
-    return { efecto: { ae: [['system.attributes.movement.fly', 5, '@attributes.movement.walk']] } };
+    return { efecto: { ae: [['system.attributes.movement.fly', 4, '@attributes.movement.walk']] } };
   }
   // Paso del vendaval: automatiza solo el aumento medible de 3 m.
   // La exención de ataque de oportunidad depende de a qué criatura atacó este turno,
@@ -38,8 +38,8 @@ export function dotesDeLegado([id, alias, familia, subs, cosechado, marca, ramas
   const efectoMarca = id === 'nerys'
     ? { efecto: { parcial: true, ae: [['system.traits.dr.value', 2, 'cold']] } }
     : id === 'thalos'
-      // El nado iguala la velocidad caminando; respirar bajo el agua sigue siendo facultad manual.
-      ? { efecto: { parcial: true, ae: [['system.attributes.movement.swim', 5, '@attributes.movement.walk']] } }
+      // Upgrade (4) hace que el nado iguale la velocidad caminando sin reemplazar un nado mayor; respirar bajo el agua sigue manual.
+      ? { efecto: { parcial: true, ae: [['system.attributes.movement.swim', 4, '@attributes.movement.walk']] } }
       : {};
   const out = [{ ...base, ...efectoMarca, id: `legado-${id}-marca`, nombre: marca[0], texto: marca[1], trazos: 1, req: 'sangre Rastro o más de este legado; lo concede el DM',
     requisitos: { nivel: 1, ramas: {}, dotes: [], tecnicas: [], dm: true, linajes, fuerzaMin: 'rastro' }, escalon: 0 }];
