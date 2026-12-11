@@ -543,3 +543,50 @@ test('Paso del vendaval automatiza solo +3 m de velocidad y conserva manual su e
   assert.equal(efectoAjeno?.changes.some(c=>c.key==='system.attributes.movement.walk'),false,
     'otra sangre no recibe el aumento de Ashka');
 });
+
+
+test('Pulmón de marea concede nado dinámico igual a caminar y mantiene manual la respiración acuática',async()=>{
+  const id='legado-thalos-marca';
+  const d=dote(id);
+  assert.ok(d,'Thalos conserva Pulmón de marea');
+  assert.equal(d.nombre,'Pulmón de marea');
+  assert.equal(d.efecto.parcial,true);
+  assert.deepEqual(d.efecto.ae,[['system.attributes.movement.swim',5,'@attributes.movement.walk']]);
+  assert.match(d.automatizacion,/Automática parcial/);
+  assert.match(d.automatizacion,/Respirar bajo el agua sigue siendo una facultad manual/);
+
+  for(const linaje of ['thalos','fluyente']){
+    const a=actor(1,{linaje,fuerza:'rastro',dotes:[id]});
+    assert.equal(V.linajeDe(a)?.id,linaje,linaje+': el catálogo reconoce la sangre o sublinaje');
+    assert.ok(V.cumpleReqDote(a,d).ok,linaje+': la Marca se concede desde Rastro y nivel 1');
+    assert.ok(V.dotesActivas(a).includes(id),linaje+': la facultad se activa solo con el permiso hereditario vigente');
+
+    // Una fuente externa ya concede nado más rápido: Upgrade no debe rebajarlo.
+    const externo=new MockEffect({name:'Nado de otra fuente',changes:[
+      {key:'system.attributes.movement.swim',mode:5,value:'18'}
+    ],flags:{otraFuente:{origen:'objeto'}}},a);
+    a.effects.push(externo);
+
+    await V._prueba.asegurarRasgos(a);
+    const agregado=a.effects.find(e=>e.getFlag('ecos-frontera','verbe')?.dotesAE);
+    assert.ok(agregado,linaje+': el efecto heredado se agrega a la ficha');
+    const nado=agregado.changes.find(c=>c.key==='system.attributes.movement.swim');
+    assert.ok(nado,linaje+': la velocidad de nado automática está presente');
+    assert.equal(Number(nado.mode),5,'Upgrade conserva una velocidad de nado superior');
+    assert.equal(nado.value,'@attributes.movement.walk','la velocidad de nado sigue el movimiento caminando actual');
+    assert.ok(a.effects.includes(externo),'el agregador conserva la fuente externa de nado');
+
+    // Al perder los requisitos de sangre, la mejora hereditaria se retira, no la fuente externa.
+    V.estado(a).linaje='ikkra';
+    await V._prueba.asegurarRasgos(a);
+    const restante=a.effects.find(e=>e.getFlag('ecos-frontera','verbe')?.dotesAE);
+    assert.equal(restante?.changes.some(c=>c.key==='system.attributes.movement.swim'),false,
+      'cambiar de sangre retira la velocidad de nado hereditaria');
+    assert.ok(a.effects.includes(externo),'la retirada no elimina la velocidad de otra fuente');
+  }
+
+  const fuerzaInsuficiente=actor(1,{linaje:'thalos',fuerza:'ninguna',dotes:[id]});
+  assert.equal(V.dotesActivas(fuerzaInsuficiente).includes(id),false,'Sin sangre no se activa la Marca de Thalos');
+  const sangreAjena=actor(1,{linaje:'ikkra',fuerza:'plena',dotes:[id]});
+  assert.equal(V.dotesActivas(sangreAjena).includes(id),false,'otra sangre no recibe Pulmón de marea');
+});
