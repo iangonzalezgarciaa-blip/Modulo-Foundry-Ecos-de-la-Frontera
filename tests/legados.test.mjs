@@ -101,7 +101,7 @@ test('Varro: sus 11 dones respetan sangre, fuerza, niveles, cadena de rama y con
       }
       assert.equal(requisitoDote(d.requisitos,{...contexto,estado:{...contexto.estado,dotes:anteriores.slice(0,-1)}}).ok,false,
         id + ': bloquea saltarse el escalón anterior');
-      assert.match(d.automatizacion,/Beneficio de mesa/i,id + ': no se presenta falsamente como automatización');
+      assert.match(d.automatizacion,/En la mesa:/i,id + ': advierte que la resolución requiere adjudicación en mesa');
       assert.match(d.automatizacion,/DM/i,id + ': la concesión manual queda explícita');
       anteriores.push(id);
     }
@@ -118,5 +118,5 @@ test('Varro: sus 11 dones respetan sangre, fuerza, niveles, cadena de rama y con
   assert.equal(requisitoDote(destino.requisitos,{...completa,nivel:16}).ok,false,'antes de nivel 17 no abre el Destino');
   assert.equal(requisitoDote(destino.requisitos,{...completa,estado:{...completa.estado,fuerza:'media'}}).ok,false,'requiere sangre Plena');
   assert.equal(requisitoDote(destino.requisitos,completa).pideDM,true,'el DM concede el Destino');
-  assert.match(destino.automatizacion,/Beneficio de mesa/i);
+  assert.match(destino.automatizacion,/En la mesa:/i);
 });
