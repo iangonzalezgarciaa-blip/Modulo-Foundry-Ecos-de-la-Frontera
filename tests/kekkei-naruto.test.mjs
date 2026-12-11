@@ -500,8 +500,8 @@ test('Meiton: el circuito de carga conserva herencia, costes, límites y activid
   assert.ok(devolver.item.effects.some(e=>e.statuses.includes('ecosGrieta')),'devolver: Grieta aplicada');
   assert.ok(devolverAct.effects.some(e=>e._id===devolver.item.effects[0]._id&&e.onSave===false),
     'devolver: Grieta se enlaza al impacto');
-  assert.match(devolver.automatizacion,/El DM limita el daño/i);
-  assert.match(devolver.automatizacion,/no duplica el daño/i);
+  assert.match(devolver.texto,/El DM limita el daño/i);
+  assert.match(devolver.texto,/no duplica el daño/i);
 
   const estallido=tecnica('kg-meiton-estallido');
   const estallidoMeta=estallido.item.flags['ecos-frontera'].verbe;
@@ -520,8 +520,8 @@ test('Meiton: el circuito de carga conserva herencia, costes, límites y activid
   assert.ok(estallido.item.effects.some(e=>e.statuses.includes('ecosQuebrado')),'estallido: Quebrado aplicado');
   assert.ok(estallidoAct.effects.some(e=>e._id===estallido.item.effects[0]._id&&e.onSave===false),
     'estallido: Quebrado se aplica cuando falla la salvación');
-  assert.match(estallido.automatizacion,/El DM limita el área y el daño/i);
-  assert.match(estallido.automatizacion,/no absorbe ni devuelve una técnica ilimitada/i);
+  assert.match(estallido.texto,/El DM limita el área y el daño/i);
+  assert.match(estallido.texto,/no absorbe ni devuelve una técnica ilimitada/i);
 });
 
 test('Jiton/Magnetismo: las cuatro técnicas exigen la herencia, no la tradición Hiden, y conservan sus datos nativos',()=>{
