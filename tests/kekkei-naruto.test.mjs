@@ -514,7 +514,7 @@ test('Shōton/Cristal vivo: las cuatro técnicas están enlazadas, tienen acceso
     'prisión: enlace del Active Effect solo cuando falla la salvación');
   assert.equal(prisionEffect.flags['ecos-frontera'].verbe.salvacionRepetida,'str',
     'prisión: el seguimiento usa Fuerza, no repite Constitución');
-  assert.match(prision.item.system.description.value,/Repite FUE cada turno/,'prisión: ficha explica repetición de Fuerza');
+  assert.match(prision.item.system.description.value,/Repite Fuerza cada turno/,'prisión: ficha explica repetición de Fuerza');
   assert.match(prision.automatizacion,/Repeticiones de salvación.*DM/i,
     'prisión: repetición queda adjudicada al DM, no se declara automatizada');
 
