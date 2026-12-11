@@ -4405,7 +4405,7 @@ function decorarHojaPJ(app, html) {
     };
     crear("ecos-trabajar", "fa-hammer", "Trabajar", "Jornada de trabajo", () => dialogoJornada(actor));
     crear("ecos-mercado", "fa-store", "Mercado", "Mercadillo de Arcegris", () => abrirMercadillo(actor));
-    crear("ecos-curar", "fa-kit-medical", "Curar", "Tratar heridas (Medicina, una vez por día por herido)", () => dialogoCurar(actor));
+    crear("ecos-curar", "fa-kit-medical", "Curar", "Tratar heridas (Medicina o Medicina natural con Naturaleza entrenada; una vez por día por herido)", () => dialogoCurar(actor));
   } catch (err) {
     console.warn(`${MOD} | hoja del PJ`, err);
   }
@@ -4418,7 +4418,7 @@ function decorarHojaPNJ(app, html) {
   try {
     const actor = app?.document ?? app?.actor;
     if (!game.user.isGM || !(actor instanceof Actor) || (actor.type !== "npc")) return;
-    if (!competenteMedicina(actor) && !esNessa(actor) && !kitDeSanador(actor)) return;
+    if (!competenteMedicina(actor) && !puedeUsarMedicinaNatural(actor) && !esNessa(actor) && !kitDeSanador(actor)) return;
     const raiz = (app.element instanceof HTMLElement) ? app.element : (app.element?.[0] ?? html?.[0] ?? html);
     const cab = raiz?.querySelector?.(".window-header");
     if (!cab || cab.querySelector(".ecos-curar")) return;
@@ -4426,7 +4426,7 @@ function decorarHojaPNJ(app, html) {
     const b = document.createElement((app.element instanceof HTMLElement) ? "button" : "a");
     if (b.tagName === "BUTTON") b.type = "button";
     b.className = "header-control ecos-cabecera ecos-curar";
-    b.dataset.tooltip = "Tratar heridas (Medicina, una vez por día por herido)";
+    b.dataset.tooltip = "Tratar heridas (Medicina o Medicina natural con Naturaleza entrenada; una vez por día por herido)";
     b.innerHTML = "<i class=\"fa-solid fa-kit-medical\"></i><span>Curar</span>";
     b.addEventListener("click", ev => {
       ev.preventDefault();
