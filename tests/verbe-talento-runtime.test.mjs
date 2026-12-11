@@ -52,6 +52,24 @@ test("el talento cero bloquea técnicas y rangos, también en ramas hereditarias
   assert.equal(V.rangoDe(a, "cuerpo"), 1, "el rango no avanza");
 });
 
+test("el panel de ramas enseña las trece puntuaciones y deja claro el bloqueo", async () => {
+  const talentos = normalizarTalentos({ forma: 10, cuerpo: 0, sangre: 0, vasija: 20 });
+  const a = new MockActor(20, {
+    etapa: 4, principal: "forma", ordenRamas: ["forma"],
+    rangos: { forma: 5, cuerpo: 1 }, abiertas: ["cuerpo"], talentos
+  });
+  const panel = new V.PanelVerbe(a);
+  panel.pestana = "ramas";
+  const html = await panel._renderHTML();
+  for (const nombre of ["Forma", "Velo", "Cuerpo", "Sello", "Hilo", "Quietud", "Rastro", "Umbral", "Mirada", "Pacto", "Pulso", "Sangre", "Vasija"]) {
+    assert.ok(html.includes(nombre), `el panel de ramas omite ${nombre}`);
+  }
+  assert.match(html, /Talento <b>0\/20<\/b>/);
+  assert.match(html, /Bloqueada por talento 0/);
+  assert.match(html, /no puedes abrirla, aprender técnicas nuevas ni progresar/);
+  assert.doesNotMatch(html, /data-action="rango" data-rama="cuerpo"/);
+});
+
 test("las fichas existentes se adaptan a Fuerza, Destreza o Constitución según la técnica", () => {
   const a = new MockActor(20, { etapa: 4, principal: "cuerpo", ordenRamas: ["cuerpo"], rangos: { cuerpo: 5 } });
 
