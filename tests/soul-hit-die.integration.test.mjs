@@ -393,3 +393,75 @@ test("el botón se inserta en la cabecera del bloque de PG y no se duplica al re
   assert.equal(ponerBotonRerollDadoVida({ app, MOD }), true);
   assert.equal(label.children.length, 1);
 });
+
+
+function claseConDadosFormatoDnd6(options = {}) {
+  const clase = claseConDados(options);
+  const registros = Object.fromEntries(clase.system.advancement.map(entry => [entry._id, structuredClone(entry)]));
+  clase.system.advancement = registros;
+  clase.advancement = {
+    byId: Object.fromEntries(Object.entries(registros).map(([id, entry]) => [id, {
+      ...entry,
+      toObject() { return structuredClone(registros[id]); }
+    }]))
+  };
+  clase.toObject = function () {
+    return {
+      _id: this.id,
+      id: this.id,
+      type: this.type,
+      name: this.name,
+      system: structuredClone(this.system)
+    };
+  };
+  clase.updateAdvancementCalls = [];
+  clase.updateAdvancement = async function (id, updates) {
+    this.updateAdvancementCalls.push({ id, updates: structuredClone(updates) });
+    const current = this.system.advancement[id];
+    if (!current) throw new Error("avance inexistente");
+    const nextValue = updates.value
+      ? { ...current.value, ...updates.value }
+      : current.value;
+    this.system.advancement[id] = { ...current, ...updates, value: nextValue };
+    this.advancement.byId[id] = {
+      ...this.system.advancement[id],
+      toObject: () => structuredClone(this.system.advancement[id])
+    };
+    return this;
+  };
+  return clase;
+}
+
+test("el reroll funciona con el almacenamiento por ID de dnd5e 6 y usa updateAdvancement", async () => {
+  const repeticion = new FakeRoll(9);
+  const x = prepararActor({ coins: 2, roll: repeticion, prompt: async () => {
+    throw new Error("No debe pedir Moneda Antigua");
+  } });
+  const guerrero = claseConDadosFormatoDnd6();
+  x.actor.items = [guerrero];
+  x.actor.system = {
+    attributes: { hp: { value: 15 } },
+    abilities: { con: { mod: 2 } }
+  };
+  x.actor.update = async changes => {
+    x.actor.system.attributes.hp.value = changes["system.attributes.hp.value"];
+    return x.actor;
+  };
+
+  const entrada = listarDadosVidaRepetibles(x.actor).find(d => d.level === 2);
+  assert.ok(entrada, "debe detectar el HitPoints guardado dentro del mapa de dnd5e 6");
+  const resultado = await repetirDadoVidaGuardado(x.actor, entrada.key, { MOD });
+
+  assert.equal(resultado.previous, 4);
+  assert.equal(resultado.result, 9);
+  assert.equal(resultado.hpAfter, 20);
+  assert.equal(guerrero.system.advancement["avance-pg"].value["2"], 9);
+  assert.equal(guerrero.system.advancement["avance-pg"].value["1"], "max");
+  assert.equal(guerrero.system.advancement["avance-pg"].value["3"], "avg");
+  assert.equal(guerrero.system.advancement.otro.type, "Trait", "no debe modificar otros avances");
+  assert.equal(guerrero.updateAdvancementCalls.length, 1);
+  assert.equal(guerrero.updateAdvancementCalls[0].id, "avance-pg");
+  assert.equal(guerrero.updateAdvancementCalls[0].updates.value["2"], 9);
+  assert.equal(x.actor.system.attributes.hp.value, 20);
+  assert.equal(x.actor.coins, 2, "el reroll manual no consume Monedas Antiguas");
+});
