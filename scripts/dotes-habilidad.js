@@ -19,6 +19,7 @@ export function tieneDotePF2e(actor, id) {
 }
 
 export const ID_MEDICINA_NATURAL_PF2E = "WC4xLBGmBsdOdHWu";
+export const ID_MEDICO_SALA_PF2E = "8c61nOIr5AM3KxZi";
 export const ID_MEDICINA_BATALLA_PF2E = "wYerMk6F1RZb0Fwt";
 export const ID_EMPATIAVEGETAL_PF2E = "ahyQpMVDIqhvXkQ4";
 export const ID_ESQUIVA_AGIL_PF2E = "dNH8OHEvx3vI9NBQ";
@@ -63,6 +64,12 @@ export function planObjetivosImpresionGrupo(actor, tokens = []) {
 export function puedeUsarMedicinaNatural(actor) {
   return tieneDotePF2e(actor, ID_MEDICINA_NATURAL_PF2E)
     && Number(actor?.system?.skills?.nat?.value) >= 1;
+}
+
+/** Ward Medic: permite tratar dos pacientes con una tirada compartida si hay Pericia en Medicina. */
+export function maxPacientesMedicoSala(actor) {
+  return tieneDotePF2e(actor, ID_MEDICO_SALA_PF2E)
+    && Number(actor?.system?.skills?.med?.value) >= 2 ? 2 : 1;
 }
 
 /** Medicina de batalla requiere la dote PF2e y competencia real en Medicina. El kit se valida aparte. */
