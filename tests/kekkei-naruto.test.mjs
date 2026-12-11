@@ -104,10 +104,14 @@ test('las etapas oculares avanzadas quedan identificadas y la migración es idem
   }));
   const primera=leer();
   assert.equal(primera.aster.etapas.length,5);
-  assert.match(primera.aster.etapas[3],/Mangekyō Sharingan/);
-  assert.match(primera.aster.etapas[4],/Mangekyō Sharingan eterno/);
+  assert.equal(primera.aster.etapas[3],"Ojo del dolor despierto (Corona del Recuerdo): permite aprender facultades oculares excepcionales. Cada uso marcado suma desgaste hasta obtener la etapa eterna.");
+  assert.equal(primera.aster.etapas[4],"Ojo eterno: las facultades marcadas dejan de generar desgaste nuevo. No concede por sí solo las Sendas del Firmamento ni todas las técnicas de otro usuario.");
+  assert.deepEqual(primera.aster.trazos,[3,5,8,8,10]);
+  assert.deepEqual(primera.aster.niveles,[1,1,1,11,17]);
   assert.equal(primera.ikkra.etapas.length,4);
-  assert.match(primera.ikkra.etapas[3],/Tenseigan/);
+  assert.equal(primera.ikkra.etapas[3],"Ojo del Alba Interior: evolución avanzada de Ikkra; requiere el hito del DM.");
+  assert.deepEqual(primera.ikkra.trazos,[3,5,8,12]);
+  assert.deepEqual(primera.ikkra.niveles,[1,3,7,17]);
   registrarKekkeiNaruto(copia);
   assert.deepEqual(leer(),primera);
 });
@@ -184,6 +188,10 @@ test('Jinton (塵遁) exige tradición Tōta, hito de maestría y las tres natur
   assert.ok(KEKKEI_TOTA[0].canon.includes('塵遁'));
   assert.ok(!tecnica('kg-jinton-desintegrar'),'no se crea una segunda técnica para la Tōta');
   assert.notEqual(swift.canon,KEKKEI_TOTA[0].canon);
+  const hito= D.hitosShinobi.find(x=>x.id==='jinton-maestro');
+  assert.equal(hito.nombre,'Maestría de tres naturalezas (Dominio Tōta)');
+  assert.equal(hito.abreSangre,true);
+  assert.deepEqual(hito.naturalezas,['tierra','viento','fuego']);
   const ignis=tecnica('sangre-ignis-cubo'),mi=ignis.item.flags['ecos-frontera'].verbe;
   assert.equal(ignis.sec,'sangre');
   assert.equal(mi.acceso.herencia,'Disolución');
