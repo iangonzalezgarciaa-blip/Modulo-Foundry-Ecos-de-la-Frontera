@@ -101,9 +101,14 @@ const normalizar = s => String(s ?? "").normalize("NFD").replace(/[\\u0300-\\u03
 export function caracteristicaTecnicaCuerpo(tec = {}) {
   const id = normalizar(tec.id);
   const texto = normalizar(`${tec.nombre ?? ""} ${tec.texto ?? ""} ${tec.req ?? ""}`);
+  // Excepción ya definida por la regla de Aguantar el golpe: el mayor modificador de Fuerza o Destreza.
   if (id === "cuerpo-aguantar") return "strDex";
-  if (/(guardia|aguantar|postura|tanque|coraza|hierro|cuerpo-cerrado|resist|aguante|endurec|blind|sostener|soportar|aguas|presion|magma|vapor|recibir dano|absorber)/.test(`${id} ${texto}`)) return "con";
-  if (/(impulso|ligero|veloz|salto|paso|sombra|danza|danzante|mariposa|flexible|nudos|giro|rotacion|espiral|escape|acrob|cien pasos|esquiva|desplaz)/.test(`${id} ${texto}`)) return "dex";
+  // Aguante, resistencia, postura defensiva y técnicas que soportan daño o presión.
+  if (/^cuerpo-(mariposa|magma-coraza|vapor-presion|tanque-carne|tanque-espinas|sin-techo)$/.test(id)) return "con";
+  if (/(guardia|aguantar|postura|tanque|coraza|hierro|cuerpo-cerrado|resist|aguante|endurec|blind|sostener|soportar|presion|magma|vapor|recibir dano|absorber)/.test(`${id} ${texto}`)) return "con";
+  // Velocidad, equilibrio, coordinación, precisión y maniobras acrobáticas.
+  if (/^cuerpo-(salto|impulso|ligero|veloz|escape|sombra-danzante|nudos-libres|cuerpo-flexible|peso-ligero|ligereza-grupo|cien-pasos|rotacion-palmas|sesenta-cuatro|ciento-veintiocho|guardian-cauces|loto-frontal|loto-inverso|puno-ebrio|espiral)$/.test(id)) return "dex";
+  if (/(impulso|ligero|veloz|salto|paso|sombra|danza|danzante|flexible|nudos|giro|rotacion|espiral|escape|acrob|cien pasos|esquiva|desplaz)/.test(`${id} ${texto}`)) return "dex";
   return "str";
 }
 
