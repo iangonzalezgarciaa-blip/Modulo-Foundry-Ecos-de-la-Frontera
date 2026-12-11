@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { RAMAS_OCULTAS, ramasOcultasHTML } from '../scripts/verbe-ayuda.js';
 import { metrosAPies, aPiesTexto, piesAMetros, planEstudio, practicar, naturalezaPorDado, reservaPorCon, recuperacionLargaCon, diasParaLlenar,
-  gastoVerbe, economiaVerbe, esFamilia, familiaVisible, agregarReaccionesRango01, auditarTecnicasGrado01 } from '../scripts/verbe-327.js';
+  gastoVerbe, economiaVerbe, esFamilia, familiaVisible, agregarReaccionesRango01, auditarTecnicasGrado01, aplicarTextosClaros01 } from '../scripts/verbe-327.js';
 import { resetEnvironment } from './helpers/foundry.mjs';
+import { readCatalog } from '../tools/catalog.mjs';
 
 test('3.27 · todo en pies: 1,5 m = 5 ft, el texto cambia y lo que ya decía pies queda solo en pies', async () => {
   resetEnvironment(); const { escenaAPies } = await import('../scripts/ecos-327.js');
@@ -114,4 +115,29 @@ test('la bienvenida explica cómo se abren las ramas ocultas y sus vías especia
   for (const nombre of especiales) assert.match(html, new RegExp(nombre));
   const fuente = fs.readFileSync(new URL('../scripts/verbe.js', import.meta.url), 'utf8');
   assert.ok(fuente.includes('${ramasOcultasHTML(escH)}'), 'el primer menú reutiliza la explicación común');
+});
+
+
+test('primera tanda de Novato: las aclaraciones llegan al catálogo sin alterar sus mecánicas', () => {
+  const D = readCatalog();
+  const ids = ['forma-mano','forma-brillo','forma-sustitucion','forma-replica','forma-transformacion','forma-andar','forma-tres-puntas','fuego-brasa','fuego-soplo'];
+  const originales = Object.fromEntries(ids.map(id => {
+    const t = D.tecnicas.find(x => x.id === id);
+    return [id, { g:t.g, trazos:t.trazos, costo:t.costo, item:structuredClone(t.item) }];
+  }));
+  const resultado = aplicarTextosClaros01(D);
+  assert.ok(resultado.revisadas >= 8);
+  for (const id of ids) {
+    const t = D.tecnicas.find(x => x.id === id);
+    assert.ok(t, id + ' existe en el catálogo');
+    assert.equal(t.g, originales[id].g, id + ' conserva el grado');
+    assert.equal(t.trazos, originales[id].trazos, id + ' conserva el coste de aprendizaje');
+    assert.equal(t.costo, originales[id].costo, id + ' conserva el coste de uso');
+    assert.deepEqual(t.item, originales[id].item, id + ' conserva actividades, efectos, alcance y requisitos');
+  }
+  assert.match(D.tecnicas.find(x=>x.id==='forma-brillo').texto, /no ajusta automáticamente la iluminación/i);
+  assert.match(D.tecnicas.find(x=>x.id==='forma-replica').texto, /Foundry no crea la copia/i);
+  assert.match(D.tecnicas.find(x=>x.id==='forma-andar').texto, /no modifica la elevación/i);
+  assert.match(D.tecnicas.find(x=>x.id==='forma-tres-puntas').texto, /no distribuye esos impactos por separado/i);
+  assert.equal(aplicarTextosClaros01(D).revisadas, 0, 'la aplicación repetida es idempotente');
 });
