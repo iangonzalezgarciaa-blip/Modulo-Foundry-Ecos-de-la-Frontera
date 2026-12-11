@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { turnoVacio, movimientoRestante, costoTramo, separacionPies, alAlcance, provocaOportunidad, tipoActivacion, DESENGANCHE_ADICIONAL, actualizarMapaTurnos, opcionesIniciativa, DOTE_INICIATIVA_ORUN } from '../scripts/turno-tracker.js';
+import { turnoVacio, movimientoRestante, costoTramo, separacionPies, alAlcance, provocaOportunidad, tipoActivacion, DESENGANCHE_ADICIONAL, actualizarMapaTurnos, opcionesIniciativa, DOTE_INICIATIVA_ORUN, transicionDesenganchePendiente } from '../scripts/turno-tracker.js';
 
 const r = (cx, cy, n = 1) => ({ x: cx * 100, y: cy * 100, w: 100 * n, h: 100 * n });
 test('3.33 · el movimiento se descuenta y Correr suma la velocidad', () => {
