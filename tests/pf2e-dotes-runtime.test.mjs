@@ -300,7 +300,7 @@ test("DamageDice solo se aplica a actividades Attack y no a conjuros/actividades
 
 test("formato local y motor tienen versiones independientes", () => {
   assert.equal(VERSION_DATOS_PF2E, 3);
-  assert.equal(VERSION_IMPORTADOR_PF2E, 24);
+  assert.equal(VERSION_IMPORTADOR_PF2E, 25);
 });
 
 test("Plant Empathy y Battle Medicine reciben recetas de Ecos sin Active Effects permanentes", () => {
@@ -348,7 +348,8 @@ test("Plant Empathy y Battle Medicine reciben recetas de Ecos sin Active Effects
   const improvisacion = crearDote([], "passive");
   improvisacion.flags["ecos-frontera"].pf2e.id = ID_DOTE_IMPROVISACION_NO_ENTRENADA_PF2E;
   const improvisada = adaptarDotePF2e(improvisacion);
-  assert.match(improvisada.system.description.value, /nivel −2/);
+  assert.match(improvisada.system.description.value, /Aptitud polivalente/);
+  assert.match(improvisada.system.description.value, /mitad de tu bonificador de competencia/);
   assert.match(improvisada.system.description.value, /no tienes competencia/);
   assert.equal(improvisada.flags["ecos-frontera"].pf2e.adaptacion.improvisacionNoEntrenada, true);
   assert.match(medicina.system.description.value, /Primeros auxilios tácticos · regla D&D 5e de Ecos/);
