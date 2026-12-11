@@ -1,3 +1,6 @@
+## 3.92.29 — 2026-12-11
+
+- Actualización automática de Ecos desde main (b2f4c39): Merge PR #71: unificar feats médicos y Desvío instintivo. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.28 — 2026-12-11
 
 - Actualización automática de Ecos desde main (9973446): Merge pull request #70 from iangonzalezgarciaa-blip/integration/linaje-descriptions-main-sync-2026-12-11. Consulta los commits incluidos para el detalle de los cambios.
