@@ -549,3 +549,61 @@ test('3.92.19 · el parser conserva las consecuencias tras el daño de un ataque
   assert.doesNotMatch(resultado.nota, /Sube:/i);
 });
 
+test('Alas no concede vuelo antes del nivel 13, sangre Plena y los dos escalones previos', async () => {
+  const temprana = new MockActor(3, {
+    linaje: 'ashka', fuerza: 'debil',
+    dotes: ['legado-ashka-marca', 'legado-ashka-3-1']
+  });
+  assert.equal(V.dotesActivas(temprana).includes('legado-ashka-3-3'), false);
+  await V.asegurarAEDotes(temprana);
+  assert.equal(temprana.effects.some(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE), false,
+    'el primer escalón de Aves no concede vuelo');
+
+  const antigua = new MockActor(13, {
+    linaje: 'ashka', fuerza: 'plena',
+    dotes: ['legado-ashka-marca', 'legado-ashka-3-1', 'legado-ashka-3-2', 'legado-ashka-3-3']
+  });
+  await V.asegurarAEDotes(antigua);
+  let efecto = antigua.effects.find(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE);
+  assert.ok(efecto?.changes.some(c => c.key === 'system.attributes.movement.fly' && c.mode === 4
+    && c.value === '@attributes.movement.walk'), 'dnd5e 5 referencia la velocidad caminando');
+
+  const nueva = new MockActor(13, {
+    linaje: 'ashka', fuerza: 'plena',
+    dotes: ['legado-ashka-marca', 'legado-ashka-3-1', 'legado-ashka-3-2', 'legado-ashka-3-3']
+  });
+  nueva.system.attributes.movement.speeds = { walk: 30 };
+  await V.asegurarAEDotes(nueva);
+  efecto = nueva.effects.find(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE);
+  assert.ok(efecto?.changes.some(c => c.key === 'system.attributes.movement.speeds.fly' && c.mode === 4
+    && c.value === '@attributes.movement.speed'), 'dnd5e 6 referencia la velocidad caminando');
+  await V.guardar(nueva, { linaje: 'nerys' });
+  assert.equal(nueva.effects.some(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE), false,
+    'el vuelo se retira al perder la sangre de Ashka');
+});
+
+test('Manos de aprendiz concede competencia normal con las 17 herramientas de artesano y se retira al cambiar de sangre', async () => {
+  const a = new MockActor(3, {
+    linaje: 'magnetica', fuerza: 'debil',
+    dotes: ['legado-varro-marca', 'legado-varro-1-1']
+  });
+  await V.asegurarAEDotes(a);
+  const efecto = a.effects.find(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE);
+  const artesano = [
+    'alchemist', 'brewer', 'calligrapher', 'carpenter', 'cartographer',
+    'cobbler', 'cook', 'glassblower', 'jeweler', 'leatherworker',
+    'mason', 'painter', 'potter', 'smith', 'tinker', 'weaver', 'woodcarver'
+  ];
+  const changes = efecto?.changes.filter(c => c.key.startsWith('system.tools.'));
+  assert.equal(changes?.length, 17);
+  for (const id of artesano) {
+    const cambio = changes.find(x => x.key === `system.tools.${id}.value`);
+    assert.equal(cambio?.mode, 4, `${id}: Upgrade no reduce competencias superiores`);
+    assert.equal(cambio?.value, '1', `${id}: concede competencia, no pericia`);
+  }
+  assert.match(dote('legado-varro-1-1').automatizacion, /^Automática:/);
+  await V.guardar(a, { linaje: 'nerys' });
+  assert.equal(a.effects.some(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE), false,
+    'la competencia hereditaria se retira al cambiar de sangre');
+});
+
