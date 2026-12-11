@@ -491,3 +491,55 @@ test('Alas concede vuelo igual a la velocidad caminando dinámica sin reducir ot
   assert.equal(ajeno?.changes.some(c=>c.key==='system.attributes.movement.fly'),false,
     'una sangre ajena no recibe la velocidad de vuelo de Ashka');
 });
+
+
+test('Paso del vendaval automatiza solo +3 m de velocidad y conserva manual su excepción de ataque de oportunidad',async()=>{
+  const id='legado-ashka-1-1';
+  const d=dote(id);
+  assert.ok(d,'Ashka conserva el primer escalón de Viento');
+  assert.equal(d.nombre,'Paso del vendaval');
+  assert.equal(d.efecto.parcial,true);
+  assert.deepEqual(d.efecto.ae,[['system.attributes.movement.walk',2,3]]);
+  assert.match(d.automatizacion,/Automática parcial/);
+  assert.match(d.automatizacion,/ataque de oportunidad.*mesa/);
+
+  const a=actor(3,{linaje:'ashka',fuerza:'debil',dotes:['legado-ashka-marca',id]});
+  assert.equal(V.linajeDe(a)?.id,'ashka');
+  assert.ok(V.cumpleReqDote(a,d).ok,'Ashka, Débil, nivel 3, Marca y concesión DM cumplen el requisito');
+  assert.ok(V.dotesActivas(a).includes(id),'la parte automática solo se activa con el beneficio activo');
+
+  // Foundry guarda el movimiento en pies en esta ficha: 3 m deben convertirse a 10 ft.
+  a.system.attributes.movement.units='ft';
+  a.system.attributes.movement.walk=30;
+  const ajeno=new MockEffect({name:'Movimiento de otra fuente',changes:[
+    {key:'system.attributes.movement.walk',mode:2,value:'5'}
+  ],flags:{otraFuente:{origen:'objeto'}}},a);
+  a.effects.push(ajeno);
+
+  await V._prueba.asegurarRasgos(a);
+  const agregado=a.effects.find(e=>e.getFlag('ecos-frontera','verbe')?.dotesAE);
+  assert.ok(agregado,'el efecto pasivo se agrega a la hoja');
+  const cambio=agregado.changes.find(c=>c.key==='system.attributes.movement.walk');
+  assert.ok(cambio,'el aumento de velocidad caminando se aplica');
+  assert.equal(Number(cambio.mode),2,'suma al movimiento existente, no lo sustituye');
+  assert.equal(String(cambio.value),'10','3 m se convierten a 10 ft en la ficha imperial');
+  assert.equal(agregado.changes.some(c=>/disengage|desenganch|opportunity/i.test(c.key)),false,
+    'no activa Desenganchado global ni automatiza la excepción por criatura');
+  assert.ok(a.effects.includes(ajeno),'el agregador no modifica el efecto de movimiento de otra fuente');
+
+  // Al olvidar la dote, el único cambio que provenía de ella desaparece.
+  V.estado(a).dotes=V.estado(a).dotes.filter(x=>x!==id);
+  await V._prueba.asegurarRasgos(a);
+  let restante=a.effects.find(e=>e.getFlag('ecos-frontera','verbe')?.dotesAE);
+  assert.equal(restante?.changes.some(c=>c.key==='system.attributes.movement.walk'),false,
+    'olvidar Paso del vendaval retira sus 3 m');
+  assert.ok(a.effects.includes(ajeno),'la retirada conserva el movimiento concedido por otra fuente');
+
+  // Tener la dote registrada no basta si se cambia a una sangre ajena.
+  const ajena=actor(3,{linaje:'varro',fuerza:'plena',dotes:['legado-ashka-marca',id]});
+  assert.equal(V.dotesActivas(ajena).includes(id),false);
+  await V._prueba.asegurarRasgos(ajena);
+  const efectoAjeno=ajena.effects.find(e=>e.getFlag('ecos-frontera','verbe')?.dotesAE);
+  assert.equal(efectoAjeno?.changes.some(c=>c.key==='system.attributes.movement.walk'),false,
+    'otra sangre no recibe el aumento de Ashka');
+});
