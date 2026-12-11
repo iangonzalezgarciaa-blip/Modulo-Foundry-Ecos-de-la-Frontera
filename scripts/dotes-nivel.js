@@ -301,7 +301,7 @@ async function conocidasPF2e() {
   for (const t of ["dotes", "razas"]) for (const e of (await indicePF2e(t).catch(() => null)) ?? []) if (e.f?.nombre) m.set(String(e.f.nombre).toLowerCase().trim(), e.name);
   return m;
 }
-const SIN_DATOS = "Las dotes de PF2e todavía no están en el mundo: el DM las carga en Menú del DM → «PF2e: dotes, especies y objetos».";
+const SIN_DATOS = "No se pudo cargar el catálogo de feats originales incluido en el módulo. Comprueba que la versión instalada contiene data/dotes-dnd5e-originales.json y avisa al DM.";
 
 function metaDote(f) {
   const p = [`Nivel ${f.nivel ?? 1}`, NOMBRE_CAT[f.categoria] ?? ""];
@@ -425,7 +425,13 @@ function claseSelector() {
 export async function abrirSelector(actor, hueco = null) {
   if (!actor?.isOwner) return null;
   const tipo = hueco?.cat === "herencia" ? "razas" : "dotes";
-  const indice = await indicePF2e(tipo);
+  let indice;
+  try { indice = await indicePF2e(tipo); }
+  catch (error) {
+    console.error(`${MOD} | cargar feats originales`, error);
+    ui.notifications.error(SIN_DATOS);
+    return null;
+  }
   if (!indice) { ui.notifications.warn(SIN_DATOS); return null; }
   const datos = { tipo, indice, conocidas: await conocidasPF2e() };
   const C = claseSelector();
