@@ -131,6 +131,7 @@ def build_catalog(
     source_tag: str,
     source_published_at: str,
     pack_path: str,
+    min_expected: int = MIN_EXPECTED_FEATS,
 ) -> dict[str, Any]:
     selected = []
     for document in source_documents:
@@ -140,10 +141,10 @@ def build_catalog(
         if category in INCLUDED_CATEGORIES:
             selected.append(document)
 
-    if len(selected) < MIN_EXPECTED_FEATS:
+    if len(selected) < min_expected:
         raise RuntimeError(
             f"Inventario incompleto: solo {len(selected)} dotes en categorías normales "
-            f"(mínimo de seguridad: {MIN_EXPECTED_FEATS})."
+            f"(mínimo de seguridad: {min_expected})."
         )
 
     name_counts = Counter(str(doc.get("name") or "").strip() for doc in selected)
@@ -204,9 +205,9 @@ def build_catalog(
     }
 
 
-def validate_catalog(catalog: dict[str, Any]) -> None:
+def validate_catalog(catalog: dict[str, Any], min_expected: int = MIN_EXPECTED_FEATS) -> None:
     feats = catalog.get("dotes")
-    if not isinstance(feats, list) or len(feats) < MIN_EXPECTED_FEATS:
+    if not isinstance(feats, list) or len(feats) < min_expected:
         raise ValueError("El catálogo generado no supera el mínimo de seguridad.")
     ids = [feat.get("pf2eId") for feat in feats]
     if any(not value for value in ids) or len(ids) != len(set(ids)):
