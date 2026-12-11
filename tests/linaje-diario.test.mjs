@@ -70,5 +70,14 @@ test("la referencia de personaje o clan solo aparece en el rótulo del DM", () =
   assert.match(dm,/Ebullición/);
   assert.match(dm,/Mei Terumī/);
   assert.match(dm,/Referencia:/);
+  assert.equal((dm.match(/Boil Release · Futton/g) ?? []).length, 1, 'no duplica la referencia canónica ya incluida en el alias');
   assert.equal(rotuloLinaje({id:"sin-ref",nombre:"Linaje local"},{dm:true}),"Linaje local");
+});
+
+test('una herencia sin clave no puede contaminar la reseña de otro linaje', () => {
+  const texto = descripcionBreveLinaje(
+    { id: 'linaje-sin-herencia', kekkeiGenkai: 'Mokuton' },
+    { herencias: [{ rasgo: 'Texto de una herencia ajena sin identificador.' }] }
+  );
+  assert.equal(texto, 'Kekkei Genkai · Mokuton');
 });
