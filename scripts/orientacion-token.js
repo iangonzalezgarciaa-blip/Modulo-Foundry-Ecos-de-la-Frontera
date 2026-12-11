@@ -68,7 +68,7 @@ export async function fijarObjetivo(tokenDoc, targetDoc, { combat = globalThis.g
     targetUuid: targetDoc.uuid,
     combatId: combat.id,
     combatantId: quien.id,
-    turnStamp: `${combat.id}:${combat.round}:${combat.turn}`,
+    turnStamp: marcaTurno(combat, quien),
     reaction: reaccion === true
   } : null;
   await tokenDoc.update({
