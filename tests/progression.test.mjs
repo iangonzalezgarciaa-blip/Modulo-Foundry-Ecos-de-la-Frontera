@@ -373,3 +373,38 @@ test('los requisitos de linaje aceptan solo los IDs permitidos y fuerzan la sang
   assert.equal(requisitoDote({linajes:['varro'],fuerzaMin:'media'},base).ok,true);
   assert.equal(requisitoDote({linajes:['varro'],fuerzaMin:'plena'},{...base,estado:{...base.estado,fuerza:'media'}}).ok,false);
 });
+
+
+test('Frío que canta aplica solo resistencia al frío mientras la Marca de Nerys está activa',async()=>{
+  const id='legado-nerys-marca';
+  const a=new MockActor(1,{progresionVersion:1,shinobiVersion:1,linaje:'nerys',fuerza:'rastro',dotes:[id]});
+  const ajeno=new MockEffect({name:'Resistencia al fuego · otra fuente',changes:[
+    {key:'system.traits.dr.value',mode:2,value:'fire'}
+  ],flags:{otraFuente:{origen:'equipo'}}},a);
+  a.effects.push(ajeno);
+
+  assert.ok(V.dotesActivas(a).includes(id),'Rastro de Nerys y la Marca concedida activan el pasivo');
+  await V._prueba.asegurarRasgos(a);
+  const automaticos=a.effects.find(e=>e.getFlag('ecos-frontera','verbe')?.dotesAE);
+  assert.ok(automaticos,'la automatización crea el efecto pasivo agregado');
+  assert.deepEqual(automaticos.changes.map(c=>[c.key,Number(c.mode),c.value]),[
+    ['system.traits.dr.value',2,'cold']
+  ]);
+  assert.ok(a.effects.includes(ajeno),'no altera un efecto que procede de otro origen');
+  assert.ok(V.efectosDotes(a).some(e=>e.parcial===true),'el catálogo identifica que la automatización es parcial');
+
+  V.estado(a).linaje='ikkra';
+  await V._prueba.asegurarRasgos(a);
+  assert.equal(V.dotesActivas(a).includes(id),false,'cambiar de sangre desactiva la Marca');
+  assert.equal(a.effects.some(e=>e.getFlag('ecos-frontera','verbe')?.dotesAE &&
+    e.changes.some(c=>c.key==='system.traits.dr.value' && c.value==='cold')),false,
+    'la resistencia desaparece al perder los requisitos del legado');
+  assert.ok(a.effects.includes(ajeno),'retirar el pasivo no elimina efectos ajenos');
+});
+
+test('Frío que canta no se activa con otra sangre ni con fuerza inferior a Rastro',()=>{
+  const ajeno=new MockActor(1,{progresionVersion:1,shinobiVersion:1,linaje:'ikkra',fuerza:'plena',dotes:['legado-nerys-marca']});
+  const debil=new MockActor(1,{progresionVersion:1,shinobiVersion:1,linaje:'nerys',fuerza:'ninguna',dotes:['legado-nerys-marca']});
+  assert.equal(V.dotesActivas(ajeno).includes('legado-nerys-marca'),false);
+  assert.equal(V.dotesActivas(debil).includes('legado-nerys-marca'),false);
+});
