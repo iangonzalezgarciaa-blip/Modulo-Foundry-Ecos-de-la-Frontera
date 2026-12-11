@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buscarPaginaLinaje, linajeDeEleccion, pasosOjo, textoLinajeSinPagina, INDICE } from '../scripts/linaje-diario.js';
+import { buscarPaginaLinaje, linajeDeEleccion, pasosOjo, textoLinajeSinPagina, descripcionBreveLinaje, INDICE } from '../scripts/linaje-diario.js';
 
 const D = {
   linajes: [{ id: 'a', alias: 'Sangre A', req: 'A' }, { id: 'b', alias: 'Linaje del ojo B', mirada: 'ojo-b' }],
@@ -45,4 +45,18 @@ test("el clan Senju sin página de diario se describe como herencia mortal asoci
   assert.match(texto, /Agua y Tierra/);
   assert.match(texto, /No necesita una página en «Las sangres de los dioses»/);
   assert.match(textoLinajeSinPagina({ id: "otra" }), /Las sangres de los dioses/);
+});
+
+
+test('el selector del DM dispone de una reseña breve basada en el texto real del linaje', () => {
+  const D = {
+    herencias: [{ nombre: 'Senju', sangre: 'senju', rasgo: 'Herencia mortal del clan Senju. Su fuerza vital y vínculo con el crecimiento se asocian a Maethra.' }],
+    panteon: [{ id: 'otro', texto: 'Linaje procedente de una antigua casa. Su poder se transmite por sangre.' }]
+  };
+  assert.equal(descripcionBreveLinaje({ id: 'senju', herencia: 'Senju' }, D), 'Herencia mortal del clan Senju.');
+  const largo = descripcionBreveLinaje({ id: 'otro' }, D);
+  assert.ok(largo.length <= 76);
+  assert.match(largo, /^Linaje procedente de una antigua casa\./);
+  assert.equal(descripcionBreveLinaje({ id: 'sin-texto', kekkeiGenkai: 'Mokuton' }, D), 'Kekkei Genkai · Mokuton');
+  assert.equal(descripcionBreveLinaje(null, D), '');
 });
