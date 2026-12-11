@@ -7,7 +7,7 @@ import { objetivoCumpleTamanoManiobra, _validarTamanoEnUsoParaPruebas } from '..
 test('3.12: seis rasgos, uno por característica, con todas las acciones pedidas', () => {
   assert.deepEqual(ACCIONES.map(g => g.car), ['str', 'dex', 'con', 'int', 'wis', 'cha']);
   const ids = ACCIONES_PLANAS.map(a => a.id);
-  for (const id of ['preparar-esfuerzo', 'sujetar-aliado', 'guardia-cerrada', 'desviar-proyectil', 'aferrar-arma', 'mantener-concentracion', 'leer-tecnica', 'vigilar-flanco', 'instinto-protector', 'presa', 'derribar', 'apartar', 'zancadilla', 'desarmar', 'esquivar', 'fintar', 'intimidar', 'evaluar', 'planear', 'distraer', 'aguantar', 'rompe-guardia', 'descerrajar', 'asegurar-caida', 'afirmar-pie', 'atrapar-al-vuelo', 'equilibrio', 'cerrar-garganta', 'identificar-conjuro', 'examinar-mecanismo', 'advertir-aliado', 'orientarse', 'desescalar', 'contener-aliento'])
+  for (const id of ['preparar-esfuerzo', 'sujetar-aliado', 'guardia-cerrada', 'desviar-proyectil', 'aferrar-arma', 'mantener-concentracion', 'leer-tecnica', 'vigilar-flanco', 'instinto-protector', 'cubrir-aliado', 'cambiar-objetivo-fijado', 'presa', 'derribar', 'apartar', 'zancadilla', 'desarmar', 'esquivar', 'fintar', 'intimidar', 'evaluar', 'planear', 'distraer', 'aguantar', 'rompe-guardia', 'descerrajar', 'asegurar-caida', 'afirmar-pie', 'atrapar-al-vuelo', 'equilibrio', 'cerrar-garganta', 'identificar-conjuro', 'examinar-mecanismo', 'advertir-aliado', 'orientarse', 'desescalar', 'contener-aliento'])
     assert.ok(ids.includes(id), id);
   assert.equal(new Set(ids).size, ids.length, 'sin repetidas');
 });
@@ -76,9 +76,9 @@ test('3.14: lo que ya es de D&D se resuelve como en el Manual y lo de Ecos usa l
 });
 
 test('3.85 · crecen solo las acciones adicionales y las reacciones, con efectos enlazados', () => {
-  assert.equal(VERSION_ACCIONES, 12);
+  assert.equal(VERSION_ACCIONES, 13);
   assert.equal(ACCIONES_PLANAS.filter(a => a.act === 'bonus').length, 8);
-  assert.equal(ACCIONES_PLANAS.filter(a => a.act === 'reaction').length, 13);
+  assert.equal(ACCIONES_PLANAS.filter(a => a.act === 'reaction').length, 15);
   const ids = ['preparar-esfuerzo', 'guardia-cerrada', 'vigilar-flanco', 'desviar-proyectil', 'aferrar-arma', 'mantener-concentracion', 'instinto-protector'];
   const rasgos = datosRasgosComunes();
   for (const id of ids) {
@@ -94,7 +94,7 @@ test('3.85 · crecen solo las acciones adicionales y las reacciones, con efectos
 });
 
 test('3.81 · el repertorio universal sube de versión para migrar también las hojas antiguas', () => {
-  assert.equal(VERSION_ACCIONES, 12);
+  assert.equal(VERSION_ACCIONES, 13);
 });
 
 test('3.94 · compatibilidad de Titan Wrestler heredado: solo Grapple y Shove', () => {
@@ -146,7 +146,7 @@ test('3.94 · compatibilidad de Titan Wrestler heredado: solo Grapple y Shove', 
   }));
   const migrada = planAcciones(vieja, {}, legado);
   assert.equal(migrada.actualizar.length, 7, 'migra los seis rasgos y el golpe sin armas');
-  assert.equal(VERSION_ACCIONES, 12);
+  assert.equal(VERSION_ACCIONES, 13);
 });
 
 
