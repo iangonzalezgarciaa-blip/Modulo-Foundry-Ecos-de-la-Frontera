@@ -126,8 +126,12 @@ export async function buscarPosicionInterponerse(tokenDoc, amenazaDoc, {
 
   const found = [];
   for (const offset of candidates.values()) {
-    const center = grid.getCenterPoint(offset);
-    const x = Number(center.x) - w * sx / 2, y = Number(center.y) - h * sy / 2;
+    const topLeft = grid.getTopLeftPoint?.(offset);
+    const center = topLeft ? null : grid.getCenterPoint(offset);
+    // Token.x/y anclan la esquina superior izquierda de su huella, no el centro de todo el token.
+    // Para tokens 2x2 o mayores, centrar su tamaño completo sobre una sola casilla provoca solapamientos falsos.
+    const x = Number(topLeft?.x ?? (Number(center.x) - sx / 2));
+    const y = Number(topLeft?.y ?? (Number(center.y) - sy / 2));
     const rect = { x, y, w: w * sx, h: h * sy };
 
     // Un token grande no puede ocupar la casilla del atacante ni la de otra criatura.
