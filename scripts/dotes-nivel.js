@@ -33,6 +33,21 @@ const NOMBRE_PERICIA = { acr: "Acrobacias", arc: "Arcanos", ath: "Atletismo", de
 const CAR_ES = { str: "Fuerza", dex: "Destreza", con: "Constitución", int: "Inteligencia", wis: "Sabiduría", cha: "Carisma" };
 const ARTE = new Set(["alchemist", "brewer", "calligrapher", "carpenter", "cartographer", "cobbler", "cook", "glassblower", "jeweler",
   "leatherworker", "mason", "painter", "potter", "smith", "tinker", "weaver", "woodcarver"]);
+const RE_KIT_SANADOR = /healer'?s kit|kit de sanador|equipo de sanador|kit de curandero|kit m[eé]dico|botiqu/i;
+function cargasDisponibles(item) {
+  const usos = item?.system?.uses;
+  if (Number(usos?.max) > 0) return Math.max(0, Number(usos.value ?? (Number(usos.max) - Number(usos.spent ?? 0))) || 0);
+  return Math.max(0, Number(item?.system?.quantity ?? 0) || 0);
+}
+function inventarioRequisitos(items) {
+  const cargasKit = items.reduce((total, item) => {
+    const esKit = RE_KIT_SANADOR.test(item?.name ?? "")
+      || RE_KIT_SANADOR.test(item?.flags?.babele?.originalName ?? "")
+      || item?.system?.identifier === "healers-kit";
+    return total + (esKit ? cargasDisponibles(item) : 0);
+  }, 0);
+  return { "healers-kit": cargasKit };
+}
 
 /** Los huecos de una hoja de nivel `nivel`; `abierto` si ya llegó a ese nivel. Puro. */
 export function huecosDe({ nivel = 1, herencia = false } = {}) {
@@ -152,6 +167,12 @@ export function revisarRequisitos(req = {}, ctx = {}) {
     if (p.rango >= 3) dudas.push(`El rango ${p.rango === 3 ? "maestro" : "legendario"} de PF2e se adapta a Pericia de D&D; confirma esta equivalencia.`);
     if (p.aproximada) dudas.push(`La habilidad PF2e de esta dote se ha aproximado a ${NOMBRE_PERICIA[p.skill] ?? p.skill}; confirma la equivalencia.`);
   }
+  for (const objeto of req.objetos ?? []) {
+    const id = String(objeto?.id ?? "").trim();
+    const pide = Math.max(1, Number(objeto?.cargas ?? objeto?.cantidad ?? 1) || 1);
+    const tiene = Number(ctx.objetos?.[id] ?? 0) || 0;
+    if (!id || tiene < pide) faltan.push(objeto?.etiqueta ?? `un requisito de equipo: ${id || "desconocido"}`);
+  }
   for (const [c, v] of Object.entries(req.car ?? {})) if ((ctx.car?.[c] ?? 10) < v) faltan.push(`${CAR_ES[c] ?? c} ${v}`);
   for (const o of req.otros ?? []) {
     const k = String(o).toLowerCase().replace(/\s+heritage$/, "").trim();
@@ -178,6 +199,13 @@ export function evaluarDote(f = {}, hueco = null, ctx = {}) {
     if (f.categoria === "ancestry" && !(f.ascendencia ?? []).some(a => (ctx.especiesCompatibles ?? ctx.ascendencias ?? []).includes(a))) return { ok: false, fuera: true, motivos: [], dudas: [] };
   } else if (nivel > (Number(ctx.nivel) || 20)) motivos.push(`es de nivel ${nivel}`);
   if (f.rareza && f.rareza !== "common" && !ctx.raras) motivos.push(f.rareza === "rare" ? "rara: con permiso del DM" : "poco común: con permiso del DM");
+  for (const previo of f.prerrequisitosDotes ?? []) {
+    const id = String(previo ?? "").trim();
+    const clave = id.toLowerCase();
+    if (id && !ctx.tomadas?.has?.(id) && !ctx.dotesTomadas?.has?.(clave)) {
+      motivos.push(`te falta la dote «${ctx.conocidas?.get?.(clave) ?? id}»`);
+    }
+  }
   const r = revisarRequisitos(f.req, ctx);
   motivos.push(...r.faltan.map(x => `te falta ${x}`));
   return { ok: !motivos.length, fuera: false, motivos, dudas: r.dudas };
@@ -219,6 +247,7 @@ export function contextoDe(actor, { conocidas = new Map(), raras = false } = {})
   for (const [k, s] of Object.entries(sys.skills ?? {})) pericias[k] = Number(s?.value ?? s?.proficient ?? 0) || 0;
   let arte = 0;
   for (const [k, t] of Object.entries(sys.tools ?? {})) if (ARTE.has(k)) arte = Math.max(arte, Number(t?.value ?? 0) || 0);
+  const objetos = inventarioRequisitos(items);
   const car = {};
   for (const [k, a] of Object.entries(sys.abilities ?? {})) car[k] = Number(a?.value) || 10;
   const raza = items.find(i => i.type === "race");
@@ -227,7 +256,7 @@ export function contextoDe(actor, { conocidas = new Map(), raras = false } = {})
     herencias: herencias.map(h => ({ versatil: h.versatil, nombre: h.nombre })), manual: fl.dotesAscendencia, nivel });
   const tomadas = new Set(items.flatMap(i => [i.flags?.[MOD]?.pf2e?.id, i.flags?.[MOD]?.doteOriginal?.id]).filter(Boolean));
   const dotesTomadas = new Set(items.flatMap(i => [i.flags?.[MOD]?.pf2e?.nombre, i.flags?.[MOD]?.doteOriginal?.id, i.flags?.babele?.originalName, i.name]).filter(Boolean).map(s => String(s).toLowerCase().trim()));
-  return { nivel, clases, pericias, arte, car, especiesCompatibles, ascendencias: especiesCompatibles,
+  return { nivel, clases, pericias, arte, objetos, car, especiesCompatibles, ascendencias: especiesCompatibles,
     sinClase: !Object.keys(clases).some(c => c in CLASE_ES), sinEspecieCompatible: !especiesCompatibles.length,
     sinAscendencia: !especiesCompatibles.length, tomadas, dotesTomadas, conocidas, raras };
 }
