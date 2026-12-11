@@ -179,6 +179,23 @@ test('la tradición de arcilla no concede Bakuton y Magnetismo no se registra co
   assert.ok(a.herencia==='Detonación'||(a.herencias??[]).includes('Detonación'));
 });
 
+test('Meiton tiene productor y consumidores de carga; no hay absorción ni reflejo ilimitados',()=>{
+  const meiton=K.genkai.find(x=>x.id==='meiton');
+  assert.ok(meiton);
+  for(const id of ['kg-meiton-absorber','kg-meiton-devolver','kg-meiton-estallido'])
+    assert.ok(meiton.tecnicas.includes(id),id+' debe estar enlazada al registro');
+  assert.deepEqual(meiton.tecnicasFaltantes??[],[]);
+  const absorber=tecnica('kg-meiton-absorber');
+  const devolver=tecnica('kg-meiton-devolver');
+  const estallido=tecnica('kg-meiton-estallido');
+  assert.equal(absorber.item.system.activation.type,'reaction');
+  assert.equal(absorber.item.flags['ecos-frontera'].verbe.cargaAbsorbida,'meiton');
+  assert.equal(devolver.item.flags['ecos-frontera'].verbe.consumirCarga,'meiton');
+  assert.equal(estallido.item.flags['ecos-frontera'].verbe.consumirCarga,'meiton');
+  assert.match(absorber.automatizacion,/DM confirma/i);
+  assert.deepEqual(validateCatalog(D),[]);
+});
+
 test('las composiciones elementales solo se imponen cuando están documentadas',()=>{
   const by=id=>KEKKEI_GENKAI.find(x=>x.id===id);
   assert.deepEqual(by('futton').naturalezas,['fuego','agua']);
