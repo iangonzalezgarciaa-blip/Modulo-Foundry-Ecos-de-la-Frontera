@@ -112,12 +112,26 @@ export function familiaSugerida(familias, linajes, linajeId) {
 export const RAMAS_PRIMERO = {
   titulo: "Antes de elegir técnicas: tu rama manda",
   texto: [
-    "Una rama es una especialidad del Verbe (Cuerpo, Forma, Velo, Sello, Pulso…). Cada técnica pertenece a una rama.",
-    "Tu rango en una rama decide hasta qué grado puedes aprender sus técnicas. Sin subir la rama, sus técnicas fuertes quedan cerradas.",
-    "Desde Experto, cada rango que subes suma un dado a todas las técnicas de esa rama que dañan o curan y te da un don de la rama: subir la rama potencia todo lo que ya sabes, no solo lo nuevo.",
-    "Por eso el orden es: primero sube tu rama (Mejorar → Especialidades), después aprende aquí las técnicas que esa rama abre.",
-    "Las dotes (Mejorar → Dotes) son el otro camino: potencian técnicas y acciones (más alcance, menos coste, más ruptura, sinergias)."
+    "Una rama es una especialidad del Verbe. Cada técnica pertenece a una rama y necesita que esa rama esté abierta.",
+    "Tu rango en una rama decide hasta qué grado puedes aprender sus técnicas. Tu nivel de personaje y tu rango de rama son límites distintos: cumplir uno no sustituye al otro.",
+    "Desde Experto, cada rango que subes suma un dado a las técnicas de esa rama que dañan o curan y te da un don de la rama: subir la rama potencia lo que ya sabes, no solo lo nuevo.",
+    "Por eso el orden normal es: primero sube tu rama (Mejorar → Especialidades), después aprende aquí las técnicas que esa rama permite.",
+    "Las dotes (Mejorar → Dotes) son otro camino: pueden mejorar técnicas y acciones, pero no abren por sí solas todas las ramas."
   ]
+};
+
+/** Reglas visibles para explicar que algunas ramas están cerradas al empezar. */
+export const RAMAS_OCULTAS = {
+  resumen: "Al despertar eliges una rama principal. No todas las demás ramas están abiertas ni aparecen como opciones iniciales: existen, pero debes descubrir cómo acceder a ellas durante la campaña.",
+  normales: "Las ramas normales se abren entrenando: pagas 2 Trazos, completas 2 días buenos de práctica y superas una prueba de Control del Verbe CD 13. Un 20 natural abre la rama al instante. Además, tu etapa debe permitirte aprender otra rama: Aprendiz permite 1 rama, Practicante 2, Iniciado 4 y Pleno no impone un límite de etapa. El DM abre la siguiente etapa cuando la historia y la enseñanza lo justifiquen.",
+  especiales: [
+    ["Pulso", "Necesitas la dote Control fino del Verbe."],
+    ["Mirada", "Debes despertar una Mirada y avanzar en ella."],
+    ["Sangre", "Se abre por una herencia o por un hito especial de la historia."],
+    ["Pacto", "Necesitas establecer un pacto."],
+    ["Vasija", "Necesitas una bestia vinculada o uno de los hitos de historia que permiten esta rama."]
+  ],
+  nota: "Subir de nivel no abre automáticamente una rama ni elimina sus requisitos. Si todavía no puedes acceder a una, pregúntale al DM qué camino existe para descubrirla."
 };
 
 /** Qué hace cada sección de la pestaña DM del panel (para quien no conoce el módulo). */
