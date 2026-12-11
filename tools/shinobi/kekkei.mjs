@@ -118,11 +118,11 @@ function asegurarLinaje(D,datos){
   D.linajes??=[];
   const id=datos.lineageId;
   let l=D.linajes.find(x=>x.id===id);
-  if(REFERENCIAS_LINAJE_DM[id])l.referenciaDM=REFERENCIAS_LINAJE_DM[id];
   if(!l){
     l={id,nombre:datos.etiqueta,alias:datos.etiqueta,real:datos.canon,req:datos.herencia,herencia:datos.herencia,shinobi:true};
     D.linajes.push(l);
   }
+  if(REFERENCIAS_LINAJE_DM[id])l.referenciaDM=REFERENCIAS_LINAJE_DM[id];
   l.real??=datos.canon;
   agregarTagsKekkei(l,datos.canon);
   l.aliasHerencias=[...new Set([...(l.aliasHerencias??[]),...(datos.herencia?[datos.herencia]:[])])];
