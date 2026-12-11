@@ -1,6 +1,6 @@
 /**
  * 3.55 · Venenos por etapas (pedido del autor, 12-nov-2026: «D&D es muy malo en la mecánica de venenos»).
- * Las aflicciones de PF2e niveladas a D&D. Un veneno tiene CD (Constitución), a veces incubación, duración máxima y etapas;
+ * Regla casera de campaña para venenos por etapas. No es una regla básica de D&D ni forma parte de los feats originales. Un veneno tiene CD (Constitución), a veces incubación, duración máxima y etapas;
  * cada etapa trae su texto, su intervalo, su daño (ya escalado a D&D) y sus estados de D&D.
  *  - Exposición: salvación de CON. Éxito: nada. Fallo: etapa 1. Fallo crítico (por 10 o un 1 natural): etapa 2.
  *  - Al final de cada intervalo, otra salvación: crítico −2 etapas, éxito −1, fallo +1, fallo crítico +2. Etapa 0: curado.
@@ -111,7 +111,7 @@ const tirarDados = f => { try { return new Roll(String(f)).evaluateSync({ strict
 function descripcionEfecto(v) {
   const e = etapaDe(v, v.etapa);
   const tratamiento = v.tratamiento?.pendiente
-    ? `<p><b>Tratamiento médico pendiente:</b> ${Number(v.tratamiento.bono) > 0 ? "+" : ""}${Number(v.tratamiento.bono) || 0} a la próxima salvación contra este veneno${v.tratamiento.mejoraExito ? "; con Recuperación robusta, un éxito cuenta como éxito crítico" : ""}.</p>`
+    ? `<p><b>Tratamiento médico pendiente:</b> ${Number(v.tratamiento.bono) > 0 ? "+" : ""}${Number(v.tratamiento.bono) || 0} a la siguiente salvación de Constitución contra este veneno.</p>`
     : "";
   return `<p><b>${esc(v.nombre)}</b> · ${v.incubando ? "incubando" : `etapa ${v.etapa} de ${v.max}`} · salvación de Constitución CD ${v.cd}.</p>
     ${e ? `<p>${esc(e.texto)}</p>` : ""}${tratamiento}<p><em>Al final de cada intervalo se repite la salvación: éxito baja una etapa (crítico, dos), fallo sube una (fallo crítico, dos). Con 0 se cura.</em></p>`;
@@ -202,8 +202,7 @@ export async function resolverPedido(msg, grado = null, total = null, natural = 
   let gradoFinal = grado;
   if (total !== null && Number.isFinite(Number(total))) {
     gradoFinal = gradoSalvacionConTratamiento(Number(total), Number(p.v.cd), natural, tratamiento);
-  } else if (gradoFinal === "exito" && tratamiento?.mejoraExito) {
-    gradoFinal = "critico";
+  }
   }
   if (!Object.hasOwn(GRADOS, gradoFinal)) return;
   await msg.update({ [`flags.${MOD}.venenoPedido.resuelto`]: gradoFinal, content: `${msg.content}<p class="ecos-veneno-res"><b>${GRADOS[gradoFinal]}</b>${total != null ? ` (${total})` : ""}.</p>` });
