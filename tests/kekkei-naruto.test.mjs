@@ -483,7 +483,7 @@ test('Meiton: el circuito de carga conserva herencia, costes, límites y activid
   assert.match(absorber.item.system.activation.condition,/técnica de energía válida/i);
   assert.match(absorber.automatizacion,/DM confirma/i);
   assert.match(absorber.automatizacion,/No absorbe taijutsu, materia/i);
-  assert.match(absorber.automatizacion,/no reduce automáticamente el daño/i);
+  assert.match(absorber.automatizacion,/la reducción\/absorción concreta se adjudica en mesa/i);
 
   const devolver=tecnica('kg-meiton-devolver');
   const devolverMeta=devolver.item.flags['ecos-frontera'].verbe;
