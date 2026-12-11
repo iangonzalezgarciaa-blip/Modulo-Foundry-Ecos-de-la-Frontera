@@ -25,7 +25,7 @@ def feat(identifier, name, category="general", description="<p>Rule text</p>"):
 
 
 class PF2eSourceCatalogTests(unittest.TestCase):
-    def test_translation_is_used_only_for_matching_release(self):
+    def test_translation_is_used_only_when_english_source_matches(self):
         source = feat("abc123", "Natural Medicine")
         translated = {"name": "Medicina natural", "description": "<p>Texto español</p>"}
         current = make_feat_record(source, translated, True)
@@ -47,7 +47,7 @@ class PF2eSourceCatalogTests(unittest.TestCase):
         ]
         documents[-1]["type"] = "action"
         catalog = build_catalog(
-            documents, {}, "8.7.2", "8.7.1", "pf2e-8.7.2", "", "packs/feats",
+            documents, {}, {}, "8.7.2", "8.7.1", "pf2e-8.7.2", "", "packs/feats",
             min_expected=4,
         )
         self.assertEqual(catalog["alcance"]["total"], 4)
@@ -68,13 +68,37 @@ class PF2eSourceCatalogTests(unittest.TestCase):
         translated = {
             "Shared Name": {"name": "Nombre compartido", "description": "<p>Texto</p>"}
         }
+        english = {"Shared Name": {"description": "<p>Rule text</p>"}}
         catalog = build_catalog(
-            documents, translated, "8.7.2", "8.7.1", "pf2e-8.7.2", "", "packs/feats",
+            documents, translated, english, "8.7.2", "8.7.1", "pf2e-8.7.2", "", "packs/feats",
             min_expected=2,
         )
         self.assertEqual(catalog["alcance"]["conTraduccionVigente"], 0)
         self.assertTrue(all(item["nombre"] == "Shared Name" for item in catalog["dotes"]))
         self.assertTrue(all(not item["traduccionDisponible"] for item in catalog["dotes"]))
+
+    def test_changed_english_description_blocks_old_spanish_translation(self):
+        source = feat("abc123", "Natural Medicine", description="<p>New source rule</p>")
+        translated = {"Natural Medicine": {"name": "Medicina natural", "description": "<p>Texto antiguo</p>"}}
+        english = {"Natural Medicine": {"description": "<p>Old source rule</p>"}}
+        catalog = build_catalog(
+            [source], translated, english, "8.7.2", "8.7.2", "pf2e-8.7.2", "", "packs/feats",
+            min_expected=1,
+        )
+        self.assertEqual(catalog["alcance"]["conTraduccionVigente"], 0)
+        self.assertEqual(catalog["dotes"][0]["nombre"], "Natural Medicine")
+        self.assertEqual(catalog["dotes"][0]["traduccionEstado"], "desalineada-con-fuente")
+
+    def test_exact_english_source_allows_translation_even_if_global_metadata_lags(self):
+        source = feat("abc123", "Natural Medicine")
+        translated = {"Natural Medicine": {"name": "Medicina natural", "description": "<p>Texto español</p>"}}
+        english = {"Natural Medicine": {"description": "<p>Rule text</p>"}}
+        catalog = build_catalog(
+            [source], translated, english, "8.7.2", "8.7.1", "pf2e-8.7.2", "", "packs/feats",
+            min_expected=1,
+        )
+        self.assertTrue(catalog["dotes"][0]["traduccionDisponible"])
+        self.assertEqual(catalog["dotes"][0]["nombre"], "Medicina natural")
 
     def test_validation_rejects_duplicate_ids(self):
         item = {
