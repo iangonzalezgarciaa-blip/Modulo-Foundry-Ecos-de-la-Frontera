@@ -5434,7 +5434,7 @@
         ],
         "fuerzaMin": "debil"
       },
-      "automatizacion": "Automática: el módulo concede velocidad de vuelo igual a tu velocidad de caminar mediante una referencia dinámica de D&D 5e. Una velocidad de vuelo superior de otra fuente se conserva."
+      "automatizacion": "En la mesa: el módulo no lo puede ver solo. Cuando se cumpla lo que dice, avísale al DM y él lo aplica."
     },
     {
       "id": "legado-ashka-3-2",
@@ -5472,7 +5472,7 @@
         ],
         "fuerzaMin": "plena"
       },
-      "automatizacion": "En la mesa: el módulo no lo puede ver solo. Cuando se cumpla lo que dice, avísale al DM y él lo aplica."
+      "automatizacion": "Automática: el módulo concede velocidad de vuelo igual a tu velocidad de caminar mediante una referencia dinámica de D&D 5e. Una velocidad de vuelo superior de otra fuente se conserva."
     },
     {
       "id": "legado-ashka-destino",
