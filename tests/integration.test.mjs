@@ -80,6 +80,7 @@ test('un legado de sangre no se cobra ni concede al jugador antes de la aprobaci
   assert.equal(permiso.pideDM, true);
 
   game.user = game.users.get('player');
+  game.users.activeGM.isSelf = false;
   let enviado = null;
   game.socket = { emit: (canal, datos) => { enviado = { canal, datos }; } };
   await V.comprarDote(a, id);
@@ -97,6 +98,7 @@ test('un legado de sangre no se cobra ni concede al jugador antes de la aprobaci
   assert.equal(pendiente[0].actorId, a.id);
 
   game.user = game.users.get('gm');
+  game.users.activeGM.isSelf = true;
   assert.equal(await V.aprobar(pendiente[0].id, true), true);
   assert.ok(V.estado(a).dotes.includes(id), 'el DM sí concede el legado al aprobarlo');
   assert.equal(V.estado(a).gastados, 1);
