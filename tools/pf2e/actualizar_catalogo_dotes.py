@@ -24,6 +24,7 @@ from typing import Any
 API_RELEASES = "https://api.github.com/repos/foundryvtt/pf2e/releases?per_page=100"
 API_MANIFEST = "https://raw.githubusercontent.com/allnnde/pf2e-esp-translation/main/src/pack-extractor/pf2e-source.json"
 ES_TRANSLATION = "https://raw.githubusercontent.com/allnnde/pf2e-esp-translation/main/translation/es/compendium/pf2e.feats-srd.json"
+EN_TRANSLATION = "https://raw.githubusercontent.com/allnnde/pf2e-esp-translation/main/translation/en/compendium/feats.json"
 OUTPUT = "docs/auditorias/pf2e-dotes-fuente.json"
 INCLUDED_CATEGORIES = {"ancestry", "class", "skill", "general"}
 VERSION_PATTERN = re.compile(r"^pf2e-(\d+)\.(\d+)\.(\d+)$")
@@ -82,17 +83,22 @@ def locate_pack_json(zip_bytes: bytes, pack_path: str) -> list[dict[str, Any]]:
     return data
 
 
+def normalize_source_description(value: str) -> str:
+    """Ignora solo diferencias de espacios; no equipara textos con reglas distintas."""
+    return re.sub(r"\\s+", "", str(value or ""))
+
+
 def make_feat_record(
     document: dict[str, Any],
     translation: dict[str, Any] | None,
-    translation_is_current: bool,
+    translation_verified: bool,
 ) -> dict[str, Any]:
     system = document.get("system") or {}
     source_name = str(document.get("name") or "").strip()
     translated_name = str((translation or {}).get("name") or "").strip()
     translated_description = str((translation or {}).get("description") or "").strip()
     use_translation = bool(
-        translation_is_current and translated_name and translated_description
+        translation_verified and translated_name and translated_description
     )
     description_source = str((system.get("description") or {}).get("value") or "")
     translated_prerequisites = (translation or {}).get("prerequisites")
@@ -117,8 +123,8 @@ def make_feat_record(
         "efectoPropio": system.get("selfEffect"),
         "publicacion": system.get("publication") or {},
         "traduccionDisponible": use_translation,
-        "traduccionEstado": "vigente" if use_translation else (
-            "version-desfasada" if translation and not translation_is_current else "sin-traduccion"
+        "traduccionEstado": "verificada-con-fuente" if use_translation else (
+            "desalineada-con-fuente" if translation else "sin-traduccion"
         ),
     }
 
@@ -126,6 +132,7 @@ def make_feat_record(
 def build_catalog(
     source_documents: list[dict[str, Any]],
     translated_entries: dict[str, Any],
+    english_entries: dict[str, Any],
     source_version: str,
     translated_version: str,
     source_tag: str,
@@ -159,18 +166,21 @@ def build_catalog(
         # La traducción Babele se indexa por nombre inglés. Si hay homónimos, no
         # adivinamos a qué documento corresponde: se conserva el original inglés.
         translation = translated_entries.get(name) if name_counts[name] == 1 else None
-        record = make_feat_record(document, translation, version_matches)
+        english_reference = english_entries.get(name) if name_counts[name] == 1 else None
+        source_description = str(((document.get("system") or {}).get("description") or {}).get("value") or "")
+        english_description = str((english_reference or {}).get("description") or "")
+        translation_verified = bool(
+            translation and english_reference
+            and normalize_source_description(english_description)
+            == normalize_source_description(source_description)
+        )
+        record = make_feat_record(document, translation, translation_verified)
         if not record["pf2eId"] or not record["nombreFuente"] or not record["descripcionFuente"]:
             raise RuntimeError(f"Dote fuente incompleta: {name or document.get('_id')}.")
         feats.append(record)
 
     counts = Counter(item["categoria"] for item in feats)
     translated_count = sum(1 for item in feats if item["traduccionDisponible"])
-    if version_matches and translated_count < 500:
-        raise RuntimeError(
-            f"La versión coincide, pero solo se enlazaron {translated_count} traducciones; "
-            "se detiene para evitar publicar un catálogo mal emparejado."
-        )
     ids = [item["pf2eId"] for item in feats]
     if len(ids) != len(set(ids)):
         raise RuntimeError("El catálogo contiene identificadores PF2e duplicados.")
@@ -191,7 +201,7 @@ def build_catalog(
             "archivo": "translation/es/compendium/pf2e.feats-srd.json",
             "versionFuente": translated_version or None,
             "versionCoincide": version_matches,
-            "nota": "La traducción se usa solo cuando su versión PF2e coincide con la fuente; los homónimos ambiguos se dejan en inglés.",
+            "criterioEmparejamiento": "Nombre inglés único y coincidencia del texto fuente inglés (ignorando solo espacios) contra la versión actual; homónimos o textos distintos quedan en inglés.",
         },
         "alcance": {
             "categoriasIncluidas": sorted(INCLUDED_CATEGORIES),
@@ -248,12 +258,15 @@ def main() -> None:
     translated_version = str(translation_meta.get("version") or "")
     translation_file = fetch_json(ES_TRANSLATION)
     translated_entries = translation_file.get("entries") or {}
-    if not isinstance(translated_entries, dict):
-        raise RuntimeError("El JSON español no contiene un mapa de entradas válido.")
+    english_file = fetch_json(EN_TRANSLATION)
+    english_entries = english_file.get("entries") or {}
+    if not isinstance(translated_entries, dict) or not isinstance(english_entries, dict):
+        raise RuntimeError("Los JSON de traducción no contienen mapas de entradas válidos.")
 
     catalog = build_catalog(
         source_documents,
         translated_entries,
+        english_entries,
         version,
         translated_version,
         release["tag_name"],
