@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readCatalog,validateCatalog} from '../tools/catalog.mjs';
 import {
   KEKKEI_GENKAI, KEKKEI_TOTA, KEKKEI_MORA_RELACIONADA,
-  RANGOS_KEKKEI_ECOS, RANGOS_KEKKEI_GRADOS, TECNICAS_KEKKEI
+  RANGOS_KEKKEI_ECOS, RANGOS_KEKKEI_GRADOS, TECNICAS_KEKKEI, registrarKekkeiNaruto
 } from '../tools/shinobi/kekkei.mjs';
 import {accesoShinobi} from '../scripts/verbe-shinobi.js';
 import {tecnicaSanguineaVisible} from '../scripts/linajes-shinobi.js';
@@ -28,7 +28,8 @@ test('las equivalencias enlazan las técnicas existentes y no crean clones con o
   for(const entrada of K.genkai)if(!entrada.stageOnly)assert.ok(entrada.tecnicas?.length,entrada.id+' debe enlazar al menos una técnica');
   const faltantes=K.genkai.flatMap(x=>x.tecnicasFaltantes??[]);
   assert.deepEqual(faltantes,[]);
-  assert.ok(K.touta[0].tecnicas.includes('sangre-ignis-cubo'));
+  assert.ok(K.touta[0].tecnicas.includes('kg-tota-jinton-prisma'));
+  assert.ok(!K.touta[0].tecnicas.includes('sangre-ignis-cubo'));
 });
 
 test('el inventario tiene 32 Kekkei Genkai distintas, una Tōta y nueve Mōra separadas',()=>{
@@ -94,6 +95,38 @@ test('Sharingan y Mangekyō reutilizan Aster; Byakugan y Tenseigan reutilizan Ik
   assert.deepEqual(ikkra.requisitosEtapa[4],{hito:'tensigan-despertar',ojo:{id:'ikkra',etapa:3}});
 });
 
+test('las etapas oculares avanzadas quedan identificadas y la migración es idempotente',()=>{
+  const copia=structuredClone(D);
+  registrarKekkeiNaruto(copia);
+  const leer=()=>Object.fromEntries(['aster','ikkra'].map(id=>{
+    const m=copia.miradas.find(x=>x.id===id);
+    return [id,{etapas:m.etapas,trazos:m.trazos,niveles:m.niveles,requisitosEtapa:m.requisitosEtapa}];
+  }));
+  const primera=leer();
+  assert.equal(primera.aster.etapas.length,5);
+  assert.equal(primera.aster.etapas[3],"Ojo del dolor despierto (Corona del Recuerdo): permite aprender facultades oculares excepcionales. Cada uso marcado suma desgaste hasta obtener la etapa eterna.");
+  assert.equal(primera.aster.etapas[4],"Ojo eterno: las facultades marcadas dejan de generar desgaste nuevo. No concede por sí solo las Sendas del Firmamento ni todas las técnicas de otro usuario.");
+  assert.deepEqual(primera.aster.trazos,[3,5,8,8,10]);
+  assert.deepEqual(primera.aster.niveles,[1,1,1,11,17]);
+  assert.equal(primera.ikkra.etapas.length,4);
+  assert.equal(primera.ikkra.etapas[3],"Ojo del Alba Interior: evolución avanzada de Ikkra; requiere el hito del DM.");
+  assert.deepEqual(primera.ikkra.trazos,[3,5,8,12]);
+  assert.deepEqual(primera.ikkra.niveles,[1,3,7,17]);
+  registrarKekkeiNaruto(copia);
+  assert.deepEqual(leer(),primera);
+});
+test('Aster e Ikkra reutilizan una sola apertura histórica con un ActiveEffect funcional',()=>{
+  assert.ok(tecnica('mirada-aster-abrir'));
+  assert.ok(tecnica('mirada-ikkra-abrir'));
+  assert.equal(tecnica('kg-sharingan-abrir'),undefined);
+  assert.equal(tecnica('kg-byakugan-abrir'),undefined);
+  for(const [id,eye] of [['mirada-aster-abrir','aster'],['mirada-ikkra-abrir','ikkra']]){
+    const t=tecnica(id),meta=t.item.flags['ecos-frontera'].verbe;
+    assert.equal(meta.abrirOjo,true);
+    assert.equal(meta.acceso.ojo.id,eye);
+    assert.ok(t.item.effects.some(e=>e.flags?.['ecos-frontera']?.verbe?.ojo===eye&&e.flags?.['ecos-frontera']?.verbe?.aplicarUsuario));
+  }
+});
 test('reutiliza también Carmesí, Brasa, Cristal, Humo, Detonación, Magnetismo, Calor seco y Sueño corpóreo',()=>{
   const expected={
     ketsuryugan:'carmesi',ranmaru:'brasa',shoton:'cristal',iburi:'humo',
@@ -135,7 +168,7 @@ test('Hōzuki permanece relacionado y no se duplica como una 33.ª Genkai; Hiden
 });
 
 test('Jinton (塵遁) exige tradición Tōta, hito de maestría y las tres naturalezas; Swift (迅遁) es distinto',()=>{
-  const t=tecnica('sangre-ignis-cubo');
+  const t=tecnica('kg-tota-jinton-prisma');
   assert.ok(t);
   const m=t.item.flags['ecos-frontera'].verbe;
   const contexto=(nats,tradiciones=['jinton'],hitos=['jinton-maestro'])=>({
@@ -155,6 +188,17 @@ test('Jinton (塵遁) exige tradición Tōta, hito de maestría y las tres natur
   assert.ok(KEKKEI_TOTA[0].canon.includes('塵遁'));
   assert.ok(!tecnica('kg-jinton-desintegrar'),'no se crea una segunda técnica para la Tōta');
   assert.notEqual(swift.canon,KEKKEI_TOTA[0].canon);
+  const hito= D.hitosShinobi.find(x=>x.id==='jinton-maestro');
+  assert.equal(hito.nombre,'Maestría de tres naturalezas (Dominio Tōta)');
+  assert.equal(hito.abreSangre,true);
+  assert.deepEqual(hito.naturalezas,['tierra','viento','fuego']);
+  const ignis=tecnica('sangre-ignis-cubo'),mi=ignis.item.flags['ecos-frontera'].verbe;
+  assert.equal(ignis.sec,'sangre');
+  assert.equal(mi.acceso.herencia,'Disolución');
+  assert.equal(mi.acceso.tradicion,undefined);
+  assert.equal(mi.kekkeiTota,undefined);
+  assert.equal(ignis.origen.obra,'Nimerios');
+  assert.equal(ignis.origen.nombre,'Cubo de disolución');
 });
 
 test('Rinha y Ryūzetsu tienen facultades propias con límites de campaña',()=>{
@@ -171,6 +215,7 @@ test('Rinha y Ryūzetsu tienen facultades propias con límites de campaña',()=>
 test('la tradición de arcilla no concede Bakuton y Magnetismo no se registra como Hiden',()=>{
   assert.ok(KEKKEI_GENKAI.find(x=>x.id==='bakuton'));
   assert.equal(D.tradicionesShinobi.some(x=>x.id==='magnetica'),false);
+  assert.equal(D.tradicionesShinobi.some(x=>x.id==='magnetismo'),true);
   const bakuton=tecnica('sangre-detonacion-contacto');
   assert.ok(bakuton);
   const a=bakuton.item.flags['ecos-frontera'].verbe.acceso;
