@@ -199,11 +199,11 @@ export function evaluarDote(f = {}, hueco = null, ctx = {}) {
     if (f.categoria === "ancestry" && !(f.ascendencia ?? []).some(a => (ctx.especiesCompatibles ?? ctx.ascendencias ?? []).includes(a))) return { ok: false, fuera: true, motivos: [], dudas: [] };
   } else if (nivel > (Number(ctx.nivel) || 20)) motivos.push(`es de nivel ${nivel}`);
   if (f.rareza && f.rareza !== "common" && !ctx.raras) motivos.push(f.rareza === "rare" ? "rara: con permiso del DM" : "poco común: con permiso del DM");
-  for (const previo of f.prerrequisitosDotes ?? []) {
+  for (const [index, previo] of (f.prerrequisitosDotes ?? []).entries()) {
     const id = String(previo ?? "").trim();
     const clave = id.toLowerCase();
     if (id && !ctx.tomadas?.has?.(id) && !ctx.dotesTomadas?.has?.(clave)) {
-      motivos.push(`te falta la dote «${ctx.conocidas?.get?.(clave) ?? id}»`);
+      motivos.push(`te falta la dote «${f.nombresPrerrequisitos?.[index] ?? ctx.conocidas?.get?.(clave) ?? id}»`);
     }
   }
   const r = revisarRequisitos(f.req, ctx);

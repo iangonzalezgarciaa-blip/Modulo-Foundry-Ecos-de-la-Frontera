@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { evaluarDote, revisarRequisitos, metadataDoteOriginal } from "../scripts/dotes-nivel.js";
 
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-originales.json", import.meta.url), "utf8"));
 
@@ -60,6 +61,38 @@ test("Primeros auxilios tácticos usa solo éxito/fallo, una CD fija y un Descan
   assert.equal(feat.regla.cd, 12);
   assert.equal(feat.regla.recuperacion, "longRest");
   assert.doesNotMatch(feat.descripcion, /crítico|±10|grados de éxito/i);
+});
+
+test("Red de señales exige Código de señales y muestra su nombre en el bloqueo", () => {
+  const avanzada = catalog.dotes.find(item => item.id === "red-de-senales");
+  const nombresDotes = new Map(catalog.dotes.map(item => [item.id, item.nombre]));
+  const meta = metadataDoteOriginal(avanzada, nombresDotes);
+  const ctx = {
+    nivel: 20,
+    tomadas: new Set(),
+    dotesTomadas: new Set(),
+    pericias: { prc: 1 },
+    car: { wis: 13 },
+    nombresDotes
+  };
+  const sinBase = evaluarDote(meta, null, ctx);
+  assert.equal(sinBase.ok, false);
+  assert.ok(sinBase.motivos.some(m => m.includes("Código de señales")));
+  ctx.tomadas.add("codigo-de-senales");
+  ctx.dotesTomadas.add("codigo-de-senales");
+  assert.equal(evaluarDote(meta, null, ctx).ok, true);
+});
+
+test("Triaje y Prevención requieren kit con cargas disponibles en el inventario", () => {
+  for (const id of ["triage-de-descanso", "prevencion-de-campana"]) {
+    const feat = catalog.dotes.find(item => item.id === id);
+    assert.ok(feat.req.objetos?.some(o => o.id === "healers-kit" && o.cargas === 1), id);
+    const base = { pericias: { med: 1 }, car: { wis: 13 } };
+    const sinKit = revisarRequisitos(feat.req, { ...base, objetos: {} });
+    assert.ok(sinKit.faltan.some(x => /kit de sanador con al menos una carga/i.test(x)), id);
+    const conKit = revisarRequisitos(feat.req, { ...base, objetos: { "healers-kit": 1 } });
+    assert.deepEqual(conKit.faltan, [], id);
+  }
 });
 
 test("la salida jugable no incluye IDs ni Rule Elements fuente", () => {
