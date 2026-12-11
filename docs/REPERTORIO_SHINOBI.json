@@ -1,6 +1,6 @@
 {
   "base": 401,
-  "total": 963,
+  "total": 961,
   "nuevas": 389,
   "ramas": [
     {
@@ -24,7 +24,7 @@
     {
       "id": "mirada",
       "nombre": "Mirada",
-      "total": 69,
+      "total": 67,
       "nuevas": 40
     },
     {
@@ -92,7 +92,8 @@
     "mirada-aster-leer: reacción nativa",
     "familia-mente-saltar: retirar Aturdido de la víctima equivocada",
     "hilo-cubre: reacción nativa",
-    "familia-enjambre-escudo: reacción nativa"
+    "familia-enjambre-escudo: reacción nativa",
+    "aperturas Kekkei duplicadas migradas a Aster/Ikkra"
   ],
   "tecnicas": [
     {
