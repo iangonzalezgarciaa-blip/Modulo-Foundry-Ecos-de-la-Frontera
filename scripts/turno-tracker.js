@@ -57,6 +57,10 @@ export function separacionPies(a, b, gridPx = 100, gridPies = 5) {
   const dy = Math.max(0, Math.abs((a.y + a.h / 2) - (b.y + b.h / 2)) - (a.h + b.h) / 2);
   return Math.round(Math.max(dx, dy) / gridPx) * gridPies;
 }
+/** Desengancharse concedido como reacción fuera del turno del aliado debe sobrevivir hasta su turno. */
+export function transicionDesenganchePendiente(pendiente) {
+  return { conservarEstado: pendiente === true, consumirMarca: pendiente === true };
+}
 /** ¿Lo tiene al alcance? (alcance 5 ft = casillas adyacentes). */
 export const alAlcance = (sep, alcance = 5) => sep < Math.max(5, Number(alcance) || 5);
 /**
@@ -361,8 +365,18 @@ async function inicioTurno(combat) {
   if (actor.statuses?.has?.("acechado")) turnoInicial.reaccion = true;
   const turnos = combat.getFlag(MOD, "turnoDnD") ?? {};
   await combat.setFlag(MOD, "turnoDnD", actualizarMapaTurnos(turnos, c.id, { op: "reiniciar" }, turnoInicial));
-  for (const x of combat.combatants) if (x.actor?.statuses?.has?.(DESENGANCHE) && x.id !== c.id) await x.actor.toggleStatusEffect(DESENGANCHE, { active: false }).catch(() => null);
-  if (actor.statuses?.has?.(DESENGANCHE)) await actor.toggleStatusEffect(DESENGANCHE, { active: false }).catch(() => null);
+  // El Desenganche normal expira al empezar el turno siguiente. Si se concedió como reacción
+  // antes del turno de su dueño, se conserva hasta que ese aliado tenga oportunidad de usarlo.
+  for (const x of combat.combatants) {
+    if (x.id === c.id || !x.actor?.statuses?.has?.(DESENGANCHE)) continue;
+    const pendiente = x.actor.getFlag?.(MOD, "reaccionDesenganchePendiente") === true;
+    if (!pendiente) await x.actor.toggleStatusEffect(DESENGANCHE, { active: false }).catch(() => null);
+  }
+  const pendienteActual = transicionDesenganchePendiente(actor.getFlag?.(MOD, "reaccionDesenganchePendiente") === true);
+  if (actor.statuses?.has?.(DESENGANCHE) && !pendienteActual.conservarEstado) {
+    await actor.toggleStatusEffect(DESENGANCHE, { active: false }).catch(() => null);
+  }
+  if (pendienteActual.consumirMarca) await actor.unsetFlag?.(MOD, "reaccionDesenganchePendiente").catch(() => null);
   if (actor.statuses?.has?.("dodging")) await actor.toggleStatusEffect("dodging", { active: false }).catch(() => null); // Esquivar dura hasta tu turno
   if (!actor.statuses?.has?.("acechado") && derribado(actor) && leer("preguntarLevantarse", true)) {
     const u = duenoDe(actor);
@@ -463,6 +477,14 @@ if (globalThis.Hooks) {
   Hooks.on("updateCombat", (combat, cambios) => {
     if (!gmActivo() || !combat.started || !("turn" in cambios || "round" in cambios)) return;
     inicioTurno(combat).catch(err => console.error(`${MOD} | inicio del turno`, err));
+  });
+  Hooks.on("deleteCombat", combat => {
+    for (const c of combat?.combatants ?? []) {
+      const actor = c.actor;
+      if (actor?.getFlag?.(MOD, "reaccionDesenganchePendiente") !== true) continue;
+      actor.unsetFlag(MOD, "reaccionDesenganchePendiente").catch(() => null);
+      if (actor.statuses?.has?.(DESENGANCHE)) actor.toggleStatusEffect(DESENGANCHE, { active: false }).catch(() => null);
+    }
   });
   // Antes de mover (Foundry 13+: preMoveToken; si no, preUpdateToken con x/y).
   let hayPreMove = false;

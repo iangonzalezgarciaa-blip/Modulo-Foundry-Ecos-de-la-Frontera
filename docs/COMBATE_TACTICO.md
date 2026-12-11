@@ -149,3 +149,21 @@ Un mundo de Foundry funciona con un solo sistema, así que el mundo PF2e será u
 | Pueblos como ascendencias y herencias de PF2e | Pendiente. |
 | Reglas de la casa con cifras de PF2e | Con el adaptador (5.2d). |
 | Conjuros de PF2e al compendio `world.ecos-conjuros-pf2e` | Hecho en 3.15 (4.2d). |
+
+## Orientación, guardia y reacciones
+
+Cada token tiene una orientación almacenada en su rotación de Foundry. El arte queda bloqueado para que no gire visualmente: al rotar con **Ctrl + rueda** cambia la mirada y sus marcas discretas, no la posición ni la imagen del token. Las zonas no forman conos grandes: se indican con arcos finos alrededor del borde.
+
+| Zona desde la que llega el ataque | Defensa del objetivo | Modificador aplicado al ataque |
+|---|---:|---:|
+| Frente | CA normal | +0 |
+| Flanco | −2 CA | +2 |
+| Espalda | −5 CA | +5 |
+
+Los valores iniciales son −2 para flanco y −5 para espalda; quedan centralizados en el módulo para facilitar el balance posterior. En cuadrícula cuadrada, el frente y la espalda cubren tres direcciones vecinas cada uno y los dos laterales son flancos. En hexágonos, una dirección es frente, la opuesta espalda y las otras cuatro son flancos. La medición usa los centros y la rotación del token, por lo que no depende de conos dibujados.
+
+**Objetivo fijado:** durante tu turno, el primer objetivo que marcas fija tu atención y hace girar el token hacia él. Cambiarlo libremente por otro durante ese mismo turno no está permitido. Para cambiar el objetivo fijado como reacción, usa **Cambiar objetivo fijado**: eliges otra criatura visible, el token gira hacia ella y pasa a ser tu nueva referencia hasta que empiece tu siguiente turno.
+
+**Cubrir la retirada:** es una reacción distinta de Interponerse. Elige un aliado cercano y permite que **Desenganche** o **Esquive** gratis. Tú gastas la reacción; el aliado no gasta su Acción ni su propia reacción. El Desenganche concedido fuera de su turno permanece hasta que pueda moverse en el suyo.
+
+**Interponerse:** marca al aliado amenazado y usa tu reacción. Debes conservar movimiento suficiente para alcanzar una casilla libre adyacente al atacante. El módulo calcula el destino alcanzable de menor coste, te desplaza junto a quien amenaza y descuenta ese movimiento. El aliado recibe +1 a la CA hasta el inicio de su siguiente turno. La regla funciona tanto en cuadrícula cuadrada como hexagonal.

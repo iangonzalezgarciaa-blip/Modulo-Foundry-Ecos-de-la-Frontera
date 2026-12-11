@@ -3,6 +3,10 @@
  * La rotación nunca escribe coordenadas x/y. Las marcas son trazos discretos, no conos.
  */
 import { idEstable } from "./acciones-comunes.js";
+import {
+  DESENGANCHE, cambiarTurno, datosTurno, movimientoRestante, turnoVacio,
+  combateActivo, provocaOportunidad
+} from "./turno-tracker.js";
 
 const MOD = "ecos-frontera";
 export function normalizarAngulo(grados) { return ((Number(grados) || 0) % 360 + 360) % 360; }
@@ -13,8 +17,9 @@ export function rotacionHacia(a, b) { return normalizarAngulo(bearingEntre(a, b)
 /** 0° de Foundry mira al sur. En hex: seis sectores iguales; en cuadrado: frente de 90°. */
 export function zonaPorAngulo({ rotacion = 0, bearing = 90, hexagonal = false } = {}) {
   const delta = Math.abs(diferenciaAngular(bearing, normalizarAngulo(rotacion + 90)));
-  if (delta <= (hexagonal ? 60 : 45)) return "frente";
-  if (delta >= (hexagonal ? 120 : 135)) return "espalda";
+  // En hexágonos: una dirección frontal, cuatro laterales y una trasera.
+  if (delta <= (hexagonal ? 30 : 45)) return "frente";
+  if (delta >= (hexagonal ? 150 : 135)) return "espalda";
   return "flanco";
 }
 function centro(doc, grid = globalThis.canvas?.grid) {
@@ -35,9 +40,15 @@ export function aplicarPenalizacionOrientacion(config, defensor, atacante, opcio
   const zona = zonaEntreTokens(defensor, atacante, opciones), penalizacion = penalizacionPorZona(zona, opciones);
   config.ecosOrientacion = { zona, penalizacion };
   if (!penalizacion) return config.ecosOrientacion;
-  config.parts ??= [];
-  if (!Array.isArray(config.parts)) config.parts = [config.parts];
-  config.parts.push(String(penalizacion));
+  const formula = String(penalizacion);
+  const rolls = Array.isArray(config.rolls) ? config.rolls : [config];
+  for (const roll of rolls) {
+    roll.parts ??= [];
+    if (!Array.isArray(roll.parts)) roll.parts = [roll.parts];
+    if (!roll.parts.includes(formula)) roll.parts.push(formula);
+    roll.data ??= {};
+    roll.data.ecosOrientacion = penalizacion;
+  }
   return config.ecosOrientacion;
 }
 
@@ -49,10 +60,22 @@ function objetivoUnico() {
   const targets = globalThis.game?.user?.targets;
   return targets?.size === 1 ? (targets.first?.() ?? [...targets][0] ?? null) : null;
 }
-export async function fijarObjetivo(tokenDoc, targetDoc) {
+export async function fijarObjetivo(tokenDoc, targetDoc, { combat = globalThis.game?.combat, combatant = null, reaccion = false } = {}) {
   if (!tokenDoc || !targetDoc || !targetDoc.uuid || tokenDoc.uuid === targetDoc.uuid) return false;
   const rotation = rotacionHacia(centro(tokenDoc), centro(targetDoc));
-  await tokenDoc.update({ rotation, [`flags.${MOD}.objetivoFijado`]: targetDoc.uuid }, { ecosOrientacion: true });
+  const quien = combatant ?? combat?.combatants?.find?.(c => c.tokenId === tokenDoc.id || c.actor === tokenDoc.actor);
+  const fija = combat?.started && quien ? {
+    targetUuid: targetDoc.uuid,
+    combatId: combat.id,
+    combatantId: quien.id,
+    turnStamp: marcaTurno(combat, quien),
+    reaction: reaccion === true
+  } : null;
+  await tokenDoc.update({
+    rotation,
+    [`flags.${MOD}.objetivoFijado`]: targetDoc.uuid,
+    ...(fija ? { [`flags.${MOD}.objetivoFijadoTurno`]: fija } : {})
+  }, { ecosOrientacion: true });
   return true;
 }
 export async function reorientarActorAObjetivo(actor, targetUuid) {
@@ -114,36 +137,463 @@ export function buscarPosicionInterponerse(tokenDoc, aliadoDoc, { grid = globalT
 
 function dibujar(token) {
   try {
-    const enabled = game.settings.get(MOD, "orientacionCombate") !== false && game.settings.get(MOD, "marcasOrientacion") !== false;
-    let c = token.ecosOrientacion;
-    if (!enabled || !token.visible || !token.document) { if (c && !c.destroyed) c.visible = false; return; }
-    if (!c || c.destroyed) {
-      c = new PIXI.Container(); c.interactive = false;
-      if ("eventMode" in c) c.eventMode = "none";
-      c.name = "Ecos · orientación"; c.graphics = new PIXI.Graphics();
-      c.addChild(c.graphics); token.addChild(c); token.ecosOrientacion = c;
+    const enabled = game.settings.get(MOD, "orientacionCombate") !== false
+      && game.settings.get(MOD, "marcasOrientacion") !== false;
+    let g = token.ecosOrientacion;
+    if (!enabled || !token.visible || !token.document || !canvas?.tokens) {
+      if (g && !g.destroyed) g.visible = false;
+      return;
     }
-    const g = c.graphics, cx = token.w / 2, cy = token.h / 2, r = Math.min(token.w, token.h) / 2 + 4;
-    const half = (canvas.grid?.isHexagonal ? 60 : 45) * Math.PI / 180, front = Math.PI / 2;
+    if (!g || g.destroyed) {
+      g = new PIXI.Graphics();
+      g.eventMode = "none";
+      g.interactive = false;
+      g.name = "Ecos · orientación";
+      // Gráfico hermano del token: el lockRotation no arrastra ni duplica su rotación.
+      const parent = token.parent ?? canvas.tokens;
+      const index = parent.getChildIndex?.(token);
+      if (Number.isInteger(index) && parent.addChildAt) parent.addChildAt(g, index + 1);
+      else parent.addChild(g);
+      token.ecosOrientacion = g;
+    } else if (g.parent !== (token.parent ?? canvas.tokens)) {
+      g.parent?.removeChild?.(g);
+      const parent = token.parent ?? canvas.tokens, index = parent.getChildIndex?.(token);
+      if (Number.isInteger(index) && parent.addChildAt) parent.addChildAt(g, index + 1);
+      else parent.addChild(g);
+    }
+    const cx = token.x + token.w / 2, cy = token.y + token.h / 2;
+    const r = Math.min(token.w, token.h) / 2 + 3;
+    const hex = !!(canvas.grid?.isHexagonal || canvas.grid?.grid?.isHexagonal);
+    const half = (hex ? 30 : 45) * Math.PI / 180;
+    const front = (90 + (Number(token.document.rotation) || 0)) * Math.PI / 180;
     g.clear();
-    const arc = (a, b, color, alpha) => { g.lineStyle(1.5, color, alpha); g.arc(cx, cy, r, a, b); };
+    const arc = (a, b, color, alpha) => {
+      g.lineStyle(1.35, color, alpha);
+      g.arc(cx, cy, r, a, b);
+    };
+    // Frente, flancos y espalda: trazos perimetrales discretos, sin conos.
     arc(front - half, front + half, 0x62c9c5, 0.40);
-    arc(front + half, front + Math.PI - half, 0xc5b178, 0.28);
+    arc(front + half, front + Math.PI - half, 0xc5b178, 0.26);
     arc(front + Math.PI - half, front + Math.PI + half, 0xd77b79, 0.36);
     const leftStart = front + Math.PI + half, leftEnd = front + 2 * Math.PI - half;
-    if (leftStart < 2 * Math.PI) arc(leftStart, Math.min(leftEnd, 2 * Math.PI), 0xc5b178, 0.28);
-    if (leftEnd > 2 * Math.PI) arc(0, leftEnd - 2 * Math.PI, 0xc5b178, 0.28);
-    g.lineStyle(2, 0x75d5d0, 0.45);
-    g.moveTo(cx, cy + r - 4); g.lineTo(cx, cy + r + 2);
-    const rotation = (Number(token.document.rotation) || 0) * Math.PI / 180;
-    c.rotation = token.document.lockRotation ? rotation : rotation - (Number(token.rotation) || 0);
-    c.visible = true;
+    if (leftEnd - leftStart > 0) arc(leftStart, leftEnd, 0xc5b178, 0.26);
+    g.lineStyle(1.6, 0x75d5d0, 0.43);
+    g.moveTo(cx + Math.cos(front) * (r - 4), cy + Math.sin(front) * (r - 4));
+    g.lineTo(cx + Math.cos(front) * (r + 2), cy + Math.sin(front) * (r + 2));
+    g.visible = true;
   } catch (error) { console.debug(`${MOD} | marcas de orientación`, error); }
+}
+function quitarDibujo(token) {
+  const g = token?.ecosOrientacion;
+  if (g && !g.destroyed) {
+    g.parent?.removeChild?.(g);
+    g.destroy?.();
+  }
+  if (token) token.ecosOrientacion = null;
+}
+const OBJETIVOS_PERMITIDOS = new Set();
+const lista = x => Array.from(x?.contents ?? x ?? []);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const getDoc = token => token?.document ?? token;
+const tokenCentro = token => centro(getDoc(token));
+const actoresEnEscena = () => (canvas?.tokens?.placeables ?? []).filter(t => t?.visible && !t.document?.hidden && t.actor);
+const combatanteActor = (combat, actor) => combat?.combatants?.find(c => c.actor === actor || c.actorId === actor?.id) ?? null;
+const tokenActor = actor => {
+  const combatant = combatanteActor(combateActivo(), actor);
+  return combatant?.token?.object ?? actor?.getActiveTokens?.()?.find(t => t?.scene === canvas?.scene) ?? null;
+};
+function bandoToken(token) {
+  const api = game.modules?.get(MOD)?.api?.tactico;
+  try { if (typeof api?.bandoDe === "function") return api.bandoDe(token); } catch { /* fallback */ }
+  const doc = getDoc(token);
+  return doc?.flags?.[MOD]?.bando ?? doc?.getFlag?.(MOD, "bando")
+    ?? ({ 1: "aliados", 0: "neutrales", "-1": "enemigos", "-2": "secretos" }[String(doc?.disposition ?? 0)] ?? "neutrales");
+}
+const mismoBando = (a, b) => !!a && !!b && bandoToken(a) === bandoToken(b);
+function offsetsOcupados(token) {
+  const grid = canvas?.grid, doc = getDoc(token);
+  if (!grid || !doc) return [];
+  const offsets = doc.getOccupiedGridSpaceOffsets?.();
+  return offsets?.length ? offsets : [grid.getOffset?.(tokenCentro(token))].filter(Boolean);
+}
+function tokensAdyacentes(a, b) {
+  const grid = canvas?.grid;
+  if (!grid?.getAdjacentOffsets) return false;
+  const bOffsets = offsetsOcupados(b), keys = new Set(bOffsets.map(o => `${o.i}:${o.j}:${o.k ?? 0}`));
+  for (const offset of offsetsOcupados(a)) {
+    for (const vecino of grid.getAdjacentOffsets(offset) ?? []) {
+      if (keys.has(`${vecino.i}:${vecino.j}:${vecino.k ?? 0}`)) return true;
+    }
+  }
+  return false;
+}
+const medidaCasilla = () => Number(canvas?.scene?.grid?.distance ?? canvas?.grid?.distance) || 5;
+function reaccionDisponible(actor) {
+  const combat = combateActivo(), c = combatanteActor(combat, actor);
+  if (!combat?.started || !c) {
+    ui.notifications?.warn?.("Esta reacción solo se puede usar durante un combate activo.");
+    return false;
+  }
+  const turno = datosTurno(combat, c.id) ?? turnoVacio(combat.round, combat.turn);
+  if (turno.reaccion) {
+    ui.notifications?.warn?.(`${actor.name} ya gastó su reacción; la recuperará al comenzar su siguiente turno.`);
+    return false;
+  }
+  if (actor.statuses?.has?.("incapacitated") || actor.statuses?.has?.("acechado") || actor.statuses?.has?.("dead")) {
+    ui.notifications?.warn?.(`${actor.name} no puede reaccionar mientras está incapacitado.`);
+    return false;
+  }
+  return true;
+}
+function aliadosCercanos(actor) {
+  const token = tokenActor(actor), combat = combateActivo();
+  if (!token || !combat) return [];
+  return actoresEnEscena().filter(t => t !== token && t.actor && mismoBando(t, token)
+    && combatanteActor(combat, t.actor)
+    && !t.actor.statuses?.has?.("dead") && !t.actor.statuses?.has?.("incapacitated")
+    && tokensAdyacentes(token, t));
+}
+function amenazasDeAliado(aliado, tokenFuente) {
+  return actoresEnEscena().filter(t => t !== aliado && t !== tokenFuente && t.actor
+    && !mismoBando(t, aliado) && !t.actor.statuses?.has?.("dead")
+    && !t.actor.statuses?.has?.("incapacitated")
+    && tokensAdyacentes(t, aliado));
+}
+function opcionesInterponerse(actor) {
+  const combat = combateActivo(), c = combatanteActor(combat, actor);
+  const token = tokenActor(actor);
+  if (!combat || !c || !token) return [];
+  const turno = datosTurno(combat, c.id) ?? turnoVacio(combat.round, combat.turn);
+  const velocidad = Number(actor.system?.attributes?.movement?.walk) || 0;
+  const disponible = movimientoRestante(turno, velocidad);
+  if (disponible <= 0) return [];
+  const opciones = [];
+  for (const aliado of aliadosCercanos(actor)) {
+    for (const amenaza of amenazasDeAliado(aliado, token)) {
+      const destino = buscarPosicionInterponerse(getDoc(token), getDoc(amenaza), {
+        grid: canvas.grid,
+        tokens: canvas.tokens.placeables,
+        movimiento: disponible
+      });
+      if (destino) opciones.push({ aliado, amenaza, destino });
+    }
+  }
+  return opciones.sort((a, b) => a.destino.coste - b.destino.coste);
+}
+function tokenRect(token) {
+  const d = getDoc(token), grid = canvas.grid;
+  const sx = Number(grid?.sizeX ?? grid?.size) || 100, sy = Number(grid?.sizeY ?? grid?.size) || 100;
+  return { x: Number(d.x), y: Number(d.y), w: (Number(d.width) || 1) * sx, h: (Number(d.height) || 1) * sy };
+}
+function enemigosQuePuedenAtacarOportunidad(tokenFuente) {
+  return actoresEnEscena().filter(t => t !== tokenFuente && t.actor && !mismoBando(t, tokenFuente)
+    && !t.actor.statuses?.has?.("dead") && !t.actor.statuses?.has?.("incapacitated")
+    && !t.actor.statuses?.has?.("acechado")).map(t => {
+      const combat = combateActivo(), c = combatanteActor(combat, t.actor);
+      const turno = c ? datosTurno(combat, c.id) ?? turnoVacio(combat.round, combat.turn) : null;
+      return { id: t.id, nombre: t.document?.name ?? t.name, rect: tokenRect(t),
+        alcance: Number(t.actor.getFlag?.(MOD, "alcance")) || 5,
+        reaccionLibre: !turno?.reaccion && !t.actor.statuses?.has?.("surprised") };
+    });
+}
+async function esperarDialogo(config) {
+  const Dialog = foundry?.applications?.api?.DialogV2;
+  return Dialog?.wait ? Dialog.wait(config) : null;
+}
+async function reembolsarReaccion(actor) {
+  const combat = combateActivo(), c = combatanteActor(combat, actor);
+  if (!c) return;
+  await new Promise(resolve => setTimeout(resolve, 150));
+  const turno = datosTurno(combat, c.id) ?? turnoVacio(combat.round, combat.turn);
+  if (turno.reaccion) await cambiarTurno(c.id, { op: "alternar", clave: "reaccion" });
+}
+async function aplicarProteccion(aliado, fuente) {
+  const marca = e => e.getFlag?.(MOD, "orientacionProtegido")?.fuente === getDoc(fuente).uuid && !e.disabled;
+  if (aliado.effects?.some?.(marca)) return true;
+  const combat = combateActivo(), c = combatanteActor(combat, aliado);
+  const datos = [{
+    name: "Protegido por Interponerse",
+    img: "systems/dnd5e/icons/svg/checked-shield.svg",
+    changes: [{ key: "system.attributes.ac.bonus", mode: globalThis.CONST?.ACTIVE_EFFECT_MODES?.ADD ?? 2, value: "1", priority: 20 }],
+    transfer: false, disabled: false,
+    flags: { [MOD]: { orientacionProtegido: { fuente: getDoc(fuente).uuid, combatId: combat?.id ?? null, expiresCombatantId: c?.id ?? null } } },
+    description: "<p>Un aliado se interpuso: +1 a la CA hasta el inicio de tu siguiente turno.</p>"
+  }];
+  try {
+    const creados = await aliado.createEmbeddedDocuments("ActiveEffect", datos);
+    return !!creados?.length;
+  } catch { return false; }
+}
+async function marcarDesenganchePendiente(aliado) {
+  const combat = combateActivo(), c = combatanteActor(combat, aliado);
+  if (combat && c && combat.combatant?.id !== c.id) {
+    await aliado.setFlag(MOD, "reaccionDesenganchePendiente", true);
+  }
+}
+async function aplicarAyudaAliado(aliado, tipo) {
+  try {
+    if (tipo === "desenganche") {
+      await marcarDesenganchePendiente(aliado);
+      if (!aliado.statuses?.has?.(DESENGANCHE)) await aliado.toggleStatusEffect(DESENGANCHE, { active: true });
+    } else {
+      if (!aliado.statuses?.has?.("dodging")) await aliado.toggleStatusEffect("dodging", { active: true });
+    }
+    return true;
+  } catch { return false; }
+}
+function solicitarAlDM(op, fuente, objetivo, extra = {}) {
+  const token = objetivo?.getActiveTokens?.()?.[0]?.document;
+  if (!token) return false;
+  game.socket?.emit?.(`module.${MOD}`, {
+    orientacionCombate: true, op,
+    fuenteUuid: fuente.uuid, objetivoUuid: objetivo.uuid, tokenUuid: token.uuid,
+    userId: game.user.id, ...extra
+  });
+  return true;
+}
+async function resolverInterponerse(activity) {
+  const actor = activity.actor, opciones = opcionesInterponerse(actor);
+  if (!opciones.length) {
+    ui.notifications?.warn?.("No queda movimiento suficiente para llegar a una casilla libre junto a quien amenaza a un aliado.");
+    await reembolsarReaccion(actor);
+    return;
+  }
+  const html = opciones.map((o, i) =>
+    `<option value="${i}">${esc(o.aliado.name)} · amenaza: ${esc(o.amenaza.name)} · mover ${Number(o.destino.coste.toFixed(2))} ft</option>`
+  ).join("");
+  const elegido = await esperarDialogo({
+    window: { title: "Interponerse · elegir a quién proteger", icon: "fa-solid fa-shield-halved" },
+    position: { width: 480 },
+    content: `<p>Elige el aliado amenazado y la criatura a la que debes alcanzar. La casilla disponible más cercana que queda dentro de tu movimiento se selecciona automáticamente.</p><label>Protección<select name="opcion">${html}</select></label>`,
+    buttons: [
+      { action: "ok", label: "Moverme e interponerme", default: true, callback: (_e, b) => Number(b.form.elements.opcion.value) },
+      { action: "cancel", label: "Cancelar" }
+    ],
+    rejectClose: false
+  });
+  if (!Number.isInteger(elegido) || !opciones[elegido]) {
+    await reembolsarReaccion(actor);
+    return;
+  }
+  const seleccionado = opciones[elegido], combat = combateActivo(), c = combatanteActor(combat, actor);
+  const token = tokenActor(actor);
+  if (!token || !c) { await reembolsarReaccion(actor); return; }
+  const turno = datosTurno(combat, c.id) ?? turnoVacio(combat.round, combat.turn);
+  const disponible = movimientoRestante(turno, Number(actor.system?.attributes?.movement?.walk) || 0);
+  const destino = buscarPosicionInterponerse(getDoc(token), getDoc(seleccionado.amenaza), {
+    grid: canvas.grid, tokens: canvas.tokens.placeables, movimiento: disponible
+  });
+  if (!destino || destino.coste > disponible + 0.01) {
+    ui.notifications?.warn?.("Tu movimiento cambió y ya no alcanza para interponerte.");
+    await reembolsarReaccion(actor);
+    return;
+  }
+  try {
+    const amenazas = enemigosQuePuedenAtacarOportunidad(token);
+    const antes = tokenRect(token), despues = { ...antes, x: destino.x, y: destino.y };
+    const oportunidades = provocaOportunidad(antes, despues, amenazas, {
+      gridPx: Number(canvas.grid?.size) || 100, gridPies: medidaCasilla()
+    });
+    if (oportunidades.length) {
+      await ChatMessage.create({
+        speaker: ChatMessage.getSpeaker({ actor }),
+        content: `<p class="ecos-oportunidad">⚔ Al interponerte, ${oportunidades.map(e => `<b>${esc(e.nombre)}</b>`).join(", ")} ${oportunidades.length > 1 ? "pueden" : "puede"} hacerte un <b>ataque de oportunidad</b> con su reacción.</p>`
+      });
+      game.modules.get(MOD)?.api?.pedirAtaqueOportunidad?.(oportunidades.map(e => e.id).filter(Boolean), getDoc(token).uuid);
+    }
+    await getDoc(token).update({ x: destino.x, y: destino.y }, {
+      ecosMovOk: true, ecosArrastre: true, ecosInterponerse: true
+    });
+    // updateToken se marca como movimiento asistido; aquí se descuenta exactamente una vez.
+    await cambiarTurno(c.id, { op: "mover", pies: destino.coste });
+    const protegido = await aplicarProteccion(seleccionado.aliado.actor, actor);
+    if (!protegido) solicitarAlDM("protegerAliado", actor, seleccionado.aliado.actor);
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor }),
+      content: `<p><b>${esc(actor.name)}</b> se interpone junto a <b>${esc(seleccionado.amenaza.name)}</b> y protege a <b>${esc(seleccionado.aliado.name)}</b>. Gasta ${Number(destino.coste.toFixed(2))} ft de movimiento; el aliado recibe +1 a la CA hasta el inicio de su siguiente turno.</p>`,
+      flags: { [MOD]: { orientacionCombate: { accion: "interponerse", fuente: actor.uuid, aliado: seleccionado.aliado.actor.uuid } } }
+    });
+  } catch (error) {
+    console.error(`${MOD} | Interponerse`, error);
+    ui.notifications?.error?.("No pude completar el desplazamiento para Interponerse.");
+    await reembolsarReaccion(actor);
+  }
+}
+async function resolverCubrirRetirada(activity) {
+  const actor = activity.actor, aliados = aliadosCercanos(actor);
+  if (!aliados.length) {
+    ui.notifications?.warn?.("No tienes un aliado a 5 ft al que puedas ayudar.");
+    await reembolsarReaccion(actor);
+    return;
+  }
+  const opciones = aliados.map((a, i) => `<option value="${i}">${esc(a.name)}</option>`).join("");
+  const elegido = await esperarDialogo({
+    window: { title: "Cubrir la retirada · aliado", icon: "fa-solid fa-shield" },
+    content: `<p>Elige a quién ayudas. Tu reacción permite al aliado Desengancharse o Esquivar sin gastar Acción ni reacción.</p><label>Aliado<select name="aliado">${opciones}</select></label>`,
+    buttons: [{ action: "ok", label: "Continuar", default: true, callback: (_e, b) => Number(b.form.elements.aliado.value) },
+      { action: "cancel", label: "Cancelar" }],
+    rejectClose: false
+  });
+  if (!Number.isInteger(elegido) || !aliados[elegido]) {
+    await reembolsarReaccion(actor);
+    return;
+  }
+  const resultado = await esperarDialogo({
+    window: { title: "Cubrir la retirada · ayuda", icon: "fa-solid fa-shield-halved" },
+    content: `<p>¿Qué ayuda recibe <b>${esc(aliados[elegido].name)}</b>?</p>`,
+    buttons: [
+      { action: "desenganche", label: "Desengancharse gratis", default: true },
+      { action: "esquivar", label: "Esquivar gratis" },
+      { action: "cancel", label: "Cancelar" }
+    ],
+    rejectClose: false
+  });
+  if (!["desenganche", "esquivar"].includes(resultado)) {
+    await reembolsarReaccion(actor);
+    return;
+  }
+  const objetivo = aliados[elegido].actor, estado = resultado;
+  const aplicado = await aplicarAyudaAliado(objetivo, estado);
+  if (!aplicado) {
+    solicitarAlDM("estadoAliado", actor, objetivo, { estado });
+  }
+  await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    content: `<p><b>${esc(actor.name)}</b> cubre a <b>${esc(aliados[elegido].name)}</b>: puede ${estado === "desenganche" ? "Desengancharse" : "Esquivar"} sin gastar su Acción ni su reacción. La reacción la gasta quien le ayuda.</p>`,
+    flags: { [MOD]: { orientacionCombate: { accion: "cubrir-retirada", estado, aliado: objetivo.uuid } } }
+  });
+}
+async function resolverCambioObjetivo(activity) {
+  const actor = activity.actor, token = tokenActor(actor), combat = combateActivo(), combatant = combatanteActor(combat, actor);
+  if (!token || !combatant) { await reembolsarReaccion(actor); return; }
+  const doc = getDoc(token);
+  const fijo = doc.getFlag?.(MOD, "objetivoFijadoTurno");
+  const targetUuid = fijo?.targetUuid ?? doc.getFlag?.(MOD, "objetivoFijado");
+  const enemigos = actoresEnEscena().filter(t => t !== token && !mismoBando(t, token)
+    && getDoc(t).uuid !== targetUuid);
+  if (!enemigos.length) {
+    ui.notifications?.warn?.("No hay otro objetivo visible al que puedas dirigir tu atención.");
+    await reembolsarReaccion(actor);
+    return;
+  }
+  const html = enemigos.map((t, i) => `<option value="${i}">${esc(t.name)}</option>`).join("");
+  const elegido = await esperarDialogo({
+    window: { title: "Cambiar objetivo fijado", icon: "fa-solid fa-eye" },
+    content: `<p>Como reacción, cambias tu atención hacia otra criatura. El token gira sin desplazarse y mantiene el nuevo objetivo fijado hasta que empiece tu siguiente turno.</p><label>Nuevo objetivo<select name="objetivo">${html}</select></label>`,
+    buttons: [
+      { action: "ok", label: "Fijar atención", default: true, callback: (_e, b) => Number(b.form.elements.objetivo.value) },
+      { action: "cancel", label: "Cancelar" }
+    ],
+    rejectClose: false
+  });
+  if (!Number.isInteger(elegido) || !enemigos[elegido]) {
+    await reembolsarReaccion(actor);
+    return;
+  }
+  const nuevo = enemigos[elegido], nuevoDoc = getDoc(nuevo);
+  try {
+    await fijarObjetivo(doc, nuevoDoc, { combat, combatant, reaccion: true });
+    OBJETIVOS_PERMITIDOS.add(doc.uuid);
+    try {
+      const resultado = game.user?.updateTokenTargets?.([nuevo.id]);
+      if (resultado?.finally) resultado.finally(() => setTimeout(() => OBJETIVOS_PERMITIDOS.delete(doc.uuid), 700));
+      else setTimeout(() => OBJETIVOS_PERMITIDOS.delete(doc.uuid), 700);
+    } catch { OBJETIVOS_PERMITIDOS.delete(doc.uuid); }
+    await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor }),
+      content: `<p><b>${esc(actor.name)}</b> cambia su objetivo fijado y gira hacia <b>${esc(nuevo.name)}</b> como reacción.</p>`,
+      flags: { [MOD]: { orientacionCombate: { accion: "cambiar-objetivo-fijado", objetivo: nuevoDoc.uuid } } }
+    });
+  } catch (error) {
+    console.error(`${MOD} | cambiar objetivo fijado`, error);
+    await reembolsarReaccion(actor);
+  }
+}
+function validarActividadOrientacion(activity) {
+  const action = activity?.name;
+  if (!["Interponerse", "Cubrir la retirada", "Cambiar objetivo fijado"].includes(action)) return;
+  if (!activity?.item?.flags?.[MOD]?.accionComun) return;
+  if (!reaccionDisponible(activity.actor)) return false;
+  if (action === "Interponerse" && !opcionesInterponerse(activity.actor).length) {
+    ui.notifications?.warn?.("No tienes movimiento suficiente para alcanzar a quien amenaza a un aliado.");
+    return false;
+  }
+  if (action === "Cubrir la retirada" && !aliadosCercanos(activity.actor).length) {
+    ui.notifications?.warn?.("Necesitas un aliado a 5 ft para cubrir su retirada.");
+    return false;
+  }
+  if (action === "Cambiar objetivo fijado") {
+    const token = tokenActor(activity.actor), doc = getDoc(token);
+    const fijo = doc?.getFlag?.(MOD, "objetivoFijadoTurno");
+    const targetUuid = fijo?.targetUuid ?? doc?.getFlag?.(MOD, "objetivoFijado");
+    if (!targetUuid) {
+      ui.notifications?.warn?.("Primero debes fijar un objetivo durante tu turno; después podrás cambiarlo gastando tu reacción.");
+      return false;
+    }
+    if (!actoresEnEscena().some(t => t !== token && !mismoBando(t, token) && getDoc(t).uuid !== targetUuid)) {
+      ui.notifications?.warn?.("No hay otro objetivo visible al que puedas dirigir tu atención.");
+      return false;
+    }
+  }
+}
+function manejarSolicitudDM(data) {
+  if (!esGMActivo() || !data?.orientacionCombate || !["estadoAliado", "protegerAliado"].includes(data.op)) return;
+  (async () => {
+    const fuente = await fromUuid(data.fuenteUuid).catch(() => null);
+    const objetivo = await fromUuid(data.objetivoUuid).catch(() => null);
+    const tokenObjetivo = await fromUuid(data.tokenUuid).catch(() => null);
+    const usuario = game.users?.get?.(data.userId);
+    if (!fuente || !objetivo || !tokenObjetivo || !usuario || !fuente.testUserPermission(usuario, "OWNER")) return;
+    const tokenFuente = tokenActor(fuente);
+    if (!tokenFuente || !mismoBando(tokenFuente, tokenObjetivo)) return;
+    if (data.op === "estadoAliado") {
+      if (!["desenganche", "esquivar"].includes(data.estado)) return;
+      await aplicarAyudaAliado(objetivo, data.estado);
+    } else {
+      await aplicarProteccion(objetivo, fuente);
+    }
+    ChatMessage.create({
+      whisper: [data.userId, ...lista(game.users).filter(u => u.isGM).map(u => u.id)],
+      content: `<p>El DM aplicó la protección solicitada a <b>${esc(objetivo.name)}</b>.</p>`
+    }).catch(() => null);
+  })().catch(error => console.error(`${MOD} | solicitud del jugador`, error));
+}
+async function aplicarBloqueoRotacion(enabled) {
+  if (!game.user?.isGM || (game.users?.activeGM && game.users.activeGM.id !== game.user.id)) return;
+  for (const token of canvas?.tokens?.placeables ?? []) {
+    const doc = getDoc(token);
+    if (!doc) continue;
+    try {
+      let original = doc.getFlag?.(MOD, "orientacionLockOriginal");
+      if (enabled) {
+        if (original === undefined) {
+          original = doc.lockRotation === true;
+          await doc.setFlag(MOD, "orientacionLockOriginal", original);
+        }
+        if (doc.lockRotation !== true) await doc.update({ lockRotation: true }, { ecosOrientacionSetup: true });
+      } else {
+        if (original !== undefined && doc.lockRotation !== original) {
+          await doc.update({ lockRotation: original === true }, { ecosOrientacionSetup: true });
+        }
+        if (original !== undefined) await doc.unsetFlag(MOD, "orientacionLockOriginal");
+      }
+    } catch (error) { console.warn(`${MOD} | lockRotation`, error); }
+  }
+}
+function marcaTurno(combat, combatant) {
+  return `${combat?.id}:${combat?.round}:${combat?.turn}:${combatant?.id}`;
+}
+function esGMActivo() {
+  return !!game.user?.isGM && (!game.users?.activeGM || game.users.activeGM.id === game.user.id);
 }
 
 function registrarAjustes() {
   const entries = [
-    ["orientacionCombate", { name: "Defensa por orientación", hint: "Frente normal; flanco y espalda reducen la CA efectiva. Se puede desactivar.", scope: "world", config: true, type: Boolean, default: true }],
+    ["orientacionCombate", { name: "Defensa por orientación", hint: "Frente normal; flanco y espalda reducen la CA efectiva. Se puede desactivar.", scope: "world", config: true, type: Boolean, default: true,
+      onChange: enabled => {
+        (canvas?.tokens?.placeables ?? []).forEach(dibujar);
+        aplicarBloqueoRotacion(enabled === true).catch(() => null);
+      } }],
     ["marcasOrientacion", { name: "Marcas discretas de orientación", hint: "Pequeños trazos alrededor del token, sin conos.", scope: "world", config: true, type: Boolean, default: true }],
     ["penalizacionFlanco", { name: "Penalización desde el flanco", hint: "Puntos que pierde la CA frente a ataques desde el flanco. Predeterminado: 2.", scope: "world", config: true, type: Number, default: 2 }],
     ["penalizacionEspalda", { name: "Penalización desde la espalda", hint: "Puntos que pierde la CA frente a ataques desde la espalda. Predeterminado: 5.", scope: "world", config: true, type: Number, default: 5 }]
@@ -156,42 +606,84 @@ function registrarAjustes() {
 function instalar() {
   if (!globalThis.Hooks) return;
   Hooks.once("init", registrarAjustes);
+  Hooks.on("preCreateToken", (_doc, data) => {
+    if (game.settings.get(MOD, "orientacionCombate") === false) return;
+    data.flags ??= {};
+    data.flags[MOD] ??= {};
+    data.flags[MOD].orientacionLockOriginal = data.lockRotation === true;
+    data.lockRotation = true;
+  });
+  Hooks.on("preUpdateToken", (_doc, cambios) => {
+    if (game.settings.get(MOD, "orientacionCombate") !== false
+      && Object.prototype.hasOwnProperty.call(cambios ?? {}, "rotation")) cambios.lockRotation = true;
+  });
   Hooks.on("refreshToken", dibujar);
-  Hooks.on("updateToken", doc => { if (doc?.object) dibujar(doc.object); });
-  Hooks.on("canvasReady", () => canvas?.tokens?.placeables?.forEach(dibujar));
+  Hooks.on("updateToken", doc => {
+    if (doc?.object) dibujar(doc.object);
+  });
+  Hooks.on("deleteToken", doc => quitarDibujo(doc?.object));
+  Hooks.on("canvasReady", () => {
+    (canvas?.tokens?.placeables ?? []).forEach(dibujar);
+    if (game.settings.get(MOD, "orientacionCombate") !== false) aplicarBloqueoRotacion(true).catch(() => null);
+  });
 
-  // El objetivo marcado durante tu turno se convierte en foco y orienta el token; x/y no se tocan.
+  // La primera marca de objetivo fija la mirada durante ese turno.
   Hooks.on("targetToken", async (user, target, targeted) => {
     if (!targeted || user?.id !== game.user?.id) return;
-    const combat = game.combat, c = combat?.combatant;
-    if (!combat?.started || !c?.actor?.isOwner) return;
-    const own = c.token?.object ?? tokenDeActor(c.actor, combat);
-    const ownDoc = own?.document ?? own, targetDoc = target?.document ?? target;
-    if (!ownDoc || !targetDoc?.uuid || ownDoc.uuid === targetDoc.uuid) return;
-    try { await fijarObjetivo(ownDoc, targetDoc); }
+    const combat = combateActivo(), combatant = combat?.combatant;
+    if (!combat?.started || !combatant?.actor?.isOwner || combatant.actor.statuses?.has?.("incapacitated")) return;
+    const own = tokenDeActor(combatant.actor, combat);
+    const ownDoc = getDoc(own), targetDoc = getDoc(target);
+    if (!ownDoc || !targetDoc?.uuid || ownDoc.uuid === targetDoc.uuid || OBJETIVOS_PERMITIDOS.has(ownDoc.uuid)) return;
+    const stamp = marcaTurno(combat, combatant);
+    const fijo = ownDoc.getFlag?.(MOD, "objetivoFijadoTurno");
+    if (fijo?.combatId === combat.id && fijo?.combatantId === combatant.id && fijo?.turnStamp === stamp
+      && fijo?.targetUuid && fijo.targetUuid !== targetDoc.uuid) {
+      const anterior = (canvas?.tokens?.placeables ?? []).find(t => getDoc(t)?.uuid === fijo.targetUuid);
+      if (anterior) {
+        OBJETIVOS_PERMITIDOS.add(ownDoc.uuid);
+        try {
+          const p = game.user?.updateTokenTargets?.([anterior.id]);
+          if (p?.finally) p.finally(() => setTimeout(() => OBJETIVOS_PERMITIDOS.delete(ownDoc.uuid), 700));
+          else setTimeout(() => OBJETIVOS_PERMITIDOS.delete(ownDoc.uuid), 700);
+        } catch { OBJETIVOS_PERMITIDOS.delete(ownDoc.uuid); }
+      }
+      ui.notifications?.warn?.("Ya fijaste tu atención en otra criatura este turno. Para cambiar el objetivo debes gastar la reacción «Cambiar objetivo fijado».");
+      return;
+    }
+    try { await fijarObjetivo(ownDoc, targetDoc, { combat, combatant }); }
     catch (error) { console.warn(`${MOD} | fijar objetivo`, error); }
   });
 
+  // El cambio de objetivo añade el bono a la parte real de la tirada dnd5e.
   Hooks.on("dnd5e.preRollAttackV2", (config, _dialog, message) => {
     if (game.system?.id !== "dnd5e" || game.settings.get(MOD, "orientacionCombate") === false) return;
     const attacker = tokenDeActor(config?.subject?.actor), target = objetivoUnico();
     if (!attacker?.document || !target?.document) return;
     const info = aplicarPenalizacionOrientacion(config, target.document, attacker.document, {
-      hexagonal: canvas.grid?.isHexagonal === true,
+      hexagonal: !!(canvas.grid?.isHexagonal || canvas.grid?.grid?.isHexagonal),
       flanco: Number(game.settings.get(MOD, "penalizacionFlanco")) || 0,
       espalda: Number(game.settings.get(MOD, "penalizacionEspalda")) || 0
     });
     if (info?.penalizacion && message?.data) message.data.flavor =
-      `${message.data.flavor ?? ""}<p class="ecos-orientacion-penalizacion">Ataque por ${info.zona}: +${info.penalizacion} a la tirada (defensa reducida).</p>`;
+      `${message.data.flavor ?? ""}<p class="ecos-orientacion-penalizacion">Ataque desde ${info.zona}: +${info.penalizacion} a la tirada (defensa reducida).</p>`;
   });
 
+  // Validación previa: estas reacciones consumen la reacción del usuario que las activa.
+  Hooks.on("dnd5e.preUseActivity", activity => validarActividadOrientacion(activity));
   Hooks.on("dnd5e.postUseActivity", async activity => {
-    const id = activity?.id;
+    if (!activity?.item?.flags?.[MOD]?.accionComun || !activity.actor?.isOwner) return;
+    if (activity.name === "Interponerse") resolverInterponerse(activity).catch(error => console.error(`${MOD} | Interponerse`, error));
+    if (activity.name === "Cubrir la retirada") resolverCubrirRetirada(activity).catch(error => console.error(`${MOD} | cubrir retirada`, error));
+    if (activity.name === "Cambiar objetivo fijado") resolverCambioObjetivo(activity).catch(error => console.error(`${MOD} | cambio de objetivo`, error));
+
+    // Compatibilidad con efectos antiguos separados de cobertura/desenganche que ya puedan tener las fichas.
+    const id = activity.id;
     const apoyo = id === idEstable("ecos-accion-dex-cubrir-retirada") ? "cubrir-retirada"
       : id === idEstable("ecos-accion-dex-cubrir-esquiva") ? "cubrir-esquiva" : null;
-    if (!apoyo || !activity?.item?.flags?.[MOD]?.accionComun) return;
+    if (!apoyo) return;
     const targetActor = objetivoUnico()?.actor;
-    const combatant = game.combat?.combatants?.find?.(c => c.actor === targetActor || c.actorId === targetActor?.id);
+    const combatant = combateActivo()?.combatants?.find?.(c => c.actor === targetActor || c.actorId === targetActor?.id);
     if (!targetActor || !combatant) return;
     for (const effect of targetActor.effects ?? []) {
       if (effect.getFlag?.(MOD, "accionComunEfecto") === apoyo
@@ -201,19 +693,39 @@ function instalar() {
     }
   });
 
-  // Desenganche y Esquivar concedidos durante una reacción duran hasta que el aliado termina su próximo turno.
-  Hooks.on("updateCombat", (combat, changes) => {
-    if (!("turn" in changes || "round" in changes)) return;
+  Hooks.on("updateCombat", (combat, cambios) => {
+    if (!("turn" in cambios || "round" in cambios) || !combat.started) return;
+    const actual = combat.combatant;
+    if (actual) {
+      const token = actual.token?.object ?? tokenDeActor(actual.actor, combat);
+      const doc = getDoc(token);
+      const fijo = doc?.getFlag?.(MOD, "objetivoFijadoTurno");
+      if (fijo?.combatantId === actual.id) {
+        doc.unsetFlag(MOD, "objetivoFijadoTurno").catch(() => null);
+        doc.unsetFlag(MOD, "objetivoFijado").catch(() => null);
+      }
+      // La protección nueva expira al empezar el siguiente turno del aliado.
+      for (const actor of game.actors ?? []) for (const effect of actor.effects ?? []) {
+        const marca = effect.getFlag?.(MOD, "orientacionProtegido");
+        if (marca?.combatId === combat.id && marca?.expiresCombatantId === actual.id) {
+          effect.delete().catch(() => null);
+        }
+      }
+    }
+    // Los efectos heredados de cobertura siguen expirando al terminar el turno marcado en su flag.
     const previousId = combat.previous?.combatantId;
-    if (!previousId) return;
-    for (const actor of game.actors ?? []) for (const effect of actor.effects ?? []) {
+    if (previousId) for (const actor of game.actors ?? []) for (const effect of actor.effects ?? []) {
       if (effect.getFlag?.(MOD, "desapareceAlTerminarTurnoObjetivo")
         && effect.getFlag?.(MOD, "turnCombatantId") === previousId) effect.delete().catch(() => null);
     }
   });
 
   Hooks.once("ready", () => {
-    game.modules.get(MOD).api.orientacion = {
+    game.socket?.on?.(`module.${MOD}`, data => {
+      if (data?.orientacionCombate) manejarSolicitudDM(data);
+    });
+    const api = game.modules.get(MOD)?.api ?? (game.modules.get(MOD).api = {});
+    api.orientacion = {
       zonaPorAngulo, zonaEntreTokens, fijarObjetivo, reorientarActorAObjetivo,
       aplicarPenalizacionOrientacion, buscarPosicionInterponerse, movimientoLibreDe
     };
