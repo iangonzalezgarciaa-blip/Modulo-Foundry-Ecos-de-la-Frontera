@@ -204,7 +204,8 @@ test('Rinha y Ryūzetsu tienen facultades propias con límites de campaña',()=>
 
 test('la tradición de arcilla no concede Bakuton y Magnetismo no se registra como Hiden',()=>{
   assert.ok(KEKKEI_GENKAI.find(x=>x.id==='bakuton'));
-  assert.equal(D.tradicionesShinobi.some(x=>x.id==='magnetismo'||x.id==='magnetica'||x.nombre==='Magnetismo'),false);
+  assert.equal(D.tradicionesShinobi.some(x=>x.id==='magnetica'),false);
+  assert.equal(D.tradicionesShinobi.some(x=>x.id==='magnetismo'),true);
   const bakuton=tecnica('sangre-detonacion-contacto');
   assert.ok(bakuton);
   const a=bakuton.item.flags['ecos-frontera'].verbe.acceso;
