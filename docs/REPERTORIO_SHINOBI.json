@@ -1,7 +1,7 @@
 {
   "base": 401,
   "total": 963,
-  "nuevas": 391,
+  "nuevas": 389,
   "ramas": [
     {
       "id": "forma",
@@ -25,7 +25,7 @@
       "id": "mirada",
       "nombre": "Mirada",
       "total": 69,
-      "nuevas": 42
+      "nuevas": 40
     },
     {
       "id": "sello",
@@ -2600,20 +2600,6 @@
       "pagina": 37,
       "rama": "sangre",
       "grado": 9
-    },
-    {
-      "id": "kg-sharingan-abrir",
-      "referencia": "Sharingan",
-      "pagina": 23,
-      "rama": "mirada",
-      "grado": 0
-    },
-    {
-      "id": "kg-byakugan-abrir",
-      "referencia": "Byakugan",
-      "pagina": 23,
-      "rama": "mirada",
-      "grado": 0
     },
     {
       "id": "kg-jogan-abrir",
