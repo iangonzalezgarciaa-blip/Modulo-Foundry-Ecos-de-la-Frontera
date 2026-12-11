@@ -84,9 +84,9 @@ test('las excepciones de legado distinguen lógica de runtime, botón y benefici
   const logica = legados.filter(d => String(d.automatizacion ?? '').startsWith('Automática:')).map(d => d.id).sort();
   const activos = legados.filter(d => !!d.poder);
   const mesa = legados.filter(d => String(d.automatizacion ?? '').startsWith('En la mesa:'));
-  assert.deepEqual(logica, ['legado-orun-3-1', 'legado-thalos-1-1', 'legado-thalos-1-3', 'legado-thalos-2-2']);
+  assert.deepEqual(logica, ['legado-ashka-3-1', 'legado-nerys-marca', 'legado-orun-3-1', 'legado-thalos-1-1', 'legado-thalos-1-3', 'legado-thalos-2-2', 'legado-varro-1-1']);
   assert.deepEqual(activos.map(d => d.id), ['legado-thalos-1-2']);
-  assert.equal(mesa.length, 226);
+  assert.equal(mesa.length, 223);
 });
 
 test('Shikotsumyaku comparte técnicas óseas, pero no hereda el legado divino de Varro', () => {
