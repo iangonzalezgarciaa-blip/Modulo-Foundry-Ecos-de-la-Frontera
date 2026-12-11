@@ -228,3 +228,27 @@ test('la ficha explica requisitos estructurados aunque ya se cumplan',async()=>{
   V.PanelVerbe.DEFAULT_OPTIONS.actions.ficha.call(p,{preventDefault(){}},{dataset:{id:'mirada-aster-luna'}});
   assert.match(config.content,/etapa 4/);assert.match(config.content,/abrir para usar/);assert.match(config.content,/Luna de la pesadilla/);
 });
+
+
+test('el vistazo de sangre oculta técnicas al jugador hasta que el DM revela su linaje',async()=>{
+  const tecnicaOsea=tec('sangre-varro-sauce');
+  assert.ok(tecnicaOsea,'la técnica ósea de Varro debe existir');
+  const a=actor({linaje:'varro',fuerza:'plena',linajeVisible:false});
+  let config=null;
+  const waitOriginal=foundry.applications.api.DialogV2.wait;
+  foundry.applications.api.DialogV2.wait=async opciones=>{config=opciones;return null;};
+  try{
+    await V.vistazoRama(a,'sangre');
+    assert.ok(config?.content,'el vistazo debe abrirse');
+    assert.equal(config.content.includes(tecnicaOsea.n),false,'no revela técnicas antes de que el personaje conozca su sangre');
+
+    await a.update({'flags.ecos-frontera.verbe.linajeVisible':true});
+    config=null;
+    await V.vistazoRama(a,'sangre');
+    assert.ok(config?.content,'el vistazo debe poder abrirse tras revelar la sangre');
+    assert.equal(config.content.includes(tecnicaOsea.n),true,'la técnica aparece al revelar la sangre');
+  } finally {
+    if(waitOriginal===undefined) delete foundry.applications.api.DialogV2.wait;
+    else foundry.applications.api.DialogV2.wait=waitOriginal;
+  }
+});
