@@ -24,6 +24,7 @@ const ALIAS_DOTES_PF2E = {
   "KxaYlC50zzHysJj8": ["Titan Wrestler", "Luchador titánico"],
   "dNH8OHEvx3vI9NBQ": ["Nimble Dodge", "Esquiva ágil", "Desvío instintivo"],
   "ahyQpMVDIqhvXkQ4": ["Plant Empathy", "Empatía vegetal", "Susurros de la hojarasca"],
+  "8c61nOIr5AM3KxZi": ["Ward Medic", "Médico de sala", "Tratamiento coordinado"],
   "9jGaBxLUtevZYcZO": ["Untrained Improvisation", "Improvisación no entrenada", "Aptitud polivalente"]
 };
 
@@ -36,7 +37,8 @@ const DND5E_ORIGINALES_POR_PF2E = Object.freeze({
   "ahyQpMVDIqhvXkQ4": "susurros-de-la-hojarasca",
   "3ZerjLH8ls3JT6cD": "resistencia-antitoxica",
   "KxaYlC50zzHysJj8": "presa-de-coloso",
-  "9jGaBxLUtevZYcZO": ID_APTITUD_POLIVALENTE
+  "9jGaBxLUtevZYcZO": ID_APTITUD_POLIVALENTE,
+  "8c61nOIr5AM3KxZi": "tratamiento-coordinado"
 });
 
 /**
@@ -85,16 +87,32 @@ export const ID_RECUPERACION_ROBUSTA_PF2E = "3ZerjLH8ls3JT6cD";
 export const ID_LUCHADOR_TITANICO_PF2E = "KxaYlC50zzHysJj8";
 export const ID_IMPRESION_GRUPO_PF2E = "KpFetnUqTiweypZk";
 export const ID_IMPRESION_PERFORMANCE_PF2E = "xqAdXRd2gSQcqp5E";
+export const ID_TRATAMIENTO_COORDINADO = "tratamiento-coordinado";
+export const ID_IMPRESION_COLECTIVA_ORIGINAL = "impresion-colectiva";
 export const ID_HERBOLARIA_DE_CAMPANA = "herbolaria-de-campana";
 export const ID_DESVIO_INSTINTIVO = "desvio-instintivo";
 export const ID_SUSURROS_HOJARASCA = "susurros-de-la-hojarasca";
 export const ID_PRIMEROS_AUXILIOS_TACTICOS = "primeros-auxilios-tacticos";
 
-/** Capacidad equivalente de Impresión de grupo: entrenado 10 objetivos, pericia/expertise 20 en D&D. */
+/** Identidad D&D original; no confunde la dote jugable con el Item PF2e heredado. */
+export function esImpresionColectivaOriginal(actor) {
+  return tieneDoteOriginal(actor, ID_IMPRESION_COLECTIVA_ORIGINAL);
+}
+
+/** D&D Impresión colectiva: Persuasión entrenada, PB + Carisma y un uso por Descanso Largo. */
 export function limiteImpresionGrupo(actor) {
-  if (!tieneDotePF2e(actor, ID_IMPRESION_GRUPO_PF2E)) return 0;
   const rango = Number(actor?.system?.skills?.per?.value) || 0;
   if (rango < 1) return 0;
+  if (esImpresionColectivaOriginal(actor)) {
+    const usada = actor?.getFlag?.(MOD, "impresionColectivaUsada") ?? actor?.flags?.[MOD]?.impresionColectivaUsada;
+    if (usada === true) return 0;
+    const pb = Number(actor?.system?.attributes?.prof);
+    const carisma = Number(actor?.system?.abilities?.cha?.mod) || 0;
+    if (!Number.isFinite(pb) || pb < 0) return 0;
+    return Math.max(1, pb + carisma);
+  }
+  // Compatibilidad temporal para Items PF2e antiguos; no se usa esta escala en feats D&D nuevos.
+  if (!tieneDotePF2e(actor, ID_IMPRESION_GRUPO_PF2E)) return 0;
   return rango >= 2 ? 20 : 10;
 }
 
@@ -130,10 +148,12 @@ export function puedeUsarMedicinaNatural(actor) {
     && Number(actor?.system?.skills?.nat?.value) >= 1;
 }
 
-/** Ward Medic: permite tratar dos pacientes con una tirada compartida si hay Pericia en Medicina. */
-export function maxPacientesMedicoSala(actor) {
-  return tieneDotePF2e(actor, ID_MEDICO_SALA_PF2E)
-    && Number(actor?.system?.skills?.med?.value) >= 2 ? 2 : 1;
+/** Tratamiento coordinado exige Pericia en Medicina. Naturaleza no activa el beneficio. */
+export function maxPacientesMedicoSala(actor, habilidad = "med") {
+  if (habilidad !== "med" || Number(actor?.system?.skills?.med?.value) < 2) return 1;
+  const original = tieneDoteOriginal(actor, ID_TRATAMIENTO_COORDINADO);
+  const legado = tieneDotePF2e(actor, ID_MEDICO_SALA_PF2E);
+  return original || legado ? 2 : 1;
 }
 
 /** Medicina de batalla requiere la dote PF2e y competencia real en Medicina. El kit se valida aparte. */

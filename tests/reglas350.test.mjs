@@ -70,3 +70,29 @@ test('3.50 · la interacción con objeto es un pip más del turno', () => {
   assert.equal(T.aplicarCambio(T.turnoVacio(), { op: 'alternar', clave: 'interaccion' }).interaccion, true);
   assert.deepEqual(T.aplicarCambio(T.turnoVacio(), { preparada: { que: 'Atacar' } }).preparada, { que: 'Atacar' });
 });
+
+
+test('Impresión colectiva se recupera solo con Descanso Largo y con permisos de edición', async () => {
+  const cambios = [];
+  const actor = {
+    isOwner: true,
+    flags: { 'ecos-frontera': { impresionColectivaUsada: true } },
+    getFlag(mod, key) { return this.flags?.[mod]?.[key]; },
+    async unsetFlag(mod, key) {
+      cambios.push([mod, key]);
+      delete this.flags[mod][key];
+    }
+  };
+  assert.equal(await R.restablecerImpresionColectivaEnDescanso(actor, { type: 'short' }, {}, { isGM: false }), false);
+  assert.equal(actor.getFlag('ecos-frontera', 'impresionColectivaUsada'), true);
+  assert.equal(await R.restablecerImpresionColectivaEnDescanso(actor, { type: 'long' }, {}, { isGM: false }), true);
+  assert.equal(actor.getFlag('ecos-frontera', 'impresionColectivaUsada'), undefined);
+  assert.deepEqual(cambios, [['ecos-frontera', 'impresionColectivaUsada']]);
+
+  actor.flags['ecos-frontera'].impresionColectivaUsada = true;
+  actor.isOwner = false;
+  assert.equal(await R.restablecerImpresionColectivaEnDescanso(actor, { longRest: true }, {}, { isGM: false }), false,
+    'un cliente sin propiedad no puede limpiar el flag');
+  assert.equal(await R.restablecerImpresionColectivaEnDescanso(actor, { longRest: true }, {}, { isGM: true }), true,
+    'el DM puede limpiar el uso al resolver el Descanso Largo');
+});
