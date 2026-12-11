@@ -67,3 +67,10 @@ No pueden interceptarse con una contratécnica ni elegirse como contratécnica. 
 ## Estado de esta pasada
 
 Esta pasada implementa el mecanismo Imparable y su precio para las tres técnicas indicadas, y establece la matriz de revisión de los 21 legados. **No se declara terminada la reescritura mecánica de los 231 beneficios hereditarios**: los efectos ambiguos de la tabla requieren una pasada específica, conservando su identidad y sin inventar canon. Las comprobaciones de código no sustituyen la verificación de los efectos dentro de la mesa real.
+
+
+## Corrección de sincronización del índice de legados
+
+La pasada 3.90 dejó correctamente registrados los 21 árboles (231 dones), pero el índice derivado `docs/DOTES_Y_OBTENCION.json` conservaba los requisitos anteriores de los 231 registros: no mostraba la sangre admitida, la fuerza mínima ni la concesión del DM. La sincronización final de `ajustes-374` ahora copia nombre, coste, requisitos y clasificación de uso desde el catálogo ya expandido y falla si falta una dote hereditaria en el índice.
+
+La cobertura mecánica sigue siendo deliberadamente honesta: **230 dones son Texto/mesa y uno (Cuerpo de agua) tiene actividad propia**. El cambio no los convierte en automáticos; evita que el índice oculte sus requisitos reales o sugiera una automatización no existente. Se añade una prueba que compara cada uno de los 231 registros de consulta con su fuente en `data/verbe.txt`.
