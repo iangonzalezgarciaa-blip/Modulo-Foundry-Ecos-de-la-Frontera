@@ -3864,7 +3864,7 @@ const textoDe = t => (dm() ? t.texto : (t.textoJ ?? t.texto));
 const usoDe = t => t.usoL ?? t.uso ?? "";
 const visibleJugador = (t, actor = null) => {
   if (t.soloDM || t.rama === "mirada") return false;
-  if (t.sec === "sangre") return !!actor && tecnicaSanguineaVisible(t, herenciaDe(actor)?.req, linajeDe(actor)?.aliasHerencias ?? []);
+  if (t.sec === "sangre") return !!actor && veLinaje(actor) && tecnicaSanguineaVisible(t, herenciaDe(actor)?.req, linajeDe(actor)?.aliasHerencias ?? []);
   return !D.linajes.some(l => l.req && l.req === t.req);
 };
 const leadDe = r => (dm() ? (r.lead || r.jugador) : r.jugador) ?? "";
