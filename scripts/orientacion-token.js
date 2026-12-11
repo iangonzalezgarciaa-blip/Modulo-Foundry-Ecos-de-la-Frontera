@@ -671,11 +671,26 @@ function instalar() {
 
   // Validación previa: estas reacciones consumen la reacción del usuario que las activa.
   Hooks.on("dnd5e.preUseActivity", activity => validarActividadOrientacion(activity));
-  Hooks.on("dnd5e.postUseActivity", activity => {
+  Hooks.on("dnd5e.postUseActivity", async activity => {
     if (!activity?.item?.flags?.[MOD]?.accionComun || !activity.actor?.isOwner) return;
     if (activity.name === "Interponerse") resolverInterponerse(activity).catch(error => console.error(`${MOD} | Interponerse`, error));
     if (activity.name === "Cubrir la retirada") resolverCubrirRetirada(activity).catch(error => console.error(`${MOD} | cubrir retirada`, error));
     if (activity.name === "Cambiar objetivo fijado") resolverCambioObjetivo(activity).catch(error => console.error(`${MOD} | cambio de objetivo`, error));
+
+    // Compatibilidad con efectos antiguos separados de cobertura/desenganche que ya puedan tener las fichas.
+    const id = activity.id;
+    const apoyo = id === idEstable("ecos-accion-dex-cubrir-retirada") ? "cubrir-retirada"
+      : id === idEstable("ecos-accion-dex-cubrir-esquiva") ? "cubrir-esquiva" : null;
+    if (!apoyo) return;
+    const targetActor = objetivoUnico()?.actor;
+    const combatant = combateActivo()?.combatants?.find?.(c => c.actor === targetActor || c.actorId === targetActor?.id);
+    if (!targetActor || !combatant) return;
+    for (const effect of targetActor.effects ?? []) {
+      if (effect.getFlag?.(MOD, "accionComunEfecto") === apoyo
+        && effect.getFlag?.(MOD, "desapareceAlTerminarTurnoObjetivo")) {
+        await effect.setFlag(MOD, "turnCombatantId", combatant.id).catch(() => null);
+      }
+    }
   });
 
   Hooks.on("updateCombat", (combat, cambios) => {
@@ -689,13 +704,19 @@ function instalar() {
         doc.unsetFlag(MOD, "objetivoFijadoTurno").catch(() => null);
         doc.unsetFlag(MOD, "objetivoFijado").catch(() => null);
       }
-      // La protección de Interponerse expira al empezar el siguiente turno del aliado.
+      // La protección nueva expira al empezar el siguiente turno del aliado.
       for (const actor of game.actors ?? []) for (const effect of actor.effects ?? []) {
         const marca = effect.getFlag?.(MOD, "orientacionProtegido");
         if (marca?.combatId === combat.id && marca?.expiresCombatantId === actual.id) {
           effect.delete().catch(() => null);
         }
       }
+    }
+    // Los efectos heredados de cobertura siguen expirando al terminar el turno marcado en su flag.
+    const previousId = combat.previous?.combatantId;
+    if (previousId) for (const actor of game.actors ?? []) for (const effect of actor.effects ?? []) {
+      if (effect.getFlag?.(MOD, "desapareceAlTerminarTurnoObjetivo")
+        && effect.getFlag?.(MOD, "turnCombatantId") === previousId) effect.delete().catch(() => null);
     }
   });
 
