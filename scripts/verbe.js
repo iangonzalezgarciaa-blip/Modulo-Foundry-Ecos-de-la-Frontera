@@ -1008,7 +1008,14 @@ export function requisitos(actor, tec) {
   if (tec.g > rangoGrado(r)) return { ok: false, motivo: `Pide ${nombreRango(D.rangos.findIndex(x => x.grado >= tec.g))} en ${nombreRama(tec.rama)}.` };
   // Herencias
   const her = herenciaDe(actor);
-  if (D.linajes.some(l => l.req && l.req === tec.req) && her?.req !== tec.req) return { ok: false, motivo: "Es de otra sangre." };
+  // Si la ficha declara una herencia (o varias equivalencias), accesoShinobi ya valida ese conjunto.
+  // No volver a reducir un acceso «una de estas herencias» a la igualdad antigua de tec.req.
+  const accesoMeta = tec.item?.flags?.[MOD]?.[F] ?? tec;
+  const accesosHereditarios = [
+    ...(accesoMeta.acceso?.herencias ?? []),
+    ...(accesoMeta.acceso?.herencia ? [accesoMeta.acceso.herencia] : [])
+  ];
+  if (!accesosHereditarios.length && D.linajes.some(l => l.req && l.req === tec.req) && her?.req !== tec.req) return { ok: false, motivo: "Es de otra sangre." };
   if (tec.req === "una herencia" && !her) return { ok: false, motivo: "Pide una herencia." };
   if (tec.sec === "sangre" && conSangre(actor) && (rangoDon(actor, "sangre") < 5) && tec.g > (FUERZA[e.fuerza ?? "plena"]?.grado ?? 9)) return { ok: false, motivo: `Su sangre llega hasta el grado ${FUERZA[e.fuerza].grado}.` };
   // Pactos de un linaje de criaturas
