@@ -74,3 +74,23 @@ test('3.55 · la guía explica taller y venenos, y cómo revertir', () => {
   const g = T.guiaTallerHTML();
   for (const t of ['Taller', 'herramienta', 'Materiales', 'etapa', 'Deshacer daño', 'Cancelar']) assert.ok(g.includes(t), t);
 });
+
+
+test('3.96 · Tratamiento de veneno aplica los grados de éxito y el bono correcto', () => {
+  assert.deepEqual(V.resultadoTratarVeneno(13, 14, 12, false),
+    { grado: 'fallo', bono: 0, mejoraExito: false });
+  assert.deepEqual(V.resultadoTratarVeneno(14, 14, 12, false),
+    { grado: 'exito', bono: 2, mejoraExito: false });
+  assert.deepEqual(V.resultadoTratarVeneno(24, 14, 12, false),
+    { grado: 'critico', bono: 4, mejoraExito: false });
+  assert.deepEqual(V.resultadoTratarVeneno(4, 14, 12, false),
+    { grado: 'pifia', bono: -2, mejoraExito: false });
+});
+
+test('3.96 · Recuperación robusta mejora el tratamiento y eleva el siguiente éxito', () => {
+  assert.deepEqual(V.resultadoTratarVeneno(14, 14, 12, true),
+    { grado: 'exito', bono: 4, mejoraExito: true });
+  assert.equal(V.gradoSalvacionConTratamiento(10, 14, 12, { bono: 4, mejoraExito: true }), 'critico');
+  assert.equal(V.gradoSalvacionConTratamiento(10, 14, 12, { bono: 2, mejoraExito: false }), 'exito');
+  assert.equal(V.gradoSalvacionConTratamiento(4, 14, 1, { bono: -2, mejoraExito: false }), 'pifia');
+});
