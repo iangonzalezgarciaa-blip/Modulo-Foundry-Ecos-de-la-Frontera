@@ -388,6 +388,19 @@ details.ecos-verbe-tec[open] > summary { background: rgba(45, 123, 224, 0.12); }
 .ecos-verbe-panel .ev-progreso .hecho > span { background: var(--ev-agua); color: var(--ev-acento); }
 .ecos-verbe-panel .ev-bienvenida { padding: 20px; background: var(--ev-papel); border: 1px solid var(--ev-linea); border-radius: 12px; margin-bottom: 18px; }
 .ecos-verbe-panel .ev-bienvenida > p { color: var(--ev-suave); max-width: 74ch; }
+.ecos-verbe-panel .ev-talentospanel { margin: 0 0 16px; padding: 14px; border: 1px solid var(--ev-linea); border-radius: 10px; background: var(--ev-papel); }
+.ecos-verbe-panel .ev-talentospanel h3 { margin: 0 0 9px; }
+.ecos-verbe-panel .ev-talentos-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+.ecos-verbe-panel .ev-talento { display: flex; align-items: center; justify-content: space-between; gap: 7px; min-width: 0; padding: 8px 9px; border: 1px solid var(--ev-linea); border-radius: 7px; background: var(--ev-fondo); font-size: 12px; }
+.ecos-verbe-panel .ev-talento b { min-width: 0; overflow-wrap: anywhere; }
+.ecos-verbe-panel .ev-talento span { flex: none; color: var(--ev-acento); font-size: 11px; font-variant-numeric: tabular-nums; }
+.ecos-verbe-panel .ev-talento.bloqueado { border-color: var(--ev-bloqueo); }
+.ecos-verbe-panel .ev-talento.bloqueado span { color: var(--ev-bloqueo); font-weight: 750; }
+.ecos-verbe-panel .ev-talentospanel > .ecos-nota { margin: 9px 0 0; font-size: 11px; }
+.ecos-verbe-panel .ev-recordatorio-maestro { margin: 14px 0; padding: 14px 16px; border: 1px solid var(--ev-linea); border-radius: 10px; background: var(--ev-papel); }
+.ecos-verbe-panel .ev-recordatorio-maestro > summary { font-weight: 750; }
+.ecos-verbe-panel .ev-recordatorio-maestro p { margin: 9px 0; color: var(--ev-suave); line-height: 1.55; max-width: 88ch; }
+.ecos-verbe-panel .ev-recordatorio-maestro p:last-child { margin-bottom: 0; }
 .ecos-verbe-panel .ev-elecciones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
 .ecos-verbe-panel .ev-eleccion { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 7px; padding: 15px; min-height: 155px; }
 .ecos-verbe-panel .ev-eleccion strong { font-size: 18px; }
@@ -481,6 +494,7 @@ details.ecos-verbe-tec[open] > summary { background: rgba(45, 123, 224, 0.12); }
 .ecos-verbe-panel .ecos-verbe-dmbar { display: block; padding: 7px 12px; margin: 0; background: var(--ev-oro-fondo); font-size: 12px; }
 .ecos-verbe-panel .ecos-verbe-dmbar > div { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; padding-top: 5px; }
 @container panel-verbe (max-width: 730px) {
+  .ecos-verbe-panel .ev-talentos-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ecos-verbe-panel .ecos-verbe-cabpanel { grid-template-columns: 1.4fr 1fr; gap: 12px; padding: 14px; }
   .ecos-verbe-panel .ev-identidad { grid-column: 1 / -1; }
   .ecos-verbe-panel .ev-identidad strong { font-size: 22px; }
@@ -493,6 +507,8 @@ details.ecos-verbe-tec[open] > summary { background: rgba(45, 123, 224, 0.12); }
   .ecos-verbe-panel .ev-reponer { flex-direction: column; }
 }
 @container panel-verbe (max-width: 520px) {
+  .ecos-verbe-panel .ev-talentos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ecos-verbe-panel .ev-talento { align-items: flex-start; flex-direction: column; gap: 3px; }
   .ecos-verbe-panel .ev-elecciones, .ecos-verbe-panel .ev-tarjetas, .ecos-verbe-panel .ev-contraste-recursos { grid-template-columns: 1fr; }
   .ecos-verbe-panel .ev-progreso { flex-wrap: wrap; }
   .ecos-verbe-panel .ev-progreso li { flex: 1 1 40%; }
