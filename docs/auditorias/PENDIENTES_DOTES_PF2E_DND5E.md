@@ -96,4 +96,24 @@ La detección de las dotes prioritarias admite ID PF2e, sourceId o nombre/identi
 
 No se declara que las 2.874 dotes estén revisadas una a una ni que sus beneficios completos estén certificados. Los recuentos de mecánicas del snapshot siguen indicando grupos de alto riesgo (365 estados graduados, 326 modificadores tipados, 315 grados de éxito, 165 habilidades sin equivalencia directa, entre otros). Las recetas de arriba cubren beneficios concretos, no borran otros requisitos o efectos pendientes de la misma dote.
 
-El repositorio público no contiene el JSON local Data/ecos-pf2e/dotes-dnd5e.json con las descripciones completas de las dotes. Sin ese archivo o los compendios locales de Foundry no se puede hacer una revisión fiel del texto, requisitos, frecuencia y casos especiales de cada una de las 2.874 entradas. La siguiente pasada integral debe trabajar sobre ese origen local, conservar el resultado por ID y aportar pruebas por familia y por dote; no se debe rellenar el vacío inventando mecánicas a partir del nombre.
+El export local `Data/ecos-pf2e/dotes-dnd5e.json` no es necesario ni forma parte del flujo de edición del módulo. La revisión se realiza desde `docs/auditorias/pf2e-dotes-fuente.json`, que se mantiene en GitHub y se actualiza diariamente mediante Actions. Ese archivo es una fuente de investigación separada del catálogo jugable: no se copian sus nombres, descripciones, IDs ni Rule Elements a los feats D&D. Cada idea debe revisarse por su efecto completo, requisitos, frecuencia y límites; el nombre por sí solo nunca basta para certificar una conversión.
+
+
+## Actualización de catálogo jugable · Etapa 2 · 11-12-2026
+
+El catálogo jugable independiente `data/dotes-dnd5e-originales.json` pasa de 4 a **34 feats originales D&D 5e**: los 4 priorizados de etapa 1 y 30 nuevos feats de habilidad. No incorpora identificadores PF2e, descripciones fuente ni Rule Elements; el registro fuente remoto sigue siendo material de investigación separado del contenido jugable.
+
+La tanda cubre movilidad y atletismo, rastreo y supervivencia, naturaleza, trato con animales, medicina, investigación, percepción y comunicación. Los efectos se expresan mediante competencias, características, pruebas de habilidad, CD, ventaja/desventaja, Acciones, Reacciones, puntos de golpe, Dados de Golpe y descansos de D&D. No se declaran Active Effects automáticos: compatibilidad de reglas no equivale a automatización completa de hoja.
+
+**Prerrequisitos y equipo:** `red-de-senales` exige `codigo-de-senales`, un feat base original creado para esta cadena. El selector comprueba el ID del feat adquirido y el validador rechaza dependencias inexistentes, autorreferencias, duplicados, requisitos de nivel igual/superior y ciclos. `triage-de-descanso` y `prevencion-de-campana` requieren un kit de sanador con al menos una carga disponible; el selector suma las cargas del inventario y bloquea la elección si el kit está agotado.
+
+El catálogo de 34 feats originales quedó integrado en `main` mediante PR #74 (commit `6d70cbeb`). La publicación del paquete depende del flujo de release del repositorio. Esta cifra no significa que las 2.874 dotes históricas estén revisadas ni que los 30 efectos nuevos dispongan de botones o automatización individual de uso.
+
+
+## Compatibilidad heredada y migración de fichas
+
+El catálogo original de 34 feats D&D no consulta ni distribuye feats PF2e. Sin embargo, el repositorio todavía conserva adaptadores de compatibilidad para objetos PF2e que podrían estar en fichas existentes. No se deben borrar ni renombrar esos objetos en masa: primero hay que identificar las dotes que usan los personajes, asignarles un feat D&D original equivalente o una sustitución aprobada por el DM, y probar la migración de Items y flags. Después se podrá retirar el soporte PF2e correspondiente sin dejar personajes con efectos rotos.
+
+La primera etapa ya ofrece equivalentes D&D originales para dos prioridades conocidas: **Esquiva ágil → Desvío instintivo** y **Battle Medicine → Primeros auxilios tácticos**. Aún requieren auditoría y decisión de diseño entradas heredadas como **Luchador titánico** y **Recuperación robusta**; no se consideran certificadas por el hecho de que el adaptador antiguo tenga código. Las siguientes tandas deberán incluir el diseño D&D, los prerrequisitos originales necesarios, sus pruebas y el procedimiento de migración de fichas.
+
+El catálogo fuente online evita depender del disco local del DM, pero no convierte automáticamente un Item PF2e preexistente en un Item D&D. La migración es una tarea separada, explícita y reversible.
