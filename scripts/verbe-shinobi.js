@@ -33,6 +33,8 @@ export function accesoShinobi(meta, contexto, usar = false) {
   if (meta.familiaUso && e.usosFamilia?.[meta.familiaUso]) return { ok:false, motivo:"Ya gastó este poder o una de sus variantes desde el último largo." };
   if (meta.liberarReserva && !(Number(e.reservaSellada) > 0)) return { ok:false, motivo:"No tiene Verbe almacenado en el sello." };
   if(meta.reservaMin&&Number(e.reservaSellada)<meta.reservaMin)return {ok:false,motivo:`Necesita ${meta.reservaMin} Verbe almacenados; esta regeneración los consume.`};
+  if(meta.cargaAbsorbida&&e.cargasShinobi?.[meta.cargaAbsorbida])return {ok:false,motivo:"Ya conservas una carga absorbida; gástala antes de absorber otra."};
+  if(meta.consumirCarga&&!e.cargasShinobi?.[meta.consumirCarga])return {ok:false,motivo:"No tienes una carga de energía absorbida para gastar."};
   if (meta.dividirVerbe && !(Number(e.valor) > 0)) return { ok:false, motivo:"Los clones físicos necesitan energía positiva para dividirla; no se crean con deuda." };
   return { ok:true };
 }
