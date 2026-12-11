@@ -50,7 +50,7 @@ import { alcanceSustitucion, validarSustituto, medirDistanciaSustitucion, puntoF
 import { disponibilidadTrampaSustitucion, evaluarDisparoTrampaSustitucion, resultadoTrampaSustitucion, FORMULA_TRAMPA_SUSTITUCION, efectoCondicionNativa } from "./verbe-sustitucion-trampa.js";
 import { aplicarEnUsuario } from "./mesa-propio.js";
 import { ESTADO_DESENGANCHE } from "./turno-tracker.js";
-import { ayudaCampoHTML, ayudaSeccionHTML, explicarOpcion, etapaJugadorHTML, familiaSugerida, RAMAS_PRIMERO } from "./verbe-ayuda.js";
+import { ayudaCampoHTML, ayudaSeccionHTML, explicarOpcion, etapaJugadorHTML, familiaSugerida, RAMAS_PRIMERO, RAMAS_OCULTAS } from "./verbe-ayuda.js";
 import { MONEDAS_POR_TRAZO, TRAZOS_POR_NIVEL } from "./mercader.js";
 import { VERSION_REGLAS, recuperarReserva, evaluarGasto, requisitoNatural, crearCola,
   resultadoChoque, desempateChoque, presupuestoTecnica, validarCreacion, LIMITES_CREACION } from "./verbe-core.js";
@@ -4559,7 +4559,18 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
     const titulos = ["", "¿Qué elemento responde a ti?", "¿Cómo quieres usar tu poder?", "Aprende tu primera técnica", "Ya puedes entrar en acción"];
     let contenido;
     if (paso === 1) contenido = `<p>Elige el primer elemento que manejará tu personaje. Aquí «naturaleza» significa elemento. Funciona con cualquier especialidad y no te enseña técnicas por sí solo. Verás una confirmación antes de guardarlo.</p><div class="ev-elecciones">${Object.entries(NATS).map(([n, nombre]) => `<button type="button" class="ev-eleccion ${n}" data-action="elegir" data-campo="nat" data-valor="${n}"><span class="ev-elemento" aria-hidden="true">${({ fuego: "✦", agua: "≈", viento: "≋", tierra: "◆", rayo: "ϟ" })[n]}</span><strong>${nombre}</strong><small>${escH(ESTADOS[ESTADO_NAT[n][0]].texto)}</small><span>Elegir ${nombre} →</span></button>`).join("")}</div>`;
-    else if (paso === 2) contenido = `<p>Tu especialidad se llama <b>rama principal</b>. Empiezas con el rango Entrenado sin gastar Trazos. Este rango amplía qué técnicas puedes aprender; las técnicas se compran por separado. Puedes aprender otras ramas después.</p><div class="ev-elecciones ramas">${ramasLibres().map(([id, nombre]) => {
+    else if (paso === 2) contenido = `<p>Tu especialidad se llama <b>rama principal</b>. Empiezas con el rango Entrenado sin gastar Trazos. Este rango amplía qué técnicas puedes aprender; las técnicas se compran por separado.</p>
+      <section class="ev-ramas-ocultas">
+        <p><b>Importante: existen ramas que todavía están ocultas.</b> Al despertar eliges una rama principal, pero no todas las ramas están abiertas desde el principio. Las demás se descubren durante la campaña y tienen requisitos propios.</p>
+        <details>
+          <summary>Ver cómo se desbloquean las otras ramas</summary>
+          <p>${escH(RAMAS_OCULTAS.normales)}</p>
+          <p><b>Algunas ramas tienen un camino especial:</b></p>
+          <ul>${RAMAS_OCULTAS.especiales.map(([nombre, requisito]) => `<li><b>${escH(nombre)}:</b> ${escH(requisito)}</li>`).join("")}</ul>
+          <p>${escH(RAMAS_OCULTAS.nota)}</p>
+        </details>
+      </section>
+      <div class="ev-elecciones ramas">${ramasLibres().map(([id, nombre]) => {
       const [icon, rol, desc] = ROLES_RAMA[id] ?? ["sparkles", nombre, "Explora sus técnicas."];
       return `<button type="button" class="ev-eleccion" data-action="elegir" data-campo="principal" data-valor="${id}"><i class="fa-solid fa-${icon}" aria-hidden="true"></i><strong>${nombre}</strong><b>${rol}</b><small>${desc}</small><span>Elegir ${nombre} →</span></button>`;
     }).join("")}</div>`;
