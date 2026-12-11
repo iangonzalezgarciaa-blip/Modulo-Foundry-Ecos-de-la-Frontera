@@ -320,6 +320,23 @@ test("Plant Empathy y Battle Medicine reciben recetas de Ecos sin Active Effects
   assert.equal(metaMedicina.estado, "automatica");
   assert.ok(metaMedicina.automaticos.some(x => /Medicina de batalla/.test(x)));
   assert.equal(medicina.effects.length, 0);
+
+  const recetas = [
+    ["WC4xLBGmBsdOdHWu", "medicinaNatural", /Medicina natural/],
+    ["3ZerjLH8ls3JT6cD", "recuperacionRobusta", /Recuperación robusta/],
+    ["KxaYlC50zzHysJj8", "luchadorTitanico", /Luchador titánico/],
+    ["dNH8OHEvx3vI9NBQ", "esquivaAgil", /Esquiva ágil/]
+  ];
+  for (const [id, campo, texto] of recetas) {
+    const fuente = crearDote([], "passive");
+    fuente.flags["ecos-frontera"].pf2e.id = id;
+    const resultado = adaptarDotePF2e(fuente);
+    const meta = resultado.flags["ecos-frontera"].pf2e.adaptacion;
+    assert.equal(meta[campo], true, campo);
+    assert.equal(meta.estado, "automatica", campo);
+    assert.ok(meta.automaticos.some(x => texto.test(x)), campo);
+    assert.equal(resultado.effects.length, 0, campo);
+  }
 });
 
 test("adapta colecciones usando la versión dnd5e y no el índice de Array.map", () => {
