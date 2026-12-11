@@ -33,7 +33,7 @@ jobs:
       - name: Descargar PF2e estable y regenerar catálogo
         run: python tools/pf2e/actualizar_catalogo_dotes.py
         env:
-          GITHUB_TOKEN: \${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Publicar cambios del catálogo
         run: |
           git config user.name "github-actions[bot]"
