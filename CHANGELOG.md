@@ -1,3 +1,8 @@
+## 3.92.55 — 2026-12-11
+
+- **Metadatos corregidos:** el manifiesto del módulo identifica ahora el importador PF2e runtime v25, en sincronía con el código publicado en 3.92.54.
+- No cambia el comportamiento del módulo ni el catálogo de dotes.
+
 ## 3.92.54 — 2026-12-11
 
 - **Aptitud polivalente:** nueva dote general original de D&D 5e. Añade la mitad del bonificador de competencia a pruebas basadas en habilidades sin competencia; no se acumula con media o plena competencia ya concedida.
