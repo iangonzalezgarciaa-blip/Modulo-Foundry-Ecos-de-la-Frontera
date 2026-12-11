@@ -76,11 +76,21 @@ test("el adaptador del selector conserva y muestra el prerrequisito de Red de se
   assert.deepEqual(habilitada.dudas, []);
 });
 
-test("los feats de etapa 2 se pueden filtrar por sus huecos de habilidad y nivel", () => {
+test("los treinta feats de etapa 2 se pueden filtrar por su hueco de habilidad y nivel", () => {
+  const idsEtapa2 = [
+    "descenso-amortiguado","equilibrio-sereno","contorsionista-metodico","escalada-fluida","salto-medido","rescate-vertical",
+    "rastreador-persistente","huellas-ocultas","recolector-eficiente","pronostico-de-intemperie","cartografo-de-rutas","fogonero-de-campana",
+    "naturalista-de-campo","lectura-de-toxicidad","amansador-paciente","lector-de-fauna","montura-serena","triage-de-descanso",
+    "diagnostico-metodico","prevencion-de-campana","archivista-de-campo","investigador-de-indicios","analista-de-mecanismos","memoria-de-testimonio",
+    "lectura-labial","vigia-meticuloso","interrogador-paciente","negociador-sereno","codigo-de-senales","red-de-senales"
+  ];
   const ctx = contextoDe(actorBase([kit(1)]));
-  for (const feat of catalog.dotes.slice(4)) {
+  assert.equal(idsEtapa2.length, 30);
+  for (const id of idsEtapa2) {
+    const feat = porId(id);
+    assert.ok(feat, id);
     const evaluacion = evaluarDote(feat, { cat: "skill", nivel: 15 }, ctx);
-    if (feat.id === "red-de-senales") continue;
-    assert.equal(evaluacion.fuera, false, feat.id + " debe pertenecer al hueco de habilidad");
+    if (id === "red-de-senales") continue;
+    assert.equal(evaluacion.fuera, false, id + " debe pertenecer al hueco de habilidad");
   }
 });

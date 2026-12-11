@@ -4,7 +4,8 @@ import {
   ID_MEDICINA_NATURAL_PF2E, ID_MEDICINA_BATALLA_PF2E, ID_EMPATIAVEGETAL_PF2E, ID_MEDICO_SALA_PF2E,
   ID_ESQUIVA_AGIL_PF2E, ID_IMPRESION_GRUPO_PF2E, ID_IMPRESION_PERFORMANCE_PF2E,
   ID_RECUPERACION_ROBUSTA_PF2E, ID_LUCHADOR_TITANICO_PF2E,
-  tieneDotePF2e, puedeUsarMedicinaNatural, puedeUsarMedicinaBatalla, puedeUsarRecuperacionRobusta,
+  tieneDotePF2e, tieneDoteOriginal, puedeUsarMedicinaNatural, puedeUsarMedicinaBatalla, puedeUsarRecuperacionRobusta,
+  puedeUsarProtocoloAntitoxico, puedeUsarResistenciaAntitoxica,
   limiteCategoriasTamanoManiobra, puedeManiobrarPorTamano, maxPacientesMedicoSala,
   objetivoEsVegetal, puedeUsarEmpatiaVegetal, resultadoMedicinaBatalla, bloqueoMedicinaBatallaActivo, habilidadesTratamiento,
   habilidadTratamientoPredeterminada, actorEncumbrado, puedeEsquivaAgil, limiteImpresionGrupo,
@@ -227,4 +228,40 @@ test("los cuatro feats originales se reconocen por sus IDs propios, sin metadato
   druida.items.push({ type: "feat", flags: { [MOD]: { doteOriginal: { id: "susurros-de-la-hojarasca" } } } });
   const planta = { system: { details: { type: { value: "plant" } } } };
   assert.equal(puedeUsarEmpatiaVegetal(druida, planta), true);
+});
+
+
+test("Protocolo antitóxico y Resistencia antitóxica reconocen los feats originales y respetan la cadena", () => {
+  const medica = actor({ med: 1 });
+  medica.items.push({ type: "feat", flags: { [MOD]: { doteOriginal: { id: "protocolo-antitoxico" } } } });
+  assert.equal(tieneDoteOriginal(medica, "protocolo-antitoxico"), true);
+  assert.equal(puedeUsarProtocoloAntitoxico(medica), true);
+  assert.equal(puedeUsarResistenciaAntitoxica(medica), false);
+
+  const avanzadaSinBase = actor({ med: 2 });
+  avanzadaSinBase.items.push({ type: "feat", flags: { [MOD]: { doteOriginal: { id: "resistencia-antitoxica" } } } });
+  assert.equal(puedeUsarResistenciaAntitoxica(avanzadaSinBase), false);
+
+  avanzadaSinBase.items.push({ type: "feat", flags: { [MOD]: { doteOriginal: { id: "protocolo-antitoxico" } } } });
+  assert.equal(puedeUsarResistenciaAntitoxica(avanzadaSinBase), true);
+
+  const sinPericia = actor({ med: 1 });
+  sinPericia.items.push(...avanzadaSinBase.items);
+  assert.equal(puedeUsarResistenciaAntitoxica(sinPericia), false);
+});
+
+test("Presa de coloso y Dominio de colosos solo amplían apresar y empujar", () => {
+  const base = actor({ ath: 1, size: "med" });
+  base.items.push({ type: "feat", flags: { [MOD]: { doteOriginal: { id: "presa-de-coloso" } } } });
+  assert.equal(limiteCategoriasTamanoManiobra(base), 2);
+  assert.equal(puedeManiobrarPorTamano(base, actor({ size: "huge" }), "grapple"), true);
+  assert.equal(puedeManiobrarPorTamano(base, actor({ size: "huge" }), "shove"), true);
+  assert.equal(puedeManiobrarPorTamano(base, actor({ size: "huge" }), "trip"), false);
+  assert.equal(puedeManiobrarPorTamano(base, actor({ size: "huge" }), "disarm"), false);
+  assert.equal(puedeManiobrarPorTamano(base, actor({ size: "grg" }), "grapple"), false);
+
+  base.items.push({ type: "feat", flags: { [MOD]: { doteOriginal: { id: "dominio-de-colosos" } } } });
+  base.system.skills.ath.value = 2;
+  assert.equal(limiteCategoriasTamanoManiobra(base), 3);
+  assert.equal(puedeManiobrarPorTamano(base, actor({ size: "grg" }), "grapple"), true);
 });
