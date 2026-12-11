@@ -4,7 +4,7 @@ import {
   ID_MEDICINA_NATURAL_PF2E, ID_ESQUIVA_AGIL_PF2E, ID_IMPRESION_GRUPO_PF2E,
   tieneDotePF2e, puedeUsarMedicinaNatural, habilidadesTratamiento,
   habilidadTratamientoPredeterminada, actorEncumbrado, puedeEsquivaAgil, limiteImpresionGrupo,
-  acConEsquivaAgil
+  planObjetivosImpresionGrupo, acConEsquivaAgil
 } from "../scripts/dotes-habilidad.js";
 
 const MOD = "ecos-frontera";
