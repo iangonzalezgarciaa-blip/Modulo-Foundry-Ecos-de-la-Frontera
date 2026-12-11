@@ -1,6 +1,22 @@
 /** ¿Está activa la regla «Sello no choca»? Por defecto sí; el DM la apaga en los ajustes. */
 export function sinChoqueActivo(){try{return globalThis.game?.settings?.get?.('ecos-frontera','selloSinChoque')!==false;}catch{return true;}}
 import { metaConReglaIrrefutable } from "./verbe-irrefutable.js";
+
+/**
+ * Taijutsu / técnicas de Cuerpo solo se enfrentan entre sí.
+ * La contratécnica de Cuerpo debe alcanzar al menos el grado usado por el ataque.
+ * Las demás ramas (incluidos Ninjutsu y Genjutsu) conservan el choque ordinario.
+ */
+export function choqueCompatible(amenaza = {}, defensa = {}, gradoAmenaza = amenaza?.g, gradoDefensa = defensa?.g) {
+  const ramaAtaque = amenaza?.rama ?? amenaza?.meta?.rama ?? null;
+  const ramaDefensa = defensa?.rama ?? defensa?.meta?.rama ?? null;
+  if (ramaAtaque === "cuerpo" || ramaDefensa === "cuerpo") {
+    return ramaAtaque === "cuerpo" && ramaDefensa === "cuerpo"
+      && Number.isFinite(Number(gradoAmenaza)) && Number.isFinite(Number(gradoDefensa))
+      && Number(gradoDefensa) >= Number(gradoAmenaza);
+  }
+  return true;
+}
 /** Condiciones hostiles que convierten una salvación sin daño en una manifestación ofensiva de control. */
 const ESTADOS_CONTROL_HOSTIL = new Set([
   'blinded','charmed','deafened','frightened','grappled','incapacitated',
@@ -52,7 +68,7 @@ export function tecnicaChocable(item, actividad = null) {
     || actividadControlHostil(item,a)
   );
 }
-export const AYUDA_CHOQUE = 'Marca como objetivo el token de otra hoja con el Verbe despierto y usa una técnica ofensiva de cualquier rama. Solo chocan las técnicas que cuestan Verbe: una de coste 0 es demasiado débil para chocar y tampoco se puede chocar contra ella. Las técnicas de Sello no chocan: ni interceptan ni se las intercepta. Basta una marca en una dirección; no hace falta que ambos se marquen. Primero se ofrecen Sustitución y las defensas de reacción disponibles. Si el ataque sigue, se abre automáticamente la ventana de choque al defensor, aunque ya haya gastado su reacción. Elige una técnica ofensiva aprendida y su grado: paga su Verbe y conserva los límites de nivel, sangre, hitos y usos diarios. El choque no gasta reacción ni tu acción normal y no concede otro ataque: intercepta ese lanzamiento contra ti. El elemento favorable suma 2 grados; vence la potencia mayor y, si empatan, se tira Control contra Control. En empate se anulan ambas. Si gana tu contratécnica, te protege de ese lanzamiento; si gana la atacante, resuelve su ataque o salvación normal. En un área cada defensor protege solo a sí mismo. Puedes recibir la técnica sin enfrentarla; sin una técnica válida no se inventa un contraataque. Las defensas mantienen sus requisitos y costes. Con midi-qol se retiran los objetivos protegidos antes del daño; sin midi se detiene la continuación automática si todos están protegidos y la tarjeta informa los objetivos restantes para la resolución nativa.';
+export const AYUDA_CHOQUE = 'Marca como objetivo el token de otra hoja con el Verbe despierto y usa una técnica ofensiva de cualquier rama. Solo chocan las técnicas que cuestan Verbe: una de coste 0 es demasiado débil para chocar y tampoco se puede chocar contra ella. Las técnicas de Sello no chocan: ni interceptan ni se las intercepta. Las técnicas de Cuerpo (Taijutsu) solo se enfrentan a otras de Cuerpo y la defensora debe usar un grado igual o superior; no pueden cruzarse con Ninjutsu ni Genjutsu. Basta una marca en una dirección; no hace falta que ambos se marquen. Primero se ofrecen Sustitución y las defensas de reacción disponibles. Si el ataque sigue, se abre automáticamente la ventana de choque al defensor, aunque ya haya gastado su reacción. Elige una técnica ofensiva aprendida y su grado: paga su Verbe y conserva los límites de nivel, sangre, hitos y usos diarios. El choque no gasta reacción ni tu acción normal y no concede otro ataque: intercepta ese lanzamiento contra ti. El elemento favorable suma 2 grados; vence la potencia mayor y, si empatan, se tira Control contra Control. En empate se anulan ambas. Si gana tu contratécnica, te protege de ese lanzamiento; si gana la atacante, resuelve su ataque o salvación normal. En un área cada defensor protege solo a sí mismo. Puedes recibir la técnica sin enfrentarla; sin una técnica válida no se inventa un contraataque. Las defensas mantienen sus requisitos y costes. Con midi-qol se retiran los objetivos protegidos antes del daño; sin midi se detiene la continuación automática si todos están protegidos y la tarjeta informa los objetivos restantes para la resolución nativa.';
 export const PASOS_CHOQUE=[
  ['Se dirige una técnica contra ti','Otro personaje con el Verbe despierto marca tu token y usa una técnica ofensiva de cualquier rama. Basta una marca en una dirección; no hace falta que ambos se marquen.'],
  ['Primero puedes defenderte','Se ofrecen Sustitución y las defensas disponibles. Conservan su coste, su reacción y sus condiciones. Si la defensa evita el ataque, ya no necesitas un choque contra él.'],
