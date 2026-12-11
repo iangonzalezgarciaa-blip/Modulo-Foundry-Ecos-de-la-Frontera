@@ -5091,7 +5091,7 @@
         ],
         "fuerzaMin": "rastro"
       },
-      "automatizacion": "En la mesa: el módulo no lo puede ver solo. Cuando se cumpla lo que dice, avísale al DM y él lo aplica."
+      "automatizacion": "Automática parcial: el módulo aplica resistencia al frío; oír el hielo y saber si sostiene una carga sigue siendo una facultad narrativa que se resuelve con el DM."
     },
     {
       "id": "legado-nerys-1-1",

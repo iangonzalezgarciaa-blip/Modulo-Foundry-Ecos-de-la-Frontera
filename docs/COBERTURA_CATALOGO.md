@@ -1082,14 +1082,14 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 | `romper-flujo` | Romper el flujo | 3 | Choque perfecto; nivel 5 | Texto/mesa |
 | `contencion` | Contención | 3 | Control sereno; nivel 5 | Texto/mesa |
 | `foco-principal` | Foco de la rama | 3 | Control fino del Verbe; nivel 5 | cd |
-| `punteria-verbe` | Puntería del Verbe | 3 | Control fino del Verbe; nivel 5 | ae |
+| `punteria-verbe` | Puntería del Verbe | 3 | Control fino del Verbe; nivel 5 | efecto pasivo |
 | `control-a-ciegas` | Control a ciegas | 2 | Sentir el Verbe; Leer el flujo; nivel 7 | Texto/mesa |
 | `calma-combate` | Calma de combate | 2 | Práctica de Control | Texto/mesa |
 | `corazon-fuego` | Corazón de fuego | 2 | naturaleza Fuego; nivel 9 | Texto/mesa |
-| `corazon-agua` | Corazón de agua | 2 | naturaleza Agua | ae |
-| `corazon-viento` | Corazón de viento | 2 | naturaleza Viento | ae |
+| `corazon-agua` | Corazón de agua | 2 | naturaleza Agua | efecto pasivo |
+| `corazon-viento` | Corazón de viento | 2 | naturaleza Viento | efecto pasivo |
 | `corazon-tierra` | Corazón de tierra | 2 | naturaleza Tierra | lógica propia |
-| `corazon-rayo` | Corazón de rayo | 2 | naturaleza Rayo | ae |
+| `corazon-rayo` | Corazón de rayo | 2 | naturaleza Rayo | efecto pasivo |
 | `estado-hondo` | Estado hondo | 3 | afinidad Entrenada; nivel 9 | Texto/mesa |
 | `maestro-cruces` | Maestro de cruces | 3 | dos naturalezas | Texto/mesa |
 | `arma-elemento` | Arma del elemento | 2 | — | Texto/mesa |
@@ -1102,7 +1102,7 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 | `tecnica-callada` | Técnica callada | 2 | — | Texto/mesa |
 | `alcance-largo` | Alcance largo | 2 | — | alcance |
 | `area-ancha` | Área ancha | 3 | nivel 5 | area |
-| `dos-hilos` | Dos hilos | 4 | nivel 11 | ae |
+| `dos-hilos` | Dos hilos | 4 | nivel 11 | efecto pasivo |
 | `empuje-grado` | Empuje de grado | 3 | nivel 7 | Texto/mesa |
 | `tecnica-gemela` | Técnica gemela | 3 | nivel 5 | Texto/mesa |
 | `trucos-afilados` | Trucos afilados | 2 | — | dano0 |
@@ -1118,11 +1118,11 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 | `ojo-salvaje` | Ojo para lo salvaje | 2 | — | Texto/mesa |
 | `remate` | Remate | 2 | — | Texto/mesa |
 | `impulso-tactico` | Impulso táctico | 2 | rama Cuerpo | Texto/mesa |
-| `piel-dura` | Piel dura | 4 | nivel 9 | ae |
+| `piel-dura` | Piel dura | 4 | nivel 9 | efecto pasivo |
 | `dos-tiempos` | Dos tiempos | 3 | — | Texto/mesa |
 | `sangre-fria` | Sangre fría | 2 | — | Texto/mesa |
 | `lluvia-larga` | Lluvia larga | 2 | rama Hilo | Texto/mesa |
-| `golpe-firme` | Golpe firme | 3 | nivel 5 | ae |
+| `golpe-firme` | Golpe firme | 3 | nivel 5 | efecto pasivo |
 | `castigo-del-verbe` | Castigo del Verbe | 3 | nivel 5 | Texto/mesa |
 | `sin-retroceso` | Sin retroceso | 2 | — | Texto/mesa |
 | `sustitucion-amplia` | Sustitución amplia | 3 | Sustitución; nivel 5 | lógica propia |
@@ -1166,69 +1166,69 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 | `escuela-abierta` | Escuela abierta | 2 | Juramento de la casa | Texto/mesa |
 | `innato-sentido` | Sentido del Verbe | 0 | — | Texto/mesa |
 | `innato-cuerpo` | Cuerpo despierto | 0 | — | sobreCD |
-| `innato-cuerpo-2` | Cuerpo despierto II | 2 | Cuerpo despierto; nivel 3 | ae |
-| `innato-cuerpo-3` | Cuerpo despierto III | 3 | Cuerpo despierto II; nivel 7 | ae |
+| `innato-cuerpo-2` | Cuerpo despierto II | 2 | Cuerpo despierto; nivel 3 | efecto pasivo |
+| `innato-cuerpo-3` | Cuerpo despierto III | 3 | Cuerpo despierto II; nivel 7 | efecto pasivo |
 | `innato-aliento` | Aliento del Verbe | 0 | — | aliento |
 | `innato-aliento-2` | Aliento del Verbe II | 2 | Aliento del Verbe; nivel 3 | aliento |
 | `innato-aliento-3` | Aliento del Verbe III | 3 | Aliento del Verbe II; nivel 7 | alientoCura |
 | `innato-paso` | Paso del Verbe | 0 | — | Texto/mesa |
-| `innato-paso-2` | Paso del Verbe II | 2 | Paso del Verbe; nivel 3 | ae |
+| `innato-paso-2` | Paso del Verbe II | 2 | Paso del Verbe; nivel 3 | efecto pasivo |
 | `innato-paso-3` | Paso del Verbe III | 3 | Paso del Verbe II; nivel 7 | Texto/mesa |
 | `titiritero` | Titiritero | 2 | rama Hilo | Texto/mesa |
 | `titiritero-2` | Titiritero de oficio | 3 | Titiritero; rama Hilo, Experto; nivel 5 | Texto/mesa |
 | `titiritero-3` | Maestro titiritero | 4 | Titiritero de oficio; rama Hilo, Maestro; nivel 11 | Texto/mesa |
-| `medico-verbe` | Médico del Verbe | 2 | Control fino del Verbe; rama Pulso | ae |
+| `medico-verbe` | Médico del Verbe | 2 | Control fino del Verbe; rama Pulso | efecto pasivo |
 | `medico-oficio` | Médico de oficio | 3 | Médico del Verbe; rama Pulso, Experto; nivel 5 | dados, costo |
 | `cirujano-verbe` | Cirujano del Verbe | 4 | Médico de oficio; rama Pulso, Maestro; nivel 11 | Texto/mesa |
-| `senda-forma-1` | Disciplina de Forma | 2 | nivel 3; rama Forma, Entrenado | ae |
+| `senda-forma-1` | Disciplina de Forma | 2 | nivel 3; rama Forma, Entrenado | efecto pasivo |
 | `senda-forma-2` | Forma precisa | 3 | Disciplina de Forma; nivel 7; rama Forma, Experto | escaladoRama |
 | `senda-forma-3` | Maestría de Forma | 4 | Forma precisa; nivel 11; rama Forma, Maestro | accesoMayor, actividad propia |
 | `senda-forma-4` | Leyenda de Forma | 5 | Maestría de Forma; nivel 18; rama Forma, Legendario | accesoLeyenda, mayorExtra |
-| `senda-velo-1` | Disciplina de Velo | 2 | nivel 3; rama Velo, Entrenado | ae |
+| `senda-velo-1` | Disciplina de Velo | 2 | nivel 3; rama Velo, Entrenado | efecto pasivo |
 | `senda-velo-2` | Velo paciente | 3 | Disciplina de Velo; nivel 7; rama Velo, Experto | duracionRama |
 | `senda-velo-3` | Maestría de Velo | 4 | Velo paciente; nivel 11; rama Velo, Maestro | accesoMayor, actividad propia |
 | `senda-velo-4` | Leyenda de Velo | 5 | Maestría de Velo; nivel 18; rama Velo, Legendario | accesoLeyenda, mayorExtra |
-| `senda-cuerpo-1` | Disciplina de Cuerpo | 2 | nivel 3; rama Cuerpo, Entrenado | ae |
-| `senda-cuerpo-2` | Cuerpo ligero | 3 | Disciplina de Cuerpo; nivel 7; rama Cuerpo, Experto | ae |
+| `senda-cuerpo-1` | Disciplina de Cuerpo | 2 | nivel 3; rama Cuerpo, Entrenado | efecto pasivo |
+| `senda-cuerpo-2` | Cuerpo ligero | 3 | Disciplina de Cuerpo; nivel 7; rama Cuerpo, Experto | efecto pasivo |
 | `senda-cuerpo-3` | Maestría de Cuerpo | 4 | Cuerpo ligero; nivel 11; rama Cuerpo, Maestro | accesoMayor, actividad propia |
 | `senda-cuerpo-4` | Leyenda de Cuerpo | 5 | Maestría de Cuerpo; nivel 18; rama Cuerpo, Legendario | accesoLeyenda, mayorExtra |
-| `senda-mirada-1` | Disciplina de Mirada | 2 | nivel 3; rama Mirada, Entrenado | ae |
+| `senda-mirada-1` | Disciplina de Mirada | 2 | nivel 3; rama Mirada, Entrenado | efecto pasivo |
 | `senda-mirada-2` | Mirada sostenida | 3 | Disciplina de Mirada; nivel 7; rama Mirada, Experto | ojoMinutos |
 | `senda-mirada-3` | Maestría de Mirada | 4 | Mirada sostenida; nivel 11; rama Mirada, Maestro | accesoMayor, actividad propia |
 | `senda-mirada-4` | Leyenda de Mirada | 5 | Maestría de Mirada; nivel 18; rama Mirada, Legendario | accesoLeyenda, mayorExtra |
-| `senda-sello-1` | Disciplina de Sello | 2 | nivel 3; rama Sello, Entrenado | ae |
+| `senda-sello-1` | Disciplina de Sello | 2 | nivel 3; rama Sello, Entrenado | efecto pasivo |
 | `senda-sello-2` | Sello duradero | 3 | Disciplina de Sello; nivel 7; rama Sello, Experto | duracionRama |
 | `senda-sello-3` | Maestría de Sello | 4 | Sello duradero; nivel 11; rama Sello, Maestro | accesoMayor, actividad propia |
 | `senda-sello-4` | Leyenda de Sello | 5 | Maestría de Sello; nivel 18; rama Sello, Legendario | accesoLeyenda, mayorExtra |
-| `senda-pacto-1` | Disciplina de Pacto | 2 | nivel 3; rama Pacto, Entrenado | ae |
+| `senda-pacto-1` | Disciplina de Pacto | 2 | nivel 3; rama Pacto, Entrenado | efecto pasivo |
 | `senda-pacto-2` | Contrato estable | 3 | Disciplina de Pacto; nivel 7; rama Pacto, Experto | duracionRama |
 | `senda-pacto-3` | Maestría de Pacto | 4 | Contrato estable; nivel 11; rama Pacto, Maestro | accesoMayor, actividad propia |
 | `senda-pacto-4` | Leyenda de Pacto | 5 | Maestría de Pacto; nivel 18; rama Pacto, Legendario | accesoLeyenda, mayorExtra |
-| `senda-pulso-1` | Disciplina de Pulso | 2 | nivel 3; rama Pulso, Entrenado | ae |
+| `senda-pulso-1` | Disciplina de Pulso | 2 | nivel 3; rama Pulso, Entrenado | efecto pasivo |
 | `senda-pulso-2` | Pulso medido | 3 | Disciplina de Pulso; nivel 7; rama Pulso, Experto | cura |
 | `senda-pulso-3` | Maestría de Pulso | 4 | Pulso medido; nivel 11; rama Pulso, Maestro | accesoMayor, actividad propia |
 | `senda-pulso-4` | Leyenda de Pulso | 5 | Maestría de Pulso; nivel 18; rama Pulso, Legendario | accesoLeyenda, mayorExtra |
-| `senda-hilo-1` | Disciplina de Hilo | 2 | nivel 3; rama Hilo, Entrenado | ae |
+| `senda-hilo-1` | Disciplina de Hilo | 2 | nivel 3; rama Hilo, Entrenado | efecto pasivo |
 | `senda-hilo-2` | Hilo preciso | 3 | Disciplina de Hilo; nivel 7; rama Hilo, Experto | alcanceRama |
 | `senda-hilo-3` | Maestría de Hilo | 4 | Hilo preciso; nivel 11; rama Hilo, Maestro | accesoMayor, actividad propia |
 | `senda-hilo-4` | Leyenda de Hilo | 5 | Maestría de Hilo; nivel 18; rama Hilo, Legendario | accesoLeyenda, mayorExtra |
-| `senda-quietud-1` | Disciplina de Quietud | 2 | nivel 3; rama Quietud, Entrenado | ae |
+| `senda-quietud-1` | Disciplina de Quietud | 2 | nivel 3; rama Quietud, Entrenado | efecto pasivo |
 | `senda-quietud-2` | Quietud estable | 3 | Disciplina de Quietud; nivel 7; rama Quietud, Experto | duracionRama |
 | `senda-quietud-3` | Maestría de Quietud | 4 | Quietud estable; nivel 11; rama Quietud, Maestro | accesoMayor, actividad propia |
 | `senda-quietud-4` | Leyenda de Quietud | 5 | Maestría de Quietud; nivel 18; rama Quietud, Legendario | accesoLeyenda, mayorExtra |
-| `senda-rastro-1` | Disciplina de Rastro | 2 | nivel 3; rama Rastro, Entrenado | ae |
+| `senda-rastro-1` | Disciplina de Rastro | 2 | nivel 3; rama Rastro, Entrenado | efecto pasivo |
 | `senda-rastro-2` | Rastro extendido | 3 | Disciplina de Rastro; nivel 7; rama Rastro, Experto | alcanceFactorRama |
 | `senda-rastro-3` | Maestría de Rastro | 4 | Rastro extendido; nivel 11; rama Rastro, Maestro | accesoMayor, actividad propia |
 | `senda-rastro-4` | Leyenda de Rastro | 5 | Maestría de Rastro; nivel 18; rama Rastro, Legendario | accesoLeyenda, mayorExtra |
-| `senda-sangre-1` | Disciplina de Sangre | 2 | nivel 3; rama Sangre, Entrenado | ae |
+| `senda-sangre-1` | Disciplina de Sangre | 2 | nivel 3; rama Sangre, Entrenado | efecto pasivo |
 | `senda-sangre-2` | Cuerpo adaptado | 3 | Disciplina de Sangre; nivel 7; rama Sangre, Experto | costoPGMenos |
 | `senda-sangre-3` | Maestría de Sangre | 4 | Cuerpo adaptado; nivel 11; rama Sangre, Maestro | accesoMayor, actividad propia |
 | `senda-sangre-4` | Leyenda de Sangre | 5 | Maestría de Sangre; nivel 18; rama Sangre, Legendario | accesoLeyenda, mayorExtra |
-| `senda-umbral-1` | Disciplina de Umbral | 2 | nivel 3; rama Umbral, Entrenado | ae |
+| `senda-umbral-1` | Disciplina de Umbral | 2 | nivel 3; rama Umbral, Entrenado | efecto pasivo |
 | `senda-umbral-2` | Ancla estudiada | 3 | Disciplina de Umbral; nivel 7; rama Umbral, Experto | alcanceFactorRama |
 | `senda-umbral-3` | Maestría de Umbral | 4 | Ancla estudiada; nivel 11; rama Umbral, Maestro | accesoMayor, actividad propia |
 | `senda-umbral-4` | Leyenda de Umbral | 5 | Maestría de Umbral; nivel 18; rama Umbral, Legendario | accesoLeyenda, mayorExtra |
-| `senda-vasija-1` | Disciplina de Vasija | 2 | nivel 3; rama Vasija, Entrenado | ae |
+| `senda-vasija-1` | Disciplina de Vasija | 2 | nivel 3; rama Vasija, Entrenado | efecto pasivo |
 | `senda-vasija-2` | Vínculo sereno | 3 | Disciplina de Vasija; nivel 7; rama Vasija, Experto | costo |
 | `senda-vasija-3` | Maestría de Vasija | 4 | Vínculo sereno; nivel 11; rama Vasija, Maestro | accesoMayor, actividad propia |
 | `senda-vasija-4` | Leyenda de Vasija | 5 | Maestría de Vasija; nivel 18; rama Vasija, Legendario | accesoLeyenda, mayorExtra |
@@ -1274,7 +1274,7 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 | `oficio-velo` | Rostro prestado | 2 | rama Velo, Entrenado | Texto/mesa |
 | `estilo-cuerpo` | Golpe y paso | 2 | rama Cuerpo, Entrenado | Texto/mesa |
 | `estilo-cuerpo-2` | Golpe salvaje | 3 | Golpe y paso; nivel 5; rama Cuerpo, Experto | lógica propia |
-| `oficio-cuerpo` | Cuerpo de atleta | 2 | rama Cuerpo, Entrenado | ae |
+| `oficio-cuerpo` | Cuerpo de atleta | 2 | rama Cuerpo, Entrenado | efecto pasivo |
 | `estilo-mirada` | Leer el golpe | 2 | rama Mirada, Entrenado | Texto/mesa |
 | `estilo-mirada-2` | Ojo que anticipa | 3 | Leer el golpe; nivel 5; rama Mirada, Experto | lógica propia |
 | `oficio-mirada` | Ver lo oculto | 2 | rama Mirada, Entrenado | Texto/mesa |
@@ -1286,16 +1286,16 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 | `oficio-pacto` | Mensajero del pacto | 2 | rama Pacto, Entrenado | Texto/mesa |
 | `estilo-pulso` | Manos que cierran | 2 | rama Pulso, Entrenado | lógica propia |
 | `estilo-pulso-2` | Pulso que hiere | 3 | Manos que cierran; nivel 5; rama Pulso, Experto | lógica propia |
-| `oficio-pulso` | Sanador | 2 | rama Pulso, Entrenado | ae |
+| `oficio-pulso` | Sanador | 2 | rama Pulso, Entrenado | efecto pasivo |
 | `estilo-hilo` | Mano de lanzador | 2 | rama Hilo, Entrenado | lógica propia |
 | `estilo-hilo-2` | Puntería del hilo | 3 | Mano de lanzador; nivel 5; rama Hilo, Experto | Texto/mesa |
 | `oficio-hilo` | Mecánico de marionetas | 2 | rama Hilo, Entrenado | Texto/mesa |
 | `estilo-quietud` | Centinela del mundo | 2 | rama Quietud, Entrenado | Texto/mesa |
 | `estilo-quietud-2` | Contragolpe | 3 | Centinela del mundo; nivel 5; rama Quietud, Experto | Texto/mesa |
-| `oficio-quietud` | Lengua de lo salvaje | 2 | rama Quietud, Entrenado | ae |
+| `oficio-quietud` | Lengua de lo salvaje | 2 | rama Quietud, Entrenado | efecto pasivo |
 | `estilo-rastro` | Presa marcada | 2 | rama Rastro, Entrenado | lógica propia |
 | `estilo-rastro-2` | El punto débil | 3 | Presa marcada; nivel 5; rama Rastro, Experto | lógica propia |
-| `oficio-rastro` | Rastreador | 2 | rama Rastro, Entrenado | ae |
+| `oficio-rastro` | Rastreador | 2 | rama Rastro, Entrenado | efecto pasivo |
 | `estilo-umbral` | Paso que golpea | 2 | rama Umbral, Entrenado | lógica propia |
 | `estilo-umbral-2` | Cambio de lugar | 3 | Paso que golpea; nivel 5; rama Umbral, Experto | Texto/mesa |
 | `oficio-umbral` | Viajero de umbrales | 2 | rama Umbral, Entrenado | Texto/mesa |
@@ -1357,7 +1357,7 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 | `legado-orun-3-2` | Tiempo prestado | 3 | nivel 7; sangre Media o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
 | `legado-orun-3-3` | Fragmento del cielo anterior | 4 | nivel 13; sangre Plena o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
 | `legado-orun-destino` | Semilla del regreso | 6 | nivel 17; sangre Plena; el último escalón de una rama; lo concede el DM | Texto/mesa |
-| `legado-nerys-marca` | Frío que canta | 1 | sangre Rastro o más de este legado; lo concede el DM | Texto/mesa |
+| `legado-nerys-marca` | Frío que canta | 1 | sangre Rastro o más de este legado; lo concede el DM | efecto pasivo |
 | `legado-nerys-1-1` | Escarcha del juramento | 2 | nivel 3; sangre Débil o más; la Marca del legado; lo concede el DM | Texto/mesa |
 | `legado-nerys-1-2` | Hielo que canta | 3 | nivel 7; sangre Media o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
 | `legado-nerys-1-3` | Glaciar | 4 | nivel 13; sangre Plena o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
@@ -1539,7 +1539,7 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 ## Automatización y alcance actual
 
 - Sendas de dotes y ascensiones: acceso escalonado, topes de dados/CD, precio mínimo por grado y presupuestos compartidos de técnicas altas. Recuperaciones y dotes con actividad propia: coste y uso diario.
-- Legados de sangre (231 dones): 226 Texto/mesa, 4 con lógica propia y 1 con actividad propia.
+- Legados de sangre (231 dones): 225 Texto/mesa, 1 parcialmente automáticos, 4 con lógica propia y 1 con actividad propia.
 - Sangre divina: 24 técnicas nuevas, seis Primeros con potencial diferenciado y Maethra como la mayor; fuerza de sangre, nivel y permisos se verifican también al usar.
 - Choques: disparador por técnica dirigida, defensas primero, intercepción independiente de la reacción y sin ataque gratuito adicional. Ver Ayuda rápida.
 - Reliquias: catálogo separado de 78 perfiles con cargos nativos, nivel, sintonía, permisos rituales, usos compartidos y procedencia. Las utilidades narrativas se resuelven con el DM.

@@ -52,7 +52,8 @@ const VAGAS = [
 export const COMO = {
   auto: 'Automática: el módulo la aplica sola en tu hoja, en tus tiradas o al usar tus técnicas; no tienes que hacer nada.',
   poder: 'Uso activo: tiene su botón en el panel del Verbe y en los rasgos de tu hoja. El módulo registra su gasto y aplica el efecto descrito; revisa en esta ficha el disparador y el descanso que lo recupera.',
-  mesa: 'En la mesa: el módulo no lo puede ver solo. Cuando se cumpla lo que dice, avísale al DM y él lo aplica.'
+  mesa: 'En la mesa: el módulo no lo puede ver solo. Cuando se cumpla lo que dice, avísale al DM y él lo aplica.',
+  parcial: 'Automática parcial: el módulo aplica resistencia al frío; oír el hielo y saber si sostiene una carga sigue siendo una facultad narrativa que se resuelve con el DM.'
 };
 const codigo = readdirSync('scripts').filter(f => f.endsWith('.js')).map(f => readFileSync(`scripts/${f}`, 'utf8')).join('\n');
 const enCodigo = id => codigo.includes(`"${id}"`) || codigo.includes(`'${id}'`);
@@ -61,7 +62,7 @@ let dotes = 0;
 for (const d of D.dotes) {
   const actual = base(d.automatizacion);
   if (d.automatizacion && !VAGAS.includes(actual) && !Object.values(COMO).includes(actual)) continue;
-  const tipo = d.poder ? 'poder' : (d.efecto && Object.keys(d.efecto).length) || enCodigo(d.id) ? 'auto' : 'mesa';
+  const tipo = d.poder ? 'poder' : d.efecto?.parcial ? 'parcial' : (d.efecto && Object.keys(d.efecto).length) || enCodigo(d.id) ? 'auto' : 'mesa';
   const nueva = `${COMO[tipo]}${d.dnd ? ` Equivale a «${d.dnd}» de D&D.` : ''}`;
   if (d.automatizacion !== nueva) { d.automatizacion = nueva; dotes++; }
 }
