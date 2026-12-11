@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readCatalog } from "../tools/catalog.mjs";
-import { TECS_KEKKEI } from "../tools/shinobi/kekkei.mjs";
+
 import { clasificarTecnica } from "../tools/scene-use-rules.mjs";
 
 test("la auditoría distingue ataques, utilidades y técnicas con doble uso", () => {
@@ -50,7 +50,9 @@ test("el catálogo tiene técnicas activas de grado 0–1 en las trece ramas", (
   const activas = D.tecnicas.filter(t => !t.retirada && Number(t.g) <= 1);
   const ramas = new Set(activas.map(t => t.rama));
   assert.equal(ramas.size, 13);
-  assert.equal(activas.length, 214 + TECS_KEKKEI.filter(t => t.g <= 1).length);
+  const enlaces = new Set(D.kekkeiNaruto.genkai.flatMap(e => e.tecnicas ?? []));
+  const bajas = D.tecnicas.filter(t => enlaces.has(t.id) && !t.retirada && Number(t.g) <= 1);
+  assert.equal(activas.length, 214 + bajas.length);
   const mano = activas.find(t => t.id === "forma-mano");
   assert.ok(mano, "Mano de Verbe debe estar presente");
   const clasificacion = clasificarTecnica(mano);
