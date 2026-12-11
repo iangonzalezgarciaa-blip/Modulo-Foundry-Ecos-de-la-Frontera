@@ -683,6 +683,8 @@ test("reconoce la dote directa y las dotes de ascendencia que la conceden", () =
   assert.equal(tieneDoteImprovisacionNoEntrenada([concedida]), true);
   assert.equal(tieneDoteImprovisacionNoEntrenada([cualquiera]), false);
   assert.equal(tieneDoteImprovisacionNoEntrenada([{ ...directa, type: "weapon" }]), false);
+  assert.equal(tieneDoteImprovisacionNoEntrenada([{ type: "feat", name: "Improvisación no entrenada" }]), true,
+    "una hoja antigua sin metadatos del importador conserva la dote por su nombre exacto");
 });
 
 test("el bono se aplica a toda skill sin competencia y se actualiza con el nivel", () => {
