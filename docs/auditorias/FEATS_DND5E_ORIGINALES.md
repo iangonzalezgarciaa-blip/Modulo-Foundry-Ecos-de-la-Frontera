@@ -62,9 +62,11 @@ El catálogo acumulado contiene 34 feats originales: los cuatro de la etapa 1 y 
 - Los efectos de la etapa 2 están redactados como reglas D&D 5e completas, pero sus acciones, Reacciones, ventajas, frecuencias y consumos se resuelven desde el texto del feat y la adjudicación de mesa. Esta etapa no crea 30 botones individuales ni consume automáticamente Reacciones, Dados de Golpe o kits durante su uso. No debe confundirse la carga/validación del catálogo con una automatización de cada efecto.
 - Los requisitos estructurados y las descripciones Foundry se validan contra el catálogo para evitar que el texto mostrado difiera del texto auditado.
 
-### Prerrequisitos nuevos migrados
+### Prerrequisitos entre feats
 
-**Ninguno en esta etapa.** Los cuatro diseños se apoyan directamente en competencias, características, pruebas, Reacciones, Acciones, puntos de golpe, kit de sanador y Descanso Largo de D&D. No se introduce una mecánica propia de PF2e como prerrequisito encubierto. En futuras etapas, cuando una idea exija una capacidad adicional no cubierta por D&D, esa capacidad se diseñará como feat previo con nombre, requisitos, efecto y pruebas propios.
+- **Etapa 1:** no introduce prerrequisitos entre feats.
+- **Etapa 2:** **Red de señales** exige haber adquirido **Código de señales**. La hoja valida el identificador original del feat; no basta con tener un objeto de nombre parecido.
+- Ninguna etapa traslada un requisito o una acción propios de PF2e sin convertirlos explícitamente a reglas D&D.
 
 ### Límites explícitos
 
@@ -77,4 +79,4 @@ El catálogo acumulado contiene 34 feats originales: los cuatro de la etapa 1 y 
 
 El catálogo está versionado en `data/dotes-dnd5e-originales.json`, dentro del repositorio y del paquete del módulo. Foundry debe leer este archivo incluido en el módulo; no se debe pedir al DM que exporte, coloque o suba JSON desde su carpeta local. GitHub Actions valida esquema, identificadores, requisitos, acciones y términos prohibidos. La publicación de una nueva versión en `main` activa el Release de GitHub y el actualizador nativo de Foundry.
 
-Una etapa se considera lista solo cuando sus feats, integración en la hoja, pruebas y paquete pasan CI. La revisión del catálogo completo continúa por etapas; esta primera entrega no certifica todavía el inventario total.
+Cada etapa se considera lista solo cuando sus feats, integración en la hoja, pruebas y paquete pasan CI. Las etapas 1 y 2 cubren 34 diseños originales; la revisión del inventario completo de feats continúa por etapas.
