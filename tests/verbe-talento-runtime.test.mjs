@@ -58,3 +58,18 @@ test("la clasificación de atributos cubre movimiento, precisión y aguante", ()
   assert.equal(caracteristicaTecnicaCuerpo(tec("cuerpo-tanque-espinas")), "con");
   assert.equal(caracteristicaTecnicaCuerpo(tec("cuerpo-palma-rompe")), "str");
 });
+
+
+test("la página inicial de la ficha muestra las trece aptitudes y el recordatorio", async () => {
+  const talentos = normalizarTalentos({ forma: 10, cuerpo: 0, sangre: 0, vasija: 20 });
+  const a = new MockActor(1, { nats: ["fuego"], principal: null, talentos });
+  const html = await new V.PanelVerbe(a)._renderHTML();
+  for (const nombre of ["Forma", "Velo", "Cuerpo", "Sello", "Hilo", "Quietud", "Rastro", "Umbral", "Mirada", "Pacto", "Pulso", "Sangre", "Vasija"]) {
+    assert.ok(html.includes(nombre), `la pantalla inicial omite ${nombre}`);
+  }
+  assert.match(html, /Lo que tu maestro te enseñó/);
+  assert.match(html, /Ningyo/);
+  assert.match(html, /Control del Verbe/);
+  assert.doesNotMatch(html, /data-valor="cuerpo"/, "no permite elegir como principal una rama con talento 0");
+});
+
