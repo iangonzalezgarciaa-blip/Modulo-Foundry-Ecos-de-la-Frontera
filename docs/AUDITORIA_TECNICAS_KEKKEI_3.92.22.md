@@ -15,8 +15,8 @@
 - Genkai: 32
 - Tōta: 1
 - Mōra documentadas por separado: 9 (no se cuentan como linajes Genkai)
-- Enlaces revisados: 124
-- IDs de técnicas únicos: 111
+- Enlaces revisados: 125
+- IDs de técnicas únicos: 112
 
 ## Técnicas por entrada
 
@@ -63,6 +63,11 @@ Linaje: `cristal` · procedencia: anime
   - Acceso/desbloqueo: Sangre: Cristal vivo
   - Efecto y resolución: Una coraza cristalina proporciona +2 a la CA durante un minuto. Límites: no se acumula con otra transformación de su grupo.
   - Activity(s) dnd5e: utility; ActiveEffects: Armadura del cristal vivo: system.attributes.ac.bonus=2.
+  - Resolución de DM/manual: Ataque/salvación y dados nativos; confirma los estados en los objetivos. Repeticiones de salvación, empujes y condiciones del terreno se resuelven con el DM..
+- **Prisión del cristal vivo** (`sangre-cristal-prision`) — grado 5; aprender: 5 Trazos; uso base: 7 Verbe; activación: action; alcance: 18 m; duración: 1 minute; usos: sin límite nativo declarado.
+  - Acceso/desbloqueo: Sangre: Cristal vivo
+  - Efecto y resolución: CON: el cristal rodea a un blanco que falle y lo deja Apresado. Límites: Repite FUE cada turno; el cristal tiene 25 PG. No convierte irreversiblemente todos los órganos del objetivo en cristal.
+  - Activity(s) dnd5e: save, salvación con, 1 efecto(s); ActiveEffects: Prisión del cristal vivo: restrained: repite salvación STR.
   - Resolución de DM/manual: Ataque/salvación y dados nativos; confirma los estados en los objetivos. Repeticiones de salvación, empujes y condiciones del terreno se resuelven con el DM..
 - **Dragón de cristal** (`sangre-cristal-dragon`) — grado 6; aprender: 6 Trazos; uso base: 9 Verbe; activación: action; alcance: self; duración: inst; usos: sin límite nativo declarado.
   - Acceso/desbloqueo: Sangre: Cristal vivo
