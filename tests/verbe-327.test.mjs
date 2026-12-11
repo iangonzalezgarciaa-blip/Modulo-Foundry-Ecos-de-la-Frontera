@@ -177,7 +177,7 @@ test('primera tanda de Novato: las aclaraciones llegan al catálogo sin alterar 
   assert.match(D.tecnicas.find(x=>x.id==='velo-punzada').texto, /no aplica el −1d4/i);
   assert.match(D.tecnicas.find(x=>x.id==='velo-romper').texto, /no detecta ni elimina el efecto del Velo automáticamente/i);
   assert.match(D.tecnicas.find(x=>x.id==='velo-miedo').texto, /huida de un animal o vigilante/i);
-  assert.match(D.tecnicas.find(x=>x.id==='velo-parpados').texto, /segunda salvación.*no convierte al objetivo en dormido/i);
+  assert.match(D.tecnicas.find(x=>x.id==='velo-parpados').texto, /segunda salvación.*ni convierte al objetivo en dormido/i);
   assert.match(D.tecnicas.find(x=>x.id==='velo-imagen').texto, /no crea la imagen.*no bloquea línea de visión/i);
   assert.match(D.tecnicas.find(x=>x.id==='velo-amigo').texto, /durante la hora completa/i);
   assert.match(D.tecnicas.find(x=>x.id==='velo-paso-falso').texto, /no impone desventaja al ataque/i);
