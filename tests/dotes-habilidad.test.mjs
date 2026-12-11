@@ -90,21 +90,22 @@ test("Medicina natural no reemplaza Medicina: ofrece ambas opciones cuando corre
   assert.deepEqual(habilidadesTratamiento(actor(), { nessa: true }), ["med"]);
 });
 
-test("Desvío instintivo usa la Reacción D&D y no hereda la penalización PF2e por carga", () => {
-  const listo = actor({ feats: [ID_ESQUIVA_AGIL_PF2E] });
-  assert.equal(tieneDotePF2e(listo, ID_ESQUIVA_AGIL_PF2E), true);
-  assert.equal(puedeEsquivaAgil(listo), true);
-  assert.equal(puedeEsquivaAgil(listo, { reaccion: true }), false);
+test("Desvío instintivo aplica D&D y conserva restricciones de la dote antigua", () => {
+  const legado = actor({ feats: [ID_ESQUIVA_AGIL_PF2E] });
+  assert.equal(tieneDotePF2e(legado, ID_ESQUIVA_AGIL_PF2E), true);
+  assert.equal(puedeEsquivaAgil(legado), true);
+  assert.equal(puedeEsquivaAgil(legado, { reaccion: true }), false);
   assert.equal(puedeEsquivaAgil(actor()), false);
-  const legacy = actor();
-  legacy.items.push({ type: "feat", name: "Esquiva ágil" });
-  assert.equal(puedeEsquivaAgil(legacy), true, "las hojas antiguas conservan compatibilidad");
-  const nuevo = actor();
+
+  const antiguo = actor({ encumbrance: { value: 101, max: 100 } });
+  antiguo.items.push({ type: "feat", name: "Esquiva ágil" });
+  assert.equal(puedeEsquivaAgil(antiguo), false, "la dote importada conserva la restricción heredada");
+
+  const nuevo = actor({ encumbrance: { value: 101, max: 100 } });
   nuevo.items.push({ type: "feat", name: "Desvío instintivo", flags: { [MOD]: { doteOriginal: { id: "desvio-instintivo" } } } });
-  assert.equal(puedeEsquivaAgil(nuevo), true, "el feat original se reconoce sin banderas PF2e");
+  assert.equal(puedeEsquivaAgil(nuevo), true, "el feat original no importa la regla de carga de PF2e");
   assert.equal(puedeEsquivaAgil(actor({ feats: [ID_ESQUIVA_AGIL_PF2E], statuses: ["surprised"] })), false);
   assert.equal(puedeEsquivaAgil(actor({ feats: [ID_ESQUIVA_AGIL_PF2E], hp: 0 })), false);
-  assert.equal(puedeEsquivaAgil(actor({ feats: [ID_ESQUIVA_AGIL_PF2E], encumbrance: { value: 101, max: 100 } })), true);
 });
 
 test("Esquiva ágil aplica el +2 solo al cálculo de CA de la tirada disparadora", () => {
