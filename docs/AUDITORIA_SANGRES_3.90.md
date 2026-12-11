@@ -67,3 +67,10 @@ No pueden interceptarse con una contratécnica ni elegirse como contratécnica. 
 ## Estado de esta pasada
 
 Esta pasada implementa el mecanismo Imparable y su precio para las tres técnicas indicadas, y establece la matriz de revisión de los 21 legados. **No se declara terminada la reescritura mecánica de los 231 beneficios hereditarios**: los efectos ambiguos de la tabla requieren una pasada específica, conservando su identidad y sin inventar canon. Las comprobaciones de código no sustituyen la verificación de los efectos dentro de la mesa real.
+
+
+## Sincronización del índice y clasificación de los efectos heredados
+
+La pasada de auditoría encontró que `docs/DOTES_Y_OBTENCION.json` conservaba requisitos antiguos para los 231 dones: faltaban los IDs de sangre, la fuerza mínima y la concesión del DM. `ajustes-374` ahora sincroniza nombre, coste, requisitos y clasificación de uso desde el catálogo expandido, y falla si falta una entrada hereditaria en el índice.
+
+La cobertura mecánica se distingue en tres capas: **227 dones siguen siendo Texto/mesa, tres tienen lógica propia verificada por pruebas (`Marea que sube`, `Dos océanos` y `Presión`) y uno (`Cuerpo de agua`) tiene actividad propia**. No se convierten los beneficios manuales en automáticos; se corrige el inventario para que describa las rutas que sí existen.
