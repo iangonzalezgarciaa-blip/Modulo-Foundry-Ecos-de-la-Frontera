@@ -9,6 +9,7 @@ import {
 } from "./turno-tracker.js";
 
 const MOD = "ecos-frontera";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 export const PENALIZACION_DEFENSA = Object.freeze({ frente: 0, flanco: 2, espalda: 5 });
 const RAD = Math.PI / 180;
 const OBJETIVOS_PERMITIDOS = new Set();
@@ -134,7 +135,7 @@ async function girarToken(token, objetivo, { reaccion = false, fijar = true, mar
 
 function objetivoFijadoActual(doc, combat) {
   const fijo = doc?.getFlag?.(MOD, "objetivoFijado");
-  if (!fijo || fijo.reaction || fijo.combatId !== combat?.id) return null;
+  if (!fijo || fijo.combatId !== combat?.id || (fijo.reaction && !fijo.turnStamp)) return null;
   const stamp = combat?.combatant?.tokenId === doc.id ? `${combat.id}:${combat.round}:${combat.turn}` : null;
   return stamp && fijo.turnStamp === stamp ? fijo : null;
 }
@@ -343,7 +344,7 @@ async function aplicarEfectoProtegido(actor, fuente) {
     name: "Protegido por Interponerse",
     img: "systems/dnd5e/icons/svg/checked-shield.svg",
     duration: { rounds: 1, turns: 1 },
-    changes: [{ key: "system.attributes.ac.bonus", mode: CONST?.ACTIVE_EFFECT_MODES?.ADD ?? 2, value: "1", priority: 20 }],
+    changes: [{ key: "system.attributes.ac.bonus", mode: globalThis.CONST?.ACTIVE_EFFECT_MODES?.ADD ?? 2, value: "1", priority: 20 }],
     transfer: false,
     flags: { [MOD]: { interponerse: { fuente: fuente.uuid } } },
     description: "<p>Un aliado se interpuso y te protege: +1 a la CA hasta el inicio de tu siguiente turno.</p>"
