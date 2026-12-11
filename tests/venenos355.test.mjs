@@ -76,37 +76,28 @@ test('3.55 · la guía explica taller y venenos, y cómo revertir', () => {
 });
 
 
-test('3.96 · Tratamiento de veneno aplica los grados de éxito y el bono correcto', () => {
-  assert.deepEqual(V.resultadoTratarVeneno(13, 14, 12, false),
-    { grado: 'fallo', bono: 0, mejoraExito: false });
-  assert.deepEqual(V.resultadoTratarVeneno(14, 14, 12, false),
-    { grado: 'exito', bono: 2, mejoraExito: false });
-  assert.deepEqual(V.resultadoTratarVeneno(24, 14, 12, false),
-    { grado: 'critico', bono: 4, mejoraExito: false });
-  assert.deepEqual(V.resultadoTratarVeneno(4, 14, 12, false),
-    { grado: 'pifia', bono: -2, mejoraExito: false });
-});
 
-test('3.96 · Recuperación robusta mejora el tratamiento y eleva el siguiente éxito', () => {
-  assert.deepEqual(V.resultadoTratarVeneno(14, 14, 12, true),
-    { grado: 'exito', bono: 4, mejoraExito: true });
-  assert.equal(V.cdSalvacionConTratamiento(14, { bono: 4 }), 10);
-  assert.equal(V.cdSalvacionConTratamiento(14, { bono: -2 }), 16);
+test('3.96 · Tratar veneno usa una prueba binaria de Medicina de D&D', () => {
+  assert.deepEqual(V.resultadoTratarVeneno(13, 14, false, false, 3), { exito: false, bono: 0, protocolo: false, resistencia: false });
+  assert.deepEqual(V.resultadoTratarVeneno(14, 14, false, false, 3), { exito: true, bono: 2, protocolo: false, resistencia: false });
+  assert.deepEqual(V.resultadoTratarVeneno(24, 14, false, false, 3), { exito: true, bono: 2, protocolo: false, resistencia: false });
+  assert.deepEqual(V.resultadoTratarVeneno(4, 14, false, false, 3), { exito: false, bono: 0, protocolo: false, resistencia: false });
+});
+test('3.96 · Los feats antitóxicos mejoran la siguiente salvación sin grados especiales', () => {
+  assert.deepEqual(V.resultadoTratarVeneno(14, 14, true, false, 3), { exito: true, bono: 3, protocolo: true, resistencia: false });
+  assert.deepEqual(V.resultadoTratarVeneno(14, 14, true, true, 3), { exito: true, bono: 5, protocolo: true, resistencia: true });
+  assert.deepEqual(V.resultadoTratarVeneno(14, 14, false, true, 3), { exito: true, bono: 4, protocolo: false, resistencia: true });
+  assert.equal(V.cdSalvacionConTratamiento(14, { bono: 5 }), 9);
   assert.equal(V.cdSalvacionConTratamiento(14, null), 14);
-  assert.equal(V.gradoSalvacionConTratamiento(10, 14, 12, { bono: 4, mejoraExito: true }), 'critico');
-  assert.equal(V.gradoSalvacionConTratamiento(12, 14, 12, { bono: 2, mejoraExito: false }), 'exito');
-  assert.equal(V.gradoSalvacionConTratamiento(4, 14, 1, { bono: -2, mejoraExito: false }), 'pifia');
+  assert.equal(V.cdSalvacionConTratamiento(14, { bono: -2 }), 14);
+  assert.equal(V.gradoSalvacionConTratamiento(10, 14, 12, { bono: 4 }), 'exito');
+  assert.equal(V.gradoSalvacionConTratamiento(12, 14, 12, { bono: 2 }), 'exito');
 });
-
-test('3.97 · Recuperación robusta beneficia al sanador o al paciente, sin exigir que ambos la tengan', () => {
-  const feat = { type: 'feat', flags: { 'ecos-frontera': { pf2e: { id: '3ZerjLH8ls3JT6cD' } } } };
-  const sanador = { items: [feat], system: { skills: { med: { value: 2 } } } };
-  const paciente = { items: [], system: { skills: { med: { value: 0 } } } };
-  const pacienteRobusto = { items: [feat], system: { skills: { med: { value: 2 } } } };
-  assert.equal(V.recuperacionRobustaActiva(sanador, paciente), true);
-  assert.equal(V.recuperacionRobustaActiva({ items: [], system: { skills: { med: { value: 0 } } } }, pacienteRobusto), true);
-  assert.equal(V.recuperacionRobustaActiva(
-    { items: [], system: { skills: { med: { value: 0 } } } },
-    { items: [], system: { skills: { med: { value: 2 } } } }
-  ), false);
+test('3.97 · Resistencia antitóxica puede pertenecer al sanador o al paciente heredado', () => {
+  const legacy = { type: 'feat', flags: { 'ecos-frontera': { pf2e: { id: '3ZerjLH8ls3JT6cD' } } } };
+  const sanador = { items: [legacy], system: { skills: { med: { value: 2 } } } };
+  const paciente = { items: [legacy], system: { skills: { med: { value: 2 } } } };
+  assert.equal(V.recuperacionRobustaActiva(sanador, { items: [] }), true);
+  assert.equal(V.recuperacionRobustaActiva({ items: [] }, paciente), true);
+  assert.equal(V.recuperacionRobustaActiva({ items: [] }, { items: [] }), false);
 });
