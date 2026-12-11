@@ -15,7 +15,7 @@
 import { combateActivo, datosTurno, turnoVacio, cambiarTurno, ACCIONES_DND } from "./turno-tracker.js";
 import { botonDeshacer, fotografia } from "./deshacer.js";
 import { sincronizarBandoActor } from "./balance-encuentro.js";
-import { limiteImpresionGrupo } from "./dotes-habilidad.js";
+import { planObjetivosImpresionGrupo } from "./dotes-habilidad.js";
 const MOD = "ecos-frontera";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -177,19 +177,16 @@ export async function ponerActitud(actor, actitud, token = null) {
   }
 }
 export async function influir(actor) {
-  const seleccionados = [...(game.user.targets ?? [])].filter(tok => tok?.actor && tok.actor !== actor);
-  const primero = seleccionados[0] ?? objetivo();
+  const plan = planObjetivosImpresionGrupo(actor, game.user.targets ?? []);
+  if (plan.motivo === "supera_limite") return ui.notifications.warn(`Impresión de grupo permite hasta ${plan.limite} objetivos con tu rango actual de Persuasión. Has marcado más; reduce la selección antes de tirar.`);
+  const primero = plan.objetivos[0] ?? objetivo();
   const npc = primero?.actor;
   if (!npc || npc === actor) return ui.notifications.warn("Marca (T) a quien quieres convencer.");
   const c = combatienteDe(actor), t = turnoDe(c);
   if (t?.accion) return ui.notifications.warn(`${actor.name} ya gastó su ${ACCIONES_DND.accion}.`);
-  const limiteGrupo = limiteImpresionGrupo(actor);
-  const puedeInfluirGrupo = limiteGrupo > 0 && seleccionados.length > 1;
-  if (puedeInfluirGrupo && seleccionados.length > limiteGrupo) {
-    return ui.notifications.warn(`Impresión de grupo permite hasta ${limiteGrupo} objetivos con tu rango actual de Persuasión. Has marcado ${seleccionados.length}; reduce la selección antes de tirar.`);
-  }
-  const incluyeGrupo = puedeInfluirGrupo;
-  const candidatos = incluyeGrupo ? seleccionados : [primero];
+  const limiteGrupo = plan.limite;
+  const incluyeGrupo = plan.usaGrupo;
+  const candidatos = incluyeGrupo ? plan.objetivos : [primero];
   const descripcionGrupo = incluyeGrupo
     ? `<p>Impresión de grupo: has marcado <b>${candidatos.length}</b> criaturas conversadas. Una única tirada de <b>Persuasión</b> se compara con la CD individual de cada una (máximo ${limiteGrupo}).</p>
        <label class="ecos-check"><input type="checkbox" name="grupo" checked> Aplicar la misma tirada de Persuasión a todo el grupo</label>`
