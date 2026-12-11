@@ -184,6 +184,18 @@ const IDS_REACCION_CONDICION_01 = {
   "mirada-aster-leer": "Cuando una criatura que puedes ver te ataca.",
   "velo-romper": "Cuando un efecto del Velo te afecta o al empezar tu turno si ya estás bajo uno."
 };
+const ACLARACIONES_NOVATO_31_40 = {
+  "velo-romper": " El módulo ofrece la reacción Verbe y registra su coste, pero no detecta ni elimina el efecto del Velo automáticamente: el DM resuelve la prueba de Control contra la CD del efecto y termina sus consecuencias si se supera.",
+  "velo-miedo": " Foundry resuelve la salvación y aplica Asustado al fallar. La huida de un animal o vigilante, la ventaja en Intimidación durante 10 minutos y cualquier repetición de salvación condicionada a la visibilidad se adjudican en mesa.",
+  "velo-parpados": " La actividad aplica la primera salvación y la incapacitación inicial. No resuelve la segunda salvación al final del próximo turno ni convierte al objetivo en dormido si vuelve a fallar; tampoco gestiona por sí sola que el daño o una acción de un aliado lo despierte. El DM aplica esa secuencia.",
+  "velo-imagen": " Foundry muestra el área y la utilidad, pero no crea la imagen, no bloquea línea de visión ni concede cobertura u ocultación automáticamente. El DM representa la ilusión y adjudica contacto físico, Investigación y qué criaturas creen verla.",
+  "velo-amigo": " La condición Hechizado se mantiene durante la hora completa de la técnica. El módulo no aplica por sí solo la ventaja en pruebas de Carisma ni decide la conducta del objetivo; el DM aplica esas consecuencias de la condición.",
+  "velo-paso-falso": " El módulo ofrece la reacción Verbe y paga su coste, pero no impone desventaja al ataque que la activa ni aplica las ventajas fuera de combate. El DM ajusta ese ataque y adjudica las pruebas de Juego de manos o Sigilo.",
+  "cuerpo-golpe-hondo": " Foundry reconoce el dado adicional del próximo golpe cuerpo a cuerpo y lo añade al siguiente ataque compatible; el bono se consume al impactar. El desplazamiento, derribo u otra consecuencia que dependa del texto se resuelve aparte si no aparece como efecto de la actividad.",
+  "cuerpo-impulso": " La actividad no modifica automáticamente la distancia de salto, la elevación del token ni el daño por caída. El jugador y el DM aplican el salto mejorado y la reducción de caída en la escena.",
+  "cuerpo-postura": " No se aplica un efecto global de ventaja a todas las pruebas para resistir ser Derribado, empujado o apresado. El jugador avisa al DM cuando se da uno de esos disparadores y el DM concede la ventaja indicada.",
+  "cuerpo-martillo": " Foundry reconoce el daño adicional del próximo golpe cuerpo a cuerpo y lo añade al siguiente ataque compatible; se consume al impactar. La salvación de Fuerza del objetivo y el estado Derribado posterior no se resuelven automáticamente y deben adjudicarse al impactar."
+};
 /** Aplica solo aclaraciones de texto; no modifica actividades, efectos, costes ni requisitos. Idempotente. */
 export function aplicarTextosClaros01(datos) {
   let revisadas = 0;
@@ -196,6 +208,8 @@ export function aplicarTextosClaros01(datos) {
       "Pega poco a propósito: lo que importa es la debilidad que deja.",
       "El daño es secundario: el efecto principal es la debilidad que deja, descrita a continuación."
     );
+    const anexo = ACLARACIONES_NOVATO_31_40[t.id];
+    if (anexo && !texto.includes(anexo)) texto = `${texto.trim()}${anexo}`;
     if (texto !== t.texto) {
       t.texto = texto;
       t.e = texto;
@@ -463,7 +477,8 @@ export function golpeDeTexto(texto) {
     const como = (ataque[2] ?? "").toLowerCase();
     const arma = /arrojadiza/.test(como) ? "arrojadiza" : /golpe sin armas/.test(como) ? "cac" : /sin armas/.test(como) || /golpes sin armas/i.test(t) ? "sinArmas" : /cuerpo a cuerpo/.test(como) ? "cac" : "arma";
     const m = t.match(new RegExp(`Si impacta, suma ${DADO} de ${TIPO}`, "i"));
-    const resto = m ? t.slice(m.index + m[0].length).replace(/\s*Sube:.*$/i, "").replace(/\s*Sube un dado.*$/i, "").replace(/\s*Pide:.*$/i, "").replace(/^[\s,.:y]+/, "").trim() : "";\n    return { modo: "ataque", veces, arma, dado: m ? { n: Number(m[1]), d: Number(m[2]), tipo: TIPO_DANO[m[3].toLowerCase()] } : null, niveles, sube: sube ? { n: Number(sube[1]), d: Number(sube[2]) } : null, nota: resto };
+    const resto = m ? t.slice(m.index + m[0].length).replace(/\s*Sube:.*$/i, "").replace(/\s*Sube un dado.*$/i, "").replace(/\s*Pide:.*$/i, "").replace(/^[\s,.:y]+/, "").trim() : "";
+    return { modo: "ataque", veces, arma, dado: m ? { n: Number(m[1]), d: Number(m[2]), tipo: TIPO_DANO[m[3].toLowerCase()] } : null, niveles, sube: sube ? { n: Number(sube[1]), d: Number(sube[2]) } : null, nota: resto };
   }
   const sig = t.match(/Tu próximo (golpe|ataque)( cuerpo a cuerpo o con arma ligera| cuerpo a cuerpo| con arma)?( que impacte)?( este turno| en el próximo minuto)?/i);
   if (!sig) {
