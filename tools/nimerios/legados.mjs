@@ -39,7 +39,7 @@ export const LEGADOS = [
              ['Cuerpo de agua', 'Una vez por Descanso Corto, como acción te vuelves agua hasta el comienzo de tu siguiente turno (1 asalto): obtienes resistencia al daño contundente, cortante y perforante. Puedes fluir por rendijas y aberturas no selladas por las que quepa el agua; no atraviesas paredes, puertas cerradas ni barreras sólidas.'],
              ['Dos océanos', 'Puedes tener dos técnicas de Agua de Concentración a la vez.']],
    ['Profundidad', ['Peso del fondo', 'Tus empujones y derribos llevan a la criatura 1,5 m más lejos.'],
-                   ['Presión', 'Durante tu turno de combate, una vez por turno, la primera criatura a la que dañes con una técnica de Agua queda además Desequilibrada. Solo afecta a una criatura por turno; requiere que el uso cause daño y no se activa fuera de combate.'],
+                   ['Presión', 'Durante tu turno de combate, la primera criatura a la que una técnica de Agua tuya cause daño queda además Desequilibrada. Solo afecta a una criatura por turno; no se activa fuera de combate ni si el uso no causa daño.'],
                    ['Lo que el mar guarda', 'Una vez por Descanso Largo, la marea arrastra a todo enemigo a 9 m: salva FUE o cae Derribado y queda Quebrado.']],
    ['Ahogados', ['Voz de los ahogados', 'Hablas con los muertos que murieron en el agua.'],
                 ['Brazo del ahogado', 'Una vez por Descanso Corto, manos de agua sujetan a una criatura a 9 m: salva FUE o queda Apresada 1 minuto.'],
