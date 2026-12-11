@@ -4,7 +4,8 @@ import {
   ID_MEDICINA_NATURAL_PF2E, ID_MEDICINA_BATALLA_PF2E, ID_EMPATIAVEGETAL_PF2E, ID_MEDICO_SALA_PF2E,
   ID_ESQUIVA_AGIL_PF2E, ID_IMPRESION_GRUPO_PF2E, ID_IMPRESION_PERFORMANCE_PF2E,
   ID_RECUPERACION_ROBUSTA_PF2E, ID_LUCHADOR_TITANICO_PF2E,
-  tieneDotePF2e, puedeUsarMedicinaNatural, puedeUsarMedicinaBatalla, puedeUsarRecuperacionRobusta,
+  tieneDotePF2e, tieneDoteOriginal, puedeUsarMedicinaNatural, puedeUsarMedicinaBatalla,
+  puedeUsarRecuperacionRobusta, puedeUsarProtocoloAntitoxico, puedeUsarResistenciaAntitoxica,
   limiteCategoriasTamanoManiobra, puedeManiobrarPorTamano, maxPacientesMedicoSala,
   objetivoEsVegetal, puedeUsarEmpatiaVegetal, resultadoMedicinaBatalla, bloqueoMedicinaBatallaActivo, habilidadesTratamiento,
   habilidadTratamientoPredeterminada, actorEncumbrado, puedeEsquivaAgil, limiteImpresionGrupo,
@@ -199,19 +200,18 @@ test("Recuperación robusta requiere Pericia en Medicina y no bonifica otras cur
   assert.equal(puedeUsarRecuperacionRobusta(porNombre), true);
 });
 
-test("Luchador titánico amplía las maniobras a dos tamaños y a tres con Pericia en Atletismo", () => {
+test("el legado de Luchador titánico conserva solo la ampliación base durante la migración", () => {
   const base = actor({ size: "med" });
   const entrenado = actor({ feats: [ID_LUCHADOR_TITANICO_PF2E], ath: 1, size: "med" });
   const experto = actor({ feats: [ID_LUCHADOR_TITANICO_PF2E], ath: 2, size: "med" });
   assert.equal(limiteCategoriasTamanoManiobra(base), 1);
   assert.equal(limiteCategoriasTamanoManiobra(entrenado), 2);
-  assert.equal(limiteCategoriasTamanoManiobra(experto), 3);
+  assert.equal(limiteCategoriasTamanoManiobra(experto), 2, "Dominio de colosos debe concederse por separado");
   assert.equal(puedeManiobrarPorTamano(entrenado, actor({ size: "huge" })), true);
   assert.equal(puedeManiobrarPorTamano(entrenado, actor({ size: "grg" })), false);
-  assert.equal(puedeManiobrarPorTamano(experto, actor({ size: "grg" })), true);
   assert.equal(puedeManiobrarPorTamano(base, actor({ size: "huge" })), false);
   assert.equal(limiteCategoriasTamanoManiobra(actor({ feats: [ID_LUCHADOR_TITANICO_PF2E], size: "med" })), 1,
-    "la dote sin Atletismo entrenado no concede el beneficio");
+    "sin Atletismo entrenado no se activa el efecto heredado");
 });
 
 test("los cuatro feats originales se reconocen por sus IDs propios, sin metadatos PF2e", () => {
@@ -227,4 +227,37 @@ test("los cuatro feats originales se reconocen por sus IDs propios, sin metadato
   druida.items.push({ type: "feat", flags: { [MOD]: { doteOriginal: { id: "susurros-de-la-hojarasca" } } } });
   const planta = { system: { details: { type: { value: "plant" } } } };
   assert.equal(puedeUsarEmpatiaVegetal(druida, planta), true);
+});
+
+test("Protocolo y Resistencia antitóxicos exigen feats originales y respetan el prerrequisito", () => {
+  const sanador = actor({ med: 1 });
+  sanador.items.push({ type: "feat", flags: { [MOD]: { doteOriginal: { id: "protocolo-antitoxico" } } } });
+  assert.equal(tieneDoteOriginal(sanador, "protocolo-antitoxico"), true);
+  assert.equal(puedeUsarProtocoloAntitoxico(sanador), true);
+  assert.equal(puedeUsarResistenciaAntitoxica(sanador), false);
+
+  const avanzada = actor({ med: 2 });
+  avanzada.items.push({ type: "feat", flags: { [MOD]: { doteOriginal: { id: "resistencia-antitoxica" } } } });
+  assert.equal(puedeUsarResistenciaAntitoxica(avanzada), false);
+  avanzada.items.push({ type: "feat", flags: { [MOD]: { doteOriginal: { id: "protocolo-antitoxico" } } } });
+  assert.equal(puedeUsarResistenciaAntitoxica(avanzada), true);
+
+  const sinPericia = actor({ med: 1 });
+  sinPericia.items.push(...avanzada.items);
+  assert.equal(puedeUsarResistenciaAntitoxica(sinPericia), false);
+});
+
+test("Presa de coloso y Dominio de colosos amplían solo Grapple y Shove", () => {
+  const base = actor({ ath: 1, size: "med" });
+  base.items.push({ type: "feat", flags: { [MOD]: { doteOriginal: { id: "presa-de-coloso" } } } });
+  assert.equal(limiteCategoriasTamanoManiobra(base), 2);
+  assert.equal(puedeManiobrarPorTamano(base, actor({ size: "huge" }), "grapple"), true);
+  assert.equal(puedeManiobrarPorTamano(base, actor({ size: "huge" }), "shove"), true);
+  assert.equal(puedeManiobrarPorTamano(base, actor({ size: "huge" }), "trip"), false);
+  assert.equal(puedeManiobrarPorTamano(base, actor({ size: "huge" }), "disarm"), false);
+  base.items.push({ type: "feat", flags: { [MOD]: { doteOriginal: { id: "dominio-de-colosos" } } } });
+  base.system.skills.ath.value = 2;
+  assert.equal(limiteCategoriasTamanoManiobra(base), 3);
+  assert.equal(puedeManiobrarPorTamano(base, actor({ size: "grg" }), "grapple"), true);
+  assert.equal(puedeManiobrarPorTamano(base, actor({ size: "grg" }), "shove"), true);
 });
