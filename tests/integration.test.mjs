@@ -94,8 +94,10 @@ test('Corazón de agua duplica Empapado que aplican sus técnicas y conserva su 
   assert.equal(empapado.duration.seconds, 120);
   const universal = structuredClone(tec('agua-chorro'));
   universal.item.flags['ecos-frontera'].verbe.universal = true;
+  const baseUniversal = V.datosItem(new MockActor(5, { nats: ['agua'] }), universal).effects.find(e => e.statuses?.includes('empapado'));
   const empapadoUniversal = V.datosItem(a, universal).effects.find(e => e.statuses?.includes('empapado'));
-  assert.equal(empapadoUniversal.duration.seconds, 120, 'la excepción universal también conserva el doble');
+  assert.equal(baseUniversal.duration.seconds, 6);
+  assert.equal(empapadoUniversal.duration.seconds, 12, 'la excepción universal también conserva el doble');
   await V.asegurarAEDotes(a);
   const beneficios = a.effects.find(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE);
   assert.ok(beneficios?.changes.some(c => c.key === 'system.attributes.movement.swim' && c.value === '9'));
