@@ -184,3 +184,27 @@ export function talentosHTML(actual = {}, esc = s => s) {
     <ul class="ev-talentos-lista">${filas}</ul>
     <p class="ecos-nota">10/20 es talento neutral. Un resultado alto reduce el tiempo y la CD del entrenamiento; un 20 es talento excepcional. El talento no sustituye los requisitos de maestro, etapa, linaje, ojo, pacto o dotes.</p></section>`;
 }
+
+
+/** Repaso de los conceptos que un maestro debe explicar antes del Despertar. */
+export function recordatorioMaestroHTML(esc = s => s) {
+  const secciones = [
+    ["Ningyo", "Ningyo identifica el origen o pueblo acuático del personaje. Sus rasgos pertenecen a su especie y a su historia; no es una rama del Verbe ni concede por sí solo entrenamiento Shinobi."],
+    ["Shinobi", "Shinobi es una formación y tradición: disciplina, sigilo, observación, táctica y artes especiales. El complemento reúne técnicas, tradiciones, herencias, ojos, pactos, bestias, hitos y facultades propias. Un Ningyo también puede ser Shinobi."],
+    ["Verbe", "Es la energía interior que aprendes a sentir y moldear. Tiene una reserva que gastas al usar técnicas y recuperas mediante las reglas de descanso. No es una especie, una clase ni un conjuro."],
+    ["Control del Verbe", "Es la habilidad para conducir esa energía. Se usa en las prácticas, el entrenamiento, los choques y otras pruebas. Control mide el dominio; la reserva mide cuánta energía te queda."],
+    ["Trazos", "Son puntos de aprendizaje. Se pagan para aprender técnicas, subir rangos de rama y adquirir dotes. No se gastan cada vez que activas una técnica."],
+    ["Técnicas", "Son las manifestaciones concretas del Verbe: ataques, defensas, movimientos, curación, percepción, engaño y sellos. Aprender exige requisitos y Trazos; usar exige Verbe y respeta acciones, alcance, duración y condiciones."],
+    ["Ramas", "Son especialidades. Cada técnica pertenece a una rama y el rango de esa rama limita el grado que puedes aprender. Tener talento no significa que la rama esté abierta."],
+    ["Naturaleza", "Es el elemento de tu Verbe (Fuego, Agua, Viento, Tierra, Rayo, Madera y sus combinaciones). No es una rama: una técnica puede ser de Forma y tener naturaleza Fuego."],
+    ["Grados y etapas", "El grado mide la potencia de una técnica. La etapa mide cuánto te ha enseñado tu maestro y limita las ramas y grados disponibles. Subir de nivel no sustituye la enseñanza."],
+    ["Linaje y Sangre", "El linaje es la herencia que llevas; la fuerza de sangre determina qué dones y técnicas hereditarias puedes alcanzar. La rama Sangre tiene requisitos propios y no todos los Shinobi poseen una herencia especial."],
+    ["Dotes y addon", "Las dotes conceden permisos o mejoran capacidades. El addon incluye caminos Shinobi, artes secretas, Kekkei Genkai/Tōta, Miradas, Pactos, Vasijas, bestias, artefactos y hitos. El DM concede lo que depende de la historia."],
+    ["Regla del maestro", "No basta con ver una técnica en el catálogo. Debes tener acceso, rama y rango válidos, etapa suficiente y cumplir los requisitos de naturaleza, linaje, mirada, tradición, hito y dotes que correspondan."]
+  ];
+  return `<details class="ev-bienvenida ev-recordatorio-maestro" open>
+    <summary><b>Lo que tu maestro te enseñó · Recordatorio</b></summary>
+    <p>El Despertar ocurre después de que alguien te haya explicado estas bases. Vuelve aquí cuando necesites recordar qué significa cada término.</p>
+    ${secciones.map(([nombre, texto]) => `<p><b>${esc(nombre)}:</b> ${esc(texto)}</p>`).join("")}
+  </details>`;
+}
