@@ -3,18 +3,21 @@ import assert from "node:assert/strict";
 import {
   ID_MEDICINA_NATURAL_PF2E, ID_MEDICINA_BATALLA_PF2E, ID_EMPATIAVEGETAL_PF2E, ID_MEDICO_SALA_PF2E,
   ID_ESQUIVA_AGIL_PF2E, ID_IMPRESION_GRUPO_PF2E, ID_IMPRESION_PERFORMANCE_PF2E,
-  tieneDotePF2e, puedeUsarMedicinaNatural, puedeUsarMedicinaBatalla, maxPacientesMedicoSala,
+  ID_RECUPERACION_ROBUSTA_PF2E, ID_LUCHADOR_TITANICO_PF2E,
+  tieneDotePF2e, puedeUsarMedicinaNatural, puedeUsarMedicinaBatalla, puedeUsarRecuperacionRobusta,
+  limiteCategoriasTamanoManiobra, puedeManiobrarPorTamano, maxPacientesMedicoSala,
   objetivoEsVegetal, puedeUsarEmpatiaVegetal, resultadoMedicinaBatalla, bloqueoMedicinaBatallaActivo, habilidadesTratamiento,
   habilidadTratamientoPredeterminada, actorEncumbrado, puedeEsquivaAgil, limiteImpresionGrupo,
   planObjetivosImpresionGrupo, limiteImpresionPerformance, planObjetivosInfluir, acConEsquivaAgil
 } from "../scripts/dotes-habilidad.js";
 
 const MOD = "ecos-frontera";
-function actor({ feats = [], med = 0, nat = 0, per = 0, prf = 0, hp = 20, statuses = [], encumbrance = null } = {}) {
+function actor({ feats = [], med = 0, nat = 0, ath = 0, per = 0, prf = 0, hp = 20, size = "med", statuses = [], encumbrance = null } = {}) {
   return {
     items: feats.map(id => ({ type: "feat", flags: { [MOD]: { pf2e: { id } } } })),
     system: {
-      skills: { med: { value: med, mod: med * 3 }, nat: { value: nat, mod: nat * 3 }, per: { value: per, mod: per * 3 }, prf: { value: prf, mod: prf * 3 } },
+      skills: { med: { value: med, mod: med * 3 }, nat: { value: nat, mod: nat * 3 }, ath: { value: ath, mod: ath * 3 }, per: { value: per, mod: per * 3 }, prf: { value: prf, mod: prf * 3 } },
+      traits: { size },
       attributes: { hp: { value: hp }, ...(encumbrance ? { encumbrance } : {}) }
     },
     statuses: new Set(statuses)
@@ -153,4 +156,51 @@ test("Interpretación impresionante permite Influir con Performance y públicos 
   assert.equal(planObjetivosInfluir(conDote, publicos.slice(0, 20), { habilidad: "prf", minutos: 60 }).objetivos.length, 20);
   assert.equal(planObjetivosInfluir(conDote, publicos, { habilidad: "prf", minutos: 60 }).motivo, "supera_limite");
   assert.equal(planObjetivosInfluir(conDote, publicos, { habilidad: "per" }).usaGrupo, false);
+});
+
+
+test("Medicina natural reconoce dotes importadas sin metadatos PF2e y conserva el requisito de Naturaleza entrenada", () => {
+  const porNombre = actor({ feats: [] , nat: 1 });
+  porNombre.items.push({ type: "feat", name: "Medicina natural", system: { identifier: "natural-medicine" } });
+  assert.equal(tieneDotePF2e(porNombre, ID_MEDICINA_NATURAL_PF2E), true);
+  assert.deepEqual(habilidadesTratamiento(porNombre), ["nat"]);
+
+  const porNombreOriginal = actor({ nat: 1 });
+  porNombreOriginal.items.push({ type: "feat", name: "Dote de habilidad", flags: { babele: { originalName: "Natural Medicine" } } });
+  assert.equal(puedeUsarMedicinaNatural(porNombreOriginal), true);
+
+  const sinNaturaleza = actor();
+  sinNaturaleza.items.push({ type: "feat", name: "Medicina natural" });
+  assert.equal(puedeUsarMedicinaNatural(sinNaturaleza), false, "la dote no concede por sí sola competencia en Naturaleza");
+  assert.deepEqual(habilidadesTratamiento(sinNaturaleza), []);
+});
+
+test("Battle Medicine reconoce el nombre localizado aunque se haya perdido el ID del importador", () => {
+  const sanador = actor({ med: 1 });
+  sanador.items.push({ type: "feat", name: "Medicina de batalla" });
+  assert.equal(puedeUsarMedicinaBatalla(sanador), true);
+});
+
+test("Recuperación robusta requiere Pericia en Medicina y no bonifica otras curaciones", () => {
+  const medico = actor({ feats: [ID_RECUPERACION_ROBUSTA_PF2E], med: 2 });
+  assert.equal(puedeUsarRecuperacionRobusta(medico), true);
+  assert.equal(puedeUsarRecuperacionRobusta(actor({ feats: [ID_RECUPERACION_ROBUSTA_PF2E], med: 1 })), false);
+  const porNombre = actor({ med: 2 });
+  porNombre.items.push({ type: "feat", name: "Medicina robusta" });
+  assert.equal(puedeUsarRecuperacionRobusta(porNombre), true);
+});
+
+test("Luchador titánico amplía las maniobras a dos tamaños y a tres con Pericia en Atletismo", () => {
+  const base = actor({ size: "med" });
+  const entrenado = actor({ feats: [ID_LUCHADOR_TITANICO_PF2E], ath: 1, size: "med" });
+  const experto = actor({ feats: [ID_LUCHADOR_TITANICO_PF2E], ath: 2, size: "med" });
+  assert.equal(limiteCategoriasTamanoManiobra(base), 1);
+  assert.equal(limiteCategoriasTamanoManiobra(entrenado), 2);
+  assert.equal(limiteCategoriasTamanoManiobra(experto), 3);
+  assert.equal(puedeManiobrarPorTamano(entrenado, actor({ size: "huge" })), true);
+  assert.equal(puedeManiobrarPorTamano(entrenado, actor({ size: "grg" })), false);
+  assert.equal(puedeManiobrarPorTamano(experto, actor({ size: "grg" })), true);
+  assert.equal(puedeManiobrarPorTamano(base, actor({ size: "huge" })), false);
+  assert.equal(limiteCategoriasTamanoManiobra(actor({ feats: [ID_LUCHADOR_TITANICO_PF2E], size: "med" })), 1,
+    "la dote sin Atletismo entrenado no concede el beneficio");
 });
