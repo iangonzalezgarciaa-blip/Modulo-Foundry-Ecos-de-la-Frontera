@@ -1,7 +1,7 @@
 import test,{beforeEach} from 'node:test';
 import assert from 'node:assert/strict';
 import {readCatalog} from '../tools/catalog.mjs';
-import {tecnicaChocable} from '../scripts/verbe-clash.js';
+import {tecnicaChocable,choqueCompatible} from '../scripts/verbe-clash.js';
 import {MockActor,MockItem,resetEnvironment} from './helpers/foundry.mjs';
 import * as V from '../scripts/verbe.js';
 const D=readCatalog();
@@ -31,6 +31,17 @@ function prepararEscenaSustitucion(actor,{senueloX=100}={}){
   globalThis.canvas={ready:true,grid:{size:100,units:"ft",measurePath:points=>({distance:Math.hypot(points[1].x-points[0].x,points[1].y-points[0].y)/100*5}),getTopLeftPoint:p=>({x:Math.floor(p.x/100)*100,y:Math.floor(p.y/100)*100})},scene,tokens:{placeables:[userToken,decoyToken],controlled:[]},dimensions:{sceneRect:{x:0,y:0,width:1000,height:1000}}};
   return userToken;
 }
+test('Taijutsu/Cuerpo solo se enfrenta a Cuerpo y la contratécnica debe igualar o superar el grado',()=>{
+  const cuerpo={rama:'cuerpo'},forma={rama:'forma'},velo={rama:'velo'};
+  assert.equal(choqueCompatible(cuerpo,{rama:'cuerpo'},3,3),true);
+  assert.equal(choqueCompatible(cuerpo,{rama:'cuerpo'},3,4),true);
+  assert.equal(choqueCompatible(cuerpo,{rama:'cuerpo'},4,3),false);
+  assert.equal(choqueCompatible(cuerpo,forma,3,9),false);
+  assert.equal(choqueCompatible(forma,cuerpo,3,9),false);
+  assert.equal(choqueCompatible(cuerpo,velo,2,11),false);
+  assert.equal(choqueCompatible(forma,velo,8,1),true);
+  assert.equal(choqueCompatible(velo,forma,8,1),true);
+});
 test('marcar una hoja despierta basta; curación, utilidad y actores dormidos no son choques',async()=>{
   const a=actor(),b=actor();const wf=flujo(a,b);assert.equal(tecnicaChocable(wf.item,wf.activity),true);
   assert.equal(tecnicaChocable(agregar(b,'forma-andar')),false);assert.equal(tecnicaChocable(agregar(b,'pulso-cerrar')),false);
