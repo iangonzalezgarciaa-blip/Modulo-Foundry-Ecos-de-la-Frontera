@@ -7,6 +7,7 @@ import {
 } from '../tools/shinobi/kekkei.mjs';
 import {accesoShinobi} from '../scripts/verbe-shinobi.js';
 import {tecnicaSanguineaVisible} from '../scripts/linajes-shinobi.js';
+import {opcionLinajeTexto} from '../scripts/linaje-diario.js';
 
 const D=readCatalog();
 const K=D.kekkeiNaruto;
@@ -339,6 +340,17 @@ test('cada técnica enlazada a una Kekkei conserva acceso hereditario/ocular y f
     }
   }
   assert.ok(revisadas>=32,'la auditoría debe recorrer las técnicas enlazadas, no solo comprobar 32 nombres');
+});
+
+test('el desplegable de despertar muestra al DM la referencia de cada Genkai y no la revela al jugador',()=>{
+  for(const entry of KEKKEI_GENKAI){
+    const lineage=linaje(entry.lineageId);
+    const dmText=opcionLinajeTexto(lineage,D,{dm:true});
+    const playerText=opcionLinajeTexto(lineage,D,{dm:false});
+    assert.ok(dmText.includes(lineage.referenciaDM),entry.id+' la referencia debe aparecer en el rótulo real del DM');
+    assert.equal(playerText,lineage.alias??lineage.nombre,entry.id+' el jugador solo recibe el alias de campaña');
+    assert.ok(!playerText.includes(lineage.referenciaDM),entry.id+' no debe filtrar la referencia al jugador');
+  }
 });
 
 test('cada referencia orientativa del selector DM está definida para las 32 entradas del inventario',()=>{
