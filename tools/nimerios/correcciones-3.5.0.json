@@ -62,6 +62,9 @@
   "forma-bala": [
     "el área excluye al lanzador"
   ],
+  "forma-clon-madera": [
+    "3.90: el acceso Mokuton es hereditario y se comparte entre Senju y Savia en las venas; no cambia el efecto ni el presupuesto."
+  ],
   "forma-magma-corrosivo": [
     "la plantilla ya no apunta al lanzador",
     "el área excluye al lanzador"
@@ -134,15 +137,30 @@
     "la plantilla ya no apunta al lanzador",
     "el área excluye al lanzador"
   ],
+  "madera-casa": [
+    "3.90: el acceso Mokuton es hereditario y se comparte entre Senju y Savia en las venas; no cambia el efecto ni el presupuesto."
+  ],
+  "madera-estacas": [
+    "3.90: el acceso Mokuton es hereditario y se comparte entre Senju y Savia en las venas; no cambia el efecto ni el presupuesto."
+  ],
+  "madera-muro": [
+    "3.90: el acceso Mokuton es hereditario y se comparte entre Senju y Savia en las venas; no cambia el efecto ni el presupuesto."
+  ],
   "magma-puno": [
     "el daño va a tu próximo golpe, no a ti"
   ],
   "magma-rio": [
     "el área excluye al lanzador"
   ],
+  "mirada-aster-abrir": [
+    "3.92.13: añade el ActiveEffect temporal que registra Aster como abierto; no altera coste, daño ni potencia."
+  ],
   "mirada-aster-indra": [
     "la plantilla ya no apunta al lanzador",
     "el área excluye al lanzador"
+  ],
+  "mirada-ikkra-abrir": [
+    "3.92.13: añade el ActiveEffect temporal que registra Ikkra como abierto; no altera coste, daño ni potencia."
   ],
   "mirada-orbe-repeler": [
     "la plantilla ya no apunta al lanzador",
@@ -196,6 +214,21 @@
   "rayo-pulso": [
     "el área excluye al lanzador"
   ],
+  "sangre-arcilla-c1": [
+    "3.92.12: las técnicas de arcilla son Hiden y requieren su tradición; no requieren la herencia genética Bakuton/Detonación. Se conservan coste, dados, efectos e identificadores."
+  ],
+  "sangre-arcilla-c2": [
+    "3.92.12: las técnicas de arcilla son Hiden y requieren su tradición; no requieren la herencia genética Bakuton/Detonación. Se conservan coste, dados, efectos e identificadores."
+  ],
+  "sangre-arcilla-c3": [
+    "3.92.12: las técnicas de arcilla son Hiden y requieren su tradición; no requieren la herencia genética Bakuton/Detonación. Se conservan coste, dados, efectos e identificadores."
+  ],
+  "sangre-arcilla-c4": [
+    "3.92.12: las técnicas de arcilla son Hiden y requieren su tradición; no requieren la herencia genética Bakuton/Detonación. Se conservan coste, dados, efectos e identificadores."
+  ],
+  "sangre-arcilla-cero": [
+    "3.92.12: las técnicas de arcilla son Hiden y requieren su tradición; no requieren la herencia genética Bakuton/Detonación. Se conservan coste, dados, efectos e identificadores."
+  ],
   "sangre-cristal-dragon": [
     "la plantilla ya no apunta al lanzador",
     "el área excluye al lanzador"
@@ -204,8 +237,20 @@
     "la plantilla ya no apunta al lanzador",
     "el área excluye al lanzador"
   ],
+  "sangre-varro-alerce": [
+    "3.92.12: ampliar de forma retrocompatible el acceso a Shikotsumyaku; se conserva Varro, sus identificadores, costes, dados y efectos."
+  ],
   "sangre-varro-bosque": [
     "el área excluye al lanzador"
+  ],
+  "sangre-varro-camelia": [
+    "3.92.12: ampliar de forma retrocompatible el acceso a Shikotsumyaku; se conserva Varro, sus identificadores, costes, dados y efectos."
+  ],
+  "sangre-varro-clematide": [
+    "3.92.12: ampliar de forma retrocompatible el acceso a Shikotsumyaku; se conserva Varro, sus identificadores, costes, dados y efectos."
+  ],
+  "sangre-varro-sauce": [
+    "3.92.12: ampliar de forma retrocompatible el acceso a Shikotsumyaku; se conserva Varro, sus identificadores, costes, dados y efectos."
   ],
   "sangre-vhaeros-aliento": [
     "el área excluye al lanzador"
@@ -263,44 +308,5 @@
   ],
   "viento-tajo": [
     "el área excluye al lanzador"
-  ],
-  "madera-muro": [
-    "3.90: el acceso Mokuton es hereditario y se comparte entre Senju y Savia en las venas; no cambia el efecto ni el presupuesto."
-  ],
-  "madera-estacas": [
-    "3.90: el acceso Mokuton es hereditario y se comparte entre Senju y Savia en las venas; no cambia el efecto ni el presupuesto."
-  ],
-  "madera-casa": [
-    "3.90: el acceso Mokuton es hereditario y se comparte entre Senju y Savia en las venas; no cambia el efecto ni el presupuesto."
-  ],
-  "forma-clon-madera": [
-    "3.90: el acceso Mokuton es hereditario y se comparte entre Senju y Savia en las venas; no cambia el efecto ni el presupuesto."
-  ],
-  "sangre-varro-sauce": [
-    "3.92.12: ampliar de forma retrocompatible el acceso a Shikotsumyaku; se conserva Varro, sus identificadores, costes, dados y efectos."
-  ],
-  "sangre-varro-camelia": [
-    "3.92.12: ampliar de forma retrocompatible el acceso a Shikotsumyaku; se conserva Varro, sus identificadores, costes, dados y efectos."
-  ],
-  "sangre-varro-alerce": [
-    "3.92.12: ampliar de forma retrocompatible el acceso a Shikotsumyaku; se conserva Varro, sus identificadores, costes, dados y efectos."
-  ],
-  "sangre-varro-clematide": [
-    "3.92.12: ampliar de forma retrocompatible el acceso a Shikotsumyaku; se conserva Varro, sus identificadores, costes, dados y efectos."
-  ],
-  "sangre-arcilla-c1": [
-    "3.92.12: las técnicas de arcilla son Hiden y requieren su tradición; no requieren la herencia genética Bakuton/Detonación. Se conservan coste, dados, efectos e identificadores."
-  ],
-  "sangre-arcilla-c2": [
-    "3.92.12: las técnicas de arcilla son Hiden y requieren su tradición; no requieren la herencia genética Bakuton/Detonación. Se conservan coste, dados, efectos e identificadores."
-  ],
-  "sangre-arcilla-c3": [
-    "3.92.12: las técnicas de arcilla son Hiden y requieren su tradición; no requieren la herencia genética Bakuton/Detonación. Se conservan coste, dados, efectos e identificadores."
-  ],
-  "sangre-arcilla-c4": [
-    "3.92.12: las técnicas de arcilla son Hiden y requieren su tradición; no requieren la herencia genética Bakuton/Detonación. Se conservan coste, dados, efectos e identificadores."
-  ],
-  "sangre-arcilla-cero": [
-    "3.92.12: las técnicas de arcilla son Hiden y requieren su tradición; no requieren la herencia genética Bakuton/Detonación. Se conservan coste, dados, efectos e identificadores."
   ]
 }
