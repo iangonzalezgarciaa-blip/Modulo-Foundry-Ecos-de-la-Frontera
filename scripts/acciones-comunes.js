@@ -13,7 +13,7 @@ import { cambio } from "./compat.js";
 import { limiteCategoriasTamanoManiobra, puedeManiobrarPorTamano } from "./dotes-habilidad.js";
 
 const MOD = "ecos-frontera";
-export const VERSION_ACCIONES = 12; // Incrementar también al revisar textos: migra los seis rasgos en fichas existentes.
+export const VERSION_ACCIONES = 13; // Migra acciones y reacciones nuevas de orientación en fichas existentes.
 const DESPREVENIDO = "ecosDesprevenido";
 const S = "systems/dnd5e/icons/svg/";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -90,9 +90,12 @@ export const ACCIONES = [
     { id: "guardia-cerrada", nombre: "Guardia cerrada", act: "bonus", tipo: "utility",
       efecto: { nombre: "Guardia cerrada", img: "systems/dnd5e/icons/svg/checked-shield.svg", cambios: [["system.attributes.ac.bonus", "add", "1"]], turnos: 1 },
       texto: "Cierras la postura y proteges los huecos: +1 a la CA hasta el inicio de tu siguiente turno. Para mantenerla no puedes moverte voluntariamente después de activarla; si te desplazas, retira el efecto. No se acumula con otra activación de Guardia cerrada." },
-    { id: "interponerse", nombre: "Interponerse", act: "reaction", tipo: "utility", alcance: 5,
-      efecto: { nombre: "Protegido", img: "systems/dnd5e/icons/svg/checked-shield.svg", cambios: [["system.attributes.ac.bonus", "add", "1"]], turnos: 1 }, pf2e: null,
-      texto: "Cuando una criatura que ves ataca a un aliado a 5 ft de ti, usas tu reacción para cubrirlo: el aliado recibe +1 a la CA hasta el inicio de tu siguiente turno. Debes estar consciente y poder moverte. No recibes el daño en su lugar ni se acumula con otra reacción defensiva. Si tienes el estilo de combate Protección o Intercepción, puedes usar ese en su lugar: sus beneficios de clase son superiores." },
+    { id: "interponerse", nombre: "Interponerse", act: "reaction", tipo: "utility", alcance: 5, pf2e: null,
+      texto: "Cuando una criatura que ves amenaza con atacar a un aliado a 5 ft de ti, puedes usar tu reacción si te queda movimiento suficiente para alcanzar una casilla libre a 5 ft de quien ataca. Elige a esa criatura: te desplazas a la posición adyacente de menor coste dentro de tu movimiento disponible y el movimiento se descuenta. El aliado recibe +1 a la CA hasta el inicio de su siguiente turno. No recibes el daño en su lugar ni se acumula con otra reacción defensiva. Los estilos de combate Protección e Intercepción y los rasgos especializados conservan sus beneficios superiores." },
+    { id: "cubrir-aliado", nombre: "Cubrir la retirada", act: "reaction", tipo: "utility", alcance: 5, pf2e: null,
+      texto: "Cuando un aliado a 5 ft de ti necesita escapar o defenderse, usas tu reacción y eliges una ayuda: permitirle Desengancharse o Esquivar sin gastar su Acción. La reacción la gastas tú; el aliado no gasta su Acción ni su propia reacción. Debes estar consciente y poder reaccionar." },
+    { id: "cambiar-objetivo-fijado", nombre: "Cambiar objetivo fijado", act: "reaction", tipo: "utility", pf2e: null,
+      texto: "Cuando una criatura distinta de tu objetivo fijado te amenaza, puedes gastar tu reacción para cambiar tu atención hacia ella u otro enemigo visible. El token gira hacia el nuevo objetivo, que queda fijado hasta tu siguiente turno. Sin esta reacción, no puedes cambiar libremente el objetivo fijado durante el turno." },
     { id: "desviar-proyectil", nombre: "Defensa improvisada", act: "reaction", tipo: "utility",
       efecto: { nombre: "Defensa improvisada", img: "systems/dnd5e/icons/svg/checked-shield.svg", cambios: [["system.attributes.ac.bonus", "add", "1"]], turnos: 1 },
       texto: "Cuando una criatura que ves te ataca, usas tu reacción para cubrirte: +1 a tu CA hasta el inicio de tu siguiente turno. Debes poder reaccionar y no estar Incapacitado. No se acumula con otra reacción defensiva. Es una defensa básica; los conjuros y rasgos especializados conservan sus beneficios superiores." },
