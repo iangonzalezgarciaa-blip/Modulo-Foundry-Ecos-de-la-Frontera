@@ -189,6 +189,9 @@ test('Meiton tiene productor y consumidores de carga; no hay absorción ni refle
   const devolver=tecnica('kg-meiton-devolver');
   const estallido=tecnica('kg-meiton-estallido');
   assert.equal(absorber.item.system.activation.type,'reaction');
+  assert.equal(absorber.g,7,'la absorción de grado 7 establece el techo del circuito');
+  assert.equal(absorber.item.system.uses.max,'1','una absorción potente por descanso largo');
+  assert.equal(absorber.item.system.range.units,'self','la reacción solo protege al propio usuario');
   assert.equal(absorber.item.flags['ecos-frontera'].verbe.cargaAbsorbida,'meiton');
   assert.equal(devolver.item.flags['ecos-frontera'].verbe.consumirCarga,'meiton');
   assert.equal(estallido.item.flags['ecos-frontera'].verbe.consumirCarga,'meiton');
