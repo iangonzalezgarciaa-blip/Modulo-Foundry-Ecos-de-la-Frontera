@@ -84,3 +84,17 @@ test("los feats de etapa 2 se pueden filtrar por sus huecos de habilidad y nivel
     assert.equal(evaluacion.fuera, false, feat.id + " debe pertenecer al hueco de habilidad");
   }
 });
+
+
+test("el hueco general no mezcla feats de habilidad", () => {
+  const contexto = contextoDe(actorBase());
+  const general = porId("codigo-de-senales");
+  const habilidad = evaluarDote(general, { cat: "general", nivel: 15 }, contexto);
+  assert.equal(habilidad.fuera, true, "un feat skill no debe aparecer en un hueco general");
+  const conexiones = {
+    id: "general-prueba", nombre: "Feat general de prueba", categoria: "general",
+    nivel: 1, req: {}, accion: { tipo: "passive" }, rareza: "common"
+  };
+  const correcto = evaluarDote(conexiones, { cat: "general", nivel: 15 }, contexto);
+  assert.equal(correcto.fuera, false);
+});
