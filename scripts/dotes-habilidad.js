@@ -20,6 +20,15 @@ export function tieneDotePF2e(actor, id) {
 
 export const ID_MEDICINA_NATURAL_PF2E = "WC4xLBGmBsdOdHWu";
 export const ID_ESQUIVA_AGIL_PF2E = "dNH8OHEvx3vI9NBQ";
+export const ID_IMPRESION_GRUPO_PF2E = "KpFetnUqTiweypZk";
+
+/** Capacidad equivalente de Impresión de grupo: entrenado 10 objetivos, pericia/expertise 20 en D&D. */
+export function limiteImpresionGrupo(actor) {
+  if (!tieneDotePF2e(actor, ID_IMPRESION_GRUPO_PF2E)) return 0;
+  const rango = Number(actor?.system?.skills?.per?.value) || 0;
+  if (rango < 1) return 0;
+  return rango >= 2 ? 20 : 10;
+}
 
 /** La dote solo habilita Nature en lugar de Medicine si Naturaleza está entrenada. */
 export function puedeUsarMedicinaNatural(actor) {
