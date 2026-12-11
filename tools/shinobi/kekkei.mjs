@@ -13,6 +13,39 @@ export const RANGOS_KEKKEI_ECOS = Object.freeze([
 ]);
 
 const e=(id,canon,tipo,medio,etiqueta,herencia,extra={})=>({id,canon,tipo,medio,etiqueta,herencia,...extra});
+
+const REFERENCIAS_LINAJE_DM = Object.freeze({
+  "kg-futton":"Mei Terumī (Ebullición)",
+  "ikkra":"Clan Hyūga (Hinata/Neji) · Toneri Ōtsutsuki (Tenseigan)",
+  "cristal":"Guren (Cristal vivo, anime)",
+  "kg-meiton":"Hiruko (Oscuridad, película)",
+  "detonacion":"Gari (Explosión; no arcilla de Deidara)",
+  "humo":"Clan Iburi (Yukimi)",
+  "kg-hyoton":"Clan Yuki (Haku)",
+  "kg-jogan":"Boruto Uzumaki",
+  "mutable":"Clan de Jūgo (Jūgo)",
+  "carmesi":"Clan Chinoike (Chino)",
+  "kg-kokugan":"Isshiki Ōtsutsuki / Kawaki",
+  "onirica":"Clan Kurama (Yakumo)",
+  "kg-yoton":"Mei Terumī / Rōshi / Kurotsuchi",
+  "magnetica":"Tercer Kazekage / Rasa / Toroi",
+  "aster":"Clan Uchiha (Itachi/Sasuke/Shisui)",
+  "kg-deiton":"Novela · usuario individual no confirmado",
+  "brasa":"Ranmaru (anime)",
+  "kg-rinha":"Clan Rinha (videojuego)",
+  "orbe":"Hagoromo · Nagato/Madara/Sasuke",
+  "kg-ryuzetsu":"Ryūzetsu (Prisión de sangre)",
+  "gemela":"Sakon y Ukon",
+  "calorseco":"Pakura (Quemar)",
+  "kg-senrigan":"Eida",
+  "kg-kaguya":"Clan Kaguya (Kimimaro)",
+  "kg-koton":"Hiruko (Acero, película)",
+  "kg-ranton":"Darui (Tormenta)",
+  "kg-swift":"Hiruko (Velocidad, película)",
+  "kg-taifuton":"Anime · usuario individual no confirmado",
+  "kg-yanaru":"Yanaru (videojuego; clan/personaje sin más detalle confirmado)",
+  "senju":"Clan Senju (Hashirama)"
+});
 export const KEKKEI_GENKAI = [
   e("futton","Boil Release · Futton","naturaleza","manga/anime","Ebullición","Ebullición (Futton)",{naturalezas:["fuego","agua"],lineageId:"kg-futton",newLineage:true,links:[]}),
   e("byakugan","Byakugan","dojutsu","manga/anime","Ojo de vidrio","Byakugan",{lineageId:"ikkra",eyeId:"ikkra",existingLineage:true,sinHerencia:true,links:["mirada-ikkra-abrir","mirada-ikkra-lejos","mirada-ikkra-cortar"],stageNote:"Ojo heredado; no equivale a un trasplante."}),
@@ -90,6 +123,7 @@ function asegurarLinaje(D,datos){
     l={id,nombre:datos.etiqueta,alias:datos.etiqueta,real:datos.canon,req:datos.herencia,herencia:datos.herencia,shinobi:true};
     D.linajes.push(l);
   }
+  if(REFERENCIAS_LINAJE_DM[id])l.referenciaDM=REFERENCIAS_LINAJE_DM[id];
   l.real??=datos.canon;
   agregarTagsKekkei(l,datos.canon);
   l.aliasHerencias=[...new Set([...(l.aliasHerencias??[]),...(datos.herencia?[datos.herencia]:[])])];
@@ -265,6 +299,7 @@ export function vincularKekkeiTecnicas(D){
   ]){
     const t=D.tecnicas.find(x=>x.id===id),meta=t?.item?.flags?.["ecos-frontera"]?.verbe;
     if(!meta)continue;
+    meta.g??=t.g;
     meta.acceso??={};meta.acceso.ojo={id:eyeId,etapa:1};meta.abrirOjo=true;t.acceso=meta.acceso;
     t.item.effects??=[];
     const has=t.item.effects.some(f=>f.flags?.["ecos-frontera"]?.verbe?.ojo===eyeId&&f.flags?.["ecos-frontera"]?.verbe?.aplicarUsuario);
@@ -307,12 +342,12 @@ export const TECNICAS_KEKKEI = [
   h("kg-meiton-devolver","Rebote de oscuridad","Dark Release · Meiton",5,"attack","Tras absorber energía válida, la devuelves en un rayo concentrado contra un objetivo visible.",{alcance:18,dano:"force",consumirCarga:"meiton",limite:"Consume la carga oscura almacenada. El DM limita el daño al valor de energía que realmente se absorbió; no duplica el daño de la técnica entrante ni devuelve una técnica completa automáticamente."}),
   h("kg-meiton-estallido","Descarga de energía robada","Dark Release · Meiton",7,"save","Libera la energía almacenada en una explosión de 6 m; DES reduce a la mitad.",{alcance:18,area:6,salv:"dex",dano:"force",mitad:true,consumirCarga:"meiton",limite:"Consume la carga oscura almacenada y termina la guardia. El DM limita el área y el daño al valor efectivamente absorbido; no absorbe ni devuelve una técnica ilimitada."}),
   h("kg-hyoton-aguja","Agujas de hielo","Ice Release · Hyōton",2,"attack","Proyectas una línea de agujas de hielo contra un blanco a distancia; el impacto causa daño perforante y frío.",{alcance:18,dano:"piercing",nat:"escarcha",limite:"Una descarga de agujas; no inmoviliza automáticamente ni crea hielo permanente."}),
-  h("kg-hyoton-prision","Prisión de hielo","Ice Release · Hyōton",4,"control","El hielo surge alrededor de una criatura a 18 m; salvación de DES o queda Apresada.",{alcance:18,salv:"dex",estados:["restrained"],nat:"escarcha",limite:"Repite FUE al final de cada turno. El hielo tiene CA 15 y 20 PG; fuego intenso puede abrir una salida."}),
-  h("kg-yoton-muro","Muro de lava","Lava Release · Yōton",3,"utility","Levantas una barrera de roca fundida de 6 m de largo que obstruye el paso y da cobertura.",{alcance:18,duracion:60,nat:"magma",conc:true,limite:"El muro ocupa terreno y puede afectar aliados. El DM fija los espacios y su enfriamiento; no crea lava permanente."}),
+  h("kg-hyoton-prision","Prisión de hielo","Ice Release · Hyōton",4,"control","El hielo surge alrededor de una criatura a 18 m; salvación de DES o queda Apresada.",{alcance:18,salv:"dex",salvacionRepetida:"str",estados:["restrained"],nat:"escarcha",manual:"Al final de cada turno del objetivo, el DM pide una salvación de Fuerza (no Destreza) para romper el hielo. El bloque de hielo tiene CA 15 y 20 PG; fuego intenso puede abrir una salida. La ficha aplica Apresado, pero el DM controla los PG/CA del bloque y su destrucción.",limite:"Repite FUE al final de cada turno. El hielo tiene CA 15 y 20 PG; fuego intenso puede abrir una salida."}),
+  h("kg-yoton-muro","Muro de lava","Lava Release · Yōton",3,"utility","Levantas una barrera de roca fundida de 6 m de largo que obstruye el paso y da cobertura.",{alcance:18,duracion:60,nat:"magma",conc:true,manual:"El DM coloca manualmente el muro de 6 m, marca los espacios que ocupa y aplica cobertura/obstrucción según la escena. La Activity no crea terreno, paredes ni tokens automáticamente.",limite:"El muro ocupa terreno y puede afectar aliados. El DM fija los espacios y su enfriamiento; no crea lava permanente."}),
   h("kg-yoton-oleada","Oleada de fusión","Lava Release · Yōton",6,"save","Una masa de lava barre una línea de 18 m; DES reduce a la mitad el daño de fuego.",{alcance:0,area:18,formaArea:"línea",salv:"dex",dano:"fire",mitad:true,nat:"magma",limite:"La lava no atraviesa barreras selladas y su persistencia se resuelve en mesa."}),
   h("kg-deiton-hoyo","Pozo de barro sin fondo","Mud Release · Deiton",2,"control","El suelo se licua bajo una criatura a 18 m; salvación de FUE o cae Derribada y queda Apresada.",{alcance:18,salv:"str",estados:["prone","restrained"],nat:"tierra",limite:"No se forma sobre suelo completamente artificial o suspendido. Repite FUE al final de cada turno."}),
   h("kg-deiton-deslizamiento","Deslizamiento de lodo","Mud Release · Deiton",4,"save","Una avalancha de barro recorre una franja de 18 m; DES reduce a la mitad el daño contundente.",{alcance:0,area:18,formaArea:"línea",salv:"dex",dano:"bludgeoning",mitad:true,nat:"tierra",limite:"El lodo desplaza como máximo 3 m; no derriba edificios ni arrastra criaturas enormes automáticamente."}),
-  h("kg-deiton-muro","Muro de barro endurecido","Mud Release · Deiton",1,"buff","Endureces barro presente y levantas una placa que da media cobertura hasta el comienzo de tu siguiente turno.",{t:"R",disparador:"Cuando un ataque a distancia te tenga como objetivo, antes de resolverlo.",duracion:6,limite:"Requiere barro o tierra húmeda al alcance; una reacción para un ataque."}),
+  h("kg-deiton-muro","Muro de barro endurecido","Mud Release · Deiton",1,"buff","Endureces barro presente y levantas una placa que da media cobertura hasta el comienzo de tu siguiente turno.",{t:"R",disparador:"Cuando un ataque a distancia te tenga como objetivo, antes de resolverlo.",duracion:6,manual:"El DM confirma que hay barro o tierra húmeda, coloca la placa en un espacio adyacente y concede media cobertura (+2 CA y +2 a salvaciones de Destreza) hasta el comienzo de tu siguiente turno. La ficha no crea el obstáculo.",limite:"Requiere barro o tierra húmeda al alcance; una reacción para un ataque."}),
   h("kg-koton-coraza","Coraza de acero","Steel Release · Kōton",4,"buff","Endureces la superficie de tu cuerpo con acero; obtienes +2 a la CA mientras mantengas Concentración.",{conc:true,duracion:60,grupoModo:"guardia",cambios:[["system.attributes.ac.bonus",2,"2"]],limite:"No vuelve intangible ni inmune al usuario; vulnerabilidades y salvaciones normales siguen vigentes."}),
   h("kg-koton-proyectil","Proyectil de acero","Steel Release · Kōton",3,"attack","Modelas una punta de acero y la lanzas contra una criatura visible a 36 m.",{alcance:36,dano:"piercing",nat:"hierro",limite:"Una pieza de acero por uso; no crea munición o equipo permanente."}),
   h("kg-koton-muro","Escudo de acero","Steel Release · Kōton",5,"buff","Un escudo de acero refuerza tu guardia hasta el comienzo de tu siguiente turno.",{t:"R",disparador:"Cuando un ataque vaya a golpearte, antes de resolverlo.",duracion:6,cambios:[["system.attributes.ac.bonus",2,"2"]],limite:"Una reacción para un ataque concreto; no se acumula con otras guardias."}),
@@ -320,8 +355,8 @@ export const TECNICAS_KEKKEI = [
   h("kg-ranton-laser","Láser de tormenta","Storm Release · Ranton",5,"attack","Concentras un rayo eléctrico de alta presión contra un objetivo visible a 45 m.",{alcance:45,dano:"lightning",nat:"tormenta",limite:"Un único objetivo y una línea de visión; no atraviesa cobertura total."}),
   h("kg-ranton-red","Red de luz tormentosa","Storm Release · Ranton",7,"save","Una red de descargas ocupa una esfera de 6 m a 36 m; DES reduce a la mitad el daño eléctrico.",{alcance:36,area:6,salv:"dex",dano:"lightning",mitad:true,nat:"tormenta",limite:"Afecta también a aliados expuestos. El efecto no sigue a los objetivos fuera del área."}),
   h("kg-hayaton-impulso","Impulso de velocidad","Swift Release · Jinton (迅遁)",2,"buff","Aceleras tu cuerpo con una ráfaga de movimiento; tu velocidad aumenta 6 m durante un asalto.",{duracion:6,cambios:[["system.attributes.movement.walk",2,"6"]],limite:"No concede acciones, ataques ni turnos adicionales."}),
-  h("kg-hayaton-impacto","Golpe relámpago","Swift Release · Jinton (迅遁)",4,"attack","Atraviesas una distancia abierta y golpeas con velocidad explosiva; el ataque causa daño contundente.",{alcance:9,dano:"bludgeoning",limite:"No atraviesa muros ni sustituye movimiento libre; se resuelve como un único ataque."}),
-  h("kg-taifuton-vortice","Vórtice de tifón","Typhoon Release",3,"control","Un torbellino encierra a una criatura a 18 m; salvación de FUE o queda Derribada y es empujada 3 m.",{alcance:18,salv:"str",estados:["prone"],nat:"viento",limite:"No absorbe proyectiles ni desplaza criaturas enormes. El DM verifica si hay espacio libre para el empuje."}),
+  h("kg-hayaton-impacto","Golpe relámpago","Swift Release · Jinton (迅遁)",4,"attack","Atraviesas una distancia abierta y golpeas con velocidad explosiva; el ataque causa daño contundente.",{alcance:9,dano:"bludgeoning",manual:"La Activity resuelve el ataque; el DM confirma una trayectoria libre y adjudica el desplazamiento de hasta 9 m antes del impacto. No teletransporta ni atraviesa criaturas o muros.",limite:"No atraviesa muros ni sustituye movimiento libre; se resuelve como un único ataque."}),
+  h("kg-taifuton-vortice","Vórtice de tifón","Typhoon Release",3,"control","Un torbellino encierra a una criatura a 18 m; salvación de FUE o queda Derribada y es empujada 3 m.",{alcance:18,salv:"str",estados:["prone"],nat:"viento",manual:"La Activity resuelve la salvación y aplica Derribado; el DM desplaza manualmente al objetivo 3 m si falla, verificando espacios libres, tamaño y obstáculos.",limite:"No absorbe proyectiles ni desplaza criaturas enormes. El DM verifica si hay espacio libre para el empuje."}),
   h("kg-taifuton-tormenta","Tormenta envolvente","Typhoon Release",6,"save","Una columna de viento ocupa un radio de 6 m; FUE reduce a la mitad el daño contundente.",{alcance:36,area:6,salv:"str",dano:"bludgeoning",mitad:true,nat:"viento",limite:"La técnica afecta a todos en el área y no crea control climático permanente."}),
   h("kg-yanaru-enlace","Enlace mental de los clones","Kekkei Genkai de Yanaru",2,"utility","Puedes comunicar mentalmente órdenes breves y recibir impresiones sensoriales de tus propios clones de sombra.",{duracion:60,conc:true,limite:"Solo conecta clones creados por ti. No lee mentes de terceros, no amplía el alcance de la técnica de clonación y no concede acciones adicionales."}),
   m("kg-jogan-rastro","Rastro de la ruptura dimensional","Jōgan",5,"utility","Sigues el rastro residual de una brecha dimensional que haya estado abierta recientemente.",{alcance:36,duracion:60,conc:true,acceso:{ojo:{id:"jogan",etapa:2}},limite:"Solo rastrea un portal o alteración reciente y detectable; no abre portales ni localiza cualquier persona a distancia."}),

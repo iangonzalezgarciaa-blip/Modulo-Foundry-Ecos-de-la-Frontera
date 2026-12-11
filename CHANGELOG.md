@@ -1,3 +1,12 @@
+## 3.92.22 — 2026-12-11
+
+- El selector de linajes del DM añade una referencia breve de clan/personaje/procedencia; el rótulo no se muestra a los jugadores.
+- Despertar Jōgan, Kokugan y Senrigan concede su apertura incluida en la etapa, aunque use los nuevos identificadores kg-*.
+- Las etapas avanzadas de Mangekyō y Tenseigan verifican la etapa ocular previa y el hito narrativo configurado.
+- Se amplían las pruebas para recorrer cada técnica enlazada a las 32 Kekkei Genkai, comprobando acceso hereditario/ocular, costes, usos y estructura Activity de dnd5e.
+- Se incorpora una auditoría de cobertura al comando de comprobación.
+- Se aprueba la nueva huella estructurada 3.92.22 tras revisar los cambios intencionados en referencias de linaje DM, metadatos oculares, requisitos y efectos; se conserva intacta la huella histórica 3.2.0.
+
 ## 3.92.21 — 2026-12-11
 
 - Actualización automática de Ecos desde main (50fe85c): Merge pull request #61 from iangonzalezgarciaa-blip/integration/novato-11-20-main-sync-2026-12-11. Consulta los commits incluidos para el detalle de los cambios.

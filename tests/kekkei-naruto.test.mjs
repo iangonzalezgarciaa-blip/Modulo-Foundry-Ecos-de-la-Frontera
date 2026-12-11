@@ -283,3 +283,79 @@ test('las aperturas oculares nuevas son técnicas funcionales y cada ojo conserv
     assert.equal(meta.acceso.ojo.etapa,1);
   }
 });
+
+
+test('cada técnica enlazada a una Kekkei conserva acceso hereditario/ocular y ficha nativa de Foundry',()=>{
+  const validDuration=new Set(['inst','round','minute','hour','day']);
+  const inherited=m=>[m.herencia,...(m.herencias??[])].filter(Boolean);
+  let revisadas=0;
+  for(const entry of K.genkai){
+    const lineage=linaje(entry.lineageId);
+    assert.ok(lineage,entry.id+' sin linaje al auditar técnicas');
+    assert.ok(entry.tecnicas?.length||entry.stageOnly,entry.id+' no tiene técnicas o es etapa ocular');
+    for(const id of entry.tecnicas??[]){
+      const t=tecnica(id);
+      assert.ok(t,id+' enlazada pero no está en el catálogo');
+      const meta=t.item?.flags?.['ecos-frontera']?.verbe;
+      assert.ok(meta,id+' no conserva metadatos de acceso');
+      if(meta.shinobi)assert.equal(meta.g,t.g,id+' grado distinto entre metadatos y catálogo');
+      assert.equal(t.item.system.level,t.g,id+' nivel de objeto distinto al grado');
+      assert.ok(Number.isSafeInteger(t.trazos)&&t.trazos>=0,id+' no define un coste de aprendizaje válido');
+      assert.ok(Number.isSafeInteger(D.costo[t.g])&&D.costo[t.g]>=0,id+' no tiene coste base de uso por grado');
+      const duration=t.item.system.duration??{};
+      if(meta.shinobi||duration.value!=null)assert.ok(validDuration.has(duration.units),id+' duración no compatible con dnd5e');
+      assert.ok(t.item.system.activation?.type,id+' sin tipo de activación nativo');
+      assert.ok(t.item.system.range?.units,id+' sin unidad de alcance nativa');
+      const activities=Object.values(t.item.system.activities??{});
+      assert.ok(activities.length,id+' no tiene Activity nativa');
+      assert.ok(activities.every(a=>a._id&&a.type),id+' tiene una Activity incompleta');
+      for(const activity of activities){
+        for(const effect of activity.effects??[])
+          assert.ok(t.item.effects?.some(x=>x._id===effect._id),id+' referencia un ActiveEffect inexistente');
+      }
+      if(t.item.system.uses?.max){
+        assert.ok(Number(t.item.system.uses.max)>0||t.item.system.uses.max==='0',id+' declara un límite de usos inválido');
+        assert.ok(Array.isArray(t.item.system.uses.recovery),id+' limita usos pero no declara recuperación');
+      }
+      const access=meta.acceso??{};
+      if(entry.eyeId){
+        if(t.rama==='mirada'&&access.ojo)assert.equal(access.ojo.id,entry.eyeId,id+' está vinculado a otro ojo');
+        if(t.rama==='mirada'&&entry.stageOnly)assert.ok(access.ojo?.id===entry.eyeId,id+' etapa ocular sin requisito de ojo');
+      }else if(!entry.stageOnly){
+        const allowed=[entry.herencia,entry.canon,lineage.req,lineage.herencia,...(lineage.aliasHerencias??[])].filter(Boolean);
+        const actual=inherited(access);
+        const requisitoLegacy=String(t.req??'');
+        const comboElemental=typeof t.nat==='string'&&!!D.combos[t.nat]
+          &&Array.isArray(entry.naturalezas)&&D.combos[t.nat].de?.length===entry.naturalezas.length
+          &&D.combos[t.nat].de.every(n=>entry.naturalezas.includes(n));
+        assert.ok(actual.some(x=>allowed.includes(x))||access.tradicion||access.hito||
+          allowed.some(x=>requisitoLegacy.includes(x))||comboElemental,
+          id+' no conserva requisito de sangre/tradición/hito ni combinación elemental coincidente');
+        if(comboElemental&&t.rama==='forma')assert.equal(t.sec,'combo',id+' debe estar marcado como técnica de combinación elemental');
+      }
+      if(access.hito)assert.ok(D.hitosShinobi.some(x=>x.id===access.hito),id+' referencia un hito inexistente');
+      if(access.ojo)assert.ok(D.miradas.some(x=>x.id===access.ojo.id&&x.etapas.length>=access.ojo.etapa),id+' referencia una etapa ocular inexistente');
+      revisadas++;
+    }
+  }
+  assert.ok(revisadas>=32,'la auditoría debe recorrer las técnicas enlazadas, no solo comprobar 32 nombres');
+});
+
+test('cada referencia orientativa del selector DM está definida para las 32 entradas del inventario',()=>{
+  for(const entry of KEKKEI_GENKAI){
+    const lineage=linaje(entry.lineageId);
+    assert.ok(lineage?.referenciaDM,entry.id+' necesita referencia breve de clan/personaje o nota de procedencia');
+    assert.ok(lineage.referenciaDM.length<=100,entry.id+' tiene referencia demasiado larga para el selector');
+  }
+});
+
+
+test('Prisión de hielo repite Fuerza aunque la salvación inicial sea Destreza',()=>{
+  const t=tecnica('kg-hyoton-prision');
+  const meta=t.item.flags['ecos-frontera'].verbe;
+  assert.equal(meta.acceso.herencia,'Hielo (Hyōton)');
+  const efecto=t.item.effects.find(e=>e.flags?.['ecos-frontera']?.verbe?.salvacionRepetida);
+  assert.equal(efecto?.flags?.['ecos-frontera']?.verbe?.salvacionRepetida,'str');
+  assert.match(t.texto,/repite FUE/i);
+  assert.match(t.automatizacion,/CA 15 y 20 PG/i);
+});

@@ -102,3 +102,33 @@ test('activar las técnicas familiares las hace visibles y deja registro', async
   assert.equal(V.estado(a).familiaActiva.nota, 'una carta de su madre');
   assert.equal(await V.activarFamilia(new MockActor(3, { linaje: 'ninguno' })), false);
 });
+
+
+test('despertar Jōgan, Kokugan y Senrigan concede la técnica de apertura incluida en su etapa', async () => {
+  const casos=[
+    ['jogan','kg-jogan-abrir','kg-jogan'],
+    ['kokugan','kg-kokugan-abrir','kg-kokugan'],
+    ['senrigan','kg-senrigan-abrir','kg-senrigan']
+  ];
+  for(const [ojo,tecnica,linaje] of casos){
+    const a=new MockActor(20,{linaje:'ninguno',fuerza:'ninguna',nats:['fuego'],miradas:{},trasplantes:[],gastados:0,hitosShinobi:[]});
+    await V.despertarOjo(a,ojo,1);
+    assert.equal(V.estado(a).miradas[ojo],1,ojo+' debe registrar su etapa inicial');
+    assert.equal(V.estado(a).linaje,linaje,ojo+' debe asociar la sangre correcta');
+    assert.equal(V.conoce(a,tecnica),true,ojo+' debe recibir su apertura incluida');
+  }
+});
+
+test('Mangekyō y Tenseigan exigen la etapa ocular previa y el hito narrativo antes de asignar la etapa avanzada', async () => {
+  for(const [ojo,hito] of [['aster','mangekyo-despertar'],['ikkra','tensigan-despertar']]){
+    const sinHito=new MockActor(20,{linaje:ojo,fuerza:'plena',nats:['fuego'],miradas:{[ojo]:3},hitosShinobi:[],trasplantes:[],gastados:0});
+    await V.despertarOjo(sinHito,ojo,4);
+    assert.equal(V.estado(sinHito).miradas[ojo],3,ojo+': no debe saltarse el hito');
+    V.estado(sinHito).hitosShinobi=[hito];
+    const sinEtapaPrevia=new MockActor(20,{linaje:ojo,fuerza:'plena',nats:['fuego'],miradas:{[ojo]:2},hitosShinobi:[hito],trasplantes:[],gastados:0});
+    await V.despertarOjo(sinEtapaPrevia,ojo,4);
+    assert.equal(V.estado(sinEtapaPrevia).miradas[ojo],2,ojo+': no debe saltarse la etapa 3');
+    await V.despertarOjo(sinHito,ojo,4);
+    assert.equal(V.estado(sinHito).miradas[ojo],4,ojo+': el hito y la etapa previa deben permitir el ascenso');
+  }
+});
