@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 1,
+  "version": 2,
   "sistema": "dnd5e",
   "titulo": "Dotes originales para D&D 5.ª edición",
-  "etapa": 1,
+  "etapa": 2,
   "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego.",
   "dotes": [
     {
@@ -245,6 +245,1823 @@
             "doteOriginal": {
               "id": "primeros-auxilios-tacticos",
               "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "descenso-amortiguado",
+      "nombre": "Descenso amortiguado",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "acr",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Competencia en Acrobacias.",
+      "accion": {
+        "tipo": "reaction",
+        "disparador": "Caes al menos 10 pies y todavía puedes usar tu Reacción."
+      },
+      "regla": {
+        "tipo": "reduccion-dano-caida",
+        "formula": "1d6 + bonificador de competencia",
+        "frecuencia": "shortRest"
+      },
+      "descripcion": "<p>Has aprendido a orientar el cuerpo para repartir el impacto. Cuando caes al menos 10 pies y aún puedes usar tu Reacción, puedes reducir el daño de esa caída en 1d6 + tu bonificador de competencia. Recuperas este uso al terminar un Descanso Corto o Largo.</p><p>Aplica la reducción después de determinar el daño de la caída. Aterrizas tumbado como es habitual. Esta dote no reduce daño adicional causado por criaturas, trampas u otros efectos.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e02x000000000001",
+        "name": "Descenso amortiguado",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a orientar el cuerpo para repartir el impacto. Cuando caes al menos 10 pies y aún puedes usar tu Reacción, puedes reducir el daño de esa caída en 1d6 + tu bonificador de competencia. Recuperas este uso al terminar un Descanso Corto o Largo.</p><p>Aplica la reducción después de determinar el daño de la caída. Aterrizas tumbado como es habitual. Esta dote no reduce daño adicional causado por criaturas, trampas u otros efectos.</p>"
+          },
+          "requirements": "Competencia en Acrobacias.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "descenso-amortiguado",
+              "version": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "equilibrio-sereno",
+      "nombre": "Equilibrio sereno",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "acr",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Competencia en Acrobacias.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "ventaja-equilibrio",
+        "pruebas": "Destreza (Acrobacias)",
+        "ambito": "mantenerse en pie o cruzar superficies estrechas, resbaladizas o inestables"
+      },
+      "descripcion": "<p>Cuando una superficie estrecha, resbaladiza o inestable amenaza tu equilibrio, tienes ventaja en las pruebas de Destreza (Acrobacias) que hagas para mantenerte en pie o cruzarla sin caer. El DM determina cuándo el terreno exige una prueba.</p><p>Este beneficio no se aplica a tiradas de salvación ni a pruebas para realizar piruetas, esconderte o escapar de una presa.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e02x000000000002",
+        "name": "Equilibrio sereno",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Cuando una superficie estrecha, resbaladiza o inestable amenaza tu equilibrio, tienes ventaja en las pruebas de Destreza (Acrobacias) que hagas para mantenerte en pie o cruzarla sin caer. El DM determina cuándo el terreno exige una prueba.</p><p>Este beneficio no se aplica a tiradas de salvación ni a pruebas para realizar piruetas, esconderte o escapar de una presa.</p>"
+          },
+          "requirements": "Competencia en Acrobacias.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "equilibrio-sereno",
+              "version": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "contorsionista-metodico",
+      "nombre": "Contorsionista metódico",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "acr",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "dex": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Destreza 13 y competencia en Acrobacias.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "ventaja-escape-fisico",
+        "ambito": [
+          "escapar de una presa",
+          "liberarse de ataduras no mágicas"
+        ]
+      },
+      "descripcion": "<p>Tu flexibilidad te permite salir de ataduras y posiciones incómodas. Tienes ventaja en las pruebas de Destreza (Acrobacias) que hagas para escapar de una presa o liberarte de cuerdas, grilletes y otras ataduras no mágicas.</p><p>Esta dote no te permite atravesar un espacio por el que tu cuerpo no quepa ni liberarte de efectos mágicos que te inmovilicen.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e02x000000000003",
+        "name": "Contorsionista metódico",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Tu flexibilidad te permite salir de ataduras y posiciones incómodas. Tienes ventaja en las pruebas de Destreza (Acrobacias) que hagas para escapar de una presa o liberarte de cuerdas, grilletes y otras ataduras no mágicas.</p><p>Esta dote no te permite atravesar un espacio por el que tu cuerpo no quepa ni liberarte de efectos mágicos que te inmovilicen.</p>"
+          },
+          "requirements": "Destreza 13 y competencia en Acrobacias.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "contorsionista-metodico",
+              "version": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "escalada-fluida",
+      "nombre": "Escalada fluida",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ath",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Competencia en Atletismo.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "velocidad-trepar-condicionada",
+        "velocidad": "la mitad de tu velocidad caminando, mínimo 5 pies",
+        "condiciones": [
+          "al menos una mano libre",
+          "no llevar armadura pesada"
+        ]
+      },
+      "descripcion": "<p>Siempre que tengas al menos una mano libre y no lleves armadura pesada, obtienes una velocidad de trepar igual a la mitad de tu velocidad caminando (redondeada hacia abajo, mínimo 5 pies). Esta velocidad sirve para trepar superficies capaces de sostenerte; las superficies resbaladizas o especialmente difíciles aún pueden exigir una prueba de Fuerza (Atletismo), a criterio del DM.</p><p>Si ya tienes velocidad de trepar, utiliza la mayor de las dos; no se acumulan.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e02x000000000004",
+        "name": "Escalada fluida",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Siempre que tengas al menos una mano libre y no lleves armadura pesada, obtienes una velocidad de trepar igual a la mitad de tu velocidad caminando (redondeada hacia abajo, mínimo 5 pies). Esta velocidad sirve para trepar superficies capaces de sostenerte; las superficies resbaladizas o especialmente difíciles aún pueden exigir una prueba de Fuerza (Atletismo), a criterio del DM.</p><p>Si ya tienes velocidad de trepar, utiliza la mayor de las dos; no se acumulan.</p>"
+          },
+          "requirements": "Competencia en Atletismo.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "escalada-fluida",
+              "version": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "salto-medido",
+      "nombre": "Salto medido",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ath",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "str": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Fuerza 13 y competencia en Atletismo.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "aumento-salto",
+        "horizontal": "bonificador de competencia en pies",
+        "vertical": "la mitad del bonificador de competencia, redondeada hacia arriba"
+      },
+      "descripcion": "<p>Al calcular tus saltos con las reglas normales de D&D, aumenta la distancia máxima de un salto horizontal en un número de pies igual a tu bonificador de competencia. La altura máxima de un salto vertical aumenta en la mitad de tu bonificador de competencia (redondeada hacia arriba).</p><p>Sigues necesitando el movimiento disponible y cualquier carrera inicial que exijan las reglas. Este beneficio no duplica la distancia de un salto ni permite superar el movimiento que te queda.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e02x000000000005",
+        "name": "Salto medido",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Al calcular tus saltos con las reglas normales de D&D, aumenta la distancia máxima de un salto horizontal en un número de pies igual a tu bonificador de competencia. La altura máxima de un salto vertical aumenta en la mitad de tu bonificador de competencia (redondeada hacia arriba).</p><p>Sigues necesitando el movimiento disponible y cualquier carrera inicial que exijan las reglas. Este beneficio no duplica la distancia de un salto ni permite superar el movimiento que te queda.</p>"
+          },
+          "requirements": "Fuerza 13 y competencia en Atletismo.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "salto-medido",
+              "version": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "rescate-vertical",
+      "nombre": "Rescate vertical",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ath",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Competencia en Atletismo.",
+      "accion": {
+        "tipo": "reaction",
+        "disparador": "Una criatura a 5 pies o menos de ti pierde el agarre mientras trepa o cae a tu alcance."
+      },
+      "regla": {
+        "tipo": "rescate-caida-aliado",
+        "prueba": "Fuerza (Atletismo)",
+        "cd": 12,
+        "frecuencia": "shortRest",
+        "limiteTamano": "igual al tuyo o una categoría mayor",
+        "manoLibre": true
+      },
+      "descripcion": "<p>Cuando una criatura a 5 pies o menos de ti pierde el agarre mientras trepa o cae a tu alcance, puedes usar tu Reacción para intentar sujetarla. Debes tener una mano libre y poder soportar su peso según tu capacidad para empujar, arrastrar o levantar.</p><p>Haz una prueba de Fuerza (Atletismo) CD 12. Con un éxito, detienes la caída y la criatura queda sujeta en un espacio a 5 pies o menos de ti. Con un fallo, continúa cayendo. No puedes sujetar a una criatura de más de una categoría de tamaño mayor que tú. Recuperas este uso al terminar un Descanso Corto o Largo.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e02x000000000006",
+        "name": "Rescate vertical",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Cuando una criatura a 5 pies o menos de ti pierde el agarre mientras trepa o cae a tu alcance, puedes usar tu Reacción para intentar sujetarla. Debes tener una mano libre y poder soportar su peso según tu capacidad para empujar, arrastrar o levantar.</p><p>Haz una prueba de Fuerza (Atletismo) CD 12. Con un éxito, detienes la caída y la criatura queda sujeta en un espacio a 5 pies o menos de ti. Con un fallo, continúa cayendo. No puedes sujetar a una criatura de más de una categoría de tamaño mayor que tú. Recuperas este uso al terminar un Descanso Corto o Largo.</p>"
+          },
+          "requirements": "Competencia en Atletismo.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "rescate-vertical",
+              "version": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "rastreador-persistente",
+      "nombre": "Rastreador persistente",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "sur",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Competencia en Supervivencia.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "ventaja-rastreo",
+        "prueba": "Sabiduría (Supervivencia)",
+        "datosExtra": [
+          "número aproximado de criaturas",
+          "categoría de tamaño aproximada",
+          "antigüedad aproximada del rastro"
+        ]
+      },
+      "descripcion": "<p>Tienes ventaja en las pruebas de Sabiduría (Supervivencia) que hagas para seguir rastros. Cuando tienes éxito, además puedes estimar cuántas criaturas pasaron, sus categorías de tamaño y si el rastro es reciente o antiguo, siempre que el terreno y el clima conserven esas señales.</p><p>Los rastros no revelan automáticamente la especie, identidad ni intención de quienes los dejaron.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e02x000000000007",
+        "name": "Rastreador persistente",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Tienes ventaja en las pruebas de Sabiduría (Supervivencia) que hagas para seguir rastros. Cuando tienes éxito, además puedes estimar cuántas criaturas pasaron, sus categorías de tamaño y si el rastro es reciente o antiguo, siempre que el terreno y el clima conserven esas señales.</p><p>Los rastros no revelan automáticamente la especie, identidad ni intención de quienes los dejaron.</p>"
+          },
+          "requirements": "Competencia en Supervivencia.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "rastreador-persistente",
+              "version": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "huellas-ocultas",
+      "nombre": "Huellas ocultas",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "sur",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "dex": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Destreza 13 y competencia en Supervivencia.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "dificultar-rastreo-grupo",
+        "condicion": "el grupo viaja a la mitad de su velocidad",
+        "efecto": "desventaja en las pruebas de Supervivencia para seguir las huellas"
+      },
+      "descripcion": "<p>Sabes escoger terreno y ritmo para dejar menos señales. Cuando tú y hasta un número de compañeros voluntarios igual a tu bonificador de competencia viajáis a la mitad de vuestra velocidad por terreno natural, las criaturas que intenten seguir las huellas del grupo tienen desventaja en las pruebas de Sabiduría (Supervivencia).</p><p>El beneficio termina para cualquier criatura que se aparte de la ruta o del ritmo acordado. No oculta el rastro frente a magia, vuelo u otros medios que no dependan de seguir huellas.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e02x000000000008",
+        "name": "Huellas ocultas",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Sabes escoger terreno y ritmo para dejar menos señales. Cuando tú y hasta un número de compañeros voluntarios igual a tu bonificador de competencia viajáis a la mitad de vuestra velocidad por terreno natural, las criaturas que intenten seguir las huellas del grupo tienen desventaja en las pruebas de Sabiduría (Supervivencia).</p><p>El beneficio termina para cualquier criatura que se aparte de la ruta o del ritmo acordado. No oculta el rastro frente a magia, vuelo u otros medios que no dependan de seguir huellas.</p>"
+          },
+          "requirements": "Destreza 13 y competencia en Supervivencia.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "huellas-ocultas",
+              "version": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "recolector-eficiente",
+      "nombre": "Recolector eficiente",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "sur",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Competencia en Supervivencia.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "forrajeo-doble",
+        "frecuencia": "una vez por día",
+        "efecto": "duplicar la cantidad obtenida al tener éxito en una prueba de forrajeo"
+      },
+      "descripcion": "<p>Cuando buscas alimento y agua durante un viaje por la naturaleza y tienes éxito en una prueba de Sabiduría (Supervivencia) para forrajear, encuentras el doble de la cantidad que determinarían las reglas de viaje o el DM. Puedes beneficiarte de esta dote una vez por día.</p><p>Esta dote no crea recursos donde no existen ni permite recolectar alimentos que no sean seguros para el consumo.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e02x000000000009",
+        "name": "Recolector eficiente",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Cuando buscas alimento y agua durante un viaje por la naturaleza y tienes éxito en una prueba de Sabiduría (Supervivencia) para forrajear, encuentras el doble de la cantidad que determinarían las reglas de viaje o el DM. Puedes beneficiarte de esta dote una vez por día.</p><p>Esta dote no crea recursos donde no existen ni permite recolectar alimentos que no sean seguros para el consumo.</p>"
+          },
+          "requirements": "Competencia en Supervivencia.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "recolector-eficiente",
+              "version": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "pronostico-de-intemperie",
+      "nombre": "Pronóstico de intemperie",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "sur",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "wis": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Sabiduría 13 y competencia en Supervivencia.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "10 minutos"
+      },
+      "regla": {
+        "tipo": "pronostico-clima",
+        "prueba": "Sabiduría (Supervivencia)",
+        "cd": 15,
+        "alcance": "5 millas",
+        "duracion": "24 horas"
+      },
+      "descripcion": "<p>Tras observar el cielo, el viento, la humedad y las señales del entorno durante 10 minutos al aire libre, puedes hacer una prueba de Sabiduría (Supervivencia) CD 15. Si tienes éxito, el DM te informa del tiempo natural más probable en un radio de 5 millas durante las próximas 24 horas.</p><p>No permite predecir fenómenos mágicos, cambios provocados deliberadamente ni condiciones que no puedas observar.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e02x000000000010",
+        "name": "Pronóstico de intemperie",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Tras observar el cielo, el viento, la humedad y las señales del entorno durante 10 minutos al aire libre, puedes hacer una prueba de Sabiduría (Supervivencia) CD 15. Si tienes éxito, el DM te informa del tiempo natural más probable en un radio de 5 millas durante las próximas 24 horas.</p><p>No permite predecir fenómenos mágicos, cambios provocados deliberadamente ni condiciones que no puedas observar.</p>"
+          },
+          "requirements": "Sabiduría 13 y competencia en Supervivencia.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "pronostico-de-intemperie",
+              "version": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "cartografo-de-rutas",
+      "nombre": "Cartógrafo de rutas",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "sur",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "wis": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Sabiduría 13 y competencia en Supervivencia.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "10 minutos"
+      },
+      "regla": {
+        "tipo": "mapa-ruta",
+        "duracionMapa": "24 horas",
+        "beneficiarios": "hasta tu bonificador de competencia",
+        "beneficio": "ventaja en pruebas de Supervivencia para navegar por la ruta cartografiada"
+      },
+      "descripcion": "<p>Después de recorrer una ruta, puedes dedicar 10 minutos a trazar un mapa de sus caminos, cruces y referencias visibles. Hasta un número de criaturas igual a tu bonificador de competencia que estudien el mapa durante 1 minuto tienen ventaja en las pruebas de Sabiduría (Supervivencia) para orientarse en esa ruta durante las siguientes 24 horas.</p><p>El mapa no revela zonas que no hayas recorrido ni conserva su utilidad si el terreno cambia de forma importante.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e02x000000000011",
+        "name": "Cartógrafo de rutas",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Después de recorrer una ruta, puedes dedicar 10 minutos a trazar un mapa de sus caminos, cruces y referencias visibles. Hasta un número de criaturas igual a tu bonificador de competencia que estudien el mapa durante 1 minuto tienen ventaja en las pruebas de Sabiduría (Supervivencia) para orientarse en esa ruta durante las siguientes 24 horas.</p><p>El mapa no revela zonas que no hayas recorrido ni conserva su utilidad si el terreno cambia de forma importante.</p>"
+          },
+          "requirements": "Sabiduría 13 y competencia en Supervivencia.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "cartografo-de-rutas",
+              "version": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fogonero-de-campana",
+      "nombre": "Fogonero de campaña",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "sur",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Competencia en Supervivencia.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "fuego-en-intemperie",
+        "beneficio": "ventaja en pruebas de Supervivencia para encender o mantener fuegos no mágicos bajo lluvia ligera o viento"
+      },
+      "descripcion": "<p>Sabes elegir combustible, proteger las brasas y aprovechar refugios naturales. Tienes ventaja en las pruebas de Sabiduría (Supervivencia) que el DM solicite para encender o mantener un fuego no mágico bajo lluvia ligera o viento.</p><p>Necesitas combustible y materiales adecuados. Esta dote no permite encender un fuego bajo el agua ni superar condiciones que hagan físicamente imposible mantenerlo.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e02x000000000012",
+        "name": "Fogonero de campaña",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Sabes elegir combustible, proteger las brasas y aprovechar refugios naturales. Tienes ventaja en las pruebas de Sabiduría (Supervivencia) que el DM solicite para encender o mantener un fuego no mágico bajo lluvia ligera o viento.</p><p>Necesitas combustible y materiales adecuados. Esta dote no permite encender un fuego bajo el agua ni superar condiciones que hagan físicamente imposible mantenerlo.</p>"
+          },
+          "requirements": "Competencia en Supervivencia.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "fogonero-de-campana",
+              "version": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "naturalista-de-campo",
+      "nombre": "Naturalista de campo",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "nat",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Competencia en Naturaleza.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "identificar-flora-fauna",
+        "beneficio": "ventaja en pruebas de Inteligencia (Naturaleza) sobre flora, hongos y bestias comunes"
+      },
+      "descripcion": "<p>Tienes ventaja en las pruebas de Inteligencia (Naturaleza) para reconocer plantas, hongos y bestias comunes, así como su hábitat, dieta y comportamiento habitual. Cuando examinas una planta u hongo no mágico, también puedes intentar determinar si es comestible, irritante o potencialmente dañino.</p><p>No identifica automáticamente especies raras, criaturas mágicas, venenos preparados ni propiedades sobrenaturales.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e02x000000000013",
+        "name": "Naturalista de campo",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Tienes ventaja en las pruebas de Inteligencia (Naturaleza) para reconocer plantas, hongos y bestias comunes, así como su hábitat, dieta y comportamiento habitual. Cuando examinas una planta u hongo no mágico, también puedes intentar determinar si es comestible, irritante o potencialmente dañino.</p><p>No identifica automáticamente especies raras, criaturas mágicas, venenos preparados ni propiedades sobrenaturales.</p>"
+          },
+          "requirements": "Competencia en Naturaleza.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "naturalista-de-campo",
+              "version": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lectura-de-toxicidad",
+      "nombre": "Lectura de toxicidad",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "nat",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Competencia en Naturaleza.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "1 minuto"
+      },
+      "regla": {
+        "tipo": "detectar-toxinas",
+        "prueba": "Inteligencia (Naturaleza) o Sabiduría (Medicina)",
+        "cd": 15,
+        "objetivo": "una muestra de comida, agua o planta"
+      },
+      "descripcion": "<p>Tras examinar una muestra durante 1 minuto, puedes hacer una prueba de Inteligencia (Naturaleza) o Sabiduría (Medicina) CD 15. Con un éxito, determinas si la muestra contiene un veneno no mágico, está podrida o presenta un contaminante dañino.</p><p>La prueba no identifica la sustancia exacta ni neutraliza su efecto. El DM puede aumentar la CD si la contaminación es excepcionalmente sutil.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e02x000000000014",
+        "name": "Lectura de toxicidad",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Tras examinar una muestra durante 1 minuto, puedes hacer una prueba de Inteligencia (Naturaleza) o Sabiduría (Medicina) CD 15. Con un éxito, determinas si la muestra contiene un veneno no mágico, está podrida o presenta un contaminante dañino.</p><p>La prueba no identifica la sustancia exacta ni neutraliza su efecto. El DM puede aumentar la CD si la contaminación es excepcionalmente sutil.</p>"
+          },
+          "requirements": "Competencia en Naturaleza.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "lectura-de-toxicidad",
+              "version": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "amansador-paciente",
+      "nombre": "Amansador paciente",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ani",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "wis": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Sabiduría 13 y competencia en Trato con animales.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "1 minuto"
+      },
+      "regla": {
+        "tipo": "calmar-bestia",
+        "prueba": "Sabiduría (Trato con animales)",
+        "cd": 13,
+        "duracion": "10 minutos",
+        "objetivo": "bestia no hostil, agitada o asustada por una causa no mágica"
+      },
+      "descripcion": "<p>Dedicas 1 minuto a acercarte con calma a una bestia no hostil que esté inquieta o asustada por una causa no mágica. Haz una prueba de Sabiduría (Trato con animales) CD 13. Con un éxito, la bestia deja de intentar huir de tu presencia y permanece tranquila durante 10 minutos.</p><p>No se vuelve amistosa, no obedece órdenes y el efecto termina si recibe daño, aparece una amenaza o la fuente de su miedo continúa actuando. Esta dote no elimina el estado Asustado impuesto por magia.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e02x000000000015",
+        "name": "Amansador paciente",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Dedicas 1 minuto a acercarte con calma a una bestia no hostil que esté inquieta o asustada por una causa no mágica. Haz una prueba de Sabiduría (Trato con animales) CD 13. Con un éxito, la bestia deja de intentar huir de tu presencia y permanece tranquila durante 10 minutos.</p><p>No se vuelve amistosa, no obedece órdenes y el efecto termina si recibe daño, aparece una amenaza o la fuente de su miedo continúa actuando. Esta dote no elimina el estado Asustado impuesto por magia.</p>"
+          },
+          "requirements": "Sabiduría 13 y competencia en Trato con animales.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "amansador-paciente",
+              "version": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lector-de-fauna",
+      "nombre": "Lector de fauna",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ani",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Competencia en Trato con animales.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "1 minuto"
+      },
+      "regla": {
+        "tipo": "leer-comportamiento-bestia",
+        "prueba": "Sabiduría (Trato con animales)",
+        "cd": 13
+      },
+      "descripcion": "<p>Tras observar una bestia durante 1 minuto, puedes hacer una prueba de Sabiduría (Trato con animales) CD 13 para interpretar sus señales. Con un éxito, el DM te revela su estado emocional más evidente, si presenta heridas visibles y si parece proteger comida, crías o territorio.</p><p>No puedes leer pensamientos, conocer recuerdos ni comprender un lenguaje que la criatura no tenga.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e02x000000000016",
+        "name": "Lector de fauna",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Tras observar una bestia durante 1 minuto, puedes hacer una prueba de Sabiduría (Trato con animales) CD 13 para interpretar sus señales. Con un éxito, el DM te revela su estado emocional más evidente, si presenta heridas visibles y si parece proteger comida, crías o territorio.</p><p>No puedes leer pensamientos, conocer recuerdos ni comprender un lenguaje que la criatura no tenga.</p>"
+          },
+          "requirements": "Competencia en Trato con animales.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "lector-de-fauna",
+              "version": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "montura-serena",
+      "nombre": "Montura serena",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ani",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Competencia en Trato con animales.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "montura-serena",
+        "beneficio": "ventaja en pruebas de Trato con animales para controlar una montura entrenada y bonificador de competencia a sus salvaciones contra miedo no mágico mientras la montas"
+      },
+      "descripcion": "<p>Mientras montas una bestia que te conoce y ha sido entrenada como montura, tienes ventaja en las pruebas de Sabiduría (Trato con animales) para controlarla ante ruidos repentinos, terreno difícil o el caos de un combate.</p><p>Además, mientras permanezcas montado, la bestia suma tu bonificador de competencia a las tiradas de salvación que haga para resistir miedo de origen no mágico. Esto no termina una condición de miedo ya aplicada ni afecta al miedo mágico.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e02x000000000017",
+        "name": "Montura serena",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Mientras montas una bestia que te conoce y ha sido entrenada como montura, tienes ventaja en las pruebas de Sabiduría (Trato con animales) para controlarla ante ruidos repentinos, terreno difícil o el caos de un combate.</p><p>Además, mientras permanezcas montado, la bestia suma tu bonificador de competencia a las tiradas de salvación que haga para resistir miedo de origen no mágico. Esto no termina una condición de miedo ya aplicada ni afecta al miedo mágico.</p>"
+          },
+          "requirements": "Competencia en Trato con animales.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "montura-serena",
+              "version": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "triage-de-descanso",
+      "nombre": "Triaje de descanso",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "med",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "wis": 13
+        },
+        "objetos": [
+          {
+            "id": "healers-kit",
+            "cargas": 1,
+            "etiqueta": "un kit de sanador con al menos una carga"
+          }
+        ]
+      },
+      "requisitosTexto": "Sabiduría 13 y competencia en Medicina; disponer de un kit de sanador con al menos una carga.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "10 minutos",
+        "requisitoUso": "healersKit"
+      },
+      "regla": {
+        "tipo": "bono-dados-golpe-descanso",
+        "bonus": "bonificador de competencia",
+        "frecuencia": "una vez por criatura hasta su siguiente Descanso Largo",
+        "consumible": "una carga de kit de sanador"
+      },
+      "descripcion": "<p>Durante un Descanso Corto, puedes dedicar 10 minutos a atender a una criatura aliada que esté a tu alcance. Consume una carga de tu kit de sanador. Si esa criatura gasta uno o más Dados de Golpe durante ese descanso, añade tu bonificador de competencia al resultado de uno de esos dados.</p><p>Una criatura solo puede recibir este beneficio una vez antes de terminar un Descanso Largo. La dote no concede Dados de Golpe ni permite recuperar más de los que la criatura gaste.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e02x000000000018",
+        "name": "Triaje de descanso",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Durante un Descanso Corto, puedes dedicar 10 minutos a atender a una criatura aliada que esté a tu alcance. Consume una carga de tu kit de sanador. Si esa criatura gasta uno o más Dados de Golpe durante ese descanso, añade tu bonificador de competencia al resultado de uno de esos dados.</p><p>Una criatura solo puede recibir este beneficio una vez antes de terminar un Descanso Largo. La dote no concede Dados de Golpe ni permite recuperar más de los que la criatura gaste.</p>"
+          },
+          "requirements": "Sabiduría 13 y competencia en Medicina; disponer de un kit de sanador con al menos una carga.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "triage-de-descanso",
+              "version": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "diagnostico-metodico",
+      "nombre": "Diagnóstico metódico",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "med",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "wis": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Sabiduría 13 y competencia en Medicina.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "1 minuto"
+      },
+      "regla": {
+        "tipo": "diagnostico-medico",
+        "prueba": "Sabiduría (Medicina)",
+        "cd": 13,
+        "beneficio": "ventaja en la siguiente prueba de Medicina para atender la misma dolencia",
+        "duracion": "1 hora"
+      },
+      "descripcion": "<p>Examinas a una criatura durante 1 minuto y haces una prueba de Sabiduría (Medicina) CD 13. Con un éxito, determinas si sus síntomas son compatibles con una enfermedad no mágica, un veneno o una lesión física. Además, tienes ventaja en la siguiente prueba de Medicina que hagas para atender esa misma dolencia durante la hora siguiente.</p><p>No identifica automáticamente la causa exacta ni detecta enfermedades o venenos mágicos.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e02x000000000019",
+        "name": "Diagnóstico metódico",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Examinas a una criatura durante 1 minuto y haces una prueba de Sabiduría (Medicina) CD 13. Con un éxito, determinas si sus síntomas son compatibles con una enfermedad no mágica, un veneno o una lesión física. Además, tienes ventaja en la siguiente prueba de Medicina que hagas para atender esa misma dolencia durante la hora siguiente.</p><p>No identifica automáticamente la causa exacta ni detecta enfermedades o venenos mágicos.</p>"
+          },
+          "requirements": "Sabiduría 13 y competencia en Medicina.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "diagnostico-metodico",
+              "version": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "prevencion-de-campana",
+      "nombre": "Prevención de campaña",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "med",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "objetos": [
+          {
+            "id": "healers-kit",
+            "cargas": 1,
+            "etiqueta": "un kit de sanador con al menos una carga"
+          }
+        ]
+      },
+      "requisitosTexto": "Competencia en Medicina; disponer de un kit de sanador con al menos una carga.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "10 minutos",
+        "requisitoUso": "healersKit"
+      },
+      "regla": {
+        "tipo": "proteccion-veneno-enfermedad",
+        "bonus": "ventaja en la siguiente salvación contra un veneno o enfermedad no mágicos",
+        "duracion": "24 horas",
+        "consumible": "una carga de kit de sanador"
+      },
+      "descripcion": "<p>Dedicas 10 minutos a revisar la salud de una criatura y aplicar medidas preventivas. Consume una carga de un kit de sanador. Elige un veneno o una enfermedad no mágicos que la criatura haya encontrado o pueda encontrar durante la próxima jornada; la criatura tiene ventaja en la siguiente tirada de salvación que haga contra ese efecto durante las próximas 24 horas.</p><p>Este cuidado no cura una afección existente ni protege contra otros venenos o enfermedades.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e02x000000000020",
+        "name": "Prevención de campaña",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Dedicas 10 minutos a revisar la salud de una criatura y aplicar medidas preventivas. Consume una carga de un kit de sanador. Elige un veneno o una enfermedad no mágicos que la criatura haya encontrado o pueda encontrar durante la próxima jornada; la criatura tiene ventaja en la siguiente tirada de salvación que haga contra ese efecto durante las próximas 24 horas.</p><p>Este cuidado no cura una afección existente ni protege contra otros venenos o enfermedades.</p>"
+          },
+          "requirements": "Competencia en Medicina; disponer de un kit de sanador con al menos una carga.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "prevencion-de-campana",
+              "version": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "archivista-de-campo",
+      "nombre": "Archivista de campo",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "his",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Competencia en Historia.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "10 minutos"
+      },
+      "regla": {
+        "tipo": "ventaja-investigacion-historica",
+        "prueba": "Inteligencia (Historia)",
+        "ambito": "una persona, lugar o acontecimiento estudiado en documentos"
+      },
+      "descripcion": "<p>Cuando dedicas al menos 10 minutos a estudiar documentos, inscripciones o registros sobre una persona, lugar o acontecimiento, tienes ventaja en la siguiente prueba de Inteligencia (Historia) relacionada con ese material, siempre que la hagas durante las 8 horas siguientes.</p><p>Necesitas acceso a fuentes relevantes y comprensibles. La dote no revela información que no figure en ellas.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e02x000000000021",
+        "name": "Archivista de campo",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Cuando dedicas al menos 10 minutos a estudiar documentos, inscripciones o registros sobre una persona, lugar o acontecimiento, tienes ventaja en la siguiente prueba de Inteligencia (Historia) relacionada con ese material, siempre que la hagas durante las 8 horas siguientes.</p><p>Necesitas acceso a fuentes relevantes y comprensibles. La dote no revela información que no figure en ellas.</p>"
+          },
+          "requirements": "Competencia en Historia.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "archivista-de-campo",
+              "version": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "investigador-de-indicios",
+      "nombre": "Investigador de indicios",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "inv",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "int": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Inteligencia 13 y competencia en Investigación.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "1 minuto"
+      },
+      "regla": {
+        "tipo": "investigacion-escena",
+        "prueba": "Inteligencia (Investigación)",
+        "cd": 13,
+        "frecuencia": "una vez por escena"
+      },
+      "descripcion": "<p>Al examinar durante 1 minuto una escena con indicios físicos, puedes hacer una prueba de Inteligencia (Investigación) CD 13. Con un éxito, descubres si los objetos o señales relevantes fueron movidos, manipulados o alterados recientemente y el DM te comunica una pista física útil que esté presente.</p><p>Esta dote no revela quién dejó la pista, no reconstruye hechos sin evidencias y no detecta rastros ocultos por magia.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e02x000000000022",
+        "name": "Investigador de indicios",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Al examinar durante 1 minuto una escena con indicios físicos, puedes hacer una prueba de Inteligencia (Investigación) CD 13. Con un éxito, descubres si los objetos o señales relevantes fueron movidos, manipulados o alterados recientemente y el DM te comunica una pista física útil que esté presente.</p><p>Esta dote no revela quién dejó la pista, no reconstruye hechos sin evidencias y no detecta rastros ocultos por magia.</p>"
+          },
+          "requirements": "Inteligencia 13 y competencia en Investigación.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "investigador-de-indicios",
+              "version": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "analista-de-mecanismos",
+      "nombre": "Analista de mecanismos",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "inv",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "int": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Inteligencia 13 y competencia en Investigación.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "1 minuto"
+      },
+      "regla": {
+        "tipo": "analizar-mecanismo",
+        "prueba": "Inteligencia (Investigación)",
+        "cd": 15,
+        "objetivo": "mecanismo o trampa no mágicos",
+        "resultado": "identificar el activador y una forma plausible de desactivarlo"
+      },
+      "descripcion": "<p>Tras estudiar durante 1 minuto un mecanismo o una trampa no mágicos que puedas examinar, haz una prueba de Inteligencia (Investigación) CD 15. Con un éxito, identificas su activador visible o deducible y una forma plausible de evitarlo o desactivarlo.</p><p>La dote no desactiva el mecanismo, no concede herramientas y no detecta automáticamente trampas que aún no hayas encontrado.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e02x000000000023",
+        "name": "Analista de mecanismos",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Tras estudiar durante 1 minuto un mecanismo o una trampa no mágicos que puedas examinar, haz una prueba de Inteligencia (Investigación) CD 15. Con un éxito, identificas su activador visible o deducible y una forma plausible de evitarlo o desactivarlo.</p><p>La dote no desactiva el mecanismo, no concede herramientas y no detecta automáticamente trampas que aún no hayas encontrado.</p>"
+          },
+          "requirements": "Inteligencia 13 y competencia en Investigación.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "analista-de-mecanismos",
+              "version": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "memoria-de-testimonio",
+      "nombre": "Memoria de testimonio",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "his",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "int": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Inteligencia 13 y competencia en Historia.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "memoria-testimonio",
+        "frecuencia": "una vez por Descanso Largo",
+        "ventana": "últimos 7 días",
+        "limite": "una frase o fragmento de hasta 25 palabras"
+      },
+      "descripcion": "<p>Tu memoria conserva con precisión lo que has escuchado. Una vez por Descanso Largo, puedes reproducir una frase o un fragmento de hasta 25 palabras que hayas oído personalmente durante los últimos 7 días, siempre que comprendieras el idioma y pudieras escuchar con claridad.</p><p>No puedes recordar palabras que no se pronunciaron, deducir pensamientos ni reconstruir una conversación que no presenciaste.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e02x000000000024",
+        "name": "Memoria de testimonio",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Tu memoria conserva con precisión lo que has escuchado. Una vez por Descanso Largo, puedes reproducir una frase o un fragmento de hasta 25 palabras que hayas oído personalmente durante los últimos 7 días, siempre que comprendieras el idioma y pudieras escuchar con claridad.</p><p>No puedes recordar palabras que no se pronunciaron, deducir pensamientos ni reconstruir una conversación que no presenciaste.</p>"
+          },
+          "requirements": "Inteligencia 13 y competencia en Historia.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "memoria-de-testimonio",
+              "version": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lectura-labial",
+      "nombre": "Lectura labial",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "prc",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Competencia en Percepción.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "lectura-labial",
+        "alcance": "60 pies",
+        "requisitos": [
+          "ver claramente la boca",
+          "conocer el idioma",
+          "iluminación y visibilidad suficientes"
+        ]
+      },
+      "descripcion": "<p>Cuando puedes ver claramente la boca de una criatura que habla un idioma que conoces, puedes comprender lo que dice aunque no escuches su voz, siempre que esté a 60 pies o menos y tengas visibilidad suficiente.</p><p>El DM puede pedir una prueba de Sabiduría (Percepción) si la criatura se mueve, habla muy deprisa o su boca está parcialmente oculta. No permite leer pensamientos ni entender idiomas desconocidos.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e02x000000000025",
+        "name": "Lectura labial",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Cuando puedes ver claramente la boca de una criatura que habla un idioma que conoces, puedes comprender lo que dice aunque no escuches su voz, siempre que esté a 60 pies o menos y tengas visibilidad suficiente.</p><p>El DM puede pedir una prueba de Sabiduría (Percepción) si la criatura se mueve, habla muy deprisa o su boca está parcialmente oculta. No permite leer pensamientos ni entender idiomas desconocidos.</p>"
+          },
+          "requirements": "Competencia en Percepción.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "lectura-labial",
+              "version": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "vigia-meticuloso",
+      "nombre": "Vigía meticuloso",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "prc",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "wis": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Sabiduría 13 y competencia en Percepción.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "1 minuto",
+        "frecuencia": "shortRest"
+      },
+      "regla": {
+        "tipo": "ventaja-percepcion-exploracion",
+        "alcance": "60 pies",
+        "beneficio": "ventaja en la siguiente prueba de Percepción para detectar una criatura u objeto ocultos",
+        "duracion": "10 minutos"
+      },
+      "descripcion": "<p>Dedicas 1 minuto a observar con atención una zona de hasta 60 pies a tu alrededor. Tienes ventaja en la siguiente prueba de Sabiduría (Percepción) que hagas para detectar una criatura u objeto ocultos en esa zona durante los próximos 10 minutos.</p><p>Usas esta dote una vez y recuperas su uso al terminar un Descanso Corto o Largo. No revela por sí sola algo que esté fuera de tu línea de visión o detrás de una barrera opaca.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e02x000000000026",
+        "name": "Vigía meticuloso",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Dedicas 1 minuto a observar con atención una zona de hasta 60 pies a tu alrededor. Tienes ventaja en la siguiente prueba de Sabiduría (Percepción) que hagas para detectar una criatura u objeto ocultos en esa zona durante los próximos 10 minutos.</p><p>Usas esta dote una vez y recuperas su uso al terminar un Descanso Corto o Largo. No revela por sí sola algo que esté fuera de tu línea de visión o detrás de una barrera opaca.</p>"
+          },
+          "requirements": "Sabiduría 13 y competencia en Percepción.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "vigia-meticuloso",
+              "version": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "interrogador-paciente",
+      "nombre": "Interrogador paciente",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ins",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "wis": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Sabiduría 13 y competencia en Perspicacia.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "1 minuto"
+      },
+      "regla": {
+        "tipo": "ventaja-perspicacia-social",
+        "prueba": "Sabiduría (Perspicacia)",
+        "frecuencia": "una vez por criatura por Descanso Largo"
+      },
+      "descripcion": "<p>Tras conversar al menos 1 minuto con una criatura que pueda entenderte, tienes ventaja en la primera prueba de Sabiduría (Perspicacia) que hagas contra ella durante la hora siguiente para valorar su estado emocional o determinar si está ocultando deliberadamente parte de la información que ofrece.</p><p>Solo puedes beneficiarte una vez por criatura hasta terminar un Descanso Largo. No revela pensamientos ni garantiza que puedas distinguir una mentira bien construida.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e02x000000000027",
+        "name": "Interrogador paciente",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Tras conversar al menos 1 minuto con una criatura que pueda entenderte, tienes ventaja en la primera prueba de Sabiduría (Perspicacia) que hagas contra ella durante la hora siguiente para valorar su estado emocional o determinar si está ocultando deliberadamente parte de la información que ofrece.</p><p>Solo puedes beneficiarte una vez por criatura hasta terminar un Descanso Largo. No revela pensamientos ni garantiza que puedas distinguir una mentira bien construida.</p>"
+          },
+          "requirements": "Sabiduría 13 y competencia en Perspicacia.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "interrogador-paciente",
+              "version": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "negociador-sereno",
+      "nombre": "Negociador sereno",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "per",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "cha": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Carisma 13 y competencia en Persuasión.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "10 minutos"
+      },
+      "regla": {
+        "tipo": "negociacion-alternativa",
+        "prueba": "Carisma (Persuasión)",
+        "bonusSegundoIntento": "bonificador de competencia",
+        "limite": "solicitud alternativa no peligrosa ni ilegal",
+        "frecuencia": "una vez por criatura por Descanso Largo"
+      },
+      "descripcion": "<p>Cuando dedicas al menos 10 minutos a negociar con una criatura amistosa o indiferente, puedes intentar una prueba de Carisma (Persuasión) para pedirle una ayuda razonable. Si la criatura rechaza la petición, puedes proponer una alternativa más modesta y añadir tu bonificador de competencia a la segunda prueba.</p><p>Solo puedes usar este beneficio una vez por criatura hasta terminar un Descanso Largo. No obliga a aceptar peticiones peligrosas, ilegales, imposibles o claramente perjudiciales para la criatura.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e02x000000000028",
+        "name": "Negociador sereno",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Cuando dedicas al menos 10 minutos a negociar con una criatura amistosa o indiferente, puedes intentar una prueba de Carisma (Persuasión) para pedirle una ayuda razonable. Si la criatura rechaza la petición, puedes proponer una alternativa más modesta y añadir tu bonificador de competencia a la segunda prueba.</p><p>Solo puedes usar este beneficio una vez por criatura hasta terminar un Descanso Largo. No obliga a aceptar peticiones peligrosas, ilegales, imposibles o claramente perjudiciales para la criatura.</p>"
+          },
+          "requirements": "Carisma 13 y competencia en Persuasión.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "negociador-sereno",
+              "version": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "codigo-de-senales",
+      "nombre": "Código de señales",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "dec",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "int": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Inteligencia 13 y competencia en Engaño.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "codigo-comunicacion-senales",
+        "participantes": "hasta tu bonificador de competencia",
+        "alcance": "60 pies",
+        "senales": [
+          "alto",
+          "peligro",
+          "reunirse",
+          "retirada",
+          "esperar",
+          "dirección"
+        ],
+        "aprendizaje": "10 minutos"
+      },
+      "descripcion": "<p>Diseñas un pequeño código de gestos para transmitir señales visuales sencillas. Puedes enseñar hasta a un número de criaturas igual a tu bonificador de competencia; enseñar el código a una criatura requiere 10 minutos.</p><p>Tú y quienes conocen el código podéis comunicar en silencio señales preacordadas —como alto, peligro, reunirse, retirada, esperar o una dirección— a una distancia máxima de 60 pies, siempre que podáis ver las manos de la otra parte. El código no permite mantener conversaciones complejas ni transmitir información que no hayáis acordado.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e02x000000000029",
+        "name": "Código de señales",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Diseñas un pequeño código de gestos para transmitir señales visuales sencillas. Puedes enseñar hasta a un número de criaturas igual a tu bonificador de competencia; enseñar el código a una criatura requiere 10 minutos.</p><p>Tú y quienes conocen el código podéis comunicar en silencio señales preacordadas —como alto, peligro, reunirse, retirada, esperar o una dirección— a una distancia máxima de 60 pies, siempre que podáis ver las manos de la otra parte. El código no permite mantener conversaciones complejas ni transmitir información que no hayáis acordado.</p>"
+          },
+          "requirements": "Inteligencia 13 y competencia en Engaño.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "codigo-de-senales",
+              "version": 2
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "red-de-senales",
+      "nombre": "Red de señales",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "prc",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "wis": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Sabiduría 13, competencia en Percepción y la dote Código de señales.",
+      "prerrequisitosDotes": [
+        "codigo-de-senales"
+      ],
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "red-relay-senales",
+        "alcanceDirecto": "120 pies",
+        "alcanceConRelevos": "300 pies",
+        "participantes": "hasta el doble de tu bonificador de competencia",
+        "condicion": "cada participante debe ver al menos a otro miembro de la red"
+      },
+      "descripcion": "<p>Has ampliado tu código visual hasta convertirlo en una red de comunicación. El número de criaturas a las que puedes enseñar el código aumenta al doble de tu bonificador de competencia y puedes enviar señales directas a 120 pies.</p><p>Además, una señal puede pasar de una criatura a otra como relevo hasta alcanzar una distancia total de 300 pies, siempre que cada participante vea al siguiente y todos conozcan el código. La red transmite únicamente las señales acordadas; no atraviesa barreras opacas ni funciona como telepatía.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e02x000000000030",
+        "name": "Red de señales",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has ampliado tu código visual hasta convertirlo en una red de comunicación. El número de criaturas a las que puedes enseñar el código aumenta al doble de tu bonificador de competencia y puedes enviar señales directas a 120 pies.</p><p>Además, una señal puede pasar de una criatura a otra como relevo hasta alcanzar una distancia total de 300 pies, siempre que cada participante vea al siguiente y todos conozcan el código. La red transmite únicamente las señales acordadas; no atraviesa barreras opacas ni funciona como telepatía.</p>"
+          },
+          "requirements": "Sabiduría 13, competencia en Percepción y la dote Código de señales.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "red-de-senales",
+              "version": 2
             }
           }
         }

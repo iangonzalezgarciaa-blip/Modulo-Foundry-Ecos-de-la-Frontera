@@ -3,7 +3,7 @@
 ## Catálogos
 
 - 987 técnicas con lectura guiada, de las cuales 82 son utilidades originales nuevas.
-- 510 dotes y 78 reliquias.
+- 510 dotes PF2e, 34 feats originales D&D 5e en el catálogo propio (4 de la etapa 1 y 30 de la etapa 2), y 78 reliquias.
 - 32 Kekkei Genkai, 1 Kekkei Tōta confirmada y 33 técnicas asociadas, separadas de Kekkei Mōra y Hiden.
 - La nueva huella incluye intencionadamente las fichas Kekkei, sus requisitos y etiquetas de equivalencia; los identificadores y nombres históricos de Nimerios se conservan.
 - Nombres visibles, alias y referencias de técnicas y reliquias usan Nimerios. Los ID de compatibilidad se conservan.
