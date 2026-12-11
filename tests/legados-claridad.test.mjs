@@ -34,7 +34,7 @@ test('Ikkra: los diez beneficios iniciales separan percepción, defensa y activa
     ['legado-ikkra-1-1', /ataques a distancia/, /No puedes quedar Cegado/, /no te permite ver a través/],
     ['legado-ikkra-1-2', /1,5 m de piedra/, /criaturas invisibles a 9 m/, /otros materiales/, /cobertura/],
     ['legado-ikkra-1-3', /Descanso Largo/, /un único impacto/, /redondeado hacia abajo/, /ni garantiza/, /muerte instantánea/],
-    ['legado-ikkra-2-1', /haya insectos/, /no puedes ser Sorprendido/, /Percepción/, /no revela/, /no funciona/],
+    ['legado-ikkra-2-1', /haya insectos/, /no puedes ser Sorprendido/, /Percepción/, /no revela/, /ni funciona/],
     ['legado-ikkra-2-2', /como acción/, /durante 1 minuto/, /empiece su turno/, /2d6/, /no daña a tus aliados/, /una misma criatura en un mismo turno/],
     ['legado-ikkra-2-3', /mínimo 1/, /hasta dos enjambres/, /no duplica el número de usos/, /no se acumula/],
     ['legado-ikkra-3-1', /6 de sus 8 horas/, /2 horas restantes/, /actividad extenuante/],
