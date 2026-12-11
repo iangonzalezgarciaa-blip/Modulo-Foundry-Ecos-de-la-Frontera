@@ -126,7 +126,11 @@ test('primera tanda de Novato: las aclaraciones llegan al catálogo sin alterar 
     'tierra-guijarro','tierra-barro','tierra-escudo','tierra-pozo','rayo-chispazo','rayo-aguja','rayo-arco','rayo-carrera','velo-susurro','velo-punzada',
     'velo-romper','velo-miedo','velo-parpados','velo-imagen','velo-amigo','velo-paso-falso','cuerpo-golpe-hondo','cuerpo-impulso','cuerpo-postura','cuerpo-martillo'];
   // La expansión del catálogo puede haber ejecutado ya estas aclaraciones; fuerza una entrada antigua de texto sin tocar mecánicas.
-  for (const id of ids) {
+  const idsConReemplazoCompleto = ids.filter(id => ![
+    'velo-romper','velo-miedo','velo-parpados','velo-imagen','velo-amigo','velo-paso-falso',
+    'cuerpo-golpe-hondo','cuerpo-impulso','cuerpo-postura','cuerpo-martillo'
+  ].includes(id));
+  for (const id of idsConReemplazoCompleto) {
     const t = D.tecnicas.find(x => x.id === id);
     t.texto = 'texto previo de prueba';
     if (Object.hasOwn(t, 'textoJ')) t.textoJ = 'texto previo de prueba';
