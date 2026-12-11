@@ -100,7 +100,7 @@ function responderAtacante(id, accepted) {
     });
 }
 function emitirRespuesta(request, accepted) {
-  const data = { nimbleDodge: "respuesta", id: request.id, para: request.atacante, accepted: !!accepted };
+  const data = { nimbleDodge: "respuesta", id: request.id, para: request.atacante, accepted: !!accepted, from: game.user.id };
   if (request.atacante === game.user.id) responderAtacante(request.id, !!accepted);
   else game.socket.emit(CANAL, data);
 }
@@ -108,7 +108,13 @@ async function aprobarEnGM(request) {
   if (!esGMActivo() || (Number(request.expira) > 0 && Date.now() > Number(request.expira))) return false;
   const actor = tokenDesdeUuid(request.actorUuid);
   const propietario = game.users?.get?.(request.from);
+  const atacante = game.users?.get?.(request.atacante);
+  const actividad = tokenDesdeUuid(request.activityUuid);
+  const tokenAtacanteDoc = tokenDesdeUuid(request.atacanteTokenUuid);
   if (!propietario?.active || !actor?.testUserPermission?.(propietario, "OWNER")) return false;
+  if (!atacante?.active || !actividad || actividad.type !== "attack"
+      || !actividad.actor?.testUserPermission?.(atacante, "OWNER")
+      || actividad.actor?.uuid !== tokenAtacanteDoc?.actor?.uuid) return false;
   const validacion = validarObjetivo({
     actor, tokenUuid: request.tokenUuid, atacanteTokenUuid: request.atacanteTokenUuid,
     combatId: request.combatId, combatantId: request.combatantId
@@ -181,7 +187,7 @@ function interceptarAtaque(config, dialog, message) {
   const request = {
     nimbleDodge: "pedir", id, para: propietario.id, atacante: game.user.id,
     actorUuid: objetivo.uuid, tokenUuid: token.uuid, atacanteTokenUuid: atacanteToken.uuid,
-    combatId: combat.id, combatantId: combatiente.id, expira,
+    combatId: combat.id, combatantId: combatiente.id, expira, activityUuid: config.subject.uuid,
     atacanteNombre: config.subject.actor?.name ?? "Un atacante",
     ataqueNombre: config.subject.name ?? config.subject.item?.name ?? "un ataque"
   };
@@ -206,17 +212,20 @@ if (globalThis.Hooks) {
       }
       if (d.nimbleDodge === "aceptar" && esGMActivo()) {
         aprobarEnGM(d).then(ok => {
-          const respuesta = { nimbleDodge: "respuesta", id: d.id, para: d.atacante, accepted: ok };
+          const respuesta = { nimbleDodge: "respuesta", id: d.id, para: d.atacante, accepted: ok, from: game.user.id };
           if (d.atacante === game.user.id) responderAtacante(d.id, ok);
           else game.socket.emit(CANAL, respuesta);
         }).catch(error => {
           console.error(`${MOD} | Esquiva ágil · aprobación`, error);
-          const respuesta = { nimbleDodge: "respuesta", id: d.id, para: d.atacante, accepted: false };
+          const respuesta = { nimbleDodge: "respuesta", id: d.id, para: d.atacante, accepted: false, from: game.user.id };
           if (d.atacante === game.user.id) responderAtacante(d.id, false);
           else game.socket.emit(CANAL, respuesta);
         });
       }
-      if (d.nimbleDodge === "respuesta" && d.para === game.user.id) responderAtacante(d.id, d.accepted);
+      if (d.nimbleDodge === "respuesta" && d.para === game.user.id) {
+        if (d.accepted && (game.users?.get?.(d.from)?.isGM !== true || game.users?.activeGM?.id !== d.from)) return;
+        responderAtacante(d.id, d.accepted);
+      }
     });
   });
 }
