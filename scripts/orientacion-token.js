@@ -5,7 +5,7 @@
 import { idEstable } from "./acciones-comunes.js";
 import {
   DESENGANCHE, cambiarTurno, datosTurno, movimientoRestante, turnoVacio,
-  combateActivo, provocaOportunidad
+  combateActivo, provocaOportunidad, separacionPies, alAlcance
 } from "./turno-tracker.js";
 
 const MOD = "ecos-frontera";
@@ -212,16 +212,22 @@ const mismoBando = (a, b) => !!a && !!b && bandoToken(a) === bandoToken(b);
 function distanciaPies(a, b) {
   const grid = canvas?.grid;
   if (!grid) return Infinity;
-  const ca = tokenCentro(a), cb = tokenCentro(b);
+  // Se mide el espacio entre los bordes, no entre centros: los tokens grandes también cuentan como adyacentes.
   try {
-    const measured = grid.measurePath?.([ca, cb]);
-    const n = Number(measured?.distance ?? measured?.cost);
-    if (Number.isFinite(n)) return n;
-  } catch { /* usa medida sencilla */ }
-  try {
-    const n = Number(grid.measureDistance?.(ca, cb));
-    return Number.isFinite(n) ? n : Infinity;
-  } catch { return Infinity; }
+    return separacionPies(
+      tokenRect(a), tokenRect(b),
+      Number(grid.size) || 100,
+      medidaCasilla()
+    );
+  } catch {
+    const ca = tokenCentro(a), cb = tokenCentro(b);
+    try {
+      const measured = grid.measurePath?.([ca, cb]);
+      const n = Number(measured?.distance ?? measured?.cost);
+      if (Number.isFinite(n)) return n;
+    } catch { /* sin medida */ }
+    return Infinity;
+  }
 }
 const medidaCasilla = () => Number(canvas?.scene?.grid?.distance ?? canvas?.grid?.distance) || 5;
 function reaccionDisponible(actor) {
@@ -247,13 +253,13 @@ function aliadosCercanos(actor) {
   return actoresEnEscena().filter(t => t !== token && t.actor && mismoBando(t, token)
     && combatanteActor(combat, t.actor)
     && !t.actor.statuses?.has?.("dead") && !t.actor.statuses?.has?.("incapacitated")
-    && distanciaPies(token, t) <= medidaCasilla() + 0.05);
+    && alAlcance(distanciaPies(token, t), medidaCasilla()));
 }
 function amenazasDeAliado(aliado, tokenFuente) {
   return actoresEnEscena().filter(t => t !== aliado && t !== tokenFuente && t.actor
     && !mismoBando(t, aliado) && !t.actor.statuses?.has?.("dead")
     && !t.actor.statuses?.has?.("incapacitated")
-    && distanciaPies(t, aliado) <= medidaCasilla() + 0.05);
+    && alAlcance(distanciaPies(t, aliado), medidaCasilla()));
 }
 function opcionesInterponerse(actor) {
   const combat = combateActivo(), c = combatanteActor(combat, actor);
