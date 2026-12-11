@@ -1305,6 +1305,30 @@ a.ecos-estado-link:hover { color: #b8862b; text-decoration-style: solid; }
 }
 .ecos-soul-hitdice-toggle:disabled { opacity: .6; cursor: progress; }
 
+/* Botón para sustituir un resultado de dado de PG ya guardado por clase y nivel. */
+.ecos-hp-reroll-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  padding: 2px 7px;
+  border: 1px solid rgba(180, 155, 98, .6);
+  border-radius: 5px;
+  background: rgba(90, 90, 90, .16);
+  color: inherit;
+  font-size: .72em;
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ecos-hp-reroll-button:hover { border-color: #c9a227; background: rgba(201, 162, 39, .18); }
+.ecos-hp-reroll-button:focus-visible { outline: 2px solid #d6c18a; outline-offset: 2px; }
+.ecos-hp-reroll-button:disabled { opacity: .6; cursor: progress; }
+.ecos-hp-reroll-dialog label { display: block; margin: 6px 0 3px; font-weight: 700; }
+.ecos-hp-reroll-dialog select { display: block; width: 100%; margin-bottom: 8px; }
+.ecos-hp-reroll-dialog .notes { font-size: .9em; opacity: .8; }
+.ecos-hp-reroll-dialog button[data-ecos-hp-reroll-apply] { width: 100%; margin-top: 4px; }
+
 
 /* Unidades de combate · identificación visual del líder de escuadra */
 .ecos-uc-lider-etiqueta,
