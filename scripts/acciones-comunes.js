@@ -10,9 +10,10 @@
  * Las definiciones y el HTML son puros (se prueban sin Foundry). `asegurarAccionesComunes` y los ganchos corren en Foundry.
  */
 import { cambio } from "./compat.js";
+import { limiteCategoriasTamanoManiobra } from "./dotes-habilidad.js";
 
 const MOD = "ecos-frontera";
-export const VERSION_ACCIONES = 10; // Incrementar también al revisar textos: migra los seis rasgos en fichas existentes.
+export const VERSION_ACCIONES = 11; // Incrementar también al revisar textos: migra los seis rasgos en fichas existentes.
 const DESPREVENIDO = "ecosDesprevenido";
 const S = "systems/dnd5e/icons/svg/";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -203,14 +204,14 @@ const PERICIAS = { ath: "Atletismo", acr: "Acrobacias", ste: "Sigilo", arc: "Arc
 /** CD de una acción por pericia: 8 + el bono total de la pericia (competencia, Pericia doble y bonos incluidos). */
 export const formulaCdPericia = ps => ps.length === 1 ? `8 + @skills.${ps[0]}.total` : `8 + max(${ps.map(p => `@skills.${p}.total`).join(", ")})`;
 
-function efectoDe(grupo, a) {
+function efectoDe(grupo, a, texto = a.texto) {
   const e = a.efecto ?? (a.estado ? { nombre: { grappled: "Agarrado", prone: "Derribado" }[a.estado] ?? a.estado, statuses: [a.estado], img: `${S}statuses/${a.estado}.svg` } : null);
   if (!e) return null;
   const brecha = e.brechaImpacto || e.statuses?.includes("ecosBrecha");
   const duracion = brecha ? {} : e.horas ? { seconds: e.horas * 3600 } : e.segundos ? { seconds: e.segundos, rounds: Math.max(1, Math.round(e.segundos / 6)) } : e.turnos ? { turns: e.turnos } : { rounds: 1, seconds: 6 };
   return { _id: idEstable(`ecos-accion-efecto-${grupo}-${a.id}`), name: e.nombre, img: e.img ?? `${S}abilities/${({ str: "strength", dex: "dexterity", con: "constitution", int: "intelligence", wis: "wisdom", cha: "charisma" })[grupo]}.svg`,
     statuses: e.statuses ?? [], changes: (e.cambios ?? []).map(([k, t, v]) => cambio(k, t, v)), duration: duracion, transfer: false, disabled: false,
-    description: `<p>${esc(a.texto)}</p>`, flags: { [MOD]: { accionComunEfecto: a.id, ...(brecha ? { brecha: { consumirEnImpacto: true, prolongada: false } } : {}) } } };
+    description: `<p>${esc(texto)}</p>`, flags: { [MOD]: { accionComunEfecto: a.id, ...(brecha ? { brecha: { consumirEnImpacto: true, prolongada: false } } : {}) } } };
 }
 
 /**
@@ -239,13 +240,24 @@ export function bonosDeClase(items) {
   return out;
 }
 const huellaBonos = b => Object.entries(b ?? {}).map(([k, v]) => `${k}+${v.cd}`).sort().join(",");
-function actividadDe(grupo, a, bonos = {}) {
+function textoAccion(a, tamanoManiobra = 1) {
+  if (!["presa", "derribar", "apartar", "zancadilla"].includes(a?.id)) return a.texto;
+  const limite = Math.max(1, Math.min(3, Number(tamanoManiobra) || 1));
+  const palabra = limite === 1 ? "una" : limite === 2 ? "dos" : "tres";
+  return a.texto.replaceAll(
+    "no sea más de una categoría de tamaño mayor",
+    `no sea más de ${palabra} categorías de tamaño mayor`
+  );
+}
+
+function actividadDe(grupo, a, bonos = {}, tamanoManiobra = 1) {
   const _id = idEstable(`ecos-accion-${grupo}-${a.id}`);
-  const ef = efectoDe(grupo, a);
+  const texto = textoAccion(a, tamanoManiobra);
+  const ef = efectoDe(grupo, a, texto);
   const bono = bonos[a.id];
   const base = { _id, sort: 0, name: a.nombre, type: a.tipo === "heal" ? "heal" : a.tipo,
-    activation: { type: a.act, value: a.act === "special" ? null : 1, condition: a.act === "reaction" ? a.texto : "", override: true },
-    description: { chatFlavor: a.texto + (bono ? ` Tu clase ya lo hace (${bono.motivo}): +${bono.cd} a la CD.` : "") },
+    activation: { type: a.act, value: a.act === "special" ? null : 1, condition: a.act === "reaction" ? texto : "", override: true },
+    description: { chatFlavor: texto + (bono ? ` Tu clase ya lo hace (${bono.motivo}): +${bono.cd} a la CD.` : "") },
     range: a.alcance ? { override: true, units: "ft", value: String(a.alcance), special: "" } : { override: false },
     target: a.tipo === "utility" && !a.alcance ? { override: false } : { override: true, affects: { count: "1", type: "creature", choice: false, special: "" }, prompt: false },
     effects: ef ? [{ _id: ef._id, onSave: false }] : [] };
@@ -305,16 +317,18 @@ export function datosGolpe(dado = null) {
 }
 
 /** Qué objetos crear o actualizar en una hoja: compara con lo que ya tiene. Puro. */
-export function planAcciones(items, datosTirada) {
+export function planAcciones(items, datosTirada, actor = null) {
   const propios = new Map((items ?? []).filter(i => i?.flags?.[MOD]?.accionComun).map(i => [i.flags[MOD].accionComun.id, i]));
   const crear = [], actualizar = [];
-  const deseados = datosRasgosComunes(bonosDeClase(items));
+  const tamanoManiobra = limiteCategoriasTamanoManiobra(actor);
+  const deseados = datosRasgosComunes(bonosDeClase(items), tamanoManiobra);
   if (!tieneGolpePropio(items)) deseados.unshift(datosGolpe(dadoDeClase(datosTirada)));
   for (const d of deseados) {
     const id = d.flags[MOD].accionComun.id, ya = propios.get(id);
     if (!ya) crear.push(d);
     else if ((ya.flags[MOD].accionComun.v ?? 0) < VERSION_ACCIONES || (id === "golpe" && (ya.flags[MOD].accionComun.dado ?? null) !== (d.flags[MOD].accionComun.dado ?? null))
-      || (id !== "golpe" && (ya.flags[MOD].accionComun.bonos ?? "") !== (d.flags[MOD].accionComun.bonos ?? "")))
+      || (id !== "golpe" && ((ya.flags[MOD].accionComun.bonos ?? "") !== (d.flags[MOD].accionComun.bonos ?? "")
+        || Number(ya.flags[MOD].accionComun.tamanoManiobra ?? 1) !== Number(d.flags[MOD].accionComun.tamanoManiobra ?? 1))))
       actualizar.push({ _id: ya._id ?? ya.id, ...d });
   }
   return { crear, actualizar };
@@ -366,7 +380,7 @@ export async function asegurarAccionesComunes(actor) {
   const previo = colas.get(clave) ?? Promise.resolve(0);
   const trabajo = previo.catch(() => 0).then(async () => {
     const items = actor.items.contents ?? Array.from(actor.items);
-    const { crear, actualizar } = planAcciones(items.map(i => i.toObject?.() ?? i), actor.getRollData?.() ?? {});
+    const { crear, actualizar } = planAcciones(items.map(i => i.toObject?.() ?? i), actor.getRollData?.() ?? {}, actor);
     if (crear.length) await actor.createEmbeddedDocuments("Item", crear, { ecosAcciones: true });
     // Los rasgos los genera el módulo: al cambiar de versión se rehacen enteros (con sus efectos), no se parchean.
     if (actualizar.length) {
