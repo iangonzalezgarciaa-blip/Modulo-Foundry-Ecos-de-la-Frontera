@@ -30,4 +30,4 @@ if(issues.length){
   for(const x of issues)process.stderr.write('[KEKKEI] '+x.id+': '+x.reason+'\n');
   throw new Error('Auditoría Kekkei fallida: '+issues.length+' problemas en '+total+' técnicas enlazadas.');
 }
-process.stdout.write('Auditoría Kekkei: '+(D.kekkeiNaruto?.genkai?.length??0)+' entradas; '+total+' técnicas enlazadas revisadas (acceso, costes y estructura Foundry).\n');
+process.stdout.write('Auditoría Kekkei: '+(D.kekkeiNaruto?.genkai?.length??0)+' Genkai + '+(D.kekkeiNaruto?.touta?.length??0)+' Tōta; '+total+' técnicas enlazadas revisadas (acceso, costes y estructura Foundry).\n');
