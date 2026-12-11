@@ -68,7 +68,7 @@ test("el panel de ramas enseña las trece puntuaciones y deja claro el bloqueo",
   }
   assert.match(html, /Talento <b>0\/20<\/b>/);
   assert.match(html, /Bloqueada por talento 0/);
-  assert.match(html, /no puedes abrirla, aprender técnicas nuevas ni progresar/);
+  assert.match(html, /No puedes abrirla, aprender técnicas nuevas ni progresar/i);
   assert.doesNotMatch(html, /data-action="rango" data-rama="cuerpo"/);
 });
 
