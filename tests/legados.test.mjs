@@ -87,8 +87,8 @@ test('las excepciones de legado distinguen lógica de runtime, botón y benefici
   const parciales = legados.filter(d => String(d.automatizacion ?? '').startsWith('Automática parcial:')).map(d => d.id).sort();
   assert.deepEqual(logica, ['legado-ashka-3-3', 'legado-orun-3-1', 'legado-thalos-1-1', 'legado-thalos-1-3', 'legado-thalos-2-2', 'legado-varro-1-1']);
   assert.deepEqual(activos.map(d => d.id), ['legado-thalos-1-2']);
-  assert.deepEqual(parciales, ['legado-ashka-1-1', 'legado-nerys-marca']);
-  assert.equal(mesa.length, 222, 'Paso del vendaval y Frío que canta son parciales; Manos de aprendiz y Alas son automáticas');
+  assert.deepEqual(parciales, ['legado-ashka-1-1', 'legado-nerys-marca', 'legado-thalos-marca']);
+  assert.equal(mesa.length, 221, 'Paso del vendaval, Frío que canta y Pulmón de marea son parciales');
 });
 
 test('Shikotsumyaku comparte técnicas óseas, pero no hereda el legado divino de Varro', () => {
