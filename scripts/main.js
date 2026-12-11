@@ -85,7 +85,7 @@ import { infoTirada, opcionesModo, modoDeMensaje, modoActual, modoNormal, modosN
 import { sistema } from "./sistema/index.js";
 import { etiquetasGenericas, esGenerico, planNombres } from "./nombres-tokens.js";
 import { sostenDeSangre } from "./sangre-sosten.js";
-import { instalarPreguntaDadoVidaSoul, ponerToggleDadoVidaSoul, registrarMonedaAntigua, debePreguntarTiradaD20, debePreguntarSalvacionMuerte } from "./soul-hit-die.js";
+import { instalarPreguntaDadoVidaSoul, ponerToggleDadoVidaSoul, ponerBotonRerollDadoVida, registrarMonedaAntigua, debePreguntarTiradaD20, debePreguntarSalvacionMuerte } from "./soul-hit-die.js";
 
 const MOD = "ecos-frontera";
 const RUTA = `modules/${MOD}`;
@@ -2303,8 +2303,14 @@ Hooks.once("ready", () => instalarPreguntaDadoVidaSoul({
   reembolsarSoul: actor => actor.update(sistema.datosMoneda(soulCoins(actor) + 1)),
   modoActual, opcionesModo
 }));
-Hooks.on("renderActorSheetV2", app => ponerToggleDadoVidaSoul({ app, MOD }));
-Hooks.on("renderActorSheet", app => ponerToggleDadoVidaSoul({ app, MOD }));
+Hooks.on("renderActorSheetV2", app => {
+  ponerToggleDadoVidaSoul({ app, MOD });
+  ponerBotonRerollDadoVida({ app, MOD });
+});
+Hooks.on("renderActorSheet", app => {
+  ponerToggleDadoVidaSoul({ app, MOD });
+  ponerBotonRerollDadoVida({ app, MOD });
+});
 
 
 async function avisoRepeticion(actor, que, roll, antes = null) {

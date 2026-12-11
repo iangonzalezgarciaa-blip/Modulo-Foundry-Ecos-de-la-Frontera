@@ -1,3 +1,8 @@
+## 3.92.12 — 2026-12-10
+
+- **Repetición de dados de PG guardados:** nuevo botón junto al indicador de PG máximos. Permite escoger la clase y el nivel cuyo resultado numérico de dado se quiere repetir después de subir de nivel.
+- **Sustitución precisa:** el nuevo resultado reemplaza solo esa entrada del avance HitPoints y ajusta los PG actuales por la diferencia real, conservando el modificador de Constitución. No consume Monedas Antiguas ni afecta los Dados de Golpe de descanso; Máximo y Promedio no aparecen como opciones.
+
 ## 3.92.11 — 2026-12-10
 
 - **Redacción de las 27 acciones normales:** cada descripción indica qué puede hacer el personaje, a quién afecta, qué prueba o salvación se usa, la CD aplicable y el resultado de éxito o fallo.
