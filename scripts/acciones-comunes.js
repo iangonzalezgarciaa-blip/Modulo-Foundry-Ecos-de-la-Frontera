@@ -243,10 +243,10 @@ const huellaBonos = b => Object.entries(b ?? {}).map(([k, v]) => `${k}+${v.cd}`)
 function textoAccion(a, tamanoManiobra = 1) {
   if (!["presa", "derribar", "apartar", "zancadilla"].includes(a?.id)) return a.texto;
   const limite = Math.max(1, Math.min(3, Number(tamanoManiobra) || 1));
-  const palabra = limite === 1 ? "una" : limite === 2 ? "dos" : "tres";
+  const complemento = limite === 1 ? "una categoría" : (limite === 2 ? "dos categorías" : "tres categorías");
   return a.texto.replaceAll(
     "no sea más de una categoría de tamaño mayor",
-    `no sea más de ${palabra} categorías de tamaño mayor`
+    `no sea más de ${complemento} de tamaño mayor`
   );
 }
 
@@ -272,19 +272,23 @@ function actividadDe(grupo, a, bonos = {}, tamanoManiobra = 1) {
 }
 
 /** Descripción de un rasgo de características: cada acción con lo que pide y lo que hace. */
-export function descripcionGrupoHTML(g) {
+export function descripcionGrupoHTML(g, tamanoManiobra = 1) {
+  const notaTitan = tamanoManiobra > 1
+    ? `<p><strong>Luchador titánico:</strong> Atletismo entrenado permite Presa, Derribar, Apartar y Zancadilla contra criaturas hasta ${tamanoManiobra} categorías de tamaño mayores; con Pericia en Atletismo, hasta tres.</p>`
+    : "";
   return `<p><em>Lo que cualquiera puede intentar con su ${NOMBRE_CAR[g.car]}. Las que ya están en el Manual se resuelven como en el Manual; las de Ecos se suman sin quitar nada. Las CD salen de tus números.</em></p>
-<ul>${g.acciones.filter(a => a.id !== "plan").map(a => `<li><strong>${esc(a.nombre)}</strong> <small>(${esc(resumenAccion(a, g.car))})</small>. ${esc(a.texto)}</li>`).join("")}</ul>`;
+${notaTitan}
+<ul>${g.acciones.filter(a => a.id !== "plan").map(a => `<li><strong>${esc(a.nombre)}</strong> <small>(${esc(resumenAccion(a, g.car))})</small>. ${esc(textoAccion(a, tamanoManiobra))}</li>`).join("")}</ul>`;
 }
 
 /** Los seis rasgos («Acciones de Fuerza»…) como datos de objeto de dnd5e. */
-export function datosRasgosComunes(bonos = {}) {
+export function datosRasgosComunes(bonos = {}, tamanoManiobra = 1) {
   return ACCIONES.map(g => {
     const activities = {}, effects = [];
-    g.acciones.forEach((a, i) => { const { actividad, efecto } = actividadDe(g.car, a, bonos); actividad.sort = (i + 1) * 100; activities[actividad._id] = actividad; if (efecto) effects.push(efecto); });
+    g.acciones.forEach((a, i) => { const { actividad, efecto } = actividadDe(g.car, a, bonos, tamanoManiobra); actividad.sort = (i + 1) * 100; activities[actividad._id] = actividad; if (efecto) effects.push(efecto); });
     return { name: NOMBRE_ITEM[g.car], type: "feat", img: `${S}abilities/${({ str: "strength", dex: "dexterity", con: "constitution", int: "intelligence", wis: "wisdom", cha: "charisma" })[g.car]}.svg`,
-      system: { description: { value: descripcionGrupoHTML(g), chat: "" }, type: { value: "", subtype: "" }, identifier: `ecos-acciones-${g.car}`, activities, source: { custom: "Ecos · Acciones de cualquiera" } },
-      effects, flags: { [MOD]: { accionComun: { id: g.car, v: VERSION_ACCIONES, bonos: huellaBonos(Object.fromEntries(Object.entries(bonos).filter(([k]) => g.acciones.some(a => a.id === k)))) } } } };
+      system: { description: { value: descripcionGrupoHTML(g, tamanoManiobra), chat: "" }, type: { value: "", subtype: "" }, identifier: `ecos-acciones-${g.car}`, activities, source: { custom: "Ecos · Acciones de cualquiera" } },
+      effects, flags: { [MOD]: { accionComun: { id: g.car, v: VERSION_ACCIONES, tamanoManiobra, bonos: huellaBonos(Object.fromEntries(Object.entries(bonos).filter(([k]) => g.acciones.some(a => a.id === k)))) } } } };
   });
 }
 
