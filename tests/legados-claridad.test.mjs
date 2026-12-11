@@ -61,7 +61,8 @@ test('el ajuste de claridad no cambia las reglas de adquisición ni convierte be
   }
 });
 
-import { LEGADOS, dotesDeLegado } from '../tools/nimerios/legados.mjs';
+import { LEGADOS } from '../tools/nimerios/legados.mjs';
+import { dotesDeLegado } from '../tools/expand-legados.mjs';
 
 test('el catálogo persistido refleja los 21 árboles de la fuente de legados', () => {
   const fuentes = LEGADOS.flatMap(legado => dotesDeLegado(legado));
