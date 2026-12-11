@@ -2,7 +2,7 @@ import test,{beforeEach} from 'node:test';
 import assert from 'node:assert/strict';
 import {MockActor,MockItem,MockEffect,resetEnvironment,notices} from './helpers/foundry.mjs';
 import {readCatalog,validateCatalog} from '../tools/catalog.mjs';
-import {NIVEL_GRADO,maximoPorNivel,limiteEscalado,limiteDadosExtra,cuotasPoder,permisoCuota,permisoTurno,validarConcentraciones,permiteDosOceanos,pisoCosto} from '../scripts/verbe-progression.js';
+import {NIVEL_GRADO,maximoPorNivel,limiteEscalado,limiteDadosExtra,cuotasPoder,permisoCuota,permisoTurno,validarConcentraciones,permiteDosOceanos,pisoCosto,requisitoDote} from '../scripts/verbe-progression.js';
 import * as V from '../scripts/verbe.js';
 import {accesoShinobi} from '../scripts/verbe-shinobi.js';
 const D=readCatalog(),tec=id=>D.tecnicas.find(t=>t.id===id),dote=id=>D.dotes.find(d=>d.id===id);
@@ -238,4 +238,53 @@ test('repartirse cuesta: +1 Trazo por rango desde la tercera rama y +2 desde la 
   assert.equal(V.costoRango(a, 'hilo', 2), base(2) + 2);
   assert.equal(V.costoRango(a, 'sello', 1), base(1) + 2); // una rama nueva va al final: sexta
   assert.deepEqual([0, 1, 2, 3, 4, 7].map(V.recargoRama), [0, 0, 1, 1, 2, 2]);
+});
+
+test('auditoría de 510 dotes: todos los requisitos declarados se reconocen y tienen una ruta válida',()=>{
+  const ids=D.dotes.map(d=>d.id),tecnicas=D.tecnicas.map(t=>t.id);
+  const ramas=Object.fromEntries(D.ramas.map(r=>[r.id,4]));
+  const naturalezas=(D.naturalezas??[]).map(n=>n.id);
+  const hitos=[...new Set(D.dotes.map(d=>d.requisitos?.hito).filter(Boolean))];
+  const miradas=Object.fromEntries((D.miradas??[]).map(m=>[m.id,m.etapas.length]));
+  const ctx={
+    nivel:20,conocidas:tecnicas,naturalezas,herencia:true,
+    estado:{
+      rangos:ramas,dotes:ids,hitosShinobi:hitos,miradas,
+      fuerza:'plena',linaje:'prueba-auditada',trasplantes:['ojo-auditado'],
+      cerrojos:D.cerrojos?.length??8,cultivos:{'tecnica-auditada':{nivel:3}},
+      afinidad:{fuego:99,agua:99,viento:99,tierra:99,rayo:99}
+    }
+  };
+  assert.equal(D.dotes.length,510);
+  for(const d of D.dotes){
+    const r=requisitoDote(d.requisitos??{},ctx);
+    assert.equal(r.ok,true,`${d.id}: ${r.motivo??'su conjunto de prerrequisitos debe poder satisfacerse'}`);
+    if(d.requisitos?.dm)assert.equal(r.pideDM,true,d.id);
+  }
+});
+
+test('requisitoDote bloquea cada familia de condición cuando falta y acepta alternativas OR',()=>{
+  const base={nivel:20,conocidas:['tecnica-previa'],naturalezas:['fuego','agua'],herencia:true,
+    estado:{rangos:{forma:2},dotes:['previa-a'],hitosShinobi:['hito-prueba'],miradas:{aster:4},
+      fuerza:'plena',trasplantes:['ojo'],cerrojos:1,cultivos:{tecnica:{nivel:3}},afinidad:{fuego:2}}};
+  const checks=[
+    [{nivel:21},{}],
+    [{ramas:{forma:3}},{}],
+    [{dotes:['previa-b']},{}],
+    [{tecnicas:['tecnica-ausente']},{}],
+    [{hito:'hito-ausente'},{}],
+    [{ojo:5},{}],
+    [{naturaleza:'rayo'},{}],
+    [{minNaturalezas:3},{}],
+    [{herencia:true},{herencia:false}],
+    [{fuerzas:['media']},{}],
+    [{fuerzaMin:'plena'},{estado:{...base.estado,fuerza:'media'}}],
+    [{trasplante:true},{estado:{...base.estado,trasplantes:[]} }],
+    [{cerrojo:2},{}],
+    [{propia:true},{estado:{...base.estado,cultivos:{}}}],
+    [{afinidad:3},{}]
+  ];
+  for(const [req,patch] of checks)assert.equal(requisitoDote(req,{...base,...patch}).ok,false,JSON.stringify(req));
+  assert.equal(requisitoDote({algunaDote:['senda-a','senda-b']},{...base,estado:{...base.estado,dotes:['senda-b']}}).ok,true);
+  assert.equal(requisitoDote({dm:true},base).pideDM,true);
 });
