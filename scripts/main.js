@@ -1195,8 +1195,8 @@ async function nocheHeridas(actor, { santuario, sinRegistro = "saltar" } = {}) {
 }
 
 /**
- * Médico de sala permite un único chequeo compartido para dos pacientes.
- * Cada herido conserva su CD, intento diario y progreso de HNT/Malherido.
+ * Tratamiento coordinado permite una prueba compartida de Medicina para dos pacientes.
+ * El nombre Médico de sala se conserva únicamente para Items PF2e heredados.
  */
 async function seleccionarPacientesMedicoSala(sanador, principal, habilidad = "med") {
   const limite = maxPacientesMedicoSala(sanador, habilidad);
