@@ -204,6 +204,7 @@ export function recordatorioMaestroHTML(esc = s => s) {
     ["Mirada", "Es un camino de facultades oculares con etapas y requisitos propios. Despertar un ojo no concede automáticamente todas sus técnicas."],
     ["Pacto", "Es un vínculo con una entidad o criatura. Habilita un camino de técnicas, sin eliminar sus costes, condiciones o límites."],
     ["Vasija y bestia vinculada", "Vasija representa el camino del huésped. La criatura y el vínculo se conceden por la historia; no crean por sí solos un token, iniciativa o turnos independientes."],
+    ["Bestia vinculada", "Es la criatura o entidad concreta relacionada con el huésped. El DM concede el vínculo y define sus condiciones; este acceso no crea por sí solo una ficha, un turno o acciones independientes."],
     ["Hito", "Es un acontecimiento de historia que el DM concede como permiso. No se compra con Trazos ni aparece automáticamente al subir de nivel."],
     ["Artefacto o reliquia", "Es un objeto excepcional con sus propios requisitos. Equiparlo no enseña automáticamente todas sus técnicas o facultades."]
   ];
