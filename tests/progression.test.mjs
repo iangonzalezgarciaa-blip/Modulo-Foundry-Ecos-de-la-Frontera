@@ -537,7 +537,7 @@ test('Paso del vendaval automatiza solo +3 m de velocidad y conserva manual su e
   assert.ok(a.effects.includes(ajeno),'la retirada conserva el movimiento concedido por otra fuente');
 
   // Tener la dote registrada no basta si se cambia a una sangre ajena.
-  const ajena=actor(3,{linaje:'varro',fuerza:'plena',dotes:['legado-ashka-marca',id]});
+  const ajena=actor(3,{linaje:'varro',fuerza:'plena',dotes:['legado-ashka-marca',id],rangos:rangosSinBonoCuerpo});
   assert.equal(V.dotesActivas(ajena).includes(id),false);
   await V._prueba.asegurarRasgos(ajena);
   const efectoAjeno=ajena.effects.find(e=>e.getFlag('ecos-frontera','verbe')?.dotesAE);
