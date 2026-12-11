@@ -20,6 +20,23 @@ export function rotuloLinaje(l, { dm = false } = {}) {
 }
 
 
+/**
+ * Etiqueta completa del desplegable de sangre.
+ * La información de herencia y la reseña son exclusivamente para el DM:
+ * el jugador recibe únicamente el alias de campaña, incluso si el catálogo
+ * conserva nombres canónicos en los campos internos.
+ */
+export function opcionLinajeTexto(l, D, { dm = false } = {}) {
+  if (!l) return "";
+  const titulo = rotuloLinaje(l, { dm });
+  if (!dm) return titulo;
+  const herencia = typeof l.herencia === "string" ? l.herencia.trim() : "";
+  const yaIncluida = herencia && titulo.toLocaleLowerCase().includes(herencia.toLocaleLowerCase());
+  const detalle = descripcionBreveLinaje(l, D);
+  return [titulo, herencia && !yaIncluida ? herencia : null, detalle].filter(Boolean).join(" — ");
+}
+
+
 /** La primera página marcada con ese linaje. Puro: recibe páginas con {flags} y devuelve la primera que coincide. */
 export function buscarPaginaLinaje(paginas, id) {
   if (!id) return null;
