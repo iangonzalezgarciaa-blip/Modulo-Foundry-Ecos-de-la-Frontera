@@ -1,3 +1,6 @@
+## 3.92.44 — 2026-12-11
+
+- Actualización automática de Ecos desde main (2f999f2): feat: orientación de combate y reacciones de guardia. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.43 — 2026-12-11
 
 - Actualización automática de Ecos desde main (852b2a6): Merge pull request #103 from iangonzalezgarciaa-blip/integration/facing-zones-tested-main-2026-12-11. Consulta los commits incluidos para el detalle de los cambios.
