@@ -5,6 +5,7 @@ import {
   talentosDesdeResultados, ajustarPlanPorTalento, textoTalentoInnato,
   caracteristicaTecnicaCuerpo
 } from "../scripts/verbe-talento.js";
+import { talentosHTML, recordatorioMaestroHTML } from "../scripts/verbe-ayuda.js";
 
 test("el Despertar asigna un d20 a cada una de las trece ramas, también a las cerradas", () => {
   const resultados = Array.from({ length: 13 }, (_, i) => i + 1);
@@ -58,4 +59,22 @@ test("las técnicas de Cuerpo usan el modificador que corresponde a su ejecució
   assert.equal(caracteristicaTecnicaCuerpo({ id: "cuerpo-salto", nombre: "Salto del Verbe" }), "dex");
   assert.equal(caracteristicaTecnicaCuerpo({ id: "cuerpo-tanque-carne", nombre: "Rueda del coloso" }), "con");
   assert.equal(caracteristicaTecnicaCuerpo({ id: "cuerpo-aguantar", nombre: "Aguantar el golpe" }), "strDex");
+});
+
+
+test("la pantalla inicial resume el talento de las trece ramas aunque estén cerradas", () => {
+  const talentos = normalizarTalentos({ forma: 1, cuerpo: 20, sangre: 0 });
+  const html = talentosHTML(talentos);
+  for (const nombre of ["Forma", "Velo", "Cuerpo", "Sello", "Hilo", "Quietud", "Rastro", "Umbral", "Mirada", "Pacto", "Pulso", "Sangre", "Vasija"]) {
+    assert.ok(html.includes(nombre), `falta la rama ${nombre}`);
+  }
+  assert.match(html, /Sangre<\/b>/);
+  assert.match(html, /0\/20/);
+});
+
+test("el recordatorio del maestro distingue especie, Shinobi, Verbe y caminos del addon", () => {
+  const html = recordatorioMaestroHTML();
+  for (const concepto of ["Ningyo", "Shinobi", "Verbe", "Control del Verbe", "Trazos", "Hiden", "Kekkei Genkai", "Kekkei Tōta", "Kekkei Mōra", "Mirada", "Pacto", "Vasija", "Bestia vinculada", "Hito", "Artefacto"]) {
+    assert.ok(html.includes(concepto), `falta explicar ${concepto}`);
+  }
 });
