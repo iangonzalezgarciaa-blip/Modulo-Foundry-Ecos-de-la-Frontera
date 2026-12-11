@@ -133,7 +133,7 @@ test('3.94 · Luchador titánico amplía las maniobras en la ficha y migra hojas
     flags: { 'ecos-frontera': { accionComun: { ...item.flags['ecos-frontera'].accionComun, v: 10, tamanoManiobra: 1 } } }
   }));
   const migrada = planAcciones(vieja, {}, entrenado);
-  assert.equal(migrada.actualizar.length, 6, 'actualiza los seis rasgos con la nueva regla contextual');
+  assert.equal(migrada.actualizar.length, 7, 'migra el golpe sin armas y los seis rasgos con la nueva versión');
 });
 
 
