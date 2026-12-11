@@ -4,7 +4,7 @@
  * Se intercepta antes de tirar, se pregunta al dueño del objetivo y se reanuda la actividad:
  * aceptar consume la reacción y eleva +2 la CA de ese único ataque; rechazar repite sin cambios.
  */
-import { actorEncumbrado, acConEsquivaAgil, puedeEsquivaAgil } from "./dotes-habilidad.js";
+import { acConEsquivaAgil, puedeEsquivaAgil } from "./dotes-habilidad.js";
 
 const MOD = "ecos-frontera";
 const CANAL = `module.${MOD}`;
@@ -24,7 +24,7 @@ function visibleParaDefensor(tokenUuid) {
   const doc = tokenDesdeUuid(tokenUuid);
   if (!doc || doc.hidden) return false;
   if (game.scenes?.current && doc.parent?.id !== game.scenes.current.id) return false;
-  const objeto = doc.object ?? canvas?.tokens?.get?.(doc.id);
+  const objeto = doc.object ?? globalThis.canvas?.tokens?.get?.(doc.id);
   return objeto ? objeto.visible !== false : true;
 }
 function combatienteDe(combat, actor) {
@@ -105,7 +105,7 @@ function emitirRespuesta(request, accepted) {
   else game.socket.emit(CANAL, data);
 }
 async function aprobarEnGM(request) {
-  if (!esGMActivo()) return false;
+  if (!esGMActivo() || (Number(request.expira) > 0 && Date.now() > Number(request.expira))) return false;
   const actor = tokenDesdeUuid(request.actorUuid);
   const propietario = game.users?.get?.(request.from);
   if (!propietario?.active || !actor?.testUserPermission?.(propietario, "OWNER")) return false;
@@ -120,6 +120,7 @@ async function aprobarEnGM(request) {
 }
 async function mostrarPregunta(request) {
   if (request.para !== game.user.id) return;
+  if (Number(request.expira) > 0 && Date.now() > Number(request.expira)) { emitirRespuesta(request, false); return; }
   const actor = tokenDesdeUuid(request.actorUuid);
   const propietario = actor?.testUserPermission?.(game.user, "OWNER");
   if (!actor || !propietario || !validarObjetivo({
@@ -175,11 +176,12 @@ function interceptarAtaque(config, dialog, message) {
     activity: config.subject, config: { ...config }, dialog, message,
     rolls: config.rolls ?? [], targetAC: Number(config.target)
   });
+  const expira = Date.now() + 45000;
   esperar.set(id, setTimeout(() => responderAtacante(id, false), 45000));
   const request = {
     nimbleDodge: "pedir", id, para: propietario.id, atacante: game.user.id,
     actorUuid: objetivo.uuid, tokenUuid: token.uuid, atacanteTokenUuid: atacanteToken.uuid,
-    combatId: combat.id, combatantId: combatiente.id,
+    combatId: combat.id, combatantId: combatiente.id, expira,
     atacanteNombre: config.subject.actor?.name ?? "Un atacante",
     ataqueNombre: config.subject.name ?? config.subject.item?.name ?? "un ataque"
   };
