@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { turnoVacio, movimientoRestante, costoTramo, separacionPies, alAlcance, provocaOportunidad, tipoActivacion, DESENGANCHE_ADICIONAL, actualizarMapaTurnos } from '../scripts/turno-tracker.js';
+import { turnoVacio, movimientoRestante, costoTramo, separacionPies, alAlcance, provocaOportunidad, tipoActivacion, DESENGANCHE_ADICIONAL, actualizarMapaTurnos, opcionesIniciativa, DOTE_INICIATIVA_ORUN } from '../scripts/turno-tracker.js';
 
 const r = (cx, cy, n = 1) => ({ x: cx * 100, y: cy * 100, w: 100 * n, h: 100 * n });
 test('3.33 · el movimiento se descuenta y Correr suma la velocidad', () => {
@@ -58,4 +58,17 @@ test('3.93 · gastar o reiniciar el turno de uno conserva los registros de los d
   assert.deepEqual(reiniciado.a, turnoVacio(3, 0), 'solo reinicia el turno del combatiente activo');
   assert.deepEqual(reiniciado.b, b);
   assert.deepEqual(antes.a, a, 'no muta el mapa original');
+});
+
+
+test('3.94 · Un latido antes da ventaja hereditaria y respeta la cancelación normal de D&D', () => {
+  assert.equal(DOTE_INICIATIVA_ORUN, 'legado-orun-3-1');
+  assert.deepEqual(opcionesIniciativa('normal'), { advantage: false, disadvantage: false });
+  assert.deepEqual(opcionesIniciativa('ventaja'), { advantage: true, disadvantage: false });
+  assert.deepEqual(opcionesIniciativa('desventaja'), { advantage: false, disadvantage: true });
+  assert.deepEqual(opcionesIniciativa('normal', { ventajaHeredada: true }), { advantage: true, disadvantage: false });
+  assert.deepEqual(opcionesIniciativa('desventaja', { ventajaHeredada: true }), { advantage: true, disadvantage: true },
+    'una desventaja cancela la ventaja de sangre; no se convierte en ventaja ni desventaja acumulada');
+  assert.deepEqual(opcionesIniciativa('normal', { ventajaExistente: true, desventajaExistente: true }),
+    { advantage: true, disadvantage: true }, 'conserva otras fuentes que ya marcó la tirada');
 });
