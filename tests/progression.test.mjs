@@ -449,6 +449,7 @@ test('Manos de aprendiz concede las 17 herramientas de artesano de D&D 5e sin su
   const sangreAjena=actor(7,{linaje:'nerys',fuerza:'plena',dotes:['legado-varro-marca',id]});
   assert.equal(V.dotesActivas(sangreAjena).includes(id),false,'un linaje ajeno no recibe la dote de Varro');
   await V._prueba.asegurarRasgos(sangreAjena);
-  assert.equal(sangreAjena.effects.some(e=>e.getFlag('ecos-frontera','verbe')?.dotesAE),false,
-    'un personaje sin los requisitos no recibe el efecto pasivo');
+  const efectoAjeno=sangreAjena.effects.find(e=>e.getFlag('ecos-frontera','verbe')?.dotesAE);
+  assert.equal(efectoAjeno?.changes.some(c=>c.key.startsWith('system.tools.')),false,
+    'un personaje sin los requisitos no recibe las competencias de herramientas, aunque conserve otros efectos');
 });
