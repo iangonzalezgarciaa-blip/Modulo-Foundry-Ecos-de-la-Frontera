@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { validarPrerrequisitosFeats } from "./validate-feat-prerequisites.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const source = path.join(root, "data/dotes-dnd5e-originales.json");
@@ -99,6 +100,9 @@ function revisarCiclo(id, ruta = []) {
   estado.set(id, 2);
 }
 for (const feat of catalog.dotes ?? []) revisarCiclo(feat.id);
+for (const error of validarPrerrequisitosFeats(catalog.dotes ?? [])) {
+  if (!errors.includes(error)) errors.push(error);
+}
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exitCode = 1;
