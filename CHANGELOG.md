@@ -1,3 +1,10 @@
+## 3.92.50 — 2026-12-11
+
+- **Talento innato en trece ramas:** el Despertar registra un d20 por rama, incluso si está cerrada. Un 1 natural equivale a 0 y bloquea el progreso; las fichas anteriores se migran a 10/20 sin repetir tiradas ni alterar compras.
+- **Entrenamiento adaptado:** el talento ajusta días y CD al abrir ramas, aprender técnicas y subir rangos. La validación impide completar progreso de una rama cuyo talento sea 0.
+- **Técnicas de Cuerpo:** cada técnica usa Fuerza, Destreza o Constitución según su ejecución; Aguantar conserva la excepción del mayor entre Fuerza y Destreza. La ficha explica el atributo utilizado.
+- **Panel del jugador:** muestra las trece puntuaciones y un recordatorio de términos del módulo, sin añadir rasgos ni lore no documentados a Ningyo u otros linajes.
+
 ## 3.92.49 — 2026-12-11
 
 - Actualización automática de Ecos desde main (3c155b4): Merge pull request #118 from iangonzalezgarciaa-blip/integration/varro-artisan-tools-main-3.92.48-2026-12-11. Consulta los commits incluidos para el detalle de los cambios.
