@@ -14,9 +14,17 @@ const HERRAMIENTAS_ARTESANO = [
   'cook', 'glassblower', 'jeweler', 'leatherworker', 'mason', 'painter',
   'potter', 'smith', 'tinker', 'weaver', 'woodcarver'
 ];
-const efectoEscalon = (id, nombre) => id === 'varro' && nombre === 'Manos de aprendiz'
-  ? { efecto: { ae: HERRAMIENTAS_ARTESANO.map(h => [`system.tools.${h}.value`, 5, 1]) } }
-  : {};
+const efectoEscalon = (id, nombre) => {
+  if (id === 'varro' && nombre === 'Manos de aprendiz') {
+    return { efecto: { ae: HERRAMIENTAS_ARTESANO.map(h => [`system.tools.${h}.value`, 5, 1]) } };
+  }
+  // D&D 5e: la fórmula nativa hace que el vuelo siga la velocidad caminando actual.
+  // Upgrade (5) evita reducir una velocidad de vuelo mayor que provenga de otra fuente.
+  if (id === 'ashka' && nombre === 'Alas') {
+    return { efecto: { ae: [['system.attributes.movement.fly', 5, '@attributes.movement.walk']] } };
+  }
+  return {};
+};
 export function dotesDeLegado([id, alias, familia, subs, cosechado, marca, ramas, destino]) {
   const linajes = [id, ...subs], base = { cat: `legado-${id}`, mejora: [], legado: id, automatizacion: 'Beneficio de mesa: el DM lo confirma al concederla.' };
   // Nerys: la resistencia al frío es un pasivo claro; oír el hielo y saber si sostiene una carga
