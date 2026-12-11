@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { RAMAS_OCULTAS, ramasOcultasHTML } from '../scripts/verbe-ayuda.js';
 import { metrosAPies, aPiesTexto, piesAMetros, planEstudio, practicar, naturalezaPorDado, reservaPorCon, recuperacionLargaCon, diasParaLlenar,
-  gastoVerbe, economiaVerbe, esFamilia, familiaVisible, agregarReaccionesRango01, auditarTecnicasGrado01, aplicarTextosClaros01 } from '../scripts/verbe-327.js';
+  gastoVerbe, economiaVerbe, esFamilia, familiaVisible, agregarReaccionesRango01, auditarTecnicasGrado01, aplicarTextosClaros01,
+  aplicarTextosDotesVerbe, corregirTargetsUtilidadVerbe } from '../scripts/verbe-327.js';
 import { resetEnvironment } from './helpers/foundry.mjs';
 import { readCatalog } from '../tools/catalog.mjs';
 
@@ -120,7 +121,8 @@ test('la bienvenida explica cómo se abren las ramas ocultas y sus vías especia
 
 test('primera tanda de Novato: las aclaraciones llegan al catálogo sin alterar sus mecánicas', () => {
   const D = readCatalog();
-  const ids = ['forma-mano','forma-brillo','forma-sustitucion','forma-replica','forma-transformacion','forma-andar','forma-tres-puntas','fuego-brasa','fuego-soplo'];
+  const ids = ['forma-mano','forma-brillo','forma-sustitucion','forma-replica','forma-transformacion','forma-andar','forma-tres-puntas','fuego-brasa','fuego-soplo',
+    'fuego-aliento','fuego-humo','agua-chorro','agua-mano','agua-ola','agua-cortina','viento-filo','viento-paso','viento-palmada','viento-pies'];
   const originales = Object.fromEntries(ids.map(id => {
     const t = D.tecnicas.find(x => x.id === id);
     return [id, { g:t.g, trazos:t.trazos, costo:t.costo, item:structuredClone(t.item) }];
@@ -139,5 +141,39 @@ test('primera tanda de Novato: las aclaraciones llegan al catálogo sin alterar 
   assert.match(D.tecnicas.find(x=>x.id==='forma-replica').texto, /Foundry no crea la copia/i);
   assert.match(D.tecnicas.find(x=>x.id==='forma-andar').texto, /no modifica la elevación/i);
   assert.match(D.tecnicas.find(x=>x.id==='forma-tres-puntas').texto, /no distribuye esos impactos por separado/i);
+  assert.match(D.tecnicas.find(x=>x.id==='fuego-aliento').texto, /2d6 de fuego/i, 'la ficha no anuncia más daño que la actividad');
+  assert.match(D.tecnicas.find(x=>x.id==='fuego-aliento').texto, /daño periódico.*DM/i);
+  assert.match(D.tecnicas.find(x=>x.id==='fuego-humo').texto, /no crea humo.*por sí solo/i);
+  assert.match(D.tecnicas.find(x=>x.id==='agua-chorro').texto, /Empapado durante 1 asalto/i);
+  assert.match(D.tecnicas.find(x=>x.id==='agua-mano').texto, /no mueve el agua/i);
+  assert.match(D.tecnicas.find(x=>x.id==='agua-ola').texto, /no desplaza el token/i);
+  assert.match(D.tecnicas.find(x=>x.id==='agua-cortina').texto, /no aplica el \+3 a la CA.*automáticamente/i);
+  assert.match(D.tecnicas.find(x=>x.id==='viento-filo').texto, /media cobertura.*manualmente/i);
+  assert.match(D.tecnicas.find(x=>x.id==='viento-palmada').texto, /empujón.*mesa/i);
+  assert.match(D.tecnicas.find(x=>x.id==='viento-pies').texto, /10 minutos/i);
+  assert.doesNotMatch(D.tecnicas.find(x=>x.id==='viento-pies').texto, /hasta el final del turno/i);
   assert.equal(aplicarTextosClaros01(D).revisadas, 0, 'la aplicación repetida es idempotente');
+});
+
+test('3.92.18 · Aliento del Verbe III aclara que un modificador cero o negativo no resta curación', () => {
+  const original = structuredClone(readCatalog().dotes.find(d => d.id === 'innato-aliento-3'));
+  const dote = structuredClone(original);
+  const datos = { dotes: [dote] };
+  assert.deepEqual(aplicarTextosDotesVerbe(datos), { revisadas: 1 });
+  assert.match(dote.texto, /solo si es positivo/i);
+  assert.match(dote.texto, /si el modificador es 0 o negativo, añades 0/i);
+  const limpiar = d => { delete d.texto; delete d.textoJ; delete d.e; return d; };
+  assert.deepEqual(limpiar(structuredClone(dote)), limpiar(structuredClone(original)), 'solo cambia el texto visible');
+  assert.deepEqual(aplicarTextosDotesVerbe(datos), { revisadas: 0 }, 'es idempotente');
+});
+
+test('3.92.18 · Mano de agua no presenta una criatura como objetivo de su manipulación', () => {
+  const datos = readCatalog();
+  const t = datos.tecnicas.find(x => x.id === 'agua-mano');
+  assert.ok(t);
+  const antes = structuredClone(t.item.system.target);
+  assert.deepEqual(corregirTargetsUtilidadVerbe(datos), { revisadas: 1 });
+  assert.deepEqual(t.item.system.target.affects, { ...antes.affects, count: '', type: '', special: '' });
+  assert.equal(t.item.system.activities[Object.keys(t.item.system.activities)[0]].target.override, false);
+  assert.deepEqual(corregirTargetsUtilidadVerbe(datos), { revisadas: 0 }, 'es idempotente');
 });
