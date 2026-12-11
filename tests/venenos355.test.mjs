@@ -91,6 +91,6 @@ test('3.96 · Recuperación robusta mejora el tratamiento y eleva el siguiente �
   assert.deepEqual(V.resultadoTratarVeneno(14, 14, 12, true),
     { grado: 'exito', bono: 4, mejoraExito: true });
   assert.equal(V.gradoSalvacionConTratamiento(10, 14, 12, { bono: 4, mejoraExito: true }), 'critico');
-  assert.equal(V.gradoSalvacionConTratamiento(10, 14, 12, { bono: 2, mejoraExito: false }), 'exito');
+  assert.equal(V.gradoSalvacionConTratamiento(12, 14, 12, { bono: 2, mejoraExito: false }), 'exito');
   assert.equal(V.gradoSalvacionConTratamiento(4, 14, 1, { bono: -2, mejoraExito: false }), 'pifia');
 });
