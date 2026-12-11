@@ -96,6 +96,24 @@ test('Dos hilos permite dos concentraciones con una menor y bloquea dos altas o 
   assert.equal(validarConcentraciones({existentes:[{id:'a',grado:7}],grado:5,nivel:17,doble:true}).ok,true);
   assert.equal(validarConcentraciones({existentes:[{id:'a',grado:1},{id:'b',grado:2}],grado:1,nivel:20,doble:true}).ok,false);
 });
+test('Un latido antes solo está activo con el linaje admitido, fuerza, nivel y Marca de Orun',()=>{
+  const dotes=['legado-orun-marca','legado-orun-3-1'];
+  const orun=actor(3,{linaje:'orun',fuerza:'debil',dotes:[...todas,...dotes]});
+  assert.ok(V.dotesActivas(orun).includes('legado-orun-3-1'),'Orun con sangre Débil, nivel 3 y Marca activa la ventaja');
+  const orbita=actor(3,{linaje:'orbe',fuerza:'debil',dotes:[...todas,...dotes]});
+  assert.ok(V.dotesActivas(orbita).includes('legado-orun-3-1'),'el sublinaje admitido también recibe el legado');
+  V.estado(orun).linaje='ikkra';
+  assert.equal(V.dotesActivas(orun).includes('legado-orun-3-1'),false,'cambiar a otra sangre desactiva la ventaja');
+  V.estado(orun).linaje='orun';
+  V.estado(orun).fuerza='rastro';
+  assert.equal(V.dotesActivas(orun).includes('legado-orun-3-1'),false,'Rastro no cumple la fuerza Débil mínima');
+  V.estado(orun).fuerza='debil';
+  V.estado(orun).dotes=V.estado(orun).dotes.filter(id=>id!=='legado-orun-marca');
+  assert.equal(V.dotesActivas(orun).includes('legado-orun-3-1'),false,'sin la Marca no se cumple el prerrequisito de rama');
+  const nivelBajo=actor(2,{linaje:'orun',fuerza:'debil',dotes:[...todas,...dotes]});
+  assert.equal(V.dotesActivas(nivelBajo).includes('legado-orun-3-1'),false,'no se activa antes del nivel 3');
+});
+
 test('Dos océanos permite una segunda concentración de grado alto solo si ambas técnicas son de Agua',()=>{
   assert.match(dote('legado-thalos-1-3').automatizacion,/^Automática:/,'la dote hereditaria debe estar registrada como efecto automatizado');
   const agua=[{id:'efecto-agua',grado:9,nat:'agua'}];
