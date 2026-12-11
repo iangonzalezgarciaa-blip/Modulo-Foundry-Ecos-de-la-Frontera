@@ -110,7 +110,7 @@ Alcance: **Maethra, Ikkra, Thalos e Ignis** (44 dones: cuatro Marcas, doce benef
 
 ### Thalos · 11/11, con 5 excepciones de runtime
 
-- **Pulmón de marea (automatización parcial):** el módulo concede velocidad de nado igual a la velocidad caminando mediante `@attributes.movement.walk` y Active Effect Upgrade (modo 5), por lo que no reduce una velocidad de nado superior de otra fuente. Respirar bajo el agua sigue siendo manual; no se añade una propiedad ficticia ni inmunidad a ahogamiento.
+- **Pulmón de marea (automatización parcial):** el módulo concede velocidad de nado igual a la velocidad caminando mediante `@attributes.movement.walk` y Active Effect Upgrade (modo 4), por lo que no reduce una velocidad de nado superior de otra fuente. Respirar bajo el agua sigue siendo manual; no se añade una propiedad ficticia ni inmunidad a ahogamiento.
 - **Marea que sube (lógica propia):** el runtime exige que el blanco ya tenga Empapado y que la técnica de Agua haga daño; entonces añade Grieta. No se activa si Empapado aparece después del impacto o si la técnica no causa daño.
 - **Cuerpo de agua (actividad propia):** Acción, 1 Descanso Corto, resistencia a contundente/perforante/cortante durante 1 asalto. La actividad propia y su recuperación están probadas; el paso por rendijas sigue siendo adjudicación espacial del DM.
 - **Dos océanos (lógica propia):** la excepción admite exactamente una Concentración anterior y ambas técnicas deben ser de Agua. No permite una tercera Concentración ni se aplica a otras naturalezas.
