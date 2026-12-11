@@ -1,3 +1,5 @@
+import { RAMAS_TALENTO, normalizarTalentos } from "./verbe-talento.js";
+
 /**
  * 3.31 · Explicaciones para el DM que no conoce el módulo (pedido del autor): cada desplegable del despertar y de la
  * pestaña DM dice qué es y qué significa la opción elegida para el jugador. Puro: solo textos, sin Foundry.
@@ -163,3 +165,22 @@ export const AYUDA_SECCION = {
   "Herramientas": "Atajos del DM: abrir un choque de técnicas, quitar el Verbe o revisar la ficha."
 };
 export const ayudaSeccionHTML = (titulo, esc = s => s) => AYUDA_SECCION[titulo] ? `<p class="ecos-ayuda-sec">${esc(AYUDA_SECCION[titulo])}</p>` : "";
+
+
+/** Aptitud innata de las trece ramas, incluidas las que todavía están cerradas. */
+export function talentosHTML(actual = {}, esc = s => s) {
+  const talentos = normalizarTalentos(actual);
+  const filas = Object.entries(RAMAS_TALENTO).map(([id, nombre]) => {
+    const valor = talentos[id];
+    const estado = valor === 0 ? "No puede progresar en esta rama"
+      : valor === 20 ? "Genio"
+      : valor >= 15 ? "Talento alto"
+      : valor <= 5 ? "Talento bajo"
+      : valor === 10 ? "Equilibrado" : "Talento favorable";
+    return `<li><span><b>${esc(nombre)}</b><small>${esc(estado)}</small></span><strong>${valor}/20</strong></li>`;
+  }).join("");
+  return `<section class="ev-bienvenida ev-talentos"><h3>Tu talento innato por rama</h3>
+    <p>Al despertar, tu maestro hizo una tirada de d20 por cada rama. Estos resultados miden tu facilidad natural para aprenderla; no indican cuáles están abiertas. Las ramas cerradas también recibieron su resultado. Un 1 natural se convierte en talento 0 y bloquea el progreso en esa rama.</p>
+    <ul class="ev-talentos-lista">${filas}</ul>
+    <p class="ecos-nota">10/20 es talento neutral. Un resultado alto reduce el tiempo y la CD del entrenamiento; un 20 es talento excepcional. El talento no sustituye los requisitos de maestro, etapa, linaje, ojo, pacto o dotes.</p></section>`;
+}
