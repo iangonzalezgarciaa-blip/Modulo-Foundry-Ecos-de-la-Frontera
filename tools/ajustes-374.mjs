@@ -58,7 +58,8 @@ export const COMO = {
 // Cada pasivo parcial enumera exactamente qué parte sí automatiza y qué parte sigue en mesa.
 const PARCIALES = {
   'legado-nerys-marca': COMO.parcial,
-  'legado-ashka-1-1': 'Automática parcial: el módulo suma 3 m (10 ft en fichas configuradas en pies) a tu velocidad caminando. Evitar el ataque de oportunidad de una criatura a la que atacaste este turno sigue siendo una facultad de mesa.'
+  'legado-ashka-1-1': 'Automática parcial: el módulo suma 3 m (10 ft en fichas configuradas en pies) a tu velocidad caminando. Evitar el ataque de oportunidad de una criatura a la que atacaste este turno sigue siendo una facultad de mesa.',
+  'legado-thalos-marca': 'Automática parcial: el módulo te concede velocidad de nado igual a tu velocidad caminando mediante la fórmula dinámica de D&D 5e, sin reducir un nado superior de otra fuente. Respirar bajo el agua sigue siendo una facultad manual en esta versión.'
 };
 const codigo = readdirSync('scripts').filter(f => f.endsWith('.js')).map(f => readFileSync(`scripts/${f}`, 'utf8')).join('\n');
 const enCodigo = id => codigo.includes(`"${id}"`) || codigo.includes(`'${id}'`);
