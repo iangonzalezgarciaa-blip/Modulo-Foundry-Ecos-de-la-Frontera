@@ -1,3 +1,6 @@
+## 3.92.46 — 2026-12-11
+
+- Actualización automática de Ecos desde main (4d54016): fix(kekkei): alinear tienda y vistazo con herencias compartidas. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.45 — 2026-12-11
 
 - Actualización automática de Ecos desde main (4864afb): fix: fijar automáticamente el objetivo al inicio del turno. Consulta los commits incluidos para el detalle de los cambios.

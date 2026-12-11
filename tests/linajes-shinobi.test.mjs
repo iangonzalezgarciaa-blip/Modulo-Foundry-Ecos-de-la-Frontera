@@ -230,3 +230,38 @@ test("las 19 técnicas de Mokuton conservan ambos accesos hereditarios, costes, 
   assert.deepEqual(corona.acceso.modos, ["sabio", "mil-brazos"], "corona: exige el modo sabio y el avatar activo");
   assert.equal(corona.familiaUso, "remate-sabio");
 });
+
+
+test("la tienda muestra una técnica compartida por Varro y Shikotsumyaku sin aceptar una sangre ajena", () => {
+  const tecnicaOsea = {
+    req: "Hueso vivo",
+    acceso: { herencias: ["Hueso vivo", "Shikotsumyaku"] }
+  };
+  assert.equal(tecnicaSanguineaVisible(tecnicaOsea, "Varro", ["Shikotsumyaku"]), true);
+  assert.equal(tecnicaSanguineaVisible(tecnicaOsea, "Hueso vivo", ["Shikotsumyaku"]), true);
+  assert.equal(tecnicaSanguineaVisible(tecnicaOsea, "Sangre Antigua"), false);
+});
+
+test("una herencia genérica permite ver técnicas sin requisito hereditario específico", () => {
+  const generica = { req: "una herencia", acceso: {} };
+  assert.equal(tecnicaSanguineaVisible(generica, "Senju"), true);
+  assert.equal(tecnicaSanguineaVisible(generica, null), false);
+
+  const especifica = { req: "una herencia", acceso: { herencia: "Savia en las venas" } };
+  assert.equal(tecnicaSanguineaVisible(especifica, "Senju"), false);
+  assert.equal(tecnicaSanguineaVisible(especifica, "Savia en las venas"), true);
+});
+
+test("el validador de uso y la lista de la tienda aceptan las mismas herencias compartidas", () => {
+  const meta = { acceso: { herencias: ["Hueso vivo", "Shikotsumyaku"] } };
+  const varro = { estado: {}, herencia: "Varro", aliasHerencias: ["Shikotsumyaku"] };
+  const kaguya = { estado: {}, herencia: "Hueso vivo", aliasHerencias: ["Shikotsumyaku"] };
+  const ajena = { estado: {}, herencia: "Sangre Antigua" };
+
+  assert.equal(tecnicaSanguineaVisible({ acceso: meta.acceso }, varro.herencia, varro.aliasHerencias), true);
+  assert.equal(accesoShinobi(meta, varro).ok, true);
+  assert.equal(tecnicaSanguineaVisible({ acceso: meta.acceso }, kaguya.herencia, kaguya.aliasHerencias), true);
+  assert.equal(accesoShinobi(meta, kaguya).ok, true);
+  assert.equal(tecnicaSanguineaVisible({ acceso: meta.acceso }, ajena.herencia), false);
+  assert.equal(accesoShinobi(meta, ajena).ok, false);
+});
