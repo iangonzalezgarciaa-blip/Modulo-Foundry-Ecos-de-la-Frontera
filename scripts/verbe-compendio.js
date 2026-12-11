@@ -73,7 +73,7 @@ export function compendioDMHTML(D) {
     return [`<strong>${esc(r.nombre)}</strong>`, ...grados.map(g => { const c = ts.filter(t => t.g === g).length; return c ? String(c) : "·"; }), `<strong>${ts.length}</strong>`];
   });
   const linaje = id => lista(D.linajes).find(l => l.id === id || l.id === String(id ?? "").replace(/-/g, ""));
-  const miradas = lista(D.miradas).map(m => [`<strong>${esc(m.nombre)}</strong>`, esc(m.real ?? ""), esc(linaje(m.linaje)?.real ?? linaje(m.linaje)?.nombre ?? "— (no viene de un dios)"), esc(lista(m.etapas).length)]);
+  const miradas = lista(D.miradas).map(m => [`<strong>${esc(m.nombre)}</strong>`, esc([m.real ?? "", ...(m.kekkeiGenkaiTags ?? []).map(x => `(${x})`)].filter(Boolean).join(" ")), esc(linaje(m.linaje)?.alias ?? linaje(m.linaje)?.nombre ?? "— (no viene de un dios)"), esc(lista(m.etapas).length)]);
   const sec = (titulo, nota, mapa, filas) => filas.length ? `<h3>${titulo} <small>(${filas.length})</small></h3><p>${nota}</p>${tabla(["Nombre", "Técnicas que abre"], filas.map(x => [esc(x.nombre ?? x.id), esc(mapa.get(x.id) ?? 0)]))}` : "";
   const dotesDM = lista(D.dotes).filter(d => d.requisitos?.dm);
   return `<section class="ecos-compendio-dm"><h1>Compendio del Verbe (solo DM)</h1>
