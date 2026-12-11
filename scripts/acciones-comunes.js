@@ -485,3 +485,6 @@ if (globalThis.Hooks) {
   Hooks.on("createToken", t => { if (t.actor) asegurarAccionesComunes(t.actor).catch(err => console.error(`${MOD} | acciones de cualquiera`, err)); });
   Hooks.on("dnd5e.preUseActivity", activity => validarTamanoEnUso(activity));
 }
+
+
+export { validarTamanoEnUso as _validarTamanoEnUsoParaPruebas };
