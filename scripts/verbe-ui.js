@@ -13,15 +13,19 @@ export function pasoInicial({ naturalezas = [], principal, tecnicas = 0, natOcul
 }
 
 export const ROLES_RAMA = {
-  umbral: ["door-open", "Marcas y espacio-tiempo", "Prepara anclas y mueve a tus aliados entre posiciones."],
-  vasija: ["dragon", "Huéspedes y bestias", "Coopera con una entidad vinculada y controla sus manifestaciones."],
   forma: ["wand-magic-sparkles", "Ataques y elementos", "Dale forma a tu energía y úsala a distancia."],
-  cuerpo: ["hand-fist", "Combate cercano", "Refuerza tu cuerpo, tus golpes y tu movimiento."],
   velo: ["masks-theater", "Engaño e ilusiones", "Confunde, distrae y cambia lo que otros perciben."],
-  sello: ["draw-polygon", "Protección y control", "Prepara marcas, barreras y restricciones."],
-  hilo: ["bezier-curve", "Herramientas y precisión", "Maneja hilos y mecanismos con tu energía."],
-  quietud: ["leaf", "Calma y entorno", "Trabaja con la energía del mundo que te rodea."],
-  rastro: ["compass", "Exploración y sentidos", "Encuentra señales y percibe lo que otros pasan por alto."]
+  cuerpo: ["hand-fist", "Combate cercano", "Refuerza tu cuerpo, tus golpes y tu movimiento."],
+  sello: ["draw-polygon", "Protección y control", "Prepara marcas, barreras, sellos y restricciones."],
+  hilo: ["bezier-curve", "Herramientas y precisión", "Maneja hilos, armas y mecanismos con tu energía."],
+  quietud: ["leaf", "Calma y entorno", "Coordina tu energía con el lugar y mantiene el equilibrio."],
+  rastro: ["compass", "Exploración y sentidos", "Encuentra señales y percibe lo que otros pasan por alto."],
+  umbral: ["door-open", "Marcas y espacio-tiempo", "Prepara anclas y mueve a tus aliados entre posiciones."],
+  mirada: ["eye", "Ojos y percepción", "Despierta facultades oculares para percibir, analizar y anticiparte."],
+  pacto: ["handshake", "Vínculos y acuerdos", "Establece un vínculo con un aliado y actúa mediante ese pacto."],
+  pulso: ["heart-pulse", "Vida y curación", "Siente, regula y restaura el pulso vital."],
+  sangre: ["droplet", "Herencia y linaje", "Canaliza los dones de tu herencia y la fuerza de tu sangre."],
+  vasija: ["dragon", "Huéspedes y bestias", "Coopera con una entidad vinculada y controla sus manifestaciones."]
 };
 
 export function progresoHTML(paso) {
