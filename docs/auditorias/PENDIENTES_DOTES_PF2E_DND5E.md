@@ -72,7 +72,7 @@ Además, la revisión estructural identificó 1.343 dotes con Rule Elements, 1.5
 
 El runtime ya contiene adaptaciones selectivas para modificadores de habilidades, Notes, Improvisación no entrenada, curación rápida, ataques simples, bonificadores y defensas de daño estáticas, e incrementos DamageDice con límites documentados. Cada una tiene exclusiones explícitas y pruebas sintéticas. Que una parte de una dote se automatice no certifica el resto de su descripción ni su equilibrio.
 
-**Pendiente para la revisión íntegra:** contrastar cada descripción y `reglasFuente` del JSON local `Data/ecos-pf2e/dotes-dnd5e.json`. Ese archivo contiene texto de origen de los packs instalados y no se publica en este repositorio; el snapshot de auditoría público contiene metadatos y alertas, no las descripciones completas. No se debe declarar cerrada la revisión individual hasta disponer de ese contenido y comprobar el resultado del importador en Foundry.
+**Pendiente para la revisión íntegra:** contrastar individualmente cada descripción y regla fuente usando `docs/auditorias/pf2e-dotes-fuente.json`, el catálogo de investigación versionado en GitHub y actualizado diariamente mediante Actions. Este recurso sustituye la dependencia del JSON local `Data/ecos-pf2e/dotes-dnd5e.json`; no contiene el catálogo jugable D&D ni autoriza copiar textos/IDs fuente. No se debe declarar cerrada la revisión individual hasta contrastar requisitos, efecto completo y resultado del importador en Foundry.
 
 
 ## Actualización de cobertura · 11-12-2026 · rama de auditoría de feats
