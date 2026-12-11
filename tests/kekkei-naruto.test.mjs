@@ -153,19 +153,64 @@ test('reutiliza también Carmesí, Brasa, Cristal, Humo, Detonación, Magnetismo
   }
 });
 
-test('Varro mantiene su linaje y técnicas óseas; Shikotsumyaku se añade como requisito compatible',()=>{
-  assert.ok(linaje('varro'));
-  assert.match(linaje('varro').alias,/Shikotsumyaku/);
-  for(const id of ['sangre-varro-sauce','sangre-varro-camelia','sangre-varro-alerce','sangre-varro-clematide']){
+test('Varro y Shikotsumyaku comparten las cuatro técnicas óseas sin fusionar sus linajes',()=>{
+  const varro=linaje('varro'), huesoVivo=linaje('kg-kaguya');
+  assert.ok(varro);
+  assert.match(varro.alias,/Shikotsumyaku/);
+  assert.ok(varro.aliasHerencias.includes('Shikotsumyaku'));
+  assert.ok(huesoVivo.kekkeiGenkaiTags.includes('Shikotsumyaku'));
+  assert.ok(huesoVivo.aliasHerencias.includes('Hueso vivo'));
+  assert.ok(huesoVivo.aliasHerencias.includes('Shikotsumyaku'));
+  assert.equal(KEKKEI_GENKAI.find(x=>x.id==='shikotsumyaku').lineageId,'kg-kaguya');
+  assert.equal(KEKKEI_GENKAI.find(x=>x.id==='shikotsumyaku').relatedLineageId,'varro');
+
+  const IDs=['sangre-varro-sauce','sangre-varro-camelia','sangre-varro-alerce','sangre-varro-clematide'];
+  const esperadas={
+    'sangre-varro-sauce':['attack',0],
+    'sangre-varro-camelia':['utility',1],
+    'sangre-varro-alerce':['utility',1],
+    'sangre-varro-clematide':['save',1]
+  };
+  for(const id of IDs){
     const t=tecnica(id);
     assert.ok(t,id+' no existe');
-    const a=t.item.flags['ecos-frontera'].verbe.acceso;
-    assert.ok(a.herencia==='Shikotsumyaku'||(a.herencias??[]).includes('Shikotsumyaku'),id+' no reconoce Shikotsumyaku');
-    assert.ok(tecnicaSanguineaVisible(t,'Varro',['Shikotsumyaku']),id+' no es visible para Varro mediante su alias');
-    assert.ok(t.id.startsWith('sangre-varro-'),id+' perdió su identidad de Varro');
+    const meta=t.item.flags['ecos-frontera'].verbe;
+    const a=meta.acceso;
+    assert.ok(a.herencias.includes('Hueso vivo'),id+' no reconoce la etiqueta de hueso');
+    assert.ok(a.herencias.includes('Shikotsumyaku'),id+' no reconoce Shikotsumyaku');
+    assert.ok(tecnicaSanguineaVisible(t,'Varro',['Shikotsumyaku']),id+' no es visible para Varro');
+    assert.ok(tecnicaSanguineaVisible(t,'Shikotsumyaku',['Hueso vivo']),id+' no es visible para la Genkai');
+    assert.ok(t.id.startsWith('sangre-varro-'),id+' perdió su identidad original de Varro');
+    assert.equal(t.costo,D.costo[t.g],id+' coste de Verbe por grado');
+    assert.equal(t.trazos,Math.max(1,t.g)+(t.rara?1:0),id+' coste de aprendizaje');
+    assert.equal(Object.values(t.item.system.activities).length,1,id+' actividad nativa única');
+    const [tipo,efectos]=esperadas[id];
+    assert.equal(Object.values(t.item.system.activities)[0].type,tipo,id+' tipo de actividad Foundry');
+    assert.equal(t.item.effects.length,efectos,id+' efectos declarados');
+    assert.equal(accesoShinobi(meta,{estado:{},herencia:varro.req,aliasHerencias:varro.aliasHerencias}).ok,true,id+' el validador autoriza Varro');
+    assert.equal(accesoShinobi(meta,{estado:{},herencia:huesoVivo.req,aliasHerencias:huesoVivo.aliasHerencias}).ok,true,id+' el validador autoriza Shikotsumyaku');
+    assert.equal(accesoShinobi(meta,{estado:{},herencia:'Sangre Antigua'}).ok,false,id+' bloquea una sangre ajena');
   }
-  assert.ok(linaje('kg-kaguya').kekkeiGenkaiTags.includes('Shikotsumyaku'));
-  assert.ok(linaje('kg-kaguya').aliasHerencias.includes('Hueso vivo'));
+
+  const sauce=tecnica('sangre-varro-sauce');
+  const sauceAct=Object.values(sauce.item.system.activities)[0];
+  assert.ok(sauceAct.damage.parts[0].types.includes('piercing'),'sauce: daño perforante nativo');
+  assert.equal(sauce.item.system.range.value,1.5);
+
+  const camelia=tecnica('sangre-varro-camelia');
+  assert.ok(camelia.item.system.properties.includes('concentration'),'camelia: concentración');
+  assert.ok(camelia.item.effects.some(e=>e.changes?.some(x=>x.key==='system.bonuses.mwak.damage'&&x.value==='1d4[piercing]')),'camelia: bonificación perforante');
+
+  const alerce=tecnica('sangre-varro-alerce');
+  assert.ok(alerce.item.system.properties.includes('concentration'),'alerce: concentración');
+  assert.ok(alerce.item.effects.some(e=>e.changes?.some(x=>x.key==='system.attributes.ac.bonus'&&Number(x.value)===2)),'alerce: +2 CA');
+
+  const clematide=tecnica('sangre-varro-clematide');
+  const clematideAct=Object.values(clematide.item.system.activities)[0];
+  assert.deepEqual(clematideAct.save.ability,['str'],'clematide: salvación de FUE');
+  assert.ok(clematide.item.effects.some(e=>e.statuses?.includes('restrained')),'clematide: Apresado');
+  assert.equal(clematide.item.system.range.value,9);
+  assert.match(clematide.item.system.description.value,/Repite FUE cada turno/);
 });
 
 test('Hōzuki permanece relacionado y no se duplica como una 33.ª Genkai; Hiden y Mōra quedan separados',()=>{
