@@ -45,6 +45,24 @@ export function validateCatalog(D) {
       for (const ef of a.effects ?? []) if (!t.item.effects?.some(e => e._id === ef._id)) errors.push(`${t.id}: referencia a efecto inexistente`);
     }
   }
+  // Los recursos de carga temporales deben tener productor y consumidor.
+  // Así evitamos capacidades que anuncien una absorción sin forma de gastarla,
+  // o descargas que puedan ejecutarse sin generar antes su carga.
+  const cargasGeneradas = new Set(), cargasConsumidas = new Set();
+  for (const t of D.tecnicas) {
+    const meta = t.item?.flags?.["ecos-frontera"]?.verbe ?? {};
+    for (const [campo,conjunto] of [["cargaAbsorbida",cargasGeneradas],["consumirCarga",cargasConsumidas]]) {
+      const id = meta[campo];
+      if (id === undefined) continue;
+      if (typeof id !== "string" || !id.trim()) errors.push(`${t.id}: ${campo} inválida`);
+      else conjunto.add(id);
+    }
+  }
+  for (const id of cargasConsumidas) if (!cargasGeneradas.has(id))
+    errors.push(`Carga absorbida sin técnica productora: ${id}`);
+  for (const id of cargasGeneradas) if (!cargasConsumidas.has(id))
+    errors.push(`Carga absorbida sin técnica consumidora: ${id}`);
+
   const dotes = new Set();
   const ramasDote = new Set(D.ramas.map(r => r.id));
   const naturalezasDote = new Set((D.naturalezas ?? []).map(n => n.id));
