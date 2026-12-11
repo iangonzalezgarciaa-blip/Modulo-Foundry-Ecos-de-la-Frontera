@@ -37,7 +37,7 @@ export const KEKKEI_GENKAI = [
   e("sakonu","Sakon and Ukon's Kekkei Genkai","corporal","manga/anime","Gemelos de la misma carne","Gemelos de la misma carne",{lineageId:"gemela",existingLineage:true,links:["sangre-gemelo-fusion"]}),
   e("shakuton","Scorch Release · Shakuton","naturaleza","manga/anime","Calor seco","Calor seco",{lineageId:"calorseco",existingLineage:true,naturalezas:null,compositionStatus:"no confirmada",links:["sangre-calor-esferas"]}),
   e("senrigan","Senrigan","dojutsu/percepción","manga Boruto","Ojo de la visión distante","Senrigan",{lineageId:"kg-senrigan",eyeId:"senrigan",newLineage:true,links:[]}),
-  e("sharingan","Sharingan","dojutsu","manga/anime","Ojo que registra","Sharingan",{lineageId:"aster",eyeId:"aster",existingLineage:true,sinHerencia:true,links:["mirada-aster-copiar","mirada-aster-luna","mirada-aster-llama-negra","mirada-aster-forma-llama","mirada-aster-voluntad","mirada-aster-izanagi","mirada-aster-izanami","mirada-aster-costillas","mirada-aster-guerrero","mirada-aster-armadura","mirada-aster-perfecto","mirada-aster-magatama","mirada-aster-arco","mirada-aster-indra"]}),
+  e("sharingan","Sharingan","dojutsu","manga/anime","Ojo que registra","Sharingan",{lineageId:"aster",eyeId:"aster",existingLineage:true,sinHerencia:true,links:["mirada-aster-abrir","mirada-aster-copiar","mirada-aster-luna","mirada-aster-llama-negra","mirada-aster-forma-llama","mirada-aster-voluntad","mirada-aster-izanagi","mirada-aster-izanami","mirada-aster-costillas","mirada-aster-guerrero","mirada-aster-armadura","mirada-aster-perfecto","mirada-aster-magatama","mirada-aster-arco","mirada-aster-indra"]}),
   e("shikotsumyaku","Shikotsumyaku","corporal/esquelético","manga/anime","Hueso vivo","Shikotsumyaku",{lineageId:"kg-kaguya",newLineage:true,relatedLineageId:"varro",links:["sangre-varro-sauce","sangre-varro-camelia","sangre-varro-alerce","sangre-varro-clematide"]}),
   e("koton","Steel Release · Kōton","naturaleza/corporal","película/novela/videojuego","Acero","Acero (Kōton)",{lineageId:"kg-koton",newLineage:true,naturalezas:null,links:[]}),
   e("ranton","Storm Release · Ranton","naturaleza","manga/anime","Tormenta","Tormenta (Ranton)",{lineageId:"kg-ranton",newLineage:true,naturalezas:["agua","rayo"],links:[]}),
@@ -231,7 +231,7 @@ export function vincularKekkeiTecnicas(D){
     metaPrisma.kekkeiTota="Dust Release · Jinton (塵遁)";
   }
   for(const [id,eyeId] of [
-    ["kg-sharingan-abrir","aster"],["kg-byakugan-abrir","ikkra"],
+    ["mirada-aster-abrir","aster"],["mirada-ikkra-abrir","ikkra"],
     ["kg-jogan-abrir","jogan"],["kg-kokugan-abrir","kokugan"],["kg-senrigan-abrir","senrigan"]
   ]){
     const t=D.tecnicas.find(x=>x.id===id),meta=t?.item?.flags?.["ecos-frontera"]?.verbe;
@@ -263,8 +263,6 @@ const h=(id,nombre,canonical,g,tipo,texto,o={})=>{
 };
 const m=(id,nombre,canonical,g,tipo,texto,o={})=>eye(id,nombre,canonical,23,g,tipo,texto,o);
 export const TECNICAS_KEKKEI = [
-  m("kg-sharingan-abrir","Abrir el Sharingan","Sharingan",0,"utility","Abres el ojo de registro y análisis durante un minuto; la apertura no concede por sí sola copias ni facultades avanzadas.",{t:"AA",alcance:0,duracion:60,incl:true,acceso:{ojo:{id:"aster",etapa:1}},limite:"Las técnicas de copia y predicción se aprenden aparte. Mangekyō y su desgaste exigen etapa e hito propios."}),
-  m("kg-byakugan-abrir","Abrir el Byakugan","Byakugan",0,"utility","Abres el ojo de los canales durante un minuto para percibir el flujo de chakra y los puntos de presión.",{t:"AA",alcance:0,duracion:60,incl:true,acceso:{ojo:{id:"ikkra",etapa:1}},limite:"No concede automáticamente técnicas de palma, visión remota extrema ni Tenseigan; cada facultad requiere aprendizaje y etapa."}),
   m("kg-jogan-abrir","Abrir el Jōgan","Jōgan",0,"utility","Despiertas el Jōgan y percibes señales del flujo de chakra y de alteraciones espaciales durante un minuto.",{t:"AA",alcance:0,duracion:60,incl:true,acceso:{ojo:{id:"jogan",etapa:1}},limite:"Abrirlo no revela automáticamente portales, seres invisibles ni información fuera de tu percepción. Las facultades concretas se aprenden aparte."}),
   m("kg-kokugan-abrir","Abrir el Kokugan","Kokugan",0,"utility","Despiertas el Kokugan durante un minuto y reconoces el espacio que puede afectar Sukunahikona.",{t:"AA",alcance:0,duracion:60,incl:true,acceso:{ojo:{id:"kokugan",etapa:1}},limite:"Abrirlo no concede Sukunahikona ni Daikokuten automáticamente; ambas facultades requieren aprendizaje y sus propios hitos."}),
   m("kg-senrigan-abrir","Abrir el Senrigan","Senrigan",0,"utility","Despiertas el Senrigan durante un minuto y preparas la percepción remota de escenas.",{t:"AA",alcance:0,duracion:60,incl:true,acceso:{ojo:{id:"senrigan",etapa:1}},limite:"La apertura no revela escenas por sí sola. La observación presente y la lectura del pasado se aprenden como facultades independientes."}),
