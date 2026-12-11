@@ -300,7 +300,11 @@ function validarTamanoEnUso(activity) {
   const objetivo = objetivos[0]?.actor;
   if (!objetivo || objetivoCumpleTamanoManiobra(activity.actor, objetivo, accion.id)) return;
   const limite = limiteCategoriasTamanoManiobra(activity.actor);
-  ui.notifications.warn(`No puedes usar ${accion.nombre} contra una criatura de ese tamaño. Luchador titánico permite hasta ${limite} categoría(s) mayor(es) con tu Atletismo actual.`);
+  const cantidad = limite === 1 ? "una categoría" : limite === 2 ? "dos categorías" : "tres categorías";
+  const motivo = limite > 1
+    ? `Luchador titánico permite hasta ${cantidad} mayor(es) con tu Atletismo actual.`
+    : "Sin Luchador titánico y Atletismo entrenado, el límite base es una categoría de tamaño mayor.";
+  ui.notifications.warn(`No puedes usar ${accion.nombre} contra una criatura de ese tamaño. ${motivo}`);
   return false;
 }
 
