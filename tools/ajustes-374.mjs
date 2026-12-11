@@ -66,7 +66,7 @@ const base = a => String(a ?? '').replace(/\s*Equivale a «[^»]*» de D&D\.\s*$
 let dotes = 0;
 for (const d of D.dotes) {
   const actual = base(d.automatizacion);
-  if (d.automatizacion && !VAGAS.includes(actual) && !Object.values(COMO).includes(actual)) continue;
+  if (d.automatizacion && !VAGAS.includes(actual) && !Object.values(COMO).includes(actual) && !Object.values(PARCIALES).includes(actual)) continue;
   const tipo = d.poder ? 'poder' : d.efecto?.parcial ? 'parcial' : (d.efecto && Object.keys(d.efecto).length) || enCodigo(d.id) ? 'auto' : 'mesa';
   const descripcion = tipo === 'parcial' ? (PARCIALES[d.id] ?? COMO.parcial) : COMO[tipo];
   const nueva = `${descripcion}${d.dnd ? ` Equivale a «${d.dnd}» de D&D.` : ''}`;
