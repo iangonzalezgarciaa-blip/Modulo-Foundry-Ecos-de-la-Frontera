@@ -215,9 +215,13 @@ export function actorEncumbrado(actor) {
   return Number.isFinite(valor) && Number.isFinite(maximo) && maximo > 0 && valor > maximo;
 }
 
-/** Esquiva ágil exige dote, no estar encumbered y conservar la capacidad de reaccionar. */
+/** Desvío instintivo aplica reglas D&D; el feat heredado conserva sus restricciones anteriores. */
 export function puedeEsquivaAgil(actor, turno = null) {
   if (!tieneDotePF2e(actor, ID_ESQUIVA_AGIL_PF2E)) return false;
+  const tieneDesvioOriginal = itemsDe(actor).some(item =>
+    item?.type === "feat" && item.flags?.[MOD]?.doteOriginal?.id === ID_DESVIO_INSTINTIVO
+  );
+  if (!tieneDesvioOriginal && actorEncumbrado(actor)) return false;
   const estados = actor?.statuses;
   if (["surprised", "acechado", "incapacitated", "unconscious", "stunned", "paralyzed"]
     .some(estado => estados?.has?.(estado))) return false;
