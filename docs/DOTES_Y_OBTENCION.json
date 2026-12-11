@@ -5472,7 +5472,7 @@
         ],
         "fuerzaMin": "plena"
       },
-      "automatizacion": "En la mesa: el módulo no lo puede ver solo. Cuando se cumpla lo que dice, avísale al DM y él lo aplica."
+      "automatizacion": "Automática: el módulo la aplica sola en tu hoja, en tus tiradas o al usar tus técnicas; no tienes que hacer nada."
     },
     {
       "id": "legado-ashka-destino",
@@ -5532,7 +5532,7 @@
         ],
         "fuerzaMin": "debil"
       },
-      "automatizacion": "En la mesa: el módulo no lo puede ver solo. Cuando se cumpla lo que dice, avísale al DM y él lo aplica."
+      "automatizacion": "Automática: el módulo la aplica sola en tu hoja, en tus tiradas o al usar tus técnicas; no tienes que hacer nada."
     },
     {
       "id": "legado-varro-1-2",
