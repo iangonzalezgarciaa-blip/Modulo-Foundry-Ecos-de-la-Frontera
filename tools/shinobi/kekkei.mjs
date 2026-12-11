@@ -13,6 +13,38 @@ export const RANGOS_KEKKEI_ECOS = Object.freeze([
 ]);
 
 const e=(id,canon,tipo,medio,etiqueta,herencia,extra={})=>({id,canon,tipo,medio,etiqueta,herencia,...extra});
+
+const REFERENCIAS_LINAJE_DM = Object.freeze({
+  "kg-futton":"Mei Terumī (Ebullición)",
+  "ikkra":"Clan Hyūga (Hinata/Neji) · Toneri Ōtsutsuki (Tenseigan)",
+  "cristal":"Guren (Cristal vivo, anime)",
+  "kg-meiton":"Hiruko (Oscuridad, película)",
+  "detonacion":"Gari (Explosión; no arcilla de Deidara)",
+  "humo":"Clan Iburi (Yukimi)",
+  "kg-hyoton":"Clan Yuki (Haku)",
+  "kg-jogan":"Boruto Uzumaki",
+  "mutable":"Clan de Jūgo (Jūgo)",
+  "carmesi":"Clan Chinoike (Chino)",
+  "kg-kokugan":"Isshiki Ōtsutsuki / Kawaki",
+  "onirica":"Clan Kurama (Yakumo)",
+  "kg-yoton":"Mei Terumī / Rōshi / Kurotsuchi",
+  "magnetica":"Tercer Kazekage / Rasa / Toroi",
+  "aster":"Clan Uchiha (Itachi/Sasuke/Shisui)",
+  "kg-deiton":"Novela · usuario individual no confirmado",
+  "brasa":"Ranmaru (anime)",
+  "kg-rinha":"Clan Rinha (videojuego)",
+  "orbe":"Hagoromo · Nagato/Madara/Sasuke",
+  "kg-ryuzetsu":"Ryūzetsu (Prisión de sangre)",
+  "gemela":"Sakon y Ukon",
+  "calorseco":"Pakura (Quemar)",
+  "kg-senrigan":"Eida",
+  "kg-kaguya":"Clan Kaguya (Kimimaro)",
+  "kg-koton":"Hiruko (Acero, película)",
+  "kg-ranton":"Darui (Tormenta)",
+  "kg-swift":"Hiruko (Velocidad, película)",
+  "kg-taifuton":"Anime · usuario individual no confirmado",
+  "senju":"Clan Senju (Hashirama)"
+});
 export const KEKKEI_GENKAI = [
   e("futton","Boil Release · Futton","naturaleza","manga/anime","Ebullición","Ebullición (Futton)",{naturalezas:["fuego","agua"],lineageId:"kg-futton",newLineage:true,links:[]}),
   e("byakugan","Byakugan","dojutsu","manga/anime","Ojo de vidrio","Byakugan",{lineageId:"ikkra",eyeId:"ikkra",existingLineage:true,sinHerencia:true,links:["mirada-ikkra-abrir","mirada-ikkra-lejos","mirada-ikkra-cortar"],stageNote:"Ojo heredado; no equivale a un trasplante."}),
@@ -86,6 +118,7 @@ function asegurarLinaje(D,datos){
   D.linajes??=[];
   const id=datos.lineageId;
   let l=D.linajes.find(x=>x.id===id);
+  if(REFERENCIAS_LINAJE_DM[id])l.referenciaDM=REFERENCIAS_LINAJE_DM[id];
   if(!l){
     l={id,nombre:datos.etiqueta,alias:datos.etiqueta,real:datos.canon,req:datos.herencia,herencia:datos.herencia,shinobi:true};
     D.linajes.push(l);
