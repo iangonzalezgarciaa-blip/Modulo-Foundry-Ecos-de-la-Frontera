@@ -18,11 +18,11 @@ test('las técnicas de clones existen y los cuerpos elementales pasan al sistema
 test('copias y Verbe por clon: límites por dotes y por la reserva', () => {
   const c = clonDe({ id: 'forma-clon-sombra' });
   assert.deepEqual(limitesClones(c, {}), { copias: 1, minimo: 2, descuento: 0 });
-  assert.deepEqual(limitesClones(c, { dotes: ['clon-economico', 'clon-multiple'], etapa: 2 }), { copias: 1, minimo: 1, descuento: 1 });
+  assert.deepEqual(limitesClones(c, { dotes: ['clon-economico', 'clon-cuerpo-firme', 'clon-canalizador', 'clon-multiple'], etapa: 2 }), { copias: 2, minimo: 1, descuento: 1 });
   assert.deepEqual(limitesClones(c, { dotes: ['clon-economico', 'clon-multiple'], etapa: 2, competencia: 3 }), { copias: 1, minimo: 1, descuento: 1 });
   assert.deepEqual(limitesClones(c, { dotes: ['clon-economico'], etapa: 5 }), { copias: 1, minimo: 2, descuento: 0 });
   assert.equal(limitesClones(c, { dotes: ['clon-legion'], competencia: 4, etapa: 5 }).copias, 3);
-  assert.equal(limitesClones(clonDe({ id: 'forma-clon-tierra' }), { dotes: ['clon-legion'], competencia: 4 }).copias, 1);
+  assert.equal(limitesClones(clonDe({ id: 'forma-clon-tierra' }), { dotes: ['clon-legion'], competencia: 4, etapa: 5 }).copias, 1);
   const masivos = clonDe({ id: 'forma-clones-masivos' });
   assert.equal(limitesClones(masivos, { etapa: 0 }).copias, 1);
   assert.equal(limitesClones(masivos, { etapa: 2, dotes: ['clon-multiple'] }).copias, 2);
@@ -127,4 +127,16 @@ test('clones verdaderos y creador comparten una Acción, una Acción adicional y
   assert.equal(estadoAccionesCompartidasClon(e, { combate: 'combate-b', ronda: 1 }).accion, false);
   assert.equal(estadoAccionesCompartidasClon(e, {}).accion, false);
   assert.equal(consumirAccionCompartidaClon(e, 'accion', 'clon-3').ok, false);
+});
+
+test('la progresión de sombra exige nivel, rango y toda la cadena previa', async () => {
+  const { progresionClon } = await import('../scripts/verbe-clones.js');
+  const dotes = ['clon-cuerpo-firme','clon-canalizador','clon-combatiente','clon-veterano','clon-verdadero','clon-trascendente'];
+  const full = (nivel, rango, owned) => progresionClon({ nivel, rango, dotes: owned, pgMax: 40, ca: 18, gradoMax: 11 });
+  assert.equal(full(20, 5, dotes).etapa, 6);
+  assert.equal(full(20, 5, dotes.slice(1)).etapa, 0, 'no salta Cuerpo de sombra');
+  assert.equal(full(20, 5, dotes.slice(0, 4)).etapa, 4, 'sin Clon verdadero no copia rasgos de clase');
+  assert.equal(full(17, 5, dotes).etapa, 4, 'no adelanta nivel 18');
+  assert.equal(full(20, 3, dotes).etapa, 4, 'no adelanta rango Legendario');
+  assert.equal(full(12, 3, dotes).etapa, 1);
 });
