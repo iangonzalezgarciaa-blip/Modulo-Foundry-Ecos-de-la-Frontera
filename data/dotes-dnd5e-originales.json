@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 4,
+  "version": 5,
   "sistema": "dnd5e",
   "titulo": "Dotes originales para D&D 5.ª edición",
-  "etapa": 4,
+  "etapa": 5,
   "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego.",
   "dotes": [
     {
@@ -3953,6 +3953,71 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "aptitud-polivalente",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "tratamiento-coordinado",
+      "nombre": "Tratamiento coordinado",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "med",
+            "rango": 2
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Pericia en Medicina.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "tratamiento-heridas-campana",
+        "habilidad": "med",
+        "rangoCompetencia": 2,
+        "maxPacientes": 2,
+        "unaTiradaCompartida": true,
+        "comparaCDIndividual": true,
+        "progresoIndividual": true,
+        "excluye": [
+          "naturaleza",
+          "primeros-auxilios-tacticos"
+        ]
+      },
+      "descripcion": "<p>Tu formación médica te permite coordinar la atención de dos heridos durante el procedimiento de tratamiento de heridas de campaña. Cuando realizas una prueba de Sabiduría (Medicina) para tratar a un paciente, puedes incluir a un segundo paciente que también necesite tratamiento y no haya realizado su intento diario.</p><p>Realiza una sola prueba de Medicina y compara el mismo resultado por separado con la CD de cada paciente. El éxito, el intento diario y el avance de Herida No Tratada, Malherido y Secuelas se resuelven individualmente para cada uno. Debes tener Pericia en Medicina.</p><p>Este beneficio solo se aplica al tratamiento de heridas de campaña usando Medicina. No permite tratar a dos pacientes con Naturaleza mediante Herbolaria de campaña, ni modifica Primeros auxilios tácticos durante el combate.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000066",
+        "name": "Tratamiento coordinado",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Tu formación médica te permite coordinar la atención de dos heridos durante el procedimiento de tratamiento de heridas de campaña. Cuando realizas una prueba de Sabiduría (Medicina) para tratar a un paciente, puedes incluir a un segundo paciente que también necesite tratamiento y no haya realizado su intento diario.</p><p>Realiza una sola prueba de Medicina y compara el mismo resultado por separado con la CD de cada paciente. El éxito, el intento diario y el avance de Herida No Tratada, Malherido y Secuelas se resuelven individualmente para cada uno. Debes tener Pericia en Medicina.</p><p>Este beneficio solo se aplica al tratamiento de heridas de campaña usando Medicina. No permite tratar a dos pacientes con Naturaleza mediante Herbolaria de campaña, ni modifica Primeros auxilios tácticos durante el combate.</p>"
+          },
+          "requirements": "Pericia en Medicina.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "tratamiento-coordinado",
               "version": 1
             }
           }
