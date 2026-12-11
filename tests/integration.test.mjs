@@ -297,6 +297,17 @@ test('Frío que canta aplica resistencia al frío y la retira al perder la sangr
     'la resistencia hereditaria se retira cuando deja de cumplir el linaje');
 });
 
+test('Alas no concede vuelo antes del nivel 13, sangre Plena y los dos escalones previos', async () => {
+  const a = new MockActor(3, {
+    linaje: 'ashka', fuerza: 'debil',
+    dotes: ['legado-ashka-marca', 'legado-ashka-3-1']
+  });
+  assert.equal(V.dotesActivas(a).includes('legado-ashka-3-3'), false);
+  await V.asegurarAEDotes(a);
+  assert.equal(a.effects.some(e => e.getFlag('ecos-frontera', 'verbe')?.dotesAE), false,
+    'no se aplica velocidad de vuelo con solo el primer escalón de Aves');
+});
+
 test('Alas usa la velocidad de caminar dinámica tanto en dnd5e 5 como en dnd5e 6', async () => {
   const antigua = new MockActor(13, {
     linaje: 'ashka', fuerza: 'plena',
