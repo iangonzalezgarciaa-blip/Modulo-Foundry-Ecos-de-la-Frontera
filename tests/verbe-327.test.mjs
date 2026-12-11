@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import { RAMAS_OCULTAS, ramasOcultasHTML } from '../scripts/verbe-ayuda.js';
 import { metrosAPies, aPiesTexto, piesAMetros, planEstudio, practicar, naturalezaPorDado, reservaPorCon, recuperacionLargaCon, diasParaLlenar,
   gastoVerbe, economiaVerbe, esFamilia, familiaVisible, agregarReaccionesRango01, auditarTecnicasGrado01, aplicarTextosClaros01 , aplicarTextosDotesVerbe, corregirTargetsUtilidadVerbe, corregirDanoPozoVerbe } from '../scripts/verbe-327.js';
+import { golpeDeTexto } from '../scripts/verbe-327.js';
 import { resetEnvironment } from './helpers/foundry.mjs';
 import { readCatalog } from '../tools/catalog.mjs';
 
