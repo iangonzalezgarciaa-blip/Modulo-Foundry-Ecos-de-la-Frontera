@@ -23,6 +23,12 @@ const efectoEscalon = (id, nombre) => {
   if (id === 'ashka' && nombre === 'Alas') {
     return { efecto: { ae: [['system.attributes.movement.fly', 5, '@attributes.movement.walk']] } };
   }
+  // Paso del vendaval: automatiza solo el aumento medible de 3 m.
+  // La exención de ataque de oportunidad depende de a qué criatura atacó este turno,
+  // por lo que sigue manual y no se convierte en Desenganchado global.
+  if (id === 'ashka' && nombre === 'Paso del vendaval') {
+    return { efecto: { parcial: true, ae: [['system.attributes.movement.walk', 2, 3]] } };
+  }
   return {};
 };
 export function dotesDeLegado([id, alias, familia, subs, cosechado, marca, ramas, destino]) {
@@ -31,7 +37,10 @@ export function dotesDeLegado([id, alias, familia, subs, cosechado, marca, ramas
   // continúa siendo una facultad narrativa que el DM interpreta en la escena.
   const efectoMarca = id === 'nerys'
     ? { efecto: { parcial: true, ae: [['system.traits.dr.value', 2, 'cold']] } }
-    : {};
+    : id === 'thalos'
+      // El nado iguala la velocidad caminando; respirar bajo el agua sigue siendo facultad manual.
+      ? { efecto: { parcial: true, ae: [['system.attributes.movement.swim', 5, '@attributes.movement.walk']] } }
+      : {};
   const out = [{ ...base, ...efectoMarca, id: `legado-${id}-marca`, nombre: marca[0], texto: marca[1], trazos: 1, req: 'sangre Rastro o más de este legado; lo concede el DM',
     requisitos: { nivel: 1, ramas: {}, dotes: [], tecnicas: [], dm: true, linajes, fuerzaMin: 'rastro' }, escalon: 0 }];
   ramas.forEach(([rama, ...esc], r) => esc.forEach(([n, t], k) => out.push({ ...base, ...efectoEscalon(id, n), id: `legado-${id}-${r + 1}-${k + 1}`, nombre: n, texto: t, trazos: TRAZOS[k], rama,
