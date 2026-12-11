@@ -45,7 +45,7 @@ export const KEKKEI_GENKAI = [
   e("tensigan","Tenseigan","dojutsu · evolución de Byakugan","película/anime","Ojo del Alba Interior","Tenseigan",{lineageId:"ikkra",eyeId:"ikkra",existingLineage:true,sinHerencia:true,stageOnly:true,stage:4,links:[],stageNote:"Etapa avanzada del ojo Byakugan/Ikkra; exige hito del DM y no crea una segunda sangre."}),
   e("taifuton","Typhoon Release","naturaleza","anime","Tifón","Tifón (Typhoon Release)",{lineageId:"kg-taifuton",newLineage:true,naturalezas:null,links:[],uncertainty:"No se asigna una composición elemental que las fuentes no confirman."}),
   e("mokuton","Wood Release · Mokuton","naturaleza","manga/anime","Sangre Senju","Senju",{lineageId:"senju",existingLineage:true,naturalezas:["agua","tierra"],links:["sangre-senju-semilla","sangre-senju-muro-corteza","sangre-senju-raices-presa","sangre-senju-lianas","sangre-senju-bosque-profundo","madera-estacas","madera-casa","sello-madera-raices","madera-muro","sello-madera-prision","forma-clon-madera","sello-madera-dragon","sello-madera-bosque","quietud-modo-bosque","sello-madera-flores","hilo-madera-coloso","quietud-puertas-dios","quietud-mil-brazos","quietud-brazos-corona"]}),
-  e("yanaru","Yanaru's Kekkei Genkai","comunicación mental","videojuego","Enlace de los clones","Kekkei Genkai de Yanaru",{lineageId:"kg-yanaru",newLineage:true,links:[]})
+  e("yanaru","Yanaru's Kekkei Genkai","comunicación mental","videojuego","Enlace de los clones","Kekkei Genkai de Yanaru",{lineageId:"kg-yanaru",newLineage:true,links:["kg-yanaru-enlace"]})
 ];
 
 export const KEKKEI_TOTA = [
