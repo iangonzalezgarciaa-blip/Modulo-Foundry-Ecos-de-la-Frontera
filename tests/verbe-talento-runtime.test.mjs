@@ -1,0 +1,60 @@
+import test, { beforeEach } from "node:test";
+import assert from "node:assert/strict";
+import { MockActor, resetEnvironment } from "./helpers/foundry.mjs";
+import { readCatalog } from "../tools/catalog.mjs";
+import * as V from "../scripts/verbe.js";
+import { normalizarTalentos, caracteristicaTecnicaCuerpo } from "../scripts/verbe-talento.js";
+
+const D = readCatalog();
+const tec = id => D.tecnicas.find(x => x.id === id);
+beforeEach(() => { resetEnvironment(); V.usarDatos(D, "activo"); });
+
+test("el talento cero bloquea técnicas y rangos, también en ramas hereditarias", async () => {
+  const talentos = normalizarTalentos({ forma: 10, cuerpo: 0, sangre: 0, pulso: 0 });
+  const a = new MockActor(20, {
+    etapa: 4, principal: "forma", ordenRamas: ["forma", "cuerpo"],
+    rangos: { forma: 5, cuerpo: 1, sangre: 1, pulso: 1 }, talentos
+  });
+
+  const cuerpo = V.requisitos(a, tec("cuerpo-codazo"));
+  assert.equal(cuerpo.ok, false);
+  assert.match(cuerpo.motivo, /Cuerpo es 0\/20/);
+
+  const sangre = V.requisitos(a, tec("sangre-eco"));
+  assert.equal(sangre.ok, false);
+  assert.match(sangre.motivo, /Sangre es 0\/20/);
+
+  assert.equal(await V.subirRango(a, "cuerpo"), false);
+  assert.equal(V.rangoDe(a, "cuerpo"), 1, "el rango no avanza");
+});
+
+test("las fichas existentes se adaptan a Fuerza, Destreza o Constitución según la técnica", () => {
+  const a = new MockActor(20, { etapa: 4, principal: "cuerpo", ordenRamas: ["cuerpo"], rangos: { cuerpo: 5 } });
+
+  const golpe = V.datosItem(a, tec("cuerpo-codazo"));
+  const ataque = Object.values(golpe.system.activities).find(x => x.type === "attack");
+  assert.ok(ataque, "Codazo tiene actividad de ataque");
+  assert.equal(golpe.system.ability, "str");
+  assert.equal(ataque.attack.ability, "str");
+
+  const salto = V.datosItem(a, tec("cuerpo-salto"));
+  assert.equal(salto.system.ability, "dex");
+
+  const tanque = V.datosItem(a, tec("cuerpo-tanque-carne"));
+  const salvacion = Object.values(tanque.system.activities).find(x => x.type === "save");
+  assert.ok(salvacion, "Rueda del coloso tiene salvación");
+  assert.equal(tanque.system.ability, "con");
+  assert.match(salvacion.save.dc.formula, /@abilities\.con\.mod/);
+
+  const aguantar = V.datosItem(a, tec("cuerpo-aguantar"));
+  assert.equal(aguantar.flags["ecos-frontera"].verbe.atributoCuerpo, "strDex",
+    "conserva la regla preexistente del mayor modificador entre Fuerza y Destreza");
+  assert.match(aguantar.system.description.value, /mayor entre Fuerza y Destreza/);
+});
+
+test("la clasificación de atributos cubre movimiento, precisión y aguante", () => {
+  assert.equal(caracteristicaTecnicaCuerpo(tec("cuerpo-escape")), "dex");
+  assert.equal(caracteristicaTecnicaCuerpo(tec("cuerpo-nudos-libres")), "dex");
+  assert.equal(caracteristicaTecnicaCuerpo(tec("cuerpo-tanque-espinas")), "con");
+  assert.equal(caracteristicaTecnicaCuerpo(tec("cuerpo-palma-rompe")), "str");
+});
