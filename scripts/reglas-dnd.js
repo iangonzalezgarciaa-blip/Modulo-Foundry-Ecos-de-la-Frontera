@@ -15,7 +15,7 @@
 import { combateActivo, datosTurno, turnoVacio, cambiarTurno, ACCIONES_DND } from "./turno-tracker.js";
 import { botonDeshacer, fotografia } from "./deshacer.js";
 import { sincronizarBandoActor } from "./balance-encuentro.js";
-import { planObjetivosInfluir, limiteImpresionGrupo, limiteImpresionPerformance } from "./dotes-habilidad.js";
+import { planObjetivosInfluir, limiteImpresionGrupo, limiteImpresionPerformance, esImpresionColectivaOriginal } from "./dotes-habilidad.js";
 const MOD = "ecos-frontera";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -183,6 +183,7 @@ export async function influir(actor) {
   if (!npc || npc === actor) return ui.notifications.warn("Marca (T) a quien quieres convencer.");
   const c = combatienteDe(actor), t = turnoDe(c);
   if (t?.accion) return ui.notifications.warn(`${actor.name} ya gastó su ${ACCIONES_DND.accion}.`);
+  const impresionColectivaOriginal = esImpresionColectivaOriginal(actor);
   const limitePersuasion = limiteImpresionGrupo(actor);
   const limitePerformance = limiteImpresionPerformance(actor, 10);
   const incluyeGrupo = seleccionados.length > 1 && (limitePersuasion > 0 || limitePerformance > 0);
@@ -192,11 +193,12 @@ export async function influir(actor) {
     ? `<ul>${actitudes.map(x => `<li>${esc(x.tok.name)}: ${NOMBRE_ACTITUD[x.actitud]} (CD ${CD_ACTITUD[x.actitud]})</li>`).join("")}</ul>`
     : "<p>El DM sabe qué tan dispuestos están los objetivos.</p>";
   const reglasGrupo = [
-    limitePersuasion ? `<li><b>Impresión de grupo:</b> Persuasión a ${limitePersuasion} objetivos como máximo, con una única tirada.</li>` : "",
+    limitePersuasion ? `<li><b>${impresionColectivaOriginal ? "Impresión colectiva" : "Impresión de grupo"}:</b> Persuasión a ${limitePersuasion} objetivos como máximo, con una única tirada${impresionColectivaOriginal ? "; requiere 10 minutos de conversación y se recupera con Descanso Largo" : ""}.</li>` : "",
     limitePerformance ? "<li><b>Interpretación impresionante:</b> Interpretación a un público presente durante toda la actuación: 10 min (10 objetivos), 1 h (20) o 2 h (50).</li>" : ""
   ].filter(Boolean).join("");
   const descripcionGrupo = incluyeGrupo ? `<p>Has marcado ${candidatos.length} objetivos. ${reglasGrupo ? "Dotes disponibles:" : ""}</p>${reglasGrupo ? `<ul>${reglasGrupo}</ul>` : ""}
     <label class="ecos-check"><input type="checkbox" name="grupo" checked> Aplicar una sola tirada de grupo a los objetivos marcados</label>
+    ${impresionColectivaOriginal ? '<label class="ecos-check"><input type="checkbox" name="conversacion10"> Si eliges Persuasión, confirmo que todos los objetivos participaron en al menos 10 minutos de conversación</label>' : ""}
     ${limitePerformance ? '<label>Duración de la actuación para Interpretación impresionante <select name="minutos"><option value="10">10 minutos</option><option value="60">1 hora</option><option value="120">2 horas</option></select></label>' : ""}`
     : "";
   const r = await foundry.applications.api.DialogV2.wait({
@@ -215,13 +217,25 @@ export async function influir(actor) {
     const minutos = Number(r.minutos) || 10;
     const plan = planObjetivosInfluir(actor, seleccionados, { habilidad: r.skill, minutos });
     if (plan.motivo === "supera_limite") return ui.notifications.warn(`Esta dote permite hasta ${plan.limite} objetivos con esa habilidad y duración. Has marcado ${seleccionados.length}; reduce la selección antes de tirar.`);
-    if (!plan.usaGrupo) return ui.notifications.warn("Para influir en grupo necesitas Impresión de grupo con Persuasión o Interpretación impresionante con Interpretación; revisa el requisito y la duración.");
+    if (!plan.usaGrupo) return ui.notifications.warn("Para influir en grupo necesitas la dote correspondiente a la habilidad elegida y cumplir su límite de objetivos.");
+    if (impresionColectivaOriginal && r.skill === "per") {
+      if (game.combat?.started) return ui.notifications.warn("Impresión colectiva requiere 10 minutos de conversación y no puede usarse durante un combate.");
+      if (r.conversacion10 !== "on") return ui.notifications.warn("Confirma que todos los objetivos participaron en al menos 10 minutos de conversación.");
+    }
     if (r.skill === "prf" && game.combat?.started) return ui.notifications.warn("Interpretación impresionante requiere una actuación de al menos 10 minutos; no se puede completar durante un combate activo.");
     objetivos = plan.objetivos;
     usarGrupo = true;
     textoGrupo = r.skill === "prf"
       ? `Tras una actuación de ${minutos >= 120 ? "2 horas" : minutos >= 60 ? "1 hora" : "10 minutos"}; ${objetivos.length} miembros del público presentes toda la actuación.`
-      : `Impresión de grupo; ${objetivos.length} objetivos conversados.`;
+      : `${impresionColectivaOriginal ? "Impresión colectiva" : "Impresión de grupo"}; ${objetivos.length} objetivos conversados.`;
+  }
+  if (usarGrupo && impresionColectivaOriginal && r.skill === "per") {
+    try {
+      await actor.setFlag(MOD, "impresionColectivaUsada", true);
+    } catch (error) {
+      console.error(`${MOD} | registrar Impresión colectiva`, error);
+      return ui.notifications.warn("No se pudo registrar el uso de Impresión colectiva; no se realizó la tirada de grupo.");
+    }
   }
   if (c) await cambiarTurno(c.id, { op: "gastar", clave: "accion" });
   const rolls = await actor.rollSkill?.({ skill: r.skill }, {}, {}).catch(() => null);
@@ -318,5 +332,16 @@ if (globalThis.Hooks) {
   Hooks.once("ready", () => {
     const api = game.modules.get(MOD)?.api;
     if (api) Object.assign(api, { saltar, preparar, dispararPreparada, influir, ponerActitud, alternarInspiracion, coberturaEnEscena });
+  });
+}
+
+
+// La dote original Impresión colectiva se recupera al completar un Descanso Largo.
+if (globalThis.Hooks) {
+  Hooks.on("dnd5e.restCompleted", (actor, resultado, config) => {
+    const descansoLargo = resultado?.longRest === true || resultado?.type === "long" || config?.type === "long";
+    if (!descansoLargo || !(game.user?.isGM || actor?.isOwner)) return;
+    if (actor?.getFlag?.(MOD, "impresionColectivaUsada") !== true) return;
+    actor.unsetFlag(MOD, "impresionColectivaUsada").catch(error => console.warn(`${MOD} | reiniciar Impresión colectiva`, error));
   });
 }
