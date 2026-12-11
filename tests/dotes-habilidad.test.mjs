@@ -1,18 +1,18 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  ID_MEDICINA_NATURAL_PF2E, ID_ESQUIVA_AGIL_PF2E, ID_IMPRESION_GRUPO_PF2E,
+  ID_MEDICINA_NATURAL_PF2E, ID_ESQUIVA_AGIL_PF2E, ID_IMPRESION_GRUPO_PF2E, ID_IMPRESION_PERFORMANCE_PF2E,
   tieneDotePF2e, puedeUsarMedicinaNatural, habilidadesTratamiento,
   habilidadTratamientoPredeterminada, actorEncumbrado, puedeEsquivaAgil, limiteImpresionGrupo,
-  planObjetivosImpresionGrupo, acConEsquivaAgil
+  planObjetivosImpresionGrupo, limiteImpresionPerformance, planObjetivosInfluir, acConEsquivaAgil
 } from "../scripts/dotes-habilidad.js";
 
 const MOD = "ecos-frontera";
-function actor({ feats = [], med = 0, nat = 0, per = 0, hp = 20, statuses = [], encumbrance = null } = {}) {
+function actor({ feats = [], med = 0, nat = 0, per = 0, prf = 0, hp = 20, statuses = [], encumbrance = null } = {}) {
   return {
     items: feats.map(id => ({ type: "feat", flags: { [MOD]: { pf2e: { id } } } })),
     system: {
-      skills: { med: { value: med, mod: med * 3 }, nat: { value: nat, mod: nat * 3 }, per: { value: per, mod: per * 3 } },
+      skills: { med: { value: med, mod: med * 3 }, nat: { value: nat, mod: nat * 3 }, per: { value: per, mod: per * 3 }, prf: { value: prf, mod: prf * 3 } },
       attributes: { hp: { value: hp }, ...(encumbrance ? { encumbrance } : {}) }
     },
     statuses: new Set(statuses)
@@ -90,4 +90,20 @@ test("Impresión de grupo limita los objetivos, conserva un único blanco sin la
   assert.equal(planObjetivosImpresionGrupo(expertise, objetivos.concat(
     Array.from({ length: 9 }, (_, i) => ({ actor: { id: "npc-extra-" + i } }))
   )).objetivos.length, 20);
+});
+
+test("Interpretación impresionante permite Influir con Performance y públicos por duración", () => {
+  const sinDote = actor({ prf: 1 });
+  const conDote = actor({ feats: [ID_IMPRESION_PERFORMANCE_PF2E], prf: 1 });
+  assert.equal(limiteImpresionPerformance(sinDote, 10), 0);
+  assert.equal(limiteImpresionPerformance(actor({ feats: [ID_IMPRESION_PERFORMANCE_PF2E] }), 10), 0);
+  assert.equal(limiteImpresionPerformance(conDote, 9), 0);
+  assert.equal(limiteImpresionPerformance(conDote, 10), 10);
+  assert.equal(limiteImpresionPerformance(conDote, 60), 20);
+  assert.equal(limiteImpresionPerformance(conDote, 120), 50);
+  const publicos = Array.from({ length: 21 }, (_, i) => ({ actor: { id: "audience-" + i } }));
+  assert.equal(planObjetivosInfluir(conDote, publicos.slice(0, 10), { habilidad: "prf", minutos: 10 }).usaGrupo, true);
+  assert.equal(planObjetivosInfluir(conDote, publicos.slice(0, 20), { habilidad: "prf", minutos: 60 }).objetivos.length, 20);
+  assert.equal(planObjetivosInfluir(conDote, publicos, { habilidad: "prf", minutos: 60 }).motivo, "supera_limite");
+  assert.equal(planObjetivosInfluir(conDote, publicos, { habilidad: "per" }).usaGrupo, false);
 });
