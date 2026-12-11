@@ -98,6 +98,39 @@ test("las técnicas de sangre solo se muestran a quien cumple una de sus herenci
   assert.equal(tecnicaSanguineaVisible(tecnica, null), false);
 });
 
+test("la equivalencia hereditaria tiene prioridad frente al req histórico", () => {
+  const tecnicaOsea = {
+    req: "Hueso vivo",
+    acceso: { herencias: ["Hueso vivo", "Shikotsumyaku"] }
+  };
+  assert.equal(tecnicaSanguineaVisible(tecnicaOsea, "Varro", ["Shikotsumyaku"]), true);
+  assert.equal(tecnicaSanguineaVisible(tecnicaOsea, "Hueso vivo", ["Shikotsumyaku"]), true);
+  assert.equal(tecnicaSanguineaVisible(tecnicaOsea, "Sangre Antigua"), false);
+});
+
+test("una herencia genérica solo abre técnicas sin requisito hereditario específico", () => {
+  const generica = { req: "una herencia", acceso: {} };
+  assert.equal(tecnicaSanguineaVisible(generica, "Senju"), true);
+  assert.equal(tecnicaSanguineaVisible(generica, null), false);
+
+  const especifica = { req: "una herencia", acceso: { herencia: "Savia en las venas" } };
+  assert.equal(tecnicaSanguineaVisible(especifica, "Senju"), false);
+  assert.equal(tecnicaSanguineaVisible(especifica, "Savia en las venas"), true);
+});
+
+test("el acceso y la visibilidad no se contradicen para herencias óseas compartidas", () => {
+  const meta = { acceso: { herencias: ["Hueso vivo", "Shikotsumyaku"] } };
+  const varro = { estado: {}, herencia: "Varro" };
+  const kaguya = { estado: {}, herencia: "Hueso vivo" };
+  const ajena = { estado: {}, herencia: "Sangre Antigua" };
+  assert.equal(tecnicaSanguineaVisible(meta, varro.herencia, ["Shikotsumyaku"]), true);
+  assert.equal(accesoShinobi(meta, varro).ok, true);
+  assert.equal(tecnicaSanguineaVisible(meta, kaguya.herencia, ["Shikotsumyaku"]), true);
+  assert.equal(accesoShinobi(meta, kaguya).ok, true);
+  assert.equal(tecnicaSanguineaVisible(meta, ajena.herencia), false);
+  assert.equal(accesoShinobi(meta, ajena).ok, false);
+});
+
 test("Mokuton: el generador construye actividades nativas, costes y efectos de sus cinco técnicas desarrolladas", () => {
   const D = readCatalog();
   const construidas = new Map(SENJU_TECNICAS.map(s => [s.id, construirShinobi({ ...s, rama: "sangre", acceso: { herencia: "Senju" } }, D)]));
