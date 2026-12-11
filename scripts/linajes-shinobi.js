@@ -82,5 +82,10 @@ export function tecnicaSanguineaVisible(tec, requisito, aliasRequisitos = []) {
     ...(Array.isArray(acceso.herencias) ? acceso.herencias : []),
     ...(acceso.herencia ? [acceso.herencia] : [])
   ];
-  return herencias.some(x => disponibles.has(x)) || disponibles.has(tec?.req);
+  // Las equivalencias explícitas tienen prioridad: una técnica que acepta varias sangres
+  // no debe quedar limitada por el requisito histórico único guardado en `tec.req`.
+  if (herencias.length) return herencias.some(x => disponibles.has(x));
+  // «Una herencia» es un requisito genérico de nacimiento, solo cuando no hay una lista específica.
+  if (tec?.req === "una herencia") return true;
+  return disponibles.has(tec?.req);
 }
