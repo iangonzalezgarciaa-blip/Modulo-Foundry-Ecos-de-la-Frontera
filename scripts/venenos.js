@@ -50,10 +50,18 @@ export function resultadoTratarVeneno(total, cd, natural = null, robusta = false
   };
 }
 
+/** CD efectiva de la siguiente salvación; el registro se consume al resolverla. */
+export function cdSalvacionConTratamiento(cd, tratamiento = null) {
+  const base = Number(cd);
+  if (!Number.isFinite(base)) return null;
+  return base - (Number(tratamiento?.bono) || 0);
+}
+
 /** Incorpora el bono de tratar el veneno y el grado especial de Recuperación robusta. */
 export function gradoSalvacionConTratamiento(total, cd, natural = null, tratamiento = null) {
-  const bono = Number(tratamiento?.bono) || 0;
-  const grado = gradoSalvacion(total, Number(cd) - bono, natural);
+  const cdEfectiva = cdSalvacionConTratamiento(cd, tratamiento);
+  if (!Number.isFinite(cdEfectiva)) return "fallo";
+  const grado = gradoSalvacion(total, cdEfectiva, natural);
   return tratamiento?.mejoraExito && (grado === "exito" || grado === "critico")
     ? "critico" : grado;
 }
@@ -166,9 +174,11 @@ export async function pedirSalvacion(actor, v, tipo, extra = {}) {
 async function tirarPedido(msg) {
   const p = msg?.flags?.[MOD]?.venenoPedido; if (!p || p.resuelto) return;
   const actor = await fromUuid(p.actor); if (!actor?.isOwner) return ui.notifications.warn("Solo el dueño de la ficha o el DM.");
-  const tratamiento = p.v.tratamiento?.pendiente ? p.v.tratamiento : null;
+  const efectoActual = efectosVeneno(actor).find(item => item.flags?.[MOD]?.veneno?.id === p.v.id);
+  const registro = efectoActual?.flags?.[MOD]?.veneno;
+  const tratamiento = registro?.tratamiento?.pendiente ? registro.tratamiento : null;
+  const cd = cdSalvacionConTratamiento(p.v.cd, tratamiento);
   const bono = Number(tratamiento?.bono) || 0;
-  const cd = Number(p.v.cd) - bono;
   const rolls = await actor.rollSavingThrow({ ability: "con", target: cd }, { configure: false }, { data: { flavor: `${p.v.nombre} (CD ${p.v.cd}${bono ? `; tratamiento ${bono > 0 ? "+" : ""}${bono}` : ""})` } }).catch(() => null);
   const r = Array.isArray(rolls) ? rolls[0] : rolls; if (!r) return;
   const natural = r.dice?.[0]?.results?.find(x => x.active !== false)?.result ?? null;
