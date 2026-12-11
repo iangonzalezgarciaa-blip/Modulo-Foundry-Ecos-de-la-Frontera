@@ -210,7 +210,7 @@ test('Varro y Shikotsumyaku comparten las cuatro técnicas óseas sin fusionar s
   assert.deepEqual(clematideAct.save.ability,['str'],'clematide: salvación de FUE');
   assert.ok(clematide.item.effects.some(e=>e.statuses?.includes('restrained')),'clematide: Apresado');
   assert.equal(clematide.item.system.range.value,9);
-  assert.match(clematide.item.system.description.value,/Repite FUE cada turno/);
+  assert.match(clematide.item.system.description.value,/Repite Fuerza cada turno/);
 });
 
 test('Hōzuki permanece relacionado y no se duplica como una 33.ª Genkai; Hiden y Mōra quedan separados',()=>{
