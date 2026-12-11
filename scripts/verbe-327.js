@@ -210,14 +210,31 @@ export function aplicarTextosClaros01(datos) {
 /** Aclara la dote Aliento III según el gancho real: el modificador solo se suma cuando es positivo. */
 export function aplicarTextosDotesVerbe(datos) {
   const dotes = Array.isArray(datos) ? datos : (datos?.dotes ?? []);
-  const dote = dotes.find(d => d?.id === "innato-aliento-3");
-  if (!dote) return { revisadas: 0 };
-  const texto = "Cuando gastas un Dado de Golpe para recuperar puntos de golpe, añades a esa curación tu modificador de la característica de Control del Verbe, pero solo si es positivo. Si el modificador es 0 o negativo, añades 0: nunca reduce la curación del Dado de Golpe.";
-  if (dote.texto === texto) return { revisadas: 0 };
-  dote.texto = texto;
-  if (Object.hasOwn(dote, "textoJ")) dote.textoJ = texto;
-  if (Object.hasOwn(dote, "e")) dote.e = texto;
-  return { revisadas: 1 };
+  const porId = new Map(dotes.filter(d => d?.id).map(d => [d.id, d]));
+  let revisadas = 0;
+  const aliento = porId.get("innato-aliento-3");
+  const textoAliento = "Cuando gastas un Dado de Golpe para recuperar puntos de golpe, añades a esa curación tu modificador de la característica de Control del Verbe, pero solo si es positivo. Si el modificador es 0 o negativo, añades 0: nunca reduce la curación del Dado de Golpe.";
+  if (aliento && aliento.texto !== textoAliento) {
+    aliento.texto = textoAliento;
+    if (Object.hasOwn(aliento, "textoJ")) aliento.textoJ = textoAliento;
+    if (Object.hasOwn(aliento, "e")) aliento.e = textoAliento;
+    revisadas++;
+  }
+  const automatizacion = {
+    "innato-paso-2": "Parcialmente automática: el Active Effect añade +3 m a tu velocidad de marcha. Caminar por paredes o sobre agua, sostenerte sobre agua en movimiento y no caer al recibir daño requieren adjudicación del DM.",
+    "afinidad-natural": "Automática: a nivel 5 puedes subir tu primera naturaleza de Despierta a Entrenada pagando 2 Trazos sin maestro. La subida posterior a Maestra sigue requiriendo maestro y 4 Trazos.",
+    "corazon-agua": "Parcialmente automática: el módulo añade 9 m de velocidad de nado y duplica la duración del estado Empapado que aplican tus técnicas. Respirar bajo el agua no se automatiza; el DM lo adjudica.",
+    "corazon-fuego": "Manual: tus técnicas de fuego ignoran resistencia al fuego, pero no inmunidad. El módulo no modifica automáticamente la resistencia del objetivo; el DM aplica esta excepción al resolver el daño.",
+    "corazon-rayo": "Parcialmente automática: el Active Effect añade +2 a iniciativa. Ignorar media cobertura con técnicas de rayo requiere adjudicación manual; el módulo no cambia automáticamente la cobertura."
+  };
+  for (const [id, texto] of Object.entries(automatizacion)) {
+    const dote = porId.get(id);
+    if (dote && dote.automatizacion !== texto) {
+      dote.automatizacion = texto;
+      revisadas++;
+    }
+  }
+  return { revisadas };
 }
 
 /** Corrige el objetivo ficticio de Mano de agua: manipula agua/escena, no una criatura. Idempotente. */
