@@ -71,6 +71,6 @@ La CI de la rama valida las reglas puras y los requisitos; todavía falta una pr
 
 ## Recuperación robusta y enfermedades (actualización 11-12-2026)
 
-La adaptación añade «Tratar veneno» para venenos por etapas. Recuperación robusta requiere Pericia en Medicina: el éxito normal del tratamiento concede +4 a la siguiente salvación contra ese veneno y un éxito en esa salvación cuenta como éxito crítico; el éxito crítico del tratamiento concede +4, y un fallo crítico resta 2. La bonificación queda en el efecto de veneno y se consume en la siguiente salvación; el tratamiento no elimina etapas ni sustituye la tirada.
+La adaptación añade «Tratar veneno» para venenos por etapas. Recuperación robusta requiere Pericia en Medicina en quien posee la dote: tanto si la tiene quien trata como si la tiene el paciente, el éxito del tratamiento concede +4 a la siguiente salvación contra ese veneno y un éxito en esa salvación cuenta como éxito crítico; un fallo crítico del tratamiento resta 2. La bonificación queda en el efecto de veneno y se consume en la siguiente salvación; el tratamiento no elimina etapas ni sustituye la tirada.
 
 **Tratamiento de enfermedad no está automatizado todavía.** Ecos no dispone de un subsistema de enfermedades equivalente al de venenos por etapas. Por eso Recuperación robusta queda marcada como adaptación parcial y no se presenta como completamente funcional para enfermedades.
