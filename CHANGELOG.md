@@ -1,3 +1,6 @@
+## 3.92.14 — 2026-12-11
+
+- Actualización automática de Ecos desde main (daea083): feat: integrar Firbolg, Empatia vegetal y Medicina de batalla. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.93.0 — en preparación
 - **Firbolg:** se añade correspondencia exacta de especie D&D para el selector de dotes de ascendencia PF2e. No se inventan rasgos PF2e ni se confunde con Goliat o Leshy; también se evita importar una segunda raza Firbolg.
 - **Empatía vegetal:** se corrige su clasificación: es una dote de Druida de nivel 1, no de ascendencia. El runtime añade una nota a Persuasión solo ante plantas u hongos identificados como tales; no entrega bonos automáticos.
