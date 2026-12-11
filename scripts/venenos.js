@@ -1,7 +1,7 @@
 /**
- * 3.55 · Venenos por etapas (pedido del autor, 12-nov-2026: «D&D es muy malo en la mecánica de venenos»).
- * Las aflicciones de PF2e niveladas a D&D. Un veneno tiene CD (Constitución), a veces incubación, duración máxima y etapas;
- * cada etapa trae su texto, su intervalo, su daño (ya escalado a D&D) y sus estados de D&D.
+ * 3.55 · Subsistema casero de venenos por etapas de Ecos.
+ * No forma parte de las reglas básicas de D&D 5e ni del catálogo de feats. Las etapas,
+ * intervalos y grados extendidos son reglas de campaña; las pruebas y salvaciones usan D&D.
  *  - Exposición: salvación de CON. Éxito: nada. Fallo: etapa 1. Fallo crítico (por 10 o un 1 natural): etapa 2.
  *  - Al final de cada intervalo, otra salvación: crítico −2 etapas, éxito −1, fallo +1, fallo crítico +2. Etapa 0: curado.
  *  - Exponerse otra vez al mismo veneno: fallo +1, fallo crítico +2; un éxito no cambia nada.
@@ -12,7 +12,7 @@
  * A mano (DM): «Superó» / «Falló» en vez de tirar, «Subir etapa», y exponer a cualquiera desde el mismo objeto.
  */
 import { kitMedicoDe, usosRestantesKitMedico } from "./medicina-batalla.js";
-import { puedeUsarRecuperacionRobusta } from "./dotes-habilidad.js";
+import { puedeUsarProtocoloAntitoxico, puedeUsarResistenciaAntitoxica } from "./dotes-habilidad.js";
 import { sistema } from "./sistema/index.js";
 
 const MOD = "ecos-frontera";
@@ -30,45 +30,42 @@ export function gradoSalvacion(total, cd, natural = null) {
 }
 
 /**
- * Tratamiento de veneno con Medicina: éxito +2 a la próxima salvación, éxito crítico +4,
- * fallo crítico −2. Recuperación robusta mejora el éxito normal a +4 y eleva el siguiente
- * éxito de la salvación del paciente a éxito crítico.
+ * Tratar veneno usa una prueba binaria de Sabiduría (Medicina) de D&D 5e.
+ * El tratamiento normal concede +2; Protocolo antitóxico lo cambia al bonificador
+ * de competencia del sanador; Resistencia antitóxica añade +2. Un 1/20 natural no
+ * altera una prueba de característica.
  */
-export function resultadoTratarVeneno(total, cd, natural = null, robusta = false) {
+export function resultadoTratarVeneno(total, cd, protocolo = false, resistencia = false, competencia = 2) {
   const t = Number(total), dificultad = Number(cd);
   if (!Number.isFinite(t) || !Number.isFinite(dificultad)) {
-    return { grado: "fallo", bono: 0, mejoraExito: false };
+    return { exito: false, bono: 0, protocolo: !!protocolo, resistencia: !!resistencia };
   }
-  const grado = gradoSalvacion(t, dificultad, natural);
-  const bono = grado === "critico" ? 4
-    : grado === "exito" ? (robusta ? 4 : 2)
-    : grado === "pifia" ? -2 : 0;
-  return {
-    grado,
-    bono,
-    mejoraExito: !!robusta && (grado === "exito" || grado === "critico")
-  };
+  const exito = t >= dificultad;
+  if (!exito) return { exito: false, bono: 0, protocolo: !!protocolo, resistencia: !!resistencia };
+  const pb = Number.isFinite(Number(competencia)) && Number(competencia) > 0 ? Number(competencia) : 2;
+  return { exito: true, bono: (protocolo ? pb : 2) + (resistencia ? 2 : 0), protocolo: !!protocolo, resistencia: !!resistencia };
 }
 
-/** Robust Recovery se aplica tanto si lo posee quien trata como si lo posee el paciente tratado. */
 export function recuperacionRobustaActiva(sanador, paciente) {
-  return puedeUsarRecuperacionRobusta(sanador) || puedeUsarRecuperacionRobusta(paciente);
+  return puedeUsarResistenciaAntitoxica(sanador) || puedeUsarResistenciaAntitoxica(paciente);
+}
+
+export function protocoloAntitoxicoActivo(sanador) {
+  return puedeUsarProtocoloAntitoxico(sanador);
 }
 
 /** CD efectiva de la siguiente salvación; el registro se consume al resolverla. */
 export function cdSalvacionConTratamiento(cd, tratamiento = null) {
   const base = Number(cd);
   if (!Number.isFinite(base)) return null;
-  return base - (Number(tratamiento?.bono) || 0);
+  return base - Math.max(0, Number(tratamiento?.bono) || 0);
 }
 
-/** Incorpora el bono de tratar el veneno y el grado especial de Recuperación robusta. */
+/** Aplica el bono numérico sin alterar por sí mismo el grado de salvación. */
 export function gradoSalvacionConTratamiento(total, cd, natural = null, tratamiento = null) {
   const cdEfectiva = cdSalvacionConTratamiento(cd, tratamiento);
   if (!Number.isFinite(cdEfectiva)) return "fallo";
-  const grado = gradoSalvacion(total, cdEfectiva, natural);
-  return tratamiento?.mejoraExito && (grado === "exito" || grado === "critico")
-    ? "critico" : grado;
+  return gradoSalvacion(total, cdEfectiva, natural);
 }
 /** Etapa tras la primera exposición. Puro. */
 export const etapaInicial = grado => (grado === "pifia" ? 2 : grado === "fallo" ? 1 : 0);
@@ -110,7 +107,7 @@ const tirarDados = f => { try { return new Roll(String(f)).evaluateSync({ strict
 function descripcionEfecto(v) {
   const e = etapaDe(v, v.etapa);
   const tratamiento = v.tratamiento?.pendiente
-    ? `<p><b>Tratamiento médico pendiente:</b> ${Number(v.tratamiento.bono) > 0 ? "+" : ""}${Number(v.tratamiento.bono) || 0} a la próxima salvación contra este veneno${v.tratamiento.mejoraExito ? "; con Recuperación robusta, un éxito cuenta como éxito crítico" : ""}.</p>`
+    ? `<p><b>Tratamiento médico pendiente:</b> ${Number(v.tratamiento.bono) > 0 ? "+" : ""}${Number(v.tratamiento.bono) || 0} a la próxima salvación contra este veneno.</p>`
     : "";
   return `<p><b>${esc(v.nombre)}</b> · ${v.incubando ? "incubando" : `etapa ${v.etapa} de ${v.max}`} · salvación de Constitución CD ${v.cd}.</p>
     ${e ? `<p>${esc(e.texto)}</p>` : ""}${tratamiento}<p><em>Al final de cada intervalo se repite la salvación: éxito baja una etapa (crítico, dos), fallo sube una (fallo crítico, dos). Con 0 se cura.</em></p>`;
@@ -201,8 +198,6 @@ export async function resolverPedido(msg, grado = null, total = null, natural = 
   let gradoFinal = grado;
   if (total !== null && Number.isFinite(Number(total))) {
     gradoFinal = gradoSalvacionConTratamiento(Number(total), Number(p.v.cd), natural, tratamiento);
-  } else if (gradoFinal === "exito" && tratamiento?.mejoraExito) {
-    gradoFinal = "critico";
   }
   if (!Object.hasOwn(GRADOS, gradoFinal)) return;
   await msg.update({ [`flags.${MOD}.venenoPedido.resuelto`]: gradoFinal, content: `${msg.content}<p class="ecos-veneno-res"><b>${GRADOS[gradoFinal]}</b>${total != null ? ` (${total})` : ""}.</p>` });
@@ -301,33 +296,22 @@ export async function resolverTratamiento(d) {
       notificarSolicitudVeneno(d, motivo);
       return { ok: false, motivo };
     }
-    const natural = naturalDeTirada(tirada);
-    if (!Number.isInteger(natural) || natural < 1 || natural > 20) {
-      const motivo = "La prueba de Medicina no contiene un d20 válido.";
-      notificarSolicitudVeneno(d, motivo);
-      return { ok: false, motivo };
-    }
-    const robusta = recuperacionRobustaActiva(sanador, paciente);
-    const resultado = resultadoTratarVeneno(Number(tirada.total), Number(veneno.cd), natural, robusta);
+    const resistencia = recuperacionRobustaActiva(sanador, paciente);
+    const protocolo = protocoloAntitoxicoActivo(sanador);
+    const competencia = Number(sanador.system?.attributes?.prof) || 2;
+    const resultado = resultadoTratarVeneno(Number(tirada.total), Number(veneno.cd), protocolo, resistencia, competencia);
     await consumirCargaKitMedico(kit);
-    const tratamiento = {
-      pendiente: true,
-      bono: resultado.bono,
-      mejoraExito: resultado.mejoraExito,
-      grado: resultado.grado,
-      total: Number(tirada.total),
-      natural,
-      sanador: sanador.name,
-      robusta
-    };
+    const tratamiento = { pendiente: true, bono: resultado.bono, exito: resultado.exito,
+      total: Number(tirada.total), sanador: sanador.name, protocolo, resistencia };
     await efecto.update({ [`flags.${MOD}.veneno.tratamiento`]: tratamiento });
     const detalle = resultado.bono
-      ? `La próxima salvación contra este veneno recibe ${resultado.bono > 0 ? "+" : ""}${resultado.bono}.`
-      : "El tratamiento no concede bonificador a la próxima salvación.";
-    const mejora = resultado.mejoraExito
-      ? " Recuperación robusta hace que un éxito en esa salvación cuente como éxito crítico."
-      : "";
-    const contenido = `<section class="ecos-tarjeta"><h3>🩺 Tratamiento de veneno</h3><p><b>${esc(sanador.name)}</b> trata a <b>${esc(paciente.name)}</b> contra ${esc(veneno.nombre)}: Medicina ${Number(tirada.total)} contra CD ${veneno.cd} — <b>${GRADOS[resultado.grado]}</b>.</p><p>${detalle}${mejora}</p><p class="ecos-nota">Consume una carga del kit. No elimina el veneno ni sustituye la próxima salvación; el efecto se aplica solo a esa tirada y luego desaparece.</p></section>`;
+      ? `La próxima salvación de Constitución contra este veneno recibe +${resultado.bono}.`
+      : "La prueba no alcanzó la CD; no concede bonificador a la próxima salvación.";
+    const mejoras = [
+      protocolo ? "Protocolo antitóxico aplica tu bonificador de competencia." : "",
+      resistencia ? "Resistencia antitóxica añade +2." : ""
+    ].filter(Boolean).join(" ");
+    const contenido = `<section class="ecos-tarjeta"><h3>🩺 Tratamiento de veneno</h3><p><b>${esc(sanador.name)}</b> trata a <b>${esc(paciente.name)}</b> contra ${esc(veneno.nombre)}: prueba de Medicina ${Number(tirada.total)} contra CD ${veneno.cd} — <b>${resultado.exito ? "Éxito" : "Fallo"}</b>.</p><p>${detalle} ${mejoras}</p><p class="ecos-nota">Consume una carga del kit. No elimina el veneno ni sustituye la próxima salvación; el efecto se aplica solo a esa tirada y luego desaparece.</p></section>`;
     await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: sanador }), content: contenido });
     return { ok: true, ...resultado };
   } catch (error) {
@@ -363,7 +347,7 @@ export async function dialogoTratarVeneno(sanador) {
   const seleccion = await DialogV2.wait({
     window: { title: `Tratar veneno · ${sanador.name}`, icon: "fa-solid fa-kit-medical" },
     position: { width: 480 },
-    content: `<div class="ecos-dialogo"><p>Elige a quién tratar. Haz una prueba de Medicina contra la CD del veneno.</p><label>Paciente y veneno<select name="objetivo">${filas}</select></label><p class="ecos-nota">Éxito: +2 a la próxima salvación contra ese veneno. Éxito crítico: +4. Fallo crítico: −2. Recuperación robusta concede +4 en un éxito y convierte un éxito de la siguiente salvación en éxito crítico. No se puede repetir el tratamiento antes de esa salvación.</p></div>`,
+    content: `<div class="ecos-dialogo"><p>Elige a quién tratar. Haz una prueba de Medicina contra la CD del veneno.</p><label>Paciente y veneno<select name="objetivo">${filas}</select></label><p class="ecos-nota">Si la prueba de Medicina tiene éxito, el objetivo recibe +2 a su próxima salvación de Constitución contra ese veneno. Protocolo antitóxico sustituye ese +2 por el bonificador de competencia del sanador; Resistencia antitóxica añade +2. Un 1 o 20 natural no altera la prueba de habilidad. No se puede repetir el tratamiento antes de esa salvación.</p></div>`,
     rejectClose: false,
     buttons: [
       { action: "tratar", label: "Tratar veneno", icon: "fa-solid fa-dice-d20", default: true,
@@ -481,7 +465,7 @@ export function guiaVenenosHTML() {
 <li><b>Cada intervalo</b> (lo dice la etapa: un asalto, un minuto, una hora…): otra salvación. Éxito: bajas una etapa (éxito crítico —por 10 o más, o un 20 natural—: dos). Fallo: subes una (fallo crítico: dos). En la última etapa, fallar repite sus efectos.</li>
 <li><b>Etapa 0</b>: estás curado. También se acaba al pasar su <b>duración máxima</b>.</li>
 <li>Otra dosis del mismo veneno mientras te dura: si fallas, subes una etapa (dos con fallo crítico).</li></ol>
-<p><b>Tratar veneno:</b> un sanador con Medicina entrenada y kit puede intentar una prueba contra la CD del veneno antes de la siguiente salvación. Éxito: +2 a esa salvación; éxito crítico: +4; fallo crítico: −2. Recuperación robusta requiere Pericia en Medicina: mejora el éxito normal a +4 y convierte un éxito de la siguiente salvación en éxito crítico. Solo se permite un tratamiento antes de esa salvación.</p>
+<p><b>Tratar veneno:</b> un sanador con Medicina entrenada y kit puede intentar una prueba contra la CD del veneno antes de la siguiente salvación. Si tiene éxito, el objetivo obtiene +2 a su siguiente salvación de Constitución contra ese veneno. Protocolo antitóxico sustituye el +2 por el bonificador de competencia del sanador; Resistencia antitóxica añade +2. La prueba usa éxito o fallo de D&D, sin grados críticos por 1 o 20 natural. Solo se permite un tratamiento antes de esa salvación.</p>
 <p><b>Cómo se usa</b>: en la hoja del veneno, botón <i class="fa-solid fa-flask-vial"></i> <b>Usar veneno</b>: untar un arma (el próximo golpe que haga daño lo inyecta; dura 10 minutos) o exponer a los objetivos marcados. El daño de cada etapa ya está nivelado a D&amp;D y se aplica solo; el chat deja «Deshacer daño». Los estados (Envenenado, Inconsciente, Asustado…) se ponen y se quitan con la etapa.</p>
 <p><em>El DM puede subir, bajar o curar cualquier veneno, y decidir «Superó/Falló» sin tirar.</em></p>`;
 }
