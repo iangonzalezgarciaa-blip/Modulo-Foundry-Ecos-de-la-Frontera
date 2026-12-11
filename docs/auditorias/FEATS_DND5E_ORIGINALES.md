@@ -17,6 +17,51 @@ La taxonomía de adquisición por huecos (clase, especie/linaje, habilidad y gen
 | **Susurros de la hojarasca** | Sabiduría 13 y competencia en Naturaleza | Comunicación limitada y sensorial con plantas; una pregunta por Descanso Largo, sin control ni información que la planta no pudiera percibir. |
 | **Primeros auxilios tácticos** | Competencia en Medicina y kit de sanador con carga | Acción, alcance 5 pies, prueba de Medicina CD 12; éxito: 1d6 + bonificador de competencia PG. Un objetivo solo puede beneficiarse una vez hasta su Descanso Largo. |
 
+## Etapa 2 · 30 feats de habilidad adicionales
+
+El catálogo acumulado contiene 34 feats originales: los cuatro de la etapa 1 y estos 30 diseños nuevos. Todos se guardan como documentos D&D 5e dentro de `data/dotes-dnd5e-originales.json`; el selector de la hoja los carga desde el archivo integrado, sin instalar un compendio ni subir un JSON local.
+
+| Feat | Requisitos D&D | Resolución |
+|---|---|---|
+| **Descenso amortiguado** | Competencia en Acrobacias | Reacción al caer al menos 10 pies: reduce el daño en 1d6 + competencia; uso por Descanso Corto o Largo. |
+| **Equilibrio sereno** | Competencia en Acrobacias | Ventaja en Acrobacias para mantenerte en pie o cruzar superficies estrechas, resbaladizas o inestables. |
+| **Contorsionista metódico** | Destreza 13 y competencia en Acrobacias · nivel 4 | Ventaja en Acrobacias para escapar de presas o ataduras no mágicas. |
+| **Escalada fluida** | Competencia en Atletismo | Velocidad de trepar igual a la mitad de la velocidad caminando si tienes una mano libre y no llevas armadura pesada. |
+| **Salto medido** | Fuerza 13 y competencia en Atletismo | Aumenta el salto horizontal en tu bonificador de competencia y el vertical en la mitad, redondeada hacia arriba. |
+| **Rescate vertical** | Competencia en Atletismo · nivel 4 | Reacción para sujetar a una criatura que cae a 5 pies: Atletismo CD 12, una mano libre, límite de tamaño y uso por Descanso Corto o Largo. |
+| **Rastreador persistente** | Competencia en Supervivencia | Ventaja al seguir rastros; con éxito estima número, tamaño y antigüedad aproximada de las criaturas que pasaron. |
+| **Huellas ocultas** | Destreza 13 y competencia en Supervivencia · nivel 4 | El grupo que viaja a mitad de velocidad por terreno natural impone desventaja a quienes intenten seguir sus huellas. |
+| **Recolector eficiente** | Competencia en Supervivencia | Duplica el resultado de un forrajeo exitoso, una vez por día. No crea recursos ni vuelve comestible lo peligroso. |
+| **Pronóstico de intemperie** | Sabiduría 13 y competencia en Supervivencia | Tras 10 minutos, Supervivencia CD 15 para conocer el tiempo natural probable en 5 millas durante 24 horas. |
+| **Cartógrafo de rutas** | Sabiduría 13 y competencia en Supervivencia · nivel 4 | Cartografía una ruta recorrida; hasta competencia criaturas obtienen ventaja para orientarse en ella durante 24 horas. |
+| **Fogonero de campaña** | Competencia en Supervivencia | Ventaja para encender o mantener fuegos no mágicos bajo lluvia ligera o viento, con combustible adecuado. |
+| **Naturalista de campo** | Competencia en Naturaleza | Ventaja para reconocer flora, hongos y bestias comunes; permite valorar si una planta/hongo no mágico es comestible, irritante o dañino. |
+| **Lectura de toxicidad** | Competencia en Naturaleza · nivel 4 | Naturaleza o Medicina CD 15 tras examinar una muestra: detecta veneno no mágico, putrefacción o contaminante, sin identificarlo ni neutralizarlo. |
+| **Amansador paciente** | Sabiduría 13 y competencia en Trato con animales | Trato con animales CD 13 y 1 minuto para calmar una bestia no hostil agitada por causa no mágica durante 10 minutos. |
+| **Lector de fauna** | Competencia en Trato con animales | Tras observar 1 minuto, CD 13 para conocer señales emocionales, heridas visibles y conducta territorial/de protección evidente. |
+| **Montura serena** | Competencia en Trato con animales · nivel 4 | Ventaja para controlar una montura entrenada; suma tu competencia a sus salvaciones contra miedo no mágico mientras la montas. |
+| **Triaje de descanso** | Sabiduría 13, competencia en Medicina y kit de sanador con carga · nivel 4 | Durante un Descanso Corto, 10 minutos y una carga: añade competencia al resultado de un Dado de Golpe gastado por el paciente; una vez hasta su siguiente Descanso Largo. |
+| **Diagnóstico metódico** | Sabiduría 13 y competencia en Medicina | Medicina CD 13 tras 1 minuto: distingue enfermedad no mágica, veneno o lesión física y da ventaja a la siguiente prueba de Medicina sobre la misma dolencia durante 1 hora. |
+| **Prevención de campaña** | Competencia en Medicina y kit de sanador con carga · nivel 4 | 10 minutos y una carga: elige un veneno/enfermedad no mágica; ventaja a la siguiente salvación contra ese efecto durante 24 horas. |
+| **Archivista de campo** | Competencia en Historia | Tras estudiar fuentes 10 minutos, ventaja a la siguiente prueba de Historia relacionada durante 8 horas. |
+| **Investigador de indicios** | Inteligencia 13 y competencia en Investigación | Investigación CD 13 tras 1 minuto: detecta manipulación reciente de indicios y recibe una pista física existente, sin identificar autor. |
+| **Analista de mecanismos** | Inteligencia 13 y competencia en Investigación · nivel 4 | Investigación CD 15 sobre mecanismo/trampa no mágico: identifica activador y una forma plausible de evitarlo o desactivarlo. |
+| **Memoria de testimonio** | Inteligencia 13 y competencia en Historia | Una vez por Descanso Largo reproduce hasta 25 palabras que oyó personalmente durante los últimos 7 días y comprendió. |
+| **Lectura labial** | Competencia en Percepción · nivel 4 | Comprende labios a 60 pies si ve la boca, conoce el idioma y hay luz/visibilidad suficientes; el DM puede pedir Percepción. |
+| **Vigía meticuloso** | Sabiduría 13 y competencia en Percepción | Tras observar 1 minuto una zona de 60 pies, ventaja a la siguiente prueba para detectar criaturas/objetos ocultos en 10 minutos; uso por Descanso Corto o Largo. |
+| **Interrogador paciente** | Sabiduría 13 y competencia en Perspicacia · nivel 4 | Tras conversar 1 minuto, ventaja a la primera Perspicacia para valorar emoción u ocultación deliberada; una vez por criatura y Descanso Largo. |
+| **Negociador sereno** | Carisma 13 y competencia en Persuasión · nivel 4 | En negociación de 10 minutos con criatura amistosa/indiferente, si rechaza la petición puedes proponer otra y sumar competencia a la segunda prueba; una vez por criatura y Descanso Largo. |
+| **Código de señales** | Inteligencia 13 y competencia en Engaño | Enseña en 10 minutos un código de gestos sencillos a competencia criaturas; comunicación visual silenciosa a 60 pies. |
+| **Red de señales** | Sabiduría 13, competencia en Percepción y Código de señales · nivel 4 | Amplía la red a doble competencia criaturas, señales directas a 120 pies y relevos hasta 300 pies si cada participante ve al siguiente. |
+
+### Requisitos y límites de automatización de la etapa 2
+
+- Los 30 feats se integran automáticamente en el selector y se filtran por categoría, nivel, competencia y característica.
+- **Triaje de descanso** y **Prevención de campaña** exigen un kit de sanador con al menos una carga: el selector ahora consulta el inventario y no acepta un kit agotado. El consumo durante el uso descrito en cada feat sigue siendo responsabilidad del jugador/DM.
+- **Red de señales** no puede elegirse sin haber adquirido **Código de señales**; el selector comprueba el ID original del feat previo.
+- Los efectos de la etapa 2 están redactados como reglas D&D 5e completas, pero sus acciones, Reacciones, ventajas, frecuencias y consumos se resuelven desde el texto del feat y la adjudicación de mesa. Esta etapa no crea 30 botones individuales ni consume automáticamente Reacciones, Dados de Golpe o kits durante su uso. No debe confundirse la carga/validación del catálogo con una automatización de cada efecto.
+- Los requisitos estructurados y las descripciones Foundry se validan contra el catálogo para evitar que el texto mostrado difiera del texto auditado.
+
 ### Prerrequisitos nuevos migrados
 
 **Ninguno en esta etapa.** Los cuatro diseños se apoyan directamente en competencias, características, pruebas, Reacciones, Acciones, puntos de golpe, kit de sanador y Descanso Largo de D&D. No se introduce una mecánica propia de PF2e como prerrequisito encubierto. En futuras etapas, cuando una idea exija una capacidad adicional no cubierta por D&D, esa capacidad se diseñará como feat previo con nombre, requisitos, efecto y pruebas propios.
