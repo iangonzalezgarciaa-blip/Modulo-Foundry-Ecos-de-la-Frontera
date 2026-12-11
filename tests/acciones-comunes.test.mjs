@@ -76,7 +76,7 @@ test('3.14: lo que ya es de D&D se resuelve como en el Manual y lo de Ecos usa l
 });
 
 test('3.85 · crecen solo las acciones adicionales y las reacciones, con efectos enlazados', () => {
-  assert.equal(VERSION_ACCIONES, 11);
+  assert.equal(VERSION_ACCIONES, 12);
   assert.equal(ACCIONES_PLANAS.filter(a => a.act === 'bonus').length, 8);
   assert.equal(ACCIONES_PLANAS.filter(a => a.act === 'reaction').length, 13);
   const ids = ['preparar-esfuerzo', 'guardia-cerrada', 'vigilar-flanco', 'desviar-proyectil', 'aferrar-arma', 'mantener-concentracion', 'instinto-protector'];
@@ -94,12 +94,12 @@ test('3.85 · crecen solo las acciones adicionales y las reacciones, con efectos
 });
 
 test('3.81 · el repertorio universal sube de versión para migrar también las hojas antiguas', () => {
-  assert.equal(VERSION_ACCIONES, 11);
+  assert.equal(VERSION_ACCIONES, 12);
 });
 
-test('3.94 · Luchador titánico amplía las maniobras en la ficha y migra hojas antiguas', () => {
-  const crearActor = (atletismo, withFeat = true) => ({
-    items: withFeat ? [{
+test('3.94 · los Items heredados conservan solo la base de Presa de coloso y migran hojas antiguas', () => {
+  const crearActor = (atletismo, withLegacyFeat = true) => ({
+    items: withLegacyFeat ? [{
       type: 'feat',
       flags: { 'ecos-frontera': { pf2e: { id: ID_LUCHADOR_TITANICO_PF2E } } }
     }] : [],
@@ -112,23 +112,24 @@ test('3.94 · Luchador titánico amplía las maniobras en la ficha y migra hojas
   const derribar = Object.values(fuerza.system.activities).find(activity => activity.name === 'Empujón: derribar');
   assert.match(presa.description.chatFlavor, /dos categorías de tamaño mayor/);
   assert.match(derribar.description.chatFlavor, /dos categorías de tamaño mayor/);
-  const desarmar = items.find(item => item.flags['ecos-frontera'].accionComun.id === 'dex');
-  const actividadDesarmar = Object.values(desarmar.system.activities).find(activity => activity.name === 'Desarmar');
-  assert.match(actividadDesarmar.description.chatFlavor, /dos categorías de tamaño mayor/);
-  assert.equal(objetivoCumpleTamanoManiobra(entrenado, { system: { traits: { size: 'huge' } } }, 'desarmar'), true);
-  assert.equal(objetivoCumpleTamanoManiobra(crearActor(2, false), { system: { traits: { size: 'huge' } } }, 'desarmar'), false);
-  assert.equal(objetivoCumpleTamanoManiobra(entrenado, { system: { traits: { size: 'grg' } } }, 'presa'), false);
-  assert.equal(objetivoCumpleTamanoManiobra(entrenado, { system: { traits: { size: 'huge' } } }, 'parlamentar'), true,
-    'otras acciones no quedan bloqueadas por Titan Wrestler');
-  assert.match(fuerza.system.description.value, /Luchador titánico/);
+  assert.match(fuerza.system.description.value, /Presa de coloso/);
   assert.equal(fuerza.flags['ecos-frontera'].accionComun.tamanoManiobra, 2);
 
-  const experto = crearActor(2);
-  const expertos = planAcciones([], {}, experto).crear;
-  const fuerzaExperta = expertos.find(item => item.flags['ecos-frontera'].accionComun.id === 'str');
+  const destreza = items.find(item => item.flags['ecos-frontera'].accionComun.id === 'dex');
+  const desarmar = Object.values(destreza.system.activities).find(activity => activity.name === 'Desarmar');
+  assert.doesNotMatch(desarmar.description.chatFlavor, /Presa de coloso|dos categorías de tamaño mayor/);
+  assert.equal(objetivoCumpleTamanoManiobra(entrenado, { system: { traits: { size: 'huge' } } }, 'desarmar'), true,
+    'el feat no extiende Desarmar; conserva su resolución independiente');
+
+  const expertoLegacy = crearActor(2);
+  const expertoItems = planAcciones([], {}, expertoLegacy).crear;
+  const fuerzaExperta = expertoItems.find(item => item.flags['ecos-frontera'].accionComun.id === 'str');
+  assert.equal(fuerzaExperta.flags['ecos-frontera'].accionComun.tamanoManiobra, 2,
+    'el Item antiguo no concede Dominio de colosos automáticamente');
   assert.match(Object.values(fuerzaExperta.system.activities).find(activity => activity.name === 'Presa').description.chatFlavor,
-    /tres categorías de tamaño mayor/);
-  assert.equal(fuerzaExperta.flags['ecos-frontera'].accionComun.tamanoManiobra, 3);
+    /dos categorías de tamaño mayor/);
+  assert.equal(objetivoCumpleTamanoManiobra(expertoLegacy,
+    { system: { traits: { size: 'grg' } } }, 'presa'), false);
 
   const normal = crearActor(2, false);
   const accionesNormales = planAcciones([], {}, normal).crear;
@@ -144,7 +145,6 @@ test('3.94 · Luchador titánico amplía las maniobras en la ficha y migra hojas
   const migrada = planAcciones(vieja, {}, entrenado);
   assert.equal(migrada.actualizar.length, 7, 'migra el golpe sin armas y los seis rasgos con la nueva versión');
 });
-
 
 test('3.92 · las reacciones universales nunca superan +1 y no reemplazan defensas especializadas', () => {
   const reacciones = ACCIONES_PLANAS.filter(a => a.act === 'reaction');
