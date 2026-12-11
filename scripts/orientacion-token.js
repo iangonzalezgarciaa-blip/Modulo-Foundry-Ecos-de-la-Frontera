@@ -238,10 +238,11 @@ function reaccionDisponible(actor) {
   }
   return true;
 }
-function aliadosCercanos(actor, { exigeMovimiento = false } = {}) {
-  const token = tokenActor(actor);
-  if (!token) return [];
+function aliadosCercanos(actor) {
+  const token = tokenActor(actor), combat = combateActivo();
+  if (!token || !combat) return [];
   return actoresEnEscena().filter(t => t !== token && t.actor && mismoBando(t, token)
+    && combatanteActor(combat, t.actor)
     && !t.actor.statuses?.has?.("dead") && !t.actor.statuses?.has?.("incapacitated")
     && distanciaPies(token, t) <= medidaCasilla() + 0.05);
 }
@@ -458,9 +459,11 @@ async function resolverCubrirRetirada(activity) {
 async function resolverCambioObjetivo(activity) {
   const actor = activity.actor, token = tokenActor(actor), combat = combateActivo(), combatant = combatanteActor(combat, actor);
   if (!token || !combatant) { await reembolsarReaccion(actor); return; }
-  const fijo = getDoc(token).getFlag?.(MOD, "objetivoFijadoTurno");
+  const doc = getDoc(token);
+  const fijo = doc.getFlag?.(MOD, "objetivoFijadoTurno");
+  const targetUuid = fijo?.targetUuid ?? doc.getFlag?.(MOD, "objetivoFijado");
   const enemigos = actoresEnEscena().filter(t => t !== token && !mismoBando(t, token)
-    && getDoc(t).uuid !== fijo?.targetUuid);
+    && getDoc(t).uuid !== targetUuid);
   if (!enemigos.length) {
     ui.notifications?.warn?.("No hay otro objetivo visible al que puedas dirigir tu atención.");
     await reembolsarReaccion(actor);
@@ -513,8 +516,14 @@ function validarActividadOrientacion(activity) {
     return false;
   }
   if (action === "Cambiar objetivo fijado") {
-    const token = tokenActor(activity.actor), fijo = getDoc(token)?.getFlag?.(MOD, "objetivoFijadoTurno");
-    if (!actoresEnEscena().some(t => t !== token && !mismoBando(t, token) && getDoc(t).uuid !== fijo?.targetUuid)) {
+    const token = tokenActor(activity.actor), doc = getDoc(token);
+    const fijo = doc?.getFlag?.(MOD, "objetivoFijadoTurno");
+    const targetUuid = fijo?.targetUuid ?? doc?.getFlag?.(MOD, "objetivoFijado");
+    if (!targetUuid) {
+      ui.notifications?.warn?.("Primero debes fijar un objetivo durante tu turno; después podrás cambiarlo gastando tu reacción.");
+      return false;
+    }
+    if (!actoresEnEscena().some(t => t !== token && !mismoBando(t, token) && getDoc(t).uuid !== targetUuid)) {
       ui.notifications?.warn?.("No hay otro objetivo visible al que puedas dirigir tu atención.");
       return false;
     }
