@@ -490,7 +490,7 @@ async function resolverCambioObjetivo(activity) {
     await reembolsarReaccion(actor);
     return;
   }
-  const nuevo = enemigos[elegido], doc = getDoc(token), nuevoDoc = getDoc(nuevo);
+  const nuevo = enemigos[elegido], nuevoDoc = getDoc(nuevo);
   try {
     await fijarObjetivo(doc, nuevoDoc, { combat, combatant, reaccion: true });
     OBJETIVOS_PERMITIDOS.add(doc.uuid);
