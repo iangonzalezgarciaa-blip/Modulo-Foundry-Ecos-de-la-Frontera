@@ -86,7 +86,7 @@ test('las excepciones de legado distinguen lógica de runtime, botón y benefici
   const mesa = legados.filter(d => String(d.automatizacion ?? '').startsWith('En la mesa:'));
   assert.deepEqual(logica, ['legado-orun-3-1', 'legado-thalos-1-1', 'legado-thalos-1-3', 'legado-thalos-2-2']);
   assert.deepEqual(activos.map(d => d.id), ['legado-thalos-1-2']);
-  assert.equal(mesa.length, 226);
+  assert.equal(mesa.length, 225, 'Frío que canta se cuenta como parcialmente automático, no manual');
 });
 
 test('Shikotsumyaku comparte técnicas óseas, pero no hereda el legado divino de Varro', () => {
