@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+"""Descarga y construye un catálogo auditable de dotes PF2e desde fuentes públicas.
+
+No requiere una instalación local de Foundry. Conserva el texto y los Rule Elements
+originales, enlaza traducciones españolas solo cuando corresponden a la misma versión
+estable de PF2e y deja explícito cuándo falta una traducción.
+"""
+from __future__ import annotations
+
+import hashlib
+import io
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+import zipfile
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import PurePosixPath
+from typing import Any
+
+API_RELEASES = "https://api.github.com/repos/foundryvtt/pf2e/releases?per_page=100"
+API_MANIFEST = "https://raw.githubusercontent.com/allnnde/pf2e-esp-translation/main/src/pack-extractor/pf2e-source.json"
+ES_TRANSLATION = "https://raw.githubusercontent.com/allnnde/pf2e-esp-translation/main/translation/es/compendium/pf2e.feats-srd.json"
+OUTPUT = "docs/auditorias/pf2e-dotes-fuente.json"
+INCLUDED_CATEGORIES = {"ancestry", "class", "skill", "general"}
+VERSION_PATTERN = re.compile(r"^pf2e-(\d+)\.(\d+)\.(\d+)$")
+MIN_EXPECTED_FEATS = 2500
+USER_AGENT = "Ecos-de-la-Frontera-PF2e-Catalog/1.0"
+
+
+def fetch_bytes(url: str, token: str | None = None) -> bytes:
+    headers = {"User-Agent": USER_AGENT, "Accept": "application/vnd.github+json"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    request = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(request, timeout=180) as response:
+        return response.read()
+
+
+def fetch_json(url: str, token: str | None = None) -> Any:
+    return json.loads(fetch_bytes(url, token).decode("utf-8-sig"))
+
+
+def latest_stable_release(releases: list[dict[str, Any]]) -> dict[str, Any]:
+    candidates = []
+    for release in releases:
+        match = VERSION_PATTERN.fullmatch(str(release.get("tag_name", "")))
+        if release.get("draft") or release.get("prerelease") or not match:
+            continue
+        candidates.append((tuple(int(part) for part in match.groups()), release))
+    if not candidates:
+        raise RuntimeError("GitHub no publicó una versión estable pf2e-X.Y.Z.")
+    return max(candidates, key=lambda entry: entry[0])[1]
+
+
+def find_release_asset(release: dict[str, Any], name: str) -> dict[str, Any]:
+    asset = next((item for item in release.get("assets", []) if item.get("name") == name), None)
+    if not asset or not asset.get("browser_download_url"):
+        raise RuntimeError(f"La versión {release.get('tag_name')} no contiene {name}.")
+    return asset
+
+
+def locate_pack_json(zip_bytes: bytes, pack_path: str) -> list[dict[str, Any]]:
+    expected = str(PurePosixPath(pack_path + ".json"))
+    with zipfile.ZipFile(io.BytesIO(zip_bytes)) as archive:
+        names = {name.lstrip("./"): name for name in archive.namelist() if not name.endswith("/")}
+        member = names.get(expected)
+        if member is None:
+            # Algunas herramientas de empaquetado añaden una carpeta raíz al ZIP.
+            matches = [original for normalized, original in names.items()
+                       if normalized.endswith("/" + expected)]
+            if len(matches) != 1:
+                raise RuntimeError(f"No se encontró un único archivo {expected} en json-assets.zip.")
+            member = matches[0]
+        content = archive.read(member)
+    data = json.loads(content.decode("utf-8-sig"))
+    if not isinstance(data, list):
+        raise RuntimeError(f"{member} no contiene una lista de documentos.")
+    return data
+
+
+def make_feat_record(
+    document: dict[str, Any],
+    translation: dict[str, Any] | None,
+    translation_is_current: bool,
+) -> dict[str, Any]:
+    system = document.get("system") or {}
+    source_name = str(document.get("name") or "").strip()
+    translated_name = str((translation or {}).get("name") or "").strip()
+    translated_description = str((translation or {}).get("description") or "").strip()
+    use_translation = bool(
+        translation_is_current and translated_name and translated_description
+    )
+    description_source = str((system.get("description") or {}).get("value") or "")
+    translated_prerequisites = (translation or {}).get("prerequisites")
+    return {
+        "pf2eId": document.get("_id"),
+        "nombre": translated_name if use_translation else source_name,
+        "nombreFuente": source_name,
+        "categoria": system.get("category"),
+        "nivel": (system.get("level") or {}).get("value"),
+        "rasgos": (system.get("traits") or {}).get("value", []),
+        "descripcion": translated_description if use_translation else description_source,
+        "descripcionFuente": description_source,
+        "prerrequisitos": translated_prerequisites if use_translation and translated_prerequisites is not None
+            else (system.get("prerequisites") or {}).get("value", []),
+        "prerrequisitosFuente": (system.get("prerequisites") or {}).get("value", []),
+        "activacion": {
+            "tipo": (system.get("actionType") or {}).get("value"),
+            "acciones": (system.get("actions") or {}).get("value"),
+            "frecuencia": system.get("frequency"),
+        },
+        "reglas": system.get("rules") or [],
+        "efectoPropio": system.get("selfEffect"),
+        "publicacion": system.get("publication") or {},
+        "traduccionDisponible": use_translation,
+        "traduccionEstado": "vigente" if use_translation else (
+            "version-desfasada" if translation and not translation_is_current else "sin-traduccion"
+        ),
+    }
+
+
+def build_catalog(
+    source_documents: list[dict[str, Any]],
+    translated_entries: dict[str, Any],
+    source_version: str,
+    translated_version: str,
+    source_tag: str,
+    source_published_at: str,
+    pack_path: str,
+) -> dict[str, Any]:
+    selected = []
+    for document in source_documents:
+        if document.get("type") != "feat":
+            continue
+        category = (document.get("system") or {}).get("category")
+        if category in INCLUDED_CATEGORIES:
+            selected.append(document)
+
+    if len(selected) < MIN_EXPECTED_FEATS:
+        raise RuntimeError(
+            f"Inventario incompleto: solo {len(selected)} dotes en categorías normales "
+            f"(mínimo de seguridad: {MIN_EXPECTED_FEATS})."
+        )
+
+    name_counts = Counter(str(doc.get("name") or "").strip() for doc in selected)
+    version_matches = bool(source_version and translated_version == source_version)
+    feats = []
+    for document in sorted(selected, key=lambda item: (
+        (item.get("system") or {}).get("category") or "",
+        str(item.get("name") or "").casefold(),
+        str(item.get("_id") or ""),
+    )):
+        name = str(document.get("name") or "").strip()
+        # La traducción Babele se indexa por nombre inglés. Si hay homónimos, no
+        # adivinamos a qué documento corresponde: se conserva el original inglés.
+        translation = translated_entries.get(name) if name_counts[name] == 1 else None
+        record = make_feat_record(document, translation, version_matches)
+        if not record["pf2eId"] or not record["nombreFuente"] or not record["descripcionFuente"]:
+            raise RuntimeError(f"Dote fuente incompleta: {name or document.get('_id')}.")
+        feats.append(record)
+
+    counts = Counter(item["categoria"] for item in feats)
+    translated_count = sum(1 for item in feats if item["traduccionDisponible"])
+    if version_matches and translated_count < 500:
+        raise RuntimeError(
+            f"La versión coincide, pero solo se enlazaron {translated_count} traducciones; "
+            "se detiene para evitar publicar un catálogo mal emparejado."
+        )
+    ids = [item["pf2eId"] for item in feats]
+    if len(ids) != len(set(ids)):
+        raise RuntimeError("El catálogo contiene identificadores PF2e duplicados.")
+
+    return {
+        "schemaVersion": 1,
+        "fuente": {
+            "sistema": "Pathfinder Second Edition",
+            "version": source_version,
+            "tag": source_tag,
+            "publicado": source_published_at,
+            "repositorio": "https://github.com/foundryvtt/pf2e",
+            "pack": pack_path,
+            "licenciasPorDote": True,
+        },
+        "traduccion": {
+            "repositorio": "https://github.com/allnnde/pf2e-esp-translation",
+            "archivo": "translation/es/compendium/pf2e.feats-srd.json",
+            "versionFuente": translated_version or None,
+            "versionCoincide": version_matches,
+            "nota": "La traducción se usa solo cuando su versión PF2e coincide con la fuente; los homónimos ambiguos se dejan en inglés.",
+        },
+        "alcance": {
+            "categoriasIncluidas": sorted(INCLUDED_CATEGORIES),
+            "categoriasExcluidas": ["archetype", "miscellaneous", "mythic"],
+            "total": len(feats),
+            "porCategoria": dict(sorted(counts.items())),
+            "conTraduccionVigente": translated_count,
+            "sinTraduccionVigente": len(feats) - translated_count,
+        },
+        "dotes": feats,
+    }
+
+
+def validate_catalog(catalog: dict[str, Any]) -> None:
+    feats = catalog.get("dotes")
+    if not isinstance(feats, list) or len(feats) < MIN_EXPECTED_FEATS:
+        raise ValueError("El catálogo generado no supera el mínimo de seguridad.")
+    ids = [feat.get("pf2eId") for feat in feats]
+    if any(not value for value in ids) or len(ids) != len(set(ids)):
+        raise ValueError("Hay IDs ausentes o duplicados.")
+    for feat in feats:
+        if feat.get("categoria") not in INCLUDED_CATEGORIES:
+            raise ValueError(f"Categoría fuera de alcance: {feat.get('categoria')}")
+        if not feat.get("nombreFuente") or not feat.get("descripcionFuente"):
+            raise ValueError(f"Documento incompleto: {feat.get('pf2eId')}")
+        if not isinstance(feat.get("reglas"), list):
+            raise ValueError(f"Rule Elements no es una lista: {feat.get('pf2eId')}")
+
+
+def main() -> None:
+    token = os.environ.get("GITHUB_TOKEN")
+    releases = fetch_json(API_RELEASES, token)
+    release = latest_stable_release(releases)
+    version = release["tag_name"][5:]
+    zip_asset = find_release_asset(release, "json-assets.zip")
+    manifest_asset = find_release_asset(release, "system.json")
+
+    zip_bytes = fetch_bytes(zip_asset["browser_download_url"], token)
+    expected_digest = str(zip_asset.get("digest") or "")
+    if expected_digest.startswith("sha256:"):
+        actual_digest = hashlib.sha256(zip_bytes).hexdigest()
+        if actual_digest.lower() != expected_digest.split(":", 1)[1].lower():
+            raise RuntimeError("La huella SHA-256 de json-assets.zip no coincide con GitHub.")
+
+    manifest = json.loads(fetch_bytes(manifest_asset["browser_download_url"], token).decode("utf-8-sig"))
+    if manifest.get("id") != "pf2e" or manifest.get("version") != version:
+        raise RuntimeError("El manifiesto no corresponde a la versión PF2e elegida.")
+    pack = next((item for item in manifest.get("packs", []) if item.get("name") == "feats"), None)
+    if not pack or not pack.get("path"):
+        raise RuntimeError("El manifiesto PF2e no contiene el compendio principal feats.")
+    source_documents = locate_pack_json(zip_bytes, pack["path"])
+
+    translation_meta = fetch_json(API_MANIFEST)
+    translated_version = str(translation_meta.get("version") or "")
+    translation_file = fetch_json(ES_TRANSLATION)
+    translated_entries = translation_file.get("entries") or {}
+    if not isinstance(translated_entries, dict):
+        raise RuntimeError("El JSON español no contiene un mapa de entradas válido.")
+
+    catalog = build_catalog(
+        source_documents,
+        translated_entries,
+        version,
+        translated_version,
+        release["tag_name"],
+        release.get("published_at") or "",
+        pack["path"],
+    )
+    validate_catalog(catalog)
+
+    os.makedirs(os.path.dirname(OUTPUT), exist_ok=True)
+    with open(OUTPUT, "w", encoding="utf-8", newline="\n") as file:
+        json.dump(catalog, file, ensure_ascii=False, indent=2)
+        file.write("\n")
+
+    print(
+        f"Catálogo actualizado: PF2e {version}; {catalog['alcance']['total']} dotes; "
+        f"{catalog['alcance']['conTraduccionVigente']} traducciones españolas vigentes; "
+        f"archivo {OUTPUT}."
+    )
+
+
+if __name__ == "__main__":
+    main()
