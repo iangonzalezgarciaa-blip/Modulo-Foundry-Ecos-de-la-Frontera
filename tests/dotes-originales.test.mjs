@@ -85,7 +85,7 @@ test("Tratamiento coordinado es una dote D&D original y restringe el tratamiento
   assert.deepEqual(feat.req.pericias, [{ skill: "med", rango: 2 }]);
   assert.equal(feat.accion.tipo, "passive");
   assert.equal(feat.regla.objetivos, 2);
-  assert.match(feat.descripcion, /una única prueba de Sabiduría \\(Medicina\\)/);
+  assert.match(feat.descripcion, /una única prueba de Sabiduría \(Medicina\)/);
   assert.match(feat.descripcion, /Naturaleza no añade un segundo paciente/);
   assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
 });
