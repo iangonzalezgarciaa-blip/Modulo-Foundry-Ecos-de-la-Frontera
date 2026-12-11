@@ -1620,6 +1620,8 @@ async function carpeta(pack, ruta, cache) {
 /** Lleva un archivo a su compendio (rehace lo del módulo; lo que el DM agregó a mano en ese compendio se queda). */
 export async function importarPF2e(tipo, { forzar = false, avisar = true } = {}) {
   if (!soyDM()) return { ok: false, motivo: "Solo el DM." };
+  if (tipo === "dotes") return { ok: true, omitido: true, total: 0,
+    motivo: "Importación local retirada: los feats D&D se cargan desde data/dotes-dnd5e-originales.json dentro del módulo." };
   const P = PACKS[tipo];
   let datos;
   try {

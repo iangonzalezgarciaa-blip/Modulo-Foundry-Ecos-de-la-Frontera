@@ -54,9 +54,10 @@ test("Desvío instintivo se declara antes de tirar y solo modifica ese ataque", 
   assert.doesNotMatch(feat.descripcion, /te impacta con una tirada de ataque/);
 });
 
-test("Primeros auxilios tácticos declara el kit como requisito estructurado de inventario", () => {
+test("Primeros auxilios tácticos exige el kit al usarlo, no para aprender la dote", () => {
   const feat = catalog.dotes.find(item => item.id === "primeros-auxilios-tacticos");
-  assert.deepEqual(feat.req.objetos, [{id:"healers-kit",cargas:1,etiqueta:"un kit de sanador con al menos una carga"}]);
+  assert.equal(Object.hasOwn(feat.req, "objetos"), false);
+  assert.match(feat.descripcion, /Consume una carga de un kit de sanador/i);
 });
 
 test("Primeros auxilios tácticos usa solo éxito/fallo, una CD fija y un Descanso Largo", () => {

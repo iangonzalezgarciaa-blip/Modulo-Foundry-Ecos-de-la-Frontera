@@ -92,7 +92,7 @@ test('3.53 · cada hueco filtra por categoría, clase, ascendencia y nivel', () 
   assert.equal(D.evaluarDote(clase, { cat: 'ancestry', nivel: 5 }, ctx).fuera, true);
   assert.equal(D.evaluarDote({ id: 'b', categoria: 'ancestry', ascendencia: ['elf'], nivel: 5, req: {} }, { cat: 'ancestry', nivel: 5 }, ctx).ok, true);
   assert.equal(D.evaluarDote({ id: 'c', categoria: 'ancestry', ascendencia: ['dwarf'], nivel: 1, req: {} }, { cat: 'ancestry', nivel: 5 }, ctx).fuera, true);
-  assert.equal(D.evaluarDote({ id: 'd', categoria: 'skill', nivel: 1, req: {} }, { cat: 'general', nivel: 3 }, ctx).fuera, true);
+  assert.equal(D.evaluarDote({ id: 'd', categoria: 'skill', nivel: 1, req: {} }, { cat: 'general', nivel: 3 }, ctx).ok, true);
   assert.equal(D.evaluarDote({ id: 'ya', categoria: 'skill', nivel: 1, req: {} }, { cat: 'skill', nivel: 7 }, ctx).fuera, true);
   assert.match(D.evaluarDote({ id: 'e', categoria: 'skill', nivel: 1, rareza: 'rare', req: {} }, { cat: 'skill', nivel: 7 }, ctx).motivos[0], /rara/);
   assert.equal(D.evaluarDote({ id: 'e', categoria: 'skill', nivel: 1, rareza: 'rare', req: {} }, { cat: 'skill', nivel: 7 }, { ...ctx, raras: true }).ok, true);
