@@ -3,7 +3,7 @@ name: Actualizar catálogo fuente de dotes PF2e
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 9 * * 1"
+    - cron: "30 23 * * *"
   push:
     branches: [main]
     paths:
@@ -41,7 +41,9 @@ jobs:
           git add docs/auditorias/pf2e-dotes-fuente.json
           if ! git diff --cached --quiet; then
             git commit -m "chore: refresh PF2e source feat catalog"
-            git push
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
           else
             echo "El catálogo ya está actualizado; no hay cambios que publicar."
           fi
