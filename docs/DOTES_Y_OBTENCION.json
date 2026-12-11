@@ -5091,7 +5091,7 @@
         ],
         "fuerzaMin": "rastro"
       },
-      "automatizacion": "En la mesa: el módulo no lo puede ver solo. Cuando se cumpla lo que dice, avísale al DM y él lo aplica."
+      "automatizacion": "Automática parcial: el módulo añade resistencia al frío a la hoja mientras la dote esté activa. Oír el hielo y saber si sostiene tu peso depende del hielo presente y se resuelve en mesa."
     },
     {
       "id": "legado-nerys-1-1",
@@ -5434,7 +5434,7 @@
         ],
         "fuerzaMin": "debil"
       },
-      "automatizacion": "En la mesa: el módulo no lo puede ver solo. Cuando se cumpla lo que dice, avísale al DM y él lo aplica."
+      "automatizacion": "Automática: el módulo concede velocidad de vuelo igual a tu velocidad de caminar mediante una referencia dinámica de D&D 5e. Una velocidad de vuelo superior de otra fuente se conserva."
     },
     {
       "id": "legado-ashka-3-2",
@@ -5532,7 +5532,7 @@
         ],
         "fuerzaMin": "debil"
       },
-      "automatizacion": "En la mesa: el módulo no lo puede ver solo. Cuando se cumpla lo que dice, avísale al DM y él lo aplica."
+      "automatizacion": "Automática: el módulo concede competencia, no pericia, con las 17 herramientas de artesano de D&D 5e. Conserva las competencias y pericias superiores que provengan de otras fuentes."
     },
     {
       "id": "legado-varro-1-2",
@@ -8637,4 +8637,4 @@
       "grado": 11
     }
   ]
-}
+}\n
