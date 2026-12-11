@@ -15,6 +15,7 @@
 import { combateActivo, datosTurno, turnoVacio, cambiarTurno, ACCIONES_DND } from "./turno-tracker.js";
 import { botonDeshacer, fotografia } from "./deshacer.js";
 import { sincronizarBandoActor } from "./balance-encuentro.js";
+import { planObjetivosInfluir, limiteImpresionGrupo, limiteImpresionPerformance } from "./dotes-habilidad.js";
 const MOD = "ecos-frontera";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -176,24 +177,63 @@ export async function ponerActitud(actor, actitud, token = null) {
   }
 }
 export async function influir(actor) {
-  const tok = objetivo(), npc = tok?.actor;
+  const seleccionados = [...(game.user.targets ?? [])].filter(tok => tok?.actor && tok.actor !== actor);
+  const primero = seleccionados[0] ?? objetivo();
+  const npc = primero?.actor;
   if (!npc || npc === actor) return ui.notifications.warn("Marca (T) a quien quieres convencer.");
   const c = combatienteDe(actor), t = turnoDe(c);
   if (t?.accion) return ui.notifications.warn(`${actor.name} ya gastó su ${ACCIONES_DND.accion}.`);
-  const act = actitudDe(npc, tok);
-  const r = await foundry.applications.api.DialogV2.wait({ window: { title: `Influir en ${tok.name}`, icon: "fa-solid fa-comments" }, position: { width: 440 },
-    content: `<div class="ecos-dialogo"><p>Pides algo a <b>${esc(tok.name)}</b>. ${game.user.isGM ? `Actitud: <b>${NOMBRE_ACTITUD[act]}</b> (CD ${CD_ACTITUD[act]}).` : "El DM sabe qué tan dispuesto está."}</p>
+  const limitePersuasion = limiteImpresionGrupo(actor);
+  const limitePerformance = limiteImpresionPerformance(actor, 10);
+  const incluyeGrupo = seleccionados.length > 1 && (limitePersuasion > 0 || limitePerformance > 0);
+  const candidatos = incluyeGrupo ? seleccionados : [primero];
+  const actitudes = candidatos.map(tok => ({ tok, actitud: actitudDe(tok.actor, tok) }));
+  const detalleActitudes = game.user.isGM
+    ? `<ul>${actitudes.map(x => `<li>${esc(x.tok.name)}: ${NOMBRE_ACTITUD[x.actitud]} (CD ${CD_ACTITUD[x.actitud]})</li>`).join("")}</ul>`
+    : "<p>El DM sabe qué tan dispuestos están los objetivos.</p>";
+  const reglasGrupo = [
+    limitePersuasion ? `<li><b>Impresión de grupo:</b> Persuasión a ${limitePersuasion} objetivos como máximo, con una única tirada.</li>` : "",
+    limitePerformance ? "<li><b>Interpretación impresionante:</b> Interpretación a un público presente durante toda la actuación: 10 min (10 objetivos), 1 h (20) o 2 h (50).</li>" : ""
+  ].filter(Boolean).join("");
+  const descripcionGrupo = incluyeGrupo ? `<p>Has marcado ${candidatos.length} objetivos. ${reglasGrupo ? "Dotes disponibles:" : ""}</p>${reglasGrupo ? `<ul>${reglasGrupo}</ul>` : ""}
+    <label class="ecos-check"><input type="checkbox" name="grupo" checked> Aplicar una sola tirada de grupo a los objetivos marcados</label>
+    ${limitePerformance ? '<label>Duración de la actuación para Interpretación impresionante <select name="minutos"><option value="10">10 minutos</option><option value="60">1 hora</option><option value="120">2 horas</option></select></label>' : ""}`
+    : "";
+  const r = await foundry.applications.api.DialogV2.wait({
+    window: { title: incluyeGrupo ? `Influir en ${candidatos.length} objetivos` : `Influir en ${primero.name}`, icon: "fa-solid fa-comments" },
+    position: { width: 480 },
+    content: `<div class="ecos-dialogo"><p>Intentas influir en ${incluyeGrupo ? "los objetivos marcados" : `<b>${esc(primero.name)}</b>`}.</p>${detalleActitudes}${descripcionGrupo}
       <label>Cómo <select name="skill"><option value="per">Persuasión (convencer)</option><option value="dec">Engaño (mentir)</option><option value="itm">Intimidación (amenazar)</option><option value="prf">Interpretación (impresionar)</option><option value="ani">Trato con animales</option></select></label>
-      ${game.user.isGM ? `<label>CD (vacío = la de su actitud) <input type="number" name="cd" min="0" max="40"></label>` : ""}</div>`,
-    buttons: [{ action: "ok", label: "Tirar", icon: "fa-solid fa-dice-d20", default: true, callback: (_e, b) => Object.fromEntries(new FormData(b.form)) }, { action: "no", label: "Cancelar" }], rejectClose: false });
+      ${incluyeGrupo ? '<p class="ecos-nota">La dote debe corresponder a la habilidad elegida. Interpretación impresionante exige completar toda la actuación y no se puede resolver durante un combate activo. Sin el beneficio correspondiente se usa solo el primer objetivo.</p>' : ""}
+      ${game.user.isGM ? `<label>CD común (vacío = la de actitud de cada objetivo) <input type="number" name="cd" min="0" max="40"></label>` : ""}</div>`,
+    buttons: [{ action: "ok", label: "Tirar", icon: "fa-solid fa-dice-d20", default: true, callback: (_e, b) => Object.fromEntries(new FormData(b.form)) },
+      { action: "no", label: "Cancelar" }], rejectClose: false
+  });
   if (!r || r === "no") return;
+  let objetivos = [primero], usarGrupo = false, textoGrupo = "";
+  if (incluyeGrupo && r.grupo) {
+    const minutos = Number(r.minutos) || 10;
+    const plan = planObjetivosInfluir(actor, seleccionados, { habilidad: r.skill, minutos });
+    if (plan.motivo === "supera_limite") return ui.notifications.warn(`Esta dote permite hasta ${plan.limite} objetivos con esa habilidad y duración. Has marcado ${seleccionados.length}; reduce la selección antes de tirar.`);
+    if (!plan.usaGrupo) return ui.notifications.warn("Para influir en grupo necesitas Impresión de grupo con Persuasión o Interpretación impresionante con Interpretación; revisa el requisito y la duración.");
+    if (r.skill === "prf" && game.combat?.started) return ui.notifications.warn("Interpretación impresionante requiere una actuación de al menos 10 minutos; no se puede completar durante un combate activo.");
+    objetivos = plan.objetivos;
+    usarGrupo = true;
+    textoGrupo = r.skill === "prf"
+      ? `Tras una actuación de ${minutos >= 120 ? "2 horas" : minutos >= 60 ? "1 hora" : "10 minutos"}; ${objetivos.length} miembros del público presentes toda la actuación.`
+      : `Impresión de grupo; ${objetivos.length} objetivos conversados.`;
+  }
   if (c) await cambiarTurno(c.id, { op: "gastar", clave: "accion" });
   const rolls = await actor.rollSkill?.({ skill: r.skill }, {}, {}).catch(() => null);
   const total = Array.isArray(rolls) ? rolls[0]?.total : rolls?.total;
   if (!Number.isFinite(total)) return;
-  const res = resultadoInfluir(total, act, r.cd);
-  await decir(actor, `<div class="ecos-influir"><p><b>${esc(actor.name)}</b> intenta influir en <b>${esc(tok.name)}</b>: ${total} contra CD ${res.cd} (actitud ${NOMBRE_ACTITUD[act]}) → <b>${res.exito ? "lo logra" : "no lo logra"}</b>${res.exito ? "" : res.margen <= -5 ? " y puede empeorar su actitud" : ""}.</p>
-    <p>Cambiar la actitud: ${Object.keys(CD_ACTITUD).map(k => `<button type="button" data-ecos-actitud="${docToken(tok)?.uuid ?? npc.uuid}|${k}">${NOMBRE_ACTITUD[k]}</button>`).join(" ")}</p></div>`, { whisper: gms() });
+  const resultados = objetivos.map(tok => {
+    const actitud = actitudDe(tok.actor, tok);
+    return { tok, actitud, ...resultadoInfluir(total, actitud, r.cd) };
+  });
+  const filas = resultados.map(res => `<li><b>${esc(res.tok.name)}</b> (${NOMBRE_ACTITUD[res.actitud]}): ${total} contra CD ${res.cd} → <b>${res.exito ? "lo logras" : "no lo logras"}${!res.exito && res.margen <= -5 ? " y puede empeorar su actitud" : ""}</b>.</li>`).join("");
+  const controles = resultados.map(res => `<p><b>${esc(res.tok.name)}</b> · Cambiar actitud: ${Object.keys(CD_ACTITUD).map(k => `<button type="button" data-ecos-actitud="${docToken(res.tok)?.uuid ?? res.tok.actor.uuid}|${k}">${NOMBRE_ACTITUD[k]}</button>`).join(" ")}</p>`).join("");
+  await decir(actor, `<div class="ecos-influir"><p><b>${esc(actor.name)}</b> intenta influir con ${r.skill === "per" ? "Persuasión" : r.skill === "dec" ? "Engaño" : r.skill === "itm" ? "Intimidación" : r.skill === "prf" ? "Interpretación" : "Trato con animales"} (${total}):</p><ul>${filas}</ul><p>${usarGrupo ? esc(textoGrupo) + " Una tirada; comparaciones individuales." : "Una sola persona."}</p>${controles}</div>`, { whisper: gms() });
 }
 
 /* 9 · Inspiración heroica */

@@ -1,0 +1,109 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  ID_MEDICINA_NATURAL_PF2E, ID_ESQUIVA_AGIL_PF2E, ID_IMPRESION_GRUPO_PF2E, ID_IMPRESION_PERFORMANCE_PF2E,
+  tieneDotePF2e, puedeUsarMedicinaNatural, habilidadesTratamiento,
+  habilidadTratamientoPredeterminada, actorEncumbrado, puedeEsquivaAgil, limiteImpresionGrupo,
+  planObjetivosImpresionGrupo, limiteImpresionPerformance, planObjetivosInfluir, acConEsquivaAgil
+} from "../scripts/dotes-habilidad.js";
+
+const MOD = "ecos-frontera";
+function actor({ feats = [], med = 0, nat = 0, per = 0, prf = 0, hp = 20, statuses = [], encumbrance = null } = {}) {
+  return {
+    items: feats.map(id => ({ type: "feat", flags: { [MOD]: { pf2e: { id } } } })),
+    system: {
+      skills: { med: { value: med, mod: med * 3 }, nat: { value: nat, mod: nat * 3 }, per: { value: per, mod: per * 3 }, prf: { value: prf, mod: prf * 3 } },
+      attributes: { hp: { value: hp }, ...(encumbrance ? { encumbrance } : {}) }
+    },
+    statuses: new Set(statuses)
+  };
+}
+
+test("Medicina natural solo habilita Naturaleza si la dote y el entrenamiento existen", () => {
+  const completo = actor({ feats: [ID_MEDICINA_NATURAL_PF2E], nat: 1 });
+  assert.equal(tieneDotePF2e(completo, ID_MEDICINA_NATURAL_PF2E), true);
+  assert.equal(puedeUsarMedicinaNatural(completo), true);
+  assert.deepEqual(habilidadesTratamiento(completo), ["nat"]);
+
+  const sinEntrenamiento = actor({ feats: [ID_MEDICINA_NATURAL_PF2E] });
+  assert.equal(puedeUsarMedicinaNatural(sinEntrenamiento), false);
+  assert.deepEqual(habilidadesTratamiento(sinEntrenamiento), []);
+});
+
+test("Medicina natural no reemplaza Medicina: ofrece ambas opciones cuando corresponden", () => {
+  const ambos = actor({ feats: [ID_MEDICINA_NATURAL_PF2E], med: 1, nat: 2 });
+  assert.deepEqual(habilidadesTratamiento(ambos), ["med", "nat"]);
+  assert.equal(habilidadTratamientoPredeterminada(ambos, ["med", "nat"]), "nat");
+  assert.deepEqual(habilidadesTratamiento(actor({ med: 1 })), ["med"]);
+  assert.deepEqual(habilidadesTratamiento(actor(), { kit: true }), ["med"]);
+  assert.deepEqual(habilidadesTratamiento(actor(), { nessa: true }), ["med"]);
+});
+
+test("Esquiva ágil requiere la dote, no estar encumbrado y tener Reacción disponible", () => {
+  const listo = actor({ feats: [ID_ESQUIVA_AGIL_PF2E] });
+  assert.equal(tieneDotePF2e(listo, ID_ESQUIVA_AGIL_PF2E), true);
+  assert.equal(puedeEsquivaAgil(listo), true);
+  assert.equal(puedeEsquivaAgil(listo, { reaccion: true }), false);
+  assert.equal(puedeEsquivaAgil(actor()), false);
+  assert.equal(puedeEsquivaAgil(actor({ feats: [ID_ESQUIVA_AGIL_PF2E], statuses: ["surprised"] })), false);
+  assert.equal(puedeEsquivaAgil(actor({ feats: [ID_ESQUIVA_AGIL_PF2E], hp: 0 })), false);
+});
+
+test("Esquiva ágil aplica el +2 solo al cálculo de CA de la tirada disparadora", () => {
+  assert.equal(acConEsquivaAgil(17), 19);
+  assert.equal(acConEsquivaAgil(17, 3), 20);
+  assert.equal(acConEsquivaAgil(null), null);
+  assert.equal(acConEsquivaAgil(17, 0), null);
+});
+
+test("el requisito de no estar encumbrado detecta estado y sobrecarga", () => {
+  assert.equal(actorEncumbrado(actor({ statuses: ["encumbered"] })), true);
+  assert.equal(actorEncumbrado(actor({ encumbrance: { value: 101, max: 100 } })), true);
+  assert.equal(actorEncumbrado(actor({ encumbrance: { value: 90, max: 100 } })), false);
+});
+
+test("Impresión de grupo requiere Persuasión entrenada y amplía el tope con pericia", () => {
+  assert.equal(limiteImpresionGrupo(actor()), 0);
+  assert.equal(limiteImpresionGrupo(actor({ feats: [ID_IMPRESION_GRUPO_PF2E] })), 0);
+  assert.equal(limiteImpresionGrupo(actor({ feats: [ID_IMPRESION_GRUPO_PF2E], per: 1 })), 10);
+  assert.equal(limiteImpresionGrupo(actor({ feats: [ID_IMPRESION_GRUPO_PF2E], per: 2 })), 20);
+  assert.equal(limiteImpresionGrupo(actor({ feats: [ID_IMPRESION_GRUPO_PF2E], per: 0, med: 2, nat: 2 })), 0);
+});
+
+test("Impresión de grupo limita los objetivos, conserva un único blanco sin la dote y no trunca selecciones excesivas", () => {
+  const actorSinDote = actor();
+  const actorConDote = actor({ feats: [ID_IMPRESION_GRUPO_PF2E], per: 1 });
+  const objetivos = Array.from({ length: 11 }, (_, i) => ({ actor: { id: "npc-" + i } }));
+  const sinDote = planObjetivosImpresionGrupo(actorSinDote, objetivos);
+  assert.equal(sinDote.ok, true);
+  assert.equal(sinDote.usaGrupo, false);
+  assert.equal(sinDote.objetivos.length, 1);
+  const dos = planObjetivosImpresionGrupo(actorConDote, objetivos.slice(0, 2));
+  assert.equal(dos.ok, true);
+  assert.equal(dos.usaGrupo, true);
+  assert.equal(dos.objetivos.length, 2);
+  const excesivo = planObjetivosImpresionGrupo(actorConDote, objetivos);
+  assert.deepEqual({ ok: excesivo.ok, motivo: excesivo.motivo, limite: excesivo.limite }, {
+    ok: false, motivo: "supera_limite", limite: 10
+  });
+  const expertise = actor({ feats: [ID_IMPRESION_GRUPO_PF2E], per: 2 });
+  assert.equal(planObjetivosImpresionGrupo(expertise, objetivos.concat(
+    Array.from({ length: 9 }, (_, i) => ({ actor: { id: "npc-extra-" + i } }))
+  )).objetivos.length, 20);
+});
+
+test("Interpretación impresionante permite Influir con Performance y públicos por duración", () => {
+  const sinDote = actor({ prf: 1 });
+  const conDote = actor({ feats: [ID_IMPRESION_PERFORMANCE_PF2E], prf: 1 });
+  assert.equal(limiteImpresionPerformance(sinDote, 10), 0);
+  assert.equal(limiteImpresionPerformance(actor({ feats: [ID_IMPRESION_PERFORMANCE_PF2E] }), 10), 0);
+  assert.equal(limiteImpresionPerformance(conDote, 9), 0);
+  assert.equal(limiteImpresionPerformance(conDote, 10), 10);
+  assert.equal(limiteImpresionPerformance(conDote, 60), 20);
+  assert.equal(limiteImpresionPerformance(conDote, 120), 50);
+  const publicos = Array.from({ length: 21 }, (_, i) => ({ actor: { id: "audience-" + i } }));
+  assert.equal(planObjetivosInfluir(conDote, publicos.slice(0, 10), { habilidad: "prf", minutos: 10 }).usaGrupo, true);
+  assert.equal(planObjetivosInfluir(conDote, publicos.slice(0, 20), { habilidad: "prf", minutos: 60 }).objetivos.length, 20);
+  assert.equal(planObjetivosInfluir(conDote, publicos, { habilidad: "prf", minutos: 60 }).motivo, "supera_limite");
+  assert.equal(planObjetivosInfluir(conDote, publicos, { habilidad: "per" }).usaGrupo, false);
+});

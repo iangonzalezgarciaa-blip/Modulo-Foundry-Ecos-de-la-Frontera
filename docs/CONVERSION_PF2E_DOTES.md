@@ -1,14 +1,24 @@
 # Dotes, especies y objetos de PF2e a D&D (3.90)
 
+## Adaptación de la categoría de especie/linaje a D&D (3.93 · en revisión)
+
+La categoría interna PF2e `ancestry` se presenta en D&D como **dote de especie/linaje**. No se muestra al jugador como una categoría nativa de D&D. Se conservan los identificadores y metadatos PF2e para que los compendios ya importados sigan siendo compatibles.
+
+El selector usa correspondencias explícitas entre el identificador o nombre exacto de una especie D&D y los rasgos de ascendencia PF2e. No concede dotes por una coincidencia parcial dentro de IDs personalizados. Las especies sin una equivalencia razonable no reciben automáticamente dotes de otra especie. Las herencias versátiles tampoco se ofrecen a cualquier personaje por defecto: requieren una correspondencia de especie o compatibilidad concedida por el DM.
+
+Correspondencias incluidas: Aasimar/Tiefling → Nephilim; Dracónido → Dragonblood; Goliat → Jotunborn; Semielfo → Humano/Elfo/Aiuvarin; Semiorco → Humano/Orco/Dromaar; Tabaxi → Catfolk; Kenku → Tengu; Forjado de guerra → Autómata; Tritón → Azarketi; Owlin/Aarakocra → Strix; Shifter → Beastkin; Hada → Sprite. Genasi se resuelve por subtipo elemental, nunca como si todos los elementos fueran la misma herencia. Las correspondencias temáticas deben revisarse con el DM cuando el concepto no sea idéntico.
+
+La importación también consulta los compendios D&D instalados para evitar crear una segunda especie que ya exista en el sistema. El informe detallado de la adaptación individual y sus pendientes está en `docs/auditorias/PENDIENTES_DOTES_PF2E_DND5E.md`.
+
 Pedido del autor (12-nov-2026): traer de PF2e lo **nuevo** (lo que D&D ya tiene no), **nivelado y adaptado a D&D**.
 
 > **Importante — revisión de compatibilidad D&D (adaptador v3):** los totales siguientes son del catálogo histórico de la versión 1 y no se han recalculado con los packs PF2e instalados en el equipo del autor. No deben tomarse como conteos verificados de la nueva conversión.
 
 | Qué | Cuánto (histórico v1) | Notas |
 |---|---:|---|
-| Dotes menores | 2 874 | Generales (32), de habilidad (227), de ascendencia (1 613) y de clase (1 002). Sin arquetipos ni dedicaciones. Las de clase solo de las clases con equivalente en D&D: Bárbaro, Bardo, Campeón → Paladín, Clérigo, Druida, Guerrero, Monje, Explorador, Pícaro, Hechicero, Mago, Bruja → Brujo. |
+| Dotes menores | 2 874 | Generales (32), de habilidad (227), de especie/linaje de origen PF2e (1 613) y de clase (1 002). Sin arquetipos ni dedicaciones. Las de clase solo de las clases con equivalente en D&D: Bárbaro, Bardo, Campeón → Paladín, Clérigo, Druida, Guerrero, Monje, Explorador, Pícaro, Hechicero, Mago, Bruja → Brujo. |
 | Especies | 45 | Las de D&D (Aasimar, Dracónido, Enano, Elfo, Gnomo, Goliat, Mediano, Humano, Orco, Tiflin) se omiten. |
-| Herencias | 334 | De cada especie y versátiles. |
+| Linajes (herencias PF2e) | 334 | De especie y versátiles; se filtran por compatibilidad D&D, no como elección universal. |
 | Objetos | 5 723 | Venenos por etapas, alquímicos, pociones y elixires, consumibles, armas, armaduras y escudos, equipo y objetos mágicos, tesoros y contenedores. Se omiten 190 que D&D ya tiene. |
 
 **Nivelación de dotes — adaptador v3:** una activación de 1 acción PF2e solo se registra como Acción de D&D a modo de punto de partida y queda sujeta a validación individual. Las activaciones de 2 o 3 acciones pasan a «Acción especial» y no se convierten en una Acción ni en Acción adicional: el DM debe rediseñar su coste. Las reacciones conservan el tipo Reacción, pero su desencadenante debe reescribirse para D&D. Las activaciones gratuitas quedan como acción especial pendiente de definición. «Maestro» y «legendario» de PF2e se interpretan, como máximo, como Pericia de D&D, sin inventar umbrales de nivel 7 o 15. Diplomacy se aproxima a Persuasión, pero se marca para confirmación del DM. Las habilidades sin equivalencia clara (Lore, Society, Occultism, Thievery y Crafting) quedan para confirmación del DM, no se asignan silenciosamente a otra habilidad.
@@ -63,12 +73,12 @@ Objetos: el resto de la conversión de armas, armaduras, precios y venenos manti
 
 | Nivel | 2 | 3 | 5 | 6 | 7 | 9 | 10 | 11 | 13 | 14 | 15 | 17 | 18 | 20 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Hueco | Clase | General | Ascendencia | Clase | Habilidad | Ascendencia | Clase | General | Ascendencia | Clase | Habilidad | Ascendencia | Clase | Habilidad |
+| Hueco | Clase | General | Especie/linaje | Clase | Habilidad | Especie/linaje | Clase | General | Especie/linaje | Clase | Habilidad | Especie/linaje | Clase | Habilidad |
 
-- **Elegibles**: dotes de esa categoría (el hueco general admite también de habilidad), de nivel ≤ al del hueco; las de clase, de una clase del PJ y de nivel ≤ a sus niveles en ella; las de ascendencia, de su especie (las de D&D se mapean: Elfo → elf, Tiflin y Aasimar → nefilim, Dracónido → sangre de dragón, Goliat → nacido de los gigantes, Semielfo → humano/elfo/aiuvarin…) o de su herencia versátil. Requisitos comprobados: competencia/pericia, característica, dotes previas; lo demás «Lo confirma el DM». Poco comunes y raras, con permiso (ajuste del mundo).
+- **Elegibles**: dotes de esa categoría (el hueco general admite también de habilidad), de nivel ≤ al del hueco; las de clase, de una clase del PJ y de nivel ≤ a sus niveles en ella; las de especie/linaje, de una especie D&D compatible (las correspondencias explícitas se detallan arriba) o de un linaje que el DM haya habilitado. Requisitos comprobados: competencia/pericia, característica, dotes previas; lo demás «Lo confirma el DM». Poco comunes y raras, con permiso (ajuste del mundo).
 - **Sin dotes de PF2e** para su clase o su especie: ese hueco admite generales o de habilidad (o el DM elige de dónde salen).
-- **Herencia** (nivel 1): especies de PF2e, o la que el DM habilite.
-- **Revertir**: × del hueco, «Deshacer» del chat, ajuste «Dotes menores por nivel» del mundo. **A mano (DM)**: «Sin filtros», «Asignar una dote a mano», clase/ascendencia/herencia para las dotes de cada PJ.
+- **Linaje** (nivel 1): solo linajes compatibles con la especie D&D del personaje o habilitados por el DM.
+- **Revertir**: × del hueco, «Deshacer» del chat, ajuste «Dotes menores por nivel» del mundo. **A mano (DM)**: «Sin filtros», «Asignar una dote a mano», clase/especie/linaje para las dotes de cada PJ.
 - **Aviso** al subir de nivel con botón a la pestaña. PNJ: Rasgos → «Sumar dotes de PF2e».
 
 ## Venenos por etapas y taller (3.55)
