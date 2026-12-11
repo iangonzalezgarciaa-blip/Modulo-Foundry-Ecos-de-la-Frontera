@@ -50,6 +50,8 @@ import "./reglas-dnd.js";
 import "./hoja-estilos.js";
 import "./pf2e-dotes.js";
 import "./dotes-nivel.js";
+import { habilidadesTratamiento, habilidadTratamientoPredeterminada, puedeUsarMedicinaNatural } from "./dotes-habilidad.js";
+import "./dotes-habilidad-runtime.js";
 import "./venenos.js";
 import "./taller.js";
 import "./sorpresa.js";
@@ -1132,8 +1134,10 @@ async function aplicarTratamiento(actor, d) {
   const secTotal = totalSecuela(actor);
   const exito = Number(d.total) >= Number(d.cd);
   const cortado = !!actor.getFlag(MOD, "huboCombate") || !!actor.getFlag(MOD, "trabajoPesado");
+  const habilidad = d.habilidad === "nat" ? "Naturaleza (Medicina natural)" : "Medicina";
+  const bonoSilvestre = Number(d.bonoSilvestre) > 0 ? " (+2 por entorno silvestre)" : "";
   const L = [`<b>${escH(d.sanador)}</b> ${d.solo ? "se trata a sí mismo" : `trata a <b>${actor.name}</b>`}${d.kit ? " con un kit de sanador" : ""}${d.santuario ? "" : ", fuera del Santuario"}: `
-    + (d.magico ? "<b>Tratamiento mágico con éxito.</b>" : `Medicina ${d.total} contra CD ${d.cd} → <b>${exito ? "éxito" : (d.fumble ? "1 natural" : "fallo")}</b>.`)];
+    + (d.magico ? "<b>Tratamiento mágico con éxito.</b>" : `${habilidad} ${d.total}${bonoSilvestre} contra CD ${d.cd} → <b>${exito ? "éxito" : (d.fumble ? "1 natural" : "fallo")}</b>.`)];
   await actor.setFlag(MOD, "cura", { intento: true, exito, por: d.sanador });
   if (exito) {
     if (nh && cortado) {
@@ -1189,51 +1193,77 @@ async function nocheHeridas(actor, { santuario, sinRegistro = "saltar" } = {}) {
 }
 
 /** Tratamiento de la mañana en el Santuario (lo abre el DM después del descanso): elige sanador y tira. */
+/** Tratamiento de la mañana en el Santuario. Medicina natural puede sustituir Medicina solo en este procedimiento. */
 async function dialogoTratamiento(actor) {
   const { DialogV2 } = foundry.applications.api;
   const dc = cdTratamiento(actor);
-  const medicina = a => sistema.totalHabilidad(a, "med");
-  const candidatos = game.actors.filter(a => (a.id !== actor.id) && a.system?.skills?.med
-    && (esNessa(a) || competenteMedicina(a) || (esPJ(a) && kitDeSanador(a))))
-    .sort((a, b) => (Number(esNessa(b)) - Number(esNessa(a))) || (medicina(b) - medicina(a)));
-  if (!candidatos.length) return ui.notifications.warn("Ecos de la frontera: no encontré ningún sanador.");
-  const opciones = candidatos.map((a, i) => `<option value="${a.id}" ${i === 0 ? "selected" : ""}>${a.name} (Medicina ${signo(medicina(a))}${competenteMedicina(a) || esNessa(a) ? "" : ", con kit"})</option>`).join("");
+  const candidatos = game.actors.flatMap(a => {
+    if (a.id === actor.id) return [];
+    const kit = esPJ(a) ? kitDeSanador(a) : null;
+    const habilidades = habilidadesTratamiento(a, { nessa: esNessa(a), kit: !!kit });
+    return habilidades.map(habilidad => ({ actor: a, habilidad, kit: habilidad === "med" && !!kit && !competenteMedicina(a) && !esNessa(a) }));
+  }).sort((a, b) =>
+    (Number(esNessa(b.actor)) - Number(esNessa(a.actor)))
+      || (sistema.totalHabilidad(b.actor, b.habilidad) - sistema.totalHabilidad(a.actor, a.habilidad))
+  );
+  if (!candidatos.length) return ui.notifications.warn("Ecos de la frontera: no encontré ningún sanador con Medicina, Medicina natural o kit.");
+  const opciones = candidatos.map((c, i) => {
+    const nombre = c.habilidad === "nat" ? "Naturaleza · Medicina natural" : "Medicina";
+    const herramienta = c.kit ? " · con kit" : "";
+    return `<option value="${c.actor.id}::${c.habilidad}" ${i === 0 ? "selected" : ""}>${escH(c.actor.name)} · ${nombre} ${signo(sistema.totalHabilidad(c.actor, c.habilidad))}${herramienta}</option>`;
+  }).join("");
+  const hayMedicinaNatural = candidatos.some(c => c.habilidad === "nat");
   const content = `<div class="ecos-dialogo">
     <p>Tratamiento de hoy para <b>${actor.name}</b> · CD ${dc}.</p>
     <p>${textoEstadoHerida(actor).join("<br>")}</p>
-    <div class="form-group"><label>Sanador</label><select name="sanador">${opciones}</select></div>
+    <div class="form-group"><label>Sanador y habilidad</label><select name="sanador">${opciones}</select></div>
+    ${hayMedicinaNatural ? '<label class="ecos-check"><input type="checkbox" name="silvestre"> Entorno silvestre con remedios disponibles (+2 a Naturaleza; lo determina el DM)</label>' : ""}
     <label class="ecos-check"><input type="checkbox" name="cobrar" checked> Cobrar ${TARIFA_TRATAMIENTO} c al paciente (tarifa de Nessa)</label>
-    <p class="ecos-nota">Éxito: el día cuenta y esta noche la herida no empeora. Fallo: hoy no queda tratado. 1 natural: la herida se infecta y suma un nivel. Si lo van a tratar más tarde (otro sanador, el botón Curar de su hoja), sáltalo.</p>
+    <p class="ecos-nota">Éxito: el día cuenta y esta noche la herida no empeora. Fallo: hoy no queda tratado. 1 natural: la herida se infecta y suma un nivel. Naturaleza solo sustituye Medicina por la dote Medicina natural; no sirve para estabilizar ni otras pruebas de Medicina.</p>
   </div>`;
   const r = await DialogV2.wait({
     window: { title: `Tratamiento · ${actor.name}`, icon: "fa-solid fa-kit-medical" },
-    position: { width: 460 },
+    position: { width: 480 },
     content,
     rejectClose: false,
     buttons: [
-      { action: "tirar", label: "Tirar Medicina", icon: "fa-solid fa-dice-d20", default: true, callback: (ev, boton) => leerFormulario(boton) },
+      { action: "tirar", label: "Tirar tratamiento", icon: "fa-solid fa-dice-d20", default: true, callback: (ev, boton) => leerFormulario(boton) },
       { action: "saltar", label: "Más tarde", icon: "fa-solid fa-clock" }
     ]
   });
   if (!r || (typeof r === "string")) {
     return publicar(actor, "🩺 Tratamiento", [`Esta mañana <b>${actor.name}</b> no recibe tratamiento. Se le puede tratar durante el día (botón <b>Curar</b> en la hoja de quien lo atienda); si nadie lo hace, al descansar tira Constitución.`], { extra: guia(actor, GUIA_COMPLETA) });
   }
-  const sanador = game.actors.get(r.sanador);
-  if (!sanador) return;
-  const kit = (!competenteMedicina(sanador) && !esNessa(sanador)) ? kitDeSanador(sanador) : null;
-  if (!competenteMedicina(sanador) && !esNessa(sanador) && !kit) return ui.notifications.warn(`${sanador.name} no tiene competencia en Medicina ni kit de sanador.`);
-  const roll = await tiradaConSoul(sanador, m => sistema.tirarHabilidad(sanador, "med", { target: dc }, { configure: false }, m), "Medicina");
+  const [sanadorId, habilidad] = String(r.sanador ?? "").split("::");
+  const sanador = game.actors.get(sanadorId);
+  if (!sanador || !["med", "nat"].includes(habilidad)) return;
+  const kit = habilidad === "med" && esPJ(sanador) ? kitDeSanador(sanador) : null;
+  const habilidades = habilidadesTratamiento(sanador, { nessa: esNessa(sanador), kit: !!kit });
+  if (!habilidades.includes(habilidad)) return ui.notifications.warn(`${sanador.name} no cumple los requisitos para tratar con ${habilidad === "nat" ? "Naturaleza" : "Medicina"}.`);
+  if (habilidad === "med" && !competenteMedicina(sanador) && !esNessa(sanador) && !kit) {
+    return ui.notifications.warn(`${sanador.name} necesita un kit de sanador para tratar sin competencia en Medicina.`);
+  }
+  const bonoSilvestre = habilidad === "nat" && !!r.silvestre ? 2 : 0;
+  const extra = bonoSilvestre ? { rolls: [{ parts: [String(bonoSilvestre)] }] } : {};
+  const roll = await tiradaConSoul(sanador,
+    m => sistema.tirarHabilidad(sanador, habilidad, { target: dc, ...extra }, { configure: false }, m),
+    habilidad === "nat" ? "Naturaleza (Medicina natural)" : "Medicina");
   if (!roll) return;
-  if (kit) await gastarUso(kit);
-  return aplicarTratamiento(actor, { sanador: sanador.name, total: roll.total, cd: dc, fumble: !!roll.isFumble, kit: !!kit, santuario: enSantuario(), cobrar: !!r.cobrar && esNessa(sanador) });
+  if (kit && habilidad === "med") await gastarUso(kit);
+  return aplicarTratamiento(actor, {
+    sanador: sanador.name, total: roll.total, cd: dc, fumble: !!roll.isFumble,
+    kit: !!(kit && habilidad === "med"), habilidad, bonoSilvestre,
+    santuario: enSantuario(), cobrar: !!r.cobrar && esNessa(sanador)
+  });
 }
 
-/** Botón «Curar» en la hoja de quien cura: elige al herido, con o sin kit, y tira Medicina (en el cliente de quien cura). */
+/** Botón «Curar» de la hoja: Medicina natural sustituye Medicina solo para tratar heridas de campaña. */
 async function dialogoCurar(sanador) {
   const { DialogV2 } = foundry.applications.api;
   const comp = competenteMedicina(sanador) || esNessa(sanador);
   const kit = kitDeSanador(sanador);
-  if (!comp && !kit) return ui.notifications.warn(`${sanador.name} no tiene competencia en Medicina ni un kit de sanador: no puede tratar heridas.`);
+  const habilidades = habilidadesTratamiento(sanador, { nessa: esNessa(sanador), kit: !!kit });
+  if (!habilidades.length) return ui.notifications.warn(`${sanador.name} no tiene competencia en Medicina, la dote Medicina natural con Naturaleza entrenada ni un kit de sanador.`);
   if (sistema.pg(sanador).hay && sistema.pg(sanador).valor <= 0) return ui.notifications.warn(`${sanador.name} está a 0 PG.`);
   const heridos = game.actors.filter(a => esPJ(a) && necesitaCuidados(a));
   if (!heridos.length) return ui.notifications.info("Ecos de la frontera: nadie tiene heridas que tratar.");
@@ -1242,43 +1272,64 @@ async function dialogoCurar(sanador) {
     const hoy = curaDeHoy(a);
     const ya = hoy?.exito ? " · ya tratado hoy" : (hoy?.intento ? " · hoy ya se intentó" : "");
     const solo = a.id === sanador.id ? " (a sí mismo, con desventaja)" : "";
-    return `<option value="${a.id}" ${a.id === primero ? "selected" : ""} ${hoy?.intento ? "disabled" : ""}>${a.name}${solo} · CD ${cdTratamiento(a)}${ya}</option>`;
+    return `<option value="${a.id}" ${a.id === primero ? "selected" : ""} ${hoy?.intento ? "disabled" : ""}>${escH(a.name)}${solo} · CD ${cdTratamiento(a)}${ya}</option>`;
   }).join("");
   const libres = heridos.filter(a => !curaDeHoy(a)?.intento);
   if (!libres.length) return ui.notifications.info("Ecos de la frontera: hoy ya se trató a todos los heridos. Vuelve a intentarlo después del próximo descanso.");
-  const estados = heridos.map(a => `<p><b>${a.name}:</b> ${textoEstadoHerida(a).join(" · ")}</p>`).join("");
-  const med = sistema.totalHabilidad(sanador, "med");
+  const estados = heridos.map(a => `<p><b>${escH(a.name)}:</b> ${textoEstadoHerida(a).join(" · ")}</p>`).join("");
+  const habilidadDefecto = habilidadTratamientoPredeterminada(sanador, habilidades);
+  const opcionesHabilidad = habilidades.map(habilidad => {
+    const nombre = habilidad === "nat" ? "Naturaleza · Medicina natural" : "Medicina";
+    return `<option value="${habilidad}" ${habilidad === habilidadDefecto ? "selected" : ""}>${nombre} ${signo(sistema.totalHabilidad(sanador, habilidad))}</option>`;
+  }).join("");
   const apoyo = apoyoVerbeMedico(sanador);
+  const textoApoyo = apoyo.texto && habilidades.includes("med") ? `; Verbe médico en Medicina: ${apoyo.texto}` : "";
   const content = `<div class="ecos-dialogo">
-    <p><b>${sanador.name}</b> trata heridas (Medicina ${signo(med)}${comp ? "" : ", sin competencia"}${apoyo.texto ? `; Verbe médico: ${apoyo.texto}` : ""}). ${enSantuario() ? "🏠 En el Santuario." : "🌲 Fuera del Santuario: el tratamiento cuenta igual."}</p>
+    <p><b>${escH(sanador.name)}</b> trata heridas. ${enSantuario() ? "🏠 En el Santuario." : "🌲 Fuera del Santuario: el tratamiento cuenta igual."}${textoApoyo}</p>
     <div class="form-group"><label>Herido</label><select name="paciente">${filas}</select></div>
-    ${kit ? `<label class="ecos-check"><input type="checkbox" name="kit" ${comp ? "" : "checked disabled"}> Usar ${kit.name} (quedan ${usosRestantes(kit)}${comp ? "" : "; sin competencia, hace falta"})</label>` : ""}
+    <div class="form-group"><label>Habilidad para el tratamiento</label><select name="habilidad">${opcionesHabilidad}</select></div>
+    ${habilidades.includes("nat") ? '<label class="ecos-check"><input type="checkbox" name="silvestre"> Entorno silvestre con remedios disponibles (+2 a Naturaleza; lo determina el DM)</label>' : ""}
+    ${kit ? `<label class="ecos-check"><input type="checkbox" name="kit" ${comp ? "" : "checked disabled"}> Usar ${escH(kit.name)} (quedan ${usosRestantes(kit)}${comp ? "" : "; sin competencia en Medicina, hace falta"})</label>` : ""}
     ${estados}
-    <p class="ecos-nota">Una vez por día por herido (entre un descanso y el siguiente). Éxito: el día cuenta para la Herida No Tratada, el Malherido queda tratado y esa noche no empeora. Superar la CD por 5 o más cuenta dos días. Fallo: esa noche tira Constitución. 1 natural: la herida se infecta.</p>
+    <p class="ecos-nota">Una vez por día por herido (entre un descanso y el siguiente). Medicina natural permite usar Naturaleza en este tratamiento y nada más: no cambia estabilizar, diagnóstico ni otras pruebas de Medicina. Éxito: el día cuenta para Herida No Tratada, Malherido queda tratado y esa noche no empeora. Superar la CD por 5 o más cuenta dos días. Fallo: esa noche tira Constitución. 1 natural: la herida se infecta.</p>
   </div>`;
   const r = await DialogV2.wait({
     window: { title: `Curar · ${sanador.name}`, icon: "fa-solid fa-kit-medical" },
-    position: { width: 480 },
+    position: { width: 500 },
     content,
     rejectClose: false,
     buttons: [
-      { action: "tirar", label: "Tratar (Medicina)", icon: "fa-solid fa-dice-d20", default: true, callback: (ev, boton) => leerFormulario(boton) },
+      { action: "tirar", label: "Tratar heridas", icon: "fa-solid fa-dice-d20", default: true, callback: (ev, boton) => leerFormulario(boton) },
       { action: "cancelar", label: "Cancelar", icon: "fa-solid fa-xmark" }
     ]
   });
   if (!r || (typeof r === "string")) return;
   const paciente = game.actors.get(r.paciente);
   if (!paciente || curaDeHoy(paciente)?.intento) return;
-  const usarKit = !!kit && (!comp || !!r.kit);
+  const habilidad = String(r.habilidad ?? "med");
+  if (!habilidades.includes(habilidad)) return ui.notifications.warn("La habilidad escogida no está disponible para esta dote.");
+  const usarKit = habilidad === "med" && !!kit && (!comp || !!r.kit);
+  if (habilidad === "nat" && !puedeUsarMedicinaNatural(sanador)) return ui.notifications.warn("Medicina natural requiere Naturaleza entrenada.");
   const solo = paciente.id === sanador.id;
   const dc = cdTratamiento(paciente);
-  const extra = apoyo.bono ? { rolls: [{ parts: [String(apoyo.bono)] }] } : {};
-  const ventaja = apoyo.ventaja && !solo ? { advantage: true } : (solo && !apoyo.ventaja ? { disadvantage: true } : {});
-  const roll = await tiradaConSoul(sanador, m => sistema.tirarHabilidad(sanador, "med", { target: dc, ...ventaja, ...extra }, { configure: false }, m), "Medicina");
+  const apoyoAplicable = habilidad === "med" ? apoyo : { bono: 0, ventaja: false, texto: "" };
+  const bonoSilvestre = habilidad === "nat" && !!r.silvestre ? 2 : 0;
+  const bonos = [apoyoAplicable.bono, bonoSilvestre].filter(n => Number(n) > 0);
+  const extra = bonos.length ? { rolls: [{ parts: [bonos.map(String).join(" + ")] }] } : {};
+  const ventaja = apoyoAplicable.ventaja && !solo
+    ? { advantage: true }
+    : (solo && !apoyoAplicable.ventaja ? { disadvantage: true } : {});
+  const nombreHabilidad = habilidad === "nat" ? "Naturaleza (Medicina natural)" : "Medicina";
+  const roll = await tiradaConSoul(sanador,
+    m => sistema.tirarHabilidad(sanador, habilidad, { target: dc, ...ventaja, ...extra }, { configure: false }, m),
+    nombreHabilidad);
   if (!roll) return;
   if (usarKit) await gastarUso(kit);
-  return alDM({ accion: "tratamiento", actorId: paciente.id, sanador: sanador.name, total: roll.total, cd: dc, fumble: !!roll.isFumble,
-    kit: usarKit, santuario: enSantuario(), cobrar: esNessa(sanador), solo });
+  return alDM({
+    accion: "tratamiento", actorId: paciente.id, sanador: sanador.name, total: roll.total, cd: dc,
+    fumble: !!roll.isFumble, kit: usarKit, habilidad, bonoSilvestre,
+    santuario: enSantuario(), cobrar: esNessa(sanador), solo
+  });
 }
 
 /* ------------------------------------------------------------------ */
