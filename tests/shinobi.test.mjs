@@ -71,7 +71,7 @@ test('las técnicas óseas aceptan herencias equivalentes también en el aprendi
 });
 
 test('Meiton absorbe una sola carga validada por el DM y la descarga la consume',async()=>{
-  const a=actor(20,{linaje:'kg-meiton',fuerza:'plena',linajeVisible:true});
+  const a=actor({linaje:'kg-meiton',fuerza:'plena',linajeVisible:true});
   assert.ok(await usar(a,'kg-meiton-absorber'));
   assert.ok(V.estado(a).cargasShinobi?.meiton,'la reacción debe registrar una carga');
   assert.equal(await usar(a,'kg-meiton-absorber'),false,'no permite almacenar dos cargas');
