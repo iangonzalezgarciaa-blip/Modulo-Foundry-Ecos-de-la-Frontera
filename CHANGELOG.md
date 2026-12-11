@@ -1,3 +1,6 @@
+## 3.92.17 — 2026-12-11
+
+- Actualización automática de Ecos desde main (c4c1747): fix: compatible reroll de PG con avances dnd5e 6. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.16 — 2026-12-11
 
 - Actualización automática de Ecos desde main (7543f5d): Merge pull request #51 from iangonzalezgarciaa-blip/integration/kekkei-completeness-sync-main-3.92.15. Consulta los commits incluidos para el detalle de los cambios.
