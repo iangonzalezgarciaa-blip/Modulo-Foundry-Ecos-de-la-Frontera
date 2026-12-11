@@ -12,6 +12,25 @@ Este documento registra adaptaciones concretas del catálogo de dotes de habilid
 - Un kit sigue siendo necesario al usar Medicina sin competencia; Naturaleza entrenada por esta dote no exige kit.
 - El +2 circunstancial silvestre es opcional y explícito en el diálogo del DM; no se presume por estar fuera del Santuario.
 
+## Recuperación robusta · Robust Recovery
+
+- ID PF2e: `3ZerjLH8ls3JT6cD`.
+- Requiere Pericia en Medicina (equivalencia D&D usada: rango 2).
+- La dote se integra en la acción «Tratar veneno», disponible desde la hoja cuando el sanador tiene Medicina entrenada y kit.
+- Tratamiento normal: éxito, +2 a la siguiente salvación contra ese veneno; éxito crítico, +4; fallo crítico, −2. No se intenta otra vez antes de esa salvación.
+- Con Recuperación robusta: requiere Pericia en Medicina; un éxito normal concede +4 y un éxito en la siguiente salvación cuenta como éxito crítico.
+- El bonificador y la mejora se guardan en el efecto del veneno y se consumen en la siguiente salvación. No elimina el veneno, no reduce etapas directamente y no modifica el botón Curar de Herida No Tratada, Malherido ni Secuelas.
+- La equivalencia de rangos PF2e a D&D usa Pericia como umbral de maestría; no se declara una traducción literal de todos los grados de competencia.
+
+## Luchador titánico · Titan Wrestler
+
+- ID PF2e: `KxaYlC50zzHysJj8`.
+- Requiere Atletismo entrenado.
+- Se aplica a Presa, Empujón: derribar, Empujón: apartar y Zancadilla de las acciones universales.
+- La adaptación D&D permite maniobras contra objetivos hasta dos categorías mayores con Atletismo entrenado; con Pericia, hasta tres.
+- No se aplica a Desarmar ni a Lanzar a quien sujetas, porque esos usos no corresponden al conjunto de maniobras cubiertas por Titan Wrestler en esta adaptación.
+- La versión de los seis rasgos sube a 11 y reescribe las fichas existentes; no se deja el límite antiguo en hojas ya creadas.
+
 ## Esquiva ágil · Nimble Dodge
 
 - ID PF2e: `dNH8OHEvx3vI9NBQ`.
@@ -20,7 +39,7 @@ Este documento registra adaptaciones concretas del catálogo de dotes de habilid
 - Si acepta, el GM valida dote, propietario, atacante y estado de reacción; el turno consume la Reacción mediante el registro `turnoDnD`. La actividad se reanuda con +2 a la CA de ese ataque concreto.
 - Si rechaza/cierra, el ataque continúa sin +2 y sin gastar Reacción. La espera expira automáticamente y deja continuar el ataque sin bono.
 - No se aplica a ataques multiobjetivo ni a ataques sin CA conocida: no se altera la resolución nativa ni se concede una defensa incorrecta.
-- Sin Active Effect persistente ni modificación de CA permanente.
+- Sin Active Effect persistente ni modificación de CA permanente. El reconocedor de la dote admite su ID, sourceId o nombre exacto español/inglés para conservar compatibilidad con fichas antiguas.
 
 ## Impresión de grupo · Group Impression
 
