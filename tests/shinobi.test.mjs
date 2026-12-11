@@ -51,7 +51,7 @@ test('aprender no exige activar el ojo; usar sí exige ojo y etapa efectivos',()
 test('abrir los nuevos ojos no exige tenerlos ya abiertos',async()=>{
   for(const [id,tecnicaId] of [
     ['orbe','mirada-orbe-abrir'],['carmesi','mirada-carmesi-abrir'],['brasa','mirada-brasa-abrir'],
-    ['aster','kg-sharingan-abrir'],['ikkra','kg-byakugan-abrir'],
+    ['aster','mirada-aster-abrir'],['ikkra','mirada-ikkra-abrir'],
     ['jogan','kg-jogan-abrir'],['kokugan','kg-kokugan-abrir'],['senrigan','kg-senrigan-abrir']
   ]){
     const a=actor({miradas:{[id]:1},linaje:id,fuerza:'plena'});
@@ -59,6 +59,17 @@ test('abrir los nuevos ojos no exige tenerlos ya abiertos',async()=>{
     assert.ok(a.effects.some(e=>e.getFlag('ecos-frontera','verbe')?.ojo===id),id);
   }
 });
+test('las técnicas óseas aceptan herencias equivalentes también en el aprendizaje completo',()=>{
+  const tecnica=tec('sangre-varro-sauce');
+  const varro=D.linajes.find(x=>x.id==='varro'), kaguya=D.linajes.find(x=>x.id==='kg-kaguya');
+  assert.ok(tecnica&&varro&&kaguya);
+  assert.notEqual(varro.req,kaguya.req,'los dos linajes conservan sus identidades');
+  const a=actor({linaje:'kg-kaguya',fuerza:'plena',linajeVisible:true,principal:'sangre',abiertas:['sangre']});
+  const heredada={...tecnica,req:varro.req};
+  assert.equal(accesoShinobi(tecnica.item.flags['ecos-frontera'].verbe,{estado:V.estado(a),herencia:kaguya.req,aliasHerencias:kaguya.aliasHerencias}).ok,true);
+  assert.equal(V.requisitos(a,heredada).ok,true,'el filtro legacy no debe anular el acceso alternativo');
+});
+
 test('las técnicas Kekkei Tōta exigen cada naturaleza y el hito de despertar',()=>{
   const t=tec('sangre-ignis-cubo'),m=t.item.flags['ecos-frontera'].verbe;
   const base={estado:{nats:['tierra','viento','fuego'],tradiciones:['jinton'],hitosShinobi:['jinton-maestro']},naturalezas:['tierra','viento','fuego'],familiasSangre:[]};
