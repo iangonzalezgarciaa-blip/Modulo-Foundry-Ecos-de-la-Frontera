@@ -1,6 +1,6 @@
 # Inventario maestro · Kekkei Genkai y Kekkei Tōta
 
-**Módulo:** Ecos de la Frontera · base de auditoría v3.92.12.  
+**Módulo:** Ecos de la Frontera · inventario auditado y sincronizado con la versión 3.92.17.  
 **Inventario integrado:** 32 categorías Kekkei Genkai, una Kekkei Tōta y nueve facultades Kekkei Mōra relacionadas separadas.  
 **Alcance del canon:** el índice reúne apariciones de manga, anime, películas, novelas y videojuegos. No se presenta como «32 manga-canon» ni como transcripción exhaustiva de toda variación de la franquicia.
 
@@ -99,3 +99,11 @@ La arcilla explosiva de Deidara sigue siendo una tradición Hiden; no otorga Bak
 - [Narutopedia · Nature Transformation](https://naruto.fandom.com/wiki/Nature_Transformation)
 
 Las wikis sirven como índice de descubrimiento y clasificación, no como fuente primaria. Los medios anotados son una indicación de aparición, no una declaración de canon universal. La lista captura las 32 entradas de la categoría elegida en el momento de la auditoría; no afirma que la franquicia no pueda contener otras técnicas o etiquetas relacionadas.
+
+## Verificación de implementación · 3.92.17
+
+- Las 32 entradas de Kekkei Genkai del inventario están registradas con ID, procedencia y equivalencia de linaje; sus nombres canónicos se conservan como etiquetas entre paréntesis en el alias visible.
+- Las etapas oculares derivadas reutilizan las identidades de campaña Aster (Sharingan/Mangekyō), Ikkra (Byakugan/Tenseigan) y Orbe (Rinnegan), sin crear linajes duplicados.
+- Shikotsumyaku se incorpora como etiqueta compatible con Varro y con el registro óseo, sin reemplazar sus IDs históricos.
+- Dust Release · Jinton (塵遁) figura como la única Kekkei Tōta del inventario, separada de Swift Release · Jinton (迅遁).
+- Las nueve facultades Kekkei Mōra se documentan por separado y no se conceden como nuevos linajes Genkai.
