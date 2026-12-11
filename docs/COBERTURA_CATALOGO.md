@@ -1353,7 +1353,7 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 | `legado-orun-2-1` | Pastor de caminos | 2 | nivel 3; sangre Débil o más; la Marca del legado; lo concede el DM | Texto/mesa |
 | `legado-orun-2-2` | Ruta cerrada | 3 | nivel 7; sangre Media o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
 | `legado-orun-2-3` | Todas las rutas | 4 | nivel 13; sangre Plena o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
-| `legado-orun-3-1` | Un latido antes | 2 | nivel 3; sangre Débil o más; la Marca del legado; lo concede el DM | Texto/mesa |
+| `legado-orun-3-1` | Un latido antes | 2 | nivel 3; sangre Débil o más; la Marca del legado; lo concede el DM | lógica propia |
 | `legado-orun-3-2` | Tiempo prestado | 3 | nivel 7; sangre Media o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
 | `legado-orun-3-3` | Fragmento del cielo anterior | 4 | nivel 13; sangre Plena o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
 | `legado-orun-destino` | Semilla del regreso | 6 | nivel 17; sangre Plena; el último escalón de una rama; lo concede el DM | Texto/mesa |
@@ -1539,7 +1539,7 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 ## Automatización y alcance actual
 
 - Sendas de dotes y ascensiones: acceso escalonado, topes de dados/CD, precio mínimo por grado y presupuestos compartidos de técnicas altas. Recuperaciones y dotes con actividad propia: coste y uso diario.
-- Legados de sangre (231 dones): 227 Texto/mesa, 3 con lógica propia y 1 con actividad propia.
+- Legados de sangre (231 dones): 226 Texto/mesa, 4 con lógica propia y 1 con actividad propia.
 - Sangre divina: 24 técnicas nuevas, seis Primeros con potencial diferenciado y Maethra como la mayor; fuerza de sangre, nivel y permisos se verifican también al usar.
 - Choques: disparador por técnica dirigida, defensas primero, intercepción independiente de la reacción y sin ataque gratuito adicional. Ver Ayuda rápida.
 - Reliquias: catálogo separado de 78 perfiles con cargos nativos, nivel, sintonía, permisos rituales, usos compartidos y procedencia. Las utilidades narrativas se resuelven con el DM.
