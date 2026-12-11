@@ -219,6 +219,15 @@ test("los cuatro feats originales se reconocen por sus IDs propios, sin metadato
   const herbolario = actor({ nat: 1 });
   herbolario.items.push({ type: "feat", flags: { [MOD]: { doteOriginal: { id: "herbolaria-de-campana" } } } });
   assert.equal(puedeUsarMedicinaNatural(herbolario), true);
+  assert.deepEqual(habilidadesTratamiento(herbolario), ["nat"],
+    "Herbolaria de campaña debe habilitar Curar con Naturaleza sin Medicina ni kit");
+  assert.equal(habilidadTratamientoPredeterminada(herbolario, ["nat"]), "nat");
+
+  const herbolarioSinNaturaleza = actor();
+  herbolarioSinNaturaleza.items.push({ type: "feat", flags: { [MOD]: { doteOriginal: { id: "herbolaria-de-campana" } } } });
+  assert.equal(puedeUsarMedicinaNatural(herbolarioSinNaturaleza), false);
+  assert.deepEqual(habilidadesTratamiento(herbolarioSinNaturaleza), [],
+    "la dote no concede competencia en Naturaleza ni sustituye el entrenamiento");
 
   const sanitario = actor({ med: 1 });
   sanitario.items.push({ type: "feat", flags: { [MOD]: { doteOriginal: { id: "primeros-auxilios-tacticos" } } } });
