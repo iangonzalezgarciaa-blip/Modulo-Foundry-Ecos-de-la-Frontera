@@ -129,4 +129,4 @@ El tratamiento de venenos del feat se resuelve con éxito/fallo de D&D, sin mejo
 
 El catálogo está versionado en `data/dotes-dnd5e-originales.json`, dentro del repositorio y del paquete del módulo. Foundry debe leer este archivo incluido en el módulo; no se debe pedir al DM que exporte, coloque o suba JSON desde su carpeta local. GitHub Actions valida esquema, identificadores, requisitos, acciones y términos prohibidos. La publicación de una nueva versión en `main` activa el Release de GitHub y el actualizador nativo de Foundry.
 
-Cada etapa se considera lista solo cuando sus feats, integración en la hoja, pruebas y paquete pasan CI. Las etapas 1 y 2 cubren 34 diseños originales; la revisión del inventario completo de feats continúa por etapas.
+Cada etapa se considera lista solo cuando sus feats, integración en la hoja, pruebas y paquete pasan CI. Las etapas 1, 2 y 3 cubren 64 diseños originales; la revisión del inventario completo de feats continúa por etapas.
