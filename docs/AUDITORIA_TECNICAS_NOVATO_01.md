@@ -2,8 +2,8 @@
 
 **Versión de trabajo:** 3.92.10  
 **Rango:** Novato · grados 0–1  
-**Cobertura de este rango:** 245 técnicas.  
-**Alcance de este documento:** las primeras diez fichas según el orden del catálogo. No representa la auditoría de las 245.
+**Cobertura de este rango:** 241 técnicas.  
+**Alcance de este documento:** las primeras diez fichas según el orden del catálogo. No representa la auditoría de las 241.
 
 ## Criterio de comprobación
 
