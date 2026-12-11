@@ -1,3 +1,6 @@
+## 3.92.37 — 2026-12-11
+
+- Actualización automática de Ecos desde main (412366e): fix(linajes): ocultar referencias internas en el selector de jugadores (#92). Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.36 — 2026-12-11
 
 - Actualización automática de Ecos desde main (2108c3e): Merge pull request #90 from iangonzalezgarciaa-blip/integration/dnd5e-feats-etapa03-main-sync-2026-12-11. Consulta los commits incluidos para el detalle de los cambios.
