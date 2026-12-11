@@ -89,6 +89,29 @@ test('las excepciones de legado distinguen lógica de runtime, botón y benefici
   assert.equal(mesa.length, 227);
 });
 
+test('Shikotsumyaku comparte técnicas óseas, pero no hereda el legado divino de Varro', () => {
+  const dones = D.dotes.filter(d => d.legado === 'varro');
+  const ids = dones.map(d => d.id);
+  assert.equal(dones.length, 11, 'Varro conserva su árbol completo');
+
+  for (const d of dones) {
+    assert.deepEqual(d.requisitos.linajes, ['varro', 'magnetica'], d.id + ': solo Varro y Magnetismo heredan este legado');
+
+    const magnetismo = requisitoDote(d.requisitos, {
+      nivel: 20,
+      estado: { linaje: 'magnetica', fuerza: 'plena', dotes: ids }
+    });
+    assert.equal(magnetismo.ok, true, d.id + ': Magnetismo es el sublinaje admitido');
+    assert.equal(magnetismo.pideDM, true, d.id + ': sigue requiriendo concesión del DM');
+
+    const shikotsumyaku = requisitoDote(d.requisitos, {
+      nivel: 20,
+      estado: { linaje: 'kg-kaguya', fuerza: 'plena', dotes: ids }
+    });
+    assert.equal(shikotsumyaku.ok, false, d.id + ': Shikotsumyaku no concede el legado de Varro');
+  }
+});
+
 test('cada legado reconoce sus sublinajes declarados al adquirir las 11 dotes del árbol', () => {
   for (const [id, alias, familia, sublinajes] of LEGADOS) {
     const dotes = D.dotes.filter(d => d.legado === id);
