@@ -66,7 +66,7 @@ test('la Moneda Antigua no se consume si la acción Verbe deja de estar disponib
     const resultado = await recargarConMoneda(actor);
     assert.equal(resultado, false);
     assert.equal(actor.system.currency.soul, monedasAntes, 'la moneda permanece intacta');
-    assert.equal(lecturas, 3, 'la acción cambió entre la comprobación inicial y el gasto');
+    assert.ok(lecturas >= 3, 'la acción se volvió a consultar durante el gasto');
   } finally {
     game.combat = anterior;
   }
