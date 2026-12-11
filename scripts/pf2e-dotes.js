@@ -6,13 +6,10 @@ import {
 } from "./dotes-habilidad.js";
 
 /**
- * 3.52 · Dotes, razas y objetos de PF2e nivelados a D&D (pedido del autor, 12-nov-2026).
- * `tools/pf2e/convertir_dotes.py` deja en el PC del autor, en `Data/ecos-pf2e/`, tres archivos ya en formato dnd5e:
- *   dotes-dnd5e.json   dotes menores (generales, de habilidad, de especie/linaje y de clase), con nivel y requisitos en flags
- *   razas-dnd5e.json   especies nuevas (las de D&D se omiten) y sus herencias
- *   objetos-dnd5e.json objetos nuevos: venenos por etapas, alquímicos, pociones, armas, armaduras, equipo y tesoros
- * El DM los lleva a tres compendios del mundo (solo, al cargar, si cambiaron; o con el botón de la Mesa).
- * El texto es de Paizo (ORC u OGL, citado en cada objeto): no está en este repositorio.
+ * 3.52 · Importador heredado de especies y objetos PF2e adaptados a D&D.
+ * Las dotes normales ya no se importan desde archivos locales: su fuente jugable es
+ * data/dotes-dnd5e-originales.json, incluida en este módulo y validada por CI.
+ * Se conservan Items y compendios históricos para una migración reversible.
  */
 const MOD = "ecos-frontera";
 export const PACKS = {
@@ -1620,7 +1617,10 @@ async function carpeta(pack, ruta, cache) {
 /** Lleva un archivo a su compendio (rehace lo del módulo; lo que el DM agregó a mano en ese compendio se queda). */
 export async function importarPF2e(tipo, { forzar = false, avisar = true } = {}) {
   if (!soyDM()) return { ok: false, motivo: "Solo el DM." };
+  if (tipo === "dotes") return { ok: true, omitido: true, total: 0,
+    motivo: "Importación local retirada: los feats D&D se cargan desde data/dotes-dnd5e-originales.json dentro del módulo." };
   const P = PACKS[tipo];
+  if (!P) return { ok: false, motivo: `Tipo desconocido: ${tipo}.` };
   let datos;
   try {
     const r = await fetch(foundry.utils.getRoute(P.ruta), { cache: "no-store" });
