@@ -1,7 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { contextoDe, evaluarDote, revisarRequisitos } from "../scripts/dotes-nivel.js";
-import catalog from "../data/dotes-dnd5e-originales.json" with { type: "json" };
+
+const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-originales.json", import.meta.url), "utf8"));
 
 const porId = id => catalog.dotes.find(feat => feat.id === id);
 const actorBase = (items = []) => ({
