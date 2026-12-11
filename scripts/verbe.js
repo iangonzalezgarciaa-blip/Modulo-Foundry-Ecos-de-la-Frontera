@@ -1376,7 +1376,8 @@ export function datosItem(actor, tec) {
   }
   meta.infusion = inf;
   meta.cultivo = cul?.nivel ?? 0;
-  data.system.description.value = (data.system.description.value ?? "") + fichaCarga(meta) + notaPersonal(actor, tec, extra, inf, cul);
+  const notaAtributoCuerpo = atributoCuerpo ? `<p><b>Característica de Cuerpo:</b> ${escH(NOMBRE_CARACTERISTICA_CUERPO[atributoCuerpo] ?? atributoCuerpo)}. Las tiradas de esta técnica usan ese modificador cuando corresponde.</p>` : "";
+  data.system.description.value = (data.system.description.value ?? "") + fichaCarga(meta) + notaAtributoCuerpo + notaPersonal(actor, tec, extra, inf, cul);
   medidasDelMundo(data);
   textosAPies(data.system); textosAPies(data.effects ?? []); // 3.27: lo que se lee, en pies
   if (esGenerico(data.img)) data.img = iconoTecnica(data) ?? data.img;
