@@ -1324,7 +1324,7 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 | `legado-ikkra-3-2` | Ver venir | 3 | nivel 7; sangre Media o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
 | `legado-ikkra-3-3` | El ojo del sueño | 4 | nivel 13; sangre Plena o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
 | `legado-ikkra-destino` | Ala que vuelve | 6 | nivel 17; sangre Plena; el último escalón de una rama; lo concede el DM | Texto/mesa |
-| `legado-thalos-marca` | Pulmón de marea | 1 | sangre Rastro o más de este legado; lo concede el DM | Texto/mesa |
+| `legado-thalos-marca` | Pulmón de marea | 1 | sangre Rastro o más de este legado; lo concede el DM | efecto pasivo |
 | `legado-thalos-1-1` | Marea que sube | 2 | nivel 3; sangre Débil o más; la Marca del legado; lo concede el DM | lógica propia |
 | `legado-thalos-1-2` | Cuerpo de agua | 3 | nivel 7; sangre Media o más; el escalón anterior de la rama; lo concede el DM | actividad propia |
 | `legado-thalos-1-3` | Dos océanos | 4 | nivel 13; sangre Plena o más; el escalón anterior de la rama; lo concede el DM | lógica propia |
@@ -1369,7 +1369,7 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 | `legado-nerys-3-3` | Aurora del juramento | 4 | nivel 13; sangre Plena o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
 | `legado-nerys-destino` | Eco de la cosechada | 6 | nivel 17; sangre Plena; el último escalón de una rama; lo concede el DM | Texto/mesa |
 | `legado-ashka-marca` | Última voz | 1 | sangre Rastro o más de este legado; lo concede el DM | Texto/mesa |
-| `legado-ashka-1-1` | Paso del vendaval | 2 | nivel 3; sangre Débil o más; la Marca del legado; lo concede el DM | Texto/mesa |
+| `legado-ashka-1-1` | Paso del vendaval | 2 | nivel 3; sangre Débil o más; la Marca del legado; lo concede el DM | efecto pasivo |
 | `legado-ashka-1-2` | Tormenta en la mano | 3 | nivel 7; sangre Media o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
 | `legado-ashka-1-3` | Respuesta de la tormenta | 4 | nivel 13; sangre Plena o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
 | `legado-ashka-2-1` | Mensajero | 2 | nivel 3; sangre Débil o más; la Marca del legado; lo concede el DM | Texto/mesa |
@@ -1539,7 +1539,7 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 ## Automatización y alcance actual
 
 - Sendas de dotes y ascensiones: acceso escalonado, topes de dados/CD, precio mínimo por grado y presupuestos compartidos de técnicas altas. Recuperaciones y dotes con actividad propia: coste y uso diario.
-- Legados de sangre (231 dones): 223 Texto/mesa, 1 parcialmente automáticos, 6 con lógica propia y 1 con actividad propia.
+- Legados de sangre (231 dones): 221 Texto/mesa, 3 parcialmente automáticos, 6 con lógica propia y 1 con actividad propia.
 - Sangre divina: 24 técnicas nuevas, seis Primeros con potencial diferenciado y Maethra como la mayor; fuerza de sangre, nivel y permisos se verifican también al usar.
 - Choques: disparador por técnica dirigida, defensas primero, intercepción independiente de la reacción y sin ataque gratuito adicional. Ver Ayuda rápida.
 - Reliquias: catálogo separado de 78 perfiles con cargos nativos, nivel, sintonía, permisos rituales, usos compartidos y procedencia. Las utilidades narrativas se resuelven con el DM.
