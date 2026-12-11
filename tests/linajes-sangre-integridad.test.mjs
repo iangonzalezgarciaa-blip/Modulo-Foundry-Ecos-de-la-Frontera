@@ -7,7 +7,7 @@ import { FAMILIAS, familiaDeSangre } from '../scripts/verbe-327.js';
 const D = readCatalog();
 const legado = D.dotes.filter(d => d.legado);
 const idsAuto = [
-  'legado-ashka-3-1',
+  'legado-ashka-3-3',
   'legado-nerys-marca',
   'legado-orun-3-1',
   'legado-thalos-1-1',
