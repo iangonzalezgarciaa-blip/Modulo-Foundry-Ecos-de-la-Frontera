@@ -21,7 +21,8 @@ export function normalizarRotacion(grados) {
 /** En Foundry rotation=0 mira al sur; el arte no necesita girar para guardar la orientación. */
 export function vectorFrente(grados = 0) {
   const a = normalizarRotacion(grados) * RAD;
-  return { x: -Math.sin(a), y: Math.cos(a) };
+  const x = -Math.sin(a), y = Math.cos(a);
+  return { x: Math.abs(x) < 1e-12 ? 0 : x, y: Math.abs(y) < 1e-12 ? 0 : y };
 }
 
 export function rotacionHacia(origen, destino) {
@@ -44,8 +45,8 @@ export function sectorPorOrientacion(rotacion, defensor, atacante, { hexagonal =
   const coseno = Math.max(-1, Math.min(1, (frente.x * dx + frente.y * dy) / distancia));
   const angulo = Math.acos(coseno) / RAD;
   if (hexagonal) {
-    if (angulo <= 30) return "frente";
-    if (angulo >= 150) return "espalda";
+    if (angulo <= 30.001) return "frente";
+    if (angulo >= 149.999) return "espalda";
     return "flanco";
   }
   if (angulo <= 67.5) return "frente";
@@ -72,7 +73,7 @@ export function elegirDestinoAlcanzable(destinos, medirRuta, movimientoDisponibl
 const lista = x => Array.from(x?.contents ?? x ?? []);
 const activo = () => { try { return game.settings.get(MOD, "orientacionCombate") !== false; } catch { return true; } };
 const esGMActivo = () => !!game.user?.isGM && (game.users?.activeGM ? game.users.activeGM.isSelf : true);
-const gridHexagonal = () => !!(canvas?.grid?.isHex ?? canvas?.grid?.grid?.isHexagonal);
+const gridHexagonal = () => !!(canvas?.grid?.isHexagonal ?? canvas?.grid?.grid?.isHexagonal);
 const medidaCasilla = () => Number(canvas?.scene?.grid?.distance) || 5;
 const tokenCenter = token => token?.center ?? {
   x: Number(token?.document?.x ?? token?.x ?? 0) + Number(token?.w ?? (token?.document?.width ?? 1) * (canvas?.grid?.size ?? 100)) / 2,
