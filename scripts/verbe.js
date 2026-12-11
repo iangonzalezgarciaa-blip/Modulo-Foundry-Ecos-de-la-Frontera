@@ -1314,6 +1314,11 @@ export function datosItem(actor, tec) {
   const corazonAgua = dotesActivas(actor).includes("corazon-agua");
   if (meta.shinobi && sistema.velocidad(actor).pies) for (const ef of data.effects ?? []) for (const c of ef.changes ?? []) if (/^system\.attributes\.movement\./.test(c.key) && Number.isFinite(Number(c.value))) c.value = String(Number(c.value) / 0.3);
   data.effects = (data.effects ?? []).map(ef => {
+    // Rostro amigo dura una hora; el Active Effect de Hechizado del objeto base estaba limitado a 1 asalto.
+    // Este estado no pertenece a ESTADOS y por eso necesita sincronizarse explícitamente con la duración de la técnica.
+    if (tec?.id === "velo-amigo" && ef.statuses?.includes("charmed") && finalSeg > 0) {
+      return { ...ef, duration: { ...(ef.duration ?? {}), seconds: finalSeg, rounds: Math.ceil(finalSeg / 6) } };
+    }
     if (!ESTADOS[ef.statuses?.[0]]) return ef;
     const dobleEfecto = doble || (corazonAgua && ef.statuses?.includes("empapado"));
     const normal = efectoEstado(ef.statuses[0], ef._id, dobleEfecto);
