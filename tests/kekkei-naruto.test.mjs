@@ -756,4 +756,4 @@ test('el desplegable de despertar muestra al DM la referencia de cada Genkai y n
     assert.equal(playerText,lineage.alias??lineage.nombre,entry.id+' el jugador solo recibe el alias de campaña');
     assert.ok(!playerText.includes(lineage.referenciaDM),entry.id+' no debe filtrar la referencia al jugador');
   }
-};
+});
