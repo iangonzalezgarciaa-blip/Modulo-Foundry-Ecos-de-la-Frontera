@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { validarPrerrequisitosFeats } from "./validate-feat-prerequisites.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const source = path.join(root, "data/dotes-dnd5e-originales.json");
@@ -62,11 +63,7 @@ for (const feat of catalog.dotes ?? []) {
     if (!slug.test(prerequisite)) errors.push(label + ": prerrequisito de feat inválido: " + prerequisite);
   }
 }
-for (const feat of catalog.dotes ?? []) {
-  for (const prerequisite of feat.prerrequisitosDotes ?? []) {
-    if (!ids.has(prerequisite)) errors.push((feat.id ?? "(sin ID)") + ": el prerrequisito no existe en el catálogo: " + prerequisite);
-  }
-}
+errors.push(...validarPrerrequisitosFeats(catalog.dotes ?? []));
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exitCode = 1;
