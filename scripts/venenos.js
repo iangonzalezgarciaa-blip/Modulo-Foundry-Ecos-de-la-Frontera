@@ -11,6 +11,10 @@
  * Revertir: «Deshacer daño», «Bajar etapa» y «Curar» en el chat y en Menú del DM → «Venenos activos».
  * A mano (DM): «Superó» / «Falló» en vez de tirar, «Subir etapa», y exponer a cualquiera desde el mismo objeto.
  */
+import { kitMedicoDe, usosRestantesKitMedico } from "./medicina-batalla.js";
+import { puedeUsarRecuperacionRobusta } from "./dotes-habilidad.js";
+import { sistema } from "./sistema/index.js";
+
 const MOD = "ecos-frontera";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const lista = x => Array.from(x?.contents ?? x ?? []);
@@ -23,6 +27,35 @@ export function gradoSalvacion(total, cd, natural = null) {
   let i = total >= cd + 10 ? 3 : total >= cd ? 2 : total <= cd - 10 ? 0 : 1;
   if (natural === 20) i = Math.min(3, i + 1); else if (natural === 1) i = Math.max(0, i - 1);
   return orden[i];
+}
+
+/**
+ * Tratamiento de veneno con Medicina: éxito +2 a la próxima salvación, éxito crítico +4,
+ * fallo crítico −2. Recuperación robusta mejora el éxito normal a +4 y eleva el siguiente
+ * éxito de la salvación del paciente a éxito crítico.
+ */
+export function resultadoTratarVeneno(total, cd, natural = null, robusta = false) {
+  const t = Number(total), dificultad = Number(cd);
+  if (!Number.isFinite(t) || !Number.isFinite(dificultad)) {
+    return { grado: "fallo", bono: 0, mejoraExito: false };
+  }
+  const grado = gradoSalvacion(t, dificultad, natural);
+  const bono = grado === "critico" ? 4
+    : grado === "exito" ? (robusta ? 4 : 2)
+    : grado === "pifia" ? -2 : 0;
+  return {
+    grado,
+    bono,
+    mejoraExito: !!robusta && (grado === "exito" || grado === "critico")
+  };
+}
+
+/** Incorpora el bono de tratar el veneno y el grado especial de Recuperación robusta. */
+export function gradoSalvacionConTratamiento(total, cd, natural = null, tratamiento = null) {
+  const bono = Number(tratamiento?.bono) || 0;
+  const grado = gradoSalvacion(total, Number(cd) - bono, natural);
+  return tratamiento?.mejoraExito && (grado === "exito" || grado === "critico")
+    ? "critico" : grado;
 }
 /** Etapa tras la primera exposición. Puro. */
 export const etapaInicial = grado => (grado === "pifia" ? 2 : grado === "fallo" ? 1 : 0);
@@ -63,8 +96,11 @@ const tirarDados = f => { try { return new Roll(String(f)).evaluateSync({ strict
 
 function descripcionEfecto(v) {
   const e = etapaDe(v, v.etapa);
+  const tratamiento = v.tratamiento?.pendiente
+    ? `<p><b>Tratamiento médico pendiente:</b> ${Number(v.tratamiento.bono) > 0 ? "+" : ""}${Number(v.tratamiento.bono) || 0} a la próxima salvación contra este veneno${v.tratamiento.mejoraExito ? "; con Recuperación robusta, un éxito cuenta como éxito crítico" : ""}.</p>`
+    : "";
   return `<p><b>${esc(v.nombre)}</b> · ${v.incubando ? "incubando" : `etapa ${v.etapa} de ${v.max}`} · salvación de Constitución CD ${v.cd}.</p>
-    ${e ? `<p>${esc(e.texto)}</p>` : ""}<p><em>Al final de cada intervalo se repite la salvación: éxito baja una etapa (crítico, dos), fallo sube una (fallo crítico, dos). Con 0 se cura.</em></p>`;
+    ${e ? `<p>${esc(e.texto)}</p>` : ""}${tratamiento}<p><em>Al final de cada intervalo se repite la salvación: éxito baja una etapa (crítico, dos), fallo sube una (fallo crítico, dos). Con 0 se cura.</em></p>`;
 }
 function datosEfecto(v) {
   const e = v.incubando ? null : etapaDe(v, v.etapa), ok = ESTADOS_OK();
@@ -130,26 +166,38 @@ export async function pedirSalvacion(actor, v, tipo, extra = {}) {
 async function tirarPedido(msg) {
   const p = msg?.flags?.[MOD]?.venenoPedido; if (!p || p.resuelto) return;
   const actor = await fromUuid(p.actor); if (!actor?.isOwner) return ui.notifications.warn("Solo el dueño de la ficha o el DM.");
-  const rolls = await actor.rollSavingThrow({ ability: "con", target: p.v.cd }, { configure: false }, { data: { flavor: `${p.v.nombre} (CD ${p.v.cd})` } }).catch(() => null);
+  const tratamiento = p.v.tratamiento?.pendiente ? p.v.tratamiento : null;
+  const bono = Number(tratamiento?.bono) || 0;
+  const cd = Number(p.v.cd) - bono;
+  const rolls = await actor.rollSavingThrow({ ability: "con", target: cd }, { configure: false }, { data: { flavor: `${p.v.nombre} (CD ${p.v.cd}${bono ? `; tratamiento ${bono > 0 ? "+" : ""}${bono}` : ""})` } }).catch(() => null);
   const r = Array.isArray(rolls) ? rolls[0] : rolls; if (!r) return;
   const natural = r.dice?.[0]?.results?.find(x => x.active !== false)?.result ?? null;
-  const grado = gradoSalvacion(r.total, p.v.cd, natural);
-  if (game.user.isGM) return resolverPedido(msg, grado, r.total);
-  game.socket.emit(`module.${MOD}`, { venenoResultado: { msg: msg.id, grado, total: r.total } });
+  if (game.user.isGM) return resolverPedido(msg, null, r.total, natural);
+  // El DM vuelve a calcular el grado con el estado del veneno; el cliente no puede elegirlo.
+  game.socket.emit(`module.${MOD}`, { venenoResultado: { msg: msg.id, total: r.total, natural } });
 }
 /** El DM aplica el resultado de una salvación pedida (una sola vez por mensaje). */
-export async function resolverPedido(msg, grado, total = null) {
+export async function resolverPedido(msg, grado = null, total = null, natural = null) {
   const p = msg?.flags?.[MOD]?.venenoPedido; if (!p || p.resuelto || !game.user.isGM) return;
-  await msg.update({ [`flags.${MOD}.venenoPedido.resuelto`]: grado, content: `${msg.content}<p class="ecos-veneno-res"><b>${GRADOS[grado]}</b>${total != null ? ` (${total})` : ""}.</p>` });
   const actor = await fromUuid(p.actor); if (!actor) return;
-  const ef = efectosVeneno(actor).find(e => e.flags[MOD].veneno.id === p.v.id), actual = ef?.flags[MOD].veneno;
+  const ef = efectosVeneno(actor).find(e => e.flags[MOD].veneno.id === p.v.id);
+  const actual = ef?.flags[MOD].veneno;
+  const tratamiento = actual?.tratamiento?.pendiente ? actual.tratamiento : (p.v?.tratamiento?.pendiente ? p.v.tratamiento : null);
+  let gradoFinal = grado;
+  if (total !== null && Number.isFinite(Number(total))) {
+    gradoFinal = gradoSalvacionConTratamiento(Number(total), Number(p.v.cd), natural, tratamiento);
+  } else if (gradoFinal === "exito" && tratamiento?.mejoraExito) {
+    gradoFinal = "critico";
+  }
+  if (!Object.hasOwn(GRADOS, gradoFinal)) return;
+  await msg.update({ [`flags.${MOD}.venenoPedido.resuelto`]: gradoFinal, content: `${msg.content}<p class="ecos-veneno-res"><b>${GRADOS[gradoFinal]}</b>${total != null ? ` (${total})` : ""}.</p>` });
   if (p.tipo === "exposicion") {
     if (actual) {
       const n = etapaRepetida(actual.etapa, grado, actual.max);
       if (n !== actual.etapa) await ponerEtapa(actor, actual, n, { motivo: "otra dosis" });
       return;
     }
-    const n = etapaInicial(grado);
+    const n = etapaInicial(gradoFinal);
     if (!n) return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), whisper: destinatarios(actor), content: `<p class="ecos-veneno-chat"><b>${esc(actor.name)}</b> resiste ${esc(p.v.nombre)}.</p>` });
     const t = ahora(), fin = segundos(p.v.duracionMax, tirarDados);
     const v = { ...p.v, etapa: n, inicioEn: t, fin: fin ? t + fin : null };
@@ -159,10 +207,11 @@ export async function resolverPedido(msg, grado, total = null) {
       return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), whisper: game.users.filter(u => u.isGM).map(u => u.id),
         content: `<section class="ecos-veneno-chat"><p><b>${esc(actor.name)}</b> fue envenenado con ${esc(p.v.nombre)}: hará efecto en ${textoDuracion(p.v.inicio)} (etapa ${n}).</p>${botonesDM(actor, inc)}</section>` });
     }
-    return ponerEtapa(actor, v, n, { motivo: GRADOS[grado].toLowerCase() });
+    return ponerEtapa(actor, v, n, { motivo: GRADOS[gradoFinal].toLowerCase() });
   }
   if (!actual) return;
-  return ponerEtapa(actor, actual, etapaSiguiente(actual.etapa, grado, actual.max), { motivo: GRADOS[grado].toLowerCase() });
+  const limpio = { ...actual, tratamiento: null };
+  return ponerEtapa(actor, limpio, etapaSiguiente(limpio.etapa, gradoFinal, limpio.max), { motivo: GRADOS[gradoFinal].toLowerCase() });
 }
 
 /** Exponer a una criatura (dosis, golpe con arma untada, nube, bebida). */
@@ -301,7 +350,8 @@ if (globalThis.Hooks) {
   Hooks.once("ready", () => {
     game.socket.on(`module.${MOD}`, async d => {
       if (!soyDM()) return;
-      if (d?.venenoResultado) { const m = game.messages.get(d.venenoResultado.msg); if (m) resolverPedido(m, d.venenoResultado.grado, d.venenoResultado.total).catch(console.error); }
+      if (d?.venenoResultado) { const m = game.messages.get(d.venenoResultado.msg); if (m) resolverPedido(m, null, d.venenoResultado.total, d.venenoResultado.natural).catch(console.error); }
+      if (d?.venenoTratamiento) resolverTratamiento(d.venenoTratamiento).catch(console.error);
       if (d?.venenoExponer) { const a = await fromUuid(d.venenoExponer.actor); if (a) exponer(a, d.venenoExponer.v).catch(console.error); }
     });
     const api = game.modules.get(MOD)?.api; if (api) api.venenos = { usar: usarVeneno, exponer, panel: panelVenenos, revisar: revisarVenenos, ponerEtapa };
