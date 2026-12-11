@@ -96,3 +96,23 @@ test("las técnicas de sangre solo se muestran a quien cumple una de sus herenci
   assert.equal(tecnicaSanguineaVisible(tecnica, "Sangre Antigua"), false);
   assert.equal(tecnicaSanguineaVisible(tecnica, null), false);
 });
+
+test("la tienda muestra una técnica compartida por Varro y Shikotsumyaku sin aceptar una sangre ajena", () => {
+  const tecnicaOsea = {
+    req: "Hueso vivo",
+    acceso: { herencias: ["Hueso vivo", "Shikotsumyaku"] }
+  };
+  assert.equal(tecnicaSanguineaVisible(tecnicaOsea, "Varro", ["Shikotsumyaku"]), true);
+  assert.equal(tecnicaSanguineaVisible(tecnicaOsea, "Hueso vivo", ["Shikotsumyaku"]), true);
+  assert.equal(tecnicaSanguineaVisible(tecnicaOsea, "Sangre Antigua"), false);
+});
+
+test("una herencia genérica permite ver técnicas sin requisito hereditario específico", () => {
+  const generica = { req: "una herencia", acceso: {} };
+  assert.equal(tecnicaSanguineaVisible(generica, "Senju"), true);
+  assert.equal(tecnicaSanguineaVisible(generica, null), false);
+
+  const especifica = { req: "una herencia", acceso: { herencia: "Savia en las venas" } };
+  assert.equal(tecnicaSanguineaVisible(especifica, "Senju"), false);
+  assert.equal(tecnicaSanguineaVisible(especifica, "Savia en las venas"), true);
+});
