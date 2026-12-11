@@ -1,6 +1,7 @@
 /**
- * Adaptaciones de las dotes de habilidad PF2e elegidas por los jugadores.
- * Funciones puras compartidas por los flujos de campaña y el runtime de combate.
+ * Reglas de los feats originales de Ecos para D&D 5e.
+ * Los helpers PF2e restantes son un puente temporal para reconocer Items históricos
+ * durante la migración de fichas; no alimentan el catálogo jugable.
  */
 const MOD = "ecos-frontera";
 
@@ -32,14 +33,20 @@ const DND5E_ORIGINALES_POR_PF2E = Object.freeze({
   "WC4xLBGmBsdOdHWu": "herbolaria-de-campana",
   "wYerMk6F1RZb0Fwt": "primeros-auxilios-tacticos",
   "dNH8OHEvx3vI9NBQ": "desvio-instintivo",
-  "ahyQpMVDIqhvXkQ4": "susurros-de-la-hojarasca"
+  "ahyQpMVDIqhvXkQ4": "susurros-de-la-hojarasca",
+  "3ZerjLH8ls3JT6cD": "resistencia-antitoxica",
+  "KxaYlC50zzHysJj8": "presa-de-coloso"
 });
 
-/**
- * Reconoce la identidad de una dote por su ID persistente o, en documentos antiguos
- * que perdieron las banderas del importador, por su nombre/identifier exacto.
- * No usa coincidencias parciales para evitar conceder dotes por texto parecido.
- */
+/** Reconoce feats originales de Ecos mediante su ID persistente. */
+export function tieneDoteOriginal(actor, id) {
+  if (!actor || !id) return false;
+  return itemsDe(actor).some(item => item?.type === "feat"
+    && (item.flags?.[MOD]?.doteOriginal?.id
+      ?? item.getFlag?.(MOD, "doteOriginal")?.id) === id);
+}
+
+/** Puente temporal: reconoce Items PF2e antiguos por ID, sourceId o nombre exacto. */
 export function tieneDotePF2e(actor, id) {
   if (!actor || !id) return false;
   const alias = new Set((ALIAS_DOTES_PF2E[id] ?? []).map(normalizarNombreDote));
@@ -130,27 +137,44 @@ export function puedeUsarMedicinaBatalla(actor) {
     && Number(actor?.system?.skills?.med?.value) >= 1;
 }
 
-/** Robust Recovery requiere Pericia en Medicina en la adaptación D&D. */
-export function puedeUsarRecuperacionRobusta(actor) {
-  return tieneDotePF2e(actor, ID_RECUPERACION_ROBUSTA_PF2E)
-    && Number(actor?.system?.skills?.med?.value) >= 2;
+/** Protocolo antitóxico exige el feat original y competencia en Medicina. */
+export function puedeUsarProtocoloAntitoxico(actor) {
+  return tieneDoteOriginal(actor, "protocolo-antitoxico")
+    && Number(actor?.system?.skills?.med?.value) >= 1;
 }
 
-/**
- * Luchador titánico: la competencia en Atletismo abre dos categorías de tamaño;
- * Pericia (equivalente D&D conservador del rango legendario) permite tres.
- * Sin la dote se conserva el límite base de D&D: una categoría.
- */
+/** Resistencia antitóxica exige su feat base; la identidad PF2e queda solo para migración. */
+export function puedeUsarResistenciaAntitoxica(actor) {
+  const medicinaExperta = Number(actor?.system?.skills?.med?.value) >= 2;
+  if (!medicinaExperta) return false;
+  if (tieneDoteOriginal(actor, "resistencia-antitoxica")) {
+    return tieneDoteOriginal(actor, "protocolo-antitoxico");
+  }
+  return tieneDotePF2e(actor, ID_RECUPERACION_ROBUSTA_PF2E);
+}
+
+/** Alias temporal para fichas que aún usan el helper heredado. */
+export function puedeUsarRecuperacionRobusta(actor) {
+  return puedeUsarResistenciaAntitoxica(actor);
+}
+
+/** Presa de coloso permite dos categorías al apresar/empujar; Dominio de colosos, tres. */
 export function limiteCategoriasTamanoManiobra(actor) {
-  if (!tieneDotePF2e(actor, ID_LUCHADOR_TITANICO_PF2E)
-      || Number(actor?.system?.skills?.ath?.value) < 1) return 1;
-  return Number(actor?.system?.skills?.ath?.value) >= 2 ? 3 : 2;
+  const atletismo = Number(actor?.system?.skills?.ath?.value) || 0;
+  const base = tieneDoteOriginal(actor, "presa-de-coloso");
+  const avanzada = tieneDoteOriginal(actor, "dominio-de-colosos");
+  if (base && avanzada && atletismo >= 2) return 3;
+  if (base && atletismo >= 1) return 2;
+  // Una ficha PF2e antigua solo mantiene el beneficio base: el avanzado se concede aparte.
+  if (!base && tieneDotePF2e(actor, ID_LUCHADOR_TITANICO_PF2E) && atletismo >= 1) return 2;
+  return 1;
 }
 
 const INDICE_TAMANO_DND5E = { tiny: 0, sm: 1, med: 2, lg: 3, huge: 4, grg: 5 };
 
-/** Valida el tamaño de un objetivo para las maniobras de Atletismo cubiertas por la dote. */
-export function puedeManiobrarPorTamano(actor, objetivo) {
+/** Valida exclusivamente apresar (grapple) y empujar (shove), no maniobras ajenas a D&D. */
+export function puedeManiobrarPorTamano(actor, objetivo, maniobra = "grapple") {
+  if (!["grapple", "shove"].includes(maniobra)) return false;
   const tamanoActor = actor?.system?.traits?.size;
   const tamanoObjetivo = (objetivo?.actor ?? objetivo)?.system?.traits?.size;
   const origen = INDICE_TAMANO_DND5E[tamanoActor];
