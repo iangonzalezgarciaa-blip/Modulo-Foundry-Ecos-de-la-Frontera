@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { MockActor, resetEnvironment } from "./helpers/foundry.mjs";
 import { readCatalog } from "../tools/catalog.mjs";
 import * as V from "../scripts/verbe.js";
-import { normalizarTalentos, caracteristicaTecnicaCuerpo } from "../scripts/verbe-talento.js";
+import { normalizarTalentos, caracteristicaTecnicaCuerpo, ATRIBUTO_CUERPO_POR_ID } from "../scripts/verbe-talento.js";
 
 const D = readCatalog();
 const tec = id => D.tecnicas.find(x => x.id === id);
@@ -73,3 +73,13 @@ test("la página inicial de la ficha muestra las trece aptitudes y el recordator
   assert.doesNotMatch(html, /data-valor="cuerpo"/, "no permite elegir como principal una rama con talento 0");
 });
 
+
+
+test("todas las técnicas de Cuerpo del catálogo tienen atributo explícito o excepción dual", () => {
+  const cuerpo = D.tecnicas.filter(t => t.rama === "cuerpo");
+  const faltantes = cuerpo.filter(t => t.id !== "cuerpo-aguantar" && !ATRIBUTO_CUERPO_POR_ID[t.id]);
+  assert.deepEqual(faltantes.map(t => t.id), [], "añade una decisión explícita al mapa al incorporar una técnica nueva");
+  for (const t of cuerpo) {
+    assert.ok(["str", "dex", "con", "strDex"].includes(caracteristicaTecnicaCuerpo(t)), t.id);
+  }
+});
