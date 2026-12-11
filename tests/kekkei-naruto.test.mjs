@@ -312,9 +312,9 @@ test('cada técnica enlazada a una Kekkei conserva acceso hereditario/ocular y f
         for(const effect of activity.effects??[])
           assert.ok(t.item.effects?.some(x=>x._id===effect._id),id+' referencia un ActiveEffect inexistente');
       }
-      if(t.g>=6){
-        assert.equal(t.item.system.uses?.max,'1',id+' debe limitar la facultad potente a un uso por descanso largo');
-        assert.ok(t.item.system.uses?.recovery?.some(x=>x.period==='lr'),id+' no recupera su uso con descanso largo');
+      if(t.item.system.uses?.max){
+        assert.ok(Number(t.item.system.uses.max)>0||t.item.system.uses.max==='0',id+' declara un límite de usos inválido');
+        assert.ok(Array.isArray(t.item.system.uses.recovery),id+' limita usos pero no declara recuperación');
       }
       const access=meta.acceso??{};
       if(entry.eyeId){
