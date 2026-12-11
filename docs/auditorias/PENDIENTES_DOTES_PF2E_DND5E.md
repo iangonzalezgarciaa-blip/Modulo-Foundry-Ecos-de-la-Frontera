@@ -65,3 +65,27 @@ Además, la revisión estructural identificó 1.343 dotes con Rule Elements, 1.5
 El runtime ya contiene adaptaciones selectivas para modificadores de habilidades, Notes, Improvisación no entrenada, curación rápida, ataques simples, bonificadores y defensas de daño estáticas, e incrementos DamageDice con límites documentados. Cada una tiene exclusiones explícitas y pruebas sintéticas. Que una parte de una dote se automatice no certifica el resto de su descripción ni su equilibrio.
 
 **Pendiente para la revisión íntegra:** contrastar cada descripción y `reglasFuente` del JSON local `Data/ecos-pf2e/dotes-dnd5e.json`. Ese archivo contiene texto de origen de los packs instalados y no se publica en este repositorio; el snapshot de auditoría público contiene metadatos y alertas, no las descripciones completas. No se debe declarar cerrada la revisión individual hasta disponer de ese contenido y comprobar el resultado del importador en Foundry.
+
+
+## Actualización de cobertura · 11-12-2026 · rama de auditoría de feats
+
+El inventario sigue siendo de **2.874 dotes** (1.613 de especie/linaje, 1.002 de clase, 227 de habilidad y 32 generales). Los estados «manual» y «no verificada» del JSON de 10-12 son una fotografía histórica de la exportación v3, no el resultado del motor actual. El importador runtime se elevó a **v24** para recalcular también documentos ya importados al actualizar el módulo.
+
+### Recetas y automatizaciones comprobadas en esta pasada
+
+| Dote | Integración actual | Límite que se mantiene visible |
+|---|---|---|
+| Improvisación no entrenada | Fórmula por nivel en pruebas de habilidad no competentes; reconocimiento de ID y nombre exacto en hojas antiguas. | No se suma a habilidades competentes ni se convierte en competencia. |
+| Medicina natural | Naturaleza entrenada se ofrece en «Curar» y en tratamiento matinal del Santuario; comparte el motor de HNT, Malherido y Secuelas. | No sustituye otras pruebas de Medicina. Sigue exigiendo Naturaleza entrenada; si también hay Medicina, se puede escoger una u otra. |
+| Luchador titánico | Aumenta el límite de tamaño que describen Presa, Empujón (derribar/apartar) y Zancadilla; migra los seis rasgos de acciones de cualquier hoja. | La adaptación D&D usa Atletismo entrenado para dos categorías mayores y Pericia para tres. El texto de la actividad y la hoja hacen visible el límite; el DM verifica que el objetivo cumpla esa condición. |
+| Esquiva ágil | Pregunta al defensor antes del ataque, consume su Reacción al aceptar y da +2 CA solo contra ese ataque. | Se limita a ataques de un objetivo con CA disponible; la interacción entre dos clientes todavía requiere prueba de mesa en un mundo Foundry. |
+| Medicina de batalla | Acción separada en combate, kit, alcance, acción y bloqueo de 24 horas por pareja sanador/paciente. | No trata HNT, Malherido ni Secuelas; no reemplaza el tratamiento diario. |
+| Recuperación robusta | «Tratar veneno» guarda el bono en el efecto del veneno y lo aplica a la siguiente salvación; con la dote y Pericia en Medicina mejora el éxito y el grado de la siguiente salvación. | Adaptación parcial: Treat Disease todavía no tiene un subsistema de enfermedades en Ecos. No se presenta como dote completamente cubierta. |
+
+La detección de las dotes prioritarias admite ID PF2e, sourceId o nombre/identificador exacto español/inglés. Esto sirve para fichas que conservaron el objeto pero perdieron las banderas del importador; no emplea coincidencias parciales.
+
+### Qué no significa esta actualización
+
+No se declara que las 2.874 dotes estén revisadas una a una ni que sus beneficios completos estén certificados. Los recuentos de mecánicas del snapshot siguen indicando grupos de alto riesgo (365 estados graduados, 326 modificadores tipados, 315 grados de éxito, 165 habilidades sin equivalencia directa, entre otros). Las recetas de arriba cubren beneficios concretos, no borran otros requisitos o efectos pendientes de la misma dote.
+
+El repositorio público no contiene el JSON local Data/ecos-pf2e/dotes-dnd5e.json con las descripciones completas de las dotes. Sin ese archivo o los compendios locales de Foundry no se puede hacer una revisión fiel del texto, requisitos, frecuencia y casos especiales de cada una de las 2.874 entradas. La siguiente pasada integral debe trabajar sobre ese origen local, conservar el resultado por ID y aportar pruebas por familia y por dote; no se debe rellenar el vacío inventando mecánicas a partir del nombre.
