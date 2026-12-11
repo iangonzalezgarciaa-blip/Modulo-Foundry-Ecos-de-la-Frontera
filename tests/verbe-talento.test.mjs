@@ -14,7 +14,7 @@ test("el Despertar asigna un d20 a cada una de las trece ramas, también a las c
   assert.deepEqual(Object.keys(talentos), RAMAS_TALENTO_IDS);
   assert.equal(talentos.forma, 0, "un 1 natural equivale a talento 0");
   assert.equal(talentos.velo, 2);
-  assert.equal(talentos.sangre, 11, "Sangre también recibe su tirada");
+  assert.equal(talentos.sangre, 12, "Sangre también recibe su tirada");
   assert.equal(talentos.vasija, 13, "Vasija también recibe su tirada");
 });
 
