@@ -70,12 +70,33 @@ const cuenta = Object.fromEntries(Object.entries(COMO).map(([k, v]) => [k, D.dot
 D.ajustes374 = { aspectos: D.tecnicas.filter(t => !t.retirada).length, dotes: cuenta };
 const errores = validateCatalog(D); if (errores.length) throw Error(errores.join('\n'));
 writeCatalog(D);
-// Mantén el índice de consulta sincronizado con la clasificación final de automatización.
+// Mantén el índice de consulta sincronizado con el catálogo final, también para los legados
+// regenerados después de evolve-catalog. Antes solo se actualizaba «Cuerpo de agua» y las 230
+// fichas restantes conservaban requisitos antiguos (sin sangre/fuerza/permiso del DM).
 const obtencionURL = new URL('../docs/DOTES_Y_OBTENCION.json', import.meta.url);
 const obtencion = JSON.parse(readFileSync(obtencionURL, 'utf8'));
-const detalleCuerpoDeAgua = obtencion.dotesDetalle?.find(d => d.id === 'legado-thalos-1-2');
-if (detalleCuerpoDeAgua && cuerpoDeAgua?.automatizacion) {
-  detalleCuerpoDeAgua.automatizacion = cuerpoDeAgua.automatizacion;
-  writeFileSync(obtencionURL, JSON.stringify(obtencion, null, 2) + '\n');
+const detalles = new Map((obtencion.dotesDetalle ?? []).map(d => [d.id, d]));
+const legadosSinDetalle = D.dotes.filter(d => d.legado && !detalles.has(d.id));
+if (legadosSinDetalle.length) {
+  throw Error('Faltan fichas en DOTES_Y_OBTENCION.json: ' + legadosSinDetalle.map(d => d.id).join(', '));
 }
-console.log(`3.74: ${fichas} fichas con su Aspecto rehechas; ${dotes} notas de dote reescritas ahora (${JSON.stringify(cuenta)}).`);
+let detallesSincronizados = 0;
+for (const d of D.dotes) {
+  const detalle = detalles.get(d.id);
+  if (!detalle) continue;
+  const siguiente = {
+    nombre: d.nombre,
+    trazos: d.trazos,
+    requisitos: structuredClone(d.requisitos ?? {}),
+    automatizacion: d.automatizacion ?? ''
+  };
+  if (detalle.nombre !== siguiente.nombre
+    || detalle.trazos !== siguiente.trazos
+    || JSON.stringify(detalle.requisitos ?? {}) !== JSON.stringify(siguiente.requisitos)
+    || detalle.automatizacion !== siguiente.automatizacion) {
+    Object.assign(detalle, siguiente);
+    detallesSincronizados++;
+  }
+}
+writeFileSync(obtencionURL, JSON.stringify(obtencion, null, 2) + '\n');
+console.log(`3.74: ${fichas} fichas con su Aspecto rehechas; ${dotes} notas de dote reescritas; ${detallesSincronizados} fichas de consulta sincronizadas (${JSON.stringify(cuenta)}).`);
