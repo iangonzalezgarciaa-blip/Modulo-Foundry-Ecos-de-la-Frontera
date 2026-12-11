@@ -9,7 +9,7 @@ Los 44 beneficios de este bloque siguen clasificados como **Beneficio de mesa: e
 
 No se cambian efectos, costes, frecuencia, duración ni canon en esta pasada. La regla de trabajo es no inventar una CD, salvación, acción, alcance, radio, límite de objetivo, duración o coste de activación que el texto no haya aprobado. La auditoría identifica qué decisión falta para poder implementar cada facultad sin alterar su identidad.
 
-## Orun · Legado de la Sangre que presiente · 11/11 manuales
+## Orun · Legado de la Sangre que presiente · 10/11 manuales, 1 automática
 
 ### Marca
 
@@ -124,8 +124,8 @@ No se cambian efectos, costes, frecuencia, duración ni canon en esta pasada. La
 ## Resultado del bloque 02
 
 - **44/44 beneficios revisados**: las 4 Marcas, 36 escalones de rama y 4 Destinos tienen una observación concreta de reglas o una clasificación narrativa.
-- **44/44 permanecen manuales** en el estado actual del runtime. No se encontró una automatización existente de estos cuatro árboles que deba corregirse o que pueda declararse verificada.
-- Candidatos de implementación parcial, sin cambiar el texto: **Un latido antes** (ventaja en iniciativa), **Frío que canta** (resistencia al frío, dejando explícita la parte sensorial manual), **Alas** (velocidad de vuelo igual a caminar) y **Manos de aprendiz** (competencia en herramientas de artesano). Antes de incorporarlos hay que añadir pruebas de adquisición/retirada y comprobar que no reemplacen beneficios de otra fuente.
+- **43/44 permanecen manuales y 1/44 es automática**. «Un latido antes» (Orun) ya se aplica en la iniciativa desde el hook de dnd5e, condicionado a que la dote esté activa por linaje, fuerza, nivel, Marca y concesión del DM.
+- Candidatos que siguen pendientes de implementación parcial, sin cambiar el texto: **Frío que canta** (resistencia al frío, dejando explícita la parte sensorial manual), **Alas** (velocidad de vuelo igual a caminar) y **Manos de aprendiz** (competencia en herramientas de artesano). Antes de incorporarlos hay que añadir pruebas de adquisición/retirada y comprobar que no reemplacen beneficios de otra fuente.
 - Los restantes efectos requieren decisiones expresas sobre alcance, activación, objetivos, tiradas, duración, stacking o consecuencias. No se han inventado valores ni reducido el poder descrito.
 - Ningún Destino de este bloque debe concederse por alcanzar nivel 17 sin la intervención narrativa del DM.
 
