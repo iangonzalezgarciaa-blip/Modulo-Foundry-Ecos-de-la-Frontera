@@ -13,15 +13,19 @@ export function pasoInicial({ naturalezas = [], principal, tecnicas = 0, natOcul
 }
 
 export const ROLES_RAMA = {
-  umbral: ["door-open", "Marcas y espacio-tiempo", "Prepara anclas y mueve a tus aliados entre posiciones."],
-  vasija: ["dragon", "Huéspedes y bestias", "Coopera con una entidad vinculada y controla sus manifestaciones."],
-  forma: ["wand-magic-sparkles", "Ataques y elementos", "Dale forma a tu energía y úsala a distancia."],
-  cuerpo: ["hand-fist", "Combate cercano", "Refuerza tu cuerpo, tus golpes y tu movimiento."],
-  velo: ["masks-theater", "Engaño e ilusiones", "Confunde, distrae y cambia lo que otros perciben."],
-  sello: ["draw-polygon", "Protección y control", "Prepara marcas, barreras y restricciones."],
-  hilo: ["bezier-curve", "Herramientas y precisión", "Maneja hilos y mecanismos con tu energía."],
-  quietud: ["leaf", "Calma y entorno", "Trabaja con la energía del mundo que te rodea."],
-  rastro: ["compass", "Exploración y sentidos", "Encuentra señales y percibe lo que otros pasan por alto."]
+  umbral: ["door-open", "Marcas y espacio-tiempo", "Prepara anclas, abre pasos y altera distancias."],
+  vasija: ["dragon", "Huéspedes y bestias", "Se vincula con una entidad o bestia y contiene sus manifestaciones."],
+  forma: ["wand-magic-sparkles", "Forma y energía", "Da forma al Verbe y lo proyecta en efectos y elementos."],
+  cuerpo: ["hand-fist", "Combate físico", "Refuerza el cuerpo, los golpes, la resistencia y el movimiento."],
+  velo: ["masks-theater", "Engaño e ilusiones", "Confunde, distrae y altera lo que otros perciben."],
+  sello: ["draw-polygon", "Protección y control", "Prepara marcas, barreras, cierres y restricciones."],
+  hilo: ["bezier-curve", "Hilos y precisión", "Maneja hilos, herramientas, armas y mecanismos con el Verbe."],
+  quietud: ["leaf", "Calma y entorno", "Armoniza el cuerpo y trabaja con la energía del entorno."],
+  rastro: ["compass", "Exploración y sentidos", "Encuentra señales, sigue huellas y percibe lo que otros pasan por alto."],
+  mirada: ["eye", "Ojos y percepción", "Desarrolla facultades ligadas a un ojo despierto y a la percepción extraordinaria."],
+  pacto: ["handshake", "Vínculos y acuerdos", "Establece un vínculo con otra entidad y aprende a cooperar con ella."],
+  pulso: ["heart-pulse", "Vida y curación", "Percibe, regula y restaura los ritmos vitales."],
+  sangre: ["droplet", "Herencia sanguínea", "Manifiesta técnicas y dones que proceden de un linaje o herencia."]
 };
 
 export function progresoHTML(paso) {
