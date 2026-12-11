@@ -1907,7 +1907,7 @@ export function alConsumir(activity, usageConfig, messageConfig, updates) {
     const control = ajuste("dadoControl", true) ? tirarControl(derrocheDe(actor), () => (CONFIG.Dice?.randomUniform ?? Math.random)()) : null;
     let costo = costoBase + (control?.valor ?? 0);
     const replica = usageConfig?.ecosReplica === true;
-    if (replica && (grado > capacidadReplicas(actor) || meta.imparable || meta.irrefutable || meta.dividirVerbe || meta.ritual || meta.liberarReserva || meta.prestamo || e.accionReplicaUsada || !efectoV(actor,"replicas") || Object.values(item.system.activities ?? {}).some(a=>a.type === "utility"))) { avisoUso("Las réplicas comparten una acción ofensiva, respetan su límite de grado y no duplican poderes o recursos especiales."); return false; }
+    if (replica && (grado > capacidadReplicas(actor) || meta.imparable || meta.irrefutable || meta.dividirVerbe || meta.ritual || meta.liberarReserva || meta.prestamo || meta.cargaAbsorbida || meta.consumirCarga || e.accionReplicaUsada || !efectoV(actor,"replicas") || Object.values(item.system.activities ?? {}).some(a=>a.type === "utility"))) { avisoUso("Las réplicas comparten una acción ofensiva, respetan su límite de grado y no duplican poderes o recursos especiales."); return false; }
     const valor = Number(replica ? e.reservaReplicas : e.valor) || 0;
     const reaccion = item.system?.activation?.type === "reaction" || tecnicaPorId(meta.id, actor)?.t === "R";
     const turno=consumosChoque.has(usageConfig)?{ok:true}:permisoTurno(grado,{combate:game.combat?.started?(game.combat.id??"combate"):null,estado:e.turnoTecnicas,reaccion,maximo:maxAccionesVerbe(actor),adicional:gastoVerbe(tecnicaPorId(meta.id,actor)?.t??item.system?.activation?.type)==="adicional",replica});if(!turno.ok){avisoUso(turno.motivo);return false;}
@@ -1941,6 +1941,8 @@ export function alConsumir(activity, usageConfig, messageConfig, updates) {
     if (reparto) { updates.actor[`flags.${MOD}.${F}.reservaReplicas`] = reparto.comprometido; updates.actor[`flags.${MOD}.${F}.lazoReplica`] = nonce; }
     if (meta.ritual) updates.actor[`flags.${MOD}.${F}.permisosRituales.${meta.id}`] = false;
     if (meta.familiaUso) updates.actor[`flags.${MOD}.${F}.usosFamilia.${meta.familiaUso}`] = true;
+    if (meta.cargaAbsorbida) updates.actor[`flags.${MOD}.${F}.cargasShinobi.${meta.cargaAbsorbida}`] = { nonce, tecnica: meta.id, grado };
+    if (meta.consumirCarga) updates.actor[`flags.${MOD}.${F}.cargasShinobi.${meta.consumirCarga}`] = null;
     if (meta.desgasteOjo && (Number(e.miradas?.[meta.desgasteOjo]) || 0) < 5) updates.actor[`flags.${MOD}.${F}.desgasteOcular.${meta.desgasteOjo}`] = (Number(e.desgasteOcular?.[meta.desgasteOjo]) || 0) + 1;
     if (meta.sacrificarOjo) updates.actor[`flags.${MOD}.${F}.ojosSacrificados.${meta.sacrificarOjo}`] = (Number(e.ojosSacrificados?.[meta.sacrificarOjo]) || 0) + 1;
     if (pg) Object.assign(updates.actor, sistema.datosPg(sistema.pg(actor).valor - pg));
@@ -1999,6 +2001,8 @@ async function despuesDeUsar(activity, usageConfig) {
     aLaMesa(actor, "Precio obligatorio · técnica Irrefutable",
       `<p>${escH(actor.name)} paga ${escH(costoForzoso)} al liberar la técnica. ${escH(p.descripcion)} El precio no puede evitarse mediante choque, salvaciones, defensas, resistencias ni reducción de costes; las defensas ordinarias todavía pueden detener el efecto de la técnica.</p>`);
   }
+  if (meta.cargaAbsorbida) aLaMesa(actor,"Carga oscura absorbida",`<p>${escH(actor.name)} conserva una carga de Meiton. El DM confirma la energía absorbida; solo puede almacenar una y debe gastarla con una técnica de descarga.</p>`);
+  if (meta.consumirCarga) aLaMesa(actor,"Carga oscura consumida",`<p>${escH(actor.name)} gasta la carga de Meiton almacenada. Necesitará absorber otra técnica válida antes de volver a usar una descarga.</p>`);
   await efectosShinobi(actor,item,v);
   // 3.32: lo que es solo sobre ti se pone en ti, aunque tengas a otro marcado (sin midi-qol; con midi lo hace midi).
   if (!v.replica) await aplicarEnUsuario(activity).catch(err => console.warn(`${MOD} | efectos propios`, err));
