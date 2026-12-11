@@ -16,7 +16,8 @@ for(const entry of [...(D.kekkeiNaruto?.genkai??[]),...(D.kekkeiNaruto?.touta??[
     if(!Number.isSafeInteger(t.trazos)||t.trazos<0)issues.push({id,reason:'coste de aprendizaje inválido'});
     if(!Number.isSafeInteger(D.costo[t.g])||D.costo[t.g]<0)issues.push({id,reason:'coste base de uso inexistente'});
     if(!t.item?.system?.activities||!Object.keys(t.item.system.activities).length)issues.push({id,reason:'sin Activity nativa dnd5e'});
-    if(!validDuration.has(t.item?.system?.duration?.units))issues.push({id,reason:'unidad de duración incompatible'});
+    const duration=t.item?.system?.duration??{};
+    if((meta?.shinobi||duration.value!=null)&&!validDuration.has(duration.units))issues.push({id,reason:'unidad de duración incompatible'});
     if(!validActivation.has(t.item?.system?.activation?.type))issues.push({id,reason:'activación nativa inválida'});
     if(!t.item?.system?.range?.units)issues.push({id,reason:'unidad de alcance no definida'});
     if(t.item?.system?.uses?.max&&!Array.isArray(t.item?.system?.uses?.recovery))issues.push({id,reason:'declara usos limitados pero no configura su recuperación'});
