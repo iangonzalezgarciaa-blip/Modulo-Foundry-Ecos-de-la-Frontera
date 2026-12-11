@@ -4,6 +4,7 @@ import { MockActor, MockEffect, MockItem, resetEnvironment, settings, events, me
 import { readCatalog } from '../tools/catalog.mjs';
 import * as V from '../scripts/verbe.js';
 import * as FX from '../scripts/verbe-effects.js';
+import { golpeDeTexto } from '../scripts/verbe-327.js';
 import { tipoCuracionVerbe, tratarHeridaConPulso } from '../scripts/verbe-medicina.js';
 const D = readCatalog();
 beforeEach(() => { resetEnvironment(); delete globalThis.canvas; delete globalThis.window; V.usarDatos(D, 'activo'); });
