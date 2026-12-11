@@ -547,6 +547,7 @@ export function ajustarPlanPorTalento(plan, talento = TALENTO_NEUTRO) {
     throw new RangeError("El talento debe estar entre 0 y 20.");
   }
   if (puntuacion === 0) return { ...plan, bloqueada: true, motivo: "Sacaste un 1: tu talento en esta rama es 0 y no puedes desarrollarla." };
+  if (puntuacion === TALENTO_NEUTRO) return { ...plan };
   if (puntuacion === TALENTO_MAXIMO) return {
     ...plan, exitos: 1, cd: Math.max(10, Number(plan.cd) - 4), bloqueada: false, genio: true
   };
