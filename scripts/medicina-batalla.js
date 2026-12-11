@@ -40,7 +40,7 @@ function avisar(d, mensaje) {
   if (d?.userId === game.user.id) ui.notifications.warn(mensaje);
   else {
     const whisper = [d?.userId, game.users?.activeGM?.id].filter(Boolean);
-    ChatMessage.create({ whisper: [...new Set(whisper)], content: "<p><b>Medicina de batalla:</b> " + esc(mensaje) + "</p>" });
+    ChatMessage.create({ whisper: [...new Set(whisper)], content: "<p><b>Primeros auxilios tácticos:</b> " + esc(mensaje) + "</p>" });
   }
 }
 async function gastarKit(item) {
@@ -88,7 +88,7 @@ async function resolverSolicitud(d) {
       return { ok: false, motivo };
     }
     if (!puedeUsarMedicinaBatalla(sanador)) {
-      const motivo = "El sanador necesita la dote Medicina de batalla y competencia en Medicina.";
+      const motivo = "El sanador necesita la dote Primeros auxilios tácticos y competencia en Medicina.";
       avisar(d, motivo);
       return { ok: false, motivo };
     }
@@ -113,7 +113,7 @@ async function resolverSolicitud(d) {
       c.id === d.combatienteId && c.actorId === sanador.id && c.tokenId === tokenSanador.id
     );
     if (!combatiente || combate.combatant?.id !== combatiente.id) {
-      const motivo = "Medicina de batalla solo puede usarse durante el turno del sanador.";
+      const motivo = "Primeros auxilios tácticos solo puede usarse durante el turno del sanador.";
       avisar(d, motivo);
       return { ok: false, motivo };
     }
@@ -175,8 +175,8 @@ async function resolverSolicitud(d) {
     await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: sanador }), content: contenido });
     return { ok: true, exito: resultado.exito, curacion };
   } catch (error) {
-    console.error(MOD + " | Medicina de batalla", error);
-    const motivo = "No se pudo completar Medicina de batalla. El DM debe revisar el chat y los consumos.";
+    console.error(MOD + " | Primeros auxilios tácticos", error);
+    const motivo = "No se pudo completar Primeros auxilios tácticos. El DM debe revisar el chat y los consumos.";
     avisar(d, motivo);
     return { ok: false, motivo };
   } finally {
@@ -186,12 +186,12 @@ async function resolverSolicitud(d) {
 
 export async function dialogoMedicinaBatalla(sanador) {
   if (!sanador?.isOwner || !puedeUsarMedicinaBatalla(sanador)) {
-    ui.notifications.warn("Necesitas Medicina de batalla y competencia en Medicina.");
+    ui.notifications.warn("Necesitas Primeros auxilios tácticos y competencia en Medicina.");
     return;
   }
   const combate = combateActivo();
   if (!combate?.combatant || combate.combatant.actorId !== sanador.id) {
-    ui.notifications.warn("Medicina de batalla requiere que sea tu turno en combate.");
+    ui.notifications.warn("Primeros auxilios tácticos requiere que sea tu turno en combate.");
     return;
   }
   const turno = datosTurno(combate, combate.combatant.id) ?? turnoVacio(combate.round, combate.turn);
@@ -219,7 +219,7 @@ export async function dialogoMedicinaBatalla(sanador) {
     return distanciaEnPies(tokenSanador, token) <= 5;
   });
   if (!objetivos.length) {
-    ui.notifications.info("No hay aliados heridos a 5 pies o menos que puedan recibir Medicina de batalla de este sanador.");
+    ui.notifications.info("No hay aliados heridos a 5 pies o menos que puedan recibir Primeros auxilios tácticos de este sanador.");
     return;
   }
   const filas = objetivos.map((token, i) =>
@@ -229,7 +229,7 @@ export async function dialogoMedicinaBatalla(sanador) {
   ).join("");
   const { DialogV2 } = foundry.applications.api;
   const eleccion = await DialogV2.wait({
-    window: { title: "Medicina de batalla · " + sanador.name, icon: "fa-solid fa-kit-medical" },
+    window: { title: "Primeros auxilios tácticos · " + sanador.name, icon: "fa-solid fa-kit-medical" },
     position: { width: 460 },
     content: "<div class=\"ecos-dialogo\"><p>Elige un aliado a 5 pies o menos. La prueba es Sabiduría (Medicina) CD 12.</p>" +
       "<label>Paciente<select name=\"paciente\">" + filas + "</select></label>" +
@@ -265,11 +265,11 @@ function decorarHoja(app, html) {
     if (!actor || !actor.isOwner || !["character", "npc"].includes(actor.type) || !puedeUsarMedicinaBatalla(actor)) return;
     const raiz = app.element instanceof HTMLElement ? app.element : (app.element?.[0] ?? html?.[0] ?? html);
     const cabecera = raiz?.querySelector?.(".window-header");
-    if (!cabecera || cabecera.querySelector(".ecos-medicina-batalla")) return;
+    if (!cabecera || cabecera.querySelector(".ecos-primeros-auxilios-tacticos")) return;
     const antes = cabecera.querySelector("[data-action=\"close\"], .close, [data-action=\"toggleControls\"]");
     const boton = document.createElement(app.element instanceof HTMLElement ? "button" : "a");
     if (boton.tagName === "BUTTON") boton.type = "button";
-    boton.className = "header-control ecos-cabecera ecos-medicina-batalla";
+    boton.className = "header-control ecos-cabecera ecos-primeros-auxilios-tacticos";
     boton.dataset.tooltip = "Primeros auxilios tácticos: Acción, kit de sanador, 5 pies y un uso por paciente hasta su Descanso Largo";
     boton.setAttribute("aria-label", boton.dataset.tooltip);
     boton.innerHTML = "<i class=\"fa-solid fa-kit-medical\"></i><span>Primeros auxilios tácticos</span>";
@@ -281,7 +281,7 @@ function decorarHoja(app, html) {
     boton.addEventListener("pointerdown", ev => ev.stopPropagation());
     cabecera.insertBefore(boton, antes ?? null);
   } catch (error) {
-    console.warn(MOD + " | botón Medicina de batalla", error);
+    console.warn(MOD + " | botón Primeros auxilios tácticos", error);
   }
 }
 
@@ -296,7 +296,7 @@ if (globalThis.Hooks) {
   Hooks.once("ready", () => {
     game.socket.on(CANAL, data => {
       if (data?.accion !== ACCION || !esGMActivo()) return;
-      resolverSolicitud(data).catch(error => console.error(MOD + " | Medicina de batalla · socket", error));
+      resolverSolicitud(data).catch(error => console.error(MOD + " | Primeros auxilios tácticos · socket", error));
     });
   });
 }
