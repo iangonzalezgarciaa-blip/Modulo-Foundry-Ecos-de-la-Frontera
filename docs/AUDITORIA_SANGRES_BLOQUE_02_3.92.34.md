@@ -5,7 +5,7 @@
 
 Esta pasada continúa la auditoría de los 21 árboles de sangre y revisa **44 beneficios**: las cuatro Marcas, las 36 facultades de sus nueve ramas y los cuatro Destinos de **Orun, Nerys, Ashka y Varro**. La fuente de reglas examinada es `tools/nimerios/legados.mjs`; los requisitos y la expansión se definen en `tools/expand-legados.mjs`.
 
-Los 44 beneficios de este bloque se reparten ahora en **40 de mesa, 3 automáticos y 1 parcialmente automático**. «Un latido antes» (Orun) aplica ventaja de iniciativa, «Manos de aprendiz» (Varro) concede las herramientas de artesano y «Alas» (Ashka) aplica vuelo igual al movimiento caminando; «Frío que canta» (Nerys) automatiza solo resistencia al frío. El resto conserva su adjudicación manual.
+Los 44 beneficios de este bloque se reparten ahora en **39 de mesa, 3 automáticos y 2 parcialmente automáticos**. «Un latido antes» (Orun) aplica ventaja de iniciativa, «Manos de aprendiz» (Varro) concede las herramientas de artesano y «Alas» (Ashka) aplica vuelo igual al movimiento caminando; «Frío que canta» (Nerys) automatiza solo resistencia al frío; «Paso del vendaval» (Ashka) suma 3 m a la velocidad caminando. El resto conserva su adjudicación manual.
 
 No se cambian efectos, costes, frecuencia, duración ni canon en esta pasada. La regla de trabajo es no inventar una CD, salvación, acción, alcance, radio, límite de objetivo, duración o coste de activación que el texto no haya aprobado. La auditoría identifica qué decisión falta para poder implementar cada facultad sin alterar su identidad.
 
@@ -73,7 +73,7 @@ No se cambian efectos, costes, frecuencia, duración ni canon en esta pasada. La
 
 ### Rama Viento
 
-- **Paso del vendaval.** Aumenta la velocidad 3 m y, una vez por turno, evita el ataque de oportunidad de una criatura a la que el portador haya atacado ese turno. El aumento de velocidad es medible, pero la segunda parte necesita decidir si se aplica solo al alejarse de esa criatura y si cubre todos los movimientos del turno. Podría implementarse con un efecto de velocidad más una regla puntual de movimiento, pero no basta con activar Desenganchado globalmente.
+- **Paso del vendaval (automatización parcial).** El módulo suma los 3 m a la velocidad caminando mediante un Active Effect aditivo; convierte la cantidad a 10 ft si la ficha usa unidades imperiales y lo retira al dejar de cumplir los requisitos de la dote. La otra parte permanece manual: evitar el ataque de oportunidad de la criatura atacada ese turno exige relacionar un ataque concreto con el movimiento posterior. No activa Desenganchado global ni concede inmunidad a ataques de oportunidad de otras criaturas.
 - **Tormenta en la mano.** Las técnicas de Viento y Rayo dejan además Desequilibrado. Falta determinar si se aplica al impactar, al causar daño o al fallar una salvación; si afecta a todos los objetivos o solo a uno; y si tiene límite por turno. No se amplía a otras naturalezas ni a toda técnica que produzca daño eléctrico por otro medio.
 - **Respuesta de la tormenta.** Una vez por Descanso Largo, una tormenta de 18 m sigue al portador durante 1 minuto, hace terreno difícil y causa 2d8 de relámpago a enemigos dentro al empezar su turno. Falta definir si 18 m es radio, diámetro o tamaño, si el daño se aplica en cada inicio de turno, si requiere salvación, si puede afectar a aliados neutrales o solo enemigos de otro bando, y cómo se mueve/termina la tormenta. Esas decisiones cambian sustancialmente el balance.
 
@@ -124,8 +124,8 @@ No se cambian efectos, costes, frecuencia, duración ni canon en esta pasada. La
 ## Resultado del bloque 02
 
 - **44/44 beneficios revisados**: las 4 Marcas, 36 escalones de rama y 4 Destinos tienen una observación concreta de reglas o una clasificación narrativa.
-- **40/44 permanecen manuales, 3/44 son automáticas y 1/44 es parcialmente automática.** «Un latido antes» (Orun) se aplica a la iniciativa; «Manos de aprendiz» (Varro) añade las 17 herramientas de artesano; «Alas» (Ashka) concede velocidad de vuelo igual al movimiento caminando; «Frío que canta» (Nerys) aplica solo resistencia al frío y mantiene manual su facultad sensorial.
-- Candidato pendiente de implementación: **Alas** (velocidad de vuelo igual a caminar). Su velocidad depende de fuentes dinámicas y cambios en el movimiento base; no se debe fijar una cifra estática ni sustituir vuelo obtenido por otra fuente.
+- **39/44 permanecen manuales, 3/44 son automáticas y 2/44 son parcialmente automáticas.** «Un latido antes» (Orun) se aplica a la iniciativa; «Manos de aprendiz» (Varro) añade las 17 herramientas de artesano; «Alas» (Ashka) concede velocidad de vuelo igual al movimiento caminando; «Frío que canta» (Nerys) aplica solo resistencia al frío; «Paso del vendaval» (Ashka) suma 3 m al movimiento caminando y deja manual la exención de ataque de oportunidad por criatura.
+- La parte aún pendiente de implementar en este bloque es la exención puntual de ataque de oportunidad de **Paso del vendaval**. Requiere enlazar el movimiento con la criatura atacada en ese turno; no se activa como Desenganchado global.
 - Los restantes efectos requieren decisiones expresas sobre alcance, activación, objetivos, tiradas, duración, stacking o consecuencias. No se han inventado valores ni reducido el poder descrito.
 - Ningún Destino de este bloque debe concederse por alcanzar nivel 17 sin la intervención narrativa del DM.
 
