@@ -1,3 +1,6 @@
+## 3.92.57 — 2026-12-11
+
+- Actualización automática de Ecos desde main (14c336e): feat(dnd5e): tratamiento coordinado e impresión colectiva. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.56 — 2026-12-11
 
 - Actualización automática de Ecos desde main (7c35079): feat(bloodlines): partial Ashka and Thalos movement benefits. Consulta los commits incluidos para el detalle de los cambios.
