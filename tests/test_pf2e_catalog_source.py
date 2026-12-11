@@ -32,6 +32,7 @@ class PF2eSourceCatalogTests(unittest.TestCase):
         stale = make_feat_record(source, translated, False)
         self.assertEqual(current["nombre"], "Medicina natural")
         self.assertTrue(current["traduccionDisponible"])
+        self.assertEqual(current["documentoFuenteCompleto"]["system"]["rules"][0]["key"], "FlatModifier")
         self.assertEqual(stale["nombre"], "Natural Medicine")
         self.assertFalse(stale["traduccionDisponible"])
         self.assertEqual(stale["descripcion"], "<p>Rule text</p>")
