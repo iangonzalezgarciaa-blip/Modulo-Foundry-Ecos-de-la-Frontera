@@ -10,9 +10,10 @@
  * Las definiciones y el HTML son puros (se prueban sin Foundry). `asegurarAccionesComunes` y los ganchos corren en Foundry.
  */
 import { cambio } from "./compat.js";
+import { limiteCategoriasTamanoManiobra, puedeManiobrarPorTamano } from "./dotes-habilidad.js";
 
 const MOD = "ecos-frontera";
-export const VERSION_ACCIONES = 10; // Incrementar también al revisar textos: migra los seis rasgos en fichas existentes.
+export const VERSION_ACCIONES = 11; // Incrementar también al revisar textos: migra los seis rasgos en fichas existentes.
 const DESPREVENIDO = "ecosDesprevenido";
 const S = "systems/dnd5e/icons/svg/";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -72,7 +73,7 @@ export const ACCIONES = [
     { id: "zancadilla", nombre: "Zancadilla", act: "action", tipo: "save", salv: ["dex"], cdPericia: ["acr"], estado: "prone", alcance: 5, pf2e: "Trip",
       texto: "Elige una criatura que esté a 5 ft de ti y que no sea más de una categoría de tamaño mayor. Puedes intentar derribarla con el pie, un arma de asta o un látigo. El objetivo hace una salvación de Destreza contra tu CD basada en Acrobacias. Si falla la salvación, queda Derribado." },
     { id: "desarmar", nombre: "Desarmar", act: "action", tipo: "save", salv: ["str", "dex"], cdPericia: ["ath", "acr"], alcance: 5, pf2e: "Disarm",
-      texto: "Elige una criatura a 5 ft de ti que sostenga un objeto. En lugar de uno de tus ataques, intentas desarmarla: el objetivo hace una salvación de Fuerza o Destreza contra tu CD basada en Atletismo o Acrobacias (la mejor de las dos). Si falla la salvación, suelta el objeto; cae a sus pies o llega a tu mano si la tienes libre. Si sostiene el arma con ambas manos, hace la salvación con ventaja." },
+      texto: "Elige una criatura a 5 ft de ti que sostenga un objeto y que no sea más de una categoría de tamaño mayor que tú. En lugar de uno de tus ataques, intentas desarmarla: el objetivo hace una salvación de Fuerza o Destreza contra tu CD basada en Atletismo o Acrobacias (la mejor de las dos). Si falla la salvación, suelta el objeto; cae a sus pies o llega a tu mano si la tienes libre. Si sostiene el arma con ambas manos, hace la salvación con ventaja." },
     { id: "esquivar", nombre: "Esquivar", act: "action", tipo: "utility", efecto: { nombre: "Esquivando", statuses: ["dodging"], img: `${S}statuses/dodging.svg` }, pf2e: null, base: "Esquivar",
       texto: "Hasta el inicio de tu siguiente turno, los ataques contra ti se hacen con desventaja si puedes ver al atacante y tienes ventaja en las salvaciones de Destreza. El efecto termina antes si quedas Incapacitado o tu velocidad llega a 0." },
     { id: "cubrirse", nombre: "Ponerse a cubierto", act: "bonus", tipo: "utility", efecto: { nombre: "A cubierto", statuses: ["coverThreeQuarters"], img: `${S}statuses/cover-three-quarters.svg` }, pf2e: "Take Cover",
@@ -203,14 +204,14 @@ const PERICIAS = { ath: "Atletismo", acr: "Acrobacias", ste: "Sigilo", arc: "Arc
 /** CD de una acción por pericia: 8 + el bono total de la pericia (competencia, Pericia doble y bonos incluidos). */
 export const formulaCdPericia = ps => ps.length === 1 ? `8 + @skills.${ps[0]}.total` : `8 + max(${ps.map(p => `@skills.${p}.total`).join(", ")})`;
 
-function efectoDe(grupo, a) {
+function efectoDe(grupo, a, texto = a.texto) {
   const e = a.efecto ?? (a.estado ? { nombre: { grappled: "Agarrado", prone: "Derribado" }[a.estado] ?? a.estado, statuses: [a.estado], img: `${S}statuses/${a.estado}.svg` } : null);
   if (!e) return null;
   const brecha = e.brechaImpacto || e.statuses?.includes("ecosBrecha");
   const duracion = brecha ? {} : e.horas ? { seconds: e.horas * 3600 } : e.segundos ? { seconds: e.segundos, rounds: Math.max(1, Math.round(e.segundos / 6)) } : e.turnos ? { turns: e.turnos } : { rounds: 1, seconds: 6 };
   return { _id: idEstable(`ecos-accion-efecto-${grupo}-${a.id}`), name: e.nombre, img: e.img ?? `${S}abilities/${({ str: "strength", dex: "dexterity", con: "constitution", int: "intelligence", wis: "wisdom", cha: "charisma" })[grupo]}.svg`,
     statuses: e.statuses ?? [], changes: (e.cambios ?? []).map(([k, t, v]) => cambio(k, t, v)), duration: duracion, transfer: false, disabled: false,
-    description: `<p>${esc(a.texto)}</p>`, flags: { [MOD]: { accionComunEfecto: a.id, ...(brecha ? { brecha: { consumirEnImpacto: true, prolongada: false } } : {}) } } };
+    description: `<p>${esc(texto)}</p>`, flags: { [MOD]: { accionComunEfecto: a.id, ...(brecha ? { brecha: { consumirEnImpacto: true, prolongada: false } } : {}) } } };
 }
 
 /**
@@ -239,13 +240,24 @@ export function bonosDeClase(items) {
   return out;
 }
 const huellaBonos = b => Object.entries(b ?? {}).map(([k, v]) => `${k}+${v.cd}`).sort().join(",");
-function actividadDe(grupo, a, bonos = {}) {
+function textoAccion(a, tamanoManiobra = 1) {
+  if (!["presa", "derribar", "apartar", "zancadilla", "desarmar"].includes(a?.id)) return a.texto;
+  const limite = Math.max(1, Math.min(3, Number(tamanoManiobra) || 1));
+  const complemento = limite === 1 ? "una categoría" : (limite === 2 ? "dos categorías" : "tres categorías");
+  return a.texto.replaceAll(
+    "no sea más de una categoría de tamaño mayor",
+    `no sea más de ${complemento} de tamaño mayor`
+  );
+}
+
+function actividadDe(grupo, a, bonos = {}, tamanoManiobra = 1) {
   const _id = idEstable(`ecos-accion-${grupo}-${a.id}`);
-  const ef = efectoDe(grupo, a);
+  const texto = textoAccion(a, tamanoManiobra);
+  const ef = efectoDe(grupo, a, texto);
   const bono = bonos[a.id];
   const base = { _id, sort: 0, name: a.nombre, type: a.tipo === "heal" ? "heal" : a.tipo,
-    activation: { type: a.act, value: a.act === "special" ? null : 1, condition: a.act === "reaction" ? a.texto : "", override: true },
-    description: { chatFlavor: a.texto + (bono ? ` Tu clase ya lo hace (${bono.motivo}): +${bono.cd} a la CD.` : "") },
+    activation: { type: a.act, value: a.act === "special" ? null : 1, condition: a.act === "reaction" ? texto : "", override: true },
+    description: { chatFlavor: texto + (bono ? ` Tu clase ya lo hace (${bono.motivo}): +${bono.cd} a la CD.` : "") },
     range: a.alcance ? { override: true, units: "ft", value: String(a.alcance), special: "" } : { override: false },
     target: a.tipo === "utility" && !a.alcance ? { override: false } : { override: true, affects: { count: "1", type: "creature", choice: false, special: "" }, prompt: false },
     effects: ef ? [{ _id: ef._id, onSave: false }] : [] };
@@ -260,19 +272,50 @@ function actividadDe(grupo, a, bonos = {}) {
 }
 
 /** Descripción de un rasgo de características: cada acción con lo que pide y lo que hace. */
-export function descripcionGrupoHTML(g) {
+export function descripcionGrupoHTML(g, tamanoManiobra = 1) {
+  const notaTitan = tamanoManiobra > 1
+    ? `<p><strong>Luchador titánico:</strong> Atletismo entrenado permite Presa, Derribar, Apartar y Zancadilla contra criaturas hasta ${tamanoManiobra} categorías de tamaño mayores; con Pericia en Atletismo, hasta tres.</p>`
+    : "";
   return `<p><em>Lo que cualquiera puede intentar con su ${NOMBRE_CAR[g.car]}. Las que ya están en el Manual se resuelven como en el Manual; las de Ecos se suman sin quitar nada. Las CD salen de tus números.</em></p>
-<ul>${g.acciones.filter(a => a.id !== "plan").map(a => `<li><strong>${esc(a.nombre)}</strong> <small>(${esc(resumenAccion(a, g.car))})</small>. ${esc(a.texto)}</li>`).join("")}</ul>`;
+${notaTitan}
+<ul>${g.acciones.filter(a => a.id !== "plan").map(a => `<li><strong>${esc(a.nombre)}</strong> <small>(${esc(resumenAccion(a, g.car))})</small>. ${esc(textoAccion(a, tamanoManiobra))}</li>`).join("")}</ul>`;
+}
+
+/**
+ * Valida solo las maniobras cubiertas por Titan Wrestler. Las demás acciones conservan
+ * su resolución original y la regla base de tamaño que ya tengan.
+ */
+const MANIOBRAS_TITAN = new Set(["presa", "derribar", "apartar", "zancadilla", "desarmar"]);
+export function objetivoCumpleTamanoManiobra(actor, objetivo, accionId) {
+  return !MANIOBRAS_TITAN.has(accionId) || puedeManiobrarPorTamano(actor, objetivo);
+}
+
+function validarTamanoEnUso(activity) {
+  const marca = activity?.item?.flags?.[MOD]?.accionComun;
+  if (!marca) return;
+  const accion = ACCIONES_PLANAS.find(a => a.nombre === activity.name);
+  if (!accion || !MANIOBRAS_TITAN.has(accion.id)) return;
+  const objetivos = Array.from(game.user?.targets ?? []);
+  if (objetivos.length !== 1) return;
+  const objetivo = objetivos[0]?.actor;
+  if (!objetivo || objetivoCumpleTamanoManiobra(activity.actor, objetivo, accion.id)) return;
+  const limite = limiteCategoriasTamanoManiobra(activity.actor);
+  const cantidad = limite === 1 ? "una categoría" : limite === 2 ? "dos categorías" : "tres categorías";
+  const motivo = limite > 1
+    ? `Luchador titánico permite hasta ${cantidad} mayor(es) con tu Atletismo actual.`
+    : "Sin Luchador titánico y Atletismo entrenado, el límite base es una categoría de tamaño mayor.";
+  ui.notifications.warn(`No puedes usar ${accion.nombre} contra una criatura de ese tamaño. ${motivo}`);
+  return false;
 }
 
 /** Los seis rasgos («Acciones de Fuerza»…) como datos de objeto de dnd5e. */
-export function datosRasgosComunes(bonos = {}) {
+export function datosRasgosComunes(bonos = {}, tamanoManiobra = 1) {
   return ACCIONES.map(g => {
     const activities = {}, effects = [];
-    g.acciones.forEach((a, i) => { const { actividad, efecto } = actividadDe(g.car, a, bonos); actividad.sort = (i + 1) * 100; activities[actividad._id] = actividad; if (efecto) effects.push(efecto); });
+    g.acciones.forEach((a, i) => { const { actividad, efecto } = actividadDe(g.car, a, bonos, tamanoManiobra); actividad.sort = (i + 1) * 100; activities[actividad._id] = actividad; if (efecto) effects.push(efecto); });
     return { name: NOMBRE_ITEM[g.car], type: "feat", img: `${S}abilities/${({ str: "strength", dex: "dexterity", con: "constitution", int: "intelligence", wis: "wisdom", cha: "charisma" })[g.car]}.svg`,
-      system: { description: { value: descripcionGrupoHTML(g), chat: "" }, type: { value: "", subtype: "" }, identifier: `ecos-acciones-${g.car}`, activities, source: { custom: "Ecos · Acciones de cualquiera" } },
-      effects, flags: { [MOD]: { accionComun: { id: g.car, v: VERSION_ACCIONES, bonos: huellaBonos(Object.fromEntries(Object.entries(bonos).filter(([k]) => g.acciones.some(a => a.id === k)))) } } } };
+      system: { description: { value: descripcionGrupoHTML(g, tamanoManiobra), chat: "" }, type: { value: "", subtype: "" }, identifier: `ecos-acciones-${g.car}`, activities, source: { custom: "Ecos · Acciones de cualquiera" } },
+      effects, flags: { [MOD]: { accionComun: { id: g.car, v: VERSION_ACCIONES, tamanoManiobra, bonos: huellaBonos(Object.fromEntries(Object.entries(bonos).filter(([k]) => g.acciones.some(a => a.id === k)))) } } } };
   });
 }
 
@@ -305,16 +348,18 @@ export function datosGolpe(dado = null) {
 }
 
 /** Qué objetos crear o actualizar en una hoja: compara con lo que ya tiene. Puro. */
-export function planAcciones(items, datosTirada) {
+export function planAcciones(items, datosTirada, actor = null) {
   const propios = new Map((items ?? []).filter(i => i?.flags?.[MOD]?.accionComun).map(i => [i.flags[MOD].accionComun.id, i]));
   const crear = [], actualizar = [];
-  const deseados = datosRasgosComunes(bonosDeClase(items));
+  const tamanoManiobra = limiteCategoriasTamanoManiobra(actor);
+  const deseados = datosRasgosComunes(bonosDeClase(items), tamanoManiobra);
   if (!tieneGolpePropio(items)) deseados.unshift(datosGolpe(dadoDeClase(datosTirada)));
   for (const d of deseados) {
     const id = d.flags[MOD].accionComun.id, ya = propios.get(id);
     if (!ya) crear.push(d);
     else if ((ya.flags[MOD].accionComun.v ?? 0) < VERSION_ACCIONES || (id === "golpe" && (ya.flags[MOD].accionComun.dado ?? null) !== (d.flags[MOD].accionComun.dado ?? null))
-      || (id !== "golpe" && (ya.flags[MOD].accionComun.bonos ?? "") !== (d.flags[MOD].accionComun.bonos ?? "")))
+      || (id !== "golpe" && ((ya.flags[MOD].accionComun.bonos ?? "") !== (d.flags[MOD].accionComun.bonos ?? "")
+        || Number(ya.flags[MOD].accionComun.tamanoManiobra ?? 1) !== Number(d.flags[MOD].accionComun.tamanoManiobra ?? 1))))
       actualizar.push({ _id: ya._id ?? ya.id, ...d });
   }
   return { crear, actualizar };
@@ -366,7 +411,7 @@ export async function asegurarAccionesComunes(actor) {
   const previo = colas.get(clave) ?? Promise.resolve(0);
   const trabajo = previo.catch(() => 0).then(async () => {
     const items = actor.items.contents ?? Array.from(actor.items);
-    const { crear, actualizar } = planAcciones(items.map(i => i.toObject?.() ?? i), actor.getRollData?.() ?? {});
+    const { crear, actualizar } = planAcciones(items.map(i => i.toObject?.() ?? i), actor.getRollData?.() ?? {}, actor);
     if (crear.length) await actor.createEmbeddedDocuments("Item", crear, { ecosAcciones: true });
     // Los rasgos los genera el módulo: al cambiar de versión se rehacen enteros (con sus efectos), no se parchean.
     if (actualizar.length) {
@@ -442,4 +487,8 @@ if (globalThis.Hooks) {
   Hooks.on("createActor", actor => { asegurarAccionesComunes(actor).catch(err => console.error(`${MOD} | acciones de cualquiera`, err)); });
   Hooks.on("createCombatant", c => { if (c.actor) asegurarAccionesComunes(c.actor).catch(err => console.error(`${MOD} | acciones de cualquiera`, err)); });
   Hooks.on("createToken", t => { if (t.actor) asegurarAccionesComunes(t.actor).catch(err => console.error(`${MOD} | acciones de cualquiera`, err)); });
+  Hooks.on("dnd5e.preUseActivity", activity => validarTamanoEnUso(activity));
 }
+
+
+export { validarTamanoEnUso as _validarTamanoEnUsoParaPruebas };

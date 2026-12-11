@@ -12,10 +12,44 @@ function itemsDe(actor) {
   return [];
 }
 
+const normalizarNombreDote = valor => String(valor ?? "")
+  .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+  .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+const ALIAS_DOTES_PF2E = {
+  "WC4xLBGmBsdOdHWu": ["Natural Medicine", "Medicina natural"],
+  "wYerMk6F1RZb0Fwt": ["Battle Medicine", "Medicina de batalla"],
+  "3ZerjLH8ls3JT6cD": ["Robust Recovery", "Recuperación robusta", "Medicina robusta"],
+  "KxaYlC50zzHysJj8": ["Titan Wrestler", "Luchador titánico"],
+  "dNH8OHEvx3vI9NBQ": ["Nimble Dodge", "Esquiva ágil"],
+  "9jGaBxLUtevZYcZO": ["Untrained Improvisation", "Improvisación no entrenada"]
+};
+
+/**
+ * Reconoce la identidad de una dote por su ID persistente o, en documentos antiguos
+ * que perdieron las banderas del importador, por su nombre/identifier exacto.
+ * No usa coincidencias parciales para evitar conceder dotes por texto parecido.
+ */
 export function tieneDotePF2e(actor, id) {
   if (!actor || !id) return false;
-  return itemsDe(actor).some(item => item?.type === "feat"
-    && (item.flags?.[MOD]?.pf2e?.id ?? item.getFlag?.(MOD, "pf2e")?.id) === id);
+  const alias = new Set((ALIAS_DOTES_PF2E[id] ?? []).map(normalizarNombreDote));
+  return itemsDe(actor).some(item => {
+    if (item?.type !== "feat") return false;
+    const metaId = item.flags?.[MOD]?.pf2e?.id
+      ?? item.getFlag?.(MOD, "pf2e")?.id;
+    if (metaId === id) return true;
+    const sourceId = item.flags?.core?.sourceId ?? item.flags?.[MOD]?.pf2e?.sourceId;
+    if (typeof sourceId === "string" && sourceId.includes(".Item." + id)) return true;
+    if (!alias.size) return false;
+    const nombres = [
+      item.name,
+      item.system?.identifier,
+      item.system?.slug,
+      item.flags?.babele?.originalName,
+      item.flags?.babele?.originalName?.name
+    ];
+    return nombres.some(nombre => alias.has(normalizarNombreDote(nombre)));
+  });
 }
 
 export const ID_MEDICINA_NATURAL_PF2E = "WC4xLBGmBsdOdHWu";
@@ -23,6 +57,8 @@ export const ID_MEDICO_SALA_PF2E = "8c61nOIr5AM3KxZi";
 export const ID_MEDICINA_BATALLA_PF2E = "wYerMk6F1RZb0Fwt";
 export const ID_EMPATIAVEGETAL_PF2E = "ahyQpMVDIqhvXkQ4";
 export const ID_ESQUIVA_AGIL_PF2E = "dNH8OHEvx3vI9NBQ";
+export const ID_RECUPERACION_ROBUSTA_PF2E = "3ZerjLH8ls3JT6cD";
+export const ID_LUCHADOR_TITANICO_PF2E = "KxaYlC50zzHysJj8";
 export const ID_IMPRESION_GRUPO_PF2E = "KpFetnUqTiweypZk";
 export const ID_IMPRESION_PERFORMANCE_PF2E = "xqAdXRd2gSQcqp5E";
 
@@ -76,6 +112,35 @@ export function maxPacientesMedicoSala(actor) {
 export function puedeUsarMedicinaBatalla(actor) {
   return tieneDotePF2e(actor, ID_MEDICINA_BATALLA_PF2E)
     && Number(actor?.system?.skills?.med?.value) >= 1;
+}
+
+/** Robust Recovery requiere Pericia en Medicina en la adaptación D&D. */
+export function puedeUsarRecuperacionRobusta(actor) {
+  return tieneDotePF2e(actor, ID_RECUPERACION_ROBUSTA_PF2E)
+    && Number(actor?.system?.skills?.med?.value) >= 2;
+}
+
+/**
+ * Luchador titánico: la competencia en Atletismo abre dos categorías de tamaño;
+ * Pericia (equivalente D&D conservador del rango legendario) permite tres.
+ * Sin la dote se conserva el límite base de D&D: una categoría.
+ */
+export function limiteCategoriasTamanoManiobra(actor) {
+  if (!tieneDotePF2e(actor, ID_LUCHADOR_TITANICO_PF2E)
+      || Number(actor?.system?.skills?.ath?.value) < 1) return 1;
+  return Number(actor?.system?.skills?.ath?.value) >= 2 ? 3 : 2;
+}
+
+const INDICE_TAMANO_DND5E = { tiny: 0, sm: 1, med: 2, lg: 3, huge: 4, grg: 5 };
+
+/** Valida el tamaño de un objetivo para las maniobras de Atletismo cubiertas por la dote. */
+export function puedeManiobrarPorTamano(actor, objetivo) {
+  const tamanoActor = actor?.system?.traits?.size;
+  const tamanoObjetivo = (objetivo?.actor ?? objetivo)?.system?.traits?.size;
+  const origen = INDICE_TAMANO_DND5E[tamanoActor];
+  const destino = INDICE_TAMANO_DND5E[tamanoObjetivo];
+  if (origen === undefined || destino === undefined) return false;
+  return destino - origen <= limiteCategoriasTamanoManiobra(actor);
 }
 
 /** Reconoce solo tipos vegetales u hongos declarados en la ficha, no nombres ni apariencia del token. */

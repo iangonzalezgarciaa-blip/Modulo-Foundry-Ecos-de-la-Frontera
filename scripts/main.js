@@ -1335,9 +1335,9 @@ async function dialogoCurar(sanador) {
     <div class="form-group"><label>Herido</label><select name="paciente">${filas}</select></div>
     <div class="form-group"><label>Habilidad para el tratamiento</label><select name="habilidad">${opcionesHabilidad}</select></div>
     ${habilidades.includes("nat") ? '<label class="ecos-check"><input type="checkbox" name="silvestre"> Entorno silvestre con remedios disponibles (+2 a Naturaleza; lo determina el DM)</label>' : ""}
-    ${kit ? `<label class="ecos-check"><input type="checkbox" name="kit" ${comp ? "" : "checked disabled"}> Usar ${escH(kit.name)} (quedan ${usosRestantes(kit)}${comp ? "" : "; sin competencia en Medicina, hace falta"})</label>` : ""}
+    ${kit ? `<label class="ecos-check"><input type="checkbox" name="kit" ${comp ? "" : "checked disabled"}> Usar ${escH(kit.name)} al elegir Medicina (quedan ${usosRestantes(kit)}${comp ? "; opcional" : "; obligatorio para Medicina sin competencia"})</label>` : ""}
     ${estados}
-    <p class="ecos-nota">Una vez por día por herido (entre un descanso y el siguiente). Medicina natural permite usar Naturaleza en este tratamiento y nada más: no cambia estabilizar, diagnóstico ni otras pruebas de Medicina. Éxito: el día cuenta para Herida No Tratada, Malherido queda tratado y esa noche no empeora. Superar la CD por 5 o más cuenta dos días. Fallo: esa noche tira Constitución. 1 natural: la herida se infecta.</p>
+    <p class="ecos-nota">Una vez por día por herido (entre un descanso y el siguiente). El kit solo se consume si eliges Medicina y corresponde usarlo; al elegir Naturaleza mediante Medicina natural no se gasta una carga. Medicina natural permite usar Naturaleza en este tratamiento y nada más: no cambia estabilizar, diagnóstico ni otras pruebas de Medicina. Éxito: el día cuenta para Herida No Tratada, Malherido queda tratado y esa noche no empeora. Superar la CD por 5 o más cuenta dos días. Fallo: esa noche tira Constitución. 1 natural: la herida se infecta.</p>
   </div>`;
   const r = await DialogV2.wait({
     window: { title: `Curar · ${sanador.name}`, icon: "fa-solid fa-kit-medical" },
@@ -4405,7 +4405,7 @@ function decorarHojaPJ(app, html) {
     };
     crear("ecos-trabajar", "fa-hammer", "Trabajar", "Jornada de trabajo", () => dialogoJornada(actor));
     crear("ecos-mercado", "fa-store", "Mercado", "Mercadillo de Arcegris", () => abrirMercadillo(actor));
-    crear("ecos-curar", "fa-kit-medical", "Curar", "Tratar heridas (Medicina, una vez por día por herido)", () => dialogoCurar(actor));
+    crear("ecos-curar", "fa-kit-medical", "Curar", "Tratar heridas (Medicina o Medicina natural con Naturaleza entrenada; una vez por día por herido)", () => dialogoCurar(actor));
   } catch (err) {
     console.warn(`${MOD} | hoja del PJ`, err);
   }
@@ -4418,7 +4418,7 @@ function decorarHojaPNJ(app, html) {
   try {
     const actor = app?.document ?? app?.actor;
     if (!game.user.isGM || !(actor instanceof Actor) || (actor.type !== "npc")) return;
-    if (!competenteMedicina(actor) && !esNessa(actor) && !kitDeSanador(actor)) return;
+    if (!competenteMedicina(actor) && !puedeUsarMedicinaNatural(actor) && !esNessa(actor) && !kitDeSanador(actor)) return;
     const raiz = (app.element instanceof HTMLElement) ? app.element : (app.element?.[0] ?? html?.[0] ?? html);
     const cab = raiz?.querySelector?.(".window-header");
     if (!cab || cab.querySelector(".ecos-curar")) return;
@@ -4426,7 +4426,7 @@ function decorarHojaPNJ(app, html) {
     const b = document.createElement((app.element instanceof HTMLElement) ? "button" : "a");
     if (b.tagName === "BUTTON") b.type = "button";
     b.className = "header-control ecos-cabecera ecos-curar";
-    b.dataset.tooltip = "Tratar heridas (Medicina, una vez por día por herido)";
+    b.dataset.tooltip = "Tratar heridas (Medicina o Medicina natural con Naturaleza entrenada; una vez por día por herido)";
     b.innerHTML = "<i class=\"fa-solid fa-kit-medical\"></i><span>Curar</span>";
     b.addEventListener("click", ev => {
       ev.preventDefault();

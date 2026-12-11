@@ -299,7 +299,7 @@ test("DamageDice solo se aplica a actividades Attack y no a conjuros/actividades
 
 test("formato local y motor tienen versiones independientes", () => {
   assert.equal(VERSION_DATOS_PF2E, 3);
-  assert.equal(VERSION_IMPORTADOR_PF2E, 23);
+  assert.equal(VERSION_IMPORTADOR_PF2E, 24);
 });
 
 test("Plant Empathy y Battle Medicine reciben recetas de Ecos sin Active Effects permanentes", () => {
@@ -320,6 +320,37 @@ test("Plant Empathy y Battle Medicine reciben recetas de Ecos sin Active Effects
   assert.equal(metaMedicina.estado, "automatica");
   assert.ok(metaMedicina.automaticos.some(x => /Medicina de batalla/.test(x)));
   assert.equal(medicina.effects.length, 0);
+
+  const recetas = [
+    ["WC4xLBGmBsdOdHWu", "medicinaNatural", /Medicina natural/],
+    ["3ZerjLH8ls3JT6cD", "recuperacionRobusta", /Recuperación robusta/],
+    ["KxaYlC50zzHysJj8", "luchadorTitanico", /Luchador titánico/],
+    ["dNH8OHEvx3vI9NBQ", "esquivaAgil", /Esquiva ágil/]
+  ];
+  for (const [id, campo, texto] of recetas) {
+    const fuente = crearDote([], "passive");
+    fuente.flags["ecos-frontera"].pf2e.id = id;
+    const resultado = adaptarDotePF2e(fuente);
+    const meta = resultado.flags["ecos-frontera"].pf2e.adaptacion;
+    assert.equal(meta[campo], true, campo);
+    assert.equal(meta.estado, ["recuperacionRobusta", "luchadorTitanico"].includes(campo) ? "parcial" : "automatica", campo);
+    assert.ok(meta.automaticos.some(x => texto.test(x)), campo);
+    assert.equal(resultado.effects.length, 0, campo);
+    assert.match(resultado.system.description.value, /ecos-dote-adaptada/, campo);
+    const reimportada = adaptarDotePF2e(resultado);
+    assert.equal(
+      (reimportada.system.description.value.match(/ecos:dote:[^:]+:inicio/g) ?? []).length,
+      1,
+      campo + ": el resumen de Ecos no se duplica al reimportar"
+    );
+  }
+  const improvisacion = crearDote([], "passive");
+  improvisacion.flags["ecos-frontera"].pf2e.id = ID_DOTE_IMPROVISACION_NO_ENTRENADA_PF2E;
+  const improvisada = adaptarDotePF2e(improvisacion);
+  assert.match(improvisada.system.description.value, /nivel −2/);
+  assert.match(improvisada.system.description.value, /no tienes competencia/);
+  assert.equal(improvisada.flags["ecos-frontera"].pf2e.adaptacion.improvisacionNoEntrenada, true);
+  assert.match(medicina.system.description.value, /Medicina de batalla · regla de Ecos/);
 });
 
 test("adapta colecciones usando la versión dnd5e y no el índice de Array.map", () => {
@@ -683,6 +714,8 @@ test("reconoce la dote directa y las dotes de ascendencia que la conceden", () =
   assert.equal(tieneDoteImprovisacionNoEntrenada([concedida]), true);
   assert.equal(tieneDoteImprovisacionNoEntrenada([cualquiera]), false);
   assert.equal(tieneDoteImprovisacionNoEntrenada([{ ...directa, type: "weapon" }]), false);
+  assert.equal(tieneDoteImprovisacionNoEntrenada([{ type: "feat", name: "Improvisación no entrenada" }]), true,
+    "una hoja antigua sin metadatos del importador conserva la dote por su nombre exacto");
 });
 
 test("el bono se aplica a toda skill sin competencia y se actualiza con el nivel", () => {

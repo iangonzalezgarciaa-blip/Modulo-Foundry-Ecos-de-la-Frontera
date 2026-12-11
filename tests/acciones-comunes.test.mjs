@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ACCIONES, ACCIONES_PLANAS, datosRasgosComunes, datosGolpe, planAcciones, dadoDeClase, tieneGolpePropio, guiaAccionesHTML, idEstable, VERSION_ACCIONES } from '../scripts/acciones-comunes.js';
+import { ID_LUCHADOR_TITANICO_PF2E } from '../scripts/dotes-habilidad.js';
+import { objetivoCumpleTamanoManiobra, _validarTamanoEnUsoParaPruebas } from '../scripts/acciones-comunes.js';
 
 test('3.12: seis rasgos, uno por característica, con todas las acciones pedidas', () => {
   assert.deepEqual(ACCIONES.map(g => g.car), ['str', 'dex', 'con', 'int', 'wis', 'cha']);
@@ -74,7 +76,7 @@ test('3.14: lo que ya es de D&D se resuelve como en el Manual y lo de Ecos usa l
 });
 
 test('3.85 · crecen solo las acciones adicionales y las reacciones, con efectos enlazados', () => {
-  assert.equal(VERSION_ACCIONES, 10);
+  assert.equal(VERSION_ACCIONES, 11);
   assert.equal(ACCIONES_PLANAS.filter(a => a.act === 'bonus').length, 8);
   assert.equal(ACCIONES_PLANAS.filter(a => a.act === 'reaction').length, 13);
   const ids = ['preparar-esfuerzo', 'guardia-cerrada', 'vigilar-flanco', 'desviar-proyectil', 'aferrar-arma', 'mantener-concentracion', 'instinto-protector'];
@@ -92,7 +94,55 @@ test('3.85 · crecen solo las acciones adicionales y las reacciones, con efectos
 });
 
 test('3.81 · el repertorio universal sube de versión para migrar también las hojas antiguas', () => {
-  assert.equal(VERSION_ACCIONES, 10);
+  assert.equal(VERSION_ACCIONES, 11);
+});
+
+test('3.94 · Luchador titánico amplía las maniobras en la ficha y migra hojas antiguas', () => {
+  const crearActor = (atletismo, withFeat = true) => ({
+    items: withFeat ? [{
+      type: 'feat',
+      flags: { 'ecos-frontera': { pf2e: { id: ID_LUCHADOR_TITANICO_PF2E } } }
+    }] : [],
+    system: { skills: { ath: { value: atletismo } }, traits: { size: 'med' } }
+  });
+  const entrenado = crearActor(1);
+  const items = planAcciones([], {}, entrenado).crear;
+  const fuerza = items.find(item => item.flags['ecos-frontera'].accionComun.id === 'str');
+  const presa = Object.values(fuerza.system.activities).find(activity => activity.name === 'Presa');
+  const derribar = Object.values(fuerza.system.activities).find(activity => activity.name === 'Empujón: derribar');
+  assert.match(presa.description.chatFlavor, /dos categorías de tamaño mayor/);
+  assert.match(derribar.description.chatFlavor, /dos categorías de tamaño mayor/);
+  const desarmar = items.find(item => item.flags['ecos-frontera'].accionComun.id === 'dex');
+  const actividadDesarmar = Object.values(desarmar.system.activities).find(activity => activity.name === 'Desarmar');
+  assert.match(actividadDesarmar.description.chatFlavor, /dos categorías de tamaño mayor/);
+  assert.equal(objetivoCumpleTamanoManiobra(entrenado, { system: { traits: { size: 'huge' } } }, 'desarmar'), true);
+  assert.equal(objetivoCumpleTamanoManiobra(crearActor(2, false), { system: { traits: { size: 'huge' } } }, 'desarmar'), false);
+  assert.equal(objetivoCumpleTamanoManiobra(entrenado, { system: { traits: { size: 'grg' } } }, 'presa'), false);
+  assert.equal(objetivoCumpleTamanoManiobra(entrenado, { system: { traits: { size: 'huge' } } }, 'parlamentar'), true,
+    'otras acciones no quedan bloqueadas por Titan Wrestler');
+  assert.match(fuerza.system.description.value, /Luchador titánico/);
+  assert.equal(fuerza.flags['ecos-frontera'].accionComun.tamanoManiobra, 2);
+
+  const experto = crearActor(2);
+  const expertos = planAcciones([], {}, experto).crear;
+  const fuerzaExperta = expertos.find(item => item.flags['ecos-frontera'].accionComun.id === 'str');
+  assert.match(Object.values(fuerzaExperta.system.activities).find(activity => activity.name === 'Presa').description.chatFlavor,
+    /tres categorías de tamaño mayor/);
+  assert.equal(fuerzaExperta.flags['ecos-frontera'].accionComun.tamanoManiobra, 3);
+
+  const normal = crearActor(2, false);
+  const accionesNormales = planAcciones([], {}, normal).crear;
+  const fuerzaNormal = accionesNormales.find(item => item.flags['ecos-frontera'].accionComun.id === 'str');
+  assert.match(Object.values(fuerzaNormal.system.activities).find(activity => activity.name === 'Presa').description.chatFlavor,
+    /una categoría de tamaño mayor/);
+  assert.equal(fuerzaNormal.flags['ecos-frontera'].accionComun.tamanoManiobra, 1);
+
+  const vieja = items.map(item => ({
+    ...item,
+    flags: { 'ecos-frontera': { accionComun: { ...item.flags['ecos-frontera'].accionComun, v: 10, tamanoManiobra: 1 } } }
+  }));
+  const migrada = planAcciones(vieja, {}, entrenado);
+  assert.equal(migrada.actualizar.length, 7, 'migra el golpe sin armas y los seis rasgos con la nueva versión');
 });
 
 
@@ -134,4 +184,40 @@ test('3.93 · las 27 acciones normales tienen instrucciones claras y nombran qui
   }
   assert.match(ACCIONES_PLANAS.find(a => a.id === 'serenarse').texto, /salvación original/);
   assert.match(ACCIONES_PLANAS.find(a => a.id === 'parlamentar').texto, /puntuación de Inteligencia/);
+});
+
+
+test('Titan Wrestler bloquea en preUseActivity un blanco demasiado grande y no altera otras acciones', () => {
+  const oldGame = globalThis.game;
+  const oldUi = globalThis.ui;
+  const avisos = [];
+  const titan = {
+    items: [{ type: 'feat', flags: { 'ecos-frontera': { pf2e: { id: ID_LUCHADOR_TITANICO_PF2E } } } }],
+    system: { skills: { ath: { value: 1 } }, traits: { size: 'med' } }
+  };
+  const sinDote = {
+    items: [],
+    system: { skills: { ath: { value: 2 } }, traits: { size: 'med' } }
+  };
+  const enorme = { system: { traits: { size: 'grg' } } };
+  globalThis.ui = { notifications: { warn: mensaje => avisos.push(mensaje) } };
+  try {
+    globalThis.game = { user: { targets: new Set([{ actor: enorme }]) } };
+    const activity = actor => ({
+      item: { flags: { 'ecos-frontera': { accionComun: { id: 'str' } } } },
+      name: 'Presa',
+      actor
+    });
+    assert.equal(_validarTamanoEnUsoParaPruebas(activity(titan)), false,
+      'Atletismo entrenado + Titan permite dos categorías, no cuatro');
+    assert.match(avisos.at(-1), /Luchador titánico/);
+    assert.equal(_validarTamanoEnUsoParaPruebas(activity(sinDote)), false,
+      'sin Titan, ni Pericia basta para cambiar el límite base');
+    assert.equal(_validarTamanoEnUsoParaPruebas({
+      ...activity(titan), name: 'Parlamentar'
+    }), undefined, 'otras actividades no se bloquean por tamaño');
+  } finally {
+    if (oldGame === undefined) delete globalThis.game; else globalThis.game = oldGame;
+    if (oldUi === undefined) delete globalThis.ui; else globalThis.ui = oldUi;
+  }
 });
