@@ -155,6 +155,9 @@ function dibujar(token) {
       token.ecosOrientacion = c;
     }
     const g = c.graphics, cx = token.w / 2, cy = token.h / 2;
+    // El giro del contorno debe pivotar sobre el centro del token, no sobre su esquina superior.
+    c.pivot.set(cx, cy);
+    c.position.set(cx, cy);
     const r = Math.min(token.w, token.h) / 2 + 3;
     const hex = !!(canvas.grid?.isHexagonal || canvas.grid?.grid?.isHexagonal);
     const half = (hex ? 30 : 45) * Math.PI / 180, front = Math.PI / 2;
