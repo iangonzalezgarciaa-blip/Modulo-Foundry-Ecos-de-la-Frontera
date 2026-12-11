@@ -1,4 +1,6 @@
 import test from 'node:test';
+import fs from 'node:fs';
+import { RAMAS_OCULTAS, ramasOcultasHTML } from '../scripts/verbe-ayuda.js';
 import assert from 'node:assert/strict';
 import { metrosAPies, aPiesTexto, piesAMetros, planEstudio, practicar, naturalezaPorDado, reservaPorCon, recuperacionLargaCon, diasParaLlenar,
   gastoVerbe, economiaVerbe, esFamilia, familiaVisible, agregarReaccionesRango01, auditarTecnicasGrado01 } from '../scripts/verbe-327.js';
@@ -97,4 +99,19 @@ test('3.27 · las artes de familia se ven solo con la familia de nacimiento', ()
   assert.equal(familiaVisible(arte, []), false); assert.equal(familiaVisible(arte, ['sombra']), true);
   assert.equal(familiaVisible({ req: 'un maestro de Atadura de sombra' }, []), true, 'fuera de las Artes de familia no se esconde');
   assert.equal(familiaVisible({ acceso: { tradicion: 'tinta' } }, ['sombra']), false, 'la marca del catálogo manda');
+});
+
+
+test('la bienvenida explica cómo se abren las ramas ocultas y sus vías especiales', () => {
+  assert.match(RAMAS_OCULTAS.normales, /2 Trazos/);
+  assert.match(RAMAS_OCULTAS.normales, /2 días buenos/);
+  assert.match(RAMAS_OCULTAS.normales, /CD 13/);
+  assert.match(RAMAS_OCULTAS.normales, /Aprendiz permite 1 rama, Practicante 2, Iniciado 4/);
+  const especiales = RAMAS_OCULTAS.especiales.map(([nombre]) => nombre);
+  assert.deepEqual(especiales, ['Pulso', 'Mirada', 'Sangre', 'Pacto', 'Vasija']);
+  const html = ramasOcultasHTML(s => s);
+  assert.match(html, /Importante: existen ramas que todavía están ocultas/);
+  for (const nombre of especiales) assert.match(html, new RegExp(nombre));
+  const fuente = fs.readFileSync(new URL('../scripts/verbe.js', import.meta.url), 'utf8');
+  assert.ok(fuente.includes('${ramasOcultasHTML(escH)}'), 'el primer menú reutiliza la explicación común');
 });
