@@ -97,3 +97,14 @@ La detección de las dotes prioritarias admite ID PF2e, sourceId o nombre/identi
 No se declara que las 2.874 dotes estén revisadas una a una ni que sus beneficios completos estén certificados. Los recuentos de mecánicas del snapshot siguen indicando grupos de alto riesgo (365 estados graduados, 326 modificadores tipados, 315 grados de éxito, 165 habilidades sin equivalencia directa, entre otros). Las recetas de arriba cubren beneficios concretos, no borran otros requisitos o efectos pendientes de la misma dote.
 
 El repositorio público no contiene el JSON local Data/ecos-pf2e/dotes-dnd5e.json con las descripciones completas de las dotes. Sin ese archivo o los compendios locales de Foundry no se puede hacer una revisión fiel del texto, requisitos, frecuencia y casos especiales de cada una de las 2.874 entradas. La siguiente pasada integral debe trabajar sobre ese origen local, conservar el resultado por ID y aportar pruebas por familia y por dote; no se debe rellenar el vacío inventando mecánicas a partir del nombre.
+
+
+## Actualización de catálogo jugable · Etapa 2 · 11-12-2026
+
+El catálogo jugable independiente `data/dotes-dnd5e-originales.json` pasa de 4 a **34 feats originales D&D 5e**: los 4 priorizados de etapa 1 y 30 nuevos feats de habilidad. No incorpora identificadores PF2e, descripciones fuente ni Rule Elements; el registro fuente remoto sigue siendo material de investigación separado del contenido jugable.
+
+La tanda cubre movilidad y atletismo, rastreo y supervivencia, naturaleza, trato con animales, medicina, investigación, percepción y comunicación. Los efectos se expresan mediante competencias, características, pruebas de habilidad, CD, ventaja/desventaja, Acciones, Reacciones, puntos de golpe, Dados de Golpe y descansos de D&D. No se declaran Active Effects automáticos: compatibilidad de reglas no equivale a automatización completa de hoja.
+
+**Prerrequisito nuevo:** `red-de-senales` exige `codigo-de-senales`, un feat base original creado para esta cadena. El selector comprueba que el personaje ya tenga el feat base y el validador comprueba que las dependencias existan, tengan nivel inferior y no formen ciclos. Los feats con cargas de kit de sanador declaran el requisito como confirmación del DM porque el selector aún no comprueba cantidades del inventario.
+
+La cifra de 34 describe el catálogo de esta etapa; no significa que todas las 2.874 dotes históricas estén revisadas ni que esta tanda se haya publicado aún en un Release. La integración depende de que las pruebas, la revisión y el flujo de publicación pasen.

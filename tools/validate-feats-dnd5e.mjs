@@ -51,6 +51,45 @@ for (const feat of catalog.dotes ?? []) {
     if (!slug.test(prerequisite)) errors.push(label + ": prerrequisito de feat inválido: " + prerequisite);
   }
 }
+const featsPorId = new Map((catalog.dotes ?? []).map(feat => [feat.id, feat]));
+for (const feat of catalog.dotes ?? []) {
+  if (feat.prerrequisitosDotes != null && !Array.isArray(feat.prerrequisitosDotes)) {
+    errors.push((feat.id ?? feat.nombre) + ": prerrequisitosDotes debe ser una lista.");
+  }
+  for (const id of Array.isArray(feat.prerrequisitosDotes) ? feat.prerrequisitosDotes : []) {
+    const base = featsPorId.get(id);
+    if (!base) errors.push((feat.id ?? feat.nombre) + ": prerrequisito inexistente: " + id);
+    else if (base.id === feat.id) errors.push((feat.id ?? feat.nombre) + ": una dote no puede exigirse a sí misma.");
+    else if (Number(base.nivel) >= Number(feat.nivel)) {
+      errors.push((feat.id ?? feat.nombre) + ": el prerrequisito «" + id + "» debe tener un nivel inferior.");
+    }
+  }
+}
+
+// Rechaza dependencias cíclicas antes de publicar el catálogo.
+const estadoPrerequisito = new Map();
+const ciclosReportados = new Set();
+function revisarCicloPrerequisito(id, ruta = []) {
+  if (estadoPrerequisito.get(id) === 2) return;
+  if (estadoPrerequisito.get(id) === 1) {
+    const inicio = ruta.indexOf(id);
+    const ciclo = [...ruta.slice(inicio < 0 ? 0 : inicio), id].join(" -> ");
+    if (!ciclosReportados.has(ciclo)) {
+      ciclosReportados.add(ciclo);
+      errors.push("Cadena circular de prerrequisitos: " + ciclo);
+    }
+    return;
+  }
+  const feat = featsPorId.get(id);
+  if (!feat) return;
+  estadoPrerequisito.set(id, 1);
+  for (const requisito of Array.isArray(feat.prerrequisitosDotes) ? feat.prerrequisitosDotes : []) {
+    if (featsPorId.has(requisito)) revisarCicloPrerequisito(requisito, [...ruta, id]);
+  }
+  estadoPrerequisito.set(id, 2);
+}
+for (const feat of catalog.dotes ?? []) revisarCicloPrerequisito(feat.id);
+
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exitCode = 1;
