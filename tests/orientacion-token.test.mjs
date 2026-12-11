@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   normalizarAngulo, diferenciaAngular, zonaPorAngulo, zonaEntreTokens,
-  penalizacionPorZona, aplicarPenalizacionOrientacion, fijarObjetivo, buscarPosicionInterponerse
+  penalizacionPorZona, aplicarPenalizacionOrientacion, fijarObjetivo, buscarPosicionInterponerse,
+  puedeFijarObjetivoLocal
 } from "../scripts/orientacion-token.js";
 
 const grid = { size: 100, sizeX: 100, sizeY: 100, distance: 5, isHexagonal: false };
@@ -87,4 +88,38 @@ test("Interponerse encuentra una celda libre adyacente en la geometría nativa d
   assert.ok(posicion.coste <= 30);
   assert.equal(Number.isFinite(posicion.x), true);
   assert.equal(Number.isFinite(posicion.y), true);
+});
+
+
+test("fijar objetivo guarda la identidad de combate, combatiente y turno", async () => {
+  let actualizacion = null;
+  const token = {
+    id: "token-pj", actor: {}, x: 10, y: 20, width: 1, height: 1,
+    uuid: "Scene.scene.Token.pj",
+    update: async cambios => { actualizacion = cambios; return true; }
+  };
+  const objetivo = {
+    x: 110, y: 20, width: 1, height: 1,
+    uuid: "Scene.scene.Token.objetivo"
+  };
+  const combat = { id: "combat-42", started: true, round: 3, turn: 2 };
+  const combatant = { id: "combatant-pj", tokenId: "token-pj", actor: token.actor };
+  assert.equal(await fijarObjetivo(token, objetivo, { combat, combatant }), true);
+  assert.deepEqual(actualizacion["flags.ecos-frontera.objetivoFijadoTurno"], {
+    targetUuid: objetivo.uuid,
+    combatId: "combat-42",
+    combatantId: "combatant-pj",
+    turnStamp: "combat-42:3:2:combatant-pj",
+    reaction: false
+  });
+});
+
+test("solo fija automáticamente el objetivo desde el cliente que controla el combatiente", async () => {
+  const jugador = { id: "player-1", hasPlayerOwner: true, activeOwner: { id: "player-1" }, isOwner: true };
+  const npc = { id: "npc-1", hasPlayerOwner: false, isOwner: true };
+  const jugadorDormido = { id: "player-2", hasPlayerOwner: true, isOwner: true };
+  assert.equal(puedeFijarObjetivoLocal(jugador, { id: "player-1", isGM: false }), true);
+  assert.equal(puedeFijarObjetivoLocal(jugador, { id: "gm-1", isGM: true }), false);
+  assert.equal(puedeFijarObjetivoLocal(npc, { id: "gm-1", isGM: true }), true);
+  assert.equal(puedeFijarObjetivoLocal(jugadorDormido, { id: "gm-1", isGM: true }), false);
 });
