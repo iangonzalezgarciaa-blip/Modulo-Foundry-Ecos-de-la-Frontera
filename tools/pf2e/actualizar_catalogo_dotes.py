@@ -84,8 +84,11 @@ def locate_pack_json(zip_bytes: bytes, pack_path: str) -> list[dict[str, Any]]:
 
 
 def normalize_source_description(value: str) -> str:
-    """Ignora solo diferencias de espacios; no equipara textos con reglas distintas."""
-    return re.sub(r"\s+", "", str(value or ""))
+    """Normaliza espacios y formato junto a etiquetas sin unir palabras distintas."""
+    text = re.sub(r">\\s+<", "><", str(value or ""))
+    text = re.sub(r">\\s+", ">", text)
+    text = re.sub(r"\\s+<", "<", text)
+    return re.sub(r"\\s+", " ", text).strip()
 
 
 def make_feat_record(
