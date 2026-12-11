@@ -19,7 +19,7 @@ for(const entry of [...(D.kekkeiNaruto?.genkai??[]),...(D.kekkeiNaruto?.touta??[
     if(!validDuration.has(t.item?.system?.duration?.units))issues.push({id,reason:'unidad de duración incompatible'});
     if(!validActivation.has(t.item?.system?.activation?.type))issues.push({id,reason:'activación nativa inválida'});
     if(!t.item?.system?.range?.units)issues.push({id,reason:'unidad de alcance no definida'});
-    if(t.g>=6&&t.item?.system?.uses?.max!=='1')issues.push({id,reason:'facultad de grado 6+ sin límite de un uso por descanso largo'});
+    if(t.item?.system?.uses?.max&&!Array.isArray(t.item?.system?.uses?.recovery))issues.push({id,reason:'declara usos limitados pero no configura su recuperación'});
     const access=meta?.acceso??{};
     if(access.hito&&!D.hitosShinobi.some(x=>x.id===access.hito))issues.push({id,reason:'hito de acceso inexistente'});
     if(access.ojo&&!D.miradas.some(x=>x.id===access.ojo.id&&x.etapas.length>=access.ojo.etapa))issues.push({id,reason:'etapa ocular de acceso inexistente'});
