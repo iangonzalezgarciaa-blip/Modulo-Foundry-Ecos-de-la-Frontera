@@ -51,7 +51,7 @@ test('aprender no exige activar el ojo; usar sí exige ojo y etapa efectivos',()
 test('abrir los nuevos ojos no exige tenerlos ya abiertos',async()=>{
   for(const [id,tecnicaId] of [
     ['orbe','mirada-orbe-abrir'],['carmesi','mirada-carmesi-abrir'],['brasa','mirada-brasa-abrir'],
-    ['aster','kg-sharingan-abrir'],['ikkra','kg-byakugan-abrir'],
+    ['aster','mirada-aster-abrir'],['ikkra','mirada-ikkra-abrir'],
     ['jogan','kg-jogan-abrir'],['kokugan','kg-kokugan-abrir'],['senrigan','kg-senrigan-abrir']
   ]){
     const a=actor({miradas:{[id]:1},linaje:id,fuerza:'plena'});
@@ -60,12 +60,17 @@ test('abrir los nuevos ojos no exige tenerlos ya abiertos',async()=>{
   }
 });
 test('las técnicas Kekkei Tōta exigen cada naturaleza y el hito de despertar',()=>{
-  const t=tec('sangre-ignis-cubo'),m=t.item.flags['ecos-frontera'].verbe;
+  const t=tec('kg-tota-jinton-prisma'),m=t.item.flags['ecos-frontera'].verbe;
   const base={estado:{nats:['tierra','viento','fuego'],tradiciones:['jinton'],hitosShinobi:['jinton-maestro']},naturalezas:['tierra','viento','fuego'],familiasSangre:[]};
   assert.equal(accesoShinobi(m,{...base,estado:{...base.estado,nats:['tierra','viento']},naturalezas:['tierra','viento']}).ok,false);
   assert.equal(accesoShinobi(m,{...base,estado:{...base.estado,tradiciones:[]}}).ok,false);
   assert.equal(accesoShinobi(m,{...base,estado:{...base.estado,hitosShinobi:[]}}).ok,false);
   assert.deepEqual(accesoShinobi(m,base),{ok:true});
+  assert.equal(D.hitosShinobi.find(h=>h.id==='jinton-maestro').abreSangre,true);
+  const maestro=actor({principal:'forma',hitosShinobi:['jinton-maestro']});
+  const sinHito=actor({principal:'forma',hitosShinobi:[]});
+  assert.equal(V.ramaAbierta(maestro,'sangre'),true);
+  assert.equal(V.ramaAbierta(sinHito,'sangre'),false);
 });
 test('tradición, herencia, hito y huésped son requisitos distintos',()=>{
   assert.equal(accesoShinobi({acceso:{tradicion:'sombra'}},{estado:{tradiciones:['sombra']}}).ok,true);
