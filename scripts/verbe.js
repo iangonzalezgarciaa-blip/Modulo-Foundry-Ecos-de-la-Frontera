@@ -1716,9 +1716,11 @@ export async function despertar(actor, o) {
 async function asegurarRasgos(actor) {
   let e = estado(actor);
   const talentosNormalizados = normalizarTalentos(e.talentos);
-  if (JSON.stringify(e.talentos ?? {}) !== JSON.stringify(talentosNormalizados) && soyGM()) {
+  const talentoMigrado = JSON.stringify(e.talentos ?? {}) !== JSON.stringify(talentosNormalizados);
+  if (talentoMigrado && soyGM()) {
     await guardar(actor, { talentos: talentosNormalizados, historial: hist(e, "Migración de talento innato: las ramas antiguas reciben 10/20 neutral sin volver a tirar ni alterar compras.") });
     e = estado(actor);
+    await refrescar(actor);
   }
   if ((Number(e.reglasVersion) || 0) < VERSION_REGLAS && soyGM()) {
     await guardar(actor, { reglasVersion: VERSION_REGLAS, recResto: 0, reaccionUsada: false,
@@ -2582,6 +2584,10 @@ export function entrenarDote(actor, id, { modo = null } = {}) { return serializa
 async function terminarEntrenoDote(actor, id, nota = "") {
   const dote = doteOEntreno(actor, id), e = estado(actor);
   if (!dote || !e?.entrenosDote?.[id]) return false;
+  const ramaEntreno = dote.rama ?? e.entrenosDote[id]?.rama;
+  if (ramaEntreno && talentoDe(e.talentos, ramaEntreno) === 0) {
+    return rechazar(`Tu talento innato en ${nombreRama(ramaEntreno)} es 0/20: no puedes completar el progreso de esta rama.`, "warn");
+  }
   await actor.update(Object.fromEntries([quitar(`flags.${MOD}.${F}.entrenosDote.${id}`)]));
   const e2 = estado(actor);
   if (dote.tipo === "rango") {
@@ -3859,6 +3865,7 @@ export async function ajustar(actor, campo, valor, clave = null) {
     if (oc === valor) oc = otraNat(valor);
     await guardar(actor, { nats: [valor, ...(e.nats ?? []).slice(1).filter(n => n !== valor)], oc: revolver(oc, actor.id), historial: nota(`naturaleza ${NATS[valor]}`) });
   } else if (campo === "principal") {
+    if (talentoDe(e.talentos, valor) === 0) return rechazar(`Su talento innato en ${nombreRama(valor)} es 0/20: no puede ser su rama principal.`, "warn");
     await guardar(actor, { principal: valor, rangos: { [valor]: Math.max(1, rangoDe(actor, valor)) },
       ordenRamas: [valor, ...(e.ordenRamas ?? []).filter(x => x !== valor)], historial: nota(`rama principal ${nombreRama(valor)}`) });
   } else if (campo === "rango") {
