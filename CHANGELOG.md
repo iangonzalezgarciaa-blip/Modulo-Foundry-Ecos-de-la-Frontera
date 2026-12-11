@@ -5,6 +5,7 @@
 - Las etapas avanzadas de Mangekyō y Tenseigan verifican la etapa ocular previa y el hito narrativo configurado.
 - Se amplían las pruebas para recorrer cada técnica enlazada a las 32 Kekkei Genkai, comprobando acceso hereditario/ocular, costes, usos y estructura Activity de dnd5e.
 - Se incorpora una auditoría de cobertura al comando de comprobación.
+- Se aprueba la nueva huella estructurada 3.92.22 tras revisar los cambios intencionados en referencias de linaje DM, metadatos oculares, requisitos y efectos; se conserva intacta la huella histórica 3.2.0.
 
 ## 3.92.21 — 2026-12-11
 
