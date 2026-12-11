@@ -113,7 +113,8 @@ test('Varro mantiene su linaje y técnicas óseas; Shikotsumyaku se añade como 
     assert.ok(a.herencia==='Shikotsumyaku'||(a.herencias??[]).includes('Shikotsumyaku'),id+' no reconoce Shikotsumyaku');
     assert.ok(t.id.startsWith('sangre-varro-'),id+' perdió su identidad de Varro');
   }
-  assert.equal(linaje('kg-kaguya').kekkeiGenkai,'Shikotsumyaku');
+  assert.ok(linaje('kg-kaguya').kekkeiGenkaiTags.includes('Shikotsumyaku'));
+  assert.ok(linaje('kg-kaguya').aliasHerencias.includes('Hueso vivo'));
 });
 
 test('Hōzuki permanece relacionado y no se duplica como una 33.ª Genkai; Hiden y Mōra quedan separados',()=>{
