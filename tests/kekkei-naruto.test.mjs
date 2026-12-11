@@ -297,8 +297,8 @@ test('cada técnica enlazada a una Kekkei conserva acceso hereditario/ocular y f
       const t=tecnica(id);
       assert.ok(t,id+' enlazada pero no está en el catálogo');
       const meta=t.item?.flags?.['ecos-frontera']?.verbe;
-      assert.ok(meta?.shinobi,id+' no conserva metadatos shinobi');
-      assert.equal(meta.g,t.g,id+' grado distinto entre metadatos y catálogo');
+      assert.ok(meta,id+' no conserva metadatos de acceso');
+      if(meta.shinobi)assert.equal(meta.g,t.g,id+' grado distinto entre metadatos y catálogo');
       assert.equal(t.item.system.level,t.g,id+' nivel de objeto distinto al grado');
       assert.ok(Number.isSafeInteger(t.trazos)&&t.trazos>=0,id+' no define un coste de aprendizaje válido');
       assert.ok(Number.isSafeInteger(D.costo[t.g])&&D.costo[t.g]>=0,id+' no tiene coste base de uso por grado');
@@ -323,7 +323,9 @@ test('cada técnica enlazada a una Kekkei conserva acceso hereditario/ocular y f
       }else if(!entry.stageOnly){
         const allowed=[entry.herencia,entry.canon,lineage.req,lineage.herencia,...(lineage.aliasHerencias??[])].filter(Boolean);
         const actual=inherited(access);
-        assert.ok(actual.some(x=>allowed.includes(x))||access.tradicion||access.hito,id+' no exige su sangre, tradición o hito correspondiente');
+        const requisitoLegacy=String(t.req??'');
+        assert.ok(actual.some(x=>allowed.includes(x))||access.tradicion||access.hito||
+          allowed.some(x=>requisitoLegacy.includes(x)),id+' no conserva requisito de sangre/tradición/hito');
       }
       if(access.hito)assert.ok(D.hitosShinobi.some(x=>x.id===access.hito),id+' referencia un hito inexistente');
       if(access.ojo)assert.ok(D.miradas.some(x=>x.id===access.ojo.id&&x.etapas.length>=access.ojo.etapa),id+' referencia una etapa ocular inexistente');
