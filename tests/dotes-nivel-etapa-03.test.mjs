@@ -64,13 +64,13 @@ const kit = () => ({
   system: { identifier: "healers-kit", uses: { max: 10, value: 5, spent: 5 }, quantity: 1 }
 });
 
-test("la etapa 4 conserva los treinta feats de la etapa 3 y suma 65 dotes originales D&D", () => {
+test("la etapa 5 conserva los treinta feats de la etapa 3 y suma 66 dotes originales D&D", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 4);
-  assert.equal(catalog.etapa, 4);
-  assert.equal(catalog.dotes.length, 65);
+  assert.equal(catalog.version, 5);
+  assert.equal(catalog.etapa, 5);
+  assert.equal(catalog.dotes.length, 66);
   assert.equal(idsEtapa3.length, 30);
-  assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, 65);
+  assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, 66);
   for (const id of idsEtapa3) {
     const feat = porId(id);
     assert.ok(feat, id);
