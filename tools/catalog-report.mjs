@@ -6,7 +6,7 @@ const resultadoEditorial = auditarTecnicasGrado01(D);
 agregarReaccionesRango01(D);
 const rango01 = D.tecnicas.filter(t => Number(t.g) <= 1);
 const reacciones01 = rango01.filter(t => t.t === 'R');
-const esc = s => String(s ?? '—').replaceAll('|', '\\|').replaceAll('\n', ' ');
+const esc = s => String(s ?? '—').replaceAll('|', '\\|').replaceAll('\n', ' ');\nconst camposDote = d => {\n  const declarados = Object.keys(d.efecto ?? {});\n  if (d.poder) declarados.push('actividad propia');\n  else if (!declarados.length && String(d.automatizacion ?? '').startsWith('Automática:')) declarados.push('lógica propia');\n  return declarados;\n};\nconst legados = D.dotes.filter(d => d.legado);\nconst legadosAutomaticos = legados.filter(d => String(d.automatizacion ?? '').startsWith('Automática:'));\nconst legadosActivos = legados.filter(d => !!d.poder);\nconst legadosMesa = legados.length - legadosAutomaticos.length - legadosActivos.length;
 const version=JSON.parse(fs.readFileSync(new URL('../package.json',import.meta.url),'utf8')).version;
 const lines = [`# Cobertura declarada del catálogo ${version}`, '',
   'Generado con `npm run docs:catalog`. Inventario estático completo: no certifica que el texto de cada poder esté automatizado.', '',
@@ -23,12 +23,12 @@ for (const r of D.ramas) {
 lines.push('', '## Técnicas', '', '| ID | Nombre | Grado | Rama | Actividades nativas | Efectos declarados |', '|---|---|---:|---|---|---:|');
 for (const t of D.tecnicas) lines.push(`| \`${t.id}\` | ${esc(t.n)} | ${t.g} | ${t.rama} | ${[...new Set(Object.values(t.item.system.activities).map(a => a.type))].join(', ')} | ${t.item.effects?.length ?? 0} |`);
 lines.push('', '## Dotes', '',
-  'Campos mecánicos registrados: se consumen por distintos adaptadores del módulo. Su presencia no implica que todos los beneficios del texto se resuelvan automáticamente. «Texto/mesa» significa que no tiene un objeto `efecto` declarado.', '',
+  'Campos mecánicos registrados: se consumen por distintos adaptadores del módulo. «lógica propia» indica una comprobación específica del runtime; «actividad propia», un botón; «Texto/mesa», un beneficio que el DM resuelve sin ruta automática declarada.', '',
   '| ID | Nombre | Trazos | Requisitos | Campos de efecto |', '|---|---|---:|---|---|');
 for (const d of D.dotes) lines.push(`| \`${d.id}\` | ${esc(d.nombre ?? d.n)} | ${d.trazos} | ${esc(d.req)} | ${esc([...Object.keys(d.efecto ?? {}),...(d.poder?['actividad propia']:[])].join(', ') || 'Texto/mesa')} |`);
 lines.push('', '## Automatización y alcance actual', '',
   '- Sendas de dotes y ascensiones: acceso escalonado, topes de dados/CD, precio mínimo por grado y presupuestos compartidos de técnicas altas. Recuperaciones y dotes con actividad propia: coste y uso diario.',
-  '- Sangre divina: 24 técnicas nuevas, seis Primeros con potencial diferenciado y Maethra como la mayor; fuerza de sangre, nivel y permisos se verifican también al usar.',
+  `- Legados de sangre (${legados.length} dones): \${legadosMesa} Texto/mesa, \${legadosAutomaticos.length} con lógica propia y \${legadosActivos.length} con actividad propia.`,\n  '- Sangre divina: 24 técnicas nuevas, seis Primeros con potencial diferenciado y Maethra como la mayor; fuerza de sangre, nivel y permisos se verifican también al usar.',
   '- Choques: disparador por técnica dirigida, defensas primero, intercepción independiente de la reacción y sin ataque gratuito adicional. Ver Ayuda rápida.',
   '- Reliquias: catálogo separado de 78 perfiles con cargos nativos, nivel, sintonía, permisos rituales, usos compartidos y procedencia. Las utilidades narrativas se resuelven con el DM.',
   '- Reserva, deuda, reacciones, grados, compras y aprobaciones: adaptador del Verbe y reglas puras.',
