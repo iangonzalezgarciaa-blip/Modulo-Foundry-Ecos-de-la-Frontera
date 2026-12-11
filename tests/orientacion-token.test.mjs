@@ -118,8 +118,8 @@ test("solo fija automáticamente el objetivo desde el cliente que controla el co
   const jugador = { id: "player-1", hasPlayerOwner: true, activeOwner: { id: "player-1" }, isOwner: true };
   const npc = { id: "npc-1", hasPlayerOwner: false, isOwner: true };
   const jugadorDormido = { id: "player-2", hasPlayerOwner: true, isOwner: true };
-  assert.equal(puedeFijar(jugador, { id: "player-1", isGM: false }), true);
-  assert.equal(puedeFijar(jugador, { id: "gm-1", isGM: true }), false);
-  assert.equal(puedeFijar(npc, { id: "gm-1", isGM: true }), true);
-  assert.equal(puedeFijar(jugadorDormido, { id: "gm-1", isGM: true }), false);
+  assert.equal(puedeFijarObjetivoLocal(jugador, { id: "player-1", isGM: false }), true);
+  assert.equal(puedeFijarObjetivoLocal(jugador, { id: "gm-1", isGM: true }), false);
+  assert.equal(puedeFijarObjetivoLocal(npc, { id: "gm-1", isGM: true }), true);
+  assert.equal(puedeFijarObjetivoLocal(jugadorDormido, { id: "gm-1", isGM: true }), false);
 });
