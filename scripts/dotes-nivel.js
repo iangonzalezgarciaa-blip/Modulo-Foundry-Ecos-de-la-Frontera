@@ -273,6 +273,26 @@ export function itemsPorHueco(actor) {
 const leer = (k, d) => { try { return game.settings.get(MOD, k); } catch { return d; } };
 const activo = () => leer("dotesPorNivel", true) !== false && game.system?.id === "dnd5e";
 const CACHE = {};
+/** Metadatos D&D que usa el selector; conserva explícitamente las dependencias originales del catálogo. */
+export function metadataDoteOriginal(item = {}, nombres = new Map()) {
+  const prerrequisitosDotes = [...(item.prerrequisitosDotes ?? [])];
+  return {
+    id: item.id,
+    nombre: item.nombre,
+    categoria: item.categoria,
+    nivel: item.nivel,
+    clase: item.clase ?? [],
+    ascendencia: item.ascendencia ?? [],
+    req: item.req ?? {},
+    prerrequisitosDotes,
+    nombresPrerrequisitos: prerrequisitosDotes.map(id => nombres.get(id) ?? id),
+    rareza: item.rareza ?? "common",
+    tipo: "dote",
+    originalDnd: true,
+    adaptacion: { estado: "completa" }
+  };
+}
+
 /** Carga feats originales desde el JSON incluido en el propio módulo; no usa Data local ni compendios PF2e. */
 async function indiceDotesOriginales() {
   const c = CACHE.dotesOriginales;
@@ -284,6 +304,7 @@ async function indiceDotesOriginales() {
   if (catalogo?.sistema !== "dnd5e" || !Array.isArray(catalogo.dotes)) {
     throw new Error("El catálogo integrado de feats no tiene un esquema D&D 5e válido.");
   }
+  const nombres = new Map(catalogo.dotes.map(item => [item.id, item.nombre]));
   const l = catalogo.dotes.map(item => ({
     _id: item.item?._id,
     name: item.nombre,
@@ -291,19 +312,7 @@ async function indiceDotesOriginales() {
     req: item.requisitosTexto ?? "",
     descripcion: item.descripcion ?? item.item?.system?.description?.value ?? "",
     item: item.item,
-    f: {
-      id: item.id,
-      nombre: item.nombre,
-      categoria: item.categoria,
-      nivel: item.nivel,
-      clase: item.clase ?? [],
-      ascendencia: item.ascendencia ?? [],
-      req: item.req ?? {},
-      rareza: item.rareza ?? "common",
-      tipo: "dote",
-      originalDnd: true,
-      adaptacion: { estado: "completa" }
-    }
+    f: metadataDoteOriginal(item, nombres)
   }));
   if (l.some(e => !e._id || !e.name || !e.item || !e.f.id)) {
     throw new Error("Hay feats originales incompletos en el catálogo integrado.");
@@ -337,6 +346,9 @@ function metaDote(f) {
   if (f.categoria === "ancestry" && f.ascendencia?.length) p.push(f.ascendencia.slice(0, 2).map(a => NOMBRE_ASC[a] ?? a.replace(/^./, x => x.toUpperCase())).join(" / "));
   if (f.tipo === "herencia") p.splice(0, 2, f.versatil ? "Linaje versátil" : `Linaje · ${NOMBRE_ASC[f.ascendencia] ?? f.ascendencia ?? ""}`);
   if (f.rareza === "uncommon") p.push("Poco común"); else if (f.rareza === "rare") p.push("Rara");
+  if (f.prerrequisitosDotes?.length) {
+    p.push(`Requiere: ${(f.nombresPrerrequisitos ?? f.prerrequisitosDotes).join(", ")}`);
+  }
   if (f.tipo === "dote") {
     const estado = f.adaptacion?.estado;
     p.push(f.originalDnd && estado === "completa"
