@@ -13,7 +13,7 @@ La taxonomía de adquisición por huecos (clase, especie/linaje, habilidad y gen
 | Feat original | Requisitos D&D | Resolución |
 |---|---|---|
 | **Herbolaria de campaña** | Competencia en Naturaleza | Permite elegir Sabiduría (Naturaleza) para el procedimiento de heridas de campaña. No sustituye Medicina en otras tareas ni concede competencia. |
-| **Desvío instintivo** | Destreza 13 y competencia en Acrobacias | Reacción: +2 CA contra una tirada de ataque que te impactaría. Se consume la Reacción normal de D&D; no se usa contra efectos sin tirada de ataque. |
+| **Desvío instintivo** | Destreza 13 y competencia en Acrobacias | Cuando te eligen como objetivo, antes de la tirada puedes gastar tu Reacción para obtener +2 CA contra ese ataque. Si falla contra la CA nueva, no impacta. |
 | **Susurros de la hojarasca** | Sabiduría 13 y competencia en Naturaleza | Comunicación limitada y sensorial con plantas; una pregunta por Descanso Largo, sin control ni información que la planta no pudiera percibir. |
 | **Primeros auxilios tácticos** | Competencia en Medicina y kit de sanador con carga | Acción, alcance 5 pies, prueba de Medicina CD 12; éxito: 1d6 + bonificador de competencia PG. Un objetivo solo puede beneficiarse una vez hasta su Descanso Largo. |
 
@@ -24,7 +24,7 @@ La taxonomía de adquisición por huecos (clase, especie/linaje, habilidad y gen
 ### Límites explícitos
 
 - Herbolaria de campaña afecta solo el procedimiento de heridas ya definido por Ecos; no reescribe el uso general de Medicina.
-- Desvío instintivo no es un aumento permanente de CA: afecta a un único ataque y gasta la Reacción.
+- Desvío instintivo no es un aumento permanente de CA: se decide antes de la tirada, afecta a un único ataque y gasta la Reacción aunque ese ataque ya fuese a fallar.
 - Susurros de la hojarasca no equivale a *Hablar con las plantas*: la información depende de la percepción limitada del organismo.
 - Primeros auxilios tácticos no usa grados de éxito. Una prueba de habilidad de D&D solo tiene éxito si iguala o supera la CD. Un 1 o 20 natural no cambia automáticamente el resultado de una prueba de habilidad. No trata Herida No Tratada, Malherido ni Secuelas.
 
