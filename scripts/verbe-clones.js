@@ -30,15 +30,31 @@ export const PROGRESION_SOMBRA = [
   { etapa: 6, dote: "clon-trascendente", nombre: "Clon trascendente", nivel: 20, rango: 5, fraccionPG: 0.9, penalizacionCA: 1, grado: 11, clase: true, permanencia: "Copia casi completa del creador; puede usar técnicas de grado 11 y rasgos de clase con recursos compartidos." }
 ];
 /** Valor común de un recurso: el menor saldo evita duplicarlo; solo el descanso del creador repone el grupo. */
-export function valorRecursoCompartido(valores, { reponer = false, maximo = null } = {}) {
-  if (reponer && maximo != null && Number.isFinite(Number(maximo))) return Math.max(0, Number(maximo));
+/** Solo el hook de descanso completado del creador puede propagar una reposición. */
+export function puedeReponerRecursosClon({ descansoCompletado = false, actorEsCreador = false } = {}) {
+  return descansoCompletado === true && actorEsCreador === true;
+}
+/** Un cambio manual de un miembro se reduce al saldo menor. Un descanso real refleja el saldo post-descanso del creador. */
+export function valorRecursoCompartido(valores, { descansoCompletado = false, actorEsCreador = false, valorCreador = null } = {}) {
+  if (puedeReponerRecursosClon({ descansoCompletado, actorEsCreador }) && valorCreador != null && Number.isFinite(Number(valorCreador)))
+    return Math.max(0, Number(valorCreador));
   const validos = (valores ?? []).map(Number).filter(n => Number.isFinite(n) && n >= 0);
   return validos.length ? Math.min(...validos) : null;
 }
-/** Un uso activado por cualquier cuerpo queda gastado en todos; el descanso del creador limpia el grupo. */
-export function usosCompartidos(mapas, { reponer = false } = {}) {
+/** Un uso activado por cualquier cuerpo queda gastado en todos; solo un descanso real del creador copia su mapa ya restaurado. */
+export function usosCompartidos(mapas, { descansoCompletado = false, actorEsCreador = false, usosCreador = null } = {}) {
+  if (puedeReponerRecursosClon({ descansoCompletado, actorEsCreador }) && usosCreador && typeof usosCreador === "object")
+    return { ...usosCreador };
   const ids = new Set((mapas ?? []).flatMap(m => Object.keys(m ?? {})));
-  return Object.fromEntries([...ids].map(id => [id, reponer ? false : (mapas ?? []).some(m => !!m?.[id])]));
+  return Object.fromEntries([...ids].map(id => [id, (mapas ?? []).some(m => !!m?.[id])]));
+}
+/** Actividades permitidas según el cuerpo desbloqueado. */
+export function actividadPermitidaPorEtapa({ etapa = 0, tipoItem = "", esTecnicaVerbe = false, grado = -1 } = {}) {
+  const nivel = Math.max(0, Math.min(6, Math.trunc(Number(etapa) || 0)));
+  if (nivel >= 5) return true;
+  if (tipoItem === "weapon") return true;
+  const maximo = ({ 2: 2, 3: 4, 4: 8 })[nivel];
+  return maximo !== undefined && esTecnicaVerbe === true && Number.isFinite(Number(grado)) && Number(grado) >= 0 && Number(grado) <= maximo;
 }
 export const DOTES_CLON = ["clon-cuerpo-firme", "clon-canalizador", "clon-combatiente", "clon-veterano", "clon-verdadero", "clon-trascendente", "clon-economico", "clon-multiple", "clon-legion"];
 /** Calcula el escalón real del clon: nivel, rango y dote deben coincidir. */
