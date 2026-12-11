@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buscarPaginaLinaje, linajeDeEleccion, pasosOjo, textoLinajeSinPagina, INDICE } from '../scripts/linaje-diario.js';
+import { buscarPaginaLinaje, linajeDeEleccion, pasosOjo, textoLinajeSinPagina, rotuloLinaje, INDICE } from '../scripts/linaje-diario.js';
 
 const D = {
   linajes: [{ id: 'a', alias: 'Sangre A', req: 'A' }, { id: 'b', alias: 'Linaje del ojo B', mirada: 'ojo-b' }],
@@ -45,4 +45,17 @@ test("el clan Senju sin página de diario se describe como herencia mortal asoci
   assert.match(texto, /Agua y Tierra/);
   assert.match(texto, /No necesita una página en «Las sangres de los dioses»/);
   assert.match(textoLinajeSinPagina({ id: "otra" }), /Las sangres de los dioses/);
+});
+
+
+test("la referencia de personaje o clan solo aparece en el rótulo del DM", () => {
+  const l={alias:"Ebullición (Boil Release · Futton)",real:"Boil Release · Futton",referenciaDM:"Mei Terumī"};
+  const jugador=rotuloLinaje(l,{dm:false});
+  const dm=rotuloLinaje(l,{dm:true});
+  assert.equal(jugador,l.alias);
+  assert.doesNotMatch(jugador,/Mei Terumī|Referencia:/);
+  assert.match(dm,/Ebullición/);
+  assert.match(dm,/Mei Terumī/);
+  assert.match(dm,/Referencia:/);
+  assert.equal(rotuloLinaje({id:"sin-ref",nombre:"Linaje local"},{dm:true}),"Linaje local");
 });
