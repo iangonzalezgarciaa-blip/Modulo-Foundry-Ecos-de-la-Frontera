@@ -5320,7 +5320,7 @@
         ],
         "fuerzaMin": "debil"
       },
-      "automatizacion": "En la mesa: el módulo no lo puede ver solo. Cuando se cumpla lo que dice, avísale al DM y él lo aplica."
+      "automatizacion": "Automática parcial: el módulo suma 3 m (10 ft en fichas configuradas en pies) a tu velocidad caminando. Evitar el ataque de oportunidad de una criatura a la que atacaste este turno sigue siendo una facultad de mesa."
     },
     {
       "id": "legado-ashka-1-2",
