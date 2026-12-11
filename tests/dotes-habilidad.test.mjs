@@ -1,18 +1,18 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  ID_MEDICINA_NATURAL_PF2E, ID_ESQUIVA_AGIL_PF2E,
+  ID_MEDICINA_NATURAL_PF2E, ID_ESQUIVA_AGIL_PF2E, ID_IMPRESION_GRUPO_PF2E,
   tieneDotePF2e, puedeUsarMedicinaNatural, habilidadesTratamiento,
-  habilidadTratamientoPredeterminada, actorEncumbrado, puedeEsquivaAgil,
+  habilidadTratamientoPredeterminada, actorEncumbrado, puedeEsquivaAgil, limiteImpresionGrupo,
   acConEsquivaAgil
 } from "../scripts/dotes-habilidad.js";
 
 const MOD = "ecos-frontera";
-function actor({ feats = [], med = 0, nat = 0, hp = 20, statuses = [], encumbrance = null } = {}) {
+function actor({ feats = [], med = 0, nat = 0, per = 0, hp = 20, statuses = [], encumbrance = null } = {}) {
   return {
     items: feats.map(id => ({ type: "feat", flags: { [MOD]: { pf2e: { id } } } })),
     system: {
-      skills: { med: { value: med, mod: med * 3 }, nat: { value: nat, mod: nat * 3 } },
+      skills: { med: { value: med, mod: med * 3 }, nat: { value: nat, mod: nat * 3 }, per: { value: per, mod: per * 3 } },
       attributes: { hp: { value: hp }, ...(encumbrance ? { encumbrance } : {}) }
     },
     statuses: new Set(statuses)
@@ -60,4 +60,12 @@ test("el requisito de no estar encumbrado detecta estado y sobrecarga", () => {
   assert.equal(actorEncumbrado(actor({ statuses: ["encumbered"] })), true);
   assert.equal(actorEncumbrado(actor({ encumbrance: { value: 101, max: 100 } })), true);
   assert.equal(actorEncumbrado(actor({ encumbrance: { value: 90, max: 100 } })), false);
+});
+
+test("Impresión de grupo requiere Persuasión entrenada y amplía el tope con pericia", () => {
+  assert.equal(limiteImpresionGrupo(actor()), 0);
+  assert.equal(limiteImpresionGrupo(actor({ feats: [ID_IMPRESION_GRUPO_PF2E] })), 0);
+  assert.equal(limiteImpresionGrupo(actor({ feats: [ID_IMPRESION_GRUPO_PF2E], per: 1 })), 10);
+  assert.equal(limiteImpresionGrupo(actor({ feats: [ID_IMPRESION_GRUPO_PF2E], per: 2 })), 20);
+  assert.equal(limiteImpresionGrupo(actor({ feats: [ID_IMPRESION_GRUPO_PF2E], per: 0, med: 2, nat: 2 })), 0);
 });
