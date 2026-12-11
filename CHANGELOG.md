@@ -1,3 +1,6 @@
+## 3.92.13 — 2026-12-11
+
+- Actualización automática de Ecos desde main (9ca3730): feat(kekkei): integrar las 32 Genkai y la Tōta Jinton. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.12 — 2026-12-10
 
 - **Repetición de dados de PG guardados:** nuevo botón junto al indicador de PG máximos. Permite escoger la clase y el nivel cuyo resultado numérico de dado se quiere repetir después de subir de nivel.
