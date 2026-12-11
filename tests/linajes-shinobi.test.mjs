@@ -185,8 +185,12 @@ test("las 19 técnicas de Mokuton conservan ambos accesos hereditarios sin perde
 
   const milBrazos = D.tecnicas.find(t => t.id === "quietud-mil-brazos");
   const metaMilBrazos = milBrazos.item.flags["ecos-frontera"].verbe;
-  assert.ok(milBrazos.item.effects.some(e => e.flags?.["ecos-frontera"]?.verbe?.modo === "sabio"), "mil-brazos: conserva el estado de Modo Sabio");
+  assert.equal(metaMilBrazos.acceso.modo, "sabio", "mil-brazos: exige haber activado el Modo Sabio");
   assert.equal(metaMilBrazos.familiaUso, "avatar-sabio");
+  assert.ok(milBrazos.item.effects.some(e => e.flags?.["ecos-frontera"]?.verbe?.modo === "mil-brazos" &&
+    e.flags?.["ecos-frontera"]?.verbe?.modosConcedidos?.includes("sabio") &&
+    e.flags?.["ecos-frontera"]?.verbe?.modosConcedidos?.includes("mil-brazos")),
+    "mil-brazos: sustituye el estado sabio por el avatar y concede ambos identificadores");
 
   const corona = D.tecnicas.find(t => t.id === "quietud-brazos-corona").item.flags["ecos-frontera"].verbe;
   assert.deepEqual(corona.acceso.modos, ["sabio", "mil-brazos"], "corona: exige el modo sabio y el avatar activo");
