@@ -318,7 +318,7 @@ test("Plant Empathy y Battle Medicine reciben recetas de Ecos sin Active Effects
   const metaMedicina = medicina.flags["ecos-frontera"].pf2e.adaptacion;
   assert.equal(metaMedicina.medicinaBatalla, true);
   assert.equal(metaMedicina.estado, "automatica");
-  assert.ok(metaMedicina.automaticos.some(x => /Medicina de batalla/.test(x)));
+  assert.ok(metaMedicina.automaticos.some(x => /Primeros auxilios tácticos/.test(x)));
   assert.equal(medicina.effects.length, 0);
 
   const recetas = [
@@ -350,7 +350,12 @@ test("Plant Empathy y Battle Medicine reciben recetas de Ecos sin Active Effects
   assert.match(improvisada.system.description.value, /nivel −2/);
   assert.match(improvisada.system.description.value, /no tienes competencia/);
   assert.equal(improvisada.flags["ecos-frontera"].pf2e.adaptacion.improvisacionNoEntrenada, true);
-  assert.match(medicina.system.description.value, /Medicina de batalla · regla de Ecos/);
+  assert.match(medicina.system.description.value, /Primeros auxilios tácticos · regla D&D 5e de Ecos/);
+  assert.match(medicina.system.description.value, /CD 12/);
+  assert.match(medicina.system.description.value, /1d6 \+ tu bonificador de competencia/);
+  assert.match(medicina.system.description.value, /Descanso Largo/);
+  assert.match(medicina.system.description.value, /reemplaza el efecto de combate PF2e/);
+  assert.doesNotMatch(medicina.system.description.value, /24 horas de tiempo de juego/);
 });
 
 test("adapta colecciones usando la versión dnd5e y no el índice de Array.map", () => {

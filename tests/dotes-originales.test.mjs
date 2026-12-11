@@ -17,11 +17,15 @@ test("la etapa 1 contiene cuatro feats originales de D&D y sus documentos Foundr
   }
 });
 
-test("Desvío instintivo usa Reacción y no cambia la CA de forma permanente", () => {
+test("Desvío instintivo se declara antes de tirar y solo modifica ese ataque", () => {
   const feat = catalog.dotes.find(item => item.id === "desvio-instintivo");
   assert.equal(feat.accion.tipo, "reaction");
+  assert.match(feat.accion.disparador, /te elige como objetivo.*antes de que tire/);
   assert.equal(feat.regla.bonusCA, 2);
   assert.equal(feat.regla.objetivo, "ataque-disparador");
+  assert.match(feat.descripcion, /antes de que tire/);
+  assert.match(feat.descripcion, /no alcanza tu nueva CA/);
+  assert.doesNotMatch(feat.descripcion, /te impacta con una tirada de ataque/);
 });
 
 test("Primeros auxilios tácticos usa solo éxito/fallo, una CD fija y un Descanso Largo", () => {

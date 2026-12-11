@@ -82,6 +82,12 @@ class EspeciesYLinajes(unittest.TestCase):
         self.assertEqual(meta["adaptacion"]["accionEcos"], "medicina-batalla")
         self.assertEqual(meta["adaptacion"]["estado"], "automatica")
         self.assertEqual(medicina["system"]["activities"], {})
+        descripcion = medicina["system"]["description"]["value"]
+        self.assertIn("CD 12", descripcion)
+        self.assertIn("1d6 + tu bonificador de competencia", descripcion)
+        self.assertIn("Descanso Largo", descripcion)
+        self.assertIn("reemplaza los dados, grados de éxito", descripcion)
+        self.assertNotIn("24 horas de tiempo de juego", descripcion)
 
     def test_no_duplica_una_especie_que_ya_esta_en_compendios_dnd(self):
         ancestry = {"_id": "pf2e-warforged", "name": "Warforged", "system": {}}

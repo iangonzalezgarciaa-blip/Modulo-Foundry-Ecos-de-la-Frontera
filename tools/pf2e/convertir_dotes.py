@@ -390,7 +390,7 @@ def dote(d, es, ya_dnd):
         # La actividad genérica importada no ejecutaría el sistema de combate de Ecos.
         accion_ecos = 'medicina-batalla'
         act = None
-        extra.append('Acción de Ecos: usa el botón «Medicina de batalla» durante tu turno, a 5 pies del paciente, con Medicina entrenada y un kit de sanador. Consume una Acción y una carga del kit; el mismo sanador no puede volver a aplicarla al mismo paciente durante 24 horas de tiempo de juego. Esta curación de combate no trata Heridas No Tratadas, Malherido ni Secuelas.')
+        extra.append('Acción de Ecos: usa el botón «Primeros auxilios tácticos» durante tu turno. Requiere Medicina entrenada y un kit de sanador con una carga; atiende a un aliado no hostil a 5 pies o menos y tira Sabiduría (Medicina) CD 12. Con éxito cura 1d6 + tu bonificador de competencia PG. La Acción y la carga se consumen incluso si fallas. El paciente no puede beneficiarse de nuevo hasta completar un Descanso Largo. Esta regla D&D 5e reemplaza los dados, grados de éxito y recuperación temporal del texto fuente PF2e. No trata Heridas No Tratadas, Malherido ni Secuelas.')
     elif d['_id'] == ID_DOTE_EMPATIAVEGETAL_PF2E:
         accion_ecos = 'empatia-vegetal'
         extra.append('Adaptación de Ecos: al hacer una prueba de Persuasión dirigida a una planta o hongo, el chat recuerda que puedes comunicarte con él de forma simple. No concede un bono, no garantiza cooperación y no revela información que el ser vegetal no conozca.')
@@ -427,7 +427,7 @@ def dote(d, es, ya_dnd):
     if accion_ecos:
         pendientes = [p for p in pendientes if not p.startswith('La fuente no contiene Rule Elements')]
         etiquetas_ecos = {
-            'medicina-batalla': 'Medicina de batalla: acción de combate con kit y bloqueo temporal por paciente',
+            'medicina-batalla': 'Primeros auxilios tácticos: acción D&D 5e, CD 12, 1d6 + competencia y bloqueo hasta Descanso Largo',
             'empatia-vegetal': 'Empatía vegetal: comunicación simple con plantas y hongos, sin bono numérico'
         }
         automaticos.append('Integración específica de Ecos: ' + etiquetas_ecos.get(accion_ecos, accion_ecos))

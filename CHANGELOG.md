@@ -55,7 +55,7 @@
 ## 3.93.0 — en preparación
 - **Firbolg:** se añade correspondencia exacta de especie D&D para el selector de dotes de ascendencia PF2e. No se inventan rasgos PF2e ni se confunde con Goliat o Leshy; también se evita importar una segunda raza Firbolg.
 - **Empatía vegetal:** se corrige su clasificación: es una dote de Druida de nivel 1, no de ascendencia. El runtime añade una nota a Persuasión solo ante plantas u hongos identificados como tales; no entrega bonos automáticos.
-- **Medicina de batalla:** deja de descartarse como supuesto sinónimo de Healer. Se incorpora una acción de combate propia: Medicina entrenada, kit, Acción, aliado adyacente, curación adaptada y bloqueo de 24 horas por sanador/paciente; no sustituye el tratamiento de HNT, Malherido ni Secuelas.
+- **Primeros auxilios tácticos (identidad heredada Battle Medicine):** la regla activa D&D 5e queda fijada en Medicina entrenada, kit, Acción, aliado a 5 pies, CD 12, curación 1d6 + bonificador de competencia y bloqueo en el paciente hasta su Descanso Largo. La Acción y la carga se consumen incluso con fallo; no se aplican los grados de éxito PF2e ni un bloqueo de 24 horas por sanador.
 - **Validación:** la prueba de Medicina la resuelve el cliente del DM, no se aceptan totales enviados por el cliente jugador. El 1 natural no es fallo automático de una prueba de habilidad D&D; la CD decide el éxito.
 - **Auditoría PF2e:** las recetas de integración de Ecos indican en su lista de efectos qué comportamiento se ejecuta; se conserva el identificador técnico por separado.
 - **Moneda Antigua:** si el gasto de la acción Verbe falla al recargar, se cancela la operación y no se consume la moneda; se añade una prueba de regresión.

@@ -12,6 +12,14 @@ Este documento registra adaptaciones concretas del catálogo de dotes de habilid
 - Un kit sigue siendo necesario al usar Medicina sin competencia; Naturaleza entrenada por esta dote no exige kit.
 - El +2 circunstancial silvestre es opcional y explícito en el diálogo del DM; no se presume por estar fuera del Santuario.
 
+## Primeros auxilios tácticos · identidad heredada Battle Medicine
+
+- ID PF2e reconocido para compatibilidad: `wYerMk6F1RZb0Fwt`. La regla de juego activa procede del feat original D&D 5e `primeros-auxilios-tacticos`; el ID fuente no importa sus grados de éxito ni su fórmula.
+- Requiere la dote, Medicina entrenada y kit de sanador con una carga.
+- Acción durante el turno, aliado no hostil a 5 pies o menos, prueba de Medicina CD 12.
+- Éxito: `1d6 + bonificador de competencia` PG. Fallo: no cura. No hay dado adicional por 20 natural o por superar la CD por 5.
+- Consume Acción y carga incluso si falla. El bloqueo se guarda en el paciente y se elimina cuando ese paciente completa un Descanso Largo; no es un bloqueo de 24 horas ni por pareja sanador/paciente.
+- Es una cura de emergencia de PG; no trata Herida No Tratada, Malherido ni Secuelas. La descripción adaptada deja claro que sustituye el efecto fuente PF2e.
 ## Recuperación robusta · Robust Recovery
 
 - ID PF2e: `3ZerjLH8ls3JT6cD`.
