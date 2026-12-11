@@ -653,6 +653,19 @@ export const gradoUsable = (actor, meta) => {
 };
 const topeRama = (actor,rama) => Math.min(gradoMax(actor),rangoGrado(rangoDe(actor,rama)));
 const contextoDote = actor => ({estado:estado(actor),nivel:nivelDe(actor),conocidas:itemsTecnica(actor).map(i=>i.getFlag(MOD,F).id),naturalezas:[...natsDe(actor)],herencia:!!herenciaDe(actor),nombreDote:id=>D.dotes.find(d=>d.id===id)?.nombre,nombreTecnica:id=>tecnicaPorId(id,actor)?.n});
+// Comprueba la cadena de requisitos de una dote sin consultar apertura de ramas.
+ // Se usa solo desde ramaAbierta para que Pulso pueda depender de Control fino
+ // sin formar el ciclo ramaAbierta → beneficiosDotes → ramaAbierta.
+function doteCumpleRequisitosSinRamas(actor,id,camino=new Set()){
+  const e=estado(actor)??{};
+  if(!(e.dotes??[]).includes(id)||camino.has(id))return false;
+  const d=D?.dotes?.find(x=>x.id===id);if(!d)return false;
+  const r=d.requisitos??{},siguiente=new Set([...camino,id]);
+  if(!requisitoDote({...r,ramas:{}},contextoDote(actor)).ok)return false;
+  if(!(r.dotes??[]).every(previa=>doteCumpleRequisitosSinRamas(actor,previa,siguiente)))return false;
+  if(r.algunaDote?.length&&!r.algunaDote.some(previa=>doteCumpleRequisitosSinRamas(actor,previa,siguiente)))return false;
+  return true;
+}
 const cacheBeneficios=new WeakMap(),indicesDote=new WeakMap();
 function beneficiosDotes(actor){
   if(!D?.dotes||!actor)return {activas:[],efectos:[]};
@@ -714,7 +727,7 @@ export function maxVerbe(actor) {
   let max = reservaBase(e, n, D.verbeMax) + conNivel;
   if (tieneDote(actor, "reserva-profunda")) max += n;
   max += sumaEf(actor, ef => (Number(ef.max?.plano) || 0) + (n >= 10 ? Number(ef.max?.desde10) || 0 : 0) + ((Number(ef.max?.nivel) || 0) * n));
-  if (tieneDote(actor, "eco-sangre") && ["plena", "media"].includes(e.fuerza)) max += (n >= 11 ? 2 : 1) * n;
+  if (doteActiva(actor, {id:"eco-sangre"}) && ["plena", "media"].includes(e.fuerza)) max += (n >= 11 ? 2 : 1) * n;
   const h = herenciaDe(actor);
   if (h?.maxMult) max = Math.floor(max * h.maxMult);
   return Math.max(1, max + Math.floor(baseDivina * donDivino(linajeDe(actor), e.fuerza, n).reserva) + (Number(e.maxExtra) || 0) + (Number(e.maxVariable) || 0));
@@ -763,7 +776,7 @@ export function trazos(actor) {
 export function ramaAbierta(actor, rama) {
   const e = estado(actor) ?? {};
   if ((e.abiertas ?? []).includes(rama)) return true;
-  if (rama === "pulso") return tieneDote(actor, "control-fino");
+  if (rama === "pulso") return doteCumpleRequisitosSinRamas(actor, "control-fino");
   if (rama === "mirada") return Object.values(e.miradas ?? {}).some(v => Number(v) > 0);
   if (rama === "sangre") return !!herenciaDe(actor) || (D.hitosShinobi ?? []).some(h => h.abreSangre && estado(actor)?.hitosShinobi?.includes(h.id));
   if (rama === "vasija") return !!e.vasija?.bestia || (e.hitosShinobi ?? []).some(h => ["seis-caminos", "sangre-primordial", "creacion-primordial", "sol-y-luna", "dominio-dimensional"].includes(h));
@@ -961,9 +974,9 @@ export function naturalezaVisible(actor, tec) {
 }
 export function opcionesNaturaleza(actor, tipo) {
   const nats = natsDe(actor), e = estado(actor);
-  if (tipo === "tercera") return tieneDote(actor, "tercera-naturaleza") && !e.terceraElegida && nats.size < 3
+  if (tipo === "tercera") return doteActiva(actor, {id:"tercera-naturaleza"}) && !e.terceraElegida && nats.size < 3
     ? Object.keys(NATS).filter(n => !nats.has(n)) : [];
-  const cupos = tieneDote(actor, "naturaleza-combinada") ? (tieneDote(actor, "elemento-complejo") ? 2 : 1) : 0;
+  const cupos = doteActiva(actor, {id:"naturaleza-combinada"}) ? (doteActiva(actor, {id:"elemento-complejo"}) ? 2 : 1) : 0;
   if (combosDe(actor).size >= cupos) return [];
   return Object.entries(D.combos).filter(([id,c]) => !combosDe(actor).has(id) && c.de.every(n => nats.has(n))).map(([id]) => id);
 }
@@ -1062,7 +1075,7 @@ export function dadosExtraBrutos(actor, meta, infusion = null) {
   let n = Math.max(0, rangoDe(actor, meta.rama) - 1); // Experto +1, Maestro +2, Legendario +3, Mítico +4
   const nat = infusion || meta.nat;
   if (nat && deNats(nat).length) n += Math.max(0, afinidadDe(actor, nat) - 1); // Entrenada +1, Maestra +2
-  if (D?.combos?.[nat] && tieneDote(actor, "combinacion-dominada") && combosDe(actor).has(nat)) n += 1;
+  if (D?.combos?.[nat] && doteActiva(actor, {id:"combinacion-dominada"}) && combosDe(actor).has(nat)) n += 1;
   const cul = e.cultivos?.[meta.id];
   if (cul) n += (cul.mejoras ?? []).filter(m => m === "dado").length;
   n += sumaEf(actor, ef => (Number(ef.dados?.[meta.sec]) || 0) + (meta.sec !== meta.rama ? Number(ef.dados?.[meta.rama]) || 0 : 0));
@@ -1110,7 +1123,7 @@ export function costoUso(actor, meta, grado, { infusion = null } = {}) {
   if (cul) c -= (cul.mejoras ?? []).filter(m => m === "verbe").length;
   // 3.66 (regla del autor): una técnica de 0 Verbe mejorada cuesta 1 Verbe por cada mejora (lo que gana, lo paga).
   if (cul && Number(meta.g) === 0 && costoGrado(grado) === 0) c += (cul.mejoras ?? []).filter(m => m !== "verbe").length;
-  if (tieneDote(actor, "maestria-control") && e.maestria === meta.rama) c -= 1;
+  if (doteActiva(actor, {id:"maestria-control"}) && e.maestria === meta.rama) c -= 1;
   if (meta.rama === "sangre" && rangoDon(actor, "sangre") >= 3) c -= 1;
   const her = herenciaDe(actor);
   c += Number(her?.costoRama?.[meta.rama]) || 0;
@@ -1132,12 +1145,12 @@ export function costoUso(actor, meta, grado, { infusion = null } = {}) {
   // Abrir un ojo cuesta 1 por minuto; quien lo lleva trasplantado paga el doble.
   if (meta.rama === "mirada") {
     if (/-abrir$/.test(meta.id)) c = Math.max(c, 1);
-    if ((e.trasplantes ?? []).includes(meta.id.split("-")[1]) && !tieneDote(actor, "injerto-aceptado")) c *= 2;
+    if ((e.trasplantes ?? []).includes(meta.id.split("-")[1]) && !doteActiva(actor, {id:"injerto-aceptado"})) c *= 2;
   }
   if (infusion) {
     let extra = D?.combos?.[infusion] ? 4 : 2;
-    if (tieneDote(actor, "infusion-rapida")) extra -= 1;
-    if (D?.combos?.[infusion] && tieneDote(actor, "combinacion-dominada")) extra -= 1;
+    if (doteActiva(actor, {id:"infusion-rapida"})) extra -= 1;
+    if (D?.combos?.[infusion] && doteActiva(actor, {id:"combinacion-dominada"})) extra -= 1;
     if (cul?.infusionFija !== infusion) c += Math.max(0, extra);
   }
   // 3.34 (regla del autor): si la técnica hace daño, cuesta al menos 1 Verbe.
@@ -2371,9 +2384,9 @@ export function cumpleReqDote(actor, dote) {
   if (!req) return declarado;
   const m = req.match(/nivel (\d+)/);
   if (m && nivelDe(actor) < Number(m[1])) return { ok: false, motivo: `Pide nivel ${m[1]}.` };
-  if (/Control fino/.test(req) && !tieneDote(actor, "control-fino")) return { ok: false, motivo: "Pide Control fino del Verbe." };
-  if (/Maestría del Control/.test(req) && !tieneDote(actor, "maestria-control")) return { ok: false, motivo: "Pide Maestría del Control." };
-  if (/Naturaleza combinada/.test(req) && !tieneDote(actor, "naturaleza-combinada")) return { ok: false, motivo: "Pide Naturaleza combinada." };
+  if (/Control fino/.test(req) && !doteActiva(actor, {id:"control-fino"})) return { ok: false, motivo: "Pide Control fino del Verbe." };
+  if (/Maestría del Control/.test(req) && !doteActiva(actor, {id:"maestria-control"})) return { ok: false, motivo: "Pide Maestría del Control." };
+  if (/Naturaleza combinada/.test(req) && !doteActiva(actor, {id:"naturaleza-combinada"})) return { ok: false, motivo: "Pide Naturaleza combinada." };
   const rama = req.match(/rama ([A-Za-zÁÉÍÓÚáéíóúñ]+)(?:, (Entrenado|Experto|Maestro|Legendario|Mítico))?/);
   if (rama) {
     const id = D.ramas.find(x => x.nombre.toLowerCase() === rama[1].toLowerCase())?.id;
@@ -2394,7 +2407,7 @@ export function cumpleReqDote(actor, dote) {
   if (["naturaleza-combinada", "tercera-naturaleza"].includes(dote.id) && natsDe(actor).size < 2) return { ok: false, motivo: "Primero debe dominar dos naturalezas." };
   for (const parte of req.split(/[;,]/).map(x => x.trim().toLowerCase()).filter(Boolean)) {
     const previa = D.dotes.find(x => x.id !== dote.id && x.nombre.toLowerCase() === parte);
-    if (previa && !tieneDote(actor, previa.id)) return { ok: false, motivo: `Pide la dote ${previa.nombre}.` };
+    if (previa && !doteActiva(actor, previa)) return { ok: false, motivo: `Pide la dote ${previa.nombre}.` };
   }
   return { ok: true, pideDM: declarado.pideDM || /maestro|brazos|trasplantada|escuela|arte de familia/.test(req) };
 }
@@ -2572,9 +2585,9 @@ export function ejercicioControl(actor, { sensei = false } = {}) { return serial
   return r;
 }); }
 export async function ajustarControl(actor) {
-  const b = (tieneDote(actor, "control-fino") ? 1 : 0) + (tieneDote(actor, "control-legendario") ? 4 : tieneDote(actor, "maestria-control") ? 2 : 0)
+  const b = (doteActiva(actor, {id:"control-fino"}) ? 1 : 0) + (doteActiva(actor, {id:"control-legendario"}) ? 4 : doteActiva(actor, {id:"maestria-control"}) ? 2 : 0)
     + sumaEf(actor, ef => ef.control) + (Number(estado(actor)?.ejercicioControl?.nivel) || 0);
-  const ability = tieneDote(actor, "control-instinto") ? "wis" : tieneDote(actor, "control-presencia") ? "cha" : null;
+  const ability = tieneDote(actor, "control-instinto") ? "wis" : doteActiva(actor, {id:"control-presencia"}) ? "cha" : null;
   await actor.update(sistema.datosControl({ bono: b, ability }));
 }
 /** 3.65: el DM fija a mano con qué característica se tira el Control del Verbe (revertir o asignar). */
@@ -5219,7 +5232,7 @@ function sustitutosSustitucion(actor, { targetTokenId = null, templateId = null,
   const plantilla = area ? plantillaPorIdEscena(templateId) : null;
   if (area && !plantilla) return [];
   const mejoras = estado(actor)?.cultivos?.["forma-sustitucion"]?.mejoras ?? [];
-  const alcance = alcanceSustitucion({ mejoras, lejana: tieneDote(actor, "sustitucion-lejana") });
+  const alcance = alcanceSustitucion({ mejoras, lejana: doteActiva(actor, {id:"sustitucion-lejana"}) });
   return canvas.tokens.placeables.filter(objeto => {
     if (objeto === objetivo || objeto.id === objetivo.id) return false;
     const distancia = medirDistanciaSustitucion(objetivo, objeto, {
@@ -5247,7 +5260,7 @@ export function defensasDisponibles(actor, { grado = 0, area = false, nativo = f
   const lista = [];
   for (const [id, def] of Object.entries(D.defensas)) {
     if (!conoce(actor, id)) continue;
-    if (area && !(id === "forma-sustitucion" && tieneDote(actor, "sustitucion-amplia"))) continue;
+    if (area && !(id === "forma-sustitucion" && doteActiva(actor, {id:"sustitucion-amplia"}))) continue;
     if (def.pide === "ojo" && !ojoAbierto(actor, id.split("-")[1])) continue;
     const tec = tecnicaPorId(id, actor);
     if (!tec) continue;
@@ -5260,7 +5273,7 @@ export function defensasDisponibles(actor, { grado = 0, area = false, nativo = f
     if (id === "forma-sustitucion") {
       sustitutos = sustitutosSustitucion(actor, { targetTokenId, templateId, area });
       sinSenuelo = !sustitutos.length;
-      if (tieneDote(actor, "sustitucion-refleja") && !e.reflejaUsada) { costo = 0; refleja = true; }
+      if (doteActiva(actor, {id:"sustitucion-refleja"}) && !e.reflejaUsada) { costo = 0; refleja = true; }
       extra = Math.max(0, (Number(def.extraPorGrado) || 2) * Math.max(0, grado - gradoMax(actor)) - ((e.cultivos?.[id]?.mejoras ?? []).includes("sust-control") ? 1 : 0));
       costo += extra + (area ? 2 : 0);
     }
@@ -5273,11 +5286,11 @@ export function defensasDisponibles(actor, { grado = 0, area = false, nativo = f
       continue;
     }
     const alcance = id === "forma-sustitucion"
-      ? alcanceSustitucion({ mejoras: e.cultivos?.[id]?.mejoras ?? [], lejana: tieneDote(actor, "sustitucion-lejana") }) : 0;
+      ? alcanceSustitucion({ mejoras: e.cultivos?.[id]?.mejoras ?? [], lejana: doteActiva(actor, {id:"sustitucion-lejana"}) }) : 0;
     const aviso = id === "forma-sustitucion"
       ? `intercambias posiciones con un señuelo marcado por el DM (máximo ${Math.round(alcance * 0.3048)} m / ${alcance} ft)` : (def.aviso ?? "");
     const trampa = id === "forma-sustitucion" ? disponibilidadTrampaSustitucion({
-      tieneDote: tieneDote(actor, "sustitucion-trampa"), usada: !!e.sustitucionTrampaUsada, area: area || nativo
+      tieneDote: doteActiva(actor, {id:"sustitucion-trampa"}), usada: !!e.sustitucionTrampaUsada, area: area || nativo
     }) : { ok: false };
     lista.push({ id, nombre: itemsDe(actor, id)[0]?.name ?? tec.n, costo, extra, refleja, area, sustitutos,
       trampaDisponible: trampa.ok,
@@ -5508,7 +5521,7 @@ async function defenderArea(wf) {
   const grado = gradoAtaque(wf);
   for (const tok of [...(wf.targets ?? [])]) {
     const actor = tok?.actor;
-    if (!actor || !despierto(actor) || actor === wf.actor || !tieneDote(actor, "sustitucion-amplia")) continue;
+    if (!actor || !despierto(actor) || actor === wf.actor || !doteActiva(actor, {id:"sustitucion-amplia"})) continue;
     const info = { quien: wf.token?.name ?? wf.actor?.name ?? "Alguien", con: wf.item?.name ?? "un área",
       grado, area: true, targetTokenId: tok.id, templateId };
     if (!defensasDisponibles(actor, info).length) continue;
@@ -5559,7 +5572,7 @@ async function procesarTrampasSustitucion(wf) {
     });
     const estadoDefensor = estado(defensor) ?? {};
     const condicion = evaluarDisparoTrampaSustitucion({
-      armada: true, tieneDote: tieneDote(defensor, "sustitucion-trampa"),
+      armada: true, tieneDote: doteActiva(defensor, {id:"sustitucion-trampa"}),
       usada: !!estadoDefensor.sustitucionTrampaUsada, tipoActividad: wf.activity?.type,
       impactoSenuelo: impacto, distanciaFt: distancia
     });
@@ -5568,7 +5581,7 @@ async function procesarTrampasSustitucion(wf) {
       continue;
     }
     const reservada = await serializarActor(defensor, async () => {
-      if (estado(defensor)?.sustitucionTrampaUsada || !tieneDote(defensor, "sustitucion-trampa")) return false;
+      if (estado(defensor)?.sustitucionTrampaUsada || !doteActiva(defensor, {id:"sustitucion-trampa"})) return false;
       await guardar(defensor, { sustitucionTrampaUsada: true });
       return true;
     });
