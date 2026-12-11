@@ -96,7 +96,7 @@ La detección de las dotes prioritarias admite ID PF2e, sourceId o nombre/identi
 
 No se declara que las 2.874 dotes estén revisadas una a una ni que sus beneficios completos estén certificados. Los recuentos de mecánicas del snapshot siguen indicando grupos de alto riesgo (365 estados graduados, 326 modificadores tipados, 315 grados de éxito, 165 habilidades sin equivalencia directa, entre otros). Las recetas de arriba cubren beneficios concretos, no borran otros requisitos o efectos pendientes de la misma dote.
 
-El repositorio público no contiene el JSON local Data/ecos-pf2e/dotes-dnd5e.json con las descripciones completas de las dotes. Sin ese archivo o los compendios locales de Foundry no se puede hacer una revisión fiel del texto, requisitos, frecuencia y casos especiales de cada una de las 2.874 entradas. La siguiente pasada integral debe trabajar sobre ese origen local, conservar el resultado por ID y aportar pruebas por familia y por dote; no se debe rellenar el vacío inventando mecánicas a partir del nombre.
+El export local `Data/ecos-pf2e/dotes-dnd5e.json` no es necesario ni forma parte del flujo de edición del módulo. La revisión se realiza desde `docs/auditorias/pf2e-dotes-fuente.json`, que se mantiene en GitHub y se actualiza diariamente mediante Actions. Ese archivo es una fuente de investigación separada del catálogo jugable: no se copian sus nombres, descripciones, IDs ni Rule Elements a los feats D&D. Cada idea debe revisarse por su efecto completo, requisitos, frecuencia y límites; el nombre por sí solo nunca basta para certificar una conversión.
 
 
 ## Actualización de catálogo jugable · Etapa 2 · 11-12-2026
@@ -108,3 +108,12 @@ La tanda cubre movilidad y atletismo, rastreo y supervivencia, naturaleza, trato
 **Prerrequisito nuevo:** `red-de-senales` exige `codigo-de-senales`, un feat base original creado para esta cadena. El selector comprueba que el personaje ya tenga el feat base y el validador comprueba que las dependencias existan, tengan nivel inferior y no formen ciclos. Los feats con cargas de kit de sanador declaran el requisito como confirmación del DM porque el selector aún no comprueba cantidades del inventario.
 
 La cifra de 34 describe el catálogo de esta etapa; no significa que todas las 2.874 dotes históricas estén revisadas ni que esta tanda se haya publicado aún en un Release. La integración depende de que las pruebas, la revisión y el flujo de publicación pasen.
+
+
+## Compatibilidad heredada y migración de fichas
+
+El catálogo original de 34 feats D&D no consulta ni distribuye feats PF2e. Sin embargo, el repositorio todavía conserva adaptadores de compatibilidad para objetos PF2e que podrían estar en fichas existentes. No se deben borrar ni renombrar esos objetos en masa: primero hay que identificar las dotes que usan los personajes, asignarles un feat D&D original equivalente o una sustitución aprobada por el DM, y probar la migración de Items y flags. Después se podrá retirar el soporte PF2e correspondiente sin dejar personajes con efectos rotos.
+
+La primera etapa ya ofrece equivalentes D&D originales para dos prioridades conocidas: **Esquiva ágil → Desvío instintivo** y **Battle Medicine → Primeros auxilios tácticos**. Aún requieren auditoría y decisión de diseño entradas heredadas como **Luchador titánico** y **Recuperación robusta**; no se consideran certificadas por el hecho de que el adaptador antiguo tenga código. Las próximas tandas deben incluir el diseño D&D, los prerrequisitos originales que sean necesarios, las pruebas y el procedimiento de migración de fichas.
+
+El catálogo fuente online evita depender del disco local del DM, pero no convierte automáticamente un Item PF2e preexistente en un Item D&D. La migración es una tarea separada, explícita y reversible.
