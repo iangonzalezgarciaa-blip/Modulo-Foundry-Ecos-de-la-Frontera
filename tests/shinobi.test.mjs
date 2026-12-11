@@ -70,6 +70,19 @@ test('las técnicas óseas aceptan herencias equivalentes también en el aprendi
   assert.equal(V.requisitos(a,heredada).ok,true,'el filtro legacy no debe anular el acceso alternativo');
 });
 
+test('Meiton absorbe una sola carga validada por el DM y la descarga la consume',async()=>{
+  const a=actor(20,{linaje:'kg-meiton',fuerza:'plena',linajeVisible:true});
+  assert.ok(await usar(a,'kg-meiton-absorber'));
+  assert.ok(V.estado(a).cargasShinobi?.meiton,'la reacción debe registrar una carga');
+  assert.equal(await usar(a,'kg-meiton-absorber'),false,'no permite almacenar dos cargas');
+  assert.ok(await usar(a,'kg-meiton-devolver'),'el rebote consume la carga almacenada');
+  assert.equal(V.estado(a).cargasShinobi?.meiton,null);
+  assert.equal(await usar(a,'kg-meiton-devolver'),false,'no puede reflejar sin carga');
+  assert.ok(await usar(a,'kg-meiton-absorber'));
+  assert.ok(await usar(a,'kg-meiton-estallido'));
+  assert.equal(V.estado(a).cargasShinobi?.meiton,null);
+});
+
 test('las técnicas Kekkei Tōta exigen cada naturaleza y el hito de despertar',()=>{
   const t=tec('sangre-ignis-cubo'),m=t.item.flags['ecos-frontera'].verbe;
   const base={estado:{nats:['tierra','viento','fuego'],tradiciones:['jinton'],hitosShinobi:['jinton-maestro']},naturalezas:['tierra','viento','fuego'],familiasSangre:[]};
