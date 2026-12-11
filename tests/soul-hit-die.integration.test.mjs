@@ -378,6 +378,8 @@ test("el selector muestra cada clase, nivel y resultado guardado individualmente
   assert.match(options.content, /data-ecos-hp-reroll-choice/);
   assert.match(options.content, /data-ecos-hp-reroll-soul/);
   assert.match(options.content, /Gastar 1 Moneda Antigua/);
+  assert.doesNotMatch(options.content, /data-ecos-hp-reroll-soul checked/,
+    "el usuario debe marcar la casilla expresamente antes de gastar la moneda");
   assert.match(options.content, /data-ecos-hp-reroll-apply/);
   assert.doesNotMatch(options.content, /ecos-hp-manual-edit/, "el jugador no ve el editor del DM");
 });

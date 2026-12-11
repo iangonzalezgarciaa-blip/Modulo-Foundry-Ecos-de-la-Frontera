@@ -167,7 +167,6 @@ export const AYUDA_SECCION = {
 export const ayudaSeccionHTML = (titulo, esc = s => s) => AYUDA_SECCION[titulo] ? `<p class="ecos-ayuda-sec">${esc(AYUDA_SECCION[titulo])}</p>` : "";
 
 
-/** Muestra el resultado innato de las trece ramas sin confundir talento con acceso o rama abierta. */
 export function talentosHTML(actual = {}, esc = s => s) {
   const talentos = normalizarTalentos(actual);
   const filas = Object.entries(RAMAS_TALENTO).map(([id, nombre]) => {
@@ -180,37 +179,57 @@ export function talentosHTML(actual = {}, esc = s => s) {
     return `<li><span><b>${esc(nombre)}</b><small>${esc(estado)}</small></span><strong>${valor}/20</strong></li>`;
   }).join("");
   return `<section class="ev-bienvenida ev-talentos"><h3>Tu talento innato por rama</h3>
-    <p>Al despertar se tira un d20 por cada rama, también por las que siguen cerradas. El resultado mide la facilidad natural para entrenarla; no la abre ni sustituye al maestro, la etapa o sus requisitos. Un 1 natural se convierte en talento 0 y bloquea el progreso en esa rama.</p>
+    <p>Al despertar, tu maestro hizo una tirada de d20 por cada rama. Estos resultados miden tu facilidad natural para aprenderla; no indican cuáles están abiertas. Las ramas cerradas también recibieron su resultado. Un 1 natural se convierte en talento 0 y bloquea el progreso en esa rama.</p>
     <ul class="ev-talentos-lista">${filas}</ul>
-    <p class="ecos-nota">10/20 es neutral. Un talento alto reduce los días y la CD del entrenamiento; 20/20 es excepcional. El talento no sustituye los requisitos de linaje, Mirada, pacto, dotes o acceso.</p></section>`;
+    <p class="ecos-nota">10/20 es talento neutral. Un resultado alto reduce el tiempo y la CD del entrenamiento; un 20 es talento excepcional. El talento no sustituye los requisitos de maestro, etapa, linaje, ojo, pacto o dotes.</p></section>`;
 }
 
-/** Recordatorio de reglas de campaña; no atribuye lore nuevo a especies, clanes o linajes. */
+
+/** Repaso de los conceptos que un maestro debe explicar antes del Despertar. */
 export function recordatorioMaestroHTML(esc = s => s) {
   const secciones = [
-    ["Ningyo", "Ningyo es una denominación de especie/ascendencia que puede aparecer en la ficha. Sus rasgos, cultura e historia se rigen por la ficha y el canon aprobado de la campaña; este recordatorio no añade características nuevas."],
-    ["Shinobi", "Shinobi es el camino de técnicas y entrenamiento especial del módulo. Puede coexistir con la especie y la clase D&D del personaje."],
-    ["Verbe", "Es la energía interior que el personaje aprende a sentir y moldear. Tiene una reserva que se gasta al usar técnicas y se recupera según las reglas de campaña."],
-    ["Control del Verbe", "Es la habilidad para conducir esa energía. Se usa en prácticas, aprendizaje, choques y pruebas de dominio; la característica depende de las reglas y dotes de la ficha."],
-    ["Trazos", "Son puntos de aprendizaje. Se pagan para aprender técnicas, subir rangos y adquirir dotes; no se gastan al activar cada técnica."],
-    ["Ramas", "Son especialidades del Verbe. Cada técnica pertenece a una rama; el talento innato influye en su aprendizaje, mientras que el rango y la etapa determinan qué puede aprenderse."],
-    ["Naturaleza", "Es el elemento del Verbe. No es una rama: una técnica de Forma puede, por ejemplo, emplear una naturaleza concreta."],
-    ["Grados y etapas", "El grado mide la potencia de la técnica. El nivel, el rango de rama y la etapa del personaje fijan límites distintos; subir de nivel no sustituye la enseñanza."],
-    ["Linaje y Sangre", "El linaje es un acceso hereditario concedido por el DM. La fuerza de sangre determina qué dones y técnicas pueden habilitarse; no concede automáticamente todo el repertorio."],
-    ["Hiden", "Es una tradición o escuela transmitida por enseñanza. No se debe confundir con herencia biológica: el acceso se concede y mantiene según la campaña."],
-    ["Kekkei Genkai", "Es una facultad hereditaria. El catálogo del módulo registra linajes, requisitos y técnicas relacionadas; recibir el linaje no enseña todas las técnicas de golpe."],
-    ["Kekkei Tōta", "Es una categoría hereditaria distinta de Kekkei Genkai. El catálogo del módulo separa las Tōta confirmadas y sus requisitos."],
-    ["Kekkei Mōra", "Se mantiene como categoría separada de Kekkei Genkai y Kekkei Tōta; no se debe convertir automáticamente cualquier facultad ocular o divina en una herencia."],
-    ["Mirada", "Es un camino de facultades oculares con etapas y requisitos propios. Despertar un ojo no concede automáticamente todas sus técnicas."],
-    ["Pacto", "Es un vínculo con una entidad o criatura. Habilita un camino de técnicas, sin eliminar sus costes, condiciones o límites."],
-    ["Vasija y bestia vinculada", "Vasija representa el camino del huésped. La criatura y el vínculo se conceden por la historia; no crean por sí solos un token, iniciativa o turnos independientes."],
-    ["Bestia vinculada", "Es la criatura o entidad concreta relacionada con el huésped. El DM concede el vínculo y define sus condiciones; este acceso no crea por sí solo una ficha, un turno o acciones independientes."],
-    ["Hito", "Es un acontecimiento de historia que el DM concede como permiso. No se compra con Trazos ni aparece automáticamente al subir de nivel."],
-    ["Artefacto o reliquia", "Es un objeto excepcional con sus propios requisitos. Equiparlo no enseña automáticamente todas sus técnicas o facultades."]
+    ["Ningyo", "Ningyo identifica el pueblo u origen acuático del personaje en esta campaña. Es una identidad de especie/ascendencia: sus rasgos concretos los determina la ficha y la versión de Ningyo que usa la mesa. No es una rama del Verbe ni concede por sí solo entrenamiento Shinobi."],
+    ["Shinobi", "Shinobi es una formación y tradición: disciplina, sigilo, observación, táctica y artes especiales. El complemento reúne técnicas, tradiciones, herencias, ojos, pactos, bestias, hitos y facultades propias. Un Ningyo también puede ser Shinobi."],
+    ["Verbe", "Es la energía interior que aprendes a sentir y moldear. Tiene una reserva que gastas al usar técnicas y recuperas mediante las reglas de descanso. No es una especie, una clase ni un conjuro."],
+    ["Control del Verbe", "Es la habilidad para conducir esa energía sin desperdiciarla. Se usa en prácticas, aprendizaje de técnicas, choques y pruebas de dominio. Normalmente se tira con Inteligencia y competencia si la tienes; Control por instinto cambia la característica a Sabiduría y Control por presencia a Carisma. La característica exacta se ve en tu ficha y en las dotes que tengas."],
+    ["Trazos", "Son puntos de aprendizaje. Se pagan para aprender técnicas, subir rangos de rama y adquirir dotes. No se gastan cada vez que activas una técnica."],
+    ["Técnicas", "Son las manifestaciones concretas del Verbe: ataques, defensas, movimientos, curación, percepción, engaño y sellos. Aprender exige requisitos y Trazos; usar exige Verbe y respeta acciones, alcance, duración y condiciones."],
+    ["Ramas", "Son especialidades. Cada técnica pertenece a una rama y su rango limita el grado que puedes aprender. Tu talento innato mide la facilidad de aprendizaje, no abre la rama ni reemplaza el maestro, la etapa o sus requisitos."],
+["Forma", "Da forma al Verbe para lanzar energía, crear manifestaciones y canalizar naturalezas. Es la vía más directa para proyectar el poder."],
+    ["Velo", "Trabaja con ilusión, engaño y percepción. Confunde sentidos, oculta intenciones o altera lo que otros creen ver."],
+    ["Cuerpo", "Es el Taijutsu del sistema: refuerza el cuerpo, los golpes, la resistencia y el movimiento. Sus técnicas emplean Fuerza, Destreza o Constitución según la maniobra."],
+    ["Sello", "Usa marcas y sellos para proteger, contener, restringir o dejar efectos preparados. Sus requisitos y tiempos dependen de cada técnica."],
+    ["Hilo", "Manipula hilos de Verbe para precisión, armas, mecanismos y control de objetos o trayectorias."],
+    ["Quietud", "Sincroniza el Verbe con el entorno. Se relaciona con calma, equilibrio, meditación y uso paciente de la energía del lugar."],
+    ["Rastro", "Se especializa en exploración, rastreo y sentidos: leer señales, seguir huellas y percibir detalles que otros pasan por alto."],
+    ["Umbral", "Abre pasos y trabaja con espacio, anclas, posiciones y desplazamientos. No toda técnica de Umbral es teletransporte: manda su descripción."],
+    ["Mirada", "Es la vía de las facultades oculares. Se despierta un ojo y se avanza por etapas; cada ojo tiene requisitos, dones y técnicas propias."],
+    ["Pacto", "Canaliza un acuerdo o vínculo con una entidad aliada. El pacto habilita su camino, pero conserva sus condiciones y límites."],
+    ["Pulso", "Trabaja con el pulso vital: percepción del cuerpo, curación y regulación de la vida. Requiere el acceso especial señalado por el sistema."],
+    ["Sangre", "Reúne las técnicas de herencia y linaje. Exige una sangre compatible y su fuerza; no todo Shinobi posee una herencia especial."],
+    ["Vasija", "Es el camino del huésped y la bestia vinculada. Sus técnicas dependen de la entidad, el vínculo y los hitos que haya concedido el DM."],
+    ["Reserva de Verbe", "Es la cantidad de energía disponible. Crece con el nivel mediante el modo de dados o promedio configurado y suma la Constitución; no es lo mismo que Control."],
+    ["Acciones del Verbe", "El Verbe tiene su propia economía: Acción, Acción adicional y Reacción Verbe, separadas de las acciones y reacción normales de D&D. Una técnica puede gastar una de esas cuotas además de su coste de energía."],
+    ["Naturaleza", "Es el elemento de tu Verbe (Fuego, Agua, Viento, Tierra, Rayo, Madera y sus combinaciones). No es una rama: una técnica puede ser de Forma y tener naturaleza Fuego."],
+    ["Grados y etapas", "El grado mide la potencia de una técnica. El nivel de personaje pone un límite; el rango de rama pone otro. La etapa mide cuánto te ha enseñado tu maestro y limita cuántas ramas y qué grados puedes estudiar. Subir de nivel no sustituye la enseñanza."],
+    ["Linaje y Sangre", "El linaje es la herencia que llevas; la fuerza de sangre determina qué dones y técnicas hereditarias puedes alcanzar. La rama Sangre tiene requisitos propios y no todos los Shinobi poseen una herencia especial."],
+    ["Dotes y addon", "Las dotes conceden permisos o mejoran capacidades. El addon Shinobi incorpora tradiciones, linajes, Kekkei Genkai y Tōta, Miradas, Pactos, Vasijas, bestias vinculadas, artefactos, hitos y técnicas. Son caminos distintos: tener uno no concede automáticamente todos los demás."],
+    ["Hiden o tradición secreta", "Es una escuela o arte transmitido por enseñanza y práctica, no una herencia biológica por defecto. El DM concede el acceso a la tradición; después debes aprender sus técnicas y pagar sus costes normales. Si abandonas o pierdes el acceso, las técnicas que dependan de ella dejan de estar disponibles."],
+    ["Kekkei Genkai", "Es una facultad hereditaria de clan o linaje. Puede proceder de una combinación de naturalezas, de una particularidad corporal u otra herencia. El registro del addon relaciona cada herencia con sus técnicas y requisitos; no basta con elegirla en una lista ni se aprenden todas sus técnicas de golpe."],
+    ["Kekkei Tōta", "Es una combinación hereditaria extraordinaria de tres naturalezas. El catálogo registra Jinton como la Tōta confirmada en este repertorio. Exige las naturalezas y el hito correspondiente; el DM concede ese acceso."],
+    ["Kekkei Mōra", "Es una categoría distinta de Kekkei Genkai y Kekkei Tōta. El compendio la separa del inventario estricto de herencias; no conviertas cualquier poder ocular o divino en una nueva herencia sin que su ficha lo indique."],
+    ["Mirada", "Es una facultad ocular con etapas. Despertar el ojo abre la etapa que corresponda y puede conceder su técnica de apertura; las facultades adicionales requieren avanzar, cumplir sus requisitos y aprenderlas. El desgaste y los hitos oculares se registran por separado."],
+    ["Pacto", "Es un vínculo acordado con una entidad o criatura. El pacto habilita su camino y sus técnicas, pero no significa que todas sus facultades sean gratuitas ni que el aliado actúe sin límites. Sus condiciones concretas dependen del pacto y de la historia."],
+    ["Vasija y bestia vinculada", "Vasija representa a quien lleva dentro o mantiene vinculada una entidad o bestia. La criatura y el vínculo son accesos de historia: el addon registra quién está vinculado y qué técnicas puede aprender el huésped. No crea por sí solo una ficha, un token ni turnos independientes para la bestia."],
+    ["Bestia vinculada", "Es la criatura o entidad concreta unida al personaje. La vinculación es un permiso de historia que concede el DM; no convierte automáticamente a la criatura en compañero controlable ni le da iniciativa, acciones o una ficha propia. Sus facultades y límites dependen de su vínculo y de las técnicas disponibles."],
+    ["Hito", "Es un acontecimiento o logro de la historia que abre una facultad. No se compra con Trazos ni aparece solo por subir de nivel; el DM lo concede cuando ocurre y el catálogo utiliza ese permiso para validar técnicas."],
+    ["Artefacto o reliquia", "Es un objeto excepcional con sus propios requisitos y facultades. Recibirlo o equiparlo no enseña automáticamente todas sus técnicas: cada capacidad se aprende y se paga por separado cuando corresponda."],
+    ["Linaje, familia y tradición", "El linaje describe una herencia; las familias ligadas a una sangre proceden de ella. Una tradición Hiden, en cambio, se aprende y no se convierte por ello en sangre. El addon mantiene estas vías separadas para que una escuela no se confunda con parentesco."],
+    ["Regla del maestro", "No basta con ver una técnica en el catálogo. Debes tener acceso, rama y rango válidos, etapa suficiente y cumplir los requisitos de naturaleza, linaje, mirada, tradición, hito y dotes que correspondan."]
   ];
-  return `<details class="ev-bienvenida ev-recordatorio-maestro">
+  return `<details class="ev-bienvenida ev-recordatorio-maestro" open>
     <summary><b>Lo que tu maestro te enseñó · Recordatorio</b></summary>
-    <p>Consulta estas definiciones al preparar tu personaje. Los requisitos concretos siempre se muestran en la ficha y en cada técnica.</p>
+    <p>El Despertar ocurre después de que alguien te haya explicado estas bases. Vuelve aquí cuando necesites recordar qué significa cada término.</p>
     ${secciones.map(([nombre, texto]) => `<p><b>${esc(nombre)}:</b> ${esc(texto)}</p>`).join("")}
   </details>`;
 }
