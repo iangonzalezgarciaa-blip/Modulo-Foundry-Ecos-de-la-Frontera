@@ -437,5 +437,7 @@ test('Jiton/Magnetismo: las cuatro técnicas exigen la herencia, no la tradició
   assert.equal(oro.item.system.uses.max,'1','oro: un uso');
   assert.deepEqual(oro.item.system.uses.recovery,[{period:'lr',type:'recoverAll'}],'oro: recupera con Descanso Largo');
   assert.ok(oro.item.effects.some(e=>e.statuses?.includes('restrained')),'oro: estado Apresado');
-  assert.match(oro.item.system.description.value,/Repite FUE cada turno/,'oro: repetición de FUE explicada');
+  assert.match(oro.item.system.description.value,/Repite Fuerza cada turno/,'oro: repetición de Fuerza explicada');
+  assert.equal(oro.item.effects[0].flags['ecos-frontera'].verbe.salvacionRepetida,'str','oro: deja registrada la salvación repetida de Fuerza');
+  assert.match(oro.automatizacion,/Repeticiones de salvación.*DM/i,'oro: aclara que las salvaciones repetidas las adjudica el DM');
 });
