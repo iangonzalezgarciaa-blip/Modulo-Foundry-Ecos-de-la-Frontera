@@ -118,6 +118,40 @@ test('3.64 · plan de estudios del sensei y cómo subir de etapa', async () => {
   assert.match(P.comoSubirHTML(4), /sendas/); assert.match(P.comoSubirHTML(0), /no despertó/);
 });
 
+
+test('3.92 · una dote deja de conceder efectos y abrir ramas al perder sus prerrequisitos',async()=>{
+  const H=await import('./helpers/foundry.mjs');
+  const V=await import('../scripts/verbe.js');
+  H.resetEnvironment();V.usarDatos(D,'activo');
+  H.settings.set('ramasCerradas',true);
+  const a=new H.MockActor(20,{dotes:['practica-control','control-fino','maestria-control','control-legendario'],principal:'forma',ordenRamas:['forma'],rangos:{forma:1}});
+  assert.equal(V.estiloActivo(a,'control-fino'),true);
+  assert.equal(V.estiloActivo(a,'maestria-control'),true);
+  assert.equal(V.estiloActivo(a,'control-legendario'),true);
+  assert.equal(V.ramaAbierta(a,'pulso'),true,'Control fino abre Pulso mientras su cadena sigue activa');
+  V.estado(a).dotes=['control-fino','maestria-control','control-legendario'];
+  assert.equal(V.estiloActivo(a,'control-fino'),false,'Control fino pierde Práctica de Control');
+  assert.equal(V.estiloActivo(a,'maestria-control'),false,'Maestría pierde Control fino');
+  assert.equal(V.estiloActivo(a,'control-legendario'),false,'Control legendario pierde Maestría');
+  assert.equal(V.ramaAbierta(a,'pulso'),false,'Pulso se cierra al perder el requisito que lo abría');
+  await V.ajustarControl(a);
+  assert.equal(Number(a.system.skills.cvb?.value)||0,0,'el bono calculado de Control no conserva dotes inactivas');
+});
+
+test('3.92 · Elemento complejo y Combinación dominada no sobreviven a Naturaleza combinada',async()=>{
+  const H=await import('./helpers/foundry.mjs');
+  const V=await import('../scripts/verbe.js');
+  H.resetEnvironment();V.usarDatos(D,'activo');
+  const a=new H.MockActor(20,{dotes:['naturaleza-combinada','elemento-complejo','combinacion-dominada'],
+    nats:['agua','fuego','rayo'],combos:['tormenta'],rangos:{forma:1,sangre:0}});
+  const meta={id:'prueba-combinada',rama:'sangre',sec:'combo',nat:'tormenta',g:1};
+  assert.equal(V.dadosExtraBrutos(a,meta),1,'Combinación dominada concede su dado adicional');
+  V.estado(a).dotes=['elemento-complejo','combinacion-dominada'];
+  assert.equal(V.dadosExtraBrutos(a,meta),0,'perder Naturaleza combinada desactiva el beneficio derivado');
+  assert.equal(V.opcionesNaturaleza(a,'combo').length,0,'Elemento complejo no conserva cupos por sí solo');
+});
+
+
 test('3.65 · Control con INT, dotes de instinto y presencia, y el árbol de Control', async () => {
   const D2 = readCatalog();
   const de = id => D2.dotes.find(d => d.id === id);
