@@ -112,7 +112,7 @@ test("Mokuton: el generador construye actividades nativas, costes y efectos de s
     assert.equal(t.trazos, Math.max(1, fuente.g), id + ": coste de aprendizaje");
     assert.equal(actividades.length, 1, id + ": una actividad nativa principal");
     assert.ok(["attack", "save", "damage", "heal", "utility"].includes(actividades[0].type), id + ": tipo de actividad dnd5e válido");
-    assert.equal(actividades[0].activation.type, fuente.t === "R" ? "reaction" : "action", id + ": tipo de acción");
+    assert.equal(t.item.system.activation.type, fuente.t === "R" ? "reaction" : fuente.t === "AA" ? "bonus" : "action", id + ": tipo de acción nativa");
     assert.match(t.item.system.description.value, /Límites:/, id + ": límites visibles en la descripción");
     assert.match(t.item.system.description.value, /En Foundry:/, id + ": indica qué resuelve Foundry");
   }
@@ -175,10 +175,20 @@ test("las 19 técnicas de Mokuton conservan ambos accesos hereditarios sin perde
     assert.ok(Object.keys(t.item.system.activities ?? {}).length, id + ": tiene actividad nativa");
   }
 
-  for (const id of ["quietud-modo-bosque", "quietud-puertas-dios", "quietud-mil-brazos", "quietud-brazos-corona"]) {
-    const meta = D.tecnicas.find(t => t.id === id).item.flags["ecos-frontera"].verbe;
-    assert.equal(meta.acceso.modo, "sabio", id + ": conserva el requisito del Modo Sabio");
-  }
-  assert.equal(D.tecnicas.find(t => t.id === "quietud-mil-brazos").item.flags["ecos-frontera"].verbe.familiaUso, "avatar-sabio");
-  assert.equal(D.tecnicas.find(t => t.id === "quietud-brazos-corona").item.flags["ecos-frontera"].verbe.familiaUso, "remate-sabio");
+  const modoBosque = D.tecnicas.find(t => t.id === "quietud-modo-bosque");
+  const metaModoBosque = modoBosque.item.flags["ecos-frontera"].verbe;
+  assert.ok(modoBosque.item.effects.some(e => e.flags?.["ecos-frontera"]?.verbe?.modo === "sabio"), "modo-bosque: el estado concede el modo sabio");
+  assert.equal(metaModoBosque.grupo, null);
+
+  const puertas = D.tecnicas.find(t => t.id === "quietud-puertas-dios").item.flags["ecos-frontera"].verbe;
+  assert.equal(puertas.acceso.modo, "sabio", "puertas-dios: exige el modo sabio al usar");
+
+  const milBrazos = D.tecnicas.find(t => t.id === "quietud-mil-brazos");
+  const metaMilBrazos = milBrazos.item.flags["ecos-frontera"].verbe;
+  assert.ok(milBrazos.item.effects.some(e => e.flags?.["ecos-frontera"]?.verbe?.modo === "sabio"), "mil-brazos: conserva el estado de Modo Sabio");
+  assert.equal(metaMilBrazos.familiaUso, "avatar-sabio");
+
+  const corona = D.tecnicas.find(t => t.id === "quietud-brazos-corona").item.flags["ecos-frontera"].verbe;
+  assert.deepEqual(corona.acceso.modos, ["sabio", "mil-brazos"], "corona: exige el modo sabio y el avatar activo");
+  assert.equal(corona.familiaUso, "remate-sabio");
 });
