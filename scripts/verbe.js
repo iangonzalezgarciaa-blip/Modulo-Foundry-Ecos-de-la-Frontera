@@ -5000,12 +5000,15 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
     const chocaTec = x => { try { return tecnicaChocable({ getFlag: (m, k) => x.item?.flags?.[m]?.[k], flags: x.item?.flags, system: x.item?.system, name: x.n, type: x.item?.type, actor: this.actor }); } catch { return false; } };
     const est = r.estudio ? estudioDe(this.actor, t.id) : null;
     const hoy = diaMundo();
-    const btn = est ? `<span class="ecos-verbe-estudio"><b>Estudiando:</b> ${est.progreso}/${est.exitos} días buenos · CD ${est.cd}</span>
+    const talento = talentoDeRama(estado(this.actor)?.talentos, t.rama);
+    const planTalento = planEstudio(t.g, talento);
+    const btn = talento === 0 && !sabe ? `<span class="ecos-verbe-no">Talento 0 · rama bloqueada</span>`
+      : est ? `<span class="ecos-verbe-estudio"><b>Estudiando:</b> ${est.progreso}/${est.exitos} días buenos · CD ${est.cd}</span>
         ${est.ultimoDia === hoy ? `<small>Hoy ya practicó: mañana sigue.</small>` : `<button type="button" data-action="practicar" data-id="${t.id}" data-tooltip="Una tirada de Control del Verbe por día del calendario"><i class="fa-solid fa-dice-d20"></i> Practicar hoy</button>`}
         ${dm() ? `<button type="button" data-action="aprenderYa" data-id="${t.id}" data-tooltip="DM: darla por aprendida ya">DM: aprender ya</button>` : ""}`
       : sabe ? '<button type="button" data-action="pestana" data-p="jugar">Aprendida · ir a Mis técnicas</button>'
       : r.ok && r.probar ? `<button type="button" data-action="probar" data-id="${t.id}" data-tooltip="Si tu Verbe responde, la descubres y aprendes. Si no, no pierdes Trazos">Probar · ${t.trazos} ${t.trazos === 1 ? "Trazo" : "Trazos"} si responde</button>`
-        : r.ok ? `<button type="button" data-action="aprender" data-id="${t.id}" data-tooltip="${aprenderPorDias(this.actor) ? `Pagas los Trazos y empiezas a estudiarla: ${planEstudio(t.g).exitos} día(s) bueno(s) de práctica, Control CD ${planEstudio(t.g).cd}` : "Pagas los Trazos y la sabes ya"}">${r.pideDM && !game.user.isGM ? "Pedir al DM" : aprenderPorDias(this.actor) ? "Estudiar" : "Aprender"} · ${t.trazos} Trazo${t.trazos === 1 ? "" : "s"}</button>`
+        : r.ok ? `<button type="button" data-action="aprender" data-id="${t.id}" data-tooltip="${aprenderPorDias(this.actor) ? `Pagas los Trazos y empiezas a estudiarla: ${planTalento.exitos} día(s) bueno(s) de práctica, Control CD ${planTalento.cd}` : "Pagas los Trazos y la sabes ya"}">${r.pideDM && !game.user.isGM ? "Pedir al DM" : aprenderPorDias(this.actor) ? "Estudiar" : "Aprender"} · ${t.trazos} Trazo${t.trazos === 1 ? "" : "s"}</button>`
           : `<span class="ecos-verbe-no" data-tooltip="${escH(r.motivo)}">${escH(textoClaro(r.motivo))}</span>`;
     const tiempo = TIEMPO_L[t.t] ?? t.t ?? "";
     const meta = itemsDe(this.actor, t.id)[0]?.getFlag(MOD, F) ?? { ...t.item.flags[MOD][F], infusion: estado(this.actor)?.infusiones?.[t.id] ?? null };
