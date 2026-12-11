@@ -133,8 +133,15 @@ export function practicar(estudio, { total, natural = null, dia }) {
 
 /* ---------- 3.89 · Auditoría de lectura de grados 0–1 ---------- */
 export const TEXTOS_CLAROS_01 = {
+  "fuego-aliento": "Como acción, lanzas un cono de fuego de 4,5 m desde ti; tú no eres un objetivo. Cada criatura alcanzada hace una salvación de Destreza contra tu CD de Verbe: si falla recibe 2d6 de fuego y si tiene éxito recibe la mitad. Al fallar, la ficha ofrece Ardiendo (1 asalto) y Brecha (−2 a la CA durante 1 minuto, hasta 3 acumulaciones). Ardiendo causa 1d6 al inicio del turno, pero ese daño periódico, apagar el fuego y prender objetos del entorno no se resuelven automáticamente: el DM los aplica. Cada grado adicional añade 1d6.",
+  "fuego-humo": "Como acción, eliges un punto a 36 m o menos y creas una esfera de humo negro de 6 m de radio durante 10 minutos, mientras mantengas la Concentración. El humo oscurece mucho la zona y un viento fuerte lo dispersa. Foundry muestra la utilidad, pero no crea humo, bloquea visión ni cambia la iluminación por sí solo: el DM representa la zona y decide sus efectos de visibilidad. Cada grado adicional aumenta el radio en 3 m.",
+  "agua-chorro": "Como acción, haz un ataque a distancia contra una criatura a 9 m o menos. Si impactas, causas 1d8 de daño contundente; la actividad incluye el efecto Empapado durante 1 asalto, que concede resistencia al fuego y vulnerabilidad al relámpago. Foundry resuelve la tirada y el daño; confirma/aplica Empapado desde el efecto de la tarjeta. El daño aumenta un dado en los niveles 5, 11 y 17.",
+  "agua-mano": "Como acción, manipulas hasta 1,5 m³ de agua a 9 m o menos: puedes moverla, darle forma, enfriarla, apagar un fuego pequeño o condensar un balde de agua limpia del aire. No crea un ataque ni afecta criaturas como objetivo. La actividad es una utilidad: Foundry no mueve el agua, no apaga el fuego ni coloca el recipiente; el jugador y el DM representan y resuelven el cambio en la escena.",
+  "agua-ola": "Como acción, llenas un cubo de 4,5 m desde ti con una ola; tú quedas fuera del área. Cada criatura alcanzada hace una salvación de Fuerza: si falla recibe 2d8 de daño contundente, es empujada 3 m y queda Empapada; si tiene éxito recibe la mitad del daño y evita esos efectos. La tarjeta ofrece Empapado y Grieta (−2 a las salvaciones durante 1 minuto, hasta 3 acumulaciones) cuando falla. Foundry no desplaza el token ni apaga los fuegos abiertos: el DM resuelve esas dos consecuencias. Cada grado adicional añade 1d8.",
+  "viento-filo": "Como acción, haz un ataque a distancia contra una criatura a 18 m o menos. Si impactas, causas 1d8 de daño cortante. El ataque ignora la media cobertura, pero no la cobertura de tres cuartos. Foundry resuelve la tirada y el daño normales; la excepción de media cobertura no está configurada en la actividad y debe aplicarse manualmente cuando corresponda. El daño aumenta un dado en los niveles 5, 11 y 17.",
+  "viento-palmada": "Como acción, lanzas un cono de viento de 4,5 m desde ti; tú quedas fuera del área. Cada criatura alcanzada hace una salvación de Fuerza: si falla recibe 2d8 de daño de trueno, es empujada 4,5 m y queda Desequilibrada; si tiene éxito recibe la mitad del daño. Al fallar, la ficha ofrece Desequilibrado (1 asalto) y Brecha (−2 a la CA durante 1 minuto, hasta 3 acumulaciones). El sonido llega hasta 90 m. Foundry resuelve la plantilla, la salvación, el daño y los efectos de la tarjeta; el empujón y la propagación del sonido se resuelven en mesa. Cada grado adicional añade 1d8.",
   "viento-paso": "Aumentas tu velocidad de movimiento en 3 m hasta el final del turno actual. La técnica no te desplaza por sí sola: añade esos 3 m a la distancia que puedes recorrer durante ese turno.",
-  "viento-pies": "Aumentas tu velocidad de movimiento en 3 m hasta el final del turno actual y puedes saltar hasta el triple de tu distancia normal. La técnica no te desplaza por sí sola.",
+  "viento-pies": "Durante un máximo de 10 minutos, mientras mantengas la Concentración, aumentas tu velocidad de movimiento en 3 m y puedes saltar hasta el triple de tu distancia normal. La utilidad no mueve el token ni modifica su velocidad o sus saltos automáticamente: el jugador y el DM aplican esos beneficios y su duración en mesa.",
   "cuerpo-lluvia": "Realizas dos ataques cuerpo a cuerpo sin armas. Cada golpe se resuelve con su propia tirada de ataque y daño; ambos forman parte de la misma acción de la técnica.",
   "pulso-sostener": "Como acción, toca a una criatura que esté a 0 puntos de golpe y estabilízala. La criatura deja de hacer salvaciones contra muerte mientras siga estable, salvo que vuelva a recibir daño. Esta técnica no le devuelve puntos de golpe.",
   "pulso-quitar-dolor": "Tocas a una criatura y amortiguas temporalmente los efectos de su agotamiento. Durante 1 hora, trata su nivel de Agotamiento como si fuera uno menor al calcular sus penalizaciones. No elimina el nivel real de Agotamiento, no cuenta como descanso y no cura otros estados.",
@@ -147,7 +154,7 @@ export const TEXTOS_CLAROS_01 = {
   "forma-transformacion": "Como acción, cambias tu apariencia durante 1 hora para parecer otra persona de tu tamaño o un objeto de tamaño semejante. La transformación cambia tu aspecto, no tu cuerpo ni tus capacidades: no concede propiedades físicas del objeto ni habilidades de la persona imitada. Una criatura que te toque o que supere una prueba de Investigación contra tu CD descubre el engaño. Foundry no cambia la imagen del token automáticamente; tú o el DM debéis ajustar su apariencia y restaurarla al terminar.",
   "forma-tres-puntas": "Lanzas tres puntas de Verbe contra criaturas que puedas ver dentro del alcance. No haces tiradas de ataque: cada punta impacta automáticamente y causa 1d4 + 1 de daño de fuerza. La actividad de Foundry aplica una punta a cada objetivo seleccionado, hasta tres objetivos. Si repartes más de una punta contra la misma criatura, el sistema no distribuye esos impactos por separado: el DM debe aplicar manualmente cada daño adicional. Al aumentar el grado, obtienes una punta más por cada mejora indicada. La ficha incluye el efecto Brecha cuando se aplica el daño.",
   "fuego-soplo": "Como acción, lanzas un cono de fuego de 3 m. Foundry coloca la plantilla y pide una salvación de Destreza a cada criatura alcanzada, excepto a ti. Si una criatura falla, recibe 1d6 de daño de fuego; si tiene éxito, no recibe daño. Los dados aumentan en los niveles 5, 11 y 17.",
-  "agua-cortina": "Cuando un ataque con tirada está a punto de impactarte, obtienes +3 a la CA contra ese ataque. Si la reacción se activa porque recibes daño de fuego, te mojas y obtienes resistencia al daño de fuego durante la duración de la técnica. El bono a la CA solo se aplica contra el ataque que activó la reacción; no reduce por sí mismo el daño de un área ni una salvación. Consume tu reacción Verbe.",
+  "agua-cortina": "Cuando un ataque con tirada está a punto de impactarte, puedes usar tu reacción Verbe para obtener +3 a la CA contra ese ataque. Si la activas al recibir daño de fuego, te mojas y obtienes resistencia al fuego durante la duración de la técnica. No protege contra áreas ni salvaciones. El módulo ofrece esta reacción genérica y cobra su coste de 2 Verbe y la reacción del combate, pero no aplica el +3 a la CA ni la resistencia automáticamente: el DM debe resolverlos en el ataque correspondiente.",
   "tierra-escudo": "Cuando un ataque con tirada está a punto de impactarte, obtienes +5 a la CA contra ese ataque. A cambio, tu velocidad pasa a ser 0 hasta el inicio de tu próximo turno: no puedes desplazarte voluntariamente durante ese tiempo. El bono no se aplica a daño de áreas ni sustituye una salvación. Consume tu reacción Verbe.",
   "tierra-pozo": "Eliges una criatura Grande o menor que puedas ver a 18 m o menos. Se abre bajo ella un pozo de 3 m y la criatura hace una salvación de Destreza contra tu CD. Si falla, cae al fondo, recibe 1d6 de daño contundente y queda Derribada. Para salir debe trepar los 3 m del pozo, gastando movimiento según corresponda. Si supera la salvación, evita caer.",
   "rastro-leer": "Cuando una criatura a 18 m o menos que puedas ver utiliza una técnica del Verbe, puedes identificar su nombre, grado y naturaleza. Si durante este mismo turno participas en un choque contra esa técnica, tienes ventaja en la tirada de Control que resuelve el choque. Esta reacción no revela técnicas que no puedas ver.",
@@ -190,6 +197,33 @@ export function aplicarTextosClaros01(datos) {
     }
   }
   return { revisadas, ramas: ramas.size };
+}
+
+
+/** Aclara la dote Aliento III según el gancho real: el modificador solo se suma cuando es positivo. */
+export function aplicarTextosDotesVerbe(datos) {
+  const dotes = Array.isArray(datos) ? datos : (datos?.dotes ?? []);
+  const dote = dotes.find(d => d?.id === "innato-aliento-3");
+  if (!dote) return { revisadas: 0 };
+  const texto = "Cuando gastas un Dado de Golpe para recuperar puntos de golpe, añades a esa curación tu modificador de la característica de Control del Verbe, pero solo si es positivo. Si el modificador es 0 o negativo, añades 0: nunca reduce la curación del Dado de Golpe.";
+  if (dote.texto === texto) return { revisadas: 0 };
+  dote.texto = texto;
+  if (Object.hasOwn(dote, "textoJ")) dote.textoJ = texto;
+  if (Object.hasOwn(dote, "e")) dote.e = texto;
+  return { revisadas: 1 };
+}
+
+/** Corrige el objetivo ficticio de Mano de agua: manipula agua/escena, no una criatura. Idempotente. */
+export function corregirTargetsUtilidadVerbe(datos) {
+  const t = (datos?.tecnicas ?? []).find(x => x?.id === "agua-mano");
+  const a = t?.item?.system?.target?.affects;
+  if (!a) return { revisadas: 0 };
+  const cambio = a.type !== "" || a.count !== "" || a.special !== "";
+  if (!cambio) return { revisadas: 0 };
+  a.type = "";
+  a.count = "";
+  a.special = "";
+  return { revisadas: 1 };
 }
 /** Reescribe efectos confusos y explicita disparadores de reacción sin cambiar los requisitos de acceso. Idempotente. */
 export function auditarTecnicasGrado01(datos) {
