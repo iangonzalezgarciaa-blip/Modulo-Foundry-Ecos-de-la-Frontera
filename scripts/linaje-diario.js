@@ -8,6 +8,17 @@
 const MOD = "ecos-frontera";
 export const INDICE = "_indice";
 
+/** Etiqueta del selector de linajes. La referencia canónica solo se muestra en la interfaz del DM. */
+export function rotuloLinaje(l, { dm = false } = {}) {
+  if (!l) return "";
+  const alias = l.alias ?? l.nombre ?? "Linaje";
+  if (!dm) return alias;
+  const real = l.real && l.real !== alias ? l.real : null;
+  const referencia = l.referenciaDM ? "Referencia: " + l.referenciaDM : null;
+  return [alias, real, referencia].filter(Boolean).join(" · ");
+}
+
+
 /** La primera página marcada con ese linaje. Puro: recibe páginas con {flags} y devuelve la primera que coincide. */
 export function buscarPaginaLinaje(paginas, id) {
   if (!id) return null;
@@ -59,7 +70,7 @@ export async function ventanaLinaje(id, { D, resumen = "", pasos = [], actor = n
   const { DialogV2 } = foundry.applications.api;
   const previa = foundry.applications.instances?.get?.("ecos-linaje-diario");
   if (previa) await previa.close({ animate: false });
-  const titulo = `${l.alias ?? l.nombre}${l.real && l.real !== (l.alias ?? l.nombre) ? ` · ${l.real}` : ""}`;
+  const titulo = rotuloLinaje(l, { dm: true });
   const html = `<div class="ecos-linaje-diario">
     ${actor ? `<p class="ecos-nota">Para <b>${esc(actor.name)}</b>.</p>` : ""}
     ${resumen}
