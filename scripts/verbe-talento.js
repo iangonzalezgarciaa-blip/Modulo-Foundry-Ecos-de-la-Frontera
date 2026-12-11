@@ -102,6 +102,7 @@ export const ATRIBUTO_CUERPO_POR_ID = Object.freeze({
   // Fuerza
   "cuerpo-golpe-hondo": "str",
   "cuerpo-martillo": "str",
+  "cuerpo-codazo": "str",
   "cuerpo-lluvia": "str",
   "cuerpo-patada": "str",
   "cuerpo-remolino": "str",
