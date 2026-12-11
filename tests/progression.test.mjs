@@ -297,6 +297,18 @@ test('requisitoDote bloquea cada familia de condición cuando falta y acepta alt
   assert.equal(requisitoDote({dm:true},base).pideDM,true);
 });
 
+test('los bloqueos de dote muestran exactamente las fuerzas y el número de naturalezas exigidos',()=>{
+  const e={fuerza:'rastro'};
+  const c={nivel:20,estado:e,naturalezas:[]};
+  const fuerza=requisitoDote({fuerzas:['media','plena']},c);
+  assert.equal(fuerza.ok,false);
+  assert.match(fuerza.motivo,/Media o Plena/);
+  const naturaleza=requisitoDote({minNaturalezas:3},{...c,naturalezas:['fuego','agua']});
+  assert.equal(naturaleza.ok,false);
+  assert.match(naturaleza.motivo,/3 naturalezas/);
+  assert.equal(requisitoDote({minNaturalezas:3},{...c,naturalezas:['fuego','agua','viento']}).ok,true);
+});
+
 test('los requisitos de linaje aceptan solo los IDs permitidos y fuerzan la sangre mínima',()=>{
   const base={nivel:20,estado:{linaje:'varro',fuerza:'plena'}};
   assert.equal(requisitoDote({linajes:['varro','senju']},base).ok,true);
