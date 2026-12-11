@@ -1,6 +1,7 @@
 ## 3.92.34 — 2026-12-11
 
 - Actualización automática de Ecos desde main (2ed4bd9): audit(bloodlines): detailed first four bloodline trees. Consulta los commits incluidos para el detalle de los cambios.
+- Precisa el disparador de Presión (primer daño de Agua durante el turno de combate, una criatura por turno y sin activación fuera de combate/sin daño), y prueba Dos océanos con Burbuja del viajero del catálogo. Añade prueba estructural de los 21 árboles y 231 dones y su auditoría de cobertura.
 ## 3.92.33 — 2026-12-11
 
 - Actualización automática de Ecos desde main (1b1b960): Merge PR #80: sincronizar legados y requisitos de linaje. Consulta los commits incluidos para el detalle de los cambios.
