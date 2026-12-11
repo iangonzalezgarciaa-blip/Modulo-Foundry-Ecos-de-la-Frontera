@@ -61,9 +61,13 @@ export function requisitoDote(req={},ctx={}){
   if(req.hito&&!e.hitosShinobi?.includes(req.hito))return {ok:false,motivo:`Pide el hito ${req.hito.replaceAll('-',' ')} concedido por el DM.`};
   if(req.ojo&&!Object.values(e.miradas??{}).some(n=>Number(n)>=req.ojo))return {ok:false,motivo:`Pide una Mirada en etapa ${req.ojo}.`};
   if(req.naturaleza&&!ctx.naturalezas?.includes(req.naturaleza))return {ok:false,motivo:`Pide naturaleza ${req.naturaleza}.`};
-  if(req.minNaturalezas&&(ctx.naturalezas?.length??0)<req.minNaturalezas)return {ok:false,motivo:'Pide dominar dos naturalezas.'};
+  if(req.minNaturalezas&&(ctx.naturalezas?.length??0)<req.minNaturalezas)return {ok:false,motivo:`Pide dominar ${req.minNaturalezas} naturalezas.`};
   if(req.herencia&&!ctx.herencia)return {ok:false,motivo:'Pide una herencia.'};
-  if(req.fuerzas&&!req.fuerzas.includes(e.fuerza))return {ok:false,motivo:'Pide sangre plena o media.'};
+  if(req.fuerzas&&!req.fuerzas.includes(e.fuerza)){
+    const nombres={rastro:'Rastro',debil:'Débil',media:'Media',plena:'Plena'};
+    const lista=req.fuerzas.map(x=>nombres[x]??x).join(', ').replace(/, ([^,]*)$/,' o $1');
+    return {ok:false,motivo:`Pide fuerza de sangre ${lista}.`};
+  }
   // 3.31: legados de las sangres. El linaje (o uno de los que el legado reúne) y la fuerza mínima, sin decir de qué dios.
   if(req.linajes&&!req.linajes.includes(e.linaje))return {ok:false,motivo:'Pide la sangre de este legado.'};
   if(req.fuerzaMin&&(ORDEN_FUERZA[e.fuerza]??0)<(ORDEN_FUERZA[req.fuerzaMin]??0))return {ok:false,motivo:`Pide sangre ${NOMBRE_FUERZA[req.fuerzaMin]??req.fuerzaMin} o más.`};
