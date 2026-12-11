@@ -657,7 +657,7 @@ const cacheBeneficios=new WeakMap(),indicesDote=new WeakMap();
 function beneficiosDotes(actor){
   if(!D?.dotes||!actor)return {activas:[],efectos:[]};
   const e=estado(actor)??{},ctx=contextoDote(actor),propias=Object.keys(e.cultivos??{}).filter(id=>e.cultivos[id].nivel>=3);
-  const clave=JSON.stringify([e.dotes,e.rangos,e.hitosShinobi,e.miradas,e.afinidad,e.trasplantes,e.cerrojos,e.fuerza,e.pactos,e.vasija,e.linaje,e.abiertas,e.principal,e.ordenRamas,ctx.nivel,ctx.conocidas,ctx.naturalezas,ctx.herencia,propias]);
+  const clave=JSON.stringify([e.despierto,ajuste('ramasCerradas',true),e.dotes,e.rangos,e.hitosShinobi,e.miradas,e.afinidad,e.trasplantes,e.cerrojos,e.fuerza,e.pactos,e.vasija,e.linaje,e.abiertas,e.principal,e.ordenRamas,ctx.nivel,ctx.conocidas,ctx.naturalezas,ctx.herencia,propias]);
   const cache=cacheBeneficios.get(actor);if(cache?.catalogo===D.dotes&&cache.clave===clave)return cache;
   let indice=indicesDote.get(D.dotes);if(!indice){indice=new Map(D.dotes.map(d=>[d.id,d]));indicesDote.set(D.dotes,indice);}
   const poseidas=new Set(e.dotes??[]),memo=new Map();
