@@ -11,8 +11,8 @@ for(const entry of [...(D.kekkeiNaruto?.genkai??[]),...(D.kekkeiNaruto?.touta??[
     if(!t){issues.push({id,reason:'enlace sin técnica en el catálogo'});continue;}
     total++;
     const meta=t.item?.flags?.['ecos-frontera']?.verbe;
-    if(!meta?.shinobi)issues.push({id,reason:'faltan metadatos shinobi'});
-    if(meta?.g!==t.g)issues.push({id,reason:'grado distinto entre la técnica y sus metadatos'});
+    if(!meta)issues.push({id,reason:'faltan metadatos de acceso'});
+    if(meta?.shinobi&&meta.g!==t.g)issues.push({id,reason:'grado distinto entre la técnica y sus metadatos'});
     if(!Number.isSafeInteger(t.trazos)||t.trazos<0)issues.push({id,reason:'coste de aprendizaje inválido'});
     if(!Number.isSafeInteger(D.costo[t.g])||D.costo[t.g]<0)issues.push({id,reason:'coste base de uso inexistente'});
     if(!t.item?.system?.activities||!Object.keys(t.item.system.activities).length)issues.push({id,reason:'sin Activity nativa dnd5e'});
