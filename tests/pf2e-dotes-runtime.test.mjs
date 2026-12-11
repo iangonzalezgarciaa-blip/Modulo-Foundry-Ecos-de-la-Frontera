@@ -299,7 +299,7 @@ test("DamageDice solo se aplica a actividades Attack y no a conjuros/actividades
 
 test("formato local y motor tienen versiones independientes", () => {
   assert.equal(VERSION_DATOS_PF2E, 3);
-  assert.equal(VERSION_IMPORTADOR_PF2E, 23);
+  assert.equal(VERSION_IMPORTADOR_PF2E, 24);
 });
 
 test("Plant Empathy y Battle Medicine reciben recetas de Ecos sin Active Effects permanentes", () => {
