@@ -332,6 +332,11 @@ function sincronizarRegistroNaruto(D) {
       tecnicasFaltantes:tecnicas.filter(id => !ids.has(id))
     };
   });
+  const legacyIds=LEGACY_KEKKEI_IDS.filter(id=>ids.has(id));
+  const countLow=new Set([...legacyIds,...TECNICAS_KEKKEI.map(t=>t.id)].filter(id=>{
+    const t=D.tecnicas.find(x=>x.id===id);
+    return t&&!t.retirada&&Number(t.g)<=1;
+  })).size;
   const jinton=KEKKEI_TOTA[0];
   D.kekkeiNaruto = {
     version:2,
@@ -361,8 +366,9 @@ function sincronizarRegistroNaruto(D) {
     mora:KEKKEI_MORA_RELACIONADA.map(x=>({...x})),
     tecnicas:TECNICAS_KEKKEI.length,
     tecnicasNuevas:TECNICAS_KEKKEI.length,
-    tecnicasLegadas:0,
-    tecnicasGradoBajo:0,
+    tecnicasLegadas:legacyIds.length,
+    tecnicasLegadasIds:legacyIds,
+    tecnicasGradoBajo:countLow,
     totalGenkai:KEKKEI_GENKAI.length,
     totalTota:KEKKEI_TOTA.length
   };
