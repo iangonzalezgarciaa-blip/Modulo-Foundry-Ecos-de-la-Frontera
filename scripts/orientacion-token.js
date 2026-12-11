@@ -462,7 +462,7 @@ async function resolverInterponerse(activity) {
         constrainOptions: { ignoreWalls: false, ignoreCost: false }
       });
       if (!movido) throw new Error("Foundry interrumpió o impidió la ruta hacia el atacante.");
-      // El hook moveToken del rastreador descuenta el coste medido por Foundry una sola vez.
+      // moveToken pasa ecosInterponerse al rastreador para cobrar este movimiento aunque sea fuera de turno.
     } else {
       await doc.update({ x: destino.x, y: destino.y }, { ecosMovOk: true, ecosArrastre: true, ecosInterponerse: true });
       await cambiarTurno(c.id, { op: "mover", pies: destino.coste });
