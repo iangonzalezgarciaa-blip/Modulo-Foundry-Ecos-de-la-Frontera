@@ -491,3 +491,96 @@ test('Alas concede vuelo igual a la velocidad caminando dinámica sin reducir ot
   assert.equal(ajeno?.changes.some(c=>c.key==='system.attributes.movement.fly'),false,
     'una sangre ajena no recibe la velocidad de vuelo de Ashka');
 });
+
+
+test('Paso del vendaval automatiza solo +3 m de velocidad y conserva manual su excepción de ataque de oportunidad',async()=>{
+  const id='legado-ashka-1-1',marca='legado-ashka-marca',d=dote(id);
+  assert.ok(d,'Ashka conserva el primer escalón de Viento');
+  assert.equal(d.nombre,'Paso del vendaval');
+  assert.equal(d.efecto.parcial,true);
+  assert.deepEqual(d.efecto.ae,[['system.attributes.movement.walk',2,3]]);
+  assert.match(d.automatizacion,/Automática parcial/);
+  assert.match(d.automatizacion,/ataque de oportunidad.*mesa/);
+
+  // La rama Cuerpo puede conceder otro aumento caminando independiente; se excluye
+  // para aislar el efecto de sangre y comprobar que no se confunden sus procedencias.
+  const rangosSinBonoCuerpo={...Object.fromEntries(D.ramas.map(r=>[r.id,5])),cuerpo:0};
+  const a=actor(3,{linaje:'ashka',fuerza:'debil',dotes:[marca,id],rangos:rangosSinBonoCuerpo});
+  assert.ok(V.cumpleReqDote(a,d).ok,'Ashka, Débil, nivel 3 y Marca cumplen los requisitos');
+  assert.ok(V.dotesActivas(a).includes(id),'la automatización requiere que el beneficio esté activo');
+
+  a.system.attributes.movement.units='ft';
+  a.system.attributes.movement.walk=30;
+  const externo=new MockEffect({name:'Movimiento de otra fuente',changes:[
+    {key:'system.attributes.movement.walk',mode:2,value:'5'}
+  ],flags:{otraFuente:{origen:'objeto'}}},a);
+  a.effects.push(externo);
+
+  await V._prueba.asegurarRasgos(a);
+  const agregado=a.effects.find(e=>e.getFlag('ecos-frontera','verbe')?.dotesAE);
+  assert.ok(agregado,'el efecto pasivo se agrega a la hoja');
+  const cambio=agregado.changes.find(x=>x.key==='system.attributes.movement.walk');
+  assert.ok(cambio,'se aplica el aumento de velocidad caminando');
+  assert.equal(Number(cambio.mode),2,'se suma al movimiento existente, no lo sustituye');
+  assert.equal(String(cambio.value),'10','3 m se convierten a 10 ft en la ficha imperial');
+  assert.equal(agregado.changes.some(x=>/disengage|desenganch|opportunity/i.test(x.key)),false,
+    'no activa Desenganchado global ni automatiza la excepción por criatura');
+  assert.ok(a.effects.includes(externo),'el agregador no modifica efectos de movimiento ajenos');
+
+  V.estado(a).dotes=V.estado(a).dotes.filter(x=>x!==id);
+  await V._prueba.asegurarRasgos(a);
+  const restante=a.effects.find(e=>e.getFlag('ecos-frontera','verbe')?.dotesAE);
+  assert.ok(!restante||!restante.changes.some(x=>x.key==='system.attributes.movement.walk'),
+    'olvidar Paso del vendaval retira sus 3 m; el agregado se elimina si queda vacío');
+  assert.ok(a.effects.includes(externo),'la retirada conserva la velocidad concedida por otra fuente');
+
+  const ajena=actor(3,{linaje:'varro',fuerza:'plena',dotes:[marca,id],rangos:rangosSinBonoCuerpo});
+  assert.equal(V.dotesActivas(ajena).includes(id),false,'otra sangre no activa la dote');
+  await V._prueba.asegurarRasgos(ajena);
+  const efectoAjeno=ajena.effects.find(e=>e.getFlag('ecos-frontera','verbe')?.dotesAE);
+  assert.ok(!efectoAjeno||!efectoAjeno.changes.some(x=>x.key==='system.attributes.movement.walk'),
+    'otra sangre no recibe el aumento de Ashka');
+});
+
+test('Pulmón de marea concede nado dinámico igual a caminar y mantiene manual la respiración acuática',async()=>{
+  const id='legado-thalos-marca',d=dote(id);
+  assert.ok(d,'Thalos conserva Pulmón de marea');
+  assert.equal(d.nombre,'Pulmón de marea');
+  assert.equal(d.efecto.parcial,true);
+  assert.deepEqual(d.efecto.ae,[['system.attributes.movement.swim',5,'@attributes.movement.walk']]);
+  assert.match(d.automatizacion,/Automática parcial/);
+  assert.match(d.automatizacion,/Respirar bajo el agua sigue siendo una facultad manual/);
+
+  for(const linaje of ['thalos','fluyente']){
+    const a=actor(1,{linaje,fuerza:'rastro',dotes:[id]});
+    assert.equal(V.linajeDe(a)?.id,linaje,linaje+': el catálogo reconoce la raíz o el sublinaje');
+    assert.ok(V.cumpleReqDote(a,d).ok,linaje+': Rastro y nivel 1 cumplen la Marca');
+    assert.ok(V.dotesActivas(a).includes(id),linaje+': la Marca activa su pasivo');
+
+    const externo=new MockEffect({name:'Nado de otra fuente',changes:[
+      {key:'system.attributes.movement.swim',mode:5,value:'18'}
+    ],flags:{otraFuente:{origen:'objeto'}}},a);
+    a.effects.push(externo);
+
+    await V._prueba.asegurarRasgos(a);
+    const agregado=a.effects.find(e=>e.getFlag('ecos-frontera','verbe')?.dotesAE);
+    assert.ok(agregado,linaje+': el efecto heredado se agrega a la ficha');
+    const nado=agregado.changes.find(x=>x.key==='system.attributes.movement.swim');
+    assert.ok(nado,linaje+': la velocidad de nado está presente');
+    assert.equal(Number(nado.mode),5,'Upgrade no reduce una velocidad de nado superior');
+    assert.equal(nado.value,'@attributes.movement.walk','el nado sigue el movimiento caminando actual');
+    assert.ok(a.effects.includes(externo),'el agregador conserva la fuente externa de nado');
+
+    V.estado(a).linaje='ikkra';
+    await V._prueba.asegurarRasgos(a);
+    const restante=a.effects.find(e=>e.getFlag('ecos-frontera','verbe')?.dotesAE);
+    assert.ok(!restante||!restante.changes.some(x=>x.key==='system.attributes.movement.swim'),
+      'cambiar de sangre retira el nado hereditario; el agregado se elimina si queda vacío');
+    assert.ok(a.effects.includes(externo),'la retirada no elimina el nado de otra fuente');
+  }
+
+  const sinSangre=actor(1,{linaje:'thalos',fuerza:'ninguna',dotes:[id]});
+  assert.equal(V.dotesActivas(sinSangre).includes(id),false,'Sin sangre no activa Pulmón de marea');
+  const sangreAjena=actor(1,{linaje:'ikkra',fuerza:'plena',dotes:[id]});
+  assert.equal(V.dotesActivas(sangreAjena).includes(id),false,'otra sangre no recibe Pulmón de marea');
+});
