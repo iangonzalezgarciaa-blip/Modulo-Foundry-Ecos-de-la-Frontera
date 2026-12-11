@@ -60,3 +60,61 @@ test('3.31 · los desplegables nuevos se explican y avisan si la familia no es d
   for (const k of ['car', 'etapa', 'linaje', 'familia', 'fuerza', 'principal', 'reservaModo']) assert.ok(AYUDA_CAMPO[k]);
   assert.ok(Object.keys(AYUDA_SECCION).length >= 12);
 });
+
+
+test('Varro: sus 11 dones respetan sangre, fuerza, niveles, cadena de rama y concesión del DM', () => {
+  const dones = D.dotes.filter(d => d.cat === 'legado-varro').sort((a,b) => a.id.localeCompare(b.id));
+  assert.equal(dones.length, 11, 'Marca + nueve escalones + Destino');
+  const porId = id => dones.find(d => d.id === id);
+  const marca = porId('legado-varro-marca');
+  assert.equal(marca.trazos, 1);
+  assert.equal(marca.requisitos.nivel, 1);
+  assert.equal(marca.requisitos.fuerzaMin, 'rastro');
+  assert.deepEqual(marca.requisitos.linajes, ['varro']);
+  assert.equal(requisitoDote(marca.requisitos, {nivel:1,estado:{linaje:'varro',fuerza:'rastro',dotes:[]}}).ok, true);
+  assert.equal(requisitoDote(marca.requisitos, {nivel:1,estado:{linaje:'kg-kaguya',fuerza:'plena',dotes:[]}}).ok, false,
+    'Shikotsumyaku se relaciona con Varro, pero no recibe automáticamente el legado divino de Varro');
+
+  for (const rama of [1,2,3]) {
+    const anteriores = ['legado-varro-marca'];
+    for (const [escalon,nivel,fuerza,trazos] of [[1,3,'debil',2],[2,7,'media',3],[3,13,'plena',4]]) {
+      const id = `legado-varro-${rama}-${escalon}`;
+      const d = porId(id);
+      assert.ok(d, id + ': dote presente');
+      assert.equal(d.trazos, trazos, id + ': coste en Trazos');
+      assert.equal(d.requisitos.nivel, nivel, id + ': nivel');
+      assert.equal(d.requisitos.fuerzaMin, fuerza, id + ': fuerza mínima');
+      assert.deepEqual(d.requisitos.linajes, ['varro'], id + ': linaje exacto');
+      assert.deepEqual(d.requisitos.dotes, [anteriores.at(-1)], id + ': prerequisito de la misma rama');
+      const contexto = {nivel,estado:{linaje:'varro',fuerza,dotes:[...anteriores]}};
+      const acceso = requisitoDote(d.requisitos,contexto);
+      assert.equal(acceso.ok,true,id + ': se puede obtener al cumplir todos los requisitos');
+      assert.equal(acceso.pideDM,true,id + ': requiere concesión del DM');
+      assert.equal(requisitoDote(d.requisitos,{...contexto,estado:{...contexto.estado,linaje:'kg-kaguya'}}).ok,false,
+        id + ': no se desbloquea solo por Shikotsumyaku');
+      if (fuerza !== 'debil') {
+        const fuerzaInsuficiente = fuerza === 'media' ? 'debil' : 'media';
+        assert.equal(requisitoDote(d.requisitos,{...contexto,estado:{...contexto.estado,fuerza:fuerzaInsuficiente}}).ok,false,
+          id + ': bloquea una fuerza inferior');
+      }
+      assert.equal(requisitoDote(d.requisitos,{...contexto,estado:{...contexto.estado,dotes:anteriores.slice(0,-1)}}).ok,false,
+        id + ': bloquea saltarse el escalón anterior');
+      assert.match(d.automatizacion,/Beneficio de mesa/i,id + ': no se presenta falsamente como automatización');
+      assert.match(d.automatizacion,/DM/i,id + ': la concesión manual queda explícita');
+      anteriores.push(id);
+    }
+  }
+
+  const destino = porId('legado-varro-destino');
+  assert.equal(destino.trazos,6);
+  assert.equal(destino.requisitos.nivel,17);
+  assert.equal(destino.requisitos.fuerzaMin,'plena');
+  assert.deepEqual(destino.requisitos.algunaDote,['legado-varro-1-3','legado-varro-2-3','legado-varro-3-3']);
+  const completa = {nivel:17,estado:{linaje:'varro',fuerza:'plena',dotes:['legado-varro-marca','legado-varro-2-1','legado-varro-2-2','legado-varro-2-3']}};
+  assert.equal(requisitoDote(destino.requisitos,completa).ok,true,'un último escalón de cualquiera de las tres ramas abre el Destino');
+  assert.equal(requisitoDote(destino.requisitos,{...completa,estado:{...completa.estado,dotes:['legado-varro-marca']}}).ok,false,'sin un final de rama no abre el Destino');
+  assert.equal(requisitoDote(destino.requisitos,{...completa,nivel:16}).ok,false,'antes de nivel 17 no abre el Destino');
+  assert.equal(requisitoDote(destino.requisitos,{...completa,estado:{...completa.estado,fuerza:'media'}}).ok,false,'requiere sangre Plena');
+  assert.equal(requisitoDote(destino.requisitos,completa).pideDM,true,'el DM concede el Destino');
+  assert.match(destino.automatizacion,/Beneficio de mesa/i);
+});
