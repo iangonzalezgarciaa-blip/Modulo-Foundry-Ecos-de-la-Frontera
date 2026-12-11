@@ -187,3 +187,29 @@ test("Interponerse evita que un token grande se superponga al atacante", async (
     grid, tokens: [], movimiento: 30
   }), null);
 });
+
+
+test("Interponerse permite a un token Grande ocupar el lado libre sin solapar al atacante", async () => {
+  const grid = {
+    size: 100, sizeX: 100, sizeY: 100, distance: 5,
+    getOffset: () => ({ i: 0, j: 0 }),
+    getAdjacentOffsets: () => [{ i: 1, j: 0 }],
+    getCenterPoint: offset => ({ x: 150 + offset.i * 100, y: 50 + offset.j * 100 }),
+    getTopLeftPoint: offset => ({ x: 100 + offset.i * 100, y: offset.j * 100 })
+  };
+  const amenaza = { x: 0, y: 0, width: 1, height: 1, uuid: "amenaza-grande-test" };
+  const tokenDoc = { x: -200, y: 0, width: 2, height: 2, uuid: "guardián-grande", elevation: 0 };
+  const ruta = [{ x: -200, y: 0, elevation: 0 }, { x: 100, y: 0, elevation: 0 }];
+  const placeable = {
+    document: tokenDoc,
+    findMovementPath: () => ({ promise: Promise.resolve(ruta) }),
+    measureMovementPath: () => ({ cost: 15, distance: 15 })
+  };
+  const posicion = await buscarPosicionInterponerse(tokenDoc, amenaza, {
+    grid, tokens: [placeable], movimiento: 20, token: placeable
+  });
+  assert.ok(posicion);
+  assert.equal(posicion.x, 100);
+  assert.equal(posicion.y, 0);
+  assert.equal(posicion.coste, 15);
+});
