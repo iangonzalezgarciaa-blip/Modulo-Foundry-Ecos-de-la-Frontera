@@ -1,8 +1,8 @@
 # Auditoría de técnicas · Rango Novato · Bloque 4 (31–40)
 
 **Base:** rama de auditoría sobre el `main` posterior a PR #56.  
-**Cobertura del rango:** 245 técnicas Novato (grados 0–1).  
-**Alcance:** fichas 31–40 del orden del catálogo. Este documento no certifica las 245 técnicas completas.
+**Cobertura del rango:** 241 técnicas Novato (grados 0–1).  
+**Alcance:** fichas 31–40 del orden del catálogo. Este documento no certifica las 241 técnicas completas.
 
 ## Criterio
 
