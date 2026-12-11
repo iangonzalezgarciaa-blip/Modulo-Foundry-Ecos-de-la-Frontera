@@ -30,6 +30,18 @@ export function limiteImpresionGrupo(actor) {
   return rango >= 2 ? 20 : 10;
 }
 
+/** Selección segura para Influir: sin la dote solo conserva el primer objetivo; con ella valida el máximo. */
+export function planObjetivosImpresionGrupo(actor, tokens = []) {
+  const seleccionados = [...(tokens ?? [])].filter(token => token?.actor && token.actor !== actor);
+  const limite = limiteImpresionGrupo(actor);
+  if (!seleccionados.length) return { ok: false, motivo: "sin_objetivos", limite, objetivos: [] };
+  if (limite > 0 && seleccionados.length > limite) {
+    return { ok: false, motivo: "supera_limite", limite, objetivos: [] };
+  }
+  const usaGrupo = limite > 0 && seleccionados.length > 1;
+  return { ok: true, limite, usaGrupo, objetivos: usaGrupo ? seleccionados : [seleccionados[0]] };
+}
+
 /** La dote solo habilita Nature en lugar de Medicine si Naturaleza está entrenada. */
 export function puedeUsarMedicinaNatural(actor) {
   return tieneDotePF2e(actor, ID_MEDICINA_NATURAL_PF2E)
