@@ -194,7 +194,9 @@ export async function resolverPedido(msg, grado = null, total = null, natural = 
   if (p.tipo === "exposicion") {
     if (actual) {
       const n = etapaRepetida(actual.etapa, gradoFinal, actual.max);
-      if (n !== actual.etapa) await ponerEtapa(actor, actual, n, { motivo: "otra dosis" });
+      const limpio = { ...actual, tratamiento: null };
+      if (n !== actual.etapa) await ponerEtapa(actor, limpio, n, { motivo: "otra dosis" });
+      else if (ef) await ef.update({ [`flags.${MOD}.veneno.tratamiento`]: null });
       return;
     }
     const n = etapaInicial(gradoFinal);
@@ -521,7 +523,8 @@ if (globalThis.Hooks) {
         dialogoTratarVeneno(actor).catch(err => console.error(`${MOD} | tratar veneno`, err));
       });
       b.addEventListener("pointerdown", ev => ev.stopPropagation());
-      cab.querySelector('[data-action="close"], .close, [data-action="toggleControls"]')?.before(b) ?? cab.append(b);
+      const antes = cab.querySelector('[data-action="close"], .close, [data-action="toggleControls"]');
+      if (antes) antes.before(b); else cab.append(b);
     } catch (error) { console.warn(`${MOD} | botón tratar veneno`, error); }
   };
   Hooks.on("renderActorSheetV2", botonTratar);
