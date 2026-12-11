@@ -129,4 +129,18 @@ El tratamiento de venenos del feat se resuelve con éxito/fallo de D&D, sin mejo
 
 El catálogo está versionado en `data/dotes-dnd5e-originales.json`, dentro del repositorio y del paquete del módulo. Foundry debe leer este archivo incluido en el módulo; no se debe pedir al DM que exporte, coloque o suba JSON desde su carpeta local. GitHub Actions valida esquema, identificadores, requisitos, acciones y términos prohibidos. La publicación de una nueva versión en `main` activa el Release de GitHub y el actualizador nativo de Foundry.
 
-Cada etapa se considera lista solo cuando sus feats, integración en la hoja, pruebas y paquete pasan CI. Las etapas 1, 2 y 3 cubren 64 diseños originales; la revisión del inventario completo de feats continúa por etapas.
+Cada etapa se considera lista solo cuando sus feats, integración en la hoja, pruebas y paquete pasan CI. Las etapas 1, 2, 3 y 4 cubren 65 diseños originales; la revisión del inventario completo de feats continúa por etapas.
+
+
+## Etapa 4 · medicina e integración social D&D
+
+El catálogo pasa a **65 dotes originales**. Esta etapa añade **Tratamiento coordinado**, una adaptación propia para el procedimiento diario de heridas de Ecos:
+
+- **Requisito:** Pericia en Medicina.
+- **Efecto:** en el Santuario, una única prueba de Sabiduría (Medicina) puede tratar hasta dos PJ elegibles; el resultado se compara por separado con la CD de cada uno.
+- **Límites:** cada paciente conserva su intento diario y sus estados/progreso. No se aplica a enfermedades, venenos, estabilización, magia ni al uso de Naturaleza mediante Herbolaria de campaña.
+- **Compatibilidad:** el antiguo Item Médico de sala se sigue reconociendo temporalmente, pero las fichas nuevas deben usar Tratamiento coordinado. D&D no tiene un grado adicional por encima de Pericia/Expertise, por lo que no se trasladan los topes fuente de cuatro u ocho objetivos.
+
+**Integración de Impresión colectiva:** la dote D&D original existente queda conectada al botón Influir. Su límite es el bonificador de competencia más el modificador de Carisma (mínimo 1), exige Persuasión y 10 minutos de conversación con todos los objetivos, y se recupera con Descanso Largo. Los Items PF2e heredados mantienen por separado su compatibilidad temporal de 10/20 objetivos; no se usa esa progresión en las fichas nuevas.
+
+La validación automatizada cubre la fórmula, los requisitos, la categoría, el ID persistente y los límites por habilidad. La interfaz de tratamiento e influencia sigue necesitando un playtest en un mundo Foundry real, especialmente con dos clientes y varias fichas seleccionadas.
