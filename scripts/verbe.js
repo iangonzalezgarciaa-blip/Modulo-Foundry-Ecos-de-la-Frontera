@@ -777,6 +777,8 @@ export function trazos(actor) {
 /** Ramas que piden algo para tener siquiera el Novato. */
 export function ramaAbierta(actor, rama) {
   const e = estado(actor) ?? {};
+  // El talento 0 bloquea el desarrollo incluso si la rama ya tenía acceso o rango.
+  if (talentoDe(e.talentos, rama) === 0) return false;
   if ((e.abiertas ?? []).includes(rama)) return true;
   if (rama === "pulso") return doteCumpleRequisitosSinRamas(actor, "control-fino");
   if (rama === "mirada") return Object.values(e.miradas ?? {}).some(v => Number(v) > 0);
@@ -1005,11 +1007,11 @@ export function requisitos(actor, tec) {
   const e = estado(actor);
   if (!e?.despierto) return { ok: false, motivo: "No despertó." };
   if (conoce(actor, tec.id)) return { ok: false, motivo: "Ya la sabe." };
-  if (e.estudios?.[tec.id]) return { ok: false, estudio: true, motivo: "La está estudiando: practica un día más desde Aprender." };
   const etapa = permisoEtapa(e, { rama: tec.rama, grado: Number(tec.g) || 0, ramasDeTecnicas: itemsTecnica(actor).map(i => i.getFlag(MOD, F)?.rama) });
   if (!etapa.ok) return etapa;
   const talentoRama = talentoDe(e.talentos, tec.rama);
   if (talentoRama === 0) return { ok: false, motivo: `Tu talento innato en ${nombreRama(tec.rama)} es 0/20: no puedes aprender nuevas técnicas ni progresar en esta rama.` };
+  if (e.estudios?.[tec.id]) return { ok: false, estudio: true, motivo: "La está estudiando: practica un día más desde Aprender." };
   const acceso = accesoShinobi(tec.item?.flags?.[MOD]?.[F] ?? tec, contextoShinobi(actor), false);
   if (!acceso.ok) return acceso;
   const obtencion=accesoObtencion(tec.item.flags[MOD][F],{nivel:nivelDe(actor),dotes:dotesActivas(actor)});
@@ -2870,6 +2872,9 @@ async function terminarEstudio(actor, id, nota = "") {
   const e = estado(actor), est = e.estudios?.[id];
   const tec = tecnicaPorId(id, actor);
   if (!est || !tec) return false;
+  if (talentoDe(e.talentos, tec.rama) === 0) {
+    return rechazar(`Tu talento innato en ${nombreRama(tec.rama)} es 0/20: no puedes completar este estudio.`, "warn");
+  }
   const data = datosItem(actor, tec);
   data.sort = (tec.g * 100000) + (itemsTecnica(actor).length * 10);
   await actor.createEmbeddedDocuments("Item", [data], { keepEmbeddedIds: true });
@@ -2883,6 +2888,9 @@ async function terminarEstudio(actor, id, nota = "") {
 export function practicarEstudio(actor, id, { modo = null } = {}) { return serializarActor(actor, async () => {
   const est = estudioDe(actor, id), tec = tecnicaPorId(id, actor);
   if (!est || !tec) return rechazar("No está estudiando esa técnica.", "warn");
+  if (talentoDe(estado(actor)?.talentos, tec.rama) === 0) {
+    return rechazar(`Tu talento innato en ${nombreRama(tec.rama)} es 0/20: no puedes continuar este estudio.`, "warn");
+  }
   const dia = diaMundo();
   if (est.ultimoDia === dia) return rechazar("Hoy ya practicó esta técnica: mañana (en el calendario del mundo) puede seguir.", "warn");
   // 3.65 (regla del autor): se aprende con Control, con Sabiduría por instinto o, con guía, con la característica elegida.
@@ -3869,6 +3877,9 @@ export async function ajustar(actor, campo, valor, clave = null) {
       ordenRamas: [valor, ...(e.ordenRamas ?? []).filter(x => x !== valor)], historial: nota(`rama principal ${nombreRama(valor)}`) });
   } else if (campo === "rango") {
     const n = Math.clamp(Number(valor) || 0, 0, ultimoRango());
+    if (n > rangoDe(actor, clave) && talentoDe(e.talentos, clave) === 0) {
+      return rechazar(`Su talento innato en ${nombreRama(clave)} es 0/20: no puede progresar en esta rama.`, "warn");
+    }
     const orden = (e.ordenRamas ?? []).filter(x => x !== clave);
     await guardar(actor, { rangos: { [clave]: n }, ordenRamas: (n > 0 || e.principal === clave) ? [...orden, clave] : orden, historial: nota(`${nombreRama(clave)} ${nombreRango(n)}`) });
   } else if (campo === "afinidad") await guardar(actor, { afinidad: { [clave]: Math.clamp(Number(valor) || 1, 1, 3) }, historial: nota(`afinidad ${NATS[clave]} ${valor}`) });
