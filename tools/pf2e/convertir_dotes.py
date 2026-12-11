@@ -478,6 +478,7 @@ def dote(d, es, ya_dnd):
             'id': d['_id'], 'nombre': nombre, 'tipo': 'dote', 'categoria': cat, 'nivel': nivel,
             'clase': clase, 'ascendencia': asc, 'req': req, 'rasgos': sorted(rasgos),
             'rareza': (s.get('traits') or {}).get('rarity') or 'common',
+            'accionEcos': accion_ecos,
             'adaptacion': adaptacion, 'licencia': pub.get('license') or ''
         }}}
     }
