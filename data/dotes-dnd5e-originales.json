@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 5,
+  "version": 6,
   "sistema": "dnd5e",
   "titulo": "Dotes originales para D&D 5.ª edición",
-  "etapa": 5,
+  "etapa": 6,
   "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego.",
   "dotes": [
     {
@@ -126,10 +126,12 @@
     {
       "id": "susurros-de-la-hojarasca",
       "nombre": "Susurros de la hojarasca",
-      "categoria": "skill",
+      "categoria": "class",
       "nivel": 1,
       "rareza": "common",
-      "clase": [],
+      "clase": [
+        "druid"
+      ],
       "ascendencia": [],
       "req": {
         "pericias": [
@@ -4018,6 +4020,139 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "tratamiento-coordinado",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ascenso-experto",
+      "nombre": "Ascenso experto",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ath",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "str": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Fuerza 13, Pericia en Atletismo y la dote Escalada fluida.",
+      "prerrequisitosDotes": [
+        "escalada-fluida"
+      ],
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "velocidad-trepar",
+        "velocidad": "igual-a-velocidad-caminando",
+        "condiciones": [
+          "al menos una mano libre",
+          "no llevar armadura pesada"
+        ],
+        "excepciones": [
+          "superficies lisas sin agarres",
+          "superficies inestables o resbaladizas"
+        ]
+      },
+      "descripcion": "<p>Has perfeccionado la técnica para ascender por superficies naturales con rapidez. Mientras tengas al menos una mano libre y no lleves armadura pesada, tu velocidad de trepar concedida por Escalada fluida es igual a tu velocidad caminando, en lugar de la mitad.</p><p>Sigues necesitando agarres o salientes adecuados. Esta dote no permite trepar por superficies lisas sin puntos de apoyo, no evita las pruebas de Atletismo que exija una superficie inestable o resbaladiza y no reduce el daño por caída.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000068",
+        "name": "Ascenso experto",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has perfeccionado la técnica para ascender por superficies naturales con rapidez. Mientras tengas al menos una mano libre y no lleves armadura pesada, tu velocidad de trepar concedida por Escalada fluida es igual a tu velocidad caminando, en lugar de la mitad.</p><p>Sigues necesitando agarres o salientes adecuados. Esta dote no permite trepar por superficies lisas sin puntos de apoyo, no evita las pruebas de Atletismo que exija una superficie inestable o resbaladiza y no reduce el daño por caída.</p>"
+          },
+          "requirements": "Fuerza 13, Pericia en Atletismo y la dote Escalada fluida.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "ascenso-experto",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "salto-de-potencia",
+      "nombre": "Salto de potencia",
+      "categoria": "skill",
+      "nivel": 7,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ath",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "str": 15
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Fuerza 15, Pericia en Atletismo y la dote Salto medido.",
+      "prerrequisitosDotes": [
+        "salto-medido"
+      ],
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "ampliacion-salto",
+        "impulsoMinimo": 10,
+        "bonoHorizontalPies": 10,
+        "bonoVerticalPies": 5,
+        "limite": "movimiento restante del turno; no concede movimiento adicional"
+      },
+      "descripcion": "<p>Has llevado tu impulso físico más allá de los saltos ordinarios. Si te desplazas al menos 10 pies inmediatamente antes de un salto largo, aumenta en 10 pies la distancia horizontal que puedes cubrir. Tu salto alto aumenta en 5 pies cuando tomas también una carrera de 10 pies.</p><p>Debes tener Fuerza 15, Pericia en Atletismo y la dote Salto medido. La distancia que recorras durante el salto sigue contando contra tu movimiento disponible en el turno; esta dote no concede movimiento adicional, no elimina una prueba que exija el terreno y no permite superar obstáculos que no puedas franquear físicamente.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000067",
+        "name": "Salto de potencia",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has llevado tu impulso físico más allá de los saltos ordinarios. Si te desplazas al menos 10 pies inmediatamente antes de un salto largo, aumenta en 10 pies la distancia horizontal que puedes cubrir. Tu salto alto aumenta en 5 pies cuando tomas también una carrera de 10 pies.</p><p>Debes tener Fuerza 15, Pericia en Atletismo y la dote Salto medido. La distancia que recorras durante el salto sigue contando contra tu movimiento disponible en el turno; esta dote no concede movimiento adicional, no elimina una prueba que exija el terreno y no permite superar obstáculos que no puedas franquear físicamente.</p>"
+          },
+          "requirements": "Fuerza 15, Pericia en Atletismo y la dote Salto medido.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "salto-de-potencia",
               "version": 1
             }
           }
