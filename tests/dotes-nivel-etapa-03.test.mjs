@@ -64,13 +64,13 @@ const kit = () => ({
   system: { identifier: "healers-kit", uses: { max: 10, value: 5, spent: 5 }, quantity: 1 }
 });
 
-test("la etapa 16 conserva los treinta feats de la etapa 3 y suma 79 dotes originales D&D", () => {
+test("la etapa 17 conserva los treinta feats de la etapa 3 y suma 80 dotes originales D&D", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 16);
-  assert.equal(catalog.etapa, 16);
-  assert.equal(catalog.dotes.length, 79);
+  assert.equal(catalog.version, 17);
+  assert.equal(catalog.etapa, 17);
+  assert.equal(catalog.dotes.length, 80);
   assert.equal(idsEtapa3.length, 30);
-  assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, 79);
+  assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, 80);
   for (const id of idsEtapa3) {
     const feat = porId(id);
     assert.ok(feat, id);
@@ -297,4 +297,24 @@ test("Mentira cautivadora se ofrece en habilidad nivel 1 con Carisma y Engaño",
   assert.equal(evaluarDote(feat, { cat: "skill", nivel: 1 }, sinCarisma).ok, false);
 
   assert.equal(evaluarDote(feat, { cat: "general", nivel: 1 }, contexto).fuera, true);
+});
+
+test("Planificación previsora requiere Investigación, Inteligencia 13, nivel 4 y categoría general", () => {
+  const feat = porId("planificacion-previsora");
+  const contexto = contextoDe(actorBase());
+  assert.equal(evaluarDote(feat, { cat: "general", nivel: 4 }, contexto).ok, true);
+
+  const sinInvestigacion = contextoDe(actorBase());
+  sinInvestigacion.pericias.inv = 0;
+  assert.equal(evaluarDote(feat, { cat: "general", nivel: 4 }, sinInvestigacion).ok, false);
+
+  const sinInteligencia = contextoDe(actorBase());
+  sinInteligencia.car.int = 12;
+  assert.equal(evaluarDote(feat, { cat: "general", nivel: 4 }, sinInteligencia).ok, false);
+
+  const antesDeNivel = contextoDe(actorBase());
+  antesDeNivel.nivel = 3;
+  assert.equal(evaluarDote(feat, { cat: "general", nivel: 3 }, antesDeNivel).ok, false);
+
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 4 }, contexto).fuera, true);
 });
