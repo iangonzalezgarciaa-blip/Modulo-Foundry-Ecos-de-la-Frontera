@@ -616,7 +616,9 @@ export function actorPuedeAtacar(actor) {
 function htmlAtaqueUnidad(unidad, objetivo, resultados, { modo = "individual", resumen = "" } = {}) {
   const filas = resultados.map(r => {
     let detalles = [];
-    if (r.salvacion !== undefined) {
+    if (r.sinTirada) {
+      detalles.push(r.detalle ?? "La reacción protegió al objetivo antes de resolver.");
+    } else if (r.salvacion !== undefined) {
       detalles.push("salvación " + String(r.salvacion) + " contra CD " + String(r.dc) + ": " + (r.salvado ? "éxito" : "fallo"));
     } else {
       const contra = r.ca === null ? "contra cobertura total" : "contra CA " + r.ca;
@@ -837,25 +839,60 @@ export async function ataqueColectivo(id) {
     if (modo === "individual") {
       // Secuencia real: tirada → ventana(s) de reacción/choque → daño → siguiente atacante.
       await ejecutarEnSecuencia(tiradores, async t => {
-        const ataque = await t.activity.rollAttack(
-          { event: null }, { configure: false },
-          { create: true, data: {
-            system: { origin: t.mensajeUso.id }, whisper,
-            flags: { [MOD]: { ataqueColectivoInterno: operacion } }
-          } }
-        );
-        const roll = Array.isArray(ataque) ? ataque[0] : ataque;
-        if (!roll) {
+        try {
+          const ataque = await t.activity.rollAttack(
+            { event: null }, { configure: false },
+            { create: true, data: {
+              system: { origin: t.mensajeUso.id }, whisper,
+              flags: { [MOD]: { ataqueColectivoInterno: operacion } }
+            } }
+          );
+          const roll = Array.isArray(ataque) ? ataque[0] : ataque;
+          t.inventarioConsumido = cambiosInventario(t.actor, t.inventarioAntes);
+          if (!roll) {
+            await devolverConsumo(t);
+            return;
+          }
+          let resolucion = { roll, targets: [objetivoPrincipal] };
+          if (typeof verbeApi?.resolverAtaqueEscuadra === "function") {
+            resolucion = await verbeApi.resolverAtaqueEscuadra({
+              activity: t.activity, roll, token: t.token, targets: [objetivoPrincipal], area: false
+            });
+          }
+          const rollFinal = resolucion?.roll ?? roll;
+          const targetFinal = resolucion?.targets?.[0] ?? null;
+          if (!targetFinal?.actor) {
+            resultados.push({ nombre: t.token?.name ?? t.actor.name, sinTirada: true,
+              detalle: "Ataque detenido o desviado por una reacción." });
+            participantesFinales.push(t);
+            return;
+          }
+          const natural = naturalDe(rollFinal);
+          const ca = Number(targetFinal.actor.system?.attributes?.ac?.value);
+          const acierto = resolverImpactoAtaque({
+            total: Number(rollFinal.total) || 0, natural,
+            ca: Number.isFinite(ca) ? ca : null,
+            coberturaTotal: !!targetFinal.actor.statuses?.has?.("coverTotal")
+          });
+          let aplicado = { dano: 0, efectos: [] };
+          if (acierto.impacta) {
+            const tiradasDano = t.activity.damage?.parts?.length
+              ? await t.activity.rollDamage({ isCritical: acierto.critico }, { configure: false }, { create: false })
+              : null;
+            aplicado = await registrarDano(targetFinal, descripcionesDano(tiradasDano), t.activity, false, 1);
+          }
+          resultados.push({
+            nombre: t.token?.name ?? t.actor.name, total: Number(rollFinal.total) || 0, natural,
+            ca: acierto.ca, impacta: acierto.impacta, critico: acierto.critico,
+            dano: aplicado.dano, pgAntes: aplicado.pgAntes, pgDespues: aplicado.pgDespues, efectos: aplicado.efectos
+          });
+          participantesFinales.push(t);
+        } catch (err) {
           t.inventarioConsumido = cambiosInventario(t.actor, t.inventarioAntes);
           await devolverConsumo(t);
-          return;
+          console.warn(MOD + " | ataque individual de escuadra", err);
         }
-        t.inventarioConsumido = cambiosInventario(t.actor, t.inventarioAntes);
-        let resolucion = { roll, targets: [objetivoPrincipal] };
-        if (typeof verbeApi?.resolverAtaqueEscuadra === "function") {
-          resolucion = await verbeApi.resolverAtaqueEscuadra({
-            activity: t.activity, roll, token: t.token, targets: [objetivoPrincipal], area: false
-          });
+      });
         }
         const rollFinal = resolucion?.roll ?? roll;
         const targetFinal = resolucion?.targets?.[0] ?? null;
@@ -897,8 +934,8 @@ export async function ataqueColectivo(id) {
         } }
       );
       const roll = Array.isArray(ataque) ? ataque[0] : ataque;
-      if (!roll) throw new Error("No se pudo resolver la tirada del líder.");
       lider.inventarioConsumido = cambiosInventario(lider.actor, inventario);
+      if (!roll) throw new Error("No se pudo resolver la tirada del líder.");
       if (bono > 0) roll._total = (Number(roll.total) || 0) + bono;
       let resolucion = { roll, targets: [objetivoPrincipal] };
       if (typeof verbeApi?.resolverAtaqueEscuadra === "function") {
@@ -910,8 +947,8 @@ export async function ataqueColectivo(id) {
       const targetFinal = resolucion?.targets?.[0] ?? null;
       const natural = naturalDe(rollFinal);
       if (!targetFinal?.actor) {
-        resultados.push({ nombre: "Ataque combinado", total: rollFinal.total, natural, ca: null, impacta: false,
-          critico: false, dano: 0, detalle: "La técnica fue interceptada antes del impacto." });
+        resultados.push({ nombre: "Ataque combinado", sinTirada: true,
+          detalle: "La técnica fue interceptada antes del impacto." });
       } else {
         const ca = Number(targetFinal.actor.system?.attributes?.ac?.value);
         const acierto = resolverImpactoAtaque({
@@ -951,6 +988,11 @@ export async function ataqueColectivo(id) {
         });
       }
       const afectados = resolucion?.targets ?? objetivos;
+      const afectadosIds = new Set(afectados.map(tokenId));
+      for (const objetivo of objetivos.filter(t => !afectadosIds.has(tokenId(t)))) {
+        resultados.push({ nombre: objetivo.name ?? objetivo.actor?.name ?? "Objetivo", sinTirada: true,
+          detalle: "Protegido antes de realizar la salvación de área." });
+      }
       for (const objetivo of afectados) {
         const actorObjetivo = objetivo?.actor;
         if (!actorObjetivo) continue;
