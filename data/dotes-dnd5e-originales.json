@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 7,
+  "version": 8,
   "sistema": "dnd5e",
   "titulo": "Dotes originales para D&D 5.ª edición",
-  "etapa": 7,
+  "etapa": 8,
   "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego.",
   "dotes": [
     {
@@ -4277,6 +4277,76 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "lector-de-contratos",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "examen-forense",
+      "nombre": "Examen forense",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "med",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "wis": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Sabiduría 13 y competencia en Medicina.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "10 minutos",
+        "frecuencia": "una vez por cadáver"
+      },
+      "regla": {
+        "tipo": "examen-forense",
+        "prueba": "Sabiduría (Medicina)",
+        "cd": 15,
+        "duracion": "10 minutos",
+        "frecuencia": "una vez por cadáver",
+        "beneficio": "el DM comunica una pista física sobre una categoría amplia de lesión o causa posible; ventaja en la siguiente prueba de Medicina o Investigación relacionada con esa pista durante 1 hora",
+        "limites": [
+          "no identifica el arma, toxina o enfermedad exactos",
+          "no identifica al responsable ni la hora exacta de muerte",
+          "no detecta ni explica por sí sola causas mágicas",
+          "no se repite en el mismo cadáver sin nueva evidencia"
+        ]
+      },
+      "descripcion": "<p>Has estudiado cómo interpretar las señales físicas que deja una lesión o una muerte. Si dedicas 10 minutos a examinar un cadáver o restos suficientemente conservados, puedes realizar una prueba de Sabiduría (Medicina) CD 15.</p><p>Con un éxito, el DM te comunica una pista física relevante y una categoría amplia compatible con ella, como traumatismo, enfermedad, intoxicación, asfixia o exposición ambiental. Además, tienes ventaja en la siguiente prueba de Medicina o Inteligencia (Investigación) que realices para analizar esa misma pista durante la hora siguiente.</p><p>Solo puedes examinar una vez cada cadáver. Un cuerpo alterado, incompleto o deteriorado puede elevar la CD o impedir obtener información útil. La dote no identifica por sí sola el arma, veneno, enfermedad o responsable exactos; tampoco determina la hora exacta de muerte ni revela o explica causas mágicas sin evidencia adicional.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000071",
+        "name": "Examen forense",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has estudiado cómo interpretar las señales físicas que deja una lesión o una muerte. Si dedicas 10 minutos a examinar un cadáver o restos suficientemente conservados, puedes realizar una prueba de Sabiduría (Medicina) CD 15.</p><p>Con un éxito, el DM te comunica una pista física relevante y una categoría amplia compatible con ella, como traumatismo, enfermedad, intoxicación, asfixia o exposición ambiental. Además, tienes ventaja en la siguiente prueba de Medicina o Inteligencia (Investigación) que realices para analizar esa misma pista durante la hora siguiente.</p><p>Solo puedes examinar una vez cada cadáver. Un cuerpo alterado, incompleto o deteriorado puede elevar la CD o impedir obtener información útil. La dote no identifica por sí sola el arma, veneno, enfermedad o responsable exactos; tampoco determina la hora exacta de muerte ni revela o explica causas mágicas sin evidencia adicional.</p>"
+          },
+          "requirements": "Sabiduría 13 y competencia en Medicina.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "examen-forense",
               "version": 1
             }
           }

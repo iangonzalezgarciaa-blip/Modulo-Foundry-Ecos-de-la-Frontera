@@ -90,3 +90,13 @@ La CI automatiza las reglas puras, los límites y el empaquetado. Para Esquiva �
 - Una prueba por versión sin modificar del documento. No determina validez legal, no detecta automáticamente falsificaciones o mentiras y no revela condiciones mágicas ni contenido ausente del texto.
 
 Estas dos entradas se almacenan como feats originales D&D y no llevan al documento jugable el ID, nombre ni texto de la fuente externa.
+
+
+## Examen forense · adaptación de Forensic Acumen
+
+- Requiere Sabiduría 13 y competencia en Medicina.
+- Dedicas 10 minutos a examinar un cadáver o restos suficientemente conservados y haces una prueba de Sabiduría (Medicina) CD 15.
+- Con éxito, el DM comunica una pista física y una categoría amplia compatible (por ejemplo traumatismo, enfermedad, intoxicación, asfixia o exposición ambiental). La siguiente prueba de Medicina o Investigación relacionada con esa pista tiene ventaja durante una hora.
+- Solo puedes examinar una vez cada cadáver. Si los restos están alterados, incompletos o deteriorados, el DM puede elevar la CD o determinar que no hay datos útiles.
+- No identifica automáticamente armas, toxinas, enfermedades, responsables ni la hora exacta de muerte. No revela ni explica por sí sola causas mágicas.
+- No se mezcla con Diagnóstico metódico: ese feat examina síntomas de una criatura viva; Examen forense se limita a cadáveres y evidencias físicas posteriores a una lesión o muerte.

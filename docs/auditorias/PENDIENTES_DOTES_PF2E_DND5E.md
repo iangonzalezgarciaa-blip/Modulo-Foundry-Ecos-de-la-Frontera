@@ -158,3 +158,11 @@ La revisión completa sigue siendo individual: cada nuevo feat requiere adaptar 
 - **Profesional experto** queda pendiente porque depende de la economía de ingresos por tiempo libre del sistema de origen, que no debe importarse como una fórmula de oro de D&D sin un subsistema de campaña aprobado.
 
 Las nuevas entradas de la etapa 7 son diseños originales; el catálogo fuente sigue siendo material de investigación, no una lista de opciones aprobadas automáticamente.
+
+
+## Actualización de cobertura · etapa 8 · 12-12-2026
+
+- El catálogo jugable D&D pasa de **70 a 71** feats originales: se añade **Examen forense**, con Documento Foundry propio, requisitos estructurados y pruebas de selección.
+- La fuente investigada es Forensic Acumen. Su idea se adapta a Sabiduría (Medicina) CD 15, 10 minutos, una vez por cadáver; el beneficio queda limitado a una pista física y ventaja en una comprobación posterior de Medicina o Investigación relacionada.
+- No se traslada el bonificador tipado ni la escala de competencia maestra/legendaria de la fuente. No se identifica automáticamente arma, toxina, enfermedad, autor, hora exacta o causa mágica.
+- Examen forense no duplica Diagnóstico metódico: uno examina cadáveres y restos; el otro evalúa síntomas de criaturas vivas.

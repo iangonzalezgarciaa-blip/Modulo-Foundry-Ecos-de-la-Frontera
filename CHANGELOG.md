@@ -12,6 +12,7 @@
 - El catálogo original D&D pasa a 68 feats. Las 6.469 entradas del catálogo fuente PF2e siguen siendo material de investigación, no conversiones aprobadas.
 - **Catálogo D&D etapa 7:** se añaden Guardado discreto (ocultación de un objeto Diminuto ante observadores pasivos) y Lector de contratos (Investigación de acuerdos no mágicos); el catálogo pasa a 70 feats.
 - **Fichas heredadas:** el reconocedor añade los alias exactos «Group Impression» e «Impresión de grupo» para conservar el efecto antiguo aunque se hayan perdido las banderas del importador.
+- **Catálogo D&D etapa 8:** se añade Examen forense, una prueba de Medicina limitada a evidencia física, con una pista y ventaja en una comprobación posterior relacionada. El catálogo alcanza 71 feats.
 
 ## 3.92.71 — 2026-12-12
 
