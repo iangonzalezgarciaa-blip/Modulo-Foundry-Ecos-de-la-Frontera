@@ -319,3 +319,16 @@ El catálogo alcanza **81 feats originales D&D 5e**. Se incorpora **Aclimatació
 - **Límites:** no elimina la exposición, no concede resistencia ni inmunidad, no elimina los requisitos de agua o la desventaja por armadura media/pesada y no protege de daño de frío/fuego, agua helada, temperaturas mágicas ni otros peligros.
 
 La dote modifica únicamente las salvaciones contra el mismo tipo de temperatura extrema. No sustituye los requisitos de supervivencia ni las decisiones del DM sobre condiciones ambientales.
+
+
+## Etapa 19 · inspección de mercancía y negociación
+
+El catálogo alcanza **82 feats originales D&D 5e**. Se incorpora **Ojo crítico del comprador**, una dote de habilidad de nivel 4:
+
+- **Requisitos:** competencia en Investigación e Intimidación.
+- **Inspección:** una vez por Descanso Largo, dedicas 1 minuto a examinar una pieza de mercancía no mágica que un vendedor esté ofreciendo. Realizas Inteligencia (Investigación) CD 15.
+- **Éxito:** el DM indica si descubres un defecto real o una discrepancia relevante entre el estado del objeto y lo que afirma el vendedor, siempre que exista algo observable que pueda descubrirse mediante una inspección cuidadosa.
+- **Negociación:** si el hallazgo es relevante y el vendedor puede resolverlo, tienes ventaja en una prueba de Carisma (Intimidación) contra esa misma persona durante los siguientes 10 minutos para solicitar un ajuste razonable del precio, reparación o reemplazo.
+- **Límites:** no crea defectos, no garantiza descuento, venta o concesión, no fuerza al vendedor y no se aplica a servicios, objetos mágicos, mercancía que no puedas examinar o amenazas no relacionadas con la pieza inspeccionada.
+
+La resolución queda en manos del DM; no hay escáner de inventario, descuento automático ni cambio de precio en la tienda. Es distinta de **Lector de contratos** (revisar obligaciones y contradicciones en un documento) y de **Negociador sereno** (proponer una solicitud alternativa tras un rechazo): esta dote examina un artículo físico y respalda una negociación concreta sobre él.
