@@ -357,3 +357,27 @@ El catálogo alcanza **84 feats originales D&D 5e**. Se incorpora **Artista virt
 - **Límites:** la ventaja solo se aplica a esa especialidad; no concede competencia ni pericia, no mejora Persuasión o Engaño y no se aplica a pruebas de característica con herramientas que no se resuelvan como Interpretación.
 
 La dote adapta la idea general de especialización artística de *Virtuosic Performer* sin copiar los bonificadores circunstanciales escalados de PF2e. Se diferencia de **Intérprete acrobático**, que permite aplicar Acrobacias a actuaciones de proezas físicas, y de **Interpretación distractora**, que facilita que aliados atraviesen una zona entre público. La especialidad debe quedar anotada en la ficha; la dote no altera automáticamente la competencia del personaje.
+
+## Etapa 22 · supervivencia y desactivación de trampas
+
+El catálogo alcanza **86 feats originales D&D 5e**. Se incorporan dos dotes de habilidad, ambas con resolución manual y límites explícitos:
+
+### Conocedor del terreno
+- **Requisito:** competencia en Supervivencia; nivel de dote 1.
+- **Elección:** un terreno al obtenerla: acuático, ártico, desierto, bosque, montaña, llanura, pantano o subterráneo.
+- **Beneficio:** +1 al resultado de una prueba de Sabiduría (Supervivencia) cuando la tarea dependa directamente del terreno elegido.
+- **Límites:** no concede ventaja, no se aplica a otras habilidades o salvaciones y no cubre otros terrenos. Solo permite anotar una especialidad; no se acumulan varias elecciones de esta dote.
+
+La adaptación toma como idea la familiaridad con un entorno de *Terrain Expertise*, pero expresa el efecto como un +1 directo de D&D, sin importar el bonificador circunstancial PF2e. Se omite «cielo» de la selección: no es una categoría de terreno suficientemente definida para resolverla de manera uniforme en la mesa. El DM decide cuándo el entorno influye directamente en la prueba.
+
+### Instinto de desactivación
+- **Requisito:** Pericia con herramientas de ladrón; nivel de dote 2.
+- **Activación:** una prueba con esas herramientas para desactivar un mecanismo o una trampa no mágica falla y provoca directamente el peligro.
+- **Beneficio:** eliges +2 a la CA contra el ataque inicial o +2 a la primera tirada de salvación provocada por la activación.
+- **Límites:** solo cubre el primer efecto directamente desencadenado por ese fallo; no cubre ataques repetidos, fases posteriores de trampas complejas, efectos mágicos ni peligros ajenos al fallo.
+
+La equivalencia de «experto en Latrocinio» no se importa como rango PF2e; la adaptación exige Pericia D&D con herramientas de ladrón y el selector comprueba el valor real de la herramienta. La protección se adjudica en mesa cuando se conoce qué efecto activó el intento fallido. No es una reacción ni concede CA permanente.
+
+Ambas dotes son diseños nuevos basados en conceptos de terreno y precaución ante trampas; sus textos, nombres, requisitos y efectos jugables están escritos para D&D 5e, no copiados de la fuente.
+
+La automatización solo valida los requisitos de herramienta. El +1 contextual y la defensa frente a la trampa siguen siendo decisiones manuales del DM; no se altera de forma permanente la hoja ni la CA.

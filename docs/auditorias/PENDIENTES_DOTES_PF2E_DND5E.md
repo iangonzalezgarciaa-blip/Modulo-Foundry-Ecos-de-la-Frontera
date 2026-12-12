@@ -305,3 +305,15 @@ La auditoría textual global regenerada para 3.92.87 está archivada en `docs/AU
 - **Desactivación cautelosa / Wary Disarmament** y **Movimiento furtivo rápido / Swift Sneak** siguen pendientes: requieren resolver respectivamente las herramientas de ladrón y la economía de acción/movimiento con equivalentes D&D comprobables, no una traducción nominal.
 
 La fuente de investigación continúa en revisión individual. Esta etapa no certifica el catálogo completo de 6.469 dotes de PF2e.
+
+## Actualización de cobertura · etapa 22 · 12-12-2026
+
+- El catálogo jugable D&D pasa de **84 a 86** dotes; catálogo versión 22, etapa 22.
+- **Conocedor del terreno** adapta la familiaridad con un entorno: competencia en Supervivencia, elección de un terreno y +1 a una prueba de Sabiduría (Supervivencia) cuando la tarea dependa directamente de él. No concede ventaja ni permite repetir la elección.
+- **Instinto de desactivación** resuelve la defensa que faltaba tras fallar al desactivar una trampa: exige Pericia con herramientas de ladrón y permite elegir +2 a la CA contra el ataque inicial o +2 a la primera salvación del efecto directamente activado. La validación de requisitos lee la competencia de herramienta del personaje; el efecto se adjudica manualmente.
+- **Desactivación cautelosa / Wary Disarmament** queda cubierta por Instinto de desactivación; no se añade un segundo objeto con el mismo concepto.
+- **Movimiento furtivo rápido / Swift Sneak** continúa pendiente: la acción Hide de D&D no replica por sí sola el movimiento Sneak de PF2e ni sus alternativas de excavación, trepar, vuelo o nado. No se concede velocidad completa ni se cambia la acción de esconderse por traducción nominal.
+- **Forrajeador / Forager** no se duplica: Recolector eficiente ya cubre el aumento de recolección y el éxito automático PF2e no tiene un equivalente directo en los resultados binarios de D&D.
+- **Acechador del terreno / Terrain Stalker** no se duplica: Mimetismo del terreno ya regula ocultarse en un entorno elegido, con condiciones D&D de ocultación y cobertura.
+- **Escurrirse rápidamente / Quick Squeeze** queda pendiente de una revisión separada de las reglas de apretujarse de D&D; no se importan los 5 pies por ronda ni los grados de éxito PF2e.
+- La auditoría sigue siendo individual; esta etapa no certifica la adaptación completa de las 6.469 entradas de la fuente.

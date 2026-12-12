@@ -30,6 +30,7 @@ export const CLASE_ES = { barbarian: "Bárbaro", bard: "Bardo", paladin: "Palad�
 const NOMBRE_PERICIA = { acr: "Acrobacias", arc: "Arcanos", ath: "Atletismo", dec: "Engaño", per: "Persuasión", itm: "Intimidación", med: "Medicina",
   nat: "Naturaleza", prf: "Interpretación", rel: "Religión", his: "Historia", ste: "Sigilo", sur: "Supervivencia", slt: "Juego de manos",
   prc: "Percepción", ins: "Perspicacia", inv: "Investigación", ani: "Trato con animales", crafting: "herramientas de artesano" };
+const NOMBRE_HERRAMIENTA = { thief: "herramientas de ladrón" };
 const CAR_ES = { str: "Fuerza", dex: "Destreza", con: "Constitución", int: "Inteligencia", wis: "Sabiduría", cha: "Carisma" };
 const ARTE = new Set(["alchemist", "brewer", "calligrapher", "carpenter", "cartographer", "cobbler", "cook", "glassblower", "jeweler",
   "leatherworker", "mason", "painter", "potter", "smith", "tinker", "weaver", "woodcarver"]);
@@ -167,6 +168,14 @@ export function revisarRequisitos(req = {}, ctx = {}) {
     if (p.rango >= 3) dudas.push(`El rango ${p.rango === 3 ? "maestro" : "legendario"} de PF2e se adapta a Pericia de D&D; confirma esta equivalencia.`);
     if (p.aproximada) dudas.push(`La habilidad PF2e de esta dote se ha aproximado a ${NOMBRE_PERICIA[p.skill] ?? p.skill}; confirma la equivalencia.`);
   }
+  for (const h of req.herramientas ?? []) {
+    const id = String(h?.tool ?? "").trim();
+    const pide = h?.rango >= 2 ? 2 : 1;
+    const tiene = Number(ctx.herramientas?.[id] ?? 0) || 0;
+    const nombre = NOMBRE_HERRAMIENTA[id] ?? (id ? `herramientas de ${id}` : "herramienta sin identificar");
+    if (!id || tiene < pide) faltan.push(`${pide === 2 ? "pericia" : "competencia"} con ${nombre}`);
+    if (h?.rango >= 3) dudas.push(`El rango ${h.rango === 3 ? "maestro" : "legendario"} de PF2e se adapta a Pericia de D&D; confirma esta equivalencia.`);
+  }
   for (const objeto of req.objetos ?? []) {
     const id = String(objeto?.id ?? "").trim();
     const pide = Math.max(1, Number(objeto?.cargas ?? objeto?.cantidad ?? 1) || 1);
@@ -278,6 +287,8 @@ export function contextoDe(actor, { conocidas = new Map(), raras = false } = {})
   if (fl.dotesClase) clases[fl.dotesClase] = Math.max(clases[fl.dotesClase] ?? 0, nivel);
   const pericias = {};
   for (const [k, s] of Object.entries(sys.skills ?? {})) pericias[k] = Number(s?.value ?? s?.proficient ?? 0) || 0;
+  const herramientas = {};
+  for (const [k, t] of Object.entries(sys.tools ?? {})) herramientas[k] = Number(t?.value ?? t?.proficient ?? 0) || 0;
   let arte = 0;
   for (const [k, t] of Object.entries(sys.tools ?? {})) if (ARTE.has(k)) arte = Math.max(arte, Number(t?.value ?? 0) || 0);
   const objetos = inventarioRequisitos(items);
@@ -289,7 +300,7 @@ export function contextoDe(actor, { conocidas = new Map(), raras = false } = {})
     herencias: herencias.map(h => ({ versatil: h.versatil, nombre: h.nombre })), manual: fl.dotesAscendencia, nivel });
   const tomadas = new Set(items.flatMap(i => [i.flags?.[MOD]?.pf2e?.id, i.flags?.[MOD]?.doteOriginal?.id]).filter(Boolean));
   const dotesTomadas = new Set(items.flatMap(i => [i.flags?.[MOD]?.pf2e?.nombre, i.flags?.[MOD]?.doteOriginal?.id, i.flags?.babele?.originalName, i.name]).filter(Boolean).map(s => String(s).toLowerCase().trim()));
-  return { nivel, clases, pericias, arte, objetos, car, especiesCompatibles, ascendencias: especiesCompatibles,
+  return { nivel, clases, pericias, herramientas, arte, objetos, car, especiesCompatibles, ascendencias: especiesCompatibles,
     sinClase: !Object.keys(clases).some(c => c in CLASE_ES), sinEspecieCompatible: !especiesCompatibles.length,
     sinAscendencia: !especiesCompatibles.length, tomadas, dotesTomadas, conocidas, raras };
 }
