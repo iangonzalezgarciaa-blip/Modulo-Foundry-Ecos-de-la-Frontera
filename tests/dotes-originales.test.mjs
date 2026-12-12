@@ -4,11 +4,11 @@ import fs from "node:fs";
 
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-originales.json", import.meta.url), "utf8"));
 
-test("el catálogo acumulado contiene 66 feats D&D y documentos Foundry sincronizados", () => {
+test("el catálogo acumulado contiene 68 feats D&D y documentos Foundry sincronizados", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 5);
-  assert.equal(catalog.etapa, 5);
-  assert.equal(catalog.dotes.length, 66);
+  assert.equal(catalog.version, 6);
+  assert.equal(catalog.etapa, 6);
+  assert.equal(catalog.dotes.length, 68);
   const ids = catalog.dotes.map(feat => feat.id);
   const foundryIds = catalog.dotes.map(feat => feat.item._id);
   assert.equal(new Set(ids).size, ids.length);
@@ -102,4 +102,31 @@ test("Impresión colectiva D&D mantiene conversación de 10 minutos, PB + Carism
   assert.match(feat.regla.frecuencia, /Descanso Largo/);
   assert.match(feat.descripcion, /10 minutos/);
   assert.match(feat.descripcion, /compara el resultado por separado con la CD de cada criatura/);
+});
+
+
+test("Empatía vegetal se ofrece como dote de clase de Druida, no de habilidad ni ascendencia", () => {
+  const feat = catalog.dotes.find(item => item.id === "susurros-de-la-hojarasca");
+  assert.ok(feat);
+  assert.equal(feat.categoria, "class");
+  assert.deepEqual(feat.clase, ["druid"]);
+  assert.equal(feat.nivel, 1);
+  assert.deepEqual(feat.ascendencia, []);
+  assert.match(feat.requisitosTexto, /competencia en Naturaleza/i);
+});
+
+test("etapa 6 contiene diseños originales D&D con límites y prerrequisitos estructurados", () => {
+  const salto = catalog.dotes.find(item => item.id === "salto-de-potencia");
+  assert.ok(salto);
+  assert.equal(salto.categoria, "skill");
+  assert.equal(salto.nivel, 8);
+  assert.deepEqual(salto.prerrequisitosDotes, ["salto-medido"]);
+  assert.deepEqual(salto.req.pericias, [{ skill: "ath", rango: 2 }]);
+  assert.deepEqual(salto.req.car, { str: 15 });
+  assert.equal(salto.regla.bonoHorizontalPies, 10);
+  assert.equal(salto.regla.bonoVerticalPies, 5);
+  assert.match(salto.descripcion, /movimiento disponible en el turno/i);
+  assert.match(salto.descripcion, /no concede movimiento adicional/i);
+  assert.equal(salto.item.flags["ecos-frontera"].doteOriginal.id, "salto-de-potencia");
+  assert.equal(salto.item.system.description.value, salto.descripcion);
 });
