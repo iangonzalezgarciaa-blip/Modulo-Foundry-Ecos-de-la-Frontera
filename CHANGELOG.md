@@ -1,3 +1,9 @@
+## 3.92.88 — en preparación
+
+- **Artista virtuoso:** dote original de habilidad, nivel 1; exige competencia en Interpretación, permite anotar una especialidad artística y concede ventaja en una prueba de Interpretación relacionada una vez por Descanso Largo.
+- Catálogo original D&D pasa a 83 feats, versión 20, etapa 20. Se amplían pruebas de catálogo y selección de habilidad nivel 1.
+- Se registra que Merodeador subacuático ya está cubierto por Estilo de combate acuático; Desactivación cautelosa y Movimiento furtivo rápido quedan aplazadas hasta disponer de equivalencias D&D precisas.
+
 ## 3.92.87 — en preparación
 
 - **Ojo crítico del comprador:** nueva dote de habilidad D&D original, nivel 4. Investiga mercancía no mágica (CD 15) y, si hay un defecto observable real, obtiene ventaja en una única negociación de Intimidación contra el mismo vendedor. El DM decide si existe una concesión razonable; no hay descuentos automáticos.
