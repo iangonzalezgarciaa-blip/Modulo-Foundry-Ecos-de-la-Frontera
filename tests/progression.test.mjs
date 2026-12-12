@@ -493,6 +493,44 @@ test('Alas concede vuelo igual a la velocidad caminando dinámica sin reducir ot
 });
 
 
+test('Piel escamosa suma +1 a la CA para Vhaeros y Calor seco sin sustituir otras fuentes',async()=>{
+  const id='legado-vhaeros-1-1';
+  const d=dote(id);
+  assert.ok(d,'Vhaeros conserva Piel escamosa');
+  assert.equal(d.nombre,'Piel escamosa');
+  assert.deepEqual(d.efecto.ae,[['system.attributes.ac.bonus',2,1]],
+    'usa un modificador de CA aditivo, no una fórmula de CA natural');
+
+  for(const linaje of ['vhaeros','calorseco']){
+    const a=actor(3,{linaje,fuerza:'debil',dotes:['legado-vhaeros-marca',id]});
+    assert.equal(V.linajeDe(a)?.id,linaje,`${linaje}: el catálogo reconoce el linaje admitido`);
+    const permiso=V.cumpleReqDote(a,d);
+    assert.ok(permiso.ok,`${linaje}: cumple Marca, nivel 3, fuerza Débil y linaje: ${permiso.motivo??'sin motivo'}`);
+    assert.ok(V.dotesActivas(a).includes(id));
+    await V._prueba.asegurarRasgos(a);
+    let agregado=a.effects.find(e=>e.getFlag('ecos-frontera','verbe')?.dotesAE);
+    const ca=agregado?.changes.filter(c=>c.key==='system.attributes.ac.bonus')??[];
+    assert.ok(ca.some(c=>Number(c.mode)===2 && Number(c.value)===1),
+      'añade exactamente el +1 de Piel escamosa en modo aditivo');
+    assert.equal(ca.filter(c=>Number(c.mode)===2 && Number(c.value)===1).length,1,
+      'la bonificación no se duplica');
+
+    V.estado(a).linaje='ashka';
+    await V._prueba.asegurarRasgos(a);
+    agregado=a.effects.find(e=>e.getFlag('ecos-frontera','verbe')?.dotesAE);
+    assert.equal(agregado?.changes.some(c=>c.key==='system.attributes.ac.bonus' && Number(c.value)===1),false,
+      'retira el +1 al perder Vhaeros/Calor seco');
+  }
+
+  const sangreAjena=actor(3,{linaje:'ashka',fuerza:'plena',dotes:['legado-vhaeros-marca',id]});
+  assert.equal(V.dotesActivas(sangreAjena).includes(id),false,'una sangre ajena no activa Piel escamosa');
+  await V._prueba.asegurarRasgos(sangreAjena);
+  const ajeno=sangreAjena.effects.find(e=>e.getFlag('ecos-frontera','verbe')?.dotesAE);
+  assert.equal(ajeno?.changes.some(c=>c.key==='system.attributes.ac.bonus' && Number(c.value)===1),false,
+    'una sangre ajena no recibe el +1 CA de Vhaeros');
+});
+
+
 test('Paso del vendaval automatiza solo +3 m de velocidad y conserva manual su excepción de ataque de oportunidad',async()=>{
   const id='legado-ashka-1-1',marca='legado-ashka-marca',d=dote(id);
   assert.ok(d,'Ashka conserva el primer escalón de Viento');
