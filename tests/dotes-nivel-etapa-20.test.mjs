@@ -27,7 +27,7 @@ test("Lector de formaciones es una dote D&D sincronizada con nivel y requisitos 
   assert.deepEqual(feat.req.pericias, [{ skill: "his", rango: 1 }]);
   assert.deepEqual(feat.req.car, { int: 13 });
   assert.equal(feat.accion.tipo, "action");
-  assert.equal(feat.accion.duracion, "1 minuto");
+  assert.equal(feat.regla.duracionObservacion, "una acción");
   assert.equal(feat.item.type, "feat");
   assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
   assert.equal(feat.item.system.description.value, feat.descripcion);
