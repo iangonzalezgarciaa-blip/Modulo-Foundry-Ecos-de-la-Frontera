@@ -253,3 +253,14 @@ La etapa 15 no cierra la revisión global. Cada nueva adaptación sigue necesita
 - **Lenguaje de señas común / Common Sign Language** no se convierte en dote separada: el Player's Handbook 2024 ya la incluye entre los idiomas estándar que un personaje puede elegir. No se duplica una opción lingüística ya disponible por reglas D&D. Referencia: https://www.dndbeyond.com/sources/dnd/br-2024/creating-a-character
 
 La etapa 16 amplía la integración social, pero no declara terminada la revisión completa de las 6.469 entradas de investigación. Cada conversión sigue necesitando validar su efecto y sus límites.
+
+
+## Actualización de cobertura · etapas 17–18 · 12-12-2026
+
+- El catálogo D&D pasa de **79 a 81** dotes originales.
+- **Planificación previsora** permite preparar una unidad de equipo mundano de hasta 10 po que estuviera disponible en el último mercado visitado. El personaje paga el precio, respeta capacidad de carga y solo recupera el uso con otra oportunidad real de comprar. No crea equipo gratuito.
+- **Aclimatación de campaña** requiere Constitución 13 y Pericia en Supervivencia; tras una hora de exposición compartida, concede ventaja durante ocho horas en salvaciones de Constitución contra el mismo tipo de temperatura extrema no mágica.
+- Aclimatación no concede resistencia/inmunidad ni elimina agua potable, penalizaciones por armadura, exposición, daño ni peligros mágicos. La ventaja se aplica con las reglas normales de D&D y no acumula beneficios adicionales si el personaje ya supera automáticamente la salvación.
+- Ambas dotes tienen documentos Foundry originales y pruebas sobre categoría, nivel, requisitos, frecuencia, coste y límites. La resolución sigue siendo manual para el DM; no se añaden acciones automáticas ni cambios permanentes de ficha.
+
+La incorporación de estas dos ideas no certifica el inventario completo. Las 6.469 entradas fuente siguen siendo un universo de investigación; se adaptan solo ideas con equivalencia razonable en D&D 5e y sin duplicar beneficios ya presentes.
