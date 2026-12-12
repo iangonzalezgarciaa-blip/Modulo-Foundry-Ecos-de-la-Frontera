@@ -1,3 +1,6 @@
+## 3.92.63 — 2026-12-12
+
+- Actualización automática de Ecos desde main (858d662): feat(kekkei): restaurar cinco facultades. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.62 — 2026-12-12
 
 - Actualización automática de Ecos desde main (964392d): feat(umbral): progresión táctica y choque direccional. Consulta los commits incluidos para el detalle de los cambios.
