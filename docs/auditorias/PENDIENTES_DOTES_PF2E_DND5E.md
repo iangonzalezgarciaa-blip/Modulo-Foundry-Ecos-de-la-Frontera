@@ -224,3 +224,21 @@ Las nuevas entradas de la etapa 7 son diseños originales; el catálogo fuente s
 - El selector y el documento Foundry comprueban nivel, categoría, competencia, característica e identidad original. El DM conserva el control de la pista que se comunica; no hay detección automatizada.
 
 La nueva entrada no reduce la deuda de revisión del inventario completo: las 6.469 dotes fuente siguen siendo material de investigación y cada adaptación requiere auditoría individual.
+
+
+## Actualización de cobertura · etapa 15 · 12-12-2026
+
+- El catálogo jugable D&D pasa de **77 a 78** feats originales con **Mimetismo del terreno**, nivel 4, Destreza 13 y competencia en Sigilo.
+- La dote adapta la idea de acechar en un terreno elegido. En escombros sueltos, matorral denso o nieve acumulada, permite intentar Esconderse con ocultación ligera o media cobertura que provengan realmente de ese entorno.
+- Se conserva la restricción de estar fuera de la línea de visión de los enemigos y la prueba normal de Destreza (Sigilo) CD 15. No concede ocultación automática, no supera la visión directa, no altera sentidos especiales ni crea invisibilidad mágica.
+- No duplica Huellas ocultas ni Paso de incógnito; afecta a las condiciones ambientales para usar Hide, no a los rastros del grupo ni a la infiltración social.
+
+### Ideas de la fuente revisadas y no trasladadas literalmente
+
+- **Seguro / Assurance:** no se importa el reemplazo fijo de la tirada de d20. D&D no usa ese sustituto de competencia; una adaptación general podría solaparse con Reliable Talent del Pícaro y alterar excesivamente la distribución de resultados.
+- **Forrajeador / Forager:** no se crea una segunda dote de volumen de recolección. Recolector eficiente ya duplica la cantidad obtenida en un forrajeo exitoso; la cantidad de personas abastecidas depende de las reglas de subsistencia que use el DM.
+- **Contrabandista experto / Experienced Smuggler:** su función central de ocultar objetos pequeños ante observadores pasivos ya está cubierta por Guardado discreto. No se duplica el mismo beneficio con otra etiqueta.
+- **Frustrar los sentidos / Foil Senses:** permanece sin adaptación automática. Blindsight, tremorsense y otros sentidos especiales no son una única regla de detección en D&D; conceder ocultación universal frente a ellos sería incorrecto.
+- **Paso de pluma / Feather Step:** no se importa la acción Step de PF2e ni su economía de movimiento. D&D resuelve el terreno difícil mediante el coste normal de movimiento y oportunidades de ataque, sin una acción equivalente que pueda sustituirse literalmente.
+
+La etapa 15 no cierra la revisión global. Cada nueva adaptación sigue necesitando un texto D&D original, requisitos verificables, límites, pruebas de selección y una explicación de qué no modifica.

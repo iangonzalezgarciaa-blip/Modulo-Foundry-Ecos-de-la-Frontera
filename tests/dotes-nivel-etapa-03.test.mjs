@@ -64,13 +64,13 @@ const kit = () => ({
   system: { identifier: "healers-kit", uses: { max: 10, value: 5, spent: 5 }, quantity: 1 }
 });
 
-test("la etapa 14 conserva los treinta feats de la etapa 3 y suma 77 dotes originales D&D", () => {
+test("la etapa 15 conserva los treinta feats de la etapa 3 y suma 78 dotes originales D&D", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 14);
-  assert.equal(catalog.etapa, 14);
-  assert.equal(catalog.dotes.length, 77);
+  assert.equal(catalog.version, 15);
+  assert.equal(catalog.etapa, 15);
+  assert.equal(catalog.dotes.length, 78);
   assert.equal(idsEtapa3.length, 30);
-  assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, 77);
+  assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, 78);
   for (const id of idsEtapa3) {
     const feat = porId(id);
     assert.ok(feat, id);
@@ -262,4 +262,22 @@ test("Rastros del entorno aparece en el hueco de habilidad con competencia y Sab
   assert.equal(evaluarDote(feat, { cat: "skill", nivel: 1 }, sinSabiduria).ok, false);
 
   assert.equal(evaluarDote(feat, { cat: "general", nivel: 1 }, contexto).fuera, true);
+});
+
+
+test("Mimetismo del terreno se ofrece con Sigilo competente y Destreza 13", () => {
+  const feat = porId("mimetismo-del-terreno");
+  const contexto = contextoDe(actorBase());
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 4 }, contexto).ok, true);
+
+  const sinSigilo = contextoDe(actorBase());
+  sinSigilo.pericias.ste = 0;
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 4 }, sinSigilo).ok, false);
+
+  const sinDestreza = contextoDe(actorBase());
+  sinDestreza.car.dex = 12;
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 4 }, sinDestreza).ok, false);
+
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 1 }, contexto).ok, false, "una dote de nivel 4 no se ofrece en un hueco de nivel 1");
+  assert.equal(evaluarDote(feat, { cat: "general", nivel: 4 }, contexto).fuera, true);
 });

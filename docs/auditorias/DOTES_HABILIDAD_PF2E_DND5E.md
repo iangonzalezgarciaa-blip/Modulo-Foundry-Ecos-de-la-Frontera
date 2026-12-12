@@ -154,3 +154,13 @@ Estas dos entradas se almacenan como feats originales D&D y no llevan al documen
 - No revela número, especie o identidad exacta, posición actual ni intención, y no confirma que la criatura siga en el lugar. Solo una inspección por área durante 24 horas.
 - No duplica Rastreador persistente (seguimiento de una huella o rastro concreto) ni Lector de fauna (interpretación de una bestia que se observa). El nuevo feat inspecciona el área y depende de señales visibles.
 - La resolución es manual mediante una prueba D&D; no se añade un escáner de tokens o una revelación automática en Foundry.
+
+
+## Mimetismo del terreno · adaptación de sigilo ambiental
+
+- Dote D&D original de habilidad, nivel 4; exige Destreza 13 y competencia en Sigilo.
+- Al obtenerla se elige un solo entorno: escombros sueltos, matorral denso o nieve acumulada.
+- En el entorno elegido permite realizar la acción Esconderse cuando el terreno proporcione ocultación ligera o media cobertura, en vez de exigir siempre ocultación intensa o cobertura de tres cuartos/total.
+- La criatura sigue fuera de la línea de visión de todos los enemigos y realiza la prueba normal de Destreza (Sigilo) CD 15. La dote no permite esconderse ante un enemigo que la ve claramente ni evita que la descubran con Percepción.
+- No concede ocultación automática, no altera sentidos especiales y no crea invisibilidad mágica. Se mantiene la terminación normal del estado oculto.
+- No duplica Huellas ocultas (protección de rastros del grupo) ni Paso de incógnito (infiltración social entre multitudes).

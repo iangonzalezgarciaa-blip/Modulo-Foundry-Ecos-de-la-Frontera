@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 14,
+  "version": 15,
   "sistema": "dnd5e",
   "titulo": "Dotes originales para D&D 5.ª edición",
-  "etapa": 14,
+  "etapa": 15,
   "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego.",
   "dotes": [
     {
@@ -4774,6 +4774,84 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "rastros-del-entorno",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "mimetismo-del-terreno",
+      "nombre": "Mimetismo del terreno",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ste",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "dex": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Destreza 13 y competencia en Sigilo.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "ocultacion-en-terreno-elegido",
+        "eleccionAlObtener": [
+          "escombros sueltos",
+          "matorral denso",
+          "nieve acumulada"
+        ],
+        "condicionAlternativa": [
+          "ligeramente oscurecido por el terreno elegido",
+          "media cobertura proporcionada por el terreno elegido"
+        ],
+        "accion": "Hide",
+        "prueba": "Destreza (Sigilo)",
+        "cd": 15,
+        "mantieneRequisitos": [
+          "fuera de la línea de visión de los enemigos",
+          "la cobertura u ocultación debe provenir del terreno elegido"
+        ],
+        "noConcede": [
+          "ocultación automática",
+          "invisibilidad mágica",
+          "protección frente a Percepción activa"
+        ]
+      },
+      "descripcion": "<p>Cuando obtienes esta dote, elige un entorno: escombros sueltos, matorral denso o nieve acumulada. Has aprendido a aprovechar sus irregularidades para ocultarte.</p><p>Mientras estés en el entorno elegido, puedes realizar la acción Esconderse cuando sus elementos te proporcionen ocultación ligera o media cobertura, aunque las reglas normales exigirían estar muy oscurecido o tener cobertura de tres cuartos o total. La ocultación o cobertura debe proceder realmente de ese terreno y debes seguir fuera de la línea de visión de todos los enemigos.</p><p>Realizas la prueba de Destreza (Sigilo) CD 15 de la acción Esconderse y aplicas sus reglas normales: el éxito determina la CD para que te encuentren y una criatura puede descubrirte con una prueba de Sabiduría (Percepción). Esta dote no te oculta automáticamente, no te permite esconderte de una criatura que te ve claramente y no crea invisibilidad mágica.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000078",
+        "name": "Mimetismo del terreno",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Cuando obtienes esta dote, elige un entorno: escombros sueltos, matorral denso o nieve acumulada. Has aprendido a aprovechar sus irregularidades para ocultarte.</p><p>Mientras estés en el entorno elegido, puedes realizar la acción Esconderse cuando sus elementos te proporcionen ocultación ligera o media cobertura, aunque las reglas normales exigirían estar muy oscurecido o tener cobertura de tres cuartos o total. La ocultación o cobertura debe proceder realmente de ese terreno y debes seguir fuera de la línea de visión de todos los enemigos.</p><p>Realizas la prueba de Destreza (Sigilo) CD 15 de la acción Esconderse y aplicas sus reglas normales: el éxito determina la CD para que te encuentren y una criatura puede descubrirte con una prueba de Sabiduría (Percepción). Esta dote no te oculta automáticamente, no te permite esconderte de una criatura que te ve claramente y no crea invisibilidad mágica.</p>"
+          },
+          "requirements": "Destreza 13 y competencia en Sigilo.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "mimetismo-del-terreno",
               "version": 1
             }
           }

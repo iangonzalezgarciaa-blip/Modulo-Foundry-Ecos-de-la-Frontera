@@ -4,11 +4,11 @@ import fs from "node:fs";
 
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-originales.json", import.meta.url), "utf8"));
 
-test("el catálogo acumulado contiene 77 feats D&D y documentos Foundry sincronizados", () => {
+test("el catálogo acumulado contiene 78 feats D&D y documentos Foundry sincronizados", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 14);
-  assert.equal(catalog.etapa, 14);
-  assert.equal(catalog.dotes.length, 77);
+  assert.equal(catalog.version, 15);
+  assert.equal(catalog.etapa, 15);
+  assert.equal(catalog.dotes.length, 78);
   const ids = catalog.dotes.map(feat => feat.id);
   const foundryIds = catalog.dotes.map(feat => feat.item._id);
   assert.equal(new Set(ids).size, ids.length);
@@ -300,6 +300,29 @@ test("Rastros del entorno es una dote D&D original, acotada y sin revelar posici
   assert.match(feat.descripcion, /no revela el número/i);
   assert.match(feat.descripcion, /no confirma que sigan en la zona/i);
   assert.match(feat.descripcion, /una vez la misma área durante 24 horas/i);
+  assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
+  assert.equal(feat.item.system.description.value, feat.descripcion);
+  assert.equal(feat.item.system.requirements, feat.requisitosTexto);
+});
+
+
+test("Mimetismo del terreno amplía la acción Esconderse sin eludir la línea de visión", () => {
+  const feat = catalog.dotes.find(item => item.id === "mimetismo-del-terreno");
+  assert.ok(feat);
+  assert.equal(feat.categoria, "skill");
+  assert.equal(feat.nivel, 4);
+  assert.deepEqual(feat.req.pericias, [{ skill: "ste", rango: 1 }]);
+  assert.deepEqual(feat.req.car, { dex: 13 });
+  assert.equal(feat.accion.tipo, "passive");
+  assert.deepEqual(feat.regla.eleccionAlObtener, ["escombros sueltos", "matorral denso", "nieve acumulada"]);
+  assert.equal(feat.regla.cd, 15);
+  assert.ok(feat.regla.condicionAlternativa.includes("media cobertura proporcionada por el terreno elegido"));
+  assert.ok(feat.regla.mantieneRequisitos.includes("fuera de la línea de visión de los enemigos"));
+  assert.ok(feat.regla.noConcede.includes("ocultación automática"));
+  assert.ok(feat.regla.noConcede.includes("invisibilidad mágica"));
+  assert.match(feat.descripcion, /fuera de la línea de visión de todos los enemigos/i);
+  assert.match(feat.descripcion, /CD 15/i);
+  assert.match(feat.descripcion, /no te permite esconderte de una criatura que te ve claramente/i);
   assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
   assert.equal(feat.item.system.description.value, feat.descripcion);
   assert.equal(feat.item.system.requirements, feat.requisitosTexto);

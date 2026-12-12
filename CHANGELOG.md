@@ -1,3 +1,10 @@
+## 3.92.83 — 2026-12-12
+
+- **Mimetismo del terreno:** nueva dote D&D original de habilidad, nivel 4. Elige escombros sueltos, matorral denso o nieve acumulada; permite intentar Esconderse con ocultación ligera o media cobertura creada por ese terreno.
+- Conserva línea de visión, prueba normal Destreza (Sigilo) CD 15 y posibilidad de ser descubierto. No concede ocultación automática, no altera sentidos especiales ni crea invisibilidad mágica.
+- Catálogo original D&D: 78 feats, versión 15, etapa 15.
+- Se documentan ideas fuente descartadas por duplicación o ausencia de equivalencia D&D segura: Assurance, Forager, Experienced Smuggler, Foil Senses y Feather Step.
+
 ## 3.92.82 — 2026-12-12
 
 - **Rastros del entorno:** nueva dote D&D original de habilidad, nivel 1. Tras 10 minutos de inspección y una prueba de Supervivencia CD 13, el DM comunica señales amplias de presencia de criaturas en un área natural de 300 pies.
