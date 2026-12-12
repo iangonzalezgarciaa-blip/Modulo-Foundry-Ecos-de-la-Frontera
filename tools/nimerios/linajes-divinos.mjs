@@ -197,24 +197,53 @@ export function aplicarLinajesDivinos(D) {
     d.vinculoDivino = vinculo;
   }
 
-  // Los requisitos históricos de herencia permanecen intactos; el nombre de campaña y el lore son metadatos.
+  // Los requisitos históricos de herencia permanecen intactos. Resuelve cada herencia por su ID de
+  // linaje, el ID de Kekkei que la originó o su requisito explícito; nunca cambia la clave técnica.
+  const herenciasSinLore = [];
   for (const h of D.herencias ?? []) {
-    const id = h.sangre;
+    const linaje = D.linajes.find(l =>
+      l.id === h.sangre ||
+      l.kekkeiId === h.sangre ||
+      l.herencia === h.nombre ||
+      l.req === h.nombre ||
+      (l.aliasHerencias ?? []).includes(h.nombre)
+    );
+    const id = LINAJES[h.sangre] ? h.sangre : (linaje?.id ?? h.sangre);
     const datos = LINAJES[id];
-    if (!datos) continue;
+    if (!datos) {
+      herenciasSinLore.push(h.nombre + " [" + String(h.sangre ?? "sin-sangre") + "]");
+      continue;
+    }
     h.nombreCampana = datos[0];
+    h.referenciaDM = linaje?.referenciaDM ?? datos[3];
     h.deidad = datos[1];
     h.vinculoDivino = crearVinculo(id, datos);
     h.loreDivino = datos[4];
   }
 
-  // El compendio conserva su nombre canónico como clave técnica, pero añade el nombre y el origen de Nimerios.
+  // El compendio conserva sus claves técnicas y todas sus entradas deben resolver una sangre con lore.
+  const genkaiSinLore = [];
   for (const e of D.kekkeiNaruto?.genkai ?? []) {
     const datos = LINAJES[e.lineageId];
-    if (!datos) continue;
+    if (!datos) {
+      genkaiSinLore.push(e.id + " -> " + e.lineageId);
+      continue;
+    }
     e.nombreCampana = datos[0];
     e.deidad = datos[1];
     e.vinculoDivino = crearVinculo(e.lineageId, datos);
+  }
+
+  const linajesSinLore = (D.linajes ?? [])
+    .filter(l => l.legado || l.shinobi || l.kekkeiGenkai || l.herencia)
+    .filter(l => !LINAJES[l.id]);
+  if (linajesSinLore.length || herenciasSinLore.length || genkaiSinLore.length) {
+    const resumen = [
+      ...linajesSinLore.map(l => "Linaje: " + l.id),
+      ...herenciasSinLore.map(x => "Herencia: " + x),
+      ...genkaiSinLore.map(x => "Kekkei: " + x)
+    ];
+    throw new Error("Faltan vínculos divinos/lore:\\n" + resumen.join("\\n"));
   }
 
   for (const m of D.miradas ?? []) {
