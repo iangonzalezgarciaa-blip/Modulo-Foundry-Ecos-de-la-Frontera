@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 13,
+  "version": 14,
   "sistema": "dnd5e",
   "titulo": "Dotes originales para D&D 5.ª edición",
-  "etapa": 13,
+  "etapa": 14,
   "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego.",
   "dotes": [
     {
@@ -4699,6 +4699,81 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "estilo-de-combate-acuatico",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "rastros-del-entorno",
+      "nombre": "Rastros del entorno",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "sur",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "wis": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Sabiduría 13 y competencia en Supervivencia.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "reconocimiento-rastros-naturales",
+        "duracion": "10 minutos",
+        "alcancePies": 300,
+        "prueba": "Sabiduría (Supervivencia)",
+        "cd": 13,
+        "periodoObservacion": "últimas 24 horas",
+        "frecuencia": "una vez por área cada 24 horas",
+        "informacion": [
+          "si hay señales naturales recientes de paso, alimentación, refugio o anidación",
+          "categoría amplia de criaturas cuando los rastros lo permitan",
+          "dirección general de la actividad más marcada"
+        ],
+        "noRevela": [
+          "número de criaturas",
+          "especie o identidad exacta",
+          "posición actual",
+          "intención",
+          "si las criaturas siguen en la zona"
+        ]
+      },
+      "descripcion": "<p>Has aprendido a interpretar las señales que deja la actividad de las criaturas en la naturaleza. Si dedicas 10 minutos a examinar un área natural de hasta 300 pies a tu alrededor, puedes realizar una prueba de Sabiduría (Supervivencia) CD 13.</p><p>Con un éxito, el DM te indica si encuentra señales naturales recientes de paso, alimentación, refugio o anidación durante las últimas 24 horas. Cuando los indicios sean suficientes, también puede señalar una categoría amplia de criaturas —como bestias, humanoides u otras criaturas— y la dirección general de la actividad más marcada.</p><p>Esta inspección no revela el número, la especie exacta, la identidad, la posición actual ni la intención de las criaturas, y no confirma que sigan en la zona. Depende de que existan señales naturales observables: no detecta rastros desaparecidos, ocultos o situados fuera del área examinada. Solo puedes inspeccionar una vez la misma área durante 24 horas. La lluvia intensa, el tránsito u otros cambios ambientales pueden elevar la CD o impedir obtener información útil.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000077",
+        "name": "Rastros del entorno",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a interpretar las señales que deja la actividad de las criaturas en la naturaleza. Si dedicas 10 minutos a examinar un área natural de hasta 300 pies a tu alrededor, puedes realizar una prueba de Sabiduría (Supervivencia) CD 13.</p><p>Con un éxito, el DM te indica si encuentra señales naturales recientes de paso, alimentación, refugio o anidación durante las últimas 24 horas. Cuando los indicios sean suficientes, también puede señalar una categoría amplia de criaturas —como bestias, humanoides u otras criaturas— y la dirección general de la actividad más marcada.</p><p>Esta inspección no revela el número, la especie exacta, la identidad, la posición actual ni la intención de las criaturas, y no confirma que sigan en la zona. Depende de que existan señales naturales observables: no detecta rastros desaparecidos, ocultos o situados fuera del área examinada. Solo puedes inspeccionar una vez la misma área durante 24 horas. La lluvia intensa, el tránsito u otros cambios ambientales pueden elevar la CD o impedir obtener información útil.</p>"
+          },
+          "requirements": "Sabiduría 13 y competencia en Supervivencia.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "rastros-del-entorno",
               "version": 1
             }
           }

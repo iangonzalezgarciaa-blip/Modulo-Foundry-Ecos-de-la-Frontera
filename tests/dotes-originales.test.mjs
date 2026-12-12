@@ -4,11 +4,11 @@ import fs from "node:fs";
 
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-originales.json", import.meta.url), "utf8"));
 
-test("el catálogo acumulado contiene 76 feats D&D y documentos Foundry sincronizados", () => {
+test("el catálogo acumulado contiene 77 feats D&D y documentos Foundry sincronizados", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 13);
-  assert.equal(catalog.etapa, 13);
-  assert.equal(catalog.dotes.length, 76);
+  assert.equal(catalog.version, 14);
+  assert.equal(catalog.etapa, 14);
+  assert.equal(catalog.dotes.length, 77);
   const ids = catalog.dotes.map(feat => feat.id);
   const foundryIds = catalog.dotes.map(feat => feat.item._id);
   assert.equal(new Set(ids).size, ids.length);
@@ -277,6 +277,29 @@ test("Estilo de combate acuático elimina solo la desventaja subacuática de arm
   assert.match(feat.descripcion, /no sufres desventaja/i);
   assert.match(feat.descripcion, /no concede velocidad de nado/i);
   assert.match(feat.descripcion, /ataques a distancia/i);
+  assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
+  assert.equal(feat.item.system.description.value, feat.descripcion);
+  assert.equal(feat.item.system.requirements, feat.requisitosTexto);
+});
+
+
+test("Rastros del entorno es una dote D&D original, acotada y sin revelar posición o especie", () => {
+  const feat = catalog.dotes.find(item => item.id === "rastros-del-entorno");
+  assert.ok(feat);
+  assert.equal(feat.categoria, "skill");
+  assert.equal(feat.nivel, 1);
+  assert.deepEqual(feat.req.pericias, [{ skill: "sur", rango: 1 }]);
+  assert.deepEqual(feat.req.car, { wis: 13 });
+  assert.equal(feat.accion.tipo, "passive");
+  assert.equal(feat.regla.duracion, "10 minutos");
+  assert.equal(feat.regla.alcancePies, 300);
+  assert.equal(feat.regla.cd, 13);
+  assert.equal(feat.regla.frecuencia, "una vez por área cada 24 horas");
+  assert.ok(feat.regla.noRevela.includes("posición actual"));
+  assert.ok(feat.regla.noRevela.includes("número de criaturas"));
+  assert.match(feat.descripcion, /no revela el número/i);
+  assert.match(feat.descripcion, /no confirma que sigan en la zona/i);
+  assert.match(feat.descripcion, /una vez la misma área durante 24 horas/i);
   assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
   assert.equal(feat.item.system.description.value, feat.descripcion);
   assert.equal(feat.item.system.requirements, feat.requisitosTexto);

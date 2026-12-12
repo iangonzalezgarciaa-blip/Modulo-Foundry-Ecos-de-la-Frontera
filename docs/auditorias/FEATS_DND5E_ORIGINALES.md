@@ -251,3 +251,17 @@ El catálogo alcanza **76 feats originales D&D 5e**. Se añade **Estilo de comba
 - **Límites:** no concede velocidad de nado ni modifica movimiento, respiración o habla bajo el agua. No afecta a ataques a distancia ni a ataques cuerpo a cuerpo sin arma. No otorga un beneficio adicional a las armas perforantes cuando las reglas normales ya las eximen de esa desventaja.
 
 La dote no elimina la regla de que el personaje necesita una velocidad de nado para evitar las limitaciones subacuáticas generales; solo cubre las armas contundentes y cortantes que normalmente sufrirían desventaja.
+
+
+## Etapa 14 · lectura de señales en terreno natural
+
+El catálogo alcanza **77 feats originales D&D 5e**. Se añade **Rastros del entorno**, dote de habilidad de nivel 1:
+
+- **Requisitos:** Sabiduría 13 y competencia en Supervivencia.
+- **Uso:** dedicas 10 minutos a examinar un área natural de hasta 300 pies a tu alrededor y realizas Sabiduría (Supervivencia) CD 13.
+- **Beneficio:** con éxito, el DM indica si existen señales naturales observables de paso, alimentación, refugio o anidación durante las últimas 24 horas. Cuando sea posible, comunica una categoría amplia de criaturas y la dirección general de la actividad más marcada.
+- **Límites:** no revela cantidad, especie exacta, identidad, posición actual ni intención; tampoco confirma que las criaturas permanezcan allí. Solo puede intentarse una vez en la misma área durante 24 horas. Lluvia, tránsito y cambios ambientales pueden elevar la CD o impedir información útil.
+
+No duplica **Rastreador persistente**, que mejora el seguimiento de un rastro concreto y permite estimar tamaño, número y antigüedad, ni **Lector de fauna**, que interpreta el comportamiento de una bestia visible. Rastros del entorno sirve para una inspección amplia del lugar, no para seguir una criatura ni leer su conducta.
+
+La prueba se resuelve con una habilidad D&D; el módulo no realiza una detección automática de criaturas ni revela datos ocultos al jugador. La información concreta sigue bajo el control del DM.

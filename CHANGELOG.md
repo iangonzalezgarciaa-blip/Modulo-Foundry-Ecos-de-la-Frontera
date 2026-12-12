@@ -1,3 +1,10 @@
+## 3.92.82 — 2026-12-12
+
+- **Rastros del entorno:** nueva dote D&D original de habilidad, nivel 1. Tras 10 minutos de inspección y una prueba de Supervivencia CD 13, el DM comunica señales amplias de presencia de criaturas en un área natural de 300 pies.
+- No revela especie exacta, cantidad, posición actual ni intención; no confirma que las criaturas sigan allí. Una inspección por área cada 24 horas.
+- Se diferencia de Rastreador persistente y Lector de fauna; no automatiza detección ni cambia el contenido del mapa.
+- Catálogo original D&D: 77 feats, versión 14, etapa 14.
+
 ## 3.92.81 — 2026-12-12
 
 - Actualización automática de Ecos desde main (255ad39): Buscar por tablero: tableros de combate por crear ya enlazados. Consulta los commits incluidos para el detalle de los cambios.

@@ -64,13 +64,13 @@ const kit = () => ({
   system: { identifier: "healers-kit", uses: { max: 10, value: 5, spent: 5 }, quantity: 1 }
 });
 
-test("la etapa 13 conserva los treinta feats de la etapa 3 y suma 76 dotes originales D&D", () => {
+test("la etapa 14 conserva los treinta feats de la etapa 3 y suma 77 dotes originales D&D", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 13);
-  assert.equal(catalog.etapa, 13);
-  assert.equal(catalog.dotes.length, 76);
+  assert.equal(catalog.version, 14);
+  assert.equal(catalog.etapa, 14);
+  assert.equal(catalog.dotes.length, 77);
   assert.equal(idsEtapa3.length, 30);
-  assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, 76);
+  assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, 77);
   for (const id of idsEtapa3) {
     const feat = porId(id);
     assert.ok(feat, id);
@@ -244,5 +244,22 @@ test("Estilo de combate acuático se ofrece con competencia en Atletismo en el h
   const sinAtletismo = contextoDe(actorBase());
   sinAtletismo.pericias.ath = 0;
   assert.equal(evaluarDote(feat, { cat: "skill", nivel: 1 }, sinAtletismo).ok, false);
+  assert.equal(evaluarDote(feat, { cat: "general", nivel: 1 }, contexto).fuera, true);
+});
+
+
+test("Rastros del entorno aparece en el hueco de habilidad con competencia y Sabiduría 13", () => {
+  const feat = porId("rastros-del-entorno");
+  const contexto = contextoDe(actorBase());
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 1 }, contexto).ok, true);
+
+  const sinSupervivencia = contextoDe(actorBase());
+  sinSupervivencia.pericias.sur = 0;
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 1 }, sinSupervivencia).ok, false);
+
+  const sinSabiduria = contextoDe(actorBase());
+  sinSabiduria.car.wis = 12;
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 1 }, sinSabiduria).ok, false);
+
   assert.equal(evaluarDote(feat, { cat: "general", nivel: 1 }, contexto).fuera, true);
 });

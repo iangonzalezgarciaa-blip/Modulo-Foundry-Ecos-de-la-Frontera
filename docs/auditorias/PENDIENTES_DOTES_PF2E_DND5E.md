@@ -213,3 +213,14 @@ Las nuevas entradas de la etapa 7 son diseños originales; el catálogo fuente s
 - No se traslada «Off-Guard» de PF2e como reducción de CA, porque D&D no tiene ese estado. Tampoco se obtiene velocidad de nado, protección frente al ahogamiento, movimiento adicional ni ataques a distancia sin penalización.
 - En D&D 2024 las armas perforantes ya evitan la desventaja para criaturas sin velocidad de nado; por tanto, no se concede un segundo beneficio para ese tipo de arma. En mesas con otra versión de las reglas se conserva el criterio limitado a armas contundentes o cortantes que sufran esa desventaja.
 - La dote se mantiene como efecto pasivo descrito en el Item, sin alterar el motor de ataque global ni remover desventajas que provengan de otras fuentes.
+
+
+## Actualización de cobertura · etapa 14 · 12-12-2026
+
+- El catálogo jugable D&D pasa de **76 a 77** feats originales: se añade **Rastros del entorno**, dote de habilidad de nivel 1.
+- La idea de investigar indicios de fauna se adapta a una prueba de Sabiduría (Supervivencia) CD 13 tras 10 minutos de inspección en un radio de 300 pies. La información se limita a la presencia de señales recientes, una categoría amplia y dirección general.
+- No importa la escala PF2e de competencia, ni grados de éxito, ni las acciones de exploración del sistema fuente. No se revelan especie, cantidad, identidad, posición actual o intención.
+- Se diferencia de Rastreador persistente (seguir un rastro concreto) y Lector de fauna (leer el comportamiento de una bestia observada).
+- El selector y el documento Foundry comprueban nivel, categoría, competencia, característica e identidad original. El DM conserva el control de la pista que se comunica; no hay detección automatizada.
+
+La nueva entrada no reduce la deuda de revisión del inventario completo: las 6.469 dotes fuente siguen siendo material de investigación y cada adaptación requiere auditoría individual.
