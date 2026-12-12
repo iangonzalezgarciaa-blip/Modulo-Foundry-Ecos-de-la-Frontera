@@ -286,3 +286,15 @@ La fuente de investigación mantiene 6.469 dotes y cada una sigue requiriendo re
 ## Informe general de lectura · 3.92.86
 
 La auditoría textual global regenerada para 3.92.86 está archivada en `docs/AUDITORIA_TEXTUAL_3.92.86.md`. Abarca funciones, técnicas, reliquias, herramientas y el catálogo general del módulo; no constituye una revisión individual de los 6.469 feats PF2e ni certifica el balance de todas sus opciones. Para los feats normales, la cobertura verificable sigue siendo el catálogo D&D original, las pruebas de selector y este registro de ideas convertidas, duplicadas o aplazadas. **Ojo crítico del comprador** es un diseño puntual de la etapa 19; la deuda global no se considera cerrada.
+
+
+## Actualización de cobertura · etapa 20 · 12-12-2026
+
+- El catálogo jugable D&D pasa de **82 a 83** feats originales; catálogo versión 20, etapa 20.
+- **Artista virtuoso** adapta la especialización en una forma de Interpretación. Requiere competencia en Interpretación, registra una especialidad al obtenerse y concede ventaja a una prueba claramente relacionada con ella una vez por Descanso Largo. No traslada bonificadores tipados ni escalas de competencia de PF2e.
+- **Merodeador subacuático / Underwater Marauder** no se convierte en una entrada nueva: su beneficio de eliminar la desventaja de ataques cuerpo a cuerpo contundentes/cortantes bajo el agua ya está cubierto por **Estilo de combate acuático**. Se evita duplicar la misma regla.
+- **Desactivación cautelosa / Wary Disarmament** se mantiene pendiente: la fuente exige Pericia en Latrocinio y modifica CA/salvaciones contra el efecto que se dispara al desarmar una trampa. La adaptación necesita una equivalencia D&D precisa para la competencia con herramientas de ladrón y el chequeo de desactivación; no se sustituye a ciegas por Juego de manos.
+- **Movimiento furtivo rápido / Swift Sneak** se mantiene pendiente: su efecto depende de la acción Sneak y de su economía de movimiento propia de PF2e. D&D resuelve Esconderse, movimiento y velocidad de otra manera; no se concede velocidad completa de forma automática sin definir el coste y la situación.
+- **Intérprete virtuoso / Virtuosic Performer** se adapta como Artista virtuoso, pero con ventaja limitada a una prueba por Descanso Largo en vez de copiar el bonificador por circunstancia escalado por rangos.
+
+La cobertura sigue creciendo por conversiones justificadas y duplicados documentados. La presencia de estas ideas en el snapshot no certifica las 6.469 dotes fuente ni obliga a producir una dote D&D para cada una.
