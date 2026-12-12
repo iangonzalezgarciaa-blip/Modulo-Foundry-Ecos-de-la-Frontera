@@ -64,13 +64,13 @@ const kit = () => ({
   system: { identifier: "healers-kit", uses: { max: 10, value: 5, spent: 5 }, quantity: 1 }
 });
 
-test("la etapa 18 conserva los treinta feats de la etapa 3 y suma 81 dotes originales D&D", () => {
+test("la etapa 19 conserva los treinta feats de la etapa 3 y suma 82 dotes originales D&D", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 18);
-  assert.equal(catalog.etapa, 18);
-  assert.equal(catalog.dotes.length, 81);
+  assert.equal(catalog.version, 19);
+  assert.equal(catalog.etapa, 19);
+  assert.equal(catalog.dotes.length, 82);
   assert.equal(idsEtapa3.length, 30);
-  assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, 81);
+  assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, 82);
   for (const id of idsEtapa3) {
     const feat = porId(id);
     assert.ok(feat, id);
@@ -331,4 +331,22 @@ test("Aclimatación de campaña aparece en hueco de habilidad nivel 8 solo con P
 
   assert.equal(evaluarDote(feat, { cat: "skill", nivel: 4 }, contexto).ok, false);
   assert.equal(evaluarDote(feat, { cat: "general", nivel: 8 }, contexto).fuera, true);
+});
+
+
+test("Ojo crítico del comprador aparece solo en habilidad nivel 4 con Investigación e Intimidación competentes", () => {
+  const feat = porId("ojo-critico-del-comprador");
+  const contexto = contextoDe(actorBase());
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 4 }, contexto).ok, true);
+
+  const sinInvestigacion = contextoDe(actorBase());
+  sinInvestigacion.pericias.inv = 0;
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 4 }, sinInvestigacion).ok, false);
+
+  const sinIntimidacion = contextoDe(actorBase());
+  sinIntimidacion.pericias.itm = 0;
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 4 }, sinIntimidacion).ok, false);
+
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 1 }, contexto).ok, false);
+  assert.equal(evaluarDote(feat, { cat: "general", nivel: 4 }, contexto).fuera, true);
 });

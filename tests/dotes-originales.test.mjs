@@ -4,11 +4,11 @@ import fs from "node:fs";
 
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-originales.json", import.meta.url), "utf8"));
 
-test("el catálogo acumulado contiene 81 feats D&D y documentos Foundry sincronizados", () => {
+test("el catálogo acumulado contiene 82 feats D&D y documentos Foundry sincronizados", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 18);
-  assert.equal(catalog.etapa, 18);
-  assert.equal(catalog.dotes.length, 81);
+  assert.equal(catalog.version, 19);
+  assert.equal(catalog.etapa, 19);
+  assert.equal(catalog.dotes.length, 82);
   const ids = catalog.dotes.map(feat => feat.id);
   const foundryIds = catalog.dotes.map(feat => feat.item._id);
   assert.equal(new Set(ids).size, ids.length);
@@ -385,6 +385,35 @@ test("Aclimatación de campaña solo concede ventaja contextual y no evita los p
   assert.match(feat.descripcion, /no elimina la exposición ni concede resistencia o inmunidad/i);
   assert.match(feat.descripcion, /no protege contra daño de fuego o frío/i);
   assert.match(feat.descripcion, /no obtiene un beneficio adicional/i);
+  assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
+  assert.equal(feat.item.system.description.value, feat.descripcion);
+  assert.equal(feat.item.system.requirements, feat.requisitosTexto);
+});
+
+
+test("Ojo crítico del comprador usa indicios reales para una negociación acotada", () => {
+  const feat = catalog.dotes.find(item => item.id === "ojo-critico-del-comprador");
+  assert.ok(feat);
+  assert.equal(feat.categoria, "skill");
+  assert.equal(feat.nivel, 4);
+  assert.deepEqual(feat.req.pericias, [
+    { skill: "inv", rango: 1 },
+    { skill: "itm", rango: 1 }
+  ]);
+  assert.deepEqual(feat.req.car, {});
+  assert.equal(feat.accion.tipo, "passive");
+  assert.equal(feat.regla.inspeccion, "1 minuto");
+  assert.equal(feat.regla.prueba, "Inteligencia (Investigación)");
+  assert.equal(feat.regla.cd, 15);
+  assert.equal(feat.regla.frecuencia, "una vez por Descanso Largo");
+  assert.equal(feat.regla.ventanaNegociacion, "10 minutos");
+  assert.match(feat.regla.beneficio, /ventaja en una prueba de Carisma \(Intimidación\)/);
+  assert.ok(feat.regla.condiciones.includes("defecto o discrepancia real y relevante"));
+  assert.ok(feat.regla.limites.includes("no garantiza una rebaja ni una venta"));
+  assert.ok(feat.regla.limites.includes("no inventa defectos"));
+  assert.ok(feat.regla.limites.includes("no fuerza al vendedor"));
+  assert.match(feat.descripcion, /el DM te indica si encuentras un defecto real/i);
+  assert.match(feat.descripcion, /no obliga a nadie a venderte el objeto/i);
   assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
   assert.equal(feat.item.system.description.value, feat.descripcion);
   assert.equal(feat.item.system.requirements, feat.requisitosTexto);
