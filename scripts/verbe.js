@@ -754,15 +754,12 @@ async function sincronizarRecursosClon(actor, cambios) {
   try {
     const rutas = new Set();
     for (const a of grupo) {
-      for (const [id, x] of Object.entries(a.system?.spells ?? {})) if (x && x.value != null) rutas.add(`system.spells.${id}.value`);
-      for (const [id, x] of Object.entries(a.system?.resources ?? {})) if (x && x.value != null) rutas.add(`system.resources.${id}.value`);
+      for (const [id, x] of Object.entries(a.system?.spells ?? {})) if (x && x.value != null) rutas.add(\`system.spells.\${id}.value\`);
+      for (const [id, x] of Object.entries(a.system?.resources ?? {})) if (x && x.value != null) rutas.add(\`system.resources.\${id}.value\`);
     }
     const pendientes = [];
     for (const ruta of rutas) {
       const valores = grupo.map(a => Number(foundry.utils.getProperty(a, ruta)));
-      const fuente = Number(foundry.utils.getProperty(actor, ruta));
-      const maxBruto = foundry.utils.getProperty(actor, ruta.replace(/\.value$/, ".max"));
-      const maximo = maxBruto == null ? NaN : Number(maxBruto);
       const comun = valorRecursoCompartido(valores);
       if (comun == null) continue;
       for (const a of grupo) {
@@ -782,7 +779,7 @@ function sincronizadorClones(actor) {
   return gmActivo ? soyGM() : !!actor?.isOwner;
 }
 async function sincronizarUsosLimitadosClon(actor, cambios) {
-  const campos = ["usosDote", "usosFamilia"].filter(k => cambioRutaRecurso(cambios, `flags.${MOD}.${F}.${k}`));
+  const campos = ["usosDote", "usosFamilia"].filter(k => cambioRutaRecurso(cambios, \`flags.\${MOD}.\${F}.\${k}\`));
   if (!activo() || DESCANSO_CLON_PENDIENTE.has(actor?.uuid) || !campos.length || !sincronizadorClones(actor)) return;
   const grupo = grupoClonVerdadero(actor);
   if (grupo.length < 2) return;
@@ -792,13 +789,11 @@ async function sincronizarUsosLimitadosClon(actor, cambios) {
   try {
     for (const campo of campos) {
       const mapas = grupo.map(a => estado(a)?.[campo] ?? {});
-      const origen = estado(actor)?.[campo] ?? {};
       const comun = usosCompartidos(mapas);
-      const comun = usosCompartidos(mapas, { reponer });
       for (const a of grupo) {
         const actual = estado(a)?.[campo] ?? {};
         if (JSON.stringify(actual) !== JSON.stringify(comun))
-          await a.update({ [`flags.${MOD}.${F}.${campo}`]: comun });
+          await a.update({ [\`flags.\${MOD}.\${F}.\${campo}\`]: foundry.utils.deepClone(comun) });
       }
     }
   } finally { SINCRONIZANDO_RECURSOS_CLON.delete(clave); }
@@ -807,38 +802,36 @@ async function sincronizarUsosItemClon(item, cambios) {
   if (!activo() || !item?.actor || DESCANSO_CLON_PENDIENTE.has(item.actor.uuid) || !sincronizadorClones(item.actor)) return;
   const campos = [];
   if (item.system?.uses?.value != null && cambioRutaRecurso(cambios, "system.uses.value"))
-    campos.push({ ruta: "system.uses.value", max: "system.uses.max", recarga: true });
+    campos.push("system.uses.value");
   if (item.system?.quantity != null && cambioRutaRecurso(cambios, "system.quantity"))
-    campos.push({ ruta: "system.quantity", max: null, recarga: false });
+    campos.push("system.quantity");
   if (!campos.length) return;
   const grupo = grupoClonVerdadero(item.actor);
   if (grupo.length < 2) return;
   const creador = grupo[0], clave = creador.uuid;
   if (SINCRONIZANDO_RECURSOS_CLON.has(clave)) return;
-  const id = item.id, docs = grupo.map(a => a.items?.get?.(id) ?? a.items?.find?.(x => x.name === item.name && x.type === item.type)).filter(Boolean);
+  const origenId = String(item.id);
+  const docs = grupo.map(a => a.items?.find?.(x => String(x.getFlag?.(MOD, F)?.clonOrigenItemId ?? "") === origenId)
+    ?? a.items?.get?.(item.id)
+    ?? a.items?.find?.(x => x.name === item.name && x.type === item.type)).filter(Boolean);
   if (docs.length < 2) return;
   SINCRONIZANDO_RECURSOS_CLON.add(clave);
   try {
-    for (const campo of campos) {
-      const valores = docs.map(x => Number(foundry.utils.getProperty(x, campo.ruta)));
-      const fuente = Number(foundry.utils.getProperty(item, campo.ruta));
-      const maxBruto = campo.max ? foundry.utils.getProperty(item, campo.max) : null;
-      const maximo = maxBruto == null ? NaN : Number(maxBruto);
-
-        && Number.isFinite(maximo) && Number.isFinite(fuente) && fuente >= maximo;
+    for (const ruta of campos) {
+      const valores = docs.map(x => Number(foundry.utils.getProperty(x, ruta)));
       const comun = valorRecursoCompartido(valores);
       if (comun == null) continue;
       for (const doc of docs) {
-        const actual = Number(foundry.utils.getProperty(doc, campo.ruta));
+        const actual = Number(foundry.utils.getProperty(doc, ruta));
         if (Number.isFinite(actual) && actual !== comun) {
-          const cambio = {}; foundry.utils.setProperty(cambio, campo.ruta, comun); await doc.update(cambio);
+          const cambio = {}; foundry.utils.setProperty(cambio, ruta, comun); await doc.update(cambio);
         }
       }
     }
   } finally { SINCRONIZANDO_RECURSOS_CLON.delete(clave); }
 }
 
-/** Tras un descanso real, los clones verdaderos reciben los valores que el descanso acaba de restaurar al creador. */
+/** Tras un descanso real, el grupo adopta los valores restaurados del creador; una edición manual no recarga nada. */
 async function sincronizarGrupoTrasDescanso(actor) {
   if (!activo() || !actor || esClon(actor) || !sincronizadorClones(actor)) return;
   const grupo = grupoClonVerdadero(actor);
@@ -848,8 +841,8 @@ async function sincronizarGrupoTrasDescanso(actor) {
   SINCRONIZANDO_RECURSOS_CLON.add(clave);
   try {
     const rutas = new Set();
-    for (const [id, x] of Object.entries(actor.system?.spells ?? {})) if (x && x.value != null) rutas.add(`system.spells.${id}.value`);
-    for (const [id, x] of Object.entries(actor.system?.resources ?? {})) if (x && x.value != null) rutas.add(`system.resources.${id}.value`);
+    for (const [id, x] of Object.entries(actor.system?.spells ?? {})) if (x && x.value != null) rutas.add(\`system.spells.\${id}.value\`);
+    for (const [id, x] of Object.entries(actor.system?.resources ?? {})) if (x && x.value != null) rutas.add(\`system.resources.\${id}.value\`);
     for (const ruta of rutas) {
       const valor = Number(foundry.utils.getProperty(actor, ruta));
       if (!Number.isFinite(valor)) continue;
@@ -863,7 +856,7 @@ async function sincronizarGrupoTrasDescanso(actor) {
       for (const clon of grupo.slice(1)) {
         const actual = estado(clon)?.[campo] ?? {};
         if (JSON.stringify(actual) !== JSON.stringify(mapa))
-          await clon.update({ [`flags.${MOD}.${F}.${campo}`]: foundry.utils.deepClone(mapa) });
+          await clon.update({ [\`flags.\${MOD}.\${F}.\${campo}\`]: foundry.utils.deepClone(mapa) });
       }
     }
     for (const item of actor.items ?? []) {
