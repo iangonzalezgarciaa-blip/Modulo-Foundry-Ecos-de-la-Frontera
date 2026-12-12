@@ -281,3 +281,8 @@ La auditoría textual general regenerada para la base 3.92.85 está archivada en
 - **Spit-Take** queda aplazada: su efecto depende de los grados de éxito PF2e y de una condición Dazzled sin equivalencia directa en D&D. Convertirla en Cegado por escupir líquido sería demasiado fuerte y no sería fiel.
 
 La fuente de investigación mantiene 6.469 dotes y cada una sigue requiriendo revisión individual. La nueva entrada se guarda solo como feat original D&D y no incorpora ID, descripción ni Rule Elements de la fuente al catálogo jugable.
+
+
+## Informe general de lectura · 3.92.86
+
+La auditoría textual global regenerada para 3.92.86 está archivada en `docs/AUDITORIA_TEXTUAL_3.92.86.md`. Abarca funciones, técnicas, reliquias, herramientas y el catálogo general del módulo; no constituye una revisión individual de los 6.469 feats PF2e ni certifica el balance de todas sus opciones. Para los feats normales, la cobertura verificable sigue siendo el catálogo D&D original, las pruebas de selector y este registro de ideas convertidas, duplicadas o aplazadas. **Ojo crítico del comprador** es un diseño puntual de la etapa 19; la deuda global no se considera cerrada.
