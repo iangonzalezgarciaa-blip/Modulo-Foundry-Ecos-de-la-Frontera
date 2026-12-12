@@ -74,7 +74,7 @@ test("Instinto de desactivación exige Pericia real con herramientas de ladrón"
   assert.equal(evaluarDote(trampa, huecoHabilidad, sinHerramienta).ok, false);
 
   assert.deepEqual(revisarRequisitos(trampa.req, { herramientas: { thief: 2 } }), { faltan: [], dudas: [] });
-  assert.match(revisarRequisitos(trampa.req, { herramientas: { thief: 1 } }).faltan[0], /Pericia con herramientas de ladrón/);
+  assert.match(revisarRequisitos(trampa.req, { herramientas: { thief: 1 } }).faltan[0], /pericia con herramientas de ladrón/i);
 });
 
 test("Instinto de desactivación protege solo frente al primer efecto directo del fallo", () => {
