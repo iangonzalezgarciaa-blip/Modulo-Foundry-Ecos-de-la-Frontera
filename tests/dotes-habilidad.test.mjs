@@ -325,6 +325,12 @@ test("Impresión colectiva usa PB + Carisma, exige Persuasión y se recupera por
     "el beneficio original no se puede volver a usar antes del Descanso Largo");
   assert.equal(planObjetivosInfluir(actorDnd, tokens, { habilidad: "per" }).limite, 0);
 
+  const nombreLocalizado = actor({ per: 1 });
+  nombreLocalizado.items.push({ type: "feat", name: "Impresión de grupo" });
+  assert.equal(tieneDotePF2e(nombreLocalizado, ID_IMPRESION_GRUPO_PF2E), true,
+    "la ficha antigua debe conservar la detección aunque solo quede el nombre traducido");
+  assert.equal(limiteImpresionGrupo(nombreLocalizado), 10);
+
   const legacy = actor({ feats: [ID_IMPRESION_GRUPO_PF2E], per: 1 });
   assert.equal(limiteImpresionGrupo(legacy), 10,
     "el Item PF2e antiguo mantiene compatibilidad sin convertir su escala a PB + Carisma");
