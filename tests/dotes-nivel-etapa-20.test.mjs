@@ -1,14 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { contextoDe, evaluarDote, metadataDoteOriginal } from "../scripts/dotes-nivel.js";
+import { HUECOS_DOTE, contextoDe, evaluarDote, huecosDe, metadataDoteOriginal } from "../scripts/dotes-nivel.js";
 
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-originales.json", import.meta.url), "utf8"));
 const feat = catalog.dotes.find(item => item.id === "lector-de-formaciones");
 const actorBase = () => ({
   name: "Explorador de prueba",
   system: {
-    details: { level: 8 },
+    details: { level: 7 },
     skills: { his: { value: 1 } },
     abilities: { int: { value: 13 } },
     tools: {}
@@ -36,7 +36,10 @@ test("Lector de formaciones es una dote D&D sincronizada con nivel y requisitos 
 
 test("Lector de formaciones aparece en huecos de habilidad alcanzables y respeta sus requisitos", () => {
   const contexto = contextoDe(actorBase());
-  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 4 }, contexto).ok, true);
+  const hueco = HUECOS_DOTE.find(item => item.nivel === 7);
+  assert.deepEqual(hueco, { nivel: 7, cat: "skill" });
+  assert.ok(huecosDe({ nivel: 7 }).some(item => item.clave === "7" && item.abierto));
+  assert.equal(evaluarDote(feat, hueco, contexto).ok, true);
   assert.equal(evaluarDote(feat, { cat: "skill", nivel: 3 }, contexto).ok, false);
   assert.equal(evaluarDote(feat, { cat: "general", nivel: 8 }, contexto).fuera, true);
 
