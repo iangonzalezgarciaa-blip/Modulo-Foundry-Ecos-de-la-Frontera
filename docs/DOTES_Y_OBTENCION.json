@@ -3084,12 +3084,14 @@
       "nombre": "Clones económicos",
       "trazos": 3,
       "requisitos": {
-        "nivel": 5,
+        "nivel": 11,
         "ramas": {
-          "forma": 2
+          "forma": 3
         },
         "dotes": [],
-        "tecnicas": [],
+        "tecnicas": [
+          "forma-clon-sombra"
+        ],
         "dm": false
       },
       "automatizacion": "Se aplica al crear clones desde el panel del Verbe."
@@ -3099,12 +3101,13 @@
       "nombre": "Clones múltiples",
       "trazos": 4,
       "requisitos": {
-        "nivel": 9,
+        "nivel": 13,
         "ramas": {
           "forma": 3
         },
         "dotes": [
-          "clon-economico"
+          "clon-economico",
+          "clon-canalizador"
         ],
         "tecnicas": [],
         "dm": false
@@ -3116,12 +3119,13 @@
       "nombre": "Legión",
       "trazos": 6,
       "requisitos": {
-        "nivel": 13,
+        "nivel": 18,
         "ramas": {
           "forma": 4
         },
         "dotes": [
-          "clon-multiple"
+          "clon-multiple",
+          "clon-verdadero"
         ],
         "tecnicas": [
           "forma-clon-sombra"
