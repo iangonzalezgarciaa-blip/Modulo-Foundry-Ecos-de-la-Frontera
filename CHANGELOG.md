@@ -1,3 +1,6 @@
+## 3.92.76 — 2026-12-12
+
+- Actualización automática de Ecos desde main (eb812bd): feat(dotes): integrar Voz serena etapa 10. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.75 — 2026-12-12
 
 - Actualización automática de Ecos desde main (8aad77a): feat(dotes): integrar Paso de incógnito etapa 9. Consulta los commits incluidos para el detalle de los cambios.
