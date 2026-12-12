@@ -104,7 +104,7 @@ export function objetivosMentiraCautivadoraUsados(actor) {
 export function puedeUsarMentiraCautivadora(actor, objetivo, actitud = "indiferente") {
   if (actor?.type !== "character" || objetivo?.type !== "npc") return false;
   if (!tieneDoteOriginal(actor, ID_MENTIRA_CAUTIVADORA)) return false;
-  if (Number(actor?.system?.skills?.dec?.value) < 1) return false;
+  if ((Number(actor?.system?.skills?.dec?.value) || 0) < 1) return false;
   if (!["hostil", "indiferente"].includes(actitud)) return false;
   return !objetivosMentiraCautivadoraUsados(actor).includes(String(objetivo.id ?? ""));
 }
