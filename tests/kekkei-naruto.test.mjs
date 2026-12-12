@@ -19,7 +19,7 @@ test('las equivalencias enlazan las técnicas existentes y no crean clones con o
   for(const id of ['sangre-ignis-cubo','sangre-varro-sauce','sangre-arcilla-c1','mirada-aster-luna','mirada-ikkra-abrir','kg-rinha-reflejo','kg-ryuzetsu-renacimiento']){
     assert.ok(tecnica(id),id+' debe conservar o implementar su identidad');
   }
-  for(const id of ['kg-futton-niebla','kg-jogan-percibir','kg-kokugan-encoger','kg-senrigan-presente','kg-rinha-absorber','kg-ryuzetsu-renacer','kg-jinton-desintegrar','kg-kaguya-astillas']){
+  for(const id of ['kg-jogan-percibir','kg-rinha-absorber','kg-ryuzetsu-renacer','kg-jinton-desintegrar']){
     assert.equal(tecnica(id),undefined,id+' duplicaría una técnica existente');
   }
   for(const id of ['futton','meiton','jogan','kokugan','senrigan','rinha','ryuzetsu']){
@@ -285,6 +285,56 @@ test('las aperturas oculares nuevas son técnicas funcionales y cada ojo conserv
   }
 });
 
+
+test('restaura las cinco facultades ausentes con acceso, límites y actividades nativas correctos',()=>{
+  const ids=['kg-futton-niebla','kg-kaguya-astillas','kg-kokugan-encoger','kg-senrigan-presente','kg-tensigan-capa'];
+  for(const id of ids){
+    assert.ok(TECNICAS_KEKKEI.some(x=>x.id===id),id+' debe existir en el registro fuente');
+    assert.ok(tecnica(id),id+' debe estar generado en el catálogo activo');
+  }
+  const links={futton:'kg-futton-niebla',shikotsumyaku:'kg-kaguya-astillas',kokugan:'kg-kokugan-encoger',senrigan:'kg-senrigan-presente',tensigan:'kg-tensigan-capa'};
+  for(const [entryId,id] of Object.entries(links)){
+    const entry=K.genkai.find(x=>x.id===entryId);
+    assert.ok(entry?.tecnicas?.includes(id),entryId+' debe enlazar '+id);
+    assert.ok(!entry.tecnicasFaltantes?.includes(id),id+' no debe quedar como enlace huérfano');
+  }
+  const niebla=tecnica('kg-futton-niebla');
+  assert.equal(niebla.g,3);
+  assert.equal(niebla.item.flags['ecos-frontera'].verbe.acceso.herencia,'Ebullición (Futton)');
+  assert.equal(niebla.item.system.level,3);
+  assert.ok(niebla.item.system.properties.includes('concentration'));
+  assert.equal(niebla.item.system.duration.units,'round');
+  assert.equal(niebla.item.system.duration.value,1);
+  const actividadNiebla=Object.values(niebla.item.system.activities)[0];
+  assert.deepEqual(actividadNiebla.save.ability,['con']);
+  assert.equal(actividadNiebla.damage.onSave,'half');
+  assert.ok(actividadNiebla.damage.parts[0].types.includes('acid'));
+  const astillas=tecnica('kg-kaguya-astillas');
+  assert.equal(astillas.item.flags['ecos-frontera'].verbe.acceso.herencia,'Shikotsumyaku');
+  assert.ok(tecnicaSanguineaVisible(astillas,'Varro',['Shikotsumyaku']),'Shikotsumyaku también debe ser visible para Varro por su equivalencia hereditaria');
+  const reducir=tecnica('kg-kokugan-encoger');
+  assert.deepEqual(reducir.item.flags['ecos-frontera'].verbe.acceso.ojo,{id:'kokugan',etapa:1});
+  assert.equal(reducir.item.system.activation.type,'action');
+  assert.equal(reducir.item.system.range.units,'self');
+  assert.equal(reducir.item.system.target.affects.type,'self');
+  assert.equal(reducir.item.system.duration.units,'inst');
+  assert.match(reducir.item.system.description.value,/un único objeto inanimado/i);
+  assert.match(reducir.item.system.description.value,/vestido, equipado, sostenido, empuñado o transportado/i);
+  const vigilia=tecnica('kg-senrigan-presente');
+  assert.deepEqual(vigilia.item.flags['ecos-frontera'].verbe.acceso.ojo,{id:'senrigan',etapa:1});
+  assert.equal(vigilia.item.system.range.units,'self');
+  assert.equal(vigilia.item.system.target.affects.type,'self');
+  assert.equal(vigilia.item.system.duration.units,'minute');
+  assert.equal(vigilia.item.system.duration.value,1);
+  assert.ok(vigilia.item.system.properties.includes('concentration'));
+  assert.match(vigilia.item.system.description.value,/escena activa/i);
+  assert.match(vigilia.item.system.description.value,/no otras escenas ni el pasado/i);
+  const manto=tecnica('kg-tensigan-capa');
+  const accesoManto=manto.item.flags['ecos-frontera'].verbe.acceso;
+  assert.deepEqual(accesoManto.ojo,{id:'ikkra',etapa:4});
+  assert.equal(accesoManto.hito,'tensigan-despertar');
+  assert.ok(manto.item.effects.some(e=>e.changes?.some(c=>c.key==='system.attributes.movement.fly')),'el manto aplica vuelo mediante Active Effect');
+});
 
 test('cada técnica enlazada a una Kekkei conserva acceso hereditario/ocular y ficha nativa de Foundry',()=>{
   const validDuration=new Set(['inst','round','minute','hour','day']);
