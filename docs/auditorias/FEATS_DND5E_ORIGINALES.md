@@ -14,7 +14,7 @@ La taxonomía de adquisición por huecos (clase, especie/linaje, habilidad y gen
 |---|---|---|
 | **Herbolaria de campaña** | Competencia en Naturaleza | Permite elegir Sabiduría (Naturaleza) para el procedimiento de heridas de campaña. No sustituye Medicina en otras tareas ni concede competencia. |
 | **Desvío instintivo** | Destreza 13 y competencia en Acrobacias | Cuando te eligen como objetivo, antes de la tirada puedes gastar tu Reacción para obtener +2 CA contra ese ataque. Si no alcanza la CA nueva, falla. |
-| **Susurros de la hojarasca** | Sabiduría 13 y competencia en Naturaleza | Comunicación limitada y sensorial con plantas; una pregunta por Descanso Largo, sin control ni información que la planta no pudiera percibir. |
+| **Susurros de la hojarasca** | Druida, nivel 1; Sabiduría 13 y competencia en Naturaleza | Dote de clase de Druida. Comunicación limitada y sensorial con plantas y hongos; una pregunta por Descanso Largo, sin control ni información que el organismo no pudiera percibir. |
 | **Primeros auxilios tácticos** | Competencia en Medicina y kit de sanador con carga | Acción, alcance 5 pies, prueba de Medicina CD 12; éxito: 1d6 + bonificador de competencia PG. Un objetivo solo puede beneficiarse una vez hasta su Descanso Largo. |
 
 ## Etapa 2 · 30 feats de habilidad adicionales
@@ -129,7 +129,7 @@ El tratamiento de venenos del feat se resuelve con éxito/fallo de D&D, sin mejo
 
 El catálogo está versionado en `data/dotes-dnd5e-originales.json`, dentro del repositorio y del paquete del módulo. Foundry debe leer este archivo incluido en el módulo; no se debe pedir al DM que exporte, coloque o suba JSON desde su carpeta local. GitHub Actions valida esquema, identificadores, requisitos, acciones y términos prohibidos. La publicación de una nueva versión en `main` activa el Release de GitHub y el actualizador nativo de Foundry.
 
-Cada etapa se considera lista solo cuando sus feats, integración en la hoja, pruebas y paquete pasan CI. Las etapas 1–5 cubren 66 diseños originales; la revisión del inventario completo de feats continúa por etapas.
+Cada etapa se considera lista solo cuando sus feats, integración en la hoja, pruebas y paquete pasan CI. Las etapas 1–6 cubren 68 diseños originales; la revisión del inventario fuente continúa por tandas y no declara adaptadas las 6.469 entradas PF2e.
 
 
 ## Etapa 4 · Aptitud polivalente
@@ -158,3 +158,17 @@ El catálogo suma **66 dotes originales D&D 5e**.
 - El límite de objetivos es PB + modificador de Carisma; una única tirada se compara por separado con la CD/actitud de cada objetivo.
 - Solo se usa una vez hasta completar un Descanso Largo. El módulo registra el uso en el actor y lo restablece con `dnd5e.restCompleted`.
 - Los Items PF2e antiguos de Impresión de grupo conservan su escala heredada de 10/20 objetivos únicamente como compatibilidad; esa escala no se usa para el feat D&D original.
+
+
+## Etapa 6 · movilidad y reconocimiento de muestras
+
+El catálogo alcanza **68 feats originales D&D 5e**. Esta tanda añade dos diseños construidos con reglas de D&D y corrige la taxonomía de Empatía vegetal:
+
+| Feat original | Nivel | Requisitos | Resolución |
+|---|---:|---|---|
+| **Ascenso experto** | 4 | Fuerza 13, Pericia en Atletismo y Escalada fluida | Tu velocidad de trepar pasa a igualar tu velocidad caminando si tienes una mano libre y no llevas armadura pesada. Conservas los límites de superficies lisas, resbaladizas o inestables y el riesgo de caída. |
+| **Salto de potencia** | 7 | Fuerza 15, Pericia en Atletismo y Salto medido | Con carrera previa de 10 pies, añade 10 pies al salto horizontal y 5 pies al alto. El salto sigue consumiendo movimiento disponible y no evita pruebas o límites del terreno. |
+
+**Empatía vegetal / Susurros de la hojarasca:** ahora se clasifica como dote de clase de Druida de nivel 1. No es una dote de especie Firbolg ni concede acceso automático a todos los personajes. La compatibilidad con Items antiguos conserva el efecto contextual ya implementado.
+
+La etapa 6 no automatiza movimiento ni crea efectos permanentes: el resultado se aplica como regla del feat dentro de las reglas de salto y escalada de D&D. El selector comprueba los requisitos y el prerrequisito de Salto medido.
