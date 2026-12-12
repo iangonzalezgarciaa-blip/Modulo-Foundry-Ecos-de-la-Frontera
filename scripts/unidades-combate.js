@@ -859,6 +859,7 @@ export async function ataqueColectivo(id) {
               activity: t.activity, roll, token: t.token, targets: [objetivoPrincipal], area: false
             });
           }
+          try {
           const rollFinal = resolucion?.roll ?? roll;
           const targetFinal = resolucion?.targets?.[0] ?? null;
           if (!targetFinal?.actor) {
@@ -887,6 +888,9 @@ export async function ataqueColectivo(id) {
             dano: aplicado.dano, pgAntes: aplicado.pgAntes, pgDespues: aplicado.pgDespues, efectos: aplicado.efectos
           });
           participantesFinales.push(t);
+          } finally {
+            try { await resolucion?.limpiar?.(); } catch (error) { console.warn(MOD + " | limpieza de reacción", error); }
+          }
         } catch (err) {
           t.inventarioConsumido = cambiosInventario(t.actor, t.inventarioAntes);
           await devolverConsumo(t);
@@ -913,6 +917,7 @@ export async function ataqueColectivo(id) {
           activity: lider.activity, roll, token: lider.token, targets: [objetivoPrincipal], area: false
         });
       }
+      try {
       const rollFinal = resolucion?.roll ?? roll;
       const targetFinal = resolucion?.targets?.[0] ?? null;
       const natural = naturalDe(rollFinal);
@@ -941,8 +946,11 @@ export async function ataqueColectivo(id) {
           efectos: aplicado.efectos, detalle: "Bono de coordinación +" + bono + "; una sola tirada."
         });
       }
-      lider.inventarioConsumido = cambiosInventario(lider.actor, inventario);
       participantesFinales.push(...tiradores);
+      } finally {
+        try { await resolucion?.limpiar?.(); } catch (error) { console.warn(MOD + " | limpieza de reacción", error); }
+      }
+      lider.inventarioConsumido = cambiosInventario(lider.actor, inventario);
     } else {
       // Volcado de área: el DM marca los afectados; todos hacen una salvación contra una única CD.
       const dc = calcularDCEscuadra(lider.actor, lider.activity, tiradores.length, seleccion.salvacion);
@@ -957,6 +965,7 @@ export async function ataqueColectivo(id) {
           activity: lider.activity, roll: null, token: lider.token, targets: objetivos, area: true
         });
       }
+      try {
       const afectados = resolucion?.targets ?? objetivos;
       const afectadosIds = new Set(afectados.map(tokenId));
       for (const objetivo of objetivos.filter(t => !afectadosIds.has(tokenId(t)))) {
@@ -986,6 +995,9 @@ export async function ataqueColectivo(id) {
         });
       }
       participantesFinales.push(...tiradores);
+      } finally {
+        try { await resolucion?.limpiar?.(); } catch (error) { console.warn(MOD + " | limpieza de reacción", error); }
+      }
       lider.inventarioConsumido = cambiosInventario(lider.actor, lider.inventarioAntes);
     }
 
