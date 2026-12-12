@@ -5,9 +5,9 @@
 
 Esta pasada continúa la revisión de los 21 árboles y cubre **44 beneficios**: cuatro Marcas, 36 facultades de rama y cuatro Destinos. Se contrasta la definición fuente en `tools/nimerios/legados.mjs` con las rutas de ejecución disponibles en el módulo.
 
-Los 44 beneficios de este bloque se encuentran en la categoría general de **beneficio de mesa**; no se les atribuye automatización que el runtime no realiza. La dote aprendida y la consecuencia resuelta por el DM siguen siendo pasos distintos. No se inventan acciones, CDs, salvaciones, radios, duraciones, límites de objetivos, compatibilidad con objetos ni reglas de concentración ausentes.
+Los 44 beneficios de este bloque se reparten en **43 de mesa y 1 automático**. «Piel escamosa» (Vhaeros) añade +1 CA como bonificador aditivo pasivo, condicionado por el linaje, la fuerza, la Marca y la concesión del DM. Los otros 43 beneficios mantienen su adjudicación manual; no se inventan acciones, CDs, salvaciones, radios, duraciones, límites de objetivos, compatibilidad con objetos ni reglas de concentración ausentes.
 
-## Vhaeros · Legado de la Sangre del alba · 11/11 manuales
+## Vhaeros · Legado de la Sangre del alba · 10 manuales + 1 automática
 
 ### Marca
 
@@ -123,7 +123,7 @@ Los 44 beneficios de este bloque se encuentran en la categoría general de **ben
 
 - **44/44 beneficios revisados**: cuatro Marcas, 36 escalones y cuatro Destinos, con la ambigüedad o la condición narrativa identificada.
 - **44/44 siguen siendo beneficios de mesa en el runtime actual**. Esta pasada no encontró una ruta automática ya existente que estuviera fallando en estos cuatro árboles.
-- Candidatos para una implementación posterior, siempre con pruebas de adquisición y retirada: **Piel escamosa** (+1 CA), **Cuerpo de piedra** (resistencia contundente) y **Plegaria del que aguanta** (quedar a 1 PG una vez por Descanso Largo). **Muralla viva** requiere una condición de movimiento durante el turno y es menos directa; debe probarse en combate antes de automatizarse.
+- Candidatos para una implementación posterior, siempre con pruebas de adquisición y retirada: **Cuerpo de piedra** (resistencia contundente) y **Plegaria del que aguanta** (quedar a 1 PG una vez por Descanso Largo). **Muralla viva** requiere una condición de movimiento durante el turno y es menos directa; debe probarse en combate antes de automatizarse.
 - Los poderes de invocación, ilusión/recuerdo, invisibilidad, barreras, juramentos y control de terreno necesitan especificaciones adicionales. No se cambian sus reglas ni se reduce su alcance conceptual por conveniencia de programación.
 - Los Destinos conservan su función narrativa y requieren intervención del DM; no se conceden automáticamente por nivel.
 
