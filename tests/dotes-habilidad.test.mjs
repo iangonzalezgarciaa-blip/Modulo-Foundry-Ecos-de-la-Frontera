@@ -373,6 +373,9 @@ test("Mentira cautivadora requiere el feat D&D, Engaño competente y un NPC no u
   assert.equal(puedeUsarMentiraCautivadora(personaje, npc, "hostil"), false,
     "no se aplica dos veces al mismo NPC antes del Descanso Largo");
 
+  const sinDatoDeEngano = { ...personaje, system: { skills: {} }, flags: {} };
+  assert.equal(puedeUsarMentiraCautivadora(sinDatoDeEngano, npc, "hostil"), false,
+    "un registro de competencia ausente no debe interpretarse como competente");
   const sinDote = { ...personaje, items: [], flags: {} };
   assert.equal(puedeUsarMentiraCautivadora(sinDote, npc, "hostil"), false);
 });
