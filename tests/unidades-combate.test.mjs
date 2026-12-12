@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalizarUnidades, datosLiderToken, asignarMiembros, validarSeleccionEscuadra, quitarMiembros, quitarMiembro, resumenIniciativa, firmaActividadAtaque, buscarActividadAtaque, combatientesBloqueadosEnRonda, unidadesUsadasEnRonda, actorPuedeAtacar, resolverImpactoAtaque, planCierreTurnoUnidad, normalizarBusquedaEscuadra, coincideBusquedaEscuadra, validarNombreEscuadra } from "../scripts/unidades-combate.js";
+import { normalizarUnidades, datosLiderToken, asignarMiembros, validarSeleccionEscuadra, quitarMiembros, quitarMiembro, resumenIniciativa, firmaActividadAtaque, buscarActividadAtaque, combatientesBloqueadosEnRonda, unidadesUsadasEnRonda, actorPuedeAtacar, resolverImpactoAtaque, planCierreTurnoUnidad, normalizarBusquedaEscuadra, coincideBusquedaEscuadra, validarNombreEscuadra, bonoCoordinacionEscuadra, calcularDCEscuadra, ejecutarEnSecuencia } from "../scripts/unidades-combate.js";
 
 const a = "Scene.escena1.Token.a";
 const b = "Scene.escena1.Token.b";
@@ -258,4 +258,52 @@ test("renombrar escuadras rechaza nombres vacíos y duplicados sin distinguir ti
     ok: true, motivo: null, nombre: "Vanguardia nueva"
   });
   assert.equal(validarNombreEscuadra(unidades, "A", "x".repeat(80)).nombre.length, 60);
+});
+
+test("la coordinación suma +1 por pareja y nunca supera +3", () => {
+  assert.equal(bonoCoordinacionEscuadra(0), 0);
+  assert.equal(bonoCoordinacionEscuadra(1), 0);
+  assert.equal(bonoCoordinacionEscuadra(2), 1);
+  assert.equal(bonoCoordinacionEscuadra(4), 2);
+  assert.equal(bonoCoordinacionEscuadra(6), 3);
+  assert.equal(bonoCoordinacionEscuadra(12), 3);
+});
+
+test("el efecto de área calcula CD con el atributo del líder y usa otra característica para la salvación", () => {
+  const lider = {
+    system: {
+      attributes: { prof: 3, spellcasting: "int" },
+      abilities: { int: { mod: 4 }, dex: { mod: 1 }, str: { mod: 2 } }
+    }
+  };
+  const actividad = { attack: { ability: "int" }, item: { type: "spell", system: {} } };
+  const cd = calcularDCEscuadra(lider, actividad, 4, "dex");
+  assert.deepEqual(cd, { ability: "dex", dcAbility: "int", prof: 3, mod: 4, bono: 2, dc: 17 });
+});
+
+test("la secuencia no inicia el segundo ataque hasta que termina la primera ventana de reacción", async () => {
+  const eventos = [];
+  let abrirVentana;
+  const ventana = new Promise(resolve => { abrirVentana = resolve; });
+  const trabajo = ejecutarEnSecuencia([1, 2], async n => {
+    eventos.push("inicio-" + n);
+    if (n === 1) await ventana;
+    eventos.push("fin-" + n);
+    return n * 10;
+  });
+  await Promise.resolve();
+  assert.deepEqual(eventos, ["inicio-1"]);
+  abrirVentana();
+  assert.deepEqual(await trabajo, [10, 20]);
+  assert.deepEqual(eventos, ["inicio-1", "fin-1", "inicio-2", "fin-2"]);
+});
+
+test("la secuencia puede detener nuevos ataques cuando una resolución invalida el siguiente paso", async () => {
+  const vistos = [];
+  const r = await ejecutarEnSecuencia([1, 2, 3], async n => {
+    vistos.push(n);
+    return n;
+  }, (_n, _i, anteriores) => anteriores.length < 2);
+  assert.deepEqual(r, [1, 2]);
+  assert.deepEqual(vistos, [1, 2]);
 });
