@@ -314,9 +314,11 @@ test('restaura las cinco facultades ausentes y las vincula al linaje u ojo corre
     'la técnica de Shikotsumyaku también es visible para Varro por su equivalencia hereditaria');
   const reducir=tecnica('kg-kokugan-encoger').item.flags['ecos-frontera'].verbe;
   assert.deepEqual(reducir.acceso.ojo,{id:'kokugan',etapa:1});
-  const vigilia=tecnica('kg-senrigan-presente').item.flags['ecos-frontera'].verbe;
+  const vigiliaItem=tecnica('kg-senrigan-presente').item;
+  const vigilia=vigiliaItem.flags['ecos-frontera'].verbe;
   assert.deepEqual(vigilia.acceso.ojo,{id:'senrigan',etapa:1});
-  assert.equal(vigilia.conc,true,'la observación remota requiere Concentración');
+  assert.ok(vigiliaItem.system.properties.includes('concentration'),
+    'la observación remota requiere Concentración en la ficha nativa D&D 5e');
   const manto=tecnica('kg-tensigan-capa');
   const accesoManto=manto.item.flags['ecos-frontera'].verbe.acceso;
   assert.deepEqual(accesoManto.ojo,{id:'ikkra',etapa:4});
