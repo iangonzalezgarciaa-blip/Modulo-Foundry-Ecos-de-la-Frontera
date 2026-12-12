@@ -93,7 +93,8 @@ export function clasificarReaccionVerbe(t) {
   const partes = disparador.split(/\s+(?:o|or)\s+(?=(?:cuando|antes|si|al|when|before|if)\b)/i);
 
   const ataque = partes.some(x =>
-    /(?:cuando|antes de|si|al|when|before|if).{0,180}(?:va a impactarte|a punto de impactarte|te va a impactar|te va a alcanzar|te alcance antes de resolver|antes de resolver un ataque|antes de resolver el ataque|antes de resolver un impacto|antes de recibir un golpe|antes de recibir daño|ataque visible vaya a golpearte|ataque a distancia te tenga como objetivo|va a realizar un ataque contra ti|ataque que ves vaya a golpearte|ataque que ves te va a alcanzar|ataque visible te alcance|ataque que ves te alcance|ataque vaya a golpearte|criatura que puedes ver te ataca|criatura que ves te ataca|golpe físico visible|golpe visible te vaya a alcanzar|descarga visible te alcance antes)/i.test(x)
+    /(?:cuando|si|al|when|if).{0,180}(?:va a impactarte|a punto de impactarte|te va a impactar|te va a alcanzar|te alcance antes de resolver|ataque visible vaya a golpearte|ataque a distancia te tenga como objetivo|va a realizar un ataque contra ti|ataque que ves vaya a golpearte|ataque que ves te va a alcanzar|ataque visible te alcance|ataque que ves te alcance|ataque vaya a golpearte|criatura que puedes ver te ataca|criatura que ves te ataca|golpe visible te vaya a alcanzar|descarga visible te alcance antes)/i.test(x)
+    || /(?:antes de|before)\s+(?:resolver|recibir|que)\b.{0,160}(?:ataque|impacto|golpe|daño|descarga|técnica|te alcance|te impacte)/i.test(x)
   );
   const dano = partes.some(x => /(?:cuando|antes de|si|al|when|before|if).{0,140}(?:recibes daño|sufres daño|recibir daño|vas a recibir daño|te impacta y vas a recibir daño|una criatura que ves recibe daño|una criatura visible recibe daño|daño de fuego)/i.test(x));
   const postDamage = partes.some(x =>
