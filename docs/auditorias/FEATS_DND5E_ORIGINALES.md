@@ -129,7 +129,7 @@ El tratamiento de venenos del feat se resuelve con éxito/fallo de D&D, sin mejo
 
 El catálogo está versionado en `data/dotes-dnd5e-originales.json`, dentro del repositorio y del paquete del módulo. Foundry debe leer este archivo incluido en el módulo; no se debe pedir al DM que exporte, coloque o suba JSON desde su carpeta local. GitHub Actions valida esquema, identificadores, requisitos, acciones y términos prohibidos. La publicación de una nueva versión en `main` activa el Release de GitHub y el actualizador nativo de Foundry.
 
-Cada etapa se considera lista solo cuando sus feats, integración en la hoja, pruebas y paquete pasan CI. Las etapas 1–9 cubren 72 diseños originales; la revisión del inventario fuente continúa por tandas y no declara adaptadas las 6.469 entradas PF2e.
+Cada etapa se considera lista solo cuando sus feats, integración en la hoja, pruebas y paquete pasan CI. Las etapas 1–10 cubren 73 diseños originales; la revisión del inventario fuente continúa por tandas y no declara adaptadas las 6.469 entradas PF2e.
 
 
 ## Etapa 4 · Aptitud polivalente
@@ -206,3 +206,15 @@ El catálogo alcanza **72 feats originales D&D 5e**. Se añade **Paso de incógn
 - **Límites:** no te vuelve invisible ni oculto, no permite cruzar áreas restringidas y no sustituye Sigilo ante un observador que te vigila directamente. Si contradices el papel asumido, el DM puede negar la sustitución.
 
 La dote requiere Disfraz de reserva como prerrequisito estructurado; el selector no la ofrece como opción independiente.
+
+
+## Etapa 10 · apoyo frente al miedo
+
+El catálogo alcanza **73 feats originales D&D 5e**. Se añade **Voz serena**, una dote de habilidad de nivel 1:
+
+- **Requisitos:** Carisma 13 y competencia en Persuasión.
+- **Uso:** como una Acción, elige hasta un número de aliados igual a tu bonificador de competencia, a 10 pies o menos, que puedan oírte y estén Asustados.
+- **Beneficio:** cada objetivo tiene ventaja en la siguiente tirada de salvación que realice durante el próximo minuto para terminar el efecto específico que le impone Asustado, si ese efecto permite repetir esa salvación.
+- **Frecuencia:** una vez por Descanso Largo.
+
+Voz serena no elimina Asustado ni concede una salvación inmediata; no se activa contra efectos que no permitan una nueva salvación. No se acumula con otras fuentes de ventaja. Es distinta de Palabras de aliento, que concede puntos de golpe temporales.
