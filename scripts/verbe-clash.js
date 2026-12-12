@@ -69,12 +69,22 @@ export const PASOS_CHOQUE=[
  * daño o una técnica contra ti. La lista de defensas se arma con esta etiqueta, no con una lista fija.
  */
 const DISPARA_DEFENSA = /(ataque|impact|golpe|te alcanc|alcance|recibes daño|recibir un golpe|descarga|contra ti|te va a)/i;
-export function reaccionDefensiva(t) {
+const DISPARA_AREA_DEFENSA = /(área|area|salvaci[oó]n|efecto de zona|zona|plantilla|radio|explosi[oó]n|onda|daño de área|daño en área|efecto que te alcanza|varios objetivos)/i;
+/**
+ * Detecta reacciones del catálogo por su disparador, no por el nombre de la técnica.
+ * En una zona solo se ofrecen las que describen una respuesta a salvación/área/daño de efecto;
+ * una reacción diseñada para esquivar un ataque individual no aparece como defensa universal.
+ */
+export function reaccionDefensiva(t, { area = false } = {}) {
   const sys = t?.item?.system;
   if (!sys || sys.activation?.type !== 'reaction') return false;
   const m = t.item.flags?.['ecos-frontera']?.verbe ?? {};
   if (m.ritual) return false;
-  return DISPARA_DEFENSA.test(`${sys.activation?.condition ?? ''} ${t.texto ?? ''}`.slice(0, 400));
+  const texto = [
+    sys.activation?.condition, m.disparador, m.trigger, m.condicion,
+    t.disparador, t.texto, t.automatizacion, sys.description?.value
+  ].filter(Boolean).join(' ').slice(0, 1600);
+  return area ? DISPARA_AREA_DEFENSA.test(texto) : DISPARA_DEFENSA.test(texto);
 }
 /**
  * Magia estándar en el choque (tareas 4.1b y 4.1c): un conjuro de D&D (no una técnica) choca con potencia igual al
