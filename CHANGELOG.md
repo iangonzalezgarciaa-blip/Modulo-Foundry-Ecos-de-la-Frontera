@@ -25,6 +25,7 @@
 - **Catálogo D&D etapa 9:** se añade Paso de incógnito, sustitución limitada de Sigilo por Engaño con identidad y disfraz preparados; exige Disfraz de reserva. El catálogo alcanza 72 feats.
 - **Catálogo D&D etapa 10:** se añade Voz serena, apoyo a las salvaciones de aliados Asustados sin eliminar la condición ni crear salvaciones adicionales; una vez por Descanso Largo. El catálogo alcanza 73 feats.
 - **Auditoría de duplicados:** no se crea una dote separada para levantarse desde tumbado porque Athlete (Atleta) ya cubre el coste de 5 pies en D&D.
+- **Catálogo D&D etapa 11:** se añade Ojo del embustero, que permite sustituir Perspicacia por Engaño ante una mentira deliberada en diálogo bilateral, sin ventaja ni revelación automática de la verdad. El catálogo alcanza 74 feats.
 
 ## 3.92.71 — 2026-12-12
 

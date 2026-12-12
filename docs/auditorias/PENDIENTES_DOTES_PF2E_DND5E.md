@@ -186,3 +186,11 @@ Las nuevas entradas de la etapa 7 son diseños originales; el catálogo fuente s
 - No se traslada la prueba contra CD de Voluntad, los grados de éxito ni la inmunidad temporal de PF2e. El feat tampoco borra Asustado ni crea una salvación adicional.
 - **Levantarse con agilidad / Kip Up** no se añade como feat separado: la dote oficial D&D **Atleta (Athlete)** ya reduce a 5 pies el movimiento necesario para levantarse desde tumbado. Una nueva dote de Ecos duplicaría esa capacidad.
 - **Palabras de aliento** sigue siendo diferente: concede PG temporales; Voz serena apoya una salvación para terminar un efecto de miedo. No se fusionan ni se sustituyen entre sí.
+
+
+## Actualización de cobertura · etapa 11 · 12-12-2026
+
+- El catálogo jugable D&D pasa de **73 a 74** feats originales con **Ojo del embustero** (versión 11, etapa 11). Requiere competencia en Engaño.
+- La adaptación de Lie to Me permite usar Carisma (Engaño) en lugar de Sabiduría (Perspicacia) cuando el DM pide una prueba para valorar una mentira deliberada que una criatura te dirige durante una conversación bilateral.
+- No se crea una defensa pasiva de Decepción, no se concede ventaja ni se revela la verdad. Se mantienen fuera discursos unidireccionales, textos, mensajes de terceros, omisiones y engaños involuntarios.
+- No duplica Interrogador paciente: uno concede ventaja limitada a Perspicacia después de una conversación; el otro permite sustituir la habilidad al evaluar una afirmación engañosa directa.

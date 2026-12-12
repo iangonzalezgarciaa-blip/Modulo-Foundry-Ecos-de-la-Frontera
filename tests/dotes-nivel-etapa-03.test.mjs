@@ -64,13 +64,13 @@ const kit = () => ({
   system: { identifier: "healers-kit", uses: { max: 10, value: 5, spent: 5 }, quantity: 1 }
 });
 
-test("la etapa 10 conserva los treinta feats de la etapa 3 y suma 73 dotes originales D&D", () => {
+test("la etapa 11 conserva los treinta feats de la etapa 3 y suma 74 dotes originales D&D", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 10);
-  assert.equal(catalog.etapa, 10);
-  assert.equal(catalog.dotes.length, 73);
+  assert.equal(catalog.version, 11);
+  assert.equal(catalog.etapa, 11);
+  assert.equal(catalog.dotes.length, 74);
   assert.equal(idsEtapa3.length, 30);
-  assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, 73);
+  assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, 74);
   for (const id of idsEtapa3) {
     const feat = porId(id);
     assert.ok(feat, id);
@@ -199,5 +199,17 @@ test("Voz serena se ofrece en el hueco de habilidad de nivel 1 y exige PersuasiÃ
   sinCarisma.car.cha = 12;
   assert.equal(evaluarDote(feat, { cat: "skill", nivel: 1 }, sinCarisma).ok, false);
 
+  assert.equal(evaluarDote(feat, { cat: "general", nivel: 1 }, contexto).fuera, true);
+});
+
+
+test("Ojo del embustero se ofrece en el hueco de habilidad de nivel 1 solo con EngaÃ±o competente", () => {
+  const feat = porId("ojo-del-embustero");
+  const contexto = contextoDe(actorBase());
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 1 }, contexto).ok, true);
+
+  const sinEngano = contextoDe(actorBase());
+  sinEngano.pericias.dec = 0;
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 1 }, sinEngano).ok, false);
   assert.equal(evaluarDote(feat, { cat: "general", nivel: 1 }, contexto).fuera, true);
 });

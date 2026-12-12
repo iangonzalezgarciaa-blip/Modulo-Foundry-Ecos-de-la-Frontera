@@ -129,7 +129,7 @@ El tratamiento de venenos del feat se resuelve con éxito/fallo de D&D, sin mejo
 
 El catálogo está versionado en `data/dotes-dnd5e-originales.json`, dentro del repositorio y del paquete del módulo. Foundry debe leer este archivo incluido en el módulo; no se debe pedir al DM que exporte, coloque o suba JSON desde su carpeta local. GitHub Actions valida esquema, identificadores, requisitos, acciones y términos prohibidos. La publicación de una nueva versión en `main` activa el Release de GitHub y el actualizador nativo de Foundry.
 
-Cada etapa se considera lista solo cuando sus feats, integración en la hoja, pruebas y paquete pasan CI. Las etapas 1–10 cubren 73 diseños originales; la revisión del inventario fuente continúa por tandas y no declara adaptadas las 6.469 entradas PF2e.
+Cada etapa se considera lista solo cuando sus feats, integración en la hoja, pruebas y paquete pasan CI. Las etapas 1–11 cubren 74 diseños originales; la revisión del inventario fuente continúa por tandas y no declara adaptadas las 6.469 entradas PF2e.
 
 
 ## Etapa 4 · Aptitud polivalente
@@ -218,3 +218,14 @@ El catálogo alcanza **73 feats originales D&D 5e**. Se añade **Voz serena**, u
 - **Frecuencia:** una vez por Descanso Largo.
 
 Voz serena no elimina Asustado ni concede una salvación inmediata; no se activa contra efectos que no permitan una nueva salvación. No se acumula con otras fuentes de ventaja. Es distinta de Palabras de aliento, que concede puntos de golpe temporales.
+
+
+## Etapa 11 · defensa frente a mentiras directas
+
+El catálogo alcanza **74 feats originales D&D 5e**. Se añade **Ojo del embustero**, dote de habilidad de nivel 1:
+
+- **Requisito:** competencia en Engaño.
+- **Efecto:** cuando el DM pide una prueba de Sabiduría (Perspicacia) para determinar si una afirmación dirigida directamente a ti es una mentira deliberada durante una conversación bilateral, puedes hacer una prueba de Carisma (Engaño) en su lugar.
+- **Límites:** no se aplica a discursos que solo escuchas, textos escritos, mensajes de terceros, omisiones ni engaños involuntarios. No concede ventaja ni revela cuál es la verdad.
+
+Ojo del embustero no sustituye Interrogador paciente: esa dote concede ventaja limitada para valorar emociones u ocultación después de conversar; esta permite sustituir una habilidad concreta al evaluar una mentira directa.

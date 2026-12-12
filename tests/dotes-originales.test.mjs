@@ -4,11 +4,11 @@ import fs from "node:fs";
 
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-originales.json", import.meta.url), "utf8"));
 
-test("el catálogo acumulado contiene 73 feats D&D y documentos Foundry sincronizados", () => {
+test("el catálogo acumulado contiene 74 feats D&D y documentos Foundry sincronizados", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 10);
-  assert.equal(catalog.etapa, 10);
-  assert.equal(catalog.dotes.length, 73);
+  assert.equal(catalog.version, 11);
+  assert.equal(catalog.etapa, 11);
+  assert.equal(catalog.dotes.length, 74);
   const ids = catalog.dotes.map(feat => feat.id);
   const foundryIds = catalog.dotes.map(feat => feat.item._id);
   assert.equal(new Set(ids).size, ids.length);
@@ -222,4 +222,22 @@ test("Voz serena apoya salvaciones para terminar miedo sin eliminar Asustado", (
   assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
   assert.equal(feat.item.system.description.value, feat.descripcion);
   assert.equal(feat.item.system.requirements, feat.requisitosTexto);
+});
+
+
+test("Ojo del embustero limita la sustitución de Perspicacia a mentiras directas", () => {
+  const feat = catalog.dotes.find(item => item.id === "ojo-del-embustero");
+  assert.ok(feat);
+  assert.equal(feat.categoria, "skill");
+  assert.equal(feat.nivel, 1);
+  assert.deepEqual(feat.req.pericias, [{ skill: "dec", rango: 1 }]);
+  assert.equal(feat.accion.tipo, "passive");
+  assert.equal(feat.regla.habilidad, "dec");
+  assert.equal(feat.regla.sustituye, "wis-ins");
+  assert.ok(feat.regla.limites.includes("no analiza textos ni mensajes de terceros"));
+  assert.match(feat.descripcion, /conversación bilateral/i);
+  assert.match(feat.descripcion, /revela cuál es la verdad/i);
+  assert.match(feat.descripcion, /detecta engaños involuntarios/i);
+  assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
+  assert.equal(feat.item.system.description.value, feat.descripcion);
 });

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 10,
+  "version": 11,
   "sistema": "dnd5e",
   "titulo": "Dotes originales para D&D 5.ª edición",
-  "etapa": 10,
+  "etapa": 11,
   "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego.",
   "dotes": [
     {
@@ -4495,6 +4495,75 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "voz-serena",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ojo-del-embustero",
+      "nombre": "Ojo del embustero",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "dec",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Competencia en Engaño.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "sustitucion-de-habilidad",
+        "habilidad": "dec",
+        "sustituye": "wis-ins",
+        "ambito": "detectar-mentira-deliberada-en-conversacion-bilateral",
+        "condiciones": [
+          "la afirmación se dirige directamente al personaje",
+          "existe un diálogo bilateral",
+          "el DM determina que corresponde una prueba de Perspicacia"
+        ],
+        "limites": [
+          "no analiza discursos unidireccionales",
+          "no analiza textos ni mensajes de terceros",
+          "no detecta omisiones ni engaños involuntarios",
+          "no revela la verdad"
+        ]
+      },
+      "descripcion": "<p>Has aprendido a reconocer los recursos que usan los embusteros porque conoces bien ese oficio. Cuando conversas directamente con una criatura y el DM pide una prueba de Sabiduría (Perspicacia) para determinar si una afirmación que te hace es una mentira deliberada, puedes realizar una prueba de Carisma (Engaño) en su lugar.</p><p>Esta sustitución solo se aplica a una afirmación dirigida a ti durante una conversación bilateral. No sirve para analizar un discurso que solo escuchas, un texto escrito, una mentira transmitida por terceros o una omisión; tampoco revela cuál es la verdad ni detecta engaños involuntarios. El DM sigue decidiendo cuándo una prueba es apropiada.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000074",
+        "name": "Ojo del embustero",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a reconocer los recursos que usan los embusteros porque conoces bien ese oficio. Cuando conversas directamente con una criatura y el DM pide una prueba de Sabiduría (Perspicacia) para determinar si una afirmación que te hace es una mentira deliberada, puedes realizar una prueba de Carisma (Engaño) en su lugar.</p><p>Esta sustitución solo se aplica a una afirmación dirigida a ti durante una conversación bilateral. No sirve para analizar un discurso que solo escuchas, un texto escrito, una mentira transmitida por terceros o una omisión; tampoco revela cuál es la verdad ni detecta engaños involuntarios. El DM sigue decidiendo cuándo una prueba es apropiada.</p>"
+          },
+          "requirements": "Competencia en Engaño.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "ojo-del-embustero",
               "version": 1
             }
           }
