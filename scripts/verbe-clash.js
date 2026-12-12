@@ -68,17 +68,51 @@ export const PASOS_CHOQUE=[
  * 3.7 (tarea 3.1c): una reacción del catálogo sirve de defensa si su disparador es recibir un ataque, un golpe,
  * daño o una técnica contra ti. La lista de defensas se arma con esta etiqueta, no con una lista fija.
  */
-const DISPARA_DEFENSA = /(ataque|impact|golpe|te alcanc|alcance|recibes daño|recibir un golpe|descarga|contra ti|te va a)/i;
-const DISPARA_AREA_DEFENSA = /(área|area|salvaci[oó]n|efecto de zona|zona|plantilla|radio|explosi[oó]n|onda|daño de área|daño en área|efecto que te alcanza|varios objetivos|cuando recibes daño|cuando sufres daño|al recibir daño|antes de recibir daño|daño que recibes)/i;
 /**
- * Detecta reacciones del catálogo por su disparador, no por el nombre de la técnica.
- * En una zona solo se ofrecen las que describen una respuesta a salvación/área/daño de efecto;
- * una reacción diseñada para esquivar un ataque individual no aparece como defensa universal.
+ * Clasifica el disparador de una reacción, no las palabras que aparecen en sus límites.
+ * Se usa activation.condition cuando existe; si falta, solo se examina la primera oración
+ * de la técnica para no confundir "no protege contra áreas" con una respuesta a un área.
  */
-export function reaccionDefensiva(t, { area = false } = {}) {
+export function clasificarReaccionVerbe(t) {
   const sys = t?.item?.system;
-  if (!sys || sys.activation?.type !== 'reaction') return false;
-  const m = t.item.flags?.['ecos-frontera']?.verbe ?? {};
+  const m = t?.item?.flags?.['ecos-frontera']?.verbe ?? {};
+  if (!sys || sys.activation?.type !== 'reaction' || m.ritual) {
+    return { ataque: false, dano: false, area: false, tecnica: false, postSave: false, postEffect: false, observador: false, aliado: false, disparador: '' };
+  }
+  const declarados = [
+    sys.activation?.condition, m.disparador, m.trigger, m.condicion, t.disparador
+  ].filter(x => typeof x === 'string' && x.trim());
+  const cuerpo = String(t.texto ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  const primeraOracion = (cuerpo.split(/(?<=[.!?])\s+/)[0] ?? cuerpo).trim();
+  const disparador = (declarados.join(' | ') || primeraOracion).slice(0, 700);
+  const partes = disparador.split(/\s+(?:o|or)\s+(?=(?:cuando|antes|si|al|when|before|if)\b)/i);
+  const ataque = partes.some(x => /(?:cuando|antes de|si|al|when|before|if).{0,120}(?:ataque|golpe|impacto|proyectil|te va a impactar|te va a alcanzar|te alcance|te golpee|te ataca|te tenga como objetivo|descarga visible te alcance|criatura que ves te ataca)/i.test(x));
+  const dano = partes.some(x => /(?:cuando|antes de|si|al|when|before|if).{0,120}(?:recibes daño|sufres daño|recibir daño|una criatura que ves recibe daño|una criatura visible recibe daño|daño elemental visible.{0,60}(?:alcanzar|llegar|impactar)|daño de fuego)/i.test(x));
+  const area = partes.some(x => /(?:cuando|antes de|si|al|when|before|if).{0,120}(?:área|area|zona|plantilla|radio|explosión|explosion|onda)/i.test(x));
+  const tecnica = partes.some(x => /(?:cuando|antes de|si|al|when|before|if).{0,140}(?:técnica.{0,80}(?:te alcanza|dirigida contra ti|vaya a impactarte|vaya a alcanzarte)|conjuro.{0,80}(?:te alcanza|dirigido contra ti|vaya a impactarte|vaya a alcanzarte)|te alcanza una técnica|una descarga visible te alcance)/i.test(x));
+  const postSave = /(?:cuando|si|al|when|if).{0,120}(?:superas|superar|tienes éxito|tienes exito|pasas|succeed|succeeding|pass|passed).{0,90}salvaci[oó]n/i.test(disparador);
+  const postEffect = /(?:cuando un efecto del velo te afecta|cuando el velo te afecta|al empezar tu turno si ya estás bajo uno)/i.test(disparador);
+  const observador = /(?:cuando|antes de|si|al|when|before|if).{0,140}(?:ves a alguien|alguien que sientes|una criatura que puedes ver|una criatura que ves|una criatura que sientes|un efecto que ves).{0,140}(?:usar|usa|utiliza|utilizar|tire|tira|roll|d20|técnica|conjuro)/i.test(disparador)
+    || /antes de que una criatura que ves tire un d20/i.test(disparador);
+  const aliado = /(?:aliado|criatura que ves|alguien a quien quieres|persona que quieres).{0,130}(?:caer a 0|caer a cero|morir|recibe daño|está a punto de morir|va a caer)|(?:caer a 0|caer a cero).{0,100}aliado/i.test(disparador)
+    || /cuando el aliado marcado coopere/i.test(disparador);
+  return { ataque, dano, area, tecnica, postSave, postEffect, observador, aliado, disparador };
+}
+
+/**
+ * Determina si una reacción es pertinente para la fase que se está resolviendo.
+ * - individual: ataques dirigidos y daño entrante;
+ * - area: daño/área, no guardias que explícitamente solo responden a ataques;
+ * - postSave/postEffect/observador: fases separadas, nunca se muestran antes del ataque.
+ */
+export function reaccionDefensiva(t, { area = false, tecnica = false, fase = 'pre' } = {}) {
+  const c = clasificarReaccionVerbe(t);
+  if (fase === 'postSave') return tecnica && c.postSave && !(area && /a ti solo|solo a ti|objetivo único|objetivo unico/i.test(c.disparador));
+  if (fase === 'postEffect') return tecnica && c.postEffect;
+  if (fase === 'observador') return tecnica && c.observador;
+  if (area) return c.area || c.dano;
+  return c.ataque || c.dano || (tecnica && c.tecnica);
+}
   if (m.ritual) return false;
   const texto = [
     sys.activation?.condition, m.disparador, m.trigger, m.condicion,
