@@ -16,10 +16,7 @@ for (const s of tecnicasUmbral) {
   m.umbralTactica = true;
   if (s.noPuedeContratar) m.noPuedeContratar = true;
   if (s.noPuedeSerChocada) m.noPuedeSerChocada = true;
-  if (s.previa) {
-    t.previa = s.previa;
-    m.req = s.previa;
-  }
+  if (s.previa) t.previa = s.previa;
   t.umbralTactica = true;
   t.nivelMin = NIVEL_GRADO[s.g];
   t.obtencion = { nivel: t.nivelMin, etapa: etapaGrado(s.g), rama: 'umbral' };
