@@ -4,11 +4,11 @@ import fs from "node:fs";
 
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-originales.json", import.meta.url), "utf8"));
 
-test("el catálogo acumulado contiene 79 feats D&D y documentos Foundry sincronizados", () => {
+test("el catálogo acumulado contiene 80 feats D&D y documentos Foundry sincronizados", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 16);
-  assert.equal(catalog.etapa, 16);
-  assert.equal(catalog.dotes.length, 79);
+  assert.equal(catalog.version, 17);
+  assert.equal(catalog.etapa, 17);
+  assert.equal(catalog.dotes.length, 80);
   const ids = catalog.dotes.map(feat => feat.id);
   const foundryIds = catalog.dotes.map(feat => feat.item._id);
   assert.equal(new Set(ids).size, ids.length);
@@ -346,4 +346,28 @@ test("Mentira cautivadora usa Engaño en Influir y deja la mejora de actitud a c
   assert.match(feat.descripcion, /no se aplica a pruebas normales de Engaño fuera de la acción Influir/i);
   assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
   assert.equal(feat.item.system.description.value, feat.descripcion);
+});
+
+test("Planificación previsora permite declarar solo equipo mundano y pagado del último mercado", () => {
+  const feat = catalog.dotes.find(item => item.id === "planificacion-previsora");
+  assert.ok(feat);
+  assert.equal(feat.categoria, "general");
+  assert.equal(feat.nivel, 4);
+  assert.deepEqual(feat.req.pericias, [{ skill: "inv", rango: 1 }]);
+  assert.deepEqual(feat.req.car, { int: 13 });
+  assert.equal(feat.accion.tipo, "passive");
+  assert.equal(feat.regla.duracionPreparacion, "1 minuto");
+  assert.equal(feat.regla.costeMaximoPo, 10);
+  assert.equal(feat.regla.frecuencia, "una vez hasta la siguiente oportunidad real de comprar equipo");
+  assert.match(feat.descripcion, /pagar su precio de lista/i);
+  assert.match(feat.descripcion, /10 po o menos/i);
+  assert.match(feat.descripcion, /último mercado o asentamiento/i);
+  assert.match(feat.descripcion, /capacidad de carga/i);
+  assert.match(feat.descripcion, /un Descanso Corto o Largo por sí solo no lo restablece/i);
+  for (const excluded of ["armas","armaduras","objetos mágicos","objetos alquímicos","tesoros","servicios","criaturas","vehículos","objetos personalizados"]) {
+    assert.ok(feat.regla.excluye.includes(excluded), excluded);
+  }
+  assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
+  assert.equal(feat.item.system.description.value, feat.descripcion);
+  assert.equal(feat.item.system.requirements, feat.requisitosTexto);
 });
