@@ -254,26 +254,26 @@ function dibujarMarcaLider(token) {
       token.ecosMarcaLider = contenedor;
       token.addChild(contenedor);
     }
-    const diametro = Math.max(18, Math.min(26, (Number(token.w) || 80) * 0.27));
+    const diametro = Math.max(12, Math.min(18, (Number(token.w) || 80) * 0.19));
     const geometria = String(diametro);
     if (token.ecosMarcaLiderGeometria !== geometria) {
       const radio = diametro / 2;
       const fondo = token.ecosMarcaLiderFondo;
       fondo.clear();
       if (typeof fondo.beginFill === "function") {
-        fondo.lineStyle(1.5, 0xd6b45f, 1);
+        fondo.lineStyle(1, 0xd6b45f, 1);
         fondo.beginFill(0x211a0e, 0.96);
         fondo.drawCircle(0, 0, radio);
         fondo.endFill();
       } else if (typeof fondo.circle === "function") {
         fondo.circle(0, 0, radio)
           .fill({ color: 0x211a0e, alpha: 0.96 })
-          .stroke({ color: 0xd6b45f, width: 1.5 });
+          .stroke({ color: 0xd6b45f, width: 1 });
       }
       const corona = token.ecosMarcaLiderTexto;
-      corona.style.fontSize = Math.max(12, Math.round(diametro * 0.68));
+      corona.style.fontSize = Math.max(9, Math.round(diametro * 0.66));
       corona.position.set(0, -1);
-      contenedor.position.set(radio + 2, radio + 2);
+      contenedor.position.set(radio + 1, radio + 1);
       token.ecosMarcaLiderGeometria = geometria;
     }
     contenedor.visible = true;
