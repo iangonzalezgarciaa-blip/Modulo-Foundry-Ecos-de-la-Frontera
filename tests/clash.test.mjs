@@ -1,7 +1,7 @@
 import test,{beforeEach} from 'node:test';
 import assert from 'node:assert/strict';
 import {readCatalog} from '../tools/catalog.mjs';
-import {tecnicaChocable} from '../scripts/verbe-clash.js';
+import {tecnicaChocable,reaccionDefensiva} from '../scripts/verbe-clash.js';
 import {MockActor,MockItem,resetEnvironment} from './helpers/foundry.mjs';
 import * as V from '../scripts/verbe.js';
 const D=readCatalog();
@@ -249,4 +249,26 @@ test('3.12: solo choca lo que cuesta Verbe; una técnica de coste 0 no abre el c
   const wf={actor:a,item:brasa,activity:Object.values(brasa.system.activities)[0],targets:new Set([{actor:b,name:b.name}])};
   await V._prueba.choqueAutomatico(wf);assert.equal(preguntas,0,'contra una técnica de coste 0 no hay choque');
   const wf2=flujo(a,b);await V._prueba.choqueAutomatico(wf2);assert.equal(preguntas,1,'contra una que cuesta, sí');
+});
+
+test('3.92.71: las reacciones distinguen ataques individuales de efectos de área', () => {
+  const reaccion = condicion => ({
+    item: {
+      system: { activation: { type: 'reaction', condition } },
+      flags: { 'ecos-frontera': { verbe: { id: 'reaccion-prueba' } } }
+    },
+    texto: condicion
+  });
+  const ataqueIndividual = reaccion('Cuando un ataque cuerpo a cuerpo te impacta, puedes apartarte.');
+  const area = reaccion('Cuando una explosión o efecto de área te afecta, antes de la salvación de Destreza.');
+  const salvacion = reaccion('Cuando fallas una salvación contra una zona o efecto que afecta a varios objetivos.');
+  assert.equal(reaccionDefensiva(ataqueIndividual), true);
+  assert.equal(reaccionDefensiva(ataqueIndividual, { area: true }), false,
+    'una respuesta al golpe individual no debe ofrecerse como defensa universal de área');
+  assert.equal(reaccionDefensiva(area, { area: true }), true);
+  assert.equal(reaccionDefensiva(salvacion, { area: true }), true);
+  const accion = reaccion('Cuando una explosión te afecta, puedes moverte.');
+  accion.item.system.activation.type = 'action';
+  assert.equal(reaccionDefensiva(accion, { area: true }), false,
+    'solo las técnicas declaradas como reacción entran en la ventana');
 });
