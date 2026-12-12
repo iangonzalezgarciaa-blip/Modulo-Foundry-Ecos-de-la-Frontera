@@ -1,3 +1,6 @@
+## 3.92.77 — 2026-12-12
+
+- Actualización automática de Ecos desde main (2bafc59): feat(dotes): integrar Ojo del embustero etapa 11. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.76 — 2026-12-12
 
 - Actualización automática de Ecos desde main (eb812bd): feat(dotes): integrar Voz serena etapa 10. Consulta los commits incluidos para el detalle de los cambios.
