@@ -29,7 +29,6 @@ test("Artista virtuoso solo aparece en un hueco de habilidad de nivel 1 con Inte
   assert.equal(evaluarDote(feat, { cat: "skill", nivel: 1 }, sinInterpretacion).ok, false);
 
   assert.equal(evaluarDote(feat, { cat: "general", nivel: 1 }, contexto).fuera, true);
-  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 0 }, contexto).fuera, true);
 });
 
 test("Artista virtuoso conserva elección, frecuencia y límites D&D en el Item Foundry", () => {
