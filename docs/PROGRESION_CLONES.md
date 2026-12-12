@@ -10,7 +10,7 @@ Esta progresión sustituye la idea de que el clon de sombra sea una copia comple
 | Sombra combatiente | Nivel 15 + Combatiente de sombra | 60 % de PG, CA −3 | Puede usar técnicas de Verbe hasta grado 4. |
 | Sombra veterana | Nivel 16 + Veterano de sombra | 70 % de PG, CA −2 | Puede usar técnicas de Verbe hasta grado 8, pero todavía no copia rasgos de clase. |
 | Clon verdadero | Nivel 18, Forma Legendario (rango 4) + Clon verdadero | 80 % de PG, CA −1 | Segundo cuerpo autónomo; copia técnicas de Verbe y rasgos de clase. Los recursos se comparten. |
-| Clon trascendente | Nivel 20, Forma Mítico (rango 5) + Clon trascendente | 90 % de PG, CA −1 | Casi una copia completa; puede usar técnicas hasta grado 11 y rasgos de clase, sin duplicar recursos. |
+| Clon trascendente | Nivel 20, Forma Mítico (rango 5), Clon trascendente y Ascensión trascendente | 90 % de PG, CA −1 | Casi una copia completa; puede usar técnicas hasta grado 11 y rasgos de clase, sin duplicar recursos. |
 
 **Límite de cuerpos:** las dos primeras etapas permiten 1 clon. Desde Canalizador umbrío, **Clones múltiples** permite 2; la técnica masiva también llega a 2 desde la etapa Combatiente. Solo **Legión**, disponible con Clon verdadero desde nivel 18, eleva el máximo a 3.
 
@@ -21,7 +21,7 @@ Esta progresión sustituye la idea de que el clon de sombra sea una copia comple
 - **Combatiente de sombra**: amplía el repertorio hasta grado 4 en nivel 15.
 - **Veterano de sombra**: abre técnicas hasta grado 8 en nivel 16.
 - **Clon verdadero**: culminación de cuerpo autónomo en nivel 18 y rango Legendario.
-- **Clon trascendente**: culminación Mítica en nivel 20, con acceso a grado 11.
+- **Clon trascendente**: culminación Mítica en nivel 20, con acceso a grado 11; requiere también **Ascensión trascendente**.
 - **Clones económicos**: reduce el coste y el mínimo de Verbe por copia hasta Sombra veterana; no abarata clones verdaderos ni trascendentes.
 - **Clones múltiples**: añade una copia al máximo.
 - **Legión**: desde nivel 18 y rango Legendario permite hasta tres clones de sombra. No concede por sí sola acciones ilimitadas.
