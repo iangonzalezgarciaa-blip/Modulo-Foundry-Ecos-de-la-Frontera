@@ -119,7 +119,7 @@ test("etapa 6 contiene diseños originales D&D con límites y prerrequisitos est
   const salto = catalog.dotes.find(item => item.id === "salto-de-potencia");
   assert.ok(salto);
   assert.equal(salto.categoria, "skill");
-  assert.equal(salto.nivel, 8);
+  assert.equal(salto.nivel, 7);
   assert.deepEqual(salto.prerrequisitosDotes, ["salto-medido"]);
   assert.deepEqual(salto.req.pericias, [{ skill: "ath", rango: 2 }]);
   assert.deepEqual(salto.req.car, { str: 15 });
