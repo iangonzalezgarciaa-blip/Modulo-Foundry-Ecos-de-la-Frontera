@@ -5411,7 +5411,15 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
   }
 
   #filaTec(t, r, sabe) {
-    const chocaTec = x => { try { return tecnicaChocable({ getFlag: (m, k) => x.item?.flags?.[m]?.[k], flags: x.item?.flags, system: x.item?.system, name: x.n, type: x.item?.type, actor: this.actor }); } catch { return false; } };
+    const chocaTec = (x, modo = 'ambos') => { try { return tecnicaChocable({ getFlag: (m, k) => x.item?.flags?.[m]?.[k], flags: x.item?.flags, system: x.item?.system, effects: x.item?.effects, name: x.n, type: x.item?.type, actor: this.actor }, null, modo); } catch { return false; } };
+     const comoContra = chocaTec(t, 'contratécnica'), comoEntrante = chocaTec(t, 'entrante');
+     const marcaChoque = comoContra && comoEntrante
+       ? '<span class="ev-choca" data-tooltip="Puede usarse como contratécnica y también puede ser interceptada.">⚔ Choque en ambas direcciones</span>'
+       : comoContra
+         ? '<span class="ev-choca" data-tooltip="Puede usarse como contratécnica, pero no puede ser interceptada como amenaza entrante.">⚔ Solo contratécnica</span>'
+         : comoEntrante
+           ? '<span class="ev-choca" data-tooltip="Puede ser interceptada, pero no se ofrece como contratécnica.">⚔ Solo puede ser chocada</span>'
+           : '<span class="ev-nochoca" data-tooltip="No participa en choques por su forma de manifestarse, activación o función.">No participa en choques</span>';
     const est = r.estudio ? estudioDe(this.actor, t.id) : null;
     const hoy = diaMundo();
     const talento = talentoDe(estado(this.actor)?.talentos, t.rama);
@@ -5427,7 +5435,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
     const meta = itemsDe(this.actor, t.id)[0]?.getFlag(MOD, F) ?? { ...t.item.flags[MOD][F], infusion: estado(this.actor)?.infusiones?.[t.id] ?? null };
     const costo = previsualizarUso(this.actor, meta).costo;
     return `<details class="ecos-verbe-tec ${sabe ? "sabe" : est ? "puede estudia" : r.ok ? "puede" : "no"}" data-id="${t.id}" data-tipo="tec"><summary>
-      <span class="gr">Grado ${t.g}</span><span class="nom"><b>${escH(t.n)}</b><small>${escH((t.alias??[]).slice(0,2).join(" · "))}</small><small>${escH([tiempo, t.alc ? alcanceL(t.alc, t.area) : null, t.area].filter(Boolean).join(" · "))}</small><small class="ev-efecto-breve">${escH(avanceTexto(textoDe(t)))}</small><small>${chocaTec(t) ? '<span class="ev-choca" data-tooltip="Si otra técnica la enfrenta, se puede abrir un choque de técnicas (Ayuda rápida → Tutorial: choques).">⚔ Choca</span>' : '<span class="ev-nochoca" data-tooltip="No abre choques de técnicas: no cuesta Verbe o no se dirige contra otra técnica.">No choca</span>'} · Abre la ficha para leer todas sus condiciones.</small></span>
+      <span class="gr">Grado ${t.g}</span><span class="nom"><b>${escH(t.n)}</b><small>${escH((t.alias??[]).slice(0,2).join(" · "))}</small><small>${escH([tiempo, t.alc ? alcanceL(t.alc, t.area) : null, t.area].filter(Boolean).join(" · "))}</small><small class="ev-efecto-breve">${escH(avanceTexto(textoDe(t)))}</small><small>${marcaChoque} · Abre la ficha para leer todas sus condiciones.</small></span>
       <span class="vb"><b>${costo} Verbe</b><small>por uso base</small></span><span class="acc">${btn}${!sabe && r.ok && !r.probar ? `<small>Te quedarían ${trazos(this.actor).libres - t.trazos} Trazos</small>` : ""}</span></summary><div class="ecos-verbe-ficha-cont"></div></details>`;
   }
 
@@ -6180,7 +6188,7 @@ export function cuestaVerbe(actor, meta, grado) {
 
 function opcionesChoque(actor) {
   if (!reaccionDisponible(actor)) return []; // 3.27: el choque gasta la reacción Verbe
-  return itemsTecnica(actor).filter(i=>tecnicaChocable(i) && !esImparable(i)).flatMap(item=>{
+  return itemsTecnica(actor).filter(i=>tecnicaChocable(i, null, 'contratécnica') && !esImparable(i)).flatMap(item=>{
     const meta=item.getFlag(MOD,F),lista=[];
     for(let grado=meta.g;grado<=gradoUsable(actor,meta);grado++){
       const r=previsualizarUso(actor,meta,grado,{choque:true});
@@ -6220,7 +6228,7 @@ const choquesWorkflow=new WeakMap(),oposicionesWorkflow=new WeakMap();
 async function choqueAutomatico(wf) {
   // 4.1c: un conjuro de D&D también se puede interceptar (potencia = nivel del espacio; naturaleza según su daño).
   const conjuro=!!wf&&conjuroChocable(wf.item,wf.activity);
-  if(!wf||(!conjuro&&(!despierto(wf.actor)||!tecnicaChocable(wf.item,wf.activity))))return;
+  if(!wf||(!conjuro&&(!despierto(wf.actor)||!tecnicaChocable(wf.item,wf.activity,'entrante'))))return;
   if(!conjuro){const metaAtaque=wf.item?.getFlag?.(MOD,F);if(metaAtaque?.id&&!cuestaVerbe(wf.actor,metaAtaque,gradoAtaque(wf)))return;}
   if(choquesWorkflow.has(wf))return choquesWorkflow.get(wf);
   const trabajo=(async()=>{
@@ -6236,7 +6244,7 @@ async function choqueAutomatico(wf) {
       const respuesta=await preguntarDefensa(actor,{choque:true,quien:wf.actor.name,con:wf.item.name,grado:gradoAtaque(wf)});
       if(!respuesta)continue;
       const item=itemsDe(actor,respuesta.id)[0],m=metaConExcepcion(item?.getFlag(MOD,F));
-      if(respuesta.nonce!==estado(actor)?.ultimoUso||m?.imparable||m?.irrefutable||!tecnicaChocable(item)||!Number.isInteger(respuesta.grado)||respuesta.grado<m.g||respuesta.grado>gradoUsable(actor,m))continue;
+      if(respuesta.nonce!==estado(actor)?.ultimoUso||m?.imparable||m?.irrefutable||!tecnicaChocable(item, null, 'contratécnica')||!Number.isInteger(respuesta.grado)||respuesta.grado<m.g||respuesta.grado>gradoUsable(actor,m))continue;
       const mA=wf.item.getFlag?.(MOD,F),natA=conjuro?naturalezaConjuro(wf.item):(mA?.infusion||mA?.nat);
       const ganador=await resolverChoque({actor:wf.actor,nombre:wf.item.name,nat:natA,g:gradoAtaque(wf)},
         {actor,nombre:item.name,nat:m.infusion||m.nat,g:respuesta.grado},{automatico:true});
@@ -6601,7 +6609,7 @@ sistema.gancho("consumoDeUso", (activity, usageConfig, messageConfig, updates) =
 sistema.gancho("alUsar", (activity, usageConfig, results) => {
   if (!activo()) return;
   const final=despuesDeUsar(activity, usageConfig);
-  if (!game.modules.get("midi-qol")?.active && tecnicaChocable(activity.item,activity) && despierto(activity.actor)
+  if (!game.modules.get("midi-qol")?.active && tecnicaChocable(activity.item,activity,'entrante') && despierto(activity.actor)
     && [...(game.user.targets??[])].some(t=>despierto(t.actor)&&t.actor!==activity.actor)) {
     final.then(()=>choqueNativo(activity,usageConfig,results)).catch(err=>{console.error(`${MOD} | choque nativo`,err);aviso("El enfrentamiento se detuvo: resuélvelo con el DM desde la tarjeta.","error");});
     return false; // Foundry no espera promesas en este hook; la continuación se reanuda después.
@@ -6766,7 +6774,7 @@ async function defensaNativa(rolls, activity) {
   const roll = rolls?.[0], atacante = activity?.actor;
   if (!roll || !atacante || game.modules.get("midi-qol")?.active) return;
   const meta = activity.item?.getFlag?.(MOD, F);
-  if (meta?.id && tecnicaChocable(activity.item, activity)) return;
+  if (meta?.id && tecnicaChocable(activity.item, activity, 'entrante')) return;
   const grado = gradoAtaque({ actor: atacante, item: activity.item, activity });
   for (const tok of [...(game.user.targets ?? [])]) {
     const actor = tok.actor;
