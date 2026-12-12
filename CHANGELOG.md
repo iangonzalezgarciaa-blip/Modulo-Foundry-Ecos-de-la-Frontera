@@ -8,6 +8,7 @@
 - **Catálogo D&D etapa 6:** se añaden Ascenso experto (prerrequisito Escalada fluida) y Salto de potencia (prerrequisito Salto medido), con límites de movimiento explícitos.
 - El catálogo original D&D pasa a 68 feats. Las 6.469 entradas del catálogo fuente PF2e siguen siendo material de investigación, no conversiones aprobadas.
 - **Catálogo D&D etapa 7:** se añaden Guardado discreto (ocultación de un objeto Diminuto ante observadores pasivos) y Lector de contratos (Investigación de acuerdos no mágicos); el catálogo pasa a 70 feats.
+- **Fichas heredadas:** el reconocedor añade los alias exactos «Group Impression» e «Impresión de grupo» para conservar el efecto antiguo aunque se hayan perdido las banderas del importador.
 
 ## 3.92.71 — 2026-12-12
 
