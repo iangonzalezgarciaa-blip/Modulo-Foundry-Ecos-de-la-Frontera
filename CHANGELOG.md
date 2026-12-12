@@ -1,3 +1,9 @@
+## 3.92.89 — en preparación
+
+- **Artista virtuoso:** nueva dote original D&D 5e de habilidad, nivel 1. Exige competencia en Interpretación y permite elegir una especialidad artística; una vez por Descanso Largo concede ventaja a una prueba de Carisma (Interpretación) claramente relacionada.
+- La ventaja no concede competencia ni pericia, no se aplica a otras habilidades y queda limitada a la especialidad anotada. Se prueba su acceso por el hueco de habilidad y la sincronía del Item Foundry.
+- Catálogo original D&D pasa de 83 a 84 dotes, versión 21, etapa 21. Se conserva el identificador ya ocupado por Lector de formaciones y se asigna un _id Foundry nuevo y único a Artista virtuoso.
+
 ## 3.92.88 — en preparación
 
 - **Lector de formaciones:** nueva dote de habilidad D&D original, nivel 4. Como acción, observa a un grupo coordinado de al menos tres criaturas; una prueba de Historia (CD 15) permite al DM compartir una sola conclusión táctica observable. No descubre estadísticas ni concede penalizadores.
