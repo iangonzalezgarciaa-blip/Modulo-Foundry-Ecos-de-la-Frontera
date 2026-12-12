@@ -293,3 +293,15 @@ El catálogo alcanza **79 feats originales D&D 5e**. Se incorpora **Mentira caut
 Tras un éxito de Engaño, el mensaje que reciben los DM puede mostrar el botón **Mentira cautivadora · mejorar actitud un paso**. El jugador no puede activarlo. El DM decide si la mentira fue relevante y creíble; al confirmar, el módulo cambia la actitud mediante el control existente, registra el NPC en la ficha del personaje y bloquea nuevos usos contra ese mismo NPC hasta un Descanso Largo. Si falla el guardado del cambio de actitud, el registro de uso se revierte.
 
 La dote modifica la reacción social posible después de una Influencia exitosa; no altera la tirada, no crea éxito automático y no introduce control mental.
+
+## Etapa 17 · equipo previsto y contingencias
+
+El catálogo alcanza **80 feats originales D&D 5e**. Se incorpora **Planificación previsora**, una dote general de nivel 4:
+
+- **Requisitos:** Inteligencia 13 y competencia en Investigación.
+- **Efecto:** una vez desde la última oportunidad real de comprar equipo, dedicas 1 minuto a declarar un objeto mundano de equipo de aventura que no habías declarado antes.
+- **Coste y disponibilidad:** debe aparecer en una lista de equipo de D&D 5e, costar como máximo 10 po y haber estado razonablemente disponible en el último mercado o asentamiento donde pudiste comprar. Pagas su precio de lista al declararlo.
+- **Carga y límites:** el objeto no puede superar tu capacidad de carga. No puede ser arma, armadura, objeto mágico, objeto alquímico, tesoro, servicio, criatura, vehículo ni objeto personalizado. Solo un objeto y una unidad.
+- **Recuperación:** vuelve a estar disponible cuando tengas una nueva oportunidad real de comprar bienes de equipo; los descansos por sí solos no restablecen su uso.
+
+La dote no crea equipo gratuitamente. El DM confirma disponibilidad en el último mercado, precio, naturaleza del objeto y capacidad de carga; el personaje paga el coste. La función está redactada para que pueda adjudicarse con el inventario y las reglas de equipo de D&D, sin trasladar Bulk, niveles de objeto ni categorías de rareza de PF2e.
