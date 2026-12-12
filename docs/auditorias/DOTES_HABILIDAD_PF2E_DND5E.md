@@ -100,3 +100,11 @@ Estas dos entradas se almacenan como feats originales D&D y no llevan al documen
 - Solo puedes examinar una vez cada cadáver. Si los restos están alterados, incompletos o deteriorados, el DM puede elevar la CD o determinar que no hay datos útiles.
 - No identifica automáticamente armas, toxinas, enfermedades, responsables ni la hora exacta de muerte. No revela ni explica por sí sola causas mágicas.
 - No se mezcla con Diagnóstico metódico: ese feat examina síntomas de una criatura viva; Examen forense se limita a cadáveres y evidencias físicas posteriores a una lesión o muerte.
+
+
+## Paso de incógnito · adaptación de In Plain Sight
+
+- Requiere Carisma 13, Pericia en Engaño y la dote Disfraz de reserva.
+- Mientras el personaje lleve puesto el disfraz preparado y actúe coherentemente con esa identidad, puede usar Carisma (Engaño) en lugar de Destreza (Sigilo) para desplazarse discretamente entre una multitud o en una zona poblada donde ese papel no resulte inusual.
+- No concede invisibilidad ni ocultación automática. No sirve en zonas desiertas, áreas restringidas o ante una criatura que inspeccione directamente al personaje. No permite pasar por alto controles de seguridad y no sustituye pruebas físicas de Sigilo.
+- Se convierte el requisito de arquetipo de la fuente en un prerrequisito D&D explícito: Disfraz de reserva. No se importa una dedicación de PF2e.

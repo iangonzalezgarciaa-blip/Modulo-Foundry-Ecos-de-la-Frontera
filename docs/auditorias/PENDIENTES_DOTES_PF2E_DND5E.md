@@ -166,3 +166,14 @@ Las nuevas entradas de la etapa 7 son diseños originales; el catálogo fuente s
 - La fuente investigada es Forensic Acumen. Su idea se adapta a Sabiduría (Medicina) CD 15, 10 minutos, una vez por cadáver; el beneficio queda limitado a una pista física y ventaja en una comprobación posterior de Medicina o Investigación relacionada.
 - No se traslada el bonificador tipado ni la escala de competencia maestra/legendaria de la fuente. No se identifica automáticamente arma, toxina, enfermedad, autor, hora exacta o causa mágica.
 - Examen forense no duplica Diagnóstico metódico: uno examina cadáveres y restos; el otro evalúa síntomas de criaturas vivas.
+
+
+## Actualización de cobertura · etapa 9 · 12-12-2026
+
+- El catálogo jugable pasa de **71 a 72** feats originales con **Paso de incógnito**. La dote traduce una idea de infiltración social a D&D: usar Engaño en vez de Sigilo cuando el personaje se integra en una multitud con una identidad y disfraz preparados.
+- El selector exige Pericia en Engaño, Carisma 13 y el prerrequisito **Disfraz de reserva**. La descripción no concede invisibilidad, no evita vigilancia directa ni permite acceder a zonas restringidas.
+- **Estrechar manos / Glad-Hand** no se importa literalmente. La fuente depende de una ventana obligatoria de un minuto y de reintentos ligados a grados de resultado; D&D no establece esa duración ni esos grados como regla general. Además, un reintento ilimitado podría solaparse con Negociador sereno. Queda pendiente una revisión si se diseña un beneficio nuevo, de uso acotado, distinto.
+- **Vislumbrar el contenido / Glean Contents** queda fuera por ahora: leer escritura invertida o parcialmente vista es una adjudicación de Investigación; descifrar una carta sellada sin acceso físico ni magia no tiene un equivalente general D&D. Lector de contratos ya cubre el análisis de documentos no mágicos, sin revelar lo que no puede leerse.
+- **A la vista / In Plain Sight** se adapta en Paso de incógnito, exigiendo Disfraz de reserva y Pericia en Engaño. No se importa la dedicación de arquetipo.
+- **Porteador recio / Hefty Hauler** no se añade: los límites de Bulk no se traducen directamente a libras y pies de D&D, y una bonificación de carga genérica duplicaría el rasgo Powerful Build o dependería de la regla opcional de carga. No se inventa una escala de carga paralela.
+- **Prestidigitación de ocultación / Concealing Legerdemain** queda cubierta en su función principal de esconder objetos pequeños por Guardado discreto; no se crea una segunda dote que conceda el mismo beneficio bajo otro nombre.

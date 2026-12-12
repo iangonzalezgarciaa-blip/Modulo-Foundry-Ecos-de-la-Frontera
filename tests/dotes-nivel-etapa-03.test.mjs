@@ -64,13 +64,13 @@ const kit = () => ({
   system: { identifier: "healers-kit", uses: { max: 10, value: 5, spent: 5 }, quantity: 1 }
 });
 
-test("la etapa 8 conserva los treinta feats de la etapa 3 y suma 71 dotes originales D&D", () => {
+test("la etapa 9 conserva los treinta feats de la etapa 3 y suma 72 dotes originales D&D", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 8);
-  assert.equal(catalog.etapa, 8);
-  assert.equal(catalog.dotes.length, 71);
+  assert.equal(catalog.version, 9);
+  assert.equal(catalog.etapa, 9);
+  assert.equal(catalog.dotes.length, 72);
   assert.equal(idsEtapa3.length, 30);
-  assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, 71);
+  assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, 72);
   for (const id of idsEtapa3) {
     const feat = porId(id);
     assert.ok(feat, id);
@@ -166,4 +166,21 @@ test("Examen forense requiere Medicina entrenada y ocupa el hueco de habilidad d
   sinSabiduria.car.wis = 12;
   assert.equal(evaluarDote(feat, { cat: "skill", nivel: 4 }, sinSabiduria).ok, false);
   assert.equal(evaluarDote(feat, { cat: "general", nivel: 4 }, competente).fuera, true);
+});
+
+
+test("Paso de incógnito exige Disfraz de reserva, Pericia en Engaño y el contexto adecuado", () => {
+  const feat = porId("paso-de-incognito");
+  const sinBase = contextoDe(actorBase());
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 4 }, sinBase).ok, false,
+    "no se puede elegir sin Disfraz de reserva");
+
+  const conBase = contextoDe(actorBase([dote("disfraz-de-reserva")]));
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 4 }, conBase).ok, true);
+
+  const sinPericia = contextoDe(actorBase([dote("disfraz-de-reserva")]));
+  sinPericia.pericias.dec = 1;
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 4 }, sinPericia).ok, false,
+    "la sustitución requiere Pericia en Engaño");
+  assert.equal(evaluarDote(feat, { cat: "general", nivel: 4 }, conBase).fuera, true);
 });

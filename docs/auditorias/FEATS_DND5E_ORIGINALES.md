@@ -129,7 +129,7 @@ El tratamiento de venenos del feat se resuelve con éxito/fallo de D&D, sin mejo
 
 El catálogo está versionado en `data/dotes-dnd5e-originales.json`, dentro del repositorio y del paquete del módulo. Foundry debe leer este archivo incluido en el módulo; no se debe pedir al DM que exporte, coloque o suba JSON desde su carpeta local. GitHub Actions valida esquema, identificadores, requisitos, acciones y términos prohibidos. La publicación de una nueva versión en `main` activa el Release de GitHub y el actualizador nativo de Foundry.
 
-Cada etapa se considera lista solo cuando sus feats, integración en la hoja, pruebas y paquete pasan CI. Las etapas 1–8 cubren 71 diseños originales; la revisión del inventario fuente continúa por tandas y no declara adaptadas las 6.469 entradas PF2e.
+Cada etapa se considera lista solo cuando sus feats, integración en la hoja, pruebas y paquete pasan CI. Las etapas 1–9 cubren 72 diseños originales; la revisión del inventario fuente continúa por tandas y no declara adaptadas las 6.469 entradas PF2e.
 
 
 ## Etapa 4 · Aptitud polivalente
@@ -195,3 +195,14 @@ El catálogo alcanza **71 feats originales D&D 5e**. Esta etapa añade **Examen 
 | **Examen forense** | 4 | Sabiduría 13 y competencia en Medicina | Tras 10 minutos, prueba de Sabiduría (Medicina) CD 15. Con éxito, el DM comunica una pista física y una categoría amplia compatible; la siguiente prueba de Medicina o Investigación sobre esa pista tiene ventaja durante una hora. Una vez por cadáver. |
 
 El DM puede elevar la CD o negar información útil si los restos están alterados, incompletos o deteriorados. No identifica automáticamente el arma, veneno, enfermedad, autor o la hora exacta de muerte; tampoco revela causas mágicas. La dote no crea un procedimiento de autopsia automático ni sustituye el criterio del DM.
+
+
+## Etapa 9 · infiltración social
+
+El catálogo alcanza **72 feats originales D&D 5e**. Se añade **Paso de incógnito**, nivel 4:
+
+- **Requisitos:** Carisma 13, Pericia en Engaño y Disfraz de reserva.
+- **Efecto:** mientras llevas puesto el disfraz preparado y actúas según esa identidad, puedes usar Carisma (Engaño) en lugar de Destreza (Sigilo) para desplazarte discretamente entre una multitud o por una zona poblada donde tu papel no resulte inusual.
+- **Límites:** no te vuelve invisible ni oculto, no permite cruzar áreas restringidas y no sustituye Sigilo ante un observador que te vigila directamente. Si contradices el papel asumido, el DM puede negar la sustitución.
+
+La dote requiere Disfraz de reserva como prerrequisito estructurado; el selector no la ofrece como opción independiente.
