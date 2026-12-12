@@ -35,7 +35,7 @@ const DIOSES = {
 const LINAJES = {
   maethra: ["Sangre de la Primera Madre","maethra","sangre divina","Maethra",
     "Las primeras raíces no buscaron vasallos: reconocieron vidas capaces de proteger otras vidas. Esta sangre conserva ecos de bosque, bestias, sueños y caminos. Su crecimiento acompaña el despertar del portador, pero no despierta a la Madre ni altera lo que duerme bajo la Fisura."],
-  ikkRa: ["Ojo de las Libélulas de Vidrio","ikkra","sueño divinizado","Ikkra",
+  ikkra: ["Ojo de las Libélulas de Vidrio","ikkra","sueño divinizado","Ikkra",
     "Ikkra nació del sueño de Maethra como una vigilia de alas transparentes. Su herencia percibe el Verbe como reflejos y colores, y guarda memoria de quienes cruzan los límites del valle. Ver una faceta nunca equivale a conocer todos sus secretos."],
   thalos: ["Sangre de la Marea Profunda","thalos","sangre divina","Thalos",
     "La sangre de Thalos recuerda los dos océanos: uno que entrega y otro que reclama. Sus portadores respiran donde otros se ahogan, sienten presiones y escuchan ecos de los que quedaron bajo el agua. Ningún eco obliga al mar a revelar lo que guarda."],
