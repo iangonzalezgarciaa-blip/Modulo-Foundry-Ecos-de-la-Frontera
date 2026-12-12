@@ -200,17 +200,16 @@ Las nuevas entradas de la etapa 7 son diseños originales; el catálogo fuente s
 
 - El catálogo jugable D&D pasa de **74 a 75** feats originales con **Montaje veloz** (versión 12, etapa 12). Requiere Destreza 13 y competencia en Trato con animales.
 - La adaptación de Quick Mount reduce a 5 pies el movimiento necesario para montar o desmontar, una vez por turno. Mantiene la exigencia de montura dispuesta, una categoría de tamaño mayor, anatomía adecuada y proximidad de 5 pies.
-- No se importa Comandar un animal ni la economía de acciones de PF2e: las monturas D&D siguen usando sus reglas nativas de control, iniciativa y acciones.
-- **Quick Coercion / Intimidación rápida** no se traslada literalmente: D&D no tiene una actividad universal Coerce de un minuto ni una secuencia de presión social que el feat pueda acortar sin inventar una economía de acciones. Intimidación colectiva y otras dotes de interacción existentes ya cubren usos sociales definidos.
-- **Quick Contacts / Contactos rápidos** depende de rangos de Sociedad y de acciones de tiempo libre para activar redes de contactos de PF2e. No se convierte en un acceso automático a PNJ; los contactos y su disponibilidad siguen bajo adjudicación del DM y ya hay herramientas de campaña como Contactos del submundo.
-- **Quick Disguise / Disfraz rápido** sigue pendiente de una regla D&D común para el tiempo de crear un disfraz. D&D permite usar el kit de disfraces en pruebas, pero no define un tiempo universal de preparación que pueda reducirse fielmente. Disfraz de reserva cubre el uso rápido de un disfraz ya preparado.
-
-
-## Actualización de cobertura · etapa 12 · 12-12-2026
-
-- El catálogo jugable D&D pasa de **74 a 75** feats originales con **Montaje veloz** (versión 12, etapa 12). Requiere Destreza 13 y competencia en Trato con animales.
-- La adaptación de Quick Mount reduce a 5 pies el movimiento necesario para montar o desmontar, una vez por turno. Mantiene la exigencia de montura dispuesta, una categoría de tamaño mayor, anatomía adecuada y proximidad de 5 pies.
 - No se importa Comandar a un animal ni la economía de acciones de PF2e: las monturas D&D siguen usando sus reglas nativas de control, iniciativa y acciones.
 - **Quick Coercion / Intimidación rápida** no se traslada literalmente: D&D no tiene una actividad universal Coaccionar de un minuto ni una secuencia social cuyo coste pueda reducirse sin inventar una economía de acciones. Las otras dotes sociales del catálogo ya cubren interacciones específicas.
 - **Quick Contacts / Contactos rápidos** depende de rangos de Sociedad y de acciones de tiempo libre para activar redes de contactos de PF2e. No se convierte en un acceso automático a PNJ; los contactos y su disponibilidad siguen bajo adjudicación del DM y ya hay herramientas de campaña como Contactos del submundo.
 - **Quick Disguise / Disfraz rápido** sigue pendiente de una regla D&D común para el tiempo de crear un disfraz. D&D permite usar el kit de disfraces en pruebas, pero no define un tiempo universal de preparación que pueda reducirse fielmente. Disfraz de reserva cubre el uso rápido de un disfraz ya preparado.
+
+
+## Actualización de cobertura · etapa 13 · 12-12-2026
+
+- El catálogo jugable D&D pasa de **75 a 76** feats originales con **Estilo de combate acuático** (versión 13, etapa 13). Requiere competencia en Atletismo.
+- La adaptación de Underwater Marauder elimina solo la desventaja que las reglas subacuáticas apliquen a los ataques cuerpo a cuerpo con armas contundentes o cortantes cuando el personaje carece de velocidad de nado.
+- No se traslada «Off-Guard» de PF2e como reducción de CA, porque D&D no tiene ese estado. Tampoco se obtiene velocidad de nado, protección frente al ahogamiento, movimiento adicional ni ataques a distancia sin penalización.
+- En D&D 2024 las armas perforantes ya evitan la desventaja para criaturas sin velocidad de nado; por tanto, no se concede un segundo beneficio para ese tipo de arma. En mesas con otra versión de las reglas se conserva el criterio limitado a armas contundentes o cortantes que sufran esa desventaja.
+- La dote se mantiene como efecto pasivo descrito en el Item, sin alterar el motor de ataque global ni remover desventajas que provengan de otras fuentes.
