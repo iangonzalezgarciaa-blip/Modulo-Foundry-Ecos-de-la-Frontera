@@ -4,11 +4,11 @@ import fs from "node:fs";
 
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-originales.json", import.meta.url), "utf8"));
 
-test("el catálogo acumulado contiene 70 feats D&D y documentos Foundry sincronizados", () => {
+test("el catálogo acumulado contiene 71 feats D&D y documentos Foundry sincronizados", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 7);
-  assert.equal(catalog.etapa, 7);
-  assert.equal(catalog.dotes.length, 70);
+  assert.equal(catalog.version, 8);
+  assert.equal(catalog.etapa, 8);
+  assert.equal(catalog.dotes.length, 71);
   const ids = catalog.dotes.map(feat => feat.id);
   const foundryIds = catalog.dotes.map(feat => feat.item._id);
   assert.equal(new Set(ids).size, ids.length);
@@ -161,4 +161,24 @@ test("etapa 7 contiene Guardado discreto y Lector de contratos con documentos D&
     assert.equal(feat.item.system.description.value, feat.descripcion);
     assert.equal(feat.item.system.requirements, feat.requisitosTexto);
   }
+});
+
+
+test("etapa 8 contiene Examen forense con alcance físico limitado y requisitos D&D", () => {
+  const feat = catalog.dotes.find(item => item.id === "examen-forense");
+  assert.ok(feat);
+  assert.equal(feat.categoria, "skill");
+  assert.equal(feat.nivel, 4);
+  assert.deepEqual(feat.req.pericias, [{ skill: "med", rango: 1 }]);
+  assert.deepEqual(feat.req.car, { wis: 13 });
+  assert.equal(feat.accion.duracion, "10 minutos");
+  assert.equal(feat.accion.frecuencia, "una vez por cadáver");
+  assert.equal(feat.regla.cd, 15);
+  assert.match(feat.descripcion, /una pista física relevante/i);
+  assert.match(feat.descripcion, /una vez cada cadáver/i);
+  assert.match(feat.descripcion, /no identifica por sí sola/i);
+  assert.match(feat.descripcion, /causas mágicas/i);
+  assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
+  assert.equal(feat.item.system.description.value, feat.descripcion);
+  assert.equal(feat.item.system.requirements, feat.requisitosTexto);
 });
