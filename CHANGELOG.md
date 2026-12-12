@@ -1,3 +1,6 @@
+## 3.92.67 — 2026-12-12
+
+- Actualización automática de Ecos desde main (6019e55): Merge pull request #157 from iangonzalezgarciaa-blip/perf/token-drag-render-3-92-65. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.66 — 2026-12-12
 
 - Actualización automática de Ecos desde main (96a385a): feat: orientar todos los tokens seleccionados al pulsar T. Consulta los commits incluidos para el detalle de los cambios.
