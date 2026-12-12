@@ -7,7 +7,7 @@
  *  - Espera a que terminen los dados 3D (Dice So Nice) si están. Un clic lo salta.
  * Regla del autor: se apaga en los ajustes, el temblor se apaga por jugador y el DM lo lanza a mano desde su menú.
  * 3.58 (pedido del autor): el 20 de un PNJ es **terror** para los jugadores (oscuridad, latido, grietas y un retumbe
- * sintetizado); su 1 es **burla** (un duendecillo original se ríe, con trombón triste sintetizado). Sin archivos de sonido.
+ * sintetizado); su 1 es **burla** (un kunai golpea el centro de un muñeco de paja o pasa de largo, con trombón triste sintetizado). Sin archivos de sonido.
  */
 const MOD = "ecos-frontera";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -24,7 +24,6 @@ export const TEMAS = {
   burla: { c1: "#fff27a", c2: "#ff5fa2", c3: "#2a1640", n: "Burla" }
 };
 const GRITOS_TERROR = { attack: "¡GOLPE MORTAL!", save: "¡NO CEDE!", death: "¡SE NIEGA A CAER!", otro: "¡20 DEL ENEMIGO!" };
-const GRITOS_BURLA = ["¡JA, JA, JA!", "¡QUÉ TORPE!", "¡PIFIA ENEMIGA!", "¡SE LE CAYÓ!", "¡NI CERCA!"];
 /** Qué festejo toca para una tirada. Puro. null = nada. */
 export function festejoDe({ natural, tipo, esPJ = true, quien = "pj", conUno = true, soloAtaques = false, enemigo = true, azar = Math.random } = {}) {
   if (natural !== 20 && natural !== 1) return null;
@@ -34,7 +33,8 @@ export function festejoDe({ natural, tipo, esPJ = true, quien = "pj", conUno = t
   if (!esPJ && quien !== "todos") {
     if (!enemigo) return null;
     if (natural === 20) return { natural, tipo, modo: "terror", grito: GRITOS_TERROR[tipo] ?? GRITOS_TERROR.otro };
-    return { natural, tipo, modo: "burla", grito: tipo === "death" ? "¡SE APAGA!" : "¡FALLÓ!", burla: GRITOS_BURLA[Math.floor(azar() * GRITOS_BURLA.length) % GRITOS_BURLA.length] };
+    const impacto = azar() < 0.5 ? "acierto" : "fallo";
+    return { natural, tipo, modo: "burla", impacto, grito: tipo === "death" ? "¡SE APAGA!" : "¡FALLÓ!", burla: impacto === "acierto" ? "¡AL CENTRO!" : "¡NI CERCA!" };
   }
   if (natural === 1 && !conUno) return null;
   const grito = natural === 1 ? (tipo === "death" ? "¡SE APAGA!" : "¡PIFIA!")
@@ -43,6 +43,8 @@ export function festejoDe({ natural, tipo, esPJ = true, quien = "pj", conUno = t
 }
 /** El tema: naturaleza del Verbe si la tiene; la pifia siempre es roja. Puro. */
 export const temaDe = (natural, nat, modo = "pj") => modo === "terror" ? "terror" : modo === "burla" ? "burla" : natural === 1 ? "pifia" : (TEMAS[nat] ? nat : "naranja");
+/** Tiempo visible por modo: la escena de kunai dura 1,5 s más que el festejo normal. */
+export const duracionFestejo = modo => modo === "terror" ? 3100 : modo === "burla" ? 4200 : 2700;
 
 /* ---------------- Foundry ---------------- */
 const leer = (k, d) => { try { return game.settings.get(MOD, k); } catch { return d; } };
@@ -152,6 +154,11 @@ export const GATO_SVG = `<svg class="ef-gato" viewBox="0 0 280 310" xmlns="http:
     <ellipse cx="54" cy="163" rx="17" ry="9" fill="#f29bbd" opacity=".8"/><ellipse cx="226" cy="163" rx="17" ry="9" fill="#f29bbd" opacity=".8"/>
   </g></svg>`;
 
+/** Escena original de entrenamiento: muñeco de paja con diana y poste de madera. */
+export const KUNAI_PAJA_SVG = "<svg class=\"ef-paja\" viewBox=\"0 0 360 360\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n  <g class=\"ef-paja-soporte\">\n    <path d=\"M180 66 V345\" stroke=\"#382719\" stroke-width=\"17\" stroke-linecap=\"round\"/>\n    <path d=\"M180 66 V345\" stroke=\"#9a693c\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n    <path d=\"M77 116 H283\" stroke=\"#382719\" stroke-width=\"17\" stroke-linecap=\"round\"/>\n    <path d=\"M77 116 H283\" stroke=\"#b27a43\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n    <path d=\"M164 91 L180 76 L196 91\" fill=\"none\" stroke=\"#d5b47b\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  </g>\n  <g class=\"ef-paja-muneco\">\n    <path d=\"M145 133 Q118 111 130 91 M159 126 Q144 99 151 82 M179 125 Q176 98 188 80 M199 128 Q214 101 211 86 M216 137 Q241 116 237 97\"\n      fill=\"none\" stroke=\"#c69a55\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n    <path d=\"M137 130 Q125 144 132 169 Q139 190 180 190 Q221 190 228 169 Q235 143 223 130 Q204 115 180 116 Q155 115 137 130Z\"\n      fill=\"#d7b477\" stroke=\"#49311d\" stroke-width=\"6\"/>\n    <path d=\"M145 140 Q158 132 170 140 M190 140 Q202 132 215 140\" fill=\"none\" stroke=\"#49311d\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n    <circle cx=\"158\" cy=\"153\" r=\"4\" fill=\"#49311d\"/><circle cx=\"202\" cy=\"153\" r=\"4\" fill=\"#49311d\"/>\n    <path d=\"M169 169 Q180 176 191 169\" fill=\"none\" stroke=\"#754a2c\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n    <path d=\"M144 190 Q180 174 216 190 L242 279 Q181 300 118 279Z\" fill=\"#c99d5e\" stroke=\"#49311d\" stroke-width=\"7\" stroke-linejoin=\"round\"/>\n    <path d=\"M139 202 L82 247 M221 202 L278 247\" fill=\"none\" stroke=\"#49311d\" stroke-width=\"24\" stroke-linecap=\"round\"/>\n    <path d=\"M139 202 L82 247 M221 202 L278 247\" fill=\"none\" stroke=\"#d4ad70\" stroke-width=\"15\" stroke-linecap=\"round\"/>\n    <path d=\"M151 277 L127 331 M209 277 L233 331\" fill=\"none\" stroke=\"#49311d\" stroke-width=\"26\" stroke-linecap=\"round\"/>\n    <path d=\"M151 277 L127 331 M209 277 L233 331\" fill=\"none\" stroke=\"#d4ad70\" stroke-width=\"16\" stroke-linecap=\"round\"/>\n    <path d=\"M143 202 L153 211 M217 202 L207 211 M139 262 L150 270 M221 262 L210 270\" stroke=\"#f4d9a0\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n    <path d=\"M149 188 L160 194 M171 184 L182 190 M194 185 L205 191 M133 219 L145 226 M215 226 L227 219\"\n      fill=\"none\" stroke=\"#8b6238\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n    <g class=\"ef-paja-diana\">\n      <circle cx=\"180\" cy=\"231\" r=\"34\" fill=\"#f0d8a7\" stroke=\"#704522\" stroke-width=\"4\"/>\n      <circle cx=\"180\" cy=\"231\" r=\"25\" fill=\"#a83d32\" stroke=\"#f5dfb4\" stroke-width=\"3\"/>\n      <circle cx=\"180\" cy=\"231\" r=\"15\" fill=\"#f0d8a7\" stroke=\"#704522\" stroke-width=\"3\"/>\n      <circle cx=\"180\" cy=\"231\" r=\"6\" fill=\"#a83d32\"/>\n      <path d=\"M180 190 V272 M139 231 H221\" stroke=\"#704522\" stroke-width=\"2\" opacity=\".6\"/>\n    </g>\n    <path d=\"M146 151 L156 146 M204 146 L214 151\" stroke=\"#f4d9a0\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  </g>\n  <g class=\"ef-paja-impacto-acierto\">\n    <path d=\"M180 187 L188 216 L217 223 L188 232 L180 260 L172 232 L143 223 L172 216Z\" fill=\"#fff3a3\" stroke=\"#fff\" stroke-width=\"3\"/>\n    <path d=\"M128 196 L143 208 M232 196 L217 208 M130 248 L145 239 M230 248 L215 239\" stroke=\"#fff0a0\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n  </g>\n  <g class=\"ef-paja-impacto-fallo\">\n    <path d=\"M286 61 Q314 43 341 53 M277 79 Q307 68 330 81 M290 97 Q314 91 331 103\" fill=\"none\" stroke=\"#fff4c7\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n  </g>\n</svg>";
+/** Kunai original en SVG; el CSS lo anima al centro de la diana o por encima del muñeco. */
+export const KUNAI_SVG = "<svg class=\"ef-kunai\" viewBox=\"0 0 110 34\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\">\n  <path d=\"M56 17 H12\" stroke=\"#27313a\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n  <path d=\"M56 17 H12\" stroke=\"#8b9aa4\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n  <path d=\"M12 10 L2 17 L12 24\" fill=\"none\" stroke=\"#27313a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <circle cx=\"8\" cy=\"17\" r=\"6\" fill=\"none\" stroke=\"#27313a\" stroke-width=\"4\"/>\n  <path d=\"M104 17 L54 2 L64 17 L54 32Z\" fill=\"#dce7ed\" stroke=\"#27313a\" stroke-width=\"4\" stroke-linejoin=\"round\"/>\n  <path d=\"M64 17 L54 2\" stroke=\"#fff\" stroke-width=\"2\" opacity=\".9\"/>\n</svg>";
+
 async function mostrar(d) {
   const T = TEMAS[d.tema] ?? TEMAS.naranja;
   const el = document.createElement("div");
@@ -160,6 +167,10 @@ async function mostrar(d) {
   el.style.setProperty("--c1", T.c1); el.style.setProperty("--c2", T.c2); el.style.setProperty("--c3", T.c3);
   const cara = d.cara ?? (d.modo === "burla" ? "burlona" : d.modo === "terror" ? "temerosa" : d.natural === 1 ? "triste" : "alegre");
   const textoGato = ({ burlona: d.burla ?? "¡JA, JA, JA!", triste: "¡OH, NO…!", temerosa: "¡AAAAH!", alegre: "¡YUJUUU!" })[cara];
+  const impacto = d.impacto === "acierto" ? "acierto" : "fallo";
+  const escenaBurla = d.modo === "burla"
+    ? `<div class="ef-burla-caja ef-burla-${impacto}">${KUNAI_PAJA_SVG}${KUNAI_SVG}<div class="ef-globo">${esc(d.burla ?? (impacto === "acierto" ? "¡AL CENTRO!" : "¡NI CERCA!"))}</div></div>`
+    : `<div class="ef-gato-caja ef-gato-cara-${cara}">${GATO_SVG}<div class="ef-globo">${esc(textoGato)}</div></div>`;
   el.innerHTML = `<div class="ef-velo"></div><div class="ef-rayos"></div><div class="ef-flash"></div>
     <div class="ef-tinta">${manchas()}</div>
     <div class="ef-banda"><div class="ef-lineas"></div></div>
@@ -168,7 +179,7 @@ async function mostrar(d) {
     <div class="ef-texto"><div class="ef-grito">${esc(d.grito)}</div><div class="ef-nombre">${esc(d.nombre)}${d.detalle ? ` · <span>${esc(d.detalle)}</span>` : ""}</div></div>
     <div class="ef-chispas">${chispas()}</div>
     ${d.modo === "terror" ? `<div class="ef-grietas"></div><div class="ef-latido"></div><div class="ef-gotas">${Array.from({ length: 14 }, (_, i) => `<i style="left:${(i * 7.3 + Math.random() * 4).toFixed(1)}%;--d:${(Math.random() * 0.9).toFixed(2)}s;--h:${(8 + Math.random() * 22).toFixed(0)}vh"></i>`).join("")}</div><div class="ef-amenaza">Prepárense…</div>` : ""}
-<div class="ef-gato-caja ef-gato-cara-${cara}">${GATO_SVG}<div class="ef-globo">${esc(textoGato)}</div></div>`;
+${escenaBurla}`;
   document.body.appendChild(el);
   const temblar = leer("festejoTemblor", true) && !window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
   if (temblar) { document.body.classList.add("ecos-festejo-temblor"); setTimeout(() => document.body.classList.remove("ecos-festejo-temblor"), 650); }
@@ -179,7 +190,7 @@ async function mostrar(d) {
   }
   await new Promise(res => {
     const fin = () => { clearTimeout(t); el.classList.add("ef-sale"); setTimeout(() => { el.remove(); res(); }, 320); };
-    const t = setTimeout(fin, d.modo === "terror" ? 3100 : 2700);
+    const t = setTimeout(fin, duracionFestejo(d.modo));
     el.addEventListener("click", fin, { once: true });
   });
 }
@@ -201,7 +212,7 @@ function datosFestejo(actor, f, tokenDoc = null, detalle = "") {
   const frase = f.natural === 1 ? propia.frase1 : propia.frase20;
   const propio = f.modo === "pj" || !f.modo;
   const cara = f.modo === "burla" ? "burlona" : f.modo === "terror" ? "temerosa" : f.natural === 1 ? "triste" : "alegre";
-  return { natural: f.natural, modo: f.modo ?? "pj", cara, burla: f.burla ?? null, tema: temaDe(f.natural, nat, f.modo), grito: propio && frase?.trim() ? frase.trim() : f.grito,
+  return { natural: f.natural, modo: f.modo ?? "pj", cara, impacto: f.impacto ?? null, burla: f.burla ?? null, tema: temaDe(f.natural, nat, f.modo), grito: propio && frase?.trim() ? frase.trim() : f.grito,
     nombre: tokenDoc?.name ?? actor?.name ?? "", detalle, img: imagenDe(actor, tokenDoc) };
 }
 async function alMensaje(m) {
@@ -267,7 +278,7 @@ if (globalThis.Hooks) {
     reg("festejo20", { name: "Festejo del 20 natural (pantalla completa)", hint: "Con un 20 natural sale el retrato de quien tiró con un grito, a pantalla completa, para todos los que ven la tirada. Un clic lo salta.", scope: "world", type: Boolean, default: true });
     reg("festejoQuien", { name: "Festejo: de quién", scope: "world", type: String, default: "pj", choices: { pj: "Solo los personajes de los jugadores", todos: "PJ y PNJ" } });
     reg("festejoUno", { name: "Festejo: también el 1 natural (Pifia)", scope: "world", type: Boolean, default: true });
-    reg("festejoEnemigo", { name: "Festejo del enemigo: terror y burla", hint: "Con «Solo los personajes de los jugadores»: el 20 natural de un PNJ sale como terror (oscuridad, latido y retumbe) y su 1 como burla (un duendecillo se ríe). Solo lo ve quien ve la tirada.", scope: "world", type: Boolean, default: true });
+    reg("festejoEnemigo", { name: "Festejo del enemigo: terror y burla", hint: "Con «Solo los personajes de los jugadores»: el 20 natural de un PNJ sale como terror (oscuridad, latido y retumbe) y su 1 como una escena de kunai contra un muñeco de paja. Solo lo ve quien ve la tirada.", scope: "world", type: Boolean, default: true });
     reg("festejoSoloAtaques", { name: "Festejo: solo ataques y salvaciones de muerte", hint: "Apagado, también salvaciones y pruebas de característica.", scope: "world", type: Boolean, default: false });
     reg("festejoConSonido", { name: "Festejo: con sonido", scope: "world", type: Boolean, default: true });
     reg("festejoSonido", { name: "Festejo: sonido", hint: "Vacío = el tambor de inicio de combate de Foundry.", scope: "world", type: String, default: "", filePicker: "audio" });
