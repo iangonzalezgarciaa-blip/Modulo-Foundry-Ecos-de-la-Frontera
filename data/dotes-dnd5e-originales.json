@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 19,
+  "version": 20,
   "sistema": "dnd5e",
   "titulo": "Dotes originales para D&D 5.ª edición",
-  "etapa": 19,
+  "etapa": 20,
   "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego.",
   "dotes": [
     {
@@ -5154,6 +5154,83 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "ojo-critico-del-comprador",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lector-de-formaciones",
+      "nombre": "Lector de formaciones",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "his",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "int": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Inteligencia 13 y competencia en Historia.",
+      "accion": {
+        "tipo": "action"
+      },
+      "regla": {
+        "tipo": "lectura-tactica-de-grupo",
+        "alcancePies": 60,
+        "minimoCriaturas": 3,
+        "duracionObservacion": "una acción",
+        "prueba": "Inteligencia (Historia)",
+        "cd": 15,
+        "frecuencia": "una vez por grupo hasta que cambie sustancialmente",
+        "beneficio": "una conclusión táctica observable elegida por el DM",
+        "ejemplosPermitidos": [
+          "prioridad defensiva o de avance",
+          "protección visible de un integrante",
+          "control de distancia o de una ruta",
+          "abertura evidente en la disposición"
+        ],
+        "limites": [
+          "requiere criaturas que actúen coordinadamente y puedan observarse",
+          "no revela estadísticas, puntos de golpe, CA, resistencias, vulnerabilidades ni capacidades ocultas",
+          "no revela planes que no se deduzcan de la escena",
+          "no impone penalizadores ni modifica tiradas",
+          "no permite repetir el análisis hasta que el grupo cambie sustancialmente"
+        ]
+      },
+      "descripcion": "<p>Has estudiado cómo el terreno, la posición y la coordinación revelan la intención táctica de un grupo. Como acción, observa a un grupo de al menos tres criaturas que actúen coordinadamente y que puedas ver a 60 pies o menos. Realiza una prueba de Inteligencia (Historia) CD 15.</p><p>Con un éxito, el DM te comunica una conclusión táctica útil que esté respaldada por lo que has observado. Por ejemplo, puede indicar si el grupo prioriza proteger a un integrante, mantener una línea defensiva, controlar una distancia, avanzar hacia un objetivo visible o si presenta una abertura evidente en su disposición. El DM elige la información que realmente pueda deducirse de la escena.</p><p>Solo puedes intentar analizar una vez a cada grupo hasta que su composición o manera de actuar cambie de forma sustancial. Si no existe coordinación observable, la visión es insuficiente o la información no puede deducirse, el DM puede no revelar una conclusión. Esta dote no revela estadísticas, puntos de golpe, CA, resistencias, vulnerabilidades, capacidades ocultas ni planes que no sean visibles; tampoco impone penalizadores ni modifica las tiradas del grupo.</p>",
+      "img": "icons/svg/target.svg",
+      "item": {
+        "_id": "e03x000000000083",
+        "name": "Lector de formaciones",
+        "type": "feat",
+        "img": "icons/svg/target.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has estudiado cómo el terreno, la posición y la coordinación revelan la intención táctica de un grupo. Como acción, observa a un grupo de al menos tres criaturas que actúen coordinadamente y que puedas ver a 60 pies o menos. Realiza una prueba de Inteligencia (Historia) CD 15.</p><p>Con un éxito, el DM te comunica una conclusión táctica útil que esté respaldada por lo que has observado. Por ejemplo, puede indicar si el grupo prioriza proteger a un integrante, mantener una línea defensiva, controlar una distancia, avanzar hacia un objetivo visible o si presenta una abertura evidente en su disposición. El DM elige la información que realmente pueda deducirse de la escena.</p><p>Solo puedes intentar analizar una vez a cada grupo hasta que su composición o manera de actuar cambie de forma sustancial. Si no existe coordinación observable, la visión es insuficiente o la información no puede deducirse, el DM puede no revelar una conclusión. Esta dote no revela estadísticas, puntos de golpe, CA, resistencias, vulnerabilidades, capacidades ocultas ni planes que no sean visibles; tampoco impone penalizadores ni modifica las tiradas del grupo.</p>"
+          },
+          "requirements": "Inteligencia 13 y competencia en Historia.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "lector-de-formaciones",
               "version": 1
             }
           }

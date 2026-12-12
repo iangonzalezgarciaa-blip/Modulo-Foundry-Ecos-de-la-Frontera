@@ -1,8 +1,8 @@
 # Plan de adaptación individual de dotes PF2e a D&D 5e
 
 Estado: **en curso; no se certifica todavía el catálogo completo**.  
-Fecha de referencia: 10-12-2026.  
-Versión base del módulo: 3.92.13.
+Fecha de referencia: 12-12-2026.  
+Versión base del módulo: 3.92.88.
 
 ## Catálogo fuente online y actualización automática
 
@@ -283,6 +283,15 @@ La auditoría textual general regenerada para la base 3.92.85 está archivada en
 La fuente de investigación mantiene 6.469 dotes y cada una sigue requiriendo revisión individual. La nueva entrada se guarda solo como feat original D&D y no incorpora ID, descripción ni Rule Elements de la fuente al catálogo jugable.
 
 
-## Informe general de lectura · 3.92.86
+## Informe general de lectura · 3.92.87
 
-La auditoría textual global regenerada para 3.92.86 está archivada en `docs/AUDITORIA_TEXTUAL_3.92.86.md`. Abarca funciones, técnicas, reliquias, herramientas y el catálogo general del módulo; no constituye una revisión individual de los 6.469 feats PF2e ni certifica el balance de todas sus opciones. Para los feats normales, la cobertura verificable sigue siendo el catálogo D&D original, las pruebas de selector y este registro de ideas convertidas, duplicadas o aplazadas. **Ojo crítico del comprador** es un diseño puntual de la etapa 19; la deuda global no se considera cerrada.
+La auditoría textual global regenerada para 3.92.87 está archivada en `docs/AUDITORIA_TEXTUAL_3.92.87.md`. Abarca funciones, técnicas, reliquias, herramientas y el catálogo general del módulo; no constituye una revisión individual de los 6.469 feats PF2e ni certifica el balance de todas sus opciones. Para los feats normales, la cobertura verificable sigue siendo el catálogo D&D original, las pruebas de selector y este registro de ideas convertidas, duplicadas o aplazadas. **Ojo crítico del comprador** es un diseño puntual de la etapa 19; la deuda global no se considera cerrada.
+
+
+## Actualización de cobertura · etapa 20 · 12-12-2026
+
+- El catálogo jugable D&D pasa de **82 a 83** feats originales; catálogo versión 20, etapa 20.
+- **Lector de formaciones** adapta la idea de Agudeza táctica / Tactical Acumen. No se traslada la categoría «tropa», la habilidad Warfare Lore ni el penalizador a salvaciones asociado a dirigir una tropa: esas estructuras no tienen equivalencia directa en D&D 5e. En su lugar, exige Inteligencia 13 y competencia en Historia; tras dedicar una acción a observar un grupo coordinado de al menos tres criaturas, una prueba de Inteligencia (Historia) CD 15 permite al DM comunicar una conclusión táctica observable. El efecto no revela datos ocultos ni modifica tiradas.
+- Se diferencia de Planificador de batallas y Tácticas de emboscada: no otorga iniciativa ni prepara una emboscada; interpreta una formación visible.
+- La auditoría del catálogo fuente sigue en curso: las 6.469 entradas requieren revisión individual y no se consideran automáticamente convertibles.
+- La huella estructurada de la versión 3.92.88 se fija en `55cb07dbd57fd2d903a999c9bb70c5334bcd594082773bdf0ea5187d4da1c305`, el valor documentado en la auditoría aprobada 3.92.87. Es continuidad de una referencia existente, no aprobación tácita de cambios estructurales.
