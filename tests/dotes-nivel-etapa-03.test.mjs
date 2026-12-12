@@ -64,13 +64,13 @@ const kit = () => ({
   system: { identifier: "healers-kit", uses: { max: 10, value: 5, spent: 5 }, quantity: 1 }
 });
 
-test("la etapa 11 conserva los treinta feats de la etapa 3 y suma 74 dotes originales D&D", () => {
+test("la etapa 12 conserva los treinta feats de la etapa 3 y suma 75 dotes originales D&D", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 11);
-  assert.equal(catalog.etapa, 11);
-  assert.equal(catalog.dotes.length, 74);
+  assert.equal(catalog.version, 12);
+  assert.equal(catalog.etapa, 12);
+  assert.equal(catalog.dotes.length, 75);
   assert.equal(idsEtapa3.length, 30);
-  assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, 74);
+  assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, 75);
   for (const id of idsEtapa3) {
     const feat = porId(id);
     assert.ok(feat, id);
@@ -212,4 +212,24 @@ test("Ojo del embustero se ofrece en el hueco de habilidad de nivel 1 solo con E
   sinEngano.pericias.dec = 0;
   assert.equal(evaluarDote(feat, { cat: "skill", nivel: 1 }, sinEngano).ok, false);
   assert.equal(evaluarDote(feat, { cat: "general", nivel: 1 }, contexto).fuera, true);
+});
+
+
+test("Montaje veloz se ofrece en hueco de habilidad nivel 4 con Trato con animales y Destreza 13", () => {
+  const feat = porId("montaje-veloz");
+  const contexto = contextoDe(actorBase());
+  contexto.pericias.ani = 1;
+  contexto.car.dex = 13;
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 4 }, contexto).ok, true);
+
+  const sinAnimalHandling = contextoDe(actorBase());
+  sinAnimalHandling.car.dex = 13;
+  sinAnimalHandling.pericias.ani = 0;
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 4 }, sinAnimalHandling).ok, false);
+
+  const sinDestreza = contextoDe(actorBase());
+  sinDestreza.pericias.ani = 1;
+  sinDestreza.car.dex = 12;
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 4 }, sinDestreza).ok, false);
+  assert.equal(evaluarDote(feat, { cat: "general", nivel: 4 }, contexto).fuera, true);
 });
