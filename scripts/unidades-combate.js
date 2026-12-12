@@ -893,9 +893,7 @@ export async function ataqueColectivo(id) {
               danoTotal, tiposDano, area: false
             }) : null;
             if (reaccion) {
-              aplicado = await registrarDano(targetFinal, danos, t.activity, false, 0);
-              aplicado.dano = null;
-              aplicado.reaccion = reaccion.nombre;
+              aplicado = { dano: null, pgAntes: undefined, pgDespues: undefined, efectos: [], reaccion: reaccion.nombre };
             } else {
               aplicado = await registrarDano(targetFinal, danos, t.activity, false, 1);
             }
@@ -904,7 +902,7 @@ export async function ataqueColectivo(id) {
             nombre: t.token?.name ?? t.actor.name, total: Number(rollFinal.total) || 0, natural,
             ca: acierto.ca, impacta: acierto.impacta, critico: acierto.critico,
             dano: aplicado.dano, pgAntes: aplicado.pgAntes, pgDespues: aplicado.pgDespues, efectos: aplicado.efectos,
-            detalle: aplicado.reaccion ? `Reacción ${aplicado.reaccion}: el daño queda pendiente de resolución manual antes de restar PG.` : undefined
+            detalle: aplicado.reaccion ? `Reacción ${aplicado.reaccion}: el daño y los efectos quedan pendientes de resolución manual.` : undefined
           });
           participantesFinales.push(t);
           } finally {
@@ -964,10 +962,8 @@ export async function ataqueColectivo(id) {
             danoTotal, tiposDano, area: false
           }) : null;
           if (reaccion) {
-            aplicado = await registrarDano(targetFinal, danos, lider.activity, false, 0);
-            aplicado.dano = null;
-            aplicado.reaccion = reaccion.nombre;
-          } else aplicado = await registrarDano(targetFinal, danos, lider.activity, false, 1);
+            aplicado = { dano: null, pgAntes: undefined, pgDespues: undefined, efectos: [], reaccion: reaccion.nombre };
+          } else aplicado = await registrarDano(targetFinal, descripcionesDano(tiradasDano), lider.activity, false, 1);
         }
         resultados.push({
           nombre: "Ataque combinado · " + (lider.token?.name ?? lider.actor.name),
@@ -976,7 +972,7 @@ export async function ataqueColectivo(id) {
           dano: aplicado.dano, pgAntes: aplicado.pgAntes, pgDespues: aplicado.pgDespues,
           efectos: aplicado.efectos,
           detalle: aplicado.reaccion
-            ? "Bono de coordinación +" + bono + "; una sola tirada. Reacción " + aplicado.reaccion + ": el daño queda pendiente de resolución manual antes de restar PG."
+            ? "Bono de coordinación +" + bono + "; una sola tirada. Reacción " + aplicado.reaccion + ": el daño y los efectos quedan pendientes de resolución manual."
             : "Bono de coordinación +" + bono + "; una sola tirada."
         });
       }
@@ -1049,9 +1045,7 @@ export async function ataqueColectivo(id) {
         }) : null;
         let aplicado;
         if (reaccionPostDanio) {
-          aplicado = await registrarDano(objetivo, danos, lider.activity, salvado, 0);
-          aplicado.dano = null;
-          aplicado.reaccion = reaccionPostDanio.nombre;
+          aplicado = { dano: null, pgAntes: undefined, pgDespues: undefined, efectos: [], reaccion: reaccionPostDanio.nombre };
         } else {
           aplicado = await registrarDano(objetivo, danos, lider.activity, salvado, multiplicador);
         }
@@ -1060,7 +1054,7 @@ export async function ataqueColectivo(id) {
           dano: aplicado.dano, pgAntes: aplicado.pgAntes, pgDespues: aplicado.pgDespues,
           efectos: aplicado.efectos,
           detalle: aplicado.reaccion
-            ? dcInfo + ". Reacción " + aplicado.reaccion + ": el daño queda pendiente de resolución manual antes de restar PG."
+            ? dcInfo + ". Reacción " + aplicado.reaccion + ": el daño y los efectos quedan pendientes de resolución manual."
             : dcInfo
         });
       }
