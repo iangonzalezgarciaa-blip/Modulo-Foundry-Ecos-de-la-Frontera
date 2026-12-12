@@ -1,3 +1,6 @@
+## 3.92.81 — 2026-12-12
+
+- Actualización automática de Ecos desde main (255ad39): Buscar por tablero: tableros de combate por crear ya enlazados. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.80 — 2026-12-12
 
 - Actualización automática de Ecos desde main (16611ca): Buscar NPC por tablero en el directorio de Actores. Consulta los commits incluidos para el detalle de los cambios.
