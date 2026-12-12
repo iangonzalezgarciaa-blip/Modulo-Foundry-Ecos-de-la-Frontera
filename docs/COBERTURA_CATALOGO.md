@@ -4,7 +4,7 @@ Generado con `npm run docs:catalog`. Inventario estático completo: no certifica
 
 Una actividad proporciona tiradas o una tarjeta; un efecto declarado aporta solo sus cambios y estados. La geometría, los objetivos válidos, las repeticiones de salvación, las decisiones narrativas y las reglas especiales requieren revisión en mesa salvo automatización explícita.
 
-El catálogo reúne **991 técnicas y 510 dotes**.
+El catálogo reúne **991 técnicas y 516 dotes**.
 La revisión editorial de grados 0–1 procesa **245 técnicas en 13 ramas** y ha reescrito **28 descripciones** con efectos o disparadores imprecisos. Hay **24 reacciones** de estos grados.
 
 | Rama | Técnicas | Solo utilidad, sin efectos | Reacciones de grado 0–1 |
@@ -1244,9 +1244,9 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 | `reserva-estable` | Reserva estable | 3 | nivel 9 | recLargoPlano |
 | `coordinacion-consciente` | Coordinación consciente | 3 | nivel 11 | actividad propia |
 | `pulso-compasivo` | Pulso compasivo | 2 | nivel 5 | actividad propia |
-| `clon-economico` | Clones económicos | 3 | Clon de sombra o una técnica de clones | Texto/mesa |
-| `clon-multiple` | Clones múltiples | 4 | Clones económicos | Texto/mesa |
-| `clon-legion` | Legión | 6 | Clones múltiples y Clon de sombra | Texto/mesa |
+| `clon-economico` | Clones económicos | 3 | Clon de sombra · nivel 11 · Forma Maestro | Texto/mesa |
+| `clon-multiple` | Clones múltiples | 4 | Clones económicos y Canalizador umbrío · nivel 13 · Forma Maestro | Texto/mesa |
+| `clon-legion` | Legión | 6 | Clones múltiples y Clon verdadero · nivel 18 · Forma Legendario | Texto/mesa |
 | `muerde-elemento` | Elemento que muerde | 2 | rama Forma | lógica propia |
 | `golpe-al-quiebre` | Golpe al quiebre | 2 | rama Cuerpo | lógica propia |
 | `filo-que-abre` | Filo que abre | 2 | rama Hilo | lógica propia |
@@ -1302,6 +1302,12 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 | `estilo-vasija` | Furia de la bestia | 2 | rama Vasija, Entrenado | lógica propia |
 | `estilo-vasija-2` | Aguante de la bestia | 3 | Furia de la bestia; nivel 5; rama Vasija, Experto | lógica propia |
 | `oficio-vasija` | Sentidos de la bestia | 2 | rama Vasija, Entrenado | Texto/mesa |
+| `clon-cuerpo-firme` | Cuerpo de sombra | 3 | Clon de sombra · nivel 12 · Forma Maestro | Texto/mesa |
+| `clon-canalizador` | Canalizador umbrío | 4 | Cuerpo de sombra · nivel 13 · Forma Maestro | Texto/mesa |
+| `clon-combatiente` | Combatiente de sombra | 5 | Canalizador umbrío · nivel 15 · Forma Maestro | Texto/mesa |
+| `clon-veterano` | Veterano de sombra | 6 | Combatiente de sombra · nivel 16 · Forma Maestro | Texto/mesa |
+| `clon-verdadero` | Clon verdadero | 7 | Veterano de sombra · nivel 18 · Forma Legendario | Texto/mesa |
+| `clon-trascendente` | Clon trascendente | 8 | Clon verdadero · Ascensión trascendente · nivel 20 · Forma Mítico | Texto/mesa |
 | `legado-maethra-marca` | Hija del primer sueño | 1 | sangre Rastro o más de este legado; lo concede el DM | Texto/mesa |
 | `legado-maethra-1-1` | Raíz que sostiene | 2 | nivel 3; sangre Débil o más; la Marca del legado; lo concede el DM | Texto/mesa |
 | `legado-maethra-1-2` | Bosque en la sangre | 3 | nivel 7; sangre Media o más; el escalón anterior de la rama; lo concede el DM | Texto/mesa |
