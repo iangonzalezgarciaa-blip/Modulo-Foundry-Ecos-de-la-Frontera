@@ -893,7 +893,9 @@ export async function ataqueColectivo(id) {
               danoTotal, tiposDano, area: false
             }) : null;
             if (reaccion) {
-              aplicado = { dano: null, efectos: [], reaccion: reaccion.nombre };
+              aplicado = await registrarDano(targetFinal, danos, t.activity, false, 0);
+              aplicado.dano = null;
+              aplicado.reaccion = reaccion.nombre;
             } else {
               aplicado = await registrarDano(targetFinal, danos, t.activity, false, 1);
             }
@@ -961,8 +963,11 @@ export async function ataqueColectivo(id) {
             actor: targetFinal.actor, atacante: lider.actor, item: lider.activity.item, activity: lider.activity,
             danoTotal, tiposDano, area: false
           }) : null;
-          if (reaccion) aplicado = { dano: null, efectos: [], reaccion: reaccion.nombre };
-          else aplicado = await registrarDano(targetFinal, danos, lider.activity, false, 1);
+          if (reaccion) {
+            aplicado = await registrarDano(targetFinal, danos, lider.activity, false, 0);
+            aplicado.dano = null;
+            aplicado.reaccion = reaccion.nombre;
+          } else aplicado = await registrarDano(targetFinal, danos, lider.activity, false, 1);
         }
         resultados.push({
           nombre: "Ataque combinado · " + (lider.token?.name ?? lider.actor.name),
