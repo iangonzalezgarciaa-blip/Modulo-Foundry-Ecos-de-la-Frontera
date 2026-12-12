@@ -20,6 +20,8 @@
 - **Fichas heredadas:** el reconocedor añade los alias exactos «Group Impression» e «Impresión de grupo» para conservar el efecto antiguo aunque se hayan perdido las banderas del importador.
 - **Catálogo D&D etapa 8:** se añade Examen forense, una prueba de Medicina limitada a evidencia física, con una pista y ventaja en una comprobación posterior relacionada. El catálogo alcanza 71 feats.
 - **Catálogo D&D etapa 9:** se añade Paso de incógnito, sustitución limitada de Sigilo por Engaño con identidad y disfraz preparados; exige Disfraz de reserva. El catálogo alcanza 72 feats.
+- **Catálogo D&D etapa 10:** se añade Voz serena, apoyo a las salvaciones de aliados Asustados sin eliminar la condición ni crear salvaciones adicionales; una vez por Descanso Largo. El catálogo alcanza 73 feats.
+- **Auditoría de duplicados:** no se crea una dote separada para levantarse desde tumbado porque Athlete (Atleta) ya cubre el coste de 5 pies en D&D.
 
 ## 3.92.71 — 2026-12-12
 

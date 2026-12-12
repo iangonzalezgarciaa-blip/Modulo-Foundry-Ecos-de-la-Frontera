@@ -4,11 +4,11 @@ import fs from "node:fs";
 
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-originales.json", import.meta.url), "utf8"));
 
-test("el catálogo acumulado contiene 72 feats D&D y documentos Foundry sincronizados", () => {
+test("el catálogo acumulado contiene 73 feats D&D y documentos Foundry sincronizados", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 9);
-  assert.equal(catalog.etapa, 9);
-  assert.equal(catalog.dotes.length, 72);
+  assert.equal(catalog.version, 10);
+  assert.equal(catalog.etapa, 10);
+  assert.equal(catalog.dotes.length, 73);
   const ids = catalog.dotes.map(feat => feat.id);
   const foundryIds = catalog.dotes.map(feat => feat.item._id);
   assert.equal(new Set(ids).size, ids.length);
@@ -201,4 +201,25 @@ test("Paso de incógnito tiene una identidad D&D propia y límites claros", () =
   assert.match(feat.descripcion, /guardia, patrulla u observador alerta/i);
   assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
   assert.equal(feat.item.system.description.value, feat.descripcion);
+});
+
+
+test("Voz serena apoya salvaciones para terminar miedo sin eliminar Asustado", () => {
+  const feat = catalog.dotes.find(item => item.id === "voz-serena");
+  assert.ok(feat);
+  assert.equal(feat.categoria, "skill");
+  assert.equal(feat.nivel, 1);
+  assert.deepEqual(feat.req.pericias, [{ skill: "per", rango: 1 }]);
+  assert.deepEqual(feat.req.car, { cha: 13 });
+  assert.equal(feat.accion.tipo, "action");
+  assert.equal(feat.accion.frecuencia, "una vez por Descanso Largo");
+  assert.equal(feat.regla.alcancePies, 10);
+  assert.equal(feat.regla.objetivos, "hasta tu bonificador de competencia");
+  assert.match(feat.descripcion, /ventaja en la siguiente tirada de salvación/i);
+  assert.match(feat.descripcion, /no elimina Asustado/i);
+  assert.match(feat.descripcion, /no concede una salvación inmediata/i);
+  assert.match(feat.descripcion, /siempre que ese efecto permita repetir la salvación/i);
+  assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
+  assert.equal(feat.item.system.description.value, feat.descripcion);
+  assert.equal(feat.item.system.requirements, feat.requisitosTexto);
 });

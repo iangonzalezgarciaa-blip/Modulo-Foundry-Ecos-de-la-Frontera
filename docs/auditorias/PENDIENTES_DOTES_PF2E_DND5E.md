@@ -177,3 +177,12 @@ Las nuevas entradas de la etapa 7 son diseños originales; el catálogo fuente s
 - **A la vista / In Plain Sight** se adapta en Paso de incógnito, exigiendo Disfraz de reserva y Pericia en Engaño. No se importa la dedicación de arquetipo.
 - **Porteador recio / Hefty Hauler** no se añade: los límites de Bulk no se traducen directamente a libras y pies de D&D, y una bonificación de carga genérica duplicaría el rasgo Powerful Build o dependería de la regla opcional de carga. No se inventa una escala de carga paralela.
 - **Prestidigitación de ocultación / Concealing Legerdemain** queda cubierta en su función principal de esconder objetos pequeños por Guardado discreto; no se crea una segunda dote que conceda el mismo beneficio bajo otro nombre.
+
+
+## Actualización de cobertura · etapa 10 · 12-12-2026
+
+- El catálogo jugable D&D pasa de **72 a 73** feats originales con **Voz serena** (versión 10, etapa 10). Requiere Carisma 13 y competencia en Persuasión.
+- La adaptación de No Cause for Alarm apoya hasta un número de aliados igual al bonificador de competencia, a 10 pies, con ventaja en su siguiente salvación para terminar el efecto que les impone Asustado, durante el minuto siguiente. El uso se limita a una vez por Descanso Largo.
+- No se traslada la prueba contra CD de Voluntad, los grados de éxito ni la inmunidad temporal de PF2e. El feat tampoco borra Asustado ni crea una salvación adicional.
+- **Levantarse con agilidad / Kip Up** no se añade como feat separado: la dote oficial D&D **Atleta (Athlete)** ya reduce a 5 pies el movimiento necesario para levantarse desde tumbado. Una nueva dote de Ecos duplicaría esa capacidad.
+- **Palabras de aliento** sigue siendo diferente: concede PG temporales; Voz serena apoya una salvación para terminar un efecto de miedo. No se fusionan ni se sustituyen entre sí.
