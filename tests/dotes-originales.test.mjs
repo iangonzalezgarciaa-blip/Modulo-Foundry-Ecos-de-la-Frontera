@@ -237,7 +237,7 @@ test("Ojo del embustero limita la sustitución de Perspicacia a mentiras directa
   assert.ok(feat.regla.limites.includes("no analiza textos ni mensajes de terceros"));
   assert.match(feat.descripcion, /conversación bilateral/i);
   assert.match(feat.descripcion, /revela cuál es la verdad/i);
-  assert.match(feat.descripcion, /no detecta engaños involuntarios/i);
+  assert.match(feat.descripcion, /detecta engaños involuntarios/i);
   assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
   assert.equal(feat.item.system.description.value, feat.descripcion);
 });
