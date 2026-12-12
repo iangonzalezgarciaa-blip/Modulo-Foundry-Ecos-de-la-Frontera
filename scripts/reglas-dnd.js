@@ -199,11 +199,23 @@ export async function aplicarMejoraMentiraCautivadora(personaje, token, prueba =
     await ponerActitud(objetivoNPC, siguiente, doc);
     return true;
   } catch (error) {
+    let actitudRestaurada = false;
     try {
-      if (usadosAntes.length) await personaje.setFlag(MOD, "mentiraCautivadoraUsados", usadosAntes);
-      else await personaje.unsetFlag?.(MOD, "mentiraCautivadoraUsados");
-    } catch (rollback) {
-      console.error(MOD + " | no se pudo revertir el uso de Mentira cautivadora", rollback);
+      const bandoAnterior = BANDO_POR_ACTITUD[actitud];
+      if (!bandoAnterior) throw new Error("La actitud anterior no tiene un bando recuperable.");
+      await sincronizarBandoActor(objetivoNPC, bandoAnterior);
+      actitudRestaurada = actitudDe(objetivoNPC, doc) === actitud;
+    } catch (rollbackActitud) {
+      console.error(MOD + " | no se pudo restaurar la actitud de Mentira cautivadora; se conserva el bloqueo para evitar un segundo avance", rollbackActitud);
+    }
+    // Solo se libera el uso cuando se confirmó que el NPC volvió a su actitud anterior.
+    if (actitudRestaurada) {
+      try {
+        if (usadosAntes.length) await personaje.setFlag(MOD, "mentiraCautivadoraUsados", usadosAntes);
+        else await personaje.unsetFlag?.(MOD, "mentiraCautivadoraUsados");
+      } catch (rollbackUso) {
+        console.error(MOD + " | no se pudo revertir el registro de Mentira cautivadora", rollbackUso);
+      }
     }
     throw error;
   } finally {
