@@ -438,6 +438,8 @@ test("las marcas de orientación usan ControlsLayer y nunca contaminan TokenLaye
       x: 420, y: 130, w: 100, h: 80, visible: true,
       document: token.document
     };
+    tokenLayer.removeChild(token);
+    tokenLayer.addChild(reemplazo);
     tokenLayer.placeables = [reemplazo];
     dibujarMarcaOrientacion(reemplazo);
     assert.equal(reemplazo.ecosOrientacion, graphics);
@@ -451,7 +453,7 @@ test("las marcas de orientación usan ControlsLayer y nunca contaminan TokenLaye
     dibujarMarcaOrientacion(reemplazo);
     assert.notDeepEqual(graphics.arcs, JSON.parse(geometriaInicial));
     assert.equal(controlsLayer.children.length, 1);
-    assert.deepEqual(tokenLayer.children, [token]);
+    assert.deepEqual(tokenLayer.children, [reemplazo]);
   });
 });
 
