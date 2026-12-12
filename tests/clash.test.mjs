@@ -312,9 +312,13 @@ test('3.92.71: cada reacción se clasifica por su disparador real y no por sus l
   assert.equal(reaccionDefensiva(tec('forma-sustitucion')), true);
   assert.equal(reaccionDefensiva(tec('forma-sustitucion'), { area: true }), false);
   assert.equal(reaccionDefensiva(tec('tierra-escudo'), { area: true }), false);
-  assert.equal(reaccionDefensiva(tec('agua-cortina'), { area: true }), true);
-  assert.equal(reaccionDefensiva(tec('cuerpo-aguantar'), { area: true }), true);
-  assert.equal(reaccionDefensiva(tec('sangre-vhaeros-endurecer'), { area: true }), true);
+  assert.equal(reaccionDefensiva(tec('agua-cortina'), { area: true, tiposDano: ['fire'] }), true);
+  assert.equal(reaccionDefensiva(tec('agua-cortina'), { area: true, tiposDano: ['cold'] }), false,
+    'Cortina de agua no debe responder a una zona sin daño de fuego');
+  assert.equal(reaccionDefensiva(tec('cuerpo-aguantar'), { area: true, tiposDano: ['bludgeoning'] }), true);
+  assert.equal(reaccionDefensiva(tec('cuerpo-aguantar'), { area: true, tiposDano: ['fire'] }), false,
+    'Aguantar el golpe solo responde a contundente, cortante o perforante');
+  assert.equal(reaccionDefensiva(tec('sangre-vhaeros-endurecer'), { area: true, tiposDano: ['cold'] }), true);
 
   // Las respuestas posteriores a una salvación no se piden antes de tirar.
   assert.equal(reaccionDefensiva(tec('velo-devolver')), false);
