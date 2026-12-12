@@ -29,6 +29,10 @@ const efectoEscalon = (id, nombre) => {
   if (id === 'ashka' && nombre === 'Paso del vendaval') {
     return { efecto: { parcial: true, ae: [['system.attributes.movement.walk', 2, 3]] } };
   }
+  // «Tu CA sube 1» es un bono aditivo: no sustituye armadura, escudo ni otras fórmulas.
+  if (id === 'vhaeros' && nombre === 'Piel escamosa') {
+    return { efecto: { ae: [['system.attributes.ac.bonus', 2, 1]] } };
+  }
   return {};
 };
 export function dotesDeLegado([id, alias, familia, subs, cosechado, marca, ramas, destino]) {
