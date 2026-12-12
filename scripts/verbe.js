@@ -4847,7 +4847,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
         const actual = talentoDe(estado(this.actor)?.talentos, rama);
         const pregunta = "<p>Vas a repetir el talento de <b>" + escH(nombreRama(rama)) + "</b> (actual: "
           + actual + "/20). Se descontará <b>1 Moneda Antigua</b> de la ficha del personaje y el nuevo d20 sustituirá únicamente esta rama. "
-          + "La repetición puede dar un resultado igual o inferior al actual.</p><p>Confirma que el jugador ya pagó la moneda.</p>";
+          + "La repetición puede dar un resultado igual o inferior al actual. Al confirmar, la moneda se descontará directamente del saldo del personaje.</p>";
         if (!await confirmar("Repetir talento innato", pregunta)) return;
         correr(this, rerollearTalentoRama(this.actor, rama));
       },
