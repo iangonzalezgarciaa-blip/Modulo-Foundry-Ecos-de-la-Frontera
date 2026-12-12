@@ -5976,7 +5976,7 @@ async function usarDefensaInterno(actor, eleccion, info = {}) {
     const e0 = estado(actor), valor0 = (Number(e0.valor) || 0) - op.costo;
     // Si la técnica trae un efecto sobre quien la usa (un bono de CA, por ejemplo), se pone ahora y se va con ese ataque.
     const tec = tecnicaPorId(id, actor);
-    const propios = (tec?.item?.effects ?? []).filter(x => x.flags?.[MOD]?.[F]?.aplicarUsuario).map(x => {
+    const propios = (info.fase && info.fase !== "pre" ? [] : (tec?.item?.effects ?? []).filter(x => x.flags?.[MOD]?.[F]?.aplicarUsuario)).map(x => {
       const f = foundry.utils.deepClone(x); delete f._id; f.origin = itemsDe(actor, id)[0]?.uuid ?? null; f.transfer = false;
       f.duration = { rounds: 1, seconds: 6, startTime: game.time?.worldTime ?? 0 };
       const especial = info.fase === "postDamage" ? ["postDamage"] : info.area ? ["isSave"] : ["isAttacked"];
