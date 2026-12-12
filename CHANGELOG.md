@@ -1,3 +1,9 @@
+## 3.92.88 — en preparación
+
+- **Lector de formaciones:** nueva dote de habilidad D&D original, nivel 4. Tras observar durante 1 minuto a un grupo coordinado de al menos tres criaturas, una prueba de Historia (CD 15) permite al DM compartir una sola conclusión táctica observable. No descubre estadísticas ni concede penalizadores.
+- Catálogo original D&D pasa a 83 feats, versión 20, etapa 20. Se comprueban categoría, Historia, Inteligencia 13, nivel y límites de información.
+- Se incorpora una prueba de integración que protege el selector de dotes y su catálogo dentro del paquete instalable.
+
 ## 3.92.87 — en preparación
 
 - **Ojo crítico del comprador:** nueva dote de habilidad D&D original, nivel 4. Investiga mercancía no mágica (CD 15) y, si hay un defecto observable real, obtiene ventaja en una única negociación de Intimidación contra el mismo vendedor. El DM decide si existe una concesión razonable; no hay descuentos automáticos.
