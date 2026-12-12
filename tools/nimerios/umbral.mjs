@@ -16,6 +16,7 @@ export const tecnicasUmbral = [
     tipo: 'utility', alcance: 0, duracion: 60,
     texto: 'Como acción adicional, marcas un espacio desocupado que veas a 9 m o menos. Durante 1 minuto reconoces ese punto como una salida preparada. Una vez antes de que termine la técnica, puedes gastar 3 m de tu movimiento para cruzar hasta ese espacio, siempre que siga libre y dentro de 9 m.',
     limite: 'Solo puedes mantener una Ancla de salida. No transporta a otras criaturas u objetos, no atraviesa barreras que bloqueen el espacio y no permite aparecer dentro de una criatura, objeto o zona que no puedas ocupar.',
+    manual: 'Al crearla, el jugador señala un espacio desocupado y el DM registra el punto durante 1 minuto; no se mueve el token al marcar. Al consumirla, el DM valida que siga libre y dentro de 9 m, descuenta 3 m de movimiento y mueve el token sin provocar ataques de oportunidad.',
     manual: 'El jugador señala el espacio y el DM registra la marca y su duración. Al consumirla, mueve el token al espacio libre; el desplazamiento no provoca ataques de oportunidad.'
   },
   {
@@ -38,7 +39,7 @@ export const tecnicasUmbral = [
     noPuedeContratar: true,
     texto: 'Abres pequeñas puertas alrededor de las extremidades de una criatura Grande o menor que veas a 9 m o menos. El objetivo realiza una salvación de Destreza contra tu CD de Verbe. Si falla, queda Apresado hasta el final de su próximo turno; puede repetir la salvación al final de su turno para terminar el efecto antes.',
     limite: 'No causa daño ni desplaza al objetivo. No afecta a criaturas Enormes o mayores, sin extremidades adecuadas o inmunes a Apresado. La traba es una alteración localizada del espacio: puede ser interrumpida como amenaza entrante, pero no se usa como proyectil para contratécnicas.',
-    manual: 'Foundry realiza la salvación y aplica Apresado al fallar. La repetición al final del turno y las limitaciones anatómicas se resuelven con el DM.'
+    manual: 'Foundry resuelve la salvación inicial y aplica Apresado al fallar. El DM comprueba que el blanco sea Grande o menor y pide una salvación de Destreza al final de su turno; un éxito termina el efecto antes de tiempo.'
   },
   {
     id: 'umbral-retorno-anclado', nombre: 'Retorno al ancla', rama: 'umbral', g: 4, t: 'R',
@@ -46,6 +47,7 @@ export const tecnicasUmbral = [
     disparador: 'Cuando un ataque que ves te impacta, después de conocer la tirada y antes de aplicar el daño',
     texto: 'Cuando un ataque que ves te impacta, después de conocer la tirada y antes de aplicar el daño, consumes tu Ancla de salida activa y reapareces en su espacio si está libre y a 9 m o menos. El ataque se vuelve a resolver con desventaja; si desde la nueva posición ya no puede alcanzarte o verte, el DM puede declarar que falla. Consume tu reacción Verbe.',
     limite: 'Requiere una Ancla de salida activa y un espacio de llegada libre. No atraviesa sellos o barreras espaciales, no evita efectos que ya te hayan alcanzado y no permite conservar la marca después de usarla.',
+    manual: 'El jugador declara la reacción y el DM valida que haya un Ancla activa, libre y a 9 m o menos. Mueve el token al punto, consume la marca y vuelve a resolver el ataque con desventaja. La técnica no anula automáticamente ataques que aún puedan alcanzar al personaje.'
     manual: 'La reacción aparece en la ventana defensiva. El DM valida el ancla, mueve el token y hace repetir el ataque con desventaja; el jugador consume la marca.'
   }
 ];
