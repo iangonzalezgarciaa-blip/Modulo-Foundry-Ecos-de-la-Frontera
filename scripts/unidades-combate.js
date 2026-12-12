@@ -12,10 +12,13 @@ const FLAG = "unidadesCombate";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const lista = x => Array.from(x?.contents ?? x ?? []);
 
-export function datosLiderToken(unidades, uuid) {
+function datosLiderNormalizado(unidades, uuid) {
   if (typeof uuid !== "string" || !uuid) return null;
-  const unidad = normalizarUnidades(unidades).find(u => u.lider === uuid && u.miembros.includes(uuid));
+  const unidad = (unidades ?? []).find(u => u.lider === uuid && u.miembros.includes(uuid));
   return unidad ? { id: unidad.id, nombre: unidad.nombre } : null;
+}
+export function datosLiderToken(unidades, uuid) {
+  return datosLiderNormalizado(normalizarUnidades(unidades), uuid);
 }
 
 /** Normaliza texto de búsqueda para que las tildes no afecten a los filtros. */
@@ -159,12 +162,42 @@ export function resumenIniciativa(combatants) {
 }
 
 const escenaActual = () => canvas?.scene ?? null;
+let CACHE_UNIDADES_ESCENA_ID = null;
+let CACHE_UNIDADES_NORMALIZADAS = null;
+let CACHE_LIDERES_ESCENA = null;
+function invalidarCacheUnidades(escenaId = null) {
+  if (escenaId && CACHE_UNIDADES_ESCENA_ID && escenaId !== CACHE_UNIDADES_ESCENA_ID) return;
+  CACHE_UNIDADES_ESCENA_ID = null;
+  CACHE_UNIDADES_NORMALIZADAS = null;
+  CACHE_LIDERES_ESCENA = null;
+}
 function leerUnidades(escena = escenaActual()) {
-  return normalizarUnidades(escena?.getFlag?.(MOD, FLAG) ?? []);
+  if (!escena) return [];
+  if (CACHE_UNIDADES_ESCENA_ID === escena.id && CACHE_UNIDADES_NORMALIZADAS) {
+    return CACHE_UNIDADES_NORMALIZADAS;
+  }
+  CACHE_UNIDADES_ESCENA_ID = escena.id;
+  CACHE_UNIDADES_NORMALIZADAS = normalizarUnidades(escena.getFlag?.(MOD, FLAG) ?? []);
+  CACHE_LIDERES_ESCENA = null;
+  return CACHE_UNIDADES_NORMALIZADAS;
+}
+function datosLiderCache(uuid) {
+  if (!uuid) return null;
+  if (!CACHE_LIDERES_ESCENA) {
+    const unidades = leerUnidades();
+    CACHE_LIDERES_ESCENA = new Map();
+    for (const unidad of unidades) {
+      if (unidad.lider && unidad.miembros.includes(unidad.lider)) {
+        CACHE_LIDERES_ESCENA.set(unidad.lider, { id: unidad.id, nombre: unidad.nombre });
+      }
+    }
+  }
+  return CACHE_LIDERES_ESCENA.get(uuid) ?? null;
 }
 async function guardarUnidades(unidades, escena = escenaActual()) {
   if (!escena || !game.user.isGM) return false;
   await escena.setFlag(MOD, FLAG, normalizarUnidades(unidades));
+  invalidarCacheUnidades(escena.id);
   if (escena.id === escenaActual()?.id) refrescarMarcasLider();
   return true;
 }
@@ -192,7 +225,7 @@ export function unidadDeToken(token) {
 function dibujarMarcaLider(token) {
   try {
     const doc = token?.document ?? token;
-    const datos = token?.visible && doc?.uuid ? datosLiderToken(leerUnidades(), doc.uuid) : null;
+    const datos = token?.visible && doc?.uuid ? datosLiderCache(doc.uuid) : null;
     let contenedor = token?.ecosMarcaLider;
     if (!datos) {
       if (contenedor && !contenedor.destroyed) contenedor.visible = false;
@@ -222,23 +255,27 @@ function dibujarMarcaLider(token) {
       token.addChild(contenedor);
     }
     const diametro = Math.max(18, Math.min(26, (Number(token.w) || 80) * 0.27));
-    const radio = diametro / 2;
-    const fondo = token.ecosMarcaLiderFondo;
-    fondo.clear();
-    if (typeof fondo.beginFill === "function") {
-      fondo.lineStyle(1.5, 0xd6b45f, 1);
-      fondo.beginFill(0x211a0e, 0.96);
-      fondo.drawCircle(0, 0, radio);
-      fondo.endFill();
-    } else if (typeof fondo.circle === "function") {
-      fondo.circle(0, 0, radio)
-        .fill({ color: 0x211a0e, alpha: 0.96 })
-        .stroke({ color: 0xd6b45f, width: 1.5 });
+    const geometria = String(diametro);
+    if (token.ecosMarcaLiderGeometria !== geometria) {
+      const radio = diametro / 2;
+      const fondo = token.ecosMarcaLiderFondo;
+      fondo.clear();
+      if (typeof fondo.beginFill === "function") {
+        fondo.lineStyle(1.5, 0xd6b45f, 1);
+        fondo.beginFill(0x211a0e, 0.96);
+        fondo.drawCircle(0, 0, radio);
+        fondo.endFill();
+      } else if (typeof fondo.circle === "function") {
+        fondo.circle(0, 0, radio)
+          .fill({ color: 0x211a0e, alpha: 0.96 })
+          .stroke({ color: 0xd6b45f, width: 1.5 });
+      }
+      const corona = token.ecosMarcaLiderTexto;
+      corona.style.fontSize = Math.max(12, Math.round(diametro * 0.68));
+      corona.position.set(0, -1);
+      contenedor.position.set(radio + 2, radio + 2);
+      token.ecosMarcaLiderGeometria = geometria;
     }
-    const corona = token.ecosMarcaLiderTexto;
-    corona.style.fontSize = Math.max(12, Math.round(diametro * 0.68));
-    corona.position.set(0, -1);
-    contenedor.position.set(radio + 2, radio + 2);
     contenedor.visible = true;
   } catch (err) {
     console.debug(`${MOD} | marca de líder`, err);
@@ -1025,10 +1062,16 @@ if (globalThis.Hooks) {
   });
   Hooks.on("renderCombatTracker", renderTracker);
   Hooks.on("refreshToken", dibujarMarcaLider);
-  Hooks.on("canvasReady", refrescarMarcasLider);
+  Hooks.on("canvasReady", () => {
+    invalidarCacheUnidades();
+    refrescarMarcasLider();
+  });
   for (const hook of ["createCombatant", "updateCombatant", "deleteCombatant", "updateCombat", "createToken", "deleteToken", "updateToken", "updateScene", "controlToken"]) {
     Hooks.on(hook, () => {
-      if (hook === "updateScene") refrescarMarcasLider();
+      if (hook === "updateScene") {
+        invalidarCacheUnidades();
+        refrescarMarcasLider();
+      }
       if (instanciaGestor?.rendered) instanciaGestor.render();
       ui.combat?.render?.();
     });

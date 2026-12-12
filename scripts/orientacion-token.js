@@ -302,22 +302,30 @@ export function dibujarMarcaOrientacion(token) {
     const cx = w / 2, cy = h / 2;
     const r = Math.min(w, h) / 2 + 3;
     const hex = !!(canvas.grid?.isHexagonal || canvas.grid?.grid?.isHexagonal);
-    const half = (hex ? 30 : 67.5) * Math.PI / 180;
-    const front = (90 + rotacionOrientacion(token.document)) * Math.PI / 180;
-    g.clear();
-    const arc = (a, b, color, alpha) => {
-      g.lineStyle(1.35, color, alpha);
-      g.arc(cx, cy, r, a, b);
-    };
-    // Frente, flancos y espalda: trazos perimetrales discretos, sin conos.
-    arc(front - half, front + half, 0x62c9c5, 0.40);
-    arc(front + half, front + Math.PI - half, 0xc5b178, 0.26);
-    arc(front + Math.PI - half, front + Math.PI + half, 0xd77b79, 0.36);
-    const leftStart = front + Math.PI + half, leftEnd = front + 2 * Math.PI - half;
-    if (leftEnd - leftStart > 0) arc(leftStart, leftEnd, 0xc5b178, 0.26);
-    g.lineStyle(1.6, 0x75d5d0, 0.43);
-    g.moveTo(cx + Math.cos(front) * (r - 4), cy + Math.sin(front) * (r - 4));
-    g.lineTo(cx + Math.cos(front) * (r + 2), cy + Math.sin(front) * (r + 2));
+    const orientacion = rotacionOrientacion(token.document);
+    const geometria = [w, h, orientacion, hex ? 1 : 0].join(":");
+
+    // Durante el arrastre solo cambia la posición del Graphics. Los arcos no cambian
+    // por cada píxel del cursor: se reconstruyen únicamente si cambia tamaño, orientación o tipo de cuadrícula.
+    if (g._ecosGeometria !== geometria) {
+      const half = (hex ? 30 : 67.5) * Math.PI / 180;
+      const front = (90 + orientacion) * Math.PI / 180;
+      g.clear();
+      const arc = (a, b, color, alpha) => {
+        g.lineStyle(1.35, color, alpha);
+        g.arc(cx, cy, r, a, b);
+      };
+      // Frente, flancos y espalda: trazos perimetrales discretos, sin conos.
+      arc(front - half, front + half, 0x62c9c5, 0.40);
+      arc(front + half, front + Math.PI - half, 0xc5b178, 0.26);
+      arc(front + Math.PI - half, front + Math.PI + half, 0xd77b79, 0.36);
+      const leftStart = front + Math.PI + half, leftEnd = front + 2 * Math.PI - half;
+      if (leftEnd - leftStart > 0) arc(leftStart, leftEnd, 0xc5b178, 0.26);
+      g.lineStyle(1.6, 0x75d5d0, 0.43);
+      g.moveTo(cx + Math.cos(front) * (r - 4), cy + Math.sin(front) * (r - 4));
+      g.lineTo(cx + Math.cos(front) * (r + 2), cy + Math.sin(front) * (r + 2));
+      g._ecosGeometria = geometria;
+    }
     g.visible = true;
   } catch (error) { console.debug(MOD + " | marcas de orientación", error); }
 }

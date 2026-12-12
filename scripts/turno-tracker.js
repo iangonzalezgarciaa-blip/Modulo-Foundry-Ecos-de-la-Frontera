@@ -435,15 +435,26 @@ export async function preguntarIniciativas(soloPNJ = false) {
 
 /** 3.57 · Mientras arrastras el token, la barra muestra cuánto te quedaría (baja y sube según dónde lo lleves). */
 let PREVIA = false;
+let PREVIA_KEY = null;
 function previaMovimiento(clon) {
   try {
     const combat = combateActivo(), c = combat?.combatant;
     if (!BARRA || !c || !clon?.isPreview) return;
     const orig = clon._original ?? canvas.tokens.get(clon.id);
     if (!orig || orig.document.id !== c.tokenId) return;
+
+    const t = datosTurno(combat, c.id) ?? turnoVacio(combat.round, combat.turn);
+    const offset = canvas.grid.getOffset?.(clon.center);
+    const celda = offset
+      ? `${offset.i}:${offset.j}:${offset.k ?? 0}`
+      : `${Math.round(Number(clon.x) || 0)}:${Math.round(Number(clon.y) || 0)}`;
+    const clave = [combat.id, combat.round, c.id, c.tokenId, t.usado, t.extra, celda].join("|");
+    if (clave === PREVIA_KEY) return;
+    PREVIA_KEY = clave;
+
     const medida = canvas.grid.measurePath([orig.center, clon.center]);
     const dist = Math.round(Number(medida?.cost ?? medida?.distance) || 0);
-    const t = datosTurno(combat, c.id) ?? turnoVacio(combat.round, combat.turn), vel = velocidadDe(c.actor), total = vel + (Number(t.extra) || 0);
+    const vel = velocidadDe(c.actor), total = vel + (Number(t.extra) || 0);
     const queda = movimientoRestante(t, vel), despues = queda - dist;
     const barra = BARRA.querySelector(".ecos-turno-mov"); if (!barra) return;
     barra.classList.toggle("previa", true); barra.classList.toggle("falta", despues < 0);
@@ -452,7 +463,10 @@ function previaMovimiento(clon) {
     PREVIA = true;
   } catch { /* sin medida */ }
 }
-function finPrevia() { if (PREVIA) { PREVIA = false; renderBarra(); } }
+function finPrevia() {
+  PREVIA_KEY = null;
+  if (PREVIA) { PREVIA = false; renderBarra(); }
+}
 
 /* ---------------- Ganchos ---------------- */
 if (globalThis.Hooks) {

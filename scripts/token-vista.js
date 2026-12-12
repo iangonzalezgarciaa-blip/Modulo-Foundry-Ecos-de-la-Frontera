@@ -18,14 +18,32 @@ export function imagenCandidata(src) {
   return /^(systems\/dnd5e\/|modules\/(ecos-frontera|JB2A_DnD5e|plutonium|dnd5e-)|https?:)/i.test(s);
 }
 
+const CACHE_DEFENSAS_ACTOR = new WeakMap();
+function obtenerDefensasCacheadas(actor) {
+  if (!actor) return [];
+  let defensas = CACHE_DEFENSAS_ACTOR.get(actor);
+  if (!defensas) {
+    defensas = defensasActivasDe(actor);
+    CACHE_DEFENSAS_ACTOR.set(actor, defensas);
+  }
+  return defensas;
+}
 function dibujar(token) {
   try {
     const modo = game.settings.get(MOD, "defensaVisible");
-    const activos = token.actor ? defensasActivasDe(token.actor) : [];
-    const tipos = activos.filter(d => iconoDefensa(d.tipo));
+    const actor = token.actor;
+    const tipos = obtenerDefensasCacheadas(actor).filter(d => iconoDefensa(d.tipo));
     let contenedor = token.ecosDefensas;
     if (!veDefensa(modo, game.user.isGM) || !token.visible || !tipos.length) {
+      token.ecosDefensaRenderKey = null;
       if (contenedor && !contenedor.destroyed) contenedor.visible = false;
+      return;
+    }
+
+    const lado = tamanoIconoDefensa(token.w), separacion = 1;
+    const renderKey = [modo, game.user.isGM ? 1 : 0, lado, tipos.map(d => d.tipo).join(",")].join("|");
+    if (contenedor && !contenedor.destroyed && token.ecosDefensaRenderKey === renderKey) {
+      contenedor.visible = true;
       return;
     }
     if (!contenedor || contenedor.destroyed) {
@@ -35,7 +53,6 @@ function dibujar(token) {
       token.ecosDefensaSprites = new Map();
       token.addChild(contenedor);
     }
-    const lado = tamanoIconoDefensa(token.w), separacion = 1;
     const sprites = token.ecosDefensaSprites ??= new Map();
     for (const sprite of sprites.values()) sprite.visible = false;
     const inicio = token.w - tipos.length * lado - (tipos.length - 1) * separacion - 2;
@@ -56,9 +73,16 @@ function dibujar(token) {
       sprite.visible = true;
     });
     contenedor.visible = true;
+    token.ecosDefensaRenderKey = renderKey;
   } catch (err) { console.debug(`${MOD} | defensa visible`, err); }
 }
-const refrescarActor = actor => { for (const t of canvas?.tokens?.placeables ?? []) if (t.actor === actor || t.actor?.id === actor?.id) dibujar(t); };
+const refrescarActor = actor => {
+  if (!actor) return;
+  CACHE_DEFENSAS_ACTOR.delete(actor);
+  for (const t of canvas?.tokens?.placeables ?? []) {
+    if (t.actor === actor || t.actor?.id === actor?.id) dibujar(t);
+  }
+};
 
 /** Tokens a silueta, con la imagen anterior guardada para deshacer. */
 export async function abrirSiluetas() {
