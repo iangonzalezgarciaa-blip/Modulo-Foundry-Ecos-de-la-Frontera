@@ -1,3 +1,9 @@
+## 3.92.87 — en preparación
+
+- **Ojo crítico del comprador:** nueva dote de habilidad D&D original, nivel 4. Investiga mercancía no mágica (CD 15) y, si hay un defecto observable real, obtiene ventaja en una única negociación de Intimidación contra el mismo vendedor. El DM decide si existe una concesión razonable; no hay descuentos automáticos.
+- Catálogo original D&D pasa a 82 feats, versión 19, etapa 19. Se prueban categoría, requisitos, hueco de nivel 4 y sincronía del Item Foundry.
+- La auditoría deja constancia de ideas revisadas que no se duplican o se aplazan por falta de equivalencia directa en D&D.
+
 ## 3.92.86 — en preparación
 
 - **Planificación previsora:** dote general de nivel 4; permite declarar un objeto mundano y disponible en el último mercado, de hasta 10 po, pagando su precio y respetando capacidad de carga. Descansar no reinicia su uso.
