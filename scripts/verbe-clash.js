@@ -113,13 +113,7 @@ export function reaccionDefensiva(t, { area = false, tecnica = false, fase = 'pr
   if (area) return c.area || c.dano;
   return c.ataque || c.dano || (tecnica && c.tecnica);
 }
-  if (m.ritual) return false;
-  const texto = [
-    sys.activation?.condition, m.disparador, m.trigger, m.condicion,
-    t.disparador, t.texto, t.automatizacion, sys.description?.value
-  ].filter(Boolean).join(' ').slice(0, 1600);
-  return area ? DISPARA_AREA_DEFENSA.test(texto) : DISPARA_DEFENSA.test(texto);
-}
+
 /**
  * Magia estándar en el choque (tareas 4.1b y 4.1c): un conjuro de D&D (no una técnica) choca con potencia igual al
  * nivel del espacio y con la naturaleza que le da su tipo de daño (o su escuela, si el daño no dice nada).
