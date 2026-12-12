@@ -262,7 +262,9 @@ test('3.92.71: las reacciones distinguen ataques individuales de efectos de áre
   const ataqueIndividual = reaccion('Cuando un ataque cuerpo a cuerpo te impacta, puedes apartarte.');
   const area = reaccion('Cuando una explosión o efecto de área te afecta, antes de la salvación de Destreza.');
   const salvacion = reaccion('Cuando fallas una salvación contra una zona o efecto que afecta a varios objetivos.');
-  assert.equal(reaccionDefensiva(ataqueIndividual), true);
+  assert.equal(reaccionDefensiva(ataqueIndividual), false,
+    'un ataque que ya impactó pertenece a la fase posterior al impacto');
+  assert.equal(reaccionDefensiva(ataqueIndividual, { fase: 'postDamage' }), true);
   assert.equal(reaccionDefensiva(ataqueIndividual, { area: true }), false,
     'una respuesta al golpe individual no debe ofrecerse como defensa universal de área');
   assert.equal(reaccionDefensiva(area, { area: true }), true);
