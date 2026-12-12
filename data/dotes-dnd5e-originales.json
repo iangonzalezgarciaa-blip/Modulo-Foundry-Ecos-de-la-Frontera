@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 6,
+  "version": 7,
   "sistema": "dnd5e",
   "titulo": "Dotes originales para D&D 5.ª edición",
-  "etapa": 6,
+  "etapa": 7,
   "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego.",
   "dotes": [
     {
@@ -4153,6 +4153,130 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "salto-de-potencia",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "guardado-discreto",
+      "nombre": "Guardado discreto",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "slt",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "dex": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Destreza 13 y competencia en Juego de manos.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "ocultar-objeto-pequeno",
+        "prueba": "Destreza (Juego de manos)",
+        "tamanoMaximo": "tiny",
+        "ventaja": "cuando el objeto se enfrenta a la Percepción pasiva",
+        "sinVentaja": "cuando una criatura te registra activamente"
+      },
+      "descripcion": "<p>Has aprendido a ocultar objetos diminutos entre la ropa y el equipo que llevas encima. Cuando haces una prueba de Destreza (Juego de manos) para esconder un objeto de tamaño Diminuto sobre tu persona, tienes ventaja si nadie te está registrando activamente. Los observadores pasivos usan su Sabiduría (Percepción) pasiva para advertirlo.</p><p>Si una criatura te registra activamente, resuelve la prueba sin ventaja. Esta dote no vuelve invisible el objeto, no oculta objetos mayores que Diminutos, no evita la detección mágica y no garantiza el éxito de la prueba.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000069",
+        "name": "Guardado discreto",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a ocultar objetos diminutos entre la ropa y el equipo que llevas encima. Cuando haces una prueba de Destreza (Juego de manos) para esconder un objeto de tamaño Diminuto sobre tu persona, tienes ventaja si nadie te está registrando activamente. Los observadores pasivos usan su Sabiduría (Percepción) pasiva para advertirlo.</p><p>Si una criatura te registra activamente, resuelve la prueba sin ventaja. Esta dote no vuelve invisible el objeto, no oculta objetos mayores que Diminutos, no evita la detección mágica y no garantiza el éxito de la prueba.</p>"
+          },
+          "requirements": "Destreza 13 y competencia en Juego de manos.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "guardado-discreto",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lector-de-contratos",
+      "nombre": "Lector de contratos",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "inv",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "int": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Inteligencia 13 y competencia en Investigación.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "10 minutos"
+      },
+      "regla": {
+        "tipo": "analisis-de-acuerdo",
+        "prueba": "Inteligencia (Investigación)",
+        "cd": 15,
+        "duracion": "10 minutos",
+        "objetivo": "contrato o acuerdo escrito no mágico",
+        "frecuencia": "una vez por documento sin modificar"
+      },
+      "descripcion": "<p>Sabes revisar acuerdos escritos con atención a sus detalles. Si dedicas 10 minutos a examinar un contrato o acuerdo no mágico, puedes hacer una prueba de Inteligencia (Investigación) CD 15. Con un éxito, el DM señala una contradicción, ambigüedad, obligación omitida o condición relevante que esté expresada en el propio texto y que una lectura cuidadosa permita advertir.</p><p>Esta dote no determina si el acuerdo es legalmente exigible, no descubre por sí sola una mentira, una firma falsificada o un efecto mágico y no revela condiciones que no aparezcan en el documento. Solo puedes intentar analizar una vez cada versión sin modificar del mismo documento.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000070",
+        "name": "Lector de contratos",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Sabes revisar acuerdos escritos con atención a sus detalles. Si dedicas 10 minutos a examinar un contrato o acuerdo no mágico, puedes hacer una prueba de Inteligencia (Investigación) CD 15. Con un éxito, el DM señala una contradicción, ambigüedad, obligación omitida o condición relevante que esté expresada en el propio texto y que una lectura cuidadosa permita advertir.</p><p>Esta dote no determina si el acuerdo es legalmente exigible, no descubre por sí sola una mentira, una firma falsificada o un efecto mágico y no revela condiciones que no aparezcan en el documento. Solo puedes intentar analizar una vez cada versión sin modificar del mismo documento.</p>"
+          },
+          "requirements": "Inteligencia 13 y competencia en Investigación.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "lector-de-contratos",
               "version": 1
             }
           }
