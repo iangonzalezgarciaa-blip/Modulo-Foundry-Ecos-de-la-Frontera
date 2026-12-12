@@ -281,13 +281,19 @@ test('3.92.71: auditoría de cobertura de reacciones del catálogo', () => {
   console.log('AUDITORIA_REACCIONES ' + JSON.stringify({
     total: reacciones.length,
     individuales: individuales.length,
-    areas: areas.length,
+    areas: areas.map(t => ({
+      id: t.id, nombre: t.n,
+      condicion: t.item.system.activation?.condition ?? '',
+      texto: String(t.texto ?? '').slice(0, 320)
+    })),
     situacionales: situacionales.map(t => ({
       id: t.id, nombre: t.n,
       condicion: t.item.system.activation?.condition ?? '',
-      texto: String(t.texto ?? '').slice(0, 260)
+      texto: String(t.texto ?? '').slice(0, 320)
     }))
   }));
   assert.ok(reacciones.length > 0, 'el catálogo debe contener técnicas de reacción');
-  assert.equal(individuales.length + areas.length + situacionales.length, reacciones.length);
+  assert.equal(individuales.length + situacionales.length, reacciones.length,
+    'toda reacción debe ser defensiva individual o quedar clasificada como situacional');
+  assert.ok(areas.length > 0, 'el catálogo debe tener reacciones que respondan a efectos de área');
 });
