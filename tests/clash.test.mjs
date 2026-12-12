@@ -280,7 +280,11 @@ test('3.92.71: auditoría de cobertura de reacciones del catálogo', () => {
   const situacionales = reacciones.filter(t => !reaccionDefensiva(t) && !reaccionDefensiva(t, { area: true }));
   console.log('AUDITORIA_REACCIONES ' + JSON.stringify({
     total: reacciones.length,
-    individuales: individuales.length,
+    individuales: individuales.map(t => ({
+      id: t.id, nombre: t.n,
+      condicion: t.item.system.activation?.condition ?? '',
+      texto: String(t.texto ?? '').slice(0, 240)
+    })),
     areas: areas.map(t => ({
       id: t.id, nombre: t.n,
       condicion: t.item.system.activation?.condition ?? '',
