@@ -918,7 +918,14 @@ function registrarAjustes() {
         (canvas?.tokens?.placeables ?? []).forEach(dibujarMarcaOrientacion);
         aplicarBloqueoRotacion(enabled === true).catch(() => null);
       } }],
-    ["marcasOrientacion", { name: "Marcas discretas de orientación", hint: "Pequeños trazos alrededor del token, sin conos. Selecciona un token, coloca el cursor sobre él y usa Ctrl + rueda para girar solo la mirada.", scope: "world", config: true, type: Boolean, default: true }],
+    ["marcasOrientacion", { name: "Marcas discretas de orientación", hint: "Pequeños trazos alrededor del token, sin conos. Selecciona un token, coloca el cursor sobre él y usa Ctrl + rueda para girar solo la mirada.", scope: "world", config: true, type: Boolean, default: true,
+      onChange: enabled => {
+        if (!enabled) limpiarMarcasOrientacion();
+        else {
+          instalarSincronizadorMarcasOrientacion();
+          (canvas?.tokens?.placeables ?? []).forEach(dibujarMarcaOrientacion);
+        }
+      } }],
     ["penalizacionFlanco", { name: "Penalización desde el flanco", hint: "Puntos que pierde la CA frente a ataques desde el flanco. Predeterminado: 2.", scope: "world", config: true, type: Number, default: 2 }],
     ["penalizacionEspalda", { name: "Penalización desde la espalda", hint: "Puntos que pierde la CA frente a ataques desde la espalda. Predeterminado: 5.", scope: "world", config: true, type: Number, default: 5 }]
   ];
@@ -946,9 +953,16 @@ function instalar() {
     if (doc?.object) dibujarMarcaOrientacion(doc.object);
   });
   Hooks.on("deleteToken", doc => quitarDibujo(doc?.object));
-  Hooks.on("canvasTearDown", retirarControlRuedaMirada);
+  Hooks.on("canvasTearDown", () => {
+    retirarControlRuedaMirada();
+    retirarSincronizadorMarcasOrientacion();
+    limpiarMarcasOrientacion();
+  });
   Hooks.on("canvasReady", () => {
+    // Retira Graphics antiguos/huérfanos antes de reconstruir una marca por token.
+    limpiarMarcasOrientacion();
     instalarControlRuedaMirada();
+    instalarSincronizadorMarcasOrientacion();
     (canvas?.tokens?.placeables ?? []).forEach(dibujarMarcaOrientacion);
     if (game.settings.get(MOD, "orientacionCombate") !== false) aplicarBloqueoRotacion(true).catch(() => null);
   });
