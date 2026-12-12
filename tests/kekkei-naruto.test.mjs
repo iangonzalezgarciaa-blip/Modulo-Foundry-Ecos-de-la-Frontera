@@ -319,7 +319,7 @@ test('restaura las cinco facultades ausentes con acceso, límites y actividades 
   assert.equal(reducir.item.system.target.affects.type,'self');
   assert.equal(reducir.item.system.duration.units,'inst');
   assert.match(reducir.item.system.description.value,/un único objeto inanimado/i);
-  assert.match(reducir.item.system.description.value,/sostenga, empuñe, equipe o transporte/i);
+  assert.match(reducir.item.system.description.value,/vestido, equipado, sostenido, empuñado o transportado/i);
   const vigilia=tecnica('kg-senrigan-presente');
   assert.deepEqual(vigilia.item.flags['ecos-frontera'].verbe.acceso.ojo,{id:'senrigan',etapa:1});
   assert.equal(vigilia.item.system.range.units,'self');
