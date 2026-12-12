@@ -5973,7 +5973,11 @@ async function usarDefensaInterno(actor, eleccion, info = {}) {
     const tec = tecnicaPorId(id, actor);
     const propios = (tec?.item?.effects ?? []).filter(x => x.flags?.[MOD]?.[F]?.aplicarUsuario).map(x => {
       const f = foundry.utils.deepClone(x); delete f._id; f.origin = itemsDe(actor, id)[0]?.uuid ?? null; f.transfer = false;
-      f.duration = { rounds: 1, seconds: 6, startTime: game.time?.worldTime ?? 0 }; (f.flags.dae ??= {}).specialDuration = [info.area ? "isSave" : "isAttacked"];
+      f.duration = { rounds: 1, seconds: 6, startTime: game.time?.worldTime ?? 0 };
+      const especial = info.area ? ["isSave"] : ["isAttacked"];
+      (f.flags.dae ??= {}).specialDuration = especial;
+      f.flags[MOD] ??= {};
+      f.flags[MOD][F] = { ...(f.flags[MOD][F] ?? {}), defensa: id, especial };
       return f;
     });
     if (propios.length) await actor.createEmbeddedDocuments("ActiveEffect", propios);
