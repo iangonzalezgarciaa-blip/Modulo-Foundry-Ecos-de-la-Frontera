@@ -269,3 +269,15 @@ La incorporación de estas dos ideas no certifica el inventario completo. Las 6.
 ## Informe general de lectura · 3.92.85
 
 La auditoría textual general regenerada para la base 3.92.85 está archivada en `docs/AUDITORIA_TEXTUAL_3.92.85.md`. Ese informe cubre el módulo completo (técnicas, reliquias, herramientas y dotes), por lo que no equivale a la certificación individual de los 6.469 feats fuente PF2e. Para las conversiones de dotes normales, el registro detallado sigue siendo este plan y `docs/auditorias/FEATS_DND5E_ORIGINALES.md`; cada nuevo diseño se añade solo después de comprobar requisitos, selección, límites y pruebas D&D.
+
+
+## Actualización de cobertura · etapa 19 · 12-12-2026
+
+- El catálogo jugable D&D pasa de **81 a 82** feats originales; catálogo versión 19, etapa 19.
+- **Ojo crítico del comprador** adapta la idea de analizar mercancía antes de coaccionar a un comerciante. La versión D&D requiere Investigación e Intimidación competentes, una inspección de 1 minuto (Investigación CD 15) y limita el beneficio a una prueba de Intimidación con ventaja contra el mismo vendedor dentro de 10 minutos.
+- El DM debe confirmar que existe un defecto o discrepancia observable y relevante. La dote no inventa defectos, no garantiza descuentos ni fuerza ventas; no toca precios, objetos ni inventario de forma automática.
+- Se descarta una conversión separada de **Equilibrio firme / Steady Balance** porque el beneficio ya está cubierto por **Equilibrio sereno**. Una dote adicional duplicaría la ventaja de equilibrio y solo añadiría excepciones propias de PF2e.
+- **Vasodilatación / Vasodilation** queda aplazada: su fuente combina sustitución de varias acciones médicas por sangre propia, daño autoinfligido y bonificadores tipados que escalan con cuatro rangos de competencia. Ecos tiene flujos distintos para Curar heridas de campaña y Tratar veneno; una adaptación segura necesita diseñar un único recurso/coste D&D y probar ambos flujos sin permitir curación o tratamiento gratuito. No se añadirá como texto pasivo sin integración real.
+- **Spit-Take** queda aplazada: su efecto depende de los grados de éxito PF2e y de una condición Dazzled sin equivalencia directa en D&D. Convertirla en Cegado por escupir líquido sería demasiado fuerte y no sería fiel.
+
+La fuente de investigación mantiene 6.469 dotes y cada una sigue requiriendo revisión individual. La nueva entrada se guarda solo como feat original D&D y no incorpora ID, descripción ni Rule Elements de la fuente al catálogo jugable.
