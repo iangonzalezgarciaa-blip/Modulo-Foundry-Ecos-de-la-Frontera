@@ -117,3 +117,12 @@ Estas dos entradas se almacenan como feats originales D&D y no llevan al documen
 - Cada objetivo obtiene ventaja en la siguiente salvación que realice durante el minuto siguiente para terminar el efecto que le impone Asustado, siempre que ese efecto permita repetir la salvación.
 - Se usa una vez por Descanso Largo. No elimina Asustado, no concede una salvación inmediata ni altera la CD o la duración del efecto. La ventaja se consume en la primera salvación correspondiente.
 - La adaptación no utiliza los grados de éxito, la tirada contra una CD de Voluntad ni la inmunidad temporal de la fuente. Se resuelve con las salvaciones normales de D&D 5e.
+
+
+## Ojo del embustero · adaptación de Lie to Me
+
+- Requiere competencia en Engaño.
+- Durante una conversación bilateral, si el DM solicita una prueba de Sabiduría (Perspicacia) para determinar si una afirmación que te dirigen es una mentira deliberada, puedes realizar una prueba de Carisma (Engaño) en su lugar.
+- No concede ventaja ni modifica la prueba de la otra criatura; solo cambia la habilidad que utiliza el personaje que sospecha.
+- No funciona ante un discurso unidireccional, textos, mensajes de terceros, omisiones o engaños involuntarios; tampoco revela automáticamente la verdad.
+- Se distingue de Interrogador paciente: este concede ventaja a una prueba de Perspicacia para valorar emociones u ocultación tras una conversación; Ojo del embustero permite sustituir Perspicacia por Engaño ante una afirmación concreta en un diálogo bilateral.
