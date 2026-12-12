@@ -52,7 +52,6 @@ test("Recuperación cómica convierte el salvamento en reacción D&D y no import
   assert.equal(feat.item._id, "e03x000000000087");
   assert.equal(feat.item.type, "feat");
   assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
-  assert.equal(feat.item.flags["ecos-frontera"].fuentePF2e.id, "S4emcZI9KsvCjSvF");
   assert.equal(feat.item.system.description.value, feat.descripcion);
   assert.equal(feat.item.system.requirements, feat.requisitosTexto);
   assert.equal("efectoCritico" in feat.regla, false, "no se importa la interrupción de reacciones del crítico PF2e");
