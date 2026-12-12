@@ -90,7 +90,7 @@ El inventario sigue siendo de **2.874 dotes** (1.613 de especie/linaje, 1.002 de
 | Primeros auxilios tácticos (identidad heredada: Battle Medicine) | Acción D&D 5e separada en combate; Medicina entrenada, kit, aliado a 5 pies, CD 12, curación 1d6 + bonificador de competencia y bloqueo en el paciente hasta su Descanso Largo. | Acción y carga se consumen incluso con fallo. No aplica grados de éxito PF2e ni trata HNT, Malherido o Secuelas. |
 | Recuperación robusta heredada | El Item antiguo se reconoce como la cadena D&D completa: Protocolo antitóxico (bonificador de competencia) + Resistencia antitóxica (+2), siempre que el personaje conserve Pericia en Medicina. | Solo cubre el tratamiento de venenos y la siguiente salvación contra ese veneno. Treat Disease no tiene todavía un subsistema de enfermedades en Ecos; no se certifica esa parte. |
 
-La detección de las dotes prioritarias admite ID PF2e, sourceId o nombre/identificador exacto español/inglés. Esto sirve para fichas que conservaron el objeto pero perdieron las banderas del importador; no emplea coincidencias parciales.
+La detección de las dotes prioritarias admite ID PF2e, sourceId o nombre/identificador exacto español/inglés. Esto sirve para fichas que conservaron el objeto pero perdieron las banderas del importador; no emplea coincidencias parciales. Se añadió también el alias exacto para Impresión de grupo, sin cambiar su límite heredado de 10/20 objetivos.
 
 ### Qué no significa esta actualización
 
