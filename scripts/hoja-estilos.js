@@ -1,7 +1,7 @@
 /**
  * 3.51 · Estilos de hoja (pedido del autor, 12-nov-2026): adornos y letras de impacto en las hojas de PJ y PNJ, al estilo
- * del anime de acción (sin nombres ni símbolos de ninguna serie). Cada jugador elige uno de cinco estilos para su personaje
- * con el botón de la paleta en la cabecera de su hoja; los PNJ llevan el de «Tinta» (el DM lo cambia en los ajustes).
+ * de anime ninja y acción, con motivos originales (sin personajes, emblemas ni ilustraciones de una serie). Cada jugador elige
+ * uno de once estilos para su personaje con el botón de la paleta; los PNJ llevan «Tinta» por defecto (el DM lo cambia en ajustes).
  * Se revierte: «Original» en el mismo botón, el ajuste del mundo para los PNJ y uno por usuario para no verlos.
  * Solo cambia variables de color y fondo de dnd5e y pone adornos que no reciben clics: no toca la hoja ni sus datos.
  */
@@ -13,7 +13,13 @@ export const ESTILOS = {
   marea: { n: "Marea", c: "#4a86b8", d: "Azul de profundidad: calma que golpea." },
   hoja: { n: "Hoja", c: "#6a9a5f", d: "Musgo y sombra de bosque: paciencia y raíz." },
   sombra: { n: "Sombra", c: "#8a6fbb", d: "Ciruela y humo: el que se mueve sin ser visto." },
-  tormenta: { n: "Tormenta", c: "#b39a4a", d: "Pizarra y latón: rápido y sin aviso." }
+  tormenta: { n: "Tormenta", c: "#b39a4a", d: "Pizarra y latón: rápido y sin aviso." },
+  shinobi: { n: "Shinobi", c: "#e07b32", d: "Naranja de combate y azul noche: energía y determinación." },
+  carmesi: { n: "Carmesí", c: "#b83b55", d: "Rojo profundo y carbón: tinta, acero y voluntad." },
+  chakra: { n: "Chakra", c: "#23a9bb", d: "Turquesa eléctrico y azul abismo: energía concentrada." },
+  arena: { n: "Arena", c: "#c49a48", d: "Ocre y bronce: dunas, polvo y resistencia." },
+  niebla: { n: "Niebla", c: "#7899ad", d: "Acero azulado y plata: bruma y silencio." },
+  flor: { n: "Flor de cerezo", c: "#b96f8b", d: "Rosa apagado y ciruela: pétalos sobre tinta oscura." }
 };
 export const ESTILO_PNJ = { tinta: { n: "Tinta", c: "#a5453a", d: "Cuero oscuro y tinta roja: el registro del DM." } };
 /** El estilo que le toca a una hoja. Puro. */
@@ -45,7 +51,7 @@ function aplicar(app) {
   const cab = el.querySelector(".window-header");
   if (!cab || cab.querySelector(".ecos-estilo-boton")) return;
   const b = document.createElement("button");
-  b.type = "button"; b.className = "header-control ecos-cabecera ecos-estilo-boton icon fa-solid fa-palette"; b.dataset.tooltip = "Estilo de la hoja (elige entre cinco)";
+  b.type = "button"; b.className = "header-control ecos-cabecera ecos-estilo-boton icon fa-solid fa-palette"; b.dataset.tooltip = "Estilo de la hoja (elige entre once diseños)";
   b.setAttribute("aria-label", "Estilo de la hoja");
   b.addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); elegirEstilo(actor); });
   const antes = cab.querySelector('[data-action="close"], .close');
@@ -56,7 +62,7 @@ export async function elegirEstilo(actor) {
   const actual = actor.getFlag(MOD, "estiloHoja") ?? "original";
   const op = (k, e) => `<label class="ecos-estilo-op ${actual === k ? "elegido" : ""}"><input type="radio" name="estilo" value="${k}" ${actual === k ? "checked" : ""}>
     <span class="ecos-estilo-muestra ecos-muestra-${k}" style="--ecos-acento:${e?.c ?? "#9f9275"}"></span><b>${esc(e?.n ?? "Original")}</b><small>${esc(e?.d ?? "La hoja de D&D tal como viene.")}</small></label>`;
-  const r = await foundry.applications.api.DialogV2.wait({ window: { title: `Estilo de la hoja · ${actor.name}`, icon: "fa-solid fa-palette" }, position: { width: 520 },
+  const r = await foundry.applications.api.DialogV2.wait({ window: { title: `Estilo de la hoja · ${actor.name}`, icon: "fa-solid fa-palette" }, position: { width: 680 },
     content: `<div class="ecos-dialogo ecos-estilos">${Object.entries(ESTILOS).map(([k, e]) => op(k, e)).join("")}${op("original", null)}</div>`,
     buttons: [{ action: "ok", label: "Usar este estilo", icon: "fa-solid fa-check", default: true, callback: (_e, b) => b.form.elements.estilo.value }, { action: "no", label: "Cancelar" }], rejectClose: false });
   if (!r || r === "no") return;
