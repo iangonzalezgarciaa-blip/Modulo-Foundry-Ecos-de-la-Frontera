@@ -98,8 +98,10 @@ test('las familias hereditarias se transmiten a los sublinajes declarados y no a
 
 
 test('todas las sangres y ramas hereditarias conservan vínculo divino y lore de campaña', () => {
-  const linajes = D.linajes.filter(l => l.vinculoDivino);
+  const linajes = D.linajes.filter(l => l.legado || l.shinobi || l.kekkeiGenkai || l.herencia);
   assert.ok(linajes.length >= 50, 'debe cubrir dioses, sublinajes y herencias vinculadas');
+  assert.equal(linajes.length, D.linajes.filter(l => l.vinculoDivino).length,
+    'ningún linaje o rama hereditaria del catálogo puede quedar sin lore divino');
   for (const l of linajes) {
     assert.ok(l.deidad, l.id + ': falta deidad');
     assert.ok(l.deidadNombre, l.id + ': falta nombre divino');
@@ -113,9 +115,13 @@ test('todas las sangres y ramas hereditarias conservan vínculo divino y lore de
     assert.ok(d.deidad, d.id + ': falta identificador divino');
   }
   for (const h of D.herencias ?? []) {
-    if (!h.nombreCampana) continue;
+    assert.ok(h.nombreCampana, h.nombre + ': familia sin nombre de campaña');
     assert.ok(h.vinculoDivino?.deidad, h.nombre + ': familia sin deidad');
     assert.ok(h.loreDivino?.length >= 80, h.nombre + ': familia sin relato');
+  }
+  for (const e of D.kekkeiNaruto?.genkai ?? []) {
+    assert.ok(e.nombreCampana, e.id + ': Kekkei sin nombre de campaña');
+    assert.ok(e.vinculoDivino?.deidad, e.id + ': Kekkei sin deidad vinculada');
   }
 });
 
