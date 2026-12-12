@@ -106,6 +106,50 @@ export async function fijarObjetivo(tokenDoc, targetDoc, { combat = globalThis.g
   }, { ecosOrientacion: true });
   return true;
 }
+/** Comprueba si quien pulsa T puede actualizar la dirección táctica de este token. */
+export function puedeOrientarTokenConT(token, usuario) {
+  const doc = getDoc(token), actor = doc?.actor;
+  if (!doc?.uuid || !usuario?.id || !actor) return false;
+  // El DM puede orientar cualquier token que haya seleccionado.
+  if (usuario.isGM === true) return true;
+  const propietarioActivo = actor.activeOwner?.id;
+  if (propietarioActivo) return propietarioActivo === usuario.id;
+  try {
+    if (typeof doc.canUserModify === "function") return doc.canUserModify(usuario, "update") === true;
+  } catch { /* se prueba la propiedad del actor como compatibilidad */ }
+  return actor.isOwner === true;
+}
+
+/** Devuelve los tokens controlados y editables que deben mirar al objetivo, sin incluirlo a él. */
+export function tokensOrientablesConT(controlados, objetivo, usuario) {
+  const targetDoc = getDoc(objetivo);
+  if (!targetDoc?.uuid) return [];
+  const vistos = new Set();
+  const resultado = [];
+  for (const token of Array.from(controlados ?? [])) {
+    const doc = getDoc(token);
+    if (!doc?.uuid || doc.uuid === targetDoc.uuid || vistos.has(doc.uuid)) continue;
+    if (!puedeOrientarTokenConT(doc, usuario)) continue;
+    vistos.add(doc.uuid);
+    resultado.push(doc);
+  }
+  return resultado;
+}
+
+/** Reorienta todos los tokens elegibles a la vez; solo modifica orientacionMirada, no la miniatura. */
+export async function orientarTokensControladosConT(controlados, objetivo, usuario, { grid = globalThis.canvas?.grid } = {}) {
+  const targetDoc = getDoc(objetivo);
+  const docs = tokensOrientablesConT(controlados, targetDoc, usuario);
+  if (!targetDoc?.uuid || !docs.length) return [];
+  const key = `flags.${MOD}.orientacionMirada`;
+  const resultados = await Promise.allSettled(docs.map(async doc => {
+    const angulo = rotacionHacia(centro(doc, grid), centro(targetDoc, grid));
+    await doc.update({ [key]: angulo }, { ecosOrientacion: true });
+    return doc.uuid;
+  }));
+  return resultados.filter(r => r.status === "fulfilled").map(r => r.value);
+}
+
 export async function reorientarActorAObjetivo(actor, targetUuid) {
   if (!actor || !targetUuid) return false;
   let target;
@@ -809,32 +853,62 @@ function instalar() {
   });
 
   // La primera marca de objetivo fija la mirada durante ese turno.
+  // Al pulsar T, todos los tokens controlados y editables miran hacia el objetivo.
+  // El combatiente activo conserva además su regla de objetivo fijado por turno.
   Hooks.on("targetToken", async (user, target, targeted) => {
-    if (!targeted || user?.id !== game.user?.id) return;
+    if (!targeted || user?.id !== game.user?.id
+      || game.settings.get(MOD, "orientacionCombate") === false) return;
+    const targetDoc = getDoc(target);
+    if (!targetDoc?.uuid) return;
+
     const combat = combateActivo(), combatant = combat?.combatant;
-    if (!combat?.started || !puedeFijarObjetivoLocal(combatant?.actor, user)
-      || combatant.actor.statuses?.has?.("incapacitated")) return;
-    const own = tokenDeActor(combatant.actor, combat);
-    const ownDoc = getDoc(own), targetDoc = getDoc(target);
-    if (!ownDoc || !targetDoc?.uuid || ownDoc.uuid === targetDoc.uuid || OBJETIVOS_PERMITIDOS.has(ownDoc.uuid)) return;
-    const stamp = marcaTurno(combat, combatant);
-    const fijo = ownDoc.getFlag?.(MOD, "objetivoFijadoTurno");
-    if (fijo?.combatId === combat.id && fijo?.combatantId === combatant.id && fijo?.turnStamp === stamp
-      && fijo?.targetUuid && fijo.targetUuid !== targetDoc.uuid) {
-      const anterior = (canvas?.tokens?.placeables ?? []).find(t => getDoc(t)?.uuid === fijo.targetUuid);
-      if (anterior) {
-        OBJETIVOS_PERMITIDOS.add(ownDoc.uuid);
-        try {
-          const p = game.user?.updateTokenTargets?.([anterior.id]);
-          if (p?.finally) p.finally(() => setTimeout(() => OBJETIVOS_PERMITIDOS.delete(ownDoc.uuid), 700));
-          else setTimeout(() => OBJETIVOS_PERMITIDOS.delete(ownDoc.uuid), 700);
-        } catch { OBJETIVOS_PERMITIDOS.delete(ownDoc.uuid); }
+    const puedeFijarTurnoActivo = !!combat?.started
+      && puedeFijarObjetivoLocal(combatant?.actor, user)
+      && !combatant.actor.statuses?.has?.("incapacitated");
+    const own = puedeFijarTurnoActivo ? tokenDeActor(combatant.actor, combat) : null;
+    const ownDoc = getDoc(own);
+    if (ownDoc && OBJETIVOS_PERMITIDOS.has(ownDoc.uuid)) return;
+
+    // No se permite saltarse la regla del objetivo fijado del combatiente activo.
+    // Si ya está bloqueado en otro blanco, restaura la selección antes de girar a los demás.
+    if (puedeFijarTurnoActivo && ownDoc?.uuid && ownDoc.uuid !== targetDoc.uuid) {
+      const stamp = marcaTurno(combat, combatant);
+      const fijo = ownDoc.getFlag?.(MOD, "objetivoFijadoTurno");
+      if (fijo?.combatId === combat.id && fijo?.combatantId === combatant.id && fijo?.turnStamp === stamp
+        && fijo?.targetUuid && fijo.targetUuid !== targetDoc.uuid) {
+        const anterior = (canvas?.tokens?.placeables ?? []).find(t => getDoc(t)?.uuid === fijo.targetUuid);
+        if (anterior) {
+          OBJETIVOS_PERMITIDOS.add(ownDoc.uuid);
+          try {
+            const p = game.user?.updateTokenTargets?.([anterior.id]);
+            if (p?.finally) p.finally(() => setTimeout(() => OBJETIVOS_PERMITIDOS.delete(ownDoc.uuid), 700));
+            else setTimeout(() => OBJETIVOS_PERMITIDOS.delete(ownDoc.uuid), 700);
+          } catch { OBJETIVOS_PERMITIDOS.delete(ownDoc.uuid); }
+        }
+        ui.notifications?.warn?.("Ya fijaste tu atención en otra criatura este turno. Para cambiar el objetivo debes gastar la reacción «Cambiar objetivo fijado».");
+        return;
       }
-      ui.notifications?.warn?.("Ya fijaste tu atención en otra criatura este turno. Para cambiar el objetivo debes gastar la reacción «Cambiar objetivo fijado».");
-      return;
     }
-    try { await fijarObjetivo(ownDoc, targetDoc, { combat, combatant }); }
-    catch (error) { console.warn(`${MOD} | fijar objetivo`, error); }
+
+    const docs = tokensOrientablesConT(canvas?.tokens?.controlled, targetDoc, user);
+    // Mantiene el comportamiento anterior: el token del combatiente activo también mira
+    // al objetivo aunque no esté dentro de la selección manual del jugador.
+    if (puedeFijarTurnoActivo && ownDoc?.uuid && ownDoc.uuid !== targetDoc.uuid
+      && !docs.some(doc => doc.uuid === ownDoc.uuid)) docs.unshift(ownDoc);
+
+    const tareas = docs.map(async doc => {
+      if (puedeFijarTurnoActivo && ownDoc?.uuid === doc.uuid) {
+        return fijarObjetivo(doc, targetDoc, { combat, combatant });
+      }
+      const key = `flags.${MOD}.orientacionMirada`;
+      const angulo = rotacionHacia(centro(doc), centro(targetDoc));
+      await doc.update({ [key]: angulo }, { ecosOrientacion: true });
+      return true;
+    });
+    const resultados = await Promise.allSettled(tareas);
+    for (const resultado of resultados) {
+      if (resultado.status === "rejected") console.warn(`${MOD} | mirar al objetivo con T`, resultado.reason);
+    }
   });
 
   // El cambio de objetivo añade el bono a la parte real de la tirada dnd5e.
@@ -925,7 +999,8 @@ function instalar() {
     });
     const api = game.modules.get(MOD)?.api ?? (game.modules.get(MOD).api = {});
     api.orientacion = {
-      zonaPorAngulo, zonaEntreTokens, rotacionOrientacion, girarMirada, fijarObjetivo, reorientarActorAObjetivo,
+      zonaPorAngulo, zonaEntreTokens, rotacionOrientacion, girarMirada, puedeOrientarTokenConT,
+      tokensOrientablesConT, orientarTokensControladosConT, fijarObjetivo, reorientarActorAObjetivo,
       aplicarPenalizacionOrientacion, buscarPosicionInterponerse, movimientoLibreDe
     };
     canvas?.tokens?.placeables?.forEach(dibujarMarcaOrientacion);

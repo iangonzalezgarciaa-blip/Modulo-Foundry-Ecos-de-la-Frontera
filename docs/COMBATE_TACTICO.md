@@ -152,7 +152,7 @@ Un mundo de Foundry funciona con un solo sistema, así que el mundo PF2e será u
 
 ## Orientación, guardia y reacciones
 
-Cada token conserva una dirección táctica independiente de la rotación de su imagen. Selecciona un solo token, coloca el cursor sobre él y usa **Ctrl + rueda**: solo giran la mirada y sus marcas discretas; la miniatura y sus coordenadas no cambian. Las zonas no forman conos grandes: se indican con arcos finos alrededor del borde.
+Cada token conserva una dirección táctica independiente de la rotación de su imagen. Al pulsar **T** sobre un objetivo, todos los tokens que tengas seleccionados y permisos para editar miran automáticamente hacia él; si seleccionas diez, los diez se orientan a la vez. En combate, el token del combatiente activo conserva la regla de objetivo fijado. También puedes seleccionar un único token, colocar el cursor sobre él y usar **Ctrl + rueda** para girar la mirada manualmente. Solo cambian la mirada y sus marcas discretas; la miniatura y sus coordenadas no cambian. Las zonas se indican con arcos finos alrededor del borde.
 
 | Zona desde la que llega el ataque | Defensa del objetivo | Modificador aplicado al ataque |
 |---|---:|---:|

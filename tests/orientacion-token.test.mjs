@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import {
   normalizarAngulo, diferenciaAngular, zonaPorAngulo, zonaEntreTokens, rotacionOrientacion, girarMirada, manejarRuedaMirada,
   penalizacionPorZona, aplicarPenalizacionOrientacion, fijarObjetivo, buscarPosicionInterponerse,
-  puedeFijarObjetivoLocal, dibujarMarcaOrientacion
+  puedeFijarObjetivoLocal, puedeOrientarTokenConT, tokensOrientablesConT, orientarTokensControladosConT, dibujarMarcaOrientacion
 } from "../scripts/orientacion-token.js";
 
 const grid = { size: 100, sizeX: 100, sizeY: 100, distance: 5, isHexagonal: false };
@@ -94,6 +94,52 @@ test("Ctrl + rueda gira la mirada del token bajo el cursor con coordenadas Pixi 
       if (value === undefined) delete globalThis[key]; else globalThis[key] = value;
     }
   }
+});
+
+test("al pulsar T, todos los tokens controlados y editables miran al objetivo", async () => {
+  const usuario = { id: "jugador-1", isGM: false };
+  const objetivo = { uuid: "Scene.escena.Token.objetivo", x: 500, y: 500, width: 1, height: 1 };
+  const docs = Array.from({ length: 10 }, (_, i) => ({
+    id: `token-${i}`,
+    uuid: `Scene.escena.Token.${i}`,
+    x: i * 100, y: 0, width: 1, height: 1,
+    actor: { activeOwner: { id: usuario.id }, isOwner: true },
+    canUserModify: () => true,
+    rotation: 90,
+    cambios: null,
+    async update(changes, options) { this.cambios = { changes, options }; return true; }
+  }));
+  const noPropietario = {
+    id: "ajeno", uuid: "Scene.escena.Token.ajeno", x: 0, y: 100, width: 1, height: 1,
+    actor: { activeOwner: { id: "otro-jugador" }, isOwner: false },
+    canUserModify: () => false,
+    async update() { throw new Error("no debe girar un token ajeno"); }
+  };
+  const grid = { size: 100, sizeX: 100, sizeY: 100 };
+  const controlados = [...docs, objetivo, docs[0], noPropietario];
+  assert.equal(puedeOrientarTokenConT(docs[0], usuario), true);
+  assert.equal(puedeOrientarTokenConT(noPropietario, usuario), false);
+  assert.equal(tokensOrientablesConT(controlados, objetivo, usuario).length, 10);
+  const orientados = await orientarTokensControladosConT(controlados, objetivo, usuario, { grid });
+  assert.equal(orientados.length, 10);
+  for (const [i, doc] of docs.entries()) {
+    const bearing = Math.atan2(550 - 50, 550 - (i * 100 + 50)) * 180 / Math.PI;
+    const esperado = ((bearing - 90) % 360 + 360) % 360;
+    assert.equal(doc.cambios.changes["flags.ecos-frontera.orientacionMirada"], esperado,
+      "la mirada queda calculada desde el centro de cada token al centro del objetivo");
+    assert.equal(doc.cambios.changes.rotation, undefined, "no gira la imagen de la miniatura");
+    assert.equal(doc.cambios.changes.x, undefined);
+    assert.equal(doc.cambios.changes.y, undefined);
+    assert.equal(doc.cambios.options.ecosOrientacion, true);
+  }
+});
+
+test("el DM puede orientar todos los tokens que seleccionó y T no gira el propio objetivo", () => {
+  const gm = { id: "gm", isGM: true };
+  const token = { uuid: "token-1", actor: { hasPlayerOwner: true } };
+  const objetivo = { uuid: "objetivo", actor: {} };
+  assert.equal(puedeOrientarTokenConT(token, gm), true);
+  assert.deepEqual(tokensOrientablesConT([token, objetivo], objetivo, gm), [token]);
 });
 
 test("la cuadrícula cuadrada distingue frente, flanco y espalda", () => {
