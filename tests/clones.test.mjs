@@ -21,7 +21,7 @@ test('copias y Verbe por clon: límites por dotes y por la reserva', () => {
   assert.deepEqual(limitesClones(c, { dotes: ['clon-economico', 'clon-multiple'], etapa: 2 }), { copias: 1, minimo: 1, descuento: 1 });
   const cadenaMultiple = ['clon-cuerpo-firme','clon-canalizador','clon-economico','clon-multiple'];
   assert.deepEqual(limitesClones(c, { dotes: cadenaMultiple, etapa: 2 }), { copias: 2, minimo: 1, descuento: 1 });
-  assert.equal(limitesClones(c, { dotes: ['clon-legion'], competencia: 4, etapa: 5 }).copias, 2);
+  assert.equal(limitesClones(c, { dotes: ['clon-legion'], competencia: 4, etapa: 5 }).copias, 1, 'Legión sola no salta la cadena de dotes');
   const cadenaLegion = [...cadenaMultiple,'clon-combatiente','clon-veterano','clon-verdadero','clon-legion'];
   assert.equal(limitesClones(c, { dotes: cadenaLegion, competencia: 4, etapa: 5 }).copias, 3);
   assert.equal(limitesClones(clonDe({ id: 'forma-clon-tierra' }), { dotes: ['clon-legion'], competencia: 4 }).copias, 1);
