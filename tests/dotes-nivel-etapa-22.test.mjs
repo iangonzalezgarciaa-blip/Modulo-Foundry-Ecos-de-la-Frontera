@@ -44,7 +44,7 @@ test("Conocedor del terreno conserva su elección única y el límite del +1 con
   assert.equal(terreno.regla.eleccionAlObtener.length, 8);
   assert.equal(new Set(terreno.regla.eleccionAlObtener).size, 8);
   assert.match(terreno.regla.limite, /solo se aplica al terreno anotado/i);
-  assert.match(terreno.descripcion, /añade \\+1 al resultado/i);
+  assert.match(terreno.descripcion, /añade \+1 al resultado/i);
   assert.match(terreno.descripcion, /No concede ventaja/i);
   assert.equal(terreno.item._id, "e03x000000000085");
   assert.equal(terreno.item.type, "feat");
@@ -65,6 +65,10 @@ test("Instinto de desactivación exige Pericia real con herramientas de ladrón"
   assert.equal(soloCompetencia.herramientas.thief, 1);
   assert.equal(evaluarDote(trampa, huecoHabilidad, soloCompetencia).ok, false);
 
+  const mediaCompetencia = contextoDe(actorBase({ ladron: 0.5 }));
+  assert.equal(mediaCompetencia.herramientas.thief, 0.5);
+  assert.equal(evaluarDote(trampa, huecoHabilidad, mediaCompetencia).ok, false);
+
   const sinHerramienta = contextoDe(actorBase({ ladron: null }));
   assert.equal(sinHerramienta.herramientas.thief ?? 0, 0);
   assert.equal(evaluarDote(trampa, huecoHabilidad, sinHerramienta).ok, false);
@@ -82,8 +86,8 @@ test("Instinto de desactivación protege solo frente al primer efecto directo de
   ]);
   assert.match(trampa.regla.limite, /no protege contra efectos posteriores/i);
   assert.match(trampa.descripcion, /no mágica/i);
-  assert.match(trampa.descripcion, /\\+2 a tu CA/i);
-  assert.match(trampa.descripcion, /\\+2 a la primera tirada de salvación/i);
+  assert.match(trampa.descripcion, /\+2 a tu CA/i);
+  assert.match(trampa.descripcion, /\+2 a la primera tirada de salvación/i);
   assert.match(trampa.descripcion, /No protege contra ataques posteriores/i);
   assert.equal(trampa.item._id, "e03x000000000086");
   assert.equal(trampa.item.type, "feat");
