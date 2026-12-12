@@ -293,3 +293,29 @@ El catálogo alcanza **79 feats originales D&D 5e**. Se incorpora **Mentira caut
 Tras un éxito de Engaño, el mensaje que reciben los DM puede mostrar el botón **Mentira cautivadora · mejorar actitud un paso**. El jugador no puede activarlo. El DM decide si la mentira fue relevante y creíble; al confirmar, el módulo cambia la actitud mediante el control existente, registra el NPC en la ficha del personaje y bloquea nuevos usos contra ese mismo NPC hasta un Descanso Largo. Si falla el guardado del cambio de actitud, el registro de uso se revierte.
 
 La dote modifica la reacción social posible después de una Influencia exitosa; no altera la tirada, no crea éxito automático y no introduce control mental.
+
+
+## Etapa 17 · equipo previsto y contingencias
+
+El catálogo alcanza **80 feats originales D&D 5e**. Se incorpora **Planificación previsora**, dote general de nivel 4:
+
+- **Requisitos:** Inteligencia 13 y competencia en Investigación.
+- **Efecto:** una vez desde la última oportunidad real de comprar equipo, dedicas 1 minuto para declarar un objeto mundano de equipo de aventura que no hayas declarado antes.
+- **Coste:** debe costar 10 po o menos, haber estado razonablemente disponible en el último mercado donde pudiste comprar y pagas su precio de lista al declararlo.
+- **Carga y límites:** solo un objeto y una unidad; el peso no puede superar tu capacidad de carga. No incluye armas, armaduras, objetos mágicos o alquímicos, tesoros, servicios, criaturas, vehículos ni objetos personalizados.
+- **Recuperación:** únicamente al disponer de una nueva oportunidad real de comprar equipo; descansar no reinicia el uso.
+
+No crea equipo gratis ni permite obtener artículos de un mercado que el grupo no visitó. El DM decide la disponibilidad y el personaje paga el coste.
+
+
+## Etapa 18 · resistencia preparada a temperaturas extremas
+
+El catálogo alcanza **81 feats originales D&D 5e**. Se incorpora **Aclimatación de campaña**, dote de habilidad de nivel 8:
+
+- **Requisitos:** Constitución 13 y Pericia en Supervivencia.
+- **Preparación:** pasas una hora continua con hasta un número de aliados igual a tu bonificador de competencia en frío extremo o calor extremo no mágico; todos permanecen a 30 pies o menos.
+- **Beneficio:** al concluir la hora, antes de la salvación correspondiente a esa exposición, tú y los aliados participantes obtenéis ventaja en las salvaciones de Constitución provocadas por ese mismo tipo de temperatura durante 8 horas.
+- **Frecuencia:** una vez por Descanso Largo.
+- **Límites:** no elimina la exposición, no concede resistencia ni inmunidad, no elimina los requisitos de agua o la desventaja por armadura media/pesada y no protege de daño de frío/fuego, agua helada, temperaturas mágicas ni otros peligros.
+
+La dote modifica únicamente las salvaciones contra el mismo tipo de temperatura extrema. No sustituye los requisitos de supervivencia ni las decisiones del DM sobre condiciones ambientales.
