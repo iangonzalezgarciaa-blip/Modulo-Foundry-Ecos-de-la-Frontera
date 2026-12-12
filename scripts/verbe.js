@@ -568,7 +568,7 @@ async function crearClones(creador, d) {
       x.items = permitidos;
       x.effects = (x.effects ?? []).filter(ef => {
         const origen = String(ef.origin ?? "");
-        const m = origen.match(/\\.Item\\.([^.]+)$/);
+        const m = origen.match(/\.Item\.([^.]+)$/);
         return !m || idsPermitidos.has(m[1]);
       });
     }
@@ -793,7 +793,7 @@ async function sincronizarUsosLimitadosClon(actor, cambios) {
     for (const campo of campos) {
       const mapas = grupo.map(a => estado(a)?.[campo] ?? {});
       const origen = estado(actor)?.[campo] ?? {};
-      const reponer = actor === creador && Object.values(origen).every(v => !v);
+      const comun = usosCompartidos(mapas);
       const comun = usosCompartidos(mapas, { reponer });
       for (const a of grupo) {
         const actual = estado(a)?.[campo] ?? {};
@@ -824,9 +824,9 @@ async function sincronizarUsosItemClon(item, cambios) {
       const fuente = Number(foundry.utils.getProperty(item, campo.ruta));
       const maxBruto = campo.max ? foundry.utils.getProperty(item, campo.max) : null;
       const maximo = maxBruto == null ? NaN : Number(maxBruto);
-      const recarga = campo.recarga && item.actor === creador && cambioRutaRecurso(cambios, campo.ruta)
+
         && Number.isFinite(maximo) && Number.isFinite(fuente) && fuente >= maximo;
-      const comun = valorRecursoCompartido(valores, { reponer: recarga, maximo });
+      const comun = valorRecursoCompartido(valores);
       if (comun == null) continue;
       for (const doc of docs) {
         const actual = Number(foundry.utils.getProperty(doc, campo.ruta));
