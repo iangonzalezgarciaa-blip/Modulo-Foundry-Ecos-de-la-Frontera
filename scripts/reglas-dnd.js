@@ -179,9 +179,12 @@ export async function ponerActitud(actor, actitud, token = null) {
 
 /** El DM confirma el avance de actitud concedido por Mentira cautivadora tras una Influencia exitosa con Engaño. */
 const mentirosoCautivadorPendientes = new Set();
-export async function aplicarMejoraMentiraCautivadora(personaje, token) {
+export async function aplicarMejoraMentiraCautivadora(personaje, token, prueba = {}) {
   if (!globalThis.game?.user?.isGM || !personaje || typeof personaje.setFlag !== "function") return false;
+  const total = Number(prueba.total), cd = Number(prueba.cd);
+  if (prueba.habilidad !== "dec" || prueba.exito !== true || !Number.isFinite(total) || !Number.isFinite(cd) || total < cd) return false;
   const doc = docToken(token), objetivoNPC = doc?.actor;
+  if ((prueba.actorUuid && prueba.actorUuid !== personaje.uuid) || (prueba.targetUuid && prueba.targetUuid !== doc?.uuid)) return false;
   const actitud = actitudDe(objetivoNPC, doc);
   if (!puedeUsarMentiraCautivadora(personaje, objetivoNPC, actitud)) return false;
   const siguiente = siguienteActitudMentiraCautivadora(actitud);
@@ -277,20 +280,30 @@ export async function influir(actor) {
     return { tok, actitud, ...resultadoInfluir(total, actitud, r.cd) };
   });
   const filas = resultados.map(res => `<li><b>${esc(res.tok.name)}</b> (${NOMBRE_ACTITUD[res.actitud]}): ${total} contra CD ${res.cd} → <b>${res.exito ? "lo logras" : "no lo logras"}${!res.exito && res.margen <= -5 ? " y puede empeorar su actitud" : ""}</b>.</li>`).join("");
+  const objetivoMentira = resultados.length === 1 ? resultados[0] : null;
+  const puedeOfrecerMentira = r.skill === "dec" && objetivoMentira?.exito
+    && puedeUsarMentiraCautivadora(actor, objetivoMentira.tok.actor, objetivoMentira.actitud)
+    && Boolean(siguienteActitudMentiraCautivadora(objetivoMentira.actitud))
+    && Boolean(docToken(objetivoMentira.tok)?.uuid);
+  const pruebaMentira = puedeOfrecerMentira ? {
+    actorUuid: actor.uuid,
+    targetUuid: docToken(objetivoMentira.tok).uuid,
+    habilidad: "dec",
+    total,
+    cd: objetivoMentira.cd,
+    exito: true
+  } : null;
   const controles = resultados.map(res => {
     const cambioManual = Object.keys(CD_ACTITUD).map(k =>
       `<button type="button" data-ecos-actitud="${docToken(res.tok)?.uuid ?? res.tok.actor.uuid}|${k}">${NOMBRE_ACTITUD[k]}</button>`
     ).join(" ");
-    const puedeMejorar = r.skill === "dec" && resultados.length === 1 && res.exito
-      && puedeUsarMentiraCautivadora(actor, res.tok.actor, res.actitud)
-      && Boolean(siguienteActitudMentiraCautivadora(res.actitud))
-      && Boolean(docToken(res.tok)?.uuid);
-    const controlMentira = puedeMejorar
+    const controlMentira = puedeOfrecerMentira && res === objetivoMentira
       ? `<p><button type="button" data-ecos-mentiroso="${encodeURIComponent(actor.uuid)}|${encodeURIComponent(docToken(res.tok).uuid)}">Mentira cautivadora · mejorar actitud un paso</button></p><p class="ecos-nota">Solo el DM aplica este cambio si la mentira fue importante y creíble para el objetivo. Una vez por NPC hasta el Descanso Largo.</p>`
       : "";
     return `<p><b>${esc(res.tok.name)}</b> · Cambiar actitud: ${cambioManual}</p>${controlMentira}`;
   }).join("");
-  await decir(actor, `<div class="ecos-influir"><p><b>${esc(actor.name)}</b> intenta influir con ${r.skill === "per" ? "Persuasión" : r.skill === "dec" ? "Engaño" : r.skill === "itm" ? "Intimidación" : r.skill === "prf" ? "Interpretación" : "Trato con animales"} (${total}):</p><ul>${filas}</ul><p>${usarGrupo ? esc(textoGrupo) + " Una tirada; comparaciones individuales." : "Una sola persona."}</p>${controles}</div>`, { whisper: gms() });
+  const flags = pruebaMentira ? { [MOD]: { mentiraCautivadora: pruebaMentira } } : {};
+  await decir(actor, `<div class="ecos-influir"><p><b>${esc(actor.name)}</b> intenta influir con ${r.skill === "per" ? "Persuasión" : r.skill === "dec" ? "Engaño" : r.skill === "itm" ? "Intimidación" : r.skill === "prf" ? "Interpretación" : "Trato con animales"} (${total}):</p><ul>${filas}</ul><p>${usarGrupo ? esc(textoGrupo) + " Una tirada; comparaciones individuales." : "Una sola persona."}</p>${controles}</div>`, { whisper: gms(), flags });
 }
 
 
@@ -400,7 +413,8 @@ if (globalThis.Hooks) {
         try {
           const [actorUuid, tokenUuid] = b.dataset.ecosMentiroso.split("|").map(decodeURIComponent);
           const [personaje, token] = await Promise.all([fromUuid(actorUuid), fromUuid(tokenUuid)]);
-          const aplicado = await aplicarMejoraMentiraCautivadora(personaje, token);
+          const prueba = msg.getFlag(MOD, "mentiraCautivadora");
+          const aplicado = await aplicarMejoraMentiraCautivadora(personaje, token, prueba);
           if (!aplicado) {
             b.disabled = false;
             ui.notifications.warn("No se puede aplicar: revisa la dote, el éxito de Engaño, la actitud y si ya se usó en este NPC desde el último Descanso Largo.");
