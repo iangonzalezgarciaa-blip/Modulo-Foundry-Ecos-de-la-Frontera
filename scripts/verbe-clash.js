@@ -69,7 +69,7 @@ export const PASOS_CHOQUE=[
  * daño o una técnica contra ti. La lista de defensas se arma con esta etiqueta, no con una lista fija.
  */
 const DISPARA_DEFENSA = /(ataque|impact|golpe|te alcanc|alcance|recibes daño|recibir un golpe|descarga|contra ti|te va a)/i;
-const DISPARA_AREA_DEFENSA = /(área|area|salvaci[oó]n|efecto de zona|zona|plantilla|radio|explosi[oó]n|onda|daño de área|daño en área|efecto que te alcanza|varios objetivos)/i;
+const DISPARA_AREA_DEFENSA = /(área|area|salvaci[oó]n|efecto de zona|zona|plantilla|radio|explosi[oó]n|onda|daño de área|daño en área|efecto que te alcanza|varios objetivos|cuando recibes daño|cuando sufres daño|al recibir daño|antes de recibir daño|daño que recibes)/i;
 /**
  * Detecta reacciones del catálogo por su disparador, no por el nombre de la técnica.
  * En una zona solo se ofrecen las que describen una respuesta a salvación/área/daño de efecto;
