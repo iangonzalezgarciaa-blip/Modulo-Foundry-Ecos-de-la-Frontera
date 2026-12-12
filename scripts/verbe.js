@@ -653,6 +653,7 @@ export async function disiparClon(clon, { destruido = false } = {}) {
   return true;
 }
 const SINCRONIZANDO_RECURSOS_CLON = new Set();
+const DESCANSO_CLON_PENDIENTE = new Set();
 // Equipo de los clones: puede usarse en combate, pero no transferirse para duplicarlo.
 Hooks.on("preCreateItem", (item, _data, _options, _userId) => {
   if (!activo()) return;
@@ -744,7 +745,7 @@ const cambioRutaRecurso = (cambios, ruta) => Object.keys(cambios ?? {}).some(k =
   || foundry.utils.getProperty(cambios, ruta) !== undefined;
 const cambioRecursoActor = cambios => cambioRutaRecurso(cambios, "system.spells") || cambioRutaRecurso(cambios, "system.resources");
 async function sincronizarRecursosClon(actor, cambios) {
-  if (!activo() || !cambioRecursoActor(cambios) || !sincronizadorClones(actor)) return;
+  if (!activo() || DESCANSO_CLON_PENDIENTE.has(actor?.uuid) || !cambioRecursoActor(cambios) || !sincronizadorClones(actor)) return;
   const grupo = grupoClonVerdadero(actor);
   if (grupo.length < 2) return;
   const creador = grupo[0], clave = creador.uuid;
@@ -782,7 +783,7 @@ function sincronizadorClones(actor) {
 }
 async function sincronizarUsosLimitadosClon(actor, cambios) {
   const campos = ["usosDote", "usosFamilia"].filter(k => cambioRutaRecurso(cambios, `flags.${MOD}.${F}.${k}`));
-  if (!activo() || !campos.length || !sincronizadorClones(actor)) return;
+  if (!activo() || DESCANSO_CLON_PENDIENTE.has(actor?.uuid) || !campos.length || !sincronizadorClones(actor)) return;
   const grupo = grupoClonVerdadero(actor);
   if (grupo.length < 2) return;
   const creador = grupo[0], clave = creador.uuid;
@@ -803,7 +804,7 @@ async function sincronizarUsosLimitadosClon(actor, cambios) {
   } finally { SINCRONIZANDO_RECURSOS_CLON.delete(clave); }
 }
 async function sincronizarUsosItemClon(item, cambios) {
-  if (!activo() || !item?.actor || !sincronizadorClones(item.actor)) return;
+  if (!activo() || !item?.actor || DESCANSO_CLON_PENDIENTE.has(item.actor.uuid) || !sincronizadorClones(item.actor)) return;
   const campos = [];
   if (item.system?.uses?.value != null && cambioRutaRecurso(cambios, "system.uses.value"))
     campos.push({ ruta: "system.uses.value", max: "system.uses.max", recarga: true });
@@ -6512,7 +6513,13 @@ Hooks.on("midi-qol.preDamageRoll", async wf => {
 });
 Hooks.on("midi-qol.RollComplete", wf => { if (activo()) limpiarDefensas(wf).catch(() => null); });
 sistema.gancho("alTerminarDescanso", (actor, result, config) => { if (activo()) alDescansar(actor, result, config); });
+Hooks.on("dnd5e.preRestCompleted", actor => {
+  if (!activo() || !actor || esClon(actor) || !sincronizadorClones(actor)) return;
+  const grupo = grupoClonVerdadero(actor);
+  if (grupo.length > 1 && grupo[0] === actor) DESCANSO_CLON_PENDIENTE.add(actor.uuid);
+});
 Hooks.on("dnd5e.restCompleted", actor => {
+  DESCANSO_CLON_PENDIENTE.delete(actor?.uuid);
   if (activo()) sincronizarGrupoTrasDescanso(actor).catch(err => console.error(`${MOD} | descanso de clones`, err));
 });
 sistema.gancho("antesDadoDeGolpe", config => {
