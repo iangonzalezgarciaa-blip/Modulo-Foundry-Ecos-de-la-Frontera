@@ -146,3 +146,15 @@ La compatibilidad con Items antiguos conserva su reconocimiento, pero aplica la 
 - Las opciones no convertibles de manera directa (acciones de tres tiempos, foco, estados graduados, grados de éxito, efectos ligados a clases sin equivalente y reglas de subsistemas ausentes) se mantienen pendientes o se descartan. No se rellenan categorías por cantidad ni se copian reglas fuente.
 
 La revisión completa sigue siendo individual: cada nuevo feat requiere adaptar el efecto, requisitos, uso, duración, coste, límites, retirada y pruebas. La mera presencia de una dote en el inventario de investigación no la convierte en una opción jugable.
+
+
+## Actualización de cobertura · etapa 7 · 12-12-2026
+
+- El catálogo jugable D&D pasa de **68 a 70** feats originales: **Guardado discreto** y **Lector de contratos**. Ambos tienen requisitos estructurados, documento Foundry propio y prueba de selección.
+- Guardado discreto adapta la ocultación de un objeto Diminuto a las pruebas de Destreza (Juego de manos) y Percepción pasiva de D&D. No se traslada el «resultado mínimo del dado» de la fuente; una búsqueda activa no recibe ventaja.
+- Lector de contratos sustituye el uso de un Saber legal no existente en D&D por Inteligencia (Investigación), con CD fija y un alcance informativo limitado al texto de acuerdos no mágicos. No certifica validez jurídica ni descubre efectos mágicos.
+- **Gracia cortesana** no se convierte en un feat separado: su principal función social se solapa con la característica de trasfondo Noble (Posición de privilegio) de D&D 5e. Duplicarla daría el mismo acceso narrativo con otra etiqueta.
+- **Rastreador experto** queda pendiente de una conversión de viaje que respete el ritmo de marcha y las reglas de rastreo de D&D; no se traslada directamente su penalizador numérico ni su escalado por rangos.
+- **Profesional experto** queda pendiente porque depende de la economía de ingresos por tiempo libre del sistema de origen, que no debe importarse como una fórmula de oro de D&D sin un subsistema de campaña aprobado.
+
+Las nuevas entradas de la etapa 7 son diseños originales; el catálogo fuente sigue siendo material de investigación, no una lista de opciones aprobadas automáticamente.
