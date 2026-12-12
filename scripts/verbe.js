@@ -6071,7 +6071,7 @@ async function defenderAtaque(wf) {
     const tiposDano = (wf.activity?.damage?.parts ?? []).flatMap(p => [...(p.types ?? [])]);
     const info = { quien: wf.token?.name ?? wf.actor?.name ?? "Alguien", con: wf.item?.name ?? "un ataque",
       total: roll.total, ca, critico, grado, targetTokenId: tok.id,
-      tecnica: !!metaAtaque.id, tiposDano };
+      tecnica: !!metaAtaque.id, rama: metaAtaque.rama ?? null, tiposDano };
     const bloqueadas = [];
     if (!defensasDisponibles(actor, { ...info, bloqueadas }).length) { avisarDefensaBloqueada(actor, wf, grado, bloqueadas); continue; }
     const v = await preguntarDefensa(actor, info);
@@ -6110,8 +6110,8 @@ async function defenderArea(wf) {
     const metaAtaque = wf.item?.getFlag?.(MOD, F) ?? wf.item?.flags?.[MOD]?.[F] ?? {};
     const tiposDano = partes.flatMap(p => [...(p.types ?? [])]);
     const info = { quien: wf.token?.name ?? wf.actor?.name ?? "Alguien", con: wf.item?.name ?? "un área",
-      grado, area: true, tecnica: !!metaAtaque.id, tiposDano, ability: wf.saveAbility ?? "dex", dc: wf.saveDC ?? null,
-      targetTokenId: tok.id, templateId };
+      grado, area: true, tecnica: !!metaAtaque.id, rama: metaAtaque.rama ?? null, tiposDano,
+      ability: wf.saveAbility ?? "dex", dc: wf.saveDC ?? null, targetTokenId: tok.id, templateId };
     if (!defensasDisponibles(actor, info).length) continue;
     const v = await preguntarDefensa(actor, info);
     if (!v) continue;
@@ -6322,6 +6322,45 @@ async function resolverAtaqueEscuadra({ activity, roll = null, token = null, tar
     excluded: [...(wf.ecosExcluidos ?? [])], substitutions: [...(wf.ecosSustituidos ?? [])],
     limpiar: () => limpiarDefensas(wf)
   };
+}
+
+/** Abre una reacción de una fase posterior sin solaparla con otra ventana de defensa/choque. */
+async function resolverReaccionVerbeFase(actor, info) {
+  if (!actor || !despierto(actor) || !reaccionDisponible(actor)) return null;
+  const trabajo = colaEnfrentamientos.then(async () => {
+    const opciones = defensasDisponibles(actor, info);
+    if (!opciones.length) return null;
+    return preguntarDefensa(actor, info);
+  });
+  colaEnfrentamientos = trabajo.catch(err => console.error(`${MOD} | reacción de fase posterior`, err));
+  return trabajo;
+}
+
+/** Reacciones al impacto/daño, después de confirmar el impacto y antes de aplicar los PG. */
+async function resolverReaccionPostDanio({
+  actor, atacante, item, activity = null, danoTotal = null, tiposDano = [], area = false,
+  ability = null, dc = null, grado = 0
+} = {}) {
+  const meta = item?.getFlag?.(MOD, F) ?? item?.flags?.[MOD]?.[F] ?? {};
+  const rama = meta.rama ?? meta.verbe?.rama ?? null;
+  return resolverReaccionVerbeFase(actor, {
+    fase: "postDamage", quien: atacante?.name ?? atacante?.token?.name ?? "Una criatura",
+    con: item?.name ?? "un ataque", danoTotal, tiposDano, area, ability, dc, grado,
+    tecnica: !!meta.id || item?.type === "spell", rama
+  });
+}
+
+/** Reacciones que devuelven una técnica solo después de superar su salvación. */
+async function resolverReaccionPostSalvacion({
+  actor, atacante, item, area = false, ability = "dex", dc = null, grado = 0
+} = {}) {
+  const meta = item?.getFlag?.(MOD, F) ?? item?.flags?.[MOD]?.[F] ?? {};
+  const rama = meta.rama ?? meta.verbe?.rama ?? null;
+  return resolverReaccionVerbeFase(actor, {
+    fase: "postSave", quien: atacante?.name ?? "Quien lanzó el efecto",
+    con: item?.name ?? "una técnica", area, ability, dc, grado,
+    tecnica: !!meta.id || item?.type === "spell", rama
+  });
 }
 
 /** En el flujo nativo se pausa la continuación síncrona después de pagar una sola vez. */
@@ -6649,6 +6688,7 @@ Hooks.once("ready", async () => {
   const api = (game.modules.get(MOD).api ??= {});
   api.verbe = { turnoVerbe, ofertasActor, corregirGastoSimple, gastarMoneda, usarDote, reorientarCultivo, concederShinobi, concederArtefacto, almacenarVerbe, transferirVerbe, editorCatalogo: abrirEditorCatalogo, publicarTecnicaUniversal, despertar: a => dialogoDespertar(a), abrir: a => abrirPanel(a), usoRapido, despierto, estado, maxVerbe, trazos, refrescar, aprender, dotesActivas,
     marcarAtaqueEscuadra, liberarAtaqueEscuadra, resolverAtaqueEscuadra,
+    resolverReaccionPostDanio, resolverReaccionPostSalvacion,
     tecnica: id => tecnicaPorId(id), datos: () => D, aprobar, despertarOjo, costoUso, requisitos, choque: dialogoChoque, olvidar,
     deshacer, rehacer, ajustar, darTrazos, recuperar: recuperarVerbe, devolverVerbe, disiparClon, canalizar, liberarCanalizada, interrumpirCanal, rangoDe, tieneDote, lecturaDe, leerObjetivos, variarReservaNpc, asegurarTiradasVerbe, cambiarModoReserva, sangreDe, conflictoSangre, activarFamilia, cambiarEtapa, estadoDescubrimiento, pedirDescubrimiento, pruebaEntreno, terminarEntrenoYa, guia: abrirGuia, asegurarGuia, asegurarCompendios, modo: () => MODO, ajusteClima, gradoCriatura, extraContraFuerte,
     marcarMetal: (documento, metal = true) => game.user.isGM && ["Item", "Actor"].includes(documento?.documentName)
@@ -6859,4 +6899,4 @@ Hooks.on("dnd5e.rollAttackV2", (rolls, datos) => {
 });
 
 /** Para las pruebas fuera de Foundry. */
-export const _prueba = { crearClones, pedirClones, subirCarga, golpeCanalizando, revolver, resolverEntreno, iniciarEntrenoNaturaleza, aplicarDesventaja, aplicarExcepcionesCatalogo, aplicarReglasIrrefutables, metaConExcepcion, esImparable, prepararPrecioForzoso, defenderAtaque, defenderArea, defensasDisponibles, despuesDeUsar, ponerDespertar, ponerOjo, alQuitarEfecto, inicioDeTurno, manejar, crearAprobada, asegurarRasgos, rasgoDote, sincronizarUsoCuerpoDespiertoIII, choqueAutomatico, choqueNativo, elegirContraTecnica, pagarContraTecnica, opcionesChoque, excluirBlanco, enfrentamientoAutomatico, marcarAtaqueEscuadra, liberarAtaqueEscuadra, resolverAtaqueEscuadra };
+export const _prueba = { crearClones, pedirClones, subirCarga, golpeCanalizando, revolver, resolverEntreno, iniciarEntrenoNaturaleza, aplicarDesventaja, aplicarExcepcionesCatalogo, aplicarReglasIrrefutables, metaConExcepcion, esImparable, prepararPrecioForzoso, defenderAtaque, defenderArea, defensasDisponibles, despuesDeUsar, ponerDespertar, ponerOjo, alQuitarEfecto, inicioDeTurno, manejar, crearAprobada, asegurarRasgos, rasgoDote, sincronizarUsoCuerpoDespiertoIII, choqueAutomatico, choqueNativo, elegirContraTecnica, pagarContraTecnica, opcionesChoque, excluirBlanco, enfrentamientoAutomatico, marcarAtaqueEscuadra, liberarAtaqueEscuadra, resolverAtaqueEscuadra, resolverReaccionPostDanio, resolverReaccionPostSalvacion };
