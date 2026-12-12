@@ -1,6 +1,6 @@
 ## 3.92.88 — en preparación
 
-- **Lector de formaciones:** nueva dote de habilidad D&D original, nivel 4. Tras observar durante 1 minuto a un grupo coordinado de al menos tres criaturas, una prueba de Historia (CD 15) permite al DM compartir una sola conclusión táctica observable. No descubre estadísticas ni concede penalizadores.
+- **Lector de formaciones:** nueva dote de habilidad D&D original, nivel 4. Como acción, observa a un grupo coordinado de al menos tres criaturas; una prueba de Historia (CD 15) permite al DM compartir una sola conclusión táctica observable. No descubre estadísticas ni concede penalizadores.
 - Catálogo original D&D pasa a 83 feats, versión 20, etapa 20. Se comprueban categoría, Historia, Inteligencia 13, nivel y límites de información.
 - Se incorpora una prueba de integración que protege el selector de dotes y su catálogo dentro del paquete instalable.
 
