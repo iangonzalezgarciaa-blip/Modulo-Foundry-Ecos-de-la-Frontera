@@ -1007,11 +1007,11 @@ export function requisitos(actor, tec) {
   const e = estado(actor);
   if (!e?.despierto) return { ok: false, motivo: "No despertó." };
   if (conoce(actor, tec.id)) return { ok: false, motivo: "Ya la sabe." };
-  if (e.estudios?.[tec.id]) return { ok: false, estudio: true, motivo: "La está estudiando: practica un día más desde Aprender." };
   const etapa = permisoEtapa(e, { rama: tec.rama, grado: Number(tec.g) || 0, ramasDeTecnicas: itemsTecnica(actor).map(i => i.getFlag(MOD, F)?.rama) });
   if (!etapa.ok) return etapa;
   const talentoRama = talentoDe(e.talentos, tec.rama);
   if (talentoRama === 0) return { ok: false, motivo: `Tu talento innato en ${nombreRama(tec.rama)} es 0/20: no puedes aprender nuevas técnicas ni progresar en esta rama.` };
+  if (e.estudios?.[tec.id]) return { ok: false, estudio: true, motivo: "La está estudiando: practica un día más desde Aprender." };
   const acceso = accesoShinobi(tec.item?.flags?.[MOD]?.[F] ?? tec, contextoShinobi(actor), false);
   if (!acceso.ok) return acceso;
   const obtencion=accesoObtencion(tec.item.flags[MOD][F],{nivel:nivelDe(actor),dotes:dotesActivas(actor)});
@@ -4998,7 +4998,9 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
     const chocaTec = x => { try { return tecnicaChocable({ getFlag: (m, k) => x.item?.flags?.[m]?.[k], flags: x.item?.flags, system: x.item?.system, name: x.n, type: x.item?.type, actor: this.actor }); } catch { return false; } };
     const est = r.estudio ? estudioDe(this.actor, t.id) : null;
     const hoy = diaMundo();
-    const btn = est ? `<span class="ecos-verbe-estudio"><b>Estudiando:</b> ${est.progreso}/${est.exitos} días buenos · CD ${est.cd}</span>
+    const talento = talentoDe(estado(this.actor)?.talentos, t.rama);
+    const btn = talento === 0 && !sabe ? `<span class="ecos-verbe-no" data-tooltip="Tu talento innato en esta rama es 0/20. No puedes aprender técnicas ni continuar un estudio de ella.">Talento 0 · rama bloqueada</span>`
+      : est ? `<span class="ecos-verbe-estudio"><b>Estudiando:</b> ${est.progreso}/${est.exitos} días buenos · CD ${est.cd}</span>
         ${est.ultimoDia === hoy ? `<small>Hoy ya practicó: mañana sigue.</small>` : `<button type="button" data-action="practicar" data-id="${t.id}" data-tooltip="Una tirada de Control del Verbe por día del calendario"><i class="fa-solid fa-dice-d20"></i> Practicar hoy</button>`}
         ${dm() ? `<button type="button" data-action="aprenderYa" data-id="${t.id}" data-tooltip="DM: darla por aprendida ya">DM: aprender ya</button>` : ""}`
       : sabe ? '<button type="button" data-action="pestana" data-p="jugar">Aprendida · ir a Mis técnicas</button>'
