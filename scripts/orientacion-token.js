@@ -257,8 +257,8 @@ export async function buscarPosicionInterponerse(tokenDoc, amenazaDoc, {
 }
 /**
  * La capa de tokens de dnd5e 6 / Foundry 14 solo puede contener Token5e.
- * Las Graphics auxiliares van en ControlsLayer, que se dibuja sobre los tokens
- * y comparte las coordenadas del canvas. Nunca insertarlas como hermanas del token.
+ * Las Graphics auxiliares viven en ControlsLayer para no contaminar TokenLayer5e.
+ * Se conservan por UUID y un ticker sincroniza su posición durante los arrastres.
  */
 function capaMarcasOrientacion() {
   return canvas?.interface?.layers?.controls
@@ -267,46 +267,148 @@ function capaMarcasOrientacion() {
     ?? null;
 }
 
+const MARCAS_ORIENTACION = new Map();
+let TICKER_MARCAS_ORIENTACION = null;
+
+function posicionarMarcaOrientacion(token, grafico) {
+  if (!token || !grafico || grafico.destroyed) return;
+  const x = Number(token.x) || 0;
+  const y = Number(token.y) || 0;
+  if (grafico.x !== x || grafico.y !== y) {
+    if (grafico.position?.set) grafico.position.set(x, y);
+    else { grafico.x = x; grafico.y = y; }
+  }
+}
+
+/**
+ * ControlsLayer no hereda la transformación de cada Token. Mantiene cada marca
+ * sincronizada con el objeto placeable vigente, incluso durante un drag o cuando
+ * Foundry reemplaza el placeable después de actualizar el TokenDocument.
+ */
+export function sincronizarPosicionesMarcasOrientacion() {
+  const placeables = canvas?.tokens?.placeables ?? [];
+  const porUuid = new Map();
+  for (const token of placeables) {
+    const uuid = getDoc(token)?.uuid;
+    if (uuid && token && !token.destroyed) porUuid.set(uuid, token);
+  }
+  for (const [uuid, grafico] of MARCAS_ORIENTACION) {
+    if (!grafico || grafico.destroyed) {
+      MARCAS_ORIENTACION.delete(uuid);
+      continue;
+    }
+    const token = porUuid.get(uuid);
+    if (!token || token.visible === false) {
+      grafico.visible = false;
+      continue;
+    }
+    token.ecosOrientacion = grafico;
+    grafico._ecosTokenPlaceable = token;
+    posicionarMarcaOrientacion(token, grafico);
+    grafico.visible = true;
+  }
+}
+
+function instalarSincronizadorMarcasOrientacion() {
+  const ticker = canvas?.app?.ticker;
+  if (!ticker?.add) return;
+  if (TICKER_MARCAS_ORIENTACION === ticker) return;
+  retirarSincronizadorMarcasOrientacion();
+  ticker.add(sincronizarPosicionesMarcasOrientacion);
+  TICKER_MARCAS_ORIENTACION = ticker;
+}
+
+function retirarSincronizadorMarcasOrientacion() {
+  TICKER_MARCAS_ORIENTACION?.remove?.(sincronizarPosicionesMarcasOrientacion);
+  TICKER_MARCAS_ORIENTACION = null;
+}
+
+function destruirGraficoOrientacion(grafico) {
+  if (!grafico || grafico.destroyed) return;
+  grafico.parent?.removeChild?.(grafico);
+  grafico.destroy?.();
+}
+
+/** Limpia también marcas huérfanas de versiones anteriores que ya no tienen Token asociado. */
+export function limpiarMarcasOrientacion() {
+  const parent = capaMarcasOrientacion();
+  const graficos = new Set([
+    ...MARCAS_ORIENTACION.values(),
+    ...Array.from(parent?.children ?? []).filter(g =>
+      g?.name === "Ecos · orientación" || g?._ecosOrientacionMarca === true)
+  ]);
+  for (const grafico of graficos) destruirGraficoOrientacion(grafico);
+  MARCAS_ORIENTACION.clear();
+  for (const token of canvas?.tokens?.placeables ?? []) {
+    if (token?.ecosOrientacion && graficos.has(token.ecosOrientacion)) token.ecosOrientacion = null;
+  }
+}
+
+/** Retira el gráfico de un token eliminado o que ha dejado de mostrar orientación. */
+function quitarDibujo(token) {
+  const doc = getDoc(token);
+  const uuid = doc?.uuid;
+  const parent = capaMarcasOrientacion();
+  const graficos = new Set([
+    token?.ecosOrientacion,
+    uuid ? MARCAS_ORIENTACION.get(uuid) : null,
+    ...Array.from(parent?.children ?? []).filter(g => uuid && g?._ecosTokenUuid === uuid)
+  ]);
+  for (const grafico of graficos) destruirGraficoOrientacion(grafico);
+  if (uuid) MARCAS_ORIENTACION.delete(uuid);
+  if (token) token.ecosOrientacion = null;
+}
+
+/** Dibuja los sectores perimetrales y conserva un único Graphics por Token UUID. */
 export function dibujarMarcaOrientacion(token) {
   try {
     if (!token) return;
+    const doc = getDoc(token);
+    const uuid = doc?.uuid;
     const enabled = game.settings.get(MOD, "orientacionCombate") !== false
       && game.settings.get(MOD, "marcasOrientacion") !== false;
     const parent = capaMarcasOrientacion();
-    let g = token.ecosOrientacion;
 
-    // Si el canvas aún no tiene ControlsLayer, o la marca está desactivada,
-    // elimina también los gráficos heredados que versiones anteriores metieron en TokenLayer5e.
-    if (!enabled || !token.visible || !token.document || !parent?.addChild) {
-      if (g) quitarDibujo(token);
+    if (!uuid || !enabled || !token.visible || !doc || !parent?.addChild) {
+      if (token.ecosOrientacion || (uuid && MARCAS_ORIENTACION.has(uuid))) quitarDibujo(token);
       return;
+    }
+
+    let g = MARCAS_ORIENTACION.get(uuid);
+    if (!g || g.destroyed) {
+      g = token.ecosOrientacion;
+      if (!g || g.destroyed) {
+        g = Array.from(parent.children ?? []).find(child =>
+          child?._ecosTokenUuid === uuid && !child.destroyed) ?? null;
+      }
     }
     if (!g || g.destroyed) {
       g = new PIXI.Graphics();
       g.eventMode = "none";
       g.interactive = false;
       g.name = "Ecos · orientación";
-      parent.addChild(g);
-      token.ecosOrientacion = g;
-    } else if (g.parent !== parent) {
+    }
+    if (g.parent !== parent) {
       g.parent?.removeChild?.(g);
       parent.addChild(g);
     }
 
-    // El gráfico está en ControlsLayer, así que se posiciona en coordenadas
-    // globales del canvas; la geometría interna usa el origen local del token.
-    const x = Number(token.x) || 0, y = Number(token.y) || 0;
-    if (g.position?.set) g.position.set(x, y);
-    else { g.x = x; g.y = y; }
+    g._ecosOrientacionMarca = true;
+    g._ecosTokenUuid = uuid;
+    g._ecosTokenPlaceable = token;
+    token.ecosOrientacion = g;
+    MARCAS_ORIENTACION.set(uuid, g);
+
+    // ControlsLayer usa coordenadas globales del canvas; la geometría es local al token.
+    posicionarMarcaOrientacion(token, g);
     const w = Number(token.w) || 0, h = Number(token.h) || 0;
     const cx = w / 2, cy = h / 2;
     const r = Math.min(w, h) / 2 + 3;
     const hex = !!(canvas.grid?.isHexagonal || canvas.grid?.grid?.isHexagonal);
-    const orientacion = rotacionOrientacion(token.document);
+    const orientacion = rotacionOrientacion(doc);
     const geometria = [w, h, orientacion, hex ? 1 : 0].join(":");
 
-    // Durante el arrastre solo cambia la posición del Graphics. Los arcos no cambian
-    // por cada píxel del cursor: se reconstruyen únicamente si cambia tamaño, orientación o tipo de cuadrícula.
+    // La posición se sincroniza cada frame; los arcos solo se reconstruyen si cambia la geometría.
     if (g._ecosGeometria !== geometria) {
       const half = (hex ? 30 : 67.5) * Math.PI / 180;
       const front = (90 + orientacion) * Math.PI / 180;
@@ -315,7 +417,6 @@ export function dibujarMarcaOrientacion(token) {
         g.lineStyle(1.35, color, alpha);
         g.arc(cx, cy, r, a, b);
       };
-      // Frente, flancos y espalda: trazos perimetrales discretos, sin conos.
       arc(front - half, front + half, 0x62c9c5, 0.40);
       arc(front + half, front + Math.PI - half, 0xc5b178, 0.26);
       arc(front + Math.PI - half, front + Math.PI + half, 0xd77b79, 0.36);
@@ -328,14 +429,6 @@ export function dibujarMarcaOrientacion(token) {
     }
     g.visible = true;
   } catch (error) { console.debug(MOD + " | marcas de orientación", error); }
-}
-function quitarDibujo(token) {
-  const g = token?.ecosOrientacion;
-  if (g && !g.destroyed) {
-    g.parent?.removeChild?.(g);
-    g.destroy?.();
-  }
-  if (token) token.ecosOrientacion = null;
 }
 const OBJETIVOS_PERMITIDOS = new Set();
 const lista = x => Array.from(x?.contents ?? x ?? []);
