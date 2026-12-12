@@ -119,11 +119,11 @@ test('todas las sangres y ramas hereditarias conservan vínculo divino y lore de
   }
 });
 
+
+
 test('la etiqueta parentética de equivalencia se reserva al DM; el jugador recibe el nombre de Nimerios', () => {
   const aster = D.linajes.find(l => l.id === 'aster');
   assert.equal(rotuloLinaje(aster, { dm:false }), aster.alias);
-  assert.match(rotuloLinaje(aster, { dm:true }), new RegExp('\\(' + aster.referenciaDM.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\test('la etiqueta parentética de equivalencia se reserva al DM; el jugador recibe el nombre de Nimerios', () => {
-  const { rotuloLinaje } = require('../scripts/linaje-diario.js');
-});') + '\\)'));
+  assert.equal(rotuloLinaje(aster, { dm:true }), aster.alias + ' (' + aster.referenciaDM + ')');
   assert.ok(!rotuloLinaje(aster, { dm:false }).includes(aster.referenciaDM));
 });
