@@ -1,6 +1,6 @@
 {
   "tecnicas": 987,
-  "dotes": 510,
+  "dotes": 516,
   "nuevas": 64,
   "dotesDetalle": [
     {
@@ -3084,12 +3084,14 @@
       "nombre": "Clones económicos",
       "trazos": 3,
       "requisitos": {
-        "nivel": 5,
+        "nivel": 11,
         "ramas": {
-          "forma": 2
+          "forma": 3
         },
         "dotes": [],
-        "tecnicas": [],
+        "tecnicas": [
+          "forma-clon-sombra"
+        ],
         "dm": false
       },
       "automatizacion": "Se aplica al crear clones desde el panel del Verbe."
@@ -3099,12 +3101,13 @@
       "nombre": "Clones múltiples",
       "trazos": 4,
       "requisitos": {
-        "nivel": 9,
+        "nivel": 13,
         "ramas": {
           "forma": 3
         },
         "dotes": [
-          "clon-economico"
+          "clon-economico",
+          "clon-canalizador"
         ],
         "tecnicas": [],
         "dm": false
@@ -3116,12 +3119,13 @@
       "nombre": "Legión",
       "trazos": 6,
       "requisitos": {
-        "nivel": 13,
+        "nivel": 18,
         "ramas": {
           "forma": 4
         },
         "dotes": [
-          "clon-multiple"
+          "clon-multiple",
+          "clon-verdadero"
         ],
         "tecnicas": [
           "forma-clon-sombra"
@@ -3970,6 +3974,119 @@
         "dm": false
       },
       "automatizacion": "Beneficio de mesa: lo aplicas al usar tus técnicas de la rama; el DM lo confirma. Equivale a «Visión en la oscuridad / Olfato agudo» de D&D."
+    },
+    {
+      "id": "clon-cuerpo-firme",
+      "nombre": "Cuerpo de sombra",
+      "trazos": 3,
+      "requisitos": {
+        "nivel": 12,
+        "ramas": {
+          "forma": 3
+        },
+        "dotes": [],
+        "tecnicas": [
+          "forma-clon-sombra"
+        ],
+        "dm": false
+      },
+      "automatizacion": "Se aplica al crear clones desde el panel del Verbe."
+    },
+    {
+      "id": "clon-canalizador",
+      "nombre": "Canalizador umbrío",
+      "trazos": 4,
+      "requisitos": {
+        "nivel": 13,
+        "ramas": {
+          "forma": 3
+        },
+        "dotes": [
+          "clon-cuerpo-firme"
+        ],
+        "tecnicas": [
+          "forma-clon-sombra"
+        ],
+        "dm": false
+      },
+      "automatizacion": "Se aplica al crear clones desde el panel del Verbe."
+    },
+    {
+      "id": "clon-combatiente",
+      "nombre": "Combatiente de sombra",
+      "trazos": 5,
+      "requisitos": {
+        "nivel": 15,
+        "ramas": {
+          "forma": 3
+        },
+        "dotes": [
+          "clon-canalizador"
+        ],
+        "tecnicas": [
+          "forma-clon-sombra"
+        ],
+        "dm": false
+      },
+      "automatizacion": "Se aplica al crear clones desde el panel del Verbe."
+    },
+    {
+      "id": "clon-veterano",
+      "nombre": "Veterano de sombra",
+      "trazos": 6,
+      "requisitos": {
+        "nivel": 16,
+        "ramas": {
+          "forma": 3
+        },
+        "dotes": [
+          "clon-combatiente"
+        ],
+        "tecnicas": [
+          "forma-clon-sombra"
+        ],
+        "dm": false
+      },
+      "automatizacion": "Se aplica al crear clones desde el panel del Verbe."
+    },
+    {
+      "id": "clon-verdadero",
+      "nombre": "Clon verdadero",
+      "trazos": 7,
+      "requisitos": {
+        "nivel": 18,
+        "ramas": {
+          "forma": 4
+        },
+        "dotes": [
+          "clon-veterano"
+        ],
+        "tecnicas": [
+          "forma-clon-sombra"
+        ],
+        "dm": false
+      },
+      "automatizacion": "Se aplica al crear clones desde el panel del Verbe."
+    },
+    {
+      "id": "clon-trascendente",
+      "nombre": "Clon trascendente",
+      "trazos": 8,
+      "requisitos": {
+        "nivel": 20,
+        "ramas": {
+          "forma": 5
+        },
+        "dotes": [
+          "clon-verdadero",
+          "ascension-trascendente"
+        ],
+        "tecnicas": [
+          "forma-clon-sombra"
+        ],
+        "dm": false
+      },
+      "automatizacion": "Se aplica al crear clones desde el panel del Verbe."
     },
     {
       "id": "legado-maethra-marca",

@@ -297,9 +297,9 @@ test('repartirse cuesta: +1 Trazo por rango desde la tercera rama y +2 desde la 
   assert.deepEqual([0, 1, 2, 3, 4, 7].map(V.recargoRama), [0, 0, 1, 1, 2, 2]);
 });
 
-test('auditoría de 510 dotes: todos los requisitos declarados se reconocen y tienen una ruta válida',()=>{
+test('auditoría de 516 dotes: todos los requisitos declarados se reconocen y tienen una ruta válida',()=>{
   const ids=D.dotes.map(d=>d.id),tecnicas=D.tecnicas.map(t=>t.id);
-  const ramas=Object.fromEntries(D.ramas.map(r=>[r.id,4]));
+  const ramas=Object.fromEntries(D.ramas.map(r=>[r.id,r.id==='forma'?5:4]));
   const naturalezas=(D.naturalezas??[]).map(n=>n.id);
   const hitos=[...new Set(D.dotes.map(d=>d.requisitos?.hito).filter(Boolean))];
   const miradas=Object.fromEntries((D.miradas??[]).map(m=>[m.id,m.etapas.length]));
@@ -309,7 +309,7 @@ test('auditoría de 510 dotes: todos los requisitos declarados se reconocen y ti
     cultivos:{'tecnica-auditada':{nivel:3}},
     afinidad:{fuego:99,agua:99,viento:99,tierra:99,rayo:99}
   };
-  assert.equal(D.dotes.length,510);
+  assert.equal(D.dotes.length,516);
   for(const d of D.dotes){
     const req=d.requisitos??{};
     // Una ficha no puede pertenecer simultáneamente a todos los linajes exclusivos.
