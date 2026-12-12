@@ -261,14 +261,14 @@ function dibujarMarcaLider(token) {
       const fondo = token.ecosMarcaLiderFondo;
       fondo.clear();
       if (typeof fondo.beginFill === "function") {
-        fondo.lineStyle(1.5, 0xd6b45f, 1);
+        fondo.lineStyle(1, 0xd6b45f, 1);
         fondo.beginFill(0x211a0e, 0.96);
         fondo.drawCircle(0, 0, radio);
         fondo.endFill();
       } else if (typeof fondo.circle === "function") {
         fondo.circle(0, 0, radio)
           .fill({ color: 0x211a0e, alpha: 0.96 })
-          .stroke({ color: 0xd6b45f, width: 1.5 });
+          .stroke({ color: 0xd6b45f, width: 1 });
       }
       const corona = token.ecosMarcaLiderTexto;
       corona.style.fontSize = Math.max(9, Math.round(diametro * 0.66));
