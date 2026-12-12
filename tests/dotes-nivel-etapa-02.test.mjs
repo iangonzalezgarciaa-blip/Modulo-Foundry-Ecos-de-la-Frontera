@@ -85,6 +85,46 @@ test("los feats de etapa 2 se pueden filtrar por sus huecos de habilidad y nivel
   }
 });
 
+test("Empatía vegetal aparece en el hueco de Druida y no en otras clases", () => {
+  const druida = actorBase([
+    { type: "class", name: "Druida", system: { identifier: "druid", levels: 2 } }
+  ]);
+  druida.system.details.level = 2;
+  druida.system.skills.nat = { value: 1 };
+  druida.system.abilities.wis = { value: 13 };
+  const hueco = { cat: "class", nivel: 2 };
+  const contextoDruida = contextoDe(druida);
+  const ajustadoDruida = contextoParaHueco(hueco, contextoDruida, catalog.dotes);
+  const empatia = porId("susurros-de-la-hojarasca");
+  assert.equal(ajustadoDruida.sinClase, false);
+  assert.equal(evaluarDote(empatia, hueco, ajustadoDruida).ok, true);
+
+  const mago = actorBase([
+    { type: "class", name: "Mago", system: { identifier: "wizard", levels: 2 } }
+  ]);
+  mago.system.details.level = 2;
+  const contextoMago = contextoDe(mago);
+  const ajustadoMago = contextoParaHueco(hueco, contextoMago, catalog.dotes);
+  assert.equal(evaluarDote(empatia, hueco, ajustadoMago).fuera, true,
+    "una dote de clase Druida no debe aparecerle a un Mago");
+});
+
+test("Ascenso experto exige Escalada fluida y Pericia en Atletismo", () => {
+  const feat = porId("ascenso-experto");
+  assert.deepEqual(feat.prerrequisitosDotes, ["escalada-fluida"]);
+  const ctx = contextoDe(actorBase());
+  ctx.nivel = 8;
+  ctx.clases = { fighter: 8 };
+  ctx.pericias.ath = 2;
+  ctx.car.str = 15;
+  const sinBase = evaluarDote(feat, { cat: "skill", nivel: 7 }, ctx);
+  assert.ok(sinBase.motivos.some(m => /Escalada fluida/.test(m)));
+  ctx.tomadas.add("escalada-fluida");
+  ctx.dotesTomadas.add("escalada-fluida");
+  const conBase = evaluarDote(feat, { cat: "skill", nivel: 7 }, ctx);
+  assert.equal(conBase.ok, true);
+});
+
 test("el hueco general no mezcla feats de habilidad", () => {
   const contexto = contextoDe(actorBase());
   const habilidad = porId("codigo-de-senales");
