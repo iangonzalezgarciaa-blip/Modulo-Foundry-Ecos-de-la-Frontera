@@ -295,3 +295,13 @@ La auditoría textual global regenerada para 3.92.87 está archivada en `docs/AU
 - Se diferencia de Planificador de batallas y Tácticas de emboscada: no otorga iniciativa ni prepara una emboscada; interpreta una formación visible.
 - La auditoría del catálogo fuente sigue en curso: las 6.469 entradas requieren revisión individual y no se consideran automáticamente convertibles.
 - La huella estructurada de la versión 3.92.88 se fija en `55cb07dbd57fd2d903a999c9bb70c5334bcd594082773bdf0ea5187d4da1c305`, el valor documentado en la auditoría aprobada 3.92.87. Es continuidad de una referencia existente, no aprobación tácita de cambios estructurales.
+
+## Actualización de cobertura · etapa 21 · 12-12-2026
+
+- El catálogo jugable D&D pasa de **83 a 84** feats originales; catálogo versión 21, etapa 21.
+- **Artista virtuoso** adapta la especialización artística de *Virtuosic Performer*. Requiere competencia en Interpretación y una especialidad anotada al obtener la dote; una vez por Descanso Largo concede ventaja a una única prueba de Carisma (Interpretación) relacionada con esa especialidad.
+- No se trasladan bonificadores circunstanciales escalados ni aumentos de competencia PF2e. Tampoco se concede competencia, pericia ni ventaja a pruebas de otras habilidades. La entrada es un Item de tipo feat con ID Foundry único y se ofrece desde el hueco de habilidad de nivel 1.
+- No duplica **Intérprete acrobático** ni **Interpretación distractora**, cuyos usos son distintos.
+- **Desactivación cautelosa / Wary Disarmament** y **Movimiento furtivo rápido / Swift Sneak** siguen pendientes: requieren resolver respectivamente las herramientas de ladrón y la economía de acción/movimiento con equivalentes D&D comprobables, no una traducción nominal.
+
+La fuente de investigación continúa en revisión individual. Esta etapa no certifica el catálogo completo de 6.469 dotes de PF2e.

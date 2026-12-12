@@ -346,3 +346,14 @@ El catálogo alcanza **83 feats originales D&D 5e**. Se incorpora **Lector de fo
 - **Límites:** no revela estadísticas, PG, CA, resistencias, vulnerabilidades, capacidades ocultas ni planes no observables. No altera tiradas, iniciativa ni salvaciones.
 
 La observación consume una acción, por lo que puede usarse durante un encuentro, pero el límite de una lectura por grupo impide repetirla para buscar datos adicionales.\n\nSe diferencia de **Planificador de batallas**, que prepara una ventaja de iniciativa, y de **Tácticas de emboscada**, que se ocupa de la preparación de una emboscada. Lector de formaciones permite interpretar una disposición que ya puedes observar; su resultado es información narrativa bajo control del DM, no una desventaja mecánica para el adversario.
+
+## Etapa 21 · especialidad artística
+
+El catálogo alcanza **84 feats originales D&D 5e**. Se incorpora **Artista virtuoso**, una dote de habilidad de nivel 1:
+
+- **Requisito:** competencia en Interpretación.
+- **Elección:** al obtenerla, anotas una especialidad artística: actuación, comedia, danza, teclados, oratoria y recitado, percusión, canto, instrumentos de cuerda o instrumentos de viento.
+- **Beneficio:** una vez por Descanso Largo, antes de una prueba de Carisma (Interpretación) que corresponda claramente a la especialidad elegida, puedes obtener ventaja.
+- **Límites:** la ventaja solo se aplica a esa especialidad; no concede competencia ni pericia, no mejora Persuasión o Engaño y no se aplica a pruebas de característica con herramientas que no se resuelvan como Interpretación.
+
+La dote adapta la idea general de especialización artística de *Virtuosic Performer* sin copiar los bonificadores circunstanciales escalados de PF2e. Se diferencia de **Intérprete acrobático**, que permite aplicar Acrobacias a actuaciones de proezas físicas, y de **Interpretación distractora**, que facilita que aliados atraviesen una zona entre público. La especialidad debe quedar anotada en la ficha; la dote no altera automáticamente la competencia del personaje.

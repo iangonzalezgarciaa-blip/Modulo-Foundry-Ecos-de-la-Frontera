@@ -20,7 +20,7 @@ test("la pestaña de dotes está conectada al módulo que Foundry carga", () => 
 
 test("el catálogo integrado existe y el empaquetador incluye la carpeta data", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.dotes.length, 83);
+  assert.equal(catalog.dotes.length, 84);
   assert.match(selector, /modules\/\$\{MOD\}\/data\/dotes-dnd5e-originales\.json/,
     "el selector debe leer el catálogo que viaja dentro del módulo");
   assert.match(packager, /\['data',\s*'icons',\s*'scripts'/,
