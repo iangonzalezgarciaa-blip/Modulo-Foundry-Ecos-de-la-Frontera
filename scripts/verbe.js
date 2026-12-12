@@ -5924,7 +5924,7 @@ async function elegirDefensa(actor, info) {
   const { DialogV2 } = foundry.applications.api;
   const e = estado(actor);
   const cab = info.previo ? `<p><b>${escH(info.quien)}</b> dirige <b>${escH(info.con)}</b> contra ti. Elige tu defensa antes del choque y de la tirada nativa.</p>` : info.area
-    ? `<p><b>${escH(info.quien)}</b> usa <b>${escH(info.con)}</b>: un área que pide salvación de Destreza.</p>`
+    ? `<p><b>${escH(info.quien)}</b> usa <b>${escH(info.con)}</b>: área, salvación de ${escH((info.ability ?? "dex").toUpperCase())}${Number.isFinite(Number(info.dc)) ? ` CD ${Number(info.dc)}` : ""}.</p>`
     : `<p><b>${escH(info.quien)}</b> te ataca con <b>${escH(info.con)}</b>: <b>${info.total}</b> contra tu CA ${info.ca}${info.critico ? " (crítico)" : ""}. Va a impactar.</p>`;
   const opcionSustitucion = opciones.find(o => o.id === "forma-sustitucion");
   const selectorSenuelo = opcionSustitucion?.sustitutos?.length
@@ -6106,7 +6106,8 @@ async function defenderArea(wf) {
     const metaAtaque = wf.item?.getFlag?.(MOD, F) ?? wf.item?.flags?.[MOD]?.[F] ?? {};
     const tiposDano = partes.flatMap(p => [...(p.types ?? [])]);
     const info = { quien: wf.token?.name ?? wf.actor?.name ?? "Alguien", con: wf.item?.name ?? "un área",
-      grado, area: true, tecnica: !!metaAtaque.id, tiposDano, targetTokenId: tok.id, templateId };
+      grado, area: true, tecnica: !!metaAtaque.id, tiposDano, ability: wf.saveAbility ?? "dex", dc: wf.saveDC ?? null,
+      targetTokenId: tok.id, templateId };
     if (!defensasDisponibles(actor, info).length) continue;
     const v = await preguntarDefensa(actor, info);
     if (!v) continue;
@@ -6298,11 +6299,11 @@ async function enfrentamientoAutomatico(wf) {
 }
 
 /** Comparte el resolver real de defensas/choques con los ataques coordinados de PNJ. */
-async function resolverAtaqueEscuadra({ activity, roll = null, token = null, targets = [], area = false } = {}) {
+async function resolverAtaqueEscuadra({ activity, roll = null, token = null, targets = [], area = false, saveAbility = null, saveDC = null } = {}) {
   if (!activity?.actor || !activity?.item) return { ok: false, motivo: "actividad" };
   const wf = {
     actor: activity.actor, item: activity.item, activity, token, attackRoll: roll,
-    targets: new Set(targets ?? []), areaEscuadra: !!area,
+    targets: new Set(targets ?? []), areaEscuadra: !!area, saveAbility, saveDC,
     castData: { castLevel: activity.item.system?.level },
     setAttackRoll: async nuevo => { wf.attackRoll = nuevo; }
   };
