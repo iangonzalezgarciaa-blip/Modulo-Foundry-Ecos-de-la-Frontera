@@ -5820,7 +5820,7 @@ function sustitutosSustitucion(actor, { targetTokenId = null, templateId = null,
   }).map(token => ({ id: token.id, nombre: token.name ?? token.document?.name ?? "Objeto señuelo" }));
 }
 /** Las defensas que puede usar ahora contra un ataque de ese grado (con su costo exacto). */
-export function defensasDisponibles(actor, { grado = 0, area = false, nativo = false, bloqueadas = null, targetTokenId = null, templateId = null } = {}) {
+export function defensasDisponibles(actor, { grado = 0, area = false, nativo = false, fase = 'pre', tecnica = false, tiposDano = [], bloqueadas = null, targetTokenId = null, templateId = null } = {}) {
   if (!despierto(actor) || !D?.defensas) return [];
   if (!reaccionDisponible(actor)) {
     if (bloqueadas) for (const id of Object.keys(D.defensas)) if (conoce(actor, id)) bloqueadas.push({ id, nombre: itemsDe(actor, id)[0]?.name ?? tecnicaPorId(id, actor)?.n ?? id, motivo: noPuedeActuar(actor) ? "Su estado no le permite reaccionar." : "Ya usó su reacción en esta ronda." });
@@ -5829,6 +5829,7 @@ export function defensasDisponibles(actor, { grado = 0, area = false, nativo = f
   const e = estado(actor);
   const lista = [];
   for (const [id, def] of Object.entries(D.defensas)) {
+    if (fase !== 'pre') continue;
     if (!conoce(actor, id)) continue;
     if (area && !(id === "forma-sustitucion" && doteActiva(actor, {id:"sustitucion-amplia"}))) continue;
     if (def.pide === "ojo" && !ojoAbierto(actor, id.split("-")[1])) continue;
@@ -5874,7 +5875,7 @@ export function defensasDisponibles(actor, { grado = 0, area = false, nativo = f
     const meta = item.getFlag(MOD, F), id = meta?.id;
     if (!id || D.defensas[id] || lista.some(o => o.id === id)) continue;
     const tec = tecnicaPorId(id, actor);
-    if (!reaccionDefensiva(tec, { area })) continue;
+    if (!reaccionDefensiva(tec, { area, tecnica, fase, tiposDano })) continue;
     const costo = costoUso(actor, meta, tec.g);
     const permiso = evaluarGasto({ valor: Number(e.valor) || 0, costo, limite: limiteNegativo(actor), grado: tec.g,
       agotamiento: sistema.agotamiento(actor), reaccion: true, puedeReaccionar: reaccionDisponible(actor) });
@@ -6062,8 +6063,11 @@ async function defenderAtaque(wf) {
     const ca = sistema.ca(actor) || 10;
     const critico = !!roll.isCritical;
     if (roll.total < ca && !critico) continue; // va a fallar igual
+    const metaAtaque = wf.item?.getFlag?.(MOD, F) ?? wf.item?.flags?.[MOD]?.[F] ?? {};
+    const tiposDano = (wf.activity?.damage?.parts ?? []).flatMap(p => [...(p.types ?? [])]);
     const info = { quien: wf.token?.name ?? wf.actor?.name ?? "Alguien", con: wf.item?.name ?? "un ataque",
-      total: roll.total, ca, critico, grado, targetTokenId: tok.id };
+      total: roll.total, ca, critico, grado, targetTokenId: tok.id,
+      tecnica: !!metaAtaque.id, tiposDano };
     const bloqueadas = [];
     if (!defensasDisponibles(actor, { ...info, bloqueadas }).length) { avisarDefensaBloqueada(actor, wf, grado, bloqueadas); continue; }
     const v = await preguntarDefensa(actor, info);
@@ -6099,8 +6103,10 @@ async function defenderArea(wf) {
   for (const tok of [...(wf.targets ?? [])]) {
     const actor = tok?.actor;
     if (!actor || !despierto(actor) || actor === wf.actor) continue;
+    const metaAtaque = wf.item?.getFlag?.(MOD, F) ?? wf.item?.flags?.[MOD]?.[F] ?? {};
+    const tiposDano = partes.flatMap(p => [...(p.types ?? [])]);
     const info = { quien: wf.token?.name ?? wf.actor?.name ?? "Alguien", con: wf.item?.name ?? "un área",
-      grado, area: true, targetTokenId: tok.id, templateId };
+      grado, area: true, tecnica: !!metaAtaque.id, tiposDano, targetTokenId: tok.id, templateId };
     if (!defensasDisponibles(actor, info).length) continue;
     const v = await preguntarDefensa(actor, info);
     if (!v) continue;
