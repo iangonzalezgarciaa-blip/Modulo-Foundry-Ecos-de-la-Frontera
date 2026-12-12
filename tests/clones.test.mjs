@@ -109,7 +109,9 @@ test('progresión de clones: nivel, rango y dote deben coincidir', () => {
   assert.equal(veterano.etapa, 4); assert.equal(veterano.pg, 56); assert.equal(veterano.ca, 16); assert.equal(veterano.grado, 8); assert.equal(veterano.clase, false);
   const verdadero = progresionClon({ nivel: 18, rango: 4, dotes: ['clon-cuerpo-firme','clon-canalizador','clon-combatiente','clon-veterano','clon-verdadero'], pgMax: 80, ca: 18, gradoMax: 9 });
   assert.equal(verdadero.etapa, 5); assert.equal(verdadero.pg, 64); assert.equal(verdadero.ca, 17); assert.equal(verdadero.grado, 9); assert.equal(verdadero.clase, true);
-  const maximo = progresionClon({ nivel: 20, rango: 5, dotes: ['clon-cuerpo-firme','clon-canalizador','clon-combatiente','clon-veterano','clon-verdadero','clon-trascendente'], pgMax: 80, ca: 18, gradoMax: 11 });
+  const sinAscension = progresionClon({ nivel: 20, rango: 5, dotes: ['clon-cuerpo-firme','clon-canalizador','clon-combatiente','clon-veterano','clon-verdadero','clon-trascendente'], pgMax: 80, ca: 18, gradoMax: 11 });
+  assert.equal(sinAscension.etapa, 5, 'Clon trascendente requiere Ascensión trascendente');
+  const maximo = progresionClon({ nivel: 20, rango: 5, dotes: ['clon-cuerpo-firme','clon-canalizador','clon-combatiente','clon-veterano','clon-verdadero','clon-trascendente','ascension-trascendente'], pgMax: 80, ca: 18, gradoMax: 11 });
   assert.equal(maximo.etapa, 6); assert.equal(maximo.pg, 72); assert.equal(maximo.ca, 17); assert.equal(maximo.grado, 11); assert.equal(maximo.clase, true);
   const saltoFinal = progresionClon({ nivel: 20, rango: 5, dotes: ['clon-trascendente'], pgMax: 80, ca: 18 });
   assert.equal(saltoFinal.etapa, 0, 'la dote final no puede saltarse la cadena');
