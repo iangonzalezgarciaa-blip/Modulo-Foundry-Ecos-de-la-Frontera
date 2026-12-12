@@ -103,7 +103,8 @@ export const RANGOS_KEKKEI_GRADOS = Object.freeze([
   {grado:8,nivel:16},{grado:9,nivel:18},{grado:10,nivel:19},{grado:11,nivel:20}
 ]);
 
-const construirAliasKekkei=(base,tags)=>[String(base??"Linaje"),...([...new Set(tags??[])].filter(Boolean).map(x=>`(${x})`))].join(" ");
+// Los nombres canónicos quedan en kekkeiGenkaiTags y referenciaDM; el alias visible es siempre de campaña.
+const construirAliasKekkei=(base,_tags)=>String(base??"Linaje");
 const agregarTagsKekkei=(o,canon)=>{
   o.kekkeiAliasBase??=String(o.nombre??o.alias??"Linaje");
   o.kekkeiGenkaiTags=[...new Set([...(o.kekkeiGenkaiTags??[]),canon].filter(Boolean))];
