@@ -117,3 +117,9 @@ test('3.97 · la migración de Resistencia antitóxica beneficia al sanador o al
   assert.equal(V.recuperacionRobustaActiva({items:[],system:{skills:{med:{value:0}}}},pacienteResistente),true);
   assert.equal(V.recuperacionRobustaActiva({items:[],system:{skills:{med:{value:0}}}},{items:[],system:{skills:{med:{value:2}}}}),false);
 });
+
+test("Recuperación robusta heredada recibe el bonificador combinado de la adaptación D&D", () => {
+  assert.deepEqual(V.resultadoTratarVeneno(14,14,true,true,3), {
+    exito: true, bono: 5, protocolo: true, resistencia: true
+  });
+});
