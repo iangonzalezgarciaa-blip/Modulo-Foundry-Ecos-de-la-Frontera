@@ -201,6 +201,31 @@ test('3.2: dos contratécnicas por rama no elemental (reacción defensiva y otra
   assert.ok(a.effects.some(e => e.changes?.some(c => c.key === 'system.attributes.ac.bonus')));
 });
 
+test('Umbral: solo chocan las técnicas con trayectoria o manifestación hostil y en la dirección permitida', () => {
+  const casos = [
+    { id: 'umbral-aguja-pliegue', entrante: true, contratécnica: true },
+    { id: 'umbral-ancla-salida', entrante: false, contratécnica: false },
+    { id: 'umbral-pua-entre-pliegues', entrante: true, contratécnica: true },
+    { id: 'umbral-intercambio-esquina', entrante: false, contratécnica: false },
+    { id: 'umbral-traba-horizonte', entrante: true, contratécnica: false },
+    { id: 'umbral-retorno-anclado', entrante: false, contratécnica: false },
+    { id: 'umbral-flanco', entrante: false, contratécnica: false },
+    { id: 'umbral-puerta-guardia', entrante: true, contratécnica: false },
+    { id: 'umbral-puerta-colapso', entrante: false, contratécnica: false },
+    { id: 'umbral-segundo-paso', entrante: true, contratécnica: false },
+    { id: 'umbral-kamui-corte', entrante: false, contratécnica: false }
+  ];
+  for (const caso of casos) {
+    const a = actor();
+    const item = agregar(a, caso.id);
+    assert.ok(item, caso.id + ': debe existir en el catálogo');
+    assert.equal(tecnicaChocable(item, null, 'entrante'), caso.entrante,
+      caso.id + ': elegibilidad como amenaza entrante');
+    assert.equal(tecnicaChocable(item, null, 'contratécnica'), caso.contratécnica,
+      caso.id + ': elegibilidad como contratécnica');
+  }
+});
+
 test('4.1c: un conjuro ofensivo de D&D choca con la naturaleza de su daño y la potencia de su nivel', async () => {
   const { conjuroChocable, naturalezaConjuro } = await import('../scripts/verbe-clash.js');
   const bola = { type: 'spell', flags: {}, system: { school: 'evo', activation: { type: 'action' }, activities: { a: { type: 'save', damage: { parts: [{ types: ['fire'] }] } } } } };
