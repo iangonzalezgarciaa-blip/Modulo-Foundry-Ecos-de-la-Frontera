@@ -1,3 +1,6 @@
+## 3.92.59 — 2026-12-12
+
+- Actualización automática de Ecos desde main (a42998f): feat(legados): automatizar Piel escamosa como +1 CA. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.58 — 2026-12-12
 
 - Actualización automática de Ecos desde main (da9f10d): fix(verbe): bloquear estudios de talento cero en la tienda. Consulta los commits incluidos para el detalle de los cambios.
