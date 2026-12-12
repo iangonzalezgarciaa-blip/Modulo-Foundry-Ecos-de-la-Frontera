@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { contextoDe, evaluarDote, revisarRequisitos, metadataDoteOriginal } from "../scripts/dotes-nivel.js";
+import { contextoDe, contextoParaHueco, evaluarDote, revisarRequisitos, metadataDoteOriginal } from "../scripts/dotes-nivel.js";
 
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-originales.json", import.meta.url), "utf8"));
 
@@ -95,4 +95,57 @@ test("el hueco general no mezcla feats de habilidad", () => {
     categoria: "general", nivel: 1, req: {}, accion: { tipo: "passive" }, rareza: "common"
   };
   assert.equal(evaluarDote(general, { cat: "general", nivel: 15 }, contexto).fuera, false);
+});
+
+
+test("un hueco de clase de nivel 2 no queda vacío cuando el catálogo carece de feats de clase", () => {
+  const actor = actorBase([
+    { type: "class", name: "Guerrero", system: { identifier: "fighter", levels: 2 } }
+  ]);
+  actor.system.details.level = 2;
+  actor.system.skills.inv = { value: 1 };
+  actor.system.abilities.int = { value: 13 };
+  const hueco = { cat: "class", nivel: 2 };
+  const contexto = contextoDe(actor);
+  assert.equal(contexto.sinClase, false, "el personaje sí tiene una clase reconocida");
+
+  const ajustado = contextoParaHueco(hueco, contexto, catalog.dotes);
+  assert.equal(ajustado.sinClase, true, "el catálogo actual no tiene feats de clase alcanzables");
+  const general = porId("herramienta-improvisada");
+  const habilidad = porId("descenso-amortiguado");
+  assert.equal(evaluarDote(general, hueco, ajustado).ok, true,
+    "un feat general que cumple los requisitos debe aparecer en el hueco");
+  actor.system.skills.acr = { value: 1 };
+  const contextoConAcrobacias = contextoParaHueco(hueco, contextoDe(actor), catalog.dotes);
+  assert.equal(evaluarDote(habilidad, hueco, contextoConAcrobacias).ok, true,
+    "un feat de habilidad que cumple los requisitos también debe aparecer");
+});
+
+test("un hueco de especie ofrece alternativas cuando el catálogo no tiene feats para esa especie", () => {
+  const actor = actorBase([
+    { type: "race", name: "Elfo", system: { identifier: "elf" } }
+  ]);
+  actor.system.details.level = 5;
+  actor.system.skills.inv = { value: 1 };
+  actor.system.abilities.int = { value: 13 };
+  const hueco = { cat: "ancestry", nivel: 5 };
+  const contexto = contextoDe(actor);
+  assert.equal(contexto.sinEspecieCompatible, false, "el elfo tiene una familia compatible");
+
+  const ajustado = contextoParaHueco(hueco, contexto, catalog.dotes);
+  assert.equal(ajustado.sinEspecieCompatible, true, "el catálogo actual no contiene feats de esa familia");
+  assert.equal(evaluarDote(porId("herramienta-improvisada"), hueco, ajustado).ok, true);
+});
+
+test("el fallback no sustituye una opción de clase que sí existe para el personaje", () => {
+  const actor = actorBase([
+    { type: "class", name: "Guerrero", system: { identifier: "fighter", levels: 2 } }
+  ]);
+  actor.system.details.level = 2;
+  const contexto = contextoDe(actor);
+  const featClase = { id: "maniobra-firme", categoria: "class", nivel: 2, clase: ["fighter"], req: {} };
+  const ajustado = contextoParaHueco({ cat: "class", nivel: 2 }, contexto, [featClase]);
+  assert.equal(ajustado.sinClase, false);
+  assert.equal(evaluarDote(featClase, { cat: "class", nivel: 2 }, ajustado).ok, true);
+  assert.equal(evaluarDote(porId("herramienta-improvisada"), { cat: "class", nivel: 2 }, ajustado).fuera, true);
 });
