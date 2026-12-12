@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 5,
+  "version": 6,
   "sistema": "dnd5e",
   "titulo": "Dotes originales para D&D 5.ª edición",
-  "etapa": 5,
+  "etapa": 6,
   "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego.",
   "dotes": [
     {
@@ -126,10 +126,12 @@
     {
       "id": "susurros-de-la-hojarasca",
       "nombre": "Susurros de la hojarasca",
-      "categoria": "skill",
+      "categoria": "class",
       "nivel": 1,
       "rareza": "common",
-      "clase": [],
+      "clase": [
+        "druid"
+      ],
       "ascendencia": [],
       "req": {
         "pericias": [
@@ -4018,6 +4020,142 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "tratamiento-coordinado",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "paladar-advertido",
+      "nombre": "Paladar advertido",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "nat",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "wis": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Sabiduría 13 y competencia en Naturaleza.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "inspeccion-de-alimentos",
+        "duracion": "1 minuto",
+        "prueba": "Sabiduría (Naturaleza)",
+        "cd": 15,
+        "detecta": [
+          "contaminación no mágica",
+          "veneno no mágico",
+          "deterioro"
+        ],
+        "identificaSustancia": false,
+        "neutraliza": false
+      },
+      "descripcion": "<p>Has aprendido a reconocer alteraciones en alimentos y bebidas antes de consumirlos. Dedicas 1 minuto a inspeccionar una pequeña muestra y realizas una prueba de Sabiduría (Naturaleza) CD 15.</p><p>Con un éxito, detectas si la muestra presenta contaminación no mágica, veneno no mágico o señales de deterioro y distingues cuál de esas categorías parece estar presente. No identificas la sustancia exacta, su origen ni sus efectos; tampoco detectas automáticamente magia, neutralizas el contaminante ni vuelves segura la muestra. Con un fallo no obtienes información concluyente. No puedes repetir la prueba sobre la misma muestra mientras no cambie.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000067",
+        "name": "Paladar advertido",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a reconocer alteraciones en alimentos y bebidas antes de consumirlos. Dedicas 1 minuto a inspeccionar una pequeña muestra y realizas una prueba de Sabiduría (Naturaleza) CD 15.</p><p>Con un éxito, detectas si la muestra presenta contaminación no mágica, veneno no mágico o señales de deterioro y distingues cuál de esas categorías parece estar presente. No identificas la sustancia exacta, su origen ni sus efectos; tampoco detectas automáticamente magia, neutralizas el contaminante ni vuelves segura la muestra. Con un fallo no obtienes información concluyente. No puedes repetir la prueba sobre la misma muestra mientras no cambie.</p>"
+          },
+          "requirements": "Sabiduría 13 y competencia en Naturaleza.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "paladar-advertido",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ascenso-experto",
+      "nombre": "Ascenso experto",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ath",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "str": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Fuerza 13, Pericia en Atletismo y la dote Escalada fluida.",
+      "prerrequisitosDotes": [
+        "escalada-fluida"
+      ],
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "velocidad-trepar",
+        "velocidad": "igual-a-velocidad-caminando",
+        "condiciones": [
+          "al menos una mano libre",
+          "no llevar armadura pesada"
+        ],
+        "excepciones": [
+          "superficies lisas sin agarres",
+          "superficies inestables o resbaladizas"
+        ]
+      },
+      "descripcion": "<p>Has perfeccionado la técnica para ascender por superficies naturales con rapidez. Mientras tengas al menos una mano libre y no lleves armadura pesada, tu velocidad de trepar concedida por Escalada fluida es igual a tu velocidad caminando, en lugar de la mitad.</p><p>Sigues necesitando agarres o salientes adecuados. Esta dote no permite trepar por superficies lisas sin puntos de apoyo, no evita las pruebas de Atletismo que exija una superficie inestable o resbaladiza y no reduce el daño por caída.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000068",
+        "name": "Ascenso experto",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has perfeccionado la técnica para ascender por superficies naturales con rapidez. Mientras tengas al menos una mano libre y no lleves armadura pesada, tu velocidad de trepar concedida por Escalada fluida es igual a tu velocidad caminando, en lugar de la mitad.</p><p>Sigues necesitando agarres o salientes adecuados. Esta dote no permite trepar por superficies lisas sin puntos de apoyo, no evita las pruebas de Atletismo que exija una superficie inestable o resbaladiza y no reduce el daño por caída.</p>"
+          },
+          "requirements": "Fuerza 13, Pericia en Atletismo y la dote Escalada fluida.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "ascenso-experto",
               "version": 1
             }
           }
