@@ -634,7 +634,7 @@ Una escuela de contrato: abeja conserva sus enseñanzas mediante cuadernos de pr
 
 Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
 
-## Linaje magnetismo · Herencias shinobi
+## Sangre del Imán de los Puentes · Herencias shinobi
 
 Estado: referencia.
 
