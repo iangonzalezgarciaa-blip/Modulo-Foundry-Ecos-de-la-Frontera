@@ -65,3 +65,9 @@ test('buscar por tablero: cadena de carpetas', () => {
   assert.deepEqual(cadenaCarpetas(doc), ['Hija', 'Madre']);
   assert.deepEqual(cadenaCarpetas({}), []);
 });
+
+test('buscar por tablero: un tablero enlazado que aún no existe como escena ya busca', () => {
+  const ids = actoresDeConsulta('pantano', [], MAPA_INICIAL, actores);
+  assert.ok(ids.has('a5'), 'la nutria de «Pantano y Agua» sale por «pantano combat» sin escena');
+  assert.ok(MAPA_INICIAL['montana combat'] && MAPA_INICIAL['cementerio combat']);
+});

@@ -39,7 +39,14 @@ export const MAPA_INICIAL = {
   "canteras; galerias profundas y vetas": { carpetas: ["La cantera del noroeste", "Bajo tierra", "Cavernas y Subsuelo"] },
   "caminos": { carpetas: ["Caminos y forasteros", "Gente peligrosa", "Los bordes del valle"] },
   "remanso del cambista": { carpetas: ["Mercadillo de Arcegris", "Caminos y forasteros"] },
-  "cuevas subterraneas": { carpetas: ["Cavernas y Subsuelo", "Bajo tierra"] }
+  "cuevas subterraneas": { carpetas: ["Cavernas y Subsuelo", "Bajo tierra"] },
+  // Tableros de combate por crear (el DM los nombra así cuando los haga; la búsqueda ya los conoce).
+  "pradera combat": { carpetas: ["Bestias del valle", "La granja Roan", "La granja Kael", "La granja Cole", "Los molinos", "Los bordes del valle", "Comunes (cualquier zona)"] },
+  "pantano combat": { carpetas: ["Pantano y Agua", "Hadas y Espíritus"] },
+  "montana combat": { carpetas: ["Montaña y Ártico", "Los Juramentados del Hielo"] },
+  "cementerio combat": { carpetas: ["El campanario y el cementerio", "No-muertos", "La capilla de la Llama Serena"] },
+  "vado combat": { carpetas: ["El vado y el embarcadero", "El lavadero y el canal", "Pantano y Agua"] },
+  "casa voss combat": { carpetas: ["La casa Voss y sus tierras", "Gente peligrosa"] }
 };
 
 const VACIAS = new Set(["de", "del", "la", "el", "los", "las", "y", "en", "a", "tablero", "mapa", "nivel", "piso", "sector", "combat", "dm", "player"]);
@@ -74,6 +81,11 @@ export function actoresDeConsulta(consulta, escenas, mapa, actores) {
       for (const c of m?.carpetas ?? []) carpetas.add(norm(c));
       for (const a of m?.actores ?? []) sueltos.add(norm(a));
     }
+  }
+  for (const [clave, m] of Object.entries(mapa ?? {})) { // tableros enlazados aunque todavía no existan como escena
+    if (!norm(clave).includes(q)) continue;
+    for (const c of m?.carpetas ?? []) carpetas.add(norm(c));
+    for (const a of m?.actores ?? []) sueltos.add(norm(a));
   }
   for (const a of actores ?? []) {
     const cadena = (a.cadena ?? []).map(norm);
@@ -142,12 +154,14 @@ export async function editarTableros() {
     if (e.carpeta) claves.set(norm(e.carpeta), `📁 ${e.carpeta} (todos sus tableros)`);
   }
   for (const e of escenas) claves.set(norm(e.name), e.carpeta ? `${e.name}  ·  ${e.carpeta}` : e.name);
+  for (const k of Object.keys(trabajo)) if (!claves.has(k)) claves.set(k, `⏳ ${k} (tablero por crear)`);
   const opciones = [...claves.entries()].sort((a, b) => a[1].localeCompare(b[1], "es"));
   const contenido = `<div class="ecos-tableros">
     <p>Elige un tablero (o una carpeta de tableros) y marca qué carpetas de Actores pueden aparecer ahí. Después, en el directorio de Actores, escribir el nombre del tablero muestra esos NPC.</p>
     <p><label>Tablero: <select name="clave">${opciones.map(([k, t]) => `<option value="${esc(k)}">${esc(t)}</option>`).join("")}</select></label>
     <button type="button" data-sugerir><i class="fa-solid fa-wand-magic-sparkles"></i> Sugerir los que faltan</button>
     <button type="button" data-deshacer-guardado><i class="fa-solid fa-rotate-left"></i> Deshacer último guardado</button></p>
+    <p><label>Añadir un tablero por crear: <input type="text" name="nuevo" placeholder="p. ej. Desierto Combat"></label> <button type="button" data-nuevo><i class="fa-solid fa-plus"></i> Añadir</button></p>
     <div data-carpetas style="max-height:260px;overflow:auto;border:1px solid var(--color-border-light-2,#888);padding:4px 8px"></div>
     <p><label>NPC sueltos (uno por línea, nombre exacto):<br><textarea name="actores" rows="3" style="width:100%"></textarea></label></p>
     <p data-estado style="opacity:.8"></p></div>`;
@@ -176,6 +190,14 @@ export async function editarTableros() {
         else delete trabajo[clave];
       };
       sel.addEventListener("change", () => { recoger(); clave = sel.value; volcar(); });
+      el.querySelector("[data-nuevo]").addEventListener("click", () => {
+        const nombre = norm(el.querySelector("[name=nuevo]").value);
+        if (!nombre) return;
+        recoger();
+        if (![...sel.options].some(o => o.value === nombre)) sel.add(new Option(`⏳ ${nombre} (tablero por crear)`, nombre));
+        sel.value = nombre; clave = nombre; trabajo[clave] ??= { carpetas: [] }; volcar();
+        estado.textContent = "Marca sus carpetas y pulsa Guardar. Cuando crees el tablero con ese nombre, la búsqueda ya lo conoce.";
+      });
       el.querySelector("[data-sugerir]").addEventListener("click", () => {
         recoger();
         const prop = sugerirMapa(escenas, carpetas, trabajo);
