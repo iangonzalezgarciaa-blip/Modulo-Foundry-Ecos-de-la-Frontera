@@ -225,6 +225,34 @@ export function puedeTomarDoteComoJugador(evaluacion = {}) {
   );
 }
 
+/**
+ * Aplica la alternativa de categoría documentada para los huecos de Ecos.
+ * Si el catálogo no contiene ninguna dote de clase/especie compatible y alcanzable
+ * para ese personaje y nivel, el hueco acepta dotes generales o de habilidad.
+ * No sustituye una opción de clase/especie existente que el personaje todavía no cumpla.
+ */
+export function contextoParaHueco(hueco, ctx = {}, feats = []) {
+  if (hueco?.cat === "class") {
+    const hayOpcion = feats.some(f => {
+      if (f?.categoria !== "class") return false;
+      const nivelDote = Number(f.nivel) || 1;
+      if (nivelDote > (Number(hueco.nivel) || 20)) return false;
+      return (f.clase ?? []).some(id => (Number(ctx.clases?.[id]) || 0) >= nivelDote);
+    });
+    if (!hayOpcion) return { ...ctx, sinClase: true };
+  }
+  if (hueco?.cat === "ancestry") {
+    const compatibles = ctx.especiesCompatibles ?? ctx.ascendencias ?? [];
+    const hayOpcion = feats.some(f =>
+      f?.categoria === "ancestry"
+      && (Number(f.nivel) || 1) <= (Number(hueco.nivel) || 20)
+      && (f.ascendencia ?? []).some(id => compatibles.includes(id))
+    );
+    if (!hayOpcion) return { ...ctx, sinEspecieCompatible: true, sinAscendencia: true };
+  }
+  return ctx;
+}
+
 /** Linajes: los propios de la especie y los versátiles con compatibilidad expresa. Puro. */
 export function evaluarHerencia(f = {}, ctx = {}) {
   if (ctx.tomadas?.has?.(f.id)) return { ok: false, fuera: true, motivos: [], dudas: [] };
@@ -381,7 +409,8 @@ function claseSelector() {
       this.sel = null;
     }
     filas() {
-      const ctx = contextoDe(this.actor, { conocidas: this.datos.conocidas, raras: leer("dotesRaras", false) || game.user.isGM });
+      const ctxBase = contextoDe(this.actor, { conocidas: this.datos.conocidas, raras: leer("dotesRaras", false) || game.user.isGM });
+      const ctx = contextoParaHueco(this.hueco, ctxBase, this.datos.indice.map(e => e.f));
       const herencia = this.hueco?.cat === "herencia", libre = !this.hueco || this.f.sinFiltros;
       const out = [];
       for (const e of this.datos.indice) {
