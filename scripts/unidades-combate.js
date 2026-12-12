@@ -963,7 +963,7 @@ export async function ataqueColectivo(id) {
           }) : null;
           if (reaccion) {
             aplicado = { dano: null, pgAntes: undefined, pgDespues: undefined, efectos: [], reaccion: reaccion.nombre };
-          } else aplicado = await registrarDano(targetFinal, descripcionesDano(tiradasDano), lider.activity, false, 1);
+          } else aplicado = await registrarDano(targetFinal, danos, lider.activity, false, 1);
         }
         resultados.push({
           nombre: "Ataque combinado · " + (lider.token?.name ?? lider.actor.name),
