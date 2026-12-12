@@ -129,3 +129,30 @@ test("el panel de ramas enseña las trece puntuaciones y deja claro el bloqueo",
   assert.doesNotMatch(html, /data-action="rango" data-rama="cuerpo"/);
 });
 
+
+
+test("la tienda oculta el botón de práctica si una rama cae a talento 0", async () => {
+  const talentos = normalizarTalentos({ forma: 10, cuerpo: 0 });
+  const estudio = {
+    id: "cuerpo-codazo", g: 1, unidad: "dias", exitos: 3, cd: 13,
+    progreso: 1, dias: 1, trazos: 1
+  };
+  const a = new MockActor(20, {
+    etapa: 4, principal: "forma", ordenRamas: ["forma", "cuerpo"],
+    abiertas: ["cuerpo"], rangos: { forma: 5, cuerpo: 1 },
+    talentos, estudios: { "cuerpo-codazo": estudio }
+  });
+  const panel = new V.PanelVerbe(a);
+  panel.pestana = "tienda";
+  panel.filtro = { ...panel.filtro, rama: "cuerpo", solo: false };
+  const html = await panel._renderHTML();
+
+  assert.match(html, /Talento 0 · rama bloqueada/,
+    "el listado identifica la rama bloqueada en vez de mostrar un estudio activo");
+  assert.doesNotMatch(html, /data-action="practicar" data-id="cuerpo-codazo"/,
+    "no debe ofrecer practicar un estudio que el talento 0 bloquea");
+  assert.doesNotMatch(html, /data-action="aprenderYa" data-id="cuerpo-codazo"/,
+    "el botón de finalización inmediata del DM tampoco debe mostrarse");
+  assert.deepEqual(a.getFlag("ecos-frontera", "verbe").estudios["cuerpo-codazo"], estudio,
+    "no borra ni altera automáticamente los Trazos ya pagados");
+});
