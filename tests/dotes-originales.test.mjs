@@ -141,7 +141,7 @@ test("etapa 7 contiene Guardado discreto y Lector de contratos con documentos D&
   assert.equal(ocultacion.accion.tipo, "passive");
   assert.equal(ocultacion.regla.tamanoMaximo, "tiny");
   assert.match(ocultacion.descripcion, /ventaja/i);
-  assert.match(ocultacion.descripcion, /registre activamente/i);
+  assert.match(ocultacion.descripcion, /te registre activamente/i);
   assert.match(ocultacion.descripcion, /no vuelve invisible/i);
 
   const contratos = catalog.dotes.find(item => item.id === "lector-de-contratos");
