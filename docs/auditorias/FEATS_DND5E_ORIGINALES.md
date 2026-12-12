@@ -129,7 +129,7 @@ El tratamiento de venenos del feat se resuelve con éxito/fallo de D&D, sin mejo
 
 El catálogo está versionado en `data/dotes-dnd5e-originales.json`, dentro del repositorio y del paquete del módulo. Foundry debe leer este archivo incluido en el módulo; no se debe pedir al DM que exporte, coloque o suba JSON desde su carpeta local. GitHub Actions valida esquema, identificadores, requisitos, acciones y términos prohibidos. La publicación de una nueva versión en `main` activa el Release de GitHub y el actualizador nativo de Foundry.
 
-Cada etapa se considera lista solo cuando sus feats, integración en la hoja, pruebas y paquete pasan CI. Las etapas 1–12 cubren 75 diseños originales; la revisión del inventario fuente continúa por tandas y no declara adaptadas las 6.469 entradas PF2e.
+Cada etapa se considera lista solo cuando sus feats, integración en la hoja, pruebas y paquete pasan CI. Las etapas 1–13 cubren 76 diseños originales; la revisión del inventario fuente continúa por tandas y no declara adaptadas las 6.469 entradas PF2e.
 
 
 ## Etapa 4 · Aptitud polivalente
@@ -236,18 +236,18 @@ Ojo del embustero no sustituye Interrogador paciente: esa dote concede ventaja l
 El catálogo alcanza **75 feats originales D&D 5e**. Se añade **Montaje veloz**, una dote de habilidad de nivel 4:
 
 - **Requisitos:** Destreza 13 y competencia en Trato con animales.
-- **Efecto:** una vez por turno, al montar una criatura dispuesta que cumpla las reglas de montura o al desmontar de ella, gastas 5 pies de movimiento en lugar de la mitad de tu velocidad.
-- **Límites:** no cambia el requisito de tamaño/anatomía ni la voluntad de la montura; no permite montar si no tienes movimiento disponible. No altera iniciativa, acciones permitidas ni el funcionamiento de monturas controladas o independientes.
-
-Montaje veloz es distinto de **Montura serena**, que mejora las pruebas para controlar una montura entrenada y sus salvaciones contra miedo no mágico mientras la montas.
-
-
-## Etapa 12 · movilidad montada
-
-El catálogo alcanza **75 feats originales D&D 5e**. Se añade **Montaje veloz**, una dote de habilidad de nivel 4:
-
-- **Requisitos:** Destreza 13 y competencia en Trato con animales.
 - **Efecto:** una vez por turno, al montar una criatura dispuesta que cumpla las reglas de D&D o al desmontar de ella, gastas 5 pies de movimiento en lugar de la mitad de tu velocidad.
 - **Límites:** no cambia el requisito de tamaño, anatomía, voluntad o proximidad de la montura; no permite montar si no tienes movimiento disponible. No altera iniciativa, acciones permitidas ni el funcionamiento de monturas controladas o independientes.
 
 Montaje veloz es distinto de **Montura serena**, que mejora las pruebas para controlar una montura entrenada y sus salvaciones contra miedo no mágico mientras la montas.
+
+
+## Etapa 13 · combate subacuático
+
+El catálogo alcanza **76 feats originales D&D 5e**. Se añade **Estilo de combate acuático**, una dote de habilidad de nivel 1:
+
+- **Requisito:** competencia en Atletismo.
+- **Efecto:** cuando no tienes velocidad de nado y estás bajo el agua, no sufres la desventaja que las reglas de combate subacuático apliquen a tus tiradas de ataque cuerpo a cuerpo con armas contundentes o cortantes.
+- **Límites:** no concede velocidad de nado ni modifica movimiento, respiración o habla bajo el agua. No afecta a ataques a distancia ni a ataques cuerpo a cuerpo sin arma. No otorga un beneficio adicional a las armas perforantes cuando las reglas normales ya las eximen de esa desventaja.
+
+La dote no elimina la regla de que el personaje necesita una velocidad de nado para evitar las limitaciones subacuáticas generales; solo cubre las armas contundentes y cortantes que normalmente sufrirían desventaja.
