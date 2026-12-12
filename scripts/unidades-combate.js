@@ -1021,12 +1021,42 @@ export async function ataqueColectivo(id) {
           continue;
         }
         const salvado = Number(salvacion.total) >= dc.dc;
+        const metaActividad = lider.activity.item?.getFlag?.(MOD, "verbe") ?? lider.activity.item?.flags?.[MOD]?.verbe ?? {};
+        const esTecnica = !!metaActividad.id || lider.activity.item?.type === "spell";
+        const reaccionPostSave = salvado ? await verbeApi?.resolverReaccionPostSalvacion?.({
+          actor: actorObjetivo, atacante: lider.actor, item: lider.activity.item, area: true,
+          ability: dc.ability, dc: dc.dc, grado: Number(metaActividad.grado ?? metaActividad.g ?? 0)
+        }) : null;
+        if (reaccionPostSave) {
+          resultados.push({
+            nombre: objetivo.name ?? actorObjetivo.name, salvacion: Number(salvacion.total), dc: dc.dc, salvado,
+            dano: null, efectos: [],
+            detalle: dcInfo + ". Reacción " + reaccionPostSave.nombre + ": el objetivo supera la salvación y devuelve el efecto; el DM resuelve el resultado sobre quien lanzó la técnica."
+          });
+          continue;
+        }
         const multiplicador = multiplicadorSalvacion(salvado, lider.activity.damage?.onSave ?? "half");
-        const aplicado = await registrarDano(objetivo, danos, lider.activity, salvado, multiplicador);
+        const tiposDano = [...new Set(danos.map(d => d.type).filter(Boolean))];
+        const danoPendiente = danos.reduce((n, d) => n + (Number(d.value) || 0), 0) * multiplicador;
+        const reaccionPostDanio = multiplicador > 0 ? await verbeApi?.resolverReaccionPostDanio?.({
+          actor: actorObjetivo, atacante: lider.actor, item: lider.activity.item, activity: lider.activity,
+          danoTotal: danoPendiente, tiposDano, area: true, ability: dc.ability, dc: dc.dc
+        }) : null;
+        let aplicado;
+        if (reaccionPostDanio) {
+          aplicado = await registrarDano(objetivo, danos, lider.activity, salvado, 0);
+          aplicado.dano = null;
+          aplicado.reaccion = reaccionPostDanio.nombre;
+        } else {
+          aplicado = await registrarDano(objetivo, danos, lider.activity, salvado, multiplicador);
+        }
         resultados.push({
           nombre: objetivo.name ?? actorObjetivo.name, salvacion: Number(salvacion.total), dc: dc.dc, salvado,
           dano: aplicado.dano, pgAntes: aplicado.pgAntes, pgDespues: aplicado.pgDespues,
-          efectos: aplicado.efectos, detalle: dcInfo
+          efectos: aplicado.efectos,
+          detalle: aplicado.reaccion
+            ? dcInfo + ". Reacción " + aplicado.reaccion + ": el daño queda pendiente de resolución manual antes de restar PG."
+            : dcInfo
         });
       }
       participantesFinales.push(...tiradores);
