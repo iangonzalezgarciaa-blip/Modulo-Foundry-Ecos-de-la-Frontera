@@ -36,7 +36,7 @@ import { linajePortador, LINAJE_ALA } from "./sangre-sosten.js";
 import { ESTADO_MANO_ROTA, ESTADO_IMPETU, consecuenciasDelChoque } from "./choque-consecuencias.js";
 import { ESTADOS_RUPTURA, DEFENSAS, defensaDe, ponerDefensa, bonoDefensa, defensaSugerida, configurarProveedorDotesActivas } from "./ruptura.js";
 import { DADOS_VERBE, dadoNivel, modoReserva, reservaBase, nivelesSinTirar } from "./verbe-reserva.js";
-import { RAMAS_TALENTO_IDS, normalizarTalentos, talentosDesdeResultados, ajustarPlanPorTalento, talentoDe, caracteristicaTecnicaCuerpo, NOMBRE_CARACTERISTICA_CUERPO } from "./verbe-talento.js";
+import { RAMAS_TALENTO_IDS, normalizarTalentos, talentosDesdeResultados, talentoDesdeD20, ajustarPlanPorTalento, talentoDe, caracteristicaTecnicaCuerpo, NOMBRE_CARACTERISTICA_CUERPO } from "./verbe-talento.js";
 import { ETAPAS, ETAPA_MAX, etapaDe, datosEtapa, permisoEtapa, DESCUBRIR, MODOS_NATURALEZA, MODOS_SEGUNDA, modoSegunda, modoNaturaleza, siguienteDescubrimiento, requisitoDescubrir, diasRestantes } from "./verbe-etapas.js";
 import { CAMPOS_TECNICA, CAMPOS_DOTE, leerCamposTecnica, leerCamposDote, diferencias, aplicarEdicionTecnica, catalogoConEdiciones } from "./verbe-ediciones.js";
 import { MEJORAS, opcionesCultivo, aplicarCultivoUtilidad } from "./verbe-training.js";
@@ -2017,6 +2017,90 @@ export async function despertar(actor, o) {
   if (MODO === "activo") aLaMesa(actor, `✦ ${escH(actor.name)}`, "<p>Algo se abre por dentro y empieza a correr. Su hoja tiene ahora el panel del Verbe (botón «Verbe» arriba de la hoja).</p>", { soloDueno: true });
   await asegurarGuia();
   return e;
+}
+
+/** Comprueba el acceso DM y el alcance válido de las herramientas de talento. */
+function validarGestionTalentoDM(actor, rama) {
+  if (!game.user?.isGM) return rechazar("Solo el DM puede modificar el talento innato.", "warn");
+  if (actor?.type !== "character") return rechazar("Estas herramientas solo sirven para fichas de personajes jugadores.", "warn");
+  if (!estado(actor)?.despierto) return rechazar("El personaje todavía no ha despertado el Verbe.", "warn");
+  if (!RAMAS_TALENTO_IDS.includes(rama)) return rechazar("La rama seleccionada no es válida.", "warn");
+  return true;
+}
+
+/** Repite el d20 de una sola rama. La moneda y el nuevo talento se guardan en una misma actualización. */
+export function rerollearTalentoRama(actor, rama) {
+  if (!validarGestionTalentoDM(actor, rama)) return Promise.resolve(false);
+  return serializarActor(actor, async () => {
+    if (!validarGestionTalentoDM(actor, rama)) return false;
+    const e = estado(actor);
+    const saldo = Math.max(0, Math.trunc(Number(sistema.moneda(actor)) || 0));
+    if (saldo < 1) return rechazar("El personaje necesita 1 Moneda Antigua para repetir este talento.", "warn");
+
+    // La tirada ocurre antes de descontar: si falla o no devuelve un d20 válido, no se cobra.
+    const roll = await new Roll("1d20").evaluate();
+    const dado = Number(roll?.dice?.[0]?.results?.find(x => x.active !== false)?.result ?? roll?.total);
+    let nuevo;
+    try { nuevo = talentoDesdeD20(dado); }
+    catch { return rechazar("No se obtuvo un resultado válido de d20; no se gastó la moneda.", "error"); }
+
+    const anterior = talentoDe(e.talentos, rama);
+    const nombre = nombreRama(rama);
+    const talentos = { ...normalizarTalentos(e.talentos), [rama]: nuevo };
+    const registro = "El DM repite el talento de " + nombre + ": " + anterior + "/20 → " + nuevo
+      + "/20 (d20: " + dado + "; coste: 1 Moneda Antigua).";
+    // Si la actualización falla, Foundry no guarda ni el talento nuevo ni el descuento.
+    await guardar(actor, { talentos, historial: hist(e, registro) }, sistema.datosMoneda(saldo - 1));
+
+    const whisper = (game.users?.filter?.(u => u.isGM || actor.testUserPermission?.(u, "OWNER")) ?? []).map(u => u.id);
+    try {
+      if (typeof roll.toMessage === "function") {
+        await roll.toMessage({
+          speaker: ChatMessage.getSpeaker({ actor }),
+          flavor: "Talento innato · " + nombre + ": resultado anterior " + anterior + "/20. Nuevo d20: "
+            + dado + ". Nuevo talento: " + nuevo + "/20. Coste: 1 Moneda Antigua.",
+          whisper
+        });
+      }
+    } catch (error) { console.warn(MOD + " | no se pudo publicar el reroll de talento", error); }
+    aviso(nombre + ": talento " + anterior + "/20 → " + nuevo + "/20. Se gastó 1 Moneda Antigua.", "info");
+    return { rama, anterior, dado, talento: nuevo, monedasRestantes: saldo - 1 };
+  });
+}
+
+/** Editor exclusivo del DM: fija un talento entre 0 y 20 sin gastar Monedas Antiguas. */
+export function editarTalentoRama(actor, rama, valor) {
+  if (!validarGestionTalentoDM(actor, rama)) return Promise.resolve(false);
+  return serializarActor(actor, async () => {
+    if (!validarGestionTalentoDM(actor, rama)) return false;
+    if (valor === null || valor === undefined || String(valor).trim() === "") {
+      return rechazar("Introduce un talento entre 0 y 20.", "warn");
+    }
+    const nuevo = Number(valor);
+    if (!Number.isInteger(nuevo) || nuevo < 0 || nuevo > 20) {
+      return rechazar("El talento debe ser un número entero entre 0 y 20.", "warn");
+    }
+    const e = estado(actor);
+    const anterior = talentoDe(e.talentos, rama);
+    if (anterior === nuevo) return { rama, anterior, talento: nuevo, unchanged: true };
+    const nombre = nombreRama(rama);
+    const talentos = { ...normalizarTalentos(e.talentos), [rama]: nuevo };
+    await guardar(actor, {
+      talentos,
+      historial: hist(e, "El DM edita el talento de " + nombre + ": " + anterior + "/20 → " + nuevo + "/20 (sin coste).")
+    });
+    const whisper = (game.users?.filter?.(u => u.isGM || actor.testUserPermission?.(u, "OWNER")) ?? []).map(u => u.id);
+    try {
+      await ChatMessage.create({
+        speaker: ChatMessage.getSpeaker({ actor }),
+        whisper,
+        content: "<p>El DM ajusta el talento innato de <b>" + escH(actor.name) + "</b> en <b>" + escH(nombre)
+          + "</b>: " + anterior + "/20 → " + nuevo + "/20. No se gastó ninguna Moneda Antigua.</p>"
+      });
+    } catch (error) { console.warn(MOD + " | no se pudo publicar la edición de talento", error); }
+    aviso(nombre + ": talento fijado en " + nuevo + "/20. No se gastó moneda.", "info");
+    return { rama, anterior, talento: nuevo, unchanged: false };
+  });
 }
 
 /** El rasgo «El Verbe» y el pasivo de la herencia, en la hoja. */
@@ -4755,6 +4839,25 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
       aprenderCerrojo() { correr(this, aprenderCerrojo(this.actor)); },
       rearmar() { correr(this, refrescar(this.actor).then(() => asegurarRasgos(this.actor))); },
       // DM
+      async rerollearTalento(ev, t) {
+        ev?.preventDefault?.();
+        const rama = t.dataset.rama;
+        if (!RAMAS_TALENTO_IDS.includes(rama)) return rechazar("La rama seleccionada no es válida.", "warn");
+        if (sistema.moneda(this.actor) < 1) return rechazar("El personaje no tiene Monedas Antiguas para repetir el talento.", "warn");
+        const actual = talentoDe(estado(this.actor)?.talentos, rama);
+        const pregunta = "<p>Vas a repetir el talento de <b>" + escH(nombreRama(rama)) + "</b> (actual: "
+          + actual + "/20). Se descontará <b>1 Moneda Antigua</b> de la ficha del personaje y el nuevo d20 sustituirá únicamente esta rama. "
+          + "La repetición puede dar un resultado igual o inferior al actual.</p><p>Confirma que el jugador ya pagó la moneda.</p>";
+        if (!await confirmar("Repetir talento innato", pregunta)) return;
+        correr(this, rerollearTalentoRama(this.actor, rama));
+      },
+      editarTalento(ev, t) {
+        ev?.preventDefault?.();
+        const rama = t.dataset.rama;
+        const valor = valorDe(this, "talento-" + rama);
+        if (valor === "") return rechazar("Introduce un talento entre 0 y 20.", "warn");
+        correr(this, editarTalentoRama(this.actor, rama, valor));
+      },
       editorCatalogo() { abrirEditorCatalogo(); },
       reliquiasDM() { abrirReliquias(this.actor); },
       async panteonDM() { if(!game.user.isGM)return; const nota=await asegurarNotaPanteon(D);if(nota)nota.diario.sheet.render({force:true,pageId:nota.pagina.id}); },
@@ -5530,6 +5633,21 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
     }).join("");
     const todas = [...D.tecnicas,...extraMundo()].filter(x => !x.retirada && !conoce(a, x.id)).map(x => [x.id, `${nombreRama(x.rama)} · grado ${x.g} · ${x.n}`]);
     const cerradas = D.ramas.filter(r => !ramaAbierta(a, r.id)).map(r => [r.id, r.nombre]);
+    const talentosActuales = normalizarTalentos(e.talentos);
+    const saldoMonedasTalento = Math.max(0, Math.trunc(Number(sistema.moneda(a)) || 0));
+    const filasTalento = RAMAS_TALENTO_IDS.map(rama => {
+      const valor = talentosActuales[rama];
+      const nombre = escH(nombreRama(rama));
+      const estadoTalento = valor === 0 ? "Bloqueada por talento 0" : valor === 20 ? "Genio" : valor >= 15 ? "Talento alto" : valor <= 5 ? "Talento bajo" : valor === 10 ? "Equilibrado" : "Talento favorable";
+      return "<tr><th>" + nombre + "</th><td><b>" + valor + "/20</b><small> " + estadoTalento + "</small></td>"
+        + "<td><input type=\"number\" name=\"talento-" + rama + "\" min=\"0\" max=\"20\" step=\"1\" value=\"" + valor + "\" style=\"width:5em\"></td>"
+        + "<td><button type=\"button\" data-action=\"rerollearTalento\" data-rama=\"" + rama + "\""
+        + (saldoMonedasTalento < 1 ? " disabled title=\"El personaje no tiene Monedas Antiguas\"" : "")
+        + ">Rerrollear · 1 MA</button> <button type=\"button\" data-action=\"editarTalento\" data-rama=\"" + rama + "\">Guardar</button></td></tr>";
+    }).join("");
+    const bloqueTalentoDM = "<p>Monedas Antiguas disponibles en la ficha: <b>" + saldoMonedasTalento + "</b>. Cada reroll descuenta 1 moneda del personaje y cambia solo la rama elegida. "
+      + "El editor manual admite valores de 0 a 20 y no consume monedas.</p><table class=\"ecos-tabla\"><thead><tr><th>Rama</th><th>Talento actual</th><th>Editar resultado</th><th>Acciones DM</th></tr></thead><tbody>"
+      + filasTalento + "</tbody></table>";
     const sec = (titulo, html, abierto = false) => `<details class="ecos-verbe-dmsec" ${abierto ? "open" : ""}><summary>${titulo}</summary>${ayudaSeccionHTML(titulo, escH)}${html}</details>`;
     return `<p><button type="button" data-action="editorCatalogo"><i class="fa-solid fa-pen-nib"></i> Taller del DM · crear y publicar técnicas universales</button> <button type="button" data-action="panteonDM">Panteón y nota de lore (solo DM)</button> <button type="button" data-action="reliquiasDM">Compendio de reliquias</button></p>${intro("Solo tú ves esta pestaña.", "Para preparar una hoja: elige linaje y fuerza, decide si el jugador conoce ese origen y revisa el resultado con «Ver como el jugador». Ese botón oculta tus controles de administración. Las opciones de más abajo permiten conceder recursos, enseñar técnicas o deshacer compras.")}
       ${sec("Reorientar un cultivo sin volver a cobrar",`<p>Tras cambiar el balance, puedes sustituir la última mejora registrada de una técnica conservando sus Trazos y nivel de cultivo.</p><select name="reorientarTecnica">${opciones(itemsTecnica(a).filter(i=>e.cultivos?.[i.getFlag(MOD,F)?.id]?.mejoras?.length).map(i=>[i.getFlag(MOD,F).id,i.name]),"")}</select><select name="reorientarMejora">${opciones(Object.entries(MEJORAS),"")}</select><button type="button" data-action="reorientarDM">Sustituir última mejora</button>`)}
@@ -5550,6 +5668,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
         <ul>${compras || "<li>No ha comprado nada todavía.</li>"}</ul>
         <p><b>Rehacer desde cero</b>: devuelve todo lo comprado. <label><input type="checkbox" name="rehacerNat"> y que vuelva a elegir naturaleza</label> <label><input type="checkbox" name="rehacerPrincipal"> y rama principal</label>
           <button type="button" data-action="rehacer"><i class="fa-solid fa-rotate-left"></i> Rehacer</button></p>`, (e.compras ?? []).length > 0)}
+      ${sec("Talento innato por rama", bloqueTalentoDM, true)}
       ${sec("Cambiar a mano (no toca los Trazos)", `
         <p>Característica: <select name="aj-car" data-desc="car">${opciones(Object.entries(CARS), e.car)}</select> <button type="button" data-action="ajustar" data-campo="car" data-de="aj-car">Cambiar</button>
           · Naturaleza principal: <select name="aj-nat">${opciones(Object.entries(NATS), e.nats?.[0] ?? "")}</select> <button type="button" data-action="ajustar" data-campo="nat" data-de="aj-nat">Cambiar</button></p><div class="ecos-verbe-desc" data-de="aj-car">${describir("car", e.car, a)}</div>
