@@ -129,7 +129,7 @@ El tratamiento de venenos del feat se resuelve con éxito/fallo de D&D, sin mejo
 
 El catálogo está versionado en `data/dotes-dnd5e-originales.json`, dentro del repositorio y del paquete del módulo. Foundry debe leer este archivo incluido en el módulo; no se debe pedir al DM que exporte, coloque o suba JSON desde su carpeta local. GitHub Actions valida esquema, identificadores, requisitos, acciones y términos prohibidos. La publicación de una nueva versión en `main` activa el Release de GitHub y el actualizador nativo de Foundry.
 
-Cada etapa se considera lista solo cuando sus feats, integración en la hoja, pruebas y paquete pasan CI. Las etapas 1–6 cubren 68 diseños originales; la revisión del inventario fuente continúa por tandas y no declara adaptadas las 6.469 entradas PF2e.
+Cada etapa se considera lista solo cuando sus feats, integración en la hoja, pruebas y paquete pasan CI. Las etapas 1–7 cubren 70 diseños originales; la revisión del inventario fuente continúa por tandas y no declara adaptadas las 6.469 entradas PF2e.
 
 
 ## Etapa 4 · Aptitud polivalente
@@ -172,3 +172,15 @@ El catálogo alcanza **68 feats originales D&D 5e**. Esta tanda añade dos dise�
 **Empatía vegetal / Susurros de la hojarasca:** ahora se clasifica como dote de clase de Druida de nivel 1. No es una dote de especie Firbolg ni concede acceso automático a todos los personajes. La compatibilidad con Items antiguos conserva el efecto contextual ya implementado.
 
 La etapa 6 no automatiza movimiento ni crea efectos permanentes: el resultado se aplica como regla del feat dentro de las reglas de salto y escalada de D&D. El selector comprueba los requisitos y el prerrequisito de Salto medido.
+
+
+## Etapa 7 · sigilo y lectura de acuerdos
+
+El catálogo alcanza **70 feats originales D&D 5e**. Esta etapa añade dos herramientas de habilidad con límites expresos:
+
+| Feat original | Nivel | Requisitos D&D | Resolución |
+|---|---:|---|---|
+| **Guardado discreto** | 1 | Destreza 13 y competencia en Juego de manos | Ventaja al esconder un objeto Diminuto sobre tu persona ante observadores pasivos; no sirve contra un registro activo ni vuelve invisible el objeto. |
+| **Lector de contratos** | 1 | Inteligencia 13 y competencia en Investigación | Tras 10 minutos, Investigación CD 15 sobre un acuerdo escrito no mágico; el DM señala una contradicción, ambigüedad u obligación textual. Una prueba por versión del documento. |
+
+No se automatizan las tiradas ni se modifican pasivamente las fichas: el jugador aplica las condiciones descritas y el DM resuelve la prueba D&D correspondiente.

@@ -4,11 +4,11 @@ import fs from "node:fs";
 
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-originales.json", import.meta.url), "utf8"));
 
-test("el catálogo acumulado contiene 68 feats D&D y documentos Foundry sincronizados", () => {
+test("el catálogo acumulado contiene 70 feats D&D y documentos Foundry sincronizados", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 6);
-  assert.equal(catalog.etapa, 6);
-  assert.equal(catalog.dotes.length, 68);
+  assert.equal(catalog.version, 7);
+  assert.equal(catalog.etapa, 7);
+  assert.equal(catalog.dotes.length, 70);
   const ids = catalog.dotes.map(feat => feat.id);
   const foundryIds = catalog.dotes.map(feat => feat.item._id);
   assert.equal(new Set(ids).size, ids.length);
@@ -129,4 +129,36 @@ test("etapa 6 contiene diseños originales D&D con límites y prerrequisitos est
   assert.match(salto.descripcion, /no concede movimiento adicional/i);
   assert.equal(salto.item.flags["ecos-frontera"].doteOriginal.id, "salto-de-potencia");
   assert.equal(salto.item.system.description.value, salto.descripcion);
+});
+
+
+test("etapa 7 contiene Guardado discreto y Lector de contratos con documentos D&D propios", () => {
+  const ocultacion = catalog.dotes.find(item => item.id === "guardado-discreto");
+  assert.ok(ocultacion);
+  assert.equal(ocultacion.categoria, "skill");
+  assert.deepEqual(ocultacion.req.pericias, [{ skill: "slt", rango: 1 }]);
+  assert.deepEqual(ocultacion.req.car, { dex: 13 });
+  assert.equal(ocultacion.accion.tipo, "passive");
+  assert.equal(ocultacion.regla.tamanoMaximo, "tiny");
+  assert.match(ocultacion.descripcion, /ventaja/i);
+  assert.match(ocultacion.descripcion, /te registra activamente/i);
+  assert.match(ocultacion.descripcion, /no vuelve invisible/i);
+
+  const contratos = catalog.dotes.find(item => item.id === "lector-de-contratos");
+  assert.ok(contratos);
+  assert.equal(contratos.categoria, "skill");
+  assert.deepEqual(contratos.req.pericias, [{ skill: "inv", rango: 1 }]);
+  assert.deepEqual(contratos.req.car, { int: 13 });
+  assert.equal(contratos.accion.duracion, "10 minutos");
+  assert.equal(contratos.regla.cd, 15);
+  assert.equal(contratos.regla.frecuencia, "una vez por documento sin modificar");
+  assert.match(contratos.descripcion, /no mágico/i);
+  assert.match(contratos.descripcion, /no determina si el acuerdo es legalmente exigible/i);
+
+  for (const feat of [ocultacion, contratos]) {
+    assert.equal(feat.item.type, "feat");
+    assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
+    assert.equal(feat.item.system.description.value, feat.descripcion);
+    assert.equal(feat.item.system.requirements, feat.requisitosTexto);
+  }
 });
