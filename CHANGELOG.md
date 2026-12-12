@@ -1,3 +1,11 @@
+## 3.92.85 — 2026-12-12
+
+- **Planificación previsora:** nueva dote general D&D original, nivel 4, con Inteligencia 13 y competencia en Investigación.
+- Una vez entre oportunidades de compra, permite declarar un único objeto mundano de equipo de aventura disponible en el último mercado, con precio máximo de 10 po. El personaje paga su precio y no puede exceder capacidad de carga.
+- Excluye armas, armaduras, objetos mágicos o alquímicos, tesoros, servicios, criaturas, vehículos y objetos personalizados. El DM valida existencias y disponibilidad.
+- Los descansos no recuperan el uso: se restablece al disponer de una nueva oportunidad real de comprar equipo.
+- Catálogo original D&D: 80 feats, versión 17, etapa 17.
+
 ## 3.92.84 — 2026-12-12
 
 - **Mentira cautivadora:** nueva dote D&D original de habilidad, nivel 1. Tras una Influencia exitosa con Engaño, el DM puede mejorar un paso la actitud del NPC si la mentira es importante y creíble.
