@@ -95,11 +95,11 @@ export function clasificarReaccionVerbe(t) {
   const ataque = partes.some(x => /(?:cuando|antes de|si|al|when|before|if).{0,140}(?:va a impactarte|a punto de impactarte|te va a impactar|te va a alcanzar|te alcance antes de resolver|antes de resolver un ataque|antes de resolver el ataque|ataque visible vaya a golpearte|ataque a distancia te tenga como objetivo|va a realizar un ataque contra ti|ataque que ves vaya a golpearte|ataque que ves te va a alcanzar|golpe visible te vaya a alcanzar|descarga visible te alcance antes)/i.test(x));
   const dano = partes.some(x => /(?:cuando|antes de|si|al|when|before|if).{0,140}(?:recibes daño|sufres daño|recibir daño|vas a recibir daño|te impacta y vas a recibir daño|una criatura que ves recibe daño|una criatura visible recibe daño|daño de fuego)/i.test(x));
   const postDamage = partes.some(x =>
-    /(?:cuando|si|al|when|if).{0,160}(?:te impacta|te golpea|te alcanza y recibes|recibes daño|sufres daño|vas a recibir daño|una criatura que ves recibe daño|una criatura visible recibe daño|recibe el daño|te alcance, después de conocer la tirada|después de conocer la tirada y antes de aplicar el daño)/i.test(x)
+    /(?:cuando|si|al|when|if).{0,160}(?:te impacta|te golpea|te alcanza y recibes|recibes daño|sufres daño|vas a recibir daño|recibes daño de fuego|una criatura que ves recibe daño|una criatura visible recibe daño|recibe el daño|te alcance, después de conocer la tirada|después de conocer la tirada y antes de aplicar el daño|te impacta, la balanza se mueve)/i.test(x)
     && !/(?:antes de recibir daño|antes de resolver|va a impactarte|vaya a impactarte|vaya a golpearte|va a alcanzarte|antes de que .* te alcance)/i.test(x)
   );
   const danoArea = partes.some(x =>
-    /(?:cuando|si|al|when|if).{0,140}(?:recibes daño|sufres daño|recibir daño|una criatura que ves recibe daño|una criatura visible recibe daño|daño de fuego)/i.test(x)
+    /(?:cuando|si|al|when|if).{0,140}(?:recibes daño|sufres daño|recibir daño|recibes daño de fuego|una criatura que ves recibe daño|una criatura visible recibe daño|daño de fuego)/i.test(x)
     && !/(?:ataque|golpe|impacto|proyectil|te impacta|te golpea|te alcanza con un ataque)/i.test(x)
   );
   const area = partes.some(x => /(?:cuando|antes de|si|al|when|before|if).{0,140}(?:área|area|zona|plantilla|radio|explosión|explosion|onda)/i.test(x));
@@ -136,8 +136,9 @@ export function reaccionDefensiva(t, { area = false, tecnica = false, fase = 'pr
   if (fase === 'aliado') return !!c.aliado;
   const tipos = new Set((tiposDano ?? []).map(x => String(x).toLowerCase()));
   const danoCompatible = !c.danoRequerido.length || (tipos.size > 0 && c.danoRequerido.some(x => tipos.has(x)));
-  if (fase === 'postDamage') return !!((c.postDamage || (area && c.danoArea)) && danoCompatible);
-  if (area) return !!(c.area || c.preArea);
+  if (c.aliado && fase !== 'aliado') return false;
+  if (fase === 'postDamage') return !!((area ? c.danoArea : (c.postDamage || c.dano)) && danoCompatible);
+  if (area) return !!((c.area || c.preArea) && danoCompatible);
   return !!(c.ataque || (tecnica && c.tecnica && !c.postDamage));
 }export const DANO_A_NATURALEZA = { fire: 'fuego', cold: 'agua', lightning: 'rayo', thunder: 'viento', acid: 'tierra', bludgeoning: 'tierra', piercing: 'viento', slashing: 'viento' };
 export const ESCUELA_A_NATURALEZA = { evo: 'fuego', con: 'tierra', trs: 'agua', abj: 'tierra', ill: null, enc: null, div: null, nec: null };
