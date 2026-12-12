@@ -279,15 +279,18 @@ test('3.92.71: auditoría de cobertura de reacciones del catálogo', () => {
   const individuales = reacciones.filter(t => reaccionDefensiva(t, { tecnica: true }));
   const areas = reacciones.filter(t => danoTypes.some(tipo => reaccionDefensiva(t, { area: true, tecnica: true, tiposDano: [tipo] })));
   const postSave = reacciones.filter(t => clasificarReaccionVerbe(t).postSave);
+  const postDamage = reacciones.filter(t => danoTypes.some(tipo => reaccionDefensiva(t, { fase: 'postDamage', tiposDano: [tipo] }))
+    || danoTypes.some(tipo => reaccionDefensiva(t, { fase: 'postDamage', area: true, tiposDano: [tipo] })));
   const postEffect = reacciones.filter(t => clasificarReaccionVerbe(t).postEffect);
   const observadores = reacciones.filter(t => clasificarReaccionVerbe(t).observador);
   const aliados = reacciones.filter(t => clasificarReaccionVerbe(t).aliado);
-  const cubiertas = new Set([...individuales, ...areas, ...postSave, ...postEffect, ...observadores, ...aliados]);
+  const cubiertas = new Set([...individuales, ...areas, ...postDamage, ...postSave, ...postEffect, ...observadores, ...aliados]);
   const noClasificadas = reacciones.filter(t => !cubiertas.has(t));
   console.log('AUDITORIA_REACCIONES ' + JSON.stringify({
     total: reacciones.length,
     individual: individuales.map(t => t.id),
     area: areas.map(t => t.id),
+    postDamage: postDamage.map(t => t.id),
     postSave: postSave.map(t => t.id),
     postEffect: postEffect.map(t => t.id),
     observadores: observadores.map(t => t.id),
@@ -296,7 +299,7 @@ test('3.92.71: auditoría de cobertura de reacciones del catálogo', () => {
   }));
   assert.ok(reacciones.length > 0, 'el catálogo debe contener técnicas de reacción');
   assert.equal(noClasificadas.length, 0,
-    'cada reacción debe tener un disparador individual, de área, posterior a la salvación/efecto, observacional o de aliado');
+    'cada reacción debe tener un disparador individual, de área, posterior al daño/salvación/efecto, observacional o de aliado');
 });
 test('3.92.71: cada reacción se clasifica por su disparador real y no por sus límites', () => {
   const tec = id => {
@@ -308,13 +311,16 @@ test('3.92.71: cada reacción se clasifica por su disparador real y no por sus l
   assert.equal(reaccionDefensiva(tec('forma-sustitucion')), true);
   assert.equal(reaccionDefensiva(tec('forma-sustitucion'), { area: true }), false);
   assert.equal(reaccionDefensiva(tec('tierra-escudo'), { area: true }), false);
-  assert.equal(reaccionDefensiva(tec('agua-cortina'), { area: true, tiposDano: ['fire'] }), true);
-  assert.equal(reaccionDefensiva(tec('agua-cortina'), { area: true, tiposDano: ['cold'] }), false,
+  assert.equal(reaccionDefensiva(tec('agua-cortina'), { fase: 'postDamage', tiposDano: ['fire'] }), true);
+  assert.equal(reaccionDefensiva(tec('agua-cortina'), { fase: 'postDamage', area: true, tiposDano: ['fire'] }), true);
+  assert.equal(reaccionDefensiva(tec('agua-cortina'), { fase: 'postDamage', area: true, tiposDano: ['cold'] }), false,
     'Cortina de agua no debe responder a una zona sin daño de fuego');
-  assert.equal(reaccionDefensiva(tec('cuerpo-aguantar'), { area: true, tiposDano: ['bludgeoning'] }), true);
-  assert.equal(reaccionDefensiva(tec('cuerpo-aguantar'), { area: true, tiposDano: ['fire'] }), false,
+  assert.equal(reaccionDefensiva(tec('cuerpo-aguantar'), { fase: 'postDamage', area: true, tiposDano: ['bludgeoning'] }), true);
+  assert.equal(reaccionDefensiva(tec('cuerpo-aguantar'), { fase: 'postDamage', area: true, tiposDano: ['fire'] }), false,
     'Aguantar el golpe solo responde a contundente, cortante o perforante');
-  assert.equal(reaccionDefensiva(tec('sangre-vhaeros-endurecer'), { area: true, tiposDano: ['cold'] }), true);
+  assert.equal(reaccionDefensiva(tec('sangre-vhaeros-endurecer'), { fase: 'postDamage', area: true, tiposDano: ['cold'] }), true);
+  assert.equal(reaccionDefensiva(tec('pulso-amortiguador'), { fase: 'postDamage', tiposDano: ['fire'] }), true);
+  assert.equal(reaccionDefensiva(tec('pulso-amortiguador'), { fase: 'postDamage', area: true, tiposDano: ['fire'] }), false);
   assert.equal(reaccionDefensiva(tec('pulso-amortiguador'), { area: true, tiposDano: ['fire'] }), false,
     'una reacción que exige un ataque que impacta no debe aparecer ante una salvación de área');
   assert.equal(reaccionDefensiva(tec('mirada-ennia-coser'), { area: true, tiposDano: ['fire'] }), false,
@@ -325,12 +331,16 @@ test('3.92.71: cada reacción se clasifica por su disparador real y no por sus l
 
   // Las respuestas posteriores a una salvación no se piden antes de tirar.
   assert.equal(reaccionDefensiva(tec('velo-devolver')), false);
-  assert.equal(reaccionDefensiva(tec('velo-devolver'), { fase: 'postSave', tecnica: true }), true);
+  assert.equal(reaccionDefensiva(tec('velo-devolver'), { fase: 'postSave', tecnica: true, rama: 'velo' }), true);
+  assert.equal(reaccionDefensiva(tec('velo-devolver'), { fase: 'postSave', tecnica: true, rama: 'forma' }), false);
   assert.equal(reaccionDefensiva(tec('mirada-ahnkree-devolver'), { fase: 'postSave', tecnica: true }), true);
   assert.equal(reaccionDefensiva(tec('mirada-ahnkree-devolver'), { fase: 'postSave', tecnica: true, area: true }), false);
 
   // Observar o intervenir por un aliado son disparadores distintos de defender al objetivo atacado.
   assert.equal(reaccionDefensiva(tec('rastro-anticipar')), false);
+  assert.equal(clasificarReaccionVerbe(tec('mirada-moneta-pesar')).postDamage, true);
+  assert.equal(reaccionDefensiva(tec('mirada-moneta-pesar')), false);
+  assert.equal(reaccionDefensiva(tec('mirada-moneta-pesar'), { fase: 'postDamage', tiposDano: ['fire'] }), true);
   assert.equal(clasificarReaccionVerbe(tec('rastro-anticipar')).observador, true);
   assert.equal(clasificarReaccionVerbe(tec('mirada-aster-copiar')).observador, true);
   assert.equal(clasificarReaccionVerbe(tec('sello-corte')).observador, true);
