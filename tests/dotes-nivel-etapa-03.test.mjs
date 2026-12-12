@@ -149,5 +149,5 @@ test("los feats de etapa 7 se ofrecen como habilidades solo si cumplen sus requi
   const contratos = porId("lector-de-contratos");
   assert.equal(evaluarDote(ocultacion, { cat: "skill", nivel: 1 }, contextoDe(actorBase())).ok, true);
   assert.equal(evaluarDote(contratos, { cat: "skill", nivel: 1 }, contextoDe(actorBase())).ok, true);
-  assert.equal(evaluarDote(ocultacion, { cat: "general", nivel: 1 }, contextoDe(actorBase()).fuera, true);
+  assert.equal(evaluarDote(ocultacion, { cat: "general", nivel: 1 }, contextoDe(actorBase())).fuera, true);
 });
