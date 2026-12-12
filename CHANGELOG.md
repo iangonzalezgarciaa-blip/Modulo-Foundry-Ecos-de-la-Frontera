@@ -1,3 +1,6 @@
+## 3.92.68 — 2026-12-12
+
+- Actualización automática de Ecos desde main (0c6d5d7): fix: reducir icono de líder de escuadra. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.67 — 2026-12-12
 
 - Actualización automática de Ecos desde main (6019e55): Merge pull request #157 from iangonzalezgarciaa-blip/perf/token-drag-render-3-92-65. Consulta los commits incluidos para el detalle de los cambios.
