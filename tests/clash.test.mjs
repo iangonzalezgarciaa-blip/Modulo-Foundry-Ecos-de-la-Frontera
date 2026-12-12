@@ -1,7 +1,7 @@
 import test,{beforeEach} from 'node:test';
 import assert from 'node:assert/strict';
 import {readCatalog} from '../tools/catalog.mjs';
-import {tecnicaChocable,reaccionDefensiva} from '../scripts/verbe-clash.js';
+import {tecnicaChocable,reaccionDefensiva,clasificarReaccionVerbe} from '../scripts/verbe-clash.js';
 import {MockActor,MockItem,resetEnvironment} from './helpers/foundry.mjs';
 import * as V from '../scripts/verbe.js';
 const D=readCatalog();
@@ -300,4 +300,30 @@ test('3.92.71: auditoría de cobertura de reacciones del catálogo', () => {
   assert.equal(individuales.length + situacionales.length, reacciones.length,
     'toda reacción debe ser defensiva individual o quedar clasificada como situacional');
   assert.ok(areas.length > 0, 'el catálogo debe tener reacciones que respondan a efectos de área');
+});
+
+test('3.92.71: cada reacción se clasifica por su disparador real y no por sus límites', () => {
+  const tec = id => {
+    const t = D.tecnicas.find(x => x.id === id);
+    assert.ok(t, 'falta ' + id);
+    return t;
+  };
+  // Las guardias contra un ataque no se muestran ante cualquier área por mencionar la palabra «área» en sus límites.
+  assert.equal(reaccionDefensiva(tec('forma-sustitucion')), true);
+  assert.equal(reaccionDefensiva(tec('forma-sustitucion'), { area: true }), false);
+  assert.equal(reaccionDefensiva(tec('tierra-escudo'), { area: true }), false);
+  assert.equal(reaccionDefensiva(tec('agua-cortina'), { area: true }), true);
+  assert.equal(reaccionDefensiva(tec('cuerpo-aguantar'), { area: true }), true);
+  assert.equal(reaccionDefensiva(tec('sangre-vhaeros-endurecer'), { area: true }), true);
+
+  // Las respuestas posteriores a una salvación no se piden antes de tirar.
+  assert.equal(reaccionDefensiva(tec('velo-devolver')), false);
+  assert.equal(reaccionDefensiva(tec('velo-devolver'), { fase: 'postSave', tecnica: true }), true);
+  assert.equal(reaccionDefensiva(tec('mirada-ahnkree-devolver'), { fase: 'postSave', tecnica: true }), true);
+  assert.equal(reaccionDefensiva(tec('mirada-ahnkree-devolver'), { fase: 'postSave', tecnica: true, area: true }), false);
+
+  // Observar o intervenir por un aliado son disparadores distintos de defender al objetivo atacado.
+  assert.equal(reaccionDefensiva(tec('rastro-anticipar')), false);
+  assert.equal(clasificarReaccionVerbe(tec('rastro-anticipar')).observador, true);
+  assert.equal(clasificarReaccionVerbe(tec('sangre-bastio-puesto')).aliado, true);
 });
