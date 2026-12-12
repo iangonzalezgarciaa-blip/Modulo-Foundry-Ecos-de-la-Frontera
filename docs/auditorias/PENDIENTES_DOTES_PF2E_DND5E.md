@@ -264,3 +264,8 @@ La etapa 16 amplía la integración social, pero no declara terminada la revisi�
 - Ambas dotes tienen documentos Foundry originales y pruebas sobre categoría, nivel, requisitos, frecuencia, coste y límites. La resolución sigue siendo manual para el DM; no se añaden acciones automáticas ni cambios permanentes de ficha.
 
 La incorporación de estas dos ideas no certifica el inventario completo. Las 6.469 entradas fuente siguen siendo un universo de investigación; se adaptan solo ideas con equivalencia razonable en D&D 5e y sin duplicar beneficios ya presentes.
+
+
+## Informe general de lectura · 3.92.85
+
+La auditoría textual general regenerada para la base 3.92.85 está archivada en `docs/AUDITORIA_TEXTUAL_3.92.85.md`. Ese informe cubre el módulo completo (técnicas, reliquias, herramientas y dotes), por lo que no equivale a la certificación individual de los 6.469 feats fuente PF2e. Para las conversiones de dotes normales, el registro detallado sigue siendo este plan y `docs/auditorias/FEATS_DND5E_ORIGINALES.md`; cada nuevo diseño se añade solo después de comprobar requisitos, selección, límites y pruebas D&D.
