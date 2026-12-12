@@ -40,11 +40,21 @@ test('3.81 · el menú usa la actividad nativa y su consumo de munición, sin de
   assert.equal(await usarActividadMenu(actor, "arma", "ausente"), undefined);
 });
 
-test('3.81 · las cabeceras de hojas minimizadas ocultan solo botones añadidos por Ecos', async () => {
+test('3.92.69 · las hojas minimizadas ocultan controles de Ecos y dejan visibles los controles nativos', async () => {
   const { readFile } = await import('node:fs/promises');
   const css = await readFile(new URL('../styles/ecos.css', import.meta.url), 'utf8');
-  assert.match(css, /\.window-app\.minimized \.window-header \.ecos-ae-boton/);
-  assert.match(css, /\.window-app\.minimized \.window-header \.ecos-estilo-boton/);
+  assert.match(css, /\.window-app\.minimized \.window-header :is\(button, a, \[role="button"\]\)\[class\*="ecos-"\]/);
+  assert.match(css, /\.application\.minimized \.window-header/);
+  assert.match(css, /\.minimized \.window-header :is\(button, a, \[role="button"\]\)\[class\*="ecos-"\]/);
+  assert.match(css, /display:\s*none\s*!important/);
+  assert.doesNotMatch(css, /\.minimized \.window-header\s*\{[^}]*display:\s*none/i,
+    'no oculta la cabecera completa: el doble clic de Foundry sigue disponible');
+  assert.match(css, /\.dnd5e2\.sheet\.actor\.ecos-hoja \.window-header \{[^}]*z-index:\s*60/s);
+  assert.match(css, /\.dnd5e2\.sheet\.actor\.ecos-hoja \.window-header::before/);
+  for (const theme of ['shinobi', 'carmesi', 'chakra', 'arena', 'niebla', 'flor']) {
+    assert.match(css, new RegExp('ecos-hoja-' + theme));
+    assert.match(css, new RegExp('ecos-muestra-' + theme));
+  }
   assert.match(css, /ef-gato-cara-burlona/);
   assert.match(css, /ef-gato-cara-temerosa/);
 });
