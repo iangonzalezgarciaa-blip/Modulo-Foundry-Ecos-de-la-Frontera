@@ -14,9 +14,10 @@ export function rotuloLinaje(l, { dm = false } = {}) {
   const alias = l.alias ?? l.nombre ?? "Linaje";
   if (!dm) return alias;
   const aliasPlano = String(alias).toLocaleLowerCase();
-  const real = l.real && l.real !== alias && !aliasPlano.includes(String(l.real).toLocaleLowerCase()) ? l.real : null;
-  const referencia = l.referenciaDM ? "Referencia: " + l.referenciaDM : null;
-  return [alias, real, referencia].filter(Boolean).join(" · ");
+  const referencia = l.referenciaDM
+    ?? (l.real && l.real !== alias && !aliasPlano.includes(String(l.real).toLocaleLowerCase()) ? l.real : null);
+  // La equivalencia externa se conserva solo en la etiqueta DM y siempre entre paréntesis.
+  return referencia ? alias + " (" + referencia + ")" : alias;
 }
 
 
@@ -71,7 +72,7 @@ export function descripcionBreveLinaje(l, D) {
   const id = typeof l.id === 'string' && l.id.trim() ? l.id : null;
   const h = D?.herencias?.find(x => (herencia && x?.nombre === herencia) || (id && x?.sangre === id) || (herencia && x?.sangre === herencia));
   const panteon = id ? D?.panteon?.find(x => x?.id === id) : null;
-  const fuente = [h?.rasgo, typeof l.rasgo === "string" ? l.rasgo : null, panteon?.texto]
+  const fuente = [typeof l.rasgo === "string" ? l.rasgo : null, typeof l.loreDivino === "string" ? l.loreDivino : null, h?.rasgo, panteon?.texto]
     .find(x => typeof x === "string" && x.trim());
   if (fuente) {
     const texto = fuente.replace(/<[^>]*>/g, " ").replace(/&nbsp;/gi, " ").replace(/\s+/g, " ").trim();
@@ -117,9 +118,13 @@ export async function ventanaLinaje(id, { D, resumen = "", pasos = [], actor = n
   const previa = foundry.applications.instances?.get?.("ecos-linaje-diario");
   if (previa) await previa.close({ animate: false });
   const titulo = rotuloLinaje(l, { dm: true });
+  const loreDivino = typeof l.loreDivino === "string" && l.loreDivino.trim()
+    ? `<section class="ecos-lore-linaje"><p><b>Vínculo divino:</b> ${esc(l.vinculoDivino?.deidad ?? l.deidadNombre ?? "Panteón")} (${esc(l.vinculoDivino?.tipo ?? "herencia")}).</p><p><b>Relato de la sangre:</b> ${esc(l.loreDivino)}</p></section>`
+    : "";
   const html = `<div class="ecos-linaje-diario">
     ${actor ? `<p class="ecos-nota">Para <b>${esc(actor.name)}</b>.</p>` : ""}
     ${resumen}
+    ${l.loreDivino ? loreDivino : ""}
     ${ojos.length ? `<p><b>Ojo de esta sangre:</b> ${ojos.map(esc).join(", ")}.</p>` : ""}
     ${pasos.length ? `<details open><summary>Cómo dárselo</summary><ol>${pasos.map(x => `<li>${x}</li>`).join("")}</ol></details>` : ""}
     <p>${pagina ? `Su diario: <b>${esc(pagina.parent?.name)} · ${esc(pagina.name)}</b>. Cuenta el dios, cómo llegó a la sangre y todo lo que le dejó a su línea.`
