@@ -6330,7 +6330,10 @@ async function resolverReaccionVerbeFase(actor, info) {
   const trabajo = colaEnfrentamientos.then(async () => {
     const opciones = defensasDisponibles(actor, info);
     if (!opciones.length) return null;
-    return preguntarDefensa(actor, info);
+    const eleccion = await preguntarDefensa(actor, info);
+    if (!eleccion) return null;
+    const id = String(eleccion).split("|")[0];
+    return { id, nombre: tecnicaPorId(id, actor)?.n ?? itemsDe(actor, id)[0]?.name ?? id, eleccion };
   });
   colaEnfrentamientos = trabajo.catch(err => console.error(`${MOD} | reacción de fase posterior`, err));
   return trabajo;
