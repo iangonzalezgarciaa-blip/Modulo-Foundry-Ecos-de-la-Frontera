@@ -277,3 +277,19 @@ El catálogo alcanza **78 feats originales D&D 5e**. Se incorpora **Mimetismo de
 - **Límites:** debes seguir fuera de la línea de visión de todos los enemigos, realizar la prueba normal de Destreza (Sigilo) CD 15 y aplicar las reglas normales para que te encuentren. No concede ocultación automática, no permite esconderte de quien te ve claramente y no crea invisibilidad mágica.
 
 La dote amplía de forma concreta las condiciones ambientales que permiten intentar Esconderse; no sustituye la habilidad, la prueba ni las consecuencias normales de ser descubierto. Se diferencia de **Huellas ocultas**, que dificulta seguir el rastro del grupo, y de **Paso de incógnito**, que permite una sustitución social en una multitud con un disfraz preparado.
+
+
+## Etapa 16 · persuasión mediante una mentira relevante
+
+El catálogo alcanza **79 feats originales D&D 5e**. Se incorpora **Mentira cautivadora**, una dote de habilidad de nivel 1:
+
+- **Requisitos:** Carisma 13 y competencia en Engaño.
+- **Desencadenante:** una acción de campaña **Influir** contra un NPC que entiende al personaje, usando Engaño y superando la CD correspondiente a la actitud.
+- **Efecto posible:** el DM puede mejorar un paso la actitud del objetivo (Hostil → Indiferente o Indiferente → Amistoso), si la mentira aporta información relevante, resulta creíble según la personalidad/intereses del NPC y no contradice claramente sus valores.
+- **Límites:** una vez por NPC hasta el próximo Descanso Largo del personaje; no se activa con mentiras triviales, pruebas de Engaño fuera de Influir ni objetivos que no entienden al personaje. No obliga a aceptar una petición contraria a los intereses del NPC.
+
+### Integración con Influir
+
+Tras un éxito de Engaño, el mensaje que reciben los DM puede mostrar el botón **Mentira cautivadora · mejorar actitud un paso**. El jugador no puede activarlo. El DM decide si la mentira fue relevante y creíble; al confirmar, el módulo cambia la actitud mediante el control existente, registra el NPC en la ficha del personaje y bloquea nuevos usos contra ese mismo NPC hasta un Descanso Largo. Si falla el guardado del cambio de actitud, el registro de uso se revierte.
+
+La dote modifica la reacción social posible después de una Influencia exitosa; no altera la tirada, no crea éxito automático y no introduce control mental.
