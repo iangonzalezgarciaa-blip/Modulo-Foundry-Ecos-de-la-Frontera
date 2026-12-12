@@ -96,3 +96,29 @@ test('Impresión colectiva se recupera solo con Descanso Largo y con permisos de
   assert.equal(await R.restablecerImpresionColectivaEnDescanso(actor, { longRest: true }, {}, { isGM: true }), true,
     'el DM puede limpiar el uso al resolver el Descanso Largo');
 });
+
+
+test('Mentira cautivadora recupera sus objetivos solo al completar un Descanso Largo', async () => {
+  const cambios = [];
+  const actor = {
+    isOwner: true,
+    flags: { 'ecos-frontera': { mentiraCautivadoraUsados: ['guardia-1', 'mercader-2'] } },
+    getFlag(mod, key) { return this.flags?.[mod]?.[key]; },
+    async unsetFlag(mod, key) {
+      cambios.push([mod, key]);
+      delete this.flags[mod][key];
+    }
+  };
+  assert.equal(await R.restablecerMentiraCautivadoraEnDescanso(actor, { type: 'short' }, {}, { isGM: false }), false);
+  assert.deepEqual(actor.getFlag('ecos-frontera', 'mentiraCautivadoraUsados'), ['guardia-1', 'mercader-2']);
+  assert.equal(await R.restablecerMentiraCautivadoraEnDescanso(actor, { type: 'long' }, {}, { isGM: false }), true);
+  assert.equal(actor.getFlag('ecos-frontera', 'mentiraCautivadoraUsados'), undefined);
+  assert.deepEqual(cambios, [['ecos-frontera', 'mentiraCautivadoraUsados']]);
+
+  actor.flags['ecos-frontera'].mentiraCautivadoraUsados = ['guardia-1'];
+  actor.isOwner = false;
+  assert.equal(await R.restablecerMentiraCautivadoraEnDescanso(actor, { longRest: true }, {}, { isGM: false }), false);
+  assert.deepEqual(actor.getFlag('ecos-frontera', 'mentiraCautivadoraUsados'), ['guardia-1']);
+  assert.equal(await R.restablecerMentiraCautivadoraEnDescanso(actor, { longRest: true }, {}, { isGM: true }), true,
+    'el DM también puede limpiar el registro de uso tras el Descanso Largo');
+});
