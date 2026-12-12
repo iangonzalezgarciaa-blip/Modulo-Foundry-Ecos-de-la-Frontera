@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 8,
+  "version": 9,
   "sistema": "dnd5e",
   "titulo": "Dotes originales para D&D 5.ª edición",
-  "etapa": 8,
+  "etapa": 9,
   "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego.",
   "dotes": [
     {
@@ -4347,6 +4347,80 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "examen-forense",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "paso-de-incognito",
+      "nombre": "Paso de incógnito",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "dec",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "cha": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Carisma 13, Pericia en Engaño y la dote Disfraz de reserva.",
+      "prerrequisitosDotes": [
+        "disfraz-de-reserva"
+      ],
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "sustitucion-de-habilidad",
+        "habilidad": "dec",
+        "sustituye": "dex-ste",
+        "ambito": "desplazamiento-discreto-en-zona-poblada-con-identidad-preparada",
+        "condiciones": [
+          "llevar puesto el disfraz de reserva preparado",
+          "actuar de forma coherente con la identidad asumida",
+          "moverse en una zona poblada donde ese papel no resulte inusual"
+        ],
+        "exclusiones": [
+          "observador que inspecciona directamente",
+          "zona sin multitud o cobertura social plausible",
+          "acceso restringido o controlado",
+          "acciones que contradigan claramente el papel asumido"
+        ]
+      },
+      "descripcion": "<p>Sabes mezclarte con quienes te rodean cuando tu identidad preparada encaja en el lugar. Mientras lleves puesto el disfraz de reserva de Disfraz de reserva y actúes de forma coherente con ese papel, puedes hacer una prueba de Carisma (Engaño) en lugar de Destreza (Sigilo) para desplazarte discretamente entre una multitud o por una zona poblada donde alguien con esa identidad no resulte inusual.</p><p>Esta sustitución solo sirve para pasar desapercibido como alguien que parece pertenecer al lugar. No te vuelve invisible ni oculto, no permite cruzar zonas restringidas, no engaña a una criatura que te inspeccione directamente y no sustituye Sigilo cuando intentas evitar físicamente la mirada de un guardia, patrulla u observador alerta. Si actúas de forma incompatible con tu identidad, el DM puede negar el beneficio.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000072",
+        "name": "Paso de incógnito",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Sabes mezclarte con quienes te rodean cuando tu identidad preparada encaja en el lugar. Mientras lleves puesto el disfraz de reserva de Disfraz de reserva y actúes de forma coherente con ese papel, puedes hacer una prueba de Carisma (Engaño) en lugar de Destreza (Sigilo) para desplazarte discretamente entre una multitud o por una zona poblada donde alguien con esa identidad no resulte inusual.</p><p>Esta sustitución solo sirve para pasar desapercibido como alguien que parece pertenecer al lugar. No te vuelve invisible ni oculto, no permite cruzar zonas restringidas, no engaña a una criatura que te inspeccione directamente y no sustituye Sigilo cuando intentas evitar físicamente la mirada de un guardia, patrulla u observador alerta. Si actúas de forma incompatible con tu identidad, el DM puede negar el beneficio.</p>"
+          },
+          "requirements": "Carisma 13, Pericia en Engaño y la dote Disfraz de reserva.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "paso-de-incognito",
               "version": 1
             }
           }
