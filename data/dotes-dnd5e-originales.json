@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 9,
+  "version": 10,
   "sistema": "dnd5e",
   "titulo": "Dotes originales para D&D 5.ª edición",
-  "etapa": 9,
+  "etapa": 10,
   "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego.",
   "dotes": [
     {
@@ -4421,6 +4421,80 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "paso-de-incognito",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "voz-serena",
+      "nombre": "Voz serena",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "per",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "cha": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Carisma 13 y competencia en Persuasión.",
+      "accion": {
+        "tipo": "action",
+        "duracion": "una Acción",
+        "frecuencia": "una vez por Descanso Largo"
+      },
+      "regla": {
+        "tipo": "apoyo-contra-miedo",
+        "accion": "action",
+        "alcancePies": 10,
+        "objetivos": "hasta tu bonificador de competencia",
+        "requiere": [
+          "estar Asustado",
+          "poder oírte"
+        ],
+        "beneficio": "ventaja en la siguiente salvación que realice en el siguiente minuto para terminar el efecto específico que impone Asustado, si el efecto permite repetirla",
+        "frecuencia": "una vez por Descanso Largo",
+        "limites": [
+          "no elimina Asustado",
+          "no concede una salvación inmediata",
+          "no funciona si el efecto no permite repetir la salvación",
+          "la ventaja se consume en esa tirada"
+        ]
+      },
+      "descripcion": "<p>Has aprendido a transmitir calma y determinación cuando tus compañeros están bajo amenaza. Como una Acción, puedes hablar con firmeza y elegir hasta un número de aliados igual a tu bonificador de competencia que estén a 10 pies o menos y puedan oírte. Los objetivos deben estar Asustados.</p><p>Cada objetivo obtiene ventaja en la siguiente tirada de salvación que realice durante el próximo minuto para terminar el efecto específico que le impone la condición Asustado, siempre que ese efecto permita repetir la salvación. La ventaja se consume en esa tirada, tenga éxito o no.</p><p>Esta dote no elimina Asustado, no concede una salvación inmediata y no funciona si el efecto no permite otra salvación para terminar la condición. No se acumula con otra fuente de ventaja. Puedes usar esta dote una vez por Descanso Largo.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000073",
+        "name": "Voz serena",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a transmitir calma y determinación cuando tus compañeros están bajo amenaza. Como una Acción, puedes hablar con firmeza y elegir hasta un número de aliados igual a tu bonificador de competencia que estén a 10 pies o menos y puedan oírte. Los objetivos deben estar Asustados.</p><p>Cada objetivo obtiene ventaja en la siguiente tirada de salvación que realice durante el próximo minuto para terminar el efecto específico que le impone la condición Asustado, siempre que ese efecto permita repetir la salvación. La ventaja se consume en esa tirada, tenga éxito o no.</p><p>Esta dote no elimina Asustado, no concede una salvación inmediata y no funciona si el efecto no permite otra salvación para terminar la condición. No se acumula con otra fuente de ventaja. Puedes usar esta dote una vez por Descanso Largo.</p>"
+          },
+          "requirements": "Carisma 13 y competencia en Persuasión.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "voz-serena",
               "version": 1
             }
           }
