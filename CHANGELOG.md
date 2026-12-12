@@ -1,3 +1,6 @@
+## 3.92.61 — 2026-12-12
+
+- Actualización automática de Ecos desde main (ede91d1): fix(dotes): restaurar opciones en huecos sin feats de clase/especie. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.60 — 2026-12-12
 
 - Actualización automática de Ecos desde main (1051e85): feat(clones): progresión segura y recursos compartidos. Consulta los commits incluidos para el detalle de los cambios.
