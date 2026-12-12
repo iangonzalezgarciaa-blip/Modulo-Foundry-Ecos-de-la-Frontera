@@ -61,6 +61,8 @@ test('3.92.69 · las hojas minimizadas ocultan controles de Ecos y dejan visible
   assert.match(css, /ef-burla-fallo/);
   assert.match(css, /@keyframes ef-kunai-acierto/);
   assert.match(css, /@keyframes ef-kunai-fallo/);
+  assert.match(css, /#ecos-festejo \.ef-burla-caja\.ef-burla-acierto \.ef-kunai/);
+  assert.match(css, /#ecos-festejo \.ef-burla-caja\.ef-burla-fallo \.ef-kunai/);
 });
 
 test('3.81 · la munición solo se repara si el descuento nativo no ocurrió', async () => {
