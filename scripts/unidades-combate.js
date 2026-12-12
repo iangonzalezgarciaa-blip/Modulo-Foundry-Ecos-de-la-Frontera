@@ -254,7 +254,7 @@ function dibujarMarcaLider(token) {
       token.ecosMarcaLider = contenedor;
       token.addChild(contenedor);
     }
-    const diametro = Math.max(18, Math.min(26, (Number(token.w) || 80) * 0.27));
+    const diametro = Math.max(12, Math.min(18, (Number(token.w) || 80) * 0.19));
     const geometria = String(diametro);
     if (token.ecosMarcaLiderGeometria !== geometria) {
       const radio = diametro / 2;
@@ -271,9 +271,9 @@ function dibujarMarcaLider(token) {
           .stroke({ color: 0xd6b45f, width: 1.5 });
       }
       const corona = token.ecosMarcaLiderTexto;
-      corona.style.fontSize = Math.max(12, Math.round(diametro * 0.68));
+      corona.style.fontSize = Math.max(9, Math.round(diametro * 0.66));
       corona.position.set(0, -1);
-      contenedor.position.set(radio + 2, radio + 2);
+      contenedor.position.set(radio + 1, radio + 1);
       token.ecosMarcaLiderGeometria = geometria;
     }
     contenedor.visible = true;
