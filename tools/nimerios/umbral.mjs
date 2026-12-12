@@ -17,7 +17,6 @@ export const tecnicasUmbral = [
     texto: 'Como acción adicional, marcas un espacio desocupado que veas a 9 m o menos. Durante 1 minuto reconoces ese punto como una salida preparada. Una vez antes de que termine la técnica, puedes gastar 3 m de tu movimiento para cruzar hasta ese espacio, siempre que siga libre y dentro de 9 m.',
     limite: 'Solo puedes mantener una Ancla de salida. No transporta a otras criaturas u objetos, no atraviesa barreras que bloqueen el espacio y no permite aparecer dentro de una criatura, objeto o zona que no puedas ocupar.',
     manual: 'Al crearla, el jugador señala un espacio desocupado y el DM registra el punto durante 1 minuto; no se mueve el token al marcar. Al consumirla, el DM valida que siga libre y dentro de 9 m, descuenta 3 m de movimiento y mueve el token sin provocar ataques de oportunidad.',
-    manual: 'El jugador señala el espacio y el DM registra la marca y su duración. Al consumirla, mueve el token al espacio libre; el desplazamiento no provoca ataques de oportunidad.'
   },
   {
     id: 'umbral-pua-entre-pliegues', nombre: 'Púa entre pliegues', rama: 'umbral', g: 3, t: 'A',
