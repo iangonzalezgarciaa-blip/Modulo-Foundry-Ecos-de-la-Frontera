@@ -6296,10 +6296,16 @@ async function resolverAtaqueEscuadra({ activity, roll = null, token = null, tar
     castData: { castLevel: activity.item.system?.level },
     setAttackRoll: async nuevo => { wf.attackRoll = nuevo; }
   };
-  await enfrentamientoAutomatico(wf);
+  try {
+    await enfrentamientoAutomatico(wf);
+  } catch (err) {
+    await limpiarDefensas(wf).catch(() => null);
+    throw err;
+  }
   return {
     ok: true, roll: wf.attackRoll, targets: [...wf.targets],
-    excluded: [...(wf.ecosExcluidos ?? [])], substitutions: [...(wf.ecosSustituidos ?? [])]
+    excluded: [...(wf.ecosExcluidos ?? [])], substitutions: [...(wf.ecosSustituidos ?? [])],
+    limpiar: () => limpiarDefensas(wf)
   };
 }
 
