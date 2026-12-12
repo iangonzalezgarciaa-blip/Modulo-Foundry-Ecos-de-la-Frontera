@@ -144,3 +144,13 @@ Estas dos entradas se almacenan como feats originales D&D y no llevan al documen
 - La regla no concede velocidad de nado ni modifica el movimiento, la respiración, la capacidad de hablar bajo el agua o las tiradas de ataque a distancia. Tampoco afecta a ataques cuerpo a cuerpo sin arma.
 - En D&D 2024, los ataques cuerpo a cuerpo con armas perforantes ya están exentos de la desventaja indicada para criaturas sin velocidad de nado; esta dote no concede un beneficio adicional a esos ataques. Si la mesa usa otra versión, se aplica solo a las armas contundentes o cortantes que esa versión normalmente penalice.
 - El rasgo «Off-Guard» de la fuente no se importa: D&D no usa ese estado de PF2e y no se traduce en una reducción de CA inventada.
+
+
+## Rastros del entorno · lectura de señales de fauna
+
+- Dote D&D original de habilidad, nivel 1; exige Sabiduría 13 y competencia en Supervivencia.
+- Tras 10 minutos de inspección de un área natural de hasta 300 pies, permite una prueba de Sabiduría (Supervivencia) CD 13.
+- Con éxito, el DM comunica si hay señales observables de paso, alimentación, refugio o anidación de criaturas durante las últimas 24 horas. Cuando los indicios alcanzan, comunica solo una categoría amplia y la dirección general de la actividad más marcada.
+- No revela número, especie o identidad exacta, posición actual ni intención, y no confirma que la criatura siga en el lugar. Solo una inspección por área durante 24 horas.
+- No duplica Rastreador persistente (seguimiento de una huella o rastro concreto) ni Lector de fauna (interpretación de una bestia que se observa). El nuevo feat inspecciona el área y depende de señales visibles.
+- La resolución es manual mediante una prueba D&D; no se añade un escáner de tokens o una revelación automática en Foundry.
