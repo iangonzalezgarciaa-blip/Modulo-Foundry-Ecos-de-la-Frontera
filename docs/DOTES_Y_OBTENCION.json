@@ -1,5 +1,5 @@
 {
-  "tecnicas": 987,
+  "tecnicas": 992,
   "dotes": 510,
   "nuevas": 64,
   "dotesDetalle": [
@@ -5753,7 +5753,7 @@
         ],
         "fuerzaMin": "debil"
       },
-      "automatizacion": "Automática: el módulo la aplica sola en tu hoja, en tus tiradas o al usar tus técnicas; no tienes que hacer nada."
+      "automatizacion": "En la mesa: el módulo no lo puede ver solo. Cuando se cumpla lo que dice, avísale al DM y él lo aplica."
     },
     {
       "id": "legado-vhaeros-1-2",
