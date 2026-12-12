@@ -15,8 +15,8 @@
 - Genkai: 32
 - Tōta: 1
 - Mōra documentadas por separado: 9 (no se cuentan como linajes Genkai)
-- Enlaces revisados: 125
-- IDs de técnicas únicos: 112
+- Enlaces revisados: 130
+- IDs de técnicas únicos: 117
 
 ## Técnicas por entrada
 
@@ -24,6 +24,11 @@
 
 Linaje: `kg-futton` · procedencia: manga/anime · naturaleza fuente: fuego + agua
 
+- **Niebla de ebullición** (`kg-futton-niebla`) — grado 3; aprender: 3 Trazos; uso base: 5 Verbe; activación: action; alcance: 18 m; duración: 1 round; usos: sin límite nativo declarado.
+  - Acceso/desbloqueo: Sangre: Ebullición (Futton); Combinación: Vapor (fuego + agua)
+  - Efecto y resolución: Exhalas una nube cáustica en una esfera de 6 m; las criaturas expuestas realizan una salvación de Constitución o reciben daño ácido. Límites: La niebla afecta también a aliados expuestos. El DM determina cómo la disipa el viento; no derrite cualquier material sin una tirada. Ablanda: si falla la salvación, deja Grieta (−2 a todas sus salvaciones durante 1 minuto; hasta 3 se acumulan).
+  - Activity(s) dnd5e: save, 6d6 acid, salvación con, 1 efecto(s); ActiveEffects: Grieta: ecosGrieta: system.bonuses.abilities.save=-2.
+  - Resolución de DM/manual: Ataque/salvación y dados nativos; confirma los estados en los objetivos. Repeticiones de salvación, empujes y condiciones del terreno se resuelven con el DM..
 - **Presión hirviente** (`kg-futton-presion`) — grado 4; aprender: 4 Trazos; uso base: 6 Verbe; activación: bonus; alcance: self; duración: 1 round; usos: sin límite nativo declarado.
   - Acceso/desbloqueo: Sangre: Ebullición (Futton); Combinación: Vapor (fuego + agua)
   - Efecto y resolución: Aumentas durante un asalto la presión del vapor que envuelve tu cuerpo; ganas velocidad y tus impactos cuerpo a cuerpo suman 1d6 de fuego. Límites: Una forma de refuerzo; no concede acciones adicionales ni aumenta el número de ataques.
@@ -194,6 +199,11 @@ Linaje: `carmesi` · procedencia: novela/anime
 
 Linaje: `kg-kokugan` · procedencia: manga/anime Boruto
 
+- **Sukunahikona · reducción** (`kg-kokugan-encoger`) — grado 6; aprender: 6 Trazos; uso base: 9 Verbe; activación: action; alcance: 1.5 m; duración: 1 minute; usos: sin límite nativo declarado.
+  - Acceso/desbloqueo: Ojo: kokugan etapa 1
+  - Efecto y resolución: Reduces un objeto no vivo que puedas tocar hasta un tamaño diminuto y lo recuperas al volver a ampliarlo. Límites: No reduce seres vivos ni criaturas. El tamaño y la masa deben ser razonables; el DM decide si el objeto cabe en el espacio de almacenamiento.
+  - Activity(s) dnd5e: utility; ActiveEffects: Sin ActiveEffects.
+  - Resolución de DM/manual: El DM decide si el objeto puede reducirse, su masa límite y dónde se guarda. No afecta criaturas, seres vivos ni equipo que otra criatura lleve puesto..
 - **Abrir el Kokugan** (`kg-kokugan-abrir`) — grado 0; aprender: 1 Trazos; uso base: 0 Verbe; activación: bonus; alcance: self; duración: 1 minute; usos: sin límite nativo declarado.
   - Acceso/desbloqueo: Ojo: kokugan etapa 1; Incluida al despertar
   - Efecto y resolución: Despiertas el Kokugan durante un minuto y reconoces el espacio que puede afectar Sukunahikona. Límites: Abrirlo no concede Sukunahikona ni Daikokuten automáticamente; ambas facultades requieren aprendizaje y sus propios hitos.
@@ -494,6 +504,11 @@ Linaje: `calorseco` · procedencia: manga/anime
 
 Linaje: `kg-senrigan` · procedencia: manga Boruto
 
+- **Vigilia a distancia** (`kg-senrigan-presente`) — grado 4; aprender: 4 Trazos; uso base: 6 Verbe; activación: action; alcance: 18 m; duración: 1 minute; usos: sin límite nativo declarado.
+  - Acceso/desbloqueo: Ojo: senrigan etapa 1
+  - Efecto y resolución: Observas durante un minuto un lugar o suceso presente que conozcas por una referencia válida. Límites: No permite actuar, hablar, atacar ni escuchar más allá de lo que realmente se percibe. Barreras y ocultación especial pueden impedir la visión.
+  - Activity(s) dnd5e: utility; ActiveEffects: Sin ActiveEffects.
+  - Resolución de DM/manual: El DM describe únicamente lo que el personaje podría percibir desde el punto observado. La visión no concede interacción, habla, ataques ni escucha más allá de lo que realmente llegue al lugar..
 - **Abrir el Senrigan** (`kg-senrigan-abrir`) — grado 0; aprender: 1 Trazos; uso base: 0 Verbe; activación: bonus; alcance: self; duración: 1 minute; usos: sin límite nativo declarado.
   - Acceso/desbloqueo: Ojo: senrigan etapa 1; Incluida al despertar
   - Efecto y resolución: Despiertas el Senrigan durante un minuto y preparas la percepción remota de escenas. Límites: La apertura no revela escenas por sí sola. La observación presente y la lectura del pasado se aprenden como facultades independientes.
@@ -589,6 +604,11 @@ Linaje: `aster` · procedencia: manga/anime
 
 Linaje: `kg-kaguya` · procedencia: manga/anime
 
+- **Lluvia de astillas óseas** (`kg-kaguya-astillas`) — grado 2; aprender: 2 Trazos; uso base: 3 Verbe; activación: action; alcance: 18 m; duración: inst; usos: sin límite nativo declarado.
+  - Acceso/desbloqueo: Sangre: Shikotsumyaku
+  - Efecto y resolución: Extraes y disparas astillas del esqueleto contra un objetivo visible a 18 m. Límites: La extracción no daña al usuario ni fabrica huesos externos permanentes. La técnica no concede ataques adicionales. Ablanda: si impacta, deja Brecha (−2 a la CA durante 1 minuto; hasta 3 se acumulan).
+  - Activity(s) dnd5e: attack, 2d10 piercing, 1 efecto(s); ActiveEffects: Brecha: ecosBrecha: system.attributes.ac.bonus=-2.
+  - Resolución de DM/manual: Ataque/salvación y dados nativos; confirma los estados en los objetivos. Repeticiones de salvación, empujes y condiciones del terreno se resuelven con el DM..
 - **Danza del sauce óseo** (`sangre-varro-sauce`) — grado 3; aprender: 3 Trazos; uso base: 5 Verbe; activación: action; alcance: 1.5 m; duración: inst; usos: sin límite nativo declarado.
   - Acceso/desbloqueo: Sangre: Hueso vivo / Shikotsumyaku
   - Efecto y resolución: Huesos surgidos de articulaciones trazan una danza perforante contra un enemigo al alcance.
@@ -669,6 +689,11 @@ Linaje: `kg-swift` · procedencia: película
 
 Linaje: `ikkra` · procedencia: película/anime · etapa ocular heredada
 
+- **Manto de Verbe celestial** (`kg-tensigan-capa`) — grado 9; aprender: 9 Trazos; uso base: 13 Verbe; activación: bonus; alcance: self; duración: 1 minute; usos: sin límite nativo declarado.
+  - Acceso/desbloqueo: Ojo: ikkra etapa 4; Hito DM: tensigan-despertar
+  - Efecto y resolución: Una forma de Verbe avanzada envuelve tu cuerpo y permite volar a 18 m mientras dura el Despertar. Límites: El vuelo termina al finalizar el efecto. No concede otras técnicas ni una resurrección automática.
+  - Activity(s) dnd5e: utility; ActiveEffects: Manto de Verbe celestial: system.attributes.movement.fly=18.
+  - Resolución de DM/manual: Ataque/salvación y dados nativos; confirma los estados en los objetivos. Repeticiones de salvación, empujes y condiciones del terreno se resuelven con el DM..
 - **Orbes de la búsqueda** (`kg-tensigan-orbe`) — grado 7; aprender: 7 Trazos; uso base: 10 Verbe; activación: bonus; alcance: self; duración: 1 minute; usos: sin límite nativo declarado.
   - Acceso/desbloqueo: Ojo: ikkra etapa 4; Hito DM: tensigan-despertar
   - Efecto y resolución: Un conjunto de orbes de energía te rodea y puede protegerte mientras mantengas la concentración. Límites: Los orbes no añaden ataques ni reacciones automáticas; su uso ofensivo se resuelve mediante técnicas aprendidas.
