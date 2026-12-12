@@ -133,14 +133,14 @@ Estas dos entradas se almacenan como feats originales D&D y no llevan al documen
 - Requiere Destreza 13 y competencia en Trato con animales.
 - Una vez por turno, al montar una criatura dispuesta que sea al menos una categoría de tamaño mayor, tenga anatomía adecuada y esté a 5 pies o menos, o al desmontar de ella, el personaje gasta 5 pies de movimiento en lugar de la mitad de su velocidad.
 - El beneficio solo reduce el coste de movimiento. No elimina el requisito de montura dispuesta, no concede movimiento con velocidad 0 o sin movimiento restante y no modifica las acciones de una montura controlada ni la iniciativa de una montura independiente.
-- El original PF2e combina Montar y Comandar un animal y exige Dedicación caballerosa y rango experto en Naturaleza. D&D 2024 no usa esa misma acción universal de Comandar animal; por eso no se importa. La adaptación conserva las reglas nativas de monturas de D&D y crea una reducción de movimiento sencilla.
-- Es diferente de Montura serena, que ayuda a controlar una montura entrenada y refuerza sus salvaciones contra miedo no mágico.
-
-
-## Montaje veloz · rediseño de Quick Mount
-
-- Requiere Destreza 13 y competencia en Trato con animales.
-- Una vez por turno, al montar una criatura dispuesta que sea al menos una categoría de tamaño mayor, tenga anatomía adecuada y esté a 5 pies o menos, o al desmontar de ella, el personaje gasta 5 pies de movimiento en lugar de la mitad de su velocidad.
-- El beneficio solo reduce el coste de movimiento. No elimina el requisito de montura dispuesta, no concede movimiento con velocidad 0 o sin movimiento restante y no modifica las acciones de una montura controlada ni la iniciativa de una montura independiente.
 - El original PF2e combina Montar y Comandar a un animal y exige Dedicación caballerosa y rango experto en Naturaleza. D&D no usa esa misma acción universal de Comandar a un animal; por eso no se importa. La adaptación conserva las reglas nativas de monturas de D&D y crea una reducción de movimiento sencilla.
 - Es diferente de Montura serena, que ayuda a controlar una montura entrenada y refuerza sus salvaciones contra miedo no mágico.
+
+
+## Estilo de combate acuático · adaptación de Underwater Marauder
+
+- Requiere competencia en Atletismo.
+- Cuando estás bajo el agua y careces de velocidad de nado, no sufres la desventaja que las reglas de combate subacuático apliquen a las tiradas de ataque cuerpo a cuerpo con armas contundentes o cortantes.
+- La regla no concede velocidad de nado ni modifica el movimiento, la respiración, la capacidad de hablar bajo el agua o las tiradas de ataque a distancia. Tampoco afecta a ataques cuerpo a cuerpo sin arma.
+- En D&D 2024, los ataques cuerpo a cuerpo con armas perforantes ya están exentos de la desventaja indicada para criaturas sin velocidad de nado; esta dote no concede un beneficio adicional a esos ataques. Si la mesa usa otra versión, se aplica solo a las armas contundentes o cortantes que esa versión normalmente penalice.
+- El rasgo «Off-Guard» de la fuente no se importa: D&D no usa ese estado de PF2e y no se traduce en una reducción de CA inventada.

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 12,
+  "version": 13,
   "sistema": "dnd5e",
   "titulo": "Dotes originales para D&D 5.ª edición",
-  "etapa": 12,
+  "etapa": 13,
   "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego.",
   "dotes": [
     {
@@ -4635,6 +4635,70 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "montaje-veloz",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "estilo-de-combate-acuatico",
+      "nombre": "Estilo de combate acuático",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ath",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Competencia en Atletismo.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "combate-subacuatico",
+        "eliminaDesventaja": "tiradas-de-ataque-cuerpo-a-cuerpo-con-armas-contundentes-o-cortantes",
+        "condicion": "estar bajo el agua y carecer de velocidad de nado",
+        "noAfecta": [
+          "ataques a distancia",
+          "ataques cuerpo a cuerpo sin arma",
+          "movimiento",
+          "respiración",
+          "habla bajo el agua"
+        ]
+      },
+      "descripcion": "<p>Has aprendido a adaptar tus golpes al empuje y la resistencia del agua. Cuando no tengas velocidad de nado y estés bajo el agua, no sufres desventaja en las tiradas de ataque cuerpo a cuerpo con armas que inflijan daño contundente o cortante.</p><p>Esta dote no concede velocidad de nado ni modifica tu movimiento, respiración o capacidad para hablar bajo el agua. No afecta a ataques a distancia, a ataques cuerpo a cuerpo que no utilicen un arma ni a otras limitaciones del combate subacuático. Las armas perforantes ya evitan la desventaja indicada por las reglas normales.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000076",
+        "name": "Estilo de combate acuático",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a adaptar tus golpes al empuje y la resistencia del agua. Cuando no tengas velocidad de nado y estés bajo el agua, no sufres desventaja en las tiradas de ataque cuerpo a cuerpo con armas que inflijan daño contundente o cortante.</p><p>Esta dote no concede velocidad de nado ni modifica tu movimiento, respiración o capacidad para hablar bajo el agua. No afecta a ataques a distancia, a ataques cuerpo a cuerpo que no utilicen un arma ni a otras limitaciones del combate subacuático. Las armas perforantes ya evitan la desventaja indicada por las reglas normales.</p>"
+          },
+          "requirements": "Competencia en Atletismo.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "estilo-de-combate-acuatico",
               "version": 1
             }
           }

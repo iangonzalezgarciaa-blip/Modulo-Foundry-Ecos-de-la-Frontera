@@ -4,11 +4,11 @@ import fs from "node:fs";
 
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-originales.json", import.meta.url), "utf8"));
 
-test("el catálogo acumulado contiene 75 feats D&D y documentos Foundry sincronizados", () => {
+test("el catálogo acumulado contiene 76 feats D&D y documentos Foundry sincronizados", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 12);
-  assert.equal(catalog.etapa, 12);
-  assert.equal(catalog.dotes.length, 75);
+  assert.equal(catalog.version, 13);
+  assert.equal(catalog.etapa, 13);
+  assert.equal(catalog.dotes.length, 76);
   const ids = catalog.dotes.map(feat => feat.id);
   const foundryIds = catalog.dotes.map(feat => feat.item._id);
   assert.equal(new Set(ids).size, ids.length);
@@ -257,6 +257,26 @@ test("Montaje veloz reduce el coste de movimiento sin cambiar las reglas de cont
   assert.match(feat.descripcion, /5 pies de movimiento/i);
   assert.match(feat.descripcion, /una vez por turno/i);
   assert.match(feat.descripcion, /no cambia las reglas/i);
+  assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
+  assert.equal(feat.item.system.description.value, feat.descripcion);
+  assert.equal(feat.item.system.requirements, feat.requisitosTexto);
+});
+
+
+test("Estilo de combate acuático elimina solo la desventaja subacuática de armas contundentes o cortantes", () => {
+  const feat = catalog.dotes.find(item => item.id === "estilo-de-combate-acuatico");
+  assert.ok(feat);
+  assert.equal(feat.categoria, "skill");
+  assert.equal(feat.nivel, 1);
+  assert.deepEqual(feat.req.pericias, [{ skill: "ath", rango: 1 }]);
+  assert.equal(feat.accion.tipo, "passive");
+  assert.equal(feat.regla.condicion, "estar bajo el agua y carecer de velocidad de nado");
+  assert.ok(feat.regla.eliminaDesventaja.includes("contundentes-o-cortantes"));
+  assert.ok(feat.regla.noAfecta.includes("ataques a distancia"));
+  assert.ok(feat.regla.noAfecta.includes("movimiento"));
+  assert.match(feat.descripcion, /no sufres desventaja/i);
+  assert.match(feat.descripcion, /no concede velocidad de nado/i);
+  assert.match(feat.descripcion, /ataques a distancia/i);
   assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
   assert.equal(feat.item.system.description.value, feat.descripcion);
   assert.equal(feat.item.system.requirements, feat.requisitosTexto);
