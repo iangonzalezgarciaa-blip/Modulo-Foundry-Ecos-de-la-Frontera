@@ -1,3 +1,6 @@
+## 3.92.65 — 2026-12-12
+
+- Actualización automática de Ecos desde main (91180ff): feat(combate): separar la mirada y girar con Ctrl rueda. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.64 — 2026-12-12
 
 - Actualización automática de Ecos desde main (00bdc0d): fix(orientacion): sacar las marcas de TokenLayer5e. Consulta los commits incluidos para el detalle de los cambios.
