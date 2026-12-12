@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { contextoDe, evaluarDote } from "../scripts/dotes-nivel.js";
+import { HUECOS_DOTE, contextoDe, evaluarDote } from "../scripts/dotes-nivel.js";
 
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-originales.json", import.meta.url), "utf8"));
 const feat = catalog.dotes.find(item => item.id === "artista-virtuoso");
@@ -20,21 +20,22 @@ function actorBase(interpretacion = 2) {
   };
 }
 
-test("Artista virtuoso solo aparece en un hueco de habilidad de nivel 1 con Interpretación competente", () => {
+test("Artista virtuoso aparece en el primer hueco real de habilidad y exige Interpretación competente", () => {
   assert.ok(feat);
+  const hueco = HUECOS_DOTE.find(item => item.cat === "skill");
+  assert.deepEqual(hueco, { nivel: 7, cat: "skill" });
   const contexto = contextoDe(actorBase());
-  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 1 }, contexto).ok, true);
+  assert.equal(evaluarDote(feat, hueco, contexto).ok, true);
 
   const sinInterpretacion = contextoDe(actorBase(0));
-  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 1 }, sinInterpretacion).ok, false);
-
-  assert.equal(evaluarDote(feat, { cat: "general", nivel: 1 }, contexto).fuera, true);
+  assert.equal(evaluarDote(feat, hueco, sinInterpretacion).ok, false);
+  assert.equal(evaluarDote(feat, { cat: "general", nivel: 7 }, contexto).fuera, true);
 });
 
 test("Artista virtuoso conserva elección, frecuencia y límites D&D en el Item Foundry", () => {
-  assert.equal(catalog.version, 21);
-  assert.equal(catalog.etapa, 21);
-  assert.equal(catalog.dotes.length, 84);
+  assert.equal(catalog.version, 22);
+  assert.equal(catalog.etapa, 22);
+  assert.equal(catalog.dotes.length, 86);
   assert.equal(feat.categoria, "skill");
   assert.equal(feat.nivel, 1);
   assert.deepEqual(feat.req.pericias, [{ skill: "prf", rango: 1 }]);

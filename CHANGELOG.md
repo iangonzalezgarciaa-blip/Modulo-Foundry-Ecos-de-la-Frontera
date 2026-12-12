@@ -1,3 +1,9 @@
+## 3.92.90 — en preparación
+
+- **Conocedor del terreno:** dote de habilidad nivel 1, exige competencia en Supervivencia y permite elegir un terreno. Concede +1 a pruebas de Sabiduría (Supervivencia) cuando la tarea dependa directamente de ese entorno; no concede ventaja ni se extiende a otros terrenos.
+- **Instinto de desactivación:** dote de habilidad nivel 2, exige Pericia con herramientas de ladrón. Tras fallar un intento que activa directamente una trampa o mecanismo no mágico, permite elegir +2 a la CA contra el ataque inicial o +2 a la primera salvación del peligro.
+- Catálogo original D&D actualizado a versión 22 / etapa 22: 86 dotes. El selector valida los rangos reales de competencia de herramientas para requisitos de feats.
+
 ## 3.92.89 — en preparación
 
 - **Artista virtuoso:** nueva dote original D&D 5e de habilidad, nivel 1. Exige competencia en Interpretación y permite elegir una especialidad artística; una vez por Descanso Largo concede ventaja a una prueba de Carisma (Interpretación) claramente relacionada.

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 21,
+  "version": 22,
   "sistema": "dnd5e",
   "titulo": "Dotes originales para D&D 5.ª edición",
-  "etapa": 21,
+  "etapa": 22,
   "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego.",
   "dotes": [
     {
@@ -5302,6 +5302,138 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "artista-virtuoso",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "conocedor-del-terreno",
+      "nombre": "Conocedor del terreno",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "sur",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Competencia en Supervivencia.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "especialidad-supervivencia-terreno",
+        "eleccionAlObtener": [
+          "acuático",
+          "ártico",
+          "desierto",
+          "bosque",
+          "montaña",
+          "llanura",
+          "pantano",
+          "subterráneo"
+        ],
+        "prueba": "Sabiduría (Supervivencia)",
+        "bonificador": 1,
+        "beneficio": "+1 al resultado de una prueba de Supervivencia cuando la tarea dependa directamente del terreno elegido.",
+        "limite": "solo se aplica al terreno anotado y a tareas relevantes para Supervivencia; no concede ventaja ni modifica otras habilidades, tiradas de ataque o salvaciones"
+      },
+      "descripcion": "<p>Conoces los recursos, rutas y señales de un entorno concreto. Cuando obtienes esta dote, elige y anota uno de estos terrenos: acuático, ártico, desierto, bosque, montaña, llanura, pantano o subterráneo.</p><p>Cuando realizas una prueba de Sabiduría (Supervivencia) cuya tarea dependa directamente del terreno elegido —por ejemplo, orientarte, encontrar recursos o interpretar rastros— añade +1 al resultado. El DM determina cuándo el entorno influye de forma relevante.</p><p>Esta dote solo cubre el terreno anotado. No concede ventaja, no modifica otras habilidades ni salvaciones y no se aplica cuando el entorno elegido no influye en la prueba.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000085",
+        "name": "Conocedor del terreno",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Conoces los recursos, rutas y señales de un entorno concreto. Cuando obtienes esta dote, elige y anota uno de estos terrenos: acuático, ártico, desierto, bosque, montaña, llanura, pantano o subterráneo.</p><p>Cuando realizas una prueba de Sabiduría (Supervivencia) cuya tarea dependa directamente del terreno elegido —por ejemplo, orientarte, encontrar recursos o interpretar rastros— añade +1 al resultado. El DM determina cuándo el entorno influye de forma relevante.</p><p>Esta dote solo cubre el terreno anotado. No concede ventaja, no modifica otras habilidades ni salvaciones y no se aplica cuando el entorno elegido no influye en la prueba.</p>"
+          },
+          "requirements": "Competencia en Supervivencia.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "conocedor-del-terreno",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "instinto-de-desactivacion",
+      "nombre": "Instinto de desactivación",
+      "categoria": "skill",
+      "nivel": 2,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [],
+        "herramientas": [
+          {
+            "tool": "thief",
+            "rango": 2
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Pericia con herramientas de ladrón.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "defensa-ante-fallo-de-desactivacion",
+        "activacion": "cuando una prueba con herramientas de ladrón para desactivar un mecanismo o una trampa no mágica falla y provoca directamente su activación",
+        "eleccionEnElMomento": [
+          "+2 a la CA contra el ataque inicial",
+          "+2 a la primera tirada de salvación provocada por la activación"
+        ],
+        "beneficio": "elige una de las dos defensas para el primer efecto directamente desencadenado por el fallo",
+        "limite": "no protege contra efectos posteriores, ataques repetidos de trampas complejas, efectos mágicos ni peligros que no active directamente el fallo"
+      },
+      "descripcion": "<p>Has aprendido a anticipar los mecanismos de defensa cuando una desactivación sale mal. Si tienes Pericia con herramientas de ladrón y fallas una prueba para desactivar un mecanismo o una trampa no mágica, y ese fallo activa directamente el peligro, elige uno de estos beneficios para el primer efecto que se desencadene: +2 a tu CA contra el ataque inicial o +2 a la primera tirada de salvación que provoque.</p><p>El beneficio solo se aplica al efecto directamente causado por ese intento fallido. No protege contra ataques posteriores, efectos repetidos de una trampa compleja, peligros mágicos ni efectos que no se hayan activado por tu fallo. El DM determina si el peligro fue activado directamente por la prueba.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000086",
+        "name": "Instinto de desactivación",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a anticipar los mecanismos de defensa cuando una desactivación sale mal. Si tienes Pericia con herramientas de ladrón y fallas una prueba para desactivar un mecanismo o una trampa no mágica, y ese fallo activa directamente el peligro, elige uno de estos beneficios para el primer efecto que se desencadene: +2 a tu CA contra el ataque inicial o +2 a la primera tirada de salvación que provoque.</p><p>El beneficio solo se aplica al efecto directamente causado por ese intento fallido. No protege contra ataques posteriores, efectos repetidos de una trampa compleja, peligros mágicos ni efectos que no se hayan activado por tu fallo. El DM determina si el peligro fue activado directamente por la prueba.</p>"
+          },
+          "requirements": "Pericia con herramientas de ladrón.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "instinto-de-desactivacion",
               "version": 1
             }
           }
