@@ -60,5 +60,6 @@ test("la resolución táctica permanece narrativa y no concede penalizadores ni 
   assert.match(feat.descripcion, /una conclusión táctica útil/i);
   assert.match(feat.descripcion, /no revela estadísticas, puntos de golpe, CA/i);
   assert.match(feat.descripcion, /tampoco impone penalizadores ni modifica las tiradas/i);
-  assert.doesNotMatch(feat.descripcion, /penalizador|desventaja automática/i);
+  assert.equal(Object.hasOwn(feat.regla, "penalizador"), false);
+  assert.equal(Object.hasOwn(feat.regla, "modificadorSalvaciones"), false);
 });
