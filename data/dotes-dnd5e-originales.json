@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 16,
+  "version": 17,
   "sistema": "dnd5e",
   "titulo": "Dotes originales para D&D 5.ª edición",
-  "etapa": 16,
+  "etapa": 17,
   "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego.",
   "dotes": [
     {
@@ -4921,6 +4921,85 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "mentira-cautivadora",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "planificacion-previsora",
+      "nombre": "Planificación previsora",
+      "categoria": "general",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "inv",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "int": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Inteligencia 13 y competencia en Investigación.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "equipo-adquirido-por-anticipado",
+        "duracionPreparacion": "1 minuto",
+        "costeMaximoPo": 10,
+        "frecuencia": "una vez hasta la siguiente oportunidad real de comprar equipo",
+        "exige": [
+          "el objeto aparece como equipo de aventura mundano en una lista de D&D 5e",
+          "el objeto estaba razonablemente disponible en el último mercado visitado",
+          "el personaje puede pagar su precio de lista",
+          "el peso añadido no supera su capacidad de carga"
+        ],
+        "excluye": [
+          "armas",
+          "armaduras",
+          "objetos mágicos",
+          "objetos alquímicos",
+          "tesoros",
+          "servicios",
+          "criaturas",
+          "vehículos",
+          "objetos personalizados"
+        ],
+        "coste": "paga el precio de lista al declarar el objeto",
+        "recuperacion": "al llegar a un lugar donde razonablemente se puedan comprar bienes de equipo"
+      },
+      "descripcion": "<p>Acostumbras a preparar contingencias y a prever qué herramientas podrías necesitar. Una vez desde la última oportunidad real de comprar equipo, puedes dedicar 1 minuto a retirar de tu mochila un objeto de equipo de aventura mundano que no habías declarado previamente.</p><p>El objeto debe aparecer en una lista de equipo de D&D 5e, costar 10 po o menos y haber estado razonablemente disponible en el último mercado o asentamiento donde pudiste comprar bienes. Al declarar el objeto debes pagar su precio de lista; no puedes adquirirlo si no puedes costearlo. El peso añadido tampoco puede superar tu capacidad de carga según las reglas de D&D.</p><p>No puedes elegir armas, armaduras, objetos mágicos, objetos alquímicos, tesoros, servicios, criaturas, vehículos ni objetos personalizados. Solo puedes declarar un objeto y una unidad: no puedes elegir varias copias, paquetes especiales ni suministros que no estuvieran disponibles. El DM determina si el objeto podía conseguirse en ese mercado y si su transporte habría sido viable.</p><p>El uso se recupera únicamente cuando vuelves a tener una oportunidad real de comprar equipo; un Descanso Corto o Largo por sí solo no lo restablece. Esta dote no crea equipo gratuitamente ni permite adquirir artículos raros, especiales o de lugares que nunca visitaste.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000080",
+        "name": "Planificación previsora",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Acostumbras a preparar contingencias y a prever qué herramientas podrías necesitar. Una vez desde la última oportunidad real de comprar equipo, puedes dedicar 1 minuto a retirar de tu mochila un objeto de equipo de aventura mundano que no habías declarado previamente.</p><p>El objeto debe aparecer en una lista de equipo de D&D 5e, costar 10 po o menos y haber estado razonablemente disponible en el último mercado o asentamiento donde pudiste comprar bienes. Al declarar el objeto debes pagar su precio de lista; no puedes adquirirlo si no puedes costearlo. El peso añadido tampoco puede superar tu capacidad de carga según las reglas de D&D.</p><p>No puedes elegir armas, armaduras, objetos mágicos, objetos alquímicos, tesoros, servicios, criaturas, vehículos ni objetos personalizados. Solo puedes declarar un objeto y una unidad: no puedes elegir varias copias, paquetes especiales ni suministros que no estuvieran disponibles. El DM determina si el objeto podía conseguirse en ese mercado y si su transporte habría sido viable.</p><p>El uso se recupera únicamente cuando vuelves a tener una oportunidad real de comprar equipo; un Descanso Corto o Largo por sí solo no lo restablece. Esta dote no crea equipo gratuitamente ni permite adquirir artículos raros, especiales o de lugares que nunca visitaste.</p>"
+          },
+          "requirements": "Inteligencia 13 y competencia en Investigación.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "planificacion-previsora",
               "version": 1
             }
           }
