@@ -5820,7 +5820,7 @@ function sustitutosSustitucion(actor, { targetTokenId = null, templateId = null,
   }).map(token => ({ id: token.id, nombre: token.name ?? token.document?.name ?? "Objeto señuelo" }));
 }
 /** Las defensas que puede usar ahora contra un ataque de ese grado (con su costo exacto). */
-export function defensasDisponibles(actor, { grado = 0, area = false, nativo = false, fase = 'pre', tecnica = false, tiposDano = [], bloqueadas = null, targetTokenId = null, templateId = null } = {}) {
+export function defensasDisponibles(actor, { grado = 0, area = false, nativo = false, fase = 'pre', tecnica = false, rama = null, tiposDano = [], bloqueadas = null, targetTokenId = null, templateId = null } = {}) {
   if (!despierto(actor) || !D?.defensas) return [];
   if (!reaccionDisponible(actor)) {
     if (bloqueadas) for (const id of Object.keys(D.defensas)) if (conoce(actor, id)) bloqueadas.push({ id, nombre: itemsDe(actor, id)[0]?.name ?? tecnicaPorId(id, actor)?.n ?? id, motivo: noPuedeActuar(actor) ? "Su estado no le permite reaccionar." : "Ya usó su reacción en esta ronda." });
@@ -5875,13 +5875,13 @@ export function defensasDisponibles(actor, { grado = 0, area = false, nativo = f
     const meta = item.getFlag(MOD, F), id = meta?.id;
     if (!id || D.defensas[id] || lista.some(o => o.id === id)) continue;
     const tec = tecnicaPorId(id, actor);
-    if (!reaccionDefensiva(tec, { area, tecnica, fase, tiposDano })) continue;
+    if (!reaccionDefensiva(tec, { area, tecnica, rama, fase, tiposDano })) continue;
     const costo = costoUso(actor, meta, tec.g);
     const permiso = evaluarGasto({ valor: Number(e.valor) || 0, costo, limite: limiteNegativo(actor), grado: tec.g,
       agotamiento: sistema.agotamiento(actor), reaccion: true, puedeReaccionar: reaccionDisponible(actor) });
     if (!permiso.ok) { bloqueadas?.push({ id, nombre: item.name, costo, extra: 0, motivo: permiso.motivo }); continue; }
     const texto = String(tec.texto ?? "").split(/(?<=\.)\s/)[0].slice(0, 220);
-    lista.push({ id, nombre: item.name, costo, extra: 0, refleja: false, area, texto, aviso: tec.item.system.activation?.condition ?? "", g: tec.g, generica: true });
+    lista.push({ id, nombre: item.name, costo, extra: 0, refleja: false, area, fase, texto, aviso: tec.item.system.activation?.condition ?? "", g: tec.g, generica: true });
   }
   return lista;
 }
@@ -5923,9 +5923,13 @@ async function elegirDefensa(actor, info) {
   if (!opciones.length) return null;
   const { DialogV2 } = foundry.applications.api;
   const e = estado(actor);
-  const cab = info.previo ? `<p><b>${escH(info.quien)}</b> dirige <b>${escH(info.con)}</b> contra ti. Elige tu defensa antes del choque y de la tirada nativa.</p>` : info.area
-    ? `<p><b>${escH(info.quien)}</b> usa <b>${escH(info.con)}</b>: área, salvación de ${escH((info.ability ?? "dex").toUpperCase())}${Number.isFinite(Number(info.dc)) ? ` CD ${Number(info.dc)}` : ""}.</p>`
-    : `<p><b>${escH(info.quien)}</b> te ataca con <b>${escH(info.con)}</b>: <b>${info.total}</b> contra tu CA ${info.ca}${info.critico ? " (crítico)" : ""}. Va a impactar.</p>`;
+  const cab = info.fase === "postSave"
+    ? `<p>Has superado la salvación de ${escH((info.ability ?? "la característica").toUpperCase())} contra <b>${escH(info.con)}</b> (CD ${info.dc}). Elige una reacción que pueda devolver el efecto.</p>`
+    : info.fase === "postDamage"
+      ? `<p><b>${escH(info.quien)}</b> te ha impactado con <b>${escH(info.con)}</b>. Daño pendiente: ${Number.isFinite(Number(info.danoTotal)) ? info.danoTotal : "por resolver"} (${(info.tiposDano ?? []).map(escH).join(", ") || "tipo no indicado"}). Elige una reacción para responder antes de aplicar el daño.</p>`
+      : info.previo ? `<p><b>${escH(info.quien)}</b> dirige <b>${escH(info.con)}</b> contra ti. Elige tu defensa antes del choque y de la tirada nativa.</p>` : info.area
+        ? `<p><b>${escH(info.quien)}</b> usa <b>${escH(info.con)}</b>: área, salvación de ${escH((info.ability ?? "dex").toUpperCase())}${Number.isFinite(Number(info.dc)) ? ` CD ${Number(info.dc)}` : ""}.</p>`
+        : `<p><b>${escH(info.quien)}</b> te ataca con <b>${escH(info.con)}</b>: <b>${info.total}</b> contra tu CA ${info.ca}${info.critico ? " (crítico)" : ""}. Va a impactar.</p>`;
   const opcionSustitucion = opciones.find(o => o.id === "forma-sustitucion");
   const selectorSenuelo = opcionSustitucion?.sustitutos?.length
     ? `<p class="ecos-nota"><label>Objeto señuelo <select name="senuelo">${opcionSustitucion.sustitutos.map(t => `<option value="${escH(t.id)}">${escH(t.nombre)}</option>`).join("")}</select></label></p>`
@@ -5975,7 +5979,7 @@ async function usarDefensaInterno(actor, eleccion, info = {}) {
     const propios = (tec?.item?.effects ?? []).filter(x => x.flags?.[MOD]?.[F]?.aplicarUsuario).map(x => {
       const f = foundry.utils.deepClone(x); delete f._id; f.origin = itemsDe(actor, id)[0]?.uuid ?? null; f.transfer = false;
       f.duration = { rounds: 1, seconds: 6, startTime: game.time?.worldTime ?? 0 };
-      const especial = info.area ? ["isSave"] : ["isAttacked"];
+      const especial = info.fase === "postDamage" ? ["postDamage"] : info.area ? ["isSave"] : ["isAttacked"];
       (f.flags.dae ??= {}).specialDuration = especial;
       f.flags[MOD] ??= {};
       f.flags[MOD][F] = { ...(f.flags[MOD][F] ?? {}), defensa: id, especial };
