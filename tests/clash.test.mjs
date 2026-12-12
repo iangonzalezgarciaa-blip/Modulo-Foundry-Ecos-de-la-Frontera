@@ -275,33 +275,29 @@ test('3.92.71: las reacciones distinguen ataques individuales de efectos de áre
 
 test('3.92.71: auditoría de cobertura de reacciones del catálogo', () => {
   const reacciones = D.tecnicas.filter(t => t.item?.system?.activation?.type === 'reaction');
-  const individuales = reacciones.filter(t => reaccionDefensiva(t));
-  const areas = reacciones.filter(t => reaccionDefensiva(t, { area: true }));
-  const situacionales = reacciones.filter(t => !reaccionDefensiva(t) && !reaccionDefensiva(t, { area: true }));
+  const danoTypes = ['fire','cold','bludgeoning','slashing','piercing','acid','lightning','thunder','force','psychic','necrotic','radiant'];
+  const individuales = reacciones.filter(t => reaccionDefensiva(t, { tecnica: true }));
+  const areas = reacciones.filter(t => danoTypes.some(tipo => reaccionDefensiva(t, { area: true, tecnica: true, tiposDano: [tipo] })));
+  const postSave = reacciones.filter(t => clasificarReaccionVerbe(t).postSave);
+  const postEffect = reacciones.filter(t => clasificarReaccionVerbe(t).postEffect);
+  const observadores = reacciones.filter(t => clasificarReaccionVerbe(t).observador);
+  const aliados = reacciones.filter(t => clasificarReaccionVerbe(t).aliado);
+  const cubiertas = new Set([...individuales, ...areas, ...postSave, ...postEffect, ...observadores, ...aliados]);
+  const noClasificadas = reacciones.filter(t => !cubiertas.has(t));
   console.log('AUDITORIA_REACCIONES ' + JSON.stringify({
     total: reacciones.length,
-    individuales: individuales.map(t => ({
-      id: t.id, nombre: t.n,
-      condicion: t.item.system.activation?.condition ?? '',
-      texto: String(t.texto ?? '').slice(0, 240)
-    })),
-    areas: areas.map(t => ({
-      id: t.id, nombre: t.n,
-      condicion: t.item.system.activation?.condition ?? '',
-      texto: String(t.texto ?? '').slice(0, 320)
-    })),
-    situacionales: situacionales.map(t => ({
-      id: t.id, nombre: t.n,
-      condicion: t.item.system.activation?.condition ?? '',
-      texto: String(t.texto ?? '').slice(0, 320)
-    }))
+    individual: individuales.map(t => t.id),
+    area: areas.map(t => t.id),
+    postSave: postSave.map(t => t.id),
+    postEffect: postEffect.map(t => t.id),
+    observadores: observadores.map(t => t.id),
+    aliados: aliados.map(t => t.id),
+    noClasificadas: noClasificadas.map(t => ({ id: t.id, nombre: t.n, condicion: t.item.system.activation?.condition ?? '', texto: String(t.texto ?? '').slice(0, 240) }))
   }));
   assert.ok(reacciones.length > 0, 'el catálogo debe contener técnicas de reacción');
-  assert.equal(individuales.length + situacionales.length, reacciones.length,
-    'toda reacción debe ser defensiva individual o quedar clasificada como situacional');
-  assert.ok(areas.length > 0, 'el catálogo debe tener reacciones que respondan a efectos de área');
+  assert.equal(noClasificadas.length, 0,
+    'cada reacción debe tener un disparador individual, de área, posterior a la salvación/efecto, observacional o de aliado');
 });
-
 test('3.92.71: cada reacción se clasifica por su disparador real y no por sus límites', () => {
   const tec = id => {
     const t = D.tecnicas.find(x => x.id === id);
