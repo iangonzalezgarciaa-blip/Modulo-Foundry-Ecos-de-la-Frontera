@@ -254,7 +254,7 @@ test('3.12: solo choca lo que cuesta Verbe; una técnica de coste 0 no abre el c
 test('3.92.71: las reacciones distinguen ataques individuales de efectos de área', () => {
   const reaccion = condicion => ({
     item: {
-      system: { activation: { type: 'reaction', condition } },
+      system: { activation: { type: 'reaction', condition: condicion } },
       flags: { 'ecos-frontera': { verbe: { id: 'reaccion-prueba' } } }
     },
     texto: condicion
