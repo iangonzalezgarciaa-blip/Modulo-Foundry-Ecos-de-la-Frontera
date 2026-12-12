@@ -253,3 +253,13 @@ La etapa 15 no cierra la revisión global. Cada nueva adaptación sigue necesita
 - **Lenguaje de señas común / Common Sign Language** no se convierte en dote separada: el Player's Handbook 2024 ya la incluye entre los idiomas estándar que un personaje puede elegir. No se duplica una opción lingüística ya disponible por reglas D&D. Referencia: https://www.dndbeyond.com/sources/dnd/br-2024/creating-a-character
 
 La etapa 16 amplía la integración social, pero no declara terminada la revisión completa de las 6.469 entradas de investigación. Cada conversión sigue necesitando validar su efecto y sus límites.
+
+## Actualización de cobertura · etapa 17 · 12-12-2026
+
+- El catálogo jugable D&D pasa de **79 a 80** feats originales con **Planificación previsora**, dote general de nivel 4, Inteligencia 13 y competencia en Investigación.
+- Adapta la idea de preparar contingencias mediante la declaración de un objeto mundano de equipo de aventura que se habría comprado en el último mercado. El objeto debe costar 10 po o menos, estar razonablemente disponible y respetar la capacidad de carga.
+- Se paga su precio de lista al usarla. No crea equipo gratuitamente ni permite armas, armaduras, objetos mágicos, alquímicos, tesoros, servicios, criaturas, vehículos u objetos personalizados. Solo un objeto y una unidad.
+- La oportunidad se recupera al disponer de un nuevo mercado razonable, no con un descanso. La disponibilidad real se mantiene bajo adjudicación del DM; no se inventan catálogos o existencias.
+- No se importan niveles de objeto, Bulk ni reglas de compra de PF2e; el efecto usa el precio, peso y capacidad de carga de D&D 5e.
+
+La etapa 17 amplía el inventario táctico sin crear un botón que materialice objetos o eluda la economía de campaña. Las pruebas certifican selección, requisitos y texto del catálogo; la disponibilidad de un objeto concreto siempre la confirma el DM.
