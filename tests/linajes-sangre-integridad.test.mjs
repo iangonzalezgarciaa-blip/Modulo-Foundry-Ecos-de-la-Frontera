@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readCatalog } from '../tools/catalog.mjs';
 import { LEGADOS } from '../tools/nimerios/legados.mjs';
 import { FAMILIAS, familiaDeSangre } from '../scripts/verbe-327.js';
+import { rotuloLinaje } from '../scripts/linaje-diario.js';
 
 const D = readCatalog();
 const legado = D.dotes.filter(d => d.legado);
@@ -93,4 +94,36 @@ test('las familias hereditarias se transmiten a los sublinajes declarados y no a
     }
   }
   assert.equal(familiaDeSangre(D.linajes, 'maethra', 'plena'), null);
+});
+
+
+test('todas las sangres y ramas hereditarias conservan vínculo divino y lore de campaña', () => {
+  const linajes = D.linajes.filter(l => l.vinculoDivino);
+  assert.ok(linajes.length >= 50, 'debe cubrir dioses, sublinajes y herencias vinculadas');
+  for (const l of linajes) {
+    assert.ok(l.deidad, l.id + ': falta deidad');
+    assert.ok(l.deidadNombre, l.id + ': falta nombre divino');
+    assert.ok(l.loreDivino?.length >= 80, l.id + ': falta lore divino desarrollado');
+    assert.ok(l.vinculoDivino?.tipo, l.id + ': falta clase de vínculo');
+    assert.ok(l.alias && !/Sharingan|Byakugan|Rinnegan|Mangekyō|Shikotsumyaku|Futton|Hyōton/i.test(l.alias),
+      l.id + ': la referencia externa no debe formar parte del nombre visible');
+  }
+  for (const d of legado) {
+    assert.ok(d.vinculoDivino?.deidad, d.id + ': la rama de legado debe vincularse a su dios');
+    assert.ok(d.deidad, d.id + ': falta identificador divino');
+  }
+  for (const h of D.herencias ?? []) {
+    if (!h.nombreCampana) continue;
+    assert.ok(h.vinculoDivino?.deidad, h.nombre + ': familia sin deidad');
+    assert.ok(h.loreDivino?.length >= 80, h.nombre + ': familia sin relato');
+  }
+});
+
+test('la etiqueta parentética de equivalencia se reserva al DM; el jugador recibe el nombre de Nimerios', () => {
+  const aster = D.linajes.find(l => l.id === 'aster');
+  assert.equal(rotuloLinaje(aster, { dm:false }), aster.alias);
+  assert.match(rotuloLinaje(aster, { dm:true }), new RegExp('\\(' + aster.referenciaDM.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\test('la etiqueta parentética de equivalencia se reserva al DM; el jugador recibe el nombre de Nimerios', () => {
+  const { rotuloLinaje } = require('../scripts/linaje-diario.js');
+});') + '\\)'));
+  assert.ok(!rotuloLinaje(aster, { dm:false }).includes(aster.referenciaDM));
 });
