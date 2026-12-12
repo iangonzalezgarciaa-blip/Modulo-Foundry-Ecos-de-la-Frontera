@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 18,
+  "version": 19,
   "sistema": "dnd5e",
   "titulo": "Dotes originales para D&D 5.ª edición",
-  "etapa": 18,
+  "etapa": 19,
   "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego.",
   "dotes": [
     {
@@ -5073,6 +5073,87 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "aclimatacion-de-campana",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ojo-critico-del-comprador",
+      "nombre": "Ojo crítico del comprador",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "inv",
+            "rango": 1
+          },
+          {
+            "skill": "itm",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Competencia en Investigación y en Intimidación.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "examinar-mercancia-para-negociar",
+        "inspeccion": "1 minuto",
+        "prueba": "Inteligencia (Investigación)",
+        "cd": 15,
+        "frecuencia": "una vez por Descanso Largo",
+        "ventanaNegociacion": "10 minutos",
+        "beneficio": "ventaja en una prueba de Carisma (Intimidación) contra el vendedor sobre la mercancía examinada",
+        "concesionesPosibles": [
+          "ajuste razonable del precio",
+          "reparación",
+          "reemplazo"
+        ],
+        "condiciones": [
+          "mercancía no mágica que puedas examinar",
+          "defecto o discrepancia real y relevante",
+          "el vendedor puede negociar o resolver el problema"
+        ],
+        "limites": [
+          "no garantiza una rebaja ni una venta",
+          "no inventa defectos",
+          "no fuerza al vendedor",
+          "no aplica a servicios ni a objetos mágicos"
+        ]
+      },
+      "descripcion": "<p>Sabes detectar defectos y contradicciones que pueden servirte al negociar una compra. Una vez por Descanso Largo, dedica 1 minuto a examinar una pieza de mercancía no mágica que un vendedor esté ofreciendo. Haz una prueba de Inteligencia (Investigación) CD 15.</p><p>Con un éxito, el DM te indica si encuentras un defecto real o una discrepancia relevante entre el estado del objeto y lo que afirma el vendedor, siempre que exista algo que una inspección cuidadosa permita descubrir. Si hay un problema que el vendedor pueda corregir o negociar, tienes ventaja en una prueba de Carisma (Intimidación) contra esa misma persona, realizada durante los próximos 10 minutos, para solicitar un ajuste razonable del precio, una reparación o un reemplazo.</p><p>La dote no inventa defectos, no garantiza una concesión y no obliga a nadie a venderte el objeto. El DM decide si el hallazgo es relevante y qué respuesta resulta razonable. No se aplica a servicios, objetos mágicos, mercancía que no puedas examinar ni amenazas ajenas a la pieza inspeccionada.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000082",
+        "name": "Ojo crítico del comprador",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Sabes detectar defectos y contradicciones que pueden servirte al negociar una compra. Una vez por Descanso Largo, dedica 1 minuto a examinar una pieza de mercancía no mágica que un vendedor esté ofreciendo. Haz una prueba de Inteligencia (Investigación) CD 15.</p><p>Con un éxito, el DM te indica si encuentras un defecto real o una discrepancia relevante entre el estado del objeto y lo que afirma el vendedor, siempre que exista algo que una inspección cuidadosa permita descubrir. Si hay un problema que el vendedor pueda corregir o negociar, tienes ventaja en una prueba de Carisma (Intimidación) contra esa misma persona, realizada durante los próximos 10 minutos, para solicitar un ajuste razonable del precio, una reparación o un reemplazo.</p><p>La dote no inventa defectos, no garantiza una concesión y no obliga a nadie a venderte el objeto. El DM decide si el hallazgo es relevante y qué respuesta resulta razonable. No se aplica a servicios, objetos mágicos, mercancía que no puedas examinar ni amenazas ajenas a la pieza inspeccionada.</p>"
+          },
+          "requirements": "Competencia en Investigación y en Intimidación.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "ojo-critico-del-comprador",
               "version": 1
             }
           }
