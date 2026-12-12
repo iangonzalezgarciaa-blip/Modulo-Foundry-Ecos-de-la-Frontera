@@ -311,7 +311,15 @@ test('3.92.71: cada reacción se clasifica por su disparador real y no por sus l
   assert.equal(reaccionDefensiva(tec('forma-sustitucion')), true);
   assert.equal(reaccionDefensiva(tec('forma-sustitucion'), { area: true }), false);
   assert.equal(reaccionDefensiva(tec('tierra-escudo'), { area: true }), false);
+  assert.equal(reaccionDefensiva(tec('agua-cortina')), true,
+    'Cortina de agua debe poder adelantarse a un ataque que va a impactar');
   assert.equal(reaccionDefensiva(tec('agua-cortina'), { fase: 'postDamage', tiposDano: ['fire'] }), true);
+  assert.equal(reaccionDefensiva(tec('agua-cortina'), { fase: 'postDamage', tiposDano: ['cold'] }), false);
+  assert.equal(reaccionDefensiva(tec('pulso-amortiguador')), false,
+    'Pulso amortiguador no aparece antes de confirmar el impacto');
+  assert.equal(reaccionDefensiva(tec('pulso-amortiguador'), { fase: 'postDamage', tiposDano: ['fire'] }), true);
+  assert.equal(reaccionDefensiva(tec('sangre-vhaeros-endurecer'), { area: true }), false,
+    'Endurecer se pregunta al daño pendiente, no antes de la salvación');
   assert.equal(reaccionDefensiva(tec('agua-cortina'), { fase: 'postDamage', area: true, tiposDano: ['fire'] }), true);
   assert.equal(reaccionDefensiva(tec('agua-cortina'), { fase: 'postDamage', area: true, tiposDano: ['cold'] }), false,
     'Cortina de agua no debe responder a una zona sin daño de fuego');
@@ -341,6 +349,8 @@ test('3.92.71: cada reacción se clasifica por su disparador real y no por sus l
   assert.equal(clasificarReaccionVerbe(tec('mirada-moneta-pesar')).postDamage, true);
   assert.equal(reaccionDefensiva(tec('mirada-moneta-pesar')), false);
   assert.equal(reaccionDefensiva(tec('mirada-moneta-pesar'), { fase: 'postDamage', tiposDano: ['fire'] }), true);
+  assert.equal(reaccionDefensiva(tec('umbral-retorno-anclado')), false);
+  assert.equal(reaccionDefensiva(tec('umbral-retorno-anclado'), { fase: 'postDamage', tiposDano: ['slashing'] }), true);
   assert.equal(clasificarReaccionVerbe(tec('rastro-anticipar')).observador, true);
   assert.equal(clasificarReaccionVerbe(tec('mirada-aster-copiar')).observador, true);
   assert.equal(clasificarReaccionVerbe(tec('sello-corte')).observador, true);
