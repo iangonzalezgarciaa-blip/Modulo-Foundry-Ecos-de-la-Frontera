@@ -319,6 +319,13 @@ test('3.92.71: cada reacción se clasifica por su disparador real y no por sus l
   assert.equal(reaccionDefensiva(tec('cuerpo-aguantar'), { area: true, tiposDano: ['fire'] }), false,
     'Aguantar el golpe solo responde a contundente, cortante o perforante');
   assert.equal(reaccionDefensiva(tec('sangre-vhaeros-endurecer'), { area: true, tiposDano: ['cold'] }), true);
+  assert.equal(reaccionDefensiva(tec('pulso-amortiguador'), { area: true, tiposDano: ['fire'] }), false,
+    'una reacción que exige un ataque que impacta no debe aparecer ante una salvación de área');
+  assert.equal(reaccionDefensiva(tec('mirada-ennia-coser'), { area: true, tiposDano: ['fire'] }), false,
+    'una reacción para ayudar a otra criatura no debe aparecer al objetivo que recibe el ataque');
+  assert.equal(reaccionDefensiva(tec('sangre-bastio-puesto')), false);
+  assert.equal(reaccionDefensiva(tec('sangre-bastio-puesto'), { fase: 'aliado' }), true);
+  assert.equal(reaccionDefensiva(tec('hilo-yata'), { area: true, tiposDano: ['fire'] }), true);
 
   // Las respuestas posteriores a una salvación no se piden antes de tirar.
   assert.equal(reaccionDefensiva(tec('velo-devolver')), false);
@@ -329,5 +336,7 @@ test('3.92.71: cada reacción se clasifica por su disparador real y no por sus l
   // Observar o intervenir por un aliado son disparadores distintos de defender al objetivo atacado.
   assert.equal(reaccionDefensiva(tec('rastro-anticipar')), false);
   assert.equal(clasificarReaccionVerbe(tec('rastro-anticipar')).observador, true);
+  assert.equal(clasificarReaccionVerbe(tec('mirada-aster-copiar')).observador, true);
+  assert.equal(clasificarReaccionVerbe(tec('sello-corte')).observador, true);
   assert.equal(clasificarReaccionVerbe(tec('sangre-bastio-puesto')).aliado, true);
 });
