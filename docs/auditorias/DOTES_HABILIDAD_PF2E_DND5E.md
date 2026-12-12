@@ -175,3 +175,12 @@ Estas dos entradas se almacenan como feats originales D&D y no llevan al documen
 - La ficha de resultado se envía a los DM. Solo ellos ven el botón para confirmar el cambio; el módulo verifica que el mensaje corresponde a una Influencia exitosa con Engaño, que la ficha tiene la dote, que el objetivo es un NPC y que aún no se ha usado contra él.
 - Al confirmar, se usa el control persistente de actitud/bando ya existente. El registro de uso queda en la ficha del personaje y se elimina tras su Descanso Largo. Si falla el cambio de actitud, se intenta revertir el registro.
 - La dote no controla la voluntad del NPC, no convierte el chequeo en éxito ni obliga a cumplir solicitudes repugnantes o contrarias a los intereses del objetivo.
+
+## Planificación previsora · equipo adquirido por anticipado
+
+- Dote D&D original general, nivel 4; requiere Inteligencia 13 y competencia en Investigación.
+- Una vez desde la última oportunidad real de comprar equipo, permite dedicar 1 minuto a declarar un objeto mundano de equipo de aventura que no se había declarado previamente.
+- El objeto debe aparecer en una lista de equipo de D&D 5e, costar 10 po o menos y haber estado razonablemente disponible en el último mercado o asentamiento visitado. Se paga su precio de lista al declararlo.
+- El objeto debe caber dentro de la capacidad de carga del personaje. Quedan excluidos armas, armaduras, objetos mágicos o alquímicos, tesoros, servicios, criaturas, vehículos y objetos personalizados.
+- Solo puede declararse un objeto y una unidad. No se crean objetos gratis ni se retrotraen compras imposibles.
+- El DM comprueba mercado, disponibilidad, precio y carga; el efecto no se automatiza como una concesión gratuita de inventario. El uso se recupera cuando el grupo vuelve a tener una oportunidad real de comprar equipo, no por descanso.
