@@ -114,9 +114,10 @@ export function reaccionDefensiva(t, { area = false, tecnica = false, fase = 'pr
   if (fase === 'postEffect') return tecnica && c.postEffect;
   if (fase === 'observador') return tecnica && c.observador;
   const tipos = new Set((tiposDano ?? []).map(x => String(x).toLowerCase()));
-  if (c.danoRequerido?.length && tipos.size && !c.danoRequerido.some(x => tipos.has(x))) return false;
-  if (area) return c.area || c.dano;
-  return c.ataque || c.dano || (tecnica && c.tecnica);
+  const danoCompatible = !c.danoRequerido?.length
+    || (tipos.size > 0 && c.danoRequerido.some(x => tipos.has(x)));
+  if (area) return c.area || (c.dano && danoCompatible);
+  return c.ataque || (c.dano && danoCompatible) || (tecnica && c.tecnica);
 }
 
 /**
