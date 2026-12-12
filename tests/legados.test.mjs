@@ -91,6 +91,15 @@ test('las excepciones de legado distinguen lógica de runtime, botón y benefici
   assert.equal(mesa.length, 220, 'Paso del vendaval, Frío que canta y Pulmón de marea son parciales; Manos de aprendiz, Alas y Piel escamosa son automáticas');
 });
 
+test('Piel escamosa de Vhaeros aplica solo +1 a CA sin sustituir armadura ni escudo', () => {
+  const piel = D.dotes.find(d => d.id === 'legado-vhaeros-1-1');
+  assert.ok(piel, 'Piel escamosa debe estar en el catálogo generado');
+  assert.deepEqual(piel.efecto?.ae, [['system.attributes.ac.bonus', 2, 1]],
+    'el bono debe ser aditivo y aplicado mediante Active Effect de D&D 5e');
+  assert.ok(piel.requisitos?.linajes?.includes('vhaeros'));
+  assert.equal(piel.requisitos?.fuerzaMin, 'debil');
+});
+
 test('Shikotsumyaku comparte técnicas óseas, pero no hereda el legado divino de Varro', () => {
   const dones = D.dotes.filter(d => d.legado === 'varro');
   const ids = dones.map(d => d.id);
