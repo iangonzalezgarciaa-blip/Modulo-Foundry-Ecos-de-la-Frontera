@@ -915,7 +915,8 @@ function registrarAjustes() {
   const entries = [
     ["orientacionCombate", { name: "Defensa por orientación", hint: "Frente normal; flanco y espalda reducen la CA efectiva. Se puede desactivar.", scope: "world", config: true, type: Boolean, default: true,
       onChange: enabled => {
-        (canvas?.tokens?.placeables ?? []).forEach(dibujarMarcaOrientacion);
+        if (!enabled) limpiarMarcasOrientacion();
+        else (canvas?.tokens?.placeables ?? []).forEach(dibujarMarcaOrientacion);
         aplicarBloqueoRotacion(enabled === true).catch(() => null);
       } }],
     ["marcasOrientacion", { name: "Marcas discretas de orientación", hint: "Pequeños trazos alrededor del token, sin conos. Selecciona un token, coloca el cursor sobre él y usa Ctrl + rueda para girar solo la mirada.", scope: "world", config: true, type: Boolean, default: true,
@@ -952,7 +953,7 @@ function instalar() {
   Hooks.on("updateToken", doc => {
     if (doc?.object) dibujarMarcaOrientacion(doc.object);
   });
-  Hooks.on("deleteToken", doc => quitarDibujo(doc?.object));
+  Hooks.on("deleteToken", doc => quitarDibujo(doc?.object ?? doc));
   Hooks.on("canvasTearDown", () => {
     retirarControlRuedaMirada();
     retirarSincronizadorMarcasOrientacion();
