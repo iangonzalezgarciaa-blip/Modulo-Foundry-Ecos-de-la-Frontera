@@ -299,7 +299,7 @@ test('repartirse cuesta: +1 Trazo por rango desde la tercera rama y +2 desde la 
 
 test('auditoría de 516 dotes: todos los requisitos declarados se reconocen y tienen una ruta válida',()=>{
   const ids=D.dotes.map(d=>d.id),tecnicas=D.tecnicas.map(t=>t.id);
-  const ramas=Object.fromEntries(D.ramas.map(r=>[r.id,4]));
+  const ramas=Object.fromEntries(D.ramas.map(r=>[r.id,5]));
   const naturalezas=(D.naturalezas??[]).map(n=>n.id);
   const hitos=[...new Set(D.dotes.map(d=>d.requisitos?.hito).filter(Boolean))];
   const miradas=Object.fromEntries((D.miradas??[]).map(m=>[m.id,m.etapas.length]));
