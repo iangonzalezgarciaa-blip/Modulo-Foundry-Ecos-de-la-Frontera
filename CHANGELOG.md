@@ -1,3 +1,6 @@
+## 3.92.74 — 2026-12-12
+
+- Actualización automática de Ecos desde main (3d40049): feat(dotes): integrar Examen forense etapa 8. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.73 — 2026-12-12
 
 - Actualización automática de Ecos desde main (fddefdd): feat(dotes): integrar etapa 7 y compatibilidad de feats heredados. Consulta los commits incluidos para el detalle de los cambios.
