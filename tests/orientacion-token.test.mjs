@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import {
   normalizarAngulo, diferenciaAngular, zonaPorAngulo, zonaEntreTokens, rotacionOrientacion, girarMirada, manejarRuedaMirada,
   penalizacionPorZona, aplicarPenalizacionOrientacion, fijarObjetivo, buscarPosicionInterponerse,
-  puedeFijarObjetivoLocal, puedeOrientarTokenConT, tokensOrientablesConT, orientarTokensControladosConT, dibujarMarcaOrientacion
+  puedeFijarObjetivoLocal, puedeOrientarTokenConT, tokensOrientablesConT, orientarTokensControladosConT,
+  dibujarMarcaOrientacion, sincronizarPosicionesMarcasOrientacion, limpiarMarcasOrientacion
 } from "../scripts/orientacion-token.js";
 
 const grid = { size: 100, sizeX: 100, sizeY: 100, distance: 5, isHexagonal: false };
@@ -396,9 +397,10 @@ test("las marcas de orientación usan ControlsLayer y nunca contaminan TokenLaye
   const controlsLayer = new MockCanvasContainer("ControlsLayer");
   const token = {
     x: 125, y: 240, w: 100, h: 80, visible: true,
-    document: { rotation: 90 }
+    document: { uuid: "Scene.escena.Token.marcado", rotation: 90 }
   };
   tokenLayer.addChild(token);
+  tokenLayer.placeables = [token];
   const game = { settings: { get: (_module, key) => ({
     orientacionCombate: true, marcasOrientacion: true
   })[key] } };
@@ -420,23 +422,72 @@ test("las marcas de orientación usan ControlsLayer y nunca contaminan TokenLaye
     assert.deepEqual(graphics.arcs[0].slice(0, 3), [50, 40, 43],
       "la geometría usa el centro local del token, no coordenadas globales duplicadas");
 
-    // Una actualización de posición reutiliza el gráfico sin reconstruir sus arcos.
+    // El ticker acompaña el token durante el arrastre sin dejar una copia en su posición anterior.
     const geometriaInicial = JSON.stringify(graphics.arcs);
     token.x = 310;
     token.y = 75;
-    dibujarMarcaOrientacion(token);
+    sincronizarPosicionesMarcasOrientacion();
     assert.equal(token.ecosOrientacion, graphics);
     assert.equal(graphics.x, 310);
     assert.equal(graphics.y, 75);
     assert.deepEqual(graphics.arcs, JSON.parse(geometriaInicial),
       "mover el token no vuelve a dibujar los mismos arcos");
 
+    // Si Foundry reemplaza el PlaceableObject, se reutiliza el mismo Graphics por UUID.
+    const reemplazo = {
+      x: 420, y: 130, w: 100, h: 80, visible: true,
+      document: token.document
+    };
+    tokenLayer.removeChild(token);
+    tokenLayer.addChild(reemplazo);
+    tokenLayer.placeables = [reemplazo];
+    dibujarMarcaOrientacion(reemplazo);
+    assert.equal(reemplazo.ecosOrientacion, graphics);
+    assert.equal(graphics.x, 420);
+    assert.equal(graphics.y, 130);
+    assert.equal(controlsLayer.children.length, 1,
+      "el reemplazo no deja la marca antigua pegada al canvas");
+
     // Cambiar la mirada sí reconstruye la geometría y conserva un solo Graphics.
-    token.document.rotation = 180;
-    dibujarMarcaOrientacion(token);
+    reemplazo.document.rotation = 180;
+    dibujarMarcaOrientacion(reemplazo);
     assert.notDeepEqual(graphics.arcs, JSON.parse(geometriaInicial));
     assert.equal(controlsLayer.children.length, 1);
-    assert.deepEqual(tokenLayer.children, [token]);
+    assert.deepEqual(tokenLayer.children, [reemplazo]);
+  });
+});
+
+test("limpiar las marcas retira también gráficos huérfanos del canvas", () => {
+  const tokenLayer = new MockCanvasContainer("TokenLayer5e");
+  const controlsLayer = new MockCanvasContainer("ControlsLayer");
+  const token = {
+    x: 0, y: 0, w: 100, h: 100, visible: true,
+    document: { uuid: "Scene.escena.Token.con-marca", rotation: 0 }
+  };
+  const game = { settings: { get: (_module, key) => ({
+    orientacionCombate: true, marcasOrientacion: true
+  })[key] } };
+  const canvas = {
+    tokens: tokenLayer,
+    interface: { layers: { controls: controlsLayer } },
+    grid: { isHexagonal: false }
+  };
+  tokenLayer.placeables = [token];
+  withOrientationGlobals({ game, canvas, PIXI: { Graphics: MockOrientationGraphics } }, () => {
+    dibujarMarcaOrientacion(token);
+    const activa = token.ecosOrientacion;
+    const huerfana = new MockOrientationGraphics();
+    huerfana.name = "Ecos · orientación";
+    controlsLayer.addChild(huerfana);
+    assert.equal(controlsLayer.children.length, 2);
+
+    limpiarMarcasOrientacion();
+
+    assert.equal(activa.destroyed, true);
+    assert.equal(huerfana.destroyed, true);
+    assert.equal(token.ecosOrientacion, null);
+    assert.equal(controlsLayer.children.length, 0);
+    assert.deepEqual(tokenLayer.children, [], "no se inserta ningún gráfico en la capa de tokens");
   });
 });
 
