@@ -893,36 +893,6 @@ export async function ataqueColectivo(id) {
           console.warn(MOD + " | ataque individual de escuadra", err);
         }
       });
-        }
-        const rollFinal = resolucion?.roll ?? roll;
-        const targetFinal = resolucion?.targets?.[0] ?? null;
-        if (!targetFinal?.actor) {
-          resultados.push({ nombre: t.token?.name ?? t.actor.name, total: rollFinal.total, natural: naturalDe(rollFinal),
-            ca: null, impacta: false, critico: false, dano: 0, detalle: "Ataque detenido o desviado por una reacción." });
-          participantesFinales.push(t);
-          return;
-        }
-        const natural = naturalDe(rollFinal);
-        const ca = Number(targetFinal.actor.system?.attributes?.ac?.value);
-        const acierto = resolverImpactoAtaque({
-          total: Number(rollFinal.total) || 0, natural,
-          ca: Number.isFinite(ca) ? ca : null,
-          coberturaTotal: !!targetFinal.actor.statuses?.has?.("coverTotal")
-        });
-        let aplicado = { dano: 0, efectos: [] };
-        if (acierto.impacta) {
-          const tiradasDano = t.activity.damage?.parts?.length
-            ? await t.activity.rollDamage({ isCritical: acierto.critico }, { configure: false }, { create: false })
-            : null;
-          aplicado = await registrarDano(targetFinal, descripcionesDano(tiradasDano), t.activity, false, 1);
-        }
-        resultados.push({
-          nombre: t.token?.name ?? t.actor.name, total: Number(rollFinal.total) || 0, natural,
-          ca: acierto.ca, impacta: acierto.impacta, critico: acierto.critico,
-          dano: aplicado.dano, pgAntes: aplicado.pgAntes, pgDespues: aplicado.pgDespues, efectos: aplicado.efectos
-        });
-        participantesFinales.push(t);
-      });
     } else if (modo === "grupo") {
       // El líder hace una sola tirada de ataque; la coordinación mejora esa tirada, no añade ataques.
       const inventario = lider.inventarioAntes;
