@@ -45,7 +45,7 @@ test("Recuperación cómica convierte el salvamento en reacción D&D y no import
   assert.match(feat.regla.coste, /consume tu Reacción tanto si tienes éxito como si fallas/i);
   assert.match(feat.regla.limite, /no afecta ataques, tiradas de salvación, conjuros/i);
   assert.match(feat.descripcion, /puedes usar tu Reacción/i);
-  assert.match(feat.descripcion, /prueba de Carisma \\(Interpretación\\)/i);
+  assert.match(feat.descripcion, /prueba de Carisma \(Interpretación\)/i);
   assert.match(feat.descripcion, /Si tienes éxito, recuperas el equilibrio/i);
   assert.match(feat.descripcion, /Gastas tu Reacción tanto si tienes éxito como si fallas/i);
   assert.match(feat.descripcion, /no sirve contra ataques, tiradas de salvación, conjuros/i);
