@@ -15,7 +15,7 @@
 import { combateActivo, datosTurno, turnoVacio, cambiarTurno, ACCIONES_DND } from "./turno-tracker.js";
 import { botonDeshacer, fotografia } from "./deshacer.js";
 import { sincronizarBandoActor } from "./balance-encuentro.js";
-import { planObjetivosInfluir, limiteImpresionGrupo, limiteImpresionPerformance, esImpresionColectivaOriginal } from "./dotes-habilidad.js";
+import { planObjetivosInfluir, limiteImpresionGrupo, limiteImpresionPerformance, esImpresionColectivaOriginal, puedeUsarMentiraCautivadora, siguienteActitudMentiraCautivadora, objetivosMentiraCautivadoraUsados, registrarObjetivoMentiraCautivadora } from "./dotes-habilidad.js";
 const MOD = "ecos-frontera";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -176,6 +176,37 @@ export async function ponerActitud(actor, actitud, token = null) {
     if (typeof balance === "function") await balance({ token: doc, scene: escena }).catch(err => console.error(`${MOD} | balance por cambio de actitud`, err));
   }
 }
+
+/** El DM confirma el avance de actitud concedido por Mentira cautivadora tras una Influencia exitosa con Engaño. */
+const mentirosoCautivadorPendientes = new Set();
+export async function aplicarMejoraMentiraCautivadora(personaje, token) {
+  if (!globalThis.game?.user?.isGM || !personaje || typeof personaje.setFlag !== "function") return false;
+  const doc = docToken(token), objetivoNPC = doc?.actor;
+  const actitud = actitudDe(objetivoNPC, doc);
+  if (!puedeUsarMentiraCautivadora(personaje, objetivoNPC, actitud)) return false;
+  const siguiente = siguienteActitudMentiraCautivadora(actitud);
+  if (!siguiente) return false;
+  const clave = String(personaje.id ?? personaje.uuid) + ":" + String(objetivoNPC.id);
+  if (mentirosoCautivadorPendientes.has(clave)) return false;
+  mentirosoCautivadorPendientes.add(clave);
+  const usadosAntes = objetivosMentiraCautivadoraUsados(personaje);
+  try {
+    await personaje.setFlag(MOD, "mentiraCautivadoraUsados",
+      registrarObjetivoMentiraCautivadora(usadosAntes, objetivoNPC.id));
+    await ponerActitud(objetivoNPC, siguiente, doc);
+    return true;
+  } catch (error) {
+    try {
+      if (usadosAntes.length) await personaje.setFlag(MOD, "mentiraCautivadoraUsados", usadosAntes);
+      else await personaje.unsetFlag?.(MOD, "mentiraCautivadoraUsados");
+    } catch (rollback) {
+      console.error(MOD + " | no se pudo revertir el uso de Mentira cautivadora", rollback);
+    }
+    throw error;
+  } finally {
+    mentirosoCautivadorPendientes.delete(clave);
+  }
+}
 export async function influir(actor) {
   const seleccionados = [...(game.user.targets ?? [])].filter(tok => tok?.actor && tok.actor !== actor);
   const primero = seleccionados[0] ?? objetivo();
@@ -246,8 +277,31 @@ export async function influir(actor) {
     return { tok, actitud, ...resultadoInfluir(total, actitud, r.cd) };
   });
   const filas = resultados.map(res => `<li><b>${esc(res.tok.name)}</b> (${NOMBRE_ACTITUD[res.actitud]}): ${total} contra CD ${res.cd} → <b>${res.exito ? "lo logras" : "no lo logras"}${!res.exito && res.margen <= -5 ? " y puede empeorar su actitud" : ""}</b>.</li>`).join("");
-  const controles = resultados.map(res => `<p><b>${esc(res.tok.name)}</b> · Cambiar actitud: ${Object.keys(CD_ACTITUD).map(k => `<button type="button" data-ecos-actitud="${docToken(res.tok)?.uuid ?? res.tok.actor.uuid}|${k}">${NOMBRE_ACTITUD[k]}</button>`).join(" ")}</p>`).join("");
+  const controles = resultados.map(res => {
+    const cambioManual = Object.keys(CD_ACTITUD).map(k =>
+      `<button type="button" data-ecos-actitud="${docToken(res.tok)?.uuid ?? res.tok.actor.uuid}|${k}">${NOMBRE_ACTITUD[k]}</button>`
+    ).join(" ");
+    const puedeMejorar = r.skill === "dec" && resultados.length === 1 && res.exito
+      && puedeUsarMentiraCautivadora(actor, res.tok.actor, res.actitud)
+      && Boolean(siguienteActitudMentiraCautivadora(res.actitud))
+      && Boolean(docToken(res.tok)?.uuid);
+    const controlMentira = puedeMejorar
+      ? `<p><button type="button" data-ecos-mentiroso="${encodeURIComponent(actor.uuid)}|${encodeURIComponent(docToken(res.tok).uuid)}">Mentira cautivadora · mejorar actitud un paso</button></p><p class="ecos-nota">Solo el DM aplica este cambio si la mentira fue importante y creíble para el objetivo. Una vez por NPC hasta el Descanso Largo.</p>`
+      : "";
+    return `<p><b>${esc(res.tok.name)}</b> · Cambiar actitud: ${cambioManual}</p>${controlMentira}`;
+  }).join("");
   await decir(actor, `<div class="ecos-influir"><p><b>${esc(actor.name)}</b> intenta influir con ${r.skill === "per" ? "Persuasión" : r.skill === "dec" ? "Engaño" : r.skill === "itm" ? "Intimidación" : r.skill === "prf" ? "Interpretación" : "Trato con animales"} (${total}):</p><ul>${filas}</ul><p>${usarGrupo ? esc(textoGrupo) + " Una tirada; comparaciones individuales." : "Una sola persona."}</p>${controles}</div>`, { whisper: gms() });
+}
+
+
+/** Recupera los usos por objetivo de Mentira cautivadora al completar un Descanso Largo. */
+export async function restablecerMentiraCautivadoraEnDescanso(actor, resultado = {}, config = {}, { isGM = globalThis.game?.user?.isGM === true } = {}) {
+  const largo = resultado?.longRest === true || resultado?.type === "long"
+    || config?.type === "long" || config?.longRest === true;
+  if (!largo || !actor || !(isGM || actor.isOwner)) return false;
+  if (!objetivosMentiraCautivadoraUsados(actor).length || typeof actor.unsetFlag !== "function") return false;
+  await actor.unsetFlag(MOD, "mentiraCautivadoraUsados");
+  return true;
 }
 
 /** Recupera Impresión colectiva solo al completar un Descanso Largo. */
@@ -285,6 +339,8 @@ if (globalThis.Hooks) {
   Hooks.on("dnd5e.restCompleted", (actor, resultado, config) => {
     restablecerImpresionColectivaEnDescanso(actor, resultado, config)
       .catch(error => console.warn(`${MOD} | recuperar Impresión colectiva`, error));
+    restablecerMentiraCautivadoraEnDescanso(actor, resultado, config)
+      .catch(error => console.warn(`${MOD} | recuperar Mentira cautivadora`, error));
   });
   Hooks.once("init", () => {
     const reg = (k, o) => game.settings.register(MOD, k, { scope: "world", config: true, type: Boolean, default: true, ...o });
@@ -336,6 +392,28 @@ if (globalThis.Hooks) {
       if (!game.user.isGM) { b.remove(); continue; }
       b.addEventListener("click", async ev => { ev.preventDefault(); const [uuid, k] = b.dataset.ecosActitud.split("|"); const d = await fromUuid(uuid); if (d instanceof Actor) await ponerActitud(d, k); else if (d?.actor) await ponerActitud(d.actor, k, d); });
     }
+    for (const b of raiz.querySelectorAll("button[data-ecos-mentiroso]")) {
+      if (!game.user.isGM) { b.remove(); continue; }
+      b.addEventListener("click", async ev => {
+        ev.preventDefault();
+        b.disabled = true;
+        try {
+          const [actorUuid, tokenUuid] = b.dataset.ecosMentiroso.split("|").map(decodeURIComponent);
+          const [personaje, token] = await Promise.all([fromUuid(actorUuid), fromUuid(tokenUuid)]);
+          const aplicado = await aplicarMejoraMentiraCautivadora(personaje, token);
+          if (!aplicado) {
+            b.disabled = false;
+            ui.notifications.warn("No se puede aplicar: revisa la dote, el éxito de Engaño, la actitud y si ya se usó en este NPC desde el último Descanso Largo.");
+            return;
+          }
+          b.textContent = "Actitud mejorada por el DM";
+        } catch (error) {
+          b.disabled = false;
+          console.error(MOD + " | Mentira cautivadora", error);
+          ui.notifications.error("No se pudo aplicar Mentira cautivadora. Revisa la ficha del personaje y el NPC.");
+        }
+      });
+    }
     if (!leer("inspiracionBoton", true) || msg.getFlag(MOD, "inspiracionUsada") || msg.getFlag(MOD, "inspiracionRepetida")) return;
     const actor = ChatMessage.getSpeakerActor?.(msg.speaker), roll = Array.from(msg.rolls ?? [])[0];
     if (!actor?.isOwner || actor.type !== "character" || !actor.system?.attributes?.inspiration || !roll?.dice?.some?.(d => d.faces === 20)) return;
@@ -347,6 +425,6 @@ if (globalThis.Hooks) {
   });
   Hooks.once("ready", () => {
     const api = game.modules.get(MOD)?.api;
-    if (api) Object.assign(api, { saltar, preparar, dispararPreparada, influir, ponerActitud, alternarInspiracion, coberturaEnEscena });
+    if (api) Object.assign(api, { saltar, preparar, dispararPreparada, influir, ponerActitud, alternarInspiracion, coberturaEnEscena, aplicarMejoraMentiraCautivadora });
   });
 }
