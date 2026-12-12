@@ -1,3 +1,6 @@
+## 3.92.58 — 2026-12-12
+
+- Actualización automática de Ecos desde main (da9f10d): fix(verbe): bloquear estudios de talento cero en la tienda. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.57 — 2026-12-11
 
 - Actualización automática de Ecos desde main (14c336e): feat(dnd5e): tratamiento coordinado e impresión colectiva. Consulta los commits incluidos para el detalle de los cambios.
