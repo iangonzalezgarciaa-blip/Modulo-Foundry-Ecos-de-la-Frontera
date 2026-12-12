@@ -955,10 +955,6 @@ export async function ataqueColectivo(id) {
       // Volcado de área: el DM marca los afectados; todos hacen una salvación contra una única CD.
       const dc = calcularDCEscuadra(lider.actor, lider.activity, tiradores.length, seleccion.salvacion);
       const dcInfo = "CD " + dc.dc + " (" + dc.ability.toUpperCase() + ") · coordinación +" + dc.bono;
-      const tiradasDano = lider.activity.damage?.parts?.length
-        ? await lider.activity.rollDamage({}, { configure: false }, { create: false })
-        : null;
-      const danos = descripcionesDano(tiradasDano);
       let resolucion = { targets: objetivos };
       if (typeof verbeApi?.resolverAtaqueEscuadra === "function") {
         resolucion = await verbeApi.resolverAtaqueEscuadra({
@@ -966,6 +962,11 @@ export async function ataqueColectivo(id) {
         });
       }
       try {
+      // La reacción se resuelve antes de tirar el daño; las salvaciones vienen después.
+      const tiradasDano = lider.activity.damage?.parts?.length
+        ? await lider.activity.rollDamage({}, { configure: false }, { create: false })
+        : null;
+      const danos = descripcionesDano(tiradasDano);
       const afectados = resolucion?.targets ?? objetivos;
       const afectadosIds = new Set(afectados.map(tokenId));
       for (const objetivo of objetivos.filter(t => !afectadosIds.has(tokenId(t)))) {
@@ -984,7 +985,11 @@ export async function ataqueColectivo(id) {
           return null;
         });
         const salvacion = Array.isArray(tiradasSalvacion) ? tiradasSalvacion[0] : tiradasSalvacion;
-        if (!salvacion || !Number.isFinite(Number(salvacion.total))) continue;
+        if (!salvacion || !Number.isFinite(Number(salvacion.total))) {
+          resultados.push({ nombre: objetivo.name ?? actorObjetivo.name, sinTirada: true,
+            detalle: "No se pudo obtener la salvación; el DM debe resolver este objetivo manualmente." });
+          continue;
+        }
         const salvado = Number(salvacion.total) >= dc.dc;
         const multiplicador = multiplicadorSalvacion(salvado, lider.activity.damage?.onSave ?? "half");
         const aplicado = await registrarDano(objetivo, danos, lider.activity, salvado, multiplicador);
