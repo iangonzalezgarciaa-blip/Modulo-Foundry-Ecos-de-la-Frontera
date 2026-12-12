@@ -265,3 +265,15 @@ El catálogo alcanza **77 feats originales D&D 5e**. Se añade **Rastros del ent
 No duplica **Rastreador persistente**, que mejora el seguimiento de un rastro concreto y permite estimar tamaño, número y antigüedad, ni **Lector de fauna**, que interpreta el comportamiento de una bestia visible. Rastros del entorno sirve para una inspección amplia del lugar, no para seguir una criatura ni leer su conducta.
 
 La prueba se resuelve con una habilidad D&D; el módulo no realiza una detección automática de criaturas ni revela datos ocultos al jugador. La información concreta sigue bajo el control del DM.
+
+
+## Etapa 15 · sigilo adaptado al terreno
+
+El catálogo alcanza **78 feats originales D&D 5e**. Se incorpora **Mimetismo del terreno**, una dote de habilidad de nivel 4:
+
+- **Requisitos:** Destreza 13 y competencia en Sigilo.
+- **Elección:** al obtenerla, eliges escombros sueltos, matorral denso o nieve acumulada.
+- **Efecto:** mientras estés en ese entorno, puedes usar la acción Esconderse cuando sus elementos te proporcionen ocultación ligera o media cobertura, aunque las reglas normales exijan estar muy oscurecido o tener cobertura de tres cuartos o total.
+- **Límites:** debes seguir fuera de la línea de visión de todos los enemigos, realizar la prueba normal de Destreza (Sigilo) CD 15 y aplicar las reglas normales para que te encuentren. No concede ocultación automática, no permite esconderte de quien te ve claramente y no crea invisibilidad mágica.
+
+La dote amplía de forma concreta las condiciones ambientales que permiten intentar Esconderse; no sustituye la habilidad, la prueba ni las consecuencias normales de ser descubierto. Se diferencia de **Huellas ocultas**, que dificulta seguir el rastro del grupo, y de **Paso de incógnito**, que permite una sustitución social en una multitud con un disfraz preparado.
