@@ -395,3 +395,14 @@ El catálogo alcanza **87 dotes originales D&D 5e**. Se incorpora **Recuperació
 La adaptación reemplaza el «fallo crítico» de PF2e por el fallo normal de D&D: el sistema D&D no usa los grados de éxito de habilidad de PF2e. También omite el efecto adicional de crítico que impedía usar Reacciones a una criatura adyacente durante una ronda; ese control mental no se importa por una simple traducción, y habría elevado el poder de la dote. La Reacción consumida sirve como límite de economía de acciones.
 
 No evita la condición Tumbado impuesta por ataques, tiradas de salvación, conjuros u otros efectos que no provengan directamente de una prueba de característica. Tampoco revierte daño, desplazamiento u otras consecuencias del evento. La resolución de la prueba de Interpretación se hace en mesa; no se altera automáticamente el estado del token.
+
+## Etapa 24 · desplazamiento al apretujarse
+
+El catálogo alcanza **88 feats originales D&D 5e**. Se incorpora **Escurrirse con agilidad**, una dote de habilidad de nivel 1:
+
+- **Requisito:** competencia en Acrobacias.
+- **Beneficio:** al apretujarte por un pasaje que tenga espacio para una criatura de una categoría de tamaño menor que la tuya, cada pie recorrido consume solo un pie de movimiento. No pagas el pie adicional por cada pie que normalmente cuesta apretujarse.
+- **Consecuencias conservadas:** mientras sigues apretujado, tienes desventaja en tiradas de ataque y salvaciones de Destreza; las tiradas de ataque contra ti tienen ventaja.
+- **Límites:** no permite entrar en aberturas menores que las admitidas por las reglas normales, cambiar de tamaño, atravesar objetos o criaturas, ni obtener velocidades de trepar, nadar, excavar o volar.
+
+La dote adapta el coste de movimiento de apretujarse a las reglas de D&D 5e. No importa la distancia fija por ronda ni los grados de éxito de la fuente; tampoco elimina las vulnerabilidades que hacen peligroso combatir en un espacio estrecho. Su efecto es pasivo y se aplica solo mientras el personaje realmente se desplaza apretujado.

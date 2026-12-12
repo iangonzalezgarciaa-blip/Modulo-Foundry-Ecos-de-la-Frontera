@@ -30,9 +30,9 @@ test("Recuperación cómica ocupa el hueco real de habilidad y exige Interpretac
 });
 
 test("Recuperación cómica convierte el salvamento en reacción D&D y no importa el rider de crítico PF2e", () => {
-  assert.equal(catalog.version, 23);
-  assert.equal(catalog.etapa, 23);
-  assert.equal(catalog.dotes.length, 87);
+  assert.equal(catalog.version, 24);
+  assert.equal(catalog.etapa, 24);
+  assert.equal(catalog.dotes.length, 88);
   assert.equal(feat.categoria, "skill");
   assert.equal(feat.nivel, 1);
   assert.deepEqual(feat.req.pericias, [{ skill: "prf", rango: 1 }]);

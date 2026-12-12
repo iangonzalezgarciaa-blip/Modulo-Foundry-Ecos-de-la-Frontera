@@ -315,7 +315,7 @@ La fuente de investigación continúa en revisión individual. Esta etapa no cer
 - **Movimiento furtivo rápido / Swift Sneak** continúa pendiente: la acción Hide de D&D no replica por sí sola el movimiento Sneak de PF2e ni sus alternativas de excavación, trepar, vuelo o nado. No se concede velocidad completa ni se cambia la acción de esconderse por traducción nominal.
 - **Forrajeador / Forager** no se duplica: Recolector eficiente ya cubre el aumento de recolección y el éxito automático PF2e no tiene un equivalente directo en los resultados binarios de D&D.
 - **Acechador del terreno / Terrain Stalker** no se duplica: Mimetismo del terreno ya regula ocultarse en un entorno elegido, con condiciones D&D de ocultación y cobertura.
-- **Escurrirse rápidamente / Quick Squeeze** queda pendiente de una revisión separada de las reglas de apretujarse de D&D; no se importan los 5 pies por ronda ni los grados de éxito PF2e.
+- **Escurrirse rápidamente / Quick Squeeze** se adapta en la etapa 24 como **Escurrirse con agilidad**: reduce el coste extra de movimiento al apretujarse, pero conserva la desventaja en ataques y salvaciones de Destreza y la ventaja de los ataques contra el personaje.
 - La auditoría sigue siendo individual; esta etapa no certifica la adaptación completa de las 6.469 entradas de la fuente.
 
 ## Actualización de cobertura · etapa 23 · 12-12-2026
@@ -325,3 +325,11 @@ La fuente de investigación continúa en revisión individual. Esta etapa no cer
 - Se elimina la dependencia de «fallo crítico» PF2e y no se importa el rider que impedía Reacciones a una criatura adyacente. La Reacción consumida limita el uso; ataques, salvaciones, conjuros y otros efectos sin prueba de característica quedan fuera.
 - La prueba de Interpretación y el mantenimiento de la condición se resuelven manualmente; el Item registra acción, activación, comparación, beneficio y restricciones para que el DM pueda aplicarla sin confundirla con Equilibrio sereno (ventaja previa para mantener el equilibrio) ni Desvío instintivo (+2 CA frente a un ataque).
 - La etapa no modifica main.js ni el motor de condiciones; añade la regla de mesa y la dote elegible en el selector de huecos de habilidad.
+
+## Actualización de cobertura · etapa 24 · 12-12-2026
+
+- El catálogo jugable D&D pasa de **87 a 88** dotes originales; catálogo versión 24, etapa 24.
+- **Escurrirse con agilidad** adapta la idea de Quick Squeeze con competencia en Acrobacias y reglas nativas de apretujarse: elimina solo el coste de movimiento adicional.
+- Se conservan las desventajas al atacar y en salvaciones de Destreza, así como la ventaja de los ataques contra la criatura mientras permanece apretujada. No se concede tamaño reducido, paso por aberturas menores ni velocidades especiales.
+- No se importan los 5 pies por ronda ni los grados de éxito de la fuente. El Item es una dote pasiva D&D original y el selector comprueba competencia, categoría y nivel.
+- La etapa no certifica las 6.469 dotes fuente; continúa la revisión individual y se mantienen pendientes las ideas sin equivalencia fiel.

@@ -1,3 +1,9 @@
+## 3.92.92 — en preparación
+
+- **Escurrirse con agilidad:** nueva dote original D&D 5e de habilidad, nivel 1. Exige competencia en Acrobacias y elimina solo el coste extra de movimiento al apretujarse.
+- Conserva la desventaja en ataques y salvaciones de Destreza, así como la ventaja de los ataques contra quien permanece apretujado. No concede paso por aberturas menores ni velocidades especiales.
+- Catálogo original D&D pasa a versión 24 / etapa 24: 88 dotes.
+
 ## 3.92.91 — en preparación
 
 - **Recuperación cómica:** nueva dote original D&D 5e de habilidad, nivel 1. Exige competencia en Interpretación y usa una Reacción y una prueba de Carisma (Interpretación) para evitar quedar Tumbado por el resultado directo de una prueba de característica.

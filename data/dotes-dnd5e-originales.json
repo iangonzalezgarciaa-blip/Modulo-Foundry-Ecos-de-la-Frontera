@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 23,
+  "version": 24,
   "sistema": "dnd5e",
   "titulo": "Dotes originales para D&D 5.ª edición",
-  "etapa": 23,
+  "etapa": 24,
   "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego.",
   "dotes": [
     {
@@ -5495,6 +5495,75 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "recuperacion-comica",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "escurrirse-con-agilidad",
+      "nombre": "Escurrirse con agilidad",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "acr",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Competencia en Acrobacias.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "apretujarse-sin-coste-adicional-de-movimiento",
+        "activacion": "pasiva mientras te desplazas apretujado por un pasaje válido",
+        "requisitoEspacio": "el pasaje debe tener espacio para una criatura de una categoría de tamaño menor que la tuya",
+        "beneficio": "cada pie recorrido consume un pie de movimiento; no pagas el pie adicional normal por apretujarte",
+        "consecuenciasConservadas": [
+          "desventaja en tus tiradas de ataque",
+          "desventaja en tus tiradas de salvación de Destreza",
+          "ventaja en las tiradas de ataque contra ti"
+        ],
+        "noConcede": [
+          "pasar por aberturas menores que las admitidas por las reglas normales de apretujarse",
+          "cambiar tu tamaño",
+          "velocidad de trepar, nadar, excavar o volar",
+          "atravesar objetos sólidos, criaturas o barreras"
+        ]
+      },
+      "descripcion": "<p>Has aprendido a adaptar tu postura y avanzar por huecos estrechos sin perder impulso. Cuando te apretujas por un pasaje que tiene espacio para una criatura de una categoría de tamaño menor que la tuya, cada pie recorrido consume solo un pie de tu movimiento; no pagas el pie adicional que normalmente exige apretujarse.</p><p>Mientras sigas apretujado, conservas las desventajas normales de esa situación: tienes desventaja en tus tiradas de ataque y en las tiradas de salvación de Destreza, y las tiradas de ataque contra ti tienen ventaja.</p><p>Esta dote no permite atravesar aberturas que no admitan a una criatura de una categoría de tamaño menor, objetos sólidos, criaturas ni barreras. No cambia tu tamaño ni concede velocidades de trepar, nadar, excavar o volar.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000088",
+        "name": "Escurrirse con agilidad",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a adaptar tu postura y avanzar por huecos estrechos sin perder impulso. Cuando te apretujas por un pasaje que tiene espacio para una criatura de una categoría de tamaño menor que la tuya, cada pie recorrido consume solo un pie de tu movimiento; no pagas el pie adicional que normalmente exige apretujarse.</p><p>Mientras sigas apretujado, conservas las desventajas normales de esa situación: tienes desventaja en tus tiradas de ataque y en las tiradas de salvación de Destreza, y las tiradas de ataque contra ti tienen ventaja.</p><p>Esta dote no permite atravesar aberturas que no admitan a una criatura de una categoría de tamaño menor, objetos sólidos, criaturas ni barreras. No cambia tu tamaño ni concede velocidades de trepar, nadar, excavar o volar.</p>"
+          },
+          "requirements": "Competencia en Acrobacias.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "escurrirse-con-agilidad",
               "version": 1
             }
           }
