@@ -1,3 +1,11 @@
+## 3.92.84 — 2026-12-12
+
+- **Mentira cautivadora:** nueva dote D&D original de habilidad, nivel 1. Tras una Influencia exitosa con Engaño, el DM puede mejorar un paso la actitud del NPC si la mentira es importante y creíble.
+- El mensaje privado a DM muestra el control de confirmación; se verifica la prueba, la ficha, la dote, el NPC y el uso previo. Un personaje puede aplicar el efecto una vez por NPC hasta un Descanso Largo.
+- El registro se elimina al completar un Descanso Largo. Si falla la persistencia del cambio de actitud, se revierte el uso.
+- Catálogo original D&D: 79 feats, versión 16, etapa 16.
+- **Common Sign Language** no se convierte en feat: ya es un idioma estándar elegible de D&D 2024.
+
 ## 3.92.83 — 2026-12-12
 
 - **Mimetismo del terreno:** nueva dote D&D original de habilidad, nivel 4. Elige escombros sueltos, matorral denso o nieve acumulada; permite intentar Esconderse con ocultación ligera o media cobertura creada por ese terreno.
