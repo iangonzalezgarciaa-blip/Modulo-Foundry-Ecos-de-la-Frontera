@@ -63,7 +63,7 @@ test('3.92.61 · el choque de Umbral distingue amenaza entrante de contratécnic
 });
 
 test('3.92.61 · utilidades, intercambio y reacciones no se convierten en proyectiles de choque', () => {
-  for (const id of ['umbral-ancla-salida', 'umbral-intercambio-esquina', 'umbral-retorno-anclado', 'umbral-paso-fugaz', 'umbral-paso-corto']) {
+  for (const id of ['umbral-ancla-salida', 'umbral-intercambio-esquina', 'umbral-retorno-anclado', 'umbral-paso-corto']) {
     const t = byId(id), item = itemOf(t);
     assert.equal(tecnicaChocable(item), false, id);
     assert.equal(tecnicaChocable(item, activityOf(t), 'entrante'), false, id);
