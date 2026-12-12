@@ -88,7 +88,7 @@ El inventario sigue siendo de **2.874 dotes** (1.613 de especie/linaje, 1.002 de
 | Luchador titánico | Aumenta el límite de tamaño que describen Presa, Desarmar, Empujón (derribar/apartar) y Zancadilla; migra los seis rasgos de acciones de cualquier hoja. | La adaptación D&D usa Atletismo entrenado para dos categorías mayores y Pericia para tres. El texto de la actividad y la hoja hacen visible el límite y la acción lo bloquea automáticamente si el objetivo lo supera. Reposition no tiene aún una acción equivalente propia en el repertorio D&D de Ecos. |
 | Esquiva ágil | Pregunta al defensor antes del ataque, consume su Reacción al aceptar y da +2 CA solo contra ese ataque. | Se limita a ataques de un objetivo con CA disponible; la interacción entre dos clientes todavía requiere prueba de mesa en un mundo Foundry. |
 | Primeros auxilios tácticos (identidad heredada: Battle Medicine) | Acción D&D 5e separada en combate; Medicina entrenada, kit, aliado a 5 pies, CD 12, curación 1d6 + bonificador de competencia y bloqueo en el paciente hasta su Descanso Largo. | Acción y carga se consumen incluso con fallo. No aplica grados de éxito PF2e ni trata HNT, Malherido o Secuelas. |
-| Recuperación robusta | «Tratar veneno» guarda el bono en el efecto del veneno y lo aplica a la siguiente salvación; con la dote y Pericia en Medicina mejora el éxito y el grado de la siguiente salvación. | Adaptación parcial: Treat Disease todavía no tiene un subsistema de enfermedades en Ecos. No se presenta como dote completamente cubierta. |
+| Recuperación robusta heredada | El Item antiguo se reconoce como la cadena D&D completa: Protocolo antitóxico (bonificador de competencia) + Resistencia antitóxica (+2), siempre que el personaje conserve Pericia en Medicina. | Solo cubre el tratamiento de venenos y la siguiente salvación contra ese veneno. Treat Disease no tiene todavía un subsistema de enfermedades en Ecos; no se certifica esa parte. |
 
 La detección de las dotes prioritarias admite ID PF2e, sourceId o nombre/identificador exacto español/inglés. Esto sirve para fichas que conservaron el objeto pero perdieron las banderas del importador; no emplea coincidencias parciales.
 
@@ -103,7 +103,7 @@ El export local `Data/ecos-pf2e/dotes-dnd5e.json` no es necesario ni forma parte
 
 El catálogo original de 34 feats D&D ya no carga feats PF2e como opciones jugables. Sin embargo, el repositorio mantiene adaptadores de compatibilidad para Items PF2e que pueden existir en fichas antiguas. No se deben borrar ni renombrar esos objetos en masa: primero hay que identificar qué opciones tienen los personajes, asignarles un feat D&D original equivalente o una sustitución aprobada por el DM, y probar una migración reversible de Items y flags. Solo después se podrá retirar el adaptador PF2e correspondiente sin dejar personajes con efectos rotos.
 
-La primera etapa ya ofrece equivalentes D&D originales para dos prioridades conocidas: **Esquiva ágil → Desvío instintivo** y **Battle Medicine → Primeros auxilios tácticos**. Todavía requieren auditoría individual opciones como **Luchador titánico** y **Recuperación robusta**; no se consideran certificadas solo porque exista código del importador antiguo. La siguiente tanda debe incluir el diseño D&D, los prerrequisitos originales que resulten necesarios, las pruebas y el plan de migración de fichas.
+La primera etapa ya ofrece equivalentes D&D originales para dos prioridades conocidas: **Esquiva ágil → Desvío instintivo** y **Battle Medicine → Primeros auxilios tácticos**. **Luchador titánico** ya tiene equivalentes D&D originales Presa de coloso y Dominio de colosos. **Recuperación robusta** ya tiene la cadena Protocolo antitóxico + Resistencia antitóxica; el Item antiguo activa ambos beneficios cuando la ficha tiene Pericia en Medicina. Esta compatibilidad se resuelve sin borrar ni reescribir los Items antiguos. Treat Disease permanece pendiente.
 
 El catálogo fuente online elimina la dependencia del disco local del DM, pero no convierte automáticamente un Item PF2e preexistente en un Item D&D. Esa migración es una tarea separada, explícita y reversible.
 
@@ -135,3 +135,14 @@ La compatibilidad con Items antiguos conserva su reconocimiento, pero aplica la 
 
 - **Ward Medic / Médico de sala**: las fichas antiguas siguen siendo reconocidas, pero la opción jugable nueva es **Tratamiento coordinado** D&D 5e, con Pericia en Medicina. Solo permite dos pacientes con Medicina; Naturaleza no activa el beneficio.
 - **Impresión colectiva**: el feat D&D original queda integrado al botón Influir con PB + Carisma, conversación de 10 minutos, comparación individual de CDs y uso por Descanso Largo. Impresión de grupo PF2e conserva una ruta de compatibilidad separada.
+
+
+## Actualización de cobertura · etapa 6 · 12-12-2026
+
+- La fuente de investigación online contiene **6.469** feats PF2e (1.696 ascendencia, 4.386 clase, 40 generales y 347 de habilidad). Es un inventario para investigar, no una lista de conversiones aprobadas.
+- El catálogo jugable D&D pasa de **66 a 68** diseños originales: Ascenso experto y Salto de potencia. Ambos tienen requisitos y prerrequisitos D&D estructurados, Items Foundry propios y pruebas de regresión.
+- **Empatía vegetal** se corrige a dote de clase de Druida, nivel 1; no se atribuye al Firbolg.
+- **Recuperación robusta heredada** ahora conserva Protocolo y Resistencia como una sola compatibilidad de ficha, si el actor tiene Pericia en Medicina. Se prueba el bono PB + 2 en «Tratar veneno». No se concede el beneficio a una ficha con solo competencia.
+- Las opciones no convertibles de manera directa (acciones de tres tiempos, foco, estados graduados, grados de éxito, efectos ligados a clases sin equivalente y reglas de subsistemas ausentes) se mantienen pendientes o se descartan. No se rellenan categorías por cantidad ni se copian reglas fuente.
+
+La revisión completa sigue siendo individual: cada nuevo feat requiere adaptar el efecto, requisitos, uso, duración, coste, límites, retirada y pruebas. La mera presencia de una dote en el inventario de investigación no la convierte en una opción jugable.
