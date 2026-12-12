@@ -964,7 +964,8 @@ export async function ataqueColectivo(id) {
       let resolucion = { targets: objetivos };
       if (typeof verbeApi?.resolverAtaqueEscuadra === "function") {
         resolucion = await verbeApi.resolverAtaqueEscuadra({
-          activity: lider.activity, roll: null, token: lider.token, targets: objetivos, area: true
+          activity: lider.activity, roll: null, token: lider.token, targets: objetivos, area: true,
+          saveAbility: dc.ability, saveDC: dc.dc
         });
       }
       try {
