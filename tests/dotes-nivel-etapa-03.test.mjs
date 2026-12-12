@@ -278,6 +278,6 @@ test("Mimetismo del terreno se ofrece con Sigilo competente y Destreza 13", () =
   sinDestreza.car.dex = 12;
   assert.equal(evaluarDote(feat, { cat: "skill", nivel: 4 }, sinDestreza).ok, false);
 
-  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 1 }, contexto).fuera, true);
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 1 }, contexto).ok, false, "una dote de nivel 4 no se ofrece en un hueco de nivel 1");
   assert.equal(evaluarDote(feat, { cat: "general", nivel: 4 }, contexto).fuera, true);
 });
