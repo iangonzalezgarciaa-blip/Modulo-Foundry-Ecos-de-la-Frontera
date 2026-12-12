@@ -1,3 +1,6 @@
+## 3.92.70 — 2026-12-12
+
+- Actualización automática de Ecos desde main (a89ac98): fix: evitar rastros de las marcas de orientación. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.69 — 2026-12-12
 
 - Actualización automática de Ecos desde main (6173f40): Merge pull request #159 from iangonzalezgarciaa-blip/feat/hoja-estilos-ninja-y-cabecera-limpia. Consulta los commits incluidos para el detalle de los cambios.
