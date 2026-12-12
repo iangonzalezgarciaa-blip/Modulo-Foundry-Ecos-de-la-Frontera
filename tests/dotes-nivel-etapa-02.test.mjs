@@ -118,7 +118,7 @@ test("Ascenso experto exige Escalada fluida y Pericia en Atletismo", () => {
   ctx.pericias.ath = 2;
   ctx.car.str = 15;
   const sinBase = evaluarDote(feat, { cat: "skill", nivel: 7 }, ctx);
-  assert.ok(sinBase.motivos.some(m => /Escalada fluida/.test(m)));
+  assert.ok(sinBase.motivos.some(m => /escalada-fluida/.test(m)));
   ctx.tomadas.add("escalada-fluida");
   ctx.dotesTomadas.add("escalada-fluida");
   const conBase = evaluarDote(feat, { cat: "skill", nivel: 7 }, ctx);
