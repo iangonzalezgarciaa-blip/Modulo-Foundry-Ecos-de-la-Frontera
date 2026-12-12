@@ -522,14 +522,28 @@ export function bonoCoordinacionEscuadra(cantidad) {
 }
 const HABILIDADES_DND = new Set(["str", "dex", "con", "int", "wis", "cha"]);
 /** CD de un efecto de escuadra: CD nativa del líder más el bono visible de coordinación. */
-export function calcularDCEscuadra(actor, activity, cantidad, habilidad = null) {
-  const propuesta = habilidad ?? activity?.attack?.ability ?? activity?.ability
-    ?? activity?.item?.system?.ability ?? "dex";
-  const ability = HABILIDADES_DND.has(String(propuesta).toLowerCase()) ? String(propuesta).toLowerCase() : "dex";
+export function calcularDCEscuadra(actor, activity, cantidad, salvacion = "dex") {
+  const item = activity?.item;
+  const props = item?.system?.properties;
+  const finesse = !!(props?.has?.("fin") || props?.includes?.("fin") || props?.fin);
+  const atributoAtaque = activity?.attack?.ability ?? activity?.ability ?? item?.system?.ability;
+  let dcAbility = atributoAtaque;
+  if (!HABILIDADES_DND.has(String(dcAbility ?? "").toLowerCase())) {
+    if (item?.type === "weapon") {
+      const str = Number(actor?.system?.abilities?.str?.mod) || 0;
+      const dex = Number(actor?.system?.abilities?.dex?.mod) || 0;
+      dcAbility = finesse && dex > str ? "dex" : "str";
+    } else {
+      dcAbility = actor?.system?.attributes?.spellcasting ?? "dex";
+    }
+  }
+  if (!HABILIDADES_DND.has(String(dcAbility ?? "").toLowerCase())) dcAbility = "dex";
+  dcAbility = String(dcAbility).toLowerCase();
+  const ability = HABILIDADES_DND.has(String(salvacion).toLowerCase()) ? String(salvacion).toLowerCase() : "dex";
   const prof = Number(actor?.system?.attributes?.prof) || 0;
-  const mod = Number(actor?.system?.abilities?.[ability]?.mod) || 0;
+  const mod = Number(actor?.system?.abilities?.[dcAbility]?.mod) || 0;
   const bono = bonoCoordinacionEscuadra(cantidad);
-  return { ability, prof, mod, bono, dc: 8 + prof + mod + bono };
+  return { ability, dcAbility, prof, mod, bono, dc: 8 + prof + mod + bono };
 }
 /** Ejecuta una secuencia en serie y no inicia el siguiente paso hasta resolver el anterior. */
 export async function ejecutarEnSecuencia(elementos, ejecutar, continuar = () => true) {
