@@ -108,3 +108,12 @@ Estas dos entradas se almacenan como feats originales D&D y no llevan al documen
 - Mientras el personaje lleve puesto el disfraz preparado y actúe coherentemente con esa identidad, puede usar Carisma (Engaño) en lugar de Destreza (Sigilo) para desplazarse discretamente entre una multitud o en una zona poblada donde ese papel no resulte inusual.
 - No concede invisibilidad ni ocultación automática. No sirve en zonas desiertas, áreas restringidas o ante una criatura que inspeccione directamente al personaje. No permite pasar por alto controles de seguridad y no sustituye pruebas físicas de Sigilo.
 - Se convierte el requisito de arquetipo de la fuente en un prerrequisito D&D explícito: Disfraz de reserva. No se importa una dedicación de PF2e.
+
+
+## Voz serena · adaptación de No Cause for Alarm
+
+- Requiere Carisma 13 y competencia en Persuasión.
+- Como una Acción, elige hasta un número de aliados igual a tu bonificador de competencia, a 10 pies o menos, que puedan oírte y estén Asustados.
+- Cada objetivo obtiene ventaja en la siguiente salvación que realice durante el minuto siguiente para terminar el efecto que le impone Asustado, siempre que ese efecto permita repetir la salvación.
+- Se usa una vez por Descanso Largo. No elimina Asustado, no concede una salvación inmediata ni altera la CD o la duración del efecto. La ventaja se consume en la primera salvación correspondiente.
+- La adaptación no utiliza los grados de éxito, la tirada contra una CD de Voluntad ni la inmunidad temporal de la fuente. Se resuelve con las salvaciones normales de D&D 5e.
