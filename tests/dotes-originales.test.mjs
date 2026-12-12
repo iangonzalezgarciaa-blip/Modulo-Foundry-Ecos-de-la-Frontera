@@ -4,11 +4,11 @@ import fs from "node:fs";
 
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-originales.json", import.meta.url), "utf8"));
 
-test("el catálogo acumulado contiene 82 feats D&D y documentos Foundry sincronizados", () => {
+test("el catálogo acumulado contiene 83 feats D&D y documentos Foundry sincronizados", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 19);
-  assert.equal(catalog.etapa, 19);
-  assert.equal(catalog.dotes.length, 82);
+  assert.equal(catalog.version, 20);
+  assert.equal(catalog.etapa, 20);
+  assert.equal(catalog.dotes.length, 83);
   const ids = catalog.dotes.map(feat => feat.id);
   const foundryIds = catalog.dotes.map(feat => feat.item._id);
   assert.equal(new Set(ids).size, ids.length);
@@ -414,6 +414,28 @@ test("Ojo crítico del comprador usa indicios reales para una negociación acota
   assert.ok(feat.regla.limites.includes("no fuerza al vendedor"));
   assert.match(feat.descripcion, /el DM te indica si encuentras un defecto real/i);
   assert.match(feat.descripcion, /no obliga a nadie a venderte el objeto/i);
+  assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
+  assert.equal(feat.item.system.description.value, feat.descripcion);
+  assert.equal(feat.item.system.requirements, feat.requisitosTexto);
+});
+
+
+test("Artista virtuoso elige una especialidad y limita la ventaja a Interpretación", () => {
+  const feat = catalog.dotes.find(item => item.id === "artista-virtuoso");
+  assert.ok(feat);
+  assert.equal(feat.categoria, "skill");
+  assert.equal(feat.nivel, 1);
+  assert.deepEqual(feat.req.pericias, [{ skill: "prf", rango: 1 }]);
+  assert.deepEqual(feat.req.car, {});
+  assert.equal(feat.accion.tipo, "passive");
+  assert.equal(feat.regla.frecuencia, "una vez por Descanso Largo");
+  assert.equal(feat.regla.prueba, "Carisma (Interpretación)");
+  assert.ok(feat.regla.eleccionAlObtener.includes("actuación"));
+  assert.ok(feat.regla.eleccionAlObtener.includes("instrumentos de cuerda"));
+  assert.match(feat.regla.beneficio, /ventaja/);
+  assert.match(feat.descripcion, /elige y anota una especialidad/i);
+  assert.match(feat.descripcion, /una vez por Descanso Largo/i);
+  assert.match(feat.descripcion, /no afecta a pruebas de Persuasión, Engaño/i);
   assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
   assert.equal(feat.item.system.description.value, feat.descripcion);
   assert.equal(feat.item.system.requirements, feat.requisitosTexto);
