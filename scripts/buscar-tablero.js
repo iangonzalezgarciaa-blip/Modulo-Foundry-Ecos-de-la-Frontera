@@ -261,9 +261,17 @@ if (globalThis.Hooks) {
   Hooks.once("init", () => {
     try { game.settings.register(MOD, AJUSTE, { scope: "world", config: false, type: String, default: "" }); } catch (err) { console.error(`${MOD} | ajuste tableros`, err); }
   });
+  // El directorio guarda su función de búsqueda al dibujarse (antes de «ready»): hay que parchear en «init», antes de que se dibuje.
+  Hooks.once("init", () => {
+    try {
+      if (parchearDirectorio()) console.log(`${MOD} | búsqueda por tablero activa en el directorio de Actores`);
+      else console.warn(`${MOD} | no se pudo ampliar la búsqueda de Actores (cambió el directorio).`);
+    } catch (err) { console.error(`${MOD} | parchear búsqueda de Actores`, err); }
+  });
   Hooks.once("ready", () => {
     (game.modules.get(MOD).api ??= {}).editarTableros = editarTableros;
-    if (!parchearDirectorio()) console.warn(`${MOD} | no se pudo ampliar la búsqueda de Actores (cambió el directorio).`);
+    parchearDirectorio();
+    try { ui.actors?.render?.({ force: true }); } catch { /* sin directorio */ }
   });
   Hooks.on("renderActorDirectory", (_app, html) => {
     if (!game.user?.isGM) return;
