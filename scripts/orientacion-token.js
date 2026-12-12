@@ -248,7 +248,7 @@ export function dibujarMarcaOrientacion(token) {
     g.moveTo(cx + Math.cos(front) * (r - 4), cy + Math.sin(front) * (r - 4));
     g.lineTo(cx + Math.cos(front) * (r + 2), cy + Math.sin(front) * (r + 2));
     g.visible = true;
-  } catch (error) { console.debug(\`\${MOD} | marcas de orientación\`, error); }
+  } catch (error) { console.debug(MOD + " | marcas de orientación", error); }
 }
 function quitarDibujo(token) {
   const g = token?.ecosOrientacion;
