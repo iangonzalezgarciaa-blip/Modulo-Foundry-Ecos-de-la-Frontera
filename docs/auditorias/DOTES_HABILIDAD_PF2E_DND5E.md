@@ -72,3 +72,20 @@ La CI automatiza las reglas puras, los límites y el empaquetado. Para Esquiva �
 - La dote D&D original **Susurros de la hojarasca** es de clase **Druida**, nivel 1; exige Sabiduría 13 y competencia en Naturaleza.
 - El selector la ofrece en el hueco de clase únicamente a Druidas. No es una dote de especie Firbolg.
 - Para las fichas que ya conservan el Item PF2e o el feat D&D original, el runtime sigue reconociendo la identidad anterior y ofrece solo comunicación narrativa con plantas u hongos declarados como tales. No concede competencia, bono numérico, control ni información que el organismo no pudiera percibir.
+
+
+## Guardado discreto · adaptación de ocultación de objetos
+
+- Requiere Destreza 13 y competencia en Juego de manos.
+- Al ocultar un objeto Diminuto sobre tu persona, concede ventaja en la prueba de Destreza (Juego de manos) contra la Percepción pasiva de observadores que no estén registrando activamente.
+- Si alguien te registra activamente, no concede ventaja. No vuelve invisible el objeto, no oculta objetos mayores ni evita la detección mágica.
+- Usa únicamente la resolución normal de D&D: prueba de habilidad frente a Percepción pasiva o activa. No se traslada el mínimo de resultado del dado ni los grados de competencia de la fuente.
+
+## Lector de contratos · adaptación de revisión de acuerdos
+
+- Requiere Inteligencia 13 y competencia en Investigación.
+- Tras 10 minutos de lectura de un contrato o acuerdo escrito no mágico, permite una prueba de Inteligencia (Investigación) CD 15.
+- Con éxito, el DM indica una contradicción, ambigüedad, obligación omitida o condición relevante que figure en el texto.
+- Una prueba por versión sin modificar del documento. No determina validez legal, no detecta automáticamente falsificaciones o mentiras y no revela condiciones mágicas ni contenido ausente del texto.
+
+Estas dos entradas se almacenan como feats originales D&D y no llevan al documento jugable el ID, nombre ni texto de la fuente externa.
