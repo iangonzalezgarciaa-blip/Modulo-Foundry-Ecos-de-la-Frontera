@@ -298,3 +298,37 @@ test("Mentira cautivadora se ofrece en habilidad nivel 1 con Carisma y Engaño",
 
   assert.equal(evaluarDote(feat, { cat: "general", nivel: 1 }, contexto).fuera, true);
 });
+
+
+test("Planificación previsora aparece en hueco general de nivel 4 y respeta Inteligencia e Investigación", () => {
+  const feat = porId("planificacion-previsora");
+  const contexto = contextoDe(actorBase());
+  assert.equal(evaluarDote(feat, { cat: "general", nivel: 4 }, contexto).ok, true);
+
+  const sinInvestigacion = contextoDe(actorBase());
+  sinInvestigacion.pericias.inv = 0;
+  assert.equal(evaluarDote(feat, { cat: "general", nivel: 4 }, sinInvestigacion).ok, false);
+
+  const sinInteligencia = contextoDe(actorBase());
+  sinInteligencia.car.int = 12;
+  assert.equal(evaluarDote(feat, { cat: "general", nivel: 4 }, sinInteligencia).ok, false);
+
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 4 }, contexto).fuera, true);
+});
+
+test("Aclimatación de campaña aparece en hueco de habilidad nivel 8 solo con Pericia en Supervivencia y Constitución 13", () => {
+  const feat = porId("aclimatacion-de-campana");
+  const contexto = contextoDe(actorBase());
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 8 }, contexto).ok, true);
+
+  const sinPericia = contextoDe(actorBase());
+  sinPericia.pericias.sur = 1;
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 8 }, sinPericia).ok, false);
+
+  const sinConstitucion = contextoDe(actorBase());
+  sinConstitucion.car.con = 12;
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 8 }, sinConstitucion).ok, false);
+
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 4 }, contexto).ok, false);
+  assert.equal(evaluarDote(feat, { cat: "general", nivel: 8 }, contexto).fuera, true);
+});
