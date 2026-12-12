@@ -194,3 +194,13 @@ Las nuevas entradas de la etapa 7 son diseños originales; el catálogo fuente s
 - La adaptación de Lie to Me permite usar Carisma (Engaño) en lugar de Sabiduría (Perspicacia) cuando el DM pide una prueba para valorar una mentira deliberada que una criatura te dirige durante una conversación bilateral.
 - No se crea una defensa pasiva de Decepción, no se concede ventaja ni se revela la verdad. Se mantienen fuera discursos unidireccionales, textos, mensajes de terceros, omisiones y engaños involuntarios.
 - No duplica Interrogador paciente: uno concede ventaja limitada a Perspicacia después de una conversación; el otro permite sustituir la habilidad al evaluar una afirmación engañosa directa.
+
+
+## Actualización de cobertura · etapa 12 · 12-12-2026
+
+- El catálogo jugable D&D pasa de **74 a 75** feats originales con **Montaje veloz** (versión 12, etapa 12). Requiere Destreza 13 y competencia en Trato con animales.
+- La adaptación de Quick Mount reduce a 5 pies el movimiento necesario para montar o desmontar, una vez por turno. Mantiene la exigencia de montura dispuesta, una categoría de tamaño mayor, anatomía adecuada y proximidad de 5 pies.
+- No se importa Comandar un animal ni la economía de acciones de PF2e: las monturas D&D siguen usando sus reglas nativas de control, iniciativa y acciones.
+- **Quick Coercion / Intimidación rápida** no se traslada literalmente: D&D no tiene una actividad universal Coerce de un minuto ni una secuencia de presión social que el feat pueda acortar sin inventar una economía de acciones. Intimidación colectiva y otras dotes de interacción existentes ya cubren usos sociales definidos.
+- **Quick Contacts / Contactos rápidos** depende de rangos de Sociedad y de acciones de tiempo libre para activar redes de contactos de PF2e. No se convierte en un acceso automático a PNJ; los contactos y su disponibilidad siguen bajo adjudicación del DM y ya hay herramientas de campaña como Contactos del submundo.
+- **Quick Disguise / Disfraz rápido** sigue pendiente de una regla D&D común para el tiempo de crear un disfraz. D&D permite usar el kit de disfraces en pruebas, pero no define un tiempo universal de preparación que pueda reducirse fielmente. Disfraz de reserva cubre el uso rápido de un disfraz ya preparado.
