@@ -87,19 +87,23 @@ export function clasificarReaccionVerbe(t) {
   const disparador = (declarados.join(' | ') || primeraOracion).slice(0, 700);
   const partes = disparador.split(/\s+(?:o|or)\s+(?=(?:cuando|antes|si|al|when|before|if)\b)/i);
   const ataque = partes.some(x => /(?:cuando|antes de|si|al|when|before|if).{0,120}(?:ataque|golpe|impacto|proyectil|te va a impactar|te va a alcanzar|te alcance|te golpee|te ataca|te tenga como objetivo|descarga visible te alcance|criatura que ves te ataca)/i.test(x));
-  const dano = partes.some(x => /(?:cuando|antes de|si|al|when|before|if).{0,120}(?:recibes daño|sufres daño|recibir daño|una criatura que ves recibe daño|una criatura visible recibe daño|daño elemental visible.{0,60}(?:alcanzar|llegar|impactar)|daño de fuego)/i.test(x));
+  const disparadorDaño = x => /(?:cuando|antes de|si|al|when|before|if).{0,120}(?:recibes daño|sufres daño|recibir daño|una criatura que ves recibe daño|una criatura visible recibe daño|daño elemental visible.{0,60}(?:alcanzar|llegar|impactar)|daño de fuego)/i.test(x);
+  const dano = partes.some(disparadorDaño);
+  // Un daño que ocurre por "un ataque que te impacta" se resuelve en la ventana individual;
+  // solo los disparadores de daño independientes de un ataque directo responden a una zona.
+  const danoArea = partes.some(x => disparadorDaño(x) && !/(?:ataque|golpe|impacto|proyectil|te impacta|te alcanza con un ataque)/i.test(x));
   const area = partes.some(x => /(?:cuando|antes de|si|al|when|before|if).{0,120}(?:área|area|zona|plantilla|radio|explosión|explosion|onda)/i.test(x));
   const tecnica = partes.some(x => /(?:cuando|antes de|si|al|when|before|if).{0,140}(?:técnica.{0,80}(?:te alcanza|dirigida contra ti|vaya a impactarte|vaya a alcanzarte)|conjuro.{0,80}(?:te alcanza|dirigido contra ti|vaya a impactarte|vaya a alcanzarte)|te alcanza una técnica|una descarga visible te alcance)/i.test(x));
   const postSave = /(?:cuando|si|al|when|if).{0,120}(?:superas|superar|tienes éxito|tienes exito|pasas|succeed|succeeding|pass|passed).{0,90}salvaci[oó]n/i.test(disparador);
   const postEffect = /(?:cuando un efecto del velo te afecta|cuando el velo te afecta|al empezar tu turno si ya estás bajo uno)/i.test(disparador);
-  const observador = /(?:cuando|antes de|si|al|when|before|if).{0,140}(?:ves a alguien|alguien que sientes|una criatura que puedes ver|una criatura que ves|una criatura que sientes|un efecto que ves).{0,140}(?:usar|usa|utiliza|utilizar|tire|tira|roll|d20|técnica|conjuro)/i.test(disparador)
+  const observador = /(?:cuando|antes de|si|al|when|before|if).{0,140}(?:ves a alguien|ves usar|alguien que sientes|una criatura que puedes ver|una criatura que ves|una criatura que sientes|un efecto que ves).{0,140}(?:usar|usa|utiliza|utilizar|tire|tira|roll|d20|técnica|conjuro)/i.test(disparador)
     || /antes de que una criatura que ves tire un d20/i.test(disparador);
   const aliado = /(?:aliado|criatura que ves|alguien a quien quieres|persona que quieres).{0,130}(?:caer a 0|caer a cero|morir|recibe daño|está a punto de morir|va a caer)|(?:caer a 0|caer a cero).{0,100}aliado/i.test(disparador)
     || /cuando el aliado marcado coopere/i.test(disparador);
   const danoRequerido = /daño de fuego/i.test(disparador) ? ['fire']
     : /contundente|cortante|perforante/i.test(disparador) ? ['bludgeoning','slashing','piercing']
     : /daño elemental/i.test(disparador) ? ['acid','cold','fire','lightning','thunder'] : [];
-  return { ataque, dano, area, tecnica, postSave, postEffect, observador, aliado, danoRequerido, disparador };
+  return { ataque, dano, danoArea, area, tecnica, postSave, postEffect, observador, aliado, danoRequerido, disparador };
 }
 
 /**
@@ -113,10 +117,13 @@ export function reaccionDefensiva(t, { area = false, tecnica = false, fase = 'pr
   if (fase === 'postSave') return tecnica && c.postSave && !(area && /a ti solo|solo a ti|objetivo único|objetivo unico/i.test(c.disparador));
   if (fase === 'postEffect') return tecnica && c.postEffect;
   if (fase === 'observador') return tecnica && c.observador;
+  if (fase === 'aliado') return c.aliado;
   const tipos = new Set((tiposDano ?? []).map(x => String(x).toLowerCase()));
   const danoCompatible = !c.danoRequerido?.length
     || (tipos.size > 0 && c.danoRequerido.some(x => tipos.has(x)));
-  if (area) return c.area || (c.dano && danoCompatible);
+  // Reacciones cuyo sujeto es otra criatura (un aliado o alguien visible) no pertenecen al defensor.
+  if (c.aliado) return false;
+  if (area) return c.area || (c.danoArea && danoCompatible);
   return c.ataque || (c.dano && danoCompatible) || (tecnica && c.tecnica);
 }
 
