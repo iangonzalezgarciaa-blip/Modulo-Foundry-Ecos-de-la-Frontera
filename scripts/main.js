@@ -76,6 +76,7 @@ import "./tecnica-arma.js";
 import "./mercader.js";
 import "./combate-tactico.js";
 import "./ordenar-diarios.js";
+import "./buscar-tablero.js";
 import "./nombres-mundo.js";
 import "./conjuros.js";
 import "./conjuros-huecos.js";
