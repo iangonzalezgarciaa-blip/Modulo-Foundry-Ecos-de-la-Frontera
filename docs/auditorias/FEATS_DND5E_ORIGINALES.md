@@ -240,3 +240,14 @@ El catálogo alcanza **75 feats originales D&D 5e**. Se añade **Montaje veloz**
 - **Límites:** no cambia el requisito de tamaño/anatomía ni la voluntad de la montura; no permite montar si no tienes movimiento disponible. No altera iniciativa, acciones permitidas ni el funcionamiento de monturas controladas o independientes.
 
 Montaje veloz es distinto de **Montura serena**, que mejora las pruebas para controlar una montura entrenada y sus salvaciones contra miedo no mágico mientras la montas.
+
+
+## Etapa 12 · movilidad montada
+
+El catálogo alcanza **75 feats originales D&D 5e**. Se añade **Montaje veloz**, una dote de habilidad de nivel 4:
+
+- **Requisitos:** Destreza 13 y competencia en Trato con animales.
+- **Efecto:** una vez por turno, al montar una criatura dispuesta que cumpla las reglas de D&D o al desmontar de ella, gastas 5 pies de movimiento en lugar de la mitad de tu velocidad.
+- **Límites:** no cambia el requisito de tamaño, anatomía, voluntad o proximidad de la montura; no permite montar si no tienes movimiento disponible. No altera iniciativa, acciones permitidas ni el funcionamiento de monturas controladas o independientes.
+
+Montaje veloz es distinto de **Montura serena**, que mejora las pruebas para controlar una montura entrenada y sus salvaciones contra miedo no mágico mientras la montas.
