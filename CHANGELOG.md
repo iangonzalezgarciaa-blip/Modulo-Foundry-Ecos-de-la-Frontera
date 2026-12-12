@@ -1,3 +1,6 @@
+## 3.92.72 — 2026-12-12
+
+- Actualización automática de Ecos desde main (a65e5c9): feat(dotes): completar auditoría y catálogo original etapa 6. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.93.0 — en preparación
 
 - **Empatía vegetal:** la dote D&D original «Susurros de la hojarasca» figura como dote de clase de Druida, nivel 1; deja de aparecer como dote de habilidad para cualquier clase.

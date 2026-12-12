@@ -1,4 +1,4 @@
-# Cobertura declarada del catálogo 3.92.71
+# Cobertura declarada del catálogo 3.92.72
 
 Generado con `npm run docs:catalog`. Inventario estático completo: no certifica que el texto de cada poder esté automatizado.
 
