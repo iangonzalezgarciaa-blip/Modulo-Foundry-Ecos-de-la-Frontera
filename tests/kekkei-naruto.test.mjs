@@ -60,12 +60,24 @@ test('el inventario tiene 32 Kekkei Genkai distintas, una Tōta y nueve Mōra se
   assert.equal(K.mora.every(x=>x.excluirDeGenkai),true);
 });
 
-test('cada entrada conserva categoría, procedencia y etiqueta canónica entre paréntesis',()=>{
+test('cada entrada conserva etiqueta canónica interna sin revelarla en el nombre del jugador',()=>{
+  for(const e of KEKKEI_GENKAI){
+    const l=linaje(e.lineageId);
+    assert.ok(l, e.id+' sin linaje');
+    assert.doesNotMatch(l.alias, new RegExp(e.canon.replace(/[.*+?^${}()|[\]\\]/g,'\\test('cada entrada conserva categoría, procedencia y etiqueta canónica entre paréntesis',()=>{
   for(const e of KEKKEI_GENKAI){
     const l=linaje(e.lineageId);
     assert.ok(l, e.id+' sin linaje');
     assert.ok(l.alias.includes(e.canon), e.id+' sin etiqueta canónica');
     assert.ok(l.alias.includes(`(${e.canon})`), e.id+' sin etiqueta canónica entre paréntesis');
+    assert.ok(l.kekkeiGenkaiTags.includes(e.canon), e.id+' sin índice de equivalencia');
+    assert.ok(e.tipo && e.medio, e.id+' sin clasificación/procedencia');
+    if(e.eyeId) assert.ok(D.miradas.some(m=>m.id===e.eyeId),e.id+' sin Mirada');
+  }
+  assert.deepEqual(validateCatalog(D),[]);
+});'),'i'), e.id+' filtra la referencia al jugador');
+    assert.ok(l.referenciaDM, e.id+' sin referencia exclusiva del DM');
+    assert.ok(l.referenciaDM.includes(e.canon.split(' · ').at(-1)) || l.kekkeiGenkaiTags.includes(e.canon), e.id+' pierde referencia canónica');
     assert.ok(l.kekkeiGenkaiTags.includes(e.canon), e.id+' sin índice de equivalencia');
     assert.ok(e.tipo && e.medio, e.id+' sin clasificación/procedencia');
     if(e.eyeId) assert.ok(D.miradas.some(m=>m.id===e.eyeId),e.id+' sin Mirada');
@@ -99,9 +111,12 @@ test('Sharingan y Mangekyō reutilizan Aster; Byakugan y Tenseigan reutilizan Ik
   assert.equal(D.linajes.filter(x=>x.id==='aster').length,1);
   assert.equal(D.linajes.filter(x=>x.id==='ikkra').length,1);
   assert.equal(D.linajes.filter(x=>x.id==='orbe').length,1);
-  assert.ok(linaje('aster').alias.includes('Sharingan'));
-  assert.ok(linaje('ikkra').alias.includes('Byakugan'));
-  assert.ok(linaje('orbe').alias.includes('Rinnegan'));
+  assert.doesNotMatch(linaje('aster').alias,/Sharingan/i);
+  assert.doesNotMatch(linaje('ikkra').alias,/Byakugan/i);
+  assert.doesNotMatch(linaje('orbe').alias,/Rinnegan/i);
+  assert.match(linaje('aster').referenciaDM,/Sharingan/i);
+  assert.match(linaje('ikkra').referenciaDM,/Byakugan/i);
+  assert.match(linaje('orbe').referenciaDM,/Rinnegan/i);
   const aster=D.miradas.find(x=>x.id==='aster');
   const ikkra=D.miradas.find(x=>x.id==='ikkra');
   assert.ok(aster.etapas.length>=5);assert.ok(aster.kekkeiGenkaiTags.includes('Mangekyō Sharingan'));
@@ -425,7 +440,8 @@ test('Prisión de hielo repite Fuerza aunque la salvación inicial sea Destreza'
 test('Varro y Shikotsumyaku comparten las cuatro técnicas óseas sin fusionar sus linajes',()=>{
   const varro=linaje('varro'), huesoVivo=linaje('kg-kaguya');
   assert.ok(varro);
-  assert.match(varro.alias,/Shikotsumyaku/);
+  assert.doesNotMatch(varro.alias,/Shikotsumyaku/);
+  assert.match(varro.referenciaDM,/Shikotsumyaku/);
   assert.ok(varro.aliasHerencias.includes('Shikotsumyaku'));
   assert.ok(huesoVivo.kekkeiGenkaiTags.includes('Shikotsumyaku'));
   assert.ok(huesoVivo.aliasHerencias.includes('Hueso vivo'));
