@@ -339,10 +339,10 @@ La resolución queda en manos del DM; no hay escáner de inventario, descuento a
 El catálogo alcanza **83 feats originales D&D 5e**. Se incorpora **Lector de formaciones**, una dote de habilidad de nivel 4:
 
 - **Requisitos:** Inteligencia 13 y competencia en Historia.
-- **Observación:** dedicas 1 minuto a observar a 60 pies o menos a un grupo de al menos tres criaturas que actúen coordinadamente.
+- **Observación:** gastas una acción en analizar a un grupo de al menos tres criaturas que actúen coordinadamente y que puedas ver a 60 pies o menos.
 - **Prueba:** Inteligencia (Historia) CD 15.
 - **Éxito:** el DM comparte una conclusión táctica respaldada por la escena, como una prioridad defensiva, la protección visible de un integrante, el control de una ruta o una abertura evidente.
 - **Frecuencia:** una vez por grupo hasta que su composición o forma de actuar cambie sustancialmente.
 - **Límites:** no revela estadísticas, PG, CA, resistencias, vulnerabilidades, capacidades ocultas ni planes no observables. No altera tiradas, iniciativa ni salvaciones.
 
-Se diferencia de **Planificador de batallas**, que prepara una ventaja de iniciativa, y de **Tácticas de emboscada**, que se ocupa de la preparación de una emboscada. Lector de formaciones permite interpretar una disposición que ya puedes observar; su resultado es información narrativa bajo control del DM, no una desventaja mecánica para el adversario.
+La observación consume una acción, por lo que puede usarse durante un encuentro, pero el límite de una lectura por grupo impide repetirla para buscar datos adicionales.\n\nSe diferencia de **Planificador de batallas**, que prepara una ventaja de iniciativa, y de **Tácticas de emboscada**, que se ocupa de la preparación de una emboscada. Lector de formaciones permite interpretar una disposición que ya puedes observar; su resultado es información narrativa bajo control del DM, no una desventaja mecánica para el adversario.
