@@ -160,7 +160,7 @@ El catálogo suma **66 dotes originales D&D 5e**.
 - Los Items PF2e antiguos de Impresión de grupo conservan su escala heredada de 10/20 objetivos únicamente como compatibilidad; esa escala no se usa para el feat D&D original.
 
 
-## Etapa 6 · movilidad y reconocimiento de muestras
+## Etapa 6 · movilidad avanzada
 
 El catálogo alcanza **68 feats originales D&D 5e**. Esta tanda añade dos diseños construidos con reglas de D&D y corrige la taxonomía de Empatía vegetal:
 
