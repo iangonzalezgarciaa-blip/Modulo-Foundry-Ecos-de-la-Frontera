@@ -397,7 +397,7 @@ test("las marcas de orientación usan ControlsLayer y nunca contaminan TokenLaye
   const controlsLayer = new MockCanvasContainer("ControlsLayer");
   const token = {
     x: 125, y: 240, w: 100, h: 80, visible: true,
-    document: { rotation: 90 }
+    document: { uuid: "Scene.escena.Token.marcado", rotation: 90 }
   };
   tokenLayer.addChild(token);
   tokenLayer.placeables = [token];
