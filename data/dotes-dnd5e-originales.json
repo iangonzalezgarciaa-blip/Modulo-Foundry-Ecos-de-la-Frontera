@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 22,
+  "version": 23,
   "sistema": "dnd5e",
   "titulo": "Dotes originales para D&D 5.ª edición",
-  "etapa": 22,
+  "etapa": 23,
   "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego.",
   "dotes": [
     {
@@ -5435,6 +5435,73 @@
             "doteOriginal": {
               "id": "instinto-de-desactivacion",
               "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "recuperacion-comica",
+      "nombre": "Recuperación cómica",
+      "nombreFuentePF2e": "Comical Recovery",
+      "pf2eId": "S4emcZI9KsvCjSvF",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "prf",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Competencia en Interpretación.",
+      "accion": {
+        "tipo": "reaction"
+      },
+      "regla": {
+        "tipo": "reaccion-evitar-tumbado-por-prueba",
+        "activacion": "cuando fallas una prueba de característica que te haría caer Tumbado, o una criatura supera una prueba enfrentada que te dejaría Tumbado",
+        "prueba": "Carisma (Interpretación)",
+        "comparacion": "contra la CD original; en una prueba enfrentada, contra el resultado total de la criatura que te derribaría",
+        "beneficio": "con éxito evitas quedar Tumbado; con fallo caes Tumbado como estaba previsto",
+        "coste": "consume tu Reacción tanto si tienes éxito como si fallas",
+        "limite": "solo evita Tumbado causado directamente por una prueba de característica; no afecta ataques, tiradas de salvación, conjuros ni otros efectos, y no evita consecuencias adicionales"
+      },
+      "descripcion": "<p>Sabes convertir una pérdida de equilibrio en una actuación inesperada. Cuando fallas una prueba de característica que te haría caer Tumbado, o una criatura supera una prueba enfrentada que te dejaría Tumbado, puedes usar tu Reacción antes de que se aplique la condición.</p><p>Haz una prueba de Carisma (Interpretación) contra la CD de la prueba que fallaste. Si fue una prueba enfrentada, compara tu resultado con el resultado total de la criatura que te derribaría. Si tienes éxito, recuperas el equilibrio y no quedas Tumbado. Si fallas, caes Tumbado como estaba previsto.</p><p>Gastas tu Reacción tanto si tienes éxito como si fallas. Esta dote solo puede evitar la condición Tumbado cuando procede directamente de una prueba de característica; no sirve contra ataques, tiradas de salvación, conjuros ni efectos que impongan la condición sin una prueba de característica que la provoque. No impide otros efectos del mismo evento.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000087",
+        "name": "Recuperación cómica",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Sabes convertir una pérdida de equilibrio en una actuación inesperada. Cuando fallas una prueba de característica que te haría caer Tumbado, o una criatura supera una prueba enfrentada que te dejaría Tumbado, puedes usar tu Reacción antes de que se aplique la condición.</p><p>Haz una prueba de Carisma (Interpretación) contra la CD de la prueba que fallaste. Si fue una prueba enfrentada, compara tu resultado con el resultado total de la criatura que te derribaría. Si tienes éxito, recuperas el equilibrio y no quedas Tumbado. Si fallas, caes Tumbado como estaba previsto.</p><p>Gastas tu Reacción tanto si tienes éxito como si fallas. Esta dote solo puede evitar la condición Tumbado cuando procede directamente de una prueba de característica; no sirve contra ataques, tiradas de salvación, conjuros ni efectos que impongan la condición sin una prueba de característica que la provoque. No impide otros efectos del mismo evento.</p>"
+          },
+          "requirements": "Competencia en Interpretación.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · adaptación D&D 5e de Comical Recovery"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "recuperacion-comica",
+              "version": 1
+            },
+            "fuentePF2e": {
+              "id": "S4emcZI9KsvCjSvF",
+              "name": "Comical Recovery"
             }
           }
         }

@@ -381,3 +381,17 @@ La equivalencia de «experto en Latrocinio» no se importa como rango PF2e; la a
 Ambas dotes son diseños nuevos basados en conceptos de terreno y precaución ante trampas; sus textos, nombres, requisitos y efectos jugables están escritos para D&D 5e, no copiados de la fuente.
 
 La automatización solo valida los requisitos de herramienta. El +1 contextual y la defensa frente a la trampa siguen siendo decisiones manuales del DM; no se altera de forma permanente la hoja ni la CA.
+
+## Etapa 23 · Recuperación cómica
+
+El catálogo alcanza **87 dotes originales D&D 5e**. Se incorpora **Recuperación cómica**, adaptación de *Comical Recovery* (PF2e ID S4emcZI9KsvCjSvF):
+
+- **Requisito:** competencia en Interpretación; nivel de dote 1.
+- **Disparador:** fallas una prueba de característica cuyo resultado te haría caer Tumbado, o una criatura supera una prueba enfrentada que te dejaría Tumbado.
+- **Reacción:** antes de aplicar Tumbado, haces una prueba de Carisma (Interpretación) contra la CD original o, si fue una prueba enfrentada, contra el resultado total de la criatura que te derribaría.
+- **Éxito:** evitas quedar Tumbado. **Fallo:** caes Tumbado como estaba previsto.
+- **Coste:** gastas tu Reacción tanto si tienes éxito como si fallas.
+
+La adaptación reemplaza el «fallo crítico» de PF2e por el fallo normal de D&D: el sistema D&D no usa los grados de éxito de habilidad de PF2e. También omite el efecto adicional de crítico que impedía usar Reacciones a una criatura adyacente durante una ronda; ese control mental no se importa por una simple traducción, y habría elevado el poder de la dote. La Reacción consumida sirve como límite de economía de acciones.
+
+No evita la condición Tumbado impuesta por ataques, tiradas de salvación, conjuros u otros efectos que no provengan directamente de una prueba de característica. Tampoco revierte daño, desplazamiento u otras consecuencias del evento. La resolución de la prueba de Interpretación se hace en mesa; no se altera automáticamente el estado del token.

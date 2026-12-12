@@ -1,3 +1,9 @@
+## 3.92.91 — en preparación
+
+- **Recuperación cómica:** nueva dote original D&D 5e de habilidad, nivel 1. Exige competencia en Interpretación y usa una Reacción y una prueba de Carisma (Interpretación) para evitar quedar Tumbado por el resultado directo de una prueba de característica.
+- La dificultad usa la CD de la prueba fallida o el resultado total de la criatura en una prueba enfrentada. La Reacción se consume incluso si falla. No detiene ataques, salvaciones ni conjuros y no importa el rider de crítico PF2e.
+- Catálogo original D&D pasa a versión 23 / etapa 23: 87 dotes.
+
 ## 3.92.90 — en preparación
 
 - **Conocedor del terreno:** dote de habilidad nivel 1, exige competencia en Supervivencia y permite elegir un terreno. Concede +1 a pruebas de Sabiduría (Supervivencia) cuando la tarea dependa directamente de ese entorno; no concede ventaja ni se extiende a otros terrenos.

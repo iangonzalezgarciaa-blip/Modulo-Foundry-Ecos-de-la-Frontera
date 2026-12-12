@@ -317,3 +317,11 @@ La fuente de investigación continúa en revisión individual. Esta etapa no cer
 - **Acechador del terreno / Terrain Stalker** no se duplica: Mimetismo del terreno ya regula ocultarse en un entorno elegido, con condiciones D&D de ocultación y cobertura.
 - **Escurrirse rápidamente / Quick Squeeze** queda pendiente de una revisión separada de las reglas de apretujarse de D&D; no se importan los 5 pies por ronda ni los grados de éxito PF2e.
 - La auditoría sigue siendo individual; esta etapa no certifica la adaptación completa de las 6.469 entradas de la fuente.
+
+## Actualización de cobertura · etapa 23 · 12-12-2026
+
+- El catálogo jugable D&D pasa de **86 a 87** dotes; catálogo versión 23, etapa 23.
+- **Recuperación cómica / Comical Recovery**: adaptación de habilidad nivel 1 que requiere Interpretación competente. Una Reacción y una prueba de Carisma (Interpretación) permiten evitar Tumbado cuando una prueba de característica fallida o enfrentada lo causaría directamente; en enfrentadas, el resultado rival es la dificultad de comparación.
+- Se elimina la dependencia de «fallo crítico» PF2e y no se importa el rider que impedía Reacciones a una criatura adyacente. La Reacción consumida limita el uso; ataques, salvaciones, conjuros y otros efectos sin prueba de característica quedan fuera.
+- La prueba de Interpretación y el mantenimiento de la condición se resuelven manualmente; el Item registra acción, activación, comparación, beneficio y restricciones para que el DM pueda aplicarla sin confundirla con Equilibrio sereno (ventaja previa para mantener el equilibrio) ni Desvío instintivo (+2 CA frente a un ataque).
+- La etapa no modifica main.js ni el motor de condiciones; añade la regla de mesa y la dote elegible en el selector de huecos de habilidad.
