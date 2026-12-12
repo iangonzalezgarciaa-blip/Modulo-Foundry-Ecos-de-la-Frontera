@@ -64,13 +64,13 @@ const kit = () => ({
   system: { identifier: "healers-kit", uses: { max: 10, value: 5, spent: 5 }, quantity: 1 }
 });
 
-test("la etapa 15 conserva los treinta feats de la etapa 3 y suma 78 dotes originales D&D", () => {
+test("la etapa 16 conserva los treinta feats de la etapa 3 y suma 79 dotes originales D&D", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 15);
-  assert.equal(catalog.etapa, 15);
-  assert.equal(catalog.dotes.length, 78);
+  assert.equal(catalog.version, 16);
+  assert.equal(catalog.etapa, 16);
+  assert.equal(catalog.dotes.length, 79);
   assert.equal(idsEtapa3.length, 30);
-  assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, 78);
+  assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, 79);
   for (const id of idsEtapa3) {
     const feat = porId(id);
     assert.ok(feat, id);
@@ -280,4 +280,21 @@ test("Mimetismo del terreno se ofrece con Sigilo competente y Destreza 13", () =
 
   assert.equal(evaluarDote(feat, { cat: "skill", nivel: 1 }, contexto).ok, false, "una dote de nivel 4 no se ofrece en un hueco de nivel 1");
   assert.equal(evaluarDote(feat, { cat: "general", nivel: 4 }, contexto).fuera, true);
+});
+
+
+test("Mentira cautivadora se ofrece en habilidad nivel 1 con Carisma y Engaño", () => {
+  const feat = porId("mentira-cautivadora");
+  const contexto = contextoDe(actorBase());
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 1 }, contexto).ok, true);
+
+  const sinEngano = contextoDe(actorBase());
+  sinEngano.pericias.dec = 0;
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 1 }, sinEngano).ok, false);
+
+  const sinCarisma = contextoDe(actorBase());
+  sinCarisma.car.cha = 12;
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 1 }, sinCarisma).ok, false);
+
+  assert.equal(evaluarDote(feat, { cat: "general", nivel: 1 }, contexto).fuera, true);
 });
