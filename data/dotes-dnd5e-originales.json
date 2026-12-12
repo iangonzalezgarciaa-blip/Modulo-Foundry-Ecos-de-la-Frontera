@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 11,
+  "version": 12,
   "sistema": "dnd5e",
   "titulo": "Dotes originales para D&D 5.ª edición",
-  "etapa": 11,
+  "etapa": 12,
   "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego.",
   "dotes": [
     {
@@ -4564,6 +4564,77 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "ojo-del-embustero",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "montaje-veloz",
+      "nombre": "Montaje veloz",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ani",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "dex": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Destreza 13 y competencia en Trato con animales.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "reduccion-coste-montura",
+        "costeMovimientoPies": 5,
+        "costeNormal": "mitad de tu velocidad",
+        "frecuencia": "una vez por turno, al montar o desmontar",
+        "requisitos": [
+          "criatura dispuesta",
+          "al menos una categoría de tamaño mayor",
+          "anatomía adecuada",
+          "a 5 pies o menos para montar"
+        ],
+        "noModifica": [
+          "montura controlada o independiente",
+          "acciones permitidas a una montura controlada",
+          "iniciativa de la montura"
+        ]
+      },
+      "descripcion": "<p>Tu práctica con las monturas te permite subir y bajar con rapidez sin perder el ritmo del movimiento. Una vez por turno, cuando montas una criatura dispuesta que puedes montar según las reglas de D&D o cuando desmontas de ella, gastas 5 pies de movimiento en lugar de la mitad de tu velocidad.</p><p>Debes estar a 5 pies o menos de la criatura para montarla; la criatura debe ser al menos una categoría de tamaño mayor que tú y tener la anatomía adecuada. Esta dote no permite montar una criatura que no esté dispuesta, no te concede movimiento si tu velocidad es 0 o no te queda movimiento suficiente, y no cambia las reglas que determinan si una montura está entrenada o si actúa de forma controlada o independiente.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000075",
+        "name": "Montaje veloz",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Tu práctica con las monturas te permite subir y bajar con rapidez sin perder el ritmo del movimiento. Una vez por turno, cuando montas una criatura dispuesta que puedes montar según las reglas de D&D o cuando desmontas de ella, gastas 5 pies de movimiento en lugar de la mitad de tu velocidad.</p><p>Debes estar a 5 pies o menos de la criatura para montarla; la criatura debe ser al menos una categoría de tamaño mayor que tú y tener la anatomía adecuada. Esta dote no permite montar una criatura que no esté dispuesta, no te concede movimiento si tu velocidad es 0 o no te queda movimiento suficiente, y no cambia las reglas que determinan si una montura está entrenada o si actúa de forma controlada o independiente.</p>"
+          },
+          "requirements": "Destreza 13 y competencia en Trato con animales.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "montaje-veloz",
               "version": 1
             }
           }
