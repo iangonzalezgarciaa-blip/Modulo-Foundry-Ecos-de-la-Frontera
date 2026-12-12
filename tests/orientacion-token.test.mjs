@@ -420,14 +420,21 @@ test("las marcas de orientación usan ControlsLayer y nunca contaminan TokenLaye
     assert.deepEqual(graphics.arcs[0].slice(0, 3), [50, 40, 43],
       "la geometría usa el centro local del token, no coordenadas globales duplicadas");
 
-    // Una actualización de posición reutiliza el mismo gráfico y no crea hermanos duplicados.
+    // Una actualización de posición reutiliza el gráfico sin reconstruir sus arcos.
+    const geometriaInicial = JSON.stringify(graphics.arcs);
     token.x = 310;
     token.y = 75;
-    token.document.rotation = 180;
     dibujarMarcaOrientacion(token);
     assert.equal(token.ecosOrientacion, graphics);
     assert.equal(graphics.x, 310);
     assert.equal(graphics.y, 75);
+    assert.deepEqual(graphics.arcs, JSON.parse(geometriaInicial),
+      "mover el token no vuelve a dibujar los mismos arcos");
+
+    // Cambiar la mirada sí reconstruye la geometría y conserva un solo Graphics.
+    token.document.rotation = 180;
+    dibujarMarcaOrientacion(token);
+    assert.notDeepEqual(graphics.arcs, JSON.parse(geometriaInicial));
     assert.equal(controlsLayer.children.length, 1);
     assert.deepEqual(tokenLayer.children, [token]);
   });
