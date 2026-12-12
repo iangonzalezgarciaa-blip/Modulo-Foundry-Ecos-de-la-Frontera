@@ -4,11 +4,11 @@ import fs from "node:fs";
 
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-originales.json", import.meta.url), "utf8"));
 
-test("el catálogo acumulado contiene 79 feats D&D y documentos Foundry sincronizados", () => {
+test("el catálogo acumulado contiene 81 feats D&D y documentos Foundry sincronizados", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 16);
-  assert.equal(catalog.etapa, 16);
-  assert.equal(catalog.dotes.length, 79);
+  assert.equal(catalog.version, 18);
+  assert.equal(catalog.etapa, 18);
+  assert.equal(catalog.dotes.length, 81);
   const ids = catalog.dotes.map(feat => feat.id);
   const foundryIds = catalog.dotes.map(feat => feat.item._id);
   assert.equal(new Set(ids).size, ids.length);
@@ -346,4 +346,46 @@ test("Mentira cautivadora usa Engaño en Influir y deja la mejora de actitud a c
   assert.match(feat.descripcion, /no se aplica a pruebas normales de Engaño fuera de la acción Influir/i);
   assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
   assert.equal(feat.item.system.description.value, feat.descripcion);
+});
+
+
+test("Planificación previsora permite preparar un objeto mundano pagado y disponible en el último mercado", () => {
+  const feat = catalog.dotes.find(item => item.id === "planificacion-previsora");
+  assert.ok(feat);
+  assert.equal(feat.categoria, "general");
+  assert.equal(feat.nivel, 4);
+  assert.deepEqual(feat.req.pericias, [{ skill: "inv", rango: 1 }]);
+  assert.deepEqual(feat.req.car, { int: 13 });
+  assert.equal(feat.regla.costeMaximoPo, 10);
+  assert.match(feat.descripcion, /debes pagar su precio de lista/i);
+  assert.match(feat.descripcion, /último mercado o asentamiento/i);
+  assert.match(feat.descripcion, /no lo restablece/i);
+  for (const excluido of ["armas","armaduras","objetos mágicos","objetos alquímicos","tesoros","servicios","criaturas","vehículos"]) {
+    assert.ok(feat.regla.excluye.includes(excluido), excluido);
+  }
+  assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
+  assert.equal(feat.item.system.description.value, feat.descripcion);
+  assert.equal(feat.item.system.requirements, feat.requisitosTexto);
+});
+
+test("Aclimatación de campaña solo concede ventaja contextual y no evita los peligros extremos", () => {
+  const feat = catalog.dotes.find(item => item.id === "aclimatacion-de-campana");
+  assert.ok(feat);
+  assert.equal(feat.categoria, "skill");
+  assert.equal(feat.nivel, 8);
+  assert.deepEqual(feat.req.pericias, [{ skill: "sur", rango: 2 }]);
+  assert.deepEqual(feat.req.car, { con: 13 });
+  assert.equal(feat.regla.duracionPreparacion, "1 hora continua");
+  assert.equal(feat.regla.duracion, "8 horas");
+  assert.equal(feat.regla.frecuencia, "una vez por Descanso Largo");
+  assert.equal(feat.regla.alcancePies, 30);
+  assert.ok(feat.regla.noModifica.includes("resistencia o inmunidad a daño"));
+  assert.ok(feat.regla.noModifica.includes("acceso a agua potable"));
+  assert.ok(feat.regla.noModifica.includes("efectos mágicos y otros peligros ambientales"));
+  assert.match(feat.descripcion, /no elimina la exposición ni concede resistencia o inmunidad/i);
+  assert.match(feat.descripcion, /no protege contra daño de fuego o frío/i);
+  assert.match(feat.descripcion, /no obtiene un beneficio adicional/i);
+  assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
+  assert.equal(feat.item.system.description.value, feat.descripcion);
+  assert.equal(feat.item.system.requirements, feat.requisitosTexto);
 });

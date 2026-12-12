@@ -72,7 +72,7 @@ Además, la revisión estructural identificó 1.343 dotes con Rule Elements, 1.5
 
 El runtime ya contiene adaptaciones selectivas para modificadores de habilidades, Notes, Aptitud polivalente (compatibilidad de Items antiguos), curación rápida, ataques simples, bonificadores y defensas de daño estáticas, e incrementos DamageDice con límites documentados. Cada una tiene exclusiones explícitas y pruebas sintéticas. Que una parte de una dote se automatice no certifica el resto de su descripción ni su equilibrio.
 
-**Pendiente para la revisión íntegra:** contrastar cada descripción y `reglasFuente` del JSON local `Data/ecos-pf2e/dotes-dnd5e.json`. Ese archivo contiene texto de origen de los packs instalados y no se publica en este repositorio; el snapshot de auditoría público contiene metadatos y alertas, no las descripciones completas. No se debe declarar cerrada la revisión individual hasta disponer de ese contenido y comprobar el resultado del importador en Foundry.
+**Pendiente para la revisión íntegra:** contrastar individualmente el beneficio completo de cada entrada contra `docs/auditorias/pf2e-dotes-fuente.json`, usando `documentoFuenteCompleto.system.description.value`, sus requisitos, activación, frecuencia, Rule Elements y licencia. El snapshot versionado sí conserva el documento fuente completo y los campos normalizados de las 6.469 dotes; no hace falta recuperar ni subir `Data/ecos-pf2e/dotes-dnd5e.json` desde una instalación local. La fuente PF2e es material de investigación, no un catálogo de feats D&D ya aprobados. No se debe declarar cerrada la revisión individual sin una adaptación D&D concreta, sus exclusiones, pruebas de requisitos/retirada y validación del paquete.
 
 
 ## Actualización de cobertura · 11-12-2026 · rama de auditoría de feats
@@ -253,3 +253,19 @@ La etapa 15 no cierra la revisión global. Cada nueva adaptación sigue necesita
 - **Lenguaje de señas común / Common Sign Language** no se convierte en dote separada: el Player's Handbook 2024 ya la incluye entre los idiomas estándar que un personaje puede elegir. No se duplica una opción lingüística ya disponible por reglas D&D. Referencia: https://www.dndbeyond.com/sources/dnd/br-2024/creating-a-character
 
 La etapa 16 amplía la integración social, pero no declara terminada la revisión completa de las 6.469 entradas de investigación. Cada conversión sigue necesitando validar su efecto y sus límites.
+
+
+## Actualización de cobertura · etapas 17–18 · 12-12-2026
+
+- El catálogo D&D pasa de **79 a 81** dotes originales.
+- **Planificación previsora** permite preparar una unidad de equipo mundano de hasta 10 po que estuviera disponible en el último mercado visitado. El personaje paga el precio, respeta capacidad de carga y solo recupera el uso con otra oportunidad real de comprar. No crea equipo gratuito.
+- **Aclimatación de campaña** requiere Constitución 13 y Pericia en Supervivencia; tras una hora de exposición compartida, concede ventaja durante ocho horas en salvaciones de Constitución contra el mismo tipo de temperatura extrema no mágica.
+- Aclimatación no concede resistencia/inmunidad ni elimina agua potable, penalizaciones por armadura, exposición, daño ni peligros mágicos. La ventaja se aplica con las reglas normales de D&D y no acumula beneficios adicionales si el personaje ya supera automáticamente la salvación.
+- Ambas dotes tienen documentos Foundry originales y pruebas sobre categoría, nivel, requisitos, frecuencia, coste y límites. La resolución sigue siendo manual para el DM; no se añaden acciones automáticas ni cambios permanentes de ficha.
+
+La incorporación de estas dos ideas no certifica el inventario completo. Las 6.469 entradas fuente siguen siendo un universo de investigación; se adaptan solo ideas con equivalencia razonable en D&D 5e y sin duplicar beneficios ya presentes.
+
+
+## Informe general de lectura · 3.92.85
+
+La auditoría textual general regenerada para la base 3.92.85 está archivada en `docs/AUDITORIA_TEXTUAL_3.92.85.md`. Ese informe cubre el módulo completo (técnicas, reliquias, herramientas y dotes), por lo que no equivale a la certificación individual de los 6.469 feats fuente PF2e. Para las conversiones de dotes normales, el registro detallado sigue siendo este plan y `docs/auditorias/FEATS_DND5E_ORIGINALES.md`; cada nuevo diseño se añade solo después de comprobar requisitos, selección, límites y pruebas D&D.

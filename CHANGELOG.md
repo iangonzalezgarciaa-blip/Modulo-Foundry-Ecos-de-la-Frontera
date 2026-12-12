@@ -1,3 +1,9 @@
+## 3.92.86 — en preparación
+
+- **Planificación previsora:** dote general de nivel 4; permite declarar un objeto mundano y disponible en el último mercado, de hasta 10 po, pagando su precio y respetando capacidad de carga. Descansar no reinicia su uso.
+- **Aclimatación de campaña:** dote de habilidad de nivel 8; tras una hora de preparación en frío/calor extremo no mágico, concede ventaja durante ocho horas a salvaciones de Constitución contra ese mismo tipo de temperatura. No concede resistencia ni inmunidad ni elimina requisitos de exposición.
+- Catálogo original D&D pasa a 81 feats, versión 18, etapa 18. Se amplían pruebas de selección, catálogo y límites de ambas dotes.
+
 ## 3.92.85 — 2026-12-12
 
 - Actualización automática de Ecos desde main (afb7141): Buscar por tablero: parchear el directorio en init (antes de dibujarse). Consulta los commits incluidos para el detalle de los cambios.

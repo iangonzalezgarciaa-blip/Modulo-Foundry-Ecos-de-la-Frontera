@@ -64,13 +64,13 @@ const kit = () => ({
   system: { identifier: "healers-kit", uses: { max: 10, value: 5, spent: 5 }, quantity: 1 }
 });
 
-test("la etapa 16 conserva los treinta feats de la etapa 3 y suma 79 dotes originales D&D", () => {
+test("la etapa 18 conserva los treinta feats de la etapa 3 y suma 81 dotes originales D&D", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 16);
-  assert.equal(catalog.etapa, 16);
-  assert.equal(catalog.dotes.length, 79);
+  assert.equal(catalog.version, 18);
+  assert.equal(catalog.etapa, 18);
+  assert.equal(catalog.dotes.length, 81);
   assert.equal(idsEtapa3.length, 30);
-  assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, 79);
+  assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, 81);
   for (const id of idsEtapa3) {
     const feat = porId(id);
     assert.ok(feat, id);
@@ -127,10 +127,10 @@ test("el adaptador de selección conserva los prerrequisitos de ambas cadenas", 
 });
 
 
-test("los cinco feats generales aparecen en el hueco general, sin convertir el resto en categorías generales", () => {
+test("los seis feats generales aparecen en el hueco general, sin convertir el resto en categorías generales", () => {
   const generales = catalog.dotes.filter(feat => feat.categoria === "general");
   assert.deepEqual(generales.map(feat => feat.id), [
-    "conexiones-criminales","palabras-de-aliento","herramienta-improvisada","dado-fiable","aptitud-polivalente"
+    "conexiones-criminales","palabras-de-aliento","herramienta-improvisada","dado-fiable","aptitud-polivalente","planificacion-previsora"
   ]);
   const contexto = contextoDe(actorBase());
   for (const feat of generales) {
@@ -297,4 +297,38 @@ test("Mentira cautivadora se ofrece en habilidad nivel 1 con Carisma y Engaño",
   assert.equal(evaluarDote(feat, { cat: "skill", nivel: 1 }, sinCarisma).ok, false);
 
   assert.equal(evaluarDote(feat, { cat: "general", nivel: 1 }, contexto).fuera, true);
+});
+
+
+test("Planificación previsora aparece en hueco general de nivel 4 y respeta Inteligencia e Investigación", () => {
+  const feat = porId("planificacion-previsora");
+  const contexto = contextoDe(actorBase());
+  assert.equal(evaluarDote(feat, { cat: "general", nivel: 4 }, contexto).ok, true);
+
+  const sinInvestigacion = contextoDe(actorBase());
+  sinInvestigacion.pericias.inv = 0;
+  assert.equal(evaluarDote(feat, { cat: "general", nivel: 4 }, sinInvestigacion).ok, false);
+
+  const sinInteligencia = contextoDe(actorBase());
+  sinInteligencia.car.int = 12;
+  assert.equal(evaluarDote(feat, { cat: "general", nivel: 4 }, sinInteligencia).ok, false);
+
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 4 }, contexto).fuera, true);
+});
+
+test("Aclimatación de campaña aparece en hueco de habilidad nivel 8 solo con Pericia en Supervivencia y Constitución 13", () => {
+  const feat = porId("aclimatacion-de-campana");
+  const contexto = contextoDe(actorBase());
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 8 }, contexto).ok, true);
+
+  const sinPericia = contextoDe(actorBase());
+  sinPericia.pericias.sur = 1;
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 8 }, sinPericia).ok, false);
+
+  const sinConstitucion = contextoDe(actorBase());
+  sinConstitucion.car.con = 12;
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 8 }, sinConstitucion).ok, false);
+
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 4 }, contexto).ok, false);
+  assert.equal(evaluarDote(feat, { cat: "general", nivel: 8 }, contexto).fuera, true);
 });
