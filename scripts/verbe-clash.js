@@ -96,7 +96,10 @@ export function clasificarReaccionVerbe(t) {
     || /antes de que una criatura que ves tire un d20/i.test(disparador);
   const aliado = /(?:aliado|criatura que ves|alguien a quien quieres|persona que quieres).{0,130}(?:caer a 0|caer a cero|morir|recibe daño|está a punto de morir|va a caer)|(?:caer a 0|caer a cero).{0,100}aliado/i.test(disparador)
     || /cuando el aliado marcado coopere/i.test(disparador);
-  return { ataque, dano, area, tecnica, postSave, postEffect, observador, aliado, disparador };
+  const danoRequerido = /daño de fuego/i.test(disparador) ? ['fire']
+    : /contundente|cortante|perforante/i.test(disparador) ? ['bludgeoning','slashing','piercing']
+    : /daño elemental/i.test(disparador) ? ['acid','cold','fire','lightning','thunder'] : [];
+  return { ataque, dano, area, tecnica, postSave, postEffect, observador, aliado, danoRequerido, disparador };
 }
 
 /**
@@ -105,11 +108,13 @@ export function clasificarReaccionVerbe(t) {
  * - area: daño/área, no guardias que explícitamente solo responden a ataques;
  * - postSave/postEffect/observador: fases separadas, nunca se muestran antes del ataque.
  */
-export function reaccionDefensiva(t, { area = false, tecnica = false, fase = 'pre' } = {}) {
+export function reaccionDefensiva(t, { area = false, tecnica = false, fase = 'pre', tiposDano = [] } = {}) {
   const c = clasificarReaccionVerbe(t);
   if (fase === 'postSave') return tecnica && c.postSave && !(area && /a ti solo|solo a ti|objetivo único|objetivo unico/i.test(c.disparador));
   if (fase === 'postEffect') return tecnica && c.postEffect;
   if (fase === 'observador') return tecnica && c.observador;
+  const tipos = new Set((tiposDano ?? []).map(x => String(x).toLowerCase()));
+  if (c.danoRequerido?.length && tipos.size && !c.danoRequerido.some(x => tipos.has(x))) return false;
   if (area) return c.area || c.dano;
   return c.ataque || c.dano || (tecnica && c.tecnica);
 }
