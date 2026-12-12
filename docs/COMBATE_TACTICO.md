@@ -152,7 +152,7 @@ Un mundo de Foundry funciona con un solo sistema, así que el mundo PF2e será u
 
 ## Orientación, guardia y reacciones
 
-Cada token tiene una orientación almacenada en su rotación de Foundry. El arte queda bloqueado para que no gire visualmente: al rotar con **Ctrl + rueda** cambia la mirada y sus marcas discretas, no la posición ni la imagen del token. Las zonas no forman conos grandes: se indican con arcos finos alrededor del borde.
+Cada token conserva una dirección táctica independiente de la rotación de su imagen. Selecciona un solo token, coloca el cursor sobre él y usa **Ctrl + rueda**: solo giran la mirada y sus marcas discretas; la miniatura y sus coordenadas no cambian. Las zonas no forman conos grandes: se indican con arcos finos alrededor del borde.
 
 | Zona desde la que llega el ataque | Defensa del objetivo | Modificador aplicado al ataque |
 |---|---:|---:|
@@ -160,9 +160,9 @@ Cada token tiene una orientación almacenada en su rotación de Foundry. El arte
 | Flanco | −2 CA | +2 |
 | Espalda | −5 CA | +5 |
 
-Los valores iniciales son −2 para flanco y −5 para espalda; quedan centralizados en el módulo para facilitar el balance posterior. En cuadrícula cuadrada, el frente y la espalda cubren tres direcciones vecinas cada uno (±67,5°); los dos laterales son flancos. En hexágonos, una dirección es frente, la opuesta espalda y las otras cuatro son flancos. La orientación se calcula desde los centros y la rotación del token. Los arcos usan los mismos ángulos que el cálculo de combate.
+Los valores iniciales son −2 para flanco y −5 para espalda; quedan centralizados en el módulo para facilitar el balance posterior. En cuadrícula cuadrada, el frente y la espalda cubren tres direcciones vecinas cada uno (±67,5°); los dos laterales son flancos. En hexágonos, una dirección es frente, la opuesta espalda y las otras cuatro son flancos. La orientación se calcula desde los centros y el ángulo de mirada guardado en el token. Los arcos usan los mismos ángulos que el cálculo de combate.
 
-**Objetivo fijado:** durante tu turno, el primer objetivo que marcas fija tu atención y hace girar el token hacia él. Cambiarlo libremente por otro durante ese mismo turno no está permitido. Para cambiar el objetivo fijado como reacción, usa **Cambiar objetivo fijado**: eliges otra criatura visible, el token gira hacia ella y pasa a ser tu nueva referencia hasta que empiece tu siguiente turno.
+**Objetivo fijado:** durante tu turno, el primer objetivo que marcas fija tu atención y reorienta su mirada hacia él, sin girar la imagen del token. Cambiarlo libremente por otro durante ese mismo turno no está permitido. Para cambiar el objetivo fijado como reacción, usa **Cambiar objetivo fijado**: eliges otra criatura visible, la mirada se orienta hacia ella y pasa a ser tu nueva referencia hasta que empiece tu siguiente turno.
 
 **Cubrir la retirada:** es una reacción distinta de Interponerse. Elige un aliado cercano y permite que **Desenganche** o **Esquive** gratis. Tú gastas la reacción; el aliado no gasta su Acción ni su propia reacción. El Desenganche concedido fuera de su turno permanece hasta que pueda moverse en el suyo.
 

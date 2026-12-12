@@ -1,9 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  normalizarAngulo, diferenciaAngular, zonaPorAngulo, zonaEntreTokens,
+  normalizarAngulo, diferenciaAngular, zonaPorAngulo, zonaEntreTokens, rotacionOrientacion, girarMirada, manejarRuedaMirada,
   penalizacionPorZona, aplicarPenalizacionOrientacion, fijarObjetivo, buscarPosicionInterponerse,
-  puedeFijarObjetivoLocal, dibujarMarcaOrientacion
+  puedeFijarObjetivoLocal
 } from "../scripts/orientacion-token.js";
 
 const grid = { size: 100, sizeX: 100, sizeY: 100, distance: 5, isHexagonal: false };
@@ -16,6 +16,84 @@ test("normaliza ángulos y calcula diferencias circulares", () => {
   assert.equal(normalizarAngulo(-10), 350);
   assert.equal(normalizarAngulo(725), 5);
   assert.equal(diferenciaAngular(350, 10), -20);
+});
+
+test("la mirada guardada prevalece sobre la rotación visual y gira en pasos sin mover la miniatura", async () => {
+  const doc = {
+    rotation: 90,
+    flags: {},
+    async update(cambios) {
+      const clave = "flags.ecos-frontera.orientacionMirada";
+      this.flags["ecos-frontera"] ??= {};
+      this.flags["ecos-frontera"].orientacionMirada = cambios[clave];
+      return true;
+    }
+  };
+  assert.equal(rotacionOrientacion(doc), 90, "sin una mirada guardada conserva la orientación anterior");
+  assert.equal(await girarMirada(doc, -1), 105, "rueda hacia arriba gira 15 grados");
+  assert.equal(doc.rotation, 90, "no rota el arte del token");
+  assert.equal(rotacionOrientacion(doc), 105);
+  assert.equal(await girarMirada(doc, 1), 90, "rueda hacia abajo deshace el paso");
+  assert.equal(doc.rotation, 90);
+});
+
+
+test("Ctrl + rueda gira la mirada del token bajo el cursor con coordenadas Pixi y sin tocar la miniatura", async () => {
+  const anterior = { canvas: globalThis.canvas, game: globalThis.game, PIXI: globalThis.PIXI };
+  const doc = {
+    x: 10, y: 20, rotation: 90,
+    flags: { "ecos-frontera": { orientacionMirada: 30 } },
+    canUserModify: (user, action) => user?.id === "jugador" && action === "update",
+    async update(changes) {
+      this.flags["ecos-frontera"].orientacionMirada = changes["flags.ecos-frontera.orientacionMirada"];
+      return true;
+    }
+  };
+  const token = { document: doc, bounds: { contains: (x, y) => x === 80 && y === 60 } };
+  let mapeado = null;
+  const renderer = { events: { mapPositionToPoint(point, x, y) {
+    mapeado = { x, y };
+    point.x = x - 20;
+    point.y = y - 30;
+  } } };
+  globalThis.canvas = { app: { renderer }, stage: { toLocal: point => point }, tokens: { controlled: [token] } };
+  globalThis.PIXI = { Point: class { constructor() { this.x = 0; this.y = 0; } } };
+  globalThis.game = { user: { id: "jugador" }, settings: { get: () => true } };
+  try {
+    const consumido = { prevented: false, stopped: false, immediate: false };
+    manejarRuedaMirada({
+      ctrlKey: true, deltaY: -100, clientX: 100, clientY: 90,
+      preventDefault() { consumido.prevented = true; },
+      stopPropagation() { consumido.stopped = true; },
+      stopImmediatePropagation() { consumido.immediate = true; }
+    });
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(mapeado, { x: 100, y: 90 });
+    assert.deepEqual(consumido, { prevented: true, stopped: true, immediate: true });
+    assert.equal(doc.flags["ecos-frontera"].orientacionMirada, 45);
+    assert.equal(doc.rotation, 90, "la miniatura conserva su rotación visual");
+    assert.equal(doc.x, 10);
+    assert.equal(doc.y, 20);
+    const fuera = { prevented: false, stopped: false, immediate: false };
+    manejarRuedaMirada({
+      ctrlKey: true, deltaY: -1, clientX: 5, clientY: 5,
+      preventDefault() { fuera.prevented = true; },
+      stopPropagation() { fuera.stopped = true; },
+      stopImmediatePropagation() { fuera.immediate = true; }
+    });
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(fuera, { prevented: false, stopped: false, immediate: false });
+  } finally {
+    for (const [key, value] of Object.entries(anterior)) {
+      if (value === undefined) delete globalThis[key]; else globalThis[key] = value;
+    }
+  }
+});
+
+test("la orientación táctica guardada determina frente, flanco y espalda", () => {
+  const girado = { ...defensor, rotation: 0, flags: { "ecos-frontera": { orientacionMirada: 180 } } };
+  assert.equal(zonaEntreTokens(girado, aEspaldas, { grid }), "frente");
+  assert.equal(zonaEntreTokens(girado, alFrente, { grid }), "espalda");
 });
 
 test("la cuadrícula cuadrada distingue frente, flanco y espalda", () => {
@@ -59,7 +137,7 @@ test("el frente no penaliza; flanco y espalda facilitan el ataque al reducir la 
   assert.deepEqual(backRoll.parts, ["5"], "atacar desde espalda debe sumar +5, no restar");
 });
 
-test("fijar la mirada solo actualiza la rotación; no mueve las coordenadas del token", async () => {
+test("fijar la mirada actualiza el sector independiente; no rota ni mueve la miniatura", async () => {
   let actualizacion = null;
   const token = {
     x: 10, y: 20, width: 1, height: 1, uuid: "Scene.scene.Token.defensor",
@@ -67,7 +145,8 @@ test("fijar la mirada solo actualiza la rotación; no mueve las coordenadas del 
   };
   const objetivo = { x: 110, y: 20, width: 1, height: 1, uuid: "Scene.scene.Token.objetivo" };
   assert.equal(await fijarObjetivo(token, objetivo), true);
-  assert.equal(actualizacion.rotation, 270);
+  assert.equal(actualizacion.rotation, undefined, "el token visual permanece sin giro");
+  assert.equal(actualizacion["flags.ecos-frontera.orientacionMirada"], 270);
   assert.equal(actualizacion.x, undefined);
   assert.equal(actualizacion.y, undefined);
   assert.equal(actualizacion["flags.ecos-frontera.objetivoFijado"], objetivo.uuid);
@@ -215,139 +294,4 @@ test("Interponerse permite a un token Grande ocupar el lado libre sin solapar al
   assert.equal(posicion.x, 100);
   assert.equal(posicion.y, 0);
   assert.equal(posicion.coste, 15);
-});
-
-
-class MockCanvasContainer {
-  constructor(name) { this.name = name; this.children = []; }
-  addChild(child) {
-    child.parent?.removeChild?.(child);
-    this.children.push(child);
-    child.parent = this;
-    return child;
-  }
-  removeChild(child) {
-    const index = this.children.indexOf(child);
-    if (index >= 0) this.children.splice(index, 1);
-    if (child.parent === this) child.parent = null;
-    return child;
-  }
-}
-class MockOrientationGraphics {
-  constructor() {
-    this.parent = null;
-    this.destroyed = false;
-    this.visible = true;
-    this.arcs = [];
-    this.position = { set: (x, y) => { this.x = x; this.y = y; } };
-  }
-  clear() { this.arcs = []; return this; }
-  lineStyle(...args) { this.lastLineStyle = args; return this; }
-  arc(...args) { this.arcs.push(args); return this; }
-  moveTo(...args) { this.lastMoveTo = args; return this; }
-  lineTo(...args) { this.lastLineTo = args; return this; }
-  destroy() {
-    this.parent?.removeChild?.(this);
-    this.destroyed = true;
-  }
-}
-function withOrientationGlobals(values, callback) {
-  const previous = new Map();
-  for (const [key, value] of Object.entries(values)) {
-    previous.set(key, { exists: Object.prototype.hasOwnProperty.call(globalThis, key), value: globalThis[key] });
-    globalThis[key] = value;
-  }
-  try { return callback(); }
-  finally {
-    for (const [key, old] of previous) {
-      if (old.exists) globalThis[key] = old.value;
-      else delete globalThis[key];
-    }
-  }
-}
-
-test("las marcas de orientación usan ControlsLayer y nunca contaminan TokenLayer5e", () => {
-  const tokenLayer = new MockCanvasContainer("TokenLayer5e");
-  const controlsLayer = new MockCanvasContainer("ControlsLayer");
-  const token = {
-    x: 125, y: 240, w: 100, h: 80, visible: true,
-    document: { rotation: 90 }
-  };
-  tokenLayer.addChild(token);
-  const game = { settings: { get: (_module, key) => ({
-    orientacionCombate: true, marcasOrientacion: true
-  })[key] } };
-  const canvas = {
-    tokens: tokenLayer,
-    interface: { layers: { controls: controlsLayer } },
-    grid: { isHexagonal: false }
-  };
-
-  withOrientationGlobals({ game, canvas, PIXI: { Graphics: MockOrientationGraphics } }, () => {
-    dibujarMarcaOrientacion(token);
-    const graphics = token.ecosOrientacion;
-    assert.ok(graphics, "crea el gráfico de orientación");
-    assert.equal(graphics.parent, controlsLayer, "el gráfico pertenece a ControlsLayer");
-    assert.deepEqual(tokenLayer.children, [token], "TokenLayer5e conserva exclusivamente el token");
-    assert.equal(controlsLayer.children.length, 1);
-    assert.equal(graphics.x, 125);
-    assert.equal(graphics.y, 240);
-    assert.deepEqual(graphics.arcs[0].slice(0, 3), [50, 40, 43],
-      "la geometría usa el centro local del token, no coordenadas globales duplicadas");
-
-    // Una actualización de posición reutiliza el mismo gráfico y no crea hermanos duplicados.
-    token.x = 310;
-    token.y = 75;
-    token.document.rotation = 180;
-    dibujarMarcaOrientacion(token);
-    assert.equal(token.ecosOrientacion, graphics);
-    assert.equal(graphics.x, 310);
-    assert.equal(graphics.y, 75);
-    assert.equal(controlsLayer.children.length, 1);
-    assert.deepEqual(tokenLayer.children, [token]);
-  });
-});
-
-test("la actualización limpia gráficos heredados de TokenLayer5e cuando las marcas se desactivan", () => {
-  const tokenLayer = new MockCanvasContainer("TokenLayer5e");
-  const controlsLayer = new MockCanvasContainer("ControlsLayer");
-  const token = {
-    x: 0, y: 0, w: 100, h: 100, visible: true,
-    document: { rotation: 0 }
-  };
-  const legacyGraphics = new MockOrientationGraphics();
-  tokenLayer.addChild(token);
-  tokenLayer.addChild(legacyGraphics);
-  token.ecosOrientacion = legacyGraphics;
-
-  const game = { settings: { get: (_module, key) => key === "marcasOrientacion" ? false : true } };
-  const canvas = {
-    tokens: tokenLayer,
-    interface: { layers: { controls: controlsLayer } },
-    grid: { isHexagonal: false }
-  };
-  withOrientationGlobals({ game, canvas, PIXI: { Graphics: MockOrientationGraphics } }, () => {
-    dibujarMarcaOrientacion(token);
-    assert.equal(legacyGraphics.destroyed, true);
-    assert.equal(legacyGraphics.parent, null);
-    assert.equal(token.ecosOrientacion, null);
-    assert.deepEqual(tokenLayer.children, [token], "el objeto heredado se retira de la capa de tokens");
-    assert.equal(controlsLayer.children.length, 0);
-  });
-});
-
-test("si ControlsLayer no está disponible, las marcas se omiten sin usar TokenLayer como fallback", () => {
-  const tokenLayer = new MockCanvasContainer("TokenLayer5e");
-  const token = {
-    x: 0, y: 0, w: 100, h: 100, visible: true,
-    document: { rotation: 0 }
-  };
-  tokenLayer.addChild(token);
-  const game = { settings: { get: () => true } };
-  const canvas = { tokens: tokenLayer, interface: { layers: {} }, layers: [tokenLayer], grid: {} };
-  withOrientationGlobals({ game, canvas, PIXI: { Graphics: MockOrientationGraphics } }, () => {
-    dibujarMarcaOrientacion(token);
-    assert.equal(token.ecosOrientacion, undefined);
-    assert.deepEqual(tokenLayer.children, [token]);
-  });
 });
