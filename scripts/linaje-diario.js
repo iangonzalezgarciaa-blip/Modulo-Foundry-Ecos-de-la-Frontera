@@ -33,8 +33,9 @@ export function opcionLinajeTexto(l, D, { dm = false } = {}) {
   if (!dm) return titulo;
   const herencia = typeof l.herencia === "string" ? l.herencia.trim() : "";
   const yaIncluida = herencia && titulo.toLocaleLowerCase().includes(herencia.toLocaleLowerCase());
+  const referenciaHerencia = herencia && !yaIncluida ? "(" + herencia + ")" : null;
   const detalle = descripcionBreveLinaje(l, D);
-  return [titulo, herencia && !yaIncluida ? herencia : null, detalle].filter(Boolean).join(" — ");
+  return [titulo, referenciaHerencia, detalle].filter(Boolean).join(" — ");
 }
 
 
