@@ -557,7 +557,7 @@ async function crearClones(creador, d) {
       const permitidos = fuentes.filter(it => {
         if (progresion.etapa >= 5) return true;
         if (it.type === "weapon") return true;
-        if (progresion.etapa >= 1 && it.type === "equipment") return true;
+        if (progresion.etapa >= 1 && it.type === "equipment" && !!it.system?.armor) return true;
         if (progresion.etapa >= 2) {
           const im = it.flags?.[MOD]?.[F] ?? {};
           return !!im.id && Number.isFinite(Number(im.g)) && !!tecnicaPorId(im.id, creador);
@@ -754,8 +754,8 @@ async function sincronizarRecursosClon(actor, cambios) {
   try {
     const rutas = new Set();
     for (const a of grupo) {
-      for (const [id, x] of Object.entries(a.system?.spells ?? {})) if (x && x.value != null) rutas.add(\`system.spells.\${id}.value\`);
-      for (const [id, x] of Object.entries(a.system?.resources ?? {})) if (x && x.value != null) rutas.add(\`system.resources.\${id}.value\`);
+      for (const [id, x] of Object.entries(a.system?.spells ?? {})) if (x && x.value != null) rutas.add(`system.spells.${id}.value`);
+      for (const [id, x] of Object.entries(a.system?.resources ?? {})) if (x && x.value != null) rutas.add(`system.resources.${id}.value`);
     }
     const pendientes = [];
     for (const ruta of rutas) {
@@ -779,7 +779,7 @@ function sincronizadorClones(actor) {
   return gmActivo ? soyGM() : !!actor?.isOwner;
 }
 async function sincronizarUsosLimitadosClon(actor, cambios) {
-  const campos = ["usosDote", "usosFamilia"].filter(k => cambioRutaRecurso(cambios, \`flags.\${MOD}.\${F}.\${k}\`));
+  const campos = ["usosDote", "usosFamilia"].filter(k => cambioRutaRecurso(cambios, `flags.${MOD}.${F}.${k}`));
   if (!activo() || DESCANSO_CLON_PENDIENTE.has(actor?.uuid) || !campos.length || !sincronizadorClones(actor)) return;
   const grupo = grupoClonVerdadero(actor);
   if (grupo.length < 2) return;
@@ -793,7 +793,7 @@ async function sincronizarUsosLimitadosClon(actor, cambios) {
       for (const a of grupo) {
         const actual = estado(a)?.[campo] ?? {};
         if (JSON.stringify(actual) !== JSON.stringify(comun))
-          await a.update({ [\`flags.\${MOD}.\${F}.\${campo}\`]: foundry.utils.deepClone(comun) });
+          await a.update({ [`flags.${MOD}.${F}.${campo}`]: foundry.utils.deepClone(comun) });
       }
     }
   } finally { SINCRONIZANDO_RECURSOS_CLON.delete(clave); }
@@ -841,8 +841,8 @@ async function sincronizarGrupoTrasDescanso(actor) {
   SINCRONIZANDO_RECURSOS_CLON.add(clave);
   try {
     const rutas = new Set();
-    for (const [id, x] of Object.entries(actor.system?.spells ?? {})) if (x && x.value != null) rutas.add(\`system.spells.\${id}.value\`);
-    for (const [id, x] of Object.entries(actor.system?.resources ?? {})) if (x && x.value != null) rutas.add(\`system.resources.\${id}.value\`);
+    for (const [id, x] of Object.entries(actor.system?.spells ?? {})) if (x && x.value != null) rutas.add(`system.spells.${id}.value`);
+    for (const [id, x] of Object.entries(actor.system?.resources ?? {})) if (x && x.value != null) rutas.add(`system.resources.${id}.value`);
     for (const ruta of rutas) {
       const valor = Number(foundry.utils.getProperty(actor, ruta));
       if (!Number.isFinite(valor)) continue;
@@ -856,7 +856,7 @@ async function sincronizarGrupoTrasDescanso(actor) {
       for (const clon of grupo.slice(1)) {
         const actual = estado(clon)?.[campo] ?? {};
         if (JSON.stringify(actual) !== JSON.stringify(mapa))
-          await clon.update({ [\`flags.\${MOD}.\${F}.\${campo}\`]: foundry.utils.deepClone(mapa) });
+          await clon.update({ [`flags.${MOD}.${F}.${campo}`]: foundry.utils.deepClone(mapa) });
       }
     }
     for (const item of actor.items ?? []) {
