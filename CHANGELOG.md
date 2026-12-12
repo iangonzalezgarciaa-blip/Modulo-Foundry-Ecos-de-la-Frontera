@@ -1,3 +1,6 @@
+## 3.92.80 — 2026-12-12
+
+- Actualización automática de Ecos desde main (16611ca): Buscar NPC por tablero en el directorio de Actores. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.79 — 2026-12-12
 
 - Actualización automática de Ecos desde main (903eca3): feat(dotes): integrar Estilo de combate acuático etapa 13. Consulta los commits incluidos para el detalle de los cambios.
