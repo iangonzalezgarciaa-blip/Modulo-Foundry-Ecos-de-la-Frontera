@@ -1,3 +1,6 @@
+## 3.92.60 — 2026-12-12
+
+- Actualización automática de Ecos desde main (1051e85): feat(clones): progresión segura y recursos compartidos. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.59 — 2026-12-12
 
 - Actualización automática de Ecos desde main (a42998f): feat(legados): automatizar Piel escamosa como +1 CA. Consulta los commits incluidos para el detalle de los cambios.
