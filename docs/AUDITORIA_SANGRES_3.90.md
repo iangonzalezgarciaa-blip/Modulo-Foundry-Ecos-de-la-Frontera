@@ -73,7 +73,7 @@ Esta pasada implementa el mecanismo Imparable y su precio para las tres técnica
 
 La pasada de auditoría encontró que `docs/DOTES_Y_OBTENCION.json` conservaba requisitos antiguos para los 231 dones: faltaban los IDs de sangre, la fuerza mínima y la concesión del DM. `ajustes-374` ahora sincroniza nombre, coste, requisitos y clasificación de uso desde el catálogo expandido, y falla si falta una entrada hereditaria en el índice.
 
-La cobertura mecánica distingue cuatro estados: **221 dones siguen siendo Texto/mesa; seis tienen lógica propia verificada por pruebas (`Marea que sube`, `Dos océanos`, `Presión`, `Un latido antes`, `Manos de aprendiz` y `Alas`); uno (`Cuerpo de agua`) tiene actividad propia; y tres tienen automatización parcial: `Frío que canta` (Nerys), el aumento de velocidad de `Paso del vendaval` (Ashka) y el nado de `Pulmón de marea` (Thalos)**. La percepción del hielo, la excepción de ataque de oportunidad por criatura y la respiración subacuática siguen siendo manuales. No se presentan los 231 beneficios como plenamente automatizados.
+La cobertura mecánica distingue cuatro estados: **220 dones siguen siendo Texto/mesa; siete tienen lógica propia verificada por pruebas (`Marea que sube`, `Dos océanos`, `Presión`, `Un latido antes`, `Manos de aprendiz` y `Alas` y `Piel escamosa`); uno (`Cuerpo de agua`) tiene actividad propia; y tres tienen automatización parcial: `Frío que canta` (Nerys), el aumento de velocidad de `Paso del vendaval` (Ashka) y el nado de `Pulmón de marea` (Thalos)**. La percepción del hielo, la excepción de ataque de oportunidad por criatura y la respiración subacuática siguen siendo manuales. No se presentan los 231 beneficios como plenamente automatizados.
 
 
 ## Auditoría mecánica detallada · bloque 01
