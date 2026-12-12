@@ -4,11 +4,11 @@ import fs from "node:fs";
 
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-originales.json", import.meta.url), "utf8"));
 
-test("el catálogo acumulado contiene 71 feats D&D y documentos Foundry sincronizados", () => {
+test("el catálogo acumulado contiene 72 feats D&D y documentos Foundry sincronizados", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 8);
-  assert.equal(catalog.etapa, 8);
-  assert.equal(catalog.dotes.length, 71);
+  assert.equal(catalog.version, 9);
+  assert.equal(catalog.etapa, 9);
+  assert.equal(catalog.dotes.length, 72);
   const ids = catalog.dotes.map(feat => feat.id);
   const foundryIds = catalog.dotes.map(feat => feat.item._id);
   assert.equal(new Set(ids).size, ids.length);
@@ -181,4 +181,24 @@ test("etapa 8 contiene Examen forense con alcance físico limitado y requisitos 
   assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
   assert.equal(feat.item.system.description.value, feat.descripcion);
   assert.equal(feat.item.system.requirements, feat.requisitosTexto);
+});
+
+
+test("Paso de incógnito tiene una identidad D&D propia y límites claros", () => {
+  const feat = catalog.dotes.find(item => item.id === "paso-de-incognito");
+  assert.ok(feat);
+  assert.equal(feat.categoria, "skill");
+  assert.equal(feat.nivel, 4);
+  assert.deepEqual(feat.req.pericias, [{ skill: "dec", rango: 2 }]);
+  assert.deepEqual(feat.req.car, { cha: 13 });
+  assert.deepEqual(feat.prerrequisitosDotes, ["disfraz-de-reserva"]);
+  assert.equal(feat.accion.tipo, "passive");
+  assert.equal(feat.regla.habilidad, "dec");
+  assert.equal(feat.regla.sustituye, "dex-ste");
+  assert.ok(feat.regla.exclusiones.includes("observador que inspecciona directamente"));
+  assert.match(feat.descripcion, /disfraz de reserva/i);
+  assert.match(feat.descripcion, /no te vuelve invisible/i);
+  assert.match(feat.descripcion, /guardia, patrulla u observador alerta/i);
+  assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
+  assert.equal(feat.item.system.description.value, feat.descripcion);
 });
