@@ -7,7 +7,7 @@ import {
 } from '../tools/shinobi/kekkei.mjs';
 import {accesoShinobi} from '../scripts/verbe-shinobi.js';
 import {tecnicaSanguineaVisible} from '../scripts/linajes-shinobi.js';
-import {opcionLinajeTexto} from '../scripts/linaje-diario.js';
+import {opcionLinajeTexto, rotuloLinaje} from '../scripts/linaje-diario.js';
 
 const D=readCatalog();
 const K=D.kekkeiNaruto;
@@ -60,24 +60,14 @@ test('el inventario tiene 32 Kekkei Genkai distintas, una Tōta y nueve Mōra se
   assert.equal(K.mora.every(x=>x.excluirDeGenkai),true);
 });
 
-test('cada entrada conserva etiqueta canónica interna sin revelarla en el nombre del jugador',()=>{
+test('cada entrada conserva equivalencias canónicas sin revelarlas en el nombre del jugador',()=>{
   for(const e of KEKKEI_GENKAI){
     const l=linaje(e.lineageId);
     assert.ok(l, e.id+' sin linaje');
-    assert.doesNotMatch(l.alias, new RegExp(e.canon.replace(/[.*+?^${}()|[\]\\]/g,'\\test('cada entrada conserva categoría, procedencia y etiqueta canónica entre paréntesis',()=>{
-  for(const e of KEKKEI_GENKAI){
-    const l=linaje(e.lineageId);
-    assert.ok(l, e.id+' sin linaje');
-    assert.ok(l.alias.includes(e.canon), e.id+' sin etiqueta canónica');
-    assert.ok(l.alias.includes(`(${e.canon})`), e.id+' sin etiqueta canónica entre paréntesis');
-    assert.ok(l.kekkeiGenkaiTags.includes(e.canon), e.id+' sin índice de equivalencia');
-    assert.ok(e.tipo && e.medio, e.id+' sin clasificación/procedencia');
-    if(e.eyeId) assert.ok(D.miradas.some(m=>m.id===e.eyeId),e.id+' sin Mirada');
-  }
-  assert.deepEqual(validateCatalog(D),[]);
-});'),'i'), e.id+' filtra la referencia al jugador');
+    assert.ok(l.alias && l.alias.trim(), e.id+' sin nombre de campaña');
+    for(const tag of l.kekkeiGenkaiTags ?? [])
+      assert.ok(!l.alias.toLocaleLowerCase().includes(tag.toLocaleLowerCase()), e.id+' filtra una etiqueta canónica');
     assert.ok(l.referenciaDM, e.id+' sin referencia exclusiva del DM');
-    assert.ok(l.referenciaDM.includes(e.canon.split(' · ').at(-1)) || l.kekkeiGenkaiTags.includes(e.canon), e.id+' pierde referencia canónica');
     assert.ok(l.kekkeiGenkaiTags.includes(e.canon), e.id+' sin índice de equivalencia');
     assert.ok(e.tipo && e.medio, e.id+' sin clasificación/procedencia');
     if(e.eyeId) assert.ok(D.miradas.some(m=>m.id===e.eyeId),e.id+' sin Mirada');
@@ -171,7 +161,8 @@ test('reutiliza también Carmesí, Brasa, Cristal, Humo, Detonación, Magnetismo
 
 test('Varro mantiene su linaje y técnicas óseas; Shikotsumyaku se añade como requisito compatible',()=>{
   assert.ok(linaje('varro'));
-  assert.match(linaje('varro').alias,/Shikotsumyaku/);
+  assert.doesNotMatch(linaje('varro').alias,/Shikotsumyaku/);
+  assert.match(rotuloLinaje(linaje('varro'),{dm:true}),/Shikotsumyaku/);
   for(const id of ['sangre-varro-sauce','sangre-varro-camelia','sangre-varro-alerce','sangre-varro-clematide']){
     const t=tecnica(id);
     assert.ok(t,id+' no existe');
