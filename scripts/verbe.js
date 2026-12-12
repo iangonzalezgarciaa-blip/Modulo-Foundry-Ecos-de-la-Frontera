@@ -5987,7 +5987,7 @@ async function usarDefensaInterno(actor, eleccion, info = {}) {
     });
     if (propios.length) await actor.createEmbeddedDocuments("ActiveEffect", propios);
     await guardar(actor, { valor: valor0, ...(enCombate(actor) ? { reaccionUsada: true } : {}) });
-    aLaMesa(actor, `✦ ${escH(op.nombre)}`, `<p>${escH(actor.name)} reacciona con <b>${escH(op.nombre)}</b> (${op.costo} Verbe): ${escH(op.texto)}</p><p class="ecos-nota">${propios.length ? "El bono se aplica a este ataque." : "Esta reacción no se automatiza: el DM resuelve su efecto sobre el ataque."}</p>${enCombate(actor) ? `<p class="ecos-gasto-verbe">✦ Se gastó la <b>reacción Verbe</b>. Su Reacción de D&D sigue libre.</p>` : ""}`);
+    aLaMesa(actor, `✦ ${escH(op.nombre)}`, `<p>${escH(actor.name)} reacciona con <b>${escH(op.nombre)}</b> (${op.costo} Verbe): ${escH(op.texto)}</p><p class="ecos-nota">${propios.length ? "El efecto propio queda aplicado durante esta resolución." : info.fase === "postSave" ? "El DM resuelve la técnica devuelta contra quien la lanzó; el objetivo original no recibe automáticamente el daño." : info.fase === "postDamage" ? "El DM aplica esta respuesta al daño pendiente antes de restar PG." : info.area ? "El DM resuelve la respuesta a esta salvación o efecto de área." : "El DM resuelve esta respuesta al ataque."}</p>${enCombate(actor) ? `<p class="ecos-gasto-verbe">✦ Se gastó la <b>reacción Verbe</b>. Su Reacción de D&D sigue libre.</p>` : ""}`);
     if (valor0 < 0) await sobreesfuerzo(actor, op.g, valor0);
     return true;
   }
@@ -6360,7 +6360,7 @@ async function choqueNativo(activity,usage,results){
 async function limpiarDefensas(wf) {
   if (!soyGM()) return;
   for (const tok of new Set([...(wf?.targets??[]),...(wf?.ecosExcluidos??[])])) {
-    const efs = tok?.actor?.effects?.filter(x => { const fl = x.getFlag?.(MOD, F); return fl?.defensa && (fl.especial ?? []).some(s => s === "isAttacked" || s === "isSave"); }) ?? [];
+    const efs = tok?.actor?.effects?.filter(x => { const fl = x.getFlag?.(MOD, F); return fl?.defensa && (fl.especial ?? []).some(s => s === "isAttacked" || s === "isSave" || s === "postDamage"); }) ?? [];
     if (efs.length) await tok.actor.deleteEmbeddedDocuments("ActiveEffect", efs.map(x => x.id), { ecosSinCierre: true });
   }
 }
