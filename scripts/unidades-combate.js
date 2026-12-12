@@ -695,7 +695,7 @@ export async function ataqueColectivo(id) {
       + "<option value=\"int\">Inteligencia</option><option value=\"cha\">Carisma</option>"
       + "</select></label>"
       + "<p class=\"ecos-nota\">Individual: cada PNJ ataca y resuelve sus reacciones antes del siguiente. Grupo: una tirada del líder con +1 por cada pareja de integrantes (máximo +3). Área: todos los tokens marcados hacen una salvación; la CD usa el bono del líder y la coordinación. En modo de área, la selección de tokens es la lista exacta de afectados.</p>"
-      + "<p class=\"ecos-nota\">Los integrantes que participan gastan su Acción y sus consumos normales. La escuadra solo puede ejecutar una orden por ronda.</p></div>",
+      + "<p class=\"ecos-nota\">Cada participante gasta su Acción y el coste de su actividad. En grupo/área solo se hace una tirada de arma del líder: solo esa arma consume una munición; los demás aportan coordinación.</p><p class=\"ecos-nota\">La escuadra solo puede ejecutar una orden por ronda.</p></div>",
     buttons: [
       { action: "atacar", label: "Resolver orden", icon: "fa-solid fa-crosshairs", default: true,
         callback: (_ev, btn) => ({
@@ -730,7 +730,9 @@ export async function ataqueColectivo(id) {
     return ui.notifications.warn("La escuadra no puede atacarse a sí misma.");
   }
   const objetivos = objetivosActuales.filter(t => t?.actor);
-  if (!objetivos.length) return ui.notifications.warn("Los objetivos marcados ya no tienen una ficha válida.");
+  if (!objetivos.length || objetivos.length !== objetivosActuales.length) {
+    return ui.notifications.warn("Todos los tokens marcados deben conservar una ficha válida.");
+  }
 
   const operacion = foundry.utils.randomID();
   const whisper = game.users.filter(u => u.isGM).map(u => u.id);
@@ -753,7 +755,8 @@ export async function ataqueColectivo(id) {
     await Promise.all(internas.map(m => m.delete().catch(() => null)));
   };
   const devolverConsumo = async t => {
-    if (!t) return;
+    if (!t || t.revertido) return;
+    t.revertido = true;
     const deltas = t.mensajeUso?.system?.deltas ?? t.mensajeUso?.data?.system?.deltas;
     if (deltas && t.activity?.refund) await t.activity.refund(foundry.utils.deepClone(deltas)).catch(() => null);
     if (t.inventarioConsumido?.length) await restaurarInventario(t.actor, t.inventarioConsumido);
@@ -838,7 +841,9 @@ export async function ataqueColectivo(id) {
 
     if (modo === "individual") {
       // Secuencia real: tirada → ventana(s) de reacción/choque → daño → siguiente atacante.
+      const procesados = new Set();
       await ejecutarEnSecuencia(tiradores, async t => {
+        procesados.add(t);
         try {
           const ataque = await t.activity.rollAttack(
             { event: null }, { configure: false },
@@ -896,7 +901,8 @@ export async function ataqueColectivo(id) {
           await devolverConsumo(t);
           console.warn(MOD + " | ataque individual de escuadra", err);
         }
-      });
+      }, () => Number(objetivoPrincipal.actor?.system?.attributes?.hp?.value ?? 1) > 0);
+      for (const t of tiradores) if (!procesados.has(t)) await devolverConsumo(t);
     } else if (modo === "grupo") {
       // El líder hace una sola tirada de ataque; la coordinación mejora esa tirada, no añade ataques.
       const inventario = lider.inventarioAntes;
@@ -1049,7 +1055,10 @@ export async function ataqueColectivo(id) {
         ? "El líder hizo una sola tirada con +" + bono + " por coordinación; el daño se tiró una vez."
         : "Una sola descarga; cada objetivo realizó su propia salvación. " + "CD " + calcularDCEscuadra(lider.actor, lider.activity, tiradores.length, seleccion.salvacion).dc + ".";
     await ChatMessage.create({
-      speaker: ChatMessage.getSpeaker({ token: modo === "area" ? lider.token : objetivoPrincipal }),
+      speaker: ChatMessage.getSpeaker({
+        actor: modo === "area" ? lider.actor : objetivoPrincipal.actor,
+        token: modo === "area" ? (lider.token?.object ?? lider.token) : objetivoPrincipal
+      }),
       whisper,
       content: htmlAtaqueUnidad(unidad, objetivoFicha, resultados, { modo, resumen }),
       flags: { [MOD]: { deshacer, resolucionUnidad: { id, ronda: combat.round, objetivo: objetivos.map(tokenId) } } }
