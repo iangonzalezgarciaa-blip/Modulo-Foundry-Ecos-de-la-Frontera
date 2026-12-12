@@ -126,3 +126,21 @@ Estas dos entradas se almacenan como feats originales D&D y no llevan al documen
 - No concede ventaja ni modifica la prueba de la otra criatura; solo cambia la habilidad que utiliza el personaje que sospecha.
 - No funciona ante un discurso unidireccional, textos, mensajes de terceros, omisiones o engaños involuntarios; tampoco revela automáticamente la verdad.
 - Se distingue de Interrogador paciente: este concede ventaja a una prueba de Perspicacia para valorar emociones u ocultación tras una conversación; Ojo del embustero permite sustituir Perspicacia por Engaño ante una afirmación concreta en un diálogo bilateral.
+
+
+## Montaje veloz · rediseño de Quick Mount
+
+- Requiere Destreza 13 y competencia en Trato con animales.
+- Una vez por turno, al montar una criatura dispuesta que sea al menos una categoría de tamaño mayor, tenga anatomía adecuada y esté a 5 pies o menos, o al desmontar de ella, el personaje gasta 5 pies de movimiento en lugar de la mitad de su velocidad.
+- El beneficio solo reduce el coste de movimiento. No elimina el requisito de montura dispuesta, no concede movimiento con velocidad 0 o sin movimiento restante y no modifica las acciones de una montura controlada ni la iniciativa de una montura independiente.
+- El original PF2e combina Montar y Comandar un animal y exige Dedicación caballerosa y rango experto en Naturaleza. D&D 2024 no usa esa misma acción universal de Comandar animal; por eso no se importa. La adaptación conserva las reglas nativas de monturas de D&D y crea una reducción de movimiento sencilla.
+- Es diferente de Montura serena, que ayuda a controlar una montura entrenada y refuerza sus salvaciones contra miedo no mágico.
+
+
+## Montaje veloz · rediseño de Quick Mount
+
+- Requiere Destreza 13 y competencia en Trato con animales.
+- Una vez por turno, al montar una criatura dispuesta que sea al menos una categoría de tamaño mayor, tenga anatomía adecuada y esté a 5 pies o menos, o al desmontar de ella, el personaje gasta 5 pies de movimiento en lugar de la mitad de su velocidad.
+- El beneficio solo reduce el coste de movimiento. No elimina el requisito de montura dispuesta, no concede movimiento con velocidad 0 o sin movimiento restante y no modifica las acciones de una montura controlada ni la iniciativa de una montura independiente.
+- El original PF2e combina Montar y Comandar a un animal y exige Dedicación caballerosa y rango experto en Naturaleza. D&D no usa esa misma acción universal de Comandar a un animal; por eso no se importa. La adaptación conserva las reglas nativas de monturas de D&D y crea una reducción de movimiento sencilla.
+- Es diferente de Montura serena, que ayuda a controlar una montura entrenada y refuerza sus salvaciones contra miedo no mágico.
