@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 19,
+  "version": 20,
   "sistema": "dnd5e",
   "titulo": "Dotes originales para D&D 5.ª edición",
-  "etapa": 19,
+  "etapa": 20,
   "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego.",
   "dotes": [
     {
@@ -5154,6 +5154,77 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "ojo-critico-del-comprador",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "artista-virtuoso",
+      "nombre": "Artista virtuoso",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "prf",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Competencia en Interpretación.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "especialidad-interpretacion",
+        "eleccionAlObtener": [
+          "actuación",
+          "comedia",
+          "danza",
+          "teclados",
+          "oratoria y recitado",
+          "percusión",
+          "canto",
+          "instrumentos de cuerda",
+          "instrumentos de viento"
+        ],
+        "frecuencia": "una vez por Descanso Largo",
+        "activacion": "antes de realizar la prueba",
+        "prueba": "Carisma (Interpretación)",
+        "beneficio": "ventaja en una prueba de Interpretación que corresponda claramente a la especialidad elegida",
+        "limite": "solo la especialidad anotada al obtener la dote; no concede competencia ni pericia adicional"
+      },
+      "descripcion": "<p>Has perfeccionado una forma concreta de expresión artística. Cuando obtienes esta dote, elige y anota una especialidad: actuación, comedia, danza, teclados, oratoria y recitado, percusión, canto, instrumentos de cuerda o instrumentos de viento.</p><p>Una vez por Descanso Largo, antes de realizar una prueba de Carisma (Interpretación) que corresponda claramente a la especialidad elegida, puedes obtener ventaja en esa prueba. El DM decide si la actuación encaja con tu especialidad cuando no resulte evidente.</p><p>Esta dote no concede competencia ni pericia en Interpretación, no afecta a pruebas de Persuasión, Engaño u otras habilidades y no se aplica a pruebas de característica con herramientas que no se resuelvan como Carisma (Interpretación).</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000083",
+        "name": "Artista virtuoso",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has perfeccionado una forma concreta de expresión artística. Cuando obtienes esta dote, elige y anota una especialidad: actuación, comedia, danza, teclados, oratoria y recitado, percusión, canto, instrumentos de cuerda o instrumentos de viento.</p><p>Una vez por Descanso Largo, antes de realizar una prueba de Carisma (Interpretación) que corresponda claramente a la especialidad elegida, puedes obtener ventaja en esa prueba. El DM decide si la actuación encaja con tu especialidad cuando no resulte evidente.</p><p>Esta dote no concede competencia ni pericia en Interpretación, no afecta a pruebas de Persuasión, Engaño u otras habilidades y no se aplica a pruebas de característica con herramientas que no se resuelvan como Carisma (Interpretación).</p>"
+          },
+          "requirements": "Competencia en Interpretación.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "artista-virtuoso",
               "version": 1
             }
           }
