@@ -272,3 +272,22 @@ test('3.92.71: las reacciones distinguen ataques individuales de efectos de áre
   assert.equal(reaccionDefensiva(accion, { area: true }), false,
     'solo las técnicas declaradas como reacción entran en la ventana');
 });
+
+test('3.92.71: auditoría de cobertura de reacciones del catálogo', () => {
+  const reacciones = D.tecnicas.filter(t => t.item?.system?.activation?.type === 'reaction');
+  const individuales = reacciones.filter(t => reaccionDefensiva(t));
+  const areas = reacciones.filter(t => reaccionDefensiva(t, { area: true }));
+  const situacionales = reacciones.filter(t => !reaccionDefensiva(t) && !reaccionDefensiva(t, { area: true }));
+  console.log('AUDITORIA_REACCIONES ' + JSON.stringify({
+    total: reacciones.length,
+    individuales: individuales.length,
+    areas: areas.length,
+    situacionales: situacionales.map(t => ({
+      id: t.id, nombre: t.n,
+      condicion: t.item.system.activation?.condition ?? '',
+      texto: String(t.texto ?? '').slice(0, 260)
+    }))
+  }));
+  assert.ok(reacciones.length > 0, 'el catálogo debe contener técnicas de reacción');
+  assert.equal(individuales.length + areas.length + situacionales.length, reacciones.length);
+});
