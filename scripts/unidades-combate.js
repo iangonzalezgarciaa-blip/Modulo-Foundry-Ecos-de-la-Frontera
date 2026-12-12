@@ -885,12 +885,24 @@ export async function ataqueColectivo(id) {
             const tiradasDano = t.activity.damage?.parts?.length
               ? await t.activity.rollDamage({ isCritical: acierto.critico }, { configure: false }, { create: false })
               : null;
-            aplicado = await registrarDano(targetFinal, descripcionesDano(tiradasDano), t.activity, false, 1);
+            const danos = descripcionesDano(tiradasDano);
+            const danoTotal = danos.reduce((n, d) => n + (Number(d.value) || 0), 0);
+            const tiposDano = [...new Set(danos.map(d => d.type).filter(Boolean))];
+            const reaccion = danoTotal > 0 ? await verbeApi?.resolverReaccionPostDanio?.({
+              actor: targetFinal.actor, atacante: t.actor, item: t.activity.item, activity: t.activity,
+              danoTotal, tiposDano, area: false
+            }) : null;
+            if (reaccion) {
+              aplicado = { dano: null, efectos: [], reaccion: reaccion.nombre };
+            } else {
+              aplicado = await registrarDano(targetFinal, danos, t.activity, false, 1);
+            }
           }
           resultados.push({
             nombre: t.token?.name ?? t.actor.name, total: Number(rollFinal.total) || 0, natural,
             ca: acierto.ca, impacta: acierto.impacta, critico: acierto.critico,
-            dano: aplicado.dano, pgAntes: aplicado.pgAntes, pgDespues: aplicado.pgDespues, efectos: aplicado.efectos
+            dano: aplicado.dano, pgAntes: aplicado.pgAntes, pgDespues: aplicado.pgDespues, efectos: aplicado.efectos,
+            detalle: aplicado.reaccion ? `Reacción ${aplicado.reaccion}: el daño queda pendiente de resolución manual antes de restar PG.` : undefined
           });
           participantesFinales.push(t);
           } finally {
@@ -942,14 +954,25 @@ export async function ataqueColectivo(id) {
           const tiradasDano = lider.activity.damage?.parts?.length
             ? await lider.activity.rollDamage({ isCritical: acierto.critico }, { configure: false }, { create: false })
             : null;
-          aplicado = await registrarDano(targetFinal, descripcionesDano(tiradasDano), lider.activity, false, 1);
+          const danos = descripcionesDano(tiradasDano);
+          const danoTotal = danos.reduce((n, d) => n + (Number(d.value) || 0), 0);
+          const tiposDano = [...new Set(danos.map(d => d.type).filter(Boolean))];
+          const reaccion = danoTotal > 0 ? await verbeApi?.resolverReaccionPostDanio?.({
+            actor: targetFinal.actor, atacante: lider.actor, item: lider.activity.item, activity: lider.activity,
+            danoTotal, tiposDano, area: false
+          }) : null;
+          if (reaccion) aplicado = { dano: null, efectos: [], reaccion: reaccion.nombre };
+          else aplicado = await registrarDano(targetFinal, danos, lider.activity, false, 1);
         }
         resultados.push({
           nombre: "Ataque combinado · " + (lider.token?.name ?? lider.actor.name),
           total: Number(rollFinal.total) || 0, natural, ca: acierto.ca,
           impacta: acierto.impacta, critico: acierto.critico,
           dano: aplicado.dano, pgAntes: aplicado.pgAntes, pgDespues: aplicado.pgDespues,
-          efectos: aplicado.efectos, detalle: "Bono de coordinación +" + bono + "; una sola tirada."
+          efectos: aplicado.efectos,
+          detalle: aplicado.reaccion
+            ? "Bono de coordinación +" + bono + "; una sola tirada. Reacción " + aplicado.reaccion + ": el daño queda pendiente de resolución manual antes de restar PG."
+            : "Bono de coordinación +" + bono + "; una sola tirada."
         });
       }
       participantesFinales.push(...tiradores);
