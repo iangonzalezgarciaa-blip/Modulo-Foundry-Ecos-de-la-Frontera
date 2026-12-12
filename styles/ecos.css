@@ -1345,31 +1345,31 @@ a.ecos-estado-link:hover { color: #b8862b; text-decoration-style: solid; }
   background: #fff4d2; color: #49311d; box-shadow: 4px 5px 0 rgba(0,0,0,.25);
   font-size: clamp(17px,2.2vw,34px); transform: rotate(5deg);
 }
-#ecos-festejo.ef-burla-acierto .ef-kunai {
+#ecos-festejo .ef-burla-caja.ef-burla-acierto .ef-kunai {
   animation: ef-kunai-acierto .72s .38s cubic-bezier(.12,.8,.17,1) forwards;
 }
-#ecos-festejo.ef-burla-fallo .ef-kunai {
+#ecos-festejo .ef-burla-caja.ef-burla-fallo .ef-kunai {
   animation: ef-kunai-fallo .82s .38s cubic-bezier(.16,.7,.2,1) forwards;
 }
-#ecos-festejo.ef-burla-acierto .ef-paja-muneco {
+#ecos-festejo .ef-burla-caja.ef-burla-acierto .ef-paja-muneco {
   animation: ef-paja-recibe .42s 1.08s ease-out 2;
 }
 #ecos-festejo .ef-paja-impacto-acierto,
 #ecos-festejo .ef-paja-impacto-fallo { opacity: 0; }
-#ecos-festejo.ef-burla-acierto .ef-paja-impacto-acierto {
+#ecos-festejo .ef-burla-caja.ef-burla-acierto .ef-paja-impacto-acierto {
   transform-box: fill-box; transform-origin: center;
   animation: ef-paja-destello .56s 1.02s ease-out both;
 }
-#ecos-festejo.ef-burla-fallo .ef-paja-impacto-fallo {
+#ecos-festejo .ef-burla-caja.ef-burla-fallo .ef-paja-impacto-fallo {
   animation: ef-paja-aire .55s 1.02s ease-out both;
 }
-#ecos-festejo.ef-burla-acierto .ef-burla-caja .ef-globo { background: #fff0ae; }
-#ecos-festejo.ef-burla-fallo .ef-burla-caja .ef-globo { background: #fff; }
+#ecos-festejo .ef-burla-caja.ef-burla-acierto .ef-globo { background: #fff0ae; }
+#ecos-festejo .ef-burla-caja.ef-burla-fallo .ef-globo { background: #fff; }
 @keyframes ef-kunai-acierto {
   0% { left: -12%; top: 16%; transform: rotate(-34deg); opacity: 0; }
   12% { opacity: 1; }
-  76% { left: 26%; top: 58%; transform: rotate(1deg); opacity: 1; }
-  100% { left: 26%; top: 58%; transform: rotate(1deg); opacity: 1; }
+  76% { left: 23.5%; top: 60%; transform: rotate(1deg); opacity: 1; }
+  100% { left: 23.5%; top: 60%; transform: rotate(1deg); opacity: 1; }
 }
 @keyframes ef-kunai-fallo {
   0% { left: -12%; top: 16%; transform: rotate(-34deg); opacity: 0; }
