@@ -332,3 +332,15 @@ El catálogo alcanza **82 feats originales D&D 5e**. Se incorpora **Ojo crítico
 - **Límites:** no crea defectos, no garantiza descuento, venta o concesión, no fuerza al vendedor y no se aplica a servicios, objetos mágicos, mercancía que no puedas examinar o amenazas no relacionadas con la pieza inspeccionada.
 
 La resolución queda en manos del DM; no hay escáner de inventario, descuento automático ni cambio de precio en la tienda. Es distinta de **Lector de contratos** (revisar obligaciones y contradicciones en un documento) y de **Negociador sereno** (proponer una solicitud alternativa tras un rechazo): esta dote examina un artículo físico y respalda una negociación concreta sobre él.
+
+
+## Etapa 20 · especialidad artística
+
+El catálogo alcanza **83 feats originales D&D 5e**. Se incorpora **Artista virtuoso**, una dote de habilidad de nivel 1:
+
+- **Requisito:** competencia en Interpretación.
+- **Elección:** al obtenerla, anotas una especialidad artística: actuación, comedia, danza, teclados, oratoria/recitado, percusión, canto, instrumentos de cuerda o instrumentos de viento.
+- **Beneficio:** una vez por Descanso Largo, antes de una prueba de Carisma (Interpretación) que corresponda claramente a esa especialidad, puedes obtener ventaja.
+- **Límites:** el DM decide si una actuación ambigua encaja; no concede competencia ni pericia, no mejora Persuasión o Engaño y no se aplica a pruebas de herramientas que no se resuelvan como Interpretación.
+
+**Artista virtuoso** no sustituye ni duplica **Intérprete acrobático**, que permite utilizar Acrobacias para una actuación basada en proezas físicas, ni **Interpretación distractora**, que usa una actuación para ayudar a aliados a cruzar una zona entre público.
