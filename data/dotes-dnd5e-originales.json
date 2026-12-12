@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 15,
+  "version": 16,
   "sistema": "dnd5e",
   "titulo": "Dotes originales para D&D 5.ª edición",
-  "etapa": 15,
+  "etapa": 16,
   "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego.",
   "dotes": [
     {
@@ -4852,6 +4852,75 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "mimetismo-del-terreno",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "mentira-cautivadora",
+      "nombre": "Mentira cautivadora",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "dec",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "cha": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Carisma 13 y competencia en Engaño.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "mejora-actitud-por-influencia",
+        "accion": "Influir",
+        "habilidad": "dec",
+        "requisitoResultado": "prueba exitosa contra la CD aplicable a la actitud",
+        "cambio": "un paso: Hostil a Indiferente, Indiferente a Amistoso",
+        "frecuencia": "una vez por criatura hasta completar un Descanso Largo",
+        "decision": "el DM confirma que la mentira comunica información relevante, es creíble y no contradice claramente los intereses o valores del objetivo",
+        "noAplica": [
+          "mentiras triviales o irrelevantes",
+          "pruebas de Engaño fuera de la acción Influir",
+          "objetivos que no entienden al personaje",
+          "peticiones que el objetivo considera repugnantes o contrarias a sus valores"
+        ]
+      },
+      "descripcion": "<p>Sabes presentar una mentira importante de forma que resulte convincente y favorable para quien te escucha. Cuando utilizas la acción <b>Influir</b> para engañar a una criatura que te entiende y tienes éxito en la prueba de Carisma (Engaño), el DM puede mejorar un paso la actitud de esa criatura hacia ti: de Hostil a Indiferente o de Indiferente a Amistosa.</p><p>La mentira debe comunicar información aparentemente relevante, favorecer tu posición o ganarte la confianza del objetivo; una falsedad trivial no basta. El DM debe considerar que resulta creíble para la personalidad, los conocimientos y los intereses de la criatura. El cambio no es automático: el DM decide si la mentira merece ese efecto y lo aplica mediante el control de actitud de la acción Influir.</p><p>Una misma criatura solo puede verse afectada por esta dote una vez hasta que completes un Descanso Largo. La dote no convierte un fracaso en éxito, no obliga a aceptar una petición que la criatura considera repugnante o contraria a sus valores y no se aplica a pruebas normales de Engaño fuera de la acción Influir.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000079",
+        "name": "Mentira cautivadora",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Sabes presentar una mentira importante de forma que resulte convincente y favorable para quien te escucha. Cuando utilizas la acción <b>Influir</b> para engañar a una criatura que te entiende y tienes éxito en la prueba de Carisma (Engaño), el DM puede mejorar un paso la actitud de esa criatura hacia ti: de Hostil a Indiferente o de Indiferente a Amistosa.</p><p>La mentira debe comunicar información aparentemente relevante, favorecer tu posición o ganarte la confianza del objetivo; una falsedad trivial no basta. El DM debe considerar que resulta creíble para la personalidad, los conocimientos y los intereses de la criatura. El cambio no es automático: el DM decide si la mentira merece ese efecto y lo aplica mediante el control de actitud de la acción Influir.</p><p>Una misma criatura solo puede verse afectada por esta dote una vez hasta que completes un Descanso Largo. La dote no convierte un fracaso en éxito, no obliga a aceptar una petición que la criatura considera repugnante o contraria a sus valores y no se aplica a pruebas normales de Engaño fuera de la acción Influir.</p>"
+          },
+          "requirements": "Carisma 13 y competencia en Engaño.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "mentira-cautivadora",
               "version": 1
             }
           }
