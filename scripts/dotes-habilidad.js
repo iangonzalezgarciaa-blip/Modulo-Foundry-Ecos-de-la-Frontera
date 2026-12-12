@@ -25,7 +25,8 @@ const ALIAS_DOTES_PF2E = {
   "dNH8OHEvx3vI9NBQ": ["Nimble Dodge", "Esquiva ágil", "Desvío instintivo"],
   "ahyQpMVDIqhvXkQ4": ["Plant Empathy", "Empatía vegetal", "Susurros de la hojarasca"],
   "8c61nOIr5AM3KxZi": ["Ward Medic", "Médico de sala", "Tratamiento coordinado"],
-  "9jGaBxLUtevZYcZO": ["Untrained Improvisation", "Improvisación no entrenada", "Aptitud polivalente"]
+  "9jGaBxLUtevZYcZO": ["Untrained Improvisation", "Improvisación no entrenada", "Aptitud polivalente"],
+  "KpFetnUqTiweypZk": ["Group Impression", "Impresión de grupo"]
 };
 
 // Puente de compatibilidad para hojas que ya tenían una dote seleccionada.
