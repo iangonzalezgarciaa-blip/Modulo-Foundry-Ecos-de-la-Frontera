@@ -3,7 +3,7 @@
  * Organiza tokens reales por escena. No sustituye Combatants ni altera el orden nativo.
  * Cada miembro conserva su Actor, token, turno, recursos y automatizaciones.
  */
-import { acierta, descripcionesDano, naturalDe } from "./resolucion-auto.js";
+import { acierta, descripcionesDano, naturalDe, multiplicadorSalvacion } from "./resolucion-auto.js";
 import { botonDeshacer } from "./deshacer.js";
 import { datosTurno, turnoVacio } from "./turno-tracker.js";
 
@@ -516,9 +516,34 @@ function perfilesAtaque(unidad, combatientes) {
     .map(p => ({ ...p, cantidad: p.uuids.size }));
 }
 
-async function aplicarEfectosDeAtaque(actor, activity) {
+/** Bono de coordinación: +1 por cada pareja de miembros, hasta +3. */
+export function bonoCoordinacionEscuadra(cantidad) {
+  return Math.min(3, Math.floor(Math.max(0, Number(cantidad) || 0) / 2));
+}
+const HABILIDADES_DND = new Set(["str", "dex", "con", "int", "wis", "cha"]);
+/** CD de un efecto de escuadra: CD nativa del líder más el bono visible de coordinación. */
+export function calcularDCEscuadra(actor, activity, cantidad, habilidad = null) {
+  const propuesta = habilidad ?? activity?.attack?.ability ?? activity?.ability
+    ?? activity?.item?.system?.ability ?? "dex";
+  const ability = HABILIDADES_DND.has(String(propuesta).toLowerCase()) ? String(propuesta).toLowerCase() : "dex";
+  const prof = Number(actor?.system?.attributes?.prof) || 0;
+  const mod = Number(actor?.system?.abilities?.[ability]?.mod) || 0;
+  const bono = bonoCoordinacionEscuadra(cantidad);
+  return { ability, prof, mod, bono, dc: 8 + prof + mod + bono };
+}
+/** Ejecuta una secuencia en serie y no inicia el siguiente paso hasta resolver el anterior. */
+export async function ejecutarEnSecuencia(elementos, ejecutar, continuar = () => true) {
+  const resultados = [];
+  for (let i = 0; i < (elementos ?? []).length; i++) {
+    if (!continuar(elementos[i], i, resultados)) break;
+    resultados.push(await ejecutar(elementos[i], i));
+  }
+  return resultados;
+}
+
+async function aplicarEfectosDeAtaque(actor, activity, salvado = false) {
   const datos = (activity?.effects ?? [])
-    .filter(e => !e.onSave)
+    .filter(e => !!e.onSave === !!salvado)
     .map(e => e.effect ?? activity.item?.effects?.get?.(e._id))
     .filter(Boolean)
     .map(ef => {
