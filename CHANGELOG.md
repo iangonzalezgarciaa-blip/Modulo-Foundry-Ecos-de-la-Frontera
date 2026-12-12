@@ -1,3 +1,6 @@
+## 3.92.85 — 2026-12-12
+
+- Actualización automática de Ecos desde main (afb7141): Buscar por tablero: parchear el directorio en init (antes de dibujarse). Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.84 — 2026-12-12
 
 - **Mentira cautivadora:** nueva dote D&D original de habilidad, nivel 1. Tras una Influencia exitosa con Engaño, el DM puede mejorar un paso la actitud del NPC si la mentira es importante y creíble.
