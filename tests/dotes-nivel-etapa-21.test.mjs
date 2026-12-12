@@ -6,7 +6,7 @@ import { contextoDe, evaluarDote } from "../scripts/dotes-nivel.js";
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-originales.json", import.meta.url), "utf8"));
 const feat = catalog.dotes.find(item => item.id === "artista-virtuoso");
 
-function actorBase(interpretacion = 1) {
+function actorBase(interpretacion = 2) {
   const skills = Object.fromEntries(
     ["acr","arc","ath","dec","itm","med","nat","prf","rel","ste","sur","prc","per","his","slt","ins","inv","ani"]
       .map(id => [id, { value: id === "prf" ? interpretacion : 0 }])
