@@ -4,11 +4,11 @@ import fs from "node:fs";
 
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-originales.json", import.meta.url), "utf8"));
 
-test("el catálogo acumulado contiene 78 feats D&D y documentos Foundry sincronizados", () => {
+test("el catálogo acumulado contiene 79 feats D&D y documentos Foundry sincronizados", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 15);
-  assert.equal(catalog.etapa, 15);
-  assert.equal(catalog.dotes.length, 78);
+  assert.equal(catalog.version, 16);
+  assert.equal(catalog.etapa, 16);
+  assert.equal(catalog.dotes.length, 79);
   const ids = catalog.dotes.map(feat => feat.id);
   const foundryIds = catalog.dotes.map(feat => feat.item._id);
   assert.equal(new Set(ids).size, ids.length);
@@ -326,4 +326,24 @@ test("Mimetismo del terreno amplía la acción Esconderse sin eludir la línea d
   assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
   assert.equal(feat.item.system.description.value, feat.descripcion);
   assert.equal(feat.item.system.requirements, feat.requisitosTexto);
+});
+
+
+test("Mentira cautivadora usa Engaño en Influir y deja la mejora de actitud a criterio del DM", () => {
+  const feat = catalog.dotes.find(item => item.id === "mentira-cautivadora");
+  assert.ok(feat);
+  assert.equal(feat.categoria, "skill");
+  assert.equal(feat.nivel, 1);
+  assert.deepEqual(feat.req.pericias, [{ skill: "dec", rango: 1 }]);
+  assert.deepEqual(feat.req.car, { cha: 13 });
+  assert.equal(feat.accion.tipo, "passive");
+  assert.equal(feat.regla.accion, "Influir");
+  assert.equal(feat.regla.habilidad, "dec");
+  assert.equal(feat.regla.frecuencia, "una vez por criatura hasta completar un Descanso Largo");
+  assert.match(feat.descripcion, /el DM puede mejorar un paso la actitud/i);
+  assert.match(feat.descripcion, /una vez hasta que completes un Descanso Largo/i);
+  assert.match(feat.descripcion, /no convierte un fracaso en éxito/i);
+  assert.match(feat.descripcion, /no se aplica a pruebas normales de Engaño fuera de la acción Influir/i);
+  assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
+  assert.equal(feat.item.system.description.value, feat.descripcion);
 });

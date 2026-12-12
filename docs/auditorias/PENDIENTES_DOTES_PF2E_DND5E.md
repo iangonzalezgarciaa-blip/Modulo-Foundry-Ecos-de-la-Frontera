@@ -242,3 +242,14 @@ La nueva entrada no reduce la deuda de revisión del inventario completo: las 6.
 - **Paso de pluma / Feather Step:** no se importa la acción Step de PF2e ni su economía de movimiento. D&D resuelve el terreno difícil mediante el coste normal de movimiento y oportunidades de ataque, sin una acción equivalente que pueda sustituirse literalmente.
 
 La etapa 15 no cierra la revisión global. Cada nueva adaptación sigue necesitando un texto D&D original, requisitos verificables, límites, pruebas de selección y una explicación de qué no modifica.
+
+
+## Actualización de cobertura · etapa 16 · 12-12-2026
+
+- El catálogo jugable D&D pasa de **78 a 79** feats originales con **Mentira cautivadora**, nivel 1, Carisma 13 y competencia en Engaño.
+- Tras una Influencia exitosa con Engaño sobre un NPC, el DM puede aplicar una mejora de actitud de un paso si la mentira ofrece información relevante y creíble. El DM confirma desde un botón que solo aparece en el mensaje privado de resultados.
+- El uso se limita a un NPC por personaje hasta un Descanso Largo. El módulo registra el objetivo en la ficha del personaje y elimina el registro al descansar. El botón verifica skill, total/CD, ficha, NPC, actitud y uso previo; el jugador no puede pulsarlo para cambiar la actitud.
+- Esto es una adaptación original de la idea de mentir de forma persuasiva; no traslada los grados de éxito de PF2e ni importa su texto/ID al documento D&D. La acción de campaña **Influir** conserva el control del DM y no fuerza obediencia.
+- **Lenguaje de señas común / Common Sign Language** no se convierte en dote separada: el Player's Handbook 2024 ya la incluye entre los idiomas estándar que un personaje puede elegir. No se duplica una opción lingüística ya disponible por reglas D&D. Referencia: https://www.dndbeyond.com/sources/dnd/br-2024/creating-a-character
+
+La etapa 16 amplía la integración social, pero no declara terminada la revisión completa de las 6.469 entradas de investigación. Cada conversión sigue necesitando validar su efecto y sus límites.

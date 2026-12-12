@@ -164,3 +164,14 @@ Estas dos entradas se almacenan como feats originales D&D y no llevan al documen
 - La criatura sigue fuera de la línea de visión de todos los enemigos y realiza la prueba normal de Destreza (Sigilo) CD 15. La dote no permite esconderse ante un enemigo que la ve claramente ni evita que la descubran con Percepción.
 - No concede ocultación automática, no altera sentidos especiales y no crea invisibilidad mágica. Se mantiene la terminación normal del estado oculto.
 - No duplica Huellas ocultas (protección de rastros del grupo) ni Paso de incógnito (infiltración social entre multitudes).
+
+
+## Mentira cautivadora · mejora de actitud mediante Engaño
+
+- Dote D&D original de habilidad, nivel 1; requiere Carisma 13 y competencia en Engaño.
+- Se activa después de una prueba exitosa de Carisma (Engaño) en la acción de campaña **Influir** contra un NPC que entiende al personaje.
+- El DM puede mejorar un paso la actitud (Hostil → Indiferente o Indiferente → Amistoso) cuando la mentira aporta información relevante y resulta creíble para la personalidad e intereses del objetivo. Mentiras triviales o contrarias a sus valores no justifican el efecto.
+- Una vez por NPC hasta que el personaje complete un Descanso Largo. No aplica a otras pruebas de Engaño.
+- La ficha de resultado se envía a los DM. Solo ellos ven el botón para confirmar el cambio; el módulo verifica que el mensaje corresponde a una Influencia exitosa con Engaño, que la ficha tiene la dote, que el objetivo es un NPC y que aún no se ha usado contra él.
+- Al confirmar, se usa el control persistente de actitud/bando ya existente. El registro de uso queda en la ficha del personaje y se elimina tras su Descanso Largo. Si falla el cambio de actitud, se intenta revertir el registro.
+- La dote no controla la voluntad del NPC, no convierte el chequeo en éxito ni obliga a cumplir solicitudes repugnantes o contrarias a los intereses del objetivo.

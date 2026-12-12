@@ -96,3 +96,79 @@ test('Impresión colectiva se recupera solo con Descanso Largo y con permisos de
   assert.equal(await R.restablecerImpresionColectivaEnDescanso(actor, { longRest: true }, {}, { isGM: true }), true,
     'el DM puede limpiar el uso al resolver el Descanso Largo');
 });
+
+
+test('Mentira cautivadora recupera sus objetivos solo al completar un Descanso Largo', async () => {
+  const cambios = [];
+  const actor = {
+    isOwner: true,
+    flags: { 'ecos-frontera': { mentiraCautivadoraUsados: ['guardia-1', 'mercader-2'] } },
+    getFlag(mod, key) { return this.flags?.[mod]?.[key]; },
+    async unsetFlag(mod, key) {
+      cambios.push([mod, key]);
+      delete this.flags[mod][key];
+    }
+  };
+  assert.equal(await R.restablecerMentiraCautivadoraEnDescanso(actor, { type: 'short' }, {}, { isGM: false }), false);
+  assert.deepEqual(actor.getFlag('ecos-frontera', 'mentiraCautivadoraUsados'), ['guardia-1', 'mercader-2']);
+  assert.equal(await R.restablecerMentiraCautivadoraEnDescanso(actor, { type: 'long' }, {}, { isGM: false }), true);
+  assert.equal(actor.getFlag('ecos-frontera', 'mentiraCautivadoraUsados'), undefined);
+  assert.deepEqual(cambios, [['ecos-frontera', 'mentiraCautivadoraUsados']]);
+
+  actor.flags['ecos-frontera'].mentiraCautivadoraUsados = ['guardia-1'];
+  actor.isOwner = false;
+  assert.equal(await R.restablecerMentiraCautivadoraEnDescanso(actor, { longRest: true }, {}, { isGM: false }), false);
+  assert.deepEqual(actor.getFlag('ecos-frontera', 'mentiraCautivadoraUsados'), ['guardia-1']);
+  assert.equal(await R.restablecerMentiraCautivadoraEnDescanso(actor, { longRest: true }, {}, { isGM: true }), true,
+    'el DM también puede limpiar el registro de uso tras el Descanso Largo');
+});
+
+
+test('Mentira cautivadora exige prueba exitosa, autorización DM y solo cambia un NPC una vez', async () => {
+  const personaje = new Actor(5, {}, { type: 'character' });
+  personaje.system.skills.dec = { value: 1 };
+  personaje.items.push({
+    type: 'feat',
+    flags: { 'ecos-frontera': { doteOriginal: { id: 'mentira-cautivadora' } } }
+  });
+  const npc = new Actor(1, {}, {
+    type: 'npc',
+    flags: { 'ecos-frontera': { actitud: 'hostil' } }
+  });
+  const token = {
+    uuid: 'Scene.scene1.Token.token1',
+    actor: npc,
+    disposition: -1,
+    getFlag() { return undefined; }
+  };
+  const prueba = {
+    actorUuid: personaje.uuid,
+    targetUuid: token.uuid,
+    habilidad: 'dec',
+    total: 18,
+    cd: 15,
+    exito: true
+  };
+  const gm = game.user;
+  try {
+    game.user = { ...gm, isGM: false };
+    assert.equal(await R.aplicarMejoraMentiraCautivadora(personaje, token, prueba), false,
+      'el jugador no puede confirmar el cambio de actitud');
+
+    game.user = { ...gm, isGM: true };
+    assert.equal(await R.aplicarMejoraMentiraCautivadora(personaje, token, { ...prueba, total: 14 }), false,
+      'un resultado por debajo de la CD no permite mejorar actitud');
+    assert.equal(npc.getFlag('ecos-frontera', 'actitud'), 'hostil');
+
+    assert.equal(await R.aplicarMejoraMentiraCautivadora(personaje, token, prueba), true);
+    assert.equal(npc.getFlag('ecos-frontera', 'actitud'), 'indiferente');
+    assert.deepEqual(personaje.getFlag('ecos-frontera', 'mentiraCautivadoraUsados'), [npc.id]);
+    assert.equal(await R.aplicarMejoraMentiraCautivadora(personaje, token, prueba), false,
+      'un segundo uso contra el mismo NPC queda bloqueado');
+
+    await R.restablecerMentiraCautivadoraEnDescanso(personaje, { type: 'long' }, {}, { isGM: true });
+    assert.equal(personaje.getFlag('ecos-frontera', 'mentiraCautivadoraUsados'), undefined);
+  } finally {
+    game.user = gm;
+  }
+});

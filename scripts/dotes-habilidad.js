@@ -91,6 +91,36 @@ export const ID_IMPRESION_GRUPO_PF2E = "KpFetnUqTiweypZk";
 export const ID_IMPRESION_PERFORMANCE_PF2E = "xqAdXRd2gSQcqp5E";
 export const ID_TRATAMIENTO_COORDINADO = "tratamiento-coordinado";
 export const ID_IMPRESION_COLECTIVA_ORIGINAL = "impresion-colectiva";
+export const ID_MENTIRA_CAUTIVADORA = "mentira-cautivadora";
+
+/** Criaturas a las que este personaje ya aplicó la mejora de actitud antes de su próximo Descanso Largo. */
+export function objetivosMentiraCautivadoraUsados(actor) {
+  const valores = actor?.getFlag?.(MOD, "mentiraCautivadoraUsados")
+    ?? actor?.flags?.[MOD]?.mentiraCautivadoraUsados;
+  return [...new Set((Array.isArray(valores) ? valores : []).filter(Boolean).map(String))];
+}
+
+/** La mejora solo la puede proponer un personaje con la dote y Engaño competente ante un NPC no amistoso. */
+export function puedeUsarMentiraCautivadora(actor, objetivo, actitud = "indiferente") {
+  if (actor?.type !== "character" || objetivo?.type !== "npc") return false;
+  if (!tieneDoteOriginal(actor, ID_MENTIRA_CAUTIVADORA)) return false;
+  if ((Number(actor?.system?.skills?.dec?.value) || 0) < 1) return false;
+  if (!["hostil", "indiferente"].includes(actitud)) return false;
+  return !objetivosMentiraCautivadoraUsados(actor).includes(String(objetivo.id ?? ""));
+}
+
+/** D&D solo permite el avance útil Hostil → Indiferente → Amistoso. */
+export function siguienteActitudMentiraCautivadora(actitud) {
+  return ({ hostil: "indiferente", indiferente: "amistoso" })[actitud] ?? null;
+}
+
+/** Devuelve una lista nueva y sin duplicados; la persistencia queda a cargo del DM que confirma el efecto. */
+export function registrarObjetivoMentiraCautivadora(usados, objetivoId) {
+  const lista = Array.isArray(usados) ? usados.filter(Boolean).map(String) : [];
+  const id = String(objetivoId ?? "");
+  return id ? [...new Set([...lista, id])] : [...new Set(lista)];
+}
+
 export const ID_HERBOLARIA_DE_CAMPANA = "herbolaria-de-campana";
 export const ID_DESVIO_INSTINTIVO = "desvio-instintivo";
 export const ID_SUSURROS_HOJARASCA = "susurros-de-la-hojarasca";

@@ -3,13 +3,13 @@ import assert from "node:assert/strict";
 import {
   ID_MEDICINA_NATURAL_PF2E, ID_MEDICINA_BATALLA_PF2E, ID_EMPATIAVEGETAL_PF2E, ID_MEDICO_SALA_PF2E,
   ID_ESQUIVA_AGIL_PF2E, ID_IMPRESION_GRUPO_PF2E, ID_IMPRESION_PERFORMANCE_PF2E,
-  ID_RECUPERACION_ROBUSTA_PF2E, ID_LUCHADOR_TITANICO_PF2E, ID_TRATAMIENTO_COORDINADO, ID_IMPRESION_COLECTIVA_ORIGINAL,
+  ID_RECUPERACION_ROBUSTA_PF2E, ID_LUCHADOR_TITANICO_PF2E, ID_TRATAMIENTO_COORDINADO, ID_IMPRESION_COLECTIVA_ORIGINAL, ID_MENTIRA_CAUTIVADORA,
   tieneDotePF2e, tieneDoteOriginal, puedeUsarMedicinaNatural, puedeUsarMedicinaBatalla, puedeUsarRecuperacionRobusta,
   puedeUsarProtocoloAntitoxico, puedeUsarResistenciaAntitoxica,
   limiteCategoriasTamanoManiobra, puedeManiobrarPorTamano, maxPacientesMedicoSala,
   objetivoEsVegetal, puedeUsarEmpatiaVegetal, resultadoMedicinaBatalla, bloqueoMedicinaBatallaActivo, habilidadesTratamiento,
   habilidadTratamientoPredeterminada, actorEncumbrado, puedeEsquivaAgil, limiteImpresionGrupo,
-  planObjetivosImpresionGrupo, limiteImpresionPerformance, planObjetivosInfluir, acConEsquivaAgil, esImpresionColectivaOriginal
+  planObjetivosImpresionGrupo, limiteImpresionPerformance, planObjetivosInfluir, acConEsquivaAgil, esImpresionColectivaOriginal, objetivosMentiraCautivadoraUsados, puedeUsarMentiraCautivadora, siguienteActitudMentiraCautivadora, registrarObjetivoMentiraCautivadora
 } from "../scripts/dotes-habilidad.js";
 
 const MOD = "ecos-frontera";
@@ -346,4 +346,46 @@ test("Impresión colectiva usa PB + Carisma, exige Persuasión y se recupera por
     "el Item PF2e antiguo mantiene compatibilidad sin convertir su escala a PB + Carisma");
   const legacyExpert = actor({ feats: [ID_IMPRESION_GRUPO_PF2E], per: 2 });
   assert.equal(limiteImpresionGrupo(legacyExpert), 20);
+});
+
+
+test("Mentira cautivadora requiere el feat D&D, Engaño competente y un NPC no usado", () => {
+  const personaje = {
+    type: "character",
+    items: [{ type: "feat", flags: { [MOD]: { doteOriginal: { id: ID_MENTIRA_CAUTIVADORA } } } }],
+    system: { skills: { dec: { value: 1 } } },
+    flags: {},
+    getFlag(mod, key) { return this.flags?.[mod]?.[key]; }
+  };
+  const npc = { id: "guardia-1", type: "npc" };
+  assert.deepEqual(objetivosMentiraCautivadoraUsados(personaje), []);
+  assert.equal(puedeUsarMentiraCautivadora(personaje, npc, "hostil"), true);
+  assert.equal(puedeUsarMentiraCautivadora(personaje, npc, "indiferente"), true);
+  assert.equal(puedeUsarMentiraCautivadora(personaje, npc, "amistoso"), false);
+  assert.equal(puedeUsarMentiraCautivadora(personaje, { ...npc, type: "character" }, "hostil"), false);
+
+  personaje.system.skills.dec.value = 0;
+  assert.equal(puedeUsarMentiraCautivadora(personaje, npc, "hostil"), false,
+    "la dote no concede competencia en Engaño");
+  personaje.system.skills.dec.value = 1;
+  personaje.flags[MOD] = { mentiraCautivadoraUsados: ["guardia-1"] };
+  assert.deepEqual(objetivosMentiraCautivadoraUsados(personaje), ["guardia-1"]);
+  assert.equal(puedeUsarMentiraCautivadora(personaje, npc, "hostil"), false,
+    "no se aplica dos veces al mismo NPC antes del Descanso Largo");
+
+  const sinDatoDeEngano = { ...personaje, system: { skills: {} }, flags: {} };
+  assert.equal(puedeUsarMentiraCautivadora(sinDatoDeEngano, npc, "hostil"), false,
+    "un registro de competencia ausente no debe interpretarse como competente");
+  const sinDote = { ...personaje, items: [], flags: {} };
+  assert.equal(puedeUsarMentiraCautivadora(sinDote, npc, "hostil"), false);
+});
+
+test("Mentira cautivadora solo sube un escalón y registra objetivos sin duplicarlos", () => {
+  assert.equal(siguienteActitudMentiraCautivadora("hostil"), "indiferente");
+  assert.equal(siguienteActitudMentiraCautivadora("indiferente"), "amistoso");
+  assert.equal(siguienteActitudMentiraCautivadora("amistoso"), null);
+  assert.equal(siguienteActitudMentiraCautivadora("desconocido"), null);
+  assert.deepEqual(registrarObjetivoMentiraCautivadora([], "guardia-1"), ["guardia-1"]);
+  assert.deepEqual(registrarObjetivoMentiraCautivadora(["guardia-1"], "guardia-1"), ["guardia-1"]);
+  assert.deepEqual(registrarObjetivoMentiraCautivadora(["guardia-1"], "mercader-2"), ["guardia-1", "mercader-2"]);
 });
