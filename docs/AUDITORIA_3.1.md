@@ -1,6 +1,6 @@
 # Auditoría de catálogo y escalado · 3.1
 
-Revisión automática de **991 técnicas y 516 dotes**: 39640 fichas preparadas y 39640 actividades, con veinte niveles y dos perfiles. Requisitos referenciados, costes, cotas de dados, elevación, JSON e importaciones se validan junto a las pruebas de integración.
+Revisión automática de **997 técnicas y 516 dotes**: 39880 fichas preparadas y 39880 actividades, con veinte niveles y dos perfiles. Requisitos referenciados, costes, cotas de dados, elevación, JSON e importaciones se validan junto a las pruebas de integración.
 
 **Alcance:** el perfil normal usa el rango permitido por nivel, sin dotes; el perfil de tensión entrega todas las dotes y nueve mejoras simultáneas por técnica, una combinación de cultivo deliberadamente superior a la legal. Sirve para comprobar que incluso datos antiguos excesivos respetan los topes. No es una construcción comprable ni una simulación de combate. La tabla usa técnicas cuyo grado cabe por nivel, aunque otros requisitos de sangre, historia, senda o contrato puedan impedir usarlas.
 
