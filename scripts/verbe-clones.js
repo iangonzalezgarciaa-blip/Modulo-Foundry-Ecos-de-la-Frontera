@@ -30,13 +30,15 @@ export const PROGRESION_SOMBRA = [
   { etapa: 6, dote: "clon-trascendente", nombre: "Clon trascendente", nivel: 20, rango: 5, fraccionPG: 0.9, penalizacionCA: 1, grado: 11, clase: true, permanencia: "Copia casi completa del creador; puede usar técnicas de grado 11 y rasgos de clase con recursos compartidos." }
 ];
 /** Valor común de un recurso: el menor saldo evita duplicarlo; solo el descanso del creador repone el grupo. */
-export function valorRecursoCompartido(valores, { reponer = false, maximo = null } = {}) {
+export function valorRecursoCompartido(valores, { reponer = false, maximo = null, valorCreador = null } = {}) {
+  if (reponer && valorCreador != null && Number.isFinite(Number(valorCreador))) return Math.max(0, Number(valorCreador));
   if (reponer && maximo != null && Number.isFinite(Number(maximo))) return Math.max(0, Number(maximo));
   const validos = (valores ?? []).map(Number).filter(n => Number.isFinite(n) && n >= 0);
   return validos.length ? Math.min(...validos) : null;
 }
 /** Un uso activado por cualquier cuerpo queda gastado en todos; el descanso del creador limpia el grupo. */
-export function usosCompartidos(mapas, { reponer = false } = {}) {
+export function usosCompartidos(mapas, { reponer = false, usosCreador = null } = {}) {
+  if (reponer && usosCreador && typeof usosCreador === "object") return { ...usosCreador };
   const ids = new Set((mapas ?? []).flatMap(m => Object.keys(m ?? {})));
   return Object.fromEntries([...ids].map(id => [id, reponer ? false : (mapas ?? []).some(m => !!m?.[id])]));
 }
