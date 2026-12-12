@@ -123,7 +123,7 @@ test("al pulsar T, todos los tokens controlados y editables miran al objetivo", 
   const orientados = await orientarTokensControladosConT(controlados, objetivo, usuario, { grid });
   assert.equal(orientados.length, 10);
   for (const [i, doc] of docs.entries()) {
-    const bearing = Math.atan2(500 - 50, 500 - (i * 100 + 50)) * 180 / Math.PI;
+    const bearing = Math.atan2(550 - 50, 550 - (i * 100 + 50)) * 180 / Math.PI;
     const esperado = ((bearing - 90) % 360 + 360) % 360;
     assert.equal(doc.cambios.changes["flags.ecos-frontera.orientacionMirada"], esperado,
       "la mirada queda calculada desde el centro de cada token al centro del objetivo");
