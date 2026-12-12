@@ -104,7 +104,7 @@ test("un hueco de clase de nivel 2 no queda vacío cuando el catálogo carece de
   ]);
   actor.system.details.level = 2;
   actor.system.skills.inv = { value: 1 };
-  actor.system.abilities.int.value = 13;
+  actor.system.abilities.int = { value: 13 };
   const hueco = { cat: "class", nivel: 2 };
   const contexto = contextoDe(actor);
   assert.equal(contexto.sinClase, false, "el personaje sí tiene una clase reconocida");
@@ -127,7 +127,7 @@ test("un hueco de especie ofrece alternativas cuando el catálogo no tiene feats
   ]);
   actor.system.details.level = 5;
   actor.system.skills.inv = { value: 1 };
-  actor.system.abilities.int.value = 13;
+  actor.system.abilities.int = { value: 13 };
   const hueco = { cat: "ancestry", nivel: 5 };
   const contexto = contextoDe(actor);
   assert.equal(contexto.sinEspecieCompatible, false, "el elfo tiene una familia compatible");
