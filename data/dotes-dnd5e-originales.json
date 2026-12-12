@@ -4027,73 +4027,6 @@
       }
     },
     {
-      "id": "paladar-advertido",
-      "nombre": "Paladar advertido",
-      "categoria": "skill",
-      "nivel": 4,
-      "rareza": "common",
-      "clase": [],
-      "ascendencia": [],
-      "req": {
-        "pericias": [
-          {
-            "skill": "nat",
-            "rango": 1
-          }
-        ],
-        "car": {
-          "wis": 13
-        },
-        "otros": []
-      },
-      "requisitosTexto": "Sabiduría 13 y competencia en Naturaleza.",
-      "accion": {
-        "tipo": "passive"
-      },
-      "regla": {
-        "tipo": "inspeccion-de-alimentos",
-        "duracion": "1 minuto",
-        "prueba": "Sabiduría (Naturaleza)",
-        "cd": 15,
-        "detecta": [
-          "contaminación no mágica",
-          "veneno no mágico",
-          "deterioro"
-        ],
-        "identificaSustancia": false,
-        "neutraliza": false
-      },
-      "descripcion": "<p>Has aprendido a reconocer alteraciones en alimentos y bebidas antes de consumirlos. Dedicas 1 minuto a inspeccionar una pequeña muestra y realizas una prueba de Sabiduría (Naturaleza) CD 15.</p><p>Con un éxito, detectas si la muestra presenta contaminación no mágica, veneno no mágico o señales de deterioro y distingues cuál de esas categorías parece estar presente. No identificas la sustancia exacta, su origen ni sus efectos; tampoco detectas automáticamente magia, neutralizas el contaminante ni vuelves segura la muestra. Con un fallo no obtienes información concluyente. No puedes repetir la prueba sobre la misma muestra mientras no cambie.</p>",
-      "img": "icons/svg/item-bag.svg",
-      "item": {
-        "_id": "e03x000000000067",
-        "name": "Paladar advertido",
-        "type": "feat",
-        "img": "icons/svg/item-bag.svg",
-        "system": {
-          "description": {
-            "value": "<p>Has aprendido a reconocer alteraciones en alimentos y bebidas antes de consumirlos. Dedicas 1 minuto a inspeccionar una pequeña muestra y realizas una prueba de Sabiduría (Naturaleza) CD 15.</p><p>Con un éxito, detectas si la muestra presenta contaminación no mágica, veneno no mágico o señales de deterioro y distingues cuál de esas categorías parece estar presente. No identificas la sustancia exacta, su origen ni sus efectos; tampoco detectas automáticamente magia, neutralizas el contaminante ni vuelves segura la muestra. Con un fallo no obtienes información concluyente. No puedes repetir la prueba sobre la misma muestra mientras no cambie.</p>"
-          },
-          "requirements": "Sabiduría 13 y competencia en Naturaleza.",
-          "type": {
-            "value": "feat",
-            "subtype": ""
-          },
-          "source": {
-            "custom": "Ecos de la Frontera · dote original"
-          }
-        },
-        "flags": {
-          "ecos-frontera": {
-            "doteOriginal": {
-              "id": "paladar-advertido",
-              "version": 1
-            }
-          }
-        }
-      }
-    },
-    {
       "id": "ascenso-experto",
       "nombre": "Ascenso experto",
       "categoria": "skill",
@@ -4156,6 +4089,70 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "ascenso-experto",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "salto-de-potencia",
+      "nombre": "Salto de potencia",
+      "categoria": "skill",
+      "nivel": 8,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ath",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "str": 15
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Fuerza 15, Pericia en Atletismo y la dote Salto medido.",
+      "prerrequisitosDotes": [
+        "salto-medido"
+      ],
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "ampliacion-salto",
+        "impulsoMinimo": 10,
+        "bonoHorizontalPies": 10,
+        "bonoVerticalPies": 5,
+        "limite": "movimiento restante del turno; no concede movimiento adicional"
+      },
+      "descripcion": "<p>Has llevado tu impulso físico más allá de los saltos ordinarios. Si te desplazas al menos 10 pies inmediatamente antes de un salto largo, aumenta en 10 pies la distancia horizontal que puedes cubrir. Tu salto alto aumenta en 5 pies cuando tomas también una carrera de 10 pies.</p><p>Debes tener Fuerza 15, Pericia en Atletismo y la dote Salto medido. La distancia que recorras durante el salto sigue contando contra tu movimiento disponible en el turno; esta dote no concede movimiento adicional, no elimina una prueba que exija el terreno y no permite superar obstáculos que no puedas franquear físicamente.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000067",
+        "name": "Salto de potencia",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has llevado tu impulso físico más allá de los saltos ordinarios. Si te desplazas al menos 10 pies inmediatamente antes de un salto largo, aumenta en 10 pies la distancia horizontal que puedes cubrir. Tu salto alto aumenta en 5 pies cuando tomas también una carrera de 10 pies.</p><p>Debes tener Fuerza 15, Pericia en Atletismo y la dote Salto medido. La distancia que recorras durante el salto sigue contando contra tu movimiento disponible en el turno; esta dote no concede movimiento adicional, no elimina una prueba que exija el terreno y no permite superar obstáculos que no puedas franquear físicamente.</p>"
+          },
+          "requirements": "Fuerza 15, Pericia en Atletismo y la dote Salto medido.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "salto-de-potencia",
               "version": 1
             }
           }
