@@ -184,8 +184,9 @@ function leerUnidades(escena = escenaActual()) {
 function datosLiderCache(uuid) {
   if (!uuid) return null;
   if (!CACHE_LIDERES_ESCENA) {
+    const unidades = leerUnidades();
     CACHE_LIDERES_ESCENA = new Map();
-    for (const unidad of leerUnidades()) {
+    for (const unidad of unidades) {
       if (unidad.lider && unidad.miembros.includes(unidad.lider)) {
         CACHE_LIDERES_ESCENA.set(unidad.lider, { id: unidad.id, nombre: unidad.nombre });
       }
