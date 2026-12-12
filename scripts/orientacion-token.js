@@ -14,6 +14,32 @@ export function diferenciaAngular(a, b) { return ((normalizarAngulo(a) - normali
 export function bearingEntre(a, b) { return normalizarAngulo(Math.atan2(Number(b.y) - Number(a.y), Number(b.x) - Number(a.x)) * 180 / Math.PI); }
 export function rotacionHacia(a, b) { return normalizarAngulo(bearingEntre(a, b) - 90); }
 
+/** Ángulo de mirada independiente del giro visual de la miniatura. */
+export function rotacionOrientacion(tokenDoc) {
+  const doc = tokenDoc?.document ?? tokenDoc;
+  const guardado = doc?.getFlag?.(MOD, "orientacionMirada") ?? doc?.flags?.[MOD]?.orientacionMirada;
+  return normalizarAngulo(guardado ?? doc?.rotation ?? 0);
+}
+
+const COLA_GIRO_MIRADA = new WeakMap();
+/** Gira solo la mirada táctica; nunca cambia rotation, x o y del TokenDocument. */
+export async function girarMirada(tokenDoc, deltaY, { paso = 15 } = {}) {
+  const doc = tokenDoc?.document ?? tokenDoc;
+  const sentido = Math.sign(-Number(deltaY));
+  if (!doc?.update || !sentido) return false;
+  const incremento = Math.max(1, Math.min(90, Number(paso) || 15));
+  const previa = COLA_GIRO_MIRADA.get(doc) ?? Promise.resolve();
+  const tarea = Promise.resolve(previa).catch(() => null).then(async () => {
+    const siguiente = normalizarAngulo(rotacionOrientacion(doc) + sentido * incremento);
+    const key = "flags." + MOD + ".orientacionMirada";
+    await doc.update({ [key]: siguiente }, { ecosOrientacion: true });
+    return siguiente;
+  });
+  COLA_GIRO_MIRADA.set(doc, tarea);
+  try { return await tarea; }
+  finally { if (COLA_GIRO_MIRADA.get(doc) === tarea) COLA_GIRO_MIRADA.delete(doc); }
+}
+
 /** 0° de Foundry mira al sur. En cuadrado, frente/espalda abarcan 3 de 8 direcciones; en hex, 1 de 6. */
 export function zonaPorAngulo({ rotacion = 0, bearing = 90, hexagonal = false } = {}) {
   const delta = Math.abs(diferenciaAngular(bearing, normalizarAngulo(rotacion + 90)));
@@ -28,7 +54,7 @@ function centro(doc, grid = globalThis.canvas?.grid) {
   return { x: Number(doc?.x) + (Number(doc?.width) || 1) * sx / 2, y: Number(doc?.y) + (Number(doc?.height) || 1) * sy / 2 };
 }
 export function zonaEntreTokens(defensor, atacante, { hexagonal = false, grid = globalThis.canvas?.grid } = {}) {
-  return zonaPorAngulo({ rotacion: Number(defensor?.rotation) || 0, bearing: bearingEntre(centro(defensor, grid), centro(atacante, grid)),
+  return zonaPorAngulo({ rotacion: rotacionOrientacion(defensor), bearing: bearingEntre(centro(defensor, grid), centro(atacante, grid)),
     hexagonal: hexagonal || grid?.isHexagonal === true });
 }
 export function penalizacionPorZona(zona, { flanco = 2, espalda = 5 } = {}) {
@@ -73,7 +99,7 @@ export async function fijarObjetivo(tokenDoc, targetDoc, { combat = globalThis.g
     reaction: reaccion === true
   } : null;
   await tokenDoc.update({
-    rotation,
+    [`flags.${MOD}.orientacionMirada`]: rotation,
     [`flags.${MOD}.objetivoFijado`]: targetDoc.uuid,
     ...(fija ? { [`flags.${MOD}.objetivoFijadoTurno`]: fija } : {})
   }, { ecosOrientacion: true });
@@ -214,7 +240,7 @@ function dibujar(token) {
     const r = Math.min(token.w, token.h) / 2 + 3;
     const hex = !!(canvas.grid?.isHexagonal || canvas.grid?.grid?.isHexagonal);
     const half = (hex ? 30 : 67.5) * Math.PI / 180;
-    const front = (90 + (Number(token.document.rotation) || 0)) * Math.PI / 180;
+    const front = (90 + rotacionOrientacion(token.document)) * Math.PI / 180;
     g.clear();
     const arc = (a, b, color, alpha) => {
       g.lineStyle(1.35, color, alpha);
@@ -244,6 +270,37 @@ const OBJETIVOS_PERMITIDOS = new Set();
 const lista = x => Array.from(x?.contents ?? x ?? []);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const getDoc = token => token?.document ?? token;
+
+let vistaRuedaMirada = null;
+function retirarControlRuedaMirada() {
+  vistaRuedaMirada?.removeEventListener?.("wheel", manejarRuedaMirada, true);
+  vistaRuedaMirada = null;
+}
+function manejarRuedaMirada(event) {
+  try {
+    if (!event?.ctrlKey || !Number(event.deltaY) || game.settings.get(MOD, "orientacionCombate") === false) return;
+    const controlados = canvas?.tokens?.controlled ?? [];
+    if (controlados.length !== 1) return;
+    const token = controlados[0], doc = getDoc(token);
+    const etapa = canvas?.stage, Point = globalThis.PIXI?.Point;
+    if (!etapa?.toLocal || !Point || !token?.bounds?.contains) return;
+    const resolucion = Number(canvas?.app?.renderer?.resolution) || 1;
+    const local = etapa.toLocal(new Point(Number(event.offsetX) * resolucion, Number(event.offsetY) * resolucion));
+    if (!token.bounds.contains(local.x, local.y)) return;
+    if (typeof doc?.canUserModify === "function" && !doc.canUserModify(game.user, "update")) return;
+    event.preventDefault?.();
+    event.stopPropagation?.();
+    event.stopImmediatePropagation?.();
+    girarMirada(doc, event.deltaY).catch(error => console.warn(MOD + " | giro de mirada", error));
+  } catch (error) { console.warn(MOD + " | control de giro", error); }
+}
+function instalarControlRuedaMirada() {
+  const vista = canvas?.app?.view ?? canvas?.app?.renderer?.canvas;
+  if (!vista?.addEventListener || vista === vistaRuedaMirada) return;
+  retirarControlRuedaMirada();
+  vistaRuedaMirada = vista;
+  vista.addEventListener("wheel", manejarRuedaMirada, { capture: true, passive: false });
+}
 const tokenCentro = token => centro(getDoc(token));
 const actoresEnEscena = () => (canvas?.tokens?.placeables ?? []).filter(t => t?.visible && !t.document?.hidden && t.actor);
 const combatanteActor = (combat, actor) => combat?.combatants?.find(c => c.actor === actor || c.actorId === actor?.id) ?? null;
@@ -678,7 +735,7 @@ function registrarAjustes() {
         (canvas?.tokens?.placeables ?? []).forEach(dibujar);
         aplicarBloqueoRotacion(enabled === true).catch(() => null);
       } }],
-    ["marcasOrientacion", { name: "Marcas discretas de orientación", hint: "Pequeños trazos alrededor del token, sin conos.", scope: "world", config: true, type: Boolean, default: true }],
+    ["marcasOrientacion", { name: "Marcas discretas de orientación", hint: "Pequeños trazos alrededor del token, sin conos. Selecciona un token, coloca el cursor sobre él y usa Ctrl + rueda para girar solo la mirada.", scope: "world", config: true, type: Boolean, default: true }],
     ["penalizacionFlanco", { name: "Penalización desde el flanco", hint: "Puntos que pierde la CA frente a ataques desde el flanco. Predeterminado: 2.", scope: "world", config: true, type: Number, default: 2 }],
     ["penalizacionEspalda", { name: "Penalización desde la espalda", hint: "Puntos que pierde la CA frente a ataques desde la espalda. Predeterminado: 5.", scope: "world", config: true, type: Number, default: 5 }]
   ];
@@ -706,7 +763,9 @@ function instalar() {
     if (doc?.object) dibujar(doc.object);
   });
   Hooks.on("deleteToken", doc => quitarDibujo(doc?.object));
+  Hooks.on("canvasTearDown", retirarControlRuedaMirada);
   Hooks.on("canvasReady", () => {
+    instalarControlRuedaMirada();
     (canvas?.tokens?.placeables ?? []).forEach(dibujar);
     if (game.settings.get(MOD, "orientacionCombate") !== false) aplicarBloqueoRotacion(true).catch(() => null);
   });
@@ -828,7 +887,7 @@ function instalar() {
     });
     const api = game.modules.get(MOD)?.api ?? (game.modules.get(MOD).api = {});
     api.orientacion = {
-      zonaPorAngulo, zonaEntreTokens, fijarObjetivo, reorientarActorAObjetivo,
+      zonaPorAngulo, zonaEntreTokens, rotacionOrientacion, girarMirada, fijarObjetivo, reorientarActorAObjetivo,
       aplicarPenalizacionOrientacion, buscarPosicionInterponerse, movimientoLibreDe
     };
     canvas?.tokens?.placeables?.forEach(dibujar);

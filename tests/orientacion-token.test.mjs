@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  normalizarAngulo, diferenciaAngular, zonaPorAngulo, zonaEntreTokens,
+  normalizarAngulo, diferenciaAngular, zonaPorAngulo, zonaEntreTokens, rotacionOrientacion, girarMirada,
   penalizacionPorZona, aplicarPenalizacionOrientacion, fijarObjetivo, buscarPosicionInterponerse,
   puedeFijarObjetivoLocal
 } from "../scripts/orientacion-token.js";
@@ -16,6 +16,31 @@ test("normaliza ángulos y calcula diferencias circulares", () => {
   assert.equal(normalizarAngulo(-10), 350);
   assert.equal(normalizarAngulo(725), 5);
   assert.equal(diferenciaAngular(350, 10), -20);
+});
+
+test("la mirada guardada prevalece sobre la rotación visual y gira en pasos sin mover la miniatura", async () => {
+  const doc = {
+    rotation: 90,
+    flags: {},
+    async update(cambios) {
+      const clave = "flags.ecos-frontera.orientacionMirada";
+      this.flags["ecos-frontera"] ??= {};
+      this.flags["ecos-frontera"].orientacionMirada = cambios[clave];
+      return true;
+    }
+  };
+  assert.equal(rotacionOrientacion(doc), 90, "sin una mirada guardada conserva la orientación anterior");
+  assert.equal(await girarMirada(doc, -1), 105, "rueda hacia arriba gira 15 grados");
+  assert.equal(doc.rotation, 90, "no rota el arte del token");
+  assert.equal(rotacionOrientacion(doc), 105);
+  assert.equal(await girarMirada(doc, 1), 90, "rueda hacia abajo deshace el paso");
+  assert.equal(doc.rotation, 90);
+});
+
+test("la orientación táctica guardada determina frente, flanco y espalda", () => {
+  const girado = { ...defensor, rotation: 0, flags: { "ecos-frontera": { orientacionMirada: 180 } } };
+  assert.equal(zonaEntreTokens(girado, aEspaldas, { grid }), "frente");
+  assert.equal(zonaEntreTokens(girado, alFrente, { grid }), "espalda");
 });
 
 test("la cuadrícula cuadrada distingue frente, flanco y espalda", () => {
@@ -59,7 +84,7 @@ test("el frente no penaliza; flanco y espalda facilitan el ataque al reducir la 
   assert.deepEqual(backRoll.parts, ["5"], "atacar desde espalda debe sumar +5, no restar");
 });
 
-test("fijar la mirada solo actualiza la rotación; no mueve las coordenadas del token", async () => {
+test("fijar la mirada actualiza el sector independiente; no rota ni mueve la miniatura", async () => {
   let actualizacion = null;
   const token = {
     x: 10, y: 20, width: 1, height: 1, uuid: "Scene.scene.Token.defensor",
@@ -67,7 +92,8 @@ test("fijar la mirada solo actualiza la rotación; no mueve las coordenadas del 
   };
   const objetivo = { x: 110, y: 20, width: 1, height: 1, uuid: "Scene.scene.Token.objetivo" };
   assert.equal(await fijarObjetivo(token, objetivo), true);
-  assert.equal(actualizacion.rotation, 270);
+  assert.equal(actualizacion.rotation, undefined, "el token visual permanece sin giro");
+  assert.equal(actualizacion["flags.ecos-frontera.orientacionMirada"], 270);
   assert.equal(actualizacion.x, undefined);
   assert.equal(actualizacion.y, undefined);
   assert.equal(actualizacion["flags.ecos-frontera.objetivoFijado"], objetivo.uuid);
