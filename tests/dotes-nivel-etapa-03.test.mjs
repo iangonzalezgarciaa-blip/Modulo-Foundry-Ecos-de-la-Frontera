@@ -64,13 +64,13 @@ const kit = () => ({
   system: { identifier: "healers-kit", uses: { max: 10, value: 5, spent: 5 }, quantity: 1 }
 });
 
-test("la etapa 7 conserva los treinta feats de la etapa 3 y suma 70 dotes originales D&D", () => {
+test("la etapa 8 conserva los treinta feats de la etapa 3 y suma 71 dotes originales D&D", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 7);
-  assert.equal(catalog.etapa, 7);
-  assert.equal(catalog.dotes.length, 70);
+  assert.equal(catalog.version, 8);
+  assert.equal(catalog.etapa, 8);
+  assert.equal(catalog.dotes.length, 71);
   assert.equal(idsEtapa3.length, 30);
-  assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, 70);
+  assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, 71);
   for (const id of idsEtapa3) {
     const feat = porId(id);
     assert.ok(feat, id);
@@ -150,4 +150,20 @@ test("los feats de etapa 7 se ofrecen como habilidades solo si cumplen sus requi
   assert.equal(evaluarDote(ocultacion, { cat: "skill", nivel: 1 }, contextoDe(actorBase())).ok, true);
   assert.equal(evaluarDote(contratos, { cat: "skill", nivel: 1 }, contextoDe(actorBase())).ok, true);
   assert.equal(evaluarDote(ocultacion, { cat: "general", nivel: 1 }, contextoDe(actorBase())).fuera, true);
+});
+
+
+test("Examen forense requiere Medicina entrenada y ocupa el hueco de habilidad de nivel 4", () => {
+  const feat = porId("examen-forense");
+  const competente = contextoDe(actorBase());
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 4 }, competente).ok, true);
+
+  const sinMedicina = contextoDe(actorBase());
+  sinMedicina.pericias.med = 0;
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 4 }, sinMedicina).ok, false);
+
+  const sinSabiduria = contextoDe(actorBase());
+  sinSabiduria.car.wis = 12;
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 4 }, sinSabiduria).ok, false);
+  assert.equal(evaluarDote(feat, { cat: "general", nivel: 4 }, competente).fuera, true);
 });
