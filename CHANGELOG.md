@@ -1,3 +1,6 @@
+## 3.92.71 — 2026-12-12
+
+- Actualización automática de Ecos desde main (5c7a68d): feat(ui): burla de PNJ con kunai y muñeco de paja. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.70 — 2026-12-12
 
 - Actualización automática de Ecos desde main (a89ac98): fix: evitar rastros de las marcas de orientación. Consulta los commits incluidos para el detalle de los cambios.
