@@ -5182,14 +5182,13 @@
       },
       "requisitosTexto": "Inteligencia 13 y competencia en Historia.",
       "accion": {
-        "tipo": "action",
-        "duracion": "1 minuto"
+        "tipo": "action"
       },
       "regla": {
         "tipo": "lectura-tactica-de-grupo",
         "alcancePies": 60,
         "minimoCriaturas": 3,
-        "duracionObservacion": "1 minuto ininterrumpido",
+        "duracionObservacion": "una acción",
         "prueba": "Inteligencia (Historia)",
         "cd": 15,
         "frecuencia": "una vez por grupo hasta que cambie sustancialmente",
@@ -5208,7 +5207,7 @@
           "no permite repetir el análisis hasta que el grupo cambie sustancialmente"
         ]
       },
-      "descripcion": "<p>Has estudiado cómo el terreno, la posición y la coordinación revelan la intención táctica de un grupo. Dedica 1 minuto ininterrumpido a observar a 60 pies o menos a un grupo de al menos tres criaturas que actúen coordinadamente. Después realiza una prueba de Inteligencia (Historia) CD 15.</p><p>Con un éxito, el DM te comunica una conclusión táctica útil que esté respaldada por lo que has observado. Por ejemplo, puede indicar si el grupo prioriza proteger a un integrante, mantener una línea defensiva, controlar una distancia, avanzar hacia un objetivo visible o si presenta una abertura evidente en su disposición. El DM elige la información que realmente pueda deducirse de la escena.</p><p>Solo puedes intentar analizar una vez a cada grupo hasta que su composición o manera de actuar cambie de forma sustancial. Si no existe coordinación observable, la visión es insuficiente o la información no puede deducirse, el DM puede no revelar una conclusión. Esta dote no revela estadísticas, puntos de golpe, CA, resistencias, vulnerabilidades, capacidades ocultas ni planes que no sean visibles; tampoco impone penalizadores ni modifica las tiradas del grupo.</p>",
+      "descripcion": "<p>Has estudiado cómo el terreno, la posición y la coordinación revelan la intención táctica de un grupo. Como acción, observa a un grupo de al menos tres criaturas que actúen coordinadamente y que puedas ver a 60 pies o menos. Realiza una prueba de Inteligencia (Historia) CD 15.</p><p>Con un éxito, el DM te comunica una conclusión táctica útil que esté respaldada por lo que has observado. Por ejemplo, puede indicar si el grupo prioriza proteger a un integrante, mantener una línea defensiva, controlar una distancia, avanzar hacia un objetivo visible o si presenta una abertura evidente en su disposición. El DM elige la información que realmente pueda deducirse de la escena.</p><p>Solo puedes intentar analizar una vez a cada grupo hasta que su composición o manera de actuar cambie de forma sustancial. Si no existe coordinación observable, la visión es insuficiente o la información no puede deducirse, el DM puede no revelar una conclusión. Esta dote no revela estadísticas, puntos de golpe, CA, resistencias, vulnerabilidades, capacidades ocultas ni planes que no sean visibles; tampoco impone penalizadores ni modifica las tiradas del grupo.</p>",
       "img": "icons/svg/target.svg",
       "item": {
         "_id": "e03x000000000083",
@@ -5217,7 +5216,7 @@
         "img": "icons/svg/target.svg",
         "system": {
           "description": {
-            "value": "<p>Has estudiado cómo el terreno, la posición y la coordinación revelan la intención táctica de un grupo. Dedica 1 minuto ininterrumpido a observar a 60 pies o menos a un grupo de al menos tres criaturas que actúen coordinadamente. Después realiza una prueba de Inteligencia (Historia) CD 15.</p><p>Con un éxito, el DM te comunica una conclusión táctica útil que esté respaldada por lo que has observado. Por ejemplo, puede indicar si el grupo prioriza proteger a un integrante, mantener una línea defensiva, controlar una distancia, avanzar hacia un objetivo visible o si presenta una abertura evidente en su disposición. El DM elige la información que realmente pueda deducirse de la escena.</p><p>Solo puedes intentar analizar una vez a cada grupo hasta que su composición o manera de actuar cambie de forma sustancial. Si no existe coordinación observable, la visión es insuficiente o la información no puede deducirse, el DM puede no revelar una conclusión. Esta dote no revela estadísticas, puntos de golpe, CA, resistencias, vulnerabilidades, capacidades ocultas ni planes que no sean visibles; tampoco impone penalizadores ni modifica las tiradas del grupo.</p>"
+            "value": "<p>Has estudiado cómo el terreno, la posición y la coordinación revelan la intención táctica de un grupo. Como acción, observa a un grupo de al menos tres criaturas que actúen coordinadamente y que puedas ver a 60 pies o menos. Realiza una prueba de Inteligencia (Historia) CD 15.</p><p>Con un éxito, el DM te comunica una conclusión táctica útil que esté respaldada por lo que has observado. Por ejemplo, puede indicar si el grupo prioriza proteger a un integrante, mantener una línea defensiva, controlar una distancia, avanzar hacia un objetivo visible o si presenta una abertura evidente en su disposición. El DM elige la información que realmente pueda deducirse de la escena.</p><p>Solo puedes intentar analizar una vez a cada grupo hasta que su composición o manera de actuar cambie de forma sustancial. Si no existe coordinación observable, la visión es insuficiente o la información no puede deducirse, el DM puede no revelar una conclusión. Esta dote no revela estadísticas, puntos de golpe, CA, resistencias, vulnerabilidades, capacidades ocultas ni planes que no sean visibles; tampoco impone penalizadores ni modifica las tiradas del grupo.</p>"
           },
           "requirements": "Inteligencia 13 y competencia en Historia.",
           "type": {
