@@ -1,7 +1,7 @@
 {
   "base": 401,
-  "total": 969,
-  "nuevas": 391,
+  "total": 974,
+  "nuevas": 396,
   "ramas": [
     {
       "id": "forma",
@@ -24,8 +24,8 @@
     {
       "id": "mirada",
       "nombre": "Mirada",
-      "total": 67,
-      "nuevas": 40
+      "total": 70,
+      "nuevas": 43
     },
     {
       "id": "sello",
@@ -66,8 +66,8 @@
     {
       "id": "sangre",
       "nombre": "Sangre",
-      "total": 95,
-      "nuevas": 65
+      "total": 97,
+      "nuevas": 67
     },
     {
       "id": "umbral",
@@ -2624,6 +2624,20 @@
       "grado": 0
     },
     {
+      "id": "kg-kokugan-encoger",
+      "referencia": "Kokugan",
+      "pagina": 23,
+      "rama": "mirada",
+      "grado": 6
+    },
+    {
+      "id": "kg-senrigan-presente",
+      "referencia": "Senrigan",
+      "pagina": 23,
+      "rama": "mirada",
+      "grado": 4
+    },
+    {
       "id": "kg-futton-presion",
       "referencia": "Boil Release · Futton",
       "pagina": 18,
@@ -2636,6 +2650,13 @@
       "pagina": 18,
       "rama": "sangre",
       "grado": 6
+    },
+    {
+      "id": "kg-futton-niebla",
+      "referencia": "Boil Release · Futton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 3
     },
     {
       "id": "kg-meiton-absorber",
@@ -2671,6 +2692,13 @@
       "pagina": 18,
       "rama": "sangre",
       "grado": 4
+    },
+    {
+      "id": "kg-kaguya-astillas",
+      "referencia": "Shikotsumyaku",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 2
     },
     {
       "id": "kg-yoton-muro",
@@ -2811,6 +2839,13 @@
       "pagina": 23,
       "rama": "mirada",
       "grado": 7
+    },
+    {
+      "id": "kg-tensigan-capa",
+      "referencia": "Tenseigan",
+      "pagina": 23,
+      "rama": "mirada",
+      "grado": 9
     },
     {
       "id": "kg-tota-jinton-prisma",
