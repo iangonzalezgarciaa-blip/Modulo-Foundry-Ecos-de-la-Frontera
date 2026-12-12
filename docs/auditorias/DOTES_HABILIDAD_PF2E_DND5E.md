@@ -61,6 +61,7 @@ Este documento registra adaptaciones concretas del catálogo de dotes de habilid
 - Con la dote y varios PNJ seleccionados, el jugador puede aplicar una sola tirada de Persuasión al grupo conversado. La tirada se compara por separado con la CD de actitud de cada objetivo, y se informa éxito/fallo individual. El GM conserva los controles de actitud por cada token.
 - La adaptación D&D usa un máximo de 10 objetivos con Persuasión entrenada y 20 con pericia (expertise). PF2e Remaster escala a 10/20/50/100 por sus cuatro rangos de competencia; D&D dispone de competencia y pericia como los dos rangos aplicables. Una selección que excede el máximo se rechaza completa: no se trunca silenciosamente.
 - Impresión de grupo solo se aplica a Persuasión. Si se escoge Engaño, Intimidación, Interpretación o Trato con animales, se usa únicamente el primer objetivo y se conserva el flujo previo.
+- Las fichas antiguas que hayan perdido sus banderas siguen siendo reconocidas por el nombre exacto localizado «Impresión de grupo» o el nombre original «Group Impression»; no se usan coincidencias parciales.
 
 ## Validación y límites
 
