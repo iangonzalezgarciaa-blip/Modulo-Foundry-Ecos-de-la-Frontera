@@ -27,7 +27,7 @@ export const PROGRESION_SOMBRA = [
   { etapa: 3, dote: "clon-combatiente", nombre: "Sombra combatiente", nivel: 15, rango: 3, fraccionPG: 0.6, penalizacionCA: 3, grado: 4, clase: false, permanencia: "Puede usar técnicas hasta grado 4 y sostener un combate breve." },
   { etapa: 4, dote: "clon-veterano", nombre: "Sombra veterana", nivel: 16, rango: 3, fraccionPG: 0.7, penalizacionCA: 2, grado: 8, clase: false, permanencia: "Puede usar técnicas de Verbe hasta grado 8, respetando el presupuesto compartido de poderes mayores." },
   { etapa: 5, dote: "clon-verdadero", nombre: "Clon verdadero", nivel: 18, rango: 4, fraccionPG: 0.8, penalizacionCA: 1, grado: 9, clase: true, permanencia: "Cuerpo autónomo ligeramente inferior al original; usa técnicas de Verbe y rasgos de clase con recursos compartidos." },
-  { etapa: 6, dote: "clon-trascendente", nombre: "Clon trascendente", nivel: 20, rango: 5, fraccionPG: 0.9, penalizacionCA: 1, grado: 11, clase: true, permanencia: "Copia casi completa del creador; puede usar técnicas de grado 11 y rasgos de clase con recursos compartidos." }
+  { etapa: 6, dotes: ["clon-trascendente", "ascension-trascendente"], nombre: "Clon trascendente", nivel: 20, rango: 5, fraccionPG: 0.9, penalizacionCA: 1, grado: 11, clase: true, permanencia: "Copia casi completa del creador; puede usar técnicas de grado 11 y rasgos de clase con recursos compartidos." }
 ];
 /** Valor común de un recurso: el menor saldo evita duplicarlo; solo el descanso del creador repone el grupo. */
 export function valorRecursoCompartido(valores, { reponer = false, maximo = null, valorCreador = null } = {}) {
@@ -49,7 +49,8 @@ export function progresionClon({ nivel = 1, rango = 0, dotes = [], pgMax = 1, ca
   let etapa = PROGRESION_SOMBRA[0];
   let cadenaCompleta = true;
   for (const x of PROGRESION_SOMBRA.slice(1)) {
-    cadenaCompleta = cadenaCompleta && posee.has(x.dote);
+    const requisitos = Array.isArray(x.dotes) ? x.dotes : [x.dote];
+    cadenaCompleta = cadenaCompleta && requisitos.every(id => posee.has(id));
     if (cadenaCompleta && nivel >= x.nivel && rango >= x.rango) etapa = x;
   }
   const pg = etapa.fraccionPG ? Math.max(1, Math.ceil(Math.max(1, Number(pgMax) || 1) * etapa.fraccionPG)) : etapa.pg;
