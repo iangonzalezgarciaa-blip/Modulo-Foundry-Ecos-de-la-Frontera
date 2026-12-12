@@ -5868,18 +5868,19 @@ export function defensasDisponibles(actor, { grado = 0, area = false, nativo = f
         ? (area ? "intercambias posiciones con un señuelo fuera del área; el objeto recibe el efecto si puede afectarlo" : "intercambias posiciones con el señuelo; el objeto recibe el impacto")
         : (area ? "sales del área con una defensa válida" : def.texto), aviso, g: tec.g });
   }
-  // 3.1c: cualquier otra reacción defensiva que sepa (por su disparador en el catálogo), no solo las de la lista fija.
-  if (!area) for (const item of itemsTecnica(actor)) {
+  // 3.1c / 3.92.71: las reacciones del catálogo también pueden responder a áreas
+  // cuando su disparador menciona explícitamente salvación, zona o daño de efecto.
+  for (const item of itemsTecnica(actor)) {
     const meta = item.getFlag(MOD, F), id = meta?.id;
     if (!id || D.defensas[id] || lista.some(o => o.id === id)) continue;
     const tec = tecnicaPorId(id, actor);
-    if (!reaccionDefensiva(tec)) continue;
+    if (!reaccionDefensiva(tec, { area })) continue;
     const costo = costoUso(actor, meta, tec.g);
     const permiso = evaluarGasto({ valor: Number(e.valor) || 0, costo, limite: limiteNegativo(actor), grado: tec.g,
       agotamiento: sistema.agotamiento(actor), reaccion: true, puedeReaccionar: reaccionDisponible(actor) });
     if (!permiso.ok) { bloqueadas?.push({ id, nombre: item.name, costo, extra: 0, motivo: permiso.motivo }); continue; }
     const texto = String(tec.texto ?? "").split(/(?<=\.)\s/)[0].slice(0, 220);
-    lista.push({ id, nombre: item.name, costo, extra: 0, refleja: false, area: false, texto, aviso: tec.item.system.activation?.condition ?? "", g: tec.g, generica: true });
+    lista.push({ id, nombre: item.name, costo, extra: 0, refleja: false, area, texto, aviso: tec.item.system.activation?.condition ?? "", g: tec.g, generica: true });
   }
   return lista;
 }
@@ -5972,7 +5973,7 @@ async function usarDefensaInterno(actor, eleccion, info = {}) {
     const tec = tecnicaPorId(id, actor);
     const propios = (tec?.item?.effects ?? []).filter(x => x.flags?.[MOD]?.[F]?.aplicarUsuario).map(x => {
       const f = foundry.utils.deepClone(x); delete f._id; f.origin = itemsDe(actor, id)[0]?.uuid ?? null; f.transfer = false;
-      f.duration = { rounds: 1, seconds: 6, startTime: game.time?.worldTime ?? 0 }; (f.flags.dae ??= {}).specialDuration = ["isAttacked"];
+      f.duration = { rounds: 1, seconds: 6, startTime: game.time?.worldTime ?? 0 }; (f.flags.dae ??= {}).specialDuration = [info.area ? "isSave" : "isAttacked"];
       return f;
     });
     if (propios.length) await actor.createEmbeddedDocuments("ActiveEffect", propios);
@@ -6086,21 +6087,27 @@ function avisarDefensaBloqueada(actor, wf, grado, bloqueadas) {
 async function defenderArea(wf) {
   const partes = wf?.activity?.damage?.parts ?? [];
   const areaFisica = partes.some(p => [...(p.types ?? [])].some(t => !["healing", "temphp"].includes(String(t).toLowerCase())));
+  const plantillaReal = !!(wf?.activity?.target?.template?.type || wf.templateUuid || wf.template);
+  const areaEscuadra = wf?.areaEscuadra === true;
+  if (!areaFisica || (!plantillaReal && !areaEscuadra)) return;
   const templateId = idPlantillaWorkflow(wf);
-  if (!areaFisica || !templateId || !(wf?.activity?.target?.template?.type || wf.templateUuid || wf.template)) return;
   const grado = gradoAtaque(wf);
   for (const tok of [...(wf.targets ?? [])]) {
     const actor = tok?.actor;
-    if (!actor || !despierto(actor) || actor === wf.actor || !doteActiva(actor, {id:"sustitucion-amplia"})) continue;
+    if (!actor || !despierto(actor) || actor === wf.actor) continue;
     const info = { quien: wf.token?.name ?? wf.actor?.name ?? "Alguien", con: wf.item?.name ?? "un área",
       grado, area: true, targetTokenId: tok.id, templateId };
     if (!defensasDisponibles(actor, info).length) continue;
     const v = await preguntarDefensa(actor, info);
-    const [defensaId, senueloId] = String(v ?? "").split("|");
-    if (defensaId === "forma-sustitucion" && senueloId) {
+    if (!v) continue;
+    const [defensaId, senueloId] = String(v).split("|");
+    if (defensaId === "forma-sustitucion" && senueloId && plantillaReal) {
       const senuelo = tokenPorIdEscena(senueloId);
       if (senuelo) redirigirBlanco(wf, tok, senuelo);
-    } else if (v) excluirBlanco(wf, tok);
+    } else if (D.defensas[defensaId]?.tipo === "falla") {
+      excluirBlanco(wf, tok);
+    }
+    // Una reacción genérica puede mejorar salvación o mitigar daño: no retira al objetivo del área.
   }
 }
 
@@ -6225,6 +6232,16 @@ async function elegirContraTecnica(actor,info) {
 }
 
 const choquesWorkflow=new WeakMap(),oposicionesWorkflow=new WeakMap();
+const ACTIVIDADES_ESCUDRA = new WeakSet();
+let colaEnfrentamientos = Promise.resolve();
+function marcarAtaqueEscuadra(activity) {
+  if (activity && typeof activity === "object") ACTIVIDADES_ESCUDRA.add(activity);
+  return true;
+}
+function liberarAtaqueEscuadra(activity) {
+  if (activity && typeof activity === "object") ACTIVIDADES_ESCUDRA.delete(activity);
+  return true;
+}
 async function choqueAutomatico(wf) {
   // 4.1c: un conjuro de D&D también se puede interceptar (potencia = nivel del espacio; naturaleza según su daño).
   const conjuro=!!wf&&conjuroChocable(wf.item,wf.activity);
@@ -6253,10 +6270,37 @@ async function choqueAutomatico(wf) {
     }
   })();choquesWorkflow.set(wf,trabajo);return trabajo;
 }
-async function enfrentamientoAutomatico(wf){
-  if(!wf)return;if(oposicionesWorkflow.has(wf))return oposicionesWorkflow.get(wf);
-  const trabajo=(async()=>{const antes=wf.targets?.size??0;await defenderAtaque(wf);await defenderArea(wf);await registrarPaso(wf,'defensas','Defensas previas resueltas',`${antes-(wf.targets?.size??0)} objetivo(s) protegido(s) antes del choque. Las reacciones y sus costes conservan sus reglas.`);await choqueAutomatico(wf);})();
-  oposicionesWorkflow.set(wf,trabajo);return trabajo;
+async function enfrentamientoAutomatico(wf) {
+  if (!wf) return;
+  if (oposicionesWorkflow.has(wf)) return oposicionesWorkflow.get(wf);
+  // Un solo carril de reacción: una defensa termina antes de que empiece la siguiente ventana.
+  const trabajo = colaEnfrentamientos.then(async () => {
+    const antes = wf.targets?.size ?? 0;
+    await defenderAtaque(wf);
+    await defenderArea(wf);
+    await registrarPaso(wf, "defensas", "Defensas previas resueltas",
+      `${antes - (wf.targets?.size ?? 0)} objetivo(s) protegido(s) antes del choque. Las reacciones y sus costes conservan sus reglas.`);
+    await choqueAutomatico(wf);
+  });
+  oposicionesWorkflow.set(wf, trabajo);
+  colaEnfrentamientos = trabajo.catch(err => console.error(`${MOD} | cola de reacciones`, err));
+  return trabajo;
+}
+
+/** Comparte el resolver real de defensas/choques con los ataques coordinados de PNJ. */
+async function resolverAtaqueEscuadra({ activity, roll = null, token = null, targets = [], area = false } = {}) {
+  if (!activity?.actor || !activity?.item) return { ok: false, motivo: "actividad" };
+  const wf = {
+    actor: activity.actor, item: activity.item, activity, token, attackRoll: roll,
+    targets: new Set(targets ?? []), areaEscuadra: !!area,
+    castData: { castLevel: activity.item.system?.level },
+    setAttackRoll: async nuevo => { wf.attackRoll = nuevo; }
+  };
+  await enfrentamientoAutomatico(wf);
+  return {
+    ok: true, roll: wf.attackRoll, targets: [...wf.targets],
+    excluded: [...(wf.ecosExcluidos ?? [])], substitutions: [...(wf.ecosSustituidos ?? [])]
+  };
 }
 
 /** En el flujo nativo se pausa la continuación síncrona después de pagar una sola vez. */
@@ -6583,6 +6627,7 @@ Hooks.once("ready", async () => {
   }
   const api = (game.modules.get(MOD).api ??= {});
   api.verbe = { turnoVerbe, ofertasActor, corregirGastoSimple, gastarMoneda, usarDote, reorientarCultivo, concederShinobi, concederArtefacto, almacenarVerbe, transferirVerbe, editorCatalogo: abrirEditorCatalogo, publicarTecnicaUniversal, despertar: a => dialogoDespertar(a), abrir: a => abrirPanel(a), usoRapido, despierto, estado, maxVerbe, trazos, refrescar, aprender, dotesActivas,
+    marcarAtaqueEscuadra, liberarAtaqueEscuadra, resolverAtaqueEscuadra,
     tecnica: id => tecnicaPorId(id), datos: () => D, aprobar, despertarOjo, costoUso, requisitos, choque: dialogoChoque, olvidar,
     deshacer, rehacer, ajustar, darTrazos, recuperar: recuperarVerbe, devolverVerbe, disiparClon, canalizar, liberarCanalizada, interrumpirCanal, rangoDe, tieneDote, lecturaDe, leerObjetivos, variarReservaNpc, asegurarTiradasVerbe, cambiarModoReserva, sangreDe, conflictoSangre, activarFamilia, cambiarEtapa, estadoDescubrimiento, pedirDescubrimiento, pruebaEntreno, terminarEntrenoYa, guia: abrirGuia, asegurarGuia, asegurarCompendios, modo: () => MODO, ajusteClima, gradoCriatura, extraContraFuerte,
     marcarMetal: (documento, metal = true) => game.user.isGM && ["Item", "Actor"].includes(documento?.documentName)
@@ -6609,7 +6654,7 @@ sistema.gancho("consumoDeUso", (activity, usageConfig, messageConfig, updates) =
 sistema.gancho("alUsar", (activity, usageConfig, results) => {
   if (!activo()) return;
   const final=despuesDeUsar(activity, usageConfig);
-  if (!game.modules.get("midi-qol")?.active && tecnicaChocable(activity.item,activity,'entrante') && despierto(activity.actor)
+  if (!ACTIVIDADES_ESCUDRA.has(activity) && !game.modules.get("midi-qol")?.active && tecnicaChocable(activity.item,activity,'entrante') && despierto(activity.actor)
     && [...(game.user.targets??[])].some(t=>despierto(t.actor)&&t.actor!==activity.actor)) {
     final.then(()=>choqueNativo(activity,usageConfig,results)).catch(err=>{console.error(`${MOD} | choque nativo`,err);aviso("El enfrentamiento se detuvo: resuélvelo con el DM desde la tarjeta.","error");});
     return false; // Foundry no espera promesas en este hook; la continuación se reanuda después.
@@ -6771,6 +6816,7 @@ Hooks.on("updateCombat", (combat, cambios) => {
  * chat dice cómo queda el ataque. Las técnicas que ya pasaron por el enfrentamiento previo no preguntan dos veces.
  */
 async function defensaNativa(rolls, activity) {
+  if (activity && ACTIVIDADES_ESCUDRA.has(activity)) return;
   const roll = rolls?.[0], atacante = activity?.actor;
   if (!roll || !atacante || game.modules.get("midi-qol")?.active) return;
   const meta = activity.item?.getFlag?.(MOD, F);
@@ -6784,7 +6830,12 @@ async function defensaNativa(rolls, activity) {
     await preguntarDefensa(actor, { quien: atacante.name, con: activity.item?.name ?? "un ataque", grado, total: roll.total, ca, critico, nativo: true });
   }
 }
-Hooks.on("dnd5e.rollAttackV2", (rolls, datos) => { if (activo()) defensaNativa(rolls, datos?.subject).catch(err => console.error(`${MOD} | defensa`, err)); });
+Hooks.on("dnd5e.rollAttackV2", (rolls, datos) => {
+  const activity = datos?.subject;
+  if (!activo() || (activity && ACTIVIDADES_ESCUDRA.has(activity))) return;
+  const trabajo = colaEnfrentamientos.then(() => defensaNativa(rolls, activity));
+  colaEnfrentamientos = trabajo.catch(err => console.error(`${MOD} | defensa`, err));
+});
 
 /** Para las pruebas fuera de Foundry. */
-export const _prueba = { crearClones, pedirClones, subirCarga, golpeCanalizando, revolver, resolverEntreno, iniciarEntrenoNaturaleza, aplicarDesventaja, aplicarExcepcionesCatalogo, aplicarReglasIrrefutables, metaConExcepcion, esImparable, prepararPrecioForzoso, defenderAtaque, despuesDeUsar, ponerDespertar, ponerOjo, alQuitarEfecto, inicioDeTurno, manejar, crearAprobada, asegurarRasgos, rasgoDote, sincronizarUsoCuerpoDespiertoIII, choqueAutomatico, choqueNativo, elegirContraTecnica, pagarContraTecnica, opcionesChoque, excluirBlanco, enfrentamientoAutomatico };
+export const _prueba = { crearClones, pedirClones, subirCarga, golpeCanalizando, revolver, resolverEntreno, iniciarEntrenoNaturaleza, aplicarDesventaja, aplicarExcepcionesCatalogo, aplicarReglasIrrefutables, metaConExcepcion, esImparable, prepararPrecioForzoso, defenderAtaque, defenderArea, defensasDisponibles, despuesDeUsar, ponerDespertar, ponerOjo, alQuitarEfecto, inicioDeTurno, manejar, crearAprobada, asegurarRasgos, rasgoDote, sincronizarUsoCuerpoDespiertoIII, choqueAutomatico, choqueNativo, elegirContraTecnica, pagarContraTecnica, opcionesChoque, excluirBlanco, enfrentamientoAutomatico, marcarAtaqueEscuadra, liberarAtaqueEscuadra, resolverAtaqueEscuadra };
