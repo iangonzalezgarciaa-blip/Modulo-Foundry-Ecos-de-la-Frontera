@@ -64,13 +64,13 @@ const kit = () => ({
   system: { identifier: "healers-kit", uses: { max: 10, value: 5, spent: 5 }, quantity: 1 }
 });
 
-test("la etapa 19 conserva los treinta feats de la etapa 3 y suma 82 dotes originales D&D", () => {
+test("la etapa 20 conserva los treinta feats de la etapa 3 y suma 83 dotes originales D&D", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 19);
-  assert.equal(catalog.etapa, 19);
-  assert.equal(catalog.dotes.length, 82);
+  assert.equal(catalog.version, 20);
+  assert.equal(catalog.etapa, 20);
+  assert.equal(catalog.dotes.length, 83);
   assert.equal(idsEtapa3.length, 30);
-  assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, 82);
+  assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, 83);
   for (const id of idsEtapa3) {
     const feat = porId(id);
     assert.ok(feat, id);
@@ -349,4 +349,18 @@ test("Ojo crítico del comprador aparece solo en habilidad nivel 4 con Investiga
 
   assert.equal(evaluarDote(feat, { cat: "skill", nivel: 1 }, contexto).ok, false);
   assert.equal(evaluarDote(feat, { cat: "general", nivel: 4 }, contexto).fuera, true);
+});
+
+
+test("Artista virtuoso aparece en habilidad nivel 1 y exige Interpretación competente", () => {
+  const feat = porId("artista-virtuoso");
+  const contexto = contextoDe(actorBase());
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 1 }, contexto).ok, true);
+
+  const sinInterpretacion = contextoDe(actorBase());
+  sinInterpretacion.pericias.prf = 0;
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 1 }, sinInterpretacion).ok, false);
+
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 4 }, contexto).ok, true);
+  assert.equal(evaluarDote(feat, { cat: "general", nivel: 1 }, contexto).fuera, true);
 });
