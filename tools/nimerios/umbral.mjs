@@ -48,6 +48,5 @@ export const tecnicasUmbral = [
     texto: 'Cuando un ataque que ves te impacta, después de conocer la tirada y antes de aplicar el daño, consumes tu Ancla de salida activa y reapareces en su espacio si está libre y a 9 m o menos. El ataque se vuelve a resolver con desventaja; si desde la nueva posición ya no puede alcanzarte o verte, el DM puede declarar que falla. Consume tu reacción Verbe.',
     limite: 'Requiere una Ancla de salida activa y un espacio de llegada libre. No atraviesa sellos o barreras espaciales, no evita efectos que ya te hayan alcanzado y no permite conservar la marca después de usarla.',
     manual: 'El jugador declara la reacción y el DM valida que haya un Ancla activa, libre y a 9 m o menos. Mueve el token al punto, consume la marca y vuelve a resolver el ataque con desventaja. La técnica no anula automáticamente ataques que aún puedan alcanzar al personaje.'
-    manual: 'La reacción aparece en la ventana defensiva. El DM valida el ancla, mueve el token y hace repetir el ataque con desventaja; el jugador consume la marca.'
   }
 ];
