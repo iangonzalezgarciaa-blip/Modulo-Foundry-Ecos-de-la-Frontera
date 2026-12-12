@@ -162,10 +162,14 @@ export function puedeUsarMedicinaBatalla(actor) {
     && Number(actor?.system?.skills?.med?.value) >= 1;
 }
 
-/** Protocolo antitóxico requiere el feat original y Medicina entrenada. */
+/** Protocolo antitóxico requiere Medicina entrenada; el Item antiguo Robust Recovery conserva la cadena completa si hay Pericia. */
 export function puedeUsarProtocoloAntitoxico(actor) {
-  return tieneDoteOriginal(actor, "protocolo-antitoxico")
-    && Number(actor?.system?.skills?.med?.value) >= 1;
+  const medicina = Number(actor?.system?.skills?.med?.value) || 0;
+  if (tieneDoteOriginal(actor, "protocolo-antitoxico")) return medicina >= 1;
+  // Robust Recovery antiguo ya representaba la mejora avanzada. La adaptación D&D
+  // concede también su base (PB al siguiente TS) cuando se conserva el requisito
+  // antiguo de Pericia en Medicina; no se modifica ni se borra el Item del jugador.
+  return medicina >= 2 && tieneDotePF2e(actor, ID_RECUPERACION_ROBUSTA_PF2E);
 }
 
 /** Resistencia antitóxica exige Protocolo y Pericia; conserva el ID PF2e para migraciones antiguas. */

@@ -20,7 +20,7 @@ Este documento registra adaptaciones concretas del catálogo de dotes de habilid
 - Éxito: `1d6 + bonificador de competencia` PG. Fallo: no cura. No hay dado adicional por 20 natural o por superar la CD por 5.
 - Consume Acción y carga incluso si falla. El bloqueo se guarda en el paciente y se elimina cuando ese paciente completa un Descanso Largo; no es un bloqueo de 24 horas ni por pareja sanador/paciente.
 - Es una cura de emergencia de PG; no trata Herida No Tratada, Malherido ni Secuelas. La descripción adaptada deja claro que sustituye el efecto fuente PF2e.
-## Recuperación robusta · Robust Recovery
+## Recuperación robusta · Robust Recovery (compatibilidad heredada)
 
 - ID PF2e: `3ZerjLH8ls3JT6cD`.
 - Requiere Pericia en Medicina (equivalencia D&D usada: rango 2).
@@ -28,7 +28,9 @@ Este documento registra adaptaciones concretas del catálogo de dotes de habilid
 - Tratamiento normal: éxito, +2 a la siguiente salvación contra ese veneno; éxito crítico, +4; fallo crítico, −2. No se intenta otra vez antes de esa salvación.
 - Con Recuperación robusta: requiere Pericia en Medicina; un éxito normal concede +4 y un éxito en la siguiente salvación cuenta como éxito crítico.
 - El bonificador y la mejora se guardan en el efecto del veneno y se consumen en la siguiente salvación. No elimina el veneno, no reduce etapas directamente y no modifica el botón Curar de Herida No Tratada, Malherido ni Secuelas.
-- La equivalencia de rangos PF2e a D&D usa Pericia como umbral de maestría; no se declara una traducción literal de todos los grados de competencia.
+- La dote D&D original se divide en **Protocolo antitóxico** y **Resistencia antitóxica**. Protocolo añade el bonificador de competencia; Resistencia exige Protocolo y Pericia en Medicina y suma +2.
+- Un Item PF2e antiguo de Recuperación robusta conserva ambos beneficios cuando el actor tiene Pericia en Medicina. La compatibilidad no modifica ni elimina el objeto antiguo. Con solo competencia no se activa la cadena avanzada.
+- La equivalencia de rangos PF2e a D&D usa Pericia como umbral; no traslada los grados de éxito ni declara una adaptación completa de Treat Disease, que sigue pendiente porque Ecos no dispone de un subsistema de enfermedades.
 
 ## Luchador titánico · Titan Wrestler
 
@@ -63,3 +65,10 @@ Este documento registra adaptaciones concretas del catálogo de dotes de habilid
 ## Validación y límites
 
 La CI automatiza las reglas puras, los límites y el empaquetado. Para Esquiva ágil todavía se necesita una prueba de mesa en Foundry con dos clientes conectados, pues la CI no puede simular la sincronización de sockets, la respuesta real de la ventana ni la reanudación visual de una actividad de ataque. Impresión de grupo aún requiere verificación funcional en un mundo de campaña con varios tokens NPC seleccionados.
+
+
+## Empatía vegetal · Plant Empathy
+
+- La dote D&D original **Susurros de la hojarasca** es de clase **Druida**, nivel 1; exige Sabiduría 13 y competencia en Naturaleza.
+- El selector la ofrece en el hueco de clase únicamente a Druidas. No es una dote de especie Firbolg.
+- Para las fichas que ya conservan el Item PF2e o el feat D&D original, el runtime sigue reconociendo la identidad anterior y ofrece solo comunicación narrativa con plantas u hongos declarados como tales. No concede competencia, bono numérico, control ni información que el organismo no pudiera percibir.

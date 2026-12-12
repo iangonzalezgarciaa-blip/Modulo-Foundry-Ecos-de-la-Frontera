@@ -191,6 +191,19 @@ test("Battle Medicine reconoce el nombre localizado aunque se haya perdido el ID
   assert.equal(puedeUsarMedicinaBatalla(sanador), true);
 });
 
+test("Recuperación robusta heredada conserva la cadena D&D completa con Pericia en Medicina", () => {
+  const antigua = actor({ feats: [ID_RECUPERACION_ROBUSTA_PF2E], med: 2 });
+  assert.equal(puedeUsarProtocoloAntitoxico(antigua), true,
+    "el Item PF2e antiguo concede el equivalente base cuando conserva Pericia");
+  assert.equal(puedeUsarResistenciaAntitoxica(antigua), true,
+    "el mismo Item antiguo conserva el equivalente avanzado");
+  assert.equal(puedeUsarRecuperacionRobusta(antigua), true);
+
+  const sinPericia = actor({ feats: [ID_RECUPERACION_ROBUSTA_PF2E], med: 1 });
+  assert.equal(puedeUsarProtocoloAntitoxico(sinPericia), false);
+  assert.equal(puedeUsarResistenciaAntitoxica(sinPericia), false);
+});
+
 test("Recuperación robusta requiere Pericia en Medicina y no bonifica otras curaciones", () => {
   const medico = actor({ feats: [ID_RECUPERACION_ROBUSTA_PF2E], med: 2 });
   assert.equal(puedeUsarRecuperacionRobusta(medico), true);
