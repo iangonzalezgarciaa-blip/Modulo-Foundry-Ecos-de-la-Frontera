@@ -6071,7 +6071,7 @@ async function defenderAtaque(wf) {
     const tiposDano = (wf.activity?.damage?.parts ?? []).flatMap(p => [...(p.types ?? [])]);
     const info = { quien: wf.token?.name ?? wf.actor?.name ?? "Alguien", con: wf.item?.name ?? "un ataque",
       total: roll.total, ca, critico, grado, targetTokenId: tok.id,
-      tecnica: !!metaAtaque.id, rama: metaAtaque.rama ?? null, tiposDano };
+      tecnica: !!metaAtaque.id, rama: metaAtaque.rama ?? tecnicaPorId(metaAtaque.id, wf.actor)?.rama ?? null, tiposDano };
     const bloqueadas = [];
     if (!defensasDisponibles(actor, { ...info, bloqueadas }).length) { avisarDefensaBloqueada(actor, wf, grado, bloqueadas); continue; }
     const v = await preguntarDefensa(actor, info);
@@ -6110,7 +6110,7 @@ async function defenderArea(wf) {
     const metaAtaque = wf.item?.getFlag?.(MOD, F) ?? wf.item?.flags?.[MOD]?.[F] ?? {};
     const tiposDano = partes.flatMap(p => [...(p.types ?? [])]);
     const info = { quien: wf.token?.name ?? wf.actor?.name ?? "Alguien", con: wf.item?.name ?? "un área",
-      grado, area: true, tecnica: !!metaAtaque.id, rama: metaAtaque.rama ?? null, tiposDano,
+      grado, area: true, tecnica: !!metaAtaque.id, rama: metaAtaque.rama ?? tecnicaPorId(metaAtaque.id, wf.actor)?.rama ?? null, tiposDano,
       ability: wf.saveAbility ?? "dex", dc: wf.saveDC ?? null, targetTokenId: tok.id, templateId };
     if (!defensasDisponibles(actor, info).length) continue;
     const v = await preguntarDefensa(actor, info);
@@ -6345,7 +6345,7 @@ async function resolverReaccionPostDanio({
   ability = null, dc = null, grado = 0
 } = {}) {
   const meta = item?.getFlag?.(MOD, F) ?? item?.flags?.[MOD]?.[F] ?? {};
-  const rama = meta.rama ?? meta.verbe?.rama ?? null;
+  const rama = meta.rama ?? tecnicaPorId(meta.id, actor)?.rama ?? null;
   return resolverReaccionVerbeFase(actor, {
     fase: "postDamage", quien: atacante?.name ?? atacante?.token?.name ?? "Una criatura",
     con: item?.name ?? "un ataque", danoTotal, tiposDano, area, ability, dc, grado,
@@ -6358,7 +6358,7 @@ async function resolverReaccionPostSalvacion({
   actor, atacante, item, area = false, ability = "dex", dc = null, grado = 0
 } = {}) {
   const meta = item?.getFlag?.(MOD, F) ?? item?.flags?.[MOD]?.[F] ?? {};
-  const rama = meta.rama ?? meta.verbe?.rama ?? null;
+  const rama = meta.rama ?? tecnicaPorId(meta.id, actor)?.rama ?? null;
   return resolverReaccionVerbeFase(actor, {
     fase: "postSave", quien: atacante?.name ?? "Quien lanzó el efecto",
     con: item?.name ?? "una técnica", area, ability, dc, grado,
