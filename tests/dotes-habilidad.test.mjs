@@ -161,6 +161,16 @@ test("Interpretación impresionante permite Influir con Performance y públicos 
   assert.equal(limiteImpresionPerformance(conDote, 10), 10);
   assert.equal(limiteImpresionPerformance(conDote, 60), 20);
   assert.equal(limiteImpresionPerformance(conDote, 120), 50);
+
+  const porNombre = actor({ prf: 1 });
+  porNombre.items.push({ type: "feat", name: "Interpretación impresionante" });
+  assert.equal(limiteImpresionPerformance(porNombre, 10), 10,
+    "las fichas antiguas mantienen la función si solo conservan el nombre traducido");
+
+  const porNombreOriginal = actor({ prf: 1 });
+  porNombreOriginal.items.push({ type: "feat", name: "Impressive Performance" });
+  assert.equal(limiteImpresionPerformance(porNombreOriginal, 10), 10,
+    "también reconoce el nombre original inglés exacto");
   const publicos = Array.from({ length: 21 }, (_, i) => ({ actor: { id: "audience-" + i } }));
   assert.equal(planObjetivosInfluir(conDote, publicos.slice(0, 10), { habilidad: "prf", minutos: 10 }).usaGrupo, true);
   assert.equal(planObjetivosInfluir(conDote, publicos.slice(0, 20), { habilidad: "prf", minutos: 60 }).objetivos.length, 20);
