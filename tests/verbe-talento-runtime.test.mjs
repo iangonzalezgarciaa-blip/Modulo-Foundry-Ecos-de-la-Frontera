@@ -207,7 +207,8 @@ test("el editor del DM permite fijar 0–20 sin cobrar y rechaza valores inváli
   assert.equal(editado.talento, 0);
   assert.equal(V.estado(a).talentos.cuerpo, 0);
   assert.equal(a.system.currency.soul, 2, "el editor no consume Monedas Antiguas");
-  assert.equal(await V.editarTalentoRama(a, "cuerpo", "20"),  false === true ? null : (await V.editarTalentoRama(a, "cuerpo", "20")).talento);
+  const editado20 = await V.editarTalentoRama(a, "cuerpo", "20");
+  assert.equal(editado20.talento, 20);
   assert.equal(V.estado(a).talentos.cuerpo, 20);
   assert.equal(await V.editarTalentoRama(a, "cuerpo", "21"), false);
   assert.equal(await V.editarTalentoRama(a, "cuerpo", "4.5"), false);
