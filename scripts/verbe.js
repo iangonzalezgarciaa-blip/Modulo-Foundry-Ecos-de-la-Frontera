@@ -5411,7 +5411,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
   }
 
   #filaTec(t, r, sabe) {
-    const chocaTec = (x, modo = 'ambos') => { try { return tecnicaChocable({ getFlag: (m, k) => x.item?.flags?.[m]?.[k], flags: x.item?.flags, system: x.item?.system, name: x.n, type: x.item?.type, actor: this.actor }, null, modo); } catch { return false; } };
+    const chocaTec = (x, modo = 'ambos') => { try { return tecnicaChocable({ getFlag: (m, k) => x.item?.flags?.[m]?.[k], flags: x.item?.flags, system: x.item?.system, effects: x.item?.effects, name: x.n, type: x.item?.type, actor: this.actor }, null, modo); } catch { return false; } };
      const comoContra = chocaTec(t, 'contratécnica'), comoEntrante = chocaTec(t, 'entrante');
      const marcaChoque = comoContra && comoEntrante
        ? '<span class="ev-choca" data-tooltip="Puede usarse como contratécnica y también puede ser interceptada.">⚔ Choque en ambas direcciones</span>'
