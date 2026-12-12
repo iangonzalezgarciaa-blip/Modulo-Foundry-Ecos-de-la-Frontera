@@ -156,3 +156,90 @@ test("la tienda oculta el botón de práctica si una rama cae a talento 0", asyn
   assert.deepEqual(a.getFlag("ecos-frontera", "verbe").estudios["cuerpo-codazo"], estudio,
     "no borra ni altera automáticamente los Trazos ya pagados");
 });
+
+
+test("el DM repite el talento de una sola rama a cambio de una Moneda Antigua", async () => {
+  const a = new MockActor(8, {
+    talentos: normalizarTalentos({ forma: 10, cuerpo: 7, sangre: 11 })
+  });
+  a.system.currency.soul = 1;
+  const RollOriginal = globalThis.Roll;
+  let mensajeTirada = null;
+  globalThis.Roll = class {
+    constructor(formula) { this.formula = formula; this.total = 1; this.dice = [{ results: [{ result: 1, active: true }] }]; }
+    async evaluate() { return this; }
+    async toMessage(data) { mensajeTirada = { formula: this.formula, data }; }
+  };
+  try {
+    const resultado = await V.rerollearTalentoRama(a, "cuerpo");
+    assert.equal(resultado.dado, 1);
+    assert.equal(resultado.talento, 0, "un 1 natural se convierte en talento 0");
+    assert.equal(resultado.monedasRestantes, 0);
+    assert.equal(a.system.currency.soul, 0, "se descuenta exactamente una moneda");
+    assert.equal(V.estado(a).talentos.cuerpo, 0);
+    assert.equal(V.estado(a).talentos.forma, 10, "no altera las otras ramas");
+    assert.equal(V.estado(a).talentos.sangre, 11, "no altera las otras ramas");
+    assert.match(mensajeTirada.data.flavor, /Cuerpo/);
+    assert.deepEqual(mensajeTirada.data.whisper, ["gm", "player"]);
+  } finally {
+    globalThis.Roll = RollOriginal;
+  }
+});
+
+test("un reroll sin moneda o con fallo al guardar no consume recursos", async () => {
+  const sinMonedas = new MockActor(8, { talentos: normalizarTalentos({ forma: 10 }) });
+  sinMonedas.system.currency.soul = 0;
+  assert.equal(await V.rerollearTalentoRama(sinMonedas, "forma"), false);
+  assert.equal(V.estado(sinMonedas).talentos.forma, 10);
+
+  const falla = new MockActor(8, { talentos: normalizarTalentos({ forma: 10 }) });
+  falla.system.currency.soul = 1;
+  falla.failNextUpdate = true;
+  await assert.rejects(() => V.rerollearTalentoRama(falla, "forma"), /actualización rechazada/);
+  assert.equal(falla.system.currency.soul, 1, "la moneda permanece si no se guardó el resultado");
+  assert.equal(V.estado(falla).talentos.forma, 10, "el resultado anterior permanece");
+});
+
+test("el editor del DM permite fijar 0–20 sin cobrar y rechaza valores inválidos", async () => {
+  const a = new MockActor(8, { talentos: normalizarTalentos({ forma: 10, cuerpo: 6 }) });
+  a.system.currency.soul = 2;
+  const editado = await V.editarTalentoRama(a, "cuerpo", "0");
+  assert.equal(editado.talento, 0);
+  assert.equal(V.estado(a).talentos.cuerpo, 0);
+  assert.equal(a.system.currency.soul, 2, "el editor no consume Monedas Antiguas");
+  const editado20 = await V.editarTalentoRama(a, "cuerpo", "20");
+  assert.equal(editado20.talento, 20);
+  assert.equal(V.estado(a).talentos.cuerpo, 20);
+  assert.equal(await V.editarTalentoRama(a, "cuerpo", "21"), false);
+  assert.equal(await V.editarTalentoRama(a, "cuerpo", "4.5"), false);
+  assert.equal(a.system.currency.soul, 2);
+});
+
+test("un jugador no puede usar el editor ni el reroll de talento", async () => {
+  const a = new MockActor(8, { talentos: normalizarTalentos({ forma: 10 }) });
+  a.system.currency.soul = 1;
+  const usuario = game.user;
+  game.user = game.users.get("player");
+  try {
+    assert.equal(await V.rerollearTalentoRama(a, "forma"), false);
+    assert.equal(await V.editarTalentoRama(a, "forma", 20), false);
+    assert.equal(V.estado(a).talentos.forma, 10);
+    assert.equal(a.system.currency.soul, 1);
+  } finally {
+    game.user = usuario;
+  }
+});
+
+test("la pestaña DM muestra un reroll y un editor independiente para cada rama", async () => {
+  const a = new MockActor(8, { talentos: normalizarTalentos({ forma: 10, sangre: 0 }) });
+  a.system.currency.soul = 1;
+  const panel = new V.PanelVerbe(a);
+  panel.pestana = "dm";
+  const html = await panel._renderHTML();
+  for (const rama of ["forma", "velo", "cuerpo", "sello", "hilo", "quietud", "rastro", "umbral", "mirada", "pacto", "pulso", "sangre", "vasija"]) {
+    assert.match(html, new RegExp('data-action="rerollearTalento" data-rama="' + rama + '"'));
+    assert.match(html, new RegExp('data-action="editarTalento" data-rama="' + rama + '"'));
+    assert.match(html, new RegExp('name="talento-' + rama + '"'));
+  }
+  assert.match(html, /Monedas Antiguas disponibles en la ficha/);
+});
