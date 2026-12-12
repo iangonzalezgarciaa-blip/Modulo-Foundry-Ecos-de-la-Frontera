@@ -184,13 +184,30 @@ export async function buscarPosicionInterponerse(tokenDoc, amenazaDoc, {
   found.sort((a, b) => a.coste - b.coste);
   return found[0] ?? null;
 }
-function dibujar(token) {
+/**
+ * La capa de tokens de dnd5e 6 / Foundry 14 solo puede contener Token5e.
+ * Las Graphics auxiliares van en ControlsLayer, que se dibuja sobre los tokens
+ * y comparte las coordenadas del canvas. Nunca insertarlas como hermanas del token.
+ */
+function capaMarcasOrientacion() {
+  return canvas?.interface?.layers?.controls
+    ?? canvas?.layers?.find?.(layer => layer?.constructor?.name === "ControlsLayer")
+    ?? canvas?.controls
+    ?? null;
+}
+
+export function dibujarMarcaOrientacion(token) {
   try {
+    if (!token) return;
     const enabled = game.settings.get(MOD, "orientacionCombate") !== false
       && game.settings.get(MOD, "marcasOrientacion") !== false;
+    const parent = capaMarcasOrientacion();
     let g = token.ecosOrientacion;
-    if (!enabled || !token.visible || !token.document || !canvas?.tokens) {
-      if (g && !g.destroyed) g.visible = false;
+
+    // Si el canvas aún no tiene ControlsLayer, o la marca está desactivada,
+    // elimina también los gráficos heredados que versiones anteriores metieron en TokenLayer5e.
+    if (!enabled || !token.visible || !token.document || !parent?.addChild) {
+      if (g) quitarDibujo(token);
       return;
     }
     if (!g || g.destroyed) {
@@ -198,20 +215,21 @@ function dibujar(token) {
       g.eventMode = "none";
       g.interactive = false;
       g.name = "Ecos · orientación";
-      // Gráfico hermano del token: el lockRotation no arrastra ni duplica su rotación.
-      const parent = token.parent ?? canvas.tokens;
-      const index = parent.getChildIndex?.(token);
-      if (Number.isInteger(index) && parent.addChildAt) parent.addChildAt(g, index + 1);
-      else parent.addChild(g);
+      parent.addChild(g);
       token.ecosOrientacion = g;
-    } else if (g.parent !== (token.parent ?? canvas.tokens)) {
+    } else if (g.parent !== parent) {
       g.parent?.removeChild?.(g);
-      const parent = token.parent ?? canvas.tokens, index = parent.getChildIndex?.(token);
-      if (Number.isInteger(index) && parent.addChildAt) parent.addChildAt(g, index + 1);
-      else parent.addChild(g);
+      parent.addChild(g);
     }
-    const cx = token.x + token.w / 2, cy = token.y + token.h / 2;
-    const r = Math.min(token.w, token.h) / 2 + 3;
+
+    // El gráfico está en ControlsLayer, así que se posiciona en coordenadas
+    // globales del canvas; la geometría interna usa el origen local del token.
+    const x = Number(token.x) || 0, y = Number(token.y) || 0;
+    if (g.position?.set) g.position.set(x, y);
+    else { g.x = x; g.y = y; }
+    const w = Number(token.w) || 0, h = Number(token.h) || 0;
+    const cx = w / 2, cy = h / 2;
+    const r = Math.min(w, h) / 2 + 3;
     const hex = !!(canvas.grid?.isHexagonal || canvas.grid?.grid?.isHexagonal);
     const half = (hex ? 30 : 67.5) * Math.PI / 180;
     const front = (90 + (Number(token.document.rotation) || 0)) * Math.PI / 180;
@@ -230,7 +248,7 @@ function dibujar(token) {
     g.moveTo(cx + Math.cos(front) * (r - 4), cy + Math.sin(front) * (r - 4));
     g.lineTo(cx + Math.cos(front) * (r + 2), cy + Math.sin(front) * (r + 2));
     g.visible = true;
-  } catch (error) { console.debug(`${MOD} | marcas de orientación`, error); }
+  } catch (error) { console.debug(MOD + " | marcas de orientación", error); }
 }
 function quitarDibujo(token) {
   const g = token?.ecosOrientacion;
@@ -675,7 +693,7 @@ function registrarAjustes() {
   const entries = [
     ["orientacionCombate", { name: "Defensa por orientación", hint: "Frente normal; flanco y espalda reducen la CA efectiva. Se puede desactivar.", scope: "world", config: true, type: Boolean, default: true,
       onChange: enabled => {
-        (canvas?.tokens?.placeables ?? []).forEach(dibujar);
+        (canvas?.tokens?.placeables ?? []).forEach(dibujarMarcaOrientacion);
         aplicarBloqueoRotacion(enabled === true).catch(() => null);
       } }],
     ["marcasOrientacion", { name: "Marcas discretas de orientación", hint: "Pequeños trazos alrededor del token, sin conos.", scope: "world", config: true, type: Boolean, default: true }],
@@ -701,13 +719,13 @@ function instalar() {
     if (game.settings.get(MOD, "orientacionCombate") !== false
       && Object.prototype.hasOwnProperty.call(cambios ?? {}, "rotation")) cambios.lockRotation = true;
   });
-  Hooks.on("refreshToken", dibujar);
+  Hooks.on("refreshToken", dibujarMarcaOrientacion);
   Hooks.on("updateToken", doc => {
-    if (doc?.object) dibujar(doc.object);
+    if (doc?.object) dibujarMarcaOrientacion(doc.object);
   });
   Hooks.on("deleteToken", doc => quitarDibujo(doc?.object));
   Hooks.on("canvasReady", () => {
-    (canvas?.tokens?.placeables ?? []).forEach(dibujar);
+    (canvas?.tokens?.placeables ?? []).forEach(dibujarMarcaOrientacion);
     if (game.settings.get(MOD, "orientacionCombate") !== false) aplicarBloqueoRotacion(true).catch(() => null);
   });
 
@@ -831,7 +849,7 @@ function instalar() {
       zonaPorAngulo, zonaEntreTokens, fijarObjetivo, reorientarActorAObjetivo,
       aplicarPenalizacionOrientacion, buscarPosicionInterponerse, movimientoLibreDe
     };
-    canvas?.tokens?.placeables?.forEach(dibujar);
+    canvas?.tokens?.placeables?.forEach(dibujarMarcaOrientacion);
   });
 }
 if (globalThis.Hooks) instalar();
