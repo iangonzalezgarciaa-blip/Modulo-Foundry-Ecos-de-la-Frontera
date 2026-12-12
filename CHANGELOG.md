@@ -1,3 +1,6 @@
+## 3.92.75 — 2026-12-12
+
+- Actualización automática de Ecos desde main (8aad77a): feat(dotes): integrar Paso de incógnito etapa 9. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.74 — 2026-12-12
 
 - Actualización automática de Ecos desde main (3d40049): feat(dotes): integrar Examen forense etapa 8. Consulta los commits incluidos para el detalle de los cambios.
