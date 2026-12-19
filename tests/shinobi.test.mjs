@@ -275,7 +275,7 @@ test('clanes y árboles Hiden están registrados en el DM, con patronazgo sin cr
     for(const id of a.tecnicas)assert.ok(D.tecnicas.some(x=>x.id===id),a.id+" referencia rota: "+id);
   }
   for(const t of TECNICAS_CLAN){
-    const existente=D.tecnicas.find(x=>x.id===t.rama+"-"+t.id);
+    const existente=D.tecnicas.find(x=>x.id===t.id);
     assert.ok(existente,"técnica no construida: "+t.rama+"-"+t.id);
     assert.ok(existente.g>=0&&existente.g<=11);
     assert.ok(existente.item.system.activities&&Object.keys(existente.item.system.activities).length);
