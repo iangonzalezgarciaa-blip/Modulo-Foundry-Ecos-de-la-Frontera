@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readCatalog,validateCatalog} from '../tools/catalog.mjs';
 import {
   KEKKEI_GENKAI, KEKKEI_TOTA, KEKKEI_MORA_RELACIONADA,
-  HERENCIAS_CLAN_COMPLEMENTARIAS, HIDEN_CLAN, SHINJUTSU, PSEUDO_KEKKEI_TOTA,
+  HERENCIAS_CLAN_COMPLEMENTARIAS, HIDEN_CLAN, SHINJUTSU, PSEUDO_KEKKEI_TOTA, EXCLUSIONES_SHINJUTSU,
   RANGOS_KEKKEI_ECOS, RANGOS_KEKKEI_GRADOS, TECNICAS_KEKKEI, registrarKekkeiNaruto
 } from '../tools/shinobi/kekkei.mjs';
 import {accesoShinobi} from '../scripts/verbe-shinobi.js';
@@ -93,6 +93,10 @@ test('registra herencias de clan, Hiden, pseudo-Tōta y Shinjutsu sin mezclarlos
   assert.equal(PSEUDO_KEKKEI_TOTA[0].formal,false);
   assert.deepEqual(PSEUDO_KEKKEI_TOTA[0].componentes,['Lava Release · Yōton','Steel Release · Kōton']);
   assert.equal(SHINJUTSU.length,8);
+  assert.equal(EXCLUSIONES_SHINJUTSU.length,1);
+  assert.match(EXCLUSIONES_SHINJUTSU[0].nota,/No se cuenta como Shinjutsu/);
+  assert.equal(K.totalHiden,10);
+  assert.equal(K.totalShinjutsu,8);
   for(const id of ['karma','sukunahikona','daikokuten','omnipotencia','prescience-ten-directions','senrigan','claw-marks','reflection'])
     assert.ok(SHINJUTSU.some(x=>x.id===id),id+' debe figurar como Shinjutsu');
   assert.equal(K.herenciasComplementarias.length,2);
