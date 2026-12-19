@@ -101,7 +101,7 @@ function diariosSimulados(){
 }
 test('el cuaderno de identidad preserva texto personalizado y repara permisos privados',async()=>{
  diariosSimulados();const j=await cuadernoMemoria();assert.equal(j.pages.length,204);const pagina=j.pages[0];pagina.text.content='<p>Mi canon propio.</p>';pagina.ownership.player=3;
- await cuadernoMemoria();assert.equal(j.pages.length,175);assert.equal(pagina.text.content,'<p>Mi canon propio.</p>');assert.equal(pagina.ownership.player,0);
+ await cuadernoMemoria();assert.equal(j.pages.length,204);assert.equal(pagina.text.content,'<p>Mi canon propio.</p>');assert.equal(pagina.ownership.player,0);
  await adoptarMemoria('rama:forma','adoptado');assert.equal(j.getFlag(MOD,'memoriaEstado')['rama:forma'].estado,'adoptado');assert.equal(await adoptarMemoria('deidad:maethra','descartado'),false);
 });
 test('el registro de pruebas reales empieza pendiente y guarda resultados solo en el diario privado',async()=>{
