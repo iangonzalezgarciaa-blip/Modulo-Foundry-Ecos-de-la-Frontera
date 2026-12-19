@@ -81,6 +81,18 @@ export function metadataFeatNativo(item = {}, pack = {}) {
     .trim();
   const req = { pericias: [], car: {} };
   const pendientes = [];
+  const itemsEstructurados = Array.isArray(prereq.items) ? prereq.items : [];
+  req.items = itemsEstructurados
+    .map(item => typeof item === "string" ? item : (item?.id ?? item?.slug ?? item?.value ?? ""))
+    .map(item => String(item).trim()).filter(Boolean);
+  const prereqPlano = normalizar(limpio);
+  if (/spellcasting\\s+or\\s+pact magic/.test(prereqPlano)) {
+    req.itemsAlternativas = [["spellcasting", "pact-magic"]];
+  } else if (/\\bspellcasting\\b/.test(prereqPlano)) {
+    req.items.push("spellcasting");
+  } else if (/\\bpact magic\\b/.test(prereqPlano)) {
+    req.items.push("pact-magic");
+  }
   const opcionesAtributos = limpio.match(/\b(strength|dexterity|constitution|intelligence|wisdom|charisma|fuerza|destreza|constitucion|inteligencia|sabiduria|carisma)\s+or\s+(strength|dexterity|constitution|intelligence|wisdom|charisma|fuerza|destreza|constitucion|inteligencia|sabiduria|carisma)\s+(\d+)\s*\+?/i);
   const atributoSimple = limpio.match(/\b(strength|dexterity|constitution|intelligence|wisdom|charisma|fuerza|destreza|constitucion|inteligencia|sabiduria|carisma)\s+(\d+)\s*(?:or higher|or above|o superior|o más|\+)?/i);
 
@@ -100,11 +112,11 @@ export function metadataFeatNativo(item = {}, pack = {}) {
   // Conserva literalmente los conectores lógicos del prerrequisito para que el DM
   // pueda comprobar «A o B» sin que el normalizador lo convierta en «A B».
   if (resto) pendientes.push(limpio);
-  if (tipoDnd === "fightingstyle" || tipoDnd === "fighting-style") {
-    pendientes.push("requiere la característica Estilo de combate de D&D; confirmar en la hoja");
+  if ((tipoDnd === "fightingstyle" || tipoDnd === "fighting-style") && !req.items.length) {
+    pendientes.push("requiere la característica Estilo de combate de D&D; confirma que la ficha la posee");
   }
 
-  const prereqDesconocidos = Object.keys(prereq).filter(key => !["level", "repeatable"].includes(key) && prereq[key] != null && prereq[key] !== false && prereq[key] !== "");
+  const prereqDesconocidos = Object.keys(prereq).filter(key => !["level", "repeatable", "items"].includes(key) && prereq[key] != null && prereq[key] !== false && prereq[key] !== "");
   if (prereqDesconocidos.length) pendientes.push("prerrequisitos estructurados no reconocidos: " + prereqDesconocidos.join(", "));
 
   const reglas = fuenteReglas === "2024" ? "2024" : fuenteReglas === "2014" ? "2014" : (tipoDnd === "legacy" ? "2014" : "2024");
