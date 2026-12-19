@@ -7,6 +7,7 @@
  * Se revierte: «Quitar» en cada hueco o «Deshacer» en el chat; el ajuste del mundo apaga la pestaña.
  */
 import { PACKS } from "./pf2e-dotes.js";
+import { esPackCandidatoDotes, metadataFeatNativo, claveDedupeFeat } from "./dotes-catalogo.js";
 
 const MOD = "ecos-frontera";
 export const PESTANA = "ecosDotes";
@@ -15,16 +16,16 @@ const lista = x => Array.from(x?.contents ?? x ?? []);
 const sinTildes = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 export const slug = s => sinTildes(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-/** Huecos de la regla opcional de Ecos, repartidos por categoría (clase, especie/linaje, habilidad y general). */
+/** Cada hito abre una elección universal. Las categorías pasan a ser filtros, no bloqueos. */
 export const HUECOS_DOTE = Object.freeze([
-  { nivel: 2, cat: "class" }, { nivel: 3, cat: "general" }, { nivel: 5, cat: "ancestry" }, { nivel: 6, cat: "class" },
-  { nivel: 7, cat: "skill" }, { nivel: 9, cat: "ancestry" }, { nivel: 10, cat: "class" }, { nivel: 11, cat: "general" },
-  { nivel: 13, cat: "ancestry" }, { nivel: 14, cat: "class" }, { nivel: 15, cat: "skill" }, { nivel: 17, cat: "ancestry" },
-  { nivel: 18, cat: "class" }, { nivel: 20, cat: "skill" }
+  { nivel: 2, cat: "all" }, { nivel: 3, cat: "all" }, { nivel: 5, cat: "all" }, { nivel: 6, cat: "all" },
+  { nivel: 7, cat: "all" }, { nivel: 9, cat: "all" }, { nivel: 10, cat: "all" }, { nivel: 11, cat: "all" },
+  { nivel: 13, cat: "all" }, { nivel: 14, cat: "all" }, { nivel: 15, cat: "all" }, { nivel: 17, cat: "all" },
+  { nivel: 18, cat: "all" }, { nivel: 20, cat: "all" }
 ]);
-export const NOMBRE_CAT = { class: "De clase", ancestry: "De especie/linaje", skill: "De habilidad", general: "General", herencia: "Linaje" };
-/** Categorías admitidas por los huecos opcionales de Ecos; no alteran las reglas de adquisición de feats de D&D. */
-export const CATS_HUECO = { class: ["class"], ancestry: ["ancestry"], skill: ["skill"], general: ["general"] };
+export const NOMBRE_CAT = { all: "Dote a elegir", class: "De clase/combate", ancestry: "De especie/linaje", skill: "De habilidad", general: "General", herencia: "Linaje" };
+/** Los huecos all admiten todas las familias; las categorías heredadas siguen disponibles para compatibilidad. */
+export const CATS_HUECO = { all: ["class", "ancestry", "skill", "general"], class: ["class"], ancestry: ["ancestry"], skill: ["skill"], general: ["general"] };
 export const CLASE_ES = { barbarian: "Bárbaro", bard: "Bardo", paladin: "Paladín", cleric: "Clérigo", druid: "Druida", fighter: "Guerrero", monk: "Monje",
   ranger: "Explorador", rogue: "Pícaro", sorcerer: "Hechicero", wizard: "Mago", warlock: "Brujo" };
 const NOMBRE_PERICIA = { acr: "Acrobacias", arc: "Arcanos", ath: "Atletismo", dec: "Engaño", per: "Persuasión", itm: "Intimidación", med: "Medicina",
@@ -298,8 +299,8 @@ export function contextoDe(actor, { conocidas = new Map(), raras = false } = {})
   const herencias = items.map(i => i.flags?.[MOD]?.pf2e).filter(p => p?.tipo === "herencia");
   const especiesCompatibles = slugsAscendencia({ raza: raza ? { identifier: raza.system?.identifier, name: raza.name, pf2e: raza.flags?.[MOD]?.pf2e?.slug } : null,
     herencias: herencias.map(h => ({ versatil: h.versatil, nombre: h.nombre })), manual: fl.dotesAscendencia, nivel });
-  const tomadas = new Set(items.flatMap(i => [i.flags?.[MOD]?.pf2e?.id, i.flags?.[MOD]?.doteOriginal?.id]).filter(Boolean));
-  const dotesTomadas = new Set(items.flatMap(i => [i.flags?.[MOD]?.pf2e?.nombre, i.flags?.[MOD]?.doteOriginal?.id, i.flags?.babele?.originalName, i.name]).filter(Boolean).map(s => String(s).toLowerCase().trim()));
+  const tomadas = new Set(items.flatMap(i => [i.flags?.[MOD]?.pf2e?.id, i.flags?.[MOD]?.doteOriginal?.id, i.flags?.[MOD]?.doteDnd5e?.id]).filter(Boolean));
+  const dotesTomadas = new Set(items.flatMap(i => [i.flags?.[MOD]?.pf2e?.nombre, i.flags?.[MOD]?.doteOriginal?.id, i.flags?.[MOD]?.doteDnd5e?.id, i.flags?.babele?.originalName, i.name]).filter(Boolean).map(s => String(s).toLowerCase().trim()));
   return { nivel, clases, pericias, herramientas, arte, objetos, car, especiesCompatibles, ascendencias: especiesCompatibles,
     sinClase: !Object.keys(clases).some(c => c in CLASE_ES), sinEspecieCompatible: !especiesCompatibles.length,
     sinAscendencia: !especiesCompatibles.length, tomadas, dotesTomadas, conocidas, raras };
@@ -365,9 +366,101 @@ async function indiceDotesOriginales() {
   return l;
 }
 
-/** El catálogo de feats es propio de D&D; solo el índice de linajes conserva el compendio heredado. */
+/**
+ * Reúne el catálogo propio, las dotes presentes en los compendios D&D5e instalados
+ * y conversiones PF2e aprobadas individualmente. Los libros no se copian al módulo:
+ * los documentos oficiales se leen directamente desde el compendio del mundo.
+ */
+async function indiceDotesNativas() {
+  const cache = CACHE.dotesNativas;
+  if (cache?.hora > Date.now() - 5 * 60e3) return cache.lista;
+  const resultado = [], vistos = new Set();
+  const packs = [...(game.packs ?? [])].filter(pack =>
+    pack.documentName === "Item" && esPackCandidatoDotes({ collection: pack.collection, metadata: pack.metadata })
+  ).sort((a, b) => {
+    const prioridad = p => p.collection === "dnd5e.feats24" ? 0 : p.collection === "dnd5e.items" ? 1 : 2;
+    return prioridad(a) - prioridad(b) || String(a.collection).localeCompare(String(b.collection));
+  });
+
+  for (const pack of packs) {
+    let indice;
+    try {
+      indice = await pack.getIndex({ fields: [
+        "type", "img", "system.requirements", "system.prerequisites", "system.type",
+        "system.source", "system.description.value"
+      ] });
+    } catch (error) {
+      console.warn(`${MOD} | no se pudo indexar el compendio ${pack.collection}`, error);
+      continue;
+    }
+    for (const entry of lista(indice)) {
+      if (entry.type !== "feat") continue;
+      const f = metadataFeatNativo(entry, { ...pack.metadata, collection: pack.collection });
+      if (!f) continue;
+      const key = claveDedupeFeat(f.nombre, f.fuente, f.fuenteDnd.reglas);
+      if (vistos.has(key)) continue;
+      vistos.add(key);
+      resultado.push({
+        _id: entry._id, name: entry.name, img: entry.img,
+        req: entry.system?.requirements ?? f.requisitosNativosPendientes.join("; "),
+        descripcion: entry.system?.description?.value ?? "",
+        item: null, f, origen: "compendium", packCollection: pack.collection
+      });
+    }
+  }
+  CACHE.dotesNativas = { hora: Date.now(), lista: resultado };
+  return resultado;
+}
+
+/** Las dotes PF2e que aún no tienen aprobación individual no entran en la selección de PJ. */
+async function indiceDotesPF2eAprobadas() {
+  const pack = game.packs.get(`world.${PACKS.dotes.name}`);
+  if (!pack) return [];
+  const cache = CACHE.dotesPF2eAprobadas;
+  if (cache?.pack === pack && cache.hora > Date.now() - 5 * 60e3) return cache.lista;
+  const idx = await pack.getIndex({ fields: [`flags.${MOD}.pf2e`, "system.requirements", "system.description.value"] });
+  const listaAprobada = [];
+  for (const entry of lista(idx)) {
+    const meta = entry.flags?.[MOD]?.pf2e ?? {};
+    const revision = meta.revisionIndividual ?? meta.adaptacion?.revisionIndividual;
+    const compatibilidad = meta.compatibilidadDnd ?? meta.adaptacion?.compatibilidadDnd;
+    if (!["aprobada", "approved"].includes(String(revision).toLowerCase())
+        || !["verificada", "verified"].includes(String(compatibilidad).toLowerCase())) continue;
+    const categoria = ["class", "ancestry", "skill", "general"].includes(meta.categoria) ? meta.categoria : "general";
+    const f = {
+      ...meta, id: meta.id ?? `pf2e-${entry._id}`, nombre: meta.nombre ?? entry.name,
+      categoria, nivel: Math.max(1, Number(meta.nivel) || 1), req: meta.req ?? {},
+      prerrequisitosDotes: meta.prerrequisitosDotes ?? [], tipo: "dote",
+      adaptacion: { ...meta.adaptacion, estado: meta.adaptacion?.estado ?? "manual" }
+    };
+    listaAprobada.push({
+      _id: entry._id, name: entry.name, img: entry.img,
+      req: entry.system?.requirements ?? "", descripcion: entry.system?.description?.value ?? "",
+      item: null, f, origen: "pf2e", packCollection: pack.collection
+    });
+  }
+  CACHE.dotesPF2eAprobadas = { pack, hora: Date.now(), lista: listaAprobada };
+  return listaAprobada;
+}
+
+async function indiceDotesUnificadas() {
+  const cache = CACHE.dotesUnificadas;
+  if (cache?.hora > Date.now() - 5 * 60e3) return cache.lista;
+  const [propias, nativas, pf2e] = await Promise.all([
+    indiceDotesOriginales(), indiceDotesNativas(), indiceDotesPF2eAprobadas()
+  ]);
+  const listaUnificada = [
+    ...propias.map(e => ({ ...e, origen: "ecos" })),
+    ...nativas,
+    ...pf2e
+  ];
+  CACHE.dotesUnificadas = { hora: Date.now(), lista: listaUnificada };
+  return listaUnificada;
+}
+
+/** El selector reúne D&D nativo y conversiones PF2e aprobadas; los linajes conservan su compendio. */
 export async function indicePF2e(tipo) {
-  if (tipo === "dotes") return indiceDotesOriginales();
+  if (tipo === "dotes") return indiceDotesUnificadas();
   const pack = game.packs.get(`world.${PACKS[tipo].name}`);
   if (!pack) return null;
   const c = CACHE[tipo];
