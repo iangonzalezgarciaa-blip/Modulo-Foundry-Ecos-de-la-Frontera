@@ -131,6 +131,12 @@ export const ATRIBUTO_CUERPO_POR_ID = Object.freeze({
   "familia-crecer": "str",
   "familia-gigante": "str",
   "familia-mano-gigante": "str",
+  "cuerpo-clan-akimichi-palma": "str",
+  "cuerpo-clan-akimichi-montana": "str",
+  "cuerpo-clan-inuzuka-gatsuga": "str",
+  "cuerpo-clan-inuzuka-colmillo-lobo": "str",
+  "cuerpo-clan-funato-garra": "str",
+  "cuerpo-clan-tenro-mordida": "str",
 
   // Destreza
   "cuerpo-impulso": "dex",
@@ -163,6 +169,11 @@ export const ATRIBUTO_CUERPO_POR_ID = Object.freeze({
   "cuerpo-juntura": "dex",
   "cuerpo-pavo-alba": "dex",
   "cuerpo-mil-esferas": "dex",
+  "cuerpo-clan-hyuga-tenketsu": "dex",
+  "cuerpo-clan-hyuga-sesenta-y-cuatro": "dex",
+  "cuerpo-clan-hyuga-paso-ocho": "dex",
+  "cuerpo-clan-hyuga-leones": "dex",
+  "cuerpo-clan-tenro-piel-loba": "dex",
 
   // Constitución
   "cuerpo-guardia": "con",
@@ -174,7 +185,12 @@ export const ATRIBUTO_CUERPO_POR_ID = Object.freeze({
   "cuerpo-mariposa": "con",
   "cuerpo-magma-coraza": "con",
   "cuerpo-vapor-presion": "con",
-  "cuerpo-hierro": "con"
+  "cuerpo-hierro": "con",
+  "cuerpo-clan-akimichi-mariposa": "con",
+  "cuerpo-clan-inuzuka-sotoro": "con",
+  "cuerpo-clan-hozuki-manto": "con",
+  "cuerpo-clan-funato-aliento": "con",
+  "cuerpo-orochimaru-muda": "con"
 });
 
 /**

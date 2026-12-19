@@ -42,7 +42,7 @@ Los clanes familiares sin técnica propia reconocida aparecen también en la tab
 
 ## Árboles Hiden implementados
 
-El registro añade 13 árboles de tradición. Los árboles reutilizan los IDs de las técnicas históricas cuando existen; las incorporaciones nuevas reciben IDs propios y fichas nativas construidas por \`construirShinobi\`.
+El registro añade 15 árboles de tradición. Los árboles reutilizan los IDs de las técnicas históricas cuando existen; las incorporaciones nuevas reciben IDs propios y fichas nativas construidas por \`construirShinobi\`.
 
 | Árbol | Acceso | Qué representa |
 |---|---|---|
@@ -59,6 +59,8 @@ El registro añade 13 árboles de tradición. Los árboles reutilizan los IDs de
 | Senda del Hilo Giratorio · Fūma | Tradición \`fuma-armas\` | Hilos y shuriken; las dos familias Fūma quedan separadas por continuidad. |
 | Senda de la Furia Sellada · Tsuchigumo | Tradición \`tsuchigumo\` + hito | Kinjutsu de preparación y apertura gradual, con control DM. |
 | Senda del Guardián Encarnado · Onikuma | Tradición y pacto \`onikuma-posesion\` | Invocación y posesión arriesgada; no crea segundo turno. |
+| Senda del Dragón Marino · Funato | Tradición corporal de continuidad anime \`funato-mar\` | Adaptación de respiración acuática, ola y presión; no se eleva a Genkai formal. |
+| Senda de la Manada Gris · Tenrō | Tradición y pacto de videojuego \`tenro-manada\` | Transformación lupina y manada compartida; no crea criaturas con turnos individuales. |
 
 ### Progresión
 

@@ -2,6 +2,7 @@ import test, {beforeEach} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {readCatalog,validateCatalog} from '../tools/catalog.mjs';
+import {CLANES_NARUTO,TECNICAS_CLAN} from '../tools/shinobi/clanes.mjs';
 import {accesoShinobi,dividirReserva,depositoReserva} from '../scripts/verbe-shinobi.js';
 import {MockActor,MockItem,resetEnvironment} from './helpers/foundry.mjs';
 import * as V from '../scripts/verbe.js';
