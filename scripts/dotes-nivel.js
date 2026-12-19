@@ -328,10 +328,8 @@ export function contextoDe(actor, { conocidas = new Map(), raras = false } = {})
       if (key) requisitosItems.add(key);
     }
   }
-  if (Object.keys(clases).some(id => ["bard", "cleric", "druid", "paladin", "ranger", "sorcerer", "warlock", "wizard", "artificer"].includes(id))) {
-    requisitosItems.add("spellcasting");
-  }
-  if (clases.warlock) requisitosItems.add("pact-magic");
+  // Spellcasting y Pact Magic se comprueban como rasgos reales de la ficha.
+  // No se infieren solo por la clase: multiclase, subclase y nivel pueden cambiar el acceso.
   const raza = items.find(i => i.type === "race");
   const herencias = items.map(i => i.flags?.[MOD]?.pf2e).filter(p => p?.tipo === "herencia");
   const especiesCompatibles = slugsAscendencia({ raza: raza ? { identifier: raza.system?.identifier, name: raza.name, pf2e: raza.flags?.[MOD]?.pf2e?.slug } : null,
