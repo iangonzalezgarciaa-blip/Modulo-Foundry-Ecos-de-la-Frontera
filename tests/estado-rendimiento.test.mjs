@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { afectaPaginaEstadoActor, afectaPaginaEstadoEfecto } from "../scripts/estado-rendimiento.js";
+import { afectaPaginaEstadoActor, afectaPaginaEstadoEfecto, afectaProcesarActualizacion } from "../scripts/estado-rendimiento.js";
 
 test("la página de estado se invalida por PG, agotamiento, dinero, nivel y oficio", () => {
   for (const cambios of [
