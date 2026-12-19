@@ -884,7 +884,7 @@ export function guiaDotesHTML() {
 <ul><li>Una dote no se ofrece antes de su nivel mínimo. Las dotes generales de D&amp;D 2024 respetan su requisito de nivel 4; los dones épicos, nivel 19; las dotes de Origen, nivel 1.</li>
 <li>Los requisitos de clase y especie siguen aplicándose cuando la dote los declara. También se revisan características, competencias, pericias y dotes previas.</li>
 <li>Los prerrequisitos que el sistema no puede comprobar quedan señalados para confirmación del DM; no se ignoran en silencio.</li>
-<li>Las opciones poco comunes y raras siguen bajo control del DM. Las dotes repetibles solo se pueden volver a elegir cuando su regla lo permite.</li></ul>
+<li>Las opciones poco comunes y raras siguen bajo control del DM. Las dotes repetibles solo se pueden volver a elegir cuando su regla lo permite. «Pericia» duplica el bonificador por competencia en D&amp;D.</li></ul>
 <h2>Paso a paso</h2><ol><li>Abre tu hoja: pestaña <b>Dotes</b>.</li><li>Toca el hito disponible, filtra por familia o busca por nombre, y lee la ficha completa.</li><li>El botón de elección queda habilitado cuando cumples todos los requisitos automáticos.</li><li>La elección se registra en la hoja y en el chat; puedes deshacerla o retirarla desde la ficha.</li></ol>
 <p>El hueco independiente de <b>Linaje</b> de nivel 1 se conserva para las opciones expresamente habilitadas.</p>
 <p>Las opciones con requisitos que el selector no pueda comprobar muestran <b>Lo confirma el DM</b> y no se pueden tomar directamente por un jugador.</p>
