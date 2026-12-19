@@ -14,6 +14,23 @@ const CATEGORIAS = Object.freeze({
   "epic-boon": "Don épico"
 });
 
+// IDs PF2e cuya identidad mecánica ya está representada por una dote D&D de Ecos.
+const PF2E_CUBIERTOS_POR_DND = Object.freeze({
+  "WC4xLBGmBsdOdHWu": ["Herbolaria de campaña"],
+  "wYerMk6F1RZb0Fwt": ["Primeros auxilios tácticos"],
+  "3ZerjLH8ls3JT6cD": ["Protocolo antitóxico", "Resistencia antitóxica"],
+  "KxaYlC50zzHysJj8": ["Presa de coloso", "Dominio de colosos"],
+  "dNH8OHEvx3vI9NBQ": ["Desvío instintivo"],
+  "KpFetnUqTiweypZk": ["Impresión colectiva"]
+});
+const PF2E_CUBIERTOS_POR_NOMBRE = new Set(["plant empathy", "empatia vegetal"]);
+
+export function esFeatPF2eYaConvertido(entry = {}) {
+  const id = String(entry._id ?? entry.id ?? "").trim();
+  const nombre = normalizar(entry.name ?? entry.nombre);
+  return Object.hasOwn(PF2E_CUBIERTOS_POR_DND, id) || PF2E_CUBIERTOS_POR_NOMBRE.has(nombre);
+}
+
 const ATRIBUTOS = Object.freeze({
   strength: "str", str: "str", fuerza: "str",
   dexterity: "dex", dex: "dex", destreza: "dex",
