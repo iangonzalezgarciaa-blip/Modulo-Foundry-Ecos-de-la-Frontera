@@ -419,8 +419,8 @@ export const SHINJUTSU = Object.freeze([
   {id:"sukunahikona",nombre:"Sukunahikona",usuarios:"Isshiki Ōtsutsuki · Kawaki",medio:"manga/anime",nota:"Reduce al usuario y objetos no vivos dentro de su campo de visión; no reduce a otras criaturas vivas."},
   {id:"daikokuten",nombre:"Daikokuten",usuarios:"Isshiki Ōtsutsuki · Kawaki mediante Kāma",medio:"manga/anime",nota:"Almacena y recupera personas u objetos en una dimensión donde el tiempo no transcurre."},
   {id:"omnipotencia",nombre:"Omnipotencia",usuarios:"Ōtsutsuki que alcanzan la divinidad · manifestación de Eida",medio:"manga/anime",nota:"Poder de alterar la realidad de acuerdo con deseos; la fascinación de Eida es una manifestación, no una Genkai independiente."},
-  {id:"prescience",nombre:"Prescience",usuarios:"Koji Kashin",medio:"manga Boruto",nota:"Se manifestó tras la implantación de células de Shibai Ōtsutsuki; permite contemplar futuros posibles."},
-  {id:"ten-directions",nombre:"Diez Direcciones",usuarios:"Koji Kashin",medio:"manga Boruto",nota:"Conocimiento de futuros posibles; no es sangre ni técnica heredada por clan."},
+  {id:"prescience-ten-directions",nombre:"Prescience / Diez Direcciones",usuarios:"Koji Kashin · Shibai Ōtsutsuki",medio:"manga Boruto",nota:"Prescience es el nombre de VIZ y Diez Direcciones aparece en otras traducciones; son nombres de una misma facultad de contemplar futuros posibles, no dos Shinjutsu."},
+  {id:"senrigan",nombre:"Senrigan",usuarios:"Shibai Ōtsutsuki · Eida (manifestado tras la transferencia de ADN)",medio:"manga/anime Boruto",nota:"Clasificación cruzada: se conserva como ojo/Genkai en el registro ocular y como Shinjutsu. No crea otro linaje; el caso de Eida surge tras intervención con ADN de Shibai, no por una segunda herencia familiar."},
   {id:"claw-marks",nombre:"Marcas de Garras",usuarios:"Code · Árboles Divinos humanos",medio:"manga/anime Boruto",nota:"Marcas vinculadas a chakra y sangre que permiten desplazarse entre puntos marcados."},
   {id:"reflection",nombre:"Reflexión",usuarios:"Daemon",medio:"manga Boruto",nota:"Facultad derivada de células de Shibai; devuelve ataques y puede responder a intención hostil."}
 ]);
