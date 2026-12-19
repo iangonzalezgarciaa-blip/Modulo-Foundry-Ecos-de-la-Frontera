@@ -47,3 +47,12 @@ export function planNombres(actores, escenas, etiquetas) {
   }
   return { prototipos, escenas: salida };
 }
+
+
+/** Versión de la reparación global de nombres genéricos; solo debe ejecutarse una vez por mundo. */
+export const VERSION_REPARACION_NOMBRES = "1";
+
+/** Ejecuta la migración si el mundo todavía no registró esta versión. */
+export function debeRepararNombresGenericos(versionGuardada) {
+  return String(versionGuardada ?? "") !== VERSION_REPARACION_NOMBRES;
+}
