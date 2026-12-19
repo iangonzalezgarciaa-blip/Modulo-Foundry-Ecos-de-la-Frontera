@@ -412,7 +412,8 @@ export const HIDEN_CLAN = Object.freeze([
   {id:"hyuga",nombre:"Técnicas avanzadas del Puño Suave",clan:"Hyūga",tradicion:null,medio:"manga/anime",nota:"El estilo usa el Byakugan; técnicas avanzadas como Rotación Celestial y Sesenta y Cuatro Palmas se transmiten como Hiden del clan. El Byakugan ya está en Genkai y no se duplica."},
   {id:"uzumaki-fuinjutsu",nombre:"Artes de sellado de la Espiral",clan:"Uzumaki",tradicion:null,medio:"manga/anime",nota:"Conocimientos de fūinjutsu conservados por el clan; se aprenden y transmiten, no se conceden por llevar sangre Uzumaki."},
   {id:"uzumaki-chains",nombre:"Cadenas de Sellado Adamantinas",clan:"Uzumaki",tradicion:null,medio:"manga/anime",nota:"Hiden de Fūinjutsu de rango A. Kushina las manifestó; Karin mostró una manifestación incompleta. No se conceden automáticamente a todo Uzumaki ni deben tratarse como poder universal del clan."},
-  {id:"hozuki-agua",nombre:"Artes acuáticas del clan",clan:"Hōzuki",tradicion:null,medio:"manga/anime",nota:"Técnicas secretas como el arma de agua se distinguen del Cuerpo fluyente."}
+  {id:"hozuki-hydrification",nombre:"Técnica de Hidratación (Suika no Jutsu)",clan:"Hōzuki",tradicion:null,medio:"manga/anime",nota:"Hiden corporal que licua partes o todo el cuerpo. Es la facultad complementaria ya registrada como Cuerpo fluyente; no es una Genkai formal adicional. Exige hidratación y es vulnerable al Raiton."},
+  {id:"hozuki-agua",nombre:"Técnicas acuáticas secretas",clan:"Hōzuki",tradicion:null,medio:"manga/anime",nota:"Incluye Water Gun Technique y técnicas derivadas que emplean la Técnica de Hidratación; se aprenden, no se heredan como una Genkai adicional."}
 ]);
 
 export const SHINJUTSU = Object.freeze([
