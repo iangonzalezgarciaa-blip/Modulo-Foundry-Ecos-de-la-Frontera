@@ -102,6 +102,10 @@ La vitalidad Uzumaki debe registrarse como rasgo hereditario complementario, no 
 | Tradición | Clan | Tratamiento |
 |---|---|---|
 | Artes de sombra | Nara | Hiden enseñado; no Genkai. |
+| Técnicas avanzadas del Puño Suave | Hyūga | Las técnicas avanzadas son Hiden; el Byakugan es la Genkai y no se duplica. |
+| Cadenas de Sellado Adamantinas | Uzumaki | Hiden de Fūinjutsu; Kushina y Karin (manifestación incompleta). No universal. |
+| Técnica de Hidratación (Suika no Jutsu) | Hōzuki | Hiden corporal; queda como Cuerpo fluyente complementario, no Genkai formal. |
+| Técnicas acuáticas secretas / Water Gun | Hōzuki | Hiden derivado de la hidratación corporal. |
 | Transferencia mental | Yamanaka | Hiden enseñado; no Genkai. |
 | Expansión corporal | Akimichi | Hiden enseñado; no Genkai. |
 | Simbiosis con insectos | Aburame | Hiden enseñado; no Genkai. |
@@ -121,7 +125,7 @@ El Shinjutsu es una categoría aparte vinculada principalmente a los Ōtsutsuki.
 
 ## Hiden y herencia
 
-La arcilla explosiva de Deidara sigue siendo una tradición Hiden; no otorga Bakuton automáticamente. Magnetismo permanece en la categoría de Kekkei Genkai y fuera del listado público de tradiciones Hiden. Hōzuki/Suika no Jutsu se conserva como rasgo de clan y no se fuerza como una nueva Genkai formal sin evidencia suficiente. Shikotsumyaku se etiqueta junto a las técnicas óseas de Varro sin reemplazar el linaje de Varro.
+La arcilla explosiva de Deidara sigue siendo una tradición Hiden; no otorga Bakuton automáticamente. Magnetismo permanece en la categoría de Kekkei Genkai y fuera del listado público de tradiciones Hiden. Hōzuki/Suika no Jutsu se registra como Hiden corporal complementario (Técnica de Hidratación), no como una Genkai formal adicional. Shikotsumyaku se etiqueta junto a las técnicas óseas de Varro sin reemplazar el linaje de Varro.
 
 ## Fuentes y límites
 
