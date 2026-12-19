@@ -6,7 +6,7 @@
 
 ## Criterio
 
-Los 32 registros se contrastan con la categoría de Kekkei Genkai, y cada fila conserva el medio señalado en el registro fuente. Las equivalencias internas de Nimerios se añaden sin renombrar IDs, sin duplicar Aster/Ikkra/Orbe/Senju/Varro y sin convertir tradiciones Hiden en sangre hereditaria. Mei Terumī aparece legítimamente en dos entradas distintas: Ebullición (Futton) y Lava (Yōton); son dos Kekkei Genkai diferentes, no una duplicación de una misma línea. Las entradas con `sinHerencia` son etapas oculares vinculadas a una sangre existente: no crean un segundo registro de herencia.
+Los 32 registros se contrastan con la categoría de Kekkei Genkai, y cada fila conserva el medio señalado en el registro fuente. **No son 32 linajes independientes:** el índice tiene 30 raíces de linaje y dos evoluciones oculares que reutilizan Aster (Mangekyō) e Ikkra (Tenseigan). Las equivalencias internas de Nimerios se añaden sin renombrar IDs, sin duplicar Aster/Ikkra/Orbe/Senju/Varro y sin convertir tradiciones Hiden en sangre hereditaria. Mei Terumī aparece legítimamente en dos entradas distintas: Ebullición (Futton) y Lava (Yōton); son dos Kekkei Genkai diferentes, no una duplicación de una misma línea. Las entradas con `sinHerencia` son etapas oculares vinculadas a una sangre existente: no crean un segundo registro de herencia.
 
 Las composiciones elementales solo se hacen requisito cuando están confirmadas por la fuente. En particular, Bakuton, Jiton y Shakuton no reciben como requisito combinaciones elementales que solo se han propuesto en wikis o inferido a partir de personajes.
 
