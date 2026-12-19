@@ -119,7 +119,7 @@ La vitalidad Uzumaki debe registrarse como rasgo hereditario complementario, no 
 
 ## Shinjutsu · facultades divinas de Boruto
 
-El Shinjutsu es una categoría aparte vinculada principalmente a los Ōtsutsuki. No debe mezclarse con Kekkei Genkai, Kekkei Tōta o Kekkei Mōra. El registro de DM incorpora Kāma, Sukunahikona, Daikokuten, Omnipotencia, Prescience/Diez Direcciones (una sola facultad), Senrigan, Marcas de Garras y Reflexión. La transferencia de Kāma o de células de Shibai explica algunos portadores humanos; no convierte esos poderes en herencias familiares comunes. Senrigan figura en dos clasificaciones (ojo/Genkai y Shinjutsu), pero sigue enlazado a una sola entrada de linaje.
+El Shinjutsu es una categoría aparte vinculada principalmente a los Ōtsutsuki. No debe mezclarse con Kekkei Genkai, Kekkei Tōta o Kekkei Mōra. El registro de DM incorpora Kāma, Sukunahikona, Daikokuten, Omnipotencia, Prescience/Diez Direcciones (una sola facultad), Senrigan, Marcas de Garras y Reflexión. La transferencia de Kāma o de células de Shibai explica algunos portadores humanos; no convierte esos poderes en herencias familiares comunes. Senrigan figura en dos clasificaciones (ojo/Genkai y Shinjutsu), pero sigue enlazado a una sola entrada de linaje. La visión fragmentaria del futuro de Momoshiki no se suma como Shinjutsu: el sitio oficial la distingue de Prescience y limita su alcance.
 
 ## Hiden y herencia
 
