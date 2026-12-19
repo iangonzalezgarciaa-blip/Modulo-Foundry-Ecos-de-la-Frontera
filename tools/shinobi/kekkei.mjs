@@ -426,6 +426,10 @@ export const SHINJUTSU = Object.freeze([
   {id:"reflection",nombre:"Reflexión",usuarios:"Daemon",medio:"manga Boruto",nota:"Facultad derivada de células de Shibai; devuelve ataques y puede responder a intención hostil."}
 ]);
 
+export const EXCLUSIONES_SHINJUTSU = Object.freeze([
+  {id:"momoshiki-future-glimpses",nombre:"Visión fragmentaria del futuro",usuarios:"Momoshiki Ōtsutsuki",medio:"manga Boruto: Two Blue Vortex",nota:"No se cuenta como Shinjutsu: el sitio oficial la distingue de Prescience y señala que solo comparte parte de sus funciones."}
+]);
+
 export const PSEUDO_KEKKEI_TOTA = Object.freeze([
   {id:"lava-steel",nombre:"Combinación de Lava y Acero",etiqueta:"Pseudo-Kekkei Tōta",
    componentes:["Lava Release · Yōton","Steel Release · Kōton"],fuente:"Gaara Hiden: A Sandstorm Mirage",formal:false,
@@ -475,6 +479,9 @@ function sincronizarRegistroNaruto(D) {
     pseudoTota:PSEUDO_KEKKEI_TOTA.map(x=>({...x,componentes:[...x.componentes]})),
     hiden:HIDEN_CLAN.map(x=>({...x})),
     shinjutsu:SHINJUTSU.map(x=>({...x})),
+    shinjutsuNoContado:EXCLUSIONES_SHINJUTSU.map(x=>({...x})),
+    totalShinjutsu:SHINJUTSU.length,
+    totalHiden:HIDEN_CLAN.length,
     relacionadas:[{
       id:"fluyente",
       nombre:"Cuerpo fluyente",
@@ -484,7 +491,7 @@ function sincronizarRegistroNaruto(D) {
     }],
     exclusiones:[
       {nombre:"Kekkei Mōra",ejemplos:KEKKEI_MORA_RELACIONADA.map(x=>x.canon),nota:"Categoría superior y distinta; no se suma a Genkai ni Tōta."},
-      {nombre:"Hiden",ejemplos:["Sombras Nara","Expansión Akimichi","Insectos Aburame","Técnicas mentales Yamanaka","Cooperación Inuzuka","Puño Suave Hyūga","Fūinjutsu Uzumaki","Artes acuáticas Hōzuki","Arcilla explosiva de Deidara"],nota:"Artes secretas de clan; no conceden sangre genética por defecto."},
+      {nombre:"Hiden",ejemplos:["Sombras Nara","Expansión Akimichi","Insectos Aburame","Técnicas mentales Yamanaka","Cooperación Inuzuka","Puño Suave Hyūga","Fūinjutsu Uzumaki","Artes acuáticas Hōzuki","Cadenas de Sellado Adamantinas","Técnica de Hidratación Hōzuki","Arcilla explosiva de Deidara"],nota:"Artes secretas de clan; no conceden sangre genética por defecto."},
       {nombre:"Etapas oculares",ejemplos:["Mangekyō Sharingan","Mangekyō Sharingan Eterno","Tenseigan"],nota:"Evoluciones de ojos preexistentes; no crean linajes duplicados."}
     ],
     mora:KEKKEI_MORA_RELACIONADA.map(x=>({...x})),
