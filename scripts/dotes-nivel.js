@@ -184,6 +184,15 @@ export function revisarRequisitos(req = {}, ctx = {}) {
     if (!id || tiene < pide) faltan.push(objeto?.etiqueta ?? `un requisito de equipo: ${id || "desconocido"}`);
   }
   for (const [c, v] of Object.entries(req.car ?? {})) if ((ctx.car?.[c] ?? 10) < v) faltan.push(`${CAR_ES[c] ?? c} ${v}`);
+  for (const item of req.items ?? []) {
+    const id = slug(item);
+    if (!ctx.requisitosItems?.has?.(id)) faltan.push(`la característica ${String(item).replace(/-/g, " ")}`);
+  }
+  for (const alternativa of req.itemsAlternativas ?? []) {
+    if (!alternativa.some(item => ctx.requisitosItems?.has?.(slug(item)))) {
+      faltan.push(`una de estas características: ${alternativa.map(item => String(item).replace(/-/g, " ")).join(" o ")}`);
+    }
+  }
   for (const o of req.otros ?? []) {
     const k = String(o).toLowerCase().replace(/\s+heritage$/, "").trim();
     if (ctx.conocidas?.has?.(k)) { if (!ctx.dotesTomadas?.has?.(k)) faltan.push(`«${ctx.conocidas.get(k)}»`); }
@@ -311,13 +320,24 @@ export function contextoDe(actor, { conocidas = new Map(), raras = false } = {})
   const objetos = inventarioRequisitos(items);
   const car = {};
   for (const [k, a] of Object.entries(sys.abilities ?? {})) car[k] = Number(a?.value) || 10;
+  const requisitosItems = new Set();
+  for (const item of items) {
+    for (const id of [item.system?.identifier, item.name, item.flags?.dnd5e?.identifier, item.flags?.[MOD]?.identifier]) {
+      const key = slug(id);
+      if (key) requisitosItems.add(key);
+    }
+  }
+  if (Object.keys(clases).some(id => ["bard", "cleric", "druid", "paladin", "ranger", "sorcerer", "warlock", "wizard", "artificer"].includes(id))) {
+    requisitosItems.add("spellcasting");
+  }
+  if (clases.warlock) requisitosItems.add("pact-magic");
   const raza = items.find(i => i.type === "race");
   const herencias = items.map(i => i.flags?.[MOD]?.pf2e).filter(p => p?.tipo === "herencia");
   const especiesCompatibles = slugsAscendencia({ raza: raza ? { identifier: raza.system?.identifier, name: raza.name, pf2e: raza.flags?.[MOD]?.pf2e?.slug } : null,
     herencias: herencias.map(h => ({ versatil: h.versatil, nombre: h.nombre })), manual: fl.dotesAscendencia, nivel });
   const tomadas = new Set(items.flatMap(i => [i.flags?.[MOD]?.pf2e?.id, i.flags?.[MOD]?.doteOriginal?.id, i.flags?.[MOD]?.doteDnd5e?.id]).filter(Boolean));
   const dotesTomadas = new Set(items.flatMap(i => [i.flags?.[MOD]?.pf2e?.nombre, i.flags?.[MOD]?.doteOriginal?.id, i.flags?.[MOD]?.doteDnd5e?.id, i.flags?.babele?.originalName, i.name]).filter(Boolean).map(s => String(s).toLowerCase().trim()));
-  return { nivel, clases, pericias, herramientas, arte, objetos, car, especiesCompatibles, ascendencias: especiesCompatibles,
+  return { nivel, clases, pericias, herramientas, arte, objetos, car, requisitosItems, especiesCompatibles, ascendencias: especiesCompatibles,
     sinClase: !Object.keys(clases).some(c => c in CLASE_ES), sinEspecieCompatible: !especiesCompatibles.length,
     sinAscendencia: !especiesCompatibles.length, tomadas, dotesTomadas, conocidas, raras };
 }
@@ -428,13 +448,13 @@ async function indiceDotesNativas() {
   return resultado;
 }
 
-/** Las dotes PF2e que aún no tienen aprobación individual no entran en la selección de PJ. */
+/** Indexa las conversiones PF2e y su estado de aprobación individual; las pendientes solo las ve el DM. */
 async function indiceDotesPF2eConRevision() {
   const pack = game.packs.get(`world.${PACKS.dotes.name}`);
   if (!pack) return [];
   const cache = CACHE.dotesPF2eConRevision;
   if (cache?.pack === pack && cache.hora > Date.now() - 5 * 60e3) return cache.lista;
-  const idx = await pack.getIndex({ fields: [`flags.${MOD}.pf2e`, "system.requirements", "system.description.value"] });
+  const idx = await pack.getIndex({ fields: [`flags.${MOD}.pf2e`, "system.requirements"] });
   const listaDotes = [];
   for (const entry of lista(idx)) {
     const meta = entry.flags?.[MOD]?.pf2e ?? {};
@@ -454,7 +474,7 @@ async function indiceDotesPF2eConRevision() {
     };
     listaDotes.push({
       _id: entry._id, name: entry.name, img: entry.img,
-      req: entry.system?.requirements ?? "", descripcion: entry.system?.description?.value ?? "",
+      req: entry.system?.requirements ?? "", descripcion: "",
       item: null, f, origen: "pf2e", packCollection: pack.collection
     });
   }
