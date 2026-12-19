@@ -131,7 +131,7 @@ for(const t of D.tecnicas){
   reparaciones.push(`${t.id}: división real de energía y límite conjunto de acciones`);
  }
 }
-D.shinobi={version:1,nuevas:definiciones.length,base:401,estudio:'Enciclopedia_de_Jutsus_Naruto_y_Shippuden_Ilustrada.pdf',paginas:47,reparaciones:[...new Set([...(D.shinobi?.reparaciones??[]),...reparaciones])]};
+D.shinobi={version:1,nuevas:definiciones.length,base:401,clanes:CLANES_NARUTO.length,arbolesHiden:ARBOLES_HIDEN.length,tecnicasClan:TECNICAS_CLAN.length,facultadesPersonales:FACULTADES_PERSONALES.length,estudio:'Enciclopedia_de_Jutsus_Naruto_y_Shippuden_Ilustrada.pdf',paginas:47,reparaciones:[...new Set([...(D.shinobi?.reparaciones??[]),...reparaciones])]};
 D.version=Math.max(7,Number(D.version)||0);
 const errores=validateCatalog(D);if(errores.length)throw Error(errores.join('\n'));writeCatalog(D);
 const historicas=D.tecnicas.filter(t=>!t.divina);
