@@ -1,0 +1,103 @@
+# Catálogo unificado de dotes y progresión personal
+
+## Objetivo
+
+La progresión opcional de Ecos representa los talentos que distinguen a una persona de otra. No debe limitar al jugador a una sola familia de dotes: cada hito de progresión abre una elección entre las familias compatibles con su personaje.
+
+Esta regla es propia de la campaña y no forma parte de la progresión estándar de D&D 5e.
+
+## Hitos de elección
+
+Se conservan los catorce niveles definidos por la campaña:
+
+| Nivel de personaje | Elección |
+|---:|---|
+| 2 | Dote a elegir |
+| 3 | Dote a elegir |
+| 5 | Dote a elegir |
+| 6 | Dote a elegir |
+| 7 | Dote a elegir |
+| 9 | Dote a elegir |
+| 10 | Dote a elegir |
+| 11 | Dote a elegir |
+| 13 | Dote a elegir |
+| 14 | Dote a elegir |
+| 15 | Dote a elegir |
+| 17 | Dote a elegir |
+| 18 | Dote a elegir |
+| 20 | Dote a elegir |
+
+Los identificadores de los huecos siguen siendo los niveles, por lo que los personajes que ya tienen elecciones guardadas mantienen su asignación. El hueco de linaje de nivel 1 continúa siendo independiente y solo aparece cuando la ficha o el DM lo habilitan.
+
+## Familias que compiten en cada hito
+
+Todos los hitos normales admiten estas familias. El selector conserva un filtro por familia, pero deja de imponer una categoría obligatoria al nivel.
+
+- **Origen:** opciones de nivel 1, principalmente de D&D 2024.
+- **General:** dotes generales y talentos universales.
+- **Clase y combate:** opciones que requieren una característica de clase o un estilo de combate.
+- **Habilidad:** especialización, entrenamiento, pericia y talentos ligados a competencias.
+- **Especie y linaje:** opciones de ascendencia que deben coincidir con la especie o linaje del personaje.
+
+La categoría no elimina los requisitos originales. Una dote de clase sigue exigiendo la característica o clase correspondiente; una dote de especie no se ofrece como compatible con cualquier ascendencia.
+
+## Fuentes del catálogo
+
+### D&D 5e oficial
+
+El selector lee los documentos directamente de los compendios D&D5e instalados en el mundo de Foundry:
+
+- `dnd5e.items`: dotes del catálogo SRD heredado de 2014.
+- `dnd5e.feats24`: familias de dotes de 2024.
+- Otros compendios instalados cuyo identificador o etiqueta los declare expresamente como `Feats` o `Dotes` del sistema D&D5e.
+
+Los documentos originales no se duplican ni se reescriben dentro del repositorio. Se conservan su descripción, imagen y fuente en el compendio de origen. Se deduplican copias repetidas de una misma dote y edición, pero se mantienen separadas las versiones 2014 y 2024 cuando son reglas diferentes. No se importan compendios de rasgos de clase, raza, trasfondo o monstruos como si fueran dotes de elección.
+
+El catálogo solo puede mostrar las fuentes que estén instaladas y disponibles en ese mundo. No descarga ni añade automáticamente libros que no estén presentes.
+
+### Dotes propias de Ecos
+
+Las 88 dotes originales del catálogo `data/dotes-dnd5e-originales.json` se mantienen como opciones de pleno derecho. No se reemplazan por el catálogo oficial; compiten con él en los mismos hitos y conservan sus requisitos, nivel y reglas propias.
+
+### Conversiones PF2e → D&D 5e
+
+El conversor mantiene las conversiones en el compendio local de Foundry y las marca, de origen, como pendientes de revisión individual. La automatización de un efecto no equivale a una aprobación de equilibrio.
+
+En la pestaña de dotes, el DM puede activar **Mostrar conversiones PF2e pendientes para revisar**, abrir cada ficha y leer su adaptación antes de registrar la aprobación individual. El botón de aprobación escribe:
+
+- `revisionIndividual: "aprobada"`
+- `compatibilidadDnd: "verificada"`
+- responsable y fecha de revisión en los metadatos de adaptación.
+
+Solo las conversiones con ambas marcas aprobadas entran en las elecciones de los jugadores. La aprobación es individual, nunca por lote. Si el conversor vuelve a generar una dote, sus marcas vuelven al estado pendiente y se requiere revisar la nueva versión.
+
+## Nivelación y requisitos
+
+- Ninguna dote puede tomarse antes de su nivel mínimo.
+- Las dotes de Origen de 2024 comienzan en nivel 1.
+- Las dotes generales de 2024 respetan su requisito de nivel 4.
+- Los Dones Épicos de 2024 respetan su requisito de nivel 19; por eso solo están disponibles en el último tramo de la progresión.
+- Las dotes heredadas de 2014 sin un nivel explícito usan nivel 4 como umbral inicial de campaña, acorde a su adquisición habitual mediante Mejora de característica.
+- Las dotes con prerrequisitos de característica, competencia, pericia, clase o dote anterior deben cumplirlos. Cuando el módulo no puede validar un prerrequisito complejo, la ficha queda pendiente de confirmación del DM; no se trata como cumplido.
+- Las opciones poco comunes o raras conservan el control del DM.
+- Las dotes repetibles solo pueden volver a escogerse cuando su propia regla lo permite.
+
+La selección automática y la aprobación del DM son controles distintos: el DM puede revisar una excepción, pero una dote no se vuelve elegible para un jugador por el mero hecho de que el módulo haya podido leer su documento.
+
+## Comprobaciones de equilibrio para conversiones PF2e
+
+Antes de aprobar una conversión, el DM debe comprobar individualmente:
+
+1. **Nivel y potencia:** comparar el beneficio total con dotes de D&D que se obtengan en el mismo tramo.
+2. **Economía de acciones:** traducir acciones y reacciones de PF2e a acciones, acciones adicionales y reacciones de D&D sin conservar ventajas de la economía original.
+3. **Recursos y frecuencia:** ajustar usos, descansos, costes, límites por turno y consumos a la economía de D&D.
+4. **Duración, alcance y objetivos:** verificar concentración, distancias, número de criaturas, condiciones y límites temporales.
+5. **Tiradas y progresión:** sustituir grados de éxito, bonificadores tipados y escalados de PF2e por salvaciones, competencias y escalados válidos en D&D.
+6. **Interacciones:** revisar acumulación con clase, subclase, conjuros, objetos, otras dotes y reglas de la campaña.
+7. **Automatización:** comprobar que el efecto implementado en Foundry coincide exactamente con el texto aprobado; los efectos manuales deben quedar claramente identificados.
+
+## Criterio de publicación
+
+Una opción se considera lista para jugadores cuando tiene nivel, familia, requisitos, texto D&D, efectos, costes, límites y pruebas revisados. Una conversión automática, parcial o manual puede seguir siendo útil para el DM, pero no se incorpora a la selección de jugadores hasta que pase la revisión individual.
+
+Esta política evita declarar como convertidas y equilibradas miles de entradas solo porque el conversor pudo importarlas.
