@@ -546,91 +546,323 @@ Una escuela de invocación inversa conserva sus enseñanzas mediante cuadernos d
 
 Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
 
-## Contrato: sapo · Tradiciones
+## Contrato natural de Sapo · Tradiciones
 
 Estado: propuesta.
 
-Una escuela de contrato: sapo conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+Una escuela de contrato natural de sapo conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
 
 Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
 
-## Contrato: serpiente · Tradiciones
+## Contrato natural de Serpiente · Tradiciones
 
 Estado: propuesta.
 
-Una escuela de contrato: serpiente conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+Una escuela de contrato natural de serpiente conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
 
 Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
 
-## Contrato: babosa · Tradiciones
+## Contrato natural de Babosa · Tradiciones
 
 Estado: propuesta.
 
-Una escuela de contrato: babosa conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+Una escuela de contrato natural de babosa conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
 
 Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
 
-## Contrato: perro · Tradiciones
+## Contrato natural de Perro · Tradiciones
 
 Estado: propuesta.
 
-Una escuela de contrato: perro conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+Una escuela de contrato natural de perro conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
 
 Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
 
-## Contrato: mono · Tradiciones
+## Contrato natural de Lobo · Tradiciones
 
 Estado: propuesta.
 
-Una escuela de contrato: mono conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+Una escuela de contrato natural de lobo conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
 
 Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
 
-## Contrato: halcon · Tradiciones
+## Contrato natural de Zorro · Tradiciones
 
 Estado: propuesta.
 
-Una escuela de contrato: halcon conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+Una escuela de contrato natural de zorro conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
 
 Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
 
-## Contrato: tortuga · Tradiciones
+## Contrato natural de Cuervo · Tradiciones
 
 Estado: propuesta.
 
-Una escuela de contrato: tortuga conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+Una escuela de contrato natural de cuervo conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
 
 Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
 
-## Contrato: comadreja · Tradiciones
+## Contrato natural de Halcón · Tradiciones
 
 Estado: propuesta.
 
-Una escuela de contrato: comadreja conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+Una escuela de contrato natural de halcón conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
 
 Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
 
-## Contrato: salamandra · Tradiciones
+## Contrato natural de Búho · Tradiciones
 
 Estado: propuesta.
 
-Una escuela de contrato: salamandra conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+Una escuela de contrato natural de búho conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
 
 Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
 
-## Contrato: almeja · Tradiciones
+## Contrato natural de Mono · Tradiciones
 
 Estado: propuesta.
 
-Una escuela de contrato: almeja conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+Una escuela de contrato natural de mono conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
 
 Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
 
-## Contrato: abeja · Tradiciones
+## Contrato natural de Tortuga · Tradiciones
 
 Estado: propuesta.
 
-Una escuela de contrato: abeja conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+Una escuela de contrato natural de tortuga conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Contrato natural de Oso · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de contrato natural de oso conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Contrato natural de Ciervo · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de contrato natural de ciervo conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Contrato natural de Comadreja · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de contrato natural de comadreja conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Contrato natural de Salamandra · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de contrato natural de salamandra conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Contrato natural de Almeja · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de contrato natural de almeja conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Contrato natural de Abeja · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de contrato natural de abeja conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Contrato natural de Araña · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de contrato natural de araña conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Contrato natural de Murciélago · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de contrato natural de murciélago conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Contrato natural de Mantis · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de contrato natural de mantis conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Contrato natural de Mariposa · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de contrato natural de mariposa conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Contrato natural de Grulla · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de contrato natural de grulla conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Contrato natural de Garza · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de contrato natural de garza conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Contrato natural de Nutria · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de contrato natural de nutria conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Contrato natural de Castor · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de contrato natural de castor conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Contrato natural de Topo · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de contrato natural de topo conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Contrato natural de León · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de contrato natural de león conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Contrato natural de Tigre · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de contrato natural de tigre conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Contrato natural de Pantera · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de contrato natural de pantera conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Contrato natural de Tiburón · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de contrato natural de tiburón conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Contrato natural de Pulpo · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de contrato natural de pulpo conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Contrato natural de Carpa · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de contrato natural de carpa conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Contrato natural de Cocodrilo · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de contrato natural de cocodrilo conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Contrato natural de Rinoceronte · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de contrato natural de rinoceronte conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Contrato natural de Elefante · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de contrato natural de elefante conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Contrato natural de Cabra · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de contrato natural de cabra conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Contrato natural de Caballo · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de contrato natural de caballo conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Contrato natural de Escorpión · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de contrato natural de escorpión conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Contrato natural de Hormiga · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de contrato natural de hormiga conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Contrato natural de Libélula · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de contrato natural de libélula conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
 
 Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
 
