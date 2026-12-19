@@ -108,6 +108,18 @@ test('cada hito universal admite todas las familias y mantiene requisitos de cla
   assert.equal(D.evaluarHerencia({ id: 'n', nombre: 'Nephilim', versatil: true }, { ...ctx, ascendencias: nephilim }).ok, true);
 });
 
+test('los requisitos oficiales de características se comprueban contra los rasgos de la hoja', () => {
+  const sin = D.revisarRequisitos({ items: ['fighting-style'] }, { requisitosItems: new Set() });
+  assert.match(sin.faltan[0], /fighting style/);
+  const con = D.revisarRequisitos({ items: ['fighting-style'] }, { requisitosItems: new Set(['fighting-style']) });
+  assert.deepEqual(con.faltan, []);
+  const alternativa = D.revisarRequisitos(
+    { itemsAlternativas: [['spellcasting', 'pact-magic']] },
+    { requisitosItems: new Set(['pact-magic']) }
+  );
+  assert.deepEqual(alternativa.faltan, []);
+});
+
 test('3.53 · el contexto sale de la hoja y los huecos llenos de sus objetos', () => {
   const a = new MockActor(7);
   a.system.skills = { ath: { value: 1 }, ste: { value: 2 } };
@@ -116,7 +128,8 @@ test('3.53 · el contexto sale de la hoja y los huecos llenos de sus objetos', (
   a.items.push({ id: 'c1', type: 'class', name: 'Guerrero', system: { identifier: 'fighter', levels: 5 } },
     { id: 'c2', type: 'class', name: 'Pícaro', system: { identifier: 'rogue', levels: 2 } },
     { id: 'r', type: 'race', name: 'Kóbold', system: { identifier: 'kobold' }, flags: { 'ecos-frontera': { pf2e: { tipo: 'raza', slug: 'kobold' } } } },
-    { id: 'd1', type: 'feat', name: 'Paso ágil', flags: { 'ecos-frontera': { huecoDote: '2', pf2e: { id: 'p1', nombre: 'Nimble Step' } } } });
+    { id: 'd1', type: 'feat', name: 'Paso ágil', flags: { 'ecos-frontera': { huecoDote: '2', pf2e: { id: 'p1', nombre: 'Nimble Step' } } } },
+    { id: 'd2', type: 'feat', name: 'Estilo de combate', system: { identifier: 'fighting-style' } });
   const ctx = D.contextoDe(a);
   assert.equal(ctx.nivel, 7);
   assert.deepEqual(ctx.clases, { fighter: 5, rogue: 2 });
@@ -124,6 +137,7 @@ test('3.53 · el contexto sale de la hoja y los huecos llenos de sus objetos', (
   assert.equal(ctx.car.str, 15);
   assert.deepEqual(ctx.ascendencias, ['kobold']);
   assert.ok(ctx.tomadas.has('p1') && ctx.dotesTomadas.has('nimble step'));
+  assert.ok(ctx.requisitosItems.has('fighting-style'));
   assert.equal(ctx.sinClase, false);
   assert.equal(D.tieneHuecoHerencia(a), true);
   assert.equal(D.itemsPorHueco(a).get('2').id, 'd1');
