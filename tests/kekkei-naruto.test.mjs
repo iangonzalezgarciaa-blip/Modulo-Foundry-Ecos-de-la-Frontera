@@ -67,8 +67,8 @@ test('Mei Terumī tiene dos Kekkei Genkai distintas y las referencias DM las dis
   assert.ok(futton&&yoton);
   assert.notEqual(futton.id,yoton.id);
   assert.notEqual(futton.canon,yoton.canon);
-  assert.match(linaje('kg-futton').referenciaDM,/Mei Terumī \\(Futton/i);
-  assert.match(linaje('kg-yoton').referenciaDM,/Mei Terumī \\(Yōton/i);
+  assert.ok(linaje('kg-futton').referenciaDM.includes('Mei Terumī (Futton'));
+  assert.ok(linaje('kg-yoton').referenciaDM.includes('Mei Terumī (Yōton'));
   assert.doesNotMatch(linaje('kg-futton').referenciaDM,/Yōton/i);
   assert.doesNotMatch(linaje('kg-yoton').referenciaDM,/Futton/i);
 });
@@ -87,7 +87,7 @@ test('registra herencias de clan, Hiden, pseudo-Tōta y Shinjutsu sin mezclarlos
   assert.equal(PSEUDO_KEKKEI_TOTA[0].formal,false);
   assert.deepEqual(PSEUDO_KEKKEI_TOTA[0].componentes,['Lava Release · Yōton','Steel Release · Kōton']);
   assert.equal(SHINJUTSU.length,8);
-  for(const id of ['karma','sukunahikona','daikokuten','omnipotencia','prescience','ten-directions','claw-marks','reflection'])
+  for(const id of ['karma','sukunahikona','daikokuten','omnipotencia','prescience-ten-directions','senrigan','claw-marks','reflection'])
     assert.ok(SHINJUTSU.some(x=>x.id===id),id+' debe figurar como Shinjutsu');
   assert.equal(K.herenciasComplementarias.length,2);
   assert.equal(K.hiden.length,8);
