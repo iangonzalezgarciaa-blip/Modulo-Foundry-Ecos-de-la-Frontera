@@ -197,7 +197,11 @@ export function evaluarDote(f = {}, hueco = null, ctx = {}) {
   if (ctx.tomadas?.has?.(f.id) && !f.repetible) return { ok: false, fuera: true, motivos: ["ya la tienes"], dudas: [] };
   const motivos = [], dudas = [], nivel = Number(f.nivel) || 1;
   if (hueco) {
-    const cats = hueco.cat === "all" ? CATS_HUECO.all : (CATS_HUECO[hueco.cat] ?? []);
+    let cats = hueco.cat === "all" ? CATS_HUECO.all : (CATS_HUECO[hueco.cat] ?? []);
+    // Compatibilidad con huecos antiguos: si la familia especializada no tiene
+    // opciones alcanzables, se habilita el fallback general/habilidad.
+    if (hueco.cat === "class" && ctx.sinClase) cats = ["general", "skill"];
+    if (hueco.cat === "ancestry" && (ctx.sinEspecieCompatible ?? ctx.sinAscendencia)) cats = ["general", "skill"];
     if (!cats.includes(f.categoria)) return { ok: false, fuera: true, motivos: [], dudas: [] };
     if (f.categoria === "class" && (f.clase ?? []).length) {
       const nc = Math.max(0, ...(f.clase ?? []).map(c => Number(ctx.clases?.[c]) || 0));
@@ -235,7 +239,7 @@ export function evaluarDote(f = {}, hueco = null, ctx = {}) {
     if (!cumpleAlternativa) motivos.push("te falta cumplir al menos una alternativa de característica (por ejemplo, Fuerza o Destreza 13)");
   }
   dudas.push(...(f.requisitosNativosPendientes ?? []));
-  return { ok: !motivos.length && !dudas.length, fuera: false, motivos, dudas };
+  return { ok: !motivos.length, fuera: false, motivos, dudas };
 }
 /** Solo una dote sin dudas ni requisitos incumplidos se puede tomar directamente por un jugador. */
 export function puedeTomarDoteComoJugador(evaluacion = {}) {
@@ -862,6 +866,9 @@ export function guiaDotesHTML() {
 <li>Los prerrequisitos que el sistema no puede comprobar quedan señalados para confirmación del DM; no se ignoran en silencio.</li>
 <li>Las opciones poco comunes y raras siguen bajo control del DM. Las dotes repetibles solo se pueden volver a elegir cuando su regla lo permite.</li></ul>
 <h2>Paso a paso</h2><ol><li>Abre tu hoja: pestaña <b>Dotes</b>.</li><li>Toca el hito disponible, filtra por familia o busca por nombre, y lee la ficha completa.</li><li>El botón de elección queda habilitado cuando cumples todos los requisitos automáticos.</li><li>La elección se registra en la hoja y en el chat; puedes deshacerla o retirarla desde la ficha.</li></ol>
+<p>El hueco independiente de <b>Linaje</b> de nivel 1 se conserva para las opciones expresamente habilitadas.</p>
+<p>Las opciones con requisitos que el selector no pueda comprobar muestran <b>Lo confirma el DM</b> y no se pueden tomar directamente por un jugador.</p>
+<p>Para revertir una elección, usa <b>Deshacer</b> en el chat o retira la dote desde su hueco.</p>
 <p><em>Una selección con requisitos complejos o pendientes necesita confirmación del DM.</em></p></section>`;
 }
 
