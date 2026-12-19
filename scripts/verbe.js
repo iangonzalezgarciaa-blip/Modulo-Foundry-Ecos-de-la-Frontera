@@ -5409,6 +5409,13 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
         : ({ pulso: "Se abre con la dote Control fino del Verbe (Mejorar → Dotes).", mirada: "Se abre si despierta un ojo, en la historia.",
           pacto: "Se abre con un pacto que se gana en la historia.", sangre: "Se abre con una herencia de sangre. No tienes manera de saber si la tienes; si es así, la historia lo dirá." }[r.id]
           ?? (e.entrenosDote?.[`rama:${r.id}`] ? "Estás entrenando para abrirla: sigue en «Entrenando»." : `Se abre entrenando (${planApertura.exitos} días buenos, CD ${planApertura.cd}), con una dote o con un maestro. <button type="button" data-action="abrirRama" data-rama="${r.id}" ${trazos(a).libres < PLAN_RAMA.trazos ? "disabled" : ""}>Abrir · ${PLAN_RAMA.trazos} Trazos</button>`));
+      const animalId = r.id === "pacto" ? (e.pactoAnimal?.id ?? (e.tradiciones ?? []).find(id => D.pactosAnimales?.some(x => x.id === id))) : null;
+      const animalVinculado = animalId ? D.pactosAnimales?.find(x => x.id === animalId) : null;
+      const bloqueDespertarAnimal = r.id !== "pacto" ? "" : animalVinculado
+        ? `<div class="ev-pacto-animal"><b>Tu compañero de nacimiento:</b> ${escH(animalVinculado.nombre)} · d100 ${e.pactoAnimal?.d100 ?? "vínculo ya concedido"}<br><span class="ecos-nota">Santuario: ${escH(animalVinculado.santuario)} · Modo Sabio: ${escH(animalVinculado.modo)}. Sus dos enseñanzas figuran en Aprender.</span></div>`
+        : talento >= 15
+          ? `<div class="ev-pacto-animal"><p><b>Despertar animal opcional disponible.</b> Tu Talento Pacto es ${talento}/20. Un d100 elegirá una especie de nacimiento; el vínculo será permanente y la transposición inversa te llevará automáticamente a su santuario.</p><button type="button" data-action="despertarPactoAnimal"><i class="fa-solid fa-paw"></i> Despertar mi Pacto natural · d100</button></div>`
+          : `<p class="ecos-nota">El despertar de nacimiento puede elegirse voluntariamente con Talento Pacto 15/20 o superior (actual: ${talento}/20).</p>`;
       const rec = (c !== null && !principal) ? recargoRama(ordenRama(a, r.id)) : 0;
       const extra = rec ? ` (incluye ${rec} de más por ser tu ${ordenRama(a, r.id) >= 4 ? "quinta" : "tercera"} rama o más)` : "";
       const ahora = abierta
@@ -5422,7 +5429,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
           : (abierta ? `<span class="ecos-nota">Es el rango más alto.</span>` : "");
       return `<section class="ecos-verbe-rama ${abierta ? "" : "cerrada"}">
         <header><b>${r.nombre}</b>${principal ? " <span class='ecos-verbe-pill'>principal</span>" : ""}${e.segunda === r.id ? " <span class='ecos-verbe-pill'>segunda</span>" : ""}
-          <span>Talento <b>${talento}/20</b> · ${ahora}</span>${boton}</header><p class="ecos-nota">${abierta?"El rango abre un límite de aprendizaje; no enseña automáticamente las técnicas. Desde grado 6 también necesitas las dotes de senda indicadas en cada ficha.":""}</p>
+          <span>Talento <b>${talento}/20</b> · ${ahora}</span>${boton}</header>${bloqueDespertarAnimal}<p class="ecos-nota">${abierta?"El rango abre un límite de aprendizaje; no enseña automáticamente las técnicas. Desde grado 6 también necesitas las dotes de senda indicadas en cada ficha.":""}</p>
         <p class="ecos-nota">${abierta || r.id !== "sangre" ? escH(leadDe(r)) : ""} ${abierta ? "" : `<b>${cerradaPor}</b>`}</p>${vePropia && !["sangre", "mirada"].includes(r.id) ? `<p><button type="button" data-action="vistazo" data-rama="${r.id}" data-tooltip="Mira todas las técnicas de la rama, también las de grados que todavía no alcanzas (sin las de familia ni de linaje)"><i class="fa-solid fa-binoculars"></i> Echa un vistazo a niveles superiores</button></p>` : ""}${dones ? `<details class="ev-dones"><summary>Qué dones gano en esta rama</summary><ul class="ecos-verbe-dones">${dones}</ul></details>` : ""}</section>`;
     }).join("");
     const af = [...natsDe(a)].map(n => {
