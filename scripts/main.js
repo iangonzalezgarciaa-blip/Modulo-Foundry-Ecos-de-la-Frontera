@@ -5205,6 +5205,8 @@ Hooks.on("updateActor", (actor, changes, options) => {
   if (foundry.utils.hasProperty(changes, `flags.${MOD}.oficio`)) sincronizarDescuentosLuego();
   if (afectaProcesarActualizacion(changes, options)) {
     procesarActualizacion(actor, changes, options).catch(err => console.error(`${MOD} |`, err));
+  } else {
+    revisarCaracteristicas(actor).catch(err => console.error(`${MOD} | características`, err));
   }
 });
 
