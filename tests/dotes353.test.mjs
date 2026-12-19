@@ -83,29 +83,41 @@ test('3.93 · un requisito no reconocido requiere confirmación del DM y no perm
   assert.equal(D.puedeTomarDoteComoJugador({ ...valida, fuera: true }), false);
 });
 
-test('3.53 · cada hueco filtra por categoría, clase, ascendencia y nivel', () => {
+test('cada hito universal admite todas las familias y mantiene requisitos de clase, especie, nivel y rareza', () => {
   const ctx = { nivel: 6, clases: { fighter: 6 }, ascendencias: ['elf'], tomadas: new Set(['ya']), pericias: {}, car: {} };
+  const universal = { cat: 'all', nivel: 6 };
   const clase = { id: 'a', categoria: 'class', clase: ['fighter'], nivel: 4, req: {} };
-  assert.equal(D.evaluarDote(clase, { cat: 'class', nivel: 6 }, ctx).ok, true);
-  assert.match(D.evaluarDote({ ...clase, nivel: 8 }, { cat: 'class', nivel: 6 }, ctx).motivos[0], /nivel 8/);
-  assert.equal(D.evaluarDote({ ...clase, clase: ['wizard'] }, { cat: 'class', nivel: 6 }, ctx).fuera, true);
-  assert.equal(D.evaluarDote(clase, { cat: 'ancestry', nivel: 5 }, ctx).fuera, true);
-  assert.equal(D.evaluarDote({ id: 'b', categoria: 'ancestry', ascendencia: ['elf'], nivel: 5, req: {} }, { cat: 'ancestry', nivel: 5 }, ctx).ok, true);
-  assert.equal(D.evaluarDote({ id: 'c', categoria: 'ancestry', ascendencia: ['dwarf'], nivel: 1, req: {} }, { cat: 'ancestry', nivel: 5 }, ctx).fuera, true);
-  assert.equal(D.evaluarDote({ id: 'd', categoria: 'skill', nivel: 1, req: {} }, { cat: 'general', nivel: 3 }, ctx).fuera, true);
-  assert.equal(D.evaluarDote({ id: 'ya', categoria: 'skill', nivel: 1, req: {} }, { cat: 'skill', nivel: 7 }, ctx).fuera, true);
-  assert.match(D.evaluarDote({ id: 'e', categoria: 'skill', nivel: 1, rareza: 'rare', req: {} }, { cat: 'skill', nivel: 7 }, ctx).motivos[0], /rara/);
-  assert.equal(D.evaluarDote({ id: 'e', categoria: 'skill', nivel: 1, rareza: 'rare', req: {} }, { cat: 'skill', nivel: 7 }, { ...ctx, raras: true }).ok, true);
-  // Sin clase o especie con dotes de PF2e: el hueco admite generales y de habilidad.
+  assert.equal(D.evaluarDote(clase, universal, ctx).ok, true);
+  assert.match(D.evaluarDote({ ...clase, nivel: 8 }, universal, ctx).motivos[0], /nivel 8/);
+  assert.equal(D.evaluarDote({ ...clase, clase: ['wizard'] }, universal, ctx).fuera, true);
+  const ancestryElf = { id: 'b', categoria: 'ancestry', ascendencia: ['elf'], nivel: 5, req: {} };
+  const ancestryDwarf = { id: 'c', categoria: 'ancestry', ascendencia: ['dwarf'], nivel: 1, req: {} };
+  assert.equal(D.evaluarDote(ancestryElf, { cat: 'all', nivel: 5 }, ctx).ok, true);
+  assert.equal(D.evaluarDote(ancestryDwarf, { cat: 'all', nivel: 5 }, ctx).fuera, true);
+  assert.equal(D.evaluarDote({ id: 'd', categoria: 'skill', nivel: 1, req: {} }, { cat: 'all', nivel: 3 }, ctx).ok, true);
+  assert.equal(D.evaluarDote({ id: 'ya', categoria: 'skill', nivel: 1, req: {} }, universal, ctx).fuera, true);
+  assert.match(D.evaluarDote({ id: 'e', categoria: 'skill', nivel: 1, rareza: 'rare', req: {} }, universal, ctx).motivos[0], /rara/);
+  assert.equal(D.evaluarDote({ id: 'e', categoria: 'skill', nivel: 1, rareza: 'rare', req: {} }, universal, { ...ctx, raras: true }).ok, true);
   assert.equal(D.evaluarDote({ id: 'f', categoria: 'general', nivel: 1, req: {} }, { cat: 'class', nivel: 2 }, { ...ctx, sinClase: true }).ok, true);
   assert.equal(D.evaluarDote({ id: 'g', categoria: 'skill', nivel: 1, req: {} }, { cat: 'ancestry', nivel: 5 }, { ...ctx, sinAscendencia: true }).ok, true);
   assert.equal(D.evaluarHerencia({ id: 'h', nombre: 'Changeling', versatil: true }, ctx).ok, false);
   assert.equal(D.evaluarHerencia({ id: 'h', nombre: 'Changeling', versatil: true }, { ...ctx, ascendencias: ['elf', 'changeling'] }).ok, true);
   assert.equal(D.evaluarHerencia({ id: 'i', ascendencia: 'elf' }, ctx).ok, true);
   assert.equal(D.evaluarHerencia({ id: 'j', ascendencia: 'kobold' }, ctx).fuera, true);
-  // Una herencia versátil no se ofrece a cualquier especie: Nephilim sí queda ligada a Aasimar/Tiefling.
   const nephilim = D.slugsAscendencia({ raza: { identifier: 'tiefling', name: 'Tiefling' } });
   assert.equal(D.evaluarHerencia({ id: 'n', nombre: 'Nephilim', versatil: true }, { ...ctx, ascendencias: nephilim }).ok, true);
+});
+
+test('los requisitos oficiales de características se comprueban contra los rasgos de la hoja', () => {
+  const sin = D.revisarRequisitos({ items: ['fighting-style'] }, { requisitosItems: new Set() });
+  assert.match(sin.faltan[0], /fighting style/);
+  const con = D.revisarRequisitos({ items: ['fighting-style'] }, { requisitosItems: new Set(['fighting-style']) });
+  assert.deepEqual(con.faltan, []);
+  const alternativa = D.revisarRequisitos(
+    { itemsAlternativas: [['spellcasting', 'pact-magic']] },
+    { requisitosItems: new Set(['pact-magic']) }
+  );
+  assert.deepEqual(alternativa.faltan, []);
 });
 
 test('3.53 · el contexto sale de la hoja y los huecos llenos de sus objetos', () => {
@@ -116,7 +128,10 @@ test('3.53 · el contexto sale de la hoja y los huecos llenos de sus objetos', (
   a.items.push({ id: 'c1', type: 'class', name: 'Guerrero', system: { identifier: 'fighter', levels: 5 } },
     { id: 'c2', type: 'class', name: 'Pícaro', system: { identifier: 'rogue', levels: 2 } },
     { id: 'r', type: 'race', name: 'Kóbold', system: { identifier: 'kobold' }, flags: { 'ecos-frontera': { pf2e: { tipo: 'raza', slug: 'kobold' } } } },
-    { id: 'd1', type: 'feat', name: 'Paso ágil', flags: { 'ecos-frontera': { huecoDote: '2', pf2e: { id: 'p1', nombre: 'Nimble Step' } } } });
+    { id: 'd1', type: 'feat', name: 'Paso ágil', flags: { 'ecos-frontera': { huecoDote: '2', pf2e: { id: 'p1', nombre: 'Nimble Step' } } } },
+    { id: 'd2', type: 'feat', name: 'Estilo de combate', system: { identifier: 'fighting-style' } },
+    { id: 'd3', type: 'feat', name: 'Lanzamiento de conjuros', system: { identifier: 'spellcasting' } },
+    { id: 'd4', type: 'feat', name: 'Magia del pacto', system: { identifier: 'pact-magic' } });
   const ctx = D.contextoDe(a);
   assert.equal(ctx.nivel, 7);
   assert.deepEqual(ctx.clases, { fighter: 5, rogue: 2 });
@@ -124,6 +139,11 @@ test('3.53 · el contexto sale de la hoja y los huecos llenos de sus objetos', (
   assert.equal(ctx.car.str, 15);
   assert.deepEqual(ctx.ascendencias, ['kobold']);
   assert.ok(ctx.tomadas.has('p1') && ctx.dotesTomadas.has('nimble step'));
+  assert.ok(ctx.requisitosItems.has('fighting-style'));
+  assert.ok(ctx.requisitosItems.has('spellcasting'));
+  assert.ok(ctx.requisitosItems.has('pact-magic'));
+  const sinRasgoMagia = D.contextoDe({ ...a, items: a.items.filter(item => !['spellcasting', 'pact-magic'].includes(item.system?.identifier)) });
+  assert.equal(sinRasgoMagia.requisitosItems.has('spellcasting'), false, 'una clase no concede lanzamiento de conjuros antes de obtener el rasgo');
   assert.equal(ctx.sinClase, false);
   assert.equal(D.tieneHuecoHerencia(a), true);
   assert.equal(D.itemsPorHueco(a).get('2').id, 'd1');

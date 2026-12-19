@@ -34,22 +34,22 @@ test("Lector de formaciones es una dote D&D sincronizada con nivel y requisitos 
   assert.equal(feat.item.system.requirements, feat.requisitosTexto);
 });
 
-test("Lector de formaciones aparece en huecos de habilidad alcanzables y respeta sus requisitos", () => {
+test("Lector de formaciones está disponible en hitos universales cuando alcanza su nivel y requisitos", () => {
   const contexto = contextoDe(actorBase());
   const hueco = HUECOS_DOTE.find(item => item.nivel === 7);
-  assert.deepEqual(hueco, { nivel: 7, cat: "skill" });
+  assert.deepEqual(hueco, { nivel: 7, cat: "all" });
   assert.ok(huecosDe({ nivel: 7 }).some(item => item.clave === "7" && item.abierto));
   assert.equal(evaluarDote(feat, hueco, contexto).ok, true);
-  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 3 }, contexto).ok, false);
-  assert.equal(evaluarDote(feat, { cat: "general", nivel: 8 }, contexto).fuera, true);
+  assert.equal(evaluarDote(feat, { cat: "all", nivel: 3 }, contexto).ok, false);
+  assert.equal(evaluarDote(feat, { cat: "all", nivel: 8 }, contexto).ok, true);
 
   const sinHistoria = contextoDe(actorBase());
   sinHistoria.pericias.his = 0;
-  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 8 }, sinHistoria).ok, false);
+  assert.equal(evaluarDote(feat, { cat: "all", nivel: 8 }, sinHistoria).ok, false);
 
   const sinInteligencia = contextoDe(actorBase());
   sinInteligencia.car.int = 12;
-  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 8 }, sinInteligencia).ok, false);
+  assert.equal(evaluarDote(feat, { cat: "all", nivel: 8 }, sinInteligencia).ok, false);
 });
 
 test("la resolución táctica permanece narrativa y no concede penalizadores ni revela estadísticas", () => {
