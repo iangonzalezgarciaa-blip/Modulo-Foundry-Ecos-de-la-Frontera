@@ -60,6 +60,7 @@ import { configurarAtaque, configurarSalvacion, despuesAtaque, normalizarHielo,
 import { pasoInicial, progresoHTML, estadoUsoHTML, tarjetaHTML, avisosJugadorHTML, ROLES_RAMA } from "./verbe-ui.js";
 import { FAMILIAS, esFamilia, familiaDeSangre, marcarFamilias, familiaDeTecnica, aPiesTexto, textosAPies, piesAMetros, planEstudio, practicar, naturalezaPorDado,
   reservaPorCon, recuperacionLargaCon, golpeDeTexto, dadosGolpe, armaSirve, diasParaLlenar, gastoVerbe, economiaVerbe, TIEMPOS_EXPLICADOS, agregarReaccionesRango01, auditarTecnicasGrado01 } from "./verbe-327.js";
+import { urlDatosVerbe } from "./verbe-cache.js";
 
 const MOD = "ecos-frontera";
 const F = "verbe";
@@ -182,7 +183,10 @@ async function descifrar(texto) {
 }
 
 async function cargarDatos() {
-  const r = await fetch(`${RUTA}/data/verbe.txt?v=${Date.now()}`, { cache: "no-store" });
+  // El catálogo solo cambia al publicar una versión nueva del módulo. Una URL versionada
+  // permite reutilizar la respuesta HTTP cacheada sin confundirla con la de otra versión.
+  const version = game.modules.get(MOD)?.version ?? "0";
+  const r = await fetch(urlDatosVerbe({ ruta: RUTA, version }));
   return r.ok ? descifrar(await r.text()) : null;
 }
 /** 3.27: familias por nacimiento y todo en pies, antes de guardar la base del catálogo. */
