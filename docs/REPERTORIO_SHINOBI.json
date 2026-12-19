@@ -1,13 +1,13 @@
 {
   "base": 401,
-  "total": 1023,
-  "nuevas": 445,
+  "total": 1032,
+  "nuevas": 454,
   "ramas": [
     {
       "id": "forma",
       "nombre": "Forma",
-      "total": 208,
-      "nuevas": 28
+      "total": 209,
+      "nuevas": 29
     },
     {
       "id": "velo",
@@ -18,8 +18,8 @@
     {
       "id": "cuerpo",
       "nombre": "Cuerpo",
-      "total": 83,
-      "nuevas": 49
+      "total": 87,
+      "nuevas": 53
     },
     {
       "id": "mirada",
@@ -36,8 +36,8 @@
     {
       "id": "pacto",
       "nombre": "Pacto",
-      "total": 69,
-      "nuevas": 33
+      "total": 70,
+      "nuevas": 34
     },
     {
       "id": "pulso",
@@ -66,8 +66,8 @@
     {
       "id": "sangre",
       "nombre": "Sangre",
-      "total": 101,
-      "nuevas": 71
+      "total": 104,
+      "nuevas": 74
     },
     {
       "id": "umbral",
@@ -3210,6 +3210,69 @@
       "pagina": 43,
       "rama": "hilo",
       "grado": 6
+    },
+    {
+      "id": "cuerpo-clan-funato-aliento",
+      "referencia": "Adaptación Nimerios del poder del Dragón Marino",
+      "pagina": 44,
+      "rama": "cuerpo",
+      "grado": 2
+    },
+    {
+      "id": "forma-clan-funato-ola",
+      "referencia": "Adaptación Nimerios del poder del Dragón Marino",
+      "pagina": 44,
+      "rama": "forma",
+      "grado": 5
+    },
+    {
+      "id": "cuerpo-clan-funato-garra",
+      "referencia": "Adaptación Nimerios del poder del Dragón Marino",
+      "pagina": 44,
+      "rama": "cuerpo",
+      "grado": 7
+    },
+    {
+      "id": "cuerpo-clan-tenro-piel-loba",
+      "referencia": "Adaptación Nimerios de Kizuna Drive",
+      "pagina": 44,
+      "rama": "cuerpo",
+      "grado": 2
+    },
+    {
+      "id": "pacto-clan-tenro-manada",
+      "referencia": "Tenrō: formación lupina",
+      "pagina": 44,
+      "rama": "pacto",
+      "grado": 5
+    },
+    {
+      "id": "cuerpo-clan-tenro-mordida",
+      "referencia": "Tenrō: golpe lupino",
+      "pagina": 44,
+      "rama": "cuerpo",
+      "grado": 7
+    },
+    {
+      "id": "sangre-jiongu-mascara-agua",
+      "referencia": "Jiongu: máscara de agua",
+      "pagina": 43,
+      "rama": "sangre",
+      "grado": 5
+    },
+    {
+      "id": "sangre-jiongu-mascara-tierra",
+      "referencia": "Jiongu: máscara de tierra",
+      "pagina": 43,
+      "rama": "sangre",
+      "grado": 5
+    },
+    {
+      "id": "sangre-jiongu-extraer-corazon",
+      "referencia": "Jiongu: extracción ritual",
+      "pagina": 43,
+      "rama": "sangre",
+      "grado": 8
     }
   ]
 }

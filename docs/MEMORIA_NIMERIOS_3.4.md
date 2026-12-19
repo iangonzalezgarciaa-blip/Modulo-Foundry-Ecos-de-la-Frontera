@@ -690,6 +690,22 @@ Una escuela de guardián encarnado conserva sus enseñanzas mediante cuadernos d
 
 Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
 
+## Poder del Dragón Marino · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de poder del dragón marino conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Transformación de la Manada · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de transformación de la manada conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
 ## Voto de Deuda Vital · Tradiciones
 
 Estado: propuesta.
