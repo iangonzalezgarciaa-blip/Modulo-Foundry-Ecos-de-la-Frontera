@@ -84,18 +84,20 @@ Cada técnica conserva coste de Verbe por grado, Trazos de aprendizaje, tipo de 
 
 ## Facultades personales y técnicas excepcionales
 
-| Persona | Clasificación en Nimerios | Adaptación de acceso |
-|---|---|---|
-| Hidan | Culto y voto de deuda vital | Tradición DM \`voto-de-moneta\`; el ritual no da inmortalidad por sí solo. La inmortalidad es un rasgo individual que el DM debe conceder y limitar. |
-| Kakuzu | Kinjutsu de Takigakure · Jiongu | Tradición DM \`jiongu-kinjutsu\`; fibras, máscaras de corazón y sincronía. El DM lleva el registro de corazones existentes, naturalezas, pérdidas y reposición. |
-| Deidara | Kinjutsu y arte explosivo robado de Iwa | Tradición \`arcilla\`; C1, C2, C3, C4 y C0 ya existentes se enlazan sin convertirlo en Bakuton. |
-| Sasori | Marionetismo y experimentación | Tradición \`marioneta\`; marionetas múltiples, humanas y cuerpo artificial. El material y núcleo se conceden por historia. |
-| Konan | Arte del papel | Tradición \`papel\`; papel, réplica y trampa existentes más una adaptación de lluvia cortante. No es sangre hereditaria. |
-| Orochimaru | Kinjutsu, laboratorio y transferencia corporal | Tradición DM \`laboratorio-serpiente\`; transferencia y muda con recipiente, oposición, tiempo y consecuencias. |
-| Kabuto | Medicina y modificación experimental | Tradición \`medicina-avanzada\`; sus injertos no prueban un clan Kabuto. |
-| Jiraiya | Pacto y maestría sabia de sapos | Tradición/pacto \`sabio-sapo\`; no es herencia familiar. |
-| Minato | Técnica espacio-temporal | Árbol Umbral y marcas; requiere marcas preparadas y destinos válidos, no sangre Namikaze. |
-| Might Duy, Guy y Rock Lee | Disciplina marcial | Ocho Cerrojos, entrenamiento y riesgo corporal; no existe una Genkai Lee. |
+Los siguientes nombres de consulta pertenecen a Nimerios. Las referencias a los personajes y técnicas de origen se conservan solo en el compendio del DM. Estas facultades no crean clanes ni sangre hereditaria.
+
+| Facultad de Nimerios | Referencia de procedencia (solo DM) | Clasificación | Adaptación de acceso |
+|---|---|---|---|
+| Voto de la Deuda Carmesí | Hidan · culto de Jashin | Culto y voto de deuda vital | Tradición DM \`voto-de-moneta\`; el ritual no da inmortalidad por sí solo. La inmortalidad es un rasgo individual que el DM debe conceder y limitar. |
+| Costura de los Cinco Corazones | Kakuzu · Jiongu de Takigakure | Kinjutsu de Takigakure | Tradición DM \`jiongu-kinjutsu\`; fibras, cinco corazones, máscaras elementales, extracción y sincronía. El DM registra cada corazón, dueño, naturaleza, estado, pérdida y reposición. |
+| Escultura de Arcilla Forjada | Deidara · arcilla explosiva de Iwagakure | Kinjutsu y arte explosivo robado de Iwa | Tradición \`arcilla\`; C1, C2, C3, C4 y C0 ya existentes se enlazan sin convertirlo en Bakuton. |
+| Arsenal de Marionetas de Hilo | Sasori · marionetas humanas | Marionetismo y experimentación | Tradición \`marioneta\`; marionetas múltiples, humanas y cuerpo artificial. El material, venenos y núcleo se conceden por historia. |
+| Danza de las Hojas Blancas | Konan · Shikigami no Mai | Arte del papel | Tradición \`papel\`; papel, réplica y trampa existentes más una adaptación de lluvia cortante. No es sangre hereditaria. |
+| Muda de la Serpiente Blanca | Orochimaru · Fushi Tensei | Kinjutsu, laboratorio y transferencia corporal | Tradición DM \`laboratorio-serpiente\`; transferencia y muda con recipiente, oposición, tiempo y consecuencias. |
+| Sutura de la Serpiente | Kabuto · medicina, injertos y modo sabio de serpiente | Medicina y modificación experimental | Tradición \`medicina-avanzada\`; enlaza el desorden nervioso y el Modo Sabio de serpiente. Sus injertos no prueban un clan Kabuto. |
+| Maestría del Sapo Ancestral | Jiraiya · invocación y Senjutsu de sapos | Pacto y maestría sabia de sapos | Tradición/pacto \`sabio-sapo\`; enlaza invocaciones de sapo, estómago del sapo, Kata, golpe y Modo Sabio. No es herencia familiar. |
+| Fórmula del Umbral Relámpago | Minato · Hiraishin no Jutsu | Técnica espacio-temporal | Enlaza fórmula, marca, salto y alcance extendido; requiere marcas preparadas y destinos válidos, no sangre Namikaze. |
+| Disciplina de los Ocho Cerrojos | Might Duy · Might Guy · Rock Lee · Hachimon | Disciplina marcial | Enlaza los lotos y las formas superiores de taijutsu. El coste corporal y el riesgo no se convierten en una Genkai Lee. |
 
 ## No se convierten en un árbol de clan
 
