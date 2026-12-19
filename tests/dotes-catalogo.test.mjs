@@ -1,0 +1,87 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { esPackCandidatoDotes, metadataFeatNativo, claveDedupeFeat } from "../scripts/dotes-catalogo.js";
+
+test("detecta compendios de dotes D&D y excluye rasgos de clase o monstruo", () => {
+  assert.equal(esPackCandidatoDotes({
+    collection: "dnd5e.feats24",
+    metadata: { system: "dnd5e", label: "Feats", type: "Item" }
+  }), true);
+  assert.equal(esPackCandidatoDotes({
+    collection: "world.dotes-suplementarias",
+    metadata: { system: "dnd5e", label: "Dotes de campaña", type: "Item" }
+  }), true);
+  assert.equal(esPackCandidatoDotes({
+    collection: "dnd5e.classfeatures",
+    metadata: { system: "dnd5e", label: "Class & Subclass Features", flags: { dnd5e: { types: ["feat"] } } }
+  }), false);
+  assert.equal(esPackCandidatoDotes({
+    collection: "dnd5e.spells24",
+    metadata: { system: "dnd5e", label: "Spells", flags: { dnd5e: { types: ["spell"] } } }
+  }), false);
+});
+
+test("normaliza una dote general de 2024 con nivel, atributos alternativos y repetibilidad", () => {
+  const f = metadataFeatNativo({
+    _id: "grappler",
+    name: "Grappler",
+    type: "feat",
+    system: {
+      type: { value: "feat", subtype: "general" },
+      prerequisites: { level: 4, repeatable: true },
+      requirements: "",
+      source: { rules: "2024", book: "Player's Handbook" },
+      description: { value: "<p>General Feat (Prerequisite: Level 4+, Strength or Dexterity 13+)</p>" }
+    }
+  }, { collection: "dnd5e.feats24", label: "Feats" });
+
+  assert.equal(f.nombre, "Grappler");
+  assert.equal(f.categoria, "general");
+  assert.equal(f.nivel, 4);
+  assert.deepEqual(f.req.carAlternativas, [{ str: 13 }, { dex: 13 }]);
+  assert.equal(f.repetible, true);
+  assert.deepEqual(f.requisitosNativosPendientes, []);
+  assert.equal(f.fuenteDnd.reglas, "2024");
+});
+
+test("los feats generales de reglas 2014 se abren desde nivel 4 si no indican otro nivel", () => {
+  const f = metadataFeatNativo({
+    _id: "athlete-old",
+    name: "Athlete",
+    type: "feat",
+    system: {
+      type: { value: "feat", subtype: "" },
+      prerequisites: {},
+      requirements: "Strength 13 or higher",
+      source: { rules: "2014", book: "Player's Handbook (2014)" },
+      description: { value: "<p>You have undergone extensive physical training.</p>" }
+    }
+  }, { collection: "module.dnd-content.feats", label: "Player's Handbook feats" });
+
+  assert.equal(f.nivel, 4);
+  assert.deepEqual(f.req.car, { str: 13 });
+  assert.deepEqual(f.requisitosNativosPendientes, []);
+  assert.equal(f.fuenteDnd.reglas, "2014");
+});
+
+test("los requisitos que el selector no puede validar exigen confirmación del DM", () => {
+  const f = metadataFeatNativo({
+    _id: "eldritch-adept",
+    name: "Eldritch Adept",
+    type: "feat",
+    system: {
+      type: { value: "feat", subtype: "" },
+      prerequisites: {},
+      requirements: "Spellcasting or Pact Magic feature",
+      source: { rules: "2014", book: "Tasha's Cauldron of Everything" },
+      description: { value: "<p>You have studied occult lore.</p>" }
+    }
+  }, { collection: "module.tashas.feats", label: "Tasha's Feats" });
+
+  assert.ok(f.requisitosNativosPendientes.some(x => /Spellcasting or Pact Magic/.test(x)));
+});
+
+test("la deduplicación conserva ediciones distintas y elimina la copia duplicada de la misma edición", () => {
+  assert.equal(claveDedupeFeat("Alert", "Player's Handbook", "2024"), claveDedupeFeat("Alert", "Feats SRD", "2024"));
+  assert.notEqual(claveDedupeFeat("Alert", "Player's Handbook", "2024"), claveDedupeFeat("Alert", "Player's Handbook (2014)", "2014"));
+});
