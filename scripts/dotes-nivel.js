@@ -241,6 +241,7 @@ export function evaluarDote(f = {}, hueco = null, ctx = {}) {
   }
   const r = revisarRequisitos(f.req, ctx);
   motivos.push(...r.faltan.map(x => `te falta ${x}`));
+  dudas.push(...r.dudas);
   if (f.req?.carAlternativas?.length) {
     const cumpleAlternativa = f.req.carAlternativas.some(opcion =>
       Object.entries(opcion).every(([caracteristica, valor]) => Number(ctx.car?.[caracteristica] ?? 10) >= Number(valor))
