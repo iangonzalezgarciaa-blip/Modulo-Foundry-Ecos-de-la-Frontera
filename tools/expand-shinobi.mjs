@@ -10,6 +10,7 @@ import senju from './shinobi/senju.mjs';
 import { registrarKekkeiNaruto, vincularTecnicasKekkei, TECS_KEKKEI } from './shinobi/kekkei.mjs';
 import { asegurarHerenciaSenju } from '../scripts/linajes-shinobi.js';
 import { construirShinobi } from './build-shinobi.mjs';
+import { ANIMALES_PACTO, TECNICAS_PACTO_ANIMAL } from './shinobi/pacto-animals.mjs';
 import { readCatalog,writeCatalog,validateCatalog } from './catalog.mjs';
 const D=readCatalog(), reparaciones=[];
 const aperturasDuplicadas=["kg-sharingan-abrir","kg-byakugan-abrir"];
@@ -22,11 +23,24 @@ nuevoRama('umbral','Umbral','vum','verbe','Espacio-tiempo: marcas, traslado e in
 nuevoRama('vasija','Vasija','vva','verbe','Técnicas del huésped de una bestia. El DM concede entidad y vínculo; las transformaciones comparten tu vida, reserva y acciones.');
 D.combos.tormenta.de=['agua','rayo'];
 D.combos.madera={nombre:'Madera',de:['agua','tierra']};
-D.tradicionesShinobi=[
- ['rayo-negro','Rayo negro'],['cuervo','Cuervos del contrato','Cuervos del contrato'],['sombra','Atadura de sombra'],['mente','Cambio de mente'],['expansion','Expansión corporal'],['enjambre','Colonia de insectos','Enjambre simbiótico'],['colmillo','Manada de colmillos','Manada de colmillos'],['marioneta','Marionetismo'],['tinta','Tinta viva'],['papel','Arte del papel'],['arcilla','Escultura explosiva'],['sonido','Genjutsu sonoro'],['arena','Control de arena'],['magnetismo','Magnetismo'],['sellado','Fórmulas de sellado'],['barrera','Formaciones de barrera'],['medicina-avanzada','Medicina avanzada'],['alma','Artes del alma'],['sensor','Sensor especializado'],['sabio-sapo','Maestría sabia de los sapos','Sapos sabios'],['sabio-serpiente','Maestría sabia de las serpientes','Serpientes sabias'],['invocacion-inversa','Invocación inversa','Contrato de retorno'],
- ...['sapo','serpiente','babosa','perro','mono','halcon','tortuga','comadreja','salamandra','almeja','abeja'].map(id=>[id,`Contrato: ${id}`,`Contrato de ${id}`])
+const tradicionesBase=[
+ ['rayo-negro','Rayo negro'],['cuervo','Cuervos del contrato','Cuervos del contrato'],['sombra','Atadura de sombra'],['mente','Cambio de mente'],['expansion','Expansión corporal'],['enjambre','Colonia de insectos','Enjambre simbiótico'],['colmillo','Manada de colmillos','Manada de colmillos'],['marioneta','Marionetismo'],['tinta','Tinta viva'],['papel','Arte del papel'],['arcilla','Escultura explosiva'],['sonido','Genjutsu sonoro'],['arena','Control de arena'],['magnetismo','Magnetismo'],['sellado','Fórmulas de sellado'],['barrera','Formaciones de barrera'],['medicina-avanzada','Medicina avanzada'],['alma','Artes del alma'],['sensor','Sensor especializado'],['sabio-sapo','Maestría sabia de los sapos','Sapos sabios'],['sabio-serpiente','Maestría sabia de las serpientes','Serpientes sabias'],['invocacion-inversa','Invocación inversa','Contrato de retorno']
 ].map(([id,nombre,pacto])=>({id,nombre,...(pacto?{pacto}:{})}));
-for(const t of D.tradicionesShinobi)if(t.pacto&&!D.pactos.some(p=>p.linaje===t.pacto))D.pactos.push({linaje:t.pacto,tamano:"Variable",mov:"Según técnica",dano:"Según técnica",rasgo:"Contrato o simbiosis de historia. Una formación comparte acciones y no crea reservas."});
+const tradicionesAnimales=ANIMALES_PACTO.map(a=>({
+ id:a.id,nombre:a.tradicionNombre,pacto:a.pacto,animal:true,
+ descripcion:a.tradicionTexto
+}));
+D.tradicionesShinobi=[...tradicionesBase,...tradicionesAnimales];
+D.pactosAnimales=ANIMALES_PACTO.map(a=>({
+ id:a.id,nombre:a.nombre,desde:a.desde,hasta:a.hasta,
+ habitat:a.habitat,santuario:a.santuario,modo:a.modo,modoId:a.modoId,
+ doctrina:a.doctrina,arte:a.arte,arteTexto:a.arteTexto,
+ modoTecnicaId:a.modoTecnicaId,tecnicaId:a.tecnicaId
+}));
+for(const t of D.tradicionesShinobi)if(t.pacto&&!D.pactos.some(p=>p.linaje===t.pacto))D.pactos.push({
+ linaje:t.pacto,tamano:"Variable",mov:"Según técnica",dano:"Según técnica",
+ rasgo:t.animal?"Contrato natural de nacimiento. Una sola especie queda vinculada; su Modo Sabio y enseñanza son propios.":"Contrato o simbiosis de historia. Una formación comparte acciones y no crea reservas."
+});
 const hitos=[...new Set([...arts,...crafts,...eyesBlood,...thresholds,...addenda,...elements,...TECS_KEKKEI].map(t=>t.acceso?.hito).filter(Boolean))];
 D.hitosShinobi=hitos.map(id=>({id,nombre:id.replaceAll('-',' '),abreSangre:['corazones-vinculados','ritual-jashin','transferencia-corporal','cuerpo-esporas','division-corporal','meteorito','organismo-acuatico'].includes(id)}));
 D.bestiasShinobi=[['shukaku','Shukaku · una cola'],['matatabi','Matatabi · dos colas'],['isobu','Isobu · tres colas'],['son-goku','Son Gokū · cuatro colas'],['kokuo','Kokuō · cinco colas'],['saiken','Saiken · seis colas'],['chomei','Chōmei · siete colas'],['gyuki','Gyūki · ocho colas'],['kurama','Kurama · nueve colas'],['juubi','Jūbi · receptáculo mayor'],['sora','Pseudohuésped residual (anime)']].map(([id,nombre])=>({id,nombre}));
@@ -47,7 +61,7 @@ if(D.cerrojos.length===7){D.cerrojos[6]={n:7,nombre:'La conmoción',grado:9,da:'
 for(const r of D.ramas)for(const k of ['lead','jugador'])if(r[k])r[k]=r[k].replaceAll('Siete Cerrojos','Ocho Cerrojos');
 const artefactos = {samehada:'Samehada',kubikiribocho:'Kubikiribōchō',hiramekarei:'Hiramekarei',kiba:'Kiba',shibuki:'Shibuki',nuibari:'Nuibari',kabutowari:'Kabutowari',kusanagi:'Kusanagi',gunbai:'Gunbai',bashosen:'Bashōsen',totsuka:'Espada de Totsuka',yata:'Espejo de Yata',benihisago:'Benihisago',kokinjo:'Kōkinjō',shichiseiken:'Shichiseiken',kohaku:'Kohaku no Jōhei','marioneta-kazekage':'Marioneta del Tercer Kazekage'};
 D.artefactosShinobi=Object.entries(artefactos).map(([id,nombre])=>({id,nombre,texto:'Artefacto excepcional del estudio, pp. 24, 32–33. Su adquisición, voluntad y conservación pertenecen a la historia. Sus acciones especiales exigen aprender las técnicas de la reliquia y pagar sus costes.'}));
-const definiciones=[...arts,...crafts,...eyesBlood,...thresholds,...addenda,...elements,...senju,...TECS_KEKKEI];
+const definiciones=[...arts,...crafts,...eyesBlood,...thresholds,...addenda,...elements,...senju,...TECS_KEKKEI,...TECNICAS_PACTO_ANIMAL];
 const ids=new Set();for(const s of definiciones){if(ids.has(s.id))throw Error(`Duplicada ${s.id}`);ids.add(s.id);}
 for(const s of definiciones){
  if(s.id==='cuerpo-mariposa')s.modo='mariposa';
