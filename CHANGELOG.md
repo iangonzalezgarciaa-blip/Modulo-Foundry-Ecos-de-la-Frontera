@@ -1,3 +1,6 @@
+## 3.92.93 — 2026-12-19
+
+- Actualización automática de Ecos desde main (f5b63a6): chore(repo): preserve branch tips before cleanup. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.92 — en preparación
 
 - **Escurrirse con agilidad:** nueva dote original D&D 5e de habilidad, nivel 1. Exige competencia en Acrobacias y elimina solo el coste extra de movimiento al apretujarse.
