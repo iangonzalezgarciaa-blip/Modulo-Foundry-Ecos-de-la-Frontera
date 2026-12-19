@@ -88,6 +88,19 @@ ${tabla(["Identidad de Nimerios / etiqueta canónica", "Categoría", "Medio / es
 <h2>Kekkei Tōta</h2>
 ${tabla(["Herencia", "Composición", "Usuarios de referencia", "Requisito"], lista(D.kekkeiNaruto?.touta).map(e => [`<strong>${esc(e.nombre)} (${esc(e.tag)})</strong>`, esc(e.componentes.map(x => x[0].toUpperCase()+x.slice(1)).join(" + ")), esc(e.usuarios.join(", ")), esc(`Hito ${e.hito} y ${e.componentes.length} naturalezas`)]))}
 ${tabla(["Grado de técnica", "Rango del Verbe", "Nivel mínimo"], lista(D.kekkeiNaruto?.rangoPorGrado).map(x => [esc(x.grado), esc(x.rango), esc(x.nivelMin)]))}
+<h2>Herencias de clan complementarias (fuera de Genkai)</h2>
+<p>Son rasgos hereditarios o corporales que no se cuentan como Kekkei Genkai formal. No se convierten automáticamente en nuevas opciones de linaje ni conceden todas las técnicas del clan.</p>
+${tabla(["Herencia / referencia", "Tipo", "Facultades y límites", "Estado"], lista(D.kekkeiNaruto?.herenciasComplementarias).map(e => [`<strong>${esc(e.nombre)}</strong><br><small>${esc(e.clan)}</small>`, esc(e.tipo), esc([e.facultades,e.singularidades,e.separacion].filter(Boolean).join(" ")), esc(e.estado ?? "Referencia complementaria")]))}
+<h2>Pseudo-Kekkei Tōta (no es una Tōta formal)</h2>
+${tabla(["Combinación", "Componentes", "Fuente", "Tratamiento"], lista(D.kekkeiNaruto?.pseudoTota).map(e => [`<strong>${esc(e.nombre)}</strong>`, esc(e.componentes.join(" + ")), esc(e.fuente), esc(e.nota)]))}
+<h2>Kekkei Mōra</h2>
+${tabla(["Facultad", "Usuario / origen", "Medio"], lista(D.kekkeiNaruto?.mora).map(e => [`<strong>${esc(e.nombre)}</strong><br><small>${esc(e.canon)}</small>`, esc(e.usuario), esc(e.medio)]))}
+<h2>Shinjutsu · técnicas divinas de Ōtsutsuki</h2>
+<p>No son Kekkei Genkai ni un árbol de sangre ordinario. Algunas llegan a humanos por Kāma o por la implantación de células de Shibai; eso no las transforma en herencias familiares comunes.</p>
+${tabla(["Facultad", "Usuarios / transmisión", "Medio", "Nota"], lista(D.kekkeiNaruto?.shinjutsu).map(e => [`<strong>${esc(e.nombre)}</strong>`, esc(e.usuarios), esc(e.medio), esc(e.nota)]))}
+<h2>Hiden · enseñanzas secretas de clan</h2>
+<p>El clan las conserva y enseña. La pertenencia familiar puede dar acceso a maestros y tradición, pero no las convierte en una mutación genética ni en una Genkai.</p>
+${tabla(["Tradición", "Clan", "Enlace actual", "Nota"], lista(D.kekkeiNaruto?.hiden).map(e => [`<strong>${esc(e.nombre)}</strong>`, esc(e.clan), esc(e.tradicion ?? "Registro documental; enlace mecánico pendiente"), esc(e.nota)]))}
 <p><strong>Separaciones:</strong> Kekkei Mōra (incluido Rinne Sharingan), Hiden de clan, evoluciones del Sharingan y las capacidades hereditarias relacionadas que no forman parte del inventario estricto no se cuentan como una nueva Kekkei Genkai/Tōta. La hidratación del clan Hōzuki permanece como herencia suplementaria.</p>
 <h2>Pactos</h2>
 ${tabla(["Linaje de criaturas", "Tamaño", "Movimiento", "Daño", "Rasgo"], lista(D.pactos).map(p => [`<strong>${esc(p.linaje)}</strong>`, esc(p.tamano), esc(p.mov), esc(p.dano), esc(p.rasgo)]))}
