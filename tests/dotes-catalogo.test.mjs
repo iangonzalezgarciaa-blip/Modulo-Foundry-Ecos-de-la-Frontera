@@ -72,7 +72,7 @@ test("los feats generales de reglas 2014 se abren desde nivel 4 si no indican ot
   assert.equal(f.fuenteDnd.reglas, "2014");
 });
 
-test("los requisitos que el selector no puede validar exigen confirmación del DM", () => {
+test("Spellcasting or Pact Magic se convierte en un requisito alternativo comprobable", () => {
   const f = metadataFeatNativo({
     _id: "eldritch-adept",
     name: "Eldritch Adept",
@@ -86,7 +86,25 @@ test("los requisitos que el selector no puede validar exigen confirmación del D
     }
   }, { collection: "module.tashas.feats", label: "Tasha's Feats" });
 
-  assert.ok(f.requisitosNativosPendientes.some(x => /Spellcasting or Pact Magic/.test(x)));
+  assert.deepEqual(f.req.itemsAlternativas, [["spellcasting", "pact-magic"]]);
+  assert.deepEqual(f.requisitosNativosPendientes, []);
+});
+
+test("los requisitos verdaderamente desconocidos exigen confirmación del DM y conservan su texto", () => {
+  const f = metadataFeatNativo({
+    _id: "secret-heritage",
+    name: "Secret Heritage",
+    type: "feat",
+    system: {
+      type: { value: "feat", subtype: "" },
+      prerequisites: {},
+      requirements: "A hidden heritage granted by the DM",
+      source: { rules: "2014", book: "Campaign Setting" },
+      description: { value: "<p>You have studied unusual traditions.</p>" }
+    }
+  }, { collection: "module.campaign.feats", label: "Campaign Feats" });
+
+  assert.ok(f.requisitosNativosPendientes.some(x => /hidden heritage granted by the DM/.test(x)));
 });
 
 test("la deduplicación conserva ediciones distintas y elimina la copia duplicada de la misma edición", () => {
