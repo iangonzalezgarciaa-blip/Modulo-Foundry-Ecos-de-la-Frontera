@@ -15,7 +15,7 @@ export const RANGOS_KEKKEI_ECOS = Object.freeze([
 const e=(id,canon,tipo,medio,etiqueta,herencia,extra={})=>({id,canon,tipo,medio,etiqueta,herencia,...extra});
 
 const REFERENCIAS_LINAJE_DM = Object.freeze({
-  "kg-futton":"Mei Terumī (Ebullición)",
+  "kg-futton":"Mei Terumī (Futton · Ebullición)",
   "ikkra":"Clan Hyūga (Hinata/Neji) · Toneri Ōtsutsuki (Tenseigan)",
   "cristal":"Guren (Cristal vivo, anime)",
   "kg-meiton":"Hiruko (Oscuridad, película)",
@@ -27,7 +27,7 @@ const REFERENCIAS_LINAJE_DM = Object.freeze({
   "carmesi":"Clan Chinoike (Chino)",
   "kg-kokugan":"Isshiki Ōtsutsuki / Kawaki",
   "onirica":"Clan Kurama (Yakumo)",
-  "kg-yoton":"Mei Terumī / Rōshi / Kurotsuchi",
+  "kg-yoton":"Mei Terumī (Yōton · Lava) / Rōshi / Kurotsuchi",
   "magnetica":"Tercer Kazekage / Rasa / Toroi",
   "aster":"Clan Uchiha (Itachi/Sasuke/Shisui)",
   "kg-deiton":"Novela · usuario individual no confirmado",
@@ -391,6 +391,45 @@ function rangosPorGrado() {
   });
 }
 
+export const HERENCIAS_CLAN_COMPLEMENTARIAS = Object.freeze([
+  {id:"uzumaki",nombre:"Vitalidad de la Espiral",clan:"Clan Uzumaki",tipo:"rasgo hereditario de clan; no está clasificado como Kekkei Genkai formal",medio:"manga/anime",
+   facultades:"Fuerza vital extraordinaria, gran resistencia, recuperación y longevidad.",
+   singularidades:"Las cadenas adamantinas son una manifestación excepcional del chakra de algunas integrantes, especialmente Kushina y, en menor medida, Karin; no se presumen en todos los Uzumaki. La mordida curativa es una capacidad particular de Karin.",
+   separacion:"Las artes de sellado Uzumaki se aprenden como tradición Hiden; no son una mutación genética automática.",
+   estado:"registrada como herencia complementaria; todavía no es una opción jugable independiente"},
+  {id:"fluyente",nombre:"Cuerpo fluyente",clan:"Clan Hōzuki",tipo:"rasgo corporal hereditario relacionado; fuera del conteo formal de 32 Genkai",medio:"manga/anime",
+   facultades:"Licuefacción e hidratación corporal; permite alterar partes o todo el cuerpo.",
+   singularidades:"La hidratación y la vulnerabilidad al Raiton son límites relevantes; no equivale a intangibilidad universal.",
+   separacion:"Se conserva como herencia complementaria ya presente en Nimerios, no se duplica como nueva Genkai."}
+]);
+
+export const HIDEN_CLAN = Object.freeze([
+  {id:"nara",nombre:"Artes de sombra",clan:"Nara",tradicion:"sombra",medio:"manga/anime",nota:"Técnicas secretas transmitidas y enseñadas por el clan; no son un rasgo genético."},
+  {id:"yamanaka",nombre:"Artes de transferencia mental",clan:"Yamanaka",tradicion:"mente",medio:"manga/anime",nota:"Proyección, transferencia y perturbación mental mediante enseñanza del clan."},
+  {id:"akimichi",nombre:"Técnicas de expansión corporal",clan:"Akimichi",tradicion:"expansion",medio:"manga/anime",nota:"Conversión de calorías y técnicas corporales secretas; no es una Kekkei Genkai."},
+  {id:"aburame",nombre:"Simbiosis con insectos",clan:"Aburame",tradicion:"enjambre",medio:"manga/anime",nota:"El vínculo con los insectos se establece mediante prácticas del clan, no por una Genkai elemental."},
+  {id:"inuzuka",nombre:"Cooperación hombre-bestia",clan:"Inuzuka",tradicion:"colmillo",medio:"manga/anime",nota:"Entrenamiento, vínculo con ninken y técnicas coordinadas."},
+  {id:"hyuga",nombre:"Puño Suave",clan:"Hyūga",tradicion:null,medio:"manga/anime",nota:"Estilo de taijutsu secreto que aprovecha el Byakugan; el Byakugan sí permanece como Genkai."},
+  {id:"uzumaki-fuinjutsu",nombre:"Artes de sellado de la Espiral",clan:"Uzumaki",tradicion:null,medio:"manga/anime",nota:"Conocimientos de fūinjutsu conservados por el clan; se aprenden y transmiten, no se conceden por llevar sangre Uzumaki."},
+  {id:"hozuki-agua",nombre:"Artes acuáticas del clan",clan:"Hōzuki",tradicion:null,medio:"manga/anime",nota:"Técnicas secretas como el arma de agua se distinguen del Cuerpo fluyente."}
+]);
+
+export const SHINJUTSU = Object.freeze([
+  {id:"karma",nombre:"Kāma",usuarios:"Ōtsutsuki; recipientes como Boruto y Kawaki",medio:"manga/anime",nota:"Sello de respaldo de datos y transferencia a un recipiente; no es una herencia familiar ordinaria."},
+  {id:"sukunahikona",nombre:"Sukunahikona",usuarios:"Isshiki Ōtsutsuki · Kawaki",medio:"manga/anime",nota:"Reduce al usuario y objetos no vivos dentro de su campo de visión; no reduce a otras criaturas vivas."},
+  {id:"daikokuten",nombre:"Daikokuten",usuarios:"Isshiki Ōtsutsuki · Kawaki mediante Kāma",medio:"manga/anime",nota:"Almacena y recupera personas u objetos en una dimensión donde el tiempo no transcurre."},
+  {id:"omnipotencia",nombre:"Omnipotencia",usuarios:"Ōtsutsuki que alcanzan la divinidad · manifestación de Eida",medio:"manga/anime",nota:"Poder de alterar la realidad de acuerdo con deseos; la fascinación de Eida es una manifestación, no una Genkai independiente."},
+  {id:"prescience",nombre:"Prescience",usuarios:"Koji Kashin",medio:"manga Boruto",nota:"Se manifestó tras la implantación de células de Shibai Ōtsutsuki; permite contemplar futuros posibles."},
+  {id:"ten-directions",nombre:"Diez Direcciones",usuarios:"Koji Kashin",medio:"manga Boruto",nota:"Conocimiento de futuros posibles; no es sangre ni técnica heredada por clan."},
+  {id:"claw-marks",nombre:"Marcas de Garras",usuarios:"Code · Árboles Divinos humanos",medio:"manga/anime Boruto",nota:"Marcas vinculadas a chakra y sangre que permiten desplazarse entre puntos marcados."},
+  {id:"reflection",nombre:"Reflexión",usuarios:"Daemon",medio:"manga Boruto",nota:"Facultad derivada de células de Shibai; devuelve ataques y puede responder a intención hostil."}
+]);
+
+export const PSEUDO_KEKKEI_TOTA = Object.freeze([
+  {id:"lava-steel",nombre:"Combinación de Lava y Acero",etiqueta:"Pseudo-Kekkei Tōta",
+   componentes:["Lava Release · Yōton","Steel Release · Kōton"],fuente:"Gaara Hiden: A Sandstorm Mirage",formal:false,
+   nota:"La novela describe combinar dos Kekkei Genkai en un mismo ataque y denominar el resultado pseudo-Tōta. No crea una segunda Tōta formal ni una nueva línea de sangre."}
+]);
 function sincronizarRegistroNaruto(D) {
   const ids = new Set((D.tecnicas ?? []).map(t => t.id));
   const genkai = KEKKEI_GENKAI.map(x => {
@@ -431,7 +470,11 @@ function sincronizarRegistroNaruto(D) {
       hito:"jinton-maestro",
       tecnicas:[...(x.links??[])]
     })),
-    relacionadas:[{
+    herenciasComplementarias:HERENCIAS_CLAN_COMPLEMENTARIAS.map(x=>({...x})),
+    pseudoTota:PSEUDO_KEKKEI_TOTA.map(x=>({...x,componentes:[...x.componentes]})),
+    hiden:HIDEN_CLAN.map(x=>({...x})),
+    shinjutsu:SHINJUTSU.map(x=>({...x})),
+    relacionadas:[
       id:"fluyente",
       nombre:"Cuerpo fluyente",
       etiqueta:"Cuerpo fluyente (clan Hōzuki · hidratación corporal)",
@@ -440,7 +483,7 @@ function sincronizarRegistroNaruto(D) {
     }],
     exclusiones:[
       {nombre:"Kekkei Mōra",ejemplos:KEKKEI_MORA_RELACIONADA.map(x=>x.canon),nota:"Categoría superior y distinta; no se suma a Genkai ni Tōta."},
-      {nombre:"Hiden",ejemplos:["Sombras Nara","Expansión Akimichi","Insectos Aburame","Técnicas mentales Yamanaka","Arcilla explosiva de Deidara"],nota:"Artes secretas de clan; no conceden sangre genética por defecto."},
+      {nombre:"Hiden",ejemplos:["Sombras Nara","Expansión Akimichi","Insectos Aburame","Técnicas mentales Yamanaka","Cooperación Inuzuka","Puño Suave Hyūga","Fūinjutsu Uzumaki","Artes acuáticas Hōzuki","Arcilla explosiva de Deidara"],nota:"Artes secretas de clan; no conceden sangre genética por defecto."},
       {nombre:"Etapas oculares",ejemplos:["Mangekyō Sharingan","Mangekyō Sharingan Eterno","Tenseigan"],nota:"Evoluciones de ojos preexistentes; no crean linajes duplicados."}
     ],
     mora:KEKKEI_MORA_RELACIONADA.map(x=>({...x})),
