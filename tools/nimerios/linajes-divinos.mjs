@@ -76,7 +76,7 @@ const LINAJES = {
   dhoren: ["Sangre del Umbral Guardado","dhoren","sangre divina menor","Dhoren",
     "Dhoren aprendió de Varro que un umbral solo protege si alguien se hace responsable de abrirlo y cerrarlo. Su herencia reconoce puertas, refugios y guardianes; no convierte cada cerradura en un portal ni todo refugio en propiedad del portador."],
 
-  "kg-futton": ["Sangre del Vapor de la Forja","ignis","eco compartido","Ebullición (Futton) · Mei Terumī",
+  "kg-futton": ["Sangre del Vapor de la Forja","ignis","eco compartido","Ebullición (Futton) · Mei Terumī (Futton)",
     "El vapor nace cuando la brasa de Ignis encuentra el agua de Thalos. Esta línea conserva la tensión entre calor y presión: puede ablandar, envolver y transformar, pero nunca separa el fuego de sus consecuencias. Su eco secundario pertenece a Thalos; no concede la sangre plena de ninguno de los dos Primeros."],
   cristal: ["Sangre del Vidrio Despierto","ikkra","sublinaje de sueño","Cristal vivo (Shōton) · Guren",
     "Las libélulas de Ikkra dejaron alas que parecían vidrio y aprendieron a reflejar la luz sin convertirse en ella. Algunas familias heredaron esa memoria en forma de cristal: crean facetas, prisiones y refugios frágiles. El vínculo deriva del sueño de Ikkra y no convierte al cristal en una segunda sangre Primigenia."],
@@ -98,7 +98,7 @@ const LINAJES = {
     "Dhoren protege refugios que no deben quedar abiertos a cualquiera. Esta herencia pliega lo pequeño hacia un umbral privado y permite administrar objetos sin perder su procedencia. No convierte a una criatura viva en pertenencia ni abre un camino sin destino."],
   onirica: ["Ojo del Sueño Encarnado","nocta","sublinaje de sangre","Sueño corpóreo (clan Kurama)",
     "Nocta vela el descanso y conoce la frontera entre sueño y vigilia. Esta sangre proyecta imágenes con peso y memoria, pero una ilusión no se vuelve verdad por parecer real. El sueño puede ofrecer refugio o advertencia; no debe suplantar la voluntad del que lo contempla."],
-  "kg-yoton": ["Sangre de la Piedra Fundida","ignis","eco de sangre","Fusión (Yōton) · Mei Terumī / Rōshi / Kurotsuchi",
+  "kg-yoton": ["Sangre de la Piedra Fundida","ignis","eco de sangre","Fusión (Yōton) · Mei Terumī (Yōton) / Rōshi / Kurotsuchi",
     "En las profundidades donde la forja toca la tierra, la brasa de Ignis deja piedra fundida. Esta línea reúne calor y materia: abre paso, endurece o corroe, pero siempre transforma algo que ya existe y nunca equivale a la autoridad completa del Fuego Ordenador."],
   magnetica: ["Sangre del Imán de los Puentes","varro","sublinaje de sangre","Magnetismo (Jiton) · Tercer Kazekage / Rasa / Toroi",
     "Varro midió puentes por la fuerza que los unía y por el peso que podían soportar. Una rama de su sangre aprendió a escuchar el metal y atraerlo hacia un propósito. El magnetismo hereda oficio y medida, no concede por sí solo todo el Legado de Varro a quien no cumpla sus requisitos."],
