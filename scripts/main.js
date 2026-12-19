@@ -89,7 +89,7 @@ import { tipoCuracionVerbe, tratarHeridaConPulso } from "./verbe-medicina.js";
 import { infoTirada, opcionesModo, modoDeMensaje, modoActual, modoNormal, modosNuevos, objetivosMensaje, cambio, quitar, puenteRitmoViaje } from "./compat.js";
 import { sistema } from "./sistema/index.js";
 import { etiquetasGenericas, esGenerico, planNombres, VERSION_REPARACION_NOMBRES, debeRepararNombresGenericos } from "./nombres-tokens.js";
-import { afectaPaginaEstadoActor, afectaPaginaEstadoEfecto } from "./estado-rendimiento.js";
+import { afectaPaginaEstadoActor, afectaPaginaEstadoEfecto, afectaProcesarActualizacion } from "./estado-rendimiento.js";
 import { sostenDeSangre } from "./sangre-sosten.js";
 import { instalarPreguntaDadoVidaSoul, ponerToggleDadoVidaSoul, ponerBotonRerollDadoVida, registrarMonedaAntigua, debePreguntarTiradaD20, debePreguntarSalvacionMuerte } from "./soul-hit-die.js";
 
@@ -5203,7 +5203,9 @@ Hooks.on("updateActor", (actor, changes, options) => {
   if (!soyGM() || !esPJ(actor)) return;
   if (afectaPaginaEstadoActor(changes, MOD)) actualizarEstado();
   if (foundry.utils.hasProperty(changes, `flags.${MOD}.oficio`)) sincronizarDescuentosLuego();
-  procesarActualizacion(actor, changes, options).catch(err => console.error(`${MOD} |`, err));
+  if (afectaProcesarActualizacion(changes, options)) {
+    procesarActualizacion(actor, changes, options).catch(err => console.error(`${MOD} |`, err));
+  }
 });
 
 for (const h of ["createActiveEffect", "updateActiveEffect", "deleteActiveEffect"]) {
