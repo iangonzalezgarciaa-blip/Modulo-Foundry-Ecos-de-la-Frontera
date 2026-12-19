@@ -155,3 +155,13 @@ test("Spellcasting or Pact Magic queda representado como requisito alternativo v
   assert.deepEqual(f.req.itemsAlternativas, [["spellcasting", "pact-magic"]]);
   assert.deepEqual(f.requisitosNativosPendientes, []);
 });
+test("oculta la ficha PF2e cuando su conversión D&D ya existe en el catálogo de Ecos", () => {
+  assert.equal(esFeatPF2eYaConvertido({ _id: "WC4xLBGmBsdOdHWu", name: "Natural Medicine" }), true);
+  assert.equal(esFeatPF2eYaConvertido({ _id: "wYerMk6F1RZb0Fwt", name: "Battle Medicine" }), true);
+  assert.equal(esFeatPF2eYaConvertido({ _id: "3ZerjLH8ls3JT6cD", name: "Robust Recovery" }), true);
+  assert.equal(esFeatPF2eYaConvertido({ _id: "KxaYlC50zzHysJj8", name: "Titan Wrestler" }), true);
+  assert.equal(esFeatPF2eYaConvertido({ _id: "dNH8OHEvx3vI9NBQ", name: "Nimble Dodge" }), true);
+  assert.equal(esFeatPF2eYaConvertido({ _id: "KpFetnUqTiweypZk", name: "Group Impression" }), true);
+  assert.equal(esFeatPF2eYaConvertido({ _id: "unknown", name: "Plant Empathy" }), true);
+  assert.equal(esFeatPF2eYaConvertido({ _id: "unknown", name: "A feat not converted yet" }), false);
+});
