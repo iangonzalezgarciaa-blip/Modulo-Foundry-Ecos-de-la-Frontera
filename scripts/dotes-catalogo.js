@@ -28,14 +28,18 @@ export function esPackCandidatoDotes(pack = {}) {
   const collection = String(pack.collection ?? metadata.id ?? metadata.name ?? "");
   const label = String(metadata.label ?? metadata.name ?? "");
   const clave = normalizar(collection + " " + label);
-  if (/classfeatures|monsterfeatures|rasgos de monstruos|rasgos de clase|\\bclass(es)?24?\\b|\\bbackgrounds?\\b|\\braces?\\b|\\borigins24\\b/.test(clave)) return false;
+  const id = collection.toLowerCase();
+
+  // No confundir características/rasgos de clase, raza, trasfondo o monstruo con dotes elegibles.
+  if (/^dnd5e\.(classes|classes24|classfeatures|monsterfeatures|backgrounds|races|origins24)$/.test(id)) return false;
+  if (/(class.?features|monster.?features|rasgos de monstruos|rasgos de clase)/.test(clave)) return false;
 
   const sistema = String(metadata.system ?? metadata.package?.system ?? "");
   const sistemaDnd = sistema === "dnd5e" || collection.startsWith("dnd5e.");
-  const nombreFeats = /(^|[._\\s-])(feats?|dotes?)([._\\s-]|$)/i.test(collection + " " + label);
-  // Packs oficiales selectos: feats SRD 2014 y catálogo 2024. Otros packs deben
-  // identificarse explícitamente como compendios de dotes; no basta con ser Items.
-  const packNativoConocido = /^dnd5e\\.(feats24|items)$/.test(collection);
+  const nombreFeats = /(^|[._\s-])(feats?|dotes?)([._\s-]|$)/i.test(collection + " " + label);
+  // Packs oficiales selectos: feats SRD 2014 y catálogo 2024. Los módulos externos
+  // deben identificarse explícitamente por nombre como compendios de dotes.
+  const packNativoConocido = /^dnd5e\.(feats24|items)$/.test(id);
   return packNativoConocido || (sistemaDnd && nombreFeats);
 }
 
