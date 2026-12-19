@@ -97,6 +97,15 @@ export function metadataFeatNativo(item = {}, pack = {}) {
   const atributoSimple = limpio.match(/\b(strength|dexterity|constitution|intelligence|wisdom|charisma|fuerza|destreza|constitucion|inteligencia|sabiduria|carisma)\s+(\d+)\s*(?:or higher|or above|o superior|o más|\+)?/i);
 
   let resto = limpio;
+  // Estos requisitos tienen representación verificable en la hoja D&D y no deben
+  // quedar bloqueados como si fueran texto desconocido.
+  if (req.items.includes("fighting-style")) resto = resto.replace(/\\bfighting style feature\\b/ig, " ");
+  if (req.itemsAlternativas?.some(grupo => grupo.includes("spellcasting") && grupo.includes("pact-magic"))) {
+    resto = resto.replace(/\\bspellcasting\\s+or\\s+pact magic\\s+feature\\b/ig, " ");
+  } else {
+    if (req.items.includes("spellcasting")) resto = resto.replace(/\\bspellcasting\\s+feature\\b/ig, " ");
+    if (req.items.includes("pact-magic")) resto = resto.replace(/\\bpact magic\\s+feature\\b/ig, " ");
+  }
   if (opcionesAtributos) {
     req.carAlternativas = [
       { [ATRIBUTOS[normalizar(opcionesAtributos[1])]]: Number(opcionesAtributos[3]) },
@@ -111,7 +120,7 @@ export function metadataFeatNativo(item = {}, pack = {}) {
   resto = resto.replace(/\b(or higher|or above|o superior|o mas)\b/gi, " ").replace(/\s+/g, " ").trim();
   // Conserva literalmente los conectores lógicos del prerrequisito para que el DM
   // pueda comprobar «A o B» sin que el normalizador lo convierta en «A B».
-  if (resto) pendientes.push(limpio);
+  if (resto) pendientes.push(resto.replace(/\\s+/g, " ").trim());
   if ((tipoDnd === "fightingstyle" || tipoDnd === "fighting-style") && !req.items.length) {
     pendientes.push("requiere la característica Estilo de combate de D&D; confirma que la ficha la posee");
   }
