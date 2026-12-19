@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { esPackCandidatoDotes, metadataFeatNativo, claveDedupeFeat } from "../scripts/dotes-catalogo.js";
+import { esPackCandidatoDotes, metadataFeatNativo, claveDedupeFeat, esFeatPF2eYaConvertido } from "../scripts/dotes-catalogo.js";
 
 test("detecta compendios de dotes D&D y excluye rasgos de clase o monstruo", () => {
   assert.equal(esPackCandidatoDotes({
