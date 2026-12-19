@@ -64,6 +64,14 @@ export function esTokenSeleccionado(documento, seleccionado = tokenActual()?.doc
   return !!actual?.uuid && !!visible?.uuid && actual.uuid === visible.uuid;
 }
 
+const CLAVES_GEOMETRIA_TOKEN = new Set(["x", "y", "elevation", "rotation"]);
+
+/** La posición y el giro del token no cambian el contenido del panel de acciones. */
+export function esActualizacionRelevanteToken(cambios) {
+  const claves = Object.keys(cambios ?? {});
+  return claves.length > 0 && claves.some(clave => !CLAVES_GEOMETRIA_TOKEN.has(clave));
+}
+
 function pintar() {
   if (!game.settings.get(MOD, "panelAcciones")) { panel?.remove(); panel = null; return; }
   if (!panel) {
@@ -137,8 +145,8 @@ if (globalThis.Hooks) {
   Hooks.on("updateActor", actor => {
     if (esActorSeleccionado(actor)) repintar();
   });
-  Hooks.on("updateToken", doc => {
-    if (esTokenSeleccionado(doc)) repintar();
+  Hooks.on("updateToken", (doc, cambios) => {
+    if (esTokenSeleccionado(doc) && esActualizacionRelevanteToken(cambios)) repintar();
   });
   const combatienteSeleccionado = combatiente => esActorSeleccionado(
     combatiente?.actor ?? (combatiente?.actorId ? game.actors?.get?.(combatiente.actorId) : null)
