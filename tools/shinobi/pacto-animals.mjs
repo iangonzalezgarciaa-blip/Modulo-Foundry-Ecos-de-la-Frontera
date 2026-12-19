@@ -67,7 +67,7 @@ export const TECNICAS_PACTO_ANIMAL = ANIMALES_PACTO.flatMap(a => [
   },
   {
     rama:'pacto',id:a.tecnicaId,nombre:a.arte,origen:'Enseñanzas del pacto natural',pagina:42,
-    g:1,t:a.opciones.t??'A',tipo:a.tipo,duracion:a.opciones.duracion,conc:a.opciones.conc,
+    g:1,t:a.opciones.t??'A',disparador:a.opciones.disparador,tipo:a.tipo,duracion:a.opciones.duracion,conc:a.opciones.conc,
     alcance:a.opciones.alcance,area:a.opciones.area,formaArea:a.opciones.formaArea,mitad:a.opciones.mitad,
     salv:a.opciones.salv,dano:a.opciones.dano,estados:a.opciones.estados,dados:a.opciones.dados,cambios:a.opciones.cambios,
     self:a.tipo==='buff',modo:a.opciones.modo,grupoModo:a.opciones.grupoModo,
