@@ -2,7 +2,7 @@
 
 ## Catálogos
 
-- 998 técnicas con lectura guiada, de las cuales 82 son utilidades originales nuevas.
+- 1056 técnicas con lectura guiada, de las cuales 82 son utilidades originales nuevas.
 - 516 dotes y 78 reliquias.
 - 32 Kekkei Genkai, 1 Kekkei Tōta confirmada y 38 técnicas asociadas, separadas de Kekkei Mōra y Hiden.
 - La nueva huella incluye intencionadamente las fichas Kekkei, sus requisitos y etiquetas de equivalencia; los identificadores y nombres históricos de Nimerios se conservan.
@@ -30,7 +30,7 @@
 
 ## Correcciones y control 3.5
 
-- Validador de técnicas: 998 revisadas; 99 corregidas a propósito (áreas que alcanzaban o elegían a quien las usa, áreas sin plantilla y «tu próximo golpe» que dañaba al lanzador). Sus cambios de potencia están listados con motivo en tools/nimerios/correcciones-3.5.0.json; las demás técnicas de 3.2.1 conservan su huella.
+- Validador de técnicas: 1056 revisadas; 107 corregidas a propósito (áreas que alcanzaban o elegían a quien las usa, áreas sin plantilla y «tu próximo golpe» que dañaba al lanzador). Sus cambios de potencia están listados con motivo en tools/nimerios/correcciones-3.5.0.json; las demás técnicas de 3.2.1 conservan su huella.
 - Reglas que cambian en la mesa: el Descanso Corto solo gasta Dados de Golpe; la naturaleza de nacimiento cuesta 1 Verbe menos (mínimo 1); las defensas fuera de combate no agotan la reacción.
 - Control del jugador: ventana de ventaja en cada ataque, pregunta antes de aplicar estados, pausa para la Moneda Antigua y devolución de Verbe del DM con registro. Cada una con su ajuste.
 - Ediciones del DM guardadas como diferencias en el mundo, con restauración del original.
@@ -70,4 +70,4 @@ Las reliquias solo actualizan nombres o descripciones generados reconocidos por 
 
 La vista previa utiliza el HTML real con personajes ficticios. La verificación estática, los casos automatizados y las simulaciones de técnicas no sustituyen una partida dentro de Foundry 13 con dnd5e 5.2.5, Plutonium y la versión instalada de Midi-QOL. Las macros sin metadatos de tirada dnd5e no disparan automáticamente la tabla del d20.
 
-Huella estructurada de esta revisión: SHA-256 `8fba588e87f918a969630f535761e4eb01d4f93ebd2480227a69fe3440ab80f8`. La huella histórica 3.2.0 y las huellas de texto anteriores se conservan para migración y trazabilidad.
+Huella estructurada de esta revisión: SHA-256 `b66a42b588f9813bfd3abd9cca27610ea88b5d980173eac0958ad3de1949d5dc`. La huella histórica 3.2.0 y las huellas de texto anteriores se conservan para migración y trazabilidad.
