@@ -40,3 +40,19 @@ test("solo heridas, estados, secuelas y efectos sobre PG/agotamiento refrescan l
   assert.equal(afectaPaginaEstadoEfecto({ statuses: new Set(["invisible"]), changes: [] }), false);
   assert.equal(afectaPaginaEstadoEfecto(null), false);
 });
+
+test("el procesamiento de muerte y PG solo corre con cambios de salud o efectos explícitos", () => {
+  for (const cambios of [
+    { "system.attributes.hp.value": 0 },
+    { system: { attributes: { hp: { value: 0 } } } },
+    { "system.attributes.exhaustion": 6 },
+    { "system.abilities.con.value": 0 }
+  ]) assert.equal(afectaProcesarActualizacion(cambios, {}), true);
+  assert.equal(afectaProcesarActualizacion({ "system.skills.prc.value": 5 }, {}), false);
+  assert.equal(afectaProcesarActualizacion({ "system.currency.cp": 10 }, {}), false);
+  assert.equal(afectaProcesarActualizacion({}, { ecos: { golpe: { brutal: true } } }), true);
+  assert.equal(afectaProcesarActualizacion({}, { ecos: { salvacion: { levanta: true } } }), true);
+  assert.equal(afectaProcesarActualizacion({}, { ecosTope: { tope: 10 } }), true);
+  assert.equal(afectaProcesarActualizacion({}, { ecosEco: true }), true);
+  assert.equal(afectaProcesarActualizacion({}, { ecosDespierta: true }), true);
+});
