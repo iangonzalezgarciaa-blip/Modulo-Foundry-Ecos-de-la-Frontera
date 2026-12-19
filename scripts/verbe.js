@@ -488,10 +488,9 @@ export async function rearmarMundo() {
     if (!despierto(actor)) continue;
     try {
       if (esMundo) await asegurarRasgos(actor);
-      if (esMundo || itemsTecnica(actor).length) {
-        await refrescar(actor);
-        n++;
-      }
+      const tieneTecnicas = itemsTecnica(actor).length > 0;
+      if (esMundo || tieneTecnicas) await refrescar(actor);
+      if (tieneTecnicas) n++;
     } catch (err) {
       console.warn(`${MOD} | rearmar ${actor.name}`, err);
     }
