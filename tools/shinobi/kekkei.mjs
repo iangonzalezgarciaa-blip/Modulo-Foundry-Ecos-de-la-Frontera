@@ -474,7 +474,7 @@ function sincronizarRegistroNaruto(D) {
     pseudoTota:PSEUDO_KEKKEI_TOTA.map(x=>({...x,componentes:[...x.componentes]})),
     hiden:HIDEN_CLAN.map(x=>({...x})),
     shinjutsu:SHINJUTSU.map(x=>({...x})),
-    relacionadas:[
+    relacionadas:[{
       id:"fluyente",
       nombre:"Cuerpo fluyente",
       etiqueta:"Cuerpo fluyente (clan Hōzuki · hidratación corporal)",
