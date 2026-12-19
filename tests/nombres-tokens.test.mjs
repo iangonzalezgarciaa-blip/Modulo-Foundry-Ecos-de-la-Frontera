@@ -47,6 +47,8 @@ test('la reparación global de nombres solo se programa una vez por versión', (
   assert.equal(debeRepararNombresGenericos(''), true);
   assert.equal(debeRepararNombresGenericos('0'), true);
   assert.equal(debeRepararNombresGenericos('1'), false);
-  assert.equal(debeRepararNombresGenericos('2'), true,
-    'una versión de código nueva puede volver a ejecutar su reparación si se incrementa el identificador');
+  assert.equal(debeRepararNombresGenericos('2'), false,
+    'un módulo más antiguo no vuelve a ejecutar una reparación ya superada');
+  assert.equal(debeRepararNombresGenericos('versión corrupta'), true,
+    'un valor inválido permite reintentar la migración');
 });
