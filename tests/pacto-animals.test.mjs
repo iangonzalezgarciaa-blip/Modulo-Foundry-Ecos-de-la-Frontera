@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ANIMALES_PACTO, TECNICAS_PACTO_ANIMAL } from '../tools/shinobi/pacto-animals.mjs';
-import { animalPorD100, validarTablaAnimales } from '../scripts/pacto-animals-core.js';
+import { animalPorD100, validarTablaAnimales, puedeDespertarPactoAnimal } from '../scripts/pacto-animals-core.js';
 
 test('el d100 asigna exactamente una especie en todos sus cien resultados',()=>{
   assert.deepEqual(validarTablaAnimales(ANIMALES_PACTO),[]);
@@ -30,4 +30,11 @@ test('cada animal enseña un Modo Sabio propio y una técnica de firma exclusiva
 test('el Modo Sabio de la babosa canaliza curación real al inicio del turno',()=>{
   const modo=TECNICAS_PACTO_ANIMAL.find(t=>t.id==='pacto-modo-sabio-babosa');
   assert.equal(modo.regenera,'1d4');
+});
+
+test('el despertar es voluntario y exige talento Pacto 15 sin vínculo anterior',()=>{
+  assert.equal(puedeDespertarPactoAnimal(14),false);
+  assert.equal(puedeDespertarPactoAnimal(15),true);
+  assert.equal(puedeDespertarPactoAnimal(20),true);
+  assert.equal(puedeDespertarPactoAnimal(20,{id:'sapo'}),false);
 });
