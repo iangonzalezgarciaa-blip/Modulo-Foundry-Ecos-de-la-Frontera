@@ -6,7 +6,7 @@ import { HUECOS_DOTE, contextoDe, evaluarDote, revisarRequisitos } from "../scri
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-originales.json", import.meta.url), "utf8"));
 const terreno = catalog.dotes.find(item => item.id === "conocedor-del-terreno");
 const trampa = catalog.dotes.find(item => item.id === "instinto-de-desactivacion");
-const huecoHabilidad = HUECOS_DOTE.find(item => item.cat === "skill");
+const huecoHabilidad = HUECOS_DOTE.find(item => item.nivel === 7);
 
 function actorBase({ supervivencia = 1, ladron = 2 } = {}) {
   const skills = Object.fromEntries(
