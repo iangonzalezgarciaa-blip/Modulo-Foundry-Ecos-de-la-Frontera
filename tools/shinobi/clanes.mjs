@@ -19,7 +19,7 @@ export const TRADICIONES_CLAN = Object.freeze([
   {id:"kedoin-copia",nombre:"Máscaras Prestadas",clan:"kedo-in"},
   {id:"fuma-armas",nombre:"Hilos y Armas Giratorias",clan:"fuma-konoha"},
   {id:"tsuchigumo",nombre:"Furia Sellada",clan:"tsuchigumo"},
-  {id:"onikuma-posesion",nombre:"Guardián Encarnado",clan:"onikuma"},
+  {id:"onikuma-posesion",nombre:"Guardián Encarnado",clan:"onikuma",pacto:"Vínculo del Guardián Encarnado"},
   {id:"voto-de-moneta",nombre:"Voto de Deuda Vital",clan:"hidan",soloDM:true},
   {id:"jiongu-kinjutsu",nombre:"Kinjutsu de las Fibras",clan:"kakuzu",soloDM:true},
   {id:"laboratorio-serpiente",nombre:"Laboratorio de la Serpiente",clan:"orochimaru",soloDM:true}
