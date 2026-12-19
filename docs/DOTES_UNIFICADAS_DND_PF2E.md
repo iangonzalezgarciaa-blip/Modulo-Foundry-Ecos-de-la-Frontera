@@ -71,6 +71,22 @@ En la pestaña de dotes, el DM puede activar **Mostrar conversiones PF2e pendien
 
 Solo las conversiones con ambas marcas aprobadas entran en las elecciones de los jugadores. La aprobación es individual, nunca por lote. Si el conversor vuelve a generar una dote, sus marcas vuelven al estado pendiente y se requiere revisar la nueva versión.
 
+### Conversiones PF2e que ya tienen contraparte D&D
+
+Las siguientes identidades fuente no se ofrecen otra vez desde el compendio PF2e importado, porque ya cuentan con su opción u opciones D&D dentro del catálogo de Ecos:
+
+| Identidad PF2e | Opción D&D integrada en Ecos |
+|---|---|
+| Natural Medicine | Herbolaria de campaña |
+| Battle Medicine | Primeros auxilios tácticos |
+| Robust Recovery | Protocolo antitóxico y Resistencia antitóxica |
+| Titan Wrestler | Presa de coloso y Dominio de colosos |
+| Nimble Dodge | Desvío instintivo |
+| Group Impression | Impresión colectiva |
+| Plant Empathy | Susurros de la hojarasca |
+
+La ficha D&D adaptada es la que participa en la progresión de los jugadores. El documento PF2e heredado se conserva para compatibilidad de personajes existentes, pero no debe aprobarse como una segunda elección con el mismo efecto.
+
 ## Nivelación y requisitos
 
 - Ninguna dote puede tomarse antes de su nivel mínimo.
