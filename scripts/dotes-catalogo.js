@@ -127,5 +127,5 @@ export function metadataFeatNativo(item = {}, pack = {}) {
 }
 
 export function claveDedupeFeat(nombre, fuente, reglas) {
-  return [normalizar(nombre), normalizar(fuente), normalizar(reglas)].join("|");
+  return [normalizar(nombre), normalizar(reglas)].join("|");
 }
