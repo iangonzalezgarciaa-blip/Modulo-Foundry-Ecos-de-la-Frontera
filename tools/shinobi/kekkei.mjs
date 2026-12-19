@@ -494,6 +494,8 @@ function sincronizarRegistroNaruto(D) {
     tecnicasLegadasIds:legacyIds,
     tecnicasGradoBajo:countLow,
     totalGenkai:KEKKEI_GENKAI.length,
+    totalLinajesGenkai:new Set(KEKKEI_GENKAI.filter(x=>!x.stageOnly).map(x=>x.lineageId).filter(Boolean)).size,
+    totalEtapasOculares:KEKKEI_GENKAI.filter(x=>x.stageOnly).length,
     totalTota:KEKKEI_TOTA.length
   };
   return D.kekkeiNaruto;
