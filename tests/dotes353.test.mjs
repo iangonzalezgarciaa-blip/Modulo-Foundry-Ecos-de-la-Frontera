@@ -129,7 +129,9 @@ test('3.53 · el contexto sale de la hoja y los huecos llenos de sus objetos', (
     { id: 'c2', type: 'class', name: 'Pícaro', system: { identifier: 'rogue', levels: 2 } },
     { id: 'r', type: 'race', name: 'Kóbold', system: { identifier: 'kobold' }, flags: { 'ecos-frontera': { pf2e: { tipo: 'raza', slug: 'kobold' } } } },
     { id: 'd1', type: 'feat', name: 'Paso ágil', flags: { 'ecos-frontera': { huecoDote: '2', pf2e: { id: 'p1', nombre: 'Nimble Step' } } } },
-    { id: 'd2', type: 'feat', name: 'Estilo de combate', system: { identifier: 'fighting-style' } });
+    { id: 'd2', type: 'feat', name: 'Estilo de combate', system: { identifier: 'fighting-style' } },
+    { id: 'd3', type: 'feat', name: 'Lanzamiento de conjuros', system: { identifier: 'spellcasting' } },
+    { id: 'd4', type: 'feat', name: 'Magia del pacto', system: { identifier: 'pact-magic' } });
   const ctx = D.contextoDe(a);
   assert.equal(ctx.nivel, 7);
   assert.deepEqual(ctx.clases, { fighter: 5, rogue: 2 });
@@ -138,6 +140,10 @@ test('3.53 · el contexto sale de la hoja y los huecos llenos de sus objetos', (
   assert.deepEqual(ctx.ascendencias, ['kobold']);
   assert.ok(ctx.tomadas.has('p1') && ctx.dotesTomadas.has('nimble step'));
   assert.ok(ctx.requisitosItems.has('fighting-style'));
+  assert.ok(ctx.requisitosItems.has('spellcasting'));
+  assert.ok(ctx.requisitosItems.has('pact-magic'));
+  const sinRasgoMagia = D.contextoDe({ ...a, items: a.items.filter(item => !['spellcasting', 'pact-magic'].includes(item.system?.identifier)) });
+  assert.equal(sinRasgoMagia.requisitosItems.has('spellcasting'), false, 'una clase no concede lanzamiento de conjuros antes de obtener el rasgo');
   assert.equal(ctx.sinClase, false);
   assert.equal(D.tieneHuecoHerencia(a), true);
   assert.equal(D.itemsPorHueco(a).get('2').id, 'd1');
