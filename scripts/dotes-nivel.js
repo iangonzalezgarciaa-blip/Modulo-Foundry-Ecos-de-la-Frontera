@@ -7,7 +7,7 @@
  * Se revierte: «Quitar» en cada hueco o «Deshacer» en el chat; el ajuste del mundo apaga la pestaña.
  */
 import { PACKS } from "./pf2e-dotes.js";
-import { esPackCandidatoDotes, metadataFeatNativo, claveDedupeFeat } from "./dotes-catalogo.js";
+import { esPackCandidatoDotes, metadataFeatNativo, claveDedupeFeat, esFeatPF2eYaConvertido } from "./dotes-catalogo.js";
 
 const MOD = "ecos-frontera";
 export const PESTANA = "ecosDotes";
@@ -456,6 +456,9 @@ async function indiceDotesPF2eConRevision() {
   const idx = await pack.getIndex({ fields: [`flags.${MOD}.pf2e`, "system.requirements"] });
   const listaDotes = [];
   for (const entry of lista(idx)) {
+    // Si su equivalente D&D ya está en el catálogo de Ecos, no ofrecer de nuevo
+    // el documento PF2e antiguo como una segunda dote seleccionable.
+    if (esFeatPF2eYaConvertido(entry)) continue;
     const meta = entry.flags?.[MOD]?.pf2e ?? {};
     const revision = meta.revisionIndividual ?? meta.adaptacion?.revisionIndividual;
     const compatibilidad = meta.compatibilidadDnd ?? meta.adaptacion?.compatibilidadDnd;
