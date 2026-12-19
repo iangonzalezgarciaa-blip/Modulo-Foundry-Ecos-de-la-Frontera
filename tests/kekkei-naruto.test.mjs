@@ -34,7 +34,7 @@ test('las equivalencias enlazan las técnicas existentes y no crean clones con o
   assert.ok(!K.touta[0].tecnicas.includes('sangre-ignis-cubo'));
 });
 
-test('el inventario tiene 32 Kekkei Genkai distintas, una Tōta y nueve Mōra separadas',()=>{
+test('el inventario tiene 32 registros Genkai, 30 linajes, dos etapas oculares, una Tōta y nueve Mōra',()=>{
   const idsGenkaiEsperados = [
     'futton','byakugan','shoton','meiton','bakuton','iburi','hyoton','jogan',
     'jugo','ketsuryugan','kokugan','kurama','yoton','jiton','mangekyo','deiton',
@@ -56,6 +56,9 @@ test('el inventario tiene 32 Kekkei Genkai distintas, una Tōta y nueve Mōra se
   assert.deepEqual(KEKKEI_MORA_RELACIONADA.map(x=>x.id).sort(),idsMoraEsperados.sort());
   assert.equal(KEKKEI_MORA_RELACIONADA.length,9);
   assert.equal(K.genkai.length,32);
+  assert.equal(KEKKEI_GENKAI.filter(x=>x.stageOnly).length,2);
+  assert.equal(K.totalLinajesGenkai,30);
+  assert.equal(K.totalEtapasOculares,2);
   assert.equal(K.touta.length,1);
   assert.equal(K.mora.length,9);
   assert.equal(K.mora.every(x=>x.excluirDeGenkai),true);
