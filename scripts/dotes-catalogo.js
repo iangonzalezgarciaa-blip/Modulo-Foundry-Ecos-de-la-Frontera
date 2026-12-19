@@ -86,12 +86,23 @@ export function metadataFeatNativo(item = {}, pack = {}) {
     .map(item => typeof item === "string" ? item : (item?.id ?? item?.slug ?? item?.value ?? ""))
     .map(item => String(item).trim()).filter(Boolean);
   const prereqPlano = normalizar(limpio);
-  if (/spellcasting\\s+or\\s+pact magic/.test(prereqPlano)) {
+  if (/spellcasting\s+or\s+pact magic(?:\s+feature)?/.test(prereqPlano)) {
     req.itemsAlternativas = [["spellcasting", "pact-magic"]];
-  } else if (/\\bspellcasting\\b/.test(prereqPlano)) {
+  } else if (/\bspellcasting(?:\s+feature)?\b/.test(prereqPlano)) {
     req.items.push("spellcasting");
-  } else if (/\\bpact magic\\b/.test(prereqPlano)) {
+  } else if (/\bpact magic(?:\s+feature)?\b/.test(prereqPlano)) {
     req.items.push("pact-magic");
+  }
+
+  let resto = limpio;
+  // Estos requisitos tienen representación verificable en la hoja D&D y no deben
+  // quedar bloqueados como si fueran texto desconocido.
+  if (req.items.includes("fighting-style")) resto = resto.replace(/\bfighting style feature\b/ig, " ");
+  if (req.itemsAlternativas?.some(grupo => grupo.includes("spellcasting") && grupo.includes("pact-magic"))) {
+    resto = resto.replace(/\bspellcasting\s+or\s+pact magic(?:\s+feature)?\b/ig, " ");
+  } else {
+    if (req.items.includes("spellcasting")) resto = resto.replace(/\bspellcasting(?:\s+feature)?\b/ig, " ");
+    if (req.items.includes("pact-magic")) resto = resto.replace(/\bpact magic(?:\s+feature)?\b/ig, " ");
   }
   const opcionesAtributos = limpio.match(/\b(strength|dexterity|constitution|intelligence|wisdom|charisma|fuerza|destreza|constitucion|inteligencia|sabiduria|carisma)\s+or\s+(strength|dexterity|constitution|intelligence|wisdom|charisma|fuerza|destreza|constitucion|inteligencia|sabiduria|carisma)\s+(\d+)\s*\+?/i);
   const atributoSimple = limpio.match(/\b(strength|dexterity|constitution|intelligence|wisdom|charisma|fuerza|destreza|constitucion|inteligencia|sabiduria|carisma)\s+(\d+)\s*(?:or higher|or above|o superior|o más|\+)?/i);
@@ -120,7 +131,7 @@ export function metadataFeatNativo(item = {}, pack = {}) {
   resto = resto.replace(/\b(or higher|or above|o superior|o mas)\b/gi, " ").replace(/\s+/g, " ").trim();
   // Conserva literalmente los conectores lógicos del prerrequisito para que el DM
   // pueda comprobar «A o B» sin que el normalizador lo convierta en «A B».
-  if (resto) pendientes.push(resto.replace(/\\s+/g, " ").trim());
+  if (resto) pendientes.push(resto.replace(/\s+/g, " ").trim());
   if ((tipoDnd === "fightingstyle" || tipoDnd === "fighting-style") && !req.items.length) {
     pendientes.push("requiere la característica Estilo de combate de D&D; confirma que la ficha la posee");
   }
