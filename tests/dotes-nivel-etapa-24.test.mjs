@@ -75,3 +75,16 @@ test("Escurrirse con agilidad solo reduce el coste de movimiento y conserva los 
   assert.equal(new Set(ids).size, ids.length, "los ID del catálogo deben ser únicos");
   assert.equal(new Set(foundryIds).size, foundryIds.length, "los ID internos de Foundry deben ser únicos");
 });
+
+test("los requisitos alternativos de característica se evalúan como opciones reales", () => {
+  const featAlternativo = {
+    id: "prueba-fuerza-o-destreza",
+    categoria: "general",
+    nivel: 4,
+    req: { carAlternativas: [{ str: 13 }, { dex: 13 }] }
+  };
+  const actor = actorBase();
+  assert.equal(evaluarDote(featAlternativo, { nivel: 5, cat: "all" }, contextoDe(actor)).ok, false);
+  actor.system.abilities.dex.value = 13;
+  assert.equal(evaluarDote(featAlternativo, { nivel: 5, cat: "all" }, contextoDe(actor)).ok, true);
+});
