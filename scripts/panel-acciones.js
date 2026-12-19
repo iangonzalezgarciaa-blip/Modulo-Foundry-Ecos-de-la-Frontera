@@ -51,6 +51,19 @@ function html(actor) {
     <div class="ecos-pa-menu">${htmlAcciones(actor, { filtro: filtroGuardado("panelFiltro"), turno: t, enCombate: !!c })}</div>`}${experiencia}`;
 }
 let panel = null;
+
+/** Evita repintar por actualizaciones de actores que no están mostrando el panel. */
+export function esActorSeleccionado(actor, seleccionado = actorActual()) {
+  return !!actor && !!seleccionado && (actor === seleccionado || (!!actor.id && actor.id === seleccionado.id));
+}
+
+/** Compara UUID de token para no confundir fichas de actores sintéticos distintos. */
+export function esTokenSeleccionado(documento, seleccionado = tokenActual()?.document ?? tokenActual()) {
+  const actual = documento?.document ?? documento;
+  const visible = seleccionado?.document ?? seleccionado;
+  return !!actual?.uuid && !!visible?.uuid && actual.uuid === visible.uuid;
+}
+
 function pintar() {
   if (!game.settings.get(MOD, "panelAcciones")) { panel?.remove(); panel = null; return; }
   if (!panel) {
@@ -119,5 +132,25 @@ if (globalThis.Hooks) {
       await game.settings.set(MOD, "panelAcciones", ver);
     }, pintar };
   });
-  for (const h of ["controlToken", "updateCombat", "updateCombatant", "deleteCombatant", "createCombatant", "deleteCombat", "createCombat", "updateActor", "updateToken", "canvasReady"]) Hooks.on(h, () => repintar());
+  Hooks.on("controlToken", repintar);
+  Hooks.on("canvasReady", repintar);
+  Hooks.on("updateActor", actor => {
+    if (esActorSeleccionado(actor)) repintar();
+  });
+  Hooks.on("updateToken", doc => {
+    if (esTokenSeleccionado(doc)) repintar();
+  });
+  const combatienteSeleccionado = combatiente => esActorSeleccionado(
+    combatiente?.actor ?? (combatiente?.actorId ? game.actors?.get?.(combatiente.actorId) : null)
+  );
+  for (const h of ["createCombatant", "updateCombatant", "deleteCombatant"]) {
+    Hooks.on(h, combatiente => {
+      if (combatienteSeleccionado(combatiente)) repintar();
+    });
+  }
+  Hooks.on("updateCombat", (_combat, cambios) => {
+    if (["turn", "round", "started", "combatantId"].some(clave => Object.prototype.hasOwnProperty.call(cambios ?? {}, clave))) repintar();
+  });
+  Hooks.on("createCombat", repintar);
+  Hooks.on("deleteCombat", repintar);
 }
