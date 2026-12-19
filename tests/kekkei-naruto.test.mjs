@@ -81,8 +81,11 @@ test('registra herencias de clan, Hiden, pseudo-Tōta y Shinjutsu sin mezclarlos
   assert.match(uzumaki.singularidades,/no se presumen en todos/i);
   assert.match(uzumaki.separacion,/Hiden/i);
   assert.ok(HERENCIAS_CLAN_COMPLEMENTARIAS.some(x=>x.id==='fluyente'));
-  assert.equal(HIDEN_CLAN.length,8);
-  assert.ok(['nara','yamanaka','akimichi','aburame','inuzuka','hyuga','uzumaki-fuinjutsu','hozuki-agua'].every(id=>HIDEN_CLAN.some(x=>x.id===id)));
+  assert.match(HERENCIAS_CLAN_COMPLEMENTARIAS.find(x=>x.id==='fluyente').tipo,/Hiden/);
+  assert.match(HIDEN_CLAN.find(x=>x.id==='uzumaki-chains').nota,/No se conceden automáticamente/);
+  assert.match(HIDEN_CLAN.find(x=>x.id==='hozuki-hydrification').nota,/Suika no Jutsu|licua/i);
+  assert.equal(HIDEN_CLAN.length,10);
+  assert.ok(['nara','yamanaka','akimichi','aburame','inuzuka','hyuga','uzumaki-fuinjutsu','uzumaki-chains','hozuki-hydrification','hozuki-agua'].every(id=>HIDEN_CLAN.some(x=>x.id===id)));
   assert.equal(PSEUDO_KEKKEI_TOTA.length,1);
   assert.equal(PSEUDO_KEKKEI_TOTA[0].formal,false);
   assert.deepEqual(PSEUDO_KEKKEI_TOTA[0].componentes,['Lava Release · Yōton','Steel Release · Kōton']);
@@ -90,7 +93,7 @@ test('registra herencias de clan, Hiden, pseudo-Tōta y Shinjutsu sin mezclarlos
   for(const id of ['karma','sukunahikona','daikokuten','omnipotencia','prescience-ten-directions','senrigan','claw-marks','reflection'])
     assert.ok(SHINJUTSU.some(x=>x.id===id),id+' debe figurar como Shinjutsu');
   assert.equal(K.herenciasComplementarias.length,2);
-  assert.equal(K.hiden.length,8);
+  assert.equal(K.hiden.length,10);
   assert.equal(K.pseudoTota.length,1);
   assert.equal(K.shinjutsu.length,8);
   assert.equal(K.totalGenkai,32);
