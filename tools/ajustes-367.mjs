@@ -156,7 +156,7 @@ const VELO = {
   'velo-pesadilla-lenta': F + 'puedes no hacer daño: la pesadilla se queda; si falla, no recupera Dados de Golpe en su próximo Descanso Largo.',
   'velo-duda': F + 'puedes no hacer daño: la duda se queda; desventaja en su próxima prueba de Carisma o de Perspicacia contra ti en la hora siguiente.',
   'velo-espejo-miedo': F + 'puedes no hacer daño: si falla, te tiene miedo durante 1 hora y tienes ventaja en Intimidación contra ella.',
-  'velo-escape': F + 'tu imagen se queda sentada o de pie donde estabas durante 1 minuto mientras te alejas.'
+  'velo-escape': F + 'tu imagen se queda sentada o de pie donde estabas durante 1 minuto mientras te alejas.',
   "velo-clan-yamanaka-enlace": C + "enlazas aliados que pueden coordinar maniobras y avisarse de peligros. " + F + "coordinas exploradores o transmites mensajes a distancia sin revelar pensamientos privados.",
   "velo-clan-yamanaka-onda": C + "interrumpes la concentración de varias criaturas y abres una ventana para que tus aliados actúen. " + F + "provocas una distracción psíquica para interrumpir una conversación o romper la atención de un vigía.",
   "velo-clan-kedoin-mascara": C + "una máscara preparada te permite fingir ser un aliado o un guardia durante una acción de engaño. " + F + "te infiltras con un rostro, voz y olor superficial preparados; una inspección minuciosa puede descubrirte.",
@@ -231,7 +231,7 @@ const HILO = {
   'hilo-totsuka': 'reliquia', 'hilo-yata': 'reliquia', 'hilo-papel-danza': 'sellos', 'hilo-papel-replica': 'sellos', 'hilo-papel-oceano': 'sellos', 'hilo-esferas-orbitales': 'hilo',
   'hilo-agujas-rayo': 'agujas', 'hilo-raiga': 'reliquia', 'hilo-cuerpo-prestado': 'hilo', 'hilo-cuerda-relampago': 'hilo', 'hilo-rayo-bestia': 'arma', 'hilo-rayo-pantera': 'arma',
   'hilo-viento-red': 'arma', 'hilo-madera-coloso': 'hilo', 'vida-hilo-costura-remiendo': 'hilo', 'vida-hilo-tendedero-sutil': 'hilo', 'vida-hilo-dedo-campanero': 'hilo',
-  'hilo-red-parada': 'hilo', 'hilo-cuchillas-suspendidas': 'arrojadiza', 'hilo-correas': 'hilo', 'hilo-red-cortes': 'hilo', 'hilo-escape': 'hilo'
+  'hilo-red-parada': 'hilo', 'hilo-cuchillas-suspendidas': 'arrojadiza', 'hilo-correas': 'hilo', 'hilo-red-cortes': 'hilo', 'hilo-escape': 'hilo',
   'hilo-clan-nara-anzuelo': 'hilo',
   'hilo-clan-fuma-hilos': 'hilo',
   'hilo-clan-fuma-espiral': 'arrojadiza',
