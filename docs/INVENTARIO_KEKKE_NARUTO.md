@@ -99,20 +99,18 @@ La vitalidad Uzumaki debe registrarse como rasgo hereditario complementario, no 
 
 ## Hiden · tradiciones secretas, no mutaciones
 
-| Tradición | Clan | Tratamiento |
+| Tradición / técnica | Clan | Tratamiento |
 |---|---|---|
 | Artes de sombra | Nara | Hiden enseñado; no Genkai. |
-| Técnicas avanzadas del Puño Suave | Hyūga | Las técnicas avanzadas son Hiden; el Byakugan es la Genkai y no se duplica. |
-| Cadenas de Sellado Adamantinas | Uzumaki | Hiden de Fūinjutsu; Kushina y Karin (manifestación incompleta). No universal. |
-| Técnica de Hidratación (Suika no Jutsu) | Hōzuki | Hiden corporal; queda como Cuerpo fluyente complementario, no Genkai formal. |
-| Técnicas acuáticas secretas / Water Gun | Hōzuki | Hiden derivado de la hidratación corporal. |
 | Transferencia mental | Yamanaka | Hiden enseñado; no Genkai. |
 | Expansión corporal | Akimichi | Hiden enseñado; no Genkai. |
 | Simbiosis con insectos | Aburame | Hiden enseñado; no Genkai. |
-| Cooperación con ninken | Inuzuka | Entrenamiento y vínculo; no Genkai. |
-| Puño Suave | Hyūga | Estilo secreto que aprovecha el Byakugan; este último sí es Genkai y no se duplica. |
-| Fūinjutsu de la Espiral | Uzumaki | Tradición de sellado transmitida por enseñanza. |
-| Artes acuáticas | Hōzuki | Técnicas del clan separadas del Cuerpo fluyente. |
+| Cooperación con ninken | Inuzuka | Hiden enseñado; no Genkai. |
+| Técnicas avanzadas del Puño Suave | Hyūga | Las técnicas avanzadas son Hiden; el Byakugan es la Genkai y no se duplica. |
+| Artes de sellado de la Espiral | Uzumaki | Fūinjutsu de clan transmitido por enseñanza. |
+| Cadenas de Sellado Adamantinas | Uzumaki | Hiden de Fūinjutsu; Kushina y Karin (manifestación incompleta). No universal. |
+| Técnica de Hidratación (Suika no Jutsu) | Hōzuki | Hiden corporal; queda como Cuerpo fluyente complementario, no Genkai formal. |
+| Técnicas acuáticas secretas / Water Gun | Hōzuki | Hiden derivado de la hidratación corporal. |
 
 ## Kekkei Tōta formal y pseudo-Tōta
 
