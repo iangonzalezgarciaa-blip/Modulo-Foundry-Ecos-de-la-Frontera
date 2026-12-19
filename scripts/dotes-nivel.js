@@ -425,41 +425,44 @@ async function indiceDotesNativas() {
 }
 
 /** Las dotes PF2e que aún no tienen aprobación individual no entran en la selección de PJ. */
-async function indiceDotesPF2eAprobadas() {
+async function indiceDotesPF2eConRevision() {
   const pack = game.packs.get(`world.${PACKS.dotes.name}`);
   if (!pack) return [];
-  const cache = CACHE.dotesPF2eAprobadas;
+  const cache = CACHE.dotesPF2eConRevision;
   if (cache?.pack === pack && cache.hora > Date.now() - 5 * 60e3) return cache.lista;
   const idx = await pack.getIndex({ fields: [`flags.${MOD}.pf2e`, "system.requirements", "system.description.value"] });
-  const listaAprobada = [];
+  const listaDotes = [];
   for (const entry of lista(idx)) {
     const meta = entry.flags?.[MOD]?.pf2e ?? {};
     const revision = meta.revisionIndividual ?? meta.adaptacion?.revisionIndividual;
     const compatibilidad = meta.compatibilidadDnd ?? meta.adaptacion?.compatibilidadDnd;
-    if (!["aprobada", "approved"].includes(String(revision).toLowerCase())
-        || !["verificada", "verified"].includes(String(compatibilidad).toLowerCase())) continue;
+    const aprobada = ["aprobada", "approved"].includes(String(revision).toLowerCase())
+      && ["verificada", "verified"].includes(String(compatibilidad).toLowerCase());
     const categoria = ["class", "ancestry", "skill", "general"].includes(meta.categoria) ? meta.categoria : "general";
+    const pendientes = aprobada ? [] : ["Pendiente de revisión individual y verificación de compatibilidad con D&D 5e."];
     const f = {
       ...meta, id: meta.id ?? `pf2e-${entry._id}`, nombre: meta.nombre ?? entry.name,
       categoria, nivel: Math.max(1, Number(meta.nivel) || 1), req: meta.req ?? {},
       prerrequisitosDotes: meta.prerrequisitosDotes ?? [], tipo: "dote",
+      revisionEstado: aprobada ? "aprobada" : "pendiente",
+      requisitosNativosPendientes: pendientes,
       adaptacion: { ...meta.adaptacion, estado: meta.adaptacion?.estado ?? "manual" }
     };
-    listaAprobada.push({
+    listaDotes.push({
       _id: entry._id, name: entry.name, img: entry.img,
       req: entry.system?.requirements ?? "", descripcion: entry.system?.description?.value ?? "",
       item: null, f, origen: "pf2e", packCollection: pack.collection
     });
   }
-  CACHE.dotesPF2eAprobadas = { pack, hora: Date.now(), lista: listaAprobada };
-  return listaAprobada;
+  CACHE.dotesPF2eConRevision = { pack, hora: Date.now(), lista: listaDotes };
+  return listaDotes;
 }
 
 async function indiceDotesUnificadas() {
   const cache = CACHE.dotesUnificadas;
   if (cache?.hora > Date.now() - 5 * 60e3) return cache.lista;
   const [propias, nativas, pf2e] = await Promise.all([
-    indiceDotesOriginales(), indiceDotesNativas(), indiceDotesPF2eAprobadas()
+    indiceDotesOriginales(), indiceDotesNativas(), indiceDotesPF2eConRevision()
   ]);
   const listaUnificada = [
     ...propias.map(e => ({ ...e, origen: "ecos" })),
