@@ -27,12 +27,12 @@ function actorBase({ supervivencia = 1, ladron = 2 } = {}) {
   };
 }
 
-test("Conocedor del terreno encaja en el hueco real de habilidad y exige Supervivencia", () => {
+test("Conocedor del terreno se puede elegir en cualquier hito y exige Supervivencia competente", () => {
   assert.ok(terreno);
-  assert.deepEqual(huecoHabilidad, { nivel: 7, cat: "skill" });
+  assert.deepEqual(huecoHabilidad, { nivel: 7, cat: "all" });
   assert.equal(evaluarDote(terreno, huecoHabilidad, contextoDe(actorBase())).ok, true);
+  assert.equal(evaluarDote(terreno, { cat: "all", nivel: 1 }, contextoDe(actorBase())).ok, true);
   assert.equal(evaluarDote(terreno, huecoHabilidad, contextoDe(actorBase({ supervivencia: 0 }))).ok, false);
-  assert.equal(evaluarDote(terreno, { cat: "general", nivel: 7 }, contextoDe(actorBase())).fuera, true);
 });
 
 test("Conocedor del terreno conserva su elección única y el límite del +1 contextual", () => {
