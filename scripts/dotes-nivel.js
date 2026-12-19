@@ -232,7 +232,7 @@ export function evaluarDote(f = {}, hueco = null, ctx = {}) {
     const cumpleAlternativa = f.req.carAlternativas.some(opcion =>
       Object.entries(opcion).every(([caracteristica, valor]) => Number(ctx.car?.[caracteristica] ?? 10) >= Number(valor))
     );
-    if (!cumpleAlternativa) dudas.push("debes cumplir al menos una de las alternativas de característica indicadas");
+    if (!cumpleAlternativa) motivos.push("te falta cumplir al menos una alternativa de característica (por ejemplo, Fuerza o Destreza 13)");
   }
   dudas.push(...(f.requisitosNativosPendientes ?? []));
   return { ok: !motivos.length && !dudas.length, fuera: false, motivos, dudas };
