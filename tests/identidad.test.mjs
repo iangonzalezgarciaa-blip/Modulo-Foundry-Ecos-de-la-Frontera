@@ -39,5 +39,9 @@ test('nombres y textos visibles no contienen nombres de series y las claves guar
  for(const t of D.tecnicas){assert.doesNotMatch(t.n+' '+t.alias.join(' ')+' '+t.texto+' '+t.item.system.description.value,prohibido,t.id);assert.deepEqual(t.alias,[t.n]);}
  for(const r of R.reliquias)assert.doesNotMatch(r.nombre+' '+r.texto+' '+r.item.system.description.value,prohibido,r.id);
  assert.equal(D.bestiasShinobi.find(b=>b.id==='kurama').nombre,'Aurenox · nueve colas');
- assert.equal(D.linajes.find(l=>l.id==='gracefeel').nombre,'Lethria');assert.ok(R.reliquias.find(r=>r.id==='mia-lyza-s-letter'));
+ const l=D.linajes.find(l=>l.id==='gracefeel');
+ assert.equal(l.nombre,'Sangre de la Última Orilla');
+ assert.equal(l.alias,l.nombre);
+ assert.equal(l.referenciaDM,'Lethria');
+ assert.ok(R.reliquias.find(r=>r.id==='mia-lyza-s-letter'));
 });
