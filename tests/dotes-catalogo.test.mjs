@@ -93,3 +93,39 @@ test("la deduplicación conserva ediciones distintas y elimina la copia duplicad
   assert.equal(claveDedupeFeat("Alert", "Player's Handbook", "2024"), claveDedupeFeat("Alert", "Feats SRD", "2024"));
   assert.notEqual(claveDedupeFeat("Alert", "Player's Handbook", "2024"), claveDedupeFeat("Alert", "Player's Handbook (2014)", "2014"));
 });
+
+test("convierte requisitos estructurados de característica de clase sin bloquear las dotes oficiales", () => {
+  const f = metadataFeatNativo({
+    _id: "archery",
+    name: "Archery",
+    type: "feat",
+    system: {
+      type: { value: "feat", subtype: "fightingStyle" },
+      prerequisites: { level: null, repeatable: false, items: ["fighting-style"] },
+      requirements: "",
+      source: { rules: "2024", book: "Player's Handbook" },
+      description: { value: "<p>Prerequisite: Fighting Style Feature</p>" }
+    }
+  }, { collection: "dnd5e.feats24", label: "Feats" });
+  assert.equal(f.categoria, "class");
+  assert.equal(f.nivel, 1);
+  assert.deepEqual(f.req.items, ["fighting-style"]);
+  assert.deepEqual(f.requisitosNativosPendientes, []);
+});
+
+test("Spellcasting or Pact Magic queda representado como requisito alternativo verificable", () => {
+  const f = metadataFeatNativo({
+    _id: "eldritch-adept",
+    name: "Eldritch Adept",
+    type: "feat",
+    system: {
+      type: { value: "feat", subtype: "" },
+      prerequisites: {},
+      requirements: "",
+      source: { rules: "2014", book: "Tasha's Cauldron of Everything" },
+      description: { value: "<p>Prerequisite: Spellcasting or Pact Magic feature</p>" }
+    }
+  }, { collection: "module.tashas.feats", label: "Tasha's Feats" });
+  assert.deepEqual(f.req.itemsAlternativas, [["spellcasting", "pact-magic"]]);
+  assert.deepEqual(f.requisitosNativosPendientes, []);
+});
