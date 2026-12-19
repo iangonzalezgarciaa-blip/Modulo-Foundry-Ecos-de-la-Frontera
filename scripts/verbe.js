@@ -1786,7 +1786,7 @@ async function despertarPactoAnimalInterno(actor, solicitante = game.user.id) {
   await transponerAlSantuarioPacto(actor, animal, solicitante);
   return pactoAnimal;
 }
-const normalizarBusquedaPacto = s => String(s ?? "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const normalizarBusquedaPacto = s => String(s ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 async function transponerAlSantuarioPacto(actor, animal, para) {
   if (!soyGM()) return false;
   try {
