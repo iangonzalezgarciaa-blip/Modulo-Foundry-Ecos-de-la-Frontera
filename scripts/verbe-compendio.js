@@ -103,6 +103,15 @@ ${tabla(["No contabilizado como Shinjutsu", "Usuarios", "Motivo"], lista(D.kekke
 <p>El clan las conserva y enseña. La pertenencia familiar puede dar acceso a maestros y tradición, pero no las convierte en una mutación genética ni en una Genkai.</p>
 ${tabla(["Tradición", "Clan", "Enlace actual", "Nota"], lista(D.kekkeiNaruto?.hiden).map(e => [`<strong>${esc(e.nombre)}</strong>`, esc(e.clan), esc(e.tradicion ?? "Registro documental; enlace mecánico pendiente"), esc(e.nota)]))}
 <p><strong>Separaciones:</strong> Kekkei Mōra (incluido Rinne Sharingan), Hiden de clan, evoluciones del Sharingan y las capacidades hereditarias relacionadas que no forman parte del inventario estricto no se cuentan como una nueva Kekkei Genkai/Tōta. La hidratación del clan Hōzuki permanece como herencia suplementaria.</p>
+<h2>Clanes y familias de Nimerios · Naruto/Boruto (${lista(D.clanesShinobi).length})</h2>
+<p>Registro exclusivo del DM. La deidad asociada expresa patronazgo, eco o afinidad cultural, nunca descendencia divina automática. Una familia sin poder hereditario se conserva como familia; no se convierte en sangre jugable.</p>
+${tabla(["Nombre de Nimerios","Referencia","Aldea / origen","Tipo y continuidad","Patronazgo","Estado"],lista(D.clanesShinobi).map(c=>[`<strong>${esc(c.nombre)}</strong>`,esc(c.referencia),esc(c.aldea),esc(c.categoria+" · "+c.medio),esc(c.deidadAsociada),esc(c.estado)]))}
+<h2>Árboles Hiden · aprendizaje y progresión</h2>
+<p>El acceso se concede desde la pestaña DM mediante la tradición correspondiente. Las técnicas se compran con Trazos, grado y coste de Verbe indicados. El nivel mínimo corresponde al grado: 0–1 nivel 1; 2 nivel 3; 3 nivel 5; 4 nivel 7; 5 nivel 9; 6 nivel 11; 7 nivel 13; 8 nivel 16; 9 nivel 18; 10 nivel 19; 11 nivel 20. Una tradición no regala sus técnicas ni una sangre.</p>
+${lista(D.arbolesHiden).map(a=>`<h3>${esc(a.nombre)} <small>(${esc(a.clanId)})</small></h3><p>Tradición: <strong>${esc(a.tradicion)}</strong></p>${tabla(["Técnica","ID","Grado","Nivel mínimo","Trazos","Verbe","Qué hace"],a.tecnicas.map(id=>{const t=lista(D.tecnicas).find(x=>x.id===id);return t?[`<strong>${esc(t.n)}</strong>`,esc(t.id),esc(t.g),esc([1,1,3,5,7,9,11,13,16,18,19,20][t.g]??"—"),esc(t.trazos),esc(t.costo),esc(t.texto)]:[esc(id),"—","—","—","—","—","Referencia pendiente de enlazar"]}))}`).join("")}
+<h2>Facultades personales · no son clanes</h2>
+${tabla(["Personaje / facultad","Clasificación","Patronazgo adaptado","Acceso DM","Técnicas enlazadas","Límite de adaptación"],lista(D.facultadesPersonales).map(x=>[`<strong>${esc(x.nombre)}</strong>`,esc(x.tipo),esc(x.deidadAsociada+" · "+x.vinculo),esc(x.acceso),esc(x.tecnicas.join(", ")),esc(x.nota)]))}
+<p><strong>Regla de adaptación:</strong> Hiden, kinjutsu, culto, experimentos, pactos, equipo y entrenamiento se conceden por acceso y aprendizaje. No se crean Kekkei Genkai ni sangre divina por compartir una técnica o apellido.</p>
 <h2>Pactos</h2>
 ${tabla(["Linaje de criaturas", "Tamaño", "Movimiento", "Daño", "Rasgo"], lista(D.pactos).map(p => [`<strong>${esc(p.linaje)}</strong>`, esc(p.tamano), esc(p.mov), esc(p.dano), esc(p.rasgo)]))}
 <h2>Escuelas</h2>
