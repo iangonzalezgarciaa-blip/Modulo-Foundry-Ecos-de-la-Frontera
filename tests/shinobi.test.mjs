@@ -2,7 +2,7 @@ import test, {beforeEach} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {readCatalog,validateCatalog} from '../tools/catalog.mjs';
-import {CLANES_NARUTO,TECNICAS_CLAN} from '../tools/shinobi/clanes.mjs';
+import {CLANES_NARUTO,TECNICAS_CLAN,FACULTADES_PERSONALES} from '../tools/shinobi/clanes.mjs';
 import {accesoShinobi,dividirReserva,depositoReserva} from '../scripts/verbe-shinobi.js';
 import {MockActor,MockItem,resetEnvironment} from './helpers/foundry.mjs';
 import * as V from '../scripts/verbe.js';
@@ -285,5 +285,10 @@ test('clanes y árboles Hiden están registrados en el DM, con patronazgo sin cr
   assert.ok(D.facultadesPersonales.some(x=>x.id==="kakuzu"));
   assert.ok(D.facultadesPersonales.some(x=>x.id==="deidara"));
   assert.ok(D.facultadesPersonales.some(x=>x.id==="sasori"));
+  for(const facultad of FACULTADES_PERSONALES){
+    assert.ok(facultad.nombre&&facultad.referencia,facultad.id+" separa nombre Nimerios y referencia canónica");
+    assert.ok(facultad.tecnicas.length>0,facultad.id+" no debe quedar sin técnicas enlazadas");
+    for(const id of facultad.tecnicas)assert.ok(D.tecnicas.some(t=>t.id===id),facultad.id+" técnica no enlazada: "+id);
+  }
   assert.deepEqual(validateCatalog(D),[]);
 });
