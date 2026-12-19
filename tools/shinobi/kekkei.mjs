@@ -397,10 +397,10 @@ export const HERENCIAS_CLAN_COMPLEMENTARIAS = Object.freeze([
    singularidades:"Las cadenas adamantinas son una manifestación excepcional del chakra de algunas integrantes, especialmente Kushina y, en menor medida, Karin; no se presumen en todos los Uzumaki. La mordida curativa es una capacidad particular de Karin.",
    separacion:"Las artes de sellado Uzumaki se aprenden como tradición Hiden; no son una mutación genética automática.",
    estado:"registrada como herencia complementaria; todavía no es una opción jugable independiente"},
-  {id:"fluyente",nombre:"Cuerpo fluyente",clan:"Clan Hōzuki",tipo:"rasgo corporal hereditario relacionado; fuera del conteo formal de 32 Genkai",medio:"manga/anime",
+  {id:"fluyente",nombre:"Cuerpo fluyente",clan:"Clan Hōzuki",tipo:"facultad corporal de clan clasificada como Hiden; fuera del conteo formal de Genkai",medio:"manga/anime",
    facultades:"Licuefacción e hidratación corporal; permite alterar partes o todo el cuerpo.",
    singularidades:"La hidratación y la vulnerabilidad al Raiton son límites relevantes; no equivale a intangibilidad universal.",
-   separacion:"Se conserva como herencia complementaria ya presente en Nimerios, no se duplica como nueva Genkai."}
+   separacion:"La Técnica de Hidratación es un Hiden del clan Hōzuki; se conserva como facultad complementaria, no como nueva Genkai."}
 ]);
 
 export const HIDEN_CLAN = Object.freeze([
@@ -409,8 +409,9 @@ export const HIDEN_CLAN = Object.freeze([
   {id:"akimichi",nombre:"Técnicas de expansión corporal",clan:"Akimichi",tradicion:"expansion",medio:"manga/anime",nota:"Conversión de calorías y técnicas corporales secretas; no es una Kekkei Genkai."},
   {id:"aburame",nombre:"Simbiosis con insectos",clan:"Aburame",tradicion:"enjambre",medio:"manga/anime",nota:"El vínculo con los insectos se establece mediante prácticas del clan, no por una Genkai elemental."},
   {id:"inuzuka",nombre:"Cooperación hombre-bestia",clan:"Inuzuka",tradicion:"colmillo",medio:"manga/anime",nota:"Entrenamiento, vínculo con ninken y técnicas coordinadas."},
-  {id:"hyuga",nombre:"Puño Suave",clan:"Hyūga",tradicion:null,medio:"manga/anime",nota:"Estilo de taijutsu secreto que aprovecha el Byakugan; el Byakugan sí permanece como Genkai."},
+  {id:"hyuga",nombre:"Técnicas avanzadas del Puño Suave",clan:"Hyūga",tradicion:null,medio:"manga/anime",nota:"El estilo usa el Byakugan; técnicas avanzadas como Rotación Celestial y Sesenta y Cuatro Palmas se transmiten como Hiden del clan. El Byakugan ya está en Genkai y no se duplica."},
   {id:"uzumaki-fuinjutsu",nombre:"Artes de sellado de la Espiral",clan:"Uzumaki",tradicion:null,medio:"manga/anime",nota:"Conocimientos de fūinjutsu conservados por el clan; se aprenden y transmiten, no se conceden por llevar sangre Uzumaki."},
+  {id:"uzumaki-chains",nombre:"Cadenas de Sellado Adamantinas",clan:"Uzumaki",tradicion:null,medio:"manga/anime",nota:"Hiden de Fūinjutsu de rango A. Kushina las manifestó; Karin mostró una manifestación incompleta. No se conceden automáticamente a todo Uzumaki ni deben tratarse como poder universal del clan."},
   {id:"hozuki-agua",nombre:"Artes acuáticas del clan",clan:"Hōzuki",tradicion:null,medio:"manga/anime",nota:"Técnicas secretas como el arma de agua se distinguen del Cuerpo fluyente."}
 ]);
 
