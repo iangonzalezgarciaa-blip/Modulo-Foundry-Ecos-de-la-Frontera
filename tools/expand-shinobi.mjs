@@ -7,6 +7,7 @@ import thresholds from './shinobi/threshold-hosts.mjs';
 import addenda from './shinobi/addenda.mjs';
 import elements from './shinobi/elements.mjs';
 import senju from './shinobi/senju.mjs';
+import { CLANES_NARUTO, TRADICIONES_CLAN, ARBOLES_HIDEN, TECNICAS_CLAN, FACULTADES_PERSONALES } from './shinobi/clanes.mjs';
 import { registrarKekkeiNaruto, vincularTecnicasKekkei, TECS_KEKKEI } from './shinobi/kekkei.mjs';
 import { asegurarHerenciaSenju } from '../scripts/linajes-shinobi.js';
 import { construirShinobi } from './build-shinobi.mjs';
@@ -26,8 +27,9 @@ D.tradicionesShinobi=[
  ['rayo-negro','Rayo negro'],['cuervo','Cuervos del contrato','Cuervos del contrato'],['sombra','Atadura de sombra'],['mente','Cambio de mente'],['expansion','Expansión corporal'],['enjambre','Colonia de insectos','Enjambre simbiótico'],['colmillo','Manada de colmillos','Manada de colmillos'],['marioneta','Marionetismo'],['tinta','Tinta viva'],['papel','Arte del papel'],['arcilla','Escultura explosiva'],['sonido','Genjutsu sonoro'],['arena','Control de arena'],['magnetismo','Magnetismo'],['sellado','Fórmulas de sellado'],['barrera','Formaciones de barrera'],['medicina-avanzada','Medicina avanzada'],['alma','Artes del alma'],['sensor','Sensor especializado'],['sabio-sapo','Maestría sabia de los sapos','Sapos sabios'],['sabio-serpiente','Maestría sabia de las serpientes','Serpientes sabias'],['invocacion-inversa','Invocación inversa','Contrato de retorno'],
  ...['sapo','serpiente','babosa','perro','mono','halcon','tortuga','comadreja','salamandra','almeja','abeja'].map(id=>[id,`Contrato: ${id}`,`Contrato de ${id}`])
 ].map(([id,nombre,pacto])=>({id,nombre,...(pacto?{pacto}:{})}));
+for(const t of TRADICIONES_CLAN)if(!D.tradicionesShinobi.some(x=>x.id===t.id))D.tradicionesShinobi.push({...t});
 for(const t of D.tradicionesShinobi)if(t.pacto&&!D.pactos.some(p=>p.linaje===t.pacto))D.pactos.push({linaje:t.pacto,tamano:"Variable",mov:"Según técnica",dano:"Según técnica",rasgo:"Contrato o simbiosis de historia. Una formación comparte acciones y no crea reservas."});
-const hitos=[...new Set([...arts,...crafts,...eyesBlood,...thresholds,...addenda,...elements,...TECS_KEKKEI].map(t=>t.acceso?.hito).filter(Boolean))];
+const hitos=[...new Set([...arts,...crafts,...eyesBlood,...thresholds,...addenda,...elements,...TECS_KEKKEI,...TECNICAS_CLAN].map(t=>t.acceso?.hito).filter(Boolean))];
 D.hitosShinobi=hitos.map(id=>({id,nombre:id.replaceAll('-',' '),abreSangre:['corazones-vinculados','ritual-jashin','transferencia-corporal','cuerpo-esporas','division-corporal','meteorito','organismo-acuatico'].includes(id)}));
 D.bestiasShinobi=[['shukaku','Shukaku · una cola'],['matatabi','Matatabi · dos colas'],['isobu','Isobu · tres colas'],['son-goku','Son Gokū · cuatro colas'],['kokuo','Kokuō · cinco colas'],['saiken','Saiken · seis colas'],['chomei','Chōmei · siete colas'],['gyuki','Gyūki · ocho colas'],['kurama','Kurama · nueve colas'],['juubi','Jūbi · receptáculo mayor'],['sora','Pseudohuésped residual (anime)']].map(([id,nombre])=>({id,nombre}));
 const herencias=[['fluyente','Cuerpo fluyente','Hidratación corporal; rayo especialmente peligroso.'],['mutable','Cuerpo mutable','Anatomía alterada por energía natural; requiere equilibrio y conlleva inestabilidad.'],['gemela','Gemelos de la misma carne','Dos cuerpos compatibles pueden integrarse sin crear turnos extra.'],['humo','Humo vivo','Transformación en humo, vulnerable a dispersión; exclusivo del anime.'],['detonacion','Detonación','Energía explosiva sin composición elemental canónica confirmada.'],['calorseco','Calor seco','Facultad de quemadura y deshidratación; no equivale a Ceniza de campaña.'],['magnetica','Magnetismo','Control de material preparado; no se impone una combinación de elementos no confirmada.'],['cristal','Cristal vivo','Cristalización y construcciones; exclusivo del anime.'],['onirica','Sueño corpóreo','Ilusiones hereditarias excepcionalmente peligrosas; exclusivo del anime.']];
@@ -47,7 +49,7 @@ if(D.cerrojos.length===7){D.cerrojos[6]={n:7,nombre:'La conmoción',grado:9,da:'
 for(const r of D.ramas)for(const k of ['lead','jugador'])if(r[k])r[k]=r[k].replaceAll('Siete Cerrojos','Ocho Cerrojos');
 const artefactos = {samehada:'Samehada',kubikiribocho:'Kubikiribōchō',hiramekarei:'Hiramekarei',kiba:'Kiba',shibuki:'Shibuki',nuibari:'Nuibari',kabutowari:'Kabutowari',kusanagi:'Kusanagi',gunbai:'Gunbai',bashosen:'Bashōsen',totsuka:'Espada de Totsuka',yata:'Espejo de Yata',benihisago:'Benihisago',kokinjo:'Kōkinjō',shichiseiken:'Shichiseiken',kohaku:'Kohaku no Jōhei','marioneta-kazekage':'Marioneta del Tercer Kazekage'};
 D.artefactosShinobi=Object.entries(artefactos).map(([id,nombre])=>({id,nombre,texto:'Artefacto excepcional del estudio, pp. 24, 32–33. Su adquisición, voluntad y conservación pertenecen a la historia. Sus acciones especiales exigen aprender las técnicas de la reliquia y pagar sus costes.'}));
-const definiciones=[...arts,...crafts,...eyesBlood,...thresholds,...addenda,...elements,...senju,...TECS_KEKKEI];
+const definiciones=[...arts,...crafts,...eyesBlood,...thresholds,...addenda,...elements,...senju,...TECS_KEKKEI,...TECNICAS_CLAN];
 const ids=new Set();for(const s of definiciones){if(ids.has(s.id))throw Error(`Duplicada ${s.id}`);ids.add(s.id);}
 for(const s of definiciones){
  if(s.id==='cuerpo-mariposa')s.modo='mariposa';
@@ -60,6 +62,39 @@ for(const s of definiciones){
 }
 vincularTecnicasKekkei(D);
 asegurarHerenciaSenju(D);
+
+// Registro DM de clanes, familias, árboles de aprendizaje y facultades personales.
+// La deidad asociada es patronazgo/eco cultural, nunca una nueva sangre por sí sola.
+D.clanesShinobi=CLANES_NARUTO.map(x=>({...x}));
+D.arbolesHiden=ARBOLES_HIDEN.map(x=>({...x,tecnicas:[...x.tecnicas]}));
+D.facultadesPersonales=FACULTADES_PERSONALES.map(x=>({...x,tecnicas:[...x.tecnicas]}));
+
+// Vincula las técnicas antiguas a la tradición correcta sin cambiar sus IDs ni su potencia.
+const asignarTradicion=(ids,tradicion,extra={})=>{
+  for(const id of ids){
+    const t=D.tecnicas.find(x=>x.id===id);
+    const meta=t?.item?.flags?.["ecos-frontera"]?.verbe;
+    if(!meta)continue;
+    meta.acceso={...(meta.acceso??{}),tradicion,...extra};
+    t.acceso=meta.acceso;
+  }
+};
+asignarTradicion(["familia-sombra-ata","familia-sombra-imita","familia-sombra-aprieta","hilo-agujas-sombra","hilo-hilos-sombra","hilo-costura-sombra"],"sombra");
+asignarTradicion(["familia-voz-mente","familia-mente-leer","familia-mente-saltar","velo-transmision-mente","velo-retorno-mente","velo-desorden-mental","velo-punzada-mente","rastro-firma-aliados"],"mente");
+asignarTradicion(["familia-crecer","familia-gigante","familia-mano-gigante","cuerpo-expansion-parcial","cuerpo-tanque-carne","cuerpo-tanque-espinas","cuerpo-mariposa","cuerpo-bombardeo-mariposa"],"expansion");
+asignarTradicion(["familia-enjambre-nube","familia-enjambre-comer","familia-enjambre-escudo","insectos-esfera","insectos-senuelo","atraer-insectos","insecto-rastreador"],"enjambre");
+asignarTradicion(["familia-colmillo","familia-colmillo-doble","olfato-cazador","pacto-colmillos-giro","pacto-gran-colmillo"],"colmillo");
+asignarTradicion(["cuerpo-rotacion-palmas","cuerpo-guardian-cauces"],"puño-suave",{ojo:{id:"ikkra",etapa:2}});
+asignarTradicion(["sello-cadenas-adamantinas"],"uzumaki-fuinjutsu");
+asignarTradicion(["sangre-jashin"],"voto-de-moneta");
+asignarTradicion(["sangre-corazones-fibras"],"jiongu-kinjutsu");
+asignarTradicion(["sangre-transferir-cuerpo"],"laboratorio-serpiente");
+{
+  const t=D.tecnicas.find(x=>x.id==="quietud-tsuchigumo");
+  const meta=t?.item?.flags?.["ecos-frontera"]?.verbe;
+  if(meta){meta.acceso={...(meta.acceso??{}),tradicion:"tsuchigumo"};t.acceso=meta.acceso;}
+}
+
 // Referencias a técnicas que ya existían: no se infla el catálogo con duplicados de nombre.
 const existentes={
  'forma-transformacion':['Henge no Jutsu',9], 'forma-sustitucion':['Kawarimi no Jutsu',9], 'forma-replica':['Bunshin no Jutsu',9], 'forma-replica-solida':['Kage Bunshin no Jutsu',9], 'forma-replicas':['Kasumi Jūsha',9], 'forma-doble':['Tajū Kage Bunshin no Jutsu',9],
