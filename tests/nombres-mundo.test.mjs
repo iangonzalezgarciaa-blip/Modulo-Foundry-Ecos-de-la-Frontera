@@ -6,11 +6,11 @@ import { leerNombres, aplicarNombresMundo } from '../scripts/nombres-mundo.js';
 test('3.12: los nombres de tu mundo cambian lo que muestra el panel, no los identificadores', () => {
   assert.deepEqual(leerNombres('Lethria=Gracefeel; Namar Sin Rostro = Cazador Sin Rostro\nmal'), [['Namar Sin Rostro', 'Cazador Sin Rostro'], ['Lethria', 'Gracefeel']]);
   const D = readCatalog();
-  const n = aplicarNombresMundo(D, 'Lethria=Gracefeel');
+  const n = aplicarNombresMundo(D, 'Sangre de la Última Orilla=La Llama Serena');
   assert.ok(n >= 3);
   const l = D.linajes.find(x => x.id === 'gracefeel');
-  assert.equal(l.nombre, 'Gracefeel'); assert.equal(l.id, 'gracefeel');
-  assert.equal(D.panteon.find(d => d.id === 'gracefeel').nombre, 'Gracefeel');
-  assert.ok(!JSON.stringify(D.linajes).includes('Lethria'));
+  assert.equal(l.nombre, 'La Llama Serena'); assert.equal(l.id, 'gracefeel');
+  assert.equal(l.alias, 'La Llama Serena');
+  assert.equal(l.referenciaDM, 'Lethria');
   assert.equal(aplicarNombresMundo(D, ''), 0);
 });
