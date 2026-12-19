@@ -20,3 +20,6 @@ export function validarTablaAnimales(animales) {
   }
   return errores;
 }
+
+export const TALENTO_MINIMO_DESPERTAR_PACTO = 15;
+export const puedeDespertarPactoAnimal = (talento, vinculo = null) => Number(talento) >= TALENTO_MINIMO_DESPERTAR_PACTO && !vinculo;
