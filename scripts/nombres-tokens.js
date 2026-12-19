@@ -54,5 +54,7 @@ export const VERSION_REPARACION_NOMBRES = "1";
 
 /** Ejecuta la migración si el mundo todavía no registró esta versión. */
 export function debeRepararNombresGenericos(versionGuardada) {
-  return String(versionGuardada ?? "") !== VERSION_REPARACION_NOMBRES;
+  const guardada = Number(versionGuardada ?? 0);
+  const actual = Number(VERSION_REPARACION_NOMBRES);
+  return !Number.isFinite(guardada) || guardada < actual;
 }
