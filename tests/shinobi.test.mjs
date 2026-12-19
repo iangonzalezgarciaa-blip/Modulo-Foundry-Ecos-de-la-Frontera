@@ -269,7 +269,7 @@ test('clanes y árboles Hiden están registrados en el DM, con patronazgo sin cr
     assert.ok(dioses.has(c.deidadAsociada),c.id+" debe enlazar a una deidad existente");
     assert.ok(c.vinculoDivino,c.id+" debe explicar que el vínculo es patronazgo/eco");
   }
-  assert.equal(D.arbolesHiden.length,13);
+  assert.equal(D.arbolesHiden.length,15);
   for(const a of D.arbolesHiden){
     assert.ok(D.tradicionesShinobi.some(x=>x.id===a.tradicion),a.id+" tradición inexistente");
     for(const id of a.tecnicas)assert.ok(D.tecnicas.some(x=>x.id===id),a.id+" referencia rota: "+id);
