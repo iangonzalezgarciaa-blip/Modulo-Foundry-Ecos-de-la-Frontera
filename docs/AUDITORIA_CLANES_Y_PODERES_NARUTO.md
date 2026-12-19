@@ -1,0 +1,229 @@
+# Auditoría maestra de clanes, familias y poderes individuales · Naruto / Boruto
+
+**Ámbito:** manga, anime, Boruto, novelas, películas, OVAs y videojuegos.  
+**Propósito:** identificar familias, clanes, tradiciones de clan y capacidades singulares para su futura adaptación a Ecos de la Frontera.  
+**Estado:** auditoría documental; no concede facultades ni crea nuevas opciones jugables por sí sola.
+
+## 1. Criterio de clasificación
+
+En Naruto, pertenecer a un clan no significa necesariamente poseer una Kekkei Genkai. Un clan puede transmitir técnicas secretas, profesiones, pactos, métodos de combate o rasgos familiares; solo algunos transmiten un poder sanguíneo. Por eso este documento separa:
+
+1. **Clan o familia:** identidad genealógica, lugar de origen y continuidad donde aparece.
+2. **Hiden / tradición:** conocimiento o técnica transmitida por enseñanza, práctica o acceso restringido.
+3. **Kekkei Genkai / Tōta / Mōra / Shinjutsu:** categorías de poder separadas, ya inventariadas en \`INVENTARIO_KEKKE_NARUTO.md\`.
+4. **Facultad individual:** técnica, modificación, ritual, experimento, artefacto o habilidad de un personaje concreto sin herencia familiar confirmada.
+5. **Organización / escuela / unidad:** grupo de pertenencia que no debe convertirse en un clan.
+
+El índice de Naruto Wiki consultado reúne 41 páginas de clanes/familias. Una segunda base de datos de personajes ofrece 52 líneas familiares, incluyendo familias pequeñas, material de videojuegos y grupos con información limitada. **52 es un inventario de descubrimiento, no un total oficial de clanes canónicos.** Se conservan las etiquetas de continuidad y las dudas; no se eleva una familia de relleno o un personaje de juego a canon del manga.
+
+## 2. Registro ampliado de clanes y familias
+
+El registro reúne 52 entradas diferenciadas. Las dos Fūma se mantienen separadas porque las fuentes las describen como grupos distintos. “Familia” se conserva cuando la fuente no establece un clan shinobi en sentido estricto.
+
+| # | Clan / familia | Aldea, país u origen | Tradición, rasgo o miembros reconocidos | Continuidad / clasificación |
+|---:|---|---|---|---|
+| 1 | Aburame | Konohagakure | Simbiosis con insectos que se alimentan de chakra; reconocimiento y combate. Shino, Shibi. | Manga/anime; Hiden de clan. |
+| 2 | Akimichi | Konohagakure | Expansión y conversión corporal mediante técnicas Yang; píldoras de tres colores y trabajo en equipo. Chōza, Chōji, Chōchō. | Manga/anime/novelas; Hiden de clan. |
+| 3 | Amagiri | Yumegakure | Familia registrada en bases de datos de personajes; no hay una facultad hereditaria suficientemente documentada para crear un árbol propio. | Videojuego *Naruto Shippūden: Kizuna Drive*; juego solamente. |
+| 4 | Chinoike | Exilio del País del Rayo; relación con el País de las Aguas Termales | Ketsuryūgan; manipulación de sangre y genjutsu ocular. Chino. | Novela/anime; la sangre ya figura en el inventario Genkai. |
+| 5 | Fūma (Konoha) | Konohagakure | Familia emparentada lejanamente con Uchiha; no posee Sharingan por esa relación. Vinculada a la policía de Konoha. | Manga/anime; no inventar Sharingan ni una Genkai común. |
+| 6 | Fūma (País del Sonido) | País del Arroz / Otogakure y zona de influencia | Grupo separado de la familia Fūma de Konoha; armas, shuriken y técnicas de hilos en el arco de Sasame. | Anime; continuidad de relleno, separada de Fūma de Konoha. |
+| 7 | Funato | País del Agua | Clan pirata; la línea de sangre de Araumi muestra marcas branquiales y el “Poder del Dragón Marino”, con control del agua variable por individuo. | Anime de Boruto; no está clasificado aquí como Genkai formal. |
+| 8 | Hagoromo | Período anterior a las aldeas ocultas | Clan shinobi que combatió junto a Uchiha contra Senju. No confundir automáticamente el nombre de este clan histórico con toda la estirpe Ōtsutsuki. | Manga / historia del mundo; clan histórico. |
+| 9 | Hatake | Konohagakure | Familia de Sakumo y Kakashi. Talento y espada de chakra blanco de Sakumo; Kakashi recibió el Sharingan por trasplante. | Manga/anime; no consta una Kekkei Genkai Hatake. |
+| 10 | Hirasaka | Yumegakure | Línea familiar incluida en el repertorio de personajes; no se encontró una capacidad de clan suficientemente sustentada para implementarla como poder. | Videojuego *Kizuna Drive*; juego solamente. |
+| 11 | Hōki | Sunagakure y Konohagakure | Familia matrilineal vinculada a ninjas médicos y recopilación de información; trasfondo de *Gaara Hiden*. | Novela; familia y tradición profesional, no Genkai conocida. |
+| 12 | Hoshigaki | Kirigakure | Familia asociada a rasgos físicos similares a tiburones y reputación violenta en la era de Chōjūrō. | Manga/anime/Boruto; rasgo familiar descrito, no Genkai formal confirmada. |
+| 13 | Hōzuki | Kirigakure | Hidratación/licuefacción corporal (Suika no Jutsu), técnicas acuáticas y adaptación corporal; requiere agua y tiene vulnerabilidades. | Manga/anime; Hiden/facultad corporal complementaria ya registrada. |
+| 14 | Hyūga | Konohagakure | Byakugan, Puño Suave, tenketsu y división histórica entre casa principal y secundaria. | Manga/anime; Byakugan ya registrado como Genkai; técnicas se separan como Hiden. |
+| 15 | Iburi | Subsuelo del País del Fuego | Transformación del cuerpo en humo, vulnerable a la dispersión por viento; sellos malditos de Orochimaru estabilizan parcialmente el poder. | Anime; Kekkei Genkai ya registrada. |
+| 16 | Inuzuka | Konohagakure | Cooperación con ninken, sentidos agudizados y técnicas sincronizadas humano-bestia. | Manga/anime; Hiden y entrenamiento de clan. |
+| 17 | Izuno | Konohagakure | Familia de Wasabi, Daruma y Amagi; importancia familiar y política local. No se documenta una Genkai propia. | Boruto anime; familia identificada, poder exclusivo no confirmado. |
+| 18 | Clan de Jūgo (sin nombre oficial conocido) | Origen no especificado | Absorción natural de energía y transformaciones corporales involuntarias; Jūgo es el miembro de referencia. | Manga/anime; facultad hereditaria corporal ya registrada como Cuerpo mutable. |
+| 19 | Familia Kagetsu | Motoyoshi, País del Fuego | Familia de comerciantes de hierbas que prospera al hallar plantas valiosas; no se identifica como un linaje shinobi de poder. | Material de anime/guías de personajes; familia civil, no Genkai. |
+| 20 | Kaguya | Origen no especificado; vinculada a Kirigakure por su conflicto histórico | Clan belicoso descendiente de Kaguya Ōtsutsuki; Shikotsumyaku y manipulación ósea. | Manga/anime; Kekkei Genkai ya registrada. |
+| 21 | Kamizuru | Iwagakure | Tradición de abejas e insectos; historia de rivalidad con Aburame y búsqueda del bikōchū. | Anime/novela complementaria; Hiden/tradición pendiente de desglosar. |
+| 22 | Familia Karatachi | Kirigakure | Familia de Yagura y su nieto Kagura; peso histórico y político en la aldea. | Boruto anime; familia identificada, no Genkai automática. |
+| 23 | Familia Kazekage | Sunagakure | Familia gobernante: Rasa y sus hijos Gaara, Temari y Kankurō. Rasa usa polvo de oro y magnetismo; no asumir que cada miembro hereda ese poder. | Manga/anime; familia de liderazgo y poderes individuales. |
+| 24 | Kedōin | Aldea no especificada | Técnica de copia casi perfecta de apariencia, olor y firma, pero no de técnicas o capacidades; requiere condiciones y tiene duración limitada. | Anime; Hiden de clan. |
+| 25 | Kodon | Aldea del Lobo Aullador | Produce el medicamento Kotarō y participa en el sellado del monstruo Rōen. | Novela *Naruto Jinraiden*; clan de novela. |
+| 26 | Kohaku | Aldea propia del País del Fuego, destruida | Clan shinobi eliminado por la facción de Furido; aparecen sus miembros reanimados en el asalto a Konoha. | Anime; clan de relleno. |
+| 27 | Kumanoi | Aldea del Lobo Aullador | Polvo de fuego azul descubierto mientras buscaban un medicamento de longevidad; influencia económica y militar. | Novela *Naruto Jinraiden*; clan de novela. |
+| 28 | Kurama | Konohagakure | Genjutsu hereditario excepcional; en generaciones aisladas puede hacer que las ilusiones produzcan efectos físicos, con inestabilidad psicológica. Yakumo. | Anime; Kekkei Genkai ya registrada. |
+| 29 | Lee | Konohagakure | Familia de Rock Lee y Metal Lee; especialidad conocida en taijutsu. No se establece una sangre ni técnica hereditaria propia. | Novela / material complementario; no convertir las Ocho Puertas en Genkai Lee. |
+| 30 | Nara | Konohagakure | Técnicas de sombra, inmovilización, captura, manipulación del entorno y estrategia. Shikaku, Shikamaru, Shikadai. | Manga/anime/novela; Hiden de clan, faltaba en el catálogo completo de clanes. |
+| 31 | Onikuma | Konohagakure | Invocación de tipo posesión / control corporal vinculada a Enko y su pérdida de control. | Boruto anime; tradición de clan, no Genkai probada. |
+| 32 | Ōtsutsuki | Origen extraterrestre | Cosecha de chakra planetario, Kāma, dōjutsu y Shinjutsu; Kaguya, Hagoromo, Hamura, Momoshiki, Isshiki, Shibai. | Manga/anime/Boruto; estirpe aparte, no un clan de aldea. |
+| 33 | Rinha | Aldea no especificada | Absorbe chakra y replica apariencia y recuerdos del objetivo. | Videojuego *Naruto Shippūden 3D: The New Era*; Genkai de videojuego ya registrada. |
+| 34 | Ryū | Monte Koryū | Familia de Guardianes del Dragón, vinculada a los cinco Genryū y a la Espada del Dragón. | Videojuego *Dragon Blade Chronicles* / material derivado; no Genkai de manga. |
+| 35 | Sarutobi | Konohagakure | Tradición de técnicas de Fuego, liderazgo y vínculo ceremonial de los pendientes Ino–Shika–Chō. Hiruzen, Asuma, Konohamaru. | Manga/anime; tradición de clan, no Genkai conocida. |
+| 36 | Sendō | Aldea del Lobo Aullador | Facción/clan criminal de antiguos shinobi, dirigida por Jiryū Sendō; tráfico de saigenzai. | Novela *Naruto Jinraiden*; marcar como familia/facción, no linaje sanguíneo. |
+| 37 | Senju | Konohagakure / período de los Estados en Guerra | Clan fundador de Konoha junto a Uchiha. Hashirama manifiesta Mokuton; no todos los Senju muestran esa facultad. | Manga/anime; Mokuton ya registrado, no universalizarlo. |
+| 38 | Shiin | País del Sonido / Otogakure | Clan de bandidos dirigido por Shiin, en un arco de anime con Naruto y Menma. | Anime; clan de relleno. |
+| 39 | Shimura | Konohagakure | Clan de Danzō, unido a Konoha en su fundación. El Sharingan de Danzō y las capacidades de Hashirama proceden de trasplantes/implantes, no prueban una Genkai Shimura. | Manga/anime; familia de Konoha, sin Genkai propia acreditada. |
+| 40 | Shirogane | País del Viento | Clan que desarrolla marionetas mecánicas andantes y el Master Puppet; la tecnología implica experimentación humana. | Videojuego *Naruto: Uzumaki Chronicles 2*; juego solamente. |
+| 41 | Taketori | Afiliación no confirmada | Familia con vínculos políticos con Hyūga en un arco del ataque de Pain. | Anime; clan/familia de relleno, sin poder confirmado. |
+| 42 | Tenrō | Yumegakure | Transformación lupina y uso de lobos armados. | Videojuego *Naruto Shippūden: Kizuna Drive*; juego solamente. |
+| 43 | Tsuchigumo | Aldea Tsuchigumo | Técnica prohibida Fury/Fūri, con potencial destructivo extremo; pacto histórico con el Tercer Hokage para mantenerla sellada. | Anime; clan y kinjutsu ya deben diferenciarse de Genkai. |
+| 44 | Uchiha | Konohagakure | Sharingan, técnicas de Fuego, evoluciones oculares y Susanoo según individuo/etapa. | Manga/anime; Genkai ya registrada. |
+| 45 | Uzumaki | Uzushiogakure y Konohagakure | Vitalidad y reservas extraordinarias, fūinjutsu, cadenas adamantinas en portadores concretos. | Manga/anime/novelas; vitalidad y cadenas ya constan como complementarias/Hiden, pero la transmisión del sellado requiere catálogo propio. |
+| 46 | Wagarashi | País del Té | Familia rival de Wasabi en la carrera del Santuario Todoroki; poder económico y política local. | Anime; familia civil, no Genkai ni tradición ninja acreditada. |
+| 47 | Wasabi | País del Té | Familia rival de Wagarashi en la carrera del Santuario Todoroki. No confundir con Wasabi Izuno de Konoha. | Anime; familia civil, no Genkai conocida. |
+| 48 | Yamanaka | Konohagakure | Transferencia de mente, posesión temporal, comunicación mental, perturbación y detección sensorial. Inoichi, Ino, Inojin. | Manga/anime/novelas; Hiden de clan. |
+| 49 | Yoimura | Aldea Daidai | Familia de Asaki y Remon. No se documenta una técnica exclusiva del clan en la referencia consultada. | Boruto anime; familia, no Genkai. |
+| 50 | Clan de Yota (sin nombre oficial conocido) | No especificado | Yota presenta fenómenos climáticos y capacidades anómalas en el anime; no se ha demostrado una tradición transmitida por un clan ni una herencia familiar reproducible. | Anime; no crear linaje jugable sin evidencia. |
+| 51 | Yotsuki | Kumogakure | Familia identificada en la base de personajes; no se ha establecido aquí una facultad común a todos sus miembros. | Manga/anime / base de datos; verificar miembros antes de crear reglas. |
+| 52 | Yuki | País del Agua; dispersos por persecución | Hyōton, combinación de Hielo y espejos de hielo. Haku. | Manga/anime; Kekkei Genkai ya registrada. |
+
+### Hallazgos de clanes fuera de los 52 registros principales
+
+- **Kubisaku:** aparece en listados antiguos de clanes de anime, asociado al País del Cuello. No aparece en los dos catálogos ampliados actuales. Mantener como referencia histórica pendiente, no como clan implementable hasta confirmar episodio, miembros y habilidad.
+- **Clan de Tenma Izumo:** algunas listas de familias de Konoha lo mencionan sin un nombre de clan verificable. No se inventa un apellido/clan.
+- **Familia de Namida Suzumeno:** aparece como familia/personaje, pero la evidencia consultada no define un clan con técnica propia.
+- **Watari:** grupo de ninjas mercenarios, no una familia/clan demostrada.
+- **Kagetsu, Wagarashi y Wasabi:** se incluyen para cobertura familiar, pero son familias civiles, no linajes shinobi automáticos.
+
+## 3. Tradiciones Hiden y artes de clan que requieren cobertura separada
+
+La lista anterior de diez Hiden del módulo solo cubre una parte de las tradiciones. Esta tabla amplía el mapa de trabajo sin alterar el conteo formal de Genkai.
+
+| Tradición | Clan / grupo | Qué debe contemplar la adaptación | Situación en el módulo |
+|---|---|---|---|
+| Artes de sombra | Nara | Vincular sombras, inmovilizar, extender/controlar sombras, capturar armas y combinar técnicas de varios usuarios. | Hiden registrado; auditar árbol técnico, alcance, resistencias y cooperación. |
+| Artes mentales | Yamanaka | Transferencia de conciencia, comunicación, lectura/perturbación, técnicas de área y detección sensorial. | Hiden registrado; cobertura incompleta si solo representa transferencia básica. |
+| Expansión corporal | Akimichi | Baika, tamaño parcial/total, brazo/pierna gigantes, expansión múltiple, mariposa y píldoras con coste real. | Hiden registrado; revisar las tres píldoras, su coste y secuelas como rama propia. |
+| Insectos simbiontes | Aburame | Kikaichū, insectos hembra, rastreo, drenaje de chakra, defensa y especies especializadas como kikaichū rastreadores. | Hiden registrado; requiere inventario de especies, técnicas y límites. |
+| Cooperación con ninken | Inuzuka | Olfato, coordinación, Gatsūga, transformaciones combinadas y crecimiento/daño del compañero animal. | Hiden registrado; revisar progresión conjunta y ficha del ninken. |
+| Puño Suave | Hyūga | Jūken, Byakugan, cierre de tenketsu, Rotación Celestial, Sesenta y Cuatro Palmas, pasos protectores y variante de dos puños. | El registro Hiden actual solo nombra técnicas avanzadas; el Byakugan no se duplica. Desglose pendiente. |
+| Artes de sellado | Uzumaki | Fūinjutsu, barreras, supresión de chakra, sellos de contención, sellado de bestias y cadenas adamantinas por portador. | Hiden registrado de forma genérica; falta catálogo por técnica. |
+| Hidratación corporal | Hōzuki | Suika no Jutsu, licuefacción parcial/total, Bala de Agua, técnicas acuáticas y vulnerabilidad eléctrica/deshidratación. | Complementaria/Hiden registrada; revisar todas las técnicas y no otorgar intangibilidad. |
+| Técnicas de abejas | Kamizuru | Enjambres, abejas gigantes, rastreo/bikōchū y control/uso de insectos distinto del simbionte Aburame. | Ausente del Hiden actual; tradición anime/novela pendiente. |
+| Copia de apariencia | Kedōin | Máscara, proximidad/preparación, copia de aspecto/firma y límite explícito de no copiar técnicas ni capacidades. | Ausente del Hiden actual; técnica anime pendiente. |
+| Armamento y hilos | Fūma | Armas arrojadizas especiales, shuriken gigantes y Chakra no Ito cuando la versión/continuidad lo permita. Distinguir Fūma Konoha y Fūma del Sonido. | Parcial en repertorio general; falta vínculo de origen y continuidad por técnica. |
+| Técnica Fury | Tsuchigumo | Kinjutsu de destrucción masiva, preparación, fuente de energía, sellado, condiciones de ruptura y pacto protector. | No aparece como Hiden en la lista actual; debe ir en Kinjutsu/ritual de clan, no Genkai. |
+| Invocación de posesión | Onikuma | Invocación/posesión con riesgo de perder control; el peligro es parte del rasgo, no un beneficio gratis. | Ausente como tradición de clan; Boruto anime. |
+| Artes de Fuego y costumbre Ino–Shika–Chō | Sarutobi | Técnicas de Katon transmitidas por entrenamiento; ceremonia/alianza de los tres clanes y pendientes. | La tradición no está descrita dentro de los Hiden actuales; no inventar Genkai Sarutobi. |
+| Insectos y abejas | Kamizuru | No fusionar con Aburame: el contrato y la técnica no son el mismo sistema biológico. | Ausente; añadir por separado si el DM incorpora anime. |
+| Artes de marionetas | Sunagakure; escuelas de titiriteros | Hilos de chakra, marionetas, armas, venenos, reparación y preparación. Técnicas de Chiyo/Sasori/Kankurō no prueban un clan sanguíneo. | Repertorio de marionetas sí existente; no es un Hiden de un solo clan demostrado. |
+| Taijutsu y Ocho Puertas | Lee / Might | Método de entrenamiento corporal con riesgos; no es Kekkei Genkai Lee ni técnica universal de la familia. | Rama general de combate; no asignar acceso sanguíneo. |
+| Tradición de fuego azul | Kumanoi | Polvo combustible/medicinal e historia de la familia; es química/material y no transformación elemental. | Ausente; solo novela. |
+
+**Regla de diseño:** que una técnica sea “secreta” no la hace genética. Cada Hiden debe exigir aprendizaje, maestro, pergamino, misión o autorización de DM; no aparecer automáticamente en una ficha por el mero apellido.
+
+## 4. Poderes individuales sin clan confirmado
+
+Estos casos no deben convertirse en nuevas Kekkei Genkai. Se documentan como rituales, kinjutsu, experimentos, técnicas propias, equipamiento o talentos individuales.
+
+| Personaje / origen | Facultad singular | Clasificación correcta | Cobertura encontrada en el módulo | Falta / auditoría pendiente |
+|---|---|---|---|---|
+| Hidan · Yugakure | Ritual de Jashin, vínculo de daño tras ingerir sangre y símbolo ritual; inmortalidad ligada a la práctica religiosa/experimento del culto. | Religión/culto + ritual; no clan conocido. El sitio oficial lo identifica como seguidor del jashinismo. | \`sangre-jashin\` · Círculo del dolor compartido. | Parcial: la técnica existe, pero hay que auditar por separado la condición de inmortalidad, desmembramiento, movilidad, regeneración/no regeneración y límites del ritual. No tratar la religión como sangre familiar. |
+| Kakuzu · Takigakure | Jiongu / Earth Grudge Fear: fibras negras, extracción e incorporación de corazones ajenos, máscaras/entidades elementales y supervivencia mediante varios corazones. | Kinjutsu robado de Takigakure; no clan conocido. | \`sangre-corazones-fibras\` · Costura de los corazones. | Parcial importante: la ficha actual representa una defensa corporal, pero no basta para el sistema completo de cinco corazones, pérdida/recuperación de corazones, máscaras y naturalezas elementales. Revisión de base completa necesaria. |
+| Deidara · Iwagakure | Arcilla explosiva; moldea chakra en materiales con una técnica prohibida de Iwa y aplica su afinidad explosiva. | Kinjutsu transmitido en Iwa y robado por un individuo; no clan conocido. | \`sangre-arcilla-c1\` ya existe; Bakuton se registra aparte con Gari como usuario de referencia. | Parcial: comprobar cobertura C1/C2/C3/C4/C0, creación de material, alcance, control remoto y límites de arcilla. No convertir a Deidara en clan Bakuton por defecto. |
+| Sasori · Sunagakure | Marionetas, venenos, centenar de marionetas, marioneta humana, cuerpo convertido en marioneta y marioneta del Tercer Kazekage. | Arte/escuela de titiritería + investigación individual; no se establece una Genkai Sasori. | \`hilo-cien-marionetas\`, \`hilo-marioneta-humana\`, \`hilo-tercer-herrero\`, \`hilo-cuerpo-artificial\`. | Cobertura existente; auditar venenos, núcleo vulnerable, reservas de marionetas, materiales, acción de órdenes y herencias del cuerpo-puppet sin duplicarlas. |
+| Konan · Amegakure | Shikigami no Mai, cuerpo/armas de papel, clones y trampas de sellos. | Técnica personal/entrenamiento; no clan confirmado. | \`hilo-papel-danza\`, \`hilo-papel-replica\`, \`hilo-papel-oceano\`. | Existe como tradición de papel; revisar vínculo con el personaje sin atribuirlo a un clan. |
+| Orochimaru · Konoha / Otogakure | Fushi Tensei, transferencia de cuerpo, experimentación, sellos malditos y técnicas de serpiente. | Kinjutsu, experimentación y repertorio personal; no clan confirmado. | \`sangre-transferir-cuerpo\`; aparecen sellos y facultades experimentales en otras ramas. | Parcial: separar transferencia, posesión, recipientes compatibles, límites temporales, cuerpos modificados y técnicas de serpiente. |
+| Kabuto Yakushi · Konoha / Otogakure | Medicina avanzada, cirugía, modificaciones genéticas, capacidades tomadas de otros sujetos y modo sabio de serpiente. | Aprendizaje médico + experimentación/trasplantes; no clan de poder confirmado. | Repertorio médico y de sabio en el catálogo general. | Auditar la combinación de habilidades adquiridas; no crear un “clan Kabuto” por sus injertos. |
+| Hanzo · Amegakure | Veneno y resistencia/toxicidad vinculados a salamandra; armamento y reputación de guerra. | Adaptación/entrenamiento y equipo; clan no confirmado. | Sin ficha individual claramente vinculada en el índice consultado. | Pendiente de identificar veneno, respirador, contramedidas y procedencia en fuentes. |
+| Jiraiya · Konoha | Senjutsu de sapos, invocación, Rasengan y técnicas personales. | Entrenamiento, pacto de invocación y creación/aprendizaje; no clan conocido. | Pactos y técnicas generales ya existen. | Revisar árbol de senjutsu/Modo Sabio, no sangre hereditaria. |
+| Minato Namikaze · Konoha | Hiraishin, Rasengan, sellado y técnicas espacio-temporales. | Técnica aprendida/perfeccionada y talento individual; clan no establecido. | Repertorio de técnicas generales. | Asegurar Hiraishin y sus sellos espaciales como tradición/maestría enseñable, no linaje. |
+| Might Duy / Might Guy / Rock Lee | Ocho Puertas, taijutsu extremo y entrenamiento sin ninjutsu convencional. | Disciplina y entrenamiento; no Genkai. | Rama corporal/taijutsu ya existe. | Revisar Ocho Puertas, daños, riesgo y límites. No asignar todas las Ocho Puertas como Hiden del Lee Clan. |
+| Kinkaku y Ginkaku · Kumogakure | Chakra de Kurama tras sobrevivir dentro de su cuerpo y herramientas del Sabio de los Seis Caminos. | Exposición a Bijū + reliquias; no clan de sangre confirmado. | Herramientas legendarias en repertorio de reliquias. | Revisar consumo de chakra, transformación y compatibilidad con reliquias; no crear Kekkei Genkai. |
+| Zabuza Momochi · Kirigakure | Técnica de asesinato en la niebla, Suiton y dominio de Kubikiribōchō. | Formación de espadachín y técnica; clan no conocido. | Suiton y armas existen de forma general. | Asociar con la escuela/unidad de los Siete Espadachines, no con clan inventado. |
+| Mifune · País del Hierro | Iaido y liderazgo samurái. | Escuela marcial / facción samurái; no clan shinobi. | Armas y técnicas marciales generales. | Mantenerlo fuera del catálogo de clanes. |
+
+### Casos que no deben volver a registrarse como “sin clan”
+
+- **Kisame:** se vincula a la familia Hoshigaki; no crear un clan adicional ni una Genkai independiente sin fuente.
+- **Nagato:** es Uzumaki; el Rinnegan no se convierte en una segunda sangre Uzumaki.
+- **Kimimaro:** pertenece al clan Kaguya; Shikotsumyaku ya está inventariado.
+- **Haku:** pertenece al clan Yuki; Hyōton ya está inventariado.
+- **Sakon y Ukon:** su capacidad corporal ya está registrada en Genkai.
+- **Yakumo:** pertenece al clan Kurama del anime; no crear un “clan Yakumo”.
+- **Karin y Kushina:** Uzumaki; sus cadenas y facultades concretas no son universales.
+- **Kakashi:** Hatake, pero el Sharingan es trasplantado de Obito; no es sangre Hatake.
+- **Danzō:** Shimura, pero los Sharingan y Wood Release proceden de trasplantes/experimentos, no de una herencia Shimura.
+- **Rasa:** su polvo de oro no debe entregarse como poder universal a toda la familia Kazekage.
+
+## 5. Organizaciones y escuelas que no son clanes
+
+| Grupo | Naturaleza | Tratamiento |
+|---|---|---|
+| Akatsuki | Organización de ninjas renegados y criminales. | Facción; no sangre ni escuela de clan. Sus miembros conservan sus orígenes separados. |
+| Raíz / Danzō | Organización clandestina de Konoha. | Entrenamiento, adoctrinamiento, sellos y experimentos. No clan Shimura. |
+| Cuarteto del Sonido | Equipo de subordinados de Orochimaru. | Técnicas individuales y sellos malditos; no clan único. |
+| Siete Espadachines de la Niebla | Tradición militar de Kirigakure. | Escuela/unidad y reliquias; no familia sanguínea. |
+| Doce Guardianes Ninja | Unidad del País del Fuego. | Orden militar; no clan. |
+| Cuerpo de Explosión de Iwa | Unidad de combate de Iwagakure. | Organización; no todos sus integrantes comparten Bakuton hereditario. |
+| Fuerza Kinkaku | Unidad militar de Kumogakure. | Equipo/unidad, no linaje. |
+| Brigada de Marionetas | Escuela/unidad de Sunagakure. | Formación profesional de titiriteros; no clan sanguíneo. |
+| Kara | Organización de Boruto. | Red de innatos, cyborgs y experimentos de Amado; cada modificación se registra por individuo. |
+| Guardianes del Dragón | Orden/facción asociada a Ryū. | No confundir con el clan completo. |
+| Jashinismo | Culto religioso. | Religión/ritual; no clan ni Kekkei Genkai. |
+
+## 6. Comparación con el módulo actual
+
+### Ya cubierto por el registro de Genkai / Mōra / Shinjutsu
+
+El catálogo \`tools/shinobi/kekkei.mjs\` ya tiene 32 registros Genkai, una Tōta, nueve facultades Mōra y ocho Shinjutsu. Incluye, entre otros, Chinoike/Ketsuryūgan, Iburi, Jūgo, Kaguya/Shikotsumyaku, Kurama, Rinha, Hōzuki como complemento y el linaje Uchiha/Hyūga. No deben duplicarse.
+
+### Ya presente como Hiden en el código
+
+\`HIDEN_CLAN\` tiene exactamente diez filas: Nara, Yamanaka, Akimichi, Aburame, Inuzuka, Hyūga, dos entradas Uzumaki y dos Hōzuki. **No equivale a un catálogo de los clanes**, y no cubre todas las tradiciones que aparecen en este documento.
+
+### Capacidades individuales que ya aparecen en técnicas
+
+- Hidan: \`sangre-jashin\`.
+- Kakuzu: \`sangre-corazones-fibras\`.
+- Deidara: \`sangre-arcilla-c1\` (comprobar el resto del conjunto de arcilla explosiva).
+- Sasori: \`hilo-cien-marionetas\`, \`hilo-marioneta-humana\`, \`hilo-tercer-herrero\`, \`hilo-cuerpo-artificial\`.
+- Konan: \`hilo-papel-danza\`, \`hilo-papel-replica\`, \`hilo-papel-oceano\`.
+- Orochimaru: \`sangre-transferir-cuerpo\`.
+- Zetsu: \`sangre-esporas\`, \`sangre-efimera\`.
+
+**Presencia de una técnica no significa cobertura completa del personaje.** En especial, Kakuzu necesita revisión de la mecánica de los cinco corazones; Hidan necesita separar inmortalidad y ritual; Deidara necesita revisar todo el repertorio explosivo; Sasori requiere auditoría de venenos y marionetas; Orochimaru necesita límites de transferencia y experimentación.
+
+## 7. Faltantes concretos identificados
+
+1. **Registro de clanes/familias:** no existe un catálogo transversal de estas 52 líneas con aldea, medio, estado y facultad. Es el faltante central.
+2. **Hiden no cubiertos o solo aludidos:** Kamizuru, Kedōin, Fūma (cada continuidad), Onikuma, Tsuchigumo, tradiciones de Sarutobi y desglose profundo de Hyūga/Uzumaki/Aburame/Yamanaka/Akimichi/Nara/Inuzuka.
+3. **Familias sin poderes propios:** Hatake, Hōki, Izuno, Karatachi, Kazekage, Lee, Shimura, Taketori, Yotsuki, Yoimura, Kagetsu, Wagarashi y Wasabi. Deben quedar consultables sin fabricar un poder hereditario.
+4. **Familias de continuidad secundaria:** Amagiri, Hirasaka, Tenrō, Shirogane, Rinha, Ryū, Kumanoi, Kodon, Sendō y Shiin; conservar el sello de novela, juego o anime.
+5. **Facultades personales incompletas:** Kakuzu, Hidan, Deidara, Sasori y Orochimaru requieren auditoría por sistema; Kabuto, Hanzo, Jiraiya, Minato, Might/Guy/Lee y Kinkaku/Ginkaku requieren una comparación adicional del repertorio y no necesariamente nuevas técnicas.
+6. **Origen no demostrado:** clan de Yota, clan de Tenma Izumo, familia de Namida y otros apellidos sin tradición acreditada deben permanecer como “origen no confirmado” hasta hallar una fuente primaria.
+
+## 8. Orden de trabajo recomendado para la implementación posterior
+
+| Lote | Alcance | Qué se valida |
+|---:|---|---|
+| 1 | Registro DM de 52 clanes/familias + continuidad + aldea | Sin duplicados; familias civiles diferenciadas de clanes shinobi; alias de campaña sin revelar secretos a jugadores. |
+| 2 | Hiden de Konoha: Nara, Yamanaka, Akimichi, Aburame, Inuzuka y Hyūga | Árbol completo, niveles, costes, maestros, acciones y pruebas de Foundry. |
+| 3 | Hiden/familias de otras aldeas: Kamizuru, Kedōin, Fūma, Tsuchigumo, Onikuma, Uzumaki y Hōzuki | No duplicar Genkai; separar anime, novela y juego; requisitos y límites. |
+| 4 | Personajes excepcionales: Hidan, Kakuzu, Deidara, Sasori, Konan y Orochimaru | Auditoría funcional de técnicas existentes antes de crear nuevas; no duplicar IDs ni conceder poderes globales. |
+| 5 | Kabuto, Hanzo, Jiraiya, Minato, Might Duy/Guy/Lee y Kinkaku/Ginkaku | Distinguir entrenamiento, experimento, reliquia, pacto, técnica única y linaje. |
+| 6 | Material extendido: 11 entradas que no aparecen en el índice de 41 páginas, novelas, películas y juegos | Registro visible solo para DM con continuidad y nivel de evidencia claramente etiquetados. |
+
+**No se deben fusionar todavía estos registros en la selección de linajes del jugador.** La primera entrega debe ser un índice de consulta DM. La conversión a opciones jugables exige para cada poder: acceso, fuerza sanguínea o tradición, nivel/hito, coste, progresión, técnicas enlazadas, límites, automatización y migración segura.
+
+## 9. Fuentes de descubrimiento y control de alcance
+
+- [Naruto Wiki · índice de clanes en español (41 páginas)](https://narutowiki.org/es/clans) — listado, aldeas, rasgos y explicación de cómo una familia puede transmitir Hiden o Genkai.
+- [Naruto Wiki · índice de clanes en inglés (41 páginas)](https://narutowiki.org/clans) — índice paralelo para nombres y continuidad.
+- [NarutoHQ · 52 líneas de clan/familia](https://www.narutohq.com/clans) — base de datos de personajes con entradas adicionales de juegos, novelas y anime; índice secundario, no autoridad de canon.
+- [Anime & Manga Stack Exchange · lista histórica de clanes](https://anime.stackexchange.com/questions/2842/what-are-the-ninja-clans) — referencia antigua que permite descubrir Amagiri, Hirasaka, Kedōin, Rinha, Ryū y Kubisaku; verificar cada entrada antes de implementarla.
+- [Sitio oficial · Hidan y el jashinismo](https://naruto-official.com/es/news/01_1749) — confirma que Hidan es seguidor del culto de Jashin y describe el ritual; no lo presenta como un clan.
+- [Sitio oficial · Sasori](https://naruto-official.com/en/news/01_1641) — documenta sus marionetas, su aprendizaje de Chiyo, el centenar, el Tercer Kazekage y la conversión de su propio cuerpo.
+- [Naruto Wiki · Kedōin](https://naruto-wiki.com/wiki/kedoin-clan/) — copia de apariencia y límites de esa técnica del anime.
+- [Naruto Wiki · Kinjutsu](https://naruto-wiki.com/wiki/kinjutsu/) — diferencia técnicas prohibidas transmitidas por aldeas; útil para Deidara y Kakuzu, pero fuente secundaria.
+- [Naruto Wiki · Funato](https://naruto-wiki.com/wiki/funato-clan/) — rasgos del linaje del Dragón Marino en el anime de Boruto.
+- [Naruto Wiki · Clan Kamizuru](https://naruto-wiki.com/wiki/kamizuru-clan/) — tradición de abejas de Iwagakure.
+- [Naruto Wiki · clan Tsuchigumo](https://naruto-wiki.com/wiki/tsuchigumo-clan/) — kinjutsu Fury y pacto de protección con Konoha.
+- [Naruto Wiki · familia Kumanoi](https://naruto-wiki.com/wiki/kumanoi-clan/) — material de *Naruto Jinraiden*.
+- [Naruto Wiki · clan Shirogane](https://naruto-wiki.com/wiki/shirogane-clan/) — videojuego *Uzumaki Chronicles 2*.
+- [Naruto Wiki · familia Yoimura](https://naruto-wiki.com/wiki/yoimura-clan/) — Boruto episodio 117.
+- [Naruto Wiki · clan Lee](https://naruto-wiki.com/wiki/lee-clan/) — familia de Rock Lee y Metal Lee.
+- [Naruto Wiki · clan Kurama](https://narutowiki.org/clans/kurama) — genjutsu hereditario exclusivo del anime.
+- [Naruto Wiki · clan Yamanaka](https://narutowiki.org/clans/yamanaka) — control mental y funciones sensoriales.
+- [Naruto Wiki · clan Nara](https://narutowiki.org/clans/nara) — técnicas y límites de sombra.
+- [Naruto Wiki · clan Akimichi](https://narutowiki.org/clans/akimichi) — expansión corporal y píldoras.
+
+La enciclopedia y las bases de personajes son fuentes de descubrimiento secundarias. En la implementación final, cada poder debe verificarse contra su capítulo, episodio, novela o manual de juego cuando sea posible. Los casos no demostrados quedan expresamente como pendientes, no como canon confirmado.
