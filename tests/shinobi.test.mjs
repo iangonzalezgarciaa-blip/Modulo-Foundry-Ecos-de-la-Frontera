@@ -14,9 +14,10 @@ async function usar(a,id,extra={}){
   if(V.alConsumir(activity,usage,{},updates)===false)return false;
   await a.update(updates.actor);await V._prueba.despuesDeUsar(activity,usage);return usage.ecosVerbe;
 }
-test('repertorio: conserva 401, añade 353 y más del 90% queda fuera de Forma',()=>{
+test('repertorio: conserva la base, incorpora la expansión y los pactos animales fuera de Forma',()=>{
   const nuevos=D.tecnicas.filter(t=>t.item.flags['ecos-frontera'].verbe.shinobi);
-  assert.equal(D.tecnicas.length,754+(D.divinidad?.nuevas??0)+(D.vida?.nuevas??0)+(D.entrenamiento?.nuevas??0)+(D.contra?.nuevas??0)+(D.cargadas?.nuevas??0)+(D.clones?.tecnicas??0)+(D.formaPura?.nuevas??0)+(D.ruptura?.tecnicas??0)+(D.reglas334?.escapes??0)+9+(D.kekkeiNaruto?.tecnicas??0)+(D.umbralTacticas?.nuevas??0));assert.equal(nuevos.length,358+(D.kekkeiNaruto?.tecnicas??0));
+  const tecnicasAnimales=(D.pactosAnimales?.length??0)*2;
+  assert.equal(D.tecnicas.length,754+(D.divinidad?.nuevas??0)+(D.vida?.nuevas??0)+(D.entrenamiento?.nuevas??0)+(D.contra?.nuevas??0)+(D.cargadas?.nuevas??0)+(D.clones?.tecnicas??0)+(D.formaPura?.nuevas??0)+(D.ruptura?.tecnicas??0)+(D.reglas334?.escapes??0)+9+tecnicasAnimales+(D.kekkeiNaruto?.tecnicas??0)+(D.umbralTacticas?.nuevas??0));assert.equal(nuevos.length,358+tecnicasAnimales+(D.kekkeiNaruto?.tecnicas??0));
   assert.ok(nuevos.filter(t=>t.rama!=='forma').length/nuevos.length>.9);
   assert.deepEqual(validateCatalog(D),[]);
 });
