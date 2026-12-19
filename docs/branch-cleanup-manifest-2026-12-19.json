@@ -1,0 +1,1181 @@
+{
+  "repository": "iangonzalezgarciaa-blip/Modulo-Foundry-Ecos-de-la-Frontera",
+  "captured_at": "2026-12-19T04:33:17.890Z",
+  "default_branch": "main",
+  "main_sha": "69fa8954db6a1681caf4ecd0e2d2f6d0f8a1b797",
+  "branch_count_before_cleanup": 235,
+  "non_main_branch_count": 234,
+  "policy": "Preserve main. All non-main branch refs were reviewed against main; unique changes were either integrated or found superseded. This manifest preserves each pre-cleanup tip SHA for recovery.",
+  "branches": [
+    {
+      "name": "audit/dnd5e-feats-etapa-02-2026-12-11",
+      "sha": "6685d35065ab70e0ccfdb0818477713a8fa35371",
+      "protected": false
+    },
+    {
+      "name": "audit/dnd5e-feats-etapa-02-sync-2026-12-11",
+      "sha": "d9ae87233f176aa3be1fbcaac6de4169cc39f997",
+      "protected": false
+    },
+    {
+      "name": "audit/dnd5e-feats-etapa-03-2026-12-11",
+      "sha": "83b5f983f11c2264a2d648a9039176d1ea476ca8",
+      "protected": false
+    },
+    {
+      "name": "audit/dnd5e-feats-etapa-03-sync-2026-12-11",
+      "sha": "371f5648ef748101a1fd5a5e37019db0677024be",
+      "protected": false
+    },
+    {
+      "name": "audit/feat-prereq-runtime-docs-2026-12-11",
+      "sha": "ff40972229a6cb1baf376c2b2391f35a98d32efd",
+      "protected": false
+    },
+    {
+      "name": "audit/feats-dnd-originales-etapa-01",
+      "sha": "def201e4c52c3b6507e1ad0d1d4fadac116890c1",
+      "protected": false
+    },
+    {
+      "name": "audit/feats-normales-medicina-2026-12-11",
+      "sha": "a68f0781e19aa243842a238ca1a35387b7de97f3",
+      "protected": false
+    },
+    {
+      "name": "audit/feats-selector-integration-guard-2026-12-12",
+      "sha": "00bdc643b461a3ba336da2e893e338e20228e572",
+      "protected": false
+    },
+    {
+      "name": "audit/feats-stage6-main-sync",
+      "sha": "f23df88491ba4a75fff297a38ba8edf58b562b16",
+      "protected": false
+    },
+    {
+      "name": "audit/feats-stage6-priorities",
+      "sha": "7535bcd465cde7bd51a1e90defe8248ae98334e2",
+      "protected": false
+    },
+    {
+      "name": "audit/feats-stage7-skills",
+      "sha": "0c8819577e0bd7bf448a7729d75ada7a5e2cc3d3",
+      "protected": false
+    },
+    {
+      "name": "audit/feats-stage8-forensics",
+      "sha": "9da60fad9ba05bff85a9583c3393d846206c6fbe",
+      "protected": false
+    },
+    {
+      "name": "audit/feats-stage9-social-infiltration",
+      "sha": "f6a3aea8f6bf6db2db58b7ea0364569b35b52702",
+      "protected": false
+    },
+    {
+      "name": "audit/feats-stage10-calma",
+      "sha": "a80a9755a9890502379232ef65c1d10f4361523d",
+      "protected": false
+    },
+    {
+      "name": "audit/feats-stage11-social-defence",
+      "sha": "3aa561e2680a9037ed425583a9b96386fbf3809a",
+      "protected": false
+    },
+    {
+      "name": "audit/feats-stage12-mounted",
+      "sha": "10ed286dc18adb9320d15d72e235c97f60bb80bf",
+      "protected": false
+    },
+    {
+      "name": "audit/feats-stage13-aquatic",
+      "sha": "7ebc15662999aa0e15c4f04252dd7306500b8512",
+      "protected": false
+    },
+    {
+      "name": "audit/feats-stage13-main-sync",
+      "sha": "438be22507abd58348a100b4b2764f311c97ea5d",
+      "protected": false
+    },
+    {
+      "name": "audit/feats-stage17-18-consolidated",
+      "sha": "4f0b362651da8a678388643984278a31a9dc4455",
+      "protected": false
+    },
+    {
+      "name": "audit/feats-stage17-climate",
+      "sha": "2a95df046f01fe8ad62f8de40453b429dfc92d71",
+      "protected": false
+    },
+    {
+      "name": "audit/feats-stage19-mercancia",
+      "sha": "91c72c1f23cde9ff99e2d7b7b156fd908d0d49b2",
+      "protected": false
+    },
+    {
+      "name": "audit/feats-stage20-artista",
+      "sha": "0ce29c8e05bac6c2b1a47b0ea11fe86566eac9a6",
+      "protected": false
+    },
+    {
+      "name": "audit/feats-stage20-artista-main-sync",
+      "sha": "36430cce3aa57253e4e3983fdf6dd283c5041b3f",
+      "protected": false
+    },
+    {
+      "name": "audit/feats-stage20-lector-formaciones-2026-12-12",
+      "sha": "e903294deff3a844a61fa6e58a3cb22aee6ee6ec",
+      "protected": false
+    },
+    {
+      "name": "audit/feats-stage21-artista-2026-12-12",
+      "sha": "62e0f7d33c46f7e250b5f56b5fdeebe99f5f6e19",
+      "protected": false
+    },
+    {
+      "name": "audit/feats-stage22-terreno-trampas-2026-12-12",
+      "sha": "f3e783ee75fd3577348070da1e929d6416525525",
+      "protected": false
+    },
+    {
+      "name": "audit/feats-stage23-recuperacion-comica-2026-12-12",
+      "sha": "df830107d8d7a1ddf87c2336da6fe63f370bb8fb",
+      "protected": false
+    },
+    {
+      "name": "audit/inicio-ramas-feats-01",
+      "sha": "3bc89aa12147a9ba537bac9ebb654a80af2092e0",
+      "protected": false
+    },
+    {
+      "name": "audit/jinton-ruptura-test-3.92.16",
+      "sha": "1498c6df4d21745fc243cedab143aff6dce9b5f6",
+      "protected": false
+    },
+    {
+      "name": "audit/kekkei-completeness-3.92.13",
+      "sha": "485f484b849b81fd682ccf7854e3bd4eb8211847",
+      "protected": false
+    },
+    {
+      "name": "audit/kekkei-mokuton-runtime-tests-2026-12-11",
+      "sha": "7ec91bd55b6d8026d3878550096a627e32fd8eca",
+      "protected": false
+    },
+    {
+      "name": "audit/kekkei-naruto-main-3.92.12",
+      "sha": "357311086116659f1f955d73f7c046d219e524b3",
+      "protected": false
+    },
+    {
+      "name": "audit/kekkei-parenthetical-label-regression-3.92.17",
+      "sha": "5a8fed27ead8ae46f162de0a969ba8ef11091f26",
+      "protected": false
+    },
+    {
+      "name": "audit/kekkei-reference-and-runtime-3.92.22",
+      "sha": "6c05734c88bef3af22c1ec2f0fad8fc316ce1fc4",
+      "protected": false
+    },
+    {
+      "name": "audit/legados-bloque-02-orun-nerys-ashka-varro-2026-12-11",
+      "sha": "a412c95dc500db9da23dc2cb031d88f190fc4a30",
+      "protected": false
+    },
+    {
+      "name": "audit/legados-bloque-03-vhaeros-aster-nocta-bastio-2026-12-11",
+      "sha": "9f207d242ae5be272e5888048a30517b12c38f7f",
+      "protected": false
+    },
+    {
+      "name": "audit/legados-bloque-04-verde-cendra-ennia-moneta-2026-12-11",
+      "sha": "587c71c270186655c27eb87e5fcbd05ba86d3a1c",
+      "protected": false
+    },
+    {
+      "name": "audit/legados-bloque-05-ahnkree-gracefeel-cazador-seyra-dhoren-2026-12-11",
+      "sha": "af718ab4e0e5216508a93db243ebbb469fbbae1e",
+      "protected": false
+    },
+    {
+      "name": "audit/legados-maethra-ikkra-thalos-ignis-2026-12-11",
+      "sha": "e198608079a3ce4d61ec28f0ad3cd43a4fec5be3",
+      "protected": false
+    },
+    {
+      "name": "audit/legados-primer-bloque-2026-12-11",
+      "sha": "08802ac9334b25ae061bd73c794b54702d5502b5",
+      "protected": false
+    },
+    {
+      "name": "audit/linajes-descripciones-3.92.22",
+      "sha": "6a3786f1b2d7114f8e0bf0022316d818eed25d94",
+      "protected": false
+    },
+    {
+      "name": "audit/linajes-sangre-doc-sync-2026-12-11",
+      "sha": "f49d228111b95391b50a83e39db26a8e444beea8",
+      "protected": false
+    },
+    {
+      "name": "audit/medical-feats-sync-dnd5e-2026-12-11",
+      "sha": "6d6248fc3e76735f0f08589ed5827a197452a58c",
+      "protected": false
+    },
+    {
+      "name": "audit/novato-feats-first-10",
+      "sha": "b97c778e86020e22e82aade493f93e307d5d50df",
+      "protected": false
+    },
+    {
+      "name": "audit/skill-feats-medical-social-stage04-main-2026-12-11",
+      "sha": "21996fc31ba6349b37e679fdc5bc3e83e949a2f5",
+      "protected": false
+    },
+    {
+      "name": "audit/sustitucion-choque-herencias-2026-12-06",
+      "sha": "1993de1a2e83547ef720e0e48099a3016e741cbe",
+      "protected": false
+    },
+    {
+      "name": "audit/verbe-feat-runtime-medicina-race-3.92.15",
+      "sha": "fae0efecb618583790b2106c62820b6212c292e8",
+      "protected": false
+    },
+    {
+      "name": "audit/verbe-feats-3.92.13",
+      "sha": "d52641fae99ca50af2ed24641e2976ccdf3d3999",
+      "protected": false
+    },
+    {
+      "name": "audit/verbe-novato-11-20-fixes-3.92.17",
+      "sha": "dfb31886f11be3f65475e8d2e65c90c7c29286c5",
+      "protected": false
+    },
+    {
+      "name": "audit/verbe-novato-11-20-post56",
+      "sha": "f6e674045d27da0bbc9ef5e2a81dbe8a67169bee",
+      "protected": false
+    },
+    {
+      "name": "audit/verbe-onboarding-bloque-01",
+      "sha": "c1cb9bcef44b9c82befaeed37d6567e3d50813f7",
+      "protected": false
+    },
+    {
+      "name": "automation/ashka-paso-vendaval-partial",
+      "sha": "fadcc31d9ae1a78f394e8b734a7bf8c9395d67e1",
+      "protected": false
+    },
+    {
+      "name": "automation/ashka-pulmon-current-main",
+      "sha": "4f2c6e90b44a9d38efaa72e92fda6cad2f8da283",
+      "protected": false
+    },
+    {
+      "name": "automation/ashka-pulmon-main-39255",
+      "sha": "de60ccb956e10b3d0142aebd9ece1564e66ae6e9",
+      "protected": false
+    },
+    {
+      "name": "automation/ashka-varro-native-benefits",
+      "sha": "3f1fc36946e14ae3acd7d2fbe8fedc92208e6a87",
+      "protected": false
+    },
+    {
+      "name": "automation/orun-audit-sync-latest-main",
+      "sha": "485855ddf9bb8d0c9671a74f20199e6242b5b90c",
+      "protected": false
+    },
+    {
+      "name": "automation/orun-initiative-catalog",
+      "sha": "560becbb165591e3d9053358f1b605cc37a19e0f",
+      "protected": false
+    },
+    {
+      "name": "automation/three-legacy-benefits",
+      "sha": "d5466b633030f7fb39b0ca17588a1dc65f7b074d",
+      "protected": false
+    },
+    {
+      "name": "automation/three-legacy-benefits-main-sync",
+      "sha": "f7ec3f9e6e8b57e534a129755aca5587a68a5839",
+      "protected": false
+    },
+    {
+      "name": "docs/auditoria-despertar-verbe-fut-v1",
+      "sha": "541e134671be59fb0ee363f8de0e034be2231934",
+      "protected": false
+    },
+    {
+      "name": "docs/playtest-sustitucion-3.91.3",
+      "sha": "c052535fd3259acf48052d048484bc2069c0f196",
+      "protected": false
+    },
+    {
+      "name": "docs/playtest-sustitucion-3.91.4",
+      "sha": "99d912244c61049ba170de04dd99c85f17a3bce4",
+      "protected": false
+    },
+    {
+      "name": "feat/aptitud-polivalente-original-dnd5e-main-3.92.53-2026-12-11",
+      "sha": "7922decc1485d97b1e8b0292451ae49d1f83c04b",
+      "protected": false
+    },
+    {
+      "name": "feat/catalogo-pf2e-online-auto",
+      "sha": "1e410bb809c03e6cdd4ff12176873b96b7a68cd9",
+      "protected": false
+    },
+    {
+      "name": "feat/cuerpo-block-hitdie-soul-coin",
+      "sha": "001bdf12181342ffb9101b4b2677e7bfe34cea78",
+      "protected": false
+    },
+    {
+      "name": "feat/dm-editar-dados-pg-main-3.92.51-2026-12-11",
+      "sha": "dcf35fd8f05fd25413e445569b461de9e70055a5",
+      "protected": false
+    },
+    {
+      "name": "feat/dotes-stage14-signos-fauna",
+      "sha": "d73ba8c6b181be352c6e82ac0a5c86d877425583",
+      "protected": false
+    },
+    {
+      "name": "feat/dotes-stage15-mimetismo-terreno",
+      "sha": "9327011969f043914aea84892412bad6aecca5f6",
+      "protected": false
+    },
+    {
+      "name": "feat/dotes-stage16-mentira-cautivadora",
+      "sha": "33b9ce9712c3e7f0eecc1c14cd5ce09d9b9e4dd2",
+      "protected": false
+    },
+    {
+      "name": "feat/dotes-stage17-planificacion-previsora",
+      "sha": "35602ecedee080d70b9abf07dfa611cc75d23650",
+      "protected": false
+    },
+    {
+      "name": "feat/dotes-stage17-planificacion-previsora-main-sync",
+      "sha": "3961a29e1a7da72d7f11ff218e457c7998ff29a3",
+      "protected": false
+    },
+    {
+      "name": "feat/facing-zones-and-protector-reactions",
+      "sha": "a1a867840c3be8d51e54c7b89a07b594931c2d10",
+      "protected": false
+    },
+    {
+      "name": "feat/hoja-estilos-ninja-y-cabecera-limpia",
+      "sha": "a7049909633daf65117e316bdc3009f9da9b72f6",
+      "protected": false
+    },
+    {
+      "name": "feat/kunai-muneco-paja-festejo-burla",
+      "sha": "32cacd4a4557a1da69aabf77753861849cb9f80d",
+      "protected": false
+    },
+    {
+      "name": "feat/linajes-vinculo-divino-nombres-campana-main-2026-12-12",
+      "sha": "07f3e05e2950587dd7ec32a7a62965b1bb01bc59",
+      "protected": false
+    },
+    {
+      "name": "feat/linajes-vinculo-divino-nombres-campana-main-sync-2026-12-12",
+      "sha": "354a3ad0fd56d2f315f3b6966452cdd71f4b3075",
+      "protected": false
+    },
+    {
+      "name": "feat/marca-lider-escuadra",
+      "sha": "78a32ec18de20ce3641a775cd82c3db72f244de1",
+      "protected": false
+    },
+    {
+      "name": "feat/orientacion-frente-flanco-espalda",
+      "sha": "e1e0bbff7e4afa90d7a67f2612b3d3bdd1c62e30",
+      "protected": false
+    },
+    {
+      "name": "feat/pf2e-damage-dice-runtime-v22-3.92.9",
+      "sha": "d88aa3a93add321146a4c538e465df9016c2eb7c",
+      "protected": false
+    },
+    {
+      "name": "feat/pf2e-damage-dice-v22-3.92.7",
+      "sha": "625ccce6f3f34778b0578db0ad2678e53ecfc27a",
+      "protected": false
+    },
+    {
+      "name": "feat/pf2e-damage-dice-v22-3.92.8",
+      "sha": "9d91f9f71b40ee156a70e61f17c9b5810aa41779",
+      "protected": false
+    },
+    {
+      "name": "feat/pf2e-damage-iwr-v19-2026-12-10",
+      "sha": "920594aaaa5c4a21b048df9e411651b3ef3c4e91",
+      "protected": false
+    },
+    {
+      "name": "feat/pf2e-damage-iwr-v19-main-sync",
+      "sha": "66db299f1c9c5776d4d57e66c9ba0510d1902b27",
+      "protected": false
+    },
+    {
+      "name": "feat/pf2e-dnd5e-feat-compat",
+      "sha": "ea7439b722cf812c9b93c224aa7167922838c07a",
+      "protected": false
+    },
+    {
+      "name": "feat/pf2e-fast-healing-dnd5e-2026-12-10",
+      "sha": "10a1761a5260b78d1639abee2671ac3f3634e34d",
+      "protected": false
+    },
+    {
+      "name": "feat/pf2e-skill-roll-notes-v21-3.92.6",
+      "sha": "456b68e96afc87ec28894752b75bd9e5f9226681",
+      "protected": false
+    },
+    {
+      "name": "feat/pf2e-static-resistance-2026-12-10",
+      "sha": "7857f92d414465e1751f9f62e43c7a1a8ba3b5a1",
+      "protected": false
+    },
+    {
+      "name": "feat/pf2e-static-resistance-v17-2026-12-10",
+      "sha": "c7008ffa42da830d7d936da07bda0a7f72b1398a",
+      "protected": false
+    },
+    {
+      "name": "feat/pf2e-static-resistance-v17-3920",
+      "sha": "c7b5a96e3b29686736856b534bc0f7c3f5ad8de7",
+      "protected": false
+    },
+    {
+      "name": "feat/pf2e-static-weakness-2026-12-10",
+      "sha": "bc6f948dc89e653d8b8fcc709a141ca225d3447f",
+      "protected": false
+    },
+    {
+      "name": "feat/pf2e-typed-skill-modifiers-v20-main",
+      "sha": "a21260f00903a6c7ceeb382f20a5652480051690",
+      "protected": false
+    },
+    {
+      "name": "feat/pf2e-typed-skill-modifiers-v20",
+      "sha": "3b0196bfc49a53d936b007e286cff24b4118892b",
+      "protected": false
+    },
+    {
+      "name": "feat/pf2e-typed-skills-v20-3.92.5",
+      "sha": "6f88c24b1a3ed134e58afc0ca4786ad9a31a5ed9",
+      "protected": false
+    },
+    {
+      "name": "feat/pf2e-untrained-improvisation-2026-12-10",
+      "sha": "07748f76f5df143e1b0da417d14a57ab88a9409c",
+      "protected": false
+    },
+    {
+      "name": "feat/priority-feats-medical-treatment",
+      "sha": "6d92b364809ee662391c1edabfddf1ebc68062b9",
+      "protected": false
+    },
+    {
+      "name": "feat/tratamiento-coordinado-impresion-colectiva-main-3.92.55-2026-12-11",
+      "sha": "b904eebc886f1da4045299692443f22c4752ea89",
+      "protected": false
+    },
+    {
+      "name": "feat/verbe-talento-13-ramas-y-tecnicas-cuerpo",
+      "sha": "ca83b5716285f12ab3a6a121922c0ff616aa74c9",
+      "protected": false
+    },
+    {
+      "name": "feat/verbe-talentos-trece-ramas-main-current-2026-12-11",
+      "sha": "f8e09ac5654d73e83c5b80410be833b1d7e873a6",
+      "protected": false
+    },
+    {
+      "name": "feat/ward-medic-batch-treatment",
+      "sha": "06f51f7485acc7f91cf296f586c644246d543e66",
+      "protected": false
+    },
+    {
+      "name": "feature/dm-talent-reroll-editor",
+      "sha": "3c6bc2eb8b6ad420d6ae7ec4722c84ba070b18f0",
+      "protected": false
+    },
+    {
+      "name": "feature/dnd5e-feats-etapa03-online-2026-12-11b",
+      "sha": "454c5be6878d7ede565be1feecd82052522b4b47",
+      "protected": false
+    },
+    {
+      "name": "feature/dnd5e-feats-etapa03-online-2026-12-11",
+      "sha": "e00956123c8c74393bf0e95851bf974b10ed9af1",
+      "protected": false
+    },
+    {
+      "name": "feature/dnd5e-feats-etapa03-online-final-2026-12-11",
+      "sha": "5f791019644d9034bc7f2e0246fd8b67ee1e006e",
+      "protected": false
+    },
+    {
+      "name": "feature/dotes-especie-lineaje-3.93.0-main-3.92.13",
+      "sha": "b4a567716acd682b7ce25e773e1e9f3bcfb88a91",
+      "protected": false
+    },
+    {
+      "name": "feature/dotes-especie-lineaje-3.93.0",
+      "sha": "36d097637a828fe887061fd43aee35ab8715e22a",
+      "protected": false
+    },
+    {
+      "name": "feature/full-kekkei-genkai-tota-coverage",
+      "sha": "9bef635a6682c3a6022a8b0728ac13039b6b8fad",
+      "protected": false
+    },
+    {
+      "name": "feature/kekkei-naruto-auditoria-3.92.7",
+      "sha": "6e0b3855e357f9d43c75f5aa775d563c27e4803a",
+      "protected": false
+    },
+    {
+      "name": "feature/kekkei-naruto-auditoria-main",
+      "sha": "6b3522db24c71172bd5c54bf8806ea1859d7349c",
+      "protected": false
+    },
+    {
+      "name": "feature/kekkei-naruto-auditoria-v3.92.7",
+      "sha": "35e6b1e38c8d6039a2ef45bb1ebfa4b41492fe91",
+      "protected": false
+    },
+    {
+      "name": "feature/naruto-kekkei-completo",
+      "sha": "be94b2f31bb3d7c596475bd19418fd3fbff10b87",
+      "protected": false
+    },
+    {
+      "name": "feature/orientacion-multiple-al-presionar-t",
+      "sha": "64d3fcc90bac3582598471f6193baadaf77ba56b",
+      "protected": false
+    },
+    {
+      "name": "feature/senju-bloodline-soulcoin-rerolls",
+      "sha": "71f535d321c04ac51ccdfc0da285086b69244953",
+      "protected": false
+    },
+    {
+      "name": "feature/senju-mokuton-bloodline-soulcoin-optional-rerolls",
+      "sha": "d67d5d83ef93c78cf4b3e698beadb45ed2b272ea",
+      "protected": false
+    },
+    {
+      "name": "feature/sustitucion-fisica-trampa-3.91.2",
+      "sha": "61b5cfb177209556c7db3ac25bd31ea355fdb1e3",
+      "protected": false
+    },
+    {
+      "name": "feature/talentos-todas-ramas-y-recordatorio-maestro",
+      "sha": "5991ee5d443abafc77dce4db6ec6abd812d7a132",
+      "protected": false
+    },
+    {
+      "name": "feature/verbe-talentos-trece-ramas-main",
+      "sha": "b3bf1ea3f6970993b4169195224a20c66d0c8d65",
+      "protected": false
+    },
+    {
+      "name": "fix/asignacion-multiple-escuadras",
+      "sha": "ac8a849fb04439174905ae083fe770ed2d0577fc",
+      "protected": false
+    },
+    {
+      "name": "fix/audit-integracion-main-3.92.6",
+      "sha": "d8dbaac4ca5c3704244efba33ee1e291215f769e",
+      "protected": false
+    },
+    {
+      "name": "fix/audit-integracion-main-2026-12-10",
+      "sha": "c8f8eaf99a0ed4c7a8e3a716176de021ce27223a",
+      "protected": false
+    },
+    {
+      "name": "fix/auditoria-post-release-orientacion",
+      "sha": "5e74200912a454f7fc0bfcc7e3c705ab422435a2",
+      "protected": false
+    },
+    {
+      "name": "fix/catalog-herencias-idempotentes-main",
+      "sha": "fa3e1817d447095267d70f7bc48e4b924c232d84",
+      "protected": false
+    },
+    {
+      "name": "fix/catalogo-verbe-regenerado-main",
+      "sha": "b5aa159c23612939613391375c22c91864a2da4e",
+      "protected": false
+    },
+    {
+      "name": "fix/despertar-ayuda-exacta-2026-12-10",
+      "sha": "72e8df333f317587f147518a6c60b9aa082812f2",
+      "protected": false
+    },
+    {
+      "name": "fix/despertar-dones-y-documentacion-3.91.7",
+      "sha": "de9f3e4d195fb9a223537a589ebaaae3b195507d",
+      "protected": false
+    },
+    {
+      "name": "fix/desvio-instintivo-trigger-dnd-2026-12-11",
+      "sha": "322e51ad2cd85586f7ad60a04c16f5f5680f0c2e",
+      "protected": false
+    },
+    {
+      "name": "fix/detect-pf2e-feat-pack",
+      "sha": "385b5ec5e99c1f5d427a91cd3c4d872a94703f23",
+      "protected": false
+    },
+    {
+      "name": "fix/general-feat-slot-strict-2026-12-11",
+      "sha": "76edf882d07ac6447db62243c2897c2fc27d9df8",
+      "protected": false
+    },
+    {
+      "name": "fix/hp-reroll-dnd5e-advancement-map",
+      "sha": "dcd5571971f62832989f5b8b469289406585804d",
+      "protected": false
+    },
+    {
+      "name": "fix/icono-lider-escuadra-mas-pequeno",
+      "sha": "f47539408fc3feed64af0a1eadbbab97371bfb1f",
+      "protected": false
+    },
+    {
+      "name": "fix/kekkei-bloodline-ui-alias-filter-2026-12-11",
+      "sha": "e33a858a9588cd7c26cd3968d778ceef5f3fec9a",
+      "protected": false
+    },
+    {
+      "name": "fix/kekkei-bloodline-visibility-current-main-2026-12-11",
+      "sha": "852b894190489c328ea4f1efb7bbc78c6876e533",
+      "protected": false
+    },
+    {
+      "name": "fix/kekkei-visibility-port-main-3.92.45-2026-12-11",
+      "sha": "608b72be546a6295765754eec46b96e10ec999e3",
+      "protected": false
+    },
+    {
+      "name": "fix/linaje-selector-private-reference-2026-12-11",
+      "sha": "393e41182a58f16cb6b60eb0d23751f32d9630eb",
+      "protected": false
+    },
+    {
+      "name": "fix/linajes-sangre-sync-main-2026-12-11-r2",
+      "sha": "88aaa83ccf6db690612caef0ca02424fb43903ae",
+      "protected": false
+    },
+    {
+      "name": "fix/linajes-sangre-sync-main-2026-12-11",
+      "sha": "77c7569be39c50770c4d61354f97e050703fd0d3",
+      "protected": false
+    },
+    {
+      "name": "fix/manifest-pf2e-v25-description-3.92.55-2026-12-11",
+      "sha": "4fd87ffcdbd21af9dfa5e6615cef6cb7dfa21eac",
+      "protected": false
+    },
+    {
+      "name": "fix/moneda-antigua-accion-fallida-main",
+      "sha": "0b4c2bf50adee5d9016ff05dc3b3a392c3528015",
+      "protected": false
+    },
+    {
+      "name": "fix/orientacion-fijar-objetivo-al-iniciar-turno",
+      "sha": "cca1fb5444916f9fe4c52c65656945186e6388fc",
+      "protected": false
+    },
+    {
+      "name": "fix/orientacion-marcas-limpieza-main",
+      "sha": "c0f40a3ad95306347dd2fd61e585219495532871",
+      "protected": false
+    },
+    {
+      "name": "fix/orientacion-marcas-no-dejar-rastro",
+      "sha": "1342da6055d83924bcfb5c5744294eb0236e9d32",
+      "protected": false
+    },
+    {
+      "name": "fix/orientacion-tokenlayer14-overlay",
+      "sha": "dacfa94e3a487c3a4f545008d9181cd6c2250a9d",
+      "protected": false
+    },
+    {
+      "name": "fix/orientacion-tokenlayer14-overlay-39263",
+      "sha": "a2524478551f1346041bb8098ac7dc8d6477250a",
+      "protected": false
+    },
+    {
+      "name": "fix/orientation-look-rotation-main-3.92.61-2026-12-12",
+      "sha": "8762424939ebf0c0a1edcf43feb050a3dbfe4179",
+      "protected": false
+    },
+    {
+      "name": "fix/orientation-look-rotation-main-3.92.62-2026-12-12",
+      "sha": "b0a68bf3edc04d85561f3147d12c718f22bee42d",
+      "protected": false
+    },
+    {
+      "name": "fix/pf2e-dotes-text-normalization-2026-12-10",
+      "sha": "8b3d8cea3e31a981628165152771caa4f4b54055",
+      "protected": false
+    },
+    {
+      "name": "fix/pg-reroll-consent-checkbox-main-3.92.53-2026-12-11",
+      "sha": "99bc2738a355a7f4b2ed440101767136d286e254",
+      "protected": false
+    },
+    {
+      "name": "fix/release-publisher-repo-context",
+      "sha": "a5132050cc835c31c2bba993bd62d3238007ec67",
+      "protected": false
+    },
+    {
+      "name": "fix/restore-feat-options",
+      "sha": "2dea73fdc7246ce94b9003e06c3bf126c83dfc73",
+      "protected": false
+    },
+    {
+      "name": "fix/soulcoin-level-up-hardening",
+      "sha": "8a0c3056ab5c1e29ef3625f9dc4a79922c03e699",
+      "protected": false
+    },
+    {
+      "name": "fix/sync-generated-legacy-catalog-2026-12-11",
+      "sha": "288f8d3e3bb5f24068a0b21359627ed442b268be",
+      "protected": false
+    },
+    {
+      "name": "fix/sync-lider-preview",
+      "sha": "35de16a3c6a9a93aaea9d2f046e5c60910ed0dab",
+      "protected": false
+    },
+    {
+      "name": "fix/umbral-clash-direction-test-main-3.92.65-2026-12-12",
+      "sha": "fa7f979cf67a5be73a720309629cd6639952b200",
+      "protected": false
+    },
+    {
+      "name": "fix/validate-workflow-detached-pr",
+      "sha": "9649a1d9c29560f25893c2857727778602556632",
+      "protected": false
+    },
+    {
+      "name": "fix/verbe-talent-zero-guard-studies-main-3.92.52-2026-12-11",
+      "sha": "1825b4383777393ce4e432ca1cbe6477fc27eb17",
+      "protected": false
+    },
+    {
+      "name": "fix/verbe-talento-zero-oculta-estudio-main-3.92.57-2026-12-11",
+      "sha": "663cc47fe96e54e4a40ee1771994c7d75a4d8124",
+      "protected": false
+    },
+    {
+      "name": "integration/ashka-flight-speed-legacy-2026-12-11",
+      "sha": "2c41eb9dc80ea548a054b97c2470d34a8bb4064d",
+      "protected": false
+    },
+    {
+      "name": "integration/audit-sustitucion-herencias-irrefutable-3.91.5-r2",
+      "sha": "9ba33676f9bc3f87e66dff10627f6993fc9171a3",
+      "protected": false
+    },
+    {
+      "name": "integration/audit-sustitucion-herencias-irrefutable-3.91.5",
+      "sha": "8dfde26b23c227f6e5e19b4f0cdb7703ea9fab80",
+      "protected": false
+    },
+    {
+      "name": "integration/auditoria-novato-bloque04-main-sync-2026-12-11",
+      "sha": "56ac46f0ce83e9868e0ff72f37f1bd44bd5aa5b4",
+      "protected": false
+    },
+    {
+      "name": "integration/bloodline-integrity-tests-main-2026-12-11",
+      "sha": "2f28e8d99ee280a40bbfb812dcf0fec32567f3ba",
+      "protected": false
+    },
+    {
+      "name": "integration/bloodline-presion-main-2026-12-11-v2",
+      "sha": "66580809ac3449c09f9df54d1e6a222d504e00fc",
+      "protected": false
+    },
+    {
+      "name": "integration/bloodline-presion-main-2026-12-11-v3",
+      "sha": "54b8deaf5d6c98b967e71665843397d45b908d64",
+      "protected": false
+    },
+    {
+      "name": "integration/bloodline-runtime-integrity-2026-12-11",
+      "sha": "89b43c24bda15beb233eb0bc7f48bd0943155153",
+      "protected": false
+    },
+    {
+      "name": "integration/bloodline-visibility-aligned-main-2026-12-11",
+      "sha": "448d1b7973ebb839f236750f967159619d4968f3",
+      "protected": false
+    },
+    {
+      "name": "integration/clones-progression-current-main-2026-12-11",
+      "sha": "c3167413677e57b2eb635ad124e95bccc9cd57c0",
+      "protected": false
+    },
+    {
+      "name": "integration/clones-progression-main-3.92.58-2026-12-12",
+      "sha": "f8f1bc34702869ad481d110e9f660a1ea38c08b9",
+      "protected": false
+    },
+    {
+      "name": "integration/clones-progression-main-sync-2026-12-11",
+      "sha": "f17e3c7fc019dba4c8092a49a3f37cbc11fd909e",
+      "protected": false
+    },
+    {
+      "name": "integration/clones-progression-safe-main-3.92.59-2026-12-11",
+      "sha": "b8270d25d80e8e1e61d614bd2d301df2b2b96b4d",
+      "protected": false
+    },
+    {
+      "name": "integration/clones-progression-safe-main-2026-12-11",
+      "sha": "79169d159ab9b94d77fb60b24b89cb2bdbb94edd",
+      "protected": false
+    },
+    {
+      "name": "integration/clones-progression-safe-main-v2-2026-12-11",
+      "sha": "936adcad857721bc470928061dc032cccf52e910",
+      "protected": false
+    },
+    {
+      "name": "integration/clones-progression-v1-main-2026-12-11",
+      "sha": "0ff70d4d9c1b92b49eaf06dab5b3ac8b9be06fef",
+      "protected": false
+    },
+    {
+      "name": "integration/consolidacion-escuadras-2026-12-19",
+      "sha": "7c293363d2200e04c0a41d5e7678e1a65bca5b93",
+      "protected": false
+    },
+    {
+      "name": "integration/consolidacion-linajes-panteon-2026-12-19",
+      "sha": "bdda6dcce03f5832ab1b8ca59d2af36a8a964ea7",
+      "protected": false
+    },
+    {
+      "name": "integration/dnd5e-feats-etapa02-main-sync-2026-12-11",
+      "sha": "8ac09c5fa521c695fdf910a8fd6ac079e546e48b",
+      "protected": false
+    },
+    {
+      "name": "integration/dnd5e-feats-etapa03-main-sync-2026-12-11",
+      "sha": "bccc0adc845d0a4a7bfc7b0610bb2fd891a4be97",
+      "protected": false
+    },
+    {
+      "name": "integration/dnd5e-feats-etapa-02-2026-12-11",
+      "sha": "510facd98c66362194342ac98cb85cdf5eadd12e",
+      "protected": false
+    },
+    {
+      "name": "integration/dnd5e-tratamiento-coordinado-current-main-2026-12-11",
+      "sha": "8b222fa9562ce85ce083812644d6e4c095d1b586",
+      "protected": false
+    },
+    {
+      "name": "integration/facing-zones-tested-main-2026-12-11",
+      "sha": "1f5d4ce2c2d5a0edeadb7fe85270bcd6da9c7ef4",
+      "protected": false
+    },
+    {
+      "name": "integration/general-feat-slot-fix-main-2026-12-11-v2",
+      "sha": "cf332ee1ba1965d58ae73aec5137f2c4dcd97ed1",
+      "protected": false
+    },
+    {
+      "name": "integration/general-feat-slot-fix-main-2026-12-11-v3",
+      "sha": "966134e4960e3c0edc15562c7e80648a86550f92",
+      "protected": false
+    },
+    {
+      "name": "integration/general-feat-slot-main-sync-2026-12-11",
+      "sha": "1f96ea6a4ec4a63ad02726dead01d72a49131c78",
+      "protected": false
+    },
+    {
+      "name": "integration/kekkei-bloodline-ui-main-sync-2026-12-11",
+      "sha": "9286a27de6e60fa1601b2414e478adca5a0a34c4",
+      "protected": false
+    },
+    {
+      "name": "integration/kekkei-completeness-sync-main-3.92.15",
+      "sha": "fc8ae82fa6fb8edd731f4ad81dda233765ebd75b",
+      "protected": false
+    },
+    {
+      "name": "integration/kekkei-faculties-main-2026-12-11",
+      "sha": "bb44e2f7909ff23a0bbb1c1c1d35865ecef5f8fe",
+      "protected": false
+    },
+    {
+      "name": "integration/kekkei-genkai-main-3.92.9",
+      "sha": "26506e948accffabc13fdb694e0e9c1e63638940",
+      "protected": false
+    },
+    {
+      "name": "integration/kekkei-labels-main-sync-2026-12-10",
+      "sha": "c67a7172b75100701d15c0f7b07cc24b760e20e9",
+      "protected": false
+    },
+    {
+      "name": "integration/kekkei-missing-faculties-main-3.92.58-2026-12-11",
+      "sha": "5c1ef963263300dae676859bde7412f333048e93",
+      "protected": false
+    },
+    {
+      "name": "integration/kekkei-missing-faculties-main-3.92.59-2026-12-11",
+      "sha": "a74000edc8edad1cd7fcd853ef4795be0d8c4e4a",
+      "protected": false
+    },
+    {
+      "name": "integration/kekkei-missing-faculties-main-3.92.59-release-sync-2026-12-11",
+      "sha": "dd9da3c003b9bfddfce1cbd9ef865827855a76fe",
+      "protected": false
+    },
+    {
+      "name": "integration/kekkei-missing-faculties-main-3.92.60-2026-12-11",
+      "sha": "df03d48c2e9024e06a85009280c38abdf02344a3",
+      "protected": false
+    },
+    {
+      "name": "integration/kekkei-missing-faculties-main-3.92.61-2026-12-12",
+      "sha": "997cc74c7314a0e7abd023c3e875689a3282c32f",
+      "protected": false
+    },
+    {
+      "name": "integration/kekkei-missing-faculties-main-3.92.62-2026-12-12",
+      "sha": "89ee70926d4705e997cb6ecd618873a3b0b9a7da",
+      "protected": false
+    },
+    {
+      "name": "integration/kekkei-naruto-main-3.92.10",
+      "sha": "3cb7d3014f493791165b8c61c0914bc286042d1d",
+      "protected": false
+    },
+    {
+      "name": "integration/kekkei-post43-main-sync-2026-12-10",
+      "sha": "5be1049626258a18768d93d1040bf1ef01161a09",
+      "protected": false
+    },
+    {
+      "name": "integration/legados-maethra-ikkra-clarity-main-2026-12-11-v2",
+      "sha": "d5534ce6888498079f5807b3edbf4969c7934554",
+      "protected": false
+    },
+    {
+      "name": "integration/legados-maethra-ikkra-clarity-main-2026-12-11",
+      "sha": "962dff4f21172c06dfa7b6ca892854e295bf5818",
+      "protected": false
+    },
+    {
+      "name": "integration/linaje-descriptions-main-sync-2026-12-11",
+      "sha": "12c8f3d10c8db00dfdc8718c235dde45004efe0e",
+      "protected": false
+    },
+    {
+      "name": "integration/linajes-sangre-sync-latest-2026-12-11",
+      "sha": "b378245b00760119686425df2e1cf356586d4ed0",
+      "protected": false
+    },
+    {
+      "name": "integration/meiton-grade-limit-runtime-tests-main-2026-12-11",
+      "sha": "0980d422a2baf35e9b5121545a25692aedb1d00b",
+      "protected": false
+    },
+    {
+      "name": "integration/naruto-kekkei-completo-3.92.8",
+      "sha": "f2941878a634ab62e7b500c5a34fc8f3e5c685d5",
+      "protected": false
+    },
+    {
+      "name": "integration/nerys-cold-resistance-passive-2026-12-11",
+      "sha": "bdd42e7296f3d4b1a3b9543f3e4d0b83869ae08a",
+      "protected": false
+    },
+    {
+      "name": "integration/novato-11-20-main-sync-2026-12-11",
+      "sha": "4db61f70c6de1e7a4b9ee9957012baf58a7e017b",
+      "protected": false
+    },
+    {
+      "name": "integration/novato-audit-prereq-hardening-2026-12-11",
+      "sha": "182152544a05c9a1bcbc2b1591e58ce32cfd793e",
+      "protected": false
+    },
+    {
+      "name": "integration/orientacion-mirada-main-3.92.63-2026-12-12",
+      "sha": "f1cd589b781cd31734b2c6009b05d50d0907b59c",
+      "protected": false
+    },
+    {
+      "name": "integration/orientacion-mirada-main-3.92.64-2026-12-12",
+      "sha": "35be17a2e26e4a0927eacea8c6a5fdf2d277b044",
+      "protected": false
+    },
+    {
+      "name": "integration/pf2e-dotes-v3.90.4-main",
+      "sha": "28bf50afeeef88529836c5412983f5ca25a08fad",
+      "protected": false
+    },
+    {
+      "name": "integration/piel-escamosa-current-main-3.92.58-2026-12-12",
+      "sha": "b0a829878628bff261ef3e236700a2ab237ac279",
+      "protected": false
+    },
+    {
+      "name": "integration/piel-escamosa-main-2026-12-11",
+      "sha": "70b1ed94499164b583d82f32b501445d69a90a6f",
+      "protected": false
+    },
+    {
+      "name": "integration/prerequisite-validator-and-novato-audit-2026-12-11",
+      "sha": "31942dcac91f38398536c7db0430f6985701d44e",
+      "protected": false
+    },
+    {
+      "name": "integration/ramas-ocultas-ayuda-main",
+      "sha": "850997d52e797b3c5258c49ef457027195d20366",
+      "protected": false
+    },
+    {
+      "name": "integration/ramas-ocultas-ayuda-main-2",
+      "sha": "72be58238eb83f3f41c816152338e167a21f37fb",
+      "protected": false
+    },
+    {
+      "name": "integration/senju-mokuton-soulcoin-3.91.0",
+      "sha": "62161370c6c70be0fd26dc83c37ff897cd8a447f",
+      "protected": false
+    },
+    {
+      "name": "integration/sustitucion-imparables-thalos-3.91.1",
+      "sha": "8b6e2adc591d980042c12fd85aa5b28a187eb123",
+      "protected": false
+    },
+    {
+      "name": "integration/talento-naturaleza-hitdie-main",
+      "sha": "1152591e1f36ad40c4a45e69dfe5fb9bb2c7da1f",
+      "protected": false
+    },
+    {
+      "name": "integration/umbral-tactical-main-3.92.61-2026-12-12",
+      "sha": "05ab11552d5919f539af84f0c5138aa43a4a6a9a",
+      "protected": false
+    },
+    {
+      "name": "integration/umbral-tactical-main-2026-12-11",
+      "sha": "6592ecd2f95b89fcf4a217917726e3efc9d51c7f",
+      "protected": false
+    },
+    {
+      "name": "integration/varro-artisan-tools-legacy-2026-12-11",
+      "sha": "91239f8804cdcb6fe4f48ea0d7e4e91fddaba1af",
+      "protected": false
+    },
+    {
+      "name": "integration/varro-artisan-tools-main-3.92.48-2026-12-11",
+      "sha": "0866cb0b4632ebf19cf36cc642f1a9ca87d4207a",
+      "protected": false
+    },
+    {
+      "name": "integration/verbe-feats-novato-sync-main-3.92.15",
+      "sha": "2418f879025d1fb41a61e07df3d7e62f04d8eae6",
+      "protected": false
+    },
+    {
+      "name": "integration/verbe-feats-novato-sync-main-3.92.16",
+      "sha": "8a95bee36ef9b2cbd605b2571cfef2e3cbc9d684",
+      "protected": false
+    },
+    {
+      "name": "integration/verbe-feats-novato-sync-main-3.92.17",
+      "sha": "b5c2fc83886ff1fa2da9dca3ef08e9cd3ef54b05",
+      "protected": false
+    },
+    {
+      "name": "integration/verbe-talentos-main-sync-2026-12-11",
+      "sha": "e27062bc391e475d1a6112dbc23e4c35ad91a694",
+      "protected": false
+    },
+    {
+      "name": "integration/vhaeros-scaled-skin-ac-2026-12-11",
+      "sha": "0dc9d11edf557eda4615e394df301a82fe1a13c1",
+      "protected": false
+    },
+    {
+      "name": "integration/ward-medic-main-sync-2026-12-10",
+      "sha": "841785d829dd77feefce265489710949c84fbead",
+      "protected": false
+    },
+    {
+      "name": "perf/token-drag-render-3-92-65",
+      "sha": "4b5396e20efae34ac267a901cb5b48a60a82b978",
+      "protected": false
+    },
+    {
+      "name": "test/herbolaria-curar-no-kit-main-3.92.46-2026-12-11",
+      "sha": "ca9845333f50909e52f242318bf47a9ce21c7a81",
+      "protected": false
+    },
+    {
+      "name": "test/herbolaria-curar-no-kit-main-current-2026-12-11",
+      "sha": "7ec89719a5ad2eca07bcdcc87e0bbaa4c6239c42",
+      "protected": false
+    },
+    {
+      "name": "test/herbolaria-curar-no-kit-main-latest-2026-12-11",
+      "sha": "639df76301c3fc9313fdafcf7b7e7eef768e5055",
+      "protected": false
+    },
+    {
+      "name": "test/hp-advancement-reroll-dnd5e6-2026-12-11",
+      "sha": "288f8d3e3bb5f24068a0b21359627ed442b268be",
+      "protected": false
+    },
+    {
+      "name": "test/kekkei-runtime-playtests-3.92.23",
+      "sha": "f59388d67c970a1a7bbe4e78afe0eb03cca0a0c2",
+      "protected": false
+    },
+    {
+      "name": "test/verbe-hidden-branch-gates-2026-12-11",
+      "sha": "b7c59a708416203b9cd92b963fb01e206703647d",
+      "protected": false
+    },
+    {
+      "name": "work/sangre-choque-sustitucion",
+      "sha": "056200a8d1b3284ab674f2b47ff0b773f22e6f23",
+      "protected": false
+    },
+    {
+      "name": "work/squad-attack-reactions-2026-12-12",
+      "sha": "edacec3c4146a73430038ec22538634295efac1d",
+      "protected": false
+    },
+    {
+      "name": "work/umbral-tactical-2026-12-11",
+      "sha": "04bf4ad22881cbdc87d6d284565fe29a15806991",
+      "protected": false
+    }
+  ]
+}
