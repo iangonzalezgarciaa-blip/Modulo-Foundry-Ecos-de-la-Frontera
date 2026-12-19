@@ -88,7 +88,7 @@ import { topeDGLugar, recuperacionDGLarga, presupuestoCorto, ajustarRecuperacion
 import { tipoCuracionVerbe, tratarHeridaConPulso } from "./verbe-medicina.js";
 import { infoTirada, opcionesModo, modoDeMensaje, modoActual, modoNormal, modosNuevos, objetivosMensaje, cambio, quitar, puenteRitmoViaje } from "./compat.js";
 import { sistema } from "./sistema/index.js";
-import { etiquetasGenericas, esGenerico, planNombres } from "./nombres-tokens.js";
+import { etiquetasGenericas, esGenerico, planNombres, VERSION_REPARACION_NOMBRES, debeRepararNombresGenericos } from "./nombres-tokens.js";
 import { sostenDeSangre } from "./sangre-sosten.js";
 import { instalarPreguntaDadoVidaSoul, ponerToggleDadoVidaSoul, ponerBotonRerollDadoVida, registrarMonedaAntigua, debePreguntarTiradaD20, debePreguntarSalvacionMuerte } from "./soul-hit-die.js";
 
@@ -4811,6 +4811,7 @@ function registrarAjustes() {
     scope: "world", config: true, type: Boolean, default: true
   });
   game.settings.register(MOD, "migracion", { scope: "world", config: false, type: String, default: "" });
+  game.settings.register(MOD, "reparacionNombresGenericos", { scope: "world", config: false, type: String, default: "" });
   game.settings.register(MOD, "contenido", { scope: "world", config: false, type: String, default: "" });
   // Configuración de otros módulos: qué receta (y versión) ya se aplicó, en el mundo y en cada cliente.
   game.settings.register(MOD, "modulosConfigurados", { scope: "world", config: false, type: Object, default: {} });
@@ -5826,7 +5827,12 @@ async function arreglarNombresGenericos() {
 Hooks.once("ready", async () => {
   if (!game.user?.isGM || (game.users?.activeGM && !game.users.activeGM.isSelf)) return;
   try {
+    const versionGuardada = game.settings.get(MOD, "reparacionNombresGenericos");
+    if (!debeRepararNombresGenericos(versionGuardada)) return;
     const r = await arreglarNombresGenericos();
+    // Solo marcamos la reparación como completada si terminaron todos los cambios.
+    // Si falla la actualización de una escena, el siguiente inicio puede reintentarla.
+    await game.settings.set(MOD, "reparacionNombresGenericos", VERSION_REPARACION_NOMBRES);
     if (r.prototipos || r.tokens) {
       console.log(`${MOD} | nombres genéricos arreglados`, r);
       ChatMessage.create({ whisper: [game.user.id], speaker: { alias: "Ecos" }, content: `<p><b>Nombres de token:</b> ${r.tokens} token(s) y ${r.prototipos} ficha(s) se llamaban «Non-Player Character» o «Player Character»; ahora muestran el nombre público de su ficha. Los nombres que pusiste a mano no se tocaron.</p>` });
