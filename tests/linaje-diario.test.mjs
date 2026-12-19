@@ -62,15 +62,14 @@ test("el clan Senju sin página de diario se describe como herencia mortal asoci
 
 
 test("la referencia de personaje o clan solo aparece en el rótulo del DM", () => {
-  const l={alias:"Ebullición (Boil Release · Futton)",real:"Boil Release · Futton",referenciaDM:"Mei Terumī"};
+  const l={alias:"Sangre del Vapor de la Forja",real:"Boil Release · Futton",referenciaDM:"Mei Terumī · Boil Release · Futton"};
   const jugador=rotuloLinaje(l,{dm:false});
   const dm=rotuloLinaje(l,{dm:true});
   assert.equal(jugador,l.alias);
   assert.doesNotMatch(jugador,/Mei Terumī|Referencia:/);
-  assert.match(dm,/Ebullición/);
-  assert.match(dm,/Mei Terumī/);
-  assert.match(dm,/Referencia:/);
-  assert.equal((dm.match(/Boil Release · Futton/g) ?? []).length, 1, 'no duplica la referencia canónica ya incluida en el alias');
+  assert.match(dm,/Sangre del Vapor de la Forja/);
+  assert.equal(dm,'Sangre del Vapor de la Forja (Mei Terumī · Boil Release · Futton)');
+  assert.doesNotMatch(dm,/Referencia:/);
   assert.equal(rotuloLinaje({id:"sin-ref",nombre:"Linaje local"},{dm:true}),"Linaje local");
 });
 
@@ -90,7 +89,7 @@ test('el selector solo entrega herencia y referencia canónica al DM, nunca al j
     id: 'linaje-prueba',
     alias: 'Sangre velada',
     real: 'Nombre canónico',
-    referenciaDM: 'Clan reservado (personaje de referencia)',
+    referenciaDM: 'Clan reservado · personaje de referencia',
     herencia: 'Clan reservado'
   };
   const jugador = opcionLinajeTexto(l, catalogo, { dm: false });
@@ -98,7 +97,7 @@ test('el selector solo entrega herencia y referencia canónica al DM, nunca al j
   assert.equal(jugador, 'Sangre velada');
   assert.doesNotMatch(jugador, /Nombre canónico|Clan reservado|Referencia:/);
   assert.match(dm, /Sangre velada/);
-  assert.match(dm, /Nombre canónico/);
-  assert.match(dm, /Referencia: Clan reservado/);
+  assert.doesNotMatch(dm, /Nombre canónico/);
+  assert.match(dm, /\(Clan reservado · personaje de referencia\)/);
   assert.match(dm, /Herencia reservada del clan/);
 });
