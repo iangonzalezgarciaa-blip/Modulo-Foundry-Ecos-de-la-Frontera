@@ -73,3 +73,16 @@ export function afectaPaginaEstadoEfecto(efecto, modulo = "ecos-frontera") {
     RUTAS_EFECTO_ESTADO.some(ruta => coincideRuta(String(cambio?.key ?? ""), ruta))
   );
 }
+
+/** ¿La actualización puede disparar muerte, caída a 0 PG o una secuela por agotamiento/atributos? */
+export function afectaProcesarActualizacion(cambios, opciones) {
+  const ecos = opciones?.ecos ?? {};
+  if (ecos.golpe || ecos.salvacion || opciones?.ecosTope || opciones?.ecosEco || opciones?.ecosDespierta) return true;
+  const claves = aplanarRutas(cambios);
+  const rutas = [
+    "system.attributes.hp",
+    "system.attributes.exhaustion",
+    "system.abilities"
+  ];
+  return claves.some(clave => rutas.some(ruta => coincideRuta(clave, ruta)));
+}
