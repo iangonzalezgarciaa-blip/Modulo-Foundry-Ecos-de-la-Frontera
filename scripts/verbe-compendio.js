@@ -97,6 +97,9 @@ ${tabla(["Escuela", "Rama", "Su don"], lista(D.escuelas).map(e => [`<strong>${es
 ${sec("Tradiciones", "Aprendizajes secretos. Algunas traen un pacto.", cuentaAcceso(D, "tradicion"), lista(D.tradicionesShinobi))}
 ${sec("Hitos", "Momentos de la historia que abren técnicas. «Eco de los Primeros» y «Memoria de la Madre» son los de la sangre divina.", cuentaAcceso(D, "hito"), lista(D.hitosShinobi))}
 ${sec("Bestias", "Lo que lleva dentro un huésped (rama Vasija).", cuentaAcceso(D, "bestia"), lista(D.bestiasShinobi))}
+<h2>Despertar animal de Pacto · d100</h2>
+<p>Regla opcional para personajes con Talento Pacto 15/20 o superior. El botón del jugador realiza una única tirada de nacimiento, abre la rama Pacto, fija la especie de forma permanente y ejecuta la transposición inversa al santuario del maestro. Cada animal tiene un Modo Sabio propio y una enseñanza de firma. Los nombres y santuarios de esta tabla son creaciones de Nimerios; el DM desarrolla la personalidad y la escena del maestro.</p>
+${tabla(["d100","Animal de nacimiento","Hábitat de resonancia","Santuario / maestro","Modo Sabio","Enseñanza característica"], lista(D.pactosAnimales).map(a => [esc(`${a.desde}–${a.hasta}`), `<strong>${esc(a.nombre)}</strong>`, esc(a.habitat), esc(a.santuario), esc(a.modo), esc(a.arte)]))}
 ${sec("Artefactos", "Reliquias excepcionales con técnicas propias. Las reliquias comunes están en el «Archivo de reliquias».", cuentaAcceso(D, "artefacto"), lista(D.artefactosShinobi))}
 <h2>Dotes que pide el DM <small>(${dotesDM.length})</small></h2>
 ${tabla(["Dote", "Trazos", "Pide", "Qué da"], dotesDM.map(d => [`<strong>${esc(d.nombre)}</strong>`, esc(d.trazos ?? 0), esc(requisitoDoteTexto(d, D)), esc(d.texto ?? "")]))}
