@@ -589,7 +589,7 @@ function claseSelector() {
       buscar?.addEventListener("input", filtrar);
       filtrar();
       for (const inp of contenido.querySelectorAll('input[type="checkbox"], select, input[type="number"]'))
-        inp.addEventListener("change", () => { this.f[inp.name] = inp.type === "checkbox" ? inp.checked : inp.value; this.render(); });
+        inp.addEventListener("change", () => { this.f[inp.name] = inp.type === "checkbox" ? inp.checked : inp.value; if (inp.name === "revisarPF2e" && inp.checked) this.f.todas = true; this.render(); });
       contenido.querySelector(".ecos-sd-lista")?.addEventListener("click", ev => {
         const li = ev.target.closest(".ecos-sd-fila"); if (!li) return;
         const e = this.datos.indice.find(x => x._id === li.dataset.id); if (!e) return;
