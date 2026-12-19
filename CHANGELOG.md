@@ -1,4 +1,4 @@
-## 3.92.93 — 2026-12-19
+## 3.92.94 — 2026-12-19\n\n- **Despertar opcional de Pacto (Talento 15+):** un botón voluntario realiza un único d100 de nacimiento, registra la especie de forma permanente, abre la rama Pacto y ejecuta la transposición inversa al santuario asociado.\n- **Cuarenta pactos animales naturales:** cada especie tiene hábitat, santuario/maestro, un Modo Sabio propio con beneficios mecánicos distintos y una técnica de firma que puede aprenderse desde Novato; el Modo Sabio avanzado se aprende al alcanzar su grado. Babosas pueden canalizar curación y sapos enseñan su aceite natural.\n- Las escenas de santuario existentes se reutilizan; si aún no existen, Foundry crea la escena de destino y traslada el token. El DM construye allí la escena y dirige el encuentro narrativo.\n- Incluye validación del d100 completo, pruebas de las 80 enseñanzas y el registro de especie/vínculo para impedir volver a sortear.\n\n## 3.92.93 — 2026-12-19
 
 - Actualización automática de Ecos desde main (f5b63a6): chore(repo): preserve branch tips before cleanup. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.92 — en preparación
