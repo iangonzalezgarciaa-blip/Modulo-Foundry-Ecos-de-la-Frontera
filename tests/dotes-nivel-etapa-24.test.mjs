@@ -42,7 +42,7 @@ test("Escurrirse con agilidad solo reduce el coste de movimiento y conserva los 
   assert.match(feat.regla.beneficio, /cada pie recorrido consume un pie de movimiento/i);
   assert.equal(feat.regla.consecuenciasConservadas.length, 3);
   assert.match(feat.regla.consecuenciasConservadas.join(" "), /desventaja en tus tiradas de ataque/i);
-  assert.match(feat.regla.consecuenciasConservadas.join(" "), /salvaciones de Destreza/i);
+  assert.match(feat.regla.consecuenciasConservadas.join(" "), /salvación de Destreza/i);
   assert.match(feat.regla.consecuenciasConservadas.join(" "), /ventaja en las tiradas de ataque contra ti/i);
   assert.match(feat.regla.requisitoEspacio, /una categoría de tamaño menor/i);
   assert.ok(feat.regla.noConcede.some(x => /cambiar tu tamaño/i.test(x)));
