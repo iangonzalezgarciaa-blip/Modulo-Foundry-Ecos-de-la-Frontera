@@ -37,7 +37,7 @@ import { ESTADO_MANO_ROTA, ESTADO_IMPETU, consecuenciasDelChoque } from "./choqu
 import { ESTADOS_RUPTURA, DEFENSAS, defensaDe, ponerDefensa, bonoDefensa, defensaSugerida, configurarProveedorDotesActivas } from "./ruptura.js";
 import { DADOS_VERBE, dadoNivel, modoReserva, reservaBase, nivelesSinTirar } from "./verbe-reserva.js";
 import { RAMAS_TALENTO_IDS, normalizarTalentos, talentosDesdeResultados, talentoDesdeD20, ajustarPlanPorTalento, talentoDe, caracteristicaTecnicaCuerpo, NOMBRE_CARACTERISTICA_CUERPO } from "./verbe-talento.js";
-import { animalPorD100 } from "./pacto-animals-core.js";
+import { animalPorD100, TALENTO_MINIMO_DESPERTAR_PACTO } from "./pacto-animals-core.js";
 import { ETAPAS, ETAPA_MAX, etapaDe, datosEtapa, permisoEtapa, DESCUBRIR, MODOS_NATURALEZA, MODOS_SEGUNDA, modoSegunda, modoNaturaleza, siguienteDescubrimiento, requisitoDescubrir, diasRestantes } from "./verbe-etapas.js";
 import { CAMPOS_TECNICA, CAMPOS_DOTE, leerCamposTecnica, leerCamposDote, diferencias, aplicarEdicionTecnica, catalogoConEdiciones } from "./verbe-ediciones.js";
 import { MEJORAS, opcionesCultivo, aplicarCultivoUtilidad } from "./verbe-training.js";
@@ -1753,7 +1753,7 @@ export function despertarPactoAnimal(actor) {
 async function despertarPactoAnimalInterno(actor, solicitante = game.user.id) {
   const e = estado(actor) ?? {};
   const talento = talentoDe(e.talentos, "pacto");
-  if (talento < 15) return rechazar(`Necesitas Talento Pacto 15/20 o superior; actualmente tienes ${talento}/20.`, "warn");
+  if (talento < TALENTO_MINIMO_DESPERTAR_PACTO) return rechazar(`Necesitas Talento Pacto ${TALENTO_MINIMO_DESPERTAR_PACTO}/20 o superior; actualmente tienes ${talento}/20.`, "warn");
   if (e.pactoAnimal?.id || (e.tradiciones ?? []).some(id => D.tradicionesShinobi?.some(t => t.id === id && t.animal)))
     return rechazar("Tu vínculo animal de nacimiento ya está determinado. No puedes volver a sortearlo ni cambiar de especie.", "warn");
   const animales = D.pactosAnimales ?? [];
@@ -6790,7 +6790,7 @@ Hooks.once("ready", async () => {
   game.socket.on(`module.${MOD}`, d => {
     if (d?.pactoAnimalResultado && d.para === game.user.id) {
       const escena = game.scenes?.get?.(d.sceneId);
-      if (escena) escena.view().catch(err => console.warn(`${MOD} | vista del santuario`, err));
+      if (escena) Promise.resolve(escena.view()).catch(err => console.warn(`${MOD} | vista del santuario`, err));
       ui.notifications?.info?.(`Transposición inversa: ${d.animal} · ${d.santuario}`);
       return;
     }
