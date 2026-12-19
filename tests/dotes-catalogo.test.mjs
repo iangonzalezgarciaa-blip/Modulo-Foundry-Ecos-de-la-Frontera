@@ -19,6 +19,14 @@ test("detecta compendios de dotes D&D y excluye rasgos de clase o monstruo", () 
     collection: "dnd5e.spells24",
     metadata: { system: "dnd5e", label: "Spells", flags: { dnd5e: { types: ["spell"] } } }
   }), false);
+  assert.equal(esPackCandidatoDotes({
+    collection: "dnd5e.classes24",
+    metadata: { system: "dnd5e", label: "Classes", flags: { dnd5e: { types: ["class", "subclass", "feat"] } } }
+  }), false, "las Features de clase no deben aparecer como dotes libres");
+  assert.equal(esPackCandidatoDotes({
+    collection: "dnd5e.items",
+    metadata: { system: "dnd5e", label: "Items", flags: { dnd5e: { types: ["feat", "weapon", "equipment"] } } }
+  }), true, "el pack Items de D&D contiene las dotes SRD 2014");
 });
 
 test("normaliza una dote general de 2024 con nivel, atributos alternativos y repetibilidad", () => {
