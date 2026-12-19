@@ -634,6 +634,86 @@ Una escuela de contrato: abeja conserva sus enseñanzas mediante cuadernos de pr
 
 Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
 
+## Puño Suave · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de puño suave conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Fórmulas de la Espiral · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de fórmulas de la espiral conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Hidráulica de la Marea · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de hidráulica de la marea conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Máscaras Prestadas · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de máscaras prestadas conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Hilos y Armas Giratorias · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de hilos y armas giratorias conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Furia Sellada · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de furia sellada conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Guardián Encarnado · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de guardián encarnado conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Voto de Deuda Vital · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de voto de deuda vital conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Kinjutsu de las Fibras · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de kinjutsu de las fibras conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
+## Laboratorio de la Serpiente · Tradiciones
+
+Estado: propuesta.
+
+Una escuela de laboratorio de la serpiente conserva sus enseñanzas mediante cuadernos de práctica y acuerdos entre aprendices. Su uso cotidiano se considera parte del aprendizaje.
+
+Para el DM: Elige una comunidad que necesite esta tradición, una persona que la enseñe y una obligación que permita aprenderla. La concesión del DM y sus requisitos mecánicos se conservan.
+
 ## Sangre del Imán de los Puentes · Herencias shinobi
 
 Estado: referencia.
