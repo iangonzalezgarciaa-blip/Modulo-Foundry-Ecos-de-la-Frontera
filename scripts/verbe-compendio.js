@@ -95,10 +95,11 @@ ${tabla(["Herencia / referencia", "Tipo", "Facultades y límites", "Estado"], li
 ${tabla(["Combinación", "Componentes", "Fuente", "Tratamiento"], lista(D.kekkeiNaruto?.pseudoTota).map(e => [`<strong>${esc(e.nombre)}</strong>`, esc(e.componentes.join(" + ")), esc(e.fuente), esc(e.nota)]))}
 <h2>Kekkei Mōra</h2>
 ${tabla(["Facultad", "Usuario / origen", "Medio"], lista(D.kekkeiNaruto?.mora).map(e => [`<strong>${esc(e.nombre)}</strong><br><small>${esc(e.canon)}</small>`, esc(e.usuario), esc(e.medio)]))}
-<h2>Shinjutsu · técnicas divinas de Ōtsutsuki</h2>
+<h2>Shinjutsu · técnicas divinas de Ōtsutsuki (${D.kekkeiNaruto?.totalShinjutsu ?? 8})</h2>
 <p>No son Kekkei Genkai ni un árbol de sangre ordinario. Algunas llegan a humanos por Kāma o por la implantación de células de Shibai; eso no las transforma en herencias familiares comunes.</p>
 ${tabla(["Facultad", "Usuarios / transmisión", "Medio", "Nota"], lista(D.kekkeiNaruto?.shinjutsu).map(e => [`<strong>${esc(e.nombre)}</strong>`, esc(e.usuarios), esc(e.medio), esc(e.nota)]))}
-<h2>Hiden · enseñanzas secretas de clan</h2>
+${tabla(["No contabilizado como Shinjutsu", "Usuarios", "Motivo"], lista(D.kekkeiNaruto?.shinjutsuNoContado).map(e => [`<strong>${esc(e.nombre)}</strong>`, esc(e.usuarios), esc(e.nota)]))}
+<h2>Hiden · enseñanzas secretas de clan (${D.kekkeiNaruto?.totalHiden ?? 10})</h2>
 <p>El clan las conserva y enseña. La pertenencia familiar puede dar acceso a maestros y tradición, pero no las convierte en una mutación genética ni en una Genkai.</p>
 ${tabla(["Tradición", "Clan", "Enlace actual", "Nota"], lista(D.kekkeiNaruto?.hiden).map(e => [`<strong>${esc(e.nombre)}</strong>`, esc(e.clan), esc(e.tradicion ?? "Registro documental; enlace mecánico pendiente"), esc(e.nota)]))}
 <p><strong>Separaciones:</strong> Kekkei Mōra (incluido Rinne Sharingan), Hiden de clan, evoluciones del Sharingan y las capacidades hereditarias relacionadas que no forman parte del inventario estricto no se cuentan como una nueva Kekkei Genkai/Tōta. La hidratación del clan Hōzuki permanece como herencia suplementaria.</p>
