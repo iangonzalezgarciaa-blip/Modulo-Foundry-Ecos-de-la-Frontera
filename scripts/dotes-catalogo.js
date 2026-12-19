@@ -96,8 +96,10 @@ export function metadataFeatNativo(item = {}, pack = {}) {
     resto = resto.replace(atributoSimple[0], " ");
   }
 
-  resto = resto.replace(/\b(or higher|or above|o superior|o mas|or|and|y)\b/gi, " ").replace(/\s+/g, " ").trim();
-  if (resto) pendientes.push(resto);
+  resto = resto.replace(/\b(or higher|or above|o superior|o mas)\b/gi, " ").replace(/\s+/g, " ").trim();
+  // Conserva literalmente los conectores lógicos del prerrequisito para que el DM
+  // pueda comprobar «A o B» sin que el normalizador lo convierta en «A B».
+  if (resto) pendientes.push(limpio);
   if (tipoDnd === "fightingstyle" || tipoDnd === "fighting-style") {
     pendientes.push("requiere la característica Estilo de combate de D&D; confirmar en la hoja");
   }
