@@ -60,7 +60,7 @@ export const ANIMALES_PACTO = [
 export const TECNICAS_PACTO_ANIMAL = ANIMALES_PACTO.flatMap(a => [
   {
     rama:'pacto',id:a.modoTecnicaId,nombre:a.modo,origen:'Tradiciones naturales de Nimerios',pagina:42,
-    g:3,t:'A',tipo:'buff',duracion:60,conc:true,cambios:a.cambios,modo:a.modoId,grupoModo:'sabio',
+    g:3,t:'A',tipo:'buff',duracion:60,conc:true,cambios:a.cambios,regenera:a.opciones.regenera,modo:a.modoId,grupoModo:'sabio',
     familiaUso:`modo-${a.id}`,acceso:{tradicion:a.id},fuente:'Creación original de Nimerios: modo sabio particular de cada pacto animal.',
     texto:`Te armonizas con la energía natural de ${a.nombre.toLowerCase()}. ${a.doctrina}`,
     limite:'Dura un minuto y requiere Concentración. Solo puedes mantener un Modo Sabio a la vez; activar otro termina este. No aumenta tus acciones, reacciones, turnos ni reservas.'
