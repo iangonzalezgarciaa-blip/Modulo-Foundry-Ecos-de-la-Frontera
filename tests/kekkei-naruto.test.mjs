@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readCatalog,validateCatalog} from '../tools/catalog.mjs';
 import {
   KEKKEI_GENKAI, KEKKEI_TOTA, KEKKEI_MORA_RELACIONADA,
+  HERENCIAS_CLAN_COMPLEMENTARIAS, HIDEN_CLAN, SHINJUTSU, PSEUDO_KEKKEI_TOTA, EXCLUSIONES_SHINJUTSU,
   RANGOS_KEKKEI_ECOS, RANGOS_KEKKEI_GRADOS, TECNICAS_KEKKEI, registrarKekkeiNaruto
 } from '../tools/shinobi/kekkei.mjs';
 import {accesoShinobi} from '../scripts/verbe-shinobi.js';
@@ -33,7 +34,7 @@ test('las equivalencias enlazan las técnicas existentes y no crean clones con o
   assert.ok(!K.touta[0].tecnicas.includes('sangre-ignis-cubo'));
 });
 
-test('el inventario tiene 32 Kekkei Genkai distintas, una Tōta y nueve Mōra separadas',()=>{
+test('el inventario tiene 32 registros Genkai, 30 linajes, dos etapas oculares, una Tōta y nueve Mōra',()=>{
   const idsGenkaiEsperados = [
     'futton','byakugan','shoton','meiton','bakuton','iburi','hyoton','jogan',
     'jugo','ketsuryugan','kokugan','kurama','yoton','jiton','mangekyo','deiton',
@@ -55,11 +56,56 @@ test('el inventario tiene 32 Kekkei Genkai distintas, una Tōta y nueve Mōra se
   assert.deepEqual(KEKKEI_MORA_RELACIONADA.map(x=>x.id).sort(),idsMoraEsperados.sort());
   assert.equal(KEKKEI_MORA_RELACIONADA.length,9);
   assert.equal(K.genkai.length,32);
+  assert.equal(KEKKEI_GENKAI.filter(x=>x.stageOnly).length,2);
+  assert.equal(K.totalLinajesGenkai,30);
+  assert.equal(K.totalEtapasOculares,2);
   assert.equal(K.touta.length,1);
   assert.equal(K.mora.length,9);
   assert.equal(K.mora.every(x=>x.excluirDeGenkai),true);
 });
 
+test('Mei Terumī tiene dos Kekkei Genkai distintas y las referencias DM las distinguen',()=>{
+  const futton=KEKKEI_GENKAI.find(x=>x.id==='futton');
+  const yoton=KEKKEI_GENKAI.find(x=>x.id==='yoton');
+  assert.ok(futton&&yoton);
+  assert.notEqual(futton.id,yoton.id);
+  assert.notEqual(futton.canon,yoton.canon);
+  assert.ok(linaje('kg-futton').referenciaDM.includes('Mei Terumī (Futton'));
+  assert.ok(linaje('kg-yoton').referenciaDM.includes('Mei Terumī (Yōton'));
+  assert.doesNotMatch(linaje('kg-futton').referenciaDM,/Yōton/i);
+  assert.doesNotMatch(linaje('kg-yoton').referenciaDM,/Futton/i);
+});
+
+test('registra herencias de clan, Hiden, pseudo-Tōta y Shinjutsu sin mezclarlos con Genkai',()=>{
+  assert.equal(HERENCIAS_CLAN_COMPLEMENTARIAS.length,2);
+  const uzumaki=HERENCIAS_CLAN_COMPLEMENTARIAS.find(x=>x.id==='uzumaki');
+  assert.ok(uzumaki);
+  assert.match(uzumaki.facultades,/fuerza vital/i);
+  assert.match(uzumaki.singularidades,/no se presumen en todos/i);
+  assert.match(uzumaki.separacion,/Hiden/i);
+  assert.ok(HERENCIAS_CLAN_COMPLEMENTARIAS.some(x=>x.id==='fluyente'));
+  assert.match(HERENCIAS_CLAN_COMPLEMENTARIAS.find(x=>x.id==='fluyente').tipo,/Hiden/);
+  assert.match(HIDEN_CLAN.find(x=>x.id==='uzumaki-chains').nota,/No se conceden automáticamente/);
+  assert.match(HIDEN_CLAN.find(x=>x.id==='hozuki-hydrification').nota,/Suika no Jutsu|licua/i);
+  assert.equal(HIDEN_CLAN.length,10);
+  assert.ok(['nara','yamanaka','akimichi','aburame','inuzuka','hyuga','uzumaki-fuinjutsu','uzumaki-chains','hozuki-hydrification','hozuki-agua'].every(id=>HIDEN_CLAN.some(x=>x.id===id)));
+  assert.equal(PSEUDO_KEKKEI_TOTA.length,1);
+  assert.equal(PSEUDO_KEKKEI_TOTA[0].formal,false);
+  assert.deepEqual(PSEUDO_KEKKEI_TOTA[0].componentes,['Lava Release · Yōton','Steel Release · Kōton']);
+  assert.equal(SHINJUTSU.length,8);
+  assert.equal(EXCLUSIONES_SHINJUTSU.length,1);
+  assert.match(EXCLUSIONES_SHINJUTSU[0].nota,/No se cuenta como Shinjutsu/);
+  assert.equal(K.totalHiden,10);
+  assert.equal(K.totalShinjutsu,8);
+  for(const id of ['karma','sukunahikona','daikokuten','omnipotencia','prescience-ten-directions','senrigan','claw-marks','reflection'])
+    assert.ok(SHINJUTSU.some(x=>x.id===id),id+' debe figurar como Shinjutsu');
+  assert.equal(K.herenciasComplementarias.length,2);
+  assert.equal(K.hiden.length,10);
+  assert.equal(K.pseudoTota.length,1);
+  assert.equal(K.shinjutsu.length,8);
+  assert.equal(K.totalGenkai,32);
+  assert.equal(K.totalTota,1);
+});
 test('cada entrada conserva equivalencias canónicas sin revelarlas en el nombre del jugador',()=>{
   for(const e of KEKKEI_GENKAI){
     const l=linaje(e.lineageId);

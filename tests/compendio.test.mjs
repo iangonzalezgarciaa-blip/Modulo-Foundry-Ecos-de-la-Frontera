@@ -54,3 +54,21 @@ test('requisito de una dote sin texto propio se arma con nivel, ramas, dotes y e
   assert.equal(requisitoDoteTexto({ req: 'nivel 3' }, Dm), 'nivel 3');
   assert.equal(requisitoDoteTexto({ requisitos: {} }, Dm), 'nada');
 });
+
+
+test('compendio DM incluye clanes, patronazgos, árboles Hiden y poderes personales sin filtrarlos al jugador',()=>{
+  const dm=compendioDMHTML(D), jugador=compendioJugadoresHTML(D);
+  assert.equal(D.clanesShinobi.length,52);
+  for(const clan of D.clanesShinobi){
+    assert.ok(dm.includes(clan.nombre),clan.id+" ausente del compendio DM");
+    assert.ok(!jugador.includes(clan.nombre),clan.id+" se filtra al compendio jugador");
+  }
+  for(const arbol of D.arbolesHiden){
+    assert.ok(dm.includes(arbol.nombre),arbol.id+" sin árbol");
+    assert.ok(dm.includes(arbol.tradicion),arbol.id+" sin tradición");
+  }
+  for(const facultad of D.facultadesPersonales){
+    assert.ok(dm.includes(facultad.nombre),facultad.id+" sin referencia personal");
+  }
+  assert.doesNotMatch(dm,/undefined|NaN|\[object/);
+});

@@ -1,0 +1,112 @@
+# Implementación de clanes, Hiden y facultades personales · Nimerios
+
+**Estado:** implementación de datos y técnicas en revisión. La PR no está fusionada.  
+**Fuente reproducible:** \`tools/shinobi/clanes.mjs\` + \`tools/expand-shinobi.mjs\`.  
+**Consulta en Foundry:** Diario del Verbe · Compendio solo DM.
+
+## Principios de adaptación
+
+1. La pertenencia a un clan no crea por sí sola una Kekkei Genkai.
+2. Las tradiciones Hiden se conceden por el DM como aprendizaje, maestro, pergamino o vínculo. Después se compran técnicas con Trazos.
+3. Un apellido o una aldea no abre todos los poderes de sus personajes famosos.
+4. Las Genkai que ya están implementadas conservan sus IDs, progresión y patronazgo; el nuevo catálogo las referencia y no crea una segunda sangre.
+5. Las familias sin una capacidad propia documentada se registran para el DM, pero no reciben un árbol inventado.
+6. Ninguna técnica produce acciones, turnos, recursos, criaturas o equipo ilimitados. Las formaciones comparten la economía de acciones del usuario.
+
+## Patronazgos de Nimerios
+
+Se usan los dioses ya presentes en el panteón. **No fue necesario inventar una deidad nueva**: sus dominios cubren vida, bestias, alimento, memoria, oficio, sombra, agua, vigilancia, deuda, medicina, sellos, umbrales y viaje. El patronazgo es un eco cultural o afinidad temática; no afirma que el dios creara el clan ni que sus miembros desciendan de él.
+
+| Deidad existente | Clanes y tradiciones a los que se asocia | Motivo de adaptación |
+|---|---|---|
+| Maethra | Aburame, Inuzuka, Senju, Uzumaki, Funato, Onikuma, Jūgo (eco de Ahn-Kree separado) | Vida, simbiosis, bestias, raíces y fuerza vital. |
+| Cendra | Akimichi, Iburi, Kohaku, familia Wasabi | Hogar, alimento, fuego que permanece y comunidad. |
+| Thalos | Hōzuki, Hoshigaki, Karatachi, Funato | Mareas, presión, agua y criaturas marinas. |
+| Ikkra | Hyūga, Taketori | Vidrio, libélulas, vigilancia y reflejos. |
+| Nocta | Nara, clan Kurama, Shiin | Sombra, descanso, sueños y sigilo. |
+| Aster | Uchiha, Yamanaka, Kedōin, Rinha | Memoria, testimonio, identidad observada y comunicación. |
+| Varro | Kaguya, Fūma, Shirogane, Kakuzu | Hueso, mecanismos, oficio, costura y medida. |
+| Moneta | Chinoike, familia Kazekage, Wagarashi, Hidan | Sangre, deuda, intercambio y juramento. |
+| Ennia | Hōki, Kagetsu, Kodon, Kabuto | Medicina, cuidado, remedios y conocimiento del cuerpo. |
+| Dhoren | Hirasaka, Tsuchigumo | Umbrales, cierres, barreras y refugios sellados. |
+| Ignis | Sarutobi, Kumanoi, Deidara | Forja, fuego preparado, química y transformación material. |
+| Ashka | Hatake, Konan | Viento, mensajes, aves, rutas y papel. |
+| Orun | Hagoromo, Ōtsutsuki, Minato | Rutas, intervalos, tiempo y cielos. |
+| Nerys | Yuki | Hielo, aurora y juramentos. |
+| Bastio | Familia Lee, Shimura, Might Duy/Guy/Lee | Resistencia, guardia, disciplina y aguante. |
+| Lethria | Yoimura | Viajeros, despedidas y tránsito. |
+| Vhaeros | Ryū | Alba escamada y guardianes. |
+| Ahn-Kree | Clan de Jūgo, Yota, Orochimaru | Cuerpo cambiante y retorno; no es sangre común. |
+
+Los clanes familiares sin técnica propia reconocida aparecen también en la tabla de 52 entradas de \`CLANES_NARUTO\`. Su existencia no basta para crear una habilidad hereditaria: se evita inventar poderes para Hatake, Karatachi, Hōki, Shimura, Yotsuki y otras familias donde no hay evidencia suficiente.
+
+## Árboles Hiden implementados
+
+El registro añade 15 árboles de tradición. Los árboles reutilizan los IDs de las técnicas históricas cuando existen; las incorporaciones nuevas reciben IDs propios y fichas nativas construidas por \`construirShinobi\`.
+
+| Árbol | Acceso | Qué representa |
+|---|---|---|
+| Senda de las Sombras · Nara | Tradición \`sombra\` | Ataduras, extensiones, red de sombra y control táctico. |
+| Senda del Testigo Interior · Yamanaka | Tradición \`mente\` | Enlace mental, interferencia, lectura limitada y comunicaciones voluntarias. |
+| Senda del Cuerpo Compartido · Akimichi | Tradición \`expansion\` | Expansión parcial, embestida, forma gigante y transformación de mariposa. |
+| Senda de la Colonia Oculta · Aburame | Tradición \`enjambre\` | Rastreo, protección y captura con una colonia coordinada. |
+| Senda del Rastro y la Garra · Inuzuka | Tradición \`colmillo\` y compañero | Ninken, Gatsūga, Sōtōrō y Garōga; el compañero conserva su ficha y voluntad. |
+| Senda del Puño Suave · Hyūga | Tradición \`puño-suave\` + Byakugan Ikkra | Cierre de tenketsu, Sesenta y Cuatro Palmas, Kaiten y Jūho Sōshiken. |
+| Senda de la Espiral Sellada · Uzumaki | Tradición \`uzumaki-fuinjutsu\` | Marcas, barreras, cadenas y prisiones rituales. Las cadenas requieren manifestación personal concedida por DM. |
+| Senda del Cuerpo Fluyente · Hōzuki | Cuerpo fluyente + tradición \`hozukis-agua\` | Hidratación, técnicas de presión y transformaciones corporales; vulnerabilidad al Raiton. |
+| Senda del Panal Errante · Kamizuru | Contrato/Tradición \`abeja\` | Mensajería, cera, enjambre y aguijones; no se fusiona con Aburame. |
+| Senda de la Máscara Prestada · Kedōin | Tradición \`kedoin-copia\` | Disfraces preparados que imitan apariencia y voz, no las capacidades de la persona. |
+| Senda del Hilo Giratorio · Fūma | Tradición \`fuma-armas\` | Hilos y shuriken; las dos familias Fūma quedan separadas por continuidad. |
+| Senda de la Furia Sellada · Tsuchigumo | Tradición \`tsuchigumo\` + hito | Kinjutsu de preparación y apertura gradual, con control DM. |
+| Senda del Guardián Encarnado · Onikuma | Tradición y pacto \`onikuma-posesion\` | Invocación y posesión arriesgada; no crea segundo turno. |
+| Senda del Dragón Marino · Funato | Tradición corporal de continuidad anime \`funato-mar\` | Adaptación de respiración acuática, ola y presión; no se eleva a Genkai formal. |
+| Senda de la Manada Gris · Tenrō | Tradición y pacto de videojuego \`tenro-manada\` | Transformación lupina y manada compartida; no crea criaturas con turnos individuales. |
+
+### Progresión
+
+La escala sigue los grados del Verbe y los niveles del módulo:
+
+| Grado | Nivel mínimo | Rango de acceso de referencia |
+|---:|---:|---|
+| 0–1 | 1 | Despertar / Academia |
+| 2 | 3 | Aprendizaje inicial |
+| 3 | 5 | Chūnin |
+| 4 | 7 | Chūnin avanzado |
+| 5 | 9 | Jōnin |
+| 6 | 11 | Jōnin élite |
+| 7 | 13 | Jōnin élite avanzado |
+| 8 | 16 | Sannin |
+| 9 | 18 | Maestría superior |
+| 10 | 19 | Maestría excepcional |
+| 11 | 20 | Trascendencia / hito extraordinario |
+
+Cada técnica conserva coste de Verbe por grado, Trazos de aprendizaje, tipo de actividad Foundry, acción/acción adicional/reacción, alcance, área, dados, tipo de daño, salvación, duración, concentración, usos y límites. Los grados altos mantienen su uso por descanso largo cuando corresponde. Los Hiden no se regalan al adquirir el árbol: se desbloquea la tradición y cada técnica se aprende de manera independiente.
+
+## Facultades personales y técnicas excepcionales
+
+Los siguientes nombres de consulta pertenecen a Nimerios. Las referencias a los personajes y técnicas de origen se conservan solo en el compendio del DM. Estas facultades no crean clanes ni sangre hereditaria.
+
+| Facultad de Nimerios | Referencia de procedencia (solo DM) | Clasificación | Adaptación de acceso |
+|---|---|---|---|
+| Voto de la Deuda Carmesí | Hidan · culto de Jashin | Culto y voto de deuda vital | Tradición DM \`voto-de-moneta\`; el ritual no da inmortalidad por sí solo. La inmortalidad es un rasgo individual que el DM debe conceder y limitar. |
+| Costura de los Cinco Corazones | Kakuzu · Jiongu de Takigakure | Kinjutsu de Takigakure | Tradición DM \`jiongu-kinjutsu\`; fibras, cinco corazones, máscaras elementales, extracción y sincronía. El DM registra cada corazón, dueño, naturaleza, estado, pérdida y reposición. |
+| Escultura de Arcilla Forjada | Deidara · arcilla explosiva de Iwagakure | Kinjutsu y arte explosivo robado de Iwa | Tradición \`arcilla\`; C1, C2, C3, C4 y C0 ya existentes se enlazan sin convertirlo en Bakuton. |
+| Arsenal de Marionetas de Hilo | Sasori · marionetas humanas | Marionetismo y experimentación | Tradición \`marioneta\`; marionetas múltiples, humanas y cuerpo artificial. El material, venenos y núcleo se conceden por historia. |
+| Danza de las Hojas Blancas | Konan · Shikigami no Mai | Arte del papel | Tradición \`papel\`; papel, réplica y trampa existentes más una adaptación de lluvia cortante. No es sangre hereditaria. |
+| Muda de la Serpiente Blanca | Orochimaru · Fushi Tensei | Kinjutsu, laboratorio y transferencia corporal | Tradición DM \`laboratorio-serpiente\`; transferencia y muda con recipiente, oposición, tiempo y consecuencias. |
+| Sutura de la Serpiente | Kabuto · medicina, injertos y modo sabio de serpiente | Medicina y modificación experimental | Tradición \`medicina-avanzada\`; enlaza el desorden nervioso y el Modo Sabio de serpiente. Sus injertos no prueban un clan Kabuto. |
+| Maestría del Sapo Ancestral | Jiraiya · invocación y Senjutsu de sapos | Pacto y maestría sabia de sapos | Tradición/pacto \`sabio-sapo\`; enlaza invocaciones de sapo, estómago del sapo, Kata, golpe y Modo Sabio. No es herencia familiar. |
+| Fórmula del Umbral Relámpago | Minato · Hiraishin no Jutsu | Técnica espacio-temporal | Enlaza fórmula, marca, salto y alcance extendido; requiere marcas preparadas y destinos válidos, no sangre Namikaze. |
+| Disciplina de los Ocho Cerrojos | Might Duy · Might Guy · Rock Lee · Hachimon | Disciplina marcial | Enlaza los lotos y las formas superiores de taijutsu. El coste corporal y el riesgo no se convierten en una Genkai Lee. |
+
+## No se convierten en un árbol de clan
+
+- Hatake, Hōki, Karatachi, Shimura, Yotsuki, Izuno, Yoimura, Kagetsu, Wagarashi y Wasabi: familia identificada, pero no una facultad de clan confirmada.
+- Funato, Hoshigaki, Tenrō, Shirogane y otras líneas de anime/videojuego: se mantiene su continuidad y no se mezclan con el manga.
+- Kisame es Hoshigaki; Nagato es Uzumaki; Kimimaro es Kaguya; Haku es Yuki; Yakumo es Kurama. No se duplican como nuevos clanes.
+- Las unidades Akatsuki, Raíz, Siete Espadachines, Doce Guardianes, Cuarteto del Sonido y Kara siguen siendo organizaciones o escuelas, no linajes.
+- Sharingan trasplantado, prótesis, implantes, cuerpos de marioneta y corazones de Kakuzu no se transforman en sangre familiar.
+
+## Verificación pendiente
+
+Esta entrega modifica el generador de catálogos, el compendio DM y pruebas. El workflow debe ejecutar \`catalog:expand\`, pruebas unitarias, compatibilidad PF2e, chequeo, documentación, balance, vista previa, auditorías y empaquetado. La compilación y las pruebas automáticas no sustituyen una comprobación en Foundry v13 con dnd5e y Midi-QOL reales; esa prueba queda para el autor en mesa.
