@@ -527,7 +527,7 @@ function claseSelector() {
     constructor(actor, hueco, datos) {
       super({ id: `ecos-dotes-${actor.id}-${hueco?.clave ?? "libre"}`, window: { title: hueco ? `Elegir ${hueco.cat === "herencia" ? "linaje" : "dote"} · ${actor.name}` : `Sumar feats originales D&D · ${actor.name}` } });
       this.actor = actor; this.hueco = hueco; this.datos = datos;
-      this.f = { texto: "", todas: false, sinFiltros: false, cat: "", nivel: hueco ? "" : String(contextoDe(actor).nivel) };
+      this.f = { texto: "", todas: false, sinFiltros: false, revisarPF2e: false, cat: "", nivel: hueco ? "" : String(contextoDe(actor).nivel) };
       this.sel = null;
     }
     filas() {
@@ -537,6 +537,7 @@ function claseSelector() {
       const out = [];
       for (const e of this.datos.indice) {
         if (herencia !== (e.f.tipo === "herencia")) continue;
+        if (e.origen === "pf2e" && e.f.revisionEstado === "pendiente" && !(game.user.isGM && this.f.revisarPF2e)) continue;
         if (!herencia && this.f.cat && e.f.categoria !== this.f.cat) continue;
         let ev;
         if (herencia) ev = this.f.sinFiltros ? { ok: true, motivos: [], dudas: [] } : evaluarHerencia(e.f, ctx);
@@ -556,19 +557,21 @@ function claseSelector() {
       const gm = game.user.isGM, libre = !this.hueco;
       const fila = ({ e, ev }) => {
         const puedeTomar = puedeTomarDoteComoJugador(ev);
-        const nombreBoton = puedeTomar ? "Tomar" : gm ? "Tomar igual" : ev.dudas?.length ? "Lo confirma el DM" : "No aún";
+        const pendientePF2e = e.origen === "pf2e" && e.f.revisionEstado === "pendiente";
+        const nombreBoton = pendientePF2e ? "Revisar" : puedeTomar ? "Tomar" : gm ? "Tomar igual" : ev.dudas?.length ? "Lo confirma el DM" : "No aún";
         return `<li class="ecos-sd-fila ${ev.ok ? "ok" : "no"} ${this.sel === e._id ? "sel" : ""}" data-id="${e._id}" data-texto="${esc(sinTildes(`${e.name} ${e.f.nombre ?? ""} ${e.req}`))}">
         <img src="${esc(e.img || "icons/svg/book.svg")}" loading="lazy" alt="">
         <div class="ecos-sd-info" data-sd="ver"><b>${esc(e.name)}</b><span class="ecos-sd-meta">${esc(metaDote(e.f))}</span>
           ${e.req ? `<small>Requisitos: ${esc(e.req)}</small>` : ""}${ev.motivos.length ? `<small class="ecos-sd-falta">${esc(ev.motivos.join(" · "))}</small>` : ""}
           ${ev.dudas.length ? `<small class="ecos-sd-duda">Lo confirma el DM: ${esc(e.req || ev.dudas.join("; "))}</small>` : ""}</div>
-        <button type="button" data-sd="tomar" ${puedeTomar || gm ? "" : "disabled"}>${nombreBoton}</button></li>`;
+        <button type="button" data-sd="tomar" ${pendientePF2e ? (gm ? "" : "disabled") : puedeTomar || gm ? "" : "disabled"}>${nombreBoton}</button></li>`;
       };
       const cats = `<select name="cat"><option value="">Todas las familias</option>${["class", "ancestry", "skill", "general"].map(c => `<option value="${c}" ${this.f.cat === c ? "selected" : ""}>${NOMBRE_CAT[c]}</option>`).join("")}</select>${libre ? `<label>Hasta nivel <input type="number" name="nivel" min="1" max="20" value="${esc(this.f.nivel)}" style="width:4em"></label>` : `<span>Opciones hasta nivel ${this.hueco.nivel}</span>`}`;
       return `<div class="ecos-sd">
         <header class="ecos-sd-cab"><p class="ecos-sd-hueco">${textoHueco(this.actor, this.hueco)}</p>
           <div class="ecos-sd-filtros"><input type="search" name="texto" value="${esc(this.f.texto)}" placeholder="Buscar por nombre o requisito…">
             ${cats}${libre ? "" : `<label><input type="checkbox" name="todas" ${this.f.todas ? "checked" : ""}> Ver también las que todavía no puedes tomar</label>`}
+            ${gm ? `<label class="ecos-sd-dm"><input type="checkbox" name="revisarPF2e" ${this.f.revisarPF2e ? "checked" : ""}> Mostrar conversiones PF2e pendientes para revisar</label>` : ""}
             ${gm && !libre ? `<label class="ecos-sd-dm"><input type="checkbox" name="sinFiltros" ${this.f.sinFiltros ? "checked" : ""}> Sin filtros (DM)</label>` : ""}</div>
           <p class="ecos-sd-cuenta"></p></header>
         <div class="ecos-sd-cuerpo"><ol class="ecos-sd-lista">${filas.map(fila).join("") || `<li class="ecos-sd-vacio">No hay ${this.hueco?.cat === "herencia" ? "linajes" : "dotes"} para este hueco con estos filtros.</li>`}</ol>
@@ -590,8 +593,15 @@ function claseSelector() {
       contenido.querySelector(".ecos-sd-lista")?.addEventListener("click", ev => {
         const li = ev.target.closest(".ecos-sd-fila"); if (!li) return;
         const e = this.datos.indice.find(x => x._id === li.dataset.id); if (!e) return;
-        if (ev.target.closest('[data-sd="tomar"]')) { ev.preventDefault(); this.tomar(e); return; }
+        if (ev.target.closest('[data-sd="tomar"]')) { ev.preventDefault(); if (e.origen === "pf2e" && e.f.revisionEstado === "pendiente") this.ver(e, li); else this.tomar(e); return; }
         this.ver(e, li);
+      });
+      contenido.querySelector(".ecos-sd-detalle")?.addEventListener("click", ev => {
+        const boton = ev.target.closest('[data-sd="aprobar-pf2e"]');
+        if (!boton) return;
+        ev.preventDefault();
+        const e = this.datos.indice.find(x => x._id === boton.dataset.id);
+        if (e) this.aprobarPF2e(e);
       });
       if (this.sel) { const li = contenido.querySelector(`.ecos-sd-fila[data-id="${this.sel}"]`); const e = this.datos.indice.find(x => x._id === this.sel); if (li && e) this.ver(e, li); }
       buscar?.focus();
@@ -607,7 +617,38 @@ function claseSelector() {
       const descripcion = e.origen === "ecos" ? e.descripcion : (doc?.system?.description?.value ?? e.descripcion ?? "");
       const html = await TE.enrichHTML(descripcion, { relativeTo: doc?.uuid ? doc : null });
       if (this.sel !== e._id) return;
-      aside.innerHTML = `<h3><img src="${esc(e.img)}" alt=""> ${esc(e.name)}</h3><p class="ecos-sd-meta">${esc(metaDote(e.f))}</p>${html}`;
+      const pendientePF2e = e.origen === "pf2e" && e.f.revisionEstado === "pendiente";
+      const aprobacion = pendientePF2e && game.user.isGM
+        ? '<section class="ecos-sd-dm"><p><b>Revisión pendiente.</b> Comprueba traducción a D&D 5e, costes, usos, alcance, duración, requisitos y potencia de esta dote.</p><button type="button" data-sd="aprobar-pf2e" data-id="' + esc(e._id) + '">Confirmar revisión individual y compatibilidad D&amp;D</button></section>'
+        : e.origen === "pf2e" && e.f.revisionEstado === "aprobada"
+          ? '<p class="ecos-sd-meta">Revisión individual aprobada · compatibilidad D&amp;D verificada.</p>' : "";
+      aside.innerHTML = '<h3><img src="' + esc(e.img) + '" alt=""> ' + esc(e.name) + '</h3><p class="ecos-sd-meta">' + esc(metaDote(e.f)) + '</p>' + html + aprobacion;
+    }
+    async aprobarPF2e(e) {
+      if (!game.user.isGM || e?.origen !== "pf2e" || e.f?.revisionEstado !== "pendiente") return;
+      const confirmar = globalThis.confirm?.("¿Confirmas que revisaste individualmente «" + e.name + "» y verificaste que su adaptación es compatible y equilibrada con D&D 5e? Esta marca permitirá que los jugadores la elijan cuando cumplan sus requisitos.");
+      if (!confirmar) return;
+      try {
+        const doc = await game.packs.get(e.packCollection)?.getDocument(e._id);
+        if (!doc) throw new Error("No se encontró la dote en el compendio PF2e convertido.");
+        const meta = foundry.utils.deepClone(doc.flags?.[MOD]?.pf2e ?? {});
+        meta.revisionIndividual = "aprobada";
+        meta.compatibilidadDnd = "verificada";
+        meta.adaptacion = { ...(meta.adaptacion ?? {}), revisionIndividual: "aprobada", compatibilidadDnd: "verificada", revisadoPor: game.user.id, fechaRevision: Date.now() };
+        await doc.update({ ["flags." + MOD + ".pf2e"]: meta });
+        e.f.revisionIndividual = "aprobada";
+        e.f.compatibilidadDnd = "verificada";
+        e.f.revisionEstado = "aprobada";
+        e.f.requisitosNativosPendientes = [];
+        e.f.adaptacion = { ...(e.f.adaptacion ?? {}), revisionIndividual: "aprobada", compatibilidadDnd: "verificada" };
+        delete CACHE.dotesPF2eConRevision;
+        delete CACHE.dotesUnificadas;
+        ui.notifications.info("Revisión registrada para «" + e.name + "». La dote ya puede aparecer en las elecciones de los jugadores si cumple nivel y prerrequisitos.");
+        this.render();
+      } catch (error) {
+        console.error(MOD + " | no se pudo registrar la revisión PF2e", error);
+        ui.notifications.error("No se pudo guardar la revisión: " + (error.message ?? error));
+      }
     }
     async tomar(e) {
       const it = await tomarDote(this.actor, this.hueco, e, { tipo: this.datos.tipo });
