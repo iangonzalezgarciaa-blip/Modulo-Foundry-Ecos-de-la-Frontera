@@ -20,6 +20,14 @@ test("detecta compendios de dotes D&D y excluye rasgos de clase o monstruo", () 
     metadata: { system: "dnd5e", label: "Spells", flags: { dnd5e: { types: ["spell"] } } }
   }), false);
   assert.equal(esPackCandidatoDotes({
+    collection: "module.supplement.feats",
+    metadata: { label: "Supplement Feats", type: "Item" }
+  }), true, "se incluyen compendios de dotes de terceros sin un systemId explícito en un mundo D&D5e");
+  assert.equal(esPackCandidatoDotes({
+    collection: "module.pf2e.dotes",
+    metadata: { system: "pf2e", label: "Dotes" }
+  }), false, "no se deben importar dotes PF2e por la ruta de compendios D&D nativos");
+  assert.equal(esPackCandidatoDotes({
     collection: "dnd5e.classes24",
     metadata: { system: "dnd5e", label: "Classes", flags: { dnd5e: { types: ["class", "subclass", "feat"] } } }
   }), false, "las Features de clase no deben aparecer como dotes libres");
