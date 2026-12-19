@@ -54,5 +54,5 @@ export function construirShinobi(s,D) {
   return {id:s.id,n:s.nombre,rama:s.rama,sec,g,t,alc:alcance?`${alcance} m`:'yo',dur:dur?`${conc?'C ':''}${dur} s`:'inst.',comp:s.gestos===false?'—':'G',nat:s.nat??null,area:s.area?`${s.formaArea??'esfera'} ${s.area} m`:null,
     tir:s.tipo==='attack'?'ataque':['save','control'].includes(s.tipo)?({str:'FUE',dex:'DES',con:'CON',int:'INT',wis:'SAB',cha:'CAR'})[s.salv??'wis']:null,
     dmg:['attack','save','damage','heal'].includes(s.tipo)?`${dados[0]}d${dados[1]}`:null,mitad:!!s.mitad,sube:meta.sube,veces:1,rara:!!s.rara,req,incl:!!s.incl,grupo:null,trazos:Math.max(1,g)+(s.rara?1:0),costo:D.costo[g],
-    texto,uso:`${activacion} · ${alcance?alcance+' m':'yo'}`,item,alias:[s.origen,...(s.alias??[])],origen:{obra:s.anime?'anime':'manga/anime',nombre:s.origen,pagina:s.pagina},acceso:meta.acceso,previa:s.previa??null,soloDM:!!s.soloDM,automatizacion:manual};
+    texto,uso:`${activacion} · ${alcance?alcance+' m':'yo'}`,item,alias:[s.origen,...(s.alias??[])],origen:{obra:s.medio??(s.anime?'anime':'manga/anime'),nombre:s.origen,pagina:s.pagina},acceso:meta.acceso,previa:s.previa??null,soloDM:!!s.soloDM,automatizacion:manual};
 }
