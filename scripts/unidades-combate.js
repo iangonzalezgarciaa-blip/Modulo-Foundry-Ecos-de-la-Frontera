@@ -11,6 +11,13 @@ const MOD = "ecos-frontera";
 const FLAG = "unidadesCombate";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const lista = x => Array.from(x?.contents ?? x ?? []);
+const CLAVES_MOVIMIENTO_TOKEN = new Set(["x", "y", "elevation", "rotation"]);
+
+/** Distingue un desplazamiento puro de cambios del token que sí afectan al gestor. */
+export function esActualizacionSoloMovimientoToken(cambios) {
+  const claves = Object.keys(cambios ?? {});
+  return claves.length > 0 && claves.every(clave => CLAVES_MOVIMIENTO_TOKEN.has(clave));
+}
 
 function datosLiderNormalizado(unidades, uuid) {
   if (typeof uuid !== "string" || !uuid) return null;
@@ -1380,16 +1387,25 @@ if (globalThis.Hooks) {
     invalidarCacheUnidades();
     refrescarMarcasLider();
   });
-  for (const hook of ["createCombatant", "updateCombatant", "deleteCombatant", "updateCombat", "createToken", "deleteToken", "updateToken", "updateScene", "controlToken"]) {
-    Hooks.on(hook, () => {
-      if (hook === "updateScene") {
-        invalidarCacheUnidades();
-        refrescarMarcasLider();
-      }
-      if (instanciaGestor?.rendered) instanciaGestor.render();
-      ui.combat?.render?.();
-    });
+  const refrescarInterfacesUnidades = () => {
+    if (instanciaGestor?.rendered) instanciaGestor.render();
+    if (ui.combat?.rendered) ui.combat.render();
+  };
+  // Solo los cambios del combate alteran el resumen de iniciativa y las acciones de unidad.
+  for (const hook of ["createCombatant", "updateCombatant", "deleteCombatant", "updateCombat"]) {
+    Hooks.on(hook, refrescarInterfacesUnidades);
   }
+  // Cambiar de escena invalida las unidades almacenadas y actualiza sus marcas de líder.
+  Hooks.on("updateScene", () => {
+    invalidarCacheUnidades();
+    refrescarMarcasLider();
+    refrescarInterfacesUnidades();
+  });
+  // Mover o girar una ficha no cambia la composición ni la iniciativa de una escuadra.
+  Hooks.on("updateToken", (_doc, cambios) => {
+    if (esActualizacionSoloMovimientoToken(cambios)) return;
+    refrescarInterfacesUnidades();
+  });
   Hooks.on("deleteToken", async doc => {
     if (!game.user.isGM || game.users.activeGM?.isSelf === false || !doc?.parent) return;
     const escena = doc.parent, base = leerUnidades(escena);
@@ -1400,6 +1416,7 @@ if (globalThis.Hooks) {
     });
     if (actualizadas.some((u, i) => u.miembros.length !== base[i]?.miembros.length)) {
       await guardarUnidades(actualizadas, escena);
+      refrescarInterfacesUnidades();
     }
   });
   Hooks.once("ready", () => {
