@@ -1,7 +1,7 @@
 import test,{beforeEach} from 'node:test';
 import assert from 'node:assert/strict';
 import {readCatalog} from '../tools/catalog.mjs';
-import {tecnicaChocable} from '../scripts/verbe-clash.js';
+import {tecnicaChocable,reaccionDefensiva,clasificarReaccionVerbe} from '../scripts/verbe-clash.js';
 import {MockActor,MockItem,resetEnvironment} from './helpers/foundry.mjs';
 import * as V from '../scripts/verbe.js';
 const D=readCatalog();
@@ -249,4 +249,112 @@ test('3.12: solo choca lo que cuesta Verbe; una técnica de coste 0 no abre el c
   const wf={actor:a,item:brasa,activity:Object.values(brasa.system.activities)[0],targets:new Set([{actor:b,name:b.name}])};
   await V._prueba.choqueAutomatico(wf);assert.equal(preguntas,0,'contra una técnica de coste 0 no hay choque');
   const wf2=flujo(a,b);await V._prueba.choqueAutomatico(wf2);assert.equal(preguntas,1,'contra una que cuesta, sí');
+});
+
+test('3.92.71: las reacciones distinguen ataques individuales de efectos de área', () => {
+  const reaccion = condicion => ({
+    item: {
+      system: { activation: { type: 'reaction', condition: condicion } },
+      flags: { 'ecos-frontera': { verbe: { id: 'reaccion-prueba' } } }
+    },
+    texto: condicion
+  });
+  const ataqueIndividual = reaccion('Cuando un ataque cuerpo a cuerpo te impacta, puedes apartarte.');
+  const area = reaccion('Cuando una explosión o efecto de área te afecta, antes de la salvación de Destreza.');
+  const salvacion = reaccion('Cuando fallas una salvación contra una zona o efecto que afecta a varios objetivos.');
+  assert.equal(reaccionDefensiva(ataqueIndividual), false,
+    'un ataque que ya impactó pertenece a la fase posterior al impacto');
+  assert.equal(reaccionDefensiva(ataqueIndividual, { fase: 'postDamage' }), true);
+  assert.equal(reaccionDefensiva(ataqueIndividual, { area: true }), false,
+    'una respuesta al golpe individual no debe ofrecerse como defensa universal de área');
+  assert.equal(reaccionDefensiva(area, { area: true }), true);
+  assert.equal(reaccionDefensiva(salvacion, { area: true }), true);
+  const accion = reaccion('Cuando una explosión te afecta, puedes moverte.');
+  accion.item.system.activation.type = 'action';
+  assert.equal(reaccionDefensiva(accion, { area: true }), false,
+    'solo las técnicas declaradas como reacción entran en la ventana');
+});
+
+test('3.92.71: auditoría de cobertura de reacciones del catálogo', () => {
+  const reacciones = D.tecnicas.filter(t => t.item?.system?.activation?.type === 'reaction');
+  const danoTypes = ['fire','cold','bludgeoning','slashing','piercing','acid','lightning','thunder','force','psychic','necrotic','radiant'];
+  const individuales = reacciones.filter(t => reaccionDefensiva(t, { tecnica: true }));
+  const areas = reacciones.filter(t => danoTypes.some(tipo => reaccionDefensiva(t, { area: true, tecnica: true, tiposDano: [tipo] })));
+  const postSave = reacciones.filter(t => clasificarReaccionVerbe(t).postSave);
+  const postDamage = reacciones.filter(t => danoTypes.some(tipo => reaccionDefensiva(t, { fase: 'postDamage', tiposDano: [tipo] }))
+    || danoTypes.some(tipo => reaccionDefensiva(t, { fase: 'postDamage', area: true, tiposDano: [tipo] })));
+  const postEffect = reacciones.filter(t => clasificarReaccionVerbe(t).postEffect);
+  const observadores = reacciones.filter(t => clasificarReaccionVerbe(t).observador);
+  const aliados = reacciones.filter(t => clasificarReaccionVerbe(t).aliado);
+  const cubiertas = new Set([...individuales, ...areas, ...postDamage, ...postSave, ...postEffect, ...observadores, ...aliados]);
+  const noClasificadas = reacciones.filter(t => !cubiertas.has(t));
+  console.log('AUDITORIA_REACCIONES ' + JSON.stringify({
+    total: reacciones.length,
+    individual: individuales.map(t => t.id),
+    area: areas.map(t => t.id),
+    postDamage: postDamage.map(t => t.id),
+    postSave: postSave.map(t => t.id),
+    postEffect: postEffect.map(t => t.id),
+    observadores: observadores.map(t => t.id),
+    aliados: aliados.map(t => t.id),
+    noClasificadas: noClasificadas.map(t => ({ id: t.id, nombre: t.n, condicion: t.item.system.activation?.condition ?? '', texto: String(t.texto ?? '').slice(0, 240) }))
+  }));
+  assert.ok(reacciones.length > 0, 'el catálogo debe contener técnicas de reacción');
+  assert.equal(noClasificadas.length, 0,
+    'cada reacción debe tener un disparador individual, de área, posterior al daño/salvación/efecto, observacional o de aliado');
+});
+test('3.92.71: cada reacción se clasifica por su disparador real y no por sus límites', () => {
+  const tec = id => {
+    const t = D.tecnicas.find(x => x.id === id);
+    assert.ok(t, 'falta ' + id);
+    return t;
+  };
+  // Las guardias contra un ataque no se muestran ante cualquier área por mencionar la palabra «área» en sus límites.
+  assert.equal(reaccionDefensiva(tec('forma-sustitucion')), true);
+  assert.equal(reaccionDefensiva(tec('forma-sustitucion'), { area: true }), false);
+  assert.equal(reaccionDefensiva(tec('tierra-escudo'), { area: true }), false);
+  assert.equal(reaccionDefensiva(tec('agua-cortina')), true,
+    'Cortina de agua debe poder adelantarse a un ataque que va a impactar');
+  assert.equal(reaccionDefensiva(tec('agua-cortina'), { fase: 'postDamage', tiposDano: ['fire'] }), true);
+  assert.equal(reaccionDefensiva(tec('agua-cortina'), { fase: 'postDamage', tiposDano: ['cold'] }), false);
+  assert.equal(reaccionDefensiva(tec('pulso-amortiguador')), false,
+    'Pulso amortiguador no aparece antes de confirmar el impacto');
+  assert.equal(reaccionDefensiva(tec('pulso-amortiguador'), { fase: 'postDamage', tiposDano: ['fire'] }), true);
+  assert.equal(reaccionDefensiva(tec('sangre-vhaeros-endurecer'), { area: true }), false,
+    'Endurecer se pregunta al daño pendiente, no antes de la salvación');
+  assert.equal(reaccionDefensiva(tec('agua-cortina'), { fase: 'postDamage', area: true, tiposDano: ['fire'] }), true);
+  assert.equal(reaccionDefensiva(tec('agua-cortina'), { fase: 'postDamage', area: true, tiposDano: ['cold'] }), false,
+    'Cortina de agua no debe responder a una zona sin daño de fuego');
+  assert.equal(reaccionDefensiva(tec('cuerpo-aguantar'), { fase: 'postDamage', area: true, tiposDano: ['bludgeoning'] }), true);
+  assert.equal(reaccionDefensiva(tec('cuerpo-aguantar'), { fase: 'postDamage', area: true, tiposDano: ['fire'] }), false,
+    'Aguantar el golpe solo responde a contundente, cortante o perforante');
+  assert.equal(reaccionDefensiva(tec('sangre-vhaeros-endurecer'), { fase: 'postDamage', area: true, tiposDano: ['cold'] }), true);
+  assert.equal(reaccionDefensiva(tec('pulso-amortiguador'), { fase: 'postDamage', tiposDano: ['fire'] }), true);
+  assert.equal(reaccionDefensiva(tec('pulso-amortiguador'), { fase: 'postDamage', area: true, tiposDano: ['fire'] }), false);
+  assert.equal(reaccionDefensiva(tec('pulso-amortiguador'), { area: true, tiposDano: ['fire'] }), false,
+    'una reacción que exige un ataque que impacta no debe aparecer ante una salvación de área');
+  assert.equal(reaccionDefensiva(tec('mirada-ennia-coser'), { area: true, tiposDano: ['fire'] }), false,
+    'una reacción para ayudar a otra criatura no debe aparecer al objetivo que recibe el ataque');
+  assert.equal(reaccionDefensiva(tec('sangre-bastio-puesto')), false);
+  assert.equal(reaccionDefensiva(tec('sangre-bastio-puesto'), { fase: 'aliado' }), true);
+  assert.equal(reaccionDefensiva(tec('hilo-yata'), { area: true, tiposDano: ['fire'] }), true);
+
+  // Las respuestas posteriores a una salvación no se piden antes de tirar.
+  assert.equal(reaccionDefensiva(tec('velo-devolver')), false);
+  assert.equal(reaccionDefensiva(tec('velo-devolver'), { fase: 'postSave', tecnica: true, rama: 'velo' }), true);
+  assert.equal(reaccionDefensiva(tec('velo-devolver'), { fase: 'postSave', tecnica: true, rama: 'forma' }), false);
+  assert.equal(reaccionDefensiva(tec('mirada-ahnkree-devolver'), { fase: 'postSave', tecnica: true }), true);
+  assert.equal(reaccionDefensiva(tec('mirada-ahnkree-devolver'), { fase: 'postSave', tecnica: true, area: true }), false);
+
+  // Observar o intervenir por un aliado son disparadores distintos de defender al objetivo atacado.
+  assert.equal(reaccionDefensiva(tec('rastro-anticipar')), false);
+  assert.equal(clasificarReaccionVerbe(tec('mirada-moneta-pesar')).postDamage, true);
+  assert.equal(reaccionDefensiva(tec('mirada-moneta-pesar')), false);
+  assert.equal(reaccionDefensiva(tec('mirada-moneta-pesar'), { fase: 'postDamage', tiposDano: ['fire'] }), true);
+  assert.equal(reaccionDefensiva(tec('umbral-retorno-anclado')), false);
+  assert.equal(reaccionDefensiva(tec('umbral-retorno-anclado'), { fase: 'postDamage', tiposDano: ['slashing'] }), true);
+  assert.equal(clasificarReaccionVerbe(tec('rastro-anticipar')).observador, true);
+  assert.equal(clasificarReaccionVerbe(tec('mirada-aster-copiar')).observador, true);
+  assert.equal(clasificarReaccionVerbe(tec('sello-corte')).observador, true);
+  assert.equal(clasificarReaccionVerbe(tec('sangre-bastio-puesto')).aliado, true);
 });
