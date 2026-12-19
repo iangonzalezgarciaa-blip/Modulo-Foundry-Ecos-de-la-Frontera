@@ -42,7 +42,9 @@ test('3.92.61 · Umbral añade decisiones ofensivas y tácticas en niveles 1, 3,
   assert.equal(activityOf(byId('umbral-pua-entre-pliegues')).damage.parts[0].number, 2);
   assert.equal(activityOf(byId('umbral-pua-entre-pliegues')).damage.parts[0].denomination, 4);
   assert.ok(activityOf(byId('umbral-traba-horizonte')).effects.length > 0, 'la técnica de control lleva efecto hostil');
-  assert.equal(reaccionDefensiva(byId('umbral-retorno-anclado')), true, 'la reacción se detecta por su disparador');
+  assert.equal(reaccionDefensiva(byId('umbral-retorno-anclado')), false, 'Retorno al ancla no se ofrece antes de confirmar el impacto');
+  assert.equal(reaccionDefensiva(byId('umbral-retorno-anclado'), { fase: 'postDamage', tiposDano: ['slashing'] }), true,
+    'Retorno al ancla se ofrece después del impacto y antes de aplicar el daño');
 });
 
 test('3.92.61 · el choque de Umbral distingue amenaza entrante de contratécnica', () => {

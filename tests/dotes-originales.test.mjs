@@ -418,3 +418,24 @@ test("Ojo crítico del comprador usa indicios reales para una negociación acota
   assert.equal(feat.item.system.description.value, feat.descripcion);
   assert.equal(feat.item.system.requirements, feat.requisitosTexto);
 });
+
+test("Artista virtuoso elige una especialidad y limita la ventaja a Interpretación", () => {
+  const feat = catalog.dotes.find(item => item.id === "artista-virtuoso");
+  assert.ok(feat);
+  assert.equal(feat.categoria, "skill");
+  assert.equal(feat.nivel, 1);
+  assert.deepEqual(feat.req.pericias, [{ skill: "prf", rango: 1 }]);
+  assert.deepEqual(feat.req.car, {});
+  assert.equal(feat.accion.tipo, "passive");
+  assert.equal(feat.regla.frecuencia, "una vez por Descanso Largo");
+  assert.equal(feat.regla.prueba, "Carisma (Interpretación)");
+  assert.ok(feat.regla.eleccionAlObtener.includes("actuación"));
+  assert.ok(feat.regla.eleccionAlObtener.includes("instrumentos de cuerda"));
+  assert.match(feat.regla.beneficio, /ventaja/);
+  assert.match(feat.descripcion, /elige y anota una especialidad/i);
+  assert.match(feat.descripcion, /una vez por Descanso Largo/i);
+  assert.match(feat.descripcion, /no afecta a pruebas de Persuasión, Engaño/i);
+  assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
+  assert.equal(feat.item.system.description.value, feat.descripcion);
+  assert.equal(feat.item.system.requirements, feat.requisitosTexto);
+});
