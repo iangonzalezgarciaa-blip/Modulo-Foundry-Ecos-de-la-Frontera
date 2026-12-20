@@ -1,7 +1,7 @@
 # Auditoría maestra de clanes, familias y poderes individuales · Naruto / Boruto
 
 **Ámbito:** manga, anime, Boruto, novelas, películas, OVAs y videojuegos.  
-**Propósito:** identificar familias, clanes, tradiciones de clan y capacidades singulares para su futura adaptación a Ecos de la Frontera.  
+**Propósito:** inventariar familias, clanes, tradiciones y facultades individuales, y distinguir lo ya implementado de las lagunas mecánicas que aún requieren trabajo.
 **Estado:** inventario integrado en PR #188; 52 clanes/familias, 15 árboles Hiden/tradición, 58 técnicas de clan y 10 facultades personales. Esta auditoría conserva el control de cobertura y enumera las tareas restantes.
 
 ## 1. Criterio de clasificación
@@ -180,7 +180,7 @@ El catálogo \`tools/shinobi/kekkei.mjs\` ya tiene 32 registros Genkai, una Tōt
 - Orochimaru: \`sangre-transferir-cuerpo\`.
 - Zetsu: \`sangre-esporas\`, \`sangre-efimera\`.
 
-**Presencia de una técnica no significa cobertura completa del personaje.** En especial, Kakuzu necesita revisión de la mecánica de los cinco corazones; Hidan necesita separar inmortalidad y ritual; Deidara necesita revisar todo el repertorio explosivo; Sasori requiere auditoría de venenos y marionetas; Orochimaru necesita límites de transferencia y experimentación.
+**Presencia de una técnica no significa cobertura completa del personaje.** Las fichas y enlaces principales ya existen, pero el playtest debe centrarse en la gestión de los cinco corazones de Kakuzu, el límite individual de Hidan, las cargas y tamaños de arcilla de Deidara, venenos/núcleos de Sasori y las condiciones de recipiente/transferencia de Orochimaru.
 
 ## 7. Faltantes concretos identificados
 
