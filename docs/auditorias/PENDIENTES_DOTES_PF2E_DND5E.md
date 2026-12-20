@@ -545,3 +545,18 @@ La fuente PF2e expresa la defensa como una CD pasiva de Engaño; en D&D 5e se co
 
 
 La equivalencia de *Lie to Me* (PF2e ID `Dvz54d6aPhjsmUux`) queda completada en la **etapa 47** mediante la ficha D&D existente **Ojo del embustero**. No se añade una dote adicional.
+
+
+## Etapa 48 · completar Mirada intimidante
+
+Se completa la equivalencia de **Mirada intimidante** con *Intimidating Glare* (PF2e ID `xQMz6eDgX75WX2ce`). La dote D&D ya existía; conserva su ID de catálogo y Foundry (`e03x000000000026`), nivel y requisitos, sin crear una ficha duplicada.
+
+- **Nivel y familia:** nivel 1, dote de habilidad existente.
+- **Requisito:** competencia en Intimidación.
+- **Beneficio:** puedes realizar una amenaza mediante una mirada, una advertencia visual o una demostración silenciosa de fuerza. No necesitas compartir un idioma con el objetivo, siempre que pueda verte y comprenda que lo estás amenazando.
+- **Límites:** la amenaza visual no transmite instrucciones ni palabras complejas, no impone la condición Asustado y no supera inmunidades al miedo. Si la interacción requiere explicar una amenaza compleja, el DM puede exigir comunicación comprensible.
+
+La equivalencia conserva el uso de Intimidación basado en señales visuales de la fuente, adaptado al lenguaje de pruebas de D&D 5e. La ficha D&D existente ya expresa la ausencia de idioma común y los límites narrativos; la etapa registra el ID PF2e para evitar duplicados.
+
+
+La equivalencia de *Intimidating Glare* (PF2e ID `xQMz6eDgX75WX2ce`) queda completada en la **etapa 48** mediante la ficha D&D existente **Mirada intimidante**. No se añade una dote adicional.
