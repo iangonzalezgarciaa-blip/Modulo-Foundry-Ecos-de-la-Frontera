@@ -1,3 +1,6 @@
+## 3.92.96 — 2026-12-20
+
+- Actualización automática de Ecos desde main (10b0c22): feat(verbe): rediseñar Sustitución como evasión ilusoria. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.95 — en preparación
 
 - **Pacto animal y crecimiento del compañero:** el vínculo escala automáticamente con el nivel del invocador en cinco etapas; el perfil del compañero actualiza PG, CA, ataque, daño, salvaciones y CD.
