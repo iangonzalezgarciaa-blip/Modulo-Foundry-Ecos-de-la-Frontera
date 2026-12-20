@@ -83,6 +83,9 @@ test('registra herencias de clan, Hiden, pseudo-Tōta y Shinjutsu sin mezclarlos
   assert.match(uzumaki.facultades,/fuerza vital/i);
   assert.match(uzumaki.singularidades,/no se presumen en todos/i);
   assert.match(uzumaki.separacion,/Hiden/i);
+  assert.equal(uzumaki.progresion[1].tecnica,'sangre-uzumaki-pulso-vital');
+  assert.equal(uzumaki.progresion[1].hito,'vitalidad-uzumaki-despertar');
+  assert.equal(uzumaki.progresion[2].hito,'cadenas-uzumaki-despertar');
   assert.ok(HERENCIAS_CLAN_COMPLEMENTARIAS.some(x=>x.id==='fluyente'));
   assert.match(HERENCIAS_CLAN_COMPLEMENTARIAS.find(x=>x.id==='fluyente').tipo,/Hiden/);
   assert.match(HIDEN_CLAN.find(x=>x.id==='uzumaki-chains').nota,/No se conceden automáticamente/);
