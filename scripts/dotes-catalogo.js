@@ -45,7 +45,10 @@ const PF2E_CUBIERTOS_POR_DND = Object.freeze({
   "TZDQM59QbGDLheEM": ["Sofocar llamas"],
   "Lc4dJZivRwU3QEmT": ["Auxiliar de armaduras"],
   "lQs2i9L09MQiZSPC": ["Charlatán arcano"],
-  "JtjnFsOToBLnSRO9": ["Etiqueta cortesana"]
+  "JtjnFsOToBLnSRO9": ["Etiqueta cortesana"],
+  "jDdOqFmZLwE4dblQ": ["Carterista"],
+  "hVZbnsDuXihggylt": ["Sustracción sutil"],
+  "e4KB4pSkx2lDBNw3": ["Disfraz rápido"]
 });
 const PF2E_CUBIERTOS_POR_NOMBRE = new Set(["plant empathy", "empatia vegetal"]);
 

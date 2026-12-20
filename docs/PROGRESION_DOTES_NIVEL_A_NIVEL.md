@@ -133,3 +133,18 @@ El catálogo alcanza **106 dotes originales/adaptadas de Ecos** en la etapa 31.
 Las tres dotes se integran como opciones de habilidad. Sus requisitos son competencias D&D comprobables (Atletismo, Engaño e Historia). Sus límites impiden que la ayuda con armaduras se convierta en una acción de combate, que Charlatán arcano conceda lanzamiento de conjuros o que Etiqueta cortesana otorgue autoridad o privilegios sociales automáticos.
 
 El catálogo alcanza **109 dotes originales/adaptadas de Ecos** en la etapa 32.
+### Etapa 33 · carterismo e infiltración mediante disfraces
+
+| Dote D&D de Ecos | Fuente PF2e revisada | Nivel D&D | Requisito principal |
+|---|---|---:|---|
+| **Carterista** | Pickpocket | 1 | Competencia en Juego de manos. |
+| **Sustracción sutil** | Subtle Theft | 4 | Destreza 13, Pericia en Juego de manos y Carterista. |
+| **Disfraz rápido** | Quick Disguise | 4 | Pericia en Engaño. |
+
+**Carterista** concede ventaja solo al sustraer un objeto pequeño, suelto y accesible de un objetivo que no advierte el intento. No permite quitar objetos empuñados, vestidos, cerrados o firmemente sujetos.
+
+**Sustracción sutil** utiliza la progresión de D&D: tras un robo exitoso, los testigos distintos de la víctima tienen desventaja en las pruebas para advertir el movimiento, o -5 a su Percepción pasiva. No elimina la posibilidad de que la víctima note la falta después.
+
+**Disfraz rápido** reduce a una décima parte el tiempo de preparar un disfraz no mágico mediante el kit correspondiente, con un mínimo de un minuto. No altera las pruebas de Engaño ni concede recursos o capacidades mágicas.
+
+El catálogo alcanza **112 dotes** en la etapa 33. Las tres entradas originales PF2e quedan marcadas para que el selector no ofrezca copias simultáneas.

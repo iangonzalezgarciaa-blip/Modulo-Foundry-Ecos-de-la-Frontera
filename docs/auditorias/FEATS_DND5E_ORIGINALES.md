@@ -508,3 +508,28 @@ El catálogo alcanza **109 dotes originales y adaptadas D&D 5e**. Esta etapa añ
 - **Límites:** no concede títulos, identidades, invitaciones, autoridad, acceso, aliados ni mejoras automáticas de actitud; tampoco revela secretos familiares o políticos.
 
 Las tres opciones se ofrecen en la familia de habilidad y se verifican por competencia y nivel. No requieren botones ni cambios de combate: sus efectos se resuelven con las pruebas y adjudicaciones normales de D&D. La etapa no declara cerrada la revisión individual del inventario fuente de 6.469 feats PF2e.
+## Etapa 33 · carterismo e infiltración mediante disfraces
+
+El catálogo alcanza **112 dotes originales y adaptadas D&D 5e**. Se incorporan tres dotes de habilidad que amplían la línea de subterfugio sin copiar beneficios ya presentes:
+
+### Carterista
+- **Inspiración revisada:** *Pickpocket*.
+- **Requisito:** competencia en Juego de manos.
+- **Beneficio:** ventaja en Destreza (Juego de manos) para sustraer un objeto pequeño, suelto y accesible de una criatura que no advierta el intento.
+- **Límites:** no afecta objetos empuñados, vestidos, cerrados o firmemente sujetos; no se aplica si el objetivo vigila activamente sus pertenencias y no garantiza el éxito.
+
+### Sustracción sutil
+- **Inspiración revisada:** *Subtle Theft*.
+- **Requisitos:** Destreza 13, Pericia en Juego de manos y la dote Carterista.
+- **Beneficio:** después de un robo exitoso, los observadores distintos del objetivo tienen desventaja en las pruebas de Percepción para advertir el movimiento; la Percepción pasiva se reduce en 5.
+- **Límites:** no protege frente a alguien que observa directamente la mano o el objeto, no oculta el objeto una vez visible y no evita que la víctima descubra la falta al revisar sus pertenencias.
+
+### Disfraz rápido
+- **Inspiración revisada:** *Quick Disguise*.
+- **Requisito:** Pericia en Engaño.
+- **Beneficio:** al utilizar un kit de disfraz, reduce a una décima parte el tiempo normal para preparar un disfraz no mágico, con un mínimo de un minuto.
+- **Límites:** requiere materiales y ropa disponibles; no altera las pruebas de Engaño, no imita automáticamente a otra persona, no cambia mágicamente la voz ni crea documentos o materiales.
+
+Las tres dotes se integran como Items de tipo feat de Foundry, con requisitos estructurados y límites de aplicación. **Carterista** y **Sustracción sutil** forman una progresión: la segunda exige la primera. **Disfraz rápido** complementa Disfraz de reserva, porque acelera la preparación de un disfraz nuevo y no el cambio a uno que ya estaba preparado.
+
+La conversión no importa penalizadores numéricos de PF2e ni sus estados de «no detectado»: utiliza ventaja, desventaja y Percepción pasiva de D&D 5e.

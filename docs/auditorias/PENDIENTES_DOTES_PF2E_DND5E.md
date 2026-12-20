@@ -342,3 +342,12 @@ El catálogo jugable de D&D alcanza **109 dotes originales y adaptadas** (versi�
 - **Etiqueta cortesana** (Courtly Graces): ventaja en Historia para reconocer heráldica, linajes y protocolo nobiliario; no concede títulos, acceso ni autoridad.
 
 Los tres diseños tienen requisitos D&D estructurados y pruebas de selector. Los IDs de sus entradas fuente se marcan como ya adaptados para que no aparezcan duplicadas. La auditoría individual de los 6.469 feats de investigación sigue en curso; las etapas anteriores se detallan en FEATS_DND5E_ORIGINALES.md.
+## Actualización de cobertura · etapa 33
+
+El catálogo jugable alcanza **112 dotes originales y adaptadas D&D 5e**. Se integran tres ideas de habilidad con reglas D&D propias:
+
+- **Carterista** (*Pickpocket*, ID `jDdOqFmZLwE4dblQ`): ventaja en Destreza (Juego de manos) para sustraer un objeto pequeño y accesible de una criatura que no advierta el intento; no permite retirar objetos empuñados, vestidos, cerrados o sujetos.
+- **Sustracción sutil** (*Subtle Theft*, ID `hVZbnsDuXihggylt`): exige Carterista, Destreza 13 y Pericia en Juego de manos; dificulta que terceros adviertan un robo exitoso mediante desventaja o -5 a Percepción pasiva. No protege frente a observadores directos ni impide que la víctima note la falta después.
+- **Disfraz rápido** (*Quick Disguise*, ID `e4KB4pSkx2lDBNw3`): Pericia en Engaño; reduce a una décima parte el tiempo de preparar un disfraz no mágico con kit, con mínimo de un minuto. No crea materiales, documentos ni efectos mágicos.
+
+Se añadieron requisitos y límites expresos y se registró la equivalencia con los IDs PF2e para ocultar las entradas fuente ya convertidas. Se mantiene abierta la revisión individual de las 6.469 entradas de investigación; no todas son equivalentes válidas en D&D.

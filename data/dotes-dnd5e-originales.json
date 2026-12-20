@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 32,
+  "version": 33,
   "sistema": "dnd5e",
   "titulo": "Dotes originales D&D 5e y adaptaciones PF2e aprobadas",
-  "etapa": 32,
+  "etapa": 33,
   "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego. La etapa 25 incorpora cinco adaptaciones nuevas de conceptos PF2e, reescritas como reglas D&D 5e y niveladas en el catálogo compartido. La etapa 26 añade cinco adaptaciones de rango avanzado (niveles D&D 8, 12 y 16), manteniendo sus prerrequisitos de característica, competencia, dotes previas e idiomas. La etapa 27 incorpora dos adaptaciones de utilidad narrativa de PF2e, reescritas con requisitos y límites propios de D&D 5e: Un hogar en cada puerto y Guía divina. La etapa 28 incorpora Entrenamiento fonético, una adaptación lingüística limitada a imitar y transcribir sonidos sin comprender el idioma. La etapa 29 añade Lengua de señas y Desactivación cautelosa, adaptaciones limitadas a comunicación visual y defensa ante trampas no mágicas.",
   "dotes": [
     {
@@ -7077,6 +7077,208 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "etiqueta-cortesana",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "carterista",
+      "nombre": "Carterista",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "slt",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "prerrequisitosDotes": [],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "robo-discreto-objeto-accesible",
+        "prueba": "Destreza (Juego de manos)",
+        "beneficio": "ventaja para sustraer un objeto pequeño y accesible del equipo de una criatura que no advierte el intento",
+        "limites": [
+          "el objeto debe estar suelto y ser accesible en bolsillo o bolsa abierta",
+          "no afecta objetos empuñados, vestidos, cerrados con llave o firmemente sujetos",
+          "no concede éxito automático",
+          "si el objetivo vigila o detecta el intento se usa la prueba normal",
+          "no elimina la acción ni las consecuencias de fallar"
+        ]
+      },
+      "requisitosTexto": "Competencia en Juego de manos.",
+      "descripcion": "<p>Has aprendido a retirar objetos pequeños sin llamar la atención. Tienes ventaja en las pruebas de Destreza (Juego de manos) que realices para sustraer una moneda, una llave u otro objeto pequeño y accesible de un bolsillo o bolsa abierta de una criatura que no advierta el intento.</p><p>El objeto debe estar suelto y poder retirarse sin desvestir ni desarmar al objetivo. Esta ventaja no se aplica a objetos empuñados, vestidos, cerrados con llave o firmemente sujetos, ni cuando la criatura vigila activamente sus pertenencias o ha advertido tu maniobra. El DM determina la prueba enfrentada o la Percepción pasiva apropiada. La dote no garantiza el éxito ni elimina la acción o las consecuencias normales de fallar.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000110",
+        "name": "Carterista",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a retirar objetos pequeños sin llamar la atención. Tienes ventaja en las pruebas de Destreza (Juego de manos) que realices para sustraer una moneda, una llave u otro objeto pequeño y accesible de un bolsillo o bolsa abierta de una criatura que no advierta el intento.</p><p>El objeto debe estar suelto y poder retirarse sin desvestir ni desarmar al objetivo. Esta ventaja no se aplica a objetos empuñados, vestidos, cerrados con llave o firmemente sujetos, ni cuando la criatura vigila activamente sus pertenencias o ha advertido tu maniobra. El DM determina la prueba enfrentada o la Percepción pasiva apropiada. La dote no garantiza el éxito ni elimina la acción o las consecuencias normales de fallar.</p>"
+          },
+          "requirements": "Competencia en Juego de manos.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "carterista",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "sustraccion-sutil",
+      "nombre": "Sustracción sutil",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "slt",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "dex": 13
+        },
+        "otros": []
+      },
+      "prerrequisitosDotes": [
+        "carterista"
+      ],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "dificultar-deteccion-robo-testigos",
+        "pruebaObservadores": "Sabiduría (Percepción)",
+        "efecto": "desventaja o -5 a Percepción pasiva de observadores distintos del objetivo para advertir la maniobra",
+        "limites": [
+          "se aplica solo después de tener éxito al sustraer el objeto",
+          "no afecta al objetivo del robo ni a criaturas que estén observando directamente la mano",
+          "no oculta el objeto una vez visible",
+          "no impide que el objetivo descubra la falta al revisar sus pertenencias"
+        ]
+      },
+      "requisitosTexto": "Destreza 13, Pericia en Juego de manos y dote Carterista.",
+      "descripcion": "<p>Has perfeccionado el movimiento de tus manos para que los testigos no adviertan el instante exacto en que retiras algo. Cuando tienes éxito en una prueba de Destreza (Juego de manos) para sustraer un objeto pequeño de una criatura, los observadores distintos del objetivo tienen desventaja en las pruebas de Sabiduría (Percepción) que el DM solicite para advertir la maniobra. Si se utiliza Percepción pasiva, su valor se reduce en 5 para detectar ese movimiento.</p><p>Este beneficio no se aplica a la criatura a la que robas ni a quien esté observando directamente tu mano o el objeto. Tampoco oculta el objeto después de que quede a la vista ni impide que el objetivo descubra la falta al revisar sus pertenencias. Debes tener la dote Carterista, Destreza 13 y Pericia en Juego de manos.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000111",
+        "name": "Sustracción sutil",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has perfeccionado el movimiento de tus manos para que los testigos no adviertan el instante exacto en que retiras algo. Cuando tienes éxito en una prueba de Destreza (Juego de manos) para sustraer un objeto pequeño de una criatura, los observadores distintos del objetivo tienen desventaja en las pruebas de Sabiduría (Percepción) que el DM solicite para advertir la maniobra. Si se utiliza Percepción pasiva, su valor se reduce en 5 para detectar ese movimiento.</p><p>Este beneficio no se aplica a la criatura a la que robas ni a quien esté observando directamente tu mano o el objeto. Tampoco oculta el objeto después de que quede a la vista ni impide que el objetivo descubra la falta al revisar sus pertenencias. Debes tener la dote Carterista, Destreza 13 y Pericia en Juego de manos.</p>"
+          },
+          "requirements": "Destreza 13, Pericia en Juego de manos y dote Carterista.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "sustraccion-sutil",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "disfraz-rapido",
+      "nombre": "Disfraz rápido",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "dec",
+            "rango": 2
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "prerrequisitosDotes": [],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "reducir-tiempo-preparar-disfraz",
+        "habilidad": "kit de disfraz",
+        "fraccionTiempo": 0.1,
+        "tiempoMinimo": "1 minuto",
+        "limites": [
+          "requiere kit de disfraz y materiales adecuados",
+          "solo reduce el tiempo de preparación de un disfraz no mágico",
+          "no modifica las pruebas necesarias para sostener una identidad",
+          "no cambia voz, documentos, altura, especie o rasgos físicos mediante magia",
+          "no incluye el tiempo de conseguir ropa o materiales que falten"
+        ]
+      },
+      "requisitosTexto": "Pericia en Engaño.",
+      "descripcion": "<p>Sabes preparar un aspecto convincente con rapidez. Cuando utilizas un kit de disfraz para crear un disfraz no mágico, reduces a una décima parte el tiempo normal de preparación, hasta un mínimo de 1 minuto. Debes disponer del kit, los materiales y la ropa necesarios.</p><p>Esta dote solo reduce el tiempo de preparar el disfraz: no modifica las pruebas de característica que el DM solicite, no te permite imitar automáticamente a una persona concreta, no cambia tu voz mediante magia ni crea documentos, ropa o materiales que no tengas. Tampoco reduce el tiempo necesario para conseguir los elementos que falten.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000112",
+        "name": "Disfraz rápido",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Sabes preparar un aspecto convincente con rapidez. Cuando utilizas un kit de disfraz para crear un disfraz no mágico, reduces a una décima parte el tiempo normal de preparación, hasta un mínimo de 1 minuto. Debes disponer del kit, los materiales y la ropa necesarios.</p><p>Esta dote solo reduce el tiempo de preparar el disfraz: no modifica las pruebas de característica que el DM solicite, no te permite imitar automáticamente a una persona concreta, no cambia tu voz mediante magia ni crea documentos, ropa o materiales que no tengas. Tampoco reduce el tiempo necesario para conseguir los elementos que falten.</p>"
+          },
+          "requirements": "Pericia en Engaño.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "disfraz-rapido",
               "version": 1
             }
           }
