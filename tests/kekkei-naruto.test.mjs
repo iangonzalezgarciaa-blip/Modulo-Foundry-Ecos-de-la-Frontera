@@ -909,9 +909,9 @@ test('las Genkai restantes tienen progresión por etapas, enlazan técnicas real
   assert.deepEqual(carmesi.trazos,[3,5,8]);
   assert.deepEqual(carmesi.niveles,[5,11,16]);
   assert.deepEqual(brasa.etapas,[
-    'Percepción vital, firmas de chakra y lectura del entorno.',
+    'Percepción vital, firmas de Verbe y lectura del entorno.',
     'Visión y escucha a través de obstáculos ordinarios.',
-    'Polvo carmesí: rutas de chakra falsas y transferencia limitada de fuerza vital.'
+    'Polvo carmesí: rutas de Verbe falsas y transferencia limitada de fuerza vital.'
   ]);
   assert.deepEqual(brasa.trazos,[3,5,8]);
   assert.deepEqual(brasa.niveles,[5,11,16]);
