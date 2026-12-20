@@ -6,6 +6,7 @@ import {CLANES_NARUTO,TECNICAS_CLAN,FACULTADES_PERSONALES} from '../tools/shinob
 import {accesoShinobi,dividirReserva,depositoReserva} from '../scripts/verbe-shinobi.js';
 import {MockActor,MockItem,resetEnvironment} from './helpers/foundry.mjs';
 import * as V from '../scripts/verbe.js';
+import {compendioDMHTML,compendioJugadoresHTML} from '../scripts/verbe-compendio.js';
 const D=readCatalog(), tec=id=>D.tecnicas.find(t=>t.id===id);
 beforeEach(()=>{resetEnvironment();V.usarDatos(D,'activo');});
 const actor=(patch={})=>new MockActor(20,{valor:80,principal:'umbral',rangos:Object.fromEntries(D.ramas.map(r=>[r.id,5])),...patch});
@@ -19,6 +20,26 @@ test('repertorio: conserva 401, integra linajes, clanes y árboles Hiden, con m�
   const nuevos=D.tecnicas.filter(t=>t.item.flags['ecos-frontera'].verbe.shinobi);
   assert.equal(D.tecnicas.length,754+(D.divinidad?.nuevas??0)+(D.vida?.nuevas??0)+(D.entrenamiento?.nuevas??0)+(D.contra?.nuevas??0)+(D.cargadas?.nuevas??0)+(D.clones?.tecnicas??0)+(D.formaPura?.nuevas??0)+(D.ruptura?.tecnicas??0)+(D.reglas334?.escapes??0)+9+(D.kekkeiNaruto?.tecnicas??0)+(D.umbralTacticas?.nuevas??0)+TECNICAS_CLAN.length);assert.equal(nuevos.length,358+(D.kekkeiNaruto?.tecnicas??0)+TECNICAS_CLAN.length);
   assert.ok(nuevos.filter(t=>t.rama!=='forma').length/nuevos.length>.9);
+  assert.equal(D.kekkeiNaruto.hiden.length,10);
+  for(const h of D.kekkeiNaruto.hiden){
+    assert.ok(h.tradicion,h.id+": Hiden sin tradición enlazada");
+    assert.ok(D.tradicionesShinobi.some(x=>x.id===h.tradicion),h.id+": tradición Hiden inexistente");
+  }
+  for(const g of D.kekkeiNaruto.genkai){
+    const l=D.linajes.find(x=>x.id===g.lineageId);
+    assert.ok(l?.loreDivino&&l.vinculoDivino,g.id+": sangre sin relato divino");
+    assert.ok(g.tecnicas.every(id=>D.tecnicas.some(t=>t.id===id)),g.id+": técnica de sangre sin enlazar");
+  }
+  const linajesConLore=D.linajes.filter(l=>l.loreDivino&&l.vinculoDivino);
+  assert.equal(linajesConLore.length,50,"el compendio debe incluir las 50 sangres y legados con relato divino");
+  const dm=compendioDMHTML(D);
+  assert.match(dm,/Linajes y sangres · relatos divinos/);
+  for(const l of linajesConLore)assert.ok(dm.includes(l.loreDivino),l.id+": lore ausente del compendio DM");
+  for(const c of D.clanesShinobi)assert.ok(dm.includes(c.vinculoDivino),c.id+": patronazgo ausente del compendio DM");
+  const jugadores=compendioJugadoresHTML(D);
+  assert.equal(jugadores.includes("Ojo del Testimonio"),false,"el compendio de jugadores no debe revelar el nombre de referencia del Sharingan");
+  assert.equal(jugadores.includes("Mei Terumī"),false,"el compendio de jugadores no debe revelar referencias DM");
+  assert.equal(jugadores.includes("loreDivino"),false,"el compendio de jugadores no debe exponer el registro divino interno");
   assert.deepEqual(validateCatalog(D),[]);
 });
 test('referencias, requisitos, dados, grados y unidades nativas son coherentes en toda la expansión',()=>{
