@@ -89,7 +89,7 @@ test('Unarmed Strike abre Sustitución como cualquier ataque con tirada',async()
  const defensor=actor();agregar(defensor,'forma-sustitucion');
  const token=prepararTokenObjetivo(defensor),atacante=new MockActor(11,{valor:100});
  const item=new MockItem({name:'Unarmed Strike',type:'weapon',system:{},flags:{}},atacante);
- const destino=V._prueba.direccionesAdyacentesSustitucion(token).find(p=>p.direccion==='N');
+ const destino=V._prueba.direccionesAdyacentesSustitucion(token).find(p=>p.direccion==='E');
  assert.ok(destino,'hay una casilla vecina libre');
  foundry.applications.api.DialogV2.wait=async()=>destino.value;
  const wf={actor:atacante,item,activity:{type:'attack',actor:atacante,item},targets:new Set([token]),
