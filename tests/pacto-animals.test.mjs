@@ -55,7 +55,7 @@ test('las reacciones de pacto animal reconocen protección de aliados y desplaza
 
 test('las técnicas de control no causan daño si su descripción solo desplaza o derriba',()=>{
   const D=readCatalog();
-  for(const id of ['lobo','grulla','topo','leon','elefante']){
+  for(const id of ['lobo','grulla','topo','leon','elefante','oso','pulpo']){
     const spec=TECNICAS_PACTO_ANIMAL.find(t=>t.id===`pacto-arte-${id}`);
     assert.ok(spec?.sinDano,`${id}: debe declarar sinDano`);
     const tecnica=construirShinobi(spec,D);
@@ -64,6 +64,20 @@ test('las técnicas de control no causan daño si su descripción solo desplaza 
     assert.deepEqual(actividad.damage.parts,[],id);
     assert.equal(tecnica.dmg,null,id);
   }
+});
+
+test('los agarres breves no programan salvaciones repetidas; la red persistente sí',()=>{
+  const D=readCatalog();
+  for(const id of ['oso','pulpo']){
+    const spec=TECNICAS_PACTO_ANIMAL.find(t=>t.id===`pacto-arte-${id}`);
+    assert.equal(spec.tipo,'save');
+    assert.equal(spec.sinDano,true);
+    const tecnica=construirShinobi(spec,D);
+    const meta=tecnica.item.flags['ecos-frontera'].verbe;
+    assert.equal(meta.salvacionRepetida,undefined,id);
+  }
+  const araña=construirShinobi(TECNICAS_PACTO_ANIMAL.find(t=>t.id==='pacto-arte-arana'),D);
+  assert.equal(araña.item.flags['ecos-frontera'].verbe.salvacionRepetida,'dex');
 });
 
 test('Fuego fatuo no aplica Cegado y Aceite de sapo no deja daño adicional permanente',()=>{
