@@ -6,6 +6,7 @@ import {compendioDMHTML,compendioJugadoresHTML} from '../scripts/verbe-compendio
 import {CLANES_NARUTO,TECNICAS_CLAN,FACULTADES_PERSONALES} from '../tools/shinobi/clanes.mjs';
 import { TECNICAS_PACTO_ANIMAL, ANIMALES_PACTO } from '../tools/shinobi/pacto-animals.mjs';
 import {accesoShinobi,dividirReserva,depositoReserva} from '../scripts/verbe-shinobi.js';
+import {asegurarHerenciaUzumaki} from '../scripts/linajes-shinobi.js';
 import {MockActor,MockItem,resetEnvironment} from './helpers/foundry.mjs';
 import * as V from '../scripts/verbe.js';
 const D=readCatalog(), tec=id=>D.tecnicas.find(t=>t.id===id);
@@ -312,7 +313,7 @@ test('clanes y árboles Hiden están registrados en el DM, con patronazgo sin cr
 
 test('el Compendio DM muestra los 50 relatos divinos y patronazgos sin filtrarlos a jugadores',()=>{
   const linajesConLore=D.linajes.filter(l=>l.loreDivino&&l.vinculoDivino);
-  assert.equal(linajesConLore.length,50,'deben estar presentes las 50 sangres y herencias documentadas');
+  assert.equal(linajesConLore.length,51,'deben estar presentes las 50 sangres previas y la herencia complementaria Uzumaki');
   for(const g of D.kekkeiNaruto.genkai){
     const linaje=D.linajes.find(l=>l.id===g.lineageId);
     assert.ok(linaje?.loreDivino&&linaje.vinculoDivino,g.id+': falta el relato o vínculo divino');
@@ -325,6 +326,58 @@ test('el Compendio DM muestra los 50 relatos divinos y patronazgos sin filtrarlo
   const jugadores=compendioJugadoresHTML(D);
   assert.equal(jugadores.includes('loreDivino'),false,'el compendio de jugadores no debe exponer el registro divino interno');
   assert.equal(jugadores.includes('Mei Terumī'),false,'el compendio de jugadores no debe revelar referencias canónicas reservadas');
+});
+
+test('Vitalidad de la Espiral separa herencia complementaria, Hiden, Pulso y Cadenas',()=>{
+  const catalogo={linajes:[],herencias:[],tecnicas:[],combos:{}};
+  assert.equal(asegurarHerenciaUzumaki(catalogo),true);
+  assert.equal(asegurarHerenciaUzumaki(catalogo),true,'el registro es idempotente');
+  assert.equal(catalogo.linajes.filter(x=>x.id==='uzumaki').length,1);
+  assert.equal(catalogo.herencias.filter(x=>x.sangre==='uzumaki').length,1);
+
+  const linaje=D.linajes.find(x=>x.id==='uzumaki');
+  const herencia=D.herencias.find(x=>x.sangre==='uzumaki');
+  assert.ok(linaje,'Uzumaki debe estar registrado en el catálogo');
+  assert.equal(linaje.tipoHerencia,'complementaria');
+  assert.equal(linaje.deidadAsociada,'maethra');
+  assert.equal(herencia.tipo,'herencia complementaria de clan');
+  assert.equal(herencia.progresion[1].tecnica,'sangre-uzumaki-pulso-vital');
+  assert.equal(herencia.progresion[1].hito,'vitalidad-uzumaki-despertar');
+  assert.equal(herencia.progresion[2].hito,'cadenas-uzumaki-despertar');
+
+  const pulso=tec('sangre-uzumaki-pulso-vital');
+  const cadenas=tec('sello-clan-uzumaki-cadenas');
+  const prision=tec('sello-clan-uzumaki-cadenas-sello');
+  const marca=tec('sello-clan-uzumaki-marca');
+  assert.ok(pulso&&cadenas&&prision&&marca);
+  const pulsoMeta=pulso.item.flags['ecos-frontera'].verbe;
+  const cadenaMeta=cadenas.item.flags['ecos-frontera'].verbe;
+  const prisionMeta=prision.item.flags['ecos-frontera'].verbe;
+
+  assert.equal(accesoShinobi(pulsoMeta,{estado:{hitosShinobi:[]},herencia:'Vitalidad de la Espiral'}).ok,false);
+  assert.equal(accesoShinobi(pulsoMeta,{estado:{hitosShinobi:['vitalidad-uzumaki-despertar'],fuerza:'ninguna'},herencia:'Vitalidad de la Espiral'}).ok,true,
+    'la herencia complementaria no requiere escala de sangre divina');
+  assert.equal(accesoShinobi(pulsoMeta,{estado:{hitosShinobi:['vitalidad-uzumaki-despertar']},herencia:'otra'}).ok,false);
+
+  const soloTradicion={estado:{tradiciones:['uzumaki-fuinjutsu'],hitosShinobi:[]},herencia:'Vitalidad de la Espiral'};
+  const conHito={estado:{tradiciones:['uzumaki-fuinjutsu'],hitosShinobi:['cadenas-uzumaki-despertar'],fuerza:'ninguna'},herencia:'Vitalidad de la Espiral'};
+  assert.equal(accesoShinobi(cadenaMeta,soloTradicion).ok,false,'la tradición sola no despierta las Cadenas');
+  assert.equal(accesoShinobi(cadenaMeta,conHito).ok,true);
+  assert.equal(accesoShinobi(cadenaMeta,{...conHito,herencia:'otra'}).ok,false);
+  assert.equal(accesoShinobi(prisionMeta,soloTradicion).ok,false,'la Prisión también exige el hito individual');
+  assert.equal(accesoShinobi(prisionMeta,conHito).ok,true);
+  assert.equal(accesoShinobi(marca,{estado:{tradiciones:['uzumaki-fuinjutsu']}}).ok,true,
+    'las fórmulas comunes no piden despertar de Cadenas');
+
+  const actividad=Object.values(pulso.item.system.activities)[0];
+  assert.equal(actividad.type,'heal');
+  assert.equal(pulso.item.system.target.affects.type,'self');
+  assert.equal(pulso.item.system.uses.max,'1');
+  assert.deepEqual(pulso.item.system.uses.recovery,[{period:'lr',type:'recoverAll'}]);
+  assert.match(pulso.texto,/Una vez por Descanso Largo/);
+  assert.match(pulso.texto,/no resucita/i);
+  assert.ok(linaje.loreDivino?.includes('no desciende de Maethra'));
+  assert.equal(linaje.vinculoDivino?.tipo,'patronazgo mortal');
 });
 
 test('las píldoras Akimichi exigen la secuencia verde-amarilla-roja y cobran el precio final',async()=>{
