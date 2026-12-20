@@ -975,9 +975,12 @@ test('Jōgan, Deiton, Kokugan, Senrigan, Tenseigan, Hyōton, Kōton, Ranton, Swi
   assert.deepEqual(by('ranton').naturalezas,['agua','rayo']);
   assert.equal(by('taifuton').naturalezas,null);
   assert.ok(by('jogan').uncertainty.includes('anime'));
-  assert.ok(by('koton').obtencion.nota.includes('Chimera'));
-  assert.ok(by('swift').obtencion.nota.includes('Chimera'));
-  assert.ok(by('meiton').obtencion.nota.includes('Chimera'));
+  assert.equal(by('koton').obtencion.tipo,'implante-quimera');
+  assert.match(by('koton').obtencion.etiqueta,/Chimera/);
+  assert.equal(by('swift').obtencion.tipo,'implante-quimera');
+  assert.match(by('swift').obtencion.etiqueta,/Chimera/);
+  assert.equal(by('meiton').obtencion.tipo,'implante-quimera');
+  assert.match(by('meiton').obtencion.etiqueta,/Chimera/);
   const hito=D.hitosShinobi.find(x=>x.id==='implante-quimera');
   assert.ok(hito&&!hito.abreSangre,'Chimera se concede como implante DM, no como permiso de sangre natural');
 
@@ -993,7 +996,7 @@ test('Jōgan, Deiton, Kokugan, Senrigan, Tenseigan, Hyōton, Kōton, Ranton, Swi
   const muro=tecnica('kg-deiton-muddy-wall');
   assert.ok(muro.item.effects.some(e=>e.statuses?.includes('restrained')));
   assert.equal(muro.item.effects[0].flags['ecos-frontera'].verbe.salvacionRepetida,'str');
-  assert.match(muro.texto,/No llena pulmones ni causa ahogamiento automático/i);
+  assert.match(muro.automatizacion,/No llena pulmones ni causa ahogamiento automático/i);
   for(const id of ['kg-meiton-absorber','kg-meiton-devolver','kg-meiton-estallido','kg-koton-coraza','kg-koton-proyectil','kg-koton-muro','kg-hayaton-impulso','kg-hayaton-impacto']){
     assert.equal(tecnica(id).item.flags['ecos-frontera'].verbe.acceso.hito,'implante-quimera',id+' requiere implante otorgado por el DM');
   }
