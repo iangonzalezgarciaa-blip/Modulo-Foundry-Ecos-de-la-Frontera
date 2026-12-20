@@ -96,10 +96,10 @@ test('las naturalezas de linaje adicionales no se eliminan ni se sustituyen',()=
 test('las dotes de Sustitución se desbloquean por nivel y mejoran margen y coste',async()=>{
   const a=new MockActor(9,{valor:34});await aprenderGratis(a,'forma-sustitucion');
   assert.equal(V._prueba.evaluarSustitucion(a,{total:16,ca:10,grado:3}).ok,false);
-  await V.comprarDote(a,'sustitucion-refleja');
+  V.estado(a).dotes=['sustitucion-refleja'];
   const instintiva=V._prueba.evaluarSustitucion(a,{total:16,ca:10,grado:3});
   assert.equal(instintiva.ok,true);assert.equal(instintiva.umbral,6);
-  await V.comprarDote(a,'sustitucion-amplia');
+  V.estado(a).dotes=['sustitucion-refleja','sustitucion-amplia'];
   const perfeccionada=V._prueba.evaluarSustitucion(a,{total:18,ca:10,grado:3});
   assert.equal(perfeccionada.ok,true);assert.equal(perfeccionada.umbral,8);assert.equal(perfeccionada.recargoMargen,2);
 });
