@@ -101,3 +101,21 @@ test('el selector solo entrega herencia y referencia canónica al DM, nunca al j
   assert.match(dm, /\(Clan reservado · personaje de referencia\)/);
   assert.match(dm, /Herencia reservada del clan/);
 });
+
+
+test('las facultades adquiridas por Chimera se etiquetan como obtención especial solo para el DM',()=>{
+  const l={
+    id:'kg-meiton',
+    alias:'Oscuridad de la Forja',
+    herencia:'Oscuridad (Meiton)',
+    obtencionKekkei:{
+      tipo:'implante-quimera',
+      etiqueta:'Implantación por técnica Chimera',
+      nota:'Hiruko absorbe esta facultad mediante Chimera.'
+    }
+  };
+  assert.equal(descripcionBreveLinaje(l,D),'Obtención especial: Implantación por técnica Chimera.');
+  assert.equal(opcionLinajeTexto(l,D,{dm:false}),'Oscuridad de la Forja');
+  assert.match(opcionLinajeTexto(l,D,{dm:true}),/Obtención especial: Implantación por técnica Chimera/);
+  assert.doesNotMatch(opcionLinajeTexto(l,D,{dm:false}),/Chimera|Meiton|Hiruko/i);
+});

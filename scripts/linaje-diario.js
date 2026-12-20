@@ -72,6 +72,8 @@ export function descripcionBreveLinaje(l, D) {
   const herencia = typeof l.herencia === 'string' && l.herencia.trim() ? l.herencia : null;
   const id = typeof l.id === 'string' && l.id.trim() ? l.id : null;
   const h = D?.herencias?.find(x => (herencia && x?.nombre === herencia) || (id && x?.sangre === id) || (herencia && x?.sangre === herencia));
+  const obtencion = typeof l.obtencionKekkei?.etiqueta === "string" ? l.obtencionKekkei.etiqueta.trim() : "";
+  if (obtencion) return `Obtención especial: ${obtencion}.`;
   const panteon = id ? D?.panteon?.find(x => x?.id === id) : null;
   const fuente = [typeof l.rasgo === "string" ? l.rasgo : null, typeof l.loreDivino === "string" ? l.loreDivino : null, h?.rasgo, panteon?.texto]
     .find(x => typeof x === "string" && x.trim());

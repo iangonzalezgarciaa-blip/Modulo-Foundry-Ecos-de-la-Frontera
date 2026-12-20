@@ -170,7 +170,7 @@ La progresión común de fuerza sanguínea se aplica sin cambiar la escala de gr
 
 **Subbloque de progresión integrado en esta rama:** Bakuton incorpora onda explosiva de suelo y palmas defensivas; Iburi, infiltración de humo de una ronda; Kurama, una ilusión de escenario de grado bajo que prepara la ilusión física superior; Ketsuryūgan añade transformación sanguínea y Dragón de Sangre en la tercera etapa; Ranmaru gana visión a través de obstáculos ordinarios, falsificación de firmas y transferencia vital limitada en la tercera etapa; Sakon/Ukon añaden golpe conjunto e invasión celular de duración corta; Shakuton incorpora una gran explosión que comparte uso limitado con sus esferas; Shikotsumyaku enlaza el Sawarabi ya existente bajo su ID histórico de Varro. Las ampliaciones de anime/novela están etiquetadas; no se fuerza composición elemental a Bakuton o Shakuton.
 
-Rinha y Ryūzetsu permanecen con una sola facultad cada uno: sus registros actuales no justifican un árbol adicional. Tampoco se duplica Sawarabi ni se crea una segunda identidad para una técnica ya presente.
+Rinha, Ryūzetsu y Yanaru conservan una técnica integrada cada uno: Rinha (videojuego) absorbe chakra y copia apariencia/recuerdos; Ryūzetsu (película) solo demuestra Transferencia de Vida; Yanaru (novela *Naruto Retsuden*) intercambia información mentalmente con sus clones. No se inventan técnicas adicionales. Tampoco se duplica Sawarabi ni se crea una segunda identidad para una técnica ya presente.
 
 ### Ya presente como Hiden en el código
 
@@ -196,7 +196,7 @@ Rinha y Ryūzetsu permanecen con una sola facultad cada uno: sus registros actua
 - **Ranton:** enlaza Circo Láser y las variantes de campaña ya registradas. Agua + Rayo es la composición atribuida al Ranton; el compendio separa la fuente manga de adaptaciones mecánicas del módulo.
 - **Tifón:** enlaza las dos técnicas de Nowaki/Fūshin del anime (episodio 487); no se asigna una composición elemental.
 - **Kōton, Swift y Meiton de Hiruko:** la ficha DM registra la obtención por técnica Chimera y el uso exige el hito DM de implantación. No se presume un clan transmisor ni herencia natural.
-- **Rinha y Ryūzetsu** siguen con una sola facultad cada uno: las fuentes de videojuego/película actualmente registradas no sostienen un árbol más amplio.
+- **Rinha, Ryūzetsu y Yanaru** conservan una técnica integrada cada uno: videojuego, película y novela respectivamente. El alcance de cada facultad se limita a lo descrito por su fuente.
 
 ## 7. Faltantes concretos identificados
 

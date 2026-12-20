@@ -2174,7 +2174,7 @@ const paresLinaje = () => [["ninguno", "Sin linaje"], ...D.linajes.map(l =>
 const opcionesLinaje = sel => paresLinaje().map(([k, v]) => {
   const l = D.linajes.find(x => x.id === k);
   const resena = dm() && l ? descripcionBreveLinaje(l, D) : "";
-  return `<option value="${escH(k)}" title="${escH(resena)}" ${String(k) === String(sel) ? "selected" : ""} ${l?.portador ? "data-no-azar" : ""}>${escH(v)}</option>`;
+  return `<option value="${escH(k)}" title="${escH(resena)}" ${String(k) === String(sel) ? "selected" : ""} ${l?.portador || l?.obtencionKekkei ? "data-no-azar" : ""}>${escH(v)}</option>`;
 }).join("");
 const ramasLibres = () => D.ramas.filter(r => !RAMAS_LINAJE.includes(r.id)).map(r => [r.id, r.nombre]);
 /** 3.26: al elegir un linaje o un ojo, el DM ve la ventana de esa sangre con el enlace a su diario. */

@@ -940,8 +940,16 @@ test('las Genkai restantes tienen progresión por etapas, enlazan técnicas real
     tecnica('sangre-varro-bosque').item.flags['ecos-frontera'].verbe.acceso.herencia==='Hueso vivo',
     'Sawarabi admite el acceso sanguíneo sin cambiar de identidad');
 
-  assert.equal(porId('rinha').tecnicas.length,1,'Rinha mantiene una sola facultad documentada');
-  assert.equal(porId('ryuzetsu').tecnicas.length,1,'Ryūzetsu mantiene su único rito documentado');
+  assert.equal(porId('rinha').tecnicas.length,1,'Rinha mantiene una técnica integrada de absorción/copia');
+  assert.equal(porId('ryuzetsu').tecnicas.length,1,'Ryūzetsu mantiene la aplicación demostrada en la película');
+  assert.equal(porId('yanaru').tecnicas.length,1,'Yanaru mantiene la facultad de intercambio mental descrita en la novela');
+  assert.equal(porId('yanaru').medio,'novela');
+  const rinhaText=tecnica('kg-rinha-reflejo').texto;
+  assert.match(rinhaText,/Absorbes una muestra de chakra/i);
+  assert.match(rinhaText,/apariencia y recuerdos/i);
+  const yanaruText=tecnica('kg-yanaru-enlace').texto;
+  assert.match(yanaruText,/Intercambias información mentalmente/i);
+  assert.doesNotMatch(yanaruText,/impresiones sensoriales/i);
   assert.equal(tecnica('kg-rinha-reflejo').item.flags['ecos-frontera'].verbe.acceso.herencia,'Kekkei Genkai del clan Rinha');
   assert.equal(tecnica('kg-ryuzetsu-renacimiento').item.flags['ecos-frontera'].verbe.acceso.hito,'ryuzetsu-sacrificio');
   assert.deepEqual(validateCatalog(D),[]);
