@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ANIMALES_PACTO, TECNICAS_PACTO_ANIMAL } from '../tools/shinobi/pacto-animals.mjs';
+import { ANIMALES_PACTO, TECNICAS_PACTO_ANIMAL, TECNICAS_PACTO_GENERAL } from '../tools/shinobi/pacto-animals.mjs';
 import { animalPorD100, validarTablaAnimales, puedeDespertarPactoAnimal } from '../scripts/pacto-animals-core.js';
 import { readCatalog } from '../tools/catalog.mjs';
 import { construirShinobi } from '../tools/build-shinobi.mjs';
 import { clasificarReaccionVerbe } from '../scripts/verbe-clash.js';
+import { accesoShinobi } from '../scripts/verbe-shinobi.js';
 
 test('el d100 asigna exactamente una especie en todos sus cien resultados',()=>{
   assert.deepEqual(validarTablaAnimales(ANIMALES_PACTO),[]);
@@ -16,7 +17,7 @@ test('el d100 asigna exactamente una especie en todos sus cien resultados',()=>{
 });
 test('cada animal enseña un Modo Sabio propio y una técnica de firma exclusiva',()=>{
   assert.equal(ANIMALES_PACTO.length,40);
-  assert.equal(TECNICAS_PACTO_ANIMAL.length,80);
+  assert.equal(TECNICAS_PACTO_ANIMAL.length,80 + TECNICAS_PACTO_GENERAL.length);
   const ids=new Set(TECNICAS_PACTO_ANIMAL.map(t=>t.id));
   assert.equal(ids.size,80);
   for(const a of ANIMALES_PACTO){
@@ -24,8 +25,8 @@ test('cada animal enseña un Modo Sabio propio y una técnica de firma exclusiva
     assert.ok(ids.has(a.tecnicaId),a.id);
     const modo=TECNICAS_PACTO_ANIMAL.find(t=>t.id===a.modoTecnicaId);
     const arte=TECNICAS_PACTO_ANIMAL.find(t=>t.id===a.tecnicaId);
-    assert.equal(modo.rama,'pacto');assert.equal(modo.g,3);assert.equal(modo.acceso.tradicion,a.id);
-    assert.equal(arte.rama,'pacto');assert.equal(arte.acceso.tradicion,a.id);assert.equal(arte.acceso.modo,a.modoId);
+    assert.equal(modo.rama,'pacto');assert.equal(modo.g,3);assert.equal(modo.acceso.tradicion,a.tradicionId);
+    assert.equal(arte.rama,'pacto');assert.equal(arte.acceso.tradicion,a.tradicionId);assert.equal(arte.acceso.modo,a.modoId);
     assert.ok(modo.texto.length>40&&arte.texto.length>40,a.id);
     assert.ok(modo.cambios?.length,a.id);
   }
@@ -112,7 +113,6 @@ test('los efectos condicionales no automatizados quedan descritos para el DM',()
 });
 
 import { progresionVinculoAnimal, competenciaVinculo } from '../scripts/pacto-animals-core.js';
-import { ANIMALES_PACTO, TECNICAS_PACTO_GENERAL } from '../tools/shinobi/pacto-animals.mjs';
 
 test('la progresión de la bestia sigue automáticamente los cinco tramos de nivel del invocador',()=>{
   assert.deepEqual([1,5,9,13,17].map(n=>progresionVinculoAnimal(n).hito),[1,2,3,4,5]);
