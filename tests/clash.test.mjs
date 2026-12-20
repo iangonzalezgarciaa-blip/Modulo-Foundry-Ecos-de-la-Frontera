@@ -72,6 +72,17 @@ test('Sustitución evalúa margen, 20 natural y coste según diferencia de grado
  const perfeccionada=V._prueba.evaluarSustitucion(avanzado,{total:18,ca:10,grado:3});
  assert.equal(perfeccionada.ok,true);assert.equal(perfeccionada.umbral,8);assert.equal(perfeccionada.recargoMargen,2);
  assert.equal(V._prueba.evaluarSustitucion(b,{total:30,ca:10,grado:3,natural20:true}).ok,false);
+ assert.equal(V._prueba.evaluarSustitucion(b,{total:14,ca:10,grado:3,area:true}).ok,false,
+  'una dote de margen nunca permite escapar de un área');
+});
+test('Midi-QOL no ofrece Sustitución contra ataques con plantilla de área',async()=>{
+ const atacante=actor(),defensor=actor();agregar(defensor,'forma-sustitucion');
+ const token=prepararEscenaSustitucion(defensor),item=agregar(atacante,'fuego-aliento');
+ let prompts=0;foundry.applications.api.DialogV2.wait=async()=>{prompts++;return 'no';};
+ const wf={actor:atacante,item,activity:{...Object.values(item.system.activities)[0],target:{template:{type:'circle'}}},
+  attackRoll:{total:14,isCritical:false,dice:[{faces:20,results:[{result:14,active:true}]}]},targets:new Set([token])};
+ await V._prueba.defenderAtaque(wf);
+ assert.equal(prompts,0);assert.equal(wf.targets.size,1);
 });
 test('Sustitución elige una casilla adyacente, crea copia y excluye al defensor del daño',async()=>{
  const b=new MockActor(11,{valor:100});agregar(b,'forma-sustitucion');
