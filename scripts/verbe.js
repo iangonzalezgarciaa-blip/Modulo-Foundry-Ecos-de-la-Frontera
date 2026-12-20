@@ -38,7 +38,7 @@ import { ESTADO_MANO_ROTA, ESTADO_IMPETU, consecuenciasDelChoque } from "./choqu
 import { ESTADOS_RUPTURA, DEFENSAS, defensaDe, ponerDefensa, bonoDefensa, defensaSugerida, configurarProveedorDotesActivas } from "./ruptura.js";
 import { DADOS_VERBE, dadoNivel, modoReserva, reservaBase, nivelesSinTirar } from "./verbe-reserva.js";
 import { RAMAS_TALENTO_IDS, normalizarTalentos, talentosDesdeResultados, talentoDesdeD20, ajustarPlanPorTalento, talentoDe, caracteristicaTecnicaCuerpo, NOMBRE_CARACTERISTICA_CUERPO } from "./verbe-talento.js";
-import { animalPorD100, TALENTO_MINIMO_DESPERTAR_PACTO, puedeDespertarPactoAnimal, progresionVinculoAnimal } from "./pacto-animals-core.js";
+import { animalPorD100, TALENTO_MINIMO_DESPERTAR_PACTO, puedeDespertarPactoAnimal, progresionVinculoAnimal, progresionNinken } from "./pacto-animals-core.js";
 import { datosFichaCompanero, estadoAccionPacto, consumirAccionPacto } from "./pacto-companero.js";
 import { ETAPAS, ETAPA_MAX, etapaDe, datosEtapa, permisoEtapa, DESCUBRIR, MODOS_NATURALEZA, MODOS_SEGUNDA, modoSegunda, modoNaturaleza, siguienteDescubrimiento, requisitoDescubrir, diasRestantes } from "./verbe-etapas.js";
 import { CAMPOS_TECNICA, CAMPOS_DOTE, leerCamposTecnica, leerCamposDote, diferencias, aplicarEdicionTecnica, catalogoConEdiciones } from "./verbe-ediciones.js";
@@ -769,10 +769,16 @@ function contextoAccionCompaneroPacto(activity) {
   const link=companion?.getFlag?.(MOD,"pactoCompanero");
   if(!link?.invocadorUuid)return null;
   const invocador=resolverActorPacto(link.invocadorUuid);
-  if(!invocador||estado(invocador)?.pactoAnimal?.id!==link.animalId)return null;
+  if(!invocador)return null;
+  const tipoVinculo=link.tipoVinculo??"pacto";
+  const campoEstado=tipoVinculo==="ninken"?"ninken":"pactoAnimal";
+  const vinculo=estado(invocador)?.[campoEstado];
+  if(tipoVinculo==="ninken"){
+    if(vinculo?.id!=="inuzuka"||link.vinculoId!=="inuzuka")return null;
+  }else if(vinculo?.id!==link.animalId)return null;
   const activacion=activity?.activation?.type??activity?.system?.activation?.type??
     activity?.item?.system?.activities?.[activity?.id]?.activation?.type;
-  return {companion,invocador,activacion};
+  return {companion,invocador,activacion,campoEstado,tipoVinculo};
 }
 /** Solo el DM activa el ataque de la ficha; el compañero no adquiere un turno propio. */
 Hooks.on("dnd5e.preUseActivity",activity=>{
@@ -789,7 +795,7 @@ Hooks.on("dnd5e.preUseActivity",activity=>{
     return false;
   }
   const combate=String(game.combat.id??"combate"),ronda=Number(game.combat.round)||0;
-  const guardado=estadoAccionPacto(estado(ctx.invocador)?.pactoAnimal?.acciones,{combate,ronda});
+  const guardado=estadoAccionPacto(estado(ctx.invocador)?.[ctx.campoEstado]?.acciones,{combate,ronda});
   const memo=ACCIONES_COMPANERO_PACTO.get(ctx.invocador.uuid);
   const actual=memo?.combate===combate&&memo?.ronda===ronda?memo:guardado;
   if(actual.usada||actual.pendiente){
@@ -803,12 +809,12 @@ Hooks.on("dnd5e.postUseActivity",activity=>{
   const ctx=ACTIVIDAD_PACTO_PENDIENTE.get(activity);
   if(!ctx)return;
   ACTIVIDAD_PACTO_PENDIENTE.delete(activity);
-  const actual=estadoAccionPacto(estado(ctx.invocador)?.pactoAnimal?.acciones,{combate:ctx.combate,ronda:ctx.ronda});
+  const actual=estadoAccionPacto(estado(ctx.invocador)?.[ctx.campoEstado]?.acciones,{combate:ctx.combate,ronda:ctx.ronda});
   const r=consumirAccionPacto(actual,{combate:ctx.combate,ronda:ctx.ronda,actorNombre:ctx.companion.name});
   if(!r.ok)return;
   ACCIONES_COMPANERO_PACTO.set(ctx.invocador.uuid,r.estado);
   const e=foundry.utils.deepClone(estado(ctx.invocador)??{});
-  e.pactoAnimal={...(e.pactoAnimal??{}),acciones:r.estado};
+  e[ctx.campoEstado]={...(e[ctx.campoEstado]??{}),acciones:r.estado};
   ctx.invocador.update({[`flags.${MOD}.${F}`]:e},{ecosPactoAccion:true})
     .catch(err=>console.error(`${MOD} | acción compartida de Pacto`,err));
 });
@@ -1923,6 +1929,15 @@ export function perfilVinculoPacto(actor) {
   ].filter(id=>conoce(actor,id));
   return progresionVinculoAnimal(nivelDe(actor),entrenamientos);
 }
+export function perfilVinculoNinken(actor) {
+  const e=estado(actor)??{};
+  if(e.ninken?.id!=="inuzuka")return null;
+  const entrenamientos=[
+    "rastro-inuzuka-adiestramiento-vigor","rastro-inuzuka-adiestramiento-guardia",
+    "rastro-inuzuka-adiestramiento-instinto","rastro-inuzuka-adiestramiento-fuerza"
+  ].filter(id=>conoce(actor,id));
+  return progresionNinken(nivelDe(actor),entrenamientos);
+}
 /* ------------------------------------------------------------------ */
 /*  Ficha PNJ persistente del compañero natural                       */
 /* ------------------------------------------------------------------ */
@@ -1931,6 +1946,10 @@ const ADIESTRAMIENTOS_PACTO = new Set([
   "pacto-entrenamiento-vigor","pacto-entrenamiento-guardia",
   "pacto-entrenamiento-instinto","pacto-entrenamiento-fuerza"
 ]);
+const ADIESTRAMIENTOS_NINKEN = new Set([
+  "rastro-inuzuka-adiestramiento-vigor","rastro-inuzuka-adiestramiento-guardia",
+  "rastro-inuzuka-adiestramiento-instinto","rastro-inuzuka-adiestramiento-fuerza"
+]);
 function resolverActorPacto(uuid) {
   if(!uuid)return null;
   try {
@@ -1938,14 +1957,18 @@ function resolverActorPacto(uuid) {
     return doc instanceof Actor?doc:doc?.actor instanceof Actor?doc.actor:null;
   } catch { return null; }
 }
-function companionDe(actor) {
-  const e=estado(actor)?.pactoAnimal;
+function companionDe(actor,tipoVinculo="pacto") {
+  const campo=tipoVinculo==="ninken"?"ninken":"pactoAnimal";
+  const e=estado(actor)?.[campo];
+  const coincide=a=>{
+    const link=a?.getFlag?.(MOD,"pactoCompanero");
+    return !!link&&link.invocadorUuid===actor?.uuid&&(link.tipoVinculo??"pacto")===tipoVinculo;
+  };
   const directo=resolverActorPacto(e?.actorUuid);
-  if(directo?.getFlag?.(MOD,"pactoCompanero")?.invocadorUuid===actor?.uuid)return directo;
-  return [...(game.actors?.contents??game.actors??[])].find(a=>
-    a.type==="npc" && a.getFlag?.(MOD,"pactoCompanero")?.invocadorUuid===actor?.uuid
-  )??null;
+  if(coincide(directo))return directo;
+  return [...(game.actors?.contents??game.actors??[])].find(a=>a.type==="npc"&&coincide(a))??null;
 }
+function ninkenDe(actor) { return companionDe(actor,"ninken"); }
 function propietariosPacto(actor) {
   return [...(game.users?.contents??game.users??[])].filter(u=>
     !u.isGM && actor?.testUserPermission?.(u,"OWNER")
@@ -1956,7 +1979,7 @@ function fichaCompaneroVigente(actor,companion,huella) {
     companion.getFlag?.(MOD,"pactoCompanero")?.invocadorUuid===actor.uuid &&
     companion.getFlag?.(MOD,"pactoCompanero")?.huella===huella;
 }
-async function crearTokenPacto(scene,actor,companion,animalId) {
+async function crearTokenPacto(scene,actor,companion,animalId,tipoVinculo="pacto",vinculoId=animalId) {
   if(!scene||!actor||!companion)return null;
   const todasLasEscenas=[...(game.scenes?.contents??game.scenes??[])];
   let existente=null;
@@ -1991,7 +2014,7 @@ async function crearTokenPacto(scene,actor,companion,animalId) {
   delete data._id;delete data.id;
   data.hidden=false;data.disposition=globalThis.CONST?.TOKEN_DISPOSITIONS?.FRIENDLY??1;
   data.flags??={};data.flags[MOD]??={};
-  data.flags[MOD].pactoCompanero={invocadorUuid:actor.uuid,animalId,gestion:"dm"};
+  data.flags[MOD].pactoCompanero={invocadorUuid:actor.uuid,animalId,vinculoId,tipoVinculo,gestion:"dm"};
   const [token]=await scene.createEmbeddedDocuments("Token",[data]);
   return token??null;
 }
