@@ -42,6 +42,8 @@ test("la segunda prueba aplica −2 salvo con Pericia en Supervivencia", () => {
   assert.match(feat.descripcion, /penalizador de −2 al resultado total/i);
   assert.match(feat.descripcion, /Pericia en Supervivencia/i);
   assert.match(feat.descripcion, /fallarla no elimina la información obtenida con la inspección inicial/i);
+  assert.ok(feat.descripcion.indexOf("Con un éxito") < feat.descripcion.indexOf("Después de superar esta inspección"));
+  assert.ok(feat.descripcion.indexOf("Después de superar esta inspección") < feat.descripcion.indexOf("La información debe limitarse"));
 });
 
 test("la segunda prueba no revela datos que los indicios no permitan sostener", () => {
