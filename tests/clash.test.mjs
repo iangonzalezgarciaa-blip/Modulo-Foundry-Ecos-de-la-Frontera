@@ -197,14 +197,14 @@ test('3.7: cualquier rama ofensiva choca; sin ventaja elemental deciden Control 
   assert.equal(desempateChoque({ ta: 14, tb: 12, ga: 2, gb: 4, dados: false }), 1);
 });
 
-test('3.1c: la ventana de defensa ofrece cualquier reacción defensiva del catálogo, no solo Sustitución', async () => {
+test('3.1c: otras reacciones defensivas siguen en el menú general; Sustitución tiene su propia ventana', async () => {
   const { reaccionDefensiva } = await import('../scripts/verbe-clash.js');
   const defensivas = D.tecnicas.filter(reaccionDefensiva);
   assert.ok(defensivas.length >= 10, `${defensivas.length}`);
   const t = defensivas.find(x => !D.defensas[x.id] && x.g <= 3 && !x.req && x.rama === 'cuerpo') ?? defensivas.find(x => !D.defensas[x.id] && x.g <= 3);
-  const a = actor(); prepararEscenaSustitucion(a); agregar(a, t.id); agregar(a, 'forma-sustitucion');
+  const a = actor(); agregar(a, t.id); agregar(a, 'forma-sustitucion');
   const ops = V.defensasDisponibles(a, { grado: 1 });
-  assert.ok(ops.some(o => o.id === 'forma-sustitucion'));
+  assert.equal(ops.some(o => o.id === 'forma-sustitucion'), false);
   const g = ops.find(o => o.id === t.id);
   assert.ok(g?.generica, t.id);
   const antes = V.estado(a).valor;
