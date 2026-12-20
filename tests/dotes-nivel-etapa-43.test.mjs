@@ -7,8 +7,8 @@ const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-original
 const feat = catalog.dotes.find(item => item.id === "interprete-acrobatico");
 
 test("la etapa 43 completa Intérprete acrobático sin crear una segunda ficha", () => {
-  assert.equal(catalog.version, 43);
-  assert.equal(catalog.etapa, 43);
+  assert.ok(catalog.version >= 43);
+  assert.ok(catalog.etapa >= 43);
   assert.equal(catalog.dotes.length, 119);
   assert.equal(new Set(catalog.dotes.map(item => item.id)).size, catalog.dotes.length);
   assert.equal(new Set(catalog.dotes.map(item => item.item._id)).size, catalog.dotes.length);

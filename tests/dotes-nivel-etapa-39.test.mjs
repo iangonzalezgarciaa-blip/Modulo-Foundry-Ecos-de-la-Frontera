@@ -51,7 +51,7 @@ test("la carne no crea recursos extra ni sustituye otras reglas de aprovechamien
 
 test("All of the Animal queda cubierto sin ocultar fuentes distintas o conversiones mágicas pendientes", () => {
   assert.equal(esFeatPF2eYaConvertido({_id:"gnH9SpdNQegDqIar",name:"All of the Animal"}), true);
-  assert.equal(esFeatPF2eYaConvertido({_id:"tGIXuk0XeWmG04CX",name:"Survey Wildlife"}), false);
+  assert.equal(esFeatPF2eYaConvertido({_id:"tGIXuk0XeWmG04CX",name:"Survey Wildlife"}), true);
   assert.equal(esFeatPF2eYaConvertido({_id:"voYr7ygVcWmlg1f4",name:"Crafter's Appraisal"}), false);
   assert.equal(esFeatPF2eYaConvertido({_id:"IlOQuCQIhjJpig3S",name:"Quick Identification"}), false);
 });

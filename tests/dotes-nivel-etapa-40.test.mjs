@@ -45,7 +45,7 @@ test("el facsímil no funciona ni suplanta una prueba social", () => {
 
 test("Craft Facsimile queda cubierto y fuentes vecinas no se ocultan", () => {
   assert.equal(esFeatPF2eYaConvertido({_id:"xLD9EmkEmT8hgwv7",name:"Craft Facsimile"}), true);
-  assert.equal(esFeatPF2eYaConvertido({_id:"tGIXuk0XeWmG04CX",name:"Survey Wildlife"}), false);
+  assert.equal(esFeatPF2eYaConvertido({_id:"tGIXuk0XeWmG04CX",name:"Survey Wildlife"}), true);
   assert.equal(esFeatPF2eYaConvertido({_id:"voYr7ygVcWmlg1f4",name:"Crafter's Appraisal"}), false);
   assert.equal(esFeatPF2eYaConvertido({_id:"IlOQuCQIhjJpig3S",name:"Quick Identification"}), false);
 });

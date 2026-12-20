@@ -48,7 +48,7 @@ test("la segunda prueba aplica −2 salvo con Pericia en Supervivencia", () => {
 
 test("la segunda prueba no revela datos que los indicios no permitan sostener", () => {
   assert.match(feat.descripcion, /no revela automáticamente el número de criaturas/i);
-  assert.match(feat.descripcion, /identidad o especie exacta/i);
+  assert.match(feat.descripcion, /especie o identidad exacta/i);
   assert.match(feat.descripcion, /posición actual/i);
   assert.match(feat.descripcion, /ni si siguen en la zona/i);
   assert.match(feat.descripcion, /señales no sustenten/i);
