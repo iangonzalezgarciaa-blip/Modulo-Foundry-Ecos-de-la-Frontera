@@ -177,6 +177,8 @@ test("oculta la ficha PF2e cuando su conversión D&D ya existe en el catálogo d
   assert.equal(esFeatPF2eYaConvertido({ _id: "muMOxZyduEFv8UT6", name: "A Home in Every Port" }), true);
   assert.equal(esFeatPF2eYaConvertido({ _id: "dYMxP8SsHrwOze8v", name: "Divine Guidance" }), true);
   assert.equal(esFeatPF2eYaConvertido({ _id: "S4emcZI9KsvCjSvF", name: "Comical Recovery" }), true);
+  assert.equal(esFeatPF2eYaConvertido({ _id: "aAoFc10cOpxGypOY", name: "Sign Language" }), true);
+  assert.equal(esFeatPF2eYaConvertido({ _id: "RLBYJiGMVkaGL5w9", name: "Wary Disarmament" }), true);
   assert.equal(esFeatPF2eYaConvertido({ _id: "unknown", name: "Plant Empathy" }), true);
   assert.equal(esFeatPF2eYaConvertido({ _id: "unknown", name: "A feat not converted yet" }), false);
 });

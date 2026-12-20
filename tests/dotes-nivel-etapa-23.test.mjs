@@ -30,9 +30,9 @@ test("Recuperación cómica se puede elegir en cualquier hito y exige Interpreta
 });
 
 test("Recuperación cómica convierte el salvamento en reacción D&D y no importa el rider de crítico PF2e", () => {
-  assert.equal(catalog.version, 28);
-  assert.equal(catalog.etapa, 28);
-  assert.equal(catalog.dotes.length, 101);
+  assert.equal(catalog.version, 29);
+  assert.equal(catalog.etapa, 29);
+  assert.equal(catalog.dotes.length, 103);
   assert.equal(feat.categoria, "skill");
   assert.equal(feat.nivel, 1);
   assert.deepEqual(feat.req.pericias, [{ skill: "prf", rango: 1 }]);

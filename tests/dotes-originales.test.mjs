@@ -6,9 +6,9 @@ const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-original
 
 test("el catálogo acumulado contiene 100 feats D&D y documentos Foundry sincronizados", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 28);
-  assert.equal(catalog.etapa, 28);
-  assert.equal(catalog.dotes.length, 101);
+  assert.equal(catalog.version, 29);
+  assert.equal(catalog.etapa, 29);
+  assert.equal(catalog.dotes.length, 103);
   const ids = catalog.dotes.map(feat => feat.id);
   const foundryIds = catalog.dotes.map(feat => feat.item._id);
   assert.equal(new Set(ids).size, ids.length);
@@ -598,4 +598,36 @@ test("etapa 28 añade Entrenamiento fonético como utilidad lingüística sin co
   assert.equal(feat.item.system.requirements, feat.requisitosTexto);
   assert.equal("pf2eId" in feat, false);
   assert.equal(feat.item.flags["ecos-frontera"].pf2e, undefined);
+});
+
+
+test("etapa 29 añade Lengua de señas y Desactivación cautelosa con límites D&D", () => {
+  const senas = catalog.dotes.find(item => item.id === "lengua-de-senas");
+  assert.ok(senas);
+  assert.equal(senas.nivel, 1);
+  assert.equal(senas.categoria, "skill");
+  assert.deepEqual(senas.req.pericias, [{ skill: "ins", rango: 1 }]);
+  assert.equal(senas.req.idiomas, 1);
+  assert.match(senas.descripcion, /conversaciones completas/i);
+  assert.match(senas.descripcion, /no son un código secreto/i);
+  assert.match(senas.descripcion, /durante un combate no puedes mantener una conversación completa/i);
+
+  const cautelosa = catalog.dotes.find(item => item.id === "desactivacion-cautelosa");
+  assert.ok(cautelosa);
+  assert.equal(cautelosa.nivel, 8);
+  assert.equal(cautelosa.categoria, "skill");
+  assert.deepEqual(cautelosa.req.pericias, [{ skill: "slt", rango: 2 }]);
+  assert.deepEqual(cautelosa.req.car, { dex: 15 });
+  assert.equal(cautelosa.regla.accion, "Reacción");
+  assert.match(cautelosa.descripcion, /bonificador igual a tu bonificador de competencia/i);
+  assert.match(cautelosa.descripcion, /no evita que la trampa se active/i);
+
+  for (const feat of [senas, cautelosa]) {
+    assert.equal(feat.item.type, "feat");
+    assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
+    assert.equal(feat.item.system.description.value, feat.descripcion);
+    assert.equal(feat.item.system.requirements, feat.requisitosTexto);
+    assert.equal("pf2eId" in feat, false);
+    assert.equal(feat.item.flags["ecos-frontera"].pf2e, undefined);
+  }
 });

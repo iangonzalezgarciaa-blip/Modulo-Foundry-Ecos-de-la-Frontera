@@ -163,3 +163,19 @@ Se incorpora **Entrenamiento fonético**, adaptación de *Phonetic Training* de 
 - **Límites:** la transcripción representa sonidos, no significado. No concede comprensión, traducción, lectura ni conversación en ese idioma. Las conversaciones extensas deben registrarse mientras se escuchan y la memoria mantiene sus límites normales.
 
 El catálogo alcanza **101 dotes originales/adaptadas de Ecos**. La adaptación es narrativa y no requiere automatización adicional.
+
+
+## Etapa 29 · comunicación visual y defensa ante trampas
+
+Se incorporan dos adaptaciones sencillas:
+
+| Fuente PF2e | Dote D&D de Ecos | Nivel D&D |
+|---|---|---:|
+| Sign Language | Lengua de señas | 1 |
+| Wary Disarmament | Desactivación cautelosa | 8 |
+
+**Lengua de señas** requiere competencia en Perspicacia y al menos un idioma conocido. Permite comunicarse mediante la modalidad visual de los idiomas que conoce el personaje, con criaturas que conozcan la misma lengua de señas. Requiere visibilidad, atención y, para conversaciones complejas, ambas manos. No es un código secreto y no permite conversar de forma completa durante un combate.
+
+**Desactivación cautelosa** requiere Destreza 15 y Pericia en Juego de Manos. Si fallas al desactivar una trampa no mágica y tu fallo la activa contra ti, puedes usar tu Reacción antes de resolver el efecto para obtener un bonificador igual a tu bonificador de competencia a la CA contra el ataque desencadenado o ventaja en la salvación correspondiente. Solo protege del primer efecto, no desactiva la trampa ni protege a otras criaturas.
+
+El catálogo alcanza **103 dotes originales/adaptadas de Ecos**. No se han añadido automatizaciones nuevas: la comunicación y la reacción se resuelven mediante las reglas descritas y la gestión normal de la Reacción en D&D.

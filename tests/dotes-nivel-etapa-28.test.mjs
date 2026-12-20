@@ -24,9 +24,9 @@ function actorBase({ historia = 1, inteligencia = 13 } = {}) {
 
 test("Entrenamiento fonético aparece a partir del hito 5 y exige Historia e Inteligencia", () => {
   assert.ok(feat);
-  assert.equal(catalog.version, 28);
-  assert.equal(catalog.etapa, 28);
-  assert.equal(catalog.dotes.length, 101);
+  assert.equal(catalog.version, 29);
+  assert.equal(catalog.etapa, 29);
+  assert.equal(catalog.dotes.length, 103);
 
   const contexto = contextoDe(actorBase());
   assert.equal(evaluarDote(feat, { cat: "skill", nivel: 5 }, contexto).ok, true);

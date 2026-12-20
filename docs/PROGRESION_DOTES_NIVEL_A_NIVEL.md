@@ -12,12 +12,12 @@ La familia (Origen, General, Clase/combate, Habilidad o Especie/linaje) es un fi
 
 | Hito de personaje | Dotes disponibles | Ejemplos de la mezcla |
 |---:|---|---|
-| **2** | Dotes de nivel 1–2 | D&D 2024 de Origen y talentos Ecos como **Desvío instintivo**, **Discurso cifrado**, **Voz serena**, **Ojo del embustero**, **Rastros del entorno** y **Adiestramiento de campo**. |
+| **2** | Dotes de nivel 1–2 | D&D 2024 de Origen y talentos Ecos como **Desvío instintivo**, **Discurso cifrado**, **Voz serena**, **Ojo del embustero**, **Rastros del entorno** y **Adiestramiento de campo**, **Lengua de señas** (requiere competencia en Perspicacia y un idioma conocido). |
 | **3** | Dotes de nivel 1–3 | Todo lo anterior y cualquier dote oficial de nivel 3 disponible en los compendios instalados. |
 | **5** | Dotes de nivel 1–5 | Dotes oficiales 2014 y Generales 2024; talentos Ecos como **Entrenamiento fonético**, **Saliente rápido**, **Radiestesia de campo**, **Bloqueo reactivo**, **Examen forense** y **Paso de incógnito**. |
 | **6** | Dotes de nivel 1–6 | Se añaden las opciones de nivel 6 presentes en las fuentes instaladas. |
 | **7** | Dotes de nivel 1–7 | Se añaden las opciones de nivel 7 presentes en las fuentes instaladas. |
-| **9** | Dotes de nivel 1–9 | **Paladar experto** y **Escalada magistral** (esta última requiere Escalada fluida y Pericia en Atletismo), junto con las opciones oficiales del mismo tramo. |
+| **9** | Dotes de nivel 1–9 | **Paladar experto**, **Escalada magistral** (esta última requiere Escalada fluida y Pericia en Atletismo) y **Desactivación cautelosa** (Destreza 15 y Pericia en Juego de Manos), junto con las opciones oficiales del mismo tramo. |
 | **10** | Dotes de nivel 1–10 | Se añaden las opciones de nivel 10 presentes en las fuentes instaladas. |
 | **11** | Dotes de nivel 1–11 | Se añaden las opciones de nivel 11 presentes en las fuentes instaladas. |
 | **13** | Dotes de nivel 1–13 | **Vanguardia alerta** requiere Vigía meticuloso, Pericia en Percepción y Sabiduría 15; **Un hogar en cada puerto** requiere Carisma 16 y permite conseguir alojamiento y comidas por una noche. |
@@ -72,6 +72,15 @@ Ambas opciones son deliberadamente narrativas: no crean seguidores, objetos, din
 
 La dote requiere Inteligencia 13 y competencia en Historia. Es una herramienta para conservar sonidos y facilitar su reproducción posterior, no un sustituto de las dotes Lengua franca, Lingüista ni de la magia de comprensión de idiomas.
 
+### Etapa 29 · comunicación visual y seguridad ante trampas
+
+| Opción D&D de Ecos | Fuente PF2e usada como inspiración | Nivel D&D | Identidad |
+|---|---|---:|---|
+| **Lengua de señas** | Sign Language | 1 | Permite mantener conversaciones visuales completas en los idiomas conocidos cuando ambas criaturas conocen la misma modalidad de señas; exige visibilidad y no funciona como código secreto. |
+| **Desactivación cautelosa** | Wary Disarmament | 8 | Si fallas al desactivar una trampa no mágica que se activa contra ti, puedes gastar tu Reacción para obtener un bono a la CA contra el ataque desencadenado o ventaja en la salvación correspondiente. |
+
+Lengua de señas complementa Código de señales: el código transmite unas pocas señales pactadas sin requerir una lengua compartida, mientras que la dote nueva permite conversaciones completas pero exige conocer la misma lengua de señas. Desactivación cautelosa no evita que una trampa se active; solo protege al personaje del primer efecto de su propio fallo.
+
 ## Requisitos que verifica la hoja
 
 La validación utiliza los datos reales de la ficha D&D:
@@ -88,6 +97,6 @@ Los requisitos que no están estructurados o no pueden validarse de forma segura
 
 ## Equilibrio y propiedad del catálogo
 
-El catálogo tiene **101 dotes originales/adaptadas de Ecos** en la etapa 28. No significa que las 6.469 entradas del inventario PF2e estén convertidas: la importación es un inventario de trabajo, no una aprobación masiva. Las opciones nuevas se redactan y nivelan en D&D una a una, y las fichas de origen se suprimen del selector cuando existe una contraparte.
+El catálogo tiene **103 dotes originales/adaptadas de Ecos** en la etapa 29. No significa que las 6.469 entradas del inventario PF2e estén convertidas: la importación es un inventario de trabajo, no una aprobación masiva. Las opciones nuevas se redactan y nivelan en D&D una a una, y las fichas de origen se suprimen del selector cuando existe una contraparte.
 
 Los compendios oficiales no se copian al repositorio. La mezcla final siempre depende del contenido que esté instalado en el mundo de Foundry. La progresión de catorce elecciones es una regla de campaña de Ecos, no una regla básica de D&D 5e.

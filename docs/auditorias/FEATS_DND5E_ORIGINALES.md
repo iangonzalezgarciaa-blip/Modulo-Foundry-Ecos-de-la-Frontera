@@ -451,3 +451,13 @@ El catálogo alcanza **101 dotes originales y adaptadas D&D 5e**. Se incorpora *
 - La transcripción conserva sonidos, no significado. No permite entender, traducir, leer ni conversar en esa lengua.
 
 La adaptación mantiene el efecto lingüístico de la fuente sin crear reglas de descifrado, traducción ni memoria extraordinaria. El efecto se resuelve manualmente en mesa.
+
+
+## Etapa 29 · comunicación visual y desactivación cautelosa
+
+El catálogo alcanza **103 dotes originales y adaptadas D&D 5e**. Esta etapa adapta dos opciones PF2e:
+
+- **Lengua de señas** (nivel 1): requiere competencia en Perspicacia y un idioma conocido. Aprende modalidades de señas asociadas a los idiomas del personaje y permite conversaciones completas con criaturas que conozcan la misma lengua visual. Requiere visibilidad, atención y ambas manos para mensajes complejos; no es secreta ni sirve para conversar de forma completa en combate.
+- **Desactivación cautelosa** (nivel 8): requiere Destreza 15 y Pericia en Juego de Manos. Si el personaje falla al desactivar una trampa no mágica y esta se activa contra él, puede gastar su Reacción para obtener un bonificador igual a su bonificador de competencia a la CA contra el ataque desencadenado o ventaja en la salvación contra el efecto inicial. No evita la activación ni protege contra efectos posteriores.
+
+Ambas adaptaciones reutilizan competencias y Reacciones de D&D, sin crear nuevos subsistemas o automatizaciones específicas.

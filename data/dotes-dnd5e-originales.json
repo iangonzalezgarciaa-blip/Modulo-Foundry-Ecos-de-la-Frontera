@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": 28,
+  "version": 29,
   "sistema": "dnd5e",
   "titulo": "Dotes originales D&D 5e y adaptaciones PF2e aprobadas",
-  "etapa": 28,
-  "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego. La etapa 25 incorpora cinco adaptaciones nuevas de conceptos PF2e, reescritas como reglas D&D 5e y niveladas en el catálogo compartido. La etapa 26 añade cinco adaptaciones de rango avanzado (niveles D&D 8, 12 y 16), manteniendo sus prerrequisitos de característica, competencia, dotes previas e idiomas. La etapa 27 incorpora dos adaptaciones de utilidad narrativa de PF2e, reescritas con requisitos y límites propios de D&D 5e: Un hogar en cada puerto y Guía divina. La etapa 28 incorpora Entrenamiento fonético, una adaptación lingüística limitada a imitar y transcribir sonidos sin comprender el idioma.",
+  "etapa": 29,
+  "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego. La etapa 25 incorpora cinco adaptaciones nuevas de conceptos PF2e, reescritas como reglas D&D 5e y niveladas en el catálogo compartido. La etapa 26 añade cinco adaptaciones de rango avanzado (niveles D&D 8, 12 y 16), manteniendo sus prerrequisitos de característica, competencia, dotes previas e idiomas. La etapa 27 incorpora dos adaptaciones de utilidad narrativa de PF2e, reescritas con requisitos y límites propios de D&D 5e: Un hogar en cada puerto y Guía divina. La etapa 28 incorpora Entrenamiento fonético, una adaptación lingüística limitada a imitar y transcribir sonidos sin comprender el idioma. La etapa 29 añade Lengua de señas y Desactivación cautelosa, adaptaciones limitadas a comunicación visual y defensa ante trampas no mágicas.",
   "dotes": [
     {
       "id": "herbolaria-de-campana",
@@ -6516,6 +6516,153 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "entrenamiento-fonetico",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lengua-de-senas",
+      "nombre": "Lengua de señas",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ins",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "idiomas": 1,
+        "otros": []
+      },
+      "prerrequisitosDotes": [],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "lengua-visual",
+        "alcance": "30 pies, si ambos pueden ver claramente las manos",
+        "idiomas": "modalidad de señas de cada idioma conocido",
+        "beneficio": "conversación completa entre criaturas que conozcan la misma lengua de señas",
+        "limites": [
+          "las conversaciones complejas requieren ambas manos y atención visual",
+          "durante un combate solo permite gestos breves y evidentes",
+          "no funciona con oscuridad, obstáculos opacos ni visibilidad insuficiente",
+          "no es un código secreto y no permite comunicación con criaturas que no conozcan esa lengua de señas"
+        ]
+      },
+      "requisitosTexto": "Competencia en Perspicacia y conocimiento de al menos un idioma.",
+      "descripcion": "<p>Has aprendido las lenguas de señas asociadas a los idiomas que conoces. Puedes comunicarte mediante signos con cualquier criatura que conozca la misma lengua de señas, siempre que ambos podáis ver claramente las manos y los gestos del otro y estéis a 30 pies o menos. La comunicación puede transmitir conceptos y conversaciones completas, igual que el idioma hablado correspondiente.</p><p>Las conversaciones complejas requieren las dos manos y atención visual. Durante un combate no puedes mantener una conversación completa de esta forma; sí puedes transmitir gestos breves y evidentes, como señalar una posición o advertir de un peligro. La comunicación no funciona con oscuridad, obstáculos opacos ni visibilidad insuficiente.</p><p>Las señas no son un código secreto: cualquier criatura que conozca esa lengua puede comprenderlas, y los observadores pueden advertir que os estáis comunicando. Cuando aprendas otro idioma hablado, también aprendes su modalidad de señas.</p>",
+      "img": "icons/svg/book.svg",
+      "item": {
+        "_id": "e03x000000000102",
+        "name": "Lengua de señas",
+        "type": "feat",
+        "img": "icons/svg/book.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido las lenguas de señas asociadas a los idiomas que conoces. Puedes comunicarte mediante signos con cualquier criatura que conozca la misma lengua de señas, siempre que ambos podáis ver claramente las manos y los gestos del otro y estéis a 30 pies o menos. La comunicación puede transmitir conceptos y conversaciones completas, igual que el idioma hablado correspondiente.</p><p>Las conversaciones complejas requieren las dos manos y atención visual. Durante un combate no puedes mantener una conversación completa de esta forma; sí puedes transmitir gestos breves y evidentes, como señalar una posición o advertir de un peligro. La comunicación no funciona con oscuridad, obstáculos opacos ni visibilidad insuficiente.</p><p>Las señas no son un código secreto: cualquier criatura que conozca esa lengua puede comprenderlas, y los observadores pueden advertir que os estáis comunicando. Cuando aprendas otro idioma hablado, también aprendes su modalidad de señas.</p>"
+          },
+          "requirements": "Competencia en Perspicacia y conocimiento de al menos un idioma.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "requirements": "Competencia en Perspicacia y conocimiento de al menos un idioma.",
+        "source": {
+          "custom": "Ecos de la Frontera · dote original D&D 5e"
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "lengua-de-senas",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "desactivacion-cautelosa",
+      "nombre": "Desactivación cautelosa",
+      "categoria": "skill",
+      "nivel": 8,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "slt",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "dex": 15
+        },
+        "otros": []
+      },
+      "prerrequisitosDotes": [],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "defensa-contra-trampa-desencadenada",
+        "disparador": "fallas al desactivar una trampa no mágica y tu fallo la activa contra ti",
+        "accion": "Reacción",
+        "opciones": [
+          "bonificador igual al bonificador de competencia a la CA contra el ataque desencadenado",
+          "ventaja en la salvación contra el efecto desencadenado"
+        ],
+        "alcance": "solo el primer ataque o efecto que requiere salvación de esa activación",
+        "limites": [
+          "no impide que la trampa se active",
+          "no protege a otras criaturas",
+          "no afecta a ataques o efectos posteriores de trampas complejas",
+          "requiere tener la Reacción disponible"
+        ]
+      },
+      "requisitosTexto": "Destreza 15 y Pericia en Juego de Manos.",
+      "descripcion": "<p>Has aprendido a protegerte en el instante en que un mecanismo se activa contra ti. Cuando fallas una prueba para desactivar una trampa no mágica y ese fallo provoca que la trampa se active contra ti, puedes usar tu Reacción antes de que se resuelva el efecto desencadenado. Elige una de estas defensas:</p><ul><li>Si la trampa realiza una tirada de ataque contra ti, obtienes un bonificador igual a tu bonificador de competencia a tu CA contra ese ataque.</li><li>Si la trampa te obliga a realizar una tirada de salvación, tienes ventaja en esa tirada de salvación.</li></ul><p>La defensa solo se aplica al primer ataque o efecto que te obligue a realizar una salvación como consecuencia directa de ese fallo. No evita que la trampa se active, no protege a otras criaturas y no afecta a los ataques o efectos posteriores de una trampa compleja. Debes tener tu Reacción disponible.</p>",
+      "img": "icons/svg/book.svg",
+      "item": {
+        "_id": "e03x000000000103",
+        "name": "Desactivación cautelosa",
+        "type": "feat",
+        "img": "icons/svg/book.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a protegerte en el instante en que un mecanismo se activa contra ti. Cuando fallas una prueba para desactivar una trampa no mágica y ese fallo provoca que la trampa se active contra ti, puedes usar tu Reacción antes de que se resuelva el efecto desencadenado. Elige una de estas defensas:</p><ul><li>Si la trampa realiza una tirada de ataque contra ti, obtienes un bonificador igual a tu bonificador de competencia a tu CA contra ese ataque.</li><li>Si la trampa te obliga a realizar una tirada de salvación, tienes ventaja en esa tirada de salvación.</li></ul><p>La defensa solo se aplica al primer ataque o efecto que te obligue a realizar una salvación como consecuencia directa de ese fallo. No evita que la trampa se active, no protege a otras criaturas y no afecta a los ataques o efectos posteriores de una trampa compleja. Debes tener tu Reacción disponible.</p>"
+          },
+          "requirements": "Destreza 15 y Pericia en Juego de Manos.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "requirements": "Destreza 15 y Pericia en Juego de Manos.",
+        "source": {
+          "custom": "Ecos de la Frontera · dote original D&D 5e"
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "desactivacion-cautelosa",
               "version": 1
             }
           }
