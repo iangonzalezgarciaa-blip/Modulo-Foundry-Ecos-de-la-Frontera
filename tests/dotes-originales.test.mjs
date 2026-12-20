@@ -178,8 +178,8 @@ test("etapa 8 contiene Examen forense con alcance físico limitado y requisitos 
   assert.match(feat.descripcion, /prueba de seguimiento inmediata/i);
   assert.match(feat.descripcion, /bonificador de \+2/i);
   assert.equal(feat.regla.bonificadorSeguimiento, 2);
-  assert.match(feat.descripcion, /una vez cada cadáver/i);
-  assert.match(feat.descripcion, /no identifica por sí sola/i);
+  assert.match(feat.descripcion, /una vez por cadáver/i);
+  assert.match(feat.descripcion, /no revela automáticamente/i);
   assert.match(feat.descripcion, /causas mágicas/i);
   assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
   assert.equal(feat.item.system.description.value, feat.descripcion);
