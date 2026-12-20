@@ -24,7 +24,9 @@ Archivos inspeccionados:
 
 ---
 
-## 1. Estado real de Sustitución y puntos pendientes
+> **Nota histórica:** los apartados 1–12 que siguen describen la versión física anterior de Sustitución. Se conservan solo como registro de decisiones y código retirado; no son reglas vigentes ni instrucciones de implementación. Consulta “Sustitución ilusoria · rama Velo” en `docs/MANUAL.md` para la mecánica actual.
+
+## 1. Historial de la implementación física anterior
 
 La primera inspección de esta auditoría describió incorrectamente tres defectos (intercambio, geometría de área y validación del señuelo). Al volver al código actual de la rama, confirmé que **esas tres partes ya están implementadas**. Quedan aquí documentadas para no duplicar trabajo.
 
