@@ -1,3 +1,9 @@
+## 3.92.95 — 2026-12-19
+
+- **Correcciones mecánicas del Pacto animal:** las técnicas de miedo, empuje y derribo ya no aplican daño no descrito; los agarres breves duran una ronda y no fuerzan salvaciones repetidas.
+- Fuego fatuo deja de aplicar Cegado y retira solo la reacción indicada; Aceite de sapo ya no concede un bono de daño permanente a todos los ataques. Se precisan los efectos condicionales que resuelve el DM.
+- Se amplía la batería de regresión para cubrir fidelidad entre descripción, Active Effects y Activities nativas de dnd5e.
+
 ## 3.92.94 — 2026-12-19
 
 - **Despertar opcional de Pacto (Talento 15+):** un botón voluntario realiza un único d100 de nacimiento, registra la especie de forma permanente, abre la rama Pacto y ejecuta la transposición inversa al santuario asociado.
