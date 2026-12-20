@@ -19,9 +19,10 @@ export function accesoDivino(meta, { linaje, fuerza, nivel, rangoSangre = 0 } = 
   if (a.linaje && a.linaje !== linaje) return { ok:false, motivo:'Esta técnica pertenece a otro linaje.' };
   if (a.fuerzas && !a.fuerzas.includes(fuerza)) return { ok:false, motivo:'Esta culminación exige sangre plena.' };
   if (meta.divina && nivel < (meta.obtencion?.nivel ?? 1)) return { ok:false, motivo:`Pide nivel ${meta.obtencion.nivel}.` };
-  if (meta.sec === 'sangre' && a.herencia && (fuerza === 'ninguna' || !TOPES_FUERZA[fuerza])) return { ok:false, motivo:'No tiene sangre activa.' };
+  const herenciaComplementaria = a.tipoHerencia === 'complementaria';
+  if (meta.sec === 'sangre' && a.herencia && !herenciaComplementaria && (fuerza === 'ninguna' || !TOPES_FUERZA[fuerza])) return { ok:false, motivo:'No tiene sangre activa.' };
   const tope = { rastro:1, debil:3, media:5, plena:9 }[fuerza] ?? 0;
-  if (meta.sec === 'sangre' && a.herencia && rangoSangre < 5 && meta.g > tope) return { ok:false, motivo:`Su sangre llega hasta el grado ${tope}.` };
+  if (meta.sec === 'sangre' && a.herencia && !herenciaComplementaria && rangoSangre < 5 && meta.g > tope) return { ok:false, motivo:`Su sangre llega hasta el grado ${tope}.` };
   return { ok:true };
 }
 
