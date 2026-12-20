@@ -114,9 +114,10 @@ export function clasificarReaccionVerbe(t) {
   const observador = /(?:cuando|antes de|si|al|when|before|if).{0,150}(?:ves a alguien|ves usar|alguien que sientes|una criatura que puedes ver|una criatura que ves|una criatura que sientes|un efecto que ves).{0,150}(?:usar|usa|utiliza|utilizar|tire|tira|roll|d20|técnica|conjuro)/i.test(disparador)
     || /antes de que una criatura que ves tire un d20/i.test(disparador)
     || /cuando ves a alguien usar/i.test(disparador);
-  const aliado = /(?:aliado|criatura que ves|alguien a quien quieres|persona que quieres).{0,150}(?:caer a 0|caer a cero|morir|recibe daño|está a punto de morir|va a caer|necesita ayuda|recibe una herida)|(?:caer a 0|caer a cero).{0,100}aliado/i.test(disparador)
+  const aliado = /(?:aliado|criatura que ves|alguien a quien quieres|persona que quieres).{0,150}(?:caer a 0|caer a cero|morir|recibe daño|está a punto de morir|va a caer|necesita ayuda|recibe una herida|vaya a recibir un ataque|va a recibir un ataque|sea empujado|sea desplazado|es empujado|es desplazado)|(?:caer a 0|caer a cero).{0,100}aliado/i.test(disparador)
     || /cuando el aliado marcado coopere/i.test(disparador)
-    || /cuando una criatura que ves recibe daño, le coses/i.test(disparador);
+    || /cuando una criatura que ves recibe daño, le coses/i.test(disparador)
+    || /(?:tú o un aliado|un aliado).{0,140}(?:vaya a recibir|va a recibir|esté a punto de recibir).{0,60}ataque/i.test(disparador);
   const danoRequerido = /daño de fuego/i.test(disparador) ? ['fire']
     : /contundente|cortante|perforante/i.test(disparador) ? ['bludgeoning','slashing','piercing']
     : /daño elemental/i.test(disparador) ? ['acid','cold','fire','lightning','thunder'] : [];
