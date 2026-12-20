@@ -1,3 +1,6 @@
+## 3.92.104 — 2026-12-20
+
+- Actualización automática de Ecos desde main (99c1f06): fix(uzumaki): exigir hito al aprender Cadenas Adamantinas. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.103 — 2026-12-20
 
 - Actualización automática de Ecos desde main (c72e5ad): feat(uzumaki): integrar Vitalidad de la Espiral. Consulta los commits incluidos para el detalle de los cambios.
