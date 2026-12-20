@@ -122,3 +122,14 @@ El catálogo alcanza **105 dotes originales/adaptadas de Ecos** en la etapa 30. 
 La dote no extingue por sí sola un incendio, necesita medios apropiados y no afecta a llamas mágicas ni a tiradas de ataque, daño o salvación. Es una herramienta de adjudicación narrativa, no una acción de combate automatizada.
 
 El catálogo alcanza **106 dotes originales/adaptadas de Ecos** en la etapa 31.
+### Etapa 32 · equipo, engaño arcano y etiqueta nobiliaria
+
+| Dote D&D de Ecos | Inspiración revisada | Nivel D&D | Identidad |
+|---|---|---:|---|
+| **Auxiliar de armaduras** | Armor Assist | 1 | Con Atletismo competente, reduce a la mitad el tiempo normal para ponerse una armadura tras superar Fuerza (Atletismo) CD 12. Puede ayudar a una criatura voluntaria durante el proceso. |
+| **Charlatán arcano** | Charlatan | 1 | Al activar un objeto mágico que produce un conjuro, puede hacer que los observadores atribuyan el efecto a su propia actuación mediante Engaño contra Perspicacia pasiva. |
+| **Etiqueta cortesana** | Courtly Graces | 1 | Ventaja en Historia para reconocer heráldica, linajes, títulos y protocolo nobiliario; permite desenvolverse con etiqueta formal sin otorgar rango ni acceso. |
+
+Las tres dotes se integran como opciones de habilidad. Sus requisitos son competencias D&D comprobables (Atletismo, Engaño e Historia). Sus límites impiden que la ayuda con armaduras se convierta en una acción de combate, que Charlatán arcano conceda lanzamiento de conjuros o que Etiqueta cortesana otorgue autoridad o privilegios sociales automáticos.
+
+El catálogo alcanza **109 dotes originales/adaptadas de Ecos** en la etapa 32.

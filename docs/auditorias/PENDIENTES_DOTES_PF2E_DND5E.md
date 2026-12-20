@@ -333,3 +333,12 @@ La fuente de investigación continúa en revisión individual. Esta etapa no cer
 - Se conservan las desventajas al atacar y en salvaciones de Destreza, así como la ventaja de los ataques contra la criatura mientras permanece apretujada. No se concede tamaño reducido, paso por aberturas menores ni velocidades especiales.
 - No se importan los 5 pies por ronda ni los grados de éxito de la fuente. El Item es una dote pasiva D&D original y el selector comprueba competencia, categoría y nivel.
 - La etapa no certifica las 6.469 dotes fuente; continúa la revisión individual y se mantienen pendientes las ideas sin equivalencia fiel.
+## Actualización de cobertura · etapa 32
+
+El catálogo jugable de D&D alcanza **109 dotes originales y adaptadas** (versión interna 32). Se incorporan tres opciones investigadas individualmente:
+
+- **Auxiliar de armaduras** (Armor Assist): reducción a la mitad del tiempo normal para ponerse una armadura tras una prueba de Fuerza (Atletismo) CD 12; puede ayudar a una criatura voluntaria. No acelera la retirada ni funciona en combate.
+- **Charlatán arcano** (Charlatan): una prueba de Carisma (Engaño) permite que un observador atribuya al personaje el efecto de un conjuro producido por un objeto mágico. No oculta el objeto ni altera el funcionamiento de la magia.
+- **Etiqueta cortesana** (Courtly Graces): ventaja en Historia para reconocer heráldica, linajes y protocolo nobiliario; no concede títulos, acceso ni autoridad.
+
+Los tres diseños tienen requisitos D&D estructurados y pruebas de selector. Los IDs de sus entradas fuente se marcan como ya adaptados para que no aparezcan duplicadas. La auditoría individual de los 6.469 feats de investigación sigue en curso; las etapas anteriores se detallan en FEATS_DND5E_ORIGINALES.md.

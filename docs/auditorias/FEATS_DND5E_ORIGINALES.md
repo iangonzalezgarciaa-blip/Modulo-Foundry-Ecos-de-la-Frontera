@@ -488,3 +488,23 @@ El catálogo alcanza **106 dotes originales y adaptadas D&D 5e**. Se incorpora *
 - **Límites:** requiere medios adecuados; no apaga automáticamente un incendio, no afecta llamas mágicas y no modifica ataques, daño ni salvaciones contra el fuego.
 
 Es distinta de **Fogonero de campaña**: esa dote facilita encender o mantener fuegos de campamento, mientras que Sofocar llamas ayuda a controlarlos o extinguirlos. No requiere automatización nueva.
+## Etapa 32 · equipo, engaño arcano y etiqueta nobiliaria
+
+El catálogo alcanza **109 dotes originales y adaptadas D&D 5e**. Esta etapa añade tres dotes de habilidad de nivel 1, redactadas desde cero y con límites específicos de D&D:
+
+### Auxiliar de armaduras
+- **Requisito:** competencia en Atletismo.
+- **Beneficio:** una prueba de Fuerza (Atletismo) CD 12 durante la colocación de una armadura reduce a la mitad el tiempo normal. También permite ayudar a una criatura voluntaria, dedicando el proceso a colocarle la armadura y superando la misma prueba.
+- **Límites:** se aplica a una armadura por intento; no funciona en combate, no reduce el tiempo para quitarla, no modifica CA ni concede competencia con armaduras. La regla usa los tiempos de colocación de D&D 5e y no importa acciones de PF2e.
+
+### Charlatán arcano
+- **Requisito:** competencia en Engaño.
+- **Beneficio:** al activar un objeto mágico que produce el efecto de un conjuro, realiza Carisma (Engaño) contra la Sabiduría (Perspicacia) pasiva de cada observador. Quien no supere la prueba puede atribuirte la ejecución aparente del conjuro.
+- **Límites:** no oculta el objeto ni su activación visible o audible, no concede lanzamiento de conjuros, no altera sus componentes, alcance, duración, concentración o requisitos y no engaña automáticamente a quien conoce el objeto o su funcionamiento.
+
+### Etiqueta cortesana
+- **Requisito:** competencia en Historia.
+- **Beneficio:** ventaja en Inteligencia (Historia) para reconocer casas nobles, heráldica, linajes, títulos, precedencias y protocolos de corte. Permite desenvolverse con el trato formal adecuado al interactuar con la nobleza.
+- **Límites:** no concede títulos, identidades, invitaciones, autoridad, acceso, aliados ni mejoras automáticas de actitud; tampoco revela secretos familiares o políticos.
+
+Las tres opciones se ofrecen en la familia de habilidad y se verifican por competencia y nivel. No requieren botones ni cambios de combate: sus efectos se resuelven con las pruebas y adjudicaciones normales de D&D. La etapa no declara cerrada la revisión individual del inventario fuente de 6.469 feats PF2e.

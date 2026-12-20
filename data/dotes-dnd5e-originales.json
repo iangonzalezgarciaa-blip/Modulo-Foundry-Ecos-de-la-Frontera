@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 31,
+  "version": 32,
   "sistema": "dnd5e",
   "titulo": "Dotes originales D&D 5e y adaptaciones PF2e aprobadas",
-  "etapa": 31,
+  "etapa": 32,
   "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego. La etapa 25 incorpora cinco adaptaciones nuevas de conceptos PF2e, reescritas como reglas D&D 5e y niveladas en el catálogo compartido. La etapa 26 añade cinco adaptaciones de rango avanzado (niveles D&D 8, 12 y 16), manteniendo sus prerrequisitos de característica, competencia, dotes previas e idiomas. La etapa 27 incorpora dos adaptaciones de utilidad narrativa de PF2e, reescritas con requisitos y límites propios de D&D 5e: Un hogar en cada puerto y Guía divina. La etapa 28 incorpora Entrenamiento fonético, una adaptación lingüística limitada a imitar y transcribir sonidos sin comprender el idioma. La etapa 29 añade Lengua de señas y Desactivación cautelosa, adaptaciones limitadas a comunicación visual y defensa ante trampas no mágicas.",
   "dotes": [
     {
@@ -6882,6 +6882,205 @@
       "requirements": "Competencia en Naturaleza o Supervivencia.",
       "source": {
         "custom": "Ecos de la Frontera · dote original D&D 5e"
+      }
+    },
+    {
+      "id": "auxiliar-de-armaduras",
+      "nombre": "Auxiliar de armaduras",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ath",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "prerrequisitosDotes": [],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "reduccion-tiempo-colocacion-armadura",
+        "prueba": "Fuerza (Atletismo)",
+        "cd": 12,
+        "beneficio": "reduce a la mitad el tiempo normal para ponerse una armadura",
+        "permiteAyudarA": "una criatura voluntaria",
+        "limites": [
+          "una armadura por intento",
+          "no reduce el tiempo de retirada",
+          "no altera clase de armadura ni competencia",
+          "no funciona como acción de combate ni permite usar armaduras inadecuadas"
+        ]
+      },
+      "requisitosTexto": "Competencia en Atletismo.",
+      "descripcion": "<p>Has aprendido a ajustar correas, cierres y piezas de protección para colocar una armadura con mayor rapidez. Cuando te pones una armadura adecuada para ti, puedes realizar una prueba de Fuerza (Atletismo) CD 12 durante el proceso. Si tienes éxito, reduces a la mitad el tiempo normal necesario para ponértela.</p><p>También puedes ayudar a una criatura voluntaria a ponerse su armadura: debes dedicar el proceso a trabajar con ella y superar la misma prueba; si tienes éxito, su tiempo de colocación se reduce a la mitad.</p><p>Cada intento se aplica a una única armadura y requiere disponer del tiempo necesario para colocársela. Esta dote no funciona en combate, no reduce el tiempo para quitarse una armadura, no modifica la CA ni concede competencia con armaduras para las que no estés cualificado.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000107",
+        "name": "Auxiliar de armaduras",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a ajustar correas, cierres y piezas de protección para colocar una armadura con mayor rapidez. Cuando te pones una armadura adecuada para ti, puedes realizar una prueba de Fuerza (Atletismo) CD 12 durante el proceso. Si tienes éxito, reduces a la mitad el tiempo normal necesario para ponértela.</p><p>También puedes ayudar a una criatura voluntaria a ponerse su armadura: debes dedicar el proceso a trabajar con ella y superar la misma prueba; si tienes éxito, su tiempo de colocación se reduce a la mitad.</p><p>Cada intento se aplica a una única armadura y requiere disponer del tiempo necesario para colocársela. Esta dote no funciona en combate, no reduce el tiempo para quitarse una armadura, no modifica la CA ni concede competencia con armaduras para las que no estés cualificado.</p>"
+          },
+          "requirements": "Competencia en Atletismo.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "auxiliar-de-armaduras",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "charlatan-arcano",
+      "nombre": "Charlatán arcano",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "dec",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "prerrequisitosDotes": [],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "simular-lanzamiento-con-objeto-magico",
+        "prueba": "Carisma (Engaño)",
+        "defensa": "Sabiduría (Perspicacia) pasiva de cada observador",
+        "disparador": "activas un objeto mágico que produce el efecto de un conjuro",
+        "beneficio": "un observador puede atribuirte la ejecución aparente del conjuro",
+        "limites": [
+          "no oculta el objeto mágico ni la activación que sea visible",
+          "no concede capacidad para lanzar o aprender conjuros",
+          "no cambia componentes, alcance, duración, concentración ni requisitos del objeto",
+          "no altera el efecto mágico ni engaña automáticamente a quien conoce el objeto o su funcionamiento"
+        ]
+      },
+      "requisitosTexto": "Competencia en Engaño.",
+      "descripcion": "<p>Has estudiado los gestos y las palabras de los lanzadores de conjuros y sabes presentarlos como parte de tu propia actuación. Cuando activas un objeto mágico para producir el efecto de un conjuro, puedes realizar una prueba de Carisma (Engaño). Compara el resultado con la Sabiduría (Perspicacia) pasiva de cada observador que pueda percibir la activación. Si tu resultado la iguala o supera, ese observador puede creer que ejecutaste personalmente el conjuro en lugar de atribuir el efecto al objeto.</p><p>La actuación no oculta el objeto mágico, las palabras, los gestos ni la activación que sean claramente visibles o audibles. Tampoco te concede capacidad para lanzar o aprender conjuros, ni modifica los componentes, el alcance, la duración, la concentración, los requisitos del objeto o el efecto mágico. Una criatura que conozca el objeto o haya identificado su funcionamiento puede reconocer la fuente real.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000108",
+        "name": "Charlatán arcano",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has estudiado los gestos y las palabras de los lanzadores de conjuros y sabes presentarlos como parte de tu propia actuación. Cuando activas un objeto mágico para producir el efecto de un conjuro, puedes realizar una prueba de Carisma (Engaño). Compara el resultado con la Sabiduría (Perspicacia) pasiva de cada observador que pueda percibir la activación. Si tu resultado la iguala o supera, ese observador puede creer que ejecutaste personalmente el conjuro en lugar de atribuir el efecto al objeto.</p><p>La actuación no oculta el objeto mágico, las palabras, los gestos ni la activación que sean claramente visibles o audibles. Tampoco te concede capacidad para lanzar o aprender conjuros, ni modifica los componentes, el alcance, la duración, la concentración, los requisitos del objeto o el efecto mágico. Una criatura que conozca el objeto o haya identificado su funcionamiento puede reconocer la fuente real.</p>"
+          },
+          "requirements": "Competencia en Engaño.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "charlatan-arcano",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "etiqueta-cortesana",
+      "nombre": "Etiqueta cortesana",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "his",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "prerrequisitosDotes": [],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "conocimiento-protocolo-nobiliario",
+        "prueba": "Inteligencia (Historia)",
+        "beneficio": "ventaja para reconocer casas nobles, heráldica, linajes, títulos y protocolos de corte",
+        "limites": [
+          "no concede identidad o título nobiliario",
+          "no proporciona invitaciones, autoridad, acceso ni aliados",
+          "no mejora automáticamente la actitud de un interlocutor",
+          "no revela secretos familiares o políticos"
+        ]
+      },
+      "requisitosTexto": "Competencia en Historia.",
+      "descripcion": "<p>Has estudiado las costumbres de las casas nobles y sabes interpretar sus títulos, escudos y ceremonias. Tienes ventaja en las pruebas de Inteligencia (Historia) para reconocer casas nobles, heráldica, linajes, títulos, precedencias y protocolos de corte.</p><p>Cuando tratas con la nobleza, puedes adoptar el trato formal propio de un invitado o asistente familiarizado con esas costumbres. Esta dote no te concede un título, una identidad noble, una invitación, autoridad ni acceso; tampoco mejora automáticamente la disposición de quienes te reciben ni revela secretos familiares o políticos.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000109",
+        "name": "Etiqueta cortesana",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has estudiado las costumbres de las casas nobles y sabes interpretar sus títulos, escudos y ceremonias. Tienes ventaja en las pruebas de Inteligencia (Historia) para reconocer casas nobles, heráldica, linajes, títulos, precedencias y protocolos de corte.</p><p>Cuando tratas con la nobleza, puedes adoptar el trato formal propio de un invitado o asistente familiarizado con esas costumbres. Esta dote no te concede un título, una identidad noble, una invitación, autoridad ni acceso; tampoco mejora automáticamente la disposición de quienes te reciben ni revela secretos familiares o políticos.</p>"
+          },
+          "requirements": "Competencia en Historia.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "etiqueta-cortesana",
+              "version": 1
+            }
+          }
+        }
       }
     }
   ]

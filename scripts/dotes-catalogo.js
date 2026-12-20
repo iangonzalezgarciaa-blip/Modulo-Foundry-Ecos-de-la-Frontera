@@ -42,7 +42,10 @@ const PF2E_CUBIERTOS_POR_DND = Object.freeze({
   "RLBYJiGMVkaGL5w9": ["Desactivación cautelosa"],
   "aJUXbe9HJVvv0Mxa": ["Control de la respiración"],
   "iOY6YfGBaOvMNAor": ["Combate subacuático"],
-  "TZDQM59QbGDLheEM": ["Sofocar llamas"]
+  "TZDQM59QbGDLheEM": ["Sofocar llamas"],
+  "Lc4dJZivRwU3QEmT": ["Auxiliar de armaduras"],
+  "lQs2i9L09MQiZSPC": ["Charlatán arcano"],
+  "JtjnFsOToBLnSRO9": ["Etiqueta cortesana"]
 });
 const PF2E_CUBIERTOS_POR_NOMBRE = new Set(["plant empathy", "empatia vegetal"]);
 
