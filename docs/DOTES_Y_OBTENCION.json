@@ -266,18 +266,15 @@
     },
     {
       "id": "sustitucion-refleja",
-      "nombre": "Sustitución refleja",
+      "nombre": "Sustitución instintiva",
       "trazos": 2,
       "requisitos": {
-        "nivel": 1,
-        "ramas": {},
-        "dotes": [],
+        "nivel": 5,
         "tecnicas": [
           "forma-sustitucion"
-        ],
-        "dm": false
+        ]
       },
-      "automatizacion": "Automática: el módulo la aplica sola en tu hoja, en tus tiradas o al usar tus técnicas; no tienes que hacer nada."
+      "automatizacion": "Beneficio aplicado automáticamente al cálculo de margen y coste de Sustitución."
     },
     {
       "id": "golpe-verbe",
@@ -1383,48 +1380,48 @@
     },
     {
       "id": "sustitucion-amplia",
-      "nombre": "Sustitución amplia",
+      "nombre": "Sustitución perfeccionada",
       "trazos": 3,
       "requisitos": {
-        "nivel": 5,
-        "ramas": {},
-        "dotes": [],
+        "nivel": 9,
         "tecnicas": [
           "forma-sustitucion"
         ],
-        "dm": false
+        "dotes": [
+          "sustitucion-refleja"
+        ]
       },
-      "automatizacion": "Automática: el módulo la aplica sola en tu hoja, en tus tiradas o al usar tus técnicas; no tienes que hacer nada."
+      "automatizacion": "Beneficio aplicado automáticamente al cálculo de margen y coste de Sustitución."
     },
     {
       "id": "sustitucion-lejana",
-      "nombre": "Sustitución lejana",
-      "trazos": 2,
+      "nombre": "Sustitución maestra",
+      "trazos": 4,
       "requisitos": {
-        "nivel": 1,
-        "ramas": {},
-        "dotes": [],
+        "nivel": 13,
         "tecnicas": [
           "forma-sustitucion"
         ],
-        "dm": false
+        "dotes": [
+          "sustitucion-amplia"
+        ]
       },
-      "automatizacion": "Automática: el módulo la aplica sola en tu hoja, en tus tiradas o al usar tus técnicas; no tienes que hacer nada."
+      "automatizacion": "Beneficio aplicado automáticamente al cálculo de margen y coste de Sustitución."
     },
     {
       "id": "sustitucion-trampa",
-      "nombre": "Sustitución con trampa",
-      "trazos": 3,
+      "nombre": "Sustitución excepcional",
+      "trazos": 5,
       "requisitos": {
-        "nivel": 5,
-        "ramas": {},
-        "dotes": [],
+        "nivel": 17,
         "tecnicas": [
           "forma-sustitucion"
         ],
-        "dm": false
+        "dotes": [
+          "sustitucion-lejana"
+        ]
       },
-      "automatizacion": "Automática: el módulo la aplica sola en tu hoja, en tus tiradas o al usar tus técnicas; no tienes que hacer nada."
+      "automatizacion": "Beneficio aplicado automáticamente al cálculo de margen y coste de Sustitución."
     },
     {
       "id": "guardia-alta",
