@@ -19,7 +19,7 @@ test('cada animal enseña un Modo Sabio propio y una técnica de firma exclusiva
   assert.equal(ANIMALES_PACTO.length,40);
   assert.equal(TECNICAS_PACTO_ANIMAL.length,80 + TECNICAS_PACTO_GENERAL.length);
   const ids=new Set(TECNICAS_PACTO_ANIMAL.map(t=>t.id));
-  assert.equal(ids.size,80);
+  assert.equal(ids.size,80 + TECNICAS_PACTO_GENERAL.length);
   for(const a of ANIMALES_PACTO){
     assert.ok(ids.has(a.modoTecnicaId),a.id);
     assert.ok(ids.has(a.tecnicaId),a.id);
