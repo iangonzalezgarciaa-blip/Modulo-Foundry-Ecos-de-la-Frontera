@@ -66,9 +66,9 @@ const kit = () => ({
 
 test("la etapa 24 conserva los treinta feats de la etapa 3 y suma 88 dotes originales D&D", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 24);
-  assert.equal(catalog.etapa, 24);
-  assert.equal(catalog.dotes.length, 88);
+  assert.equal(catalog.version, 26);
+  assert.equal(catalog.etapa, 26);
+  assert.equal(catalog.dotes.length, 98);
   assert.equal(idsEtapa3.length, 30);
   assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, 88);
   for (const id of idsEtapa3) {
