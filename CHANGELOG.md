@@ -1,5 +1,6 @@
 ## 3.92.96 — 2026-12-20
 
+- Auditoría estructural aprobada para el traslado de Sustitución a Velo y la progresión de sus cuatro dotes.
 - Actualización automática de Ecos desde main (10b0c22): feat(verbe): rediseñar Sustitución como evasión ilusoria. Consulta los commits incluidos para el detalle de los cambios.
 - Sustitución funciona como reacción de Velo: deja una copia ilusoria temporal y mueve al personaje a una casilla adyacente libre; ya no requiere señuelos ni intercambio físico.
 - El margen de impacto determina la elegibilidad (máximo base 4; 6/8/10 con sus dotes). El coste suma 2 Verbe base, recargo por margen y 2 por cada grado del ataque por encima del defensor, con descuentos de maestría.
