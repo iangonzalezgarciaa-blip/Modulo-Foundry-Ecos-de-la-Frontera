@@ -23,9 +23,9 @@ function actorBase({ nature = 0, survival = 0 } = {}) {
 }
 
 test("la etapa 31 añade Sofocar llamas y conserva el catálogo coherente", () => {
-  assert.equal(catalog.version, 31);
-  assert.equal(catalog.etapa, 31);
-  assert.equal(catalog.dotes.length, 106);
+  assert.equal(catalog.version, 32);
+  assert.equal(catalog.etapa, 32);
+  assert.equal(catalog.dotes.length, 109);
   assert.ok(feat);
   assert.equal(feat.nivel, 1);
   assert.equal(feat.categoria, "skill");

@@ -23,10 +23,10 @@ function actorBase({ athletics = 1, constitution = 13 } = {}) {
   };
 }
 
-test("la etapa 30 conserva sus dos dotes y el catálogo actual contiene 106 entradas", () => {
-  assert.equal(catalog.version, 31);
-  assert.equal(catalog.etapa, 31);
-  assert.equal(catalog.dotes.length, 106);
+test("la etapa 30 conserva sus dos dotes y el catálogo actual contiene 109 entradas", () => {
+  assert.equal(catalog.version, 32);
+  assert.equal(catalog.etapa, 32);
+  assert.equal(catalog.dotes.length, 109);
   assert.ok(respiracion);
   assert.ok(subacuatico);
   assert.equal(respiracion.item.system.description.value, respiracion.descripcion);
