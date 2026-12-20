@@ -5,6 +5,8 @@
 - PG, CA, ataque, daño, salvaciones, tamaño y movimiento se sincronizan al subir de nivel o al aprender/retirar adiestramientos. Las heridas se conservan y una bestia a 0 PG no revive al aumentar su máximo.
 - El token acompaña al invocador en su escena; se evita duplicarlo entre escenas. No se incorpora como combatiente: actúa una vez por ronda y solo durante el turno del invocador.
 
+- El token usa `actorLink` y apunta al mismo Actor PNJ persistente; no se crea una copia de imagen ni un segundo actor al alternar escenas.
+
 ## 3.92.96 — 2026-12-20
 
 - Auditoría estructural aprobada para el traslado de Sustitución a Velo y la progresión de sus cuatro dotes.
