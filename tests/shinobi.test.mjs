@@ -420,6 +420,9 @@ test('Vitalidad de la Espiral separa herencia complementaria, Hiden, Pulso y Cad
   assert.equal(asegurarHerenciaUzumaki(catalogo),true,'el registro es idempotente');
   assert.equal(catalogo.linajes.filter(x=>x.id==='uzumaki').length,1);
   assert.equal(catalogo.herencias.filter(x=>x.sangre==='uzumaki').length,1);
+  const heredada=catalogo.herencias.find(x=>x.sangre==='uzumaki');
+  assert.deepEqual(heredada.progresion.map(x=>[x.nivel,x.grado]),[[1,0],[7,4],[11,6],[18,9]],
+    'la función idempotente del registro debe exponer el mismo escalonado completo que el compilador');
 
   const linaje=D.linajes.find(x=>x.id==='uzumaki');
   const herencia=D.herencias.find(x=>x.sangre==='uzumaki');
@@ -431,9 +434,25 @@ test('Vitalidad de la Espiral separa herencia complementaria, Hiden, Pulso y Cad
   assert.equal(linaje.tipoHerencia,'complementaria');
   assert.equal(linaje.deidadAsociada,'maethra');
   assert.equal(herencia.tipo,'herencia complementaria de clan');
-  assert.equal(herencia.progresion[1].tecnica,'sangre-uzumaki-pulso-vital');
-  assert.equal(herencia.progresion[1].hito,'vitalidad-uzumaki-despertar');
-  assert.equal(herencia.progresion[2].hito,'cadenas-uzumaki-despertar');
+  assert.deepEqual(herencia.progresion.map(x=>[x.nivel,x.grado]),[[1,0],[7,4],[11,6],[18,9]]);
+  assert.deepEqual(herencia.progresion.map(x=>x.tecnica??null),[
+    null,'sello-clan-uzumaki-cadenas','sangre-uzumaki-pulso-vital','sello-clan-uzumaki-cadenas-sello'
+  ]);
+  assert.equal(herencia.progresion[1].hito,'cadenas-uzumaki-despertar');
+  assert.equal(herencia.progresion[1].via,'hiden');
+  assert.equal(herencia.progresion[1].acceso.tradicion,'uzumaki-fuinjutsu');
+  assert.equal(herencia.progresion[2].hito,'vitalidad-uzumaki-despertar');
+  assert.equal(herencia.progresion[2].via,'herencia');
+  assert.equal(herencia.progresion[3].hito,'cadenas-uzumaki-despertar');
+  assert.equal(herencia.progresion[3].via,'hiden');
+  for(const paso of herencia.progresion.slice(1)){
+    const tecnica=tec(paso.tecnica);
+    assert.ok(tecnica,paso.tecnica+' debe existir');
+    assert.equal(tecnica.g,paso.grado,'grado de progresión debe coincidir con el catálogo');
+    assert.equal(paso.acceso.herencia,'Vitalidad de la Espiral');
+    assert.equal(paso.acceso.hitoAprendizaje,paso.hito);
+    if(paso.via==='hiden')assert.equal(paso.acceso.tradicion,'uzumaki-fuinjutsu');
+  }
 
   const pulso=tec('sangre-uzumaki-pulso-vital');
   const cadenas=tec('sello-clan-uzumaki-cadenas');

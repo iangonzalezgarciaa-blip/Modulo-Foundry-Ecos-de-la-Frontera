@@ -406,13 +406,14 @@ function rangosPorGrado() {
 
 export const HERENCIAS_CLAN_COMPLEMENTARIAS = Object.freeze([
   {id:"uzumaki",nombre:"Vitalidad de la Espiral",clan:"Clan Uzumaki",tipo:"herencia complementaria seleccionable; no está clasificada como Kekkei Genkai formal",medio:"manga/anime",
-   facultades:"Fuerza vital extraordinaria, resistencia y longevidad. Desde nivel 11 puede aprenderse Pulso de la Espiral (2d8 PG propios, una vez por Descanso Largo) tras el hito vitalidad-uzumaki-despertar.",
+   facultades:"Fuerza vital extraordinaria, resistencia y longevidad. Desde nivel 7, si el DM confirma el despertar excepcional, puede aprenderse Cadenas de la Espiral; desde nivel 11 puede aprenderse Pulso de la Espiral (2d8 PG propios, una vez por Descanso Largo); y desde nivel 18, la Prisión de la Espiral Adamantina como dominio avanzado. Cada técnica exige su hito y enseñanza Hiden correspondiente; ninguna se concede gratis.",
    singularidades:"Las cadenas adamantinas son una manifestación excepcional, no común. Cadenas de la Espiral y Prisión Adamantina exigen hito individual cadenas-uzumaki-despertar y enseñanza Hiden. La mordida curativa es una capacidad particular de Karin y no se comparte.",
    separacion:"El linaje es mortal y complementario: Maethra actúa como patrona cultural, no antepasada divina. Las fórmulas de sellado son Hiden; Pulso no concede regeneración pasiva, curación a terceros ni PG máximos.",
    progresion:[
-     {nivel:1,nombre:"Fuerza vital heredada",detalle:"Rasgo de ficción; no concede PG máximos, inmunidad ni curación automática."},
-     {nivel:11,nombre:"Recuperación consciente",tecnica:"sangre-uzumaki-pulso-vital",hito:"vitalidad-uzumaki-despertar"},
-     {nivel:null,nombre:"Cadenas Adamantinas",tecnica:"sello-clan-uzumaki-cadenas",hito:"cadenas-uzumaki-despertar"}
+     {nivel:1,grado:0,nombre:"Fuerza vital heredada",tipo:"rasgo",via:"herencia",acceso:{herencia:"Vitalidad de la Espiral"},detalle:"Rasgo de ficción; no concede PG máximos, inmunidad ni curación automática."},
+     {nivel:7,grado:4,nombre:"Cadenas de la Espiral",tecnica:"sello-clan-uzumaki-cadenas",via:"hiden",hito:"cadenas-uzumaki-despertar",acceso:{herencia:"Vitalidad de la Espiral",tradicion:"uzumaki-fuinjutsu",hitoAprendizaje:"cadenas-uzumaki-despertar"},detalle:"Manifestación excepcional: exige ascendencia, enseñanza de fūinjutsu y despertar individual concedido por el DM."},
+     {nivel:11,grado:6,nombre:"Recuperación consciente",tecnica:"sangre-uzumaki-pulso-vital",via:"herencia",hito:"vitalidad-uzumaki-despertar",acceso:{herencia:"Vitalidad de la Espiral",hitoAprendizaje:"vitalidad-uzumaki-despertar"},detalle:"Autocuración propia; se aprende aparte, no se concede gratis por elegir el linaje."},
+     {nivel:18,grado:9,nombre:"Prisión de la Espiral Adamantina",tecnica:"sello-clan-uzumaki-cadenas-sello",via:"hiden",hito:"cadenas-uzumaki-despertar",acceso:{herencia:"Vitalidad de la Espiral",tradicion:"uzumaki-fuinjutsu",hitoAprendizaje:"cadenas-uzumaki-despertar"},detalle:"Dominio avanzado de las Cadenas; conserva el hito de despertar y la tradición de sellado, sin ser una técnica automática."}
    ],
    estado:"herencia complementaria seleccionable por el DM; el Pulso y las Cadenas conservan hitos individuales"},
   {id:"fluyente",nombre:"Cuerpo fluyente",clan:"Clan Hōzuki",tipo:"herencia complementaria corporal y tradición Hiden; fuera del conteo formal de Genkai",medio:"manga/anime",

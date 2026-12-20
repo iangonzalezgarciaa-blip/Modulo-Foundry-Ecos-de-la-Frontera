@@ -1,3 +1,9 @@
+## 3.92.108 — 2026-12-20
+
+- Completa Vitalidad Uzumaki con cuatro escalones: rasgo inicial, Cadenas (nivel 7/grado 4), Pulso (nivel 11/grado 6) y Prisión (nivel 18/grado 9).
+- Cadenas y Prisión permanecen como enseñanzas Hiden; ambas exigen herencia, tradición `uzumaki-fuinjutsu` y el hito excepcional del DM.
+- Sincroniza el registro idempotente, la ficha de herencia, documentación y pruebas para evitar niveles nulos o divergencia entre el índice y el compilador.
+
 ## 3.92.107 — 2026-12-20
 
 - Los 15 árboles Hiden incorporan progresión ordenada por nivel mínimo, derivada del grado real de cada técnica y copiando sus requisitos efectivos.

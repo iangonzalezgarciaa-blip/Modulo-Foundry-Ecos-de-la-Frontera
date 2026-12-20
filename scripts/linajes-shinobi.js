@@ -92,11 +92,12 @@ export function asegurarHerenciaUzumaki(catalogo) {
     nombre, sangre: "uzumaki", tipo: "herencia complementaria de clan",
     deidadAsociada: "maethra",
     rasgo: "Fuerza vital excepcional, longevidad, resistencia y recuperación gradual. Es una herencia mortal del clan; Maethra es patrona cultural en Nimerios, no antepasada divina.",
-    despertar: "El DM confirma la ascendencia. La vitalidad no aumenta automáticamente PG máximos, no concede regeneración pasiva, no cura a terceros y no entrega técnicas de fūinjutsu. El Pulso de la Espiral se aprende aparte, exige su hito. Las Cadenas Adamantinas son una manifestación individual separada, con su propio hito.",
+    despertar: "El DM confirma la ascendencia. La vitalidad no aumenta automáticamente PG máximos, no concede regeneración pasiva, no cura a terceros y no entrega técnicas de fūinjutsu. El Pulso se aprende desde nivel 11 y exige su hito individual. Las Cadenas se despiertan desde nivel 7 y la Prisión desde nivel 18, ambas con el hito excepcional y la tradición Hiden de sellado.",
     progresion: [
-      { nivel: 1, nombre: "Fuerza vital heredada", detalle: "Resistencia y longevidad como rasgos de ficción; no dan inmunidad, PG adicionales ni curación automática." },
-      { nivel: 11, nombre: "Recuperación consciente", tecnica: "sangre-uzumaki-pulso-vital", hito: "vitalidad-uzumaki-despertar", detalle: "Permite aprender la técnica de recuperación propia; no se concede gratis por elegir el linaje." },
-      { nivel: null, nombre: "Cadenas Adamantinas", tecnica: "sello-clan-uzumaki-cadenas", hito: "cadenas-uzumaki-despertar", detalle: "Despertar excepcional del DM; separado de la vitalidad común y de las fórmulas de sellado." }
+      { nivel: 1, grado: 0, nombre: "Fuerza vital heredada", tipo: "rasgo", via: "herencia", acceso: { herencia: nombre }, detalle: "Resistencia y longevidad como rasgos de ficción; no dan inmunidad, PG adicionales ni curación automática." },
+      { nivel: 7, grado: 4, nombre: "Cadenas de la Espiral", tecnica: "sello-clan-uzumaki-cadenas", via: "hiden", hito: "cadenas-uzumaki-despertar", acceso: { herencia: nombre, tradicion: "uzumaki-fuinjutsu", hitoAprendizaje: "cadenas-uzumaki-despertar" }, detalle: "Manifestación excepcional, con hito concedido por el DM y enseñanza Hiden de sellado." },
+      { nivel: 11, grado: 6, nombre: "Recuperación consciente", tecnica: "sangre-uzumaki-pulso-vital", via: "herencia", hito: "vitalidad-uzumaki-despertar", acceso: { herencia: nombre, hitoAprendizaje: "vitalidad-uzumaki-despertar" }, detalle: "Permite aprender la técnica de recuperación propia; no se concede gratis por elegir el linaje." },
+      { nivel: 18, grado: 9, nombre: "Prisión de la Espiral Adamantina", tecnica: "sello-clan-uzumaki-cadenas-sello", via: "hiden", hito: "cadenas-uzumaki-despertar", acceso: { herencia: nombre, tradicion: "uzumaki-fuinjutsu", hitoAprendizaje: "cadenas-uzumaki-despertar" }, detalle: "Dominio avanzado de las Cadenas; exige los mismos requisitos de despertar y tradición." }
     ],
     limites: "La mordida curativa de Karin no forma parte de esta herencia común. Las cadenas no se presumen en todos los Uzumaki. Las artes de sellado son Hiden enseñado."
   };
