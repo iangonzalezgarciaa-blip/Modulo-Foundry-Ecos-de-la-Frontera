@@ -57,7 +57,7 @@ test("Conocedor de sociedades secretas exige Arcanos y limita las sustituciones 
   assert.equal(secretos.regla.tipo, "infiltracion-sociedades-secretas");
   assert.equal(secretos.regla.sustituciones.length, 2);
   assert.match(secretos.descripcion, /Inteligencia \(Arcanos\) en lugar de Carisma \(Persuasión\)/i);
-  assert.match(secretos.descripcion, /solo cuando la impostura depende/i);
+  assert.match(secretos.descripcion, /la situación depende de reconocer sus signos/i);
   assert.match(secretos.descripcion, /no te concede membresía, acceso, credenciales/i);
 });
 

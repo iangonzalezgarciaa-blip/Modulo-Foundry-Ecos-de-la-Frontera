@@ -60,7 +60,7 @@ test("Especialidad artesana ofrece un beneficio limitado a fabricar objetos de u
   assert.match(feat.descripcion,/una especialidad de objetos/i);
   assert.match(feat.descripcion,/suma \+2 al resultado/i);
   assert.match(feat.descripcion,/no crea una prueba cuando las reglas de fabricación no la requieren/i);
-  assert.match(feat.descripcion,/no reduce el tiempo, el coste, las materias primas/i);
+  assert.match(feat.descripcion,/ni reduce el tiempo, el coste, las materias primas/i);
   assert.match(feat.descripcion,/no se aplica a reparar, tasar o identificar objetos/i);
   assert.match(feat.descripcion,/ni a fabricar objetos mágicos/i);
 });
