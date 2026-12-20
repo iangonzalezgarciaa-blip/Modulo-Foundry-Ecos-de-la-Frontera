@@ -227,6 +227,31 @@ test('el compañero se crea como NPC dnd5e, DM propietario y jugador con permiso
   assert.equal(data.items[0].system.activities['f0b3ca7a2e4d1c89'].activation.type,'action');
   assert.equal(data.items.some(i=>i.name==='Inventario del invocador'),false);
 });
+test('la ficha del ninken es NPC de clan y no se confunde con el compañero de Pacto',()=>{
+  const data=datosFichaCompanero({
+    animal:{id:'perro',nombre:'Akamaru',habitat:'Compañero de clan Inuzuka',santuario:'Konohagakure'},
+    perfil:perfilPrueba,invocadorUuid:'Actor.inuzuka',invocadorNombre:'Kiba',
+    propietarios:['jugador-inuzuka'],tipoVinculo:'ninken',vinculoId:'inuzuka'
+  });
+  const flag=data.flags['ecos-frontera'].pactoCompanero;
+  const tokenFlag=data.prototypeToken.flags['ecos-frontera'].pactoCompanero;
+  assert.equal(data.type,'npc');
+  assert.equal(data.name,'Ninken Inuzuka · Akamaru');
+  assert.equal(data.ownership.default,0,'el DM conserva el control de la ficha');
+  assert.equal(data.ownership['jugador-inuzuka'],2,'el jugador solo puede observarla');
+  assert.equal(data.prototypeToken.actorLink,true,'el token debe estar enlazado al Actor PNJ persistente');
+  assert.equal(flag.tipoVinculo,'ninken');
+  assert.equal(flag.vinculoId,'inuzuka');
+  assert.equal(flag.animalId,'perro');
+  assert.equal(flag.gestion,'dm');
+  assert.equal(flag.accionCompartida,true);
+  assert.equal(tokenFlag.tipoVinculo,'ninken');
+  assert.equal(tokenFlag.vinculoId,'inuzuka');
+  assert.match(data.system.details.biography.value,/Ninken Inuzuka/);
+  assert.match(data.system.details.biography.value,/una sola acción por ronda/i);
+  assert.match(data.system.details.biography.value,/no editar sus estadísticas/i);
+  assert.equal(data.flags['ecos-frontera'].noXP,true);
+});
 test('el crecimiento de PG conserva las heridas acumuladas del compañero',()=>{
   assert.equal(conservarHeridasCompanero(6,10,18),14);
   assert.equal(conservarHeridasCompanero(0,10,18),0);

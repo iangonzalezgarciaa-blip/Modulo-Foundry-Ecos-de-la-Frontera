@@ -1,3 +1,9 @@
+## 3.92.110 — 2026-12-20
+
+- Añade prueba de contrato del NPC ninken: tipo de vínculo y clan, token enlazado, propiedad DM, permiso Observer y economía de una acción compartida.
+- Documenta los cinco hitos de crecimiento, fórmulas de PG/CA/ataque/daño y los cuatro adiestramientos Inuzuka.
+- Actualiza la auditoría y el plan: automatización cubierta por CI; playtest en Foundry sigue pendiente.
+
 ## 3.92.109 — 2026-12-20
 
 - Actualización automática de Ecos desde main (7d40fd5): feat(inuzuka): definir crecimiento y entrenamiento del ninken. Consulta los commits incluidos para el detalle de los cambios.

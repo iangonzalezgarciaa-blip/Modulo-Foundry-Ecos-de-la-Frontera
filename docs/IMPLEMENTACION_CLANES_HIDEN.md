@@ -187,6 +187,41 @@ Los niveles mínimos se calculan a partir de la tabla general de grados, no de u
 
 El árbol `hozuki` contiene solo **Manguera de Presión** y **Manto de Agua Viva**, que exigen la tradición `hozukis-agua` además de la herencia complementaria. **Bala del dedo de agua**, **Cuerpo de la corriente viva** y **Doble del vapor aceitoso** permanecen en la progresión de Cuerpo fluyente y no se etiquetan como Hiden: su aprendizaje depende de la herencia, no de la tradición acuática.
 
+## Senda del Rastro y la Garra · Clan Inuzuka
+
+**Clasificación:** Hiden y entrenamiento de clan, no Kekkei Genkai. El ninken es un compañero de nacimiento ligado al Inuzuka; el DM lo registra una sola vez, le asigna nombre y crea una ficha NPC persistente. No se obtiene con el sorteo d100 de Pacto, no concede la rama Pacto ni habilita Modo Sabio.
+
+### Crecimiento del ninken
+
+El perfil se actualiza con el nivel del Inuzuka. Los cinco hitos de vínculo se alcanzan en los niveles 1, 5, 9, 13 y 17:
+
+| Nivel del Inuzuka | Hito | Competencia | PG base | CA base | Ataque base | Daño natural base |
+|---:|---|---:|---:|---:|---:|---|
+| 1–4 | Confianza | +2 | 5 + 4 × nivel + 2 × PB | 12 + PB | PB + 3 | 1d6 + PB |
+| 5–8 | Coordinación | +3 | misma fórmula | misma fórmula | misma fórmula | 1d8 + PB |
+| 9–12 | Resonancia | +4 | misma fórmula | misma fórmula | misma fórmula | 1d10 + PB |
+| 13–16 | Armonía | +5 | misma fórmula | misma fórmula | misma fórmula | 2d6 + PB |
+| 17–20 | Pacto de manada | +6 | misma fórmula | misma fórmula | misma fórmula | 2d8 + PB |
+
+La fórmula de PG base es (5 + 4 	imes nivel + 2 	imes PB). Las cifras se calculan automáticamente; no se vuelven a tirar al subir de nivel. Al sincronizar la ficha se conservan las heridas ya sufridas. El perfil no crea un segundo actor de jugador: la ficha NPC y su token pertenecen al DM; el Inuzuka dispone de permiso Observer.
+
+### Cuatro adiestramientos
+
+| Técnica | Efecto permanente |
+|---|---|
+| Adiestramiento ninken: vigor | Añade PG máximos iguales al nivel del Inuzuka. |
+| Adiestramiento ninken: guardia | +1 CA. |
+| Adiestramiento ninken: instinto | +1 ataque y +1 a salvaciones/CD del perfil. |
+| Adiestramiento ninken: fuerza | +1d4 al daño del ataque natural básico. |
+
+Cada adiestramiento se aprende por separado. Su bonificación no se acumula consigo misma por repetir el entrenamiento y desaparece si la técnica se retira.
+
+### Economía de acciones y técnicas conjuntas
+
+El ninken comparte la iniciativa del Inuzuka y dispone de **una sola acción por ronda**. Gatsūga, Sōtōrō y Garōga consumen ese mismo presupuesto compartido: no conceden acciones adicionales, reacciones propias, multiataque ni turno independiente. La ficha no da experiencia ni botín por sí misma.
+
+**Validación pendiente de mesa:** la progresión, el control de acceso, el constructor NPC y la economía de acciones tienen pruebas automatizadas. Falta que el DM pruebe en una escena real el registro, sincronización, conservación de heridas, permisos y colocación del token en Foundry.
+
 ## No se convierten en un árbol de clan
 
 - Hatake, Hōki, Karatachi, Shimura, Yotsuki, Izuno, Yoimura, Kagetsu, Wagarashi y Wasabi: familia identificada, pero no una facultad de clan confirmada.

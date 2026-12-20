@@ -419,4 +419,5 @@ Estas tareas quedan en cola y **no forman parte de la implementación actual de 
   - [x] Vitalidad Uzumaki: cuatro escalones (niveles 1, 7, 11 y 18), grados 4/6/9 para Cadenas, Pulso y Prisión; hitos separados y tradición Hiden sin concesiones automáticas.
   - [x] Cuerpo fluyente Hōzuki: seis escalones registrados, cinco técnicas enlazadas y distinción entre técnicas hereditarias y dos enseñanzas Hiden.
   - [x] Hiden Hyūga: seis escalones derivados del grado real; Puño Suave exige tradición e Ikkra (etapa 1 para Tenketsu y etapa 2 para las demás), sin duplicar el Byakugan ni migrar compras históricas.
+  - [x] Inuzuka: ninken único asignado por el DM, progresión automática en cinco hitos, cuatro adiestramientos, ficha NPC Observer y acción compartida; queda playtest manual en Foundry.
   - [ ] Decidir qué Shinjutsu se admitirán como facultades jugables y diseñar sus costes, recipientes y límites antes de activarlos.
