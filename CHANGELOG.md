@@ -1,5 +1,7 @@
 ## 3.92.97 — en preparación
 
+- El token de escena conserva el vínculo con el mismo Actor PNJ, de modo que abrir la ficha desde el panel y alternar escenas no crea una copia independiente.
+
 - Ficha PNJ persistente del compañero de Pacto creada por el DM, con Actor nativo, token enlazado y ataque natural.
 - El DM conserva edición; el invocador puede consultar. No copia inventario, Verbe ni recursos del personaje.
 - Sincroniza PG, CA, ataque, daño, salvaciones, tamaño y movimiento al subir de nivel o entrenar; conserva heridas y no revive a 0 PG.
