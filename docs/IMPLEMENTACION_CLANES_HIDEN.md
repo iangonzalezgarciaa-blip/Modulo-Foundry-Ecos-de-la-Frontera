@@ -1,6 +1,6 @@
 # Implementación de clanes, Hiden y facultades personales · Nimerios
 
-**Estado:** implementación de datos y técnicas en revisión. La PR no está fusionada.  
+**Estado:** PR #188 fusionada en `main`. Este seguimiento corrige enlaces Hiden y amplía el Compendio exclusivo del DM. La CI de esta rama debe confirmar los cambios; la prueba manual en Foundry v13 sigue pendiente.  
 **Fuente reproducible:** \`tools/shinobi/clanes.mjs\` + \`tools/expand-shinobi.mjs\`.  
 **Consulta en Foundry:** Diario del Verbe · Compendio solo DM.
 
@@ -12,6 +12,12 @@
 4. Las Genkai que ya están implementadas conservan sus IDs, progresión y patronazgo; el nuevo catálogo las referencia y no crea una segunda sangre.
 5. Las familias sin una capacidad propia documentada se registran para el DM, pero no reciben un árbol inventado.
 6. Ninguna técnica produce acciones, turnos, recursos, criaturas o equipo ilimitados. Las formaciones comparten la economía de acciones del usuario.
+
+## Compendio DM y relatos divinos
+
+El generador incorpora al Compendio del DM las **50 fichas de linaje y herencia que tienen relato divino**, con nombre de campaña, deidad, tipo de vínculo, referencia reservada y texto de lore. También muestra el motivo de patronazgo de las 52 familias registradas. La página de jugadores no incluye estos relatos ni las referencias canónicas.
+
+Los diez registros Hiden del inventario formal están enlazados a tradiciones del módulo: `sombra`, `mente`, `expansion`, `enjambre`, `colmillo`, `puño-suave`, `uzumaki-fuinjutsu` y `hozukis-agua`. Las cadenas Uzumaki y la Hidratación Hōzuki reutilizan la tradición de su árbol; no crean árboles ni sangres duplicados.
 
 ## Patronazgos de Nimerios
 
@@ -109,4 +115,6 @@ Los siguientes nombres de consulta pertenecen a Nimerios. Las referencias a los 
 
 ## Verificación pendiente
 
-Esta entrega modifica el generador de catálogos, el compendio DM y pruebas. El workflow debe ejecutar \`catalog:expand\`, pruebas unitarias, compatibilidad PF2e, chequeo, documentación, balance, vista previa, auditorías y empaquetado. La compilación y las pruebas automáticas no sustituyen una comprobación en Foundry v13 con dnd5e y Midi-QOL reales; esa prueba queda para el autor en mesa.
+PR #188 ya incorporó el catálogo de 52 clanes/familias, 15 árboles de aprendizaje, 58 técnicas nuevas de clan y 10 facultades personales. Este seguimiento actualiza cinco enlaces de tradición Hiden, incorpora el lore divino al Compendio DM y añade pruebas de integridad y privacidad.
+
+La rama debe completar `catalog:expand`, pruebas unitarias, compatibilidad PF2e, chequeo, documentación, balance, vista previa, auditorías y empaquetado. No se considera validada hasta que los workflows confirmen el cambio. La compilación y las pruebas automáticas no sustituyen una comprobación en Foundry v13 con dnd5e y Midi-QOL reales; esa prueba queda pendiente en una partida real.
