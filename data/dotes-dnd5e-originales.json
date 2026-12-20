@@ -7439,12 +7439,79 @@
       "clase": [],
       "ascendencia": [],
       "req": {
-        "pericias": [
-          {
-            "skill": "crafting",
-            "rango": 1
-          }
+        "herramientasAlternativas": [
+          [
+            {
+              "tool": "alchemist",
+              "rango": 1
+            },
+            {
+              "tool": "brewer",
+              "rango": 1
+            },
+            {
+              "tool": "calligrapher",
+              "rango": 1
+            },
+            {
+              "tool": "carpenter",
+              "rango": 1
+            },
+            {
+              "tool": "cartographer",
+              "rango": 1
+            },
+            {
+              "tool": "cobbler",
+              "rango": 1
+            },
+            {
+              "tool": "cook",
+              "rango": 1
+            },
+            {
+              "tool": "glassblower",
+              "rango": 1
+            },
+            {
+              "tool": "jeweler",
+              "rango": 1
+            },
+            {
+              "tool": "leatherworker",
+              "rango": 1
+            },
+            {
+              "tool": "mason",
+              "rango": 1
+            },
+            {
+              "tool": "painter",
+              "rango": 1
+            },
+            {
+              "tool": "potter",
+              "rango": 1
+            },
+            {
+              "tool": "smith",
+              "rango": 1
+            },
+            {
+              "tool": "tinker",
+              "rango": 1
+            },
+            {
+              "tool": "weaver",
+              "rango": 1
+            },
+            {
+              "tool": "woodcarver",
+              "rango": 1
+            }
+          ]
         ],
+        "pericias": [],
         "car": {},
         "otros": []
       },

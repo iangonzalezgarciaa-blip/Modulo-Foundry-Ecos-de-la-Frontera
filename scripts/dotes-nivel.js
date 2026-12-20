@@ -31,7 +31,26 @@ export const CLASE_ES = { barbarian: "Bárbaro", bard: "Bardo", paladin: "Palad�
 const NOMBRE_PERICIA = { acr: "Acrobacias", arc: "Arcanos", ath: "Atletismo", dec: "Engaño", per: "Persuasión", itm: "Intimidación", med: "Medicina",
   nat: "Naturaleza", prf: "Interpretación", rel: "Religión", his: "Historia", ste: "Sigilo", sur: "Supervivencia", slt: "Juego de manos",
   prc: "Percepción", ins: "Perspicacia", inv: "Investigación", ani: "Trato con animales", crafting: "herramientas de artesano" };
-const NOMBRE_HERRAMIENTA = { thief: "herramientas de ladrón" };
+const NOMBRE_HERRAMIENTA = {
+  thief: "herramientas de ladrón",
+  alchemist: "suministros de alquimista",
+  brewer: "suministros de cervecero",
+  calligrapher: "suministros de calígrafo",
+  carpenter: "herramientas de carpintero",
+  cartographer: "herramientas de cartógrafo",
+  cobbler: "herramientas de zapatero",
+  cook: "utensilios de cocinero",
+  glassblower: "herramientas de soplador de vidrio",
+  jeweler: "herramientas de joyero",
+  leatherworker: "herramientas de peletero",
+  mason: "herramientas de albañil",
+  painter: "suministros de pintor",
+  potter: "herramientas de alfarero",
+  smith: "herramientas de herrero",
+  tinker: "herramientas de hojalatero",
+  weaver: "herramientas de tejedor",
+  woodcarver: "herramientas de tallador de madera"
+};
 const CAR_ES = { str: "Fuerza", dex: "Destreza", con: "Constitución", int: "Inteligencia", wis: "Sabiduría", cha: "Carisma" };
 const ARTE = new Set(["alchemist", "brewer", "calligrapher", "carpenter", "cartographer", "cobbler", "cook", "glassblower", "jeweler",
   "leatherworker", "mason", "painter", "potter", "smith", "tinker", "weaver", "woodcarver"]);
@@ -187,6 +206,20 @@ export function revisarRequisitos(req = {}, ctx = {}) {
     const nombre = NOMBRE_HERRAMIENTA[id] ?? (id ? `herramientas de ${id}` : "herramienta sin identificar");
     if (!id || tiene < pide) faltan.push(`${pide === 2 ? "pericia" : "competencia"} con ${nombre}`);
     if (h?.rango >= 3) dudas.push(`El rango ${h.rango === 3 ? "maestro" : "legendario"} de PF2e se adapta a Pericia de D&D; confirma esta equivalencia.`);
+  }
+  for (const alternativa of req.herramientasAlternativas ?? []) {
+    const opciones = Array.isArray(alternativa) ? alternativa : [];
+    const cumple = opciones.some(h => {
+      const id = String(h?.tool ?? "").trim();
+      const tiene = Number(ctx.herramientas?.[id] ?? 0) || 0;
+      return Boolean(id) && tiene >= (h?.rango >= 2 ? 2 : 1);
+    });
+    if (!cumple) {
+      const nombres = opciones
+        .map(h => NOMBRE_HERRAMIENTA[String(h?.tool ?? "").trim()] ?? h?.tool)
+        .filter(Boolean);
+      faltan.push("competencia con al menos una herramienta de artesano" + (nombres.length ? ": " + nombres.join(", ") : ""));
+    }
   }
   for (const objeto of req.objetos ?? []) {
     const id = String(objeto?.id ?? "").trim();
