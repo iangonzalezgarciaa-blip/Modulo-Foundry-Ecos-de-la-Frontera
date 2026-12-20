@@ -19,7 +19,7 @@ export function construirShinobi(s,D) {
   const p={number:dados[0],denomination:dados[1],bonus:'',types:[s.dano??'force'],custom:{enabled:false,formula:''},scaling:{mode:s.escalado===0?'':'whole',number:s.escalado??1,formula:''}};
   if(s.tipo==='attack')Object.assign(act,{type:'attack',attack:{ability:'',bonus:'',critical:{threshold:null},flat:false,type:{value:(s.alcance??1.5)<=3?'melee':'ranged',classification:s.arma||rama.usa==='fisica'?'weapon':'spell'}},damage:{critical:{bonus:''},includeBase:false,parts:[p]}});
   else if(s.tipo==='heal')Object.assign(act,{type:'heal',healing:{...p,types:['healing']}});
-  else if(s.tipo==='save'||s.tipo==='control')Object.assign(act,{type:'save',save:{ability:[s.salv??'wis'],dc:{calculation:'spellcasting',formula:''}},damage:{onSave:s.mitad?'half':'none',parts:s.tipo==='save'?[p]:[]}});
+  else if(s.tipo==='save'||s.tipo==='control')Object.assign(act,{type:'save',save:{ability:[s.salv??'wis'],dc:{calculation:'spellcasting',formula:''}},damage:{onSave:s.sinDano?'none':s.mitad?'half':'none',parts:s.tipo==='save'&&!s.sinDano?[p]:[]}});
   else if(s.tipo==='damage')Object.assign(act,{type:'damage',damage:{critical:{allow:false},parts:[p]}});
   else Object.assign(act,{type:'utility',roll:{formula:'',name:'',prompt:false,visible:false}});
   const efectos=[];
@@ -42,7 +42,7 @@ export function construirShinobi(s,D) {
   if (['totsuka','yata'].includes(s.acceso?.artefacto)) s.acceso.modo='susanoo';
   const sec=s.rama==='forma'?(s.nat?(D.combos[s.nat]?'combo':s.nat):'pura'):s.rama;
   const req=s.previa?(D.tecnicas.find(t=>t.id===s.previa)?.n??s.previa):null;
-  const meta={id:s.id,rama:s.rama,sec,g,nat:s.nat??null,rara:!!s.rara,req,incl:!!s.incl,grupo:null,sube:['attack','save','damage','heal'].includes(s.tipo)&&s.escalado!==0?`+${s.escalado??1}d${dados[1]}`:null,veces:1,usa:rama.usa,
+  const meta={id:s.id,rama:s.rama,sec,g,nat:s.nat??null,rara:!!s.rara,req,incl:!!s.incl,grupo:null,sube:['attack','save','damage','heal'].includes(s.tipo)&&s.escalado!==0&&!s.sinDano?`+${s.escalado??1}d${dados[1]}`:null,veces:1,usa:rama.usa,
     shinobi:true,acceso:s.acceso??{},...(s.rama==='mirada'&&s.id.endsWith('-abrir')?{abrirOjo:true}:{}),...(divisor>1?{divisorDados:divisor}:{}),...(s.desgasteOjo?{desgasteOjo:s.desgasteOjo}:{}),...(s.sacrificarOjo?{sacrificarOjo:s.sacrificarOjo}:{}),...(s.ritual||s.tipo==='ritual'?{ritual:true}:{}),...(s.familiaUso?{familiaUso:s.familiaUso}:{}),
     ...(s.dividirVerbe?{dividirVerbe:true,copias:s.cantidad??1}:{}),...(s.liberarReserva?{liberarReserva:true}:{}),...(s.prestamo?{prestamo:true}:{}),
     ...(s.costoPG?{costoPG:s.costoPG}:{}),...(s.curacionCasa?{curacionCasa:s.curacionCasa}:{}),...(s.cargaAbsorbida?{cargaAbsorbida:s.cargaAbsorbida}:{}),...(s.consumirCarga?{consumirCarga:s.consumirCarga}:{}),...(s.soloDM?{soloDM:true}:{})};
@@ -53,6 +53,6 @@ export function construirShinobi(s,D) {
       uses:g>=6?{max:'1',spent:0,recovery:[{period:'lr',type:'recoverAll'}]}:{max:'',spent:0,recovery:[]},activities:{[act._id]:act},identifier:s.id,source:{custom:'El Verbe · Repertorio shinobi',book:'Estudio Naruto y Shippuden'}},flags:{'ecos-frontera':{verbe:meta}}};
   return {id:s.id,n:s.nombre,rama:s.rama,sec,g,t,alc:alcance?`${alcance} m`:'yo',dur:dur?`${conc?'C ':''}${dur} s`:'inst.',comp:s.gestos===false?'—':'G',nat:s.nat??null,area:s.area?`${s.formaArea??'esfera'} ${s.area} m`:null,
     tir:s.tipo==='attack'?'ataque':['save','control'].includes(s.tipo)?({str:'FUE',dex:'DES',con:'CON',int:'INT',wis:'SAB',cha:'CAR'})[s.salv??'wis']:null,
-    dmg:['attack','save','damage','heal'].includes(s.tipo)?`${dados[0]}d${dados[1]}`:null,mitad:!!s.mitad,sube:meta.sube,veces:1,rara:!!s.rara,req,incl:!!s.incl,grupo:null,trazos:Math.max(1,g)+(s.rara?1:0),costo:D.costo[g],
+    dmg:['attack','save','damage','heal'].includes(s.tipo)&&!s.sinDano?`${dados[0]}d${dados[1]}`:null,mitad:!!s.mitad,sube:meta.sube,veces:1,rara:!!s.rara,req,incl:!!s.incl,grupo:null,trazos:Math.max(1,g)+(s.rara?1:0),costo:D.costo[g],
     texto,uso:`${activacion} · ${alcance?alcance+' m':'yo'}`,item,alias:[s.origen,...(s.alias??[])],origen:{obra:s.anime?'anime':'manga/anime',nombre:s.origen,pagina:s.pagina},acceso:meta.acceso,previa:s.previa??null,soloDM:!!s.soloDM,automatizacion:manual};
 }
