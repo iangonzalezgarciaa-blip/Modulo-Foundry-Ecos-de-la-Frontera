@@ -1,7 +1,7 @@
 {
   "base": 401,
-  "total": 1119,
-  "nuevas": 541,
+  "total": 1136,
+  "nuevas": 558,
   "ramas": [
     {
       "id": "forma",
@@ -18,14 +18,14 @@
     {
       "id": "cuerpo",
       "nombre": "Cuerpo",
-      "total": 87,
-      "nuevas": 53
+      "total": 90,
+      "nuevas": 56
     },
     {
       "id": "mirada",
       "nombre": "Mirada",
-      "total": 70,
-      "nuevas": 43
+      "total": 75,
+      "nuevas": 48
     },
     {
       "id": "sello",
@@ -60,14 +60,14 @@
     {
       "id": "rastro",
       "nombre": "Rastro",
-      "total": 60,
-      "nuevas": 21
+      "total": 62,
+      "nuevas": 23
     },
     {
       "id": "sangre",
       "nombre": "Sangre",
-      "total": 104,
-      "nuevas": 74
+      "total": 111,
+      "nuevas": 81
     },
     {
       "id": "umbral",
@@ -630,7 +630,7 @@
     },
     {
       "id": "rastro-insecto-rastreador",
-      "referencia": "Rastreo por insectos",
+      "referencia": "Rastreo por feromonas",
       "pagina": 27,
       "rama": "rastro",
       "grado": 2
@@ -1469,11 +1469,46 @@
       "grado": 6
     },
     {
+      "id": "mirada-carmesi-transformacion",
+      "referencia": "Blood Transformation Technique",
+      "pagina": 25,
+      "rama": "mirada",
+      "grado": 4
+    },
+    {
+      "id": "mirada-carmesi-dragon",
+      "referencia": "Blood Dragon Ascension",
+      "pagina": 25,
+      "rama": "mirada",
+      "grado": 8
+    },
+    {
       "id": "mirada-brasa-abrir",
       "referencia": "Dōjutsu de Ranmaru",
       "pagina": 25,
       "rama": "mirada",
       "grado": 0
+    },
+    {
+      "id": "mirada-brasa-ver-tras-velo",
+      "referencia": "Dōjutsu de Ranmaru",
+      "pagina": 25,
+      "rama": "mirada",
+      "grado": 4
+    },
+    {
+      "id": "mirada-brasa-red-falsa",
+      "referencia": "Dōjutsu de Ranmaru",
+      "pagina": 25,
+      "rama": "mirada",
+      "grado": 6
+    },
+    {
+      "id": "mirada-brasa-luz-vital",
+      "referencia": "Dōjutsu de Ranmaru",
+      "pagina": 25,
+      "rama": "mirada",
+      "grado": 8
     },
     {
       "id": "sangre-varro-sauce",
@@ -2869,6 +2904,55 @@
       "grado": 11
     },
     {
+      "id": "kg-bakuton-onda-suelo",
+      "referencia": "Explosion Release · Bakuton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 3
+    },
+    {
+      "id": "kg-bakuton-palmas-defensa",
+      "referencia": "Explosion Release · Bakuton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 5
+    },
+    {
+      "id": "kg-iburi-infiltracion",
+      "referencia": "Iburi Clan's Kekkei Genkai",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 8
+    },
+    {
+      "id": "kg-kurama-escenario-ilusorio",
+      "referencia": "Kurama Clan's Kekkei Genkai",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 4
+    },
+    {
+      "id": "kg-sakon-punos-conectados",
+      "referencia": "Sakon and Ukon's Kekkei Genkai",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 3
+    },
+    {
+      "id": "kg-sakon-invasion-celular",
+      "referencia": "Sakon and Ukon's Kekkei Genkai",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 8
+    },
+    {
+      "id": "kg-shakuton-oleada",
+      "referencia": "Scorch Release · Shakuton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 8
+    },
+    {
       "id": "forma-clan-nara-red",
       "referencia": "Kage Nui: red de captura",
       "pagina": 26,
@@ -2932,8 +3016,29 @@
       "grado": 9
     },
     {
+      "id": "cuerpo-clan-akimichi-pildora-verde",
+      "referencia": "Sanshoku no Gan’yaku · Hōrengan",
+      "pagina": 27,
+      "rama": "cuerpo",
+      "grado": 3
+    },
+    {
+      "id": "cuerpo-clan-akimichi-pildora-amarilla",
+      "referencia": "Sanshoku no Gan’yaku · Karēgan",
+      "pagina": 27,
+      "rama": "cuerpo",
+      "grado": 6
+    },
+    {
+      "id": "cuerpo-clan-akimichi-pildora-roja",
+      "referencia": "Sanshoku no Gan’yaku · Tōgarashigan",
+      "pagina": 27,
+      "rama": "cuerpo",
+      "grado": 9
+    },
+    {
       "id": "rastro-clan-aburame-sensor",
-      "referencia": "Kikaichū: rastreo",
+      "referencia": "Shōkaichū: rastreo subterráneo",
       "pagina": 27,
       "rama": "rastro",
       "grado": 4
@@ -2951,6 +3056,20 @@
       "pagina": 27,
       "rama": "rastro",
       "grado": 8
+    },
+    {
+      "id": "rastro-clan-aburame-jamming",
+      "referencia": "Mushi Jamming",
+      "pagina": 27,
+      "rama": "rastro",
+      "grado": 7
+    },
+    {
+      "id": "rastro-clan-aburame-bikochu",
+      "referencia": "Bikōchū",
+      "pagina": 27,
+      "rama": "rastro",
+      "grado": 6
     },
     {
       "id": "cuerpo-clan-inuzuka-gatsuga",
