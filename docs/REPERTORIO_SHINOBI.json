@@ -1,7 +1,7 @@
 {
   "base": 401,
-  "total": 1140,
-  "nuevas": 562,
+  "total": 1144,
+  "nuevas": 566,
   "ramas": [
     {
       "id": "forma",
@@ -60,8 +60,8 @@
     {
       "id": "rastro",
       "nombre": "Rastro",
-      "total": 62,
-      "nuevas": 23
+      "total": 66,
+      "nuevas": 27
     },
     {
       "id": "sangre",
@@ -3091,6 +3091,34 @@
       "pagina": 27,
       "rama": "rastro",
       "grado": 6
+    },
+    {
+      "id": "rastro-inuzuka-adiestramiento-vigor",
+      "referencia": "Disciplina Inuzuka · resistencia",
+      "pagina": 27,
+      "rama": "rastro",
+      "grado": 1
+    },
+    {
+      "id": "rastro-inuzuka-adiestramiento-guardia",
+      "referencia": "Disciplina Inuzuka · cobertura",
+      "pagina": 27,
+      "rama": "rastro",
+      "grado": 2
+    },
+    {
+      "id": "rastro-inuzuka-adiestramiento-instinto",
+      "referencia": "Disciplina Inuzuka · coordinación",
+      "pagina": 27,
+      "rama": "rastro",
+      "grado": 3
+    },
+    {
+      "id": "rastro-inuzuka-adiestramiento-fuerza",
+      "referencia": "Disciplina Inuzuka · armas naturales",
+      "pagina": 27,
+      "rama": "rastro",
+      "grado": 4
     },
     {
       "id": "cuerpo-clan-inuzuka-gatsuga",
