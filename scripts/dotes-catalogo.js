@@ -29,7 +29,12 @@ const PF2E_CUBIERTOS_POR_DND = Object.freeze({
   "jM72TjJ965jocBV8": ["Bloqueo reactivo"],
   "bh2jHyyYrkLMsIdX": ["Planificación previsora"],
   "qvLcZGsV0HP2O0CG": ["Planificador de batallas"],
-  "S4emcZI9KsvCjSvF": ["Recuperación cómica"]
+  "S4emcZI9KsvCjSvF": ["Recuperación cómica"],
+  "fOIUmDGa9gkeCHA0": ["Paladar experto"],
+  "P04Hw8E6WAWARKHP": ["Escalada magistral"],
+  "aFoVHsuInMOkTZoQ": ["Vanguardia alerta"],
+  "n0S0tJiOJPQk0Rne": ["Lengua franca"],
+  "Vk7BzAb3D9r226sI": ["Guía del horizonte"]
 });
 const PF2E_CUBIERTOS_POR_NOMBRE = new Set(["plant empathy", "empatia vegetal"]);
 
