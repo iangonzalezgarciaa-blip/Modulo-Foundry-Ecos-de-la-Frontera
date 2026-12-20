@@ -49,6 +49,12 @@ test('recibir, técnica inexistente y grado manipulado no gastan energía ni can
     foundry.applications.api.DialogV2.wait=async()=>eleccion;const wf=flujo(a,b);await V._prueba.choqueAutomatico(wf);assert.equal(wf.targets.size,1);
   }assert.equal(V.estado(b).valor,antes);
 });
+test('Sustitución calcula el nivel efectivo de un conjuro lanzado con espacio superior',()=>{
+ const item={type:'spell',system:{level:2},flags:{dnd5e:{scaling:3}}};
+ assert.equal(V.gradoAtaque({item}),5,'nivel base 2 + tres niveles de escalado = espacio 5');
+ assert.equal(V.gradoAtaque({item,castData:{castLevel:4}}),5,
+  'el escalado efectivo del objeto no puede quedar por debajo del dato de lanzamiento del hook');
+});
 test('Sustitución evalúa margen, 20 natural y coste según diferencia de grado',()=>{
  const b=new MockActor(5,{valor:100});agregar(b,'forma-sustitucion');
  const base=V._prueba.evaluarSustitucion(b,{total:14,ca:10,grado:3});
