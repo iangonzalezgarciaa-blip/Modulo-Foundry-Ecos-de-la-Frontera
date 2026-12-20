@@ -33,7 +33,7 @@ test('las transformaciones de clan habilitan las técnicas que exigen su modo ac
 
 test('repertorio: conserva 401, integra linajes, clanes y árboles Hiden, con más del 90% fuera de Forma',()=>{
   const nuevos=D.tecnicas.filter(t=>t.item.flags['ecos-frontera'].verbe.shinobi);
-  assert.equal(D.tecnicas.length,754+(D.divinidad?.nuevas??0)+(D.vida?.nuevas??0)+(D.entrenamiento?.nuevas??0)+(D.contra?.nuevas??0)+(D.cargadas?.nuevas??0)+(D.clones?.tecnicas??0)+(D.formaPura?.nuevas??0)+(D.ruptura?.tecnicas??0)+(D.reglas334?.escapes??0)+9+(D.kekkeiNaruto?.tecnicas??0)+(D.umbralTacticas?.nuevas??0)+TECNICAS_CLAN.length+TECNICAS_PACTO_ANIMAL.length);assert.equal(nuevos.length,358+(D.kekkeiNaruto?.tecnicas??0)+TECNICAS_CLAN.length+TECNICAS_PACTO_ANIMAL.length);
+  assert.equal(D.tecnicas.length,754+(D.divinidad?.nuevas??0)+(D.vida?.nuevas??0)+(D.entrenamiento?.nuevas??0)+(D.contra?.nuevas??0)+(D.cargadas?.nuevas??0)+(D.clones?.tecnicas??0)+(D.formaPura?.nuevas??0)+(D.ruptura?.tecnicas??0)+(D.reglas334?.escapes??0)+14+(D.kekkeiNaruto?.tecnicas??0)+(D.umbralTacticas?.nuevas??0)+TECNICAS_CLAN.length+TECNICAS_PACTO_ANIMAL.length);assert.equal(nuevos.length,363+(D.kekkeiNaruto?.tecnicas??0)+TECNICAS_CLAN.length+TECNICAS_PACTO_ANIMAL.length);
   assert.ok(nuevos.filter(t=>t.rama!=='forma').length/nuevos.length>.9);
   assert.deepEqual(validateCatalog(D),[]);
 });
