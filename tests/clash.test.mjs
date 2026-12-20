@@ -275,6 +275,28 @@ test('3.92.71: las reacciones distinguen ataques individuales de efectos de áre
     'solo las técnicas declaradas como reacción entran en la ventana');
 });
 
+test('3.92.94: las reacciones de pacto animal distinguen defensa propia y apoyo a aliados', () => {
+  const reaccion = condicion => ({
+    item: {
+      system: { activation: { type: 'reaction', condition: condicion } },
+      flags: { 'ecos-frontera': { verbe: { id: 'pacto-animal-prueba' } } }
+    },
+    texto: condicion
+  });
+  const muralla = reaccion('Cuando tú o un aliado adyacente vaya a recibir un ataque');
+  const remolino = reaccion('Cuando un aliado a 5 ft sea empujado o desplazado por un efecto que puedas percibir');
+
+  assert.equal(clasificarReaccionVerbe(muralla).aliado, true);
+  assert.equal(reaccionDefensiva(muralla), false,
+    'la muralla se ofrece en la ventana de apoyo al aliado, no como defensa de cualquier objetivo');
+  assert.equal(reaccionDefensiva(muralla, { fase: 'aliado' }), true);
+
+  assert.equal(clasificarReaccionVerbe(remolino).aliado, true);
+  assert.equal(reaccionDefensiva(remolino), false,
+    'el remolino solo responde al desplazamiento de un aliado');
+  assert.equal(reaccionDefensiva(remolino, { fase: 'aliado' }), true);
+});
+
 test('3.92.71: auditoría de cobertura de reacciones del catálogo', () => {
   const reacciones = D.tecnicas.filter(t => t.item?.system?.activation?.type === 'reaction');
   const danoTypes = ['fire','cold','bludgeoning','slashing','piercing','acid','lightning','thunder','force','psychic','necrotic','radiant'];
