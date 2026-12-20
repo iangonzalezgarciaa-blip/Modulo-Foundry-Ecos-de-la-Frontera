@@ -8,7 +8,7 @@ import addenda from './shinobi/addenda.mjs';
 import elements from './shinobi/elements.mjs';
 import senju from './shinobi/senju.mjs';
 import { CLANES_NARUTO, TRADICIONES_CLAN, ARBOLES_HIDEN, TECNICAS_CLAN, FACULTADES_PERSONALES, ESPECIALIDADES_ABURAME } from './shinobi/clanes.mjs';
-import { registrarKekkeiNaruto, vincularTecnicasKekkei, TECS_KEKKEI } from './shinobi/kekkei.mjs';
+import { registrarKekkeiNaruto, vincularTecnicasKekkei, TECS_KEKKEI, HERENCIAS_CLAN_COMPLEMENTARIAS } from './shinobi/kekkei.mjs';
 import { asegurarHerenciaSenju, asegurarHerenciaUzumaki } from '../scripts/linajes-shinobi.js';
 import { construirShinobi } from './build-shinobi.mjs';
 import { ANIMALES_PACTO, TECNICAS_PACTO_ANIMAL } from './shinobi/pacto-animals.mjs';
@@ -59,6 +59,15 @@ D.hitosShinobi=hitos.map(id=>({id,nombre:id.replaceAll('-',' '),abreSangre:['cor
 D.bestiasShinobi=[['shukaku','Shukaku · una cola'],['matatabi','Matatabi · dos colas'],['isobu','Isobu · tres colas'],['son-goku','Son Gokū · cuatro colas'],['kokuo','Kokuō · cinco colas'],['saiken','Saiken · seis colas'],['chomei','Chōmei · siete colas'],['gyuki','Gyūki · ocho colas'],['kurama','Kurama · nueve colas'],['juubi','Jūbi · receptáculo mayor'],['sora','Pseudohuésped residual (anime)']].map(([id,nombre])=>({id,nombre}));
 const herencias=[['fluyente','Cuerpo fluyente','Hidratación corporal; rayo especialmente peligroso.'],['mutable','Cuerpo mutable','Anatomía alterada por energía natural; requiere equilibrio y conlleva inestabilidad.'],['gemela','Gemelos de la misma carne','Dos cuerpos compatibles pueden integrarse sin crear turnos extra.'],['humo','Humo vivo','Transformación en humo, vulnerable a dispersión; exclusivo del anime.'],['detonacion','Detonación','Energía explosiva sin composición elemental canónica confirmada.'],['calorseco','Calor seco','Facultad de quemadura y deshidratación; no equivale a Ceniza de campaña.'],['magnetica','Magnetismo','Control de material preparado; no se impone una combinación de elementos no confirmada.'],['cristal','Cristal vivo','Cristalización y construcciones; exclusivo del anime.'],['onirica','Sueño corpóreo','Ilusiones hereditarias excepcionalmente peligrosas; exclusivo del anime.']];
 for(const[id,req,rasgo]of herencias){if(!D.linajes.some(l=>l.id===id))D.linajes.push({id,nombre:`Linaje ${req.toLowerCase()}`,alias:req,real:req,req,herencia:req,shinobi:true});if(!D.herencias.some(h=>h.nombre===req))D.herencias.push({nombre:req,sangre:id,rasgo,despertar:'Su despertar concreto lo concede el DM; tener el linaje no enseña todas sus técnicas.'});}
+for(const h of HERENCIAS_CLAN_COMPLEMENTARIAS.filter(x=>x.id==="fluyente")){
+ const progresion=(h.progresion??[]).map(x=>({...x,...(x.acceso?{acceso:{...x.acceso}}:{})}));
+ const datosLinaje={id:h.id,nombre:h.nombre,alias:h.nombre,real:h.clan,referenciaDM:h.clan,req:h.nombre,herencia:h.nombre,shinobi:true,tipoHerencia:"complementaria",deidadAsociada:"thalos",progresion};
+ const linaje=D.linajes.find(x=>x.id===h.id);
+ if(linaje)Object.assign(linaje,datosLinaje);else D.linajes.push(datosLinaje);
+ const datosHerencia={nombre:h.nombre,sangre:h.id,tipo:"herencia complementaria de clan",deidadAsociada:"thalos",rasgo:h.facultades,despertar:h.despertar,progresion,limites:h.singularidades,separacion:h.separacion,medio:h.medio};
+ const herencia=D.herencias.find(x=>x.sangre===h.id||x.nombre===h.nombre);
+ if(herencia)Object.assign(herencia,datosHerencia);else D.herencias.push(datosHerencia);
+}
 const aster=D.miradas.find(m=>m.id==='aster');
 if(aster.etapas.length===3){aster.etapas.push('Ojo del dolor despierto (Mangekyō): permite aprender facultades oculares excepcionales. Cada uso marcado suma desgaste hasta obtener la etapa eterna.','Ojo eterno: las facultades marcadas dejan de generar desgaste nuevo. No concede por sí solo Seis Caminos ni todas las técnicas de otro usuario.');aster.trazos.push(8,10);aster.niveles=[1,1,1,11,17];}
 for(const[id,nombre,etapas,trazos,niveles]of[

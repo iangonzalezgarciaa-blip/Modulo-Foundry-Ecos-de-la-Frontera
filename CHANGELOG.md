@@ -1,3 +1,9 @@
+## 3.92.106 — 2026-12-20
+
+- Implementa la ficha Hōzuki de Cuerpo fluyente como herencia complementaria con progresión por grado/nivel.
+- Enlaza Bala del dedo de agua, Manguera de Presión, Cuerpo de la corriente viva, Manto de Agua Viva y Doble del vapor aceitoso; las dos artes Hiden siguen exigiendo la tradición `hozukis-agua`.
+- Añade pruebas de correspondencia de niveles, acceso hereditario y requisitos Hiden. Mantiene Cuerpo fluyente fuera del conteo de 32 Genkai.
+
 ## 3.92.105 — 2026-12-20
 
 - Completa los hitos de adquisición para herencias Uzumaki: Pulso de la Espiral y Cadenas Adamantinas exigen su despertar al aprenderse, sin revocar técnicas ya compradas.

@@ -109,6 +109,22 @@ test('registra herencias de clan, Hiden, pseudo-Tōta y Shinjutsu sin mezclarlos
   assert.equal(K.totalGenkai,32);
   assert.equal(K.totalTota,1);
 });
+test('Cuerpo fluyente ordena sus facultades por nivel real y distingue herencia de Hiden',()=>{
+  const h=HERENCIAS_CLAN_COMPLEMENTARIAS.find(x=>x.id==='fluyente');
+  assert.ok(h,'Cuerpo fluyente debe figurar como herencia complementaria');
+  const etapas=h.progresion;
+  assert.deepEqual(etapas.map(x=>[x.nivel,x.grado]),[[1,0],[5,3],[5,3],[7,4],[11,6],[13,7]]);
+  for(const etapa of etapas){
+    const rango=RANGOS_KEKKEI_GRADOS.find(x=>x.grado===etapa.grado);
+    assert.equal(rango?.nivel,etapa.nivel,'el nivel debe derivarse del grado de técnica');
+    if(etapa.tecnica)assert.ok(D.tecnicas.some(t=>t.id===etapa.tecnica),etapa.tecnica+' debe existir en el catálogo');
+  }
+  assert.deepEqual(etapas.filter(x=>x.via==='hiden').map(x=>x.tecnica),[
+    'forma-clan-hozuki-chorro','cuerpo-clan-hozuki-manto'
+  ]);
+  assert.ok(etapas.filter(x=>x.via==='hiden').every(x=>x.acceso.tradicion==='hozukis-agua'));
+  assert.ok(etapas.filter(x=>x.via==='herencia').every(x=>x.acceso.herencia==='Cuerpo fluyente'));
+});
 test('cada entrada conserva equivalencias canónicas sin revelarlas en el nombre del jugador',()=>{
   for(const e of KEKKEI_GENKAI){
     const l=linaje(e.lineageId);

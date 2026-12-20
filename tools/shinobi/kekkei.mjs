@@ -415,10 +415,20 @@ export const HERENCIAS_CLAN_COMPLEMENTARIAS = Object.freeze([
      {nivel:null,nombre:"Cadenas Adamantinas",tecnica:"sello-clan-uzumaki-cadenas",hito:"cadenas-uzumaki-despertar"}
    ],
    estado:"herencia complementaria seleccionable por el DM; el Pulso y las Cadenas conservan hitos individuales"},
-  {id:"fluyente",nombre:"Cuerpo fluyente",clan:"Clan Hōzuki",tipo:"facultad corporal de clan clasificada como Hiden; fuera del conteo formal de Genkai",medio:"manga/anime",
-   facultades:"Licuefacción e hidratación corporal; permite alterar partes o todo el cuerpo.",
-   singularidades:"La hidratación y la vulnerabilidad al Raiton son límites relevantes; no equivale a intangibilidad universal.",
-   separacion:"La Técnica de Hidratación es un Hiden del clan Hōzuki; se conserva como facultad complementaria, no como nueva Genkai."}
+  {id:"fluyente",nombre:"Cuerpo fluyente",clan:"Clan Hōzuki",tipo:"herencia complementaria corporal y tradición Hiden; fuera del conteo formal de Genkai",medio:"manga/anime",
+   facultades:"Licuefacción e hidratación corporal; permite alterar partes o todo el cuerpo y habilita el aprendizaje de las técnicas de la Senda del Cuerpo Fluyente.",
+   singularidades:"Necesita agua o hidratación disponible. El Raiton es una vulnerabilidad explícita; licuarse no concede intangibilidad universal, inmunidad a estados ni resistencia general a todo daño.",
+   despertar:"El DM confirma la ascendencia Hōzuki. La herencia abre el acceso a las facultades marcadas con Cuerpo fluyente; no entrega técnicas gratis. Las artes acuáticas secretas exigen además la tradición Hiden hozukis-agua.",
+   progresion:[
+     {nivel:1,grado:0,nombre:"Cuerpo fluyente latente",tipo:"rasgo",via:"herencia",acceso:{herencia:"Cuerpo fluyente"},detalle:"La ascendencia habilita el aprendizaje de facultades Hōzuki; no concede intangibilidad ni una técnica comprada automáticamente."},
+     {nivel:5,grado:3,nombre:"Bala del dedo de agua",tecnica:"sangre-fluyente-bala",via:"herencia",acceso:{herencia:"Cuerpo fluyente"},detalle:"Proyectil de agua a presión; requiere agua disponible y se aprende como técnica."},
+     {nivel:5,grado:3,nombre:"Manguera de Presión",tecnica:"forma-clan-hozuki-chorro",via:"hiden",acceso:{herencia:"Cuerpo fluyente",tradicion:"hozukis-agua"},detalle:"Chorro de agua a presión. Además de la herencia exige la enseñanza Hiden acuática y agua disponible."},
+     {nivel:7,grado:4,nombre:"Cuerpo de la corriente viva",tecnica:"fluyente-agua",via:"herencia",acceso:{herencia:"Cuerpo fluyente"},detalle:"Licuación corporal: resistencia a contundente y nado de 18 m; el rayo sigue siendo una vulnerabilidad."},
+     {nivel:11,grado:6,nombre:"Manto de Agua Viva",tecnica:"cuerpo-clan-hozuki-manto",via:"hiden",acceso:{herencia:"Cuerpo fluyente",tradicion:"hozukis-agua"},detalle:"Manto parcial y breve de licuación, con nado de 12 m. Es una forma controlada distinta, no intangibilidad ni inmunidad general."},
+     {nivel:13,grado:7,nombre:"Doble del vapor aceitoso",tecnica:"fluyente-vapor",via:"herencia",acceso:{herencia:"Cuerpo fluyente"},detalle:"Clon de agua y aceite: una explosión por turno, 5d6 de fuego en 3 m, DES mitad; enfriarlo impide la explosión siguiente."}
+   ],
+   separacion:"La Técnica de Hidratación y las facultades corporales se conservan como herencia complementaria Hōzuki, no como nueva Genkai formal. Manguera de Presión y Manto de Agua Viva son Hiden de clan; no se aprenden por sangre sin tradición.",
+   estado:"herencia complementaria seleccionable por el DM; cinco técnicas enlazadas por grado/nivel, con la tradición Hiden separada."}
 ]);
 
 export const HIDEN_CLAN = Object.freeze([

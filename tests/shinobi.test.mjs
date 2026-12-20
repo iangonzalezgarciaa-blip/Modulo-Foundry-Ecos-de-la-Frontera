@@ -328,6 +328,32 @@ test('el Compendio DM muestra los 50 relatos divinos y patronazgos sin filtrarlo
   assert.equal(jugadores.includes('Mei Terumī'),false,'el compendio de jugadores no debe revelar referencias canónicas reservadas');
 });
 
+test('Cuerpo fluyente Hōzuki se registra como herencia complementaria y conserva los gates Hiden',()=>{
+  const linaje=D.linajes.find(x=>x.id==='fluyente');
+  const herencia=D.herencias.find(x=>x.sangre==='fluyente');
+  assert.ok(linaje,'Cuerpo fluyente debe estar registrado como linaje');
+  assert.ok(herencia,'Cuerpo fluyente debe estar registrado como herencia');
+  assert.equal(linaje.tipoHerencia,'complementaria');
+  assert.equal(linaje.deidadAsociada,'thalos');
+  assert.equal(herencia.tipo,'herencia complementaria de clan');
+  assert.deepEqual(herencia.progresion.map(x=>x.nivel),[1,5,5,7,11,13]);
+
+  const bala=tec('sangre-fluyente-bala').item.flags['ecos-frontera'].verbe;
+  const corriente=tec('fluyente-agua').item.flags['ecos-frontera'].verbe;
+  const manguera=tec('forma-clan-hozuki-chorro').item.flags['ecos-frontera'].verbe;
+  const manto=tec('cuerpo-clan-hozuki-manto').item.flags['ecos-frontera'].verbe;
+  const doble=tec('fluyente-vapor').item.flags['ecos-frontera'].verbe;
+  for(const meta of [bala,corriente,manguera,manto,doble])assert.equal(meta.acceso.herencia,'Cuerpo fluyente');
+  assert.equal(manguera.acceso.tradicion,'hozukis-agua');
+  assert.equal(manto.acceso.tradicion,'hozukis-agua');
+  assert.equal(accesoShinobi(manguera,{estado:{tradiciones:[]},herencia:'Cuerpo fluyente'}).ok,false,
+    'la sangre sola no entrega artes acuáticas Hiden');
+  assert.equal(accesoShinobi(manguera,{estado:{tradiciones:['hozukis-agua']},herencia:'Cuerpo fluyente'}).ok,true);
+  assert.equal(accesoShinobi(manto,{estado:{tradiciones:['hozukis-agua']},herencia:'Cuerpo fluyente'}).ok,true);
+  assert.equal(accesoShinobi(corriente,{estado:{tradiciones:[]},herencia:'Cuerpo fluyente'}).ok,true,
+    'la facultad hereditaria no debe exigir una tradición Hiden ajena');
+  assert.match(doble.limite,/una acción ofensiva|una explosión por turno/i);
+});
 test('Vitalidad de la Espiral separa herencia complementaria, Hiden, Pulso y Cadenas',()=>{
   const catalogo={linajes:[],herencias:[],tecnicas:[],combos:{}};
   assert.equal(asegurarHerenciaUzumaki(catalogo),true);
