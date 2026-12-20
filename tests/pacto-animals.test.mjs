@@ -52,7 +52,7 @@ test('la tortuga ofrece protección reactiva a un aliado y la nutria prepara su 
   const nutria=D.tecnicas.find(t=>t.id==='pacto-arte-nutria');
   assert.ok(nutria,'falta el remolino protector');
   assert.equal(nutria.item?.system?.activation?.type,'action');
-  assert.match(nutria.item.system.description.value,/prepara el remolino/i);
+  assert.match(nutria.item.system.description.value,/Preparas un remolino/i);
 });
 
 test('las técnicas de control no causan daño si su descripción solo desplaza o derriba',()=>{
