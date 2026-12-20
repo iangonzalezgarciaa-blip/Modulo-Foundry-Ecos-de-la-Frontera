@@ -21,7 +21,15 @@ const PF2E_CUBIERTOS_POR_DND = Object.freeze({
   "3ZerjLH8ls3JT6cD": ["Protocolo antitóxico", "Resistencia antitóxica"],
   "KxaYlC50zzHysJj8": ["Presa de coloso", "Dominio de colosos"],
   "dNH8OHEvx3vI9NBQ": ["Desvío instintivo"],
-  "KpFetnUqTiweypZk": ["Impresión colectiva"]
+  "KpFetnUqTiweypZk": ["Impresión colectiva"],
+  "wbjTkaKRygpaZS0r": ["Discurso cifrado"],
+  "nowEaHgIyij7im8F": ["Adiestramiento de campo"],
+  "FJK7JTLSgugRIlvS": ["Saliente rápido"],
+  "FbGPETHJR9VKxf9i": ["Radiestesia de campo"],
+  "jM72TjJ965jocBV8": ["Bloqueo reactivo"],
+  "bh2jHyyYrkLMsIdX": ["Planificación previsora"],
+  "qvLcZGsV0HP2O0CG": ["Planificador de batallas"],
+  "S4emcZI9KsvCjSvF": ["Recuperación cómica"]
 });
 const PF2E_CUBIERTOS_POR_NOMBRE = new Set(["plant empathy", "empatia vegetal"]);
 
