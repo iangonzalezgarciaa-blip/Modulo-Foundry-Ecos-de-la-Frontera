@@ -1,0 +1,69 @@
+name: Retirar ramas de Pacto ya integradas
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/cleanup-pacto-branches.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  delete-obsolete-pacto-branches:
+    name: Eliminar referencias Pacto sustituidas
+    runs-on: ubuntu-latest
+    steps:
+      - name: Eliminar solo las ramas Pacto ya fusionadas o sustituidas
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const targets = [
+              "feat/pacto-animal-despertar-sabio-2026-12-19",
+              "integrate/pacto-animal-on-main-2026-12-20",
+              "integrate/pacto-vinculo-progresion-2026-12-20"
+            ];
+
+            const before = await github.paginate(
+              github.rest.repos.listBranches,
+              { owner, repo, per_page: 100 }
+            );
+            const existing = new Set(before.map(branch => branch.name));
+            const deleted = [];
+            const absent = [];
+
+            for (const name of targets) {
+              if (name === "main") throw new Error("La rama main nunca se elimina.");
+              if (!existing.has(name)) {
+                absent.push(name);
+                continue;
+              }
+              await github.rest.git.deleteRef({
+                owner,
+                repo,
+                ref: `heads/${name}`
+              });
+              deleted.push(name);
+            }
+
+            const remaining = await github.paginate(
+              github.rest.repos.listBranches,
+              { owner, repo, per_page: 100 }
+            );
+            const stillPresent = remaining
+              .map(branch => branch.name)
+              .filter(name => targets.includes(name));
+
+            await core.summary
+              .addHeading("Limpieza limitada de ramas Pacto")
+              .addRaw(`Eliminadas: ${deleted.length}. Ya ausentes: ${absent.length}. Restantes: ${stillPresent.length}.`)
+              .addCodeBlock(deleted.join("\n") || "Ninguna")
+              .write();
+
+            if (stillPresent.length) {
+              core.setFailed(`Quedaron referencias Pacto: ${stillPresent.join(", ")}`);
+            } else {
+              core.info("Limpieza completada. Se conservaron main y todas las ramas ajenas a esta lista.");
+            }
