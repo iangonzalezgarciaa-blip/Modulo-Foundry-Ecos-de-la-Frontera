@@ -330,6 +330,11 @@ export function contextoDe(actor, { conocidas = new Map(), raras = false } = {})
   }
   // Spellcasting y Pact Magic se comprueban como rasgos reales de la ficha.
   // No se infieren solo por la clase: multiclase, subclase y nivel pueden cambiar el acceso.
+  // La competencia con escudos vive en traits.armorProf, no como un Item independiente.
+  const proficienciasArmadura = lista(actor.system?.traits?.armorProf?.value);
+  if (proficienciasArmadura.some(value => ["shl", "shield", "shields"].includes(slug(value)))) {
+    requisitosItems.add("shield-proficiency");
+  }
   const raza = items.find(i => i.type === "race");
   const herencias = items.map(i => i.flags?.[MOD]?.pf2e).filter(p => p?.tipo === "herencia");
   const especiesCompatibles = slugsAscendencia({ raza: raza ? { identifier: raza.system?.identifier, name: raza.name, pf2e: raza.flags?.[MOD]?.pf2e?.slug } : null,
