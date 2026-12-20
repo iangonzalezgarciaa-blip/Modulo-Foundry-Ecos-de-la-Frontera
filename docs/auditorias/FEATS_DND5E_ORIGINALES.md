@@ -674,3 +674,18 @@ Se completa la equivalencia de **Guardado discreto** con *Experienced Smuggler* 
 Se adapta el aumento de PF2e para maestría como Pericia de D&D, sin importar la categoría de competencia legendaria ni conceder éxito automático. Se elimina la ventaja anterior para evitar acumularla con el resultado mínimo; el efecto es consistente y verificable contra observadores pasivos.
 
 El catálogo permanece en **119 dotes** porque se completa una conversión existente en lugar de crear otra.
+
+
+## Etapa 43 · completar Intérprete acrobático
+
+Se completa la equivalencia de **Intérprete acrobático** con *Acrobatic Performer* (PF2e ID `f0faBEUPtspdutKx`). La dote ya existía; se conserva su ID de catálogo y Foundry, se actualiza su texto y se registra la fuente para evitar una segunda entrada.
+
+- **Nivel y familia:** nivel 1, dote de habilidad existente.
+- **Requisito:** competencia en Acrobacias.
+- **Beneficio base:** puedes usar Destreza (Acrobacias) en lugar de Carisma (Interpretación) para una actuación cuyo atractivo principal sean saltos, equilibrios, giros o piruetas.
+- **Beneficio adicional:** si también tienes competencia en Interpretación, sumas **+1** al resultado de esa prueba de Acrobacias.
+- **Límites:** el +1 solo se aplica a la actuación acrobática; no afecta a discursos, música, actuación dramática, intentos de engaño o influencia verbal.
+
+La conversión conserva el uso alternativo de habilidad de la dote D&D existente y traduce el +1 circunstancial de PF2e a un bonificador plano, sin duplicar el bonificador de competencia.
+
+El catálogo permanece en **119 dotes** porque esta etapa completa una conversión existente, no crea otra dote.
