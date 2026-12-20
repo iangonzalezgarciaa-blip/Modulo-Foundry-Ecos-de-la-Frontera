@@ -1,13 +1,18 @@
-## Sustitución física y señuelos (3.91.2)
+## Sustitución ilusoria · rama Velo
 
-El DM puede marcar un token de escenografía mediante la herramienta de tokens **Marcar/desmarcar objeto señuelo para Sustitución**. El señuelo debe ser visible, tener ficha NPC sin propietario y PG disponibles, no participar en combate y estar en la misma escena. El personaje y el señuelo intercambian físicamente sus posiciones; el sistema vuelve a validar alcance, tamaño, colisiones y límites de escena antes de pagar la defensa.
+**Sustitución** es una reacción defensiva de Velo, no un intercambio con un objeto. Cuando un ataque directo con tirada de ataque va a impactarte, puedes dejar una copia ilusoria en tu casilla y desplazarte a una casilla adyacente libre que eliges. El ataque golpea la imagen y esta se desvanece. La copia no tiene ficha, PG ni actor, y no recibe daño: es solo una imagen fugaz.
 
-El alcance es **5 ft base**, +5 ft por cada mejora de distancia (máximo dos), o 30 ft con Sustitución lejana. Sustitución amplia requiere que toda la huella del señuelo quede fuera del área de la plantilla. Cuando se usa Midi-QOL, el workflow redirige el objetivo al token señuelo para que el ataque/efecto se aplique a la ficha que quedó en la posición original del defensor.
+**Ataques válidos:** ataques con armas, ataques desarmados, ataques de técnicas y conjuros que hagan una tirada de ataque. **No sirve** contra áreas, salvaciones, efectos automáticos, impactos ya resueltos ni efectos que sigan al objetivo por identidad. Un **20 natural** siempre impide esta reacción, aunque el margen fuera bajo. No requiere un objeto, un token señuelo ni preparación del DM. El movimiento es instantáneo y no consume tu movimiento normal. El sistema solo ofrece casillas adyacentes libres, dentro de la escena y sin atravesar una pared cuando Foundry permite comprobarla.
 
-**Sustitución con trampa** se prepara desde el diálogo de defensa y solo se dispara si un ataque directo impacta al señuelo y el atacante está a 5 ft o menos. El atacante realiza una salvación de Destreza contra la CD de Verbe del defensor: recibe 2d6 de fuerza, mitad con éxito; si falla, queda Derribado. Un uso por Descanso Corto. En flujo nativo de D&D 5e sin Midi-QOL, la activación automática de la trampa no está disponible y el DM debe resolverla manualmente.
+### Margen de impacto y coste
 
-La prueba automatizada cubre geometría y validaciones puras. La interacción real de tokens, plantillas y workflow deberá verificarse en una escena de Foundry con Midi-QOL antes de considerarla certificada para una mesa activa.
+Calcula el margen como **M = total del ataque − CA del defensor**. La técnica base permite Sustitución cuando **M ≤ 4**. Las dotes elevan ese máximo a 6, 8 y 10.
 
+El coste se compone de tres partes: **2 Verbe base**, un recargo por el margen del impacto y otro por diferencia de grado. El recargo por margen es máximo(0, techo((M − 2) / 2)); Sustitución perfeccionada lo reduce en 1. La diferencia de grado es **ΔG = máximo(0, grado del ataque − grado máximo del defensor)** y el recargo es máximo(0, 2 × ΔG); Sustitución maestra y excepcional reducen ese recargo en 1 cada una. Para armas y criaturas se usa la mitad del nivel o VD del atacante, redondeada hacia arriba; para técnicas, su grado; para conjuros, el nivel del espacio. El daño bruto no se suma otra vez al coste: el grado ya representa la escala relativa del ataque y evita duplicar modificadores, críticos y dados adicionales.
+
+**Ejemplo:** ataque total 23 contra CA 17: M = 6. Un defensor con las dotes necesarias para permitir M 6 paga 2 Verbe base + 2 por margen, más 2 por cada grado de diferencia entre el ataque y su grado máximo. Si la diferencia es de 3 grados, el coste será 10 Verbe antes de aplicar cualquier descuento de Sustitución maestra o excepcional.
+
+Sustitución consume la **reacción de Verbe** en combate, no la reacción ordinaria de D&D. Por tanto, si la usas no puedes emplear además una contratécnica ese mismo turno salvo que otra regla te conceda una reacción adicional. Si la rechazas o no cumples el margen, el flujo continúa con las otras defensas y después con el choque de técnicas.
 # Ecos de la frontera · Manual completo
 
 *Referencia detallada de todas las reglas, ajustes, API y datos del módulo. Para empezar, lee el [README](../README.md).*
