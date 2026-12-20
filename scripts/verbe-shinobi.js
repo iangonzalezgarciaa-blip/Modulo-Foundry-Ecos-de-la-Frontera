@@ -18,7 +18,18 @@ export function accesoShinobi(meta, contexto, usar = false) {
   if (a.ojo && (Number(e.miradas?.[a.ojo.id]) || 0) < a.ojo.etapa) return { ok:false, motivo:`Pide ${etiqueta(a.ojo.id)}, etapa ${a.ojo.etapa}.` };
   if (a.hito && !(e.hitosShinobi ?? []).includes(a.hito)) return { ok:false, motivo:`Pide el hito de historia «${etiqueta(a.hito)}».` };
   // Los hitos de adquisición se comprueban al aprender; no bloquean técnicas históricas ya compradas.
-  if (!usar && a.hitoAprendizaje && !(e.hitosShinobi ?? []).includes(a.hitoAprendizaje)) return { ok:false, motivo:`Pide el hito individual «${etiqueta(a.hitoAprendizaje)}» para aprender esta técnica.` };
+  // «hitoAprendizaje» es un requisito único; «hitos» contiene hitos acumulativos y exige cumplirlos todos.
+  if (!usar) {
+    const hitosAprendizaje = [...new Set([
+      ...(Array.isArray(a.hitos) ? a.hitos : []),
+      ...(a.hitoAprendizaje ? [a.hitoAprendizaje] : [])
+    ])];
+    const faltantesHitos = hitosAprendizaje.filter(id => !(e.hitosShinobi ?? []).includes(id));
+    if (faltantesHitos.length) {
+      const rotulo = faltantesHitos.map(etiqueta).join("», «");
+      return { ok:false, motivo:`Pide los hitos de aprendizaje «${rotulo}» para aprender esta técnica.` };
+    }
+  }
   if (a.vasija && !e.vasija?.bestia) return { ok:false, motivo:"Pide una bestia vinculada por el DM." };
   if (a.bestia && e.vasija?.bestia !== a.bestia) return { ok:false, motivo:`Pide vínculo con ${etiqueta(a.bestia)}.` };
   if (a.vinculo && (Number(e.vasija?.vinculo) || 0) < a.vinculo) return { ok:false, motivo:`Pide vínculo de bestia ${a.vinculo}.` };
