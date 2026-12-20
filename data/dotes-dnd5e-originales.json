@@ -6724,19 +6724,19 @@
           "source": {
             "custom": "Ecos de la Frontera · dote original D&D 5e"
           }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "control-de-la-respiracion",
+              "version": 1
+            }
+          }
         }
       },
       "requirements": "Constitución 13 y competencia en Atletismo.",
       "source": {
         "custom": "Ecos de la Frontera · dote original D&D 5e"
-      },
-      "flags": {
-        "ecos-frontera": {
-          "doteOriginal": {
-            "id": "control-de-la-respiracion",
-            "version": 1
-          }
-        }
       }
     },
     {
@@ -6793,19 +6793,19 @@
           "source": {
             "custom": "Ecos de la Frontera · dote original D&D 5e"
           }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "combate-subacuatico",
+              "version": 1
+            }
+          }
         }
       },
       "requirements": "Competencia en Atletismo.",
       "source": {
         "custom": "Ecos de la Frontera · dote original D&D 5e"
-      },
-      "flags": {
-        "ecos-frontera": {
-          "doteOriginal": {
-            "id": "combate-subacuatico",
-            "version": 1
-          }
-        }
       }
     }
   ]

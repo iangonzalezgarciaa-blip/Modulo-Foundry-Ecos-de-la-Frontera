@@ -472,7 +472,7 @@ El catálogo alcanza **105 dotes originales y adaptadas D&D 5e**. Esta etapa añ
 | Underwater Marauder (iOY6YfGBaOvMNAor) | Combate subacuático | 2 |
 | Breath Control (aJUXbe9HJVvv0Mxa) | Control de la respiración | 4 |
 
-**Combate subacuático** requiere competencia en Atletismo. Si el personaje no tiene velocidad de nado y tanto él como su objetivo están completamente sumergidos, ignora la desventaja que provenga exclusivamente del combate subacuático al atacar cuerpo a cuerpo con armas contundentes o cortantes. No concede velocidad de nado, no mejora el movimiento y no elimina otras fuentes de desventaja.
+**Combate subacuático** requiere competencia en Atletismo y puede elegirse desde el hito 2. Si el personaje no tiene velocidad de nado y tanto él como su objetivo están completamente sumergidos, ignora la desventaja que provenga exclusivamente del combate subacuático al atacar cuerpo a cuerpo con armas contundentes o cortantes. No concede velocidad de nado, no mejora el movimiento y no elimina otras fuentes de desventaja.
 
 **Control de la respiración** requiere Constitución 13 y competencia en Atletismo. Permite contener la respiración durante diez veces el tiempo normal determinado por la Constitución y otorga ventaja en las salvaciones contra venenos inhalados y peligros no mágicos que dependan de respirar una sustancia. No permite respirar en un ambiente sin aire ni protege contra sustancias que actúen por contacto o ingestión.
 

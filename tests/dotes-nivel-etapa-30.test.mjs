@@ -35,11 +35,11 @@ test("la etapa 30 contiene 105 dotes y conserva los documentos D&D sincronizados
   assert.equal(subacuatico.item.flags["ecos-frontera"].doteOriginal.id, subacuatico.id);
 });
 
-test("Combate subacuático se ofrece desde el hito 3 y exige competencia en Atletismo", () => {
+test("Combate subacuático se ofrece desde el hito 2 y exige competencia en Atletismo", () => {
   assert.equal(HUECOS_DOTE.some(hueco => hueco.nivel === 1), false);
   const contexto = contextoDe(actorBase());
+  assert.equal(evaluarDote(subacuatico, { cat: "skill", nivel: 2 }, contexto).ok, true);
   assert.equal(evaluarDote(subacuatico, { cat: "skill", nivel: 3 }, contexto).ok, true);
-  assert.equal(evaluarDote(subacuatico, { cat: "skill", nivel: 2 }, contexto).ok, false);
   assert.equal(evaluarDote(subacuatico, { cat: "skill", nivel: 3 }, contextoDe(actorBase({ athletics: 0 }))).ok, false);
   assert.equal(evaluarDote(subacuatico, { cat: "general", nivel: 3 }, contexto).fuera, true);
   assert.match(subacuatico.descripcion, /armas contundentes o cortantes/i);

@@ -191,7 +191,7 @@ Se incorporan dos adaptaciones de bajo alcance, útiles en escenas bajo el agua 
 | Underwater Marauder | Combate subacuático | 2 |
 | Breath Control | Control de la respiración | 4 |
 
-**Combate subacuático** requiere competencia en Atletismo. Si el personaje no tiene velocidad de nado y tanto él como su objetivo están completamente sumergidos, ignora la desventaja que provenga exclusivamente del combate subacuático al atacar cuerpo a cuerpo con armas contundentes o cortantes. No concede velocidad de nado ni elimina otras fuentes de desventaja.
+**Combate subacuático** requiere competencia en Atletismo y puede elegirse desde el hito 2. Si el personaje no tiene velocidad de nado y tanto él como su objetivo están completamente sumergidos, ignora la desventaja que provenga exclusivamente del combate subacuático al atacar cuerpo a cuerpo con armas contundentes o cortantes. No concede velocidad de nado ni elimina otras fuentes de desventaja.
 
 **Control de la respiración** requiere Constitución 13 y competencia en Atletismo. El personaje puede contener la respiración durante diez veces el tiempo normal determinado por su Constitución y tiene ventaja en salvaciones contra venenos inhalados y peligros no mágicos que dependan de respirar una sustancia. No permite respirar en un ambiente sin aire ni protege contra sustancias que actúen por contacto o ingestión.
 
