@@ -1,6 +1,8 @@
-# Auditoría de Sustitución · 3.90
+# Auditoría histórica de Sustitución física · 3.90
 
-## Regla que debe cumplirse
+> **Obsoleta desde 3.92.96.** Este documento registra una implementación anterior basada en objetos físicos. No describe la regla vigente. La versión actual es una reacción ilusoria de Velo, explicada en [Manual](MANUAL.md) y en [Auditoría de Sustitución, choque y herencias](AUDITORIA_SUSTITUCION_CHOQUE_HERENCIAS.md).
+
+## Regla histórica de la versión 3.90
 
 Sustitución es una defensa de reacción Verbe. Ante un ataque con tirada que va a impactar, el usuario puede cambiar su posición por la de un objeto inanimado de su tamaño o menor que esté dentro del alcance. El ataque golpea al objeto y falla contra el personaje. No es un movimiento libre hacia cualquier casilla.
 
