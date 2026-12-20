@@ -131,6 +131,9 @@ export function clasificarReaccionVerbe(t) {
  * Las situaciones de observador y aliado quedan fuera de la ventana del objetivo atacado.
  */
 export function reaccionDefensiva(t, { area = false, tecnica = false, fase = 'pre', tiposDano = [], rama = null } = {}) {
+  const id = t?.id ?? t?.item?.flags?.["ecos-frontera"]?.verbe?.id;
+  // Sustitución es una evasión de posición contra ataques con tirada, nunca contra plantillas.
+  if (id === "forma-sustitucion") return fase === "pre" && !area;
   const c = clasificarReaccionVerbe(t);
   if (fase === 'postSave') {
     return !!(tecnica && c.postSave && (!c.postSaveRama || c.postSaveRama === rama)
