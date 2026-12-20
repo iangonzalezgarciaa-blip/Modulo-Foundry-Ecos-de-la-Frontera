@@ -2,7 +2,7 @@
 
 **Ámbito:** manga, anime, Boruto, novelas, películas, OVAs y videojuegos.  
 **Propósito:** identificar familias, clanes, tradiciones de clan y capacidades singulares para su futura adaptación a Ecos de la Frontera.  
-**Estado:** auditoría documental; no concede facultades ni crea nuevas opciones jugables por sí sola.
+**Estado:** inventario integrado en PR #188; 52 clanes/familias, 15 árboles Hiden/tradición, 58 técnicas de clan y 10 facultades personales. Esta auditoría conserva el control de cobertura y enumera las tareas restantes.
 
 ## 1. Criterio de clasificación
 
@@ -85,28 +85,28 @@ El registro reúne 52 entradas diferenciadas. Las dos Fūma se mantienen separad
 
 ## 3. Tradiciones Hiden y artes de clan que requieren cobertura separada
 
-La lista anterior de diez Hiden del módulo solo cubre una parte de las tradiciones. Esta tabla amplía el mapa de trabajo sin alterar el conteo formal de Genkai.
+El inventario formal contiene diez entradas Hiden, enlazadas a quince árboles de aprendizaje. Los árboles cubren los grupos siguientes; que una entrada esté implementada no significa que todas las variantes del canon, objetos o procedimientos ya tengan automatización completa.
 
 | Tradición | Clan / grupo | Qué debe contemplar la adaptación | Situación en el módulo |
 |---|---|---|---|
-| Artes de sombra | Nara | Vincular sombras, inmovilizar, extender/controlar sombras, capturar armas y combinar técnicas de varios usuarios. | Hiden registrado; auditar árbol técnico, alcance, resistencias y cooperación. |
-| Artes mentales | Yamanaka | Transferencia de conciencia, comunicación, lectura/perturbación, técnicas de área y detección sensorial. | Hiden registrado; cobertura incompleta si solo representa transferencia básica. |
-| Expansión corporal | Akimichi | Baika, tamaño parcial/total, brazo/pierna gigantes, expansión múltiple, mariposa y píldoras con coste real. | Hiden registrado; revisar las tres píldoras, su coste y secuelas como rama propia. |
-| Insectos simbiontes | Aburame | Kikaichū, insectos hembra, rastreo, drenaje de chakra, defensa y especies especializadas como kikaichū rastreadores. | Hiden registrado; requiere inventario de especies, técnicas y límites. |
-| Cooperación con ninken | Inuzuka | Olfato, coordinación, Gatsūga, transformaciones combinadas y crecimiento/daño del compañero animal. | Hiden registrado; revisar progresión conjunta y ficha del ninken. |
-| Puño Suave | Hyūga | Jūken, Byakugan, cierre de tenketsu, Rotación Celestial, Sesenta y Cuatro Palmas, pasos protectores y variante de dos puños. | El registro Hiden actual solo nombra técnicas avanzadas; el Byakugan no se duplica. Desglose pendiente. |
-| Artes de sellado | Uzumaki | Fūinjutsu, barreras, supresión de chakra, sellos de contención, sellado de bestias y cadenas adamantinas por portador. | Hiden registrado de forma genérica; falta catálogo por técnica. |
-| Hidratación corporal | Hōzuki | Suika no Jutsu, licuefacción parcial/total, Bala de Agua, técnicas acuáticas y vulnerabilidad eléctrica/deshidratación. | Complementaria/Hiden registrada; revisar todas las técnicas y no otorgar intangibilidad. |
-| Técnicas de abejas | Kamizuru | Enjambres, abejas gigantes, rastreo/bikōchū y control/uso de insectos distinto del simbionte Aburame. | Ausente del Hiden actual; tradición anime/novela pendiente. |
-| Copia de apariencia | Kedōin | Máscara, proximidad/preparación, copia de aspecto/firma y límite explícito de no copiar técnicas ni capacidades. | Ausente del Hiden actual; técnica anime pendiente. |
-| Armamento y hilos | Fūma | Armas arrojadizas especiales, shuriken gigantes y Chakra no Ito cuando la versión/continuidad lo permita. Distinguir Fūma Konoha y Fūma del Sonido. | Parcial en repertorio general; falta vínculo de origen y continuidad por técnica. |
-| Técnica Fury | Tsuchigumo | Kinjutsu de destrucción masiva, preparación, fuente de energía, sellado, condiciones de ruptura y pacto protector. | No aparece como Hiden en la lista actual; debe ir en Kinjutsu/ritual de clan, no Genkai. |
-| Invocación de posesión | Onikuma | Invocación/posesión con riesgo de perder control; el peligro es parte del rasgo, no un beneficio gratis. | Ausente como tradición de clan; Boruto anime. |
-| Artes de Fuego y costumbre Ino–Shika–Chō | Sarutobi | Técnicas de Katon transmitidas por entrenamiento; ceremonia/alianza de los tres clanes y pendientes. | La tradición no está descrita dentro de los Hiden actuales; no inventar Genkai Sarutobi. |
-| Insectos y abejas | Kamizuru | No fusionar con Aburame: el contrato y la técnica no son el mismo sistema biológico. | Ausente; añadir por separado si el DM incorpora anime. |
-| Artes de marionetas | Sunagakure; escuelas de titiriteros | Hilos de chakra, marionetas, armas, venenos, reparación y preparación. Técnicas de Chiyo/Sasori/Kankurō no prueban un clan sanguíneo. | Repertorio de marionetas sí existente; no es un Hiden de un solo clan demostrado. |
-| Taijutsu y Ocho Puertas | Lee / Might | Método de entrenamiento corporal con riesgos; no es Kekkei Genkai Lee ni técnica universal de la familia. | Rama general de combate; no asignar acceso sanguíneo. |
-| Tradición de fuego azul | Kumanoi | Polvo combustible/medicinal e historia de la familia; es química/material y no transformación elemental. | Ausente; solo novela. |
+| Artes de sombra | Nara | Ataduras, extensión y red de sombras; control de varios objetivos con condiciones de luz/superficie. | Árbol Senda de las Sombras y técnicas enlazadas implementados; aún conviene playtest de cobertura, resistencia y cooperación. |
+| Artes mentales | Yamanaka | Transferencia, enlace, sondeo de recuerdo e interferencia de área con límites de voluntad y salvación. | Árbol Senda del Testigo Interior implementado; faltan pruebas de mesa de detección y oposición mental. |
+| Expansión corporal | Akimichi | Expansión parcial/total, formas de embestida y Mariposa Carmesí; las píldoras y sus secuelas deben seguir siendo un subbloque diferenciado. | Árbol Senda del Cuerpo Compartido y técnicas principales implementados; píldoras de tres colores, consumo calórico y secuelas siguen siendo trabajo pendiente. |
+| Insectos simbiontes | Aburame | Kikaichū, rastreo, drenaje, defensa, reproducción y especies especializadas. | Árbol Senda de la Colonia Oculta implementado; catálogo individual de especies, insectos hembra y sus reglas aún incompleto. |
+| Cooperación con ninken | Inuzuka | Olfato, Gatsūga, Sōtōrō y Garōga con economía de acciones compartida. | Árbol Senda del Rastro y la Garra implementado y requisitos de técnicas derivadas corregidos en PR #192; quedan playtests de crecimiento, heridas y progresión del ninken. |
+| Puño Suave | Hyūga | Jūken, cierre de tenketsu, Rotación, Sesenta y Cuatro Palmas y Puños Gemelos del León; el Byakugan se conserva como Genkai separada. | Árbol Senda del Puño Suave implementado, enlazado a la tradición `puño-suave` y a Ikkra; requiere prueba manual. |
+| Artes de sellado | Uzumaki | Marcas, barreras, contención y cadenas adamantinas con manifestación individual autorizada por DM. | Árbol Senda de la Espiral Sellada implementado; la tradición quedó enlazada. Sellos especializados y sellado de bestias de alto rango necesitan expansión/validación. |
+| Hidratación corporal | Hōzuki | Licuefacción e hidratación, presión/chorro de agua y vulnerabilidad al Raiton. | Árbol Senda del Cuerpo Fluyente implementado; los registros Hiden están enlazados a `hozukis-agua`. Revisar variantes y deshidratación en mesa; no concede intangibilidad universal. |
+| Técnicas de abejas | Kamizuru | Enjambre, cera, mensajería y aguijones; sistema separado de Aburame. | Árbol Senda del Panal Errante implementado como tradición anime; especies y bikōchū aún pueden ampliarse. |
+| Copia de apariencia | Kedōin | Máscara preparada, imitación superficial y señuelo; no copia memoria, poderes, permisos ni capacidades. | Árbol Senda de la Máscara Prestada implementado; testear detección por sensores y conocidos cercanos. |
+| Armamento y hilos | Fūma | Hilos de chakra, shuriken giratorio y red; separar Fūma Konoha del grupo del País del Sonido. | Árbol Senda del Hilo Giratorio implementado; revisar que las técnicas específicas queden etiquetadas por continuidad correcta. |
+| Técnica Fury | Tsuchigumo | Kinjutsu ligado a fórmula, preparación, energía natural, condiciones de apertura y supervisión del DM. | Senda de la Furia Sellada implementada como tradición/kinjutsu; Fury completa y su escala de destrucción quedan deliberadamente bajo control narrativo del DM. |
+| Invocación de posesión | Onikuma | Guardián, posesión y desborde con posible pérdida de control. | Senda del Guardián Encarnado implementada como tradición anime; PR #192 corrige la dependencia del modo activo. |
+| Artes de Fuego y costumbre Ino–Shika–Chō | Sarutobi | Katon por entrenamiento y alianza ceremonial entre clanes, no una sangre automática. | Sin árbol Hiden propio por ahora; conservar como aprendizaje/alianza cultural, no inventar Genkai Sarutobi. |
+| Separación biológica | Aburame / Kamizuru | Los Kikaichū simbiontes y el uso de abejas no son el mismo sistema ni comparten tradición. | Ambos árboles están separados: Senda de la Colonia Oculta y Senda del Panal Errante. |
+| Artes de marionetas | Sunagakure; escuelas de titiriteros | Hilos, marionetas, armas, venenos, reparación y preparación. Chiyo/Sasori/Kankurō no prueban una sangre común. | Facultad personal de Sasori y repertorio general implementados; venenos, núcleos y mantenimiento requieren detalle adicional. |
+| Taijutsu y Ocho Puertas | Lee / Might | Disciplina marcial entrenada con riesgo corporal; no una Genkai familiar. | Facultad personal Disciplina de los Ocho Cerrojos implementada; pruebas de riesgo y estados en Foundry pendientes. |
+| Tradición de fuego azul | Kumanoi | Polvo combustible y medicinal; química/material, no transformación elemental. | Familia de novela registrada; no se inventa una Genkai ni un árbol completo sin ampliar fuentes y reglas. |
 
 **Regla de diseño:** que una técnica sea “secreta” no la hace genética. Cada Hiden debe exigir aprendizaje, maestro, pergamino, misión o autorización de DM; no aparecer automáticamente en una ficha por el mero apellido.
 
@@ -184,25 +184,25 @@ El catálogo \`tools/shinobi/kekkei.mjs\` ya tiene 32 registros Genkai, una Tōt
 
 ## 7. Faltantes concretos identificados
 
-1. **Registro de clanes/familias:** no existe un catálogo transversal de estas 52 líneas con aldea, medio, estado y facultad. Es el faltante central.
-2. **Hiden no cubiertos o solo aludidos:** Kamizuru, Kedōin, Fūma (cada continuidad), Onikuma, Tsuchigumo, tradiciones de Sarutobi y desglose profundo de Hyūga/Uzumaki/Aburame/Yamanaka/Akimichi/Nara/Inuzuka.
+1. **Registro de clanes/familias:** completado como índice del DM de 52 registros, con aldea, continuidad, patronazgo divino y estado. No equivale a 52 árboles jugables.
+2. **Cobertura Hiden:** diez categorías inventariadas y quince árboles desarrollados. Quedan pendientes variantes de Akimichi (píldoras), Aburame (especies), Inuzuka (progresión del ninken), Uzumaki (sellos avanzados) y pruebas de equilibrio de todas las sendas.
 3. **Familias sin poderes propios:** Hatake, Hōki, Izuno, Karatachi, Kazekage, Lee, Shimura, Taketori, Yotsuki, Yoimura, Kagetsu, Wagarashi y Wasabi. Deben quedar consultables sin fabricar un poder hereditario.
-4. **Familias de continuidad secundaria:** Amagiri, Hirasaka, Tenrō, Shirogane, Rinha, Ryū, Kumanoi, Kodon, Sendō y Shiin; conservar el sello de novela, juego o anime.
-5. **Facultades personales incompletas:** Kakuzu, Hidan, Deidara, Sasori y Orochimaru requieren auditoría por sistema; Kabuto, Hanzo, Jiraiya, Minato, Might/Guy/Lee y Kinkaku/Ginkaku requieren una comparación adicional del repertorio y no necesariamente nuevas técnicas.
+4. **Familias de continuidad secundaria:** las líneas de anime, novela y videojuego figuran en el índice de 52 entradas con su medio. Algunas tienen árbol (Funato, Tenrō); otras quedan deliberadamente como familia/registro documental.
+5. **Facultades personales:** diez facultades tienen fichas y técnicas enlazadas. La cobertura principal de Hidan, Kakuzu, Deidara, Sasori, Konan, Orochimaru, Kabuto, Jiraiya, Minato y Might está registrada; faltan pruebas/expansión puntual y comparar repertorios de Hanzō y Kinkaku/Ginkaku.
 6. **Origen no demostrado:** clan de Yota, clan de Tenma Izumo, familia de Namida y otros apellidos sin tradición acreditada deben permanecer como “origen no confirmado” hasta hallar una fuente primaria.
 
-## 8. Orden de trabajo recomendado para la implementación posterior
+## 8. Próximos lotes de trabajo y validación
 
 | Lote | Alcance | Qué se valida |
 |---:|---|---|
-| 1 | Registro DM de 52 clanes/familias + continuidad + aldea | Sin duplicados; familias civiles diferenciadas de clanes shinobi; alias de campaña sin revelar secretos a jugadores. |
-| 2 | Hiden de Konoha: Nara, Yamanaka, Akimichi, Aburame, Inuzuka y Hyūga | Árbol completo, niveles, costes, maestros, acciones y pruebas de Foundry. |
-| 3 | Hiden/familias de otras aldeas: Kamizuru, Kedōin, Fūma, Tsuchigumo, Onikuma, Uzumaki y Hōzuki | No duplicar Genkai; separar anime, novela y juego; requisitos y límites. |
-| 4 | Personajes excepcionales: Hidan, Kakuzu, Deidara, Sasori, Konan y Orochimaru | Auditoría funcional de técnicas existentes antes de crear nuevas; no duplicar IDs ni conceder poderes globales. |
-| 5 | Kabuto, Hanzo, Jiraiya, Minato, Might Duy/Guy/Lee y Kinkaku/Ginkaku | Distinguir entrenamiento, experimento, reliquia, pacto, técnica única y linaje. |
-| 6 | Material extendido: 11 entradas que no aparecen en el índice de 41 páginas, novelas, películas y juegos | Registro visible solo para DM con continuidad y nivel de evidencia claramente etiquetados. |
+| 1 | Auditoría del índice de 52 familias | Confirmar procedencia/canon de entradas secundarias, revisar alias DM y vigilar que familias sin poder no reciban árboles artificiales. |
+| 2 | Hiden de Konoha ya implementados | Probar progresiones, costes, salvaciones y automatizaciones; completar píldoras Akimichi, especies Aburame y ficha/progresión del ninken Inuzuka. |
+| 3 | Tradiciones de otras aldeas ya registradas | Validar Kamizuru, Kedōin, Fūma, Tsuchigumo, Onikuma, Uzumaki y Hōzuki; terminar sellos avanzados y confirmar etiquetas de continuidad. |
+| 4 | Facultades personales ya registradas | Probar corazones de Kakuzu, precio/limitaciones de Hidan, arcilla de Deidara, venenos/marionetas de Sasori y transferencia de Orochimaru. |
+| 5 | Personajes y facultades restantes | Auditar Hanzō, Kinkaku/Ginkaku y otras facultades individuales, separando entrenamiento, experimento, reliquia, pacto, técnica única y sangre. |
+| 6 | Material extendido y calidad de fuentes | Contrastar las entradas secundarias con capítulos, episodios, novelas o manuales cuando sea posible; marcar incertidumbre y no convertir rumores de índices en canon. |
 
-**No se deben fusionar todavía estos registros en la selección de linajes del jugador.** La primera entrega debe ser un índice de consulta DM. La conversión a opciones jugables exige para cada poder: acceso, fuerza sanguínea o tradición, nivel/hito, coste, progresión, técnicas enlazadas, límites, automatización y migración segura.
+**Estado de conversión:** el índice DM ya está integrado y los árboles indicados ya generan técnicas, progresión y costes en el catálogo. No se debe convertir cada una de las 52 familias en sangre jugable: solo las herencias acreditadas reciben opción sanguínea. Lo pendiente es cobertura de variantes, calibración, pruebas automatizadas y validación manual en Foundry v13.
 
 ## 9. Fuentes de descubrimiento y control de alcance
 
