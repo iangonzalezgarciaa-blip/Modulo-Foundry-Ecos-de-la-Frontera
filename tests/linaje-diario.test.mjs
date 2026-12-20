@@ -1,11 +1,40 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buscarPaginaLinaje, linajeDeEleccion, pasosOjo, textoLinajeSinPagina, rotuloLinaje, descripcionBreveLinaje, opcionLinajeTexto, INDICE } from '../scripts/linaje-diario.js';
+import { buscarPaginaLinaje, linajeDeEleccion, pasosOjo, textoLinajeSinPagina, rotuloLinaje, descripcionBreveLinaje, opcionLinajeTexto, htmlProgresionGenkai, INDICE } from '../scripts/linaje-diario.js';
 
 const D = {
   linajes: [{ id: 'a', alias: 'Sangre A', req: 'A' }, { id: 'b', alias: 'Linaje del ojo B', mirada: 'ojo-b' }],
   miradas: [{ id: 'ojo-b', nombre: 'Ojo B', linaje: 'b' }, { id: 'suelto', nombre: 'Ojo suelto' }]
 };
+
+
+test('la ventana de linaje muestra progresión Genkai al DM con requisitos y sin concesiones automáticas',()=>{
+  const html=htmlProgresionGenkai({
+    nombre:'Sangre mutable',
+    progresionGenkai:{
+      nombre:'Cuerpo mutable',
+      pasos:[
+        {nivelMinimo:5,grado:3,nombre:'Impulso corporal',tecnica:'sangre-mutable-propulsion',acceso:{herencia:'Cuerpo mutable',tradicion:'colmillo',hitoAprendizaje:'mutable-despertar'}},
+        {nivelMinimo:9,grado:5,nombre:'<Forma avanzada>',tecnica:'sangre-mutable-forma',acceso:{hito:'mutable-maestria',ojo:{id:'ikkra',etapa:2}}}
+      ]
+    }
+  });
+  assert.match(html,/Progresión de aprendizaje/);
+  assert.match(html,/Nivel mínimo/);
+  assert.match(html,/5/);
+  assert.match(html,/sangre-mutable-propulsion/);
+  assert.match(html,/Herencia: Cuerpo mutable/);
+  assert.match(html,/Tradición: colmillo/);
+  assert.match(html,/Hito de aprendizaje: mutable-despertar/);
+  assert.match(html,/Hito: mutable-maestria/);
+  assert.match(html,/Mirada: ikkra · etapa 2/);
+  assert.match(html,/&lt;Forma avanzada&gt;/,'debe escapar nombres de técnica antes de insertarlos en HTML');
+  assert.match(html,/No concede la Genkai, técnicas, hitos, implantes ni despertares automáticamente/);
+});
+test('linajes sin progresión Genkai no muestran una tabla vacía',()=>{
+  assert.equal(htmlProgresionGenkai({id:'uzumaki'}),'');
+  assert.equal(htmlProgresionGenkai({progresionGenkai:{pasos:[]}}),'');
+});
 
 test('3.26 · la página de un linaje se encuentra por su marca, no por el nombre', () => {
   const paginas = [

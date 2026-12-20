@@ -1,3 +1,9 @@
+## 3.92.112 — 2026-12-20
+
+- Expone la progresión Genkai en la ventana de consulta del DM: nivel mínimo, grado, técnica enlazada y requisitos preservados.
+- Escapa nombres/IDs y aclara que abrir el linaje no concede técnicas, hitos, implantes ni despertares.
+- Añade pruebas de renderizado, acceso y escape HTML; linajes sin progresión no muestran tablas vacías.
+
 ## 3.92.111 — 2026-12-20
 
 - Genera progresión para cada Genkai no ocular desde sus técnicas enlazadas, grado real, nivel mínimo y requisitos de acceso existentes.
