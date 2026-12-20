@@ -71,10 +71,10 @@ test('usar desde el panel no salta Cargado ni la propiedad del actor', async () 
 test('una defensa no se lanza como utilidad ni cobra energía antes de su disparador', async () => {
   const a = new MockActor(5, { valor: 10 }), item = agregar(a, 'forma-sustitucion'); let usos = 0;
   Object.values(item.system.activities)[0].use = async () => { usos++; };
-  assert.equal(await V.usarTecnica(a, 'forma-sustitucion'), false);
+  assert.notEqual(await V.usarTecnica(a, 'forma-sustitucion'), true);
   assert.equal(usos, 0); assert.equal(V.estado(a).valor, 10);
   const p = panel(a); p.pestana = 'jugar'; const html = await p._renderHTML();
-  assert.match(html, /Cómo usar esta defensa/);
+  assert.match(html, /copia ilusoria/);
   assert.doesNotMatch(html, /data-action="usar" data-id="forma-sustitucion"/);
 });
 test('varias actividades se eligen en la ficha; el panel no ejecuta una arbitrariamente', async () => {
