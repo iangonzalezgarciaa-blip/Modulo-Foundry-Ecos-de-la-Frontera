@@ -219,35 +219,40 @@ const EXCEPCIONES_IMPARABLES = Object.freeze({
   "sangre-latido-antiguo": { agotamiento: 1 }
 });
 const TEXTO_IMPARABLE = "Imparable en el choque: no puede interceptarse mediante una contratécnica y tampoco puede usarse como contratécnica. Las defensas previas normales, las salvaciones, la cobertura y las inmunidades siguen funcionando. Al liberarla, pagas obligatoriamente 1 nivel de Agotamiento aunque el ataque falle o el objetivo supere su salvación. Ninguna defensa, resistencia, reducción ni técnica puede evitar ese precio; se recupera según las reglas normales del sistema.";
-const TEXTO_SUSTITUCION_90 = "Base 5 ft. Exige un objeto inanimado, visible, de tu tamaño o menor y físicamente presente en la casilla elegida. Cada mejora Sustitución: distancia añade 5 ft; Sustitución lejana fija el alcance en 30 ft. Una casilla vacía o una criatura no sirve. El módulo te mueve a la casilla del objeto sin gastar movimiento. Cancelar, no tener token activo o elegir un destino inválido no consume Verbe ni reacción. Con Sustitución amplia, el objeto debe estar completamente fuera del área.";
+const TEXTO_SUSTITUCION_VELO = "Reacción de Velo. Cuando una criatura te alcanza con un ataque directo que requiere una tirada de ataque, puedes dejar una copia ilusoria en tu casilla y desplazarte instantáneamente a una casilla adyacente libre que elijas. El ataque golpea la imagen, que se desvanece; la copia no es una criatura, no tiene PG y nunca recibe ni transfiere daño. No requiere objeto, señuelo, ficha adicional ni preparación del DM. El desplazamiento no consume tu movimiento. Solo funciona contra ataques con tirada de ataque: armas, ataques desarmados, técnicas y conjuros. No evita áreas, salvaciones, efectos automáticos, ataques ya resueltos ni efectos que sigan al objetivo por identidad. Un 20 natural impide usarla. Calcula M = resultado total − tu CA: la técnica base permite M ≤ 4; las dotes amplían ese límite. Coste: 2 Verbe base + recargo por margen + recargo por diferencia de grado. Recargo por margen = máximo(0, techo((M − 2) / 2) − descuento de Sustitución perfeccionada). ΔG = máximo(0, grado del ataque − tu grado máximo); recargo de grado = máximo(0, 2 × ΔG − descuentos de Sustitución maestra y excepcional). Para armas y criaturas usa la mitad del nivel o VD, redondeada hacia arriba; para técnicas y conjuros, el grado o nivel del espacio. Consume la reacción de Verbe, no la reacción ordinaria de D&D. Se pregunta antes de otras defensas y del choque; el choque sigue siendo una ventana independiente.";
+const DEFINICIONES_DOTES_SUSTITUCION = [
+{id:"sustitucion-refleja",nombre:"Sustitución instintiva",nivel:5,trazos:2,req:"Conoces Sustitución; nivel 5.",requisitos:{nivel:5,tecnicas:["forma-sustitucion"]},efecto:{sustitucionUmbral:2},texto:"Tu cuerpo y tu Velo responden antes de que el golpe se cierre. El margen máximo de Sustitución aumenta de 4 a 6. No reduce su coste ni permite escapar de un 20 natural."},
+{id:"sustitucion-amplia",nombre:"Sustitución perfeccionada",nivel:9,trazos:3,req:"Sustitución instintiva; conoces Sustitución; nivel 9.",requisitos:{nivel:9,tecnicas:["forma-sustitucion"],dotes:["sustitucion-refleja"]},efecto:{sustitucionUmbral:2,sustitucionReduccionMargen:1},texto:"Perfeccionas el instante del reemplazo. El margen máximo aumenta a 8 y reduces en 1 el recargo por margen. No elimina el coste base ni el recargo por diferencia de grado."},
+{id:"sustitucion-lejana",nombre:"Sustitución maestra",nivel:13,trazos:4,req:"Sustitución perfeccionada; conoces Sustitución; nivel 13.",requisitos:{nivel:13,tecnicas:["forma-sustitucion"],dotes:["sustitucion-amplia"]},efecto:{sustitucionUmbral:2,sustitucionReduccionGrado:1},texto:"Dominas el cambio ilusorio. El margen máximo aumenta a 10 y reduces en 1 el recargo por cada grado de diferencia entre el atacante y tu grado máximo."},
+{id:"sustitucion-trampa",nombre:"Sustitución excepcional",nivel:17,trazos:5,req:"Sustitución maestra; conoces Sustitución; nivel 17.",requisitos:{nivel:17,tecnicas:["forma-sustitucion"],dotes:["sustitucion-lejana"]},efecto:{sustitucionReduccionGrado:1},texto:"Tu Velo deja atrás una imagen casi perfecta. Reduces en 1 adicional el recargo por diferencia de grado. No aumenta el margen máximo ni anula el coste base."}
+];
 function aplicarExcepcionesCatalogo(datos) {
-  if (!datos?.tecnicas) return datos;
-  for (const t of datos.tecnicas) {
-    const precio = EXCEPCIONES_IMPARABLES[t.id];
-    if (precio) {
-      const meta = t.item?.flags?.[MOD]?.[F];
-      if (meta) { meta.imparable = true; meta.precioImparable = { agotamiento: precio.agotamiento }; }
-      t.imparable = true;
-      if (!String(t.texto ?? "").includes("Imparable en el choque:")) t.texto = [t.texto, TEXTO_IMPARABLE].filter(Boolean).join(" ");
-      if (t.textoJ && !t.textoJ.includes("Imparable en el choque:")) t.textoJ = [t.textoJ, TEXTO_IMPARABLE].filter(Boolean).join(" ");
-      const html = String(t.item?.system?.description?.value ?? "");
-      if (!html.includes("Imparable en el choque:")) t.item.system.description.value = html + `<p><b>Imparable en el choque:</b> no puede interceptarse mediante una contratécnica ni usarse como contratécnica. Las defensas previas normales, las salvaciones, la cobertura y las inmunidades siguen aplicando. Al liberarla, el usuario paga obligatoriamente ${precio.agotamiento} nivel(es) de Agotamiento aunque el ataque falle o el objetivo supere su salvación. Ninguna defensa, resistencia, reducción ni técnica puede evitar ese precio; se recupera según las reglas normales del sistema.</p>`;
-    }
-    if (t.id === "forma-sustitucion") {
-      const actualizar = texto => {
-        let n = String(texto ?? "")
-          .replace(/si hay un objeto físico, visible y de tu tamaño o menor a (?:3 m|10 ft)/i, "si hay un objeto inanimado, visible, de tu tamaño o menor a 1,5 m (5 ft)")
-          .replace(/un objeto de tu tamaño o menor que esté a (?:3 m|10 ft) o menos/i, "un objeto inanimado, visible, de tu tamaño o menor que esté a 1,5 m (5 ft) o menos");
-        if (!n.includes("Base 5 ft.")) n = [n, TEXTO_SUSTITUCION_90].filter(Boolean).join(" ");
-        return n;
-      };
-      t.texto = actualizar(t.texto);
-      if (t.textoJ) t.textoJ = actualizar(t.textoJ);
-      const html = String(t.item?.system?.description?.value ?? "");
-      if (!html.includes("Objeto requerido:")) t.item.system.description.value = html + `<p><b>Objeto requerido:</b> visible, inanimado, de tamaño válido y presente en la casilla elegida. Base 5 ft; +5 ft por mejora Sustitución: distancia; 30 ft con Sustitución lejana. Cancelar o no encontrar destino válido no consume la defensa. Sustitución amplia exige objeto completamente fuera del área.</p>`;
-    }
+ if(!datos?.tecnicas)return datos;
+ for(const t of datos.tecnicas){
+  const precio=EXCEPCIONES_IMPARABLES[t.id];
+  if(precio){
+   const meta=t.item?.flags?.[MOD]?.[F];if(meta){meta.imparable=true;meta.precioImparable={agotamiento:precio.agotamiento};}
+   t.imparable=true;
+   if(!String(t.texto??"").includes("Imparable en el choque:"))t.texto=[t.texto,TEXTO_IMPARABLE].filter(Boolean).join(" ");
+   if(t.textoJ&&!t.textoJ.includes("Imparable en el choque:"))t.textoJ=[t.textoJ,TEXTO_IMPARABLE].filter(Boolean).join(" ");
+   const html=String(t.item?.system?.description?.value??"");
+   if(!html.includes("Imparable en el choque:"))t.item.system.description.value=html+`<p><b>Imparable en el choque:</b> no puede interceptarse mediante una contratécnica ni usarse como contratécnica. Las defensas previas normales, las salvaciones, la cobertura y las inmunidades siguen aplicando. Al liberarla, el usuario paga obligatoriamente ${precio.agotamiento} nivel(es) de Agotamiento aunque el ataque falle o el objetivo supere su salvación. Ninguna defensa, resistencia, reducción ni técnica puede evitar ese precio; se recupera según las reglas normales del sistema.</p>`;
   }
-  return datos;
+  if(t.id==="forma-sustitucion"){
+   t.rama="velo";t.texto=TEXTO_SUSTITUCION_VELO;t.textoJ=TEXTO_SUSTITUCION_VELO;
+   const meta=t.item?.flags?.[MOD]?.[F];if(meta)meta.rama="velo";
+   if(t.item?.system?.description)t.item.system.description.value=fichaLecturaHTML(t);
+  }
+ }
+ if(datos.defensas)delete datos.defensas["forma-sustitucion"];
+ for(const def of DEFINICIONES_DOTES_SUSTITUCION){
+  const d=datos.dotes?.find(x=>x.id===def.id);if(!d)continue;
+  Object.assign(d,{nombre:def.nombre,nivel:def.nivel,trazos:def.trazos,req:def.req,requisitos:foundry.utils.deepClone(def.requisitos),
+    efecto:foundry.utils.deepClone(def.efecto),texto:def.texto,
+    automatizacion:"Beneficio aplicado automáticamente al cálculo de margen y coste de Sustitución."});
+  delete d.poder;
+ }
+ return datos;
 }
 const metaConExcepcion = meta => {
   if (!meta?.id) return meta;
@@ -5912,6 +5917,123 @@ function tokenPorIdEscena(id) {
   if (!id || !canvas?.tokens?.placeables) return null;
   return canvas.tokens.placeables.find(t => t.id === id || t.document?.id === id || t.document?.uuid === id) ?? null;
 }
+function direccionesAdyacentesSustitucion(token) {
+ const doc=token?.document,size=Number(canvas?.grid?.size)||0;
+ if(!doc||size<=0||!canvas?.scene||!canvas?.tokens?.placeables)return [];
+ const gridType=canvas.scene.grid?.type,square=globalThis.CONST?.GRID_TYPES?.SQUARE??1;
+ if(gridType!=null&&gridType!==square)return [];
+ const w=Math.max(1,Number(doc.width)||1)*size,h=Math.max(1,Number(doc.height)||1)*size;
+ const origin={x:Number(doc.x)||0,y:Number(doc.y)||0},bounds=canvas.dimensions?.sceneRect??canvas.dimensions?.rect??null;
+ const dirs=[["N",0,-1],["NE",1,-1],["E",1,0],["SE",1,1],["S",0,1],["SW",-1,1],["W",-1,0],["NW",-1,-1]];
+ const overlap=(a,b)=>a.x<b.x+b.width&&a.x+a.width>b.x&&a.y<b.y+b.height&&a.y+a.height>b.y;
+ return dirs.map(([direccion,dx,dy])=>{
+  const x=origin.x+dx*size,y=origin.y+dy*size,rect={x,y,width:w,height:h};
+  if(bounds&&(x<bounds.x||y<bounds.y||x+w>bounds.x+bounds.width||y+h>bounds.y+bounds.height))return null;
+  for(const other of canvas.tokens.placeables){
+   if(other.id===token.id||other.document?.id===doc.id)continue;
+   const od=other.document,occupied={x:Number(od?.x??other.x)||0,y:Number(od?.y??other.y)||0,
+    width:Math.max(1,Number(od?.width??other.width)||1)*size,height:Math.max(1,Number(od?.height??other.height)||1)*size};
+   if(overlap(rect,occupied))return null;
+  }
+  if(globalThis.Ray&&canvas.walls?.checkCollision){
+   try{const A={x:origin.x+w/2,y:origin.y+h/2},B={x:x+w/2,y:y+h/2};if(canvas.walls.checkCollision(new Ray(A,B),{type:"move",mode:"any"}))return null;}
+   catch(err){console.debug(`${MOD} | validación de pared de Sustitución`,err);}
+  }
+  return {direccion,x,y,value:`${x},${y}`};
+ }).filter(Boolean);
+}
+function natural20Sustitucion(roll) {
+ for(const die of [...(roll?.dice??[]),...(roll?.terms??[])])if(Number(die?.faces)===20){
+  const r=die.results?.find(x=>x.active&&!x.discarded)?.result;if(Number(r)===20)return true;
+ }
+ return false;
+}
+function evaluarSustitucion(actor,info={}) {
+ if(!despierto(actor)||!conoce(actor,"forma-sustitucion"))return {ok:false,motivo:"No conoce Sustitución."};
+ const total=Number(info.total),ca=Number(info.ca),grado=Math.max(0,Number(info.grado)||0);
+ if(!Number.isFinite(total)||!Number.isFinite(ca))return {ok:false,motivo:"No se dispone de la tirada o de la CA."};
+ if(info.natural20||natural20Sustitucion(info.roll))return {ok:false,motivo:"Un 20 natural no puede evitarse con Sustitución."};
+ const margen=total-ca,umbral=4+sumaEf(actor,ef=>ef.sustitucionUmbral);
+ if(margen>umbral)return {ok:false,margen,umbral,motivo:`El margen ${margen} supera tu límite ${umbral}.`};
+ if(!reaccionDisponible(actor))return {ok:false,margen,umbral,motivo:"Ya gastaste tu reacción de Verbe o no puedes reaccionar."};
+ const recargoMargen=Math.max(0,Math.ceil((margen-2)/2)-sumaEf(actor,ef=>ef.sustitucionReduccionMargen));
+ const deltaGrado=Math.max(0,grado-gradoMax(actor));
+ const recargoGrado=Math.max(0,2*deltaGrado-sumaEf(actor,ef=>ef.sustitucionReduccionGrado));
+ const costo=2+recargoMargen+recargoGrado;
+ const permiso=evaluarGasto({valor:Number(estado(actor)?.valor)||0,costo,limite:limiteNegativo(actor),grado:1,
+  agotamiento:sistema.agotamiento(actor),reaccion:true,puedeReaccionar:true});
+ if(!permiso.ok)return {ok:false,margen,umbral,costo,recargoMargen,recargoGrado,motivo:permiso.motivo};
+ return {ok:true,margen,umbral,grado,deltaGrado,recargoMargen,recargoGrado,costo};
+}
+function crearDatosCopiaSustitucion(token) {
+ const doc=token?.document,size=Number(canvas?.grid?.size)||0,src=doc?.texture?.src??token?.texture?.src??token?.actor?.prototypeToken?.texture?.src;
+ if(!doc||!src||!size)return null;
+ return {x:doc.x,y:doc.y,width:Math.max(1,Number(doc.width)||1)*size,height:Math.max(1,Number(doc.height)||1)*size,
+  rotation:Number(doc.rotation)||0,alpha:0.82,hidden:false,locked:true,overhead:false,
+  texture:{src,scaleX:1,scaleY:1},flags:{[MOD]:{[F]:{sustitucionCopia:true}}}};
+}
+async function ejecutarSustitucionEnGM(actor,tokenId,destino,info) {
+ if(!soyGM())return {ok:false,motivo:"La operación de escena debe validarla el DM."};
+ const token=tokenPorIdEscena(tokenId),scene=token?.document?.parent;
+ if(!token||token.actor!==actor||!scene||scene.id!==canvas?.scene?.id)return {ok:false,motivo:"El token o la escena ya no están disponibles."};
+ const op=evaluarSustitucion(actor,info);if(!op.ok)return op;
+ const validas=direccionesAdyacentesSustitucion(token),destinoValidado=validas.find(p=>p.x===Number(destino?.x)&&p.y===Number(destino?.y));
+ if(!destinoValidado)return {ok:false,motivo:"La casilla dejó de estar libre o ya no es adyacente."};
+ const tileData=crearDatosCopiaSustitucion(token);if(!tileData)return {ok:false,motivo:"El token no tiene una imagen utilizable para crear la copia ilusoria."};
+ const origen={x:token.document.x,y:token.document.y};let copia=null;
+ try{
+  [copia]=await scene.createEmbeddedDocuments("Tile",[tileData]);
+  await token.document.update({x:destinoValidado.x,y:destinoValidado.y},{ecosSustitucion:true});
+  await guardar(actor,{valor:(Number(estado(actor)?.valor)||0)-op.costo,...(enCombate(actor)?{reaccionUsada:true}:{})});
+ }catch(error){
+  if(token.document.x!==origen.x||token.document.y!==origen.y)await token.document.update(origen,{ecosSustitucionReversion:true}).catch(()=>null);
+  if(copia)await copia.delete().catch(()=>null);
+  return {ok:false,motivo:error?.message??"No se pudo completar el movimiento."};
+ }
+ setTimeout(()=>copia?.delete?.().catch(()=>null),700);
+ if((Number(estado(actor)?.valor)||0)<0)await sobreesfuerzo(actor,1,Number(estado(actor)?.valor)||0);
+ return {ok:true,...op,direccion:destinoValidado.direccion,casilla:{x:destinoValidado.x,y:destinoValidado.y}};
+}
+async function solicitarSustitucionEnGM(actor,tokenId,destino,info) {
+ if(soyGM())return ejecutarSustitucionEnGM(actor,tokenId,destino,info);
+ const gm=game.users?.activeGM;if(!gm)return {ok:false,motivo:"No hay un DM conectado para materializar la copia ilusoria."};
+ const id=foundry.utils.randomID(),{roll,...infoSocket}=info;
+ return new Promise(resolve=>{
+  const timeout=setTimeout(()=>{ESPERAS.delete(id);resolve({ok:false,motivo:"El DM no respondió a la solicitud de Sustitución."});},12000);
+  ESPERAS.set(id,{quien:gm.id,res:v=>{clearTimeout(timeout);resolve(v);}});
+  game.socket.emit(`module.${MOD}`,{capaV:true,accion:"capaVSustitucion",id,para:gm.id,de:game.user.id,actorId:actor.id,tokenId,destino,info:infoSocket});
+ });
+}
+async function elegirSustitucion(actor,info) {
+ const evaluacion=evaluarSustitucion(actor,info);if(!evaluacion.ok)return null;
+ const token=tokenPorIdEscena(info.targetTokenId)??actor.getActiveTokens?.()[0],destinos=direccionesAdyacentesSustitucion(token);
+ if(!destinos.length)return null;
+ const opciones=destinos.map(p=>`<option value="${p.value}">${p.direccion} · casilla (${p.x}, ${p.y})</option>`).join("");
+ const html=`<div class="ecos-verbe-form"><p><b>${escH(info.quien)}</b> te alcanza con <b>${escH(info.con)}</b>.</p>
+ <p>Tirada <b>${info.total}</b> contra CA <b>${info.ca}</b>: margen <b>${evaluacion.margen}</b> (límite ${evaluacion.umbral}).</p>
+ <p>Coste: <b>${evaluacion.costo} Verbe</b> — base 2, margen +${evaluacion.recargoMargen}, diferencia de grado +${evaluacion.recargoGrado}.</p>
+ <p>Al aceptarla, una copia ilusoria queda en tu casilla y se desvanece al recibir el golpe. Tu token se desplaza a una casilla adyacente libre sin gastar movimiento. La reacción de Verbe se consume; la reacción normal de D&D no.</p>
+ <label>Destino <select name="casilla">${opciones}</select></label></div>`;
+ const r=await foundry.applications.api.DialogV2.wait({window:{title:`Sustitución · ${actor.name}`,resizable:true},content:html,
+  buttons:[{action:"usar",label:`Sustituirme · ${evaluacion.costo} Verbe`,callback:(_e,b)=>b.form.elements.casilla.value},
+   {action:"no",label:"No usar Sustitución",default:true}],rejectClose:false});
+ if(!r||r==="no")return null;
+ const [x,y]=String(r).split(",").map(Number);
+ const resultado=await serializarActor(actor,()=>solicitarSustitucionEnGM(actor,info.targetTokenId,{x,y},info));
+ if(!resultado?.ok){ui.notifications?.warn?.(`Sustitución no realizada: ${resultado?.motivo??"operación cancelada"}`);return null;}
+ aLaMesa(actor,"✦ Sustitución",`<p>${escH(actor.name)} dejó una copia ilusoria que se desvaneció y se desplazó a una casilla ${resultado.direccion}. Margen ${resultado.margen}; coste ${resultado.costo} Verbe (base 2 + ${resultado.recargoMargen} por margen + ${resultado.recargoGrado} por diferencia de grado).</p>${enCombate(actor)?'<p class="ecos-gasto-verbe">✦ Se gastó la reacción Verbe. La reacción de D&D sigue libre.</p>':""}`);
+ return true;
+}
+async function preguntarSustitucion(actor,info) {
+ const jugador=MODO==="prueba"?null:game.users.find(u=>u.active&&!u.isGM&&actor.testUserPermission(u,"OWNER")),quien=jugador??game.users.activeGM;
+ if(!quien)return null;if(quien.isSelf)return elegirSustitucion(actor,info);
+ const id=foundry.utils.randomID(),{roll,...infoSocket}=info;
+ return new Promise(resolve=>{
+  const timeout=setTimeout(()=>{ESPERAS.delete(id);resolve(null);},32000);
+  ESPERAS.set(id,{quien:quien.id,res:v=>{clearTimeout(timeout);resolve(v??null);}});
+  game.socket.emit(`module.${MOD}`,{capaV:true,accion:"capaVDefensa",id,para:quien.id,de:game.user.id,actorId:actor.id,info:{...infoSocket,sustitucion:true}});
+ });
+}
 function plantillaPorIdEscena(id) {
   if (!id || !canvas?.templates?.placeables) return null;
   return canvas.templates.placeables.find(t => t.id === id || t.document?.id === id || t.document?.uuid === id) ?? null;
@@ -6033,10 +6155,24 @@ async function preguntarDefensa(actor, info) {
 
 /** Mensajes de defensa por socket: los atiende quien corresponde, sea DM o jugador. true si era uno de estos. */
 function socketDefensa(d) {
+  if (d?.accion === "capaVSustitucion") {
+    if(!soyGM()||d.para!==game.user.id)return true;
+    (async()=>{
+      const actor=game.actors.get(d.actorId),user=game.users.get(d.de);
+      if(!actor||!user?.active||!actor.testUserPermission(user,"OWNER"))return {ok:false,motivo:"El solicitante ya no tiene permiso sobre el personaje."};
+      return ejecutarSustitucionEnGM(actor,d.tokenId,d.destino,d.info);
+    })().catch(error=>({ok:false,motivo:error?.message??"Error del DM"}))
+      .then(v=>game.socket.emit(`module.${MOD}`,{capaV:true,accion:"capaVSustitucionR",id:d.id,para:d.de,de:game.user.id,v}));
+    return true;
+  }
+  if (d?.accion === "capaVSustitucionR") {
+    if(d.para===game.user.id){const espera=ESPERAS.get(d.id);if(espera&&d.de===espera.quien){espera.res(d.v??null);ESPERAS.delete(d.id);}}
+    return true;
+  }
   if (d?.accion === "capaVDefensa") {
     if (d.para !== game.user.id) return true;
     const actor = game.actors.get(d.actorId);
-    (actor && editarActor(actor) ? (d.info?.choque ? elegirContraTecnica(actor,d.info) : elegirDefensa(actor, d.info)) : Promise.resolve(null)).catch(() => null)
+    (actor && editarActor(actor) ? (d.info?.choque ? elegirContraTecnica(actor,d.info) : d.info?.sustitucion ? elegirSustitucion(actor,d.info) : elegirDefensa(actor, d.info)) : Promise.resolve(null)).catch(() => null)
       .then(v => game.socket.emit(`module.${MOD}`, { capaV: true, accion: "capaVDefensaR", id: d.id, para: d.de, de:game.user.id, v }));
     return true;
   }
@@ -6177,32 +6313,23 @@ async function aplicarDesventaja(wf, roll) {
   else wf.attackRoll = roll;
 }
 
-/** midi-qol, antes de ver si impacta: a cada blanco con defensas que va a recibir el golpe, se le pregunta. */
+/** Midi-QOL: Sustitución pregunta antes que las defensas generales y que el choque. */
 async function defenderAtaque(wf) {
-  const roll = wf?.attackRoll;
-  if (!roll) return;
-  const grado = gradoAtaque(wf);
-  for (const tok of [...(wf.targets ?? [])]) {
-    const actor = tok?.actor;
-    if (!actor || !despierto(actor) || actor === wf.actor) continue;
-    // La reacción (dentro o fuera de combate) la revisa defensasDisponibles.
-    const ca = sistema.ca(actor) || 10;
-    const critico = !!roll.isCritical;
-    if (roll.total < ca && !critico) continue; // va a fallar igual
-    const info = { quien: wf.token?.name ?? wf.actor?.name ?? "Alguien", con: wf.item?.name ?? "un ataque",
-      total: roll.total, ca, critico, grado, targetTokenId: tok.id };
-    const bloqueadas = [];
-    if (!defensasDisponibles(actor, { ...info, bloqueadas }).length) { avisarDefensaBloqueada(actor, wf, grado, bloqueadas); continue; }
-    const v = await preguntarDefensa(actor, info);
-    const [defensaId, senueloId, modoTrampa] = String(v ?? "").split("|");
-    if (defensaId === "forma-sustitucion" && senueloId) {
-      const senuelo = tokenPorIdEscena(senueloId);
-      if (senuelo) redirigirBlanco(wf, tok, senuelo, { trampa: modoTrampa === "trampa", defensor: actor });
-      continue;
-    }
-    if (v && D.defensas[defensaId]?.tipo === "desventaja") await aplicarDesventaja(wf, roll);
-    if (v && (D.defensas[defensaId]?.tipo === "falla" || (!roll.isCritical && roll.total < sistema.ca(actor)))) excluirBlanco(wf,tok);
-  }
+ const roll=wf?.attackRoll;if(!roll)return;
+ const grado=gradoAtaque(wf);
+ for(const tok of [...(wf.targets??[])]) {
+  const actor=tok?.actor;if(!actor||!despierto(actor)||actor===wf.actor)continue;
+  const ca=sistema.ca(actor)||10,critico=!!roll.isCritical;
+  if(Number(roll.total)<ca&&!critico)continue;
+  const info={quien:wf.token?.name??wf.actor?.name??"Alguien",con:wf.item?.name??"un ataque",total:Number(roll.total),ca,
+   critico,grado,targetTokenId:tok.id,roll,natural20:natural20Sustitucion(roll)};
+  if(await preguntarSustitucion(actor,info)){excluirBlanco(wf,tok);continue;}
+  const bloqueadas=[],opciones=defensasDisponibles(actor,{...info,bloqueadas});
+  if(!opciones.length){avisarDefensaBloqueada(actor,wf,grado,bloqueadas);continue;}
+  const v=await preguntarDefensa(actor,info),defensaId=String(v??"").split("|")[0];
+  if(v&&D.defensas[defensaId]?.tipo==="desventaja")await aplicarDesventaja(wf,roll);
+  if(v&&(D.defensas[defensaId]?.tipo==="falla"||(!roll.isCritical&&roll.total<sistema.ca(actor))))excluirBlanco(wf,tok);
+ }
 }
 
 /** Conoce una defensa pero no puede usarla ahora: se le dice por qué y cuánto costaría (a su dueño y al DM). */
@@ -6478,17 +6605,18 @@ async function resolverReaccionPostSalvacion({
 
 /** En el flujo nativo se pausa la continuación síncrona después de pagar una sola vez. */
 async function choqueNativo(activity,usage,results){
-  const wf={actor:activity.actor,item:activity.item,activity,_ecosMensaje:results?.message,targets:new Set(game.user.targets??[]),castData:{castLevel:activity.item.system.level}};
+  const excluidosPrevios=sustitucionesNativas.get(activity)??new Set();
+  const wf={actor:activity.actor,item:activity.item,activity,_ecosMensaje:results?.message,
+    targets:new Set(game.user.targets??[]),ecosExcluidos:new Set(excluidosPrevios),castData:{castLevel:activity.item.system.level}};
   for(const tok of [...wf.targets]){
+    if(excluidosPrevios.has(tok)){wf.targets.delete(tok);continue;}
     if(!despierto(tok.actor)||tok.actor===wf.actor)continue;
     const area=!!activity.target?.template?.type;
     const info={quien:wf.actor.name,con:wf.item.name,grado:gradoAtaque(wf),previo:true,area,nativo:true,targetTokenId:tok.id,
       templateId:area?(activity.templateUuid??activity.template?.document?.uuid??activity.template?.document?.id??activity.template?.id??null):null};
     if(!defensasDisponibles(tok.actor,info).length)continue;
-    const defensa=await preguntarDefensa(tok.actor,info);
-    const [defensaId,senueloId,modoTrampa]=String(defensa??"").split("|");
-    if(defensaId==="forma-sustitucion"&&senueloId){const senuelo=tokenPorIdEscena(senueloId);if(senuelo)redirigirBlanco(wf,tok,senuelo,{trampa:modoTrampa==="trampa"&&!area,defensor:tok.actor});}
-    else if(defensa&&(area||D.defensas[defensaId]?.tipo==='falla'))excluirBlanco(wf,tok);
+    const defensa=await preguntarDefensa(tok.actor,info),defensaId=String(defensa??"").split("|")[0];
+    if(defensa&&(area||D.defensas[defensaId]?.tipo==="falla"))excluirBlanco(wf,tok);
   }
   await registrarPaso(wf,'defensas','Defensas previas resueltas',`${wf.ecosExcluidos?.size??0} objetivo(s) protegido(s) antes del choque.`);
   await choqueAutomatico(wf);
@@ -6831,13 +6959,16 @@ sistema.gancho("consumoDeUso", (activity, usageConfig, messageConfig, updates) =
   if (!activo()) return;
   return alConsumir(activity, usageConfig, messageConfig, updates);
 });
+const sustitucionesNativas=new WeakMap();
 sistema.gancho("alUsar", (activity, usageConfig, results) => {
   if (!activo()) return;
   const final=despuesDeUsar(activity, usageConfig);
-  if (!ACTIVIDADES_ESCUDRA.has(activity) && !game.modules.get("midi-qol")?.active && tecnicaChocable(activity.item,activity,'entrante') && despierto(activity.actor)
+  const tieneSustituciones=(sustitucionesNativas.get(activity)?.size??0)>0;
+  const tieneChoque=tecnicaChocable(activity.item,activity,"entrante")&&despierto(activity.actor);
+  if (!ACTIVIDADES_ESCUDRA.has(activity) && !game.modules.get("midi-qol")?.active && (tieneChoque||tieneSustituciones)
     && [...(game.user.targets??[])].some(t=>despierto(t.actor)&&t.actor!==activity.actor)) {
-    final.then(()=>choqueNativo(activity,usageConfig,results)).catch(err=>{console.error(`${MOD} | choque nativo`,err);aviso("El enfrentamiento se detuvo: resuélvelo con el DM desde la tarjeta.","error");});
-    return false; // Foundry no espera promesas en este hook; la continuación se reanuda después.
+    final.then(()=>choqueNativo(activity,usageConfig,results)).catch(err=>{console.error(`${MOD} | enfrentamiento nativo`,err);aviso("El enfrentamiento se detuvo: resuélvelo con el DM desde la tarjeta.","error");});
+    return false;
   }
   final.catch(err=>console.error(`${MOD} | capa V`,err));
 });
@@ -6999,20 +7130,22 @@ Hooks.on("updateCombat", (combat, cambios) => {
  * ataque, a cada objetivo despierto al que el ataque alcanzaría se le ofrece su defensa (gasta la reacción Verbe) y el
  * chat dice cómo queda el ataque. Las técnicas que ya pasaron por el enfrentamiento previo no preguntan dos veces.
  */
-async function defensaNativa(rolls, activity) {
-  if (activity && ACTIVIDADES_ESCUDRA.has(activity)) return;
-  const roll = rolls?.[0], atacante = activity?.actor;
-  if (!roll || !atacante || game.modules.get("midi-qol")?.active) return;
-  const meta = activity.item?.getFlag?.(MOD, F);
-  if (meta?.id && tecnicaChocable(activity.item, activity, 'entrante')) return;
-  const grado = gradoAtaque({ actor: atacante, item: activity.item, activity });
-  for (const tok of [...(game.user.targets ?? [])]) {
-    const actor = tok.actor;
-    if (!actor || actor === atacante || !despierto(actor)) continue;
-    const ca = sistema.ca(actor), critico = !!roll.isCritical, impacta = critico || (!roll.isFumble && Number(roll.total) >= ca);
-    if (!impacta || !defensasDisponibles(actor, { grado, area: false }).length) continue;
-    await preguntarDefensa(actor, { quien: atacante.name, con: activity.item?.name ?? "un ataque", grado, total: roll.total, ca, critico, nativo: true });
+async function defensaNativa(rolls,activity) {
+  if(activity&&ACTIVIDADES_ESCUDRA.has(activity))return;
+  const roll=rolls?.[0],atacante=activity?.actor;
+  if(!roll||!atacante||game.modules.get("midi-qol")?.active)return;
+  const meta=activity.item?.getFlag?.(MOD,F),grado=gradoAtaque({actor:atacante,item:activity.item,activity}),sustituidos=new Set();
+  for(const tok of [...(game.user.targets??[])]) {
+    const actor=tok.actor;if(!actor||actor===atacante||!despierto(actor))continue;
+    const ca=sistema.ca(actor)||10,critico=!!roll.isCritical,impacta=critico||(!roll.isFumble&&Number(roll.total)>=ca);
+    if(!impacta)continue;
+    const info={quien:atacante.name,con:activity.item?.name??"un ataque",grado,total:Number(roll.total),ca,critico,
+      natural20:natural20Sustitucion(roll),targetTokenId:tok.id,nativo:true};
+    if(await preguntarSustitucion(actor,info))sustituidos.add(tok);
+    else if(!(meta?.id&&tecnicaChocable(activity.item,activity,"entrante"))&&defensasDisponibles(actor,{grado,area:false}).length)
+      await preguntarDefensa(actor,info);
   }
+  if(sustituidos.size)sustitucionesNativas.set(activity,sustituidos);
 }
 Hooks.on("dnd5e.rollAttackV2", (rolls, datos) => {
   const activity = datos?.subject;
@@ -7022,4 +7155,4 @@ Hooks.on("dnd5e.rollAttackV2", (rolls, datos) => {
 });
 
 /** Para las pruebas fuera de Foundry. */
-export const _prueba = { crearClones, pedirClones, subirCarga, golpeCanalizando, revolver, resolverEntreno, iniciarEntrenoNaturaleza, aplicarDesventaja, aplicarExcepcionesCatalogo, aplicarReglasIrrefutables, metaConExcepcion, esImparable, prepararPrecioForzoso, defenderAtaque, defenderArea, defensasDisponibles, despuesDeUsar, ponerDespertar, ponerOjo, alQuitarEfecto, inicioDeTurno, manejar, crearAprobada, asegurarRasgos, rasgoDote, sincronizarUsoCuerpoDespiertoIII, choqueAutomatico, choqueNativo, elegirContraTecnica, pagarContraTecnica, opcionesChoque, excluirBlanco, enfrentamientoAutomatico, marcarAtaqueEscuadra, liberarAtaqueEscuadra, resolverAtaqueEscuadra, resolverReaccionPostDanio, resolverReaccionPostSalvacion };
+export const _prueba = { crearClones, pedirClones, subirCarga, golpeCanalizando, revolver, resolverEntreno, iniciarEntrenoNaturaleza, aplicarDesventaja, aplicarExcepcionesCatalogo, aplicarReglasIrrefutables, metaConExcepcion, esImparable, prepararPrecioForzoso, defenderAtaque, defenderArea, defensasDisponibles, evaluarSustitucion, direccionesAdyacentesSustitucion, natural20Sustitucion, elegirSustitucion, despuesDeUsar, ponerDespertar, ponerOjo, alQuitarEfecto, inicioDeTurno, manejar, crearAprobada, asegurarRasgos, rasgoDote, sincronizarUsoCuerpoDespiertoIII, choqueAutomatico, choqueNativo, elegirContraTecnica, pagarContraTecnica, opcionesChoque, excluirBlanco, enfrentamientoAutomatico, marcarAtaqueEscuadra, liberarAtaqueEscuadra, resolverAtaqueEscuadra, resolverReaccionPostDanio, resolverReaccionPostSalvacion };
