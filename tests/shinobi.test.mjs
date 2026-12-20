@@ -15,6 +15,21 @@ async function usar(a,id,extra={}){
   if(V.alConsumir(activity,usage,{},updates)===false)return false;
   await a.update(updates.actor);await V._prueba.despuesDeUsar(activity,usage);return usage.ecosVerbe;
 }
+test('las transformaciones de clan habilitan las técnicas que exigen su modo activo',async()=>{
+  const rangos=Object.fromEntries(D.ramas.map(r=>[r.id,11]));
+  const casos=[
+    {nombre:'Inuzuka',tradicion:'colmillo',hitosShinobi:['sotoro-inuzuka'],activar:'cuerpo-clan-inuzuka-sotoro',continuar:'cuerpo-clan-inuzuka-colmillo-lobo',modo:'inuzuka-forma'},
+    {nombre:'Onikuma',tradicion:'onikuma-posesion',activar:'pacto-clan-onikuma-posesion',continuar:'pacto-clan-onikuma-desborde',modo:'onikuma-posesion'},
+    {nombre:'Tenrō',tradicion:'tenro-manada',activar:'cuerpo-clan-tenro-piel-loba',continuar:'cuerpo-clan-tenro-mordida',modo:'tenro-piel'}
+  ];
+  for(const c of casos){
+    const a=actor({rangos,tradiciones:[c.tradicion],hitosShinobi:c.hitosShinobi??[]});
+    assert.ok(await usar(a,c.activar),`No se pudo activar la forma de ${c.nombre}.`);
+    assert.ok(a.effects.some(e=>e.getFlag('ecos-frontera','verbe')?.modo===c.modo),`La forma de ${c.nombre} no registró su modo activo.`);
+    assert.ok(await usar(a,c.continuar),`El modo activo de ${c.nombre} no habilitó su técnica derivada.`);
+  }
+});
+
 test('repertorio: conserva 401, integra linajes, clanes y árboles Hiden, con más del 90% fuera de Forma',()=>{
   const nuevos=D.tecnicas.filter(t=>t.item.flags['ecos-frontera'].verbe.shinobi);
   assert.equal(D.tecnicas.length,754+(D.divinidad?.nuevas??0)+(D.vida?.nuevas??0)+(D.entrenamiento?.nuevas??0)+(D.contra?.nuevas??0)+(D.cargadas?.nuevas??0)+(D.clones?.tecnicas??0)+(D.formaPura?.nuevas??0)+(D.ruptura?.tecnicas??0)+(D.reglas334?.escapes??0)+9+(D.kekkeiNaruto?.tecnicas??0)+(D.umbralTacticas?.nuevas??0)+TECNICAS_CLAN.length);assert.equal(nuevos.length,358+(D.kekkeiNaruto?.tecnicas??0)+TECNICAS_CLAN.length);
