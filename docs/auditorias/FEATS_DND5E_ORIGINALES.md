@@ -406,3 +406,27 @@ El catálogo alcanza **88 feats originales D&D 5e**. Se incorpora **Escurrirse c
 - **Límites:** no permite entrar en aberturas menores que las admitidas por las reglas normales, cambiar de tamaño, atravesar objetos o criaturas, ni obtener velocidades de trepar, nadar, excavar o volar.
 
 La dote adapta el coste de movimiento de apretujarse a las reglas de D&D 5e. No importa la distancia fija por ronda ni los grados de éxito de la fuente; tampoco elimina las vulnerabilidades que hacen peligroso combatir en un espacio estrecho. Su efecto es pasivo y se aplica solo mientras el personaje realmente se desplaza apretujado.
+
+
+## Etapa 25 · cinco adaptaciones PF2e niveladas en D&D
+
+El catálogo alcanza **93 dotes originales y adaptadas D&D 5e**. Esta etapa añade cinco talentos al conjunto común: **Discurso cifrado** (nivel 1), **Adiestramiento de campo** (nivel 2), **Saliente rápido** (nivel 4), **Radiestesia de campo** (nivel 4) y **Bloqueo reactivo** (nivel 4). Sus contrapartes PF2e se conservan en el compendio de origen para compatibilidad de fichas antiguas, pero ya no aparecen como elecciones duplicadas.
+
+- Discurso cifrado se puede escoger varias veces para aprender códigos distintos.
+- Adiestramiento de campo enseña una conducta sencilla a una bestia no mágica tras siete días de entrenamiento.
+- Saliente rápido usa movimiento y una mano libre para alcanzar un borde.
+- Radiestesia de campo da dirección aproximada a la mayor fuente natural de fluido del área.
+- Bloqueo reactivo exige Constitución 13 y competencia con escudos; usa Reacción y usos limitados por Descanso Largo.
+
+## Etapa 26 · cinco adaptaciones PF2e de rango avanzado
+
+El catálogo alcanza **98 dotes originales y adaptadas D&D 5e**. La tanda añade **Paladar experto** (nivel 8), **Escalada magistral** (nivel 8), **Vanguardia alerta** (nivel 12), **Lengua franca** (nivel 16) y **Guía del horizonte** (nivel 16).
+
+- Paladar experto requiere Pericia en Percepción y Sabiduría 15; detecta venenos no mágicos perceptibles antes de ingerir una muestra.
+- Escalada magistral exige Escalada fluida, Pericia en Atletismo y Fuerza 15; eleva la velocidad de trepar a la velocidad caminando.
+- Vanguardia alerta exige Vigía meticuloso, Pericia en Percepción y Sabiduría 15; después de reconocer el terreno prepara a un grupo con +2 a iniciativa en un encuentro próximo.
+- Lengua franca exige Pericia en Historia, Inteligencia 15 y cinco idiomas registrados; permite intercambiar conceptos básicos con criaturas con idioma, sin traducir textos ni sustituir magia.
+- Guía del horizonte exige Cartógrafo de rutas, Pericia en Supervivencia y Sabiduría 15; ayuda a un grupo a mantener su ritmo de viaje por terreno difícil natural durante una jornada.
+
+Los cinco talentos avanzados usan niveles mínimos D&D 8, 12 o 16, por lo que empiezan a aparecer en los hitos 9, 13 y 17, respectivamente. Sus reglas y límites están documentados en `docs/PROGRESION_DOTES_NIVEL_A_NIVEL.md`.
+
