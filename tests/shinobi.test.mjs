@@ -33,7 +33,7 @@ test('las transformaciones de clan habilitan las técnicas que exigen su modo ac
 
 test('repertorio: conserva 401, integra linajes, clanes y árboles Hiden, con más del 90% fuera de Forma',()=>{
   const nuevos=D.tecnicas.filter(t=>t.item.flags['ecos-frontera'].verbe.shinobi);
-  assert.equal(D.tecnicas.length,754+(D.divinidad?.nuevas??0)+(D.vida?.nuevas??0)+(D.entrenamiento?.nuevas??0)+(D.contra?.nuevas??0)+(D.cargadas?.nuevas??0)+(D.clones?.tecnicas??0)+(D.formaPura?.nuevas??0)+(D.ruptura?.tecnicas??0)+(D.reglas334?.escapes??0)+17+(D.kekkeiNaruto?.tecnicas??0)+(D.umbralTacticas?.nuevas??0)+TECNICAS_CLAN.length+TECNICAS_PACTO_ANIMAL.length);assert.equal(nuevos.length,366+(D.kekkeiNaruto?.tecnicas??0)+TECNICAS_CLAN.length+TECNICAS_PACTO_ANIMAL.length);
+  assert.equal(D.tecnicas.length,754+(D.divinidad?.nuevas??0)+(D.vida?.nuevas??0)+(D.entrenamiento?.nuevas??0)+(D.contra?.nuevas??0)+(D.cargadas?.nuevas??0)+(D.clones?.tecnicas??0)+(D.formaPura?.nuevas??0)+(D.ruptura?.tecnicas??0)+(D.reglas334?.escapes??0)+14+(D.kekkeiNaruto?.tecnicas??0)+(D.umbralTacticas?.nuevas??0)+TECNICAS_CLAN.length+TECNICAS_PACTO_ANIMAL.length);assert.equal(nuevos.length,363+(D.kekkeiNaruto?.tecnicas??0)+TECNICAS_CLAN.length+TECNICAS_PACTO_ANIMAL.length);
   assert.ok(nuevos.filter(t=>t.rama!=='forma').length/nuevos.length>.9);
   assert.deepEqual(validateCatalog(D),[]);
 });
@@ -224,7 +224,7 @@ test('los paneles de huésped, ojos, depósito y clones se renderizan y separan 
   p.pestana='ramas';html=await p._renderHTML();assert.match(html,/Sello del centenar/);assert.match(html,/Aurenox/);
 });
 test('Meiton absorbe una sola carga validada por el DM y la descarga la consume',async()=>{
-  const a=actor({linaje:'kg-meiton',fuerza:'plena',linajeVisible:true});
+  const a=actor({linaje:'kg-meiton',fuerza:'plena',linajeVisible:true,hitosShinobi:['implante-quimera']});
   assert.ok(await usar(a,'kg-meiton-absorber'));
   assert.ok(V.estado(a).cargasShinobi?.meiton,'la reacción debe registrar una carga');
   assert.equal(V.estado(a).cargasShinobi.meiton.grado,7,'la carga conserva el grado efectivo de la reacción');
