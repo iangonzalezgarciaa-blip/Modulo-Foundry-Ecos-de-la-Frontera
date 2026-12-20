@@ -188,6 +188,10 @@ export function revisarRequisitos(req = {}, ctx = {}) {
     const id = slug(item);
     if (!ctx.requisitosItems?.has?.(id)) faltan.push(`la característica ${String(item).replace(/-/g, " ")}`);
   }
+  const idiomasNecesarios = Math.max(0, Number(req.idiomas) || 0);
+  if (idiomasNecesarios > (ctx.idiomas?.size ?? 0)) {
+    faltan.push(`conocer al menos ${idiomasNecesarios} idiomas (tu ficha registra ${ctx.idiomas?.size ?? 0})`);
+  }
   for (const alternativa of req.itemsAlternativas ?? []) {
     if (!alternativa.some(item => ctx.requisitosItems?.has?.(slug(item)))) {
       faltan.push(`una de estas características: ${alternativa.map(item => String(item).replace(/-/g, " ")).join(" o ")}`);
@@ -335,13 +339,18 @@ export function contextoDe(actor, { conocidas = new Map(), raras = false } = {})
   if (proficienciasArmadura.some(value => ["shl", "shield", "shields"].includes(slug(value)))) {
     requisitosItems.add("shield-proficiency");
   }
+  const datosIdiomas = sys.traits?.languages ?? {};
+  const idiomasDeclarados = Array.isArray(datosIdiomas.value) ? datosIdiomas.value
+    : typeof datosIdiomas.value === "string" ? datosIdiomas.value.split(/[;,]/) : [];
+  const idiomasPersonalizados = typeof datosIdiomas.custom === "string" ? datosIdiomas.custom.split(/[;,]/) : [];
+  const idiomas = new Set([...idiomasDeclarados, ...idiomasPersonalizados].map(value => slug(value)).filter(Boolean));
   const raza = items.find(i => i.type === "race");
   const herencias = items.map(i => i.flags?.[MOD]?.pf2e).filter(p => p?.tipo === "herencia");
   const especiesCompatibles = slugsAscendencia({ raza: raza ? { identifier: raza.system?.identifier, name: raza.name, pf2e: raza.flags?.[MOD]?.pf2e?.slug } : null,
     herencias: herencias.map(h => ({ versatil: h.versatil, nombre: h.nombre })), manual: fl.dotesAscendencia, nivel });
   const tomadas = new Set(items.flatMap(i => [i.flags?.[MOD]?.pf2e?.id, i.flags?.[MOD]?.doteOriginal?.id, i.flags?.[MOD]?.doteDnd5e?.id]).filter(Boolean));
   const dotesTomadas = new Set(items.flatMap(i => [i.flags?.[MOD]?.pf2e?.nombre, i.flags?.[MOD]?.doteOriginal?.id, i.flags?.[MOD]?.doteDnd5e?.id, i.flags?.babele?.originalName, i.name]).filter(Boolean).map(s => String(s).toLowerCase().trim()));
-  return { nivel, clases, pericias, herramientas, arte, objetos, car, requisitosItems, especiesCompatibles, ascendencias: especiesCompatibles,
+  return { nivel, clases, pericias, herramientas, arte, objetos, car, requisitosItems, idiomas, especiesCompatibles, ascendencias: especiesCompatibles,
     sinClase: !Object.keys(clases).some(c => c in CLASE_ES), sinEspecieCompatible: !especiesCompatibles.length,
     sinAscendencia: !especiesCompatibles.length, tomadas, dotesTomadas, conocidas, raras };
 }
