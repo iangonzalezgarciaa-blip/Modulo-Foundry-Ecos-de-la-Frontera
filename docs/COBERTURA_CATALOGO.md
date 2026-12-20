@@ -4,7 +4,7 @@ Generado con `npm run docs:catalog`. Inventario estático completo: no certifica
 
 Una actividad proporciona tiradas o una tarjeta; un efecto declarado aporta solo sus cambios y estados. La geometría, los objetivos válidos, las repeticiones de salvación, las decisiones narrativas y las reglas especiales requieren revisión en mesa salvo automatización explícita.
 
-El catálogo reúne **1164 técnicas y 516 dotes**.
+El catálogo reúne **1167 técnicas y 516 dotes**.
 La revisión editorial de grados 0–1 procesa **292 técnicas en 13 ramas** y ha reescrito **28 descripciones** con efectos o disparadores imprecisos. Hay **25 reacciones** de estos grados.
 
 | Rama | Técnicas | Solo utilidad, sin efectos | Reacciones de grado 0–1 |
@@ -12,14 +12,14 @@ La revisión editorial de grados 0–1 procesa **292 técnicas en 13 ramas** y h
 | Forma | 208 | 46 | 2 |
 | Velo | 65 | 29 | 4 |
 | Cuerpo | 90 | 25 | 2 |
-| Mirada | 75 | 36 | 1 |
+| Mirada | 76 | 37 | 1 |
 | Sello | 87 | 48 | 1 |
 | Pacto | 157 | 51 | 2 |
 | Pulso | 55 | 31 | 1 |
 | Hilo | 76 | 17 | 1 |
 | Quietud | 57 | 29 | 1 |
 | Rastro | 62 | 51 | 2 |
-| Sangre | 135 | 39 | 6 |
+| Sangre | 137 | 39 | 6 |
 | Umbral | 46 | 33 | 1 |
 | Vasija | 51 | 20 | 1 |
 
@@ -1187,6 +1187,9 @@ La revisión editorial de grados 0–1 procesa **292 técnicas en 13 ramas** y h
 | `cuerpo-clan-akimichi-pildora-roja` | Píldora Roja de Chile | 9 | cuerpo | utility | 1 |
 | `rastro-clan-aburame-jamming` | Velo de Interferencia de la Colonia | 7 | rastro | utility | 0 |
 | `rastro-clan-aburame-bikochu` | Rastro del Insecto Aromático | 6 | rastro | utility | 0 |
+| `kg-jogan-flujo` | Lectura del flujo interior | 3 | mirada | utility | 0 |
+| `kg-deiton-muddy-wall` | Muro de agua lodosa | 5 | sangre | save | 1 |
+| `kg-deiton-mud-doll` | Muñeco de lodo | 7 | sangre | utility | 1 |
 | `sello-resguardo` | Sello de resguardo | 1 | sello | utility | 0 |
 | `pulso-amortiguador` | Pulso amortiguador | 1 | pulso | utility | 0 |
 | `umbral-paso-fugaz` | Paso fugaz | 1 | umbral | utility | 0 |

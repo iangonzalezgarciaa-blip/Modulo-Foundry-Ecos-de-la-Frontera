@@ -15,8 +15,8 @@
 - Genkai: 32
 - Tōta: 1
 - Mōra documentadas por separado: 9 (no se cuentan como linajes Genkai)
-- Enlaces revisados: 144
-- IDs de técnicas únicos: 131
+- Enlaces revisados: 147
+- IDs de técnicas únicos: 134
 
 ## Técnicas por entrada
 
@@ -90,17 +90,17 @@ Linaje: `cristal` · procedencia: anime
 Linaje: `kg-meiton` · procedencia: película
 
 - **Palma de absorción oscura** (`kg-meiton-absorber`) — grado 7; aprender: 7 Trazos; uso base: 10 Verbe; activación: reaction; alcance: self; duración: inst; usos: sin límite nativo declarado.
-  - Acceso/desbloqueo: Sangre: Oscuridad (Meiton)
+  - Acceso/desbloqueo: Sangre: Oscuridad (Meiton); Hito DM: implante-quimera
   - Efecto y resolución: Preparas la palma marcada y absorbes una técnica de energía visible que te tenga como objetivo, si su naturaleza y grado son compatibles. La absorción deja una única carga oscura para devolverla o liberarla después. Límites: Solo una carga oscura a la vez. No reduce automáticamente el daño: el DM determina la parte absorbida y su precio. Mientras conserves la carga no puedes absorber otra; debes gastarla con Rebote de oscuridad o Descarga de energía robada.
   - Activity(s) dnd5e: utility; ActiveEffects: Sin ActiveEffects.
   - Resolución de DM/manual: El DM confirma que la técnica entrante es energía absorbible y que no supera el grado efectivo de esta guardia. La carga conserva ese grado máximo; no puede descargarse con una técnica de grado superior. La ficha registra una carga; la reducción/absorción concreta se adjudica en mesa. No absorbe taijutsu, materia, daño ya aplicado ni energía natural sin riesgo..
 - **Rebote de oscuridad** (`kg-meiton-devolver`) — grado 5; aprender: 5 Trazos; uso base: 7 Verbe; activación: action; alcance: 18 m; duración: inst; usos: sin límite nativo declarado.
-  - Acceso/desbloqueo: Sangre: Oscuridad (Meiton)
+  - Acceso/desbloqueo: Sangre: Oscuridad (Meiton); Hito DM: implante-quimera
   - Efecto y resolución: Tras absorber energía válida, la devuelves en un rayo concentrado contra un objetivo visible. Límites: Consume la carga oscura almacenada. El DM limita el daño al valor de energía que realmente se absorbió; no duplica el daño de la técnica entrante ni devuelve una técnica completa automáticamente. Ablanda: si impacta, deja Grieta (−2 a todas sus salvaciones durante 1 minuto; hasta 3 se acumulan).
   - Activity(s) dnd5e: attack, 6d10 force, 1 efecto(s); ActiveEffects: Grieta: ecosGrieta: system.bonuses.abilities.save=-2.
   - Resolución de DM/manual: Ataque/salvación y dados nativos; confirma los estados en los objetivos. Repeticiones de salvación, empujes y condiciones del terreno se resuelven con el DM..
 - **Descarga de energía robada** (`kg-meiton-estallido`) — grado 7; aprender: 7 Trazos; uso base: 10 Verbe; activación: action; alcance: 18 m; duración: inst; usos: sin límite nativo declarado.
-  - Acceso/desbloqueo: Sangre: Oscuridad (Meiton)
+  - Acceso/desbloqueo: Sangre: Oscuridad (Meiton); Hito DM: implante-quimera
   - Efecto y resolución: Libera la energía almacenada en una explosión de 6 m; DES reduce a la mitad. Límites: Consume la carga oscura almacenada y termina la guardia. El DM limita el área y el daño al valor efectivamente absorbido; no absorbe ni devuelve una técnica ilimitada. Ablanda: si falla la salvación, deja Quebrado (hasta el final de su próximo turno no cuenta su defensa y el daño ignora sus resistencias).
   - Activity(s) dnd5e: save, 8d6 force, salvación dex, 1 efecto(s); ActiveEffects: Quebrado: ecosQuebrado.
   - Resolución de DM/manual: Ataque/salvación y dados nativos; confirma los estados en los objetivos. Repeticiones de salvación, empujes y condiciones del terreno se resuelven con el DM..
@@ -169,6 +169,11 @@ Linaje: `kg-jogan` · procedencia: anime Boruto; alcance en manga no resuelto
   - Efecto y resolución: Despiertas el Jōgan y percibes señales del flujo de Verbe y de alteraciones espaciales durante un minuto. Límites: Abrirlo no revela automáticamente portales, seres invisibles ni información fuera de tu percepción. Las facultades concretas se aprenden aparte.
   - Activity(s) dnd5e: utility; ActiveEffects: Abrir el Jōgan.
   - Resolución de DM/manual: El DM resuelve desplazamientos, información, cuerpos o preparativos; la tarjeta no crea tokens ni cambia el escenario automáticamente..
+- **Lectura del flujo interior** (`kg-jogan-flujo`) — grado 3; aprender: 3 Trazos; uso base: 5 Verbe; activación: bonus; alcance: 18 m; duración: 1 minute; usos: sin límite nativo declarado.
+  - Acceso/desbloqueo: Ojo: jogan etapa 1
+  - Efecto y resolución: Abres el Jōgan para percibir durante un minuto los flujos de Verbe y las alteraciones visibles en una criatura o barrera cercana. Límites: Percepción cercana y durante un minuto. No abre portales, no predice el futuro y no sustituye la observación del Senrigan.
+  - Activity(s) dnd5e: utility; ActiveEffects: Sin ActiveEffects.
+  - Resolución de DM/manual: El DM describe flujos y alteraciones que estén dentro de la percepción del personaje. No revela todos los puntos vitales, no concede visión a través de cualquier barrera y no identifica automáticamente técnicas, recuerdos o intenciones..
 - **Rastro de la ruptura dimensional** (`kg-jogan-rastro`) — grado 5; aprender: 5 Trazos; uso base: 7 Verbe; activación: action; alcance: 36 m; duración: 1 minute; usos: sin límite nativo declarado.
   - Acceso/desbloqueo: Ojo: jogan etapa 2
   - Efecto y resolución: Sigues el rastro residual de una brecha dimensional que haya estado abierta recientemente. Límites: Solo rastrea un portal o alteración reciente y detectable; no abre portales ni localiza cualquier persona a distancia.
@@ -224,16 +229,16 @@ Linaje: `carmesi` · procedencia: novela/anime
 
 Linaje: `kg-kokugan` · procedencia: manga/anime Boruto
 
-- **Sukunahikona · reducción** (`kg-kokugan-encoger`) — grado 6; aprender: 6 Trazos; uso base: 9 Verbe; activación: action; alcance: self; duración: inst; usos: sin límite nativo declarado.
-  - Acceso/desbloqueo: Ojo: kokugan etapa 1
-  - Efecto y resolución: Reduces un único objeto inanimado que estés tocando; permanece diminuto hasta que lo amplíes de nuevo. Límites: Un objeto por uso. Excluye criaturas, seres vivos y cualquier objeto vestido, equipado, sostenido, empuñado o transportado por una criatura. El DM decide tamaño, masa y almacenamiento; no concede espacio ilimitado.
-  - Activity(s) dnd5e: utility; ActiveEffects: Sin ActiveEffects.
-  - Resolución de DM/manual: El DM verifica que tocas un solo objeto inanimado, su tamaño y masa razonables y dónde queda guardado. No afecta criaturas ni seres vivos, ni objetos que cualquier criatura lleve puestos, vista, sostenga, empuñe, equipe o transporte. El objeto permanece reducido hasta que se amplíe de nuevo..
 - **Abrir el Kokugan** (`kg-kokugan-abrir`) — grado 0; aprender: 1 Trazos; uso base: 0 Verbe; activación: bonus; alcance: self; duración: 1 minute; usos: sin límite nativo declarado.
   - Acceso/desbloqueo: Ojo: kokugan etapa 1; Incluida al despertar
   - Efecto y resolución: Despiertas el Kokugan durante un minuto y reconoces el espacio que puede afectar Sukunahikona. Límites: Abrirlo no concede Sukunahikona ni Daikokuten automáticamente; ambas facultades requieren aprendizaje y sus propios hitos.
   - Activity(s) dnd5e: utility; ActiveEffects: Abrir el Kokugan.
   - Resolución de DM/manual: El DM resuelve desplazamientos, información, cuerpos o preparativos; la tarjeta no crea tokens ni cambia el escenario automáticamente..
+- **Sukunahikona · reducción** (`kg-kokugan-encoger`) — grado 6; aprender: 6 Trazos; uso base: 9 Verbe; activación: action; alcance: self; duración: inst; usos: sin límite nativo declarado.
+  - Acceso/desbloqueo: Ojo: kokugan etapa 1
+  - Efecto y resolución: Reduces un único objeto inanimado que estés tocando; permanece diminuto hasta que lo amplíes de nuevo. Límites: Un objeto por uso. Excluye criaturas, seres vivos y cualquier objeto vestido, equipado, sostenido, empuñado o transportado por una criatura. El DM decide tamaño, masa y almacenamiento; no concede espacio ilimitado.
+  - Activity(s) dnd5e: utility; ActiveEffects: Sin ActiveEffects.
+  - Resolución de DM/manual: El DM verifica que tocas un solo objeto inanimado, su tamaño y masa razonables y dónde queda guardado. No afecta criaturas ni seres vivos, ni objetos que cualquier criatura lleve puestos, vista, sostenga, empuñe, equipe o transporte. El objeto permanece reducido hasta que se amplíe de nuevo..
 - **Daikokuten · depósito temporal** (`kg-kokugan-daikokuten`) — grado 8; aprender: 8 Trazos; uso base: 11 Verbe; activación: action; alcance: 18 m; duración: inst; usos: sin límite nativo declarado.
   - Acceso/desbloqueo: Ojo: kokugan etapa 2; Hito DM: kokugan-daikokuten
   - Efecto y resolución: Almacenas o recuperas objetos no vivos previamente reducidos desde un espacio inaccesible al tiempo ordinario. Límites: No almacena criaturas vivas ni detiene el tiempo de una criatura. El DM controla el número de objetos y el espacio disponible.
@@ -394,6 +399,16 @@ Linaje: `kg-deiton` · procedencia: novela · naturaleza fuente: tierra + agua
   - Efecto y resolución: Endureces barro presente y levantas una placa que da media cobertura hasta el comienzo de tu siguiente turno. Límites: Requiere barro o tierra húmeda al alcance; una reacción para un ataque.
   - Activity(s) dnd5e: utility; ActiveEffects: Sin ActiveEffects.
   - Resolución de DM/manual: El DM confirma que hay barro o tierra húmeda, coloca la placa en un espacio adyacente y concede media cobertura (+2 CA y +2 a salvaciones de Destreza) hasta el comienzo de tu siguiente turno. La ficha no crea el obstáculo..
+- **Muro de agua lodosa** (`kg-deiton-muddy-wall`) — grado 5; aprender: 5 Trazos; uso base: 7 Verbe; activación: action; alcance: 18 m; duración: 1 round; usos: sin límite nativo declarado.
+  - Acceso/desbloqueo: Sangre: Barro (Deiton)
+  - Efecto y resolución: Transformas el suelo húmedo en una ola de lodo que cae sobre un objetivo y se adhiere a su cuerpo mientras se endurece. Límites: Un objetivo y una descarga breve. El lodo se endurece y ralentiza; el objetivo puede liberarse con una prueba de Fuerza (CD de la técnica) o ayuda externa. No se forma sobre piedra sellada, metal ni suelo suspendido.
+  - Activity(s) dnd5e: save, salvación dex, 1 efecto(s); ActiveEffects: Muro de agua lodosa: restrained: repite salvación STR.
+  - Resolución de DM/manual: Requiere que ambas manos toquen suelo natural susceptible de convertirse en lodo. Una criatura realiza DES; si falla, queda Apresada hasta el final de su siguiente turno. El DM comprueba el material, la trayectoria de la ola y los espacios afectados. No llena pulmones ni causa ahogamiento automático..
+- **Muñeco de lodo** (`kg-deiton-mud-doll`) — grado 7; aprender: 7 Trazos; uso base: 10 Verbe; activación: action; alcance: 18 m; duración: 1 minute; usos: sin límite nativo declarado.
+  - Acceso/desbloqueo: Sangre: Barro (Deiton)
+  - Efecto y resolución: Moldeas una figura humanoide de barro que recibe órdenes breves y puede sujetar a un adversario mientras compartes su control. Límites: Una sola manifestación activa. El muñeco puede recomponerse de daños ordinarios según criterio del DM, pero no es inmortal: una fuente de calor, sellado o daño suficiente puede destruirlo. No concede turnos ni acciones independientes.
+  - Activity(s) dnd5e: utility; ActiveEffects: Muñeco de lodo.
+  - Resolución de DM/manual: El DM representa un solo muñeco de lodo con el perfil de apoyo genérico; no se crea un actor o token automático. Puedes dirigirlo con tu acción adicional y comparte una única acción ofensiva con el usuario. Puede intentar sujetar a una criatura adyacente; el ahogamiento descrito en la novela no se automatiza y requiere resolución manual con defensas y consecuencias propias..
 
 ### Ranmaru's Kekkei Genkai — `ranmaru`
 
@@ -569,16 +584,16 @@ Linaje: `calorseco` · procedencia: manga/anime
 
 Linaje: `kg-senrigan` · procedencia: manga Boruto
 
-- **Vigilia a distancia** (`kg-senrigan-presente`) — grado 4; aprender: 4 Trazos; uso base: 6 Verbe; activación: action; alcance: self; duración: 1 minute; usos: sin límite nativo declarado.
-  - Acceso/desbloqueo: Ojo: senrigan etapa 1
-  - Efecto y resolución: Observas durante un minuto un lugar o suceso presente de la escena activa, siempre que tengas una referencia válida de ese lugar. No permite mirar otras escenas ni acontecimientos pasados. Límites: Solo permite observar la escena activa: no otras escenas ni el pasado (esa facultad es independiente). No permite actuar, hablar ni atacar. Barreras, cobertura u ocultación especial pueden impedir la visión.
-  - Activity(s) dnd5e: utility; ActiveEffects: Sin ActiveEffects.
-  - Resolución de DM/manual: El DM confirma que el punto observado pertenece a la escena activa y describe únicamente aquello que el personaje podría percibir desde allí. La visión no concede interacción, habla, ataques ni escucha sonidos que no lleguen realmente al punto observado..
 - **Abrir el Senrigan** (`kg-senrigan-abrir`) — grado 0; aprender: 1 Trazos; uso base: 0 Verbe; activación: bonus; alcance: self; duración: 1 minute; usos: sin límite nativo declarado.
   - Acceso/desbloqueo: Ojo: senrigan etapa 1; Incluida al despertar
   - Efecto y resolución: Despiertas el Senrigan durante un minuto y preparas la percepción remota de escenas. Límites: La apertura no revela escenas por sí sola. La observación presente y la lectura del pasado se aprenden como facultades independientes.
   - Activity(s) dnd5e: utility; ActiveEffects: Abrir el Senrigan.
   - Resolución de DM/manual: El DM resuelve desplazamientos, información, cuerpos o preparativos; la tarjeta no crea tokens ni cambia el escenario automáticamente..
+- **Vigilia a distancia** (`kg-senrigan-presente`) — grado 4; aprender: 4 Trazos; uso base: 6 Verbe; activación: action; alcance: self; duración: 1 minute; usos: sin límite nativo declarado.
+  - Acceso/desbloqueo: Ojo: senrigan etapa 1
+  - Efecto y resolución: Observas durante un minuto un lugar o suceso presente de la escena activa, siempre que tengas una referencia válida de ese lugar. No permite mirar otras escenas ni acontecimientos pasados. Límites: Solo permite observar la escena activa: no otras escenas ni el pasado (esa facultad es independiente). No permite actuar, hablar ni atacar. Barreras, cobertura u ocultación especial pueden impedir la visión.
+  - Activity(s) dnd5e: utility; ActiveEffects: Sin ActiveEffects.
+  - Resolución de DM/manual: El DM confirma que el punto observado pertenece a la escena activa y describe únicamente aquello que el personaje podría percibir desde allí. La visión no concede interacción, habla, ataques ni escucha sonidos que no lleguen realmente al punto observado..
 - **Memoria de lo ocurrido** (`kg-senrigan-pasado`) — grado 7; aprender: 7 Trazos; uso base: 10 Verbe; activación: minute; alcance: 18 m; duración: 1 minute; usos: sin límite nativo declarado.
   - Acceso/desbloqueo: Ojo: senrigan etapa 2; Hito DM: senrigan-vision-pasada
   - Efecto y resolución: Observas un suceso pasado relacionado con un lugar o una persona cuya firma conozcas. Límites: La visión no altera el pasado y puede ser incompleta; el DM decide qué recuerdos o escenas son legibles.
@@ -705,17 +720,17 @@ Linaje: `kg-kaguya` · procedencia: manga/anime
 Linaje: `kg-koton` · procedencia: película/novela/videojuego
 
 - **Coraza de acero** (`kg-koton-coraza`) — grado 4; aprender: 4 Trazos; uso base: 6 Verbe; activación: bonus; alcance: self; duración: 1 minute; usos: sin límite nativo declarado.
-  - Acceso/desbloqueo: Sangre: Acero (Kōton)
+  - Acceso/desbloqueo: Sangre: Acero (Kōton); Hito DM: implante-quimera
   - Efecto y resolución: Endureces la superficie de tu cuerpo con acero; obtienes +2 a la CA mientras mantengas Concentración. Límites: No vuelve intangible ni inmune al usuario; vulnerabilidades y salvaciones normales siguen vigentes.
   - Activity(s) dnd5e: utility; ActiveEffects: Coraza de acero: system.attributes.ac.bonus=2.
   - Resolución de DM/manual: Ataque/salvación y dados nativos; confirma los estados en los objetivos. Repeticiones de salvación, empujes y condiciones del terreno se resuelven con el DM..
 - **Proyectil de acero** (`kg-koton-proyectil`) — grado 3; aprender: 3 Trazos; uso base: 5 Verbe; activación: action; alcance: 36 m; duración: inst; usos: sin límite nativo declarado.
-  - Acceso/desbloqueo: Sangre: Acero (Kōton); Combinación: Hierro (tierra + rayo)
+  - Acceso/desbloqueo: Sangre: Acero (Kōton); Hito DM: implante-quimera; Combinación: Hierro (tierra + rayo)
   - Efecto y resolución: Modelas una punta de acero y la lanzas contra una criatura visible a 36 m. Límites: Una pieza de acero por uso; no crea munición o equipo permanente. Ablanda: si impacta, deja Brecha (−2 a la CA durante 1 minuto; hasta 3 se acumulan).
   - Activity(s) dnd5e: attack, 4d10 piercing, 1 efecto(s); ActiveEffects: Brecha: ecosBrecha: system.attributes.ac.bonus=-2.
   - Resolución de DM/manual: Ataque/salvación y dados nativos; confirma los estados en los objetivos. Repeticiones de salvación, empujes y condiciones del terreno se resuelven con el DM..
 - **Escudo de acero** (`kg-koton-muro`) — grado 5; aprender: 5 Trazos; uso base: 7 Verbe; activación: reaction; alcance: self; duración: 1 round; usos: sin límite nativo declarado.
-  - Acceso/desbloqueo: Sangre: Acero (Kōton)
+  - Acceso/desbloqueo: Sangre: Acero (Kōton); Hito DM: implante-quimera
   - Efecto y resolución: Un escudo de acero refuerza tu guardia hasta el comienzo de tu siguiente turno. Límites: Una reacción para un ataque concreto; no se acumula con otras guardias.
   - Activity(s) dnd5e: utility; ActiveEffects: Escudo de acero: system.attributes.ac.bonus=2.
   - Resolución de DM/manual: Ataque/salvación y dados nativos; confirma los estados en los objetivos. Repeticiones de salvación, empujes y condiciones del terreno se resuelven con el DM..
@@ -745,12 +760,12 @@ Linaje: `kg-ranton` · procedencia: manga/anime · naturaleza fuente: agua + ray
 Linaje: `kg-swift` · procedencia: película
 
 - **Impulso de velocidad** (`kg-hayaton-impulso`) — grado 2; aprender: 2 Trazos; uso base: 3 Verbe; activación: bonus; alcance: self; duración: 1 round; usos: sin límite nativo declarado.
-  - Acceso/desbloqueo: Sangre: Velocidad (Swift Release)
+  - Acceso/desbloqueo: Sangre: Velocidad (Swift Release); Hito DM: implante-quimera
   - Efecto y resolución: Aceleras tu cuerpo con una ráfaga de movimiento; tu velocidad aumenta 6 m durante un asalto. Límites: No concede acciones, ataques ni turnos adicionales.
   - Activity(s) dnd5e: utility; ActiveEffects: Impulso de velocidad: system.attributes.movement.walk=6.
   - Resolución de DM/manual: Ataque/salvación y dados nativos; confirma los estados en los objetivos. Repeticiones de salvación, empujes y condiciones del terreno se resuelven con el DM..
 - **Golpe relámpago** (`kg-hayaton-impacto`) — grado 4; aprender: 4 Trazos; uso base: 6 Verbe; activación: action; alcance: 9 m; duración: inst; usos: sin límite nativo declarado.
-  - Acceso/desbloqueo: Sangre: Velocidad (Swift Release)
+  - Acceso/desbloqueo: Sangre: Velocidad (Swift Release); Hito DM: implante-quimera
   - Efecto y resolución: Atraviesas una distancia abierta y golpeas con velocidad explosiva; el ataque causa daño contundente. Límites: No atraviesa muros ni sustituye movimiento libre; se resuelve como un único ataque. Ablanda: si impacta, deja Brecha (−2 a la CA durante 1 minuto; hasta 3 se acumulan).
   - Activity(s) dnd5e: attack, 4d10 bludgeoning, 1 efecto(s); ActiveEffects: Brecha: ecosBrecha: system.attributes.ac.bonus=-2.
   - Resolución de DM/manual: La Activity resuelve el ataque; el DM confirma una trayectoria libre y adjudica el desplazamiento de hasta 9 m antes del impacto. No teletransporta ni atraviesa criaturas o muros..
@@ -759,15 +774,15 @@ Linaje: `kg-swift` · procedencia: película
 
 Linaje: `ikkra` · procedencia: película/anime · etapa ocular heredada
 
-- **Manto de Verbe celestial** (`kg-tensigan-capa`) — grado 9; aprender: 9 Trazos; uso base: 13 Verbe; activación: bonus; alcance: self; duración: 1 minute; usos: sin límite nativo declarado.
-  - Acceso/desbloqueo: Ojo: ikkra etapa 4; Hito DM: tensigan-despertar
-  - Efecto y resolución: Una forma avanzada de Verbe envuelve tu cuerpo y te permite volar a 18 m mientras dure el Despertar. Límites: El vuelo termina al finalizar el efecto o perder Concentración. No concede otras técnicas ni una resurrección automática.
-  - Activity(s) dnd5e: utility; ActiveEffects: Manto de Verbe celestial: system.attributes.movement.fly=18.
-  - Resolución de DM/manual: Ataque/salvación y dados nativos; confirma los estados en los objetivos. Repeticiones de salvación, empujes y condiciones del terreno se resuelven con el DM..
 - **Orbes de la búsqueda** (`kg-tensigan-orbe`) — grado 7; aprender: 7 Trazos; uso base: 10 Verbe; activación: bonus; alcance: self; duración: 1 minute; usos: sin límite nativo declarado.
   - Acceso/desbloqueo: Ojo: ikkra etapa 4; Hito DM: tensigan-despertar
   - Efecto y resolución: Un conjunto de orbes de energía te rodea y puede protegerte mientras mantengas la concentración. Límites: Los orbes no añaden ataques ni reacciones automáticas; su uso ofensivo se resuelve mediante técnicas aprendidas.
   - Activity(s) dnd5e: utility; ActiveEffects: Orbes de la búsqueda: system.attributes.ac.bonus=2.
+  - Resolución de DM/manual: Ataque/salvación y dados nativos; confirma los estados en los objetivos. Repeticiones de salvación, empujes y condiciones del terreno se resuelven con el DM..
+- **Manto de Verbe celestial** (`kg-tensigan-capa`) — grado 9; aprender: 9 Trazos; uso base: 13 Verbe; activación: bonus; alcance: self; duración: 1 minute; usos: sin límite nativo declarado.
+  - Acceso/desbloqueo: Ojo: ikkra etapa 4; Hito DM: tensigan-despertar
+  - Efecto y resolución: Una forma avanzada de Verbe envuelve tu cuerpo y te permite volar a 18 m mientras dure el Despertar. Límites: El vuelo termina al finalizar el efecto o perder Concentración. No concede otras técnicas ni una resurrección automática.
+  - Activity(s) dnd5e: utility; ActiveEffects: Manto de Verbe celestial: system.attributes.movement.fly=18.
   - Resolución de DM/manual: Ataque/salvación y dados nativos; confirma los estados en los objetivos. Repeticiones de salvación, empujes y condiciones del terreno se resuelven con el DM..
 
 ### Typhoon Release — `taifuton`
