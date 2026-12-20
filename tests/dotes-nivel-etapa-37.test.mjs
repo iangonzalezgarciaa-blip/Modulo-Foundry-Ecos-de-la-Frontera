@@ -37,7 +37,7 @@ test("el remiendo es temporal y no restaura el objeto ni sus propiedades", () =>
   assert.equal(feat.regla.duracion, "hasta que el objeto reciba daño de nuevo o sea reparado normalmente");
   assert.match(feat.descripcion, /recupera temporalmente su función mundana básica/i);
   assert.match(feat.descripcion, /no restaura puntos de golpe/i);
-  assert.match(feat.descripcion, /no repone componentes que falten/i);
+  assert.match(feat.descripcion, /ni repone componentes que falten/i);
   assert.match(feat.descripcion, /objeto destruido o reducido a 0 puntos de golpe/i);
   assert.match(feat.descripcion, /no funciona con objetos mágicos/i);
 });
