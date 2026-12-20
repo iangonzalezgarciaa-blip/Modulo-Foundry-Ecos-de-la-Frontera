@@ -125,6 +125,7 @@ function asegurarLinaje(D,datos){
     D.linajes.push(l);
   }
   if(REFERENCIAS_LINAJE_DM[id])l.referenciaDM=REFERENCIAS_LINAJE_DM[id];
+  if(datos.obtencion)l.obtencionKekkei={...datos.obtencion};
   l.real??=datos.canon;
   agregarTagsKekkei(l,datos.canon);
   l.aliasHerencias=[...new Set([...(l.aliasHerencias??[]),...(datos.herencia?[datos.herencia]:[])])];
