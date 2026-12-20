@@ -367,7 +367,10 @@ test('3.92.71: cada reacción se clasifica por su disparador real y no por sus l
   };
   // Las guardias contra un ataque no se muestran ante cualquier área por mencionar la palabra «área» en sus límites.
   assert.equal(reaccionDefensiva(tec('forma-sustitucion')), true);
+  assert.equal(reaccionDefensiva(tec('forma-sustitucion'), { tecnica: true }), true,
+    'Sustitución también responde a ataques directos de técnicas');
   assert.equal(reaccionDefensiva(tec('forma-sustitucion'), { area: true }), false);
+  assert.equal(reaccionDefensiva(tec('forma-sustitucion'), { area: true, tecnica: true }), false);
   assert.equal(reaccionDefensiva(tec('tierra-escudo'), { area: true }), false);
   assert.equal(reaccionDefensiva(tec('agua-cortina')), true,
     'Cortina de agua debe poder adelantarse a un ataque que va a impactar');
