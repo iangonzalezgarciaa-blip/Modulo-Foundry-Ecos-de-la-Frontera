@@ -344,6 +344,8 @@ test('Cuerpo fluyente Hōzuki se registra como herencia complementaria y conserv
   const manto=tec('cuerpo-clan-hozuki-manto').item.flags['ecos-frontera'].verbe;
   const doble=tec('sangre-fluyente-vapor').item.flags['ecos-frontera'].verbe;
   for(const meta of [bala,corriente,manguera,manto,doble])assert.equal(meta.acceso.herencia,'Cuerpo fluyente');
+  for(const meta of [bala,corriente,doble])assert.equal(meta.acceso.tipoHerencia,'complementaria',
+    'las técnicas de sangre Hōzuki deben usar el contrato de herencia complementaria, no el de sangre divina');
   assert.equal(manguera.acceso.tradicion,'hozukis-agua');
   assert.equal(manto.acceso.tradicion,'hozukis-agua');
   assert.equal(accesoShinobi(manguera,{estado:{tradiciones:[]},herencia:'Cuerpo fluyente'}).ok,false,
