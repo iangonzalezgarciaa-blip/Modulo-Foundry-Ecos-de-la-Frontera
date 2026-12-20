@@ -239,6 +239,9 @@ function aplicarExcepcionesCatalogo(datos) {
   if(t.id==="forma-sustitucion"){
    t.rama="velo";t.texto=TEXTO_SUSTITUCION_VELO;t.textoJ=TEXTO_SUSTITUCION_VELO;
    const meta=t.item?.flags?.[MOD]?.[F];if(meta)meta.rama="velo";
+   const disparador="Cuando un ataque directo con tirada de ataque va a impactarte (antes del daño). Un 20 natural, las áreas y las salvaciones no se pueden evitar.";
+   if(t.item?.system?.activation)t.item.system.activation.condition=disparador;
+   for(const actividad of Object.values(t.item?.system?.activities??{}))if(actividad?.activation)actividad.activation.condition=disparador;
    if(t.item?.system?.description)t.item.system.description.value=fichaLecturaHTML(t);
   }
  }
