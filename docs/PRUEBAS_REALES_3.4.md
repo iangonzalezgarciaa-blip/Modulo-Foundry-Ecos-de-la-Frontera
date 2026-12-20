@@ -1,4 +1,4 @@
-# Preparar la primera prueba real · 3.92.96
+# Preparar la primera prueba real · 3.92.97
 
 Abre **Mesa Ecos → Diagnóstico y pruebas**. El módulo muestra versiones, integraciones disponibles y avisos. El informe técnico se descarga sin nombres, diarios, rutas locales o credenciales. El DM puede guardar cada resultado en un cuaderno privado; las notas no se incluyen en el informe técnico.
 
@@ -685,15 +685,15 @@ Abre una ficha PJ existente: en Efectos aparecen Coraza, Fortaleza y Cuerpo sord
 
 Resultado inicial: **Pendiente**. Registra Correcto, Fallo o No aplica en el panel.
 
-### 104. 3.92.96 · Sustitución ilusoria contra ataques directos
+### 104. 3.91.2 · Sustitución física con señuelo
 
-En una copia del mundo, usa un personaje que conozca Sustitución y un atacante con un ataque de arma, ataque desarmado, técnica o conjuro con tirada de ataque. Ajusta la tirada y la CA para comprobar un margen **M = total − CA** de 4 o menos: debe aparecer primero la pregunta de Sustitución, mostrar el coste desglosado y permitir elegir una casilla adyacente libre. Al aceptar, debe aparecer una copia visual en la casilla original, desvanecerse, mover el token una casilla y excluir al defensor del daño. Confirma que el coste de Verbe se descuenta una sola vez y que en combate se consume la reacción de Verbe, no la de D&D.
+En una copia del mundo, como DM marca un PNJ señuelo visible, sin propietario, con PG y fuera del combate. Con un PJ despierto y Sustitución, provoca un ataque válido dentro del alcance: el PJ y el señuelo deben intercambiar posiciones y el ataque debe redirigirse al señuelo. Comprueba el coste de Verbe y reacción. Repite con señuelo oculto, con propietario, en otra escena, sin espacio libre y fuera de alcance: debe rechazarse sin gastar recursos. Prueba Sustitución amplia con un área: el señuelo debe quedar completamente fuera de la plantilla.
 
-Repite con un 20 natural, un margen superior al umbral, un fallo automático, una casilla ocupada, una pared, un token sin imagen y sin DM conectado: no debe mover ni cobrar. Prueba también un área, una salvación y un efecto automático: Sustitución no debe ofrecerse. Haz las pruebas con Midi-QOL y con la resolución nativa de D&D 5e.
+Resultado inicial: **Pendiente**. Registra Correcto, Fallo o No aplica en el panel.
 
-### 105. 3.92.96 · Progresión y coste de Sustitución
+### 105. 3.91.2 · Sustitución con trampa
 
-Comprueba la progresión de dotes: **Instintiva (nivel 5)** eleva el margen a 6; **Perfeccionada (nivel 9)** lo eleva a 8 y reduce en 1 el recargo por margen; **Maestra (nivel 13)** lo eleva a 10 y reduce en 1 el recargo por diferencia de grado; **Excepcional (nivel 17)** reduce ese recargo en 1 adicional. Verifica la fórmula con atacantes de distinto nivel/VD y con técnicas o espacios de conjuro de distinto grado. Una dote antigua conserva su ID y debe actualizarse al nuevo nombre y beneficio sin conceder una evasión gratuita antes del nivel requerido.
+Con un señuelo marcado que tenga la trampa disponible, recibe un ataque directo que impacte desde un atacante a 5 ft o menos: debe resolver 2d6 de fuerza y una salvación de Destreza para mitad; si falla, aplica Derribado un asalto. Un ataque fallido, indirecto o desde más de 5 ft no dispara la trampa. Confirma que solo se activa una vez por Descanso Corto y que el descanso la renueva. Repite con Midi-QOL activo y, si la mesa lo permite, con resolución nativa sin Midi-QOL.
 
 Resultado inicial: **Pendiente**. Registra Correcto, Fallo o No aplica en el panel.
 

@@ -1,4 +1,4 @@
-# Cobertura declarada del catálogo 3.92.96
+# Cobertura declarada del catálogo 3.92.97
 
 Generado con `npm run docs:catalog`. Inventario estático completo: no certifica que el texto de cada poder esté automatizado.
 
@@ -9,8 +9,8 @@ La revisión editorial de grados 0–1 procesa **292 técnicas en 13 ramas** y h
 
 | Rama | Técnicas | Solo utilidad, sin efectos | Reacciones de grado 0–1 |
 |---|---:|---:|---:|
-| Forma | 209 | 47 | 3 |
-| Velo | 64 | 28 | 3 |
+| Forma | 208 | 46 | 2 |
+| Velo | 65 | 29 | 4 |
 | Cuerpo | 87 | 25 | 2 |
 | Mirada | 70 | 34 | 1 |
 | Sello | 87 | 48 | 1 |
@@ -30,7 +30,7 @@ La revisión editorial de grados 0–1 procesa **292 técnicas en 13 ramas** y h
 | `forma-punta` | Punta de Verbe | 0 | forma | attack | 0 |
 | `forma-mano` | Mano de Verbe | 0 | forma | utility | 0 |
 | `forma-brillo` | Brillo | 0 | forma | utility | 0 |
-| `forma-sustitucion` | Sustitución | 1 | velo | reaction | 0 |
+| `forma-sustitucion` | Sustitución | 1 | velo | utility | 0 |
 | `forma-replica` | Réplica | 1 | forma | utility | 0 |
 | `forma-transformacion` | Transformación | 1 | forma | utility | 0 |
 | `forma-andar` | Andar por muros | 1 | forma | utility | 0 |
@@ -1200,7 +1200,7 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 | `sellos-rapidos` | Sellos rápidos | 3 | — | Texto/mesa |
 | `arma-tecnica` | Arma y técnica | 3 | nivel 5 | Texto/mesa |
 | `tecnica-reserva` | Técnica de reserva | 3 | — | lógica propia |
-| `sustitucion-refleja` | Sustitución instintiva | 2 | Sustitución; nivel 5 | lógica propia |
+| `sustitucion-refleja` | Sustitución instintiva | 2 | Conoces Sustitución; nivel 5. | sustitucionUmbral |
 | `golpe-verbe` | Golpe de Verbe | 2 | — | Texto/mesa |
 | `choque-perfecto` | Choque perfecto | 2 | Leer el flujo; nivel 3 | lógica propia |
 | `pulso-largo` | Pulso largo | 2 | — | Texto/mesa |
@@ -1281,9 +1281,9 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 | `golpe-firme` | Golpe firme | 3 | nivel 5 | efecto pasivo |
 | `castigo-del-verbe` | Castigo del Verbe | 3 | nivel 5 | Texto/mesa |
 | `sin-retroceso` | Sin retroceso | 2 | — | Texto/mesa |
-| `sustitucion-amplia` | Sustitución perfeccionada | 3 | Sustitución instintiva; nivel 9 | lógica propia |
-| `sustitucion-lejana` | Sustitución maestra | 4 | Sustitución perfeccionada; nivel 13 | lógica propia |
-| `sustitucion-trampa` | Sustitución excepcional | 5 | Sustitución maestra; nivel 17 | lógica propia |
+| `sustitucion-amplia` | Sustitución perfeccionada | 3 | Sustitución instintiva; conoces Sustitución; nivel 9. | sustitucionUmbral, sustitucionReduccionMargen |
+| `sustitucion-lejana` | Sustitución maestra | 4 | Sustitución perfeccionada; conoces Sustitución; nivel 13. | sustitucionUmbral, sustitucionReduccionGrado |
+| `sustitucion-trampa` | Sustitución excepcional | 5 | Sustitución maestra; conoces Sustitución; nivel 17. | sustitucionReduccionGrado |
 | `guardia-alta` | Guardia alta | 2 | — | Texto/mesa |
 | `reflejo-verbe` | Reflejo del Verbe | 3 | — | Texto/mesa |
 | `doble-reflejo` | Doble reflejo | 4 | nivel 11 | Texto/mesa |
