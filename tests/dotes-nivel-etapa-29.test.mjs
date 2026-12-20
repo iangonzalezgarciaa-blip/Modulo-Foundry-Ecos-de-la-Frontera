@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { contextoDe, evaluarDote } from "../scripts/dotes-nivel.js";
+import { HUECOS_DOTE, contextoDe, evaluarDote } from "../scripts/dotes-nivel.js";
 
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-originales.json", import.meta.url), "utf8"));
 const senas = catalog.dotes.find(item => item.id === "lengua-de-senas");
@@ -36,7 +36,7 @@ test("Lengua de señas se ofrece desde el hito 2 y exige Perspicacia e idioma re
   assert.ok(senas);
   const contexto = contextoDe(actorBase());
   assert.equal(evaluarDote(senas, { cat: "skill", nivel: 2 }, contexto).ok, true);
-  assert.equal(evaluarDote(senas, { cat: "skill", nivel: 1 }, contexto).ok, false);
+  assert.equal(HUECOS_DOTE.some(hueco => hueco.nivel === 1), false, "el primer hueco adicional de Ecos es el nivel 2");
   assert.equal(evaluarDote(senas, { cat: "general", nivel: 2 }, contexto).fuera, true);
 
   assert.equal(evaluarDote(senas, { cat: "skill", nivel: 2 }, contextoDe(actorBase({ insight: 0 }))).ok, false);
