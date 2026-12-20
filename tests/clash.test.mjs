@@ -144,6 +144,26 @@ test('el flujo nativo espera Sustitución antes de continuar y no vuelve a pregu
  assert.equal(doc.x,destino.x);assert.equal(doc.y,destino.y);
  assert.ok(!V.estado(defensor).reaccionUsada,'fuera de combate no se agota reacción por ronda');
 });
+test('el ataque nativo ofrece una defensa genérica después de rechazar Sustitución y no la repite',async()=>{
+ const atacante=new MockActor(11,{valor:100}),defensor=new MockActor(11,{valor:100});
+ agregar(defensor,'cuerpo-palma-desvia');
+ const item=new MockItem({name:'Golpe normal',type:'weapon',system:{level:0}},atacante);
+ atacante.items.push(item);
+ const token={id:'native-defender',name:defensor.name,actor:defensor,document:{id:'native-defender'}};
+ game.user.targets=new Set([token]);
+ game.combat={started:true,id:'native-order',combatants:[{actor:atacante},{actor:defensor}]};
+ let preguntas=0;
+ foundry.applications.api.DialogV2.wait=async cfg=>{
+  preguntas++;
+  return cfg.window.title.includes('¿Te defiendes?')?'cuerpo-palma-desvia':'no';
+ };
+ const activity={actor:atacante,item,system:{},target:{}};
+ await V._prueba.defensaNativa([{total:99,isCritical:false,dice:[{faces:20,results:[{result:19,active:true}]}]}],activity);
+ assert.equal(preguntas,1,'la ventana genérica aparece después de la ventana de Sustitución no elegible');
+ assert.ok(V.estado(defensor).reaccionUsada,'la defensa general gasta la reacción Verbe');
+ await V._prueba.choqueNativo(activity,{},null);
+ assert.equal(preguntas,1,'la continuación del choque no vuelve a abrir la defensa genérica');
+});
 test('Sustitución migra a Velo y mantiene el ID para fichas heredadas',()=>{
  const datos=JSON.parse(JSON.stringify(D));V._prueba.aplicarExcepcionesCatalogo(datos);
  const t=datos.tecnicas.find(x=>x.id==='forma-sustitucion');
