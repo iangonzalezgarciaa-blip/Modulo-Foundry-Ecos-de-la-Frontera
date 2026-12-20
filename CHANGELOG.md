@@ -1,4 +1,5 @@
 ## 3.92.97 — en preparación
+- Se sincronizó la tabla de entrenamiento de Sustitución con las cuatro dotes y costes del catálogo actual; las auditorías de balance y escenas pasan.
 
 - El token de escena conserva el vínculo con el mismo Actor PNJ, de modo que abrir la ficha desde el panel y alternar escenas no crea una copia independiente.
 
