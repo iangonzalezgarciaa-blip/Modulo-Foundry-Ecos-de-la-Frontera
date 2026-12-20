@@ -4,8 +4,8 @@ El catálogo reúne **1119 técnicas y 452 dotes**. Conserva las 401 técnicas a
 
 | Rama | Anteriores | Nuevas | Total |
 |---|---:|---:|---:|
-| Forma | 180 | 29 | 209 |
-| Velo | 45 | 19 | 64 |
+| Forma | 179 | 29 | 208 |
+| Velo | 46 | 19 | 65 |
 | Cuerpo | 34 | 53 | 87 |
 | Mirada | 27 | 43 | 70 |
 | Sello | 40 | 46 | 86 |
