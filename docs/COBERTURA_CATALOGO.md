@@ -1,4 +1,4 @@
-# Cobertura declarada del catálogo 3.92.94
+# Cobertura declarada del catálogo 3.92.95
 
 Generado con `npm run docs:catalog`. Inventario estático completo: no certifica que el texto de cada poder esté automatizado.
 
@@ -1034,9 +1034,9 @@ La revisión editorial de grados 0–1 procesa **286 técnicas en 13 ramas** y h
 | `pacto-modo-sabio-perro` | Quietud del Sabueso | 3 | pacto | utility | 1 |
 | `pacto-arte-perro` | Rastro del corazón | 1 | pacto | utility | 0 |
 | `pacto-modo-sabio-lobo` | Quietud de la Manada | 3 | pacto | utility | 1 |
-| `pacto-arte-lobo` | Aullido de la manada | 1 | pacto | save | 2 |
+| `pacto-arte-lobo` | Aullido de la manada | 1 | pacto | save | 1 |
 | `pacto-modo-sabio-zorro` | Quietud del Zorro Cambiante | 3 | pacto | utility | 1 |
-| `pacto-arte-zorro` | Fuego fatuo | 1 | pacto | save | 2 |
+| `pacto-arte-zorro` | Fuego fatuo | 1 | pacto | save | 1 |
 | `pacto-modo-sabio-cuervo` | Quietud del Cuervo Testigo | 3 | pacto | utility | 1 |
 | `pacto-arte-cuervo` | Lluvia de plumas | 1 | pacto | save | 1 |
 | `pacto-modo-sabio-halcon` | Quietud del Halcón | 3 | pacto | utility | 1 |
@@ -1068,7 +1068,7 @@ La revisión editorial de grados 0–1 procesa **286 técnicas en 13 ramas** y h
 | `pacto-modo-sabio-mariposa` | Quietud de las Alas | 3 | pacto | utility | 1 |
 | `pacto-arte-mariposa` | Polvo de renovación | 1 | pacto | heal | 0 |
 | `pacto-modo-sabio-grulla` | Quietud de la Grulla | 3 | pacto | utility | 1 |
-| `pacto-arte-grulla` | Viento de las alas largas | 1 | pacto | save | 1 |
+| `pacto-arte-grulla` | Viento de las alas largas | 1 | pacto | save | 0 |
 | `pacto-modo-sabio-garza` | Quietud de la Garza | 3 | pacto | utility | 1 |
 | `pacto-arte-garza` | Lanza de junco | 1 | pacto | attack | 1 |
 | `pacto-modo-sabio-nutria` | Quietud de la Nutria | 3 | pacto | utility | 1 |
@@ -1076,9 +1076,9 @@ La revisión editorial de grados 0–1 procesa **286 técnicas en 13 ramas** y h
 | `pacto-modo-sabio-castor` | Quietud del Castor | 3 | pacto | utility | 1 |
 | `pacto-arte-castor` | Dique instantáneo | 1 | pacto | utility | 0 |
 | `pacto-modo-sabio-topo` | Quietud del Topo | 3 | pacto | utility | 1 |
-| `pacto-arte-topo` | Temblor de madriguera | 1 | pacto | save | 2 |
+| `pacto-arte-topo` | Temblor de madriguera | 1 | pacto | save | 1 |
 | `pacto-modo-sabio-leon` | Quietud del León | 3 | pacto | utility | 1 |
-| `pacto-arte-leon` | Rugido del soberano | 1 | pacto | save | 2 |
+| `pacto-arte-leon` | Rugido del soberano | 1 | pacto | save | 1 |
 | `pacto-modo-sabio-tigre` | Quietud del Tigre | 3 | pacto | utility | 1 |
 | `pacto-arte-tigre` | Zarpazo del relámpago | 1 | pacto | attack | 1 |
 | `pacto-modo-sabio-pantera` | Quietud de la Pantera | 3 | pacto | utility | 1 |
@@ -1094,7 +1094,7 @@ La revisión editorial de grados 0–1 procesa **286 técnicas en 13 ramas** y h
 | `pacto-modo-sabio-rinoceronte` | Quietud del Rinoceronte | 3 | pacto | utility | 1 |
 | `pacto-arte-rinoceronte` | Carga del bastión | 1 | pacto | attack | 1 |
 | `pacto-modo-sabio-elefante` | Quietud del Elefante | 3 | pacto | utility | 1 |
-| `pacto-arte-elefante` | Pisada del guardián | 1 | pacto | save | 2 |
+| `pacto-arte-elefante` | Pisada del guardián | 1 | pacto | save | 1 |
 | `pacto-modo-sabio-cabra` | Quietud de la Cabra | 3 | pacto | utility | 1 |
 | `pacto-arte-cabra` | Cornada ascendente | 1 | pacto | attack | 1 |
 | `pacto-modo-sabio-caballo` | Quietud del Caballo | 3 | pacto | utility | 1 |
