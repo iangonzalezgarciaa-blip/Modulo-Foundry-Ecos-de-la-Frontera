@@ -992,7 +992,7 @@ test('Jōgan, Deiton, Kokugan, Senrigan, Tenseigan, Hyōton, Kōton, Ranton, Swi
   assert.equal(muneco.item.effects[0].flags['ecos-frontera'].verbe.manifestacion?.perfil,'apoyo');
   assert.equal(muneco.item.effects[0].flags['ecos-frontera'].verbe.manifestacion?.sinRecursosPropios,true);
   assert.match(muneco.automatizacion,/no se crea un actor o token automático/i);
-  assert.match(muneco.texto,/ahogamiento.*no se automatiza/i);
+  assert.match(muneco.automatizacion,/ahogamiento.*no se automatiza/i);
   const muro=tecnica('kg-deiton-muddy-wall');
   assert.ok(muro.item.effects.some(e=>e.statuses?.includes('restrained')));
   assert.equal(muro.item.effects[0].flags['ecos-frontera'].verbe.salvacionRepetida,'str');
