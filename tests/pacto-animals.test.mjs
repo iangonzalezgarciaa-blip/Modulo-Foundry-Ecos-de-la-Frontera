@@ -6,6 +6,7 @@ import { readCatalog } from '../tools/catalog.mjs';
 import { construirShinobi } from '../tools/build-shinobi.mjs';
 import { clasificarReaccionVerbe } from '../scripts/verbe-clash.js';
 import { accesoShinobi } from '../scripts/verbe-shinobi.js';
+import { compendioDMHTML } from '../scripts/verbe-compendio.js';
 
 test('el d100 asigna exactamente una especie en todos sus cien resultados',()=>{
   assert.deepEqual(validarTablaAnimales(ANIMALES_PACTO),[]);
@@ -159,4 +160,13 @@ test('la expansión conserva las tradiciones Hiden y suma tradiciones animales i
   assert.ok(D.tradicionesShinobi.some(t=>t.id==='pacto-animal-general'));
   for(const a of D.pactosAnimales)assert.ok(D.tradicionesShinobi.some(t=>t.id===a.tradicionId&&t.animal));
   assert.ok(D.tradicionesShinobi.some(t=>t.id==='tenro-manada'));
+});
+
+test('el compendio privado del DM documenta el d100, la progresión y las enseñanzas comunes',()=>{
+  const html=compendioDMHTML(readCatalog());
+  assert.match(html,/Despertar animal de Pacto · d100/);
+  assert.match(html,/Progresión del vínculo/);
+  assert.match(html,/Enseñanzas comunes · cualquier bestia/);
+  for(const a of ANIMALES_PACTO)assert.ok(html.includes(a.santuario),a.id);
+  for(const tecnica of TECNICAS_PACTO_GENERAL)assert.ok(html.includes(tecnica.nombre),tecnica.id);
 });
