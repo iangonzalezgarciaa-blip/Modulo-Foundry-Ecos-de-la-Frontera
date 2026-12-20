@@ -43,7 +43,7 @@ test("Ojo del embustero conserva los límites de una conversación bilateral", (
   assert.match(feat.descripcion, /un texto escrito/i);
   assert.match(feat.descripcion, /una mentira transmitida por terceros/i);
   assert.match(feat.descripcion, /una omisión/i);
-  assert.match(feat.descripcion, /no revela cuál es la verdad/i);
+  assert.match(feat.descripcion, /tampoco revela cuál es la verdad/i);
 });
 
 test("Lie to Me queda cubierto sin ocultar dotes sociales vecinas", () => {
