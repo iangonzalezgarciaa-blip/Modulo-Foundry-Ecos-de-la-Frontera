@@ -1,0 +1,34 @@
+name: Refresh stale pull request branches
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    if: contains(github.event.head_commit.message, '[refresh-pr-branches]')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge main into the remaining feature branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          for pr in 189 191; do
+            head="$(gh api "/repos/${GITHUB_REPOSITORY}/pulls/${pr}" --jq '.head.sha')"
+            if [ -z "$head" ]; then
+              echo "PR #${pr}: no se pudo leer su head; se continúa."
+              continue
+            fi
+            echo "Actualizando PR #${pr} desde main; head esperado: $head"
+            gh api --method PUT "/repos/${GITHUB_REPOSITORY}/pulls/${pr}/update-branch" -f expected_head_sha="$head"
+            if [ $? -eq 0 ]; then
+              echo "PR #${pr}: actualización solicitada."
+            else
+              echo "::warning::PR #${pr}: GitHub no pudo actualizar esta rama automáticamente."
+            fi
+          done
