@@ -8,7 +8,7 @@ import addenda from './shinobi/addenda.mjs';
 import elements from './shinobi/elements.mjs';
 import senju from './shinobi/senju.mjs';
 import { CLANES_NARUTO, TRADICIONES_CLAN, ARBOLES_HIDEN, TECNICAS_CLAN, FACULTADES_PERSONALES, ESPECIALIDADES_ABURAME } from './shinobi/clanes.mjs';
-import { registrarKekkeiNaruto, vincularTecnicasKekkei, TECS_KEKKEI, HERENCIAS_CLAN_COMPLEMENTARIAS, RANGOS_KEKKEI_GRADOS } from './shinobi/kekkei.mjs';
+import { registrarKekkeiNaruto, vincularTecnicasKekkei, registrarProgresionesGenkai, TECS_KEKKEI, HERENCIAS_CLAN_COMPLEMENTARIAS, RANGOS_KEKKEI_GRADOS } from './shinobi/kekkei.mjs';
 import { asegurarHerenciaSenju, asegurarHerenciaUzumaki } from '../scripts/linajes-shinobi.js';
 import { construirShinobi } from './build-shinobi.mjs';
 import { ANIMALES_PACTO, TECNICAS_PACTO_ANIMAL } from './shinobi/pacto-animals.mjs';
@@ -204,7 +204,8 @@ for(const t of D.tecnicas){
   reparaciones.push(`${t.id}: división real de energía y límite conjunto de acciones`);
  }
 }
-D.shinobi={version:1,nuevas:definiciones.length,base:401,clanes:CLANES_NARUTO.length,arbolesHiden:ARBOLES_HIDEN.length,tecnicasClan:TECNICAS_CLAN.length,facultadesPersonales:FACULTADES_PERSONALES.length,estudio:'Enciclopedia_de_Jutsus_Naruto_y_Shippuden_Ilustrada.pdf',paginas:47,reparaciones:[...new Set([...(D.shinobi?.reparaciones??[]),...reparaciones])]};
+const progresionesGenkai=registrarProgresionesGenkai(D);
+D.shinobi={version:1,nuevas:definiciones.length,base:401,clanes:CLANES_NARUTO.length,arbolesHiden:ARBOLES_HIDEN.length,tecnicasClan:TECNICAS_CLAN.length,facultadesPersonales:FACULTADES_PERSONALES.length,progresionesGenkai:progresionesGenkai.length,estudio:'Enciclopedia_de_Jutsus_Naruto_y_Shippuden_Ilustrada.pdf',paginas:47,reparaciones:[...new Set([...(D.shinobi?.reparaciones??[]),...reparaciones])]};
 D.version=Math.max(7,Number(D.version)||0);
 const errores=validateCatalog(D);if(errores.length)throw Error(errores.join('\n'));writeCatalog(D);
 const historicas=D.tecnicas.filter(t=>!t.divina);

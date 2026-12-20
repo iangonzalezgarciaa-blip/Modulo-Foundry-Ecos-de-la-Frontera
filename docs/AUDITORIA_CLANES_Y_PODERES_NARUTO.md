@@ -207,6 +207,8 @@ Rinha, Ryūzetsu y Yanaru conservan una técnica integrada cada uno: Rinha (vide
 5. **Facultades personales:** diez facultades tienen fichas y técnicas enlazadas. La cobertura principal de Hidan, Kakuzu, Deidara, Sasori, Konan, Orochimaru, Kabuto, Jiraiya, Minato y Might está registrada; faltan pruebas/expansión puntual y comparar repertorios de Hanzō y Kinkaku/Ginkaku.
 6. **Origen no demostrado:** clan de Yota, clan de Tenma Izumo, familia de Namida y otros apellidos sin tradición acreditada deben permanecer como “origen no confirmado” hasta hallar una fuente primaria.
 
+- **Progresión Genkai no ocular:** implementada como metadato derivado de cada técnica enlazada, con nivel mínimo por grado y requisitos preservados. Las miradas quedan en su sistema específico; la progresión no concede técnicas ni hitos. Validación automatizada de enlaces y conteo formal; falta playtest de mesa para calibrar acceso y cadencia.
+
 ## 8. Próximos lotes de trabajo y validación
 
 | Lote | Alcance | Qué se valida |

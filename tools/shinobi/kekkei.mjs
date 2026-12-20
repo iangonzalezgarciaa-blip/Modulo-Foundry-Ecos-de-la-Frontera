@@ -543,6 +543,72 @@ export function registrarKekkeiNaruto(D) {
   return sincronizarRegistroNaruto(D);
 }
 
+
+/**
+ * Deriva los escalones de aprendizaje de cada Genkai no ocular desde sus técnicas enlazadas.
+ * No concede técnicas ni hitos: solo publica niveles mínimos y requisitos ya existentes.
+ * Las miradas y etapas oculares conservan su progresión especializada en D.miradas.
+ */
+export function registrarProgresionesGenkai(D) {
+  if (!D || typeof D !== "object") throw new Error("Se necesita un catálogo para registrar progresiones Genkai.");
+  D.linajes ??= [];
+  D.herencias ??= [];
+  D.kekkeiNaruto ??= {};
+  const nivelPorGrado = new Map(RANGOS_KEKKEI_GRADOS.map(x => [Number(x.grado), Number(x.nivel)]));
+  const entradas = KEKKEI_GENKAI.filter(x => x.lineageId && !x.eyeId && !x.stageOnly);
+  const registros = [];
+
+  for (const genkai of entradas) {
+    const linaje = D.linajes.find(x => x.id === genkai.lineageId);
+    if (!linaje) throw new Error(`La Genkai «${genkai.id}» no tiene linaje registrado: ${genkai.lineageId}.`);
+    const ids = [...new Set(genkai.links ?? [])];
+    if (!ids.length) throw new Error(`La Genkai «${genkai.id}» no tiene técnicas enlazadas para progresión.`);
+
+    const pasos = ids.map((id, indice) => {
+      const tecnica = D.tecnicas.find(x => x.id === id);
+      if (!tecnica) throw new Error(`La Genkai «${genkai.id}» enlaza una técnica inexistente: ${id}.`);
+      const meta = tecnica.item?.flags?.["ecos-frontera"]?.verbe;
+      const grado = Number(tecnica.g ?? meta?.g);
+      const nivelMinimo = nivelPorGrado.get(grado);
+      if (!Number.isInteger(grado) || !Number.isInteger(nivelMinimo)) {
+        throw new Error(`La técnica «${id}» tiene un grado sin nivel mínimo en la tabla Genkai: ${tecnica.g}.`);
+      }
+      const base = meta?.acceso ?? tecnica.acceso ?? {};
+      const acceso = {
+        ...base,
+        ...(base.ojo ? { ojo: { ...base.ojo } } : {}),
+        ...(Array.isArray(base.herencias) ? { herencias: [...base.herencias] } : {}),
+        ...(Array.isArray(base.hitos) ? { hitos: [...base.hitos] } : {})
+      };
+      if (!acceso.herencia && !acceso.herencias?.length && genkai.herencia) acceso.herencia = genkai.herencia;
+      return { orden: indice + 1, tecnica: id, nombre: tecnica.n, grado, nivelMinimo, acceso };
+    }).sort((a, b) => a.nivelMinimo - b.nivelMinimo || a.grado - b.grado || a.orden - b.orden)
+      .map((paso, indice) => ({ ...paso, orden: indice + 1 }));
+
+    const progresion = {
+      genkaiId: genkai.id, canon: genkai.canon, nombre: genkai.etiqueta,
+      lineageId: genkai.lineageId, herencia: genkai.herencia ?? null,
+      medio: genkai.medio, ...(genkai.obtencion ? { obtencion: { ...genkai.obtencion } } : {}),
+      otorgaTecnicas: false,
+      nota: "Cada escalón indica el nivel mínimo para aprender la técnica enlazada. No concede técnicas, hitos, implantes ni linaje automáticamente.",
+      pasos
+    };
+    linaje.progresionGenkai = progresion;
+    const herencia = D.herencias.find(x => x.sangre === genkai.lineageId || x.kekkeiGenkai === genkai.canon);
+    if (herencia) herencia.progresionGenkai = progresion;
+    const registro = D.kekkeiNaruto.genkai?.find(x => x.id === genkai.id);
+    if (registro) registro.progresionGenkai = progresion;
+    registros.push(progresion);
+  }
+
+  D.kekkeiNaruto.progresionLinajesGenkai = registros;
+  D.kekkeiNaruto.totalProgresionesGenkai = registros.length;
+  D.kekkeiNaruto.progresionesGenkaiOcularesExcluidas = KEKKEI_GENKAI.filter(x => x.eyeId || x.stageOnly).map(x => x.id);
+  return registros;
+}
+
+
+
 export function vincularTecnicasKekkei(D) {
   const result = vincularKekkeiTecnicas(D);
   // Cada hito de uso o de aprendizaje queda registrado en el compendio del DM.

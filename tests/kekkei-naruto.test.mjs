@@ -113,6 +113,45 @@ test('registra herencias de clan, Hiden, pseudo-Tōta y Shinjutsu sin mezclarlos
   assert.equal(K.totalGenkai,32);
   assert.equal(K.totalTota,1);
 });
+test('las Genkai no oculares derivan progresión de sus técnicas y excluyen miradas especializadas',()=>{
+  const esperadas=KEKKEI_GENKAI.filter(x=>x.lineageId&&!x.eyeId&&!x.stageOnly);
+  const progresiones=D.kekkeiNaruto.progresionLinajesGenkai;
+  assert.equal(progresiones.length,esperadas.length);
+  assert.equal(D.kekkeiNaruto.totalProgresionesGenkai,esperadas.length);
+  assert.equal(KEKKEI_GENKAI.length,32,'el conteo formal Genkai no debe cambiar');
+  assert.equal(KEKKEI_TOTA.length,1,'el conteo formal Tōta no debe cambiar');
+  for(const entrada of esperadas){
+    const linaje=D.linajes.find(x=>x.id===entrada.lineageId);
+    const progresion=linaje?.progresionGenkai;
+    assert.ok(progresion,entrada.id+' debe tener progresión en su linaje '+entrada.lineageId);
+    assert.equal(progresion.genkaiId,entrada.id);
+    assert.equal(progresion.otorgaTecnicas,false,'la progresión nunca concede técnicas automáticamente');
+    assert.deepEqual(progresion.pasos.map(x=>x.nivelMinimo),
+      [...progresion.pasos.map(x=>x.nivelMinimo)].sort((a,b)=>a-b),
+      entrada.id+' debe estar ordenada por nivel mínimo');
+    assert.deepEqual(progresion.pasos.map(x=>x.tecnica).sort(),[...new Set(entrada.links??[])].sort(),
+      entrada.id+' debe cubrir exactamente sus enlaces declarados');
+    for(const paso of progresion.pasos){
+      const tecnica=D.tecnicas.find(x=>x.id===paso.tecnica);
+      assert.ok(tecnica,paso.tecnica+' debe existir en el catálogo');
+      assert.equal(paso.grado,Number(tecnica.g),paso.tecnica+' debe conservar su grado real');
+      assert.equal(paso.nivelMinimo,RANGOS_KEKKEI_GRADOS.find(x=>x.grado===paso.grado)?.nivel,
+        paso.tecnica+' debe derivar el nivel mínimo del grado');
+      const meta=tecnica.item?.flags?.['ecos-frontera']?.verbe;
+      if(meta?.acceso?.tradicion)assert.equal(paso.acceso.tradicion,meta.acceso.tradicion);
+      if(meta?.acceso?.hito)assert.equal(paso.acceso.hito,meta.acceso.hito);
+      if(meta?.acceso?.hitoAprendizaje)assert.equal(paso.acceso.hitoAprendizaje,meta.acceso.hitoAprendizaje);
+    }
+  }
+  for(const ocular of KEKKEI_GENKAI.filter(x=>x.eyeId||x.stageOnly)){
+    assert.ok(D.kekkeiNaruto.progresionesGenkaiOcularesExcluidas.includes(ocular.id),
+      ocular.id+' debe conservar su sistema de etapas oculares');
+  }
+  assert.ok(D.linajes.find(x=>x.id==='mutable').progresionGenkai.pasos.length>=2,
+    'la línea de Jūgo debe cubrir sus dos facultades');
+  assert.ok(D.linajes.find(x=>x.id==='gemela').progresionGenkai.pasos.length>=3,
+    'Sakon/Ukon debe cubrir fusión y técnicas enlazadas');
+});
 test('Cuerpo fluyente ordena sus facultades por nivel real y distingue herencia de Hiden',()=>{
   const h=HERENCIAS_CLAN_COMPLEMENTARIAS.find(x=>x.id==='fluyente');
   assert.ok(h,'Cuerpo fluyente debe figurar como herencia complementaria');
