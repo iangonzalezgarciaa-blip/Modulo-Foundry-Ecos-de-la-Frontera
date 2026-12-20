@@ -4,7 +4,7 @@
 
 La progresión opcional de Ecos representa los talentos que distinguen a una persona de otra. No debe limitar al jugador a una sola familia de dotes: cada hito de progresión abre una elección entre las familias compatibles con su personaje.
 
-Esta regla es propia de la campaña y no forma parte de la progresión estándar de D&D 5e.
+Esta regla es propia de la campaña y no forma parte de la progresión estándar de D&D 5e. La distribución de elecciones y los desbloqueos de nivel están detallados en [Progresión de dotes nivel a nivel](PROGRESION_DOTES_NIVEL_A_NIVEL.md).
 
 ## Hitos de elección
 
@@ -86,6 +86,27 @@ Las siguientes identidades fuente no se ofrecen otra vez desde el compendio PF2e
 | Plant Empathy | Susurros de la hojarasca |
 
 La ficha D&D adaptada es la que participa en la progresión de los jugadores. El documento PF2e heredado se conserva para compatibilidad de personajes existentes, pero no debe aprobarse como una segunda elección con el mismo efecto.
+
+### Conversiones nuevas de las etapas 25 y 26
+
+Las dos tandas siguientes ampliaron la selección con talentos propios de D&D 5e, inspirados en conceptos PF2e pero reescritos y nivelados para la economía de D&D:
+
+| Fuente PF2e | Dote D&D de Ecos | Nivel D&D |
+|---|---|---:|
+| Secret Speech | Discurso cifrado | 1 |
+| Train Animal | Adiestramiento de campo | 2 |
+| Rapid Mantel | Saliente rápido | 4 |
+| Folk Dowsing | Radiestesia de campo | 4 |
+| Shield Block | Bloqueo reactivo | 4 |
+| Supertaster | Paladar experto | 8 |
+| Quick Climb | Escalada magistral | 8 |
+| Incredible Scout | Vanguardia alerta | 12 |
+| Legendary Linguist | Lengua franca | 16 |
+| Legendary Guide | Guía del horizonte | 16 |
+
+**Criterios de adaptación:** las acciones PF2e se sustituyeron por acciones, Reacciones, competencias y descansos D&D; los grados de éxito y escalados de cuatro rangos se descartaron. Las cadenas de prerrequisitos se mantienen como dependencias de dotes D&D: Escalada magistral exige Escalada fluida; Vanguardia alerta exige Vigía meticuloso; Guía del horizonte exige Cartógrafo de rutas. Lengua franca requiere cinco idiomas registrados en la ficha y Pericia en Historia.
+
+La competencia con escudos de Bloqueo reactivo se comprueba en las proficiencias de armadura de la hoja. Los idiomas de Lengua franca se comprueban desde los idiomas declarados y personalizados en la ficha. No se ofrecen por el mero texto descriptivo.
 
 ## Nivelación y requisitos
 
