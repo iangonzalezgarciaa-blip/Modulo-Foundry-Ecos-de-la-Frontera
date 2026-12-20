@@ -176,3 +176,19 @@ test('Bloqueo reactivo exige competencia real con escudos en la hoja D&D', () =>
     /shield proficiency/
   );
 });
+
+test('Lengua franca comprueba los idiomas registrados en la ficha del personaje', () => {
+  const multilingue = new MockActor(17);
+  multilingue.system.traits = {
+    languages: { value: ['common', 'elvish', 'dwarvish', 'draconic'], custom: 'Sylvan' }
+  };
+  const contexto = D.contextoDe(multilingue);
+  assert.equal(contexto.idiomas.size, 5);
+  assert.deepEqual(D.revisarRequisitos({ idiomas: 5 }, contexto).faltan, []);
+
+  const limitado = new MockActor(17);
+  limitado.system.traits = { languages: { value: ['common', 'elvish'], custom: '' } };
+  const contextoLimitado = D.contextoDe(limitado);
+  assert.equal(contextoLimitado.idiomas.size, 2);
+  assert.match(D.revisarRequisitos({ idiomas: 5 }, contextoLimitado).faltan[0], /al menos 5 idiomas/);
+});
