@@ -440,3 +440,14 @@ El catálogo alcanza **100 dotes originales y adaptadas D&D 5e**. Esta tanda añ
 - **Guía divina** (nivel 16): requiere Sabiduría 15 y Pericia en Religión. Dedica 10 minutos a estudiar o meditar y realiza Sabiduría (Religión) CD 15 para recibir una pista orientadora del DM. Solo una vez por Descanso Largo y no revela secretos inaccesibles ni resuelve automáticamente el problema.
 
 Se excluyeron opciones que dependían de economía de acciones, subsistemas de exploración o magia de PF2e difícil de traducir. Estas dos adaptaciones no requieren automatizaciones nuevas en Foundry; sus límites quedan explícitos en la descripción y el DM resuelve la parte narrativa.
+
+
+## Etapa 28 · entrenamiento fonético
+
+El catálogo alcanza **101 dotes originales y adaptadas D&D 5e**. Se incorpora **Entrenamiento fonético** (nivel 4), inspirada en *Phonetic Training*:
+
+- Requiere Inteligencia 13 y competencia en Historia.
+- Permite reproducir y transcribir fonéticamente palabras o frases breves de una lengua desconocida que se hayan escuchado con claridad.
+- La transcripción conserva sonidos, no significado. No permite entender, traducir, leer ni conversar en esa lengua.
+
+La adaptación mantiene el efecto lingüístico de la fuente sin crear reglas de descifrado, traducción ni memoria extraordinaria. El efecto se resuelve manualmente en mesa.

@@ -45,9 +45,9 @@ test("la progresión conserva los catorce niveles y todos los hitos son eleccion
 });
 
 test("Escurrirse con agilidad solo reduce el coste de movimiento y conserva los riesgos de apretujarse", () => {
-  assert.equal(catalog.version, 27);
-  assert.equal(catalog.etapa, 27);
-  assert.equal(catalog.dotes.length, 100);
+  assert.equal(catalog.version, 28);
+  assert.equal(catalog.etapa, 28);
+  assert.equal(catalog.dotes.length, 101);
   assert.equal(feat.categoria, "skill");
   assert.equal(feat.nivel, 1);
   assert.deepEqual(feat.req.pericias, [{ skill: "acr", rango: 1 }]);

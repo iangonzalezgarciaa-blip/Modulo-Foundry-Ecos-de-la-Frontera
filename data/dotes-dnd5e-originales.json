@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": 27,
+  "version": 28,
   "sistema": "dnd5e",
   "titulo": "Dotes originales D&D 5e y adaptaciones PF2e aprobadas",
-  "etapa": 27,
-  "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego. La etapa 25 incorpora cinco adaptaciones nuevas de conceptos PF2e, reescritas como reglas D&D 5e y niveladas en el catálogo compartido. La etapa 26 añade cinco adaptaciones de rango avanzado (niveles D&D 8, 12 y 16), manteniendo sus prerrequisitos de característica, competencia, dotes previas e idiomas. La etapa 27 incorpora dos adaptaciones de utilidad narrativa de PF2e, reescritas con requisitos y límites propios de D&D 5e: Un hogar en cada puerto y Guía divina.",
+  "etapa": 28,
+  "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego. La etapa 25 incorpora cinco adaptaciones nuevas de conceptos PF2e, reescritas como reglas D&D 5e y niveladas en el catálogo compartido. La etapa 26 añade cinco adaptaciones de rango avanzado (niveles D&D 8, 12 y 16), manteniendo sus prerrequisitos de característica, competencia, dotes previas e idiomas. La etapa 27 incorpora dos adaptaciones de utilidad narrativa de PF2e, reescritas con requisitos y límites propios de D&D 5e: Un hogar en cada puerto y Guía divina. La etapa 28 incorpora Entrenamiento fonético, una adaptación lingüística limitada a imitar y transcribir sonidos sin comprender el idioma.",
   "dotes": [
     {
       "id": "herbolaria-de-campana",
@@ -6446,6 +6446,76 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "guia-divina",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "entrenamiento-fonetico",
+      "nombre": "Entrenamiento fonético",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "his",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "int": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Inteligencia 13 y competencia en Historia.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "transcripcion-fonetica",
+        "beneficio": "reproducir o registrar fonéticamente palabras y frases breves en una lengua desconocida",
+        "entrada": "palabras y frases escuchadas claramente",
+        "formato": "transcripción fonética propia, sin traducción",
+        "limites": [
+          "no permite comprender, traducir, leer ni conversar en el idioma",
+          "no reproduce la voz, identidad ni emoción exacta de la persona",
+          "las conversaciones extensas deben transcribirse mientras se escuchan",
+          "no permite registrar sonidos que no se hayan percibido claramente"
+        ]
+      },
+      "descripcion": "<p>Has entrenado el oído para reproducir con fidelidad los sonidos de lenguas que no comprendes. Cuando escuches con claridad a una criatura hablar un idioma que no conoces, puedes repetir en voz alta palabras o frases breves que acabas de oír, conservando sus sonidos y pausas con una pronunciación aproximada.</p><p>También puedes escribir una transcripción fonética de las palabras y frases que escuchas, de modo que otra criatura pueda pronunciarlas o reconocerlas más adelante. La transcripción representa sonidos, no significado. Para registrar una conversación extensa necesitas escribirla mientras la escuchas; tu memoria sigue teniendo sus límites habituales.</p><p>Esta dote no te permite entender, traducir, leer ni conversar en ese idioma. Tampoco reproduce la voz exacta, identidad o emoción de quien hablaba: solo te ayuda a imitar y registrar los sonidos que hayas percibido claramente.</p>",
+      "img": "icons/sundries/books/book-open-brown.webp",
+      "item": {
+        "_id": "e03x000000000101",
+        "name": "Entrenamiento fonético",
+        "type": "feat",
+        "img": "icons/sundries/books/book-open-brown.webp",
+        "system": {
+          "description": {
+            "value": "<p>Has entrenado el oído para reproducir con fidelidad los sonidos de lenguas que no comprendes. Cuando escuches con claridad a una criatura hablar un idioma que no conoces, puedes repetir en voz alta palabras o frases breves que acabas de oír, conservando sus sonidos y pausas con una pronunciación aproximada.</p><p>También puedes escribir una transcripción fonética de las palabras y frases que escuchas, de modo que otra criatura pueda pronunciarlas o reconocerlas más adelante. La transcripción representa sonidos, no significado. Para registrar una conversación extensa necesitas escribirla mientras la escuchas; tu memoria sigue teniendo sus límites habituales.</p><p>Esta dote no te permite entender, traducir, leer ni conversar en ese idioma. Tampoco reproduce la voz exacta, identidad o emoción de quien hablaba: solo te ayuda a imitar y registrar los sonidos que hayas percibido claramente.</p>"
+          },
+          "requirements": "Inteligencia 13 y competencia en Historia.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "requirements": "Inteligencia 13 y competencia en Historia.",
+        "source": {
+          "custom": "Ecos de la Frontera · dote original D&D 5e"
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "entrenamiento-fonetico",
               "version": 1
             }
           }

@@ -14,7 +14,7 @@ La familia (Origen, General, Clase/combate, Habilidad o Especie/linaje) es un fi
 |---:|---|---|
 | **2** | Dotes de nivel 1–2 | D&D 2024 de Origen y talentos Ecos como **Desvío instintivo**, **Discurso cifrado**, **Voz serena**, **Ojo del embustero**, **Rastros del entorno** y **Adiestramiento de campo**. |
 | **3** | Dotes de nivel 1–3 | Todo lo anterior y cualquier dote oficial de nivel 3 disponible en los compendios instalados. |
-| **5** | Dotes de nivel 1–5 | Dotes oficiales 2014 y Generales 2024; talentos Ecos como **Saliente rápido**, **Radiestesia de campo**, **Bloqueo reactivo**, **Examen forense** y **Paso de incógnito**. |
+| **5** | Dotes de nivel 1–5 | Dotes oficiales 2014 y Generales 2024; talentos Ecos como **Entrenamiento fonético**, **Saliente rápido**, **Radiestesia de campo**, **Bloqueo reactivo**, **Examen forense** y **Paso de incógnito**. |
 | **6** | Dotes de nivel 1–6 | Se añaden las opciones de nivel 6 presentes en las fuentes instaladas. |
 | **7** | Dotes de nivel 1–7 | Se añaden las opciones de nivel 7 presentes en las fuentes instaladas. |
 | **9** | Dotes de nivel 1–9 | **Paladar experto** y **Escalada magistral** (esta última requiere Escalada fluida y Pericia en Atletismo), junto con las opciones oficiales del mismo tramo. |
@@ -64,6 +64,14 @@ Las identidades fuente se ocultan del selector cuando ya existe su contraparte d
 
 Ambas opciones son deliberadamente narrativas: no crean seguidores, objetos, dinero ni efectos mágicos automáticos. La primera depende de que exista un residente dispuesto; la segunda entrega una orientación, no la solución del problema.
 
+### Etapa 28 · reproducción y transcripción de idiomas
+
+| Opción D&D de Ecos | Fuente PF2e usada como inspiración | Nivel D&D | Identidad |
+|---|---|---:|---|
+| **Entrenamiento fonético** | Phonetic Training | 4 | Reproduce palabras y frases breves de una lengua desconocida y permite escribir una transcripción fonética; no concede comprensión, traducción ni conversación. |
+
+La dote requiere Inteligencia 13 y competencia en Historia. Es una herramienta para conservar sonidos y facilitar su reproducción posterior, no un sustituto de las dotes Lengua franca, Lingüista ni de la magia de comprensión de idiomas.
+
 ## Requisitos que verifica la hoja
 
 La validación utiliza los datos reales de la ficha D&D:
@@ -80,6 +88,6 @@ Los requisitos que no están estructurados o no pueden validarse de forma segura
 
 ## Equilibrio y propiedad del catálogo
 
-El catálogo tiene **100 dotes originales/adaptadas de Ecos** en la etapa 27. No significa que las 6.469 entradas del inventario PF2e estén convertidas: la importación es un inventario de trabajo, no una aprobación masiva. Las opciones nuevas se redactan y nivelan en D&D una a una, y las fichas de origen se suprimen del selector cuando existe una contraparte.
+El catálogo tiene **101 dotes originales/adaptadas de Ecos** en la etapa 28. No significa que las 6.469 entradas del inventario PF2e estén convertidas: la importación es un inventario de trabajo, no una aprobación masiva. Las opciones nuevas se redactan y nivelan en D&D una a una, y las fichas de origen se suprimen del selector cuando existe una contraparte.
 
 Los compendios oficiales no se copian al repositorio. La mezcla final siempre depende del contenido que esté instalado en el mundo de Foundry. La progresión de catorce elecciones es una regla de campaña de Ecos, no una regla básica de D&D 5e.

@@ -19,9 +19,9 @@ const actorBase = () => ({
 
 test("Lector de formaciones es una dote D&D sincronizada con nivel y requisitos correctos", () => {
   assert.ok(feat);
-  assert.equal(catalog.version, 27);
-  assert.equal(catalog.etapa, 27);
-  assert.equal(catalog.dotes.length, 100);
+  assert.equal(catalog.version, 28);
+  assert.equal(catalog.etapa, 28);
+  assert.equal(catalog.dotes.length, 101);
   assert.equal(feat.categoria, "skill");
   assert.equal(feat.nivel, 4);
   assert.deepEqual(feat.req.pericias, [{ skill: "his", rango: 1 }]);

@@ -6,9 +6,9 @@ const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-original
 
 test("el catálogo acumulado contiene 100 feats D&D y documentos Foundry sincronizados", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 27);
-  assert.equal(catalog.etapa, 27);
-  assert.equal(catalog.dotes.length, 100);
+  assert.equal(catalog.version, 28);
+  assert.equal(catalog.etapa, 28);
+  assert.equal(catalog.dotes.length, 101);
   const ids = catalog.dotes.map(feat => feat.id);
   const foundryIds = catalog.dotes.map(feat => feat.item._id);
   assert.equal(new Set(ids).size, ids.length);
@@ -578,4 +578,24 @@ test("etapa 27 incorpora dos dotes narrativas sencillas con reglas D&D y requisi
     assert.equal("pf2eId" in feat, false);
     assert.equal(feat.item.flags["ecos-frontera"].pf2e, undefined);
   }
+});
+
+
+test("etapa 28 añade Entrenamiento fonético como utilidad lingüística sin conceder comprensión", () => {
+  const feat = catalog.dotes.find(item => item.id === "entrenamiento-fonetico");
+  assert.ok(feat);
+  assert.equal(feat.categoria, "skill");
+  assert.equal(feat.nivel, 4);
+  assert.deepEqual(feat.req.pericias, [{ skill: "his", rango: 1 }]);
+  assert.deepEqual(feat.req.car, { int: 13 });
+  assert.equal(feat.accion.tipo, "passive");
+  assert.match(feat.descripcion, /transcripción fonética/i);
+  assert.match(feat.descripcion, /no te permite entender, traducir, leer ni conversar/i);
+  assert.match(feat.descripcion, /memoria sigue teniendo sus límites habituales/i);
+  assert.equal(feat.item.type, "feat");
+  assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
+  assert.equal(feat.item.system.description.value, feat.descripcion);
+  assert.equal(feat.item.system.requirements, feat.requisitosTexto);
+  assert.equal("pf2eId" in feat, false);
+  assert.equal(feat.item.flags["ecos-frontera"].pf2e, undefined);
 });

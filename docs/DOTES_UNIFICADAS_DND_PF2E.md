@@ -152,3 +152,14 @@ Se añaden dos conversiones sencillas, sin nuevas automatizaciones de combate ni
 **Un hogar en cada puerto** requiere Carisma 16 y permite encontrar alojamiento cómodo y comidas corrientes para el personaje y hasta tantos aliados como su bonificador de competencia, durante 24 horas. El uso se limita a una vez por asentamiento cada siete días y depende de que exista un residente dispuesto.
 
 **Guía divina** exige Sabiduría 15 y Pericia en Religión. Tras diez minutos de estudio o meditación, una prueba de Sabiduría (Religión) CD 15 puede dar una pista simbólica proporcionada por el DM. El uso se limita a una vez por Descanso Largo; no resuelve el acertijo ni revela información inaccesible para el personaje.
+
+
+## Etapa 28 · transcripción fonética
+
+Se incorpora **Entrenamiento fonético**, adaptación de *Phonetic Training* de PF2e, como dote de habilidad D&D de nivel 4:
+
+- **Requisito:** Inteligencia 13 y competencia en Historia.
+- **Beneficio:** permite reproducir palabras o frases breves de un idioma desconocido que se hayan escuchado claramente, y escribir una transcripción fonética para reproducir sus sonidos después.
+- **Límites:** la transcripción representa sonidos, no significado. No concede comprensión, traducción, lectura ni conversación en ese idioma. Las conversaciones extensas deben registrarse mientras se escuchan y la memoria mantiene sus límites normales.
+
+El catálogo alcanza **101 dotes originales/adaptadas de Ecos**. La adaptación es narrativa y no requiere automatización adicional.
