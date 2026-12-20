@@ -554,3 +554,25 @@ El catálogo alcanza **114 dotes originales y adaptadas D&D 5e**. Esta etapa inc
 Ambas dotes usan requisitos estructurados, Items Foundry de tipo feat e identificadores únicos. Sus IDs fuente quedan marcados como convertidos para evitar que el selector ofrezca una segunda copia PF2e.
 
 La revisión de esta etapa también descarta la conversión inmediata de **Callejeo** porque sus tareas de rumores y búsqueda urbana ya están cubiertas por Confraternizador, Ojos de la ciudad e Indagación discreta. **Aprovechar contactos** y **Contactos rápidos** quedan pendientes hasta definir una red general de contactos distinta de Contactos del submundo, Etiqueta cortesana y Negociador sereno. La revisión individual del inventario PF2e continúa abierta.
+
+
+## Etapa 35 · especialización de oficio
+
+El catálogo alcanza **115 dotes originales y adaptadas D&D 5e**. Se incorpora **Especialidad artesana**, inspirada en *Specialty Crafting* (PF2e ID `QLeMH5mQgh28sa5o`).
+
+- **Nivel:** 1, dote de habilidad.
+- **Requisito:** competencia con al menos una herramienta de artesano.
+- **Elección:** al obtenerla, el personaje registra una herramienta de artesano en la que ya tenga competencia y una categoría concreta de objetos no mágicos que pueda fabricar con ella.
+- **Beneficio:** +2 a una prueba de característica solicitada por el DM que use esa herramienta expresamente para fabricar un objeto de la especialidad elegida.
+- **Límites:** no concede competencia, no crea tiradas donde las reglas de fabricación no las exijan, no reduce tiempo, coste ni materiales y no se aplica a reparaciones, tasación, identificación ni objetos mágicos.
+
+La regla se apoya en la competencia de herramientas de artesano que ya lee el selector. La hoja comprueba que el personaje tenga competencia en al menos una herramienta de artesano; el jugador y el DM registran la herramienta concreta y la especialidad elegida en la dote.
+
+### Conversiones deliberadamente aplazadas
+
+- **Reparación rápida** (*Quick Repair*, PF2e ID `ASy9AKEIRxPYUi5o`): no se importa la reducción de diez minutos a uno. D&D no ofrece una actividad universal de reparación con ese tiempo base; se conserva la reparación por los medios y reglas aplicables a cada objeto.
+- **Identificación rápida** (*Quick Identification*, PF2e ID `IlOQuCQIhjJpig3S`): no se reduce la identificación mágica a un minuto. D&D ofrece el conjuro *Identify* y la identificación de un objeto mágico durante un Descanso Corto; crear una vía genérica más rápida alteraría ese procedimiento.
+- **Evaluación del artesano** (*Crafter's Appraisal*, PF2e ID `voYr7ygVcWmlg1f4`): no se sustituye Arcanos, Religión, Naturaleza u Ocultismo por herramientas de artesano para identificar magia, porque D&D no usa una prueba de habilidad universal equivalente para revelar propiedades de objetos mágicos.
+- **Artesanía mágica** (*Magical Crafting*, PF2e ID `xWY5omyIcILNR7y1`) e **Inventor** (PF2e ID `XR95taODq1sq82Du`): se aplazan; fórmulas, requisitos y costes de creación mágica dependen de las reglas de objetos mágicos y de la decisión del DM. No se concede acceso adicional a fabricar objetos mágicos mediante una dote general.
+
+La especialización no duplica **Ojo crítico del comprador**: esta última inspecciona mercancía para hallar defectos que permitan negociar; Especialidad artesana mejora una prueba de fabricación de un tipo de objeto.

@@ -360,3 +360,14 @@ El catálogo jugable alcanza **114 dotes originales y adaptadas D&D 5e**. Se añ
 - **Conocedor de sociedades secretas** (*Schooled in Secrets*, ID `lEgYzFHransLkSvI`): competencia en Arcanos; usa Inteligencia (Arcanos) para reunir información sobre organizaciones secretas y, cuando la impostura depende de sus signos o rituales, para hacerse pasar por miembro. No concede pertenencia ni acceso.
 
 Se registran ambos IDs fuente en el mapa de equivalencias para ocultar las entradas originales y evitar duplicados. **Callejeo** se aplaza por solapamiento con Confraternizador, Ojos de la ciudad e Indagación discreta; **Aprovechar contactos** y **Contactos rápidos** esperan una definición de contactos generales separada de las dotes sociales y clandestinas ya existentes. La revisión individual de los 6.469 feats PF2e no está cerrada.
+
+
+## Actualización de cobertura · etapa 35
+
+El catálogo jugable alcanza **115 dotes originales y adaptadas D&D 5e**. Se incorpora:
+
+- **Especialidad artesana** (*Specialty Crafting*, ID `QLeMH5mQgh28sa5o`): requiere competencia con una herramienta de artesano; el personaje elige una herramienta competente y una categoría específica de objetos no mágicos. Obtiene +2 a las pruebas de característica que el DM solicite para fabricar objetos de esa especialidad usando esa herramienta.
+- No concede competencia, no crea pruebas que las reglas no exijan, no reduce tiempos, costes ni materiales, y no se aplica a reparaciones, tasación, identificación o creación de objetos mágicos.
+- La prueba del selector comprueba la competencia en herramientas de artesano que ya expone la hoja. La herramienta y especialidad concreta se registran en la propia dote.
+
+Se aplazan **Quick Repair** (no existe un tiempo universal de reparación de diez minutos que pueda reducirse a uno), **Quick Identification** (D&D ya permite *Identify* o estudiar un objeto mágico durante un Descanso Corto), **Crafter's Appraisal**, **Magical Crafting** e **Inventor** (no tienen una equivalencia general segura sin reescribir las reglas de identificación o fabricación mágica).

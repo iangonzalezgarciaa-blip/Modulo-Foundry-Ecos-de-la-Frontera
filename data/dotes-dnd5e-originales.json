@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": 34,
+  "version": 35,
   "sistema": "dnd5e",
   "titulo": "Dotes originales D&D 5e y adaptaciones PF2e aprobadas",
-  "etapa": 34,
-  "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego. La etapa 25 incorpora cinco adaptaciones nuevas de conceptos PF2e, reescritas como reglas D&D 5e y niveladas en el catálogo compartido. La etapa 26 añade cinco adaptaciones de rango avanzado (niveles D&D 8, 12 y 16), manteniendo sus prerrequisitos de característica, competencia, dotes previas e idiomas. La etapa 27 incorpora dos adaptaciones de utilidad narrativa de PF2e, reescritas con requisitos y límites propios de D&D 5e: Un hogar en cada puerto y Guía divina. La etapa 28 incorpora Entrenamiento fonético, una adaptación lingüística limitada a imitar y transcribir sonidos sin comprender el idioma. La etapa 29 añade Lengua de señas y Desactivación cautelosa, adaptaciones limitadas a comunicación visual y defensa ante trampas no mágicas. La etapa 34 añade Intimidación rápida y Conocedor de sociedades secretas, con reglas sociales D&D y requisitos verificables.",
+  "etapa": 35,
+  "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego. La etapa 25 incorpora cinco adaptaciones nuevas de conceptos PF2e, reescritas como reglas D&D 5e y niveladas en el catálogo compartido. La etapa 26 añade cinco adaptaciones de rango avanzado (niveles D&D 8, 12 y 16), manteniendo sus prerrequisitos de característica, competencia, dotes previas e idiomas. La etapa 27 incorpora dos adaptaciones de utilidad narrativa de PF2e, reescritas con requisitos y límites propios de D&D 5e: Un hogar en cada puerto y Guía divina. La etapa 28 incorpora Entrenamiento fonético, una adaptación lingüística limitada a imitar y transcribir sonidos sin comprender el idioma. La etapa 29 añade Lengua de señas y Desactivación cautelosa, adaptaciones limitadas a comunicación visual y defensa ante trampas no mágicas. La etapa 34 añade Intimidación rápida y Conocedor de sociedades secretas, con reglas sociales D&D y requisitos verificables. La etapa 35 incorpora Especialidad artesana, limitada a una herramienta competente y una familia de objetos no mágicos; no altera tiempos, costes ni fabricación mágica.",
   "dotes": [
     {
       "id": "herbolaria-de-campana",
@@ -7424,6 +7424,75 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "conocedor-sociedades-secretas",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "especialidad-artesana",
+      "nombre": "Especialidad artesana",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "crafting",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "prerrequisitosDotes": [],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "especialidad-artesana-fabricacion",
+        "herramienta": "una herramienta de artesano en la que ya tengas competencia",
+        "especialidad": "una categoría concreta de objetos no mágicos que esa herramienta pueda fabricar",
+        "bonificador": 2,
+        "prueba": "prueba de característica solicitada por el DM que utilice la herramienta elegida para fabricar un objeto de la especialidad",
+        "limites": [
+          "se elige una sola herramienta competente y una especialidad concreta al adquirir la dote",
+          "no concede competencia con herramientas",
+          "no crea una prueba si las reglas de fabricación no la requieren",
+          "no reduce tiempo, coste, materias primas ni requisitos de fabricación",
+          "no se aplica a reparaciones, tasación o identificación de objetos",
+          "no se aplica a la fabricación de objetos mágicos"
+        ]
+      },
+      "requisitosTexto": "Competencia con al menos una herramienta de artesano.",
+      "descripcion": "<p>Has centrado tu oficio en una especialidad concreta. Al obtener esta dote, elige una herramienta de artesano con la que ya tengas competencia y define con el DM una especialidad de objetos que puedas fabricar con ella, como herrería, joyería, carpintería, encuadernación, alfarería, trabajo del cuero, vidrio, tejido, costura o cantería.</p><p>Cuando realices una prueba de característica solicitada por el DM que utilice esa herramienta expresamente para fabricar un objeto no mágico de tu especialidad, suma +2 al resultado.</p><p>Elige una sola combinación de herramienta y especialidad; anótala en tu dote. Esta opción no concede competencia con herramientas, no crea una prueba cuando las reglas de fabricación no la requieren, ni reduce el tiempo, el coste, las materias primas o los demás requisitos. No se aplica a reparar, tasar o identificar objetos ni a fabricar objetos mágicos.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000115",
+        "name": "Especialidad artesana",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has centrado tu oficio en una especialidad concreta. Al obtener esta dote, elige una herramienta de artesano con la que ya tengas competencia y define con el DM una especialidad de objetos que puedas fabricar con ella, como herrería, joyería, carpintería, encuadernación, alfarería, trabajo del cuero, vidrio, tejido, costura o cantería.</p><p>Cuando realices una prueba de característica solicitada por el DM que utilice esa herramienta expresamente para fabricar un objeto no mágico de tu especialidad, suma +2 al resultado.</p><p>Elige una sola combinación de herramienta y especialidad; anótala en tu dote. Esta opción no concede competencia con herramientas, no crea una prueba cuando las reglas de fabricación no la requieren, ni reduce el tiempo, el coste, las materias primas o los demás requisitos. No se aplica a reparar, tasar o identificar objetos ni a fabricar objetos mágicos.</p>"
+          },
+          "requirements": "Competencia con al menos una herramienta de artesano.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "especialidad-artesana",
               "version": 1
             }
           }
