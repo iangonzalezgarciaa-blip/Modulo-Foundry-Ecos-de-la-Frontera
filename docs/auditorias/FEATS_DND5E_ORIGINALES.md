@@ -591,3 +591,17 @@ El catálogo alcanza **116 dotes originales y adaptadas D&D 5e**. Se incorpora *
 La dote exige competencia real en una de las 17 herramientas de artesano y no acepta herramientas de ladrón como sustituto. Se distingue de **Especialidad artesana**, que mejora fabricación, y de **Herramienta improvisada**, que permite improvisar un instrumento para ciertas pruebas sencillas.
 
 La adaptación no convierte una reparación en una actividad con duración predeterminada. El DM conserva la adjudicación de viabilidad, CD, herramienta, coste, materiales y tiempo conforme al objeto y la situación.
+
+
+## Etapa 37 · remiendo provisional de emergencia
+
+El catálogo alcanza **117 dotes originales y adaptadas D&D 5e**. Se incorpora **Remiendo provisional**, adaptación de *Improvised Repair* (PF2e ID `xT593tHyPkumPuzz`), traducida a una Acción de D&D 5e.
+
+- **Nivel y familia:** nivel 4, dote general; no exige una competencia previa.
+- **Uso:** con una mano libre y materiales improvisados adecuados, el personaje remienda un objeto no mágico dañado pero no destruido que sostenga o que porte una criatura voluntaria a 5 pies.
+- **Efecto:** el objeto recupera temporalmente solo su función mundana básica. El remiendo termina cuando el objeto recibe daño de nuevo o se repara normalmente.
+- **Límites:** no restaura puntos de golpe, no mejora la calidad, no concede bonificadores, no repone componentes ausentes y no reconstruye objetos destruidos o reducidos a 0 puntos de golpe. No funciona con objetos mágicos ni recupera propiedades o activaciones mágicas. El DM decide si el daño admite el apaño.
+
+No sustituye a **Herramienta improvisada** (crear un útil circunstancial para una prueba), **Reparador de campo** (+2 a una reparación real con herramienta competente) ni **Especialidad artesana** (+2 al fabricar una categoría concreta). Es un apaño temporal, no una reparación duradera.
+
+Se registra el ID de origen para ocultar la entrada PF2e y evitar duplicados. La regla queda descrita en la ficha y se adjudica manualmente; no altera PG, estados ni el motor de objetos de Foundry.

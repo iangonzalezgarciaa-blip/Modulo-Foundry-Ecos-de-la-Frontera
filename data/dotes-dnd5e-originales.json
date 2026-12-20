@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": 36,
+  "version": 37,
   "sistema": "dnd5e",
   "titulo": "Dotes originales D&D 5e y adaptaciones PF2e aprobadas",
-  "etapa": 36,
-  "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego. La etapa 25 incorpora cinco adaptaciones nuevas de conceptos PF2e, reescritas como reglas D&D 5e y niveladas en el catálogo compartido. La etapa 26 añade cinco adaptaciones de rango avanzado (niveles D&D 8, 12 y 16), manteniendo sus prerrequisitos de característica, competencia, dotes previas e idiomas. La etapa 27 incorpora dos adaptaciones de utilidad narrativa de PF2e, reescritas con requisitos y límites propios de D&D 5e: Un hogar en cada puerto y Guía divina. La etapa 28 incorpora Entrenamiento fonético, una adaptación lingüística limitada a imitar y transcribir sonidos sin comprender el idioma. La etapa 29 añade Lengua de señas y Desactivación cautelosa, adaptaciones limitadas a comunicación visual y defensa ante trampas no mágicas. La etapa 34 añade Intimidación rápida y Conocedor de sociedades secretas, con reglas sociales D&D y requisitos verificables. La etapa 35 incorpora Especialidad artesana, limitada a una herramienta competente y una familia de objetos no mágicos; no altera tiempos, costes ni fabricación mágica. La etapa 36 añade Reparador de campo: +2 a pruebas de reparación mundana solicitadas por el DM cuando se usa una herramienta de artesano competente y adecuada, sin reducir tiempo/coste ni alterar el conjuro Remendar.",
+  "etapa": 37,
+  "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego. La etapa 25 incorpora cinco adaptaciones nuevas de conceptos PF2e, reescritas como reglas D&D 5e y niveladas en el catálogo compartido. La etapa 26 añade cinco adaptaciones de rango avanzado (niveles D&D 8, 12 y 16), manteniendo sus prerrequisitos de característica, competencia, dotes previas e idiomas. La etapa 27 incorpora dos adaptaciones de utilidad narrativa de PF2e, reescritas con requisitos y límites propios de D&D 5e: Un hogar en cada puerto y Guía divina. La etapa 28 incorpora Entrenamiento fonético, una adaptación lingüística limitada a imitar y transcribir sonidos sin comprender el idioma. La etapa 29 añade Lengua de señas y Desactivación cautelosa, adaptaciones limitadas a comunicación visual y defensa ante trampas no mágicas. La etapa 34 añade Intimidación rápida y Conocedor de sociedades secretas, con reglas sociales D&D y requisitos verificables. La etapa 35 incorpora Especialidad artesana, limitada a una herramienta competente y una familia de objetos no mágicos; no altera tiempos, costes ni fabricación mágica. La etapa 36 añade Reparador de campo: +2 a pruebas de reparación mundana solicitadas por el DM cuando se usa una herramienta de artesano competente y adecuada, sin reducir tiempo/coste ni alterar el conjuro Remendar. La etapa 37 incorpora Remiendo provisional, una acción para recuperar temporalmente la función mundana básica de un objeto no mágico dañado pero no destruido; no restaura puntos de golpe ni piezas, y el arreglo termina al recibir daño o repararse normalmente.",
   "dotes": [
     {
       "id": "herbolaria-de-campana",
@@ -7697,6 +7697,72 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "reparador-de-campo",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "remiendo-provisional",
+      "nombre": "Remiendo provisional",
+      "categoria": "general",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [],
+        "car": {},
+        "otros": []
+      },
+      "prerrequisitosDotes": [],
+      "repetible": false,
+      "accion": {
+        "tipo": "action"
+      },
+      "regla": {
+        "tipo": "remiendo-temporal-de-objeto",
+        "accion": "una acción",
+        "duracion": "hasta que el objeto reciba daño de nuevo o sea reparado normalmente",
+        "alcance": "objeto no mágico dañado que sostenga el personaje o una criatura voluntaria a 5 pies",
+        "requisito": "una mano libre y materiales improvisados adecuados disponibles",
+        "efecto": "restaura temporalmente solo la función mundana básica del objeto",
+        "decisionDM": "el DM determina si el daño admite un apaño físico y si los materiales son suficientes",
+        "limites": [
+          "no restaura puntos de golpe",
+          "no aumenta la calidad ni concede bonificadores",
+          "no repone piezas o componentes ausentes",
+          "no se aplica a objetos destruidos ni a objetos con 0 puntos de golpe",
+          "no funciona con objetos mágicos ni restaura propiedades o activaciones mágicas",
+          "el arreglo termina cuando el objeto recibe daño de nuevo o se repara normalmente"
+        ]
+      },
+      "requisitosTexto": "Ninguno. Al usarla necesitas una mano libre y materiales improvisados adecuados.",
+      "descripcion": "<p>Como una acción, puedes improvisar un remiendo sobre un objeto no mágico dañado pero no destruido que sostengas, o que porte una criatura voluntaria a 5 pies de ti. Necesitas una mano libre y materiales improvisados adecuados que estén a mano. Si el DM considera que el daño admite un apaño físico, el objeto recupera temporalmente su función mundana básica hasta que vuelva a recibir daño o sea reparado normalmente.</p><p>El remiendo no restaura puntos de golpe, no mejora la calidad del objeto, no añade bonificadores ni repone componentes que falten. El objeto sigue siendo frágil y puede destruirse con facilidad. No puedes remendar un objeto destruido o reducido a 0 puntos de golpe, ni reconstruir piezas ausentes. Esta dote no funciona con objetos mágicos ni restaura propiedades o activaciones mágicas. El DM decide si el daño, los materiales y el objeto permiten un arreglo provisional.</p>",
+      "img": "icons/svg/repair.svg",
+      "item": {
+        "_id": "e03x000000000117",
+        "name": "Remiendo provisional",
+        "type": "feat",
+        "img": "icons/svg/repair.svg",
+        "system": {
+          "description": {
+            "value": "<p>Como una acción, puedes improvisar un remiendo sobre un objeto no mágico dañado pero no destruido que sostengas, o que porte una criatura voluntaria a 5 pies de ti. Necesitas una mano libre y materiales improvisados adecuados que estén a mano. Si el DM considera que el daño admite un apaño físico, el objeto recupera temporalmente su función mundana básica hasta que vuelva a recibir daño o sea reparado normalmente.</p><p>El remiendo no restaura puntos de golpe, no mejora la calidad del objeto, no añade bonificadores ni repone componentes que falten. El objeto sigue siendo frágil y puede destruirse con facilidad. No puedes remendar un objeto destruido o reducido a 0 puntos de golpe, ni reconstruir piezas ausentes. Esta dote no funciona con objetos mágicos ni restaura propiedades o activaciones mágicas. El DM decide si el daño, los materiales y el objeto permiten un arreglo provisional.</p>"
+          },
+          "requirements": "Ninguno. Al usarla necesitas una mano libre y materiales improvisados adecuados.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "remiendo-provisional",
               "version": 1
             }
           }
