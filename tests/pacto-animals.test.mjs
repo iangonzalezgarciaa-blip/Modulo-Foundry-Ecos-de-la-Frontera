@@ -43,15 +43,16 @@ test('el despertar es voluntario y exige talento Pacto 15 sin vínculo anterior'
   assert.equal(puedeDespertarPactoAnimal(20,{id:'sapo'}),false);
 });
 
-test('las reacciones de pacto animal reconocen protección de aliados y desplazamientos',()=>{
+test('la tortuga ofrece protección reactiva a un aliado y la nutria prepara su remolino antes del empujón',()=>{
   const D=readCatalog();
-  for(const id of ['pacto-arte-tortuga','pacto-arte-nutria']){
-    const tecnica=D.tecnicas.find(t=>t.id===id);
-    assert.ok(tecnica,`falta ${id} en el catálogo publicado`);
-    assert.equal(tecnica.item?.system?.activation?.type,'reaction',`${id} debe usar Reacción`);
-    const clasificacion=clasificarReaccionVerbe(tecnica);
-    assert.equal(clasificacion.aliado,true,`${id}: ${clasificacion.disparador}`);
-  }
+  const tortuga=D.tecnicas.find(t=>t.id==='pacto-arte-tortuga');
+  assert.ok(tortuga,'falta la muralla de concha');
+  assert.equal(tortuga.item?.system?.activation?.type,'reaction');
+  assert.equal(clasificarReaccionVerbe(tortuga).aliado,true);
+  const nutria=D.tecnicas.find(t=>t.id==='pacto-arte-nutria');
+  assert.ok(nutria,'falta el remolino protector');
+  assert.equal(nutria.item?.system?.activation?.type,'action');
+  assert.match(nutria.item.system.description.value,/prepara el remolino/i);
 });
 
 test('las técnicas de control no causan daño si su descripción solo desplaza o derriba',()=>{
