@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 33,
+  "version": 34,
   "sistema": "dnd5e",
   "titulo": "Dotes originales D&D 5e y adaptaciones PF2e aprobadas",
-  "etapa": 33,
+  "etapa": 34,
   "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego. La etapa 25 incorpora cinco adaptaciones nuevas de conceptos PF2e, reescritas como reglas D&D 5e y niveladas en el catálogo compartido. La etapa 26 añade cinco adaptaciones de rango avanzado (niveles D&D 8, 12 y 16), manteniendo sus prerrequisitos de característica, competencia, dotes previas e idiomas. La etapa 27 incorpora dos adaptaciones de utilidad narrativa de PF2e, reescritas con requisitos y límites propios de D&D 5e: Un hogar en cada puerto y Guía divina. La etapa 28 incorpora Entrenamiento fonético, una adaptación lingüística limitada a imitar y transcribir sonidos sin comprender el idioma. La etapa 29 añade Lengua de señas y Desactivación cautelosa, adaptaciones limitadas a comunicación visual y defensa ante trampas no mágicas.",
   "dotes": [
     {
@@ -7279,6 +7279,151 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "disfraz-rapido",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "intimidacion-rapida",
+      "nombre": "Intimidación rápida",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "itm",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "prerrequisitosDotes": [],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "coaccion-conversada-reducir-tiempo",
+        "prueba": "Carisma (Intimidación)",
+        "tiempoNormal": "1 minuto de conversación",
+        "tiempoReducido": "1 asalto de conversación",
+        "requisito": "debe existir conversación comprensible con el objetivo",
+        "limites": [
+          "no se puede usar en combate",
+          "no funciona sin conversar con el objetivo",
+          "no impone la condición Asustado",
+          "no obliga a obedecer ni cambia automáticamente la actitud del objetivo"
+        ]
+      },
+      "requisitosTexto": "Competencia en Intimidación.",
+      "descripcion": "<p>Sabes ejercer presión mediante insinuaciones y amenazas veladas sin prolongar innecesariamente la conversación. Cuando el DM solicite una prueba de Carisma (Intimidación) para coaccionar a una criatura, puedes completar la conversación necesaria en un asalto en lugar de 1 minuto.</p><p>Debes hablar con la criatura o comunicarte con ella de un modo que entienda. Esta dote no permite coaccionar durante un combate ni sin conversar con el objetivo. No impone la condición Asustado, no obliga a obedecer y no cambia la reacción que el DM determine según las motivaciones, los riesgos y los intereses de la criatura.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000113",
+        "name": "Intimidación rápida",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Sabes ejercer presión mediante insinuaciones y amenazas veladas sin prolongar innecesariamente la conversación. Cuando el DM solicite una prueba de Carisma (Intimidación) para coaccionar a una criatura, puedes completar la conversación necesaria en un asalto en lugar de 1 minuto.</p><p>Debes hablar con la criatura o comunicarte con ella de un modo que entienda. Esta dote no permite coaccionar durante un combate ni sin conversar con el objetivo. No impone la condición Asustado, no obliga a obedecer y no cambia la reacción que el DM determine según las motivaciones, los riesgos y los intereses de la criatura.</p>"
+          },
+          "requirements": "Competencia en Intimidación.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "intimidacion-rapida",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "conocedor-sociedades-secretas",
+      "nombre": "Conocedor de sociedades secretas",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "arc",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "prerrequisitosDotes": [],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "infiltracion-sociedades-secretas",
+        "habilidad": "Inteligencia (Arcanos)",
+        "sustituciones": [
+          {
+            "contexto": "reunir información sobre cultos, logias y sociedades secretas",
+            "reemplaza": "Carisma (Persuasión)"
+          },
+          {
+            "contexto": "hacerse pasar por miembro cuando el engaño depende de signos, rituales o terminología",
+            "reemplaza": "Carisma (Engaño)"
+          }
+        ],
+        "reconocimiento": {
+          "propioGrupo": "reconoce automáticamente a miembros conocidos que no oculten deliberadamente su afiliación",
+          "miembros": "reconocen la pertenencia y posición del personaje salvo que este las oculte"
+        },
+        "limites": [
+          "no concede membresía ni permite inventar que se pertenece a una organización",
+          "no concede acceso, credenciales, secretos ni una identidad convincente automática",
+          "la sustitución de Engaño solo se aplica cuando la impostura depende de signos, rituales o terminología",
+          "no sustituye mentiras o actuaciones ajenas a esos conocimientos"
+        ]
+      },
+      "requisitosTexto": "Competencia en Arcanos.",
+      "descripcion": "<p>Estudias las señales, los símbolos y las claves que utilizan cultos clandestinos, logias y otras sociedades secretas para reconocerse. Cuando reúnes información sobre una de esas organizaciones, puedes usar Inteligencia (Arcanos) en lugar de Carisma (Persuasión). Cuando intentas hacerte pasar por miembro y la situación depende de reconocer sus signos, rituales o terminología, puedes usar Inteligencia (Arcanos) en lugar de Carisma (Engaño).</p><p>Si perteneces realmente a una organización de ese tipo, reconoces automáticamente a sus miembros conocidos salvo que oculten deliberadamente su afiliación; ellos reconocen tu pertenencia y posición salvo que tú las ocultes. El DM determina qué organizaciones existen, qué señales conocen sus miembros y si tu pertenencia es válida. Esta dote no te concede membresía, acceso, credenciales, secretos ni una identidad convincente por sí sola, y no sustituye las pruebas de Engaño necesarias para sostener mentiras que excedan esos conocimientos.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000114",
+        "name": "Conocedor de sociedades secretas",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Estudias las señales, los símbolos y las claves que utilizan cultos clandestinos, logias y otras sociedades secretas para reconocerse. Cuando reúnes información sobre una de esas organizaciones, puedes usar Inteligencia (Arcanos) en lugar de Carisma (Persuasión). Cuando intentas hacerte pasar por miembro y la situación depende de reconocer sus signos, rituales o terminología, puedes usar Inteligencia (Arcanos) en lugar de Carisma (Engaño).</p><p>Si perteneces realmente a una organización de ese tipo, reconoces automáticamente a sus miembros conocidos salvo que oculten deliberadamente su afiliación; ellos reconocen tu pertenencia y posición salvo que tú las ocultes. El DM determina qué organizaciones existen, qué señales conocen sus miembros y si tu pertenencia es válida. Esta dote no te concede membresía, acceso, credenciales, secretos ni una identidad convincente por sí sola, y no sustituye las pruebas de Engaño necesarias para sostener mentiras que excedan esos conocimientos.</p>"
+          },
+          "requirements": "Competencia en Arcanos.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "conocedor-sociedades-secretas",
               "version": 1
             }
           }

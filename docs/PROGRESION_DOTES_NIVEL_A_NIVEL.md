@@ -148,3 +148,24 @@ El catálogo alcanza **109 dotes originales/adaptadas de Ecos** en la etapa 32.
 **Disfraz rápido** reduce a una décima parte el tiempo de preparar un disfraz no mágico mediante el kit correspondiente, con un mínimo de un minuto. No altera las pruebas de Engaño ni concede recursos o capacidades mágicas.
 
 El catálogo alcanza **112 dotes** en la etapa 33. Las tres entradas originales PF2e quedan marcadas para que el selector no ofrezca copias simultáneas.
+
+## Etapa 34 · coacción breve y sociedades secretas
+
+El catálogo alcanza **114 dotes originales y adaptadas D&D 5e**. Esta etapa incorpora dos opciones de habilidad investigadas y reescritas con los límites de D&D:
+
+### Intimidación rápida
+- **Inspiración revisada:** *Quick Coercion* (PF2e ID `ar2DUlvDK4LDcH9J`).
+- **Requisito:** competencia en Intimidación.
+- **Beneficio:** permite completar en un asalto de conversación, en lugar de un minuto, la conversación necesaria para una prueba de Carisma (Intimidación) destinada a coaccionar a una criatura.
+- **Límites:** exige conversar con un objetivo que pueda entender la amenaza; no funciona en combate, no impone la condición Asustado ni obliga al objetivo a obedecer. El DM conserva la decisión sobre la reacción y los riesgos que acepta la criatura.
+
+### Conocedor de sociedades secretas
+- **Inspiración revisada:** *Schooled in Secrets* (PF2e ID `lEgYzFHransLkSvI`).
+- **Requisito:** competencia en Arcanos.
+- **Beneficio:** permite usar Inteligencia (Arcanos) en lugar de Carisma (Persuasión) al reunir información sobre cultos clandestinos, logias y sociedades secretas; también permite sustituir Carisma (Engaño) al hacerse pasar por miembro cuando la impostura depende de reconocer sus signos, rituales o terminología.
+- **Reconocimiento:** quien pertenece realmente a una organización puede reconocer a sus miembros conocidos que no oculten su afiliación; estos reconocen su pertenencia y posición salvo que las oculte.
+- **Límites:** no concede membresía, invitaciones, credenciales, acceso, secretos ni identidades automáticas. La sustitución de Engaño no cubre mentiras o actuaciones ajenas al conocimiento de la organización.
+
+Ambas dotes usan requisitos estructurados, Items Foundry de tipo feat e identificadores únicos. Sus IDs fuente quedan marcados como convertidos para evitar que el selector ofrezca una segunda copia PF2e.
+
+La revisión de esta etapa también descarta la conversión inmediata de **Callejeo** porque sus tareas de rumores y búsqueda urbana ya están cubiertas por Confraternizador, Ojos de la ciudad e Indagación discreta. **Aprovechar contactos** y **Contactos rápidos** quedan pendientes hasta definir una red general de contactos distinta de Contactos del submundo, Etiqueta cortesana y Negociador sereno. La revisión individual del inventario PF2e continúa abierta.

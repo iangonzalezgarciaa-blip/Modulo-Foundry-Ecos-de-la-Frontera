@@ -351,3 +351,12 @@ El catálogo jugable alcanza **112 dotes originales y adaptadas D&D 5e**. Se int
 - **Disfraz rápido** (*Quick Disguise*, ID `e4KB4pSkx2lDBNw3`): Pericia en Engaño; reduce a una décima parte el tiempo de preparar un disfraz no mágico con kit, con mínimo de un minuto. No crea materiales, documentos ni efectos mágicos.
 
 Se añadieron requisitos y límites expresos y se registró la equivalencia con los IDs PF2e para ocultar las entradas fuente ya convertidas. Se mantiene abierta la revisión individual de las 6.469 entradas de investigación; no todas son equivalentes válidas en D&D.
+
+## Actualización de cobertura · etapa 34
+
+El catálogo jugable alcanza **114 dotes originales y adaptadas D&D 5e**. Se añaden dos adaptaciones:
+
+- **Intimidación rápida** (*Quick Coercion*, ID `ar2DUlvDK4LDcH9J`): competencia en Intimidación; reduce de un minuto a un asalto la conversación necesaria para coaccionar a una criatura. Sigue prohibida durante el combate y no obliga al objetivo a obedecer ni le impone Asustado.
+- **Conocedor de sociedades secretas** (*Schooled in Secrets*, ID `lEgYzFHransLkSvI`): competencia en Arcanos; usa Inteligencia (Arcanos) para reunir información sobre organizaciones secretas y, cuando la impostura depende de sus signos o rituales, para hacerse pasar por miembro. No concede pertenencia ni acceso.
+
+Se registran ambos IDs fuente en el mapa de equivalencias para ocultar las entradas originales y evitar duplicados. **Callejeo** se aplaza por solapamiento con Confraternizador, Ojos de la ciudad e Indagación discreta; **Aprovechar contactos** y **Contactos rápidos** esperan una definición de contactos generales separada de las dotes sociales y clandestinas ya existentes. La revisión individual de los 6.469 feats PF2e no está cerrada.
