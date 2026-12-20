@@ -1,3 +1,6 @@
+## 3.92.103 — 2026-12-20
+
+- Actualización automática de Ecos desde main (c72e5ad): feat(uzumaki): integrar Vitalidad de la Espiral. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.102 — 2026-12-20
 
 - Actualización automática de Ecos desde main (952e25c): feat(dotes): integrar Remiendo provisional (etapa 37). Consulta los commits incluidos para el detalle de los cambios.
