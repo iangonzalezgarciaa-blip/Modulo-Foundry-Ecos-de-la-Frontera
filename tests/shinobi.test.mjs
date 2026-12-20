@@ -328,6 +328,26 @@ test('el Compendio DM muestra los 50 relatos divinos y patronazgos sin filtrarlo
   assert.equal(jugadores.includes('Mei Terumī'),false,'el compendio de jugadores no debe revelar referencias canónicas reservadas');
 });
 
+test('todos los árboles Hiden conservan una progresión completa, ordenada y enlazada al catálogo',()=>{
+  assert.ok(Array.isArray(D.arbolesHiden)&&D.arbolesHiden.length>0);
+  for(const arbol of D.arbolesHiden){
+    assert.equal(arbol.progresion.length,arbol.tecnicas.length,
+      arbol.id+' debe ofrecer un escalón por cada técnica');
+    assert.deepEqual(arbol.progresion.map(x=>x.nivelMinimo),
+      [...arbol.progresion.map(x=>x.nivelMinimo)].sort((a,b)=>a-b),
+      arbol.id+' debe ordenar sus técnicas por nivel mínimo');
+    for(const paso of arbol.progresion){
+      const tecnica=D.tecnicas.find(x=>x.id===paso.tecnica);
+      assert.ok(tecnica,arbol.id+' enlaza una técnica real: '+paso.tecnica);
+      assert.equal(paso.grado,Number(tecnica.g),paso.tecnica+' debe mantener el grado del catálogo');
+      assert.ok(Number.isInteger(paso.nivelMinimo)&&paso.nivelMinimo>=1,
+        paso.tecnica+' debe tener un nivel mínimo válido');
+      assert.equal(paso.acceso.tradicion,arbol.tradicion,
+        paso.tecnica+' debe conservar la tradición del árbol');
+    }
+  }
+});
+
 test('los árboles Hiden exponen niveles mínimos reales y respetan las etapas oculares',()=>{
   const hyuga=D.arbolesHiden.find(x=>x.id==='hyuga');
   assert.ok(hyuga,'la Senda del Puño Suave debe conservar su árbol Hiden');
