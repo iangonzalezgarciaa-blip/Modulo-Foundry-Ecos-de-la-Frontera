@@ -405,11 +405,16 @@ function rangosPorGrado() {
 }
 
 export const HERENCIAS_CLAN_COMPLEMENTARIAS = Object.freeze([
-  {id:"uzumaki",nombre:"Vitalidad de la Espiral",clan:"Clan Uzumaki",tipo:"rasgo hereditario de clan; no está clasificado como Kekkei Genkai formal",medio:"manga/anime",
-   facultades:"Fuerza vital extraordinaria, gran resistencia, recuperación y longevidad.",
-   singularidades:"Las cadenas adamantinas son una manifestación excepcional del chakra de algunas integrantes, especialmente Kushina y, en menor medida, Karin; no se presumen en todos los Uzumaki. La mordida curativa es una capacidad particular de Karin.",
-   separacion:"Las artes de sellado Uzumaki se aprenden como tradición Hiden; no son una mutación genética automática.",
-   estado:"registrada como herencia complementaria; todavía no es una opción jugable independiente"},
+  {id:"uzumaki",nombre:"Vitalidad de la Espiral",clan:"Clan Uzumaki",tipo:"herencia complementaria seleccionable; no está clasificada como Kekkei Genkai formal",medio:"manga/anime",
+   facultades:"Fuerza vital extraordinaria, resistencia y longevidad. Desde nivel 11 puede aprenderse Pulso de la Espiral (2d8 PG propios, una vez por Descanso Largo) tras el hito vitalidad-uzumaki-despertar.",
+   singularidades:"Las cadenas adamantinas son una manifestación excepcional, no común. Cadenas de la Espiral y Prisión Adamantina exigen hito individual cadenas-uzumaki-despertar y enseñanza Hiden. La mordida curativa es una capacidad particular de Karin y no se comparte.",
+   separacion:"El linaje es mortal y complementario: Maethra actúa como patrona cultural, no antepasada divina. Las fórmulas de sellado son Hiden; Pulso no concede regeneración pasiva, curación a terceros ni PG máximos.",
+   progresion:[
+     {nivel:1,nombre:"Fuerza vital heredada",detalle:"Rasgo de ficción; no concede PG máximos, inmunidad ni curación automática."},
+     {nivel:11,nombre:"Recuperación consciente",tecnica:"sangre-uzumaki-pulso-vital",hito:"vitalidad-uzumaki-despertar"},
+     {nivel:null,nombre:"Cadenas Adamantinas",tecnica:"sello-clan-uzumaki-cadenas",hito:"cadenas-uzumaki-despertar"}
+   ],
+   estado:"herencia complementaria seleccionable por el DM; el Pulso y las Cadenas conservan hitos individuales"},
   {id:"fluyente",nombre:"Cuerpo fluyente",clan:"Clan Hōzuki",tipo:"facultad corporal de clan clasificada como Hiden; fuera del conteo formal de Genkai",medio:"manga/anime",
    facultades:"Licuefacción e hidratación corporal; permite alterar partes o todo el cuerpo.",
    singularidades:"La hidratación y la vulnerabilidad al Raiton son límites relevantes; no equivale a intangibilidad universal.",

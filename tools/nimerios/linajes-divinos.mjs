@@ -130,6 +130,8 @@ const LINAJES = {
     "La tormenta de Ashka conserva dirección incluso cuando gira sobre sí misma. Esta herencia envuelve el viento en un remolino capaz de contener y desplazar, siempre sujeto al espacio libre, al tamaño del objetivo y a las fuerzas que mantienen el paso."],
   senju: ["Herencia del Primer Bosque","maethra","patronazgo mortal","Clan Senju · Mokuton · Hashirama",
     "El clan Senju es mortal y no desciende de Maethra. Su vínculo con la Primera Madre nació del cuidado de los bosques y de una afinidad transmitida con la tierra y el agua. Maethra es patrona y raíz espiritual de su tradición; la facultad de dar forma a la madera sigue siendo una herencia del clan, no sangre divina."],
+  uzumaki: ["Vitalidad de la Espiral","maethra","patronazgo mortal","Clan Uzumaki · Vitalidad hereditaria y Cadenas Adamantinas",
+    "El clan Uzumaki es mortal y no desciende de Maethra. La Primera Madre inspira su vínculo con la fuerza vital, la resistencia y la continuidad de la vida; el patronazgo es cultural y espiritual, no una sangre divina. La vitalidad no concede por sí sola la mordida curativa de Karin, técnicas de sellado ni las Cadenas Adamantinas."],
   "kg-yanaru": ["Sangre del Enlace de Voces","ashka","eco de última voz","Kekkei Genkai de Yanaru",
     "La última voz de Ashka une mensajes que la distancia separaría. Esta sangre enlaza las impresiones de quienes comparten una misma creación, sin leer la mente de extraños ni multiplicar las acciones de sus portadores. Comunicar no significa controlar."],
   fluyente: ["Sangre de la Corriente Viva","thalos","herencia vinculada","Cuerpo fluyente · clan Hōzuki",
@@ -142,7 +144,7 @@ const CLAVES_OBLIGATORIAS = [
   "kg-futton","cristal","kg-meiton","detonacion","humo","kg-hyoton","kg-jogan","mutable","carmesi",
   "kg-kokugan","onirica","kg-yoton","magnetica","kg-deiton","brasa","kg-rinha","orbe","kg-ryuzetsu",
   "gemela","calorseco","kg-senrigan","kg-kaguya","kg-koton","kg-ranton","kg-swift","kg-taifuton",
-  "senju","kg-yanaru","fluyente"
+  "senju","uzumaki","kg-yanaru","fluyente"
 ];
 
 function crearVinculo(id, datos) {

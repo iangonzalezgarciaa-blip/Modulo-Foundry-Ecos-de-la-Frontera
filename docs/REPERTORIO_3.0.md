@@ -1,6 +1,6 @@
 # Repertorio shinobi · 3.0.0
 
-El catálogo reúne **1139 técnicas y 452 dotes**. Conserva las 401 técnicas anteriores y añade 561; 532 incorporaciones pertenecen a otras ramas. Los identificadores anteriores, personajes, monedas y Trazos se conservan.
+El catálogo reúne **1140 técnicas y 452 dotes**. Conserva las 401 técnicas anteriores y añade 562; 533 incorporaciones pertenecen a otras ramas. Los identificadores anteriores, personajes, monedas y Trazos se conservan.
 
 | Rama | Anteriores | Nuevas | Total |
 |---|---:|---:|---:|
@@ -14,7 +14,7 @@ El catálogo reúne **1139 técnicas y 452 dotes**. Conserva las 401 técnicas a
 | Hilo | 31 | 45 | 76 |
 | Quietud | 36 | 21 | 57 |
 | Rastro | 39 | 23 | 62 |
-| Sangre | 30 | 83 | 113 |
+| Sangre | 30 | 84 | 114 |
 | Umbral | 28 | 17 | 45 |
 | Vasija | 11 | 39 | 50 |
 

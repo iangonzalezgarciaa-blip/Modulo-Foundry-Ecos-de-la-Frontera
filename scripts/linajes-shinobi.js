@@ -73,6 +73,39 @@ export function asegurarHerenciaSenju(catalogo) {
 }
 
 
+/** Registra la Vitalidad de la Espiral como herencia complementaria, sin convertirla en Genkai. */
+export function asegurarHerenciaUzumaki(catalogo) {
+  if (!catalogo || typeof catalogo !== "object") return false;
+  catalogo.linajes ??= [];
+  catalogo.herencias ??= [];
+  const nombre = "Vitalidad de la Espiral";
+  const datosLinaje = {
+    id: "uzumaki", nombre, alias: nombre, real: "Clan Uzumaki",
+    referenciaDM: "Clan Uzumaki", req: nombre, herencia: nombre,
+    shinobi: true, tipoHerencia: "complementaria", deidadAsociada: "maethra"
+  };
+  const existente = catalogo.linajes.find(x => x.id === "uzumaki");
+  if (existente) Object.assign(existente, datosLinaje);
+  else catalogo.linajes.push(datosLinaje);
+
+  const herencia = {
+    nombre, sangre: "uzumaki", tipo: "herencia complementaria de clan",
+    deidadAsociada: "maethra",
+    rasgo: "Fuerza vital excepcional, longevidad, resistencia y recuperación gradual. Es una herencia mortal del clan; Maethra es patrona cultural en Nimerios, no antepasada divina.",
+    despertar: "El DM confirma la ascendencia. La vitalidad no aumenta automáticamente PG máximos, no concede regeneración pasiva, no cura a terceros y no entrega técnicas de fūinjutsu. El Pulso de la Espiral se aprende aparte, exige su hito. Las Cadenas Adamantinas son una manifestación individual separada, con su propio hito.",
+    progresion: [
+      { nivel: 1, nombre: "Fuerza vital heredada", detalle: "Resistencia y longevidad como rasgos de ficción; no dan inmunidad, PG adicionales ni curación automática." },
+      { nivel: 11, nombre: "Recuperación consciente", tecnica: "sangre-uzumaki-pulso-vital", hito: "vitalidad-uzumaki-despertar", detalle: "Permite aprender la técnica de recuperación propia; no se concede gratis por elegir el linaje." },
+      { nivel: null, nombre: "Cadenas Adamantinas", tecnica: "sello-clan-uzumaki-cadenas", hito: "cadenas-uzumaki-despertar", detalle: "Despertar excepcional del DM; separado de la vitalidad común y de las fórmulas de sellado." }
+    ],
+    limites: "La mordida curativa de Karin no forma parte de esta herencia común. Las cadenas no se presumen en todos los Uzumaki. Las artes de sellado son Hiden enseñado."
+  };
+  const anterior = catalogo.herencias.find(x => x.sangre === "uzumaki" || x.nombre === nombre);
+  if (anterior) Object.assign(anterior, herencia);
+  else catalogo.herencias.push(herencia);
+  return true;
+}
+
 /** Visibilidad de una técnica de sangre para el portador cuyo requisito hereditario coincide. */
 export function tecnicaSanguineaVisible(tec, requisito, aliasRequisitos = []) {
   const disponibles = new Set([requisito, ...(aliasRequisitos ?? [])].filter(Boolean));
