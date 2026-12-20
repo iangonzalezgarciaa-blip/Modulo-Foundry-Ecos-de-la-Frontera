@@ -13,7 +13,8 @@ function prepararTokenObjetivo(actor){
   const scene={id:"scene-clash",grid:{type:1,distance:5},async createEmbeddedDocuments(type,data){
     assert.equal(type,"Tile");return data.map(d=>({id:"illus-copy",...d,delete:async()=>{}}));
   }};
-  const document={id:actor.id+"-token",_id:actor.id+"-token",x:0,y:0,width:1,height:1,hidden:false,texture:{src:"tokens/illus-test.webp"},parent:scene};
+  const document={id:actor.id+"-token",_id:actor.id+"-token",x:0,y:0,width:1,height:1,hidden:false,texture:{src:"tokens/illus-test.webp"},parent:scene,
+    async update(changes){Object.assign(this,changes);}};
   const token={id:document.id,name:actor.name,x:0,y:0,width:1,height:1,visible:true,actor,document,center:{x:50,y:50}};
   document.object=token;
   actor.getActiveTokens=()=>[token];
