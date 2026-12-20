@@ -350,8 +350,9 @@ test('Cuerpo fluyente Hōzuki se registra como herencia complementaria y conserv
     'la sangre sola no entrega artes acuáticas Hiden');
   assert.equal(accesoShinobi(manguera,{estado:{tradiciones:['hozukis-agua']},herencia:'Cuerpo fluyente'}).ok,true);
   assert.equal(accesoShinobi(manto,{estado:{tradiciones:['hozukis-agua']},herencia:'Cuerpo fluyente'}).ok,true);
-  assert.equal(accesoShinobi(corriente,{estado:{tradiciones:[]},herencia:'Cuerpo fluyente'}).ok,true,
-    'la facultad hereditaria no debe exigir una tradición Hiden ajena');
+  const accesoCorriente=accesoShinobi(corriente,{estado:{tradiciones:[]},herencia:'Cuerpo fluyente'});
+  assert.equal(accesoCorriente.ok,true,
+    'la facultad hereditaria no debe exigir una tradición Hiden ajena; acceso='+JSON.stringify(corriente.acceso)+'; motivo='+String(accesoCorriente.motivo??'sin motivo'));
   assert.match(doble.limite,/una acción ofensiva|una explosión por turno/i);
 });
 test('Vitalidad de la Espiral separa herencia complementaria, Hiden, Pulso y Cadenas',()=>{
