@@ -23,7 +23,12 @@ jobs:
             const targets = [
               "feat/pacto-animal-despertar-sabio-2026-12-19",
               "integrate/pacto-animal-on-main-2026-12-20",
-              "integrate/pacto-vinculo-progresion-2026-12-20"
+              "integrate/pacto-vinculo-progresion-2026-12-20",
+              "feat/pacto-companero-actor-dm-2026-12-19",
+              "feat/pacto-companero-actor-dm-final-2026-12-20",
+              "feat/pacto-companero-actor-dm-main-2026-12-20",
+              "feat/pacto-companero-actor-dm-main-final-2026-12-20",
+              "feat/pacto-companero-actor-dm-main-green-2026-12-20"
             ];
 
             const before = await github.paginate(
