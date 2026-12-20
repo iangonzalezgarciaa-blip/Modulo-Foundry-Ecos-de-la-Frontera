@@ -15,8 +15,8 @@
 - Genkai: 32
 - Tōta: 1
 - Mōra documentadas por separado: 9 (no se cuentan como linajes Genkai)
-- Enlaces revisados: 130
-- IDs de técnicas únicos: 117
+- Enlaces revisados: 144
+- IDs de técnicas únicos: 131
 
 ## Técnicas por entrada
 
@@ -114,6 +114,16 @@ Linaje: `detonacion` · procedencia: manga/anime
   - Efecto y resolución: Una carga de energía detona en un golpe de palma contra un blanco al contacto.
   - Activity(s) dnd5e: attack, 7d10 thunder; ActiveEffects: Sin ActiveEffects.
   - Resolución de DM/manual: Ataque/salvación y dados nativos; confirma los estados en los objetivos. Repeticiones de salvación, empujes y condiciones del terreno se resuelven con el DM..
+- **Onda de mina terrestre** (`kg-bakuton-onda-suelo`) — grado 3; aprender: 3 Trazos; uso base: 5 Verbe; activación: action; alcance: self; duración: 1 minute; usos: sin límite nativo declarado.
+  - Acceso/desbloqueo: Sangre: Detonación
+  - Efecto y resolución: Golpeas el suelo y liberas una descarga explosiva que levanta tierra y escombros; las criaturas cercanas pueden perder el equilibrio. Límites: La onda es una descarga de equilibrio, no una explosión letal automática. Las criaturas en vuelo o sobre una superficie aislada no caen por este efecto.
+  - Activity(s) dnd5e: save, salvación dex, 1 efecto(s); ActiveEffects: Onda de mina terrestre: prone: repite salvación DEX.
+  - Resolución de DM/manual: El DM confirma que el objetivo toca el suelo dentro del área y desplaza los escombros. No atraviesa pisos, no derriba estructuras y no afecta a criaturas en vuelo..
+- **Palmas de rechazo explosivo** (`kg-bakuton-palmas-defensa`) — grado 5; aprender: 5 Trazos; uso base: 7 Verbe; activación: reaction; alcance: self; duración: 1 round; usos: sin límite nativo declarado.
+  - Acceso/desbloqueo: Sangre: Detonación
+  - Efecto y resolución: Concentras una detonación breve en las palmas para desviar un ataque a distancia o apartar una atadura antes de que te alcance. Límites: Una reacción, un ataque. No desvía conjuros, explosiones, áreas ni proyectiles que ya hayan impactado.
+  - Activity(s) dnd5e: utility; ActiveEffects: Palmas de rechazo explosivo: system.attributes.ac.bonus=2.
+  - Resolución de DM/manual: Se usa como una reacción defensiva contra un solo ataque de proyectil. El bono de CA representa la desviación; no devuelve automáticamente el proyectil ni destruye equipo protegido..
 
 ### Iburi Clan's Kekkei Genkai — `iburi`
 
@@ -124,6 +134,11 @@ Linaje: `humo` · procedencia: anime
   - Efecto y resolución: Te conviertes en humo visible y ganas vuelo 9 m y resistencia al daño perforante. Límites: Viento fuerte dispersa la forma y obliga a una prueba de Control; no atraviesa sellos o recipientes herméticos ni concede inmunidad universal.
   - Activity(s) dnd5e: utility; ActiveEffects: Cuerpo de humo: system.attributes.movement.fly=9, system.traits.dr.value=piercing.
   - Resolución de DM/manual: Ataque/salvación y dados nativos; confirma los estados en los objetivos. Repeticiones de salvación, empujes y condiciones del terreno se resuelven con el DM..
+- **Infiltración del cuerpo de humo** (`kg-iburi-infiltracion`) — grado 8; aprender: 8 Trazos; uso base: 11 Verbe; activación: action; alcance: 1.5 m; duración: 1 round; usos: sin límite nativo declarado.
+  - Acceso/desbloqueo: Sangre: Humo vivo
+  - Efecto y resolución: Te deshaces en humo y tratas de entrar por una abertura natural en el cuerpo de una criatura para interferir brevemente en sus movimientos. Límites: No es posesión indefinida, no mata desde dentro y no permite controlar la ficha del objetivo. No atraviesa recipientes herméticos ni protecciones selladas.
+  - Activity(s) dnd5e: save, salvación con, 1 efecto(s); ActiveEffects: Infiltración del cuerpo de humo: incapacitated: repite salvación CON.
+  - Resolución de DM/manual: Requiere tener activa la forma de humo y una ruta física abierta. El objetivo realiza CON; si falla, queda Incapacitado hasta el final de su siguiente turno mientras el humo interfiere con su cuerpo. El usuario no elige movimientos suicidas ni acciones irreversibles. Si el huésped recibe daño, el usuario debe superar una prueba de Concentración o es expulsado; viento fuerte o sellos también lo expulsan..
 
 ### Ice Release · Hyōton — `hyoton`
 
@@ -194,6 +209,16 @@ Linaje: `carmesi` · procedencia: novela/anime
   - Efecto y resolución: CON: manipulas sangre ya expuesta y sujetas a un blanco con heridas abiertas, dejándolo Apresado. Límites: No controla toda la sangre dentro de un cuerpo intacto ni causa muerte por detener el corazón. La víctima repite CON al final de su turno.
   - Activity(s) dnd5e: save, salvación con, 1 efecto(s); ActiveEffects: Lazo de la sangre expuesta: restrained: repite salvación CON.
   - Resolución de DM/manual: Ataque/salvación y dados nativos; confirma los estados en los objetivos. Repeticiones de salvación, empujes y condiciones del terreno se resuelven con el DM..
+- **Sangre que cambia el semblante** (`mirada-carmesi-transformacion`) — grado 4; aprender: 4 Trazos; uso base: 6 Verbe; activación: action; alcance: 18 m; duración: 1 minute; usos: sin límite nativo declarado.
+  - Acceso/desbloqueo: Ojo: carmesi etapa 2
+  - Efecto y resolución: CON: alteras temporalmente la distribución de sangre rica en hierro de una criatura, haciendo que su cuerpo aumente de volumen y resulte irreconocible. Límites: No destruye órganos, no controla el corazón y no provoca crecimiento permanente. Solo afecta sangre con hierro disponible; la liberación de sangre o el tratamiento termina la alteración.
+  - Activity(s) dnd5e: save, salvación con; ActiveEffects: Sin ActiveEffects.
+  - Resolución de DM/manual: El blanco puede resistir con Constitución. Si falla, el DM representa un cambio temporal de tamaño/apariencia que sirve para disfrazarlo, no para otorgar PG, alcance, daño ni espacio adicional. La criatura puede volver a su forma habitual expulsando la sangre expandida mediante un tratamiento/acción apropiada..
+- **Ascenso del dragón de sangre** (`mirada-carmesi-dragon`) — grado 8; aprender: 8 Trazos; uso base: 11 Verbe; activación: action; alcance: 36 m; duración: inst; usos: sin límite nativo declarado.
+  - Acceso/desbloqueo: Ojo: carmesi etapa 3
+  - Efecto y resolución: Concentras tu Verbe en sangre y líquidos ricos en hierro para alzar un dragón carmesí de varias cabezas que arremete contra una zona. Límites: No crea sangre ni hierro de la nada, no controla la sangre de todos los presentes y no produce varias oleadas autónomas. Un solo ataque de área; no es letal automáticamente. Ablanda: si falla la salvación, deja Quebrado (hasta el final de su próximo turno no cuenta su defensa y el daño ignora sus resistencias).
+  - Activity(s) dnd5e: save, 9d6 force, salvación dex, 1 efecto(s); ActiveEffects: Quebrado: ecosQuebrado.
+  - Resolución de DM/manual: Necesita una reserva real de sangre o líquido rico en hierro; el DM confirma el material y dibuja la trayectoria del dragón. El agua del Valle del Infierno amplifica el ejemplo novelístico, pero no se presupone en cualquier escenario..
 
 ### Kokugan — `kokugan`
 
@@ -219,6 +244,11 @@ Linaje: `kg-kokugan` · procedencia: manga/anime Boruto
 
 Linaje: `onirica` · procedencia: anime
 
+- **Escenario del sueño pintado** (`kg-kurama-escenario-ilusorio`) — grado 4; aprender: 4 Trazos; uso base: 6 Verbe; activación: action; alcance: 18 m; duración: 1 round; usos: sin límite nativo declarado.
+  - Acceso/desbloqueo: Sangre: Sueño corpóreo
+  - Efecto y resolución: Proyectas un entorno ilusorio completo sobre la percepción de una criatura, como si la escena pintada se hubiera vuelto real para sus sentidos. Límites: Una víctima y una escena breve. No obliga a caminar hacia peligros, no impone suicidio y no sustituye la técnica de daño psíquico de grado alto.
+  - Activity(s) dnd5e: save, salvación wis, 1 efecto(s); ActiveEffects: Escenario del sueño pintado: frightened: repite salvación WIS.
+  - Resolución de DM/manual: El DM describe una imagen y un estímulo sensorial concreto. Una salvación de SAB resiste la ilusión; no crea objetos ni altera el escenario real. El daño físico ilusorio corresponde a la técnica superior Ilusión de peso real, no a esta preparación..
 - **Ilusión de peso real** (`velo-sueno-corporeo`) — grado 8; aprender: 8 Trazos; uso base: 11 Verbe; activación: action; alcance: 18 m; duración: inst; usos: sin límite nativo declarado.
   - Acceso/desbloqueo: Sangre: Sueño corpóreo
   - Efecto y resolución: SAB: una pesadilla hereditaria provoca daño psíquico y altera los sentidos de hasta tres víctimas, sin materializar objetos permanentes. Límites: Una descarga por uso; no convierte cualquier imaginación en realidad ni causa muerte automática. Las inmunidades a daño psíquico siguen funcionando. Ablanda: si falla la salvación, deja Quebrado (hasta el final de su próximo turno no cuenta su defensa y el daño ignora sus resistencias). Fuera de combate: puedes no hacer daño: la pesadilla se siente real y las víctimas creen lo que vieron hasta que superen una salvación de Sabiduría.
@@ -374,6 +404,26 @@ Linaje: `brasa` · procedencia: anime
   - Efecto y resolución: Abres el ojo de percepción vital de la brasa durante un minuto.
   - Activity(s) dnd5e: utility; ActiveEffects: Sin ActiveEffects.
   - Resolución de DM/manual: El DM resuelve desplazamientos, información, cuerpos o preparativos; la tarjeta no crea tokens ni cambia el escenario automáticamente..
+- **Firma falsa de la brasa** (`rastro-sensor-carmesí`) — grado 4; aprender: 4 Trazos; uso base: 6 Verbe; activación: action; alcance: 18 m; duración: 1 minute; usos: sin límite nativo declarado.
+  - Acceso/desbloqueo: Ojo: brasa etapa 1
+  - Efecto y resolución: Con el ojo sensorial abierto distingues vida cercana y puedes proyectar una firma señuelo en un punto visible de 18 m. Límites: No imita recuerdos, técnicas ni anatomía del señuelo; un sensor que supere tu CD con Control lo reconoce.
+  - Activity(s) dnd5e: utility; ActiveEffects: Sin ActiveEffects.
+  - Resolución de DM/manual: El DM resuelve desplazamientos, información, cuerpos o preparativos; la tarjeta no crea tokens ni cambia el escenario automáticamente..
+- **Visión a través del velo** (`mirada-brasa-ver-tras-velo`) — grado 4; aprender: 4 Trazos; uso base: 6 Verbe; activación: action; alcance: 36 m; duración: 1 minute; usos: sin límite nativo declarado.
+  - Acceso/desbloqueo: Ojo: brasa etapa 2
+  - Efecto y resolución: Amplías la percepción visual y auditiva para observar una zona distante y distinguir detalles ocultos tras obstáculos ordinarios. Límites: Una zona y un minuto de observación. No permite atacar, hablar, actuar ni detectar todo lo que exista fuera de la escena.
+  - Activity(s) dnd5e: utility; ActiveEffects: Sin ActiveEffects.
+  - Resolución de DM/manual: El DM describe lo que puede verse u oírse dentro del alcance, incluso tras una obstrucción corriente. La visión no atraviesa sellos, barreras mágicas ni espacios herméticos, y no concede escucha de sonidos que no lleguen al punto observado..
+- **Red de rutas vitales falsas** (`mirada-brasa-red-falsa`) — grado 6; aprender: 6 Trazos; uso base: 9 Verbe; activación: action; alcance: 18 m; duración: 1 minute; usos: sin límite nativo declarado.
+  - Acceso/desbloqueo: Ojo: brasa etapa 3
+  - Efecto y resolución: Proyectas polvo carmesí que oculta tu propia red de Verbe o fabrica una firma señuelo para confundir la percepción sensorial de un observador. Límites: Confunde una lectura concreta durante un minuto. No crea clones, no copia recuerdos y no impone una ilusión total sobre todos los sentidos.
+  - Activity(s) dnd5e: utility; ActiveEffects: Sin ActiveEffects.
+  - Resolución de DM/manual: El DM determina una firma falsa o un patrón de Verbe oculto. Un sensor o dōjutsu que supere la CD de tu técnica con Control reconoce la falsificación; el efecto no crea un cuerpo, una mente ni técnicas copiadas..
+- **Luz que entrega la vida** (`mirada-brasa-luz-vital`) — grado 8; aprender: 8 Trazos; uso base: 11 Verbe; activación: action; alcance: 1.5 m; duración: inst; usos: sin límite nativo declarado.
+  - Acceso/desbloqueo: Ojo: brasa etapa 3; Hito DM: brasa-luz-compartida
+  - Efecto y resolución: Transfieres parte de tu fuerza vital a una criatura al borde de la muerte y la estabilizas mediante el flujo que percibes con tu mirada. Límites: Cuesta 8 PG propios además del Verbe. Un solo paciente por uso; no convierte la transferencia de vida en una fuente de curación ilimitada.
+  - Activity(s) dnd5e: heal; ActiveEffects: Sin ActiveEffects.
+  - Resolución de DM/manual: Solo puede dirigirse a una criatura viva con 0 PG que aún conserve cuerpo y vida. El DM resuelve la recuperación y las secuelas; no devuelve a alguien muerto, no restaura órganos ausentes y no sustituye una resurrección..
 
 ### Rinha Clan's Kekkei Genkai — `rinha`
 
@@ -489,6 +539,16 @@ Linaje: `gemela` · procedencia: manga/anime
   - Efecto y resolución: Un gemelo compatible ya presente se integra en tu cuerpo y aporta resistencia al daño cortante. Límites: El gemelo deja de tener turno independiente; ambos conservan las heridas. No permite poseer y matar enemigos desde dentro sin una técnica y salvación aparte.
   - Activity(s) dnd5e: utility; ActiveEffects: Dos cuerpos en una piel: system.traits.dr.value=slashing.
   - Resolución de DM/manual: Ataque/salvación y dados nativos; confirma los estados en los objetivos. Repeticiones de salvación, empujes y condiciones del terreno se resuelven con el DM..
+- **Puños conectados del par** (`kg-sakon-punos-conectados`) — grado 3; aprender: 3 Trazos; uso base: 5 Verbe; activación: action; alcance: 1.5 m; duración: inst; usos: sin límite nativo declarado.
+  - Acceso/desbloqueo: Sangre: Gemelos de la misma carne
+  - Efecto y resolución: Mientras ambos comparten un cuerpo, Ukon manifiesta brazos desde las extremidades de Sakon y refuerza un único golpe coordinado. Límites: Requiere que ambos hermanos estén presentes y fusionados. No multiplica la economía de acciones.
+  - Activity(s) dnd5e: attack, 6d10 bludgeoning; ActiveEffects: Sin ActiveEffects.
+  - Resolución de DM/manual: Resuelve un solo ataque y una sola tirada de daño. Las extremidades adicionales no conceden ataques adicionales, agarrones gratuitos ni una acción separada para el gemelo..
+- **Invasión celular del par** (`kg-sakon-invasion-celular`) — grado 8; aprender: 8 Trazos; uso base: 11 Verbe; activación: action; alcance: 1.5 m; duración: 1 round; usos: sin límite nativo declarado.
+  - Acceso/desbloqueo: Sangre: Gemelos de la misma carne
+  - Efecto y resolución: Te descompones a escala celular para introducirte en el cuerpo de un adversario y dificultar que controle sus propios movimientos. Límites: No causa muerte automática ni permite robar el cuerpo permanentemente. Requiere contacto, un cuerpo vivo y una tirada enfrentada/defensiva.
+  - Activity(s) dnd5e: save, salvación con, 1 efecto(s); ActiveEffects: Invasión celular del par: restrained: repite salvación CON.
+  - Resolución de DM/manual: El objetivo supera CON para impedir la entrada. Si falla, queda Apresado durante un asalto. El daño que sufra el huésped también amenaza al invasor; el DM permite una salida si el anfitrión se hiere voluntariamente. No se aplica desintegración celular letal en una sola activación..
 
 ### Scorch Release · Shakuton — `shakuton`
 
@@ -496,9 +556,14 @@ Linaje: `calorseco` · procedencia: manga/anime
 
 - **Esferas del calor seco** (`sangre-calor-esferas`) — grado 6; aprender: 6 Trazos; uso base: 9 Verbe; activación: action; alcance: 36 m; duración: inst; usos: sin límite nativo declarado.
   - Acceso/desbloqueo: Sangre: Calor seco
-  - Efecto y resolución: CON: tres esferas de calor extremo atraviesan una zona de 6 m y queman la humedad de los blancos. Límites: No deshidrata hasta la muerte automática ni elimina con una acción toda el agua de un organismo. Ablanda: si falla la salvación, deja Brecha (−2 a la CA durante 1 minuto; hasta 3 se acumulan).
+  - Efecto y resolución: CON: tres esferas de calor extremo atraviesan una zona de 6 m y queman la humedad de los blancos. Límites: No deshidrata hasta la muerte automática ni elimina con una acción toda el agua de un organismo. Comparte el uso limitado con Gran explosión de calor seco. Ablanda: si falla la salvación, deja Brecha (−2 a la CA durante 1 minuto; hasta 3 se acumulan).
   - Activity(s) dnd5e: save, 8d6 fire, salvación con, 1 efecto(s); ActiveEffects: Brecha: ecosBrecha: system.attributes.ac.bonus=-2.
   - Resolución de DM/manual: Ataque/salvación y dados nativos; confirma los estados en los objetivos. Repeticiones de salvación, empujes y condiciones del terreno se resuelven con el DM..
+- **Gran explosión de calor seco** (`kg-shakuton-oleada`) — grado 8; aprender: 8 Trazos; uso base: 11 Verbe; activación: action; alcance: 36 m; duración: inst; usos: sin límite nativo declarado.
+  - Acceso/desbloqueo: Sangre: Calor seco
+  - Efecto y resolución: Reúnes las esferas de calor en una sola masa ardiente que estalla sobre el terreno y amplía la zona abrasada. Límites: La explosión no evapora automáticamente el agua de todos los blancos ni mata por deshidratación instantánea. Comparte uso con la formación de esferas; no se encadena varias veces en el mismo descanso largo. Ablanda: si falla la salvación, deja Quebrado (hasta el final de su próximo turno no cuenta su defensa y el daño ignora sus resistencias).
+  - Activity(s) dnd5e: save, 9d6 fire, salvación dex, 1 efecto(s); ActiveEffects: Quebrado: ecosQuebrado.
+  - Resolución de DM/manual: Necesita que las esferas de calor estén creadas. El DM marca una zona de 9 m y resuelve el daño de fuego. El agua puede disipar o reducir el calor, como se muestra en la obra..
 
 ### Senrigan — `senrigan`
 
@@ -629,6 +694,11 @@ Linaje: `kg-kaguya` · procedencia: manga/anime
   - Efecto y resolución: FUE: una cadena de hueso envuelve a un blanco a 9 m y lo deja Apresado. Límites: Repite FUE cada turno. Usar la lanza perforante después exige otra acción y su técnica; la captura no incluye daño gratis.
   - Activity(s) dnd5e: save, salvación str, 1 efecto(s); ActiveEffects: Danza de la clemátide: restrained: repite salvación STR.
   - Resolución de DM/manual: Ataque/salvación y dados nativos; confirma los estados en los objetivos. Repeticiones de salvación, empujes y condiciones del terreno se resuelven con el DM..
+- **Bosque de huesos** (`sangre-varro-bosque`) — grado 5; aprender: 6 Trazos; uso base: 7 Verbe; activación: action; alcance: self; duración: inst; usos: sin límite nativo declarado.
+  - Acceso/desbloqueo: Sangre: Hueso vivo / Hueso vivo / Shikotsumyaku; Naturaleza: sangre:varro; Requisito histórico: Hueso vivo
+  - Efecto y resolución: DES, mitad: 6d6 perforante. Púas de hueso salen del suelo; el área queda como terreno difícil 1 minuto. Sube: +1d6. Ablanda: si falla la salvación, deja Brecha (−2 a la CA durante 1 minuto; hasta 3 se acumulan).
+  - Activity(s) dnd5e: save, 6d6 piercing, salvación dex, 1 efecto(s); ActiveEffects: Brecha: ecosBrecha: system.attributes.ac.bonus=-2.
+  - Resolución de DM/manual: No hay nota manual separada; validar geometría, repetición de salvaciones, estados y decisiones de escena en partida..
 
 ### Steel Release · Kōton — `koton`
 
