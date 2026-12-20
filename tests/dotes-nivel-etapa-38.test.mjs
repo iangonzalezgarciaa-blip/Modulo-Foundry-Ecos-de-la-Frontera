@@ -37,7 +37,7 @@ test("Examen forense permite un examen de cinco minutos y un seguimiento inmedia
 
 test("la inferencia forense sigue limitada por las pruebas y no revela datos automáticos", () => {
   assert.match(feat.descripcion, /no revela automáticamente el arma, veneno, enfermedad o responsable exactos/i);
-  assert.match(feat.descripcion, /no determina la hora exacta de muerte/i);
+  assert.match(feat.descripcion, /tampoco determina la hora exacta de muerte/i);
   assert.match(feat.descripcion, /causas mágicas sin evidencia adicional/i);
   assert.match(feat.descripcion, /cuerpo alterado, incompleto o deteriorado/i);
   assert.ok(feat.regla.limites.length >= 4);

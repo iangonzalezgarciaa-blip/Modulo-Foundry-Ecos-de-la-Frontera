@@ -175,7 +175,7 @@ test("etapa 8 contiene Examen forense con alcance físico limitado y requisitos 
   assert.equal(feat.accion.frecuencia, "una vez por cadáver");
   assert.equal(feat.regla.cd, 15);
   assert.match(feat.descripcion, /una pista física relevante/i);
-  assert.match(feat.descripcion, /prueba de seguimiento inmediata/i);
+  assert.match(feat.descripcion, /inmediatamente después, puedes realizar una prueba de seguimiento/i);
   assert.match(feat.descripcion, /bonificador de \+2/i);
   assert.equal(feat.regla.bonificadorSeguimiento, 2);
   assert.match(feat.descripcion, /una vez por cadáver/i);
