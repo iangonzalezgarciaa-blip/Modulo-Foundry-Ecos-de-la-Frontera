@@ -2174,7 +2174,7 @@ const paresLinaje = () => [["ninguno", "Sin linaje"], ...D.linajes.map(l =>
 const opcionesLinaje = sel => paresLinaje().map(([k, v]) => {
   const l = D.linajes.find(x => x.id === k);
   const resena = dm() && l ? descripcionBreveLinaje(l, D) : "";
-  return `<option value="${escH(k)}" title="${escH(resena)}" ${String(k) === String(sel) ? "selected" : ""} ${l?.portador ? "data-no-azar" : ""}>${escH(v)}</option>`;
+  return `<option value="${escH(k)}" title="${escH(resena)}" ${String(k) === String(sel) ? "selected" : ""} ${l?.portador || l?.obtencionKekkei ? "data-no-azar" : ""}>${escH(v)}</option>`;
 }).join("");
 const ramasLibres = () => D.ramas.filter(r => !RAMAS_LINAJE.includes(r.id)).map(r => [r.id, r.nombre]);
 /** 3.26: al elegir un linaje o un ojo, el DM ve la ventana de esa sangre con el enlace a su diario. */
@@ -4327,10 +4327,12 @@ async function abrirCerrojoInterno(actor, n) {
 
 /** Al cerrar los Cerrojos o terminar el Despertar (lo hace el DM, una sola vez). */
 async function alQuitarEfecto(ef, opciones) {
-  if (!soyGM() || opciones?.ecosSinCierre) return;
+  if (!soyGM()) return;
   const actor = ef.parent;
   if (!(actor instanceof Actor)) return;
   const fl = ef.getFlag(MOD, F);
+  // Los modos se sustituyen sin secuelas; la Píldora Roja mantiene su precio incluso al retirarse para cambiar de forma.
+  if (opciones?.ecosSinCierre && !fl?.caerAlTerminar) return;
   if (ef.statuses?.has("concentrating")) for(const ligado of actor.effects.filter(e=>e.getFlag(MOD,F)?.deConcentracion && [ef.uuid,ef.id].includes(e.getFlag(MOD,F).deConcentracion))) await ligado.delete();
   if (fl?.replicas && fl.nonce === estado(actor)?.lazoReplica) await guardar(actor,{reservaReplicas:0});
   if (fl?.cerrojo) {
@@ -4369,6 +4371,16 @@ async function alQuitarEfecto(ef, opciones) {
       aLaMesa(actor, "Termina el Despertar", `<p>${escH(actor.name)} vuelve a su forma: +1 Agotamiento (${v}).</p>`);
     }
     if (herenciaDe(actor)?.barrera) await manejar({ accion: "capaVReloj", actorId: actor.id }, { interno: true });
+  } else if (fl?.caerAlTerminar) {
+    const antes = sistema.agotamiento(actor);
+    const maximo = sistema.agotamientoMax?.() ?? 6;
+    const cantidad = Math.max(0, Math.trunc(Number(fl.agotamientoAlTerminar) || 0));
+    const despues = Math.min(maximo, antes + cantidad);
+    const cambios = { ...sistema.datosPg(0) };
+    if (despues !== antes) Object.assign(cambios, sistema.datosAgotamiento(despues));
+    await actor.update(cambios);
+    aLaMesa(actor, "Precio corporal · Píldora Roja",
+      `<p>${escH(actor.name)} termina <b>${escH(ef.name)}</b>: cae a <b>0 PG</b> y recibe <b>+${despues - antes} Agotamiento</b> (${antes} → ${despues}). Queda inconsciente; el DM resuelve las consecuencias de la escena. Retirar la transformación antes de tiempo tampoco evita el precio.</p>`);
   }
 }
 

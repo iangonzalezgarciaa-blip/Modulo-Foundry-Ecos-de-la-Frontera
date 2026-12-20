@@ -4,22 +4,22 @@ Generado con `npm run docs:catalog`. Inventario estático completo: no certifica
 
 Una actividad proporciona tiradas o una tarjeta; un efecto declarado aporta solo sus cambios y estados. La geometría, los objetivos válidos, las repeticiones de salvación, las decisiones narrativas y las reglas especiales requieren revisión en mesa salvo automatización explícita.
 
-El catálogo reúne **1147 técnicas y 516 dotes**.
+El catálogo reúne **1167 técnicas y 516 dotes**.
 La revisión editorial de grados 0–1 procesa **292 técnicas en 13 ramas** y ha reescrito **28 descripciones** con efectos o disparadores imprecisos. Hay **25 reacciones** de estos grados.
 
 | Rama | Técnicas | Solo utilidad, sin efectos | Reacciones de grado 0–1 |
 |---|---:|---:|---:|
 | Forma | 208 | 46 | 2 |
 | Velo | 65 | 29 | 4 |
-| Cuerpo | 87 | 25 | 2 |
-| Mirada | 70 | 34 | 1 |
+| Cuerpo | 90 | 25 | 2 |
+| Mirada | 76 | 37 | 1 |
 | Sello | 87 | 48 | 1 |
 | Pacto | 157 | 51 | 2 |
 | Pulso | 55 | 31 | 1 |
 | Hilo | 76 | 17 | 1 |
 | Quietud | 57 | 29 | 1 |
-| Rastro | 60 | 49 | 2 |
-| Sangre | 128 | 39 | 6 |
+| Rastro | 62 | 51 | 2 |
+| Sangre | 137 | 39 | 6 |
 | Umbral | 46 | 33 | 1 |
 | Vasija | 51 | 20 | 1 |
 
@@ -504,7 +504,7 @@ La revisión editorial de grados 0–1 procesa **292 técnicas en 13 ramas** y h
 | `rastro-emocion-oscura` | Oír la intención hostil | 6 | rastro | utility | 0 |
 | `rastro-ojo-arena` | Tercer ojo de arena | 3 | rastro | utility | 0 |
 | `rastro-arena-sensible` | Arena que encuentra el paso | 3 | rastro | utility | 0 |
-| `rastro-insecto-rastreador` | Insecto de la firma | 2 | rastro | utility | 0 |
+| `rastro-insecto-rastreador` | Hembra de la marca silenciosa | 2 | rastro | utility | 0 |
 | `rastro-olfato-cazador` | Olfato de la manada | 1 | rastro | utility | 0 |
 | `rastro-vista-compartida` | Red de ojos invocados | 6 | rastro | utility | 0 |
 | `rastro-sensor-carmesí` | Firma falsa de la brasa | 4 | rastro | utility | 0 |
@@ -1034,7 +1034,7 @@ La revisión editorial de grados 0–1 procesa **292 técnicas en 13 ramas** y h
 | `cuerpo-clan-akimichi-palma` | Palma del Coloso | 4 | cuerpo | attack | 1 |
 | `cuerpo-clan-akimichi-montana` | Montaña Rodante | 7 | cuerpo | save | 1 |
 | `cuerpo-clan-akimichi-mariposa` | Alas de la Mariposa Carmesí | 9 | cuerpo | utility | 1 |
-| `rastro-clan-aburame-sensor` | Olfato del Enjambre | 4 | rastro | utility | 0 |
+| `rastro-clan-aburame-sensor` | Sondeo de la Colonia Subterránea | 4 | rastro | utility | 0 |
 | `sello-clan-aburame-capullo` | Capullo de Insectos | 6 | sello | save | 1 |
 | `rastro-clan-aburame-muro` | Muro de la Colonia | 8 | rastro | utility | 0 |
 | `cuerpo-clan-inuzuka-gatsuga` | Colmillo Perforante | 3 | cuerpo | attack | 1 |
@@ -1170,6 +1170,26 @@ La revisión editorial de grados 0–1 procesa **292 técnicas en 13 ramas** y h
 | `pacto-entrenamiento-guardia` | Adiestramiento: guardia | 2 | pacto | utility | 0 |
 | `pacto-entrenamiento-instinto` | Adiestramiento: instinto | 3 | pacto | utility | 0 |
 | `pacto-entrenamiento-fuerza` | Adiestramiento: fuerza | 4 | pacto | utility | 0 |
+| `mirada-carmesi-transformacion` | Sangre que cambia el semblante | 4 | mirada | save | 0 |
+| `mirada-carmesi-dragon` | Ascenso del dragón de sangre | 8 | mirada | save | 1 |
+| `mirada-brasa-ver-tras-velo` | Visión a través del velo | 4 | mirada | utility | 0 |
+| `mirada-brasa-red-falsa` | Red de rutas vitales falsas | 6 | mirada | utility | 0 |
+| `mirada-brasa-luz-vital` | Luz que entrega la vida | 8 | mirada | heal | 0 |
+| `kg-bakuton-onda-suelo` | Onda de mina terrestre | 3 | sangre | save | 1 |
+| `kg-bakuton-palmas-defensa` | Palmas de rechazo explosivo | 5 | sangre | utility | 1 |
+| `kg-iburi-infiltracion` | Infiltración del cuerpo de humo | 8 | sangre | save | 1 |
+| `kg-kurama-escenario-ilusorio` | Escenario del sueño pintado | 4 | sangre | save | 1 |
+| `kg-sakon-punos-conectados` | Puños conectados del par | 3 | sangre | attack | 0 |
+| `kg-sakon-invasion-celular` | Invasión celular del par | 8 | sangre | save | 1 |
+| `kg-shakuton-oleada` | Gran explosión de calor seco | 8 | sangre | save | 1 |
+| `cuerpo-clan-akimichi-pildora-verde` | Píldora Verde de Espinaca | 3 | cuerpo | utility | 1 |
+| `cuerpo-clan-akimichi-pildora-amarilla` | Píldora Amarilla de Curry | 6 | cuerpo | utility | 1 |
+| `cuerpo-clan-akimichi-pildora-roja` | Píldora Roja de Chile | 9 | cuerpo | utility | 1 |
+| `rastro-clan-aburame-jamming` | Velo de Interferencia de la Colonia | 7 | rastro | utility | 0 |
+| `rastro-clan-aburame-bikochu` | Rastro del Insecto Aromático | 6 | rastro | utility | 0 |
+| `kg-jogan-flujo` | Lectura del flujo interior | 3 | mirada | utility | 0 |
+| `kg-deiton-muddy-wall` | Muro de agua lodosa | 5 | sangre | save | 1 |
+| `kg-deiton-mud-doll` | Muñeco de lodo | 7 | sangre | utility | 1 |
 | `sello-resguardo` | Sello de resguardo | 1 | sello | utility | 0 |
 | `pulso-amortiguador` | Pulso amortiguador | 1 | pulso | utility | 0 |
 | `umbral-paso-fugaz` | Paso fugaz | 1 | umbral | utility | 0 |

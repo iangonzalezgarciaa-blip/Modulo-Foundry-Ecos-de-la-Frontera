@@ -7,7 +7,7 @@ import thresholds from './shinobi/threshold-hosts.mjs';
 import addenda from './shinobi/addenda.mjs';
 import elements from './shinobi/elements.mjs';
 import senju from './shinobi/senju.mjs';
-import { CLANES_NARUTO, TRADICIONES_CLAN, ARBOLES_HIDEN, TECNICAS_CLAN, FACULTADES_PERSONALES } from './shinobi/clanes.mjs';
+import { CLANES_NARUTO, TRADICIONES_CLAN, ARBOLES_HIDEN, TECNICAS_CLAN, FACULTADES_PERSONALES, ESPECIALIDADES_ABURAME } from './shinobi/clanes.mjs';
 import { registrarKekkeiNaruto, vincularTecnicasKekkei, TECS_KEKKEI } from './shinobi/kekkei.mjs';
 import { asegurarHerenciaSenju } from '../scripts/linajes-shinobi.js';
 import { construirShinobi } from './build-shinobi.mjs';
@@ -58,9 +58,11 @@ const aster=D.miradas.find(m=>m.id==='aster');
 if(aster.etapas.length===3){aster.etapas.push('Ojo del dolor despierto (Mangekyō): permite aprender facultades oculares excepcionales. Cada uso marcado suma desgaste hasta obtener la etapa eterna.','Ojo eterno: las facultades marcadas dejan de generar desgaste nuevo. No concede por sí solo Seis Caminos ni todas las técnicas de otro usuario.');aster.trazos.push(8,10);aster.niveles=[1,1,1,11,17];}
 for(const[id,nombre,etapas,trazos,niveles]of[
  ['orbe','Ojo de los seis senderos',['Ver flujos y atraer o repeler.','Acceso al aprendizaje de los seis senderos.','Gravedad mayor y dones espaciales con sus hitos.'],[5,8,12],[11,15,19]],
- ['carmesi','Ojo carmesí',['Percepción de sangre y flujo.','Ilusión y control de sangre expuesta.'],[3,5],[5,11]],
- ['brasa','Ojo de la brasa oculta',['Percepción vital y firmas señuelo.'],[3],[5]]]){
- if(!D.miradas.some(m=>m.id===id))D.miradas.push({id,nombre,real:nombre,linaje:id,etapas,trazos,niveles});
+ ['carmesi','Ojo carmesí',['Percepción sanguínea y lectura de flujo.','Ilusión y control de sangre expuesta.','Dominio del hierro vital: transformación sanguínea y dragón carmesí.'],[3,5,8],[5,11,16]],
+ ['brasa','Ojo de la brasa oculta',['Percepción vital, firmas de chakra y lectura del entorno.','Visión y escucha a través de obstáculos ordinarios.','Polvo carmesí: rutas de chakra falsas y transferencia limitada de fuerza vital.'],[3,5,8],[5,11,16]]]){
+ const mirada=D.miradas.find(m=>m.id===id);
+ if(!mirada)D.miradas.push({id,nombre,real:nombre,linaje:id,etapas,trazos,niveles});
+ else Object.assign(mirada,{nombre,real:mirada.real??nombre,etapas:[...etapas],trazos:[...trazos],niveles:[...niveles]});
  if(!D.linajes.some(l=>l.id===id))D.linajes.push({id,nombre,alias:`Linaje del ${nombre.toLowerCase()}`,mirada:id,real:nombre,shinobi:true});
 }
 registrarKekkeiNaruto(D);
@@ -88,6 +90,7 @@ asegurarHerenciaSenju(D);
 D.clanesShinobi=CLANES_NARUTO.map(x=>({...x}));
 D.arbolesHiden=ARBOLES_HIDEN.map(x=>({...x,tecnicas:[...x.tecnicas]}));
 D.facultadesPersonales=FACULTADES_PERSONALES.map(x=>({...x,tecnicas:[...x.tecnicas]}));
+D.especialidadesAburame=ESPECIALIDADES_ABURAME.map(x=>({...x}));
 
 // Vincula las técnicas antiguas a la tradición correcta sin cambiar sus IDs ni su potencia.
 const asignarTradicion=(ids,tradicion,extra={})=>{

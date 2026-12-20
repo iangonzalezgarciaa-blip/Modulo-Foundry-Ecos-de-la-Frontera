@@ -2,9 +2,9 @@
 
 ## Catálogos
 
-- 1143 técnicas con lectura guiada, de las cuales 82 son utilidades originales nuevas.
+- 1163 técnicas con lectura guiada, de las cuales 82 son utilidades originales nuevas.
 - 516 dotes y 78 reliquias.
-- 32 Kekkei Genkai, 1 Kekkei Tōta confirmada y 38 técnicas asociadas, separadas de Kekkei Mōra y Hiden.
+- 32 Kekkei Genkai, 1 Kekkei Tōta confirmada y 48 técnicas asociadas, separadas de Kekkei Mōra y Hiden.
 - La nueva huella incluye intencionadamente las fichas Kekkei, sus requisitos y etiquetas de equivalencia; los identificadores y nombres históricos de Nimerios se conservan.
 - Nombres visibles, alias y referencias de técnicas y reliquias usan Nimerios. Los ID de compatibilidad se conservan.
 - Las 778 técnicas de 3.2.1 conservan su huella individual de potencia: costes, nivel, dados, efectos y requisitos estructurados; la prueba compara datos y excluye nombres y textos.
@@ -30,7 +30,7 @@
 
 ## Correcciones y control 3.5
 
-- Validador de técnicas: 1143 revisadas; 115 corregidas a propósito (áreas que alcanzaban o elegían a quien las usa, áreas sin plantilla y «tu próximo golpe» que dañaba al lanzador). Sus cambios de potencia están listados con motivo en tools/nimerios/correcciones-3.5.0.json; las demás técnicas de 3.2.1 conservan su huella.
+- Validador de técnicas: 1163 revisadas; 116 corregidas a propósito (áreas que alcanzaban o elegían a quien las usa, áreas sin plantilla y «tu próximo golpe» que dañaba al lanzador). Sus cambios de potencia están listados con motivo en tools/nimerios/correcciones-3.5.0.json; las demás técnicas de 3.2.1 conservan su huella.
 - Reglas que cambian en la mesa: el Descanso Corto solo gasta Dados de Golpe; la naturaleza de nacimiento cuesta 1 Verbe menos (mínimo 1); las defensas fuera de combate no agotan la reacción.
 - Control del jugador: ventana de ventaja en cada ataque, pregunta antes de aplicar estados, pausa para la Moneda Antigua y devolución de Verbe del DM con registro. Cada una con su ajuste.
 - Ediciones del DM guardadas como diferencias en el mundo, con restauración del original.
@@ -70,4 +70,4 @@ Las reliquias solo actualizan nombres o descripciones generados reconocidos por 
 
 La vista previa utiliza el HTML real con personajes ficticios. La verificación estática, los casos automatizados y las simulaciones de técnicas no sustituyen una partida dentro de Foundry 13 con dnd5e 5.2.5, Plutonium y la versión instalada de Midi-QOL. Las macros sin metadatos de tirada dnd5e no disparan automáticamente la tabla del d20.
 
-Huella estructurada de esta revisión: SHA-256 `c41cf7992175d4f4abe9f61628ed85a966fe67de3875f0433c7a28ca910bcc28`. La huella histórica 3.2.0 y las huellas de texto anteriores se conservan para migración y trazabilidad.
+Huella estructurada de esta revisión: SHA-256 `0986bf7114a32b424dcf2e0730964c4efbc4bce8edb36dfd25f99a466086dd75`. La huella histórica 3.2.0 y las huellas de texto anteriores se conservan para migración y trazabilidad.
