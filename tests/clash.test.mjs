@@ -108,6 +108,28 @@ test('Sustitución elige una casilla adyacente, crea copia y excluye al defensor
   assert.equal(a.savingThrows,0,'el precio no permite salvación para evitar Agotamiento');
 });
 
+test('el flujo nativo espera Sustitución antes de continuar y no vuelve a preguntar al mismo defensor',async()=>{
+ const atacante=actor(),defensor=new MockActor(11,{valor:100});
+ agregar(defensor,'forma-sustitucion');
+ const item=agregar(atacante,'fuego-aliento');
+ const scene={id:'scene-native',grid:{type:1,distance:5},async createEmbeddedDocuments(type,data){
+  assert.equal(type,'Tile');return data.map(d=>({id:'tile-native',...d,delete:async()=>{}}));
+ }};
+ const doc={id:'token-native',_id:'token-native',x:100,y:100,width:1,height:1,rotation:0,
+  texture:{src:'tokens/native.webp'},parent:scene,async update(change){Object.assign(this,change);}};
+ const token={id:'token-native',name:defensor.name,document:doc,actor:defensor,x:100,y:100,width:1,height:1};
+ defensor.getActiveTokens=()=>[token];
+ globalThis.canvas={scene,grid:{size:100},dimensions:{sceneRect:{x:0,y:0,width:1000,height:1000}},tokens:{placeables:[token]}};
+ game.user.targets=new Set([token]);
+ let prompts=0;const destino=V._prueba.direccionesAdyacentesSustitucion(token).find(p=>p.direccion==='N');
+ foundry.applications.api.DialogV2.wait=async()=>{prompts++;return destino.value;};
+ const activity={actor:atacante,item,system:item.system,target:{}};
+ await V._prueba.defensaNativa([{total:14,isCritical:false,dice:[{faces:20,results:[{result:14,active:true}]}]}],activity);
+ await V._prueba.choqueNativo(activity,{}, {message:null});
+ assert.equal(prompts,1,'la pregunta de Sustitución ocurre una vez antes de continuar');
+ assert.equal(doc.x,destino.x);assert.equal(doc.y,destino.y);
+ assert.ok(V.estado(defensor).reaccionUsada===false,'fuera de combate no se agota reacción por ronda');
+});
 test('Sustitución migra a Velo y mantiene el ID para fichas heredadas',()=>{
  const datos=JSON.parse(JSON.stringify(D));V._prueba.aplicarExcepcionesCatalogo(datos);
  const t=datos.tecnicas.find(x=>x.id==='forma-sustitucion');
