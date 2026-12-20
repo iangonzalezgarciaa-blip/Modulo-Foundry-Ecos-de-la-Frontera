@@ -170,3 +170,55 @@ test('el compendio privado del DM documenta el d100, la progresión y las enseñ
   for(const a of ANIMALES_PACTO)assert.ok(html.includes(a.santuario),a.id);
   for(const tecnica of TECNICAS_PACTO_GENERAL)assert.ok(html.includes(tecnica.nombre),tecnica.id);
 });
+
+import {
+  datosFichaCompanero, conservarHeridasCompanero, movimientoCompanero,
+  tamanoCompanero, tipoDanoNatural, estadoAccionPacto, consumirAccionPacto
+} from '../scripts/pacto-companero.js';
+
+const perfilPrueba={nivel:9,hito:3,nombre:'Resonancia',pg:55,ca:15,ataque:6,dano:'1d10 + 3',
+  cd:14,salvaciones:3,competencia:3,entrenamiento:{vigor:true,guardia:false,instinto:true,fuerza:false}};
+
+test('el compañero se crea como NPC dnd5e, DM propietario y jugador con permiso de observador',()=>{
+  const data=datosFichaCompanero({
+    animal:{id:'sapo',nombre:'Sapo',habitat:'estanques',santuario:'Santuario de las Mil Charcas'},
+    perfil:perfilPrueba,invocadorUuid:'Actor.invocador',invocadorNombre:'Ritzuko',propietarios:['jugador-1']
+  });
+  assert.equal(data.type,'npc');
+  assert.equal(data.ownership.default,0);
+  assert.equal(data.ownership['jugador-1'],2);
+  assert.ok(!Object.values(data.ownership).includes(3),'el jugador no debe recibir permiso OWNER');
+  assert.equal(data.system.attributes.hp.max,55);
+  assert.equal(data.system.attributes.hp.value,55);
+  assert.equal(data.system.attributes.ac.flat,15);
+  assert.equal(data.flags['ecos-frontera'].pactoCompanero.invocadorUuid,'Actor.invocador');
+  assert.equal(data.flags['ecos-frontera'].noXP,true);
+  assert.equal(Object.keys(data.items).length,1);
+  assert.equal(Object.keys(data.items[0].system.activities).length,1);
+  assert.equal(data.items[0].system.activities['f0b3ca7a2e4d1c89'].activation.type,'action');
+  assert.equal(data.items.some(i=>i.name==='Inventario del invocador'),false);
+});
+test('el crecimiento de PG conserva las heridas acumuladas del compañero',()=>{
+  assert.equal(conservarHeridasCompanero(6,10,18),14);
+  assert.equal(conservarHeridasCompanero(0,10,18),0);
+  assert.equal(conservarHeridasCompanero(null,10,18),18);
+});
+test('el token representa tamaños y movimiento propios de cada especie',()=>{
+  assert.equal(tamanoCompanero('elefante'),'lg');
+  assert.equal(tamanoCompanero('abeja'),'sm');
+  assert.equal(movimientoCompanero('cuervo').fly,50);
+  assert.equal(movimientoCompanero('castor').swim,40);
+  assert.equal(tipoDanoNatural('tigre'),'slashing');
+  assert.equal(tipoDanoNatural('elefante'),'bludgeoning');
+  assert.equal(tipoDanoNatural('sapo'),'piercing');
+});
+test('el compañero comparte una sola acción de combate y recupera su uso en la ronda siguiente',()=>{
+  const primero=consumirAccionPacto(null,{combate:'combate-1',ronda:1,actorNombre:'Sapo'});
+  assert.equal(primero.ok,true);
+  const segundo=consumirAccionPacto(primero.estado,{combate:'combate-1',ronda:1,actorNombre:'Sapo'});
+  assert.equal(segundo.ok,false);
+  const siguiente=estadoAccionPacto(primero.estado,{combate:'combate-1',ronda:2});
+  assert.equal(siguiente.usada,false);
+  const nuevoCombate=estadoAccionPacto(primero.estado,{combate:'combate-2',ronda:1});
+  assert.equal(nuevoCombate.usada,false);
+});
