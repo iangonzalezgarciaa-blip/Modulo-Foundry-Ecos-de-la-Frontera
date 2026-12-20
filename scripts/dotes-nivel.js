@@ -372,6 +372,7 @@ export function metadataDoteOriginal(item = {}, nombres = new Map()) {
     prerrequisitosDotes,
     nombresPrerrequisitos: prerrequisitosDotes.map(id => nombres.get(id) ?? id),
     rareza: item.rareza ?? "common",
+    repetible: Boolean(item.repetible),
     tipo: "dote",
     originalDnd: true,
     adaptacion: { estado: "completa" }
