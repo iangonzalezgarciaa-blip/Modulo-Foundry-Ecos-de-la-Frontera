@@ -441,3 +441,12 @@ test('3.92.71: cada reacción se clasifica por su disparador real y no por sus l
   assert.equal(clasificarReaccionVerbe(tec('sello-corte')).observador, true);
   assert.equal(clasificarReaccionVerbe(tec('sangre-bastio-puesto')).aliado, true);
 });
+
+
+test('la defensa Bakuton reconoce un disparador de proyectil físico y no se ofrece contra áreas',()=>{
+  const palmas=D.tecnicas.find(t=>t.id==='kg-bakuton-palmas-defensa');
+  assert.ok(palmas);
+  assert.equal(clasificarReaccionVerbe(palmas).ataque,true);
+  assert.equal(reaccionDefensiva(palmas,{tecnica:true}),true);
+  assert.equal(reaccionDefensiva(palmas,{area:true,tecnica:true}),false);
+});
