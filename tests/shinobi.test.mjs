@@ -339,10 +339,10 @@ test('Cuerpo fluyente Hōzuki se registra como herencia complementaria y conserv
   assert.deepEqual(herencia.progresion.map(x=>x.nivel),[1,5,5,7,11,13]);
 
   const bala=tec('sangre-fluyente-bala').item.flags['ecos-frontera'].verbe;
-  const corriente=tec('fluyente-agua').item.flags['ecos-frontera'].verbe;
+  const corriente=tec('sangre-fluyente-agua').item.flags['ecos-frontera'].verbe;
   const manguera=tec('forma-clan-hozuki-chorro').item.flags['ecos-frontera'].verbe;
   const manto=tec('cuerpo-clan-hozuki-manto').item.flags['ecos-frontera'].verbe;
-  const doble=tec('fluyente-vapor').item.flags['ecos-frontera'].verbe;
+  const doble=tec('sangre-fluyente-vapor').item.flags['ecos-frontera'].verbe;
   for(const meta of [bala,corriente,manguera,manto,doble])assert.equal(meta.acceso.herencia,'Cuerpo fluyente');
   assert.equal(manguera.acceso.tradicion,'hozukis-agua');
   assert.equal(manto.acceso.tradicion,'hozukis-agua');
