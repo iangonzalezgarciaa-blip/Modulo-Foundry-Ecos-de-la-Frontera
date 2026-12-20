@@ -2,6 +2,7 @@ import test, {beforeEach} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {readCatalog,validateCatalog} from '../tools/catalog.mjs';
+import {compendioDMHTML,compendioJugadoresHTML} from '../scripts/verbe-compendio.js';
 import {CLANES_NARUTO,TECNICAS_CLAN,FACULTADES_PERSONALES} from '../tools/shinobi/clanes.mjs';
 import { TECNICAS_PACTO_ANIMAL, ANIMALES_PACTO } from '../tools/shinobi/pacto-animals.mjs';
 import {accesoShinobi,dividirReserva,depositoReserva} from '../scripts/verbe-shinobi.js';
@@ -307,6 +308,23 @@ test('clanes y árboles Hiden están registrados en el DM, con patronazgo sin cr
     for(const id of facultad.tecnicas)assert.ok(D.tecnicas.some(t=>t.id===id),facultad.id+" técnica no enlazada: "+id);
   }
   assert.deepEqual(validateCatalog(D),[]);
+});
+
+test('el Compendio DM muestra los 50 relatos divinos y patronazgos sin filtrarlos a jugadores',()=>{
+  const linajesConLore=D.linajes.filter(l=>l.loreDivino&&l.vinculoDivino);
+  assert.equal(linajesConLore.length,50,'deben estar presentes las 50 sangres y herencias documentadas');
+  for(const g of D.kekkeiNaruto.genkai){
+    const linaje=D.linajes.find(l=>l.id===g.lineageId);
+    assert.ok(linaje?.loreDivino&&linaje.vinculoDivino,g.id+': falta el relato o vínculo divino');
+    assert.ok(g.tecnicas.every(id=>D.tecnicas.some(t=>t.id===id)||(g.tecnicasFaltantes??[]).includes(id)),g.id+': enlace ausente no documentado');
+  }
+  const dm=compendioDMHTML(D);
+  assert.match(dm,/Linajes y sangres · relatos divinos/);
+  for(const l of linajesConLore)assert.ok(dm.includes(l.loreDivino),l.id+': lore ausente del Compendio DM');
+  for(const c of D.clanesShinobi)assert.ok(dm.includes(c.vinculoDivino),c.id+': patronazgo ausente del Compendio DM');
+  const jugadores=compendioJugadoresHTML(D);
+  assert.equal(jugadores.includes('loreDivino'),false,'el compendio de jugadores no debe exponer el registro divino interno');
+  assert.equal(jugadores.includes('Mei Terumī'),false,'el compendio de jugadores no debe revelar referencias canónicas reservadas');
 });
 
 test('las píldoras Akimichi exigen la secuencia verde-amarilla-roja y cobran el precio final',async()=>{
