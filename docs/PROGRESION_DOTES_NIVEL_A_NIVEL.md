@@ -318,3 +318,17 @@ Se completa la equivalencia de **Rastros del entorno** con *Survey Wildlife* (PF
 - **Límites:** la segunda prueba no crea información que las señales no contengan. No revela automáticamente cantidad, identidad o especie exacta, posición actual ni presencia actual de las criaturas. Fallarla no revoca la información de la primera prueba.
 
 La conversión conserva una sola inspección por área cada 24 horas y la adjudicación del DM. Se registra el ID PF2e para ocultar la entrada fuente y evitar duplicados.
+
+
+## Etapa 45 · completar Lectura labial
+
+Se completa la equivalencia de **Lectura labial** con *Read Lips* (PF2e ID `yUuU9xyotrpwpTyC`). La dote D&D ya existía; se conserva su ID de catálogo y Foundry (`e02x000000000025`), su nivel y sus requisitos, sin crear una ficha duplicada.
+
+- **Nivel y familia:** nivel 4, dote de habilidad existente.
+- **Requisito:** competencia en Percepción.
+- **Uso tranquilo:** cuando no hay presión ni dificultad, puedes leer automáticamente los labios de una criatura visible que esté a 60 pies o menos y hable un idioma que conozcas.
+- **Encuentros y dificultad:** durante un encuentro o cuando el hablante se mueve, articula muy deprisa o tiene la boca parcialmente oculta, debes superar una prueba de Sabiduría (Percepción) con CD determinada por el DM.
+- **Atención:** bajo presión debes mantener la vista en la boca del hablante. El DM determina si esa atención visual impide vigilar al mismo tiempo otros peligros.
+- **Límites:** no permite entender idiomas desconocidos ni leer pensamientos. No importa las condiciones Fascinado o Desprevenido ni aplica penalizadores a la CA: la dificultad se resuelve con la prueba de Percepción y la atención que exige.
+
+La equivalencia conserva la identidad de la dote D&D existente y traduce la prueba de Sociedad de PF2e a Sabiduría (Percepción). Las condiciones de PF2e que no tienen correspondencia directa se expresan como coste de atención, sin introducir estados o penalizadores ajenos a D&D 5e. El ID de origen queda registrado para ocultar la entrada PF2e y evitar duplicados.
