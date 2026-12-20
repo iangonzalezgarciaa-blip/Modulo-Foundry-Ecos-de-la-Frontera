@@ -530,3 +530,18 @@ Se completa la equivalencia de **Pronóstico de intemperie** con *Predict Weathe
 - **Límites:** no predice fenómenos mágicos o provocados deliberadamente ni condiciones fuera del área. Un fallo no produce información falsa. No se importan grados de éxito ni fallo crítico PF2e; la prueba usa el resultado binario D&D.
 
 La adaptación conserva la CD y el alcance de la ficha D&D y traslada los ajustes de visibilidad a una escala D&D. Los grados de éxito de PF2e se simplifican: se conserva un único resultado de éxito, con una bonificación pequeña y consumible para preparar la respuesta.
+
+
+## Etapa 47 · completar Ojo del embustero
+
+Se completa la equivalencia de **Ojo del embustero** con *Lie to Me* (PF2e ID `Dvz54d6aPhjsmUux`). La dote D&D ya existía; conserva su ID de catálogo y Foundry (`e03x000000000074`), nivel y requisitos, sin crear una ficha duplicada.
+
+- **Nivel y familia:** nivel 1, dote de habilidad existente.
+- **Requisito:** competencia en Engaño.
+- **Uso:** cuando una criatura te dirige una afirmación durante una conversación bilateral y el DM pide una prueba de Sabiduría (Perspicacia) para detectar una mentira deliberada, puedes realizar en su lugar una prueba de Carisma (Engaño).
+- **Límites:** no se aplica a discursos unidireccionales, textos, mensajes de terceros, omisiones ni engaños involuntarios. No revela cuál es la verdad y no obliga al DM a pedir una prueba cuando no haya indicios o incertidumbre relevantes.
+
+La fuente PF2e expresa la defensa como una CD pasiva de Engaño; en D&D 5e se conserva el diseño activo de la dote existente: el personaje realiza Engaño en lugar de Perspicacia. Esta traducción usa las pruebas de habilidad propias de D&D y mantiene el alcance conversacional bilateral. Se registra el ID PF2e para que el selector no ofrezca una segunda dote.
+
+
+La equivalencia de *Lie to Me* (PF2e ID `Dvz54d6aPhjsmUux`) queda completada en la **etapa 47** mediante la ficha D&D existente **Ojo del embustero**. No se añade una dote adicional.

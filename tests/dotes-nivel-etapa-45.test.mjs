@@ -52,6 +52,6 @@ test("leer labios bajo presión ocupa atención pero no importa condiciones PF2e
 
 test("Read Lips queda cubierto y no oculta dotes PF2e vecinas", () => {
   assert.equal(esFeatPF2eYaConvertido({_id:"yUuU9xyotrpwpTyC",name:"Read Lips"}), true);
-  assert.equal(esFeatPF2eYaConvertido({_id:"Dvz54d6aPhjsmUux",name:"Lie to Me"}), false);
+  assert.equal(esFeatPF2eYaConvertido({_id:"Dvz54d6aPhjsmUux",name:"Lie to Me"}), true);
   assert.equal(esFeatPF2eYaConvertido({_id:"7LB00jkh6JaJr3vS",name:"Fascinating Performance"}), false);
 });
