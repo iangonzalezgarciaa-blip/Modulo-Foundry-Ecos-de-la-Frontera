@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": 35,
+  "version": 36,
   "sistema": "dnd5e",
   "titulo": "Dotes originales D&D 5e y adaptaciones PF2e aprobadas",
-  "etapa": 35,
-  "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego. La etapa 25 incorpora cinco adaptaciones nuevas de conceptos PF2e, reescritas como reglas D&D 5e y niveladas en el catálogo compartido. La etapa 26 añade cinco adaptaciones de rango avanzado (niveles D&D 8, 12 y 16), manteniendo sus prerrequisitos de característica, competencia, dotes previas e idiomas. La etapa 27 incorpora dos adaptaciones de utilidad narrativa de PF2e, reescritas con requisitos y límites propios de D&D 5e: Un hogar en cada puerto y Guía divina. La etapa 28 incorpora Entrenamiento fonético, una adaptación lingüística limitada a imitar y transcribir sonidos sin comprender el idioma. La etapa 29 añade Lengua de señas y Desactivación cautelosa, adaptaciones limitadas a comunicación visual y defensa ante trampas no mágicas. La etapa 34 añade Intimidación rápida y Conocedor de sociedades secretas, con reglas sociales D&D y requisitos verificables. La etapa 35 incorpora Especialidad artesana, limitada a una herramienta competente y una familia de objetos no mágicos; no altera tiempos, costes ni fabricación mágica.",
+  "etapa": 36,
+  "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego. La etapa 25 incorpora cinco adaptaciones nuevas de conceptos PF2e, reescritas como reglas D&D 5e y niveladas en el catálogo compartido. La etapa 26 añade cinco adaptaciones de rango avanzado (niveles D&D 8, 12 y 16), manteniendo sus prerrequisitos de característica, competencia, dotes previas e idiomas. La etapa 27 incorpora dos adaptaciones de utilidad narrativa de PF2e, reescritas con requisitos y límites propios de D&D 5e: Un hogar en cada puerto y Guía divina. La etapa 28 incorpora Entrenamiento fonético, una adaptación lingüística limitada a imitar y transcribir sonidos sin comprender el idioma. La etapa 29 añade Lengua de señas y Desactivación cautelosa, adaptaciones limitadas a comunicación visual y defensa ante trampas no mágicas. La etapa 34 añade Intimidación rápida y Conocedor de sociedades secretas, con reglas sociales D&D y requisitos verificables. La etapa 35 incorpora Especialidad artesana, limitada a una herramienta competente y una familia de objetos no mágicos; no altera tiempos, costes ni fabricación mágica. La etapa 36 añade Reparador de campo: +2 a pruebas de reparación mundana solicitadas por el DM cuando se usa una herramienta de artesano competente y adecuada, sin reducir tiempo/coste ni alterar el conjuro Remendar.",
   "dotes": [
     {
       "id": "herbolaria-de-campana",
@@ -7560,6 +7560,143 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "especialidad-artesana",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "reparador-de-campo",
+      "nombre": "Reparador de campo",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "herramientasAlternativas": [
+          [
+            {
+              "tool": "alchemist",
+              "rango": 1
+            },
+            {
+              "tool": "brewer",
+              "rango": 1
+            },
+            {
+              "tool": "calligrapher",
+              "rango": 1
+            },
+            {
+              "tool": "carpenter",
+              "rango": 1
+            },
+            {
+              "tool": "cartographer",
+              "rango": 1
+            },
+            {
+              "tool": "cobbler",
+              "rango": 1
+            },
+            {
+              "tool": "cook",
+              "rango": 1
+            },
+            {
+              "tool": "glassblower",
+              "rango": 1
+            },
+            {
+              "tool": "jeweler",
+              "rango": 1
+            },
+            {
+              "tool": "leatherworker",
+              "rango": 1
+            },
+            {
+              "tool": "mason",
+              "rango": 1
+            },
+            {
+              "tool": "painter",
+              "rango": 1
+            },
+            {
+              "tool": "potter",
+              "rango": 1
+            },
+            {
+              "tool": "smith",
+              "rango": 1
+            },
+            {
+              "tool": "tinker",
+              "rango": 1
+            },
+            {
+              "tool": "weaver",
+              "rango": 1
+            },
+            {
+              "tool": "woodcarver",
+              "rango": 1
+            }
+          ]
+        ],
+        "pericias": [],
+        "car": {},
+        "otros": []
+      },
+      "prerrequisitosDotes": [],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "reparacion-mundana-con-herramientas",
+        "bonificador": 2,
+        "requisito": "competencia con una herramienta de artesano adecuada al material y reparación",
+        "alcance": "pruebas de característica solicitadas por el DM para reparar objetos no mágicos dañados",
+        "decisionDM": "el DM determina viabilidad, herramienta, CD, tiempo, coste, materiales y necesidad de prueba",
+        "limites": [
+          "no crea una prueba cuando no es necesaria",
+          "no reduce tiempo ni coste",
+          "no proporciona materiales ni piezas",
+          "no reconstruye objetos destruidos ni repone componentes perdidos",
+          "no se aplica a fabricar objetos nuevos ni a identificar objetos",
+          "no repara objetos mágicos ni restaura propiedades mágicas",
+          "no se acumula con otra copia de esta dote"
+        ]
+      },
+      "requisitosTexto": "Competencia con al menos una herramienta de artesano.",
+      "descripcion": "<p>Has aprendido a restaurar objetos con las herramientas adecuadas y sin improvisar arreglos inseguros. Cuando el DM te pida una prueba de característica que utilice una herramienta de artesano con la que tengas competencia para reparar un objeto no mágico dañado, suma +2 al resultado si esa herramienta es apropiada para el material y el tipo de reparación.</p><p>El DM determina si el objeto puede repararse, qué herramienta, materiales y tiempo requiere, y si hace falta una prueba. Esta dote no crea pruebas cuando no son necesarias, no reduce el tiempo ni el coste, no proporciona materiales o piezas, y no reconstruye objetos destruidos ni repone componentes perdidos. No se aplica a fabricar objetos nuevos, identificar objetos, reparar objetos mágicos ni restaurar propiedades mágicas. Tampoco sustituye el conjuro Remendar (Mending): si ese conjuro resuelve la reparación sin una prueba, esta dote no añade un beneficio.</p>",
+      "img": "icons/svg/repair.svg",
+      "item": {
+        "_id": "e03x000000000116",
+        "name": "Reparador de campo",
+        "type": "feat",
+        "img": "icons/svg/repair.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a restaurar objetos con las herramientas adecuadas y sin improvisar arreglos inseguros. Cuando el DM te pida una prueba de característica que utilice una herramienta de artesano con la que tengas competencia para reparar un objeto no mágico dañado, suma +2 al resultado si esa herramienta es apropiada para el material y el tipo de reparación.</p><p>El DM determina si el objeto puede repararse, qué herramienta, materiales y tiempo requiere, y si hace falta una prueba. Esta dote no crea pruebas cuando no son necesarias, no reduce el tiempo ni el coste, no proporciona materiales o piezas, y no reconstruye objetos destruidos ni repone componentes perdidos. No se aplica a fabricar objetos nuevos, identificar objetos, reparar objetos mágicos ni restaurar propiedades mágicas. Tampoco sustituye el conjuro Remendar (Mending): si ese conjuro resuelve la reparación sin una prueba, esta dote no añade un beneficio.</p>"
+          },
+          "requirements": "Competencia con al menos una herramienta de artesano.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "reparador-de-campo",
               "version": 1
             }
           }

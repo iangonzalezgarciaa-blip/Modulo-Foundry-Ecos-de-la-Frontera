@@ -371,3 +371,15 @@ El catálogo jugable alcanza **115 dotes originales y adaptadas D&D 5e**. Se inc
 - La prueba del selector comprueba la competencia en herramientas de artesano que ya expone la hoja. La herramienta y especialidad concreta se registran en la propia dote.
 
 Se aplazan **Quick Repair** (no existe un tiempo universal de reparación de diez minutos que pueda reducirse a uno), **Quick Identification** (D&D ya permite *Identify* o estudiar un objeto mágico durante un Descanso Corto), **Crafter's Appraisal**, **Magical Crafting** e **Inventor** (no tienen una equivalencia general segura sin reescribir las reglas de identificación o fabricación mágica).
+
+
+## Actualización de cobertura · etapa 36
+
+El catálogo jugable alcanza **116 dotes originales y adaptadas D&D 5e**. Se añade **Reparador de campo** (*Quick Repair*, PF2e ID `ASy9AKEIRxPYUi5o`):
+
+- Requiere competencia con al menos una herramienta de artesano.
+- Concede +2 a las pruebas de característica solicitadas por el DM para reparar objetos no mágicos dañados, siempre que la herramienta competente sea apropiada para el material y el tipo de reparación.
+- No reduce tiempos ni costes, no crea una prueba cuando no es necesaria, no aporta piezas ni materiales y no reconstruye objetos destruidos o componentes perdidos.
+- No se aplica a fabricación nueva, tasación, identificación, objetos mágicos ni propiedades mágicas. No sustituye ni mejora automáticamente el conjuro Remendar (*Mending*).
+
+El ID PF2e queda registrado como convertido para ocultar la dote fuente y evitar duplicados. Esta adaptación se distingue de **Especialidad artesana** (fabricación) y **Herramienta improvisada** (improvisar un instrumento sin la herramienta apropiada).
