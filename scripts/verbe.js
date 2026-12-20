@@ -6954,6 +6954,15 @@ Hooks.once("ready", async () => {
   for (const app of foundry.applications.instances?.values?.() ?? []) if ((app.document instanceof Actor) && app.rendered) app.render();
 });
 
+Hooks.on("createTile", tile => {
+  if (!tile?.getFlag?.(MOD, F)?.sustitucionCopia) return;
+  setTimeout(() => {
+    const placeable = tile.object;
+    if (!placeable || !globalThis.CanvasAnimation?.animate) return;
+    CanvasAnimation.animate([{ parent: placeable, attribute: "alpha", from: 0.82, to: 0 }],
+      { name: `ecos-sustitucion-${tile.id}`, duration: 620 }).catch(() => null);
+  }, 40);
+});
 Hooks.on("renderActorSheetV2", (app, html) => { if (activo()) decorarHoja(app, html); });
 sistema.gancho("consumoDeUso", (activity, usageConfig, messageConfig, updates) => {
   if (!activo()) return;
