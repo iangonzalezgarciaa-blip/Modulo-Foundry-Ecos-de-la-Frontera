@@ -1,6 +1,10 @@
 ## 3.92.96 — 2026-12-20
 
 - Actualización automática de Ecos desde main (10b0c22): feat(verbe): rediseñar Sustitución como evasión ilusoria. Consulta los commits incluidos para el detalle de los cambios.
+- Sustitución funciona como reacción de Velo: deja una copia ilusoria temporal y mueve al personaje a una casilla adyacente libre; ya no requiere señuelos ni intercambio físico.
+- El margen de impacto determina la elegibilidad (máximo base 4; 6/8/10 con sus dotes). El coste suma 2 Verbe base, recargo por margen y 2 por cada grado del ataque por encima del defensor, con descuentos de maestría.
+- No evita áreas, salvaciones, efectos automáticos ni un 20 natural; se pregunta antes del choque y consume la reacción de Verbe en combate.
+- Los IDs antiguos de las cuatro dotes se conservan, pero ahora representan una progresión en niveles 5, 9, 13 y 17.
 ## 3.92.95 — en preparación
 
 - **Pacto animal y crecimiento del compañero:** el vínculo escala automáticamente con el nivel del invocador en cinco etapas; el perfil del compañero actualiza PG, CA, ataque, daño, salvaciones y CD.
