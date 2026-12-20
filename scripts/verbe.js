@@ -1974,7 +1974,7 @@ async function crearTokenPacto(scene,actor,companion,animalId) {
   if(!punto)return null;
   const doc=await companion.getTokenDocument({x:punto.x,y:punto.y,hidden:false,disposition:globalThis.CONST?.TOKEN_DISPOSITIONS?.FRIENDLY??1});
   const data=doc.toObject();
-  delete data._id;delete data.id;delete data.actorId;
+  delete data._id;delete data.id;
   data.hidden=false;data.disposition=globalThis.CONST?.TOKEN_DISPOSITIONS?.FRIENDLY??1;
   data.flags??={};data.flags[MOD]??={};
   data.flags[MOD].pactoCompanero={invocadorUuid:actor.uuid,animalId,gestion:"dm"};
