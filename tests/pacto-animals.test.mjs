@@ -77,7 +77,7 @@ test('los agarres breves no programan salvaciones repetidas; la red persistente 
     assert.equal(meta.salvacionRepetida,undefined,id);
   }
   const araña=construirShinobi(TECNICAS_PACTO_ANIMAL.find(t=>t.id==='pacto-arte-arana'),D);
-  assert.equal(araña.item.flags['ecos-frontera'].verbe.salvacionRepetida,'dex');
+  assert.equal(araña.item.effects[0]?.flags?.['ecos-frontera']?.verbe?.salvacionRepetida,'dex');
 });
 
 test('Fuego fatuo no aplica Cegado y Aceite de sapo no deja daño adicional permanente',()=>{
@@ -87,7 +87,7 @@ test('Fuego fatuo no aplica Cegado y Aceite de sapo no deja daño adicional perm
   assert.match(zorro.automatizacion,/retira la reacción/);
   assert.match(zorro.item.system.description.value,/No aplica Cegado/);
   const sapo=construirShinobi(TECNICAS_PACTO_ANIMAL.find(t=>t.id==='pacto-arte-sapo'),D);
-  assert.equal(sapo.item.effects.length,0);
+  assert.equal(sapo.item.effects.flatMap(e=>e.changes??[]).some(c=>c.key==='system.bonuses.mwak.damage'),false);
   assert.match(sapo.automatizacion,/solo al primer impacto/);
   const leon=ANIMALES_PACTO.find(a=>a.id==='leon');
   assert.ok(leon.cambios.some(([key,,value])=>key==='system.bonuses.mwak.damage'&&value==='1d4[bludgeoning]'));
