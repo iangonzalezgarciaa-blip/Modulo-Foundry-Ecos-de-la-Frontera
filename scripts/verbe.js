@@ -5165,7 +5165,8 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
     const meta = item?.getFlag(MOD, F) ?? { ...t.item.flags[MOD][F], infusion: estado(a)?.infusiones?.[t.id] ?? null };
     const uso = previsualizarUso(a, meta);
     let cif = null; try { cif = cifrasActividad(item ?? t.item, { estados: ESTADOS }); } catch (err) { console.warn(`${MOD} | cifras de ${t.id}`, err); }
-    const tipoK = tipo ?? tipoUso(actividadDe(item ?? t.item), { defensa: !!D.defensas?.[t.id], cargada: !!cargaDe(meta) });
+    const sustitucion = t.id === "forma-sustitucion";
+    const tipoK = tipo ?? tipoUso(actividadDe(item ?? t.item), { defensa: !!D.defensas?.[t.id] || sustitucion, cargada: !!cargaDe(meta) });
     const r = compra ? requisitos(a, t) : null;
     const acceso = meta.acceso ?? {};
     const indiceRango = D.rangos.findIndex(x => x.grado >= Number(t.g));
@@ -5191,7 +5192,6 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
       ...(acceso.modos ?? []).map(m => `Modo requerido al usarla: ${m}`)
     ].filter(Boolean);
     const requisitosVisibles = [...new Set(etiquetasRequisito)].join(" · ");
-    const sustitucion = t.id === "forma-sustitucion";
     const disparadorReaccion = sustitucion
       ? "Cuando un ataque directo con tirada va a impactarte. M = total del ataque − CA; el límite base es 4 (6, 8 y 10 con la progresión de dotes). Un 20 natural impide usarla."
       : t.t === "R" ? (item?.system?.activation?.condition || String(textoDe(t)).split(/[.;]/)[0]) : null;
@@ -5210,7 +5210,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
       ] : pasosUso(cif, compra ? { costo: uso.costo } : uso), estadosInfo: (cif?.estados ?? []).filter(x => x.texto),
       naturaleza: meta.infusion || t.nat ? nombreNat(meta.infusion || t.nat) : null,
       requisitos: requisitosVisibles, disparador: disparadorReaccion,
-      tiempo: TIEMPO_L[t.t] ?? t.t ?? "Ver ficha", alcance: t.alc ? alcanceL(t.alc, t.area) : "Ver ficha", area: t.area,
+      tiempo: TIEMPO_L[t.t] ?? t.t ?? "Ver ficha", alcance: sustitucion ? "Casilla adyacente" : t.alc ? alcanceL(t.alc, t.area) : "Ver ficha", area: t.area,
       referencia:t.divina&&!dm()?null:t.origen?.nombre,
       accionesExtra:!compra && Number(meta.g)<=capacidadReplicas(a) && efectoV(a,"replicas") && Object.values(t.item.system.activities).some(x=>["attack","save","damage","heal"].includes(x.type)) ? `<button type="button" data-action="usarReplica" data-id="${escH(t.id)}" ${Number(e.reservaReplicas)<uso.costo||e.accionReplicaUsada?"disabled":""}>Usar desde réplica</button>`:"",
       costo: uso.costo, trazos: compra ? t.trazos : null,
