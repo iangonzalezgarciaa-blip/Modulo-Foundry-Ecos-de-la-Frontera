@@ -44,7 +44,7 @@ test("Auxiliar de armaduras exige Atletismo competente y no aparece como dote ge
   assert.equal(evaluarDote(feat, { cat: "skill", nivel: 2 }, contextoDe(actorBase({ athletics: 1 }))).ok, true);
   assert.equal(evaluarDote(feat, { cat: "skill", nivel: 2 }, contextoDe(actorBase())).ok, false);
   assert.equal(evaluarDote(feat, { cat: "general", nivel: 2 }, contextoDe(actorBase({ athletics: 1 }))).fuera, true);
-  assert.match(feat.descripcion, /reduce a la mitad el tiempo normal/i);
+  assert.match(feat.descripcion, /reduces a la mitad el tiempo normal/i);
   assert.match(feat.descripcion, /no funciona en combate/i);
 });
 
@@ -52,7 +52,7 @@ test("Charlatán arcano exige Engaño competente y no altera el funcionamiento d
   const feat = feats["charlatan-arcano"];
   assert.equal(evaluarDote(feat, { cat: "skill", nivel: 2 }, contextoDe(actorBase({ deception: 1 }))).ok, true);
   assert.equal(evaluarDote(feat, { cat: "skill", nivel: 2 }, contextoDe(actorBase())).ok, false);
-  assert.match(feat.descripcion, /Perspicacia pasiva/i);
+  assert.match(feat.descripcion, /Perspicacia\\) pasiva/i);
   assert.match(feat.descripcion, /no te concede capacidad para lanzar/i);
   assert.match(feat.descripcion, /no modifica los componentes/i);
 });
