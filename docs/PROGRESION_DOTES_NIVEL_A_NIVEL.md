@@ -4,28 +4,28 @@
 
 Ecos conserva sus catorce hitos adicionales: niveles **2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15, 17, 18 y 20**. Cada hito abre una única elección universal. El jugador puede escoger cualquier dote disponible de D&D 5e, de Ecos o de una conversión PF2e aprobada, siempre que cumpla el nivel mínimo y todos los prerrequisitos.
 
-El nivel del hito no obliga a elegir una dote con ese mismo nivel. Define el nivel máximo que puede tener la opción: una dote de nivel 1 que no se eligió en el hito 2 sigue disponible en los hitos siguientes. Elegir una dote de un nivel bajo tampoco impide que el personaje escoja más adelante una dote de nivel alto.
+El nivel del hito define el **nivel máximo de la dote que se puede elegir**: en el hito 2 entran opciones de nivel 1 y 2; en el hito 5, las de nivel 1 a 5, y así sucesivamente. Una dote de nivel bajo que no se elija sigue disponible en los hitos siguientes. Elegir una opción de nivel bajo tampoco impide escoger más adelante una de nivel alto.
 
 La familia (Origen, General, Clase/combate, Habilidad o Especie/linaje) es un filtro del selector, nunca un límite del hito. El hueco de Linaje de nivel 1 sigue independiente.
 
 ## Escalones de disponibilidad
 
-| Hito de personaje | Dotes nuevas que se habilitan | Ejemplos de la mezcla disponible |
+| Hito de personaje | Dotes disponibles | Ejemplos de la mezcla |
 |---:|---|---|
-| **2** | Nivel mínimo 1 | D&D 2024 de Origen; dotes Ecos de nivel 1; **Desvío instintivo**, **Discurso cifrado**, **Voz serena**, **Ojo del embustero**, **Rastros del entorno** y otros talentos de nivel 1. |
-| **3** | Nivel mínimo 2 | Todo lo anterior y **Adiestramiento de campo**, que exige Sabiduría 13 y Trato con animales competente. |
-| **5** | Nivel mínimo 4 | Dotes oficiales 2014 y Generales 2024; dotes Ecos de nivel 4; **Saliente rápido**, **Radiestesia de campo**, **Bloqueo reactivo**, **Examen forense**, **Paso de incógnito** y otras opciones de este escalón. |
-| **6** | Nivel mínimo 5 | Se mantiene el conjunto anterior y aparecen otras dotes que declaren nivel 5 en compendios instalados. |
-| **7** | Nivel mínimo 6 | Se mantiene el conjunto anterior y aparecen opciones con requisito de nivel 6 si existen en las fuentes disponibles. |
-| **9** | Nivel mínimo 8 | D&D/Ecos de nivel 7–8; **Paladar experto** y **Escalada magistral**. La segunda requiere además Escalada fluida y Pericia en Atletismo. |
-| **10** | Nivel mínimo 9 | Opciones de nivel 9 de los compendios instalados; siguen disponibles las de los escalones anteriores que el personaje no haya tomado. |
-| **11** | Nivel mínimo 10 | Opciones de nivel 10, cuando estén presentes en las fuentes instaladas. |
-| **13** | Nivel mínimo 12 | **Vanguardia alerta**, que exige Vigía meticuloso, Pericia en Percepción y Sabiduría 15; también dotes oficiales o de Ecos con ese mínimo. |
-| **14** | Nivel mínimo 13 | Opciones de nivel 13, si existen en los compendios instalados. |
-| **15** | Nivel mínimo 14 | Opciones de nivel 14, si existen en los compendios instalados. |
-| **17** | Nivel mínimo 16 | **Lengua franca** (Inteligencia 15, Pericia en Historia y cinco idiomas) y **Guía del horizonte** (Pericia en Supervivencia y Cartógrafo de rutas), además de opciones oficiales de ese tramo. |
-| **18** | Nivel mínimo 17 | Opciones de nivel 17, si existen en las fuentes instaladas; se conservan las de nivel 16 que no se hayan escogido. |
-| **20** | Nivel mínimo 19 | Dones Épicos de D&D 2024 y otras opciones de nivel 19 o inferior que cumplan sus requisitos. |
+| **2** | Dotes de nivel 1–2 | D&D 2024 de Origen y talentos Ecos como **Desvío instintivo**, **Discurso cifrado**, **Voz serena**, **Ojo del embustero**, **Rastros del entorno** y **Adiestramiento de campo**. |
+| **3** | Dotes de nivel 1–3 | Todo lo anterior y cualquier dote oficial de nivel 3 disponible en los compendios instalados. |
+| **5** | Dotes de nivel 1–5 | Dotes oficiales 2014 y Generales 2024; talentos Ecos como **Saliente rápido**, **Radiestesia de campo**, **Bloqueo reactivo**, **Examen forense** y **Paso de incógnito**. |
+| **6** | Dotes de nivel 1–6 | Se añaden las opciones de nivel 6 presentes en las fuentes instaladas. |
+| **7** | Dotes de nivel 1–7 | Se añaden las opciones de nivel 7 presentes en las fuentes instaladas. |
+| **9** | Dotes de nivel 1–9 | **Paladar experto** y **Escalada magistral** (esta última requiere Escalada fluida y Pericia en Atletismo), junto con las opciones oficiales del mismo tramo. |
+| **10** | Dotes de nivel 1–10 | Se añaden las opciones de nivel 10 presentes en las fuentes instaladas. |
+| **11** | Dotes de nivel 1–11 | Se añaden las opciones de nivel 11 presentes en las fuentes instaladas. |
+| **13** | Dotes de nivel 1–13 | **Vanguardia alerta** requiere Vigía meticuloso, Pericia en Percepción y Sabiduría 15; también entran las dotes oficiales de nivel 13. |
+| **14** | Dotes de nivel 1–14 | Se añaden las opciones de nivel 14 presentes en las fuentes instaladas. |
+| **15** | Dotes de nivel 1–15 | Se añaden las opciones de nivel 15 presentes en las fuentes instaladas. |
+| **17** | Dotes de nivel 1–17 | **Lengua franca** (Inteligencia 15, Pericia en Historia y cinco idiomas) y **Guía del horizonte** (Pericia en Supervivencia y Cartógrafo de rutas), además de opciones oficiales de ese tramo. |
+| **18** | Dotes de nivel 1–18 | Se añaden las opciones de nivel 18 presentes en las fuentes instaladas. |
+| **20** | Dotes de nivel 1–20 | Dones Épicos de D&D 2024 y demás opciones hasta nivel 20 que cumplan sus requisitos. |
 
 El selector no inventa opciones para un escalón si los compendios no las contienen: muestra todas las opciones reales disponibles hasta el nivel del hito. Las dotes oficiales se leen de los compendios que estén instalados; si el mundo no tiene una fuente, esa opción no puede aparecer.
 
