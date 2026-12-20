@@ -1,3 +1,6 @@
+## 3.92.100 — 2026-12-20
+
+- Actualización automática de Ecos desde main (48f6d99): feat(dotes): añadir Reparador de campo y cerrar etapa 36. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.99 — 2026-12-20
 
 - Actualización automática de Ecos desde main (26fbb09): merge: integrar dotes etapa 35 y optimización de rendimiento. Consulta los commits incluidos para el detalle de los cambios.
