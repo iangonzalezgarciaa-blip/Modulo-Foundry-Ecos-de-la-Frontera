@@ -1509,7 +1509,7 @@ export async function usarTecnica(actor, id, { replica = false } = {}) {
   if (!editarActor(actor) || !despierto(actor)) return false;
   const item = itemsDe(actor, id)[0];
   if (!item) return rechazar("Primero debes aprender esa técnica.");
-  if (D.defensas?.[id]) return rechazar("Esta defensa se ofrece cuando recibes un ataque con midi-qol. Sin esa integración, acuerda el uso y el coste con el DM antes de resolver el golpe.");
+  if (D.defensas?.[id] || id === "forma-sustitucion") return rechazar("Esta reacción no se lanza voluntariamente desde la hoja: se ofrece automáticamente cuando su disparador se cumple y antes de resolver el impacto.");
   const meta = item.getFlag(MOD, F);
   if (esClon(actor)) {
     const perfil = estado(actor)?.clon?.progresion;
