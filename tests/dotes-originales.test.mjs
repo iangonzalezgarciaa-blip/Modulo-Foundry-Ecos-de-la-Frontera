@@ -4,11 +4,11 @@ import fs from "node:fs";
 
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-originales.json", import.meta.url), "utf8"));
 
-test("el catálogo acumulado contiene 93 feats D&D y documentos Foundry sincronizados", () => {
+test("el catálogo acumulado contiene 98 feats D&D y documentos Foundry sincronizados", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 25);
-  assert.equal(catalog.etapa, 25);
-  assert.equal(catalog.dotes.length, 93);
+  assert.equal(catalog.version, 26);
+  assert.equal(catalog.etapa, 26);
+  assert.equal(catalog.dotes.length, 98);
   const ids = catalog.dotes.map(feat => feat.id);
   const foundryIds = catalog.dotes.map(feat => feat.item._id);
   assert.equal(new Set(ids).size, ids.length);
@@ -483,6 +483,59 @@ test("etapa 25 añade cinco adaptaciones PF2e como dotes D&D niveladas y sin tex
   assert.match(bloqueo.descripcion, /no recibe daño/i);
 
   for (const feat of [cifrado, animal, saliente, radiestesia, bloqueo]) {
+    assert.equal(feat.item.type, "feat");
+    assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
+    assert.equal(feat.item.system.description.value, feat.descripcion);
+    assert.equal(feat.item.system.requirements, feat.requisitosTexto);
+    assert.equal("pf2eId" in feat, false);
+    assert.equal(feat.item.flags["ecos-frontera"].pf2e, undefined);
+  }
+});
+
+test("etapa 26 aporta cinco adaptaciones avanzadas para los hitos 9, 13 y 17", () => {
+  const paladar = catalog.dotes.find(item => item.id === "paladar-experto");
+  assert.ok(paladar);
+  assert.equal(paladar.nivel, 8);
+  assert.deepEqual(paladar.req.pericias, [{ skill: "prc", rango: 2 }]);
+  assert.deepEqual(paladar.req.car, { wis: 15 });
+  assert.match(paladar.descripcion, /antes de ingerirla por completo/i);
+  assert.match(paladar.descripcion, /no concede resistencia ni inmunidad/i);
+
+  const escalada = catalog.dotes.find(item => item.id === "escalada-magistral");
+  assert.ok(escalada);
+  assert.equal(escalada.nivel, 8);
+  assert.deepEqual(escalada.prerrequisitosDotes, ["escalada-fluida"]);
+  assert.deepEqual(escalada.req.pericias, [{ skill: "ath", rango: 2 }]);
+  assert.deepEqual(escalada.req.car, { str: 15 });
+  assert.match(escalada.descripcion, /velocidad de trepar pasa a ser igual a tu velocidad caminando/i);
+
+  const vanguardia = catalog.dotes.find(item => item.id === "vanguardia-alerta");
+  assert.ok(vanguardia);
+  assert.equal(vanguardia.nivel, 12);
+  assert.deepEqual(vanguardia.prerrequisitosDotes, ["vigia-meticuloso"]);
+  assert.deepEqual(vanguardia.req.pericias, [{ skill: "prc", rango: 2 }]);
+  assert.deepEqual(vanguardia.req.car, { wis: 15 });
+  assert.equal(vanguardia.regla.bonoIniciativa, 2);
+  assert.equal(vanguardia.regla.frecuencia, "una vez por Descanso Largo");
+
+  const lengua = catalog.dotes.find(item => item.id === "lengua-franca");
+  assert.ok(lengua);
+  assert.equal(lengua.nivel, 16);
+  assert.deepEqual(lengua.req.pericias, [{ skill: "his", rango: 2 }]);
+  assert.deepEqual(lengua.req.car, { int: 15 });
+  assert.equal(lengua.req.idiomas, 5);
+  assert.match(lengua.descripcion, /no permite leer o escribir textos/i);
+
+  const guia = catalog.dotes.find(item => item.id === "guia-del-horizonte");
+  assert.ok(guia);
+  assert.equal(guia.nivel, 16);
+  assert.deepEqual(guia.prerrequisitosDotes, ["cartografo-de-rutas"]);
+  assert.deepEqual(guia.req.pericias, [{ skill: "sur", rango: 2 }]);
+  assert.deepEqual(guia.req.car, { wis: 15 });
+  assert.equal(guia.regla.duracion, "una jornada de viaje de hasta 8 horas");
+  assert.match(guia.descripcion, /no se aplica durante encuentros/i);
+
+  for (const feat of [paladar, escalada, vanguardia, lengua, guia]) {
     assert.equal(feat.item.type, "feat");
     assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
     assert.equal(feat.item.system.description.value, feat.descripcion);
