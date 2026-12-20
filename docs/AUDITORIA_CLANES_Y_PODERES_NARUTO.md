@@ -188,6 +188,16 @@ Rinha y Ryūzetsu permanecen con una sola facultad cada uno: sus registros actua
 
 **Presencia de una técnica no significa cobertura completa del personaje.** En especial, Kakuzu necesita revisión de la mecánica de los cinco corazones; Hidan necesita separar inmortalidad y ritual; Deidara necesita revisar todo el repertorio explosivo; Sasori requiere auditoría de venenos y marionetas; Orochimaru necesita límites de transferencia y experimentación.
 
+### Ampliación de cobertura Genkai · segunda pasada
+
+- **Deiton (novela):** enlaza Pozo de barro, Deslizamiento, Muro de barro y añade Muñeco de lodo y Muro de agua lodosa. El Muñeco se representa como una manifestación de apoyo sin actor/token automático ni acciones propias; el ahogamiento narrado en la novela no es un efecto instantáneo del módulo.
+- **Jōgan (anime):** enlaza apertura, percepción del flujo y rastreo dimensional residual. Mantiene explícita la incertidumbre de clasificación y alcance en manga; ninguna ficha abre portales ni permite omnisciencia.
+- **Hyōton, Kokugan, Senrigan y Tenseigan:** enlazan las técnicas que ya existían, incluidas las facultades avanzadas y el pasado del Senrigan, sin duplicar linajes ni ojos.
+- **Ranton:** enlaza Circo Láser y las variantes de campaña ya registradas. Agua + Rayo es la composición atribuida al Ranton; el compendio separa la fuente manga de adaptaciones mecánicas del módulo.
+- **Tifón:** enlaza las dos técnicas de Nowaki/Fūshin del anime (episodio 487); no se asigna una composición elemental.
+- **Kōton, Swift y Meiton de Hiruko:** la ficha DM registra la obtención por técnica Chimera y el uso exige el hito DM de implantación. No se presume un clan transmisor ni herencia natural.
+- **Rinha y Ryūzetsu** siguen con una sola facultad cada uno: las fuentes de videojuego/película actualmente registradas no sostienen un árbol más amplio.
+
 ## 7. Faltantes concretos identificados
 
 1. **Registro de clanes/familias:** completado como índice del DM de 52 registros, con aldea, continuidad, patronazgo divino y estado. No equivale a 52 árboles jugables.

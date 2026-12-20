@@ -535,7 +535,7 @@ test('Varro y Shikotsumyaku comparten las cuatro técnicas óseas sin fusionar s
   assert.match(clematide.item.system.description.value,/Repite Fuerza cada turno/);
 });
 
-test('Meiton: el circuito de carga conserva herencia, costes, límites y actividades nativas',()=>{
+test('Meiton: el circuito de carga exige linaje más implante Chimera, costes, límites y actividades nativas',()=>{
   const meiton=K.genkai.find(x=>x.id==='meiton');
   const oscuridad=linaje('kg-meiton');
   assert.ok(meiton);
@@ -552,8 +552,9 @@ test('Meiton: el circuito de carga conserva herencia, costes, límites y activid
     'kg-meiton-estallido'
   ]);
 
+  assert.deepEqual(oscuridad.obtencionKekkei,{tipo:'implante-quimera',etiqueta:'Implantación por técnica Chimera',nota:'Hiruko obtiene esta facultad al absorber poderes ajenos con Chimera. El módulo no presume un clan transmisor ni herencia familiar natural.'});
   const contextoPleno={
-    estado:{fuerza:'plena'},
+    estado:{fuerza:'plena',hitosShinobi:['implante-quimera']},
     linaje:'kg-meiton',
     nivel:20,
     rangoSangre:5,
@@ -574,12 +575,15 @@ test('Meiton: el circuito de carga conserva herencia, costes, límites y activid
     assert.equal(t.item.system.level,t.g,id+': nivel de conjuro sincronizado');
     assert.equal(t.costo,D.costo[t.g],id+': coste de Verbe por grado');
     assert.equal(t.trazos,Math.max(1,t.g)+(t.rara?1:0),id+': coste de aprendizaje');
-    assert.equal(meta.acceso.herencia,'Oscuridad (Meiton)',id+': acceso hereditario');
+    assert.equal(meta.acceso.herencia,'Oscuridad (Meiton)',id+': identidad del linaje preservada');
+    assert.equal(meta.acceso.hito,'implante-quimera',id+': requiere implantación concedida por el DM');
     assert.equal(tecnicaSanguineaVisible(t,'Oscuridad (Meiton)'),true,id+': filtro de visibilidad');
     assert.equal(tecnicaSanguineaVisible(t,'Hueso vivo'),false,id+': no se abre a una sangre ajena');
     assert.equal(accesoShinobi(meta,contextoPleno).ok,true,id+': motor permite la herencia Meiton plena');
     assert.equal(accesoShinobi(meta,{...contextoPleno,herencia:'Hueso vivo',aliasHerencias:[]}).ok,false,
       id+': motor rechaza una herencia ajena');
+    assert.equal(accesoShinobi(meta,{...contextoPleno,estado:{fuerza:'plena',hitosShinobi:[]}}).ok,false,
+      id+': el motor exige que el DM conceda el implante Chimera');
     assert.equal(activities.length,1,id+': una actividad Foundry');
     assert.equal(activities[0].type,expected[id].type,id+': tipo de Activity');
     assert.equal(t.item.system.activation.type,expected[id].activation,id+': activación del objeto');
@@ -940,5 +944,58 @@ test('las Genkai restantes tienen progresión por etapas, enlazan técnicas real
   assert.equal(porId('ryuzetsu').tecnicas.length,1,'Ryūzetsu mantiene su único rito documentado');
   assert.equal(tecnica('kg-rinha-reflejo').item.flags['ecos-frontera'].verbe.acceso.herencia,'Kekkei Genkai del clan Rinha');
   assert.equal(tecnica('kg-ryuzetsu-renacimiento').item.flags['ecos-frontera'].verbe.acceso.hito,'ryuzetsu-sacrificio');
+  assert.deepEqual(validateCatalog(D),[]);
+});
+
+
+test('Jōgan, Deiton, Kokugan, Senrigan, Tenseigan, Hyōton, Kōton, Ranton, Swift y Tifón enlazan sus facultades reales',()=>{
+  const by=id=>K.genkai.find(x=>x.id===id);
+  const expected={
+    jogan:['kg-jogan-abrir','kg-jogan-flujo','kg-jogan-rastro'],
+    deiton:['kg-deiton-hoyo','kg-deiton-deslizamiento','kg-deiton-muro','kg-deiton-muddy-wall','kg-deiton-mud-doll'],
+    kokugan:['kg-kokugan-abrir','kg-kokugan-encoger','kg-kokugan-daikokuten'],
+    senrigan:['kg-senrigan-abrir','kg-senrigan-presente','kg-senrigan-pasado'],
+    tensigan:['kg-tensigan-orbe','kg-tensigan-capa'],
+    hyoton:['escarcha-espejos','kg-hyoton-aguja','kg-hyoton-prision'],
+    koton:['kg-koton-coraza','kg-koton-proyectil','kg-koton-muro'],
+    ranton:['kg-ranton-circus','kg-ranton-laser','kg-ranton-red'],
+    swift:['kg-hayaton-impulso','kg-hayaton-impacto'],
+    taifuton:['kg-taifuton-vortice','kg-taifuton-tormenta']
+  };
+  for(const [entryId,ids] of Object.entries(expected)){
+    const entry=by(entryId);
+    assert.ok(entry,entryId+' debe permanecer en el registro');
+    for(const id of ids){
+      assert.ok(entry.tecnicas.includes(id),entryId+' debe enlazar '+id);
+      assert.ok(tecnica(id),id+' debe existir en el catálogo activo');
+      assert.ok(!entry.tecnicasFaltantes?.includes(id),id+' no debe quedar huérfana');
+    }
+  }
+  assert.deepEqual(by('deiton').naturalezas,['tierra','agua']);
+  assert.deepEqual(by('ranton').naturalezas,['agua','rayo']);
+  assert.equal(by('taifuton').naturalezas,null);
+  assert.ok(by('jogan').uncertainty.includes('anime'));
+  assert.ok(by('koton').obtencion.nota.includes('Chimera'));
+  assert.ok(by('swift').obtencion.nota.includes('Chimera'));
+  assert.ok(by('meiton').obtencion.nota.includes('Chimera'));
+  const hito=D.hitosShinobi.find(x=>x.id==='implante-quimera');
+  assert.ok(hito&&!hito.abreSangre,'Chimera se concede como implante DM, no como permiso de sangre natural');
+
+  const flujo=tecnica('kg-jogan-flujo');
+  assert.deepEqual(flujo.item.flags['ecos-frontera'].verbe.acceso.ojo,{id:'jogan',etapa:1});
+  assert.match(flujo.texto,/no abre portales/i);
+  const muneco=tecnica('kg-deiton-mud-doll');
+  assert.equal(muneco.item.flags['ecos-frontera'].verbe.manifestacion?.max,1);
+  assert.equal(muneco.item.flags['ecos-frontera'].verbe.manifestacion?.perfil,'apoyo');
+  assert.equal(muneco.item.flags['ecos-frontera'].verbe.manifestacion?.sinRecursosPropios,true);
+  assert.match(muneco.automatizacion,/no se crea un actor o token automático/i);
+  assert.match(muneco.texto,/ahogamiento.*no se automatiza/i);
+  const muro=tecnica('kg-deiton-muddy-wall');
+  assert.ok(muro.item.effects.some(e=>e.statuses?.includes('restrained')));
+  assert.equal(muro.item.flags['ecos-frontera'].verbe.salvacionRepetida,'str');
+  assert.match(muro.texto,/No llena pulmones ni causa ahogamiento automático/i);
+  for(const id of ['kg-meiton-absorber','kg-meiton-devolver','kg-meiton-estallido','kg-koton-coraza','kg-koton-proyectil','kg-koton-muro','kg-hayaton-impulso','kg-hayaton-impacto']){
+    assert.equal(tecnica(id).item.flags['ecos-frontera'].verbe.acceso.hito,'implante-quimera',id+' requiere implante otorgado por el DM');
+  }
   assert.deepEqual(validateCatalog(D),[]);
 });
