@@ -6332,7 +6332,7 @@ async function defenderAtaque(wf) {
  for(const tok of [...(wf.targets??[])]) {
   const actor=tok?.actor;if(!actor||!despierto(actor)||actor===wf.actor)continue;
   const ca=sistema.ca(actor)||10,critico=!!roll.isCritical;
-  if(Number(roll.total)<ca&&!critico)continue;
+  if((roll.isFumble&&!critico)||(Number(roll.total)<ca&&!critico))continue;
   const info={quien:wf.token?.name??wf.actor?.name??"Alguien",con:wf.item?.name??"un ataque",total:Number(roll.total),ca,
    critico,grado,targetTokenId:tok.id,roll,natural20:natural20Sustitucion(roll),area};
   if(!area&&await preguntarSustitucion(actor,info)){excluirBlanco(wf,tok);continue;}
