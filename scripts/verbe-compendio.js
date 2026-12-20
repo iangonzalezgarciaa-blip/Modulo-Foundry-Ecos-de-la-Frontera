@@ -120,6 +120,22 @@ ${tabla(["Escuela", "Rama", "Su don"], lista(D.escuelas).map(e => [`<strong>${es
 ${sec("Tradiciones", "Aprendizajes secretos. Algunas traen un pacto.", cuentaAcceso(D, "tradicion"), lista(D.tradicionesShinobi))}
 ${sec("Hitos", "Momentos de la historia que abren técnicas. «Eco de los Primeros» y «Memoria de la Madre» son los de la sangre divina.", cuentaAcceso(D, "hito"), lista(D.hitosShinobi))}
 ${sec("Bestias", "Lo que lleva dentro un huésped (rama Vasija).", cuentaAcceso(D, "bestia"), lista(D.bestiasShinobi))}
+<h2>Despertar animal de Pacto · d100</h2>
+<p>Regla opcional para personajes con Talento Pacto 15/20 o superior. El botón del jugador realiza una única tirada de nacimiento, abre la rama Pacto, fija la especie de forma permanente y ejecuta la transposición inversa al santuario del maestro. Cada animal tiene un Modo Sabio propio y una enseñanza de firma. Los nombres y santuarios de esta tabla son creaciones de Nimerios; el DM desarrolla la personalidad y la escena del maestro.</p>
+${tabla(["d100","Animal de nacimiento","Hábitat de resonancia","Santuario / maestro","Modo Sabio","Enseñanza característica"], lista(D.pactosAnimales).map(a => [esc(`${a.desde}–${a.hasta}`), `<strong>${esc(a.nombre)}</strong>`, esc(a.habitat), esc(a.santuario), esc(a.modo), esc(a.arte)]))}
+<h2>Progresión del vínculo · fuera del Modo Sabio</h2>
+<p>El compañero mejora automáticamente con el nivel de quien lo invoca. Los adiestramientos se aprenden con Trazos y se suman una sola vez. El compañero comparte la iniciativa y dispone de una sola acción por ronda; no obtiene un turno, reacción ni multiataque propio.</p>
+${tabla(["Nivel del invocador","Etapa del vínculo","Daño base del ataque de compañero"], [
+ ["1–4","Confianza","1d6 + competencia"],
+ ["5–8","Coordinación","1d8 + competencia"],
+ ["9–12","Resonancia","1d10 + competencia"],
+ ["13–16","Armonía","2d6 + competencia"],
+ ["17–20","Pacto pleno","2d8 + competencia"]
+])}
+<h2>Enseñanzas comunes · cualquier bestia</h2>
+<p>No requieren activar un Modo Sabio. Todas exigen el vínculo animal de nacimiento. Cada adiestramiento puede aprenderse una vez y mejora el perfil del compañero.</p>
+${tabla(["Técnica aprendible","Efecto"], lista(D.tecnicas).filter(t => ["pacto-comunion-natural","pacto-llamada-natural","pacto-orden-coordinada","pacto-entrenamiento-vigor","pacto-entrenamiento-guardia","pacto-entrenamiento-instinto","pacto-entrenamiento-fuerza"].includes(t.id)).map(t => [`<strong>${esc(t.n)}</strong>`, esc(t.texto)]))}
+
 ${sec("Artefactos", "Reliquias excepcionales con técnicas propias. Las reliquias comunes están en el «Archivo de reliquias».", cuentaAcceso(D, "artefacto"), lista(D.artefactosShinobi))}
 <h2>Dotes que pide el DM <small>(${dotesDM.length})</small></h2>
 ${tabla(["Dote", "Trazos", "Pide", "Qué da"], dotesDM.map(d => [`<strong>${esc(d.nombre)}</strong>`, esc(d.trazos ?? 0), esc(requisitoDoteTexto(d, D)), esc(d.texto ?? "")]))}

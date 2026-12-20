@@ -37,6 +37,7 @@ import { ESTADO_MANO_ROTA, ESTADO_IMPETU, consecuenciasDelChoque } from "./choqu
 import { ESTADOS_RUPTURA, DEFENSAS, defensaDe, ponerDefensa, bonoDefensa, defensaSugerida, configurarProveedorDotesActivas } from "./ruptura.js";
 import { DADOS_VERBE, dadoNivel, modoReserva, reservaBase, nivelesSinTirar } from "./verbe-reserva.js";
 import { RAMAS_TALENTO_IDS, normalizarTalentos, talentosDesdeResultados, talentoDesdeD20, ajustarPlanPorTalento, talentoDe, caracteristicaTecnicaCuerpo, NOMBRE_CARACTERISTICA_CUERPO } from "./verbe-talento.js";
+import { animalPorD100, TALENTO_MINIMO_DESPERTAR_PACTO, puedeDespertarPactoAnimal, progresionVinculoAnimal } from "./pacto-animals-core.js";
 import { ETAPAS, ETAPA_MAX, etapaDe, datosEtapa, permisoEtapa, DESCUBRIR, MODOS_NATURALEZA, MODOS_SEGUNDA, modoSegunda, modoNaturaleza, siguienteDescubrimiento, requisitoDescubrir, diasRestantes } from "./verbe-etapas.js";
 import { CAMPOS_TECNICA, CAMPOS_DOTE, leerCamposTecnica, leerCamposDote, diferencias, aplicarEdicionTecnica, catalogoConEdiciones } from "./verbe-ediciones.js";
 import { MEJORAS, opcionesCultivo, aplicarCultivoUtilidad } from "./verbe-training.js";
@@ -1739,6 +1740,119 @@ export async function guardar(actor, cambios, otrosCambios = {}) {
   return e;
 }
 
+/** Despertar voluntario de Pacto: el vínculo animal nace una sola vez y abre sus enseñanzas. */
+export function despertarPactoAnimal(actor) {
+  if (!editarActor(actor) || !despierto(actor)) return Promise.resolve(false);
+  if (!soyGM()) {
+    alDM({ accion: "capaVPactoAnimal", actorId: actor.id });
+    aviso("El despertar fue enviado al DM: el d100 y la transposición los resolverá el mundo.");
+    return Promise.resolve(true);
+  }
+  return serializarActor(actor, () => despertarPactoAnimalInterno(actor, game.user.id));
+}
+async function despertarPactoAnimalInterno(actor, solicitante = game.user.id) {
+  const e = estado(actor) ?? {};
+  const talento = talentoDe(e.talentos, "pacto");
+  if (!puedeDespertarPactoAnimal(talento, e.pactoAnimal)) return rechazar(`Necesitas Talento Pacto ${TALENTO_MINIMO_DESPERTAR_PACTO}/20 o superior y no tener un vínculo animal previo; actualmente tienes ${talento}/20.`, "warn");
+  if (e.pactoAnimal?.id || (e.tradiciones ?? []).some(id => D.tradicionesShinobi?.some(t => t.id === id && t.animal && t.id !== 'pacto-animal-general')))
+    return rechazar("Tu vínculo animal de nacimiento ya está determinado. No puedes volver a sortearlo ni cambiar de especie.", "warn");
+  const animales = D.pactosAnimales ?? [];
+  if (!animales.length) return rechazar("El catálogo de pactos animales todavía no está cargado. Actualiza el repertorio del Verbe.", "error");
+  const roll = await new Roll("1d100").evaluate();
+  const resultado = Math.max(1, Math.min(100, Math.trunc(Number(roll.total) || 0)));
+  let animal;
+  try { animal = animalPorD100(animales, resultado); }
+  catch (err) { console.error(`${MOD} | tabla de nacimiento animal`, err); return rechazar("La tabla de nacimiento animal tiene un hueco o un resultado duplicado. No se guardó el despertar.", "error"); }
+  const tradicion = D.tradicionesShinobi?.find(t => t.id === animal.tradicionId && t.animal);
+  if (!tradicion || !D.tecnicas.some(t => t.id === animal.modoTecnicaId) || !D.tecnicas.some(t => t.id === animal.tecnicaId))
+    return rechazar(`El vínculo ${animal.nombre} no tiene sus dos enseñanzas en el catálogo. No se guardó el despertar.`, "error");
+  const tradiciones = [...new Set([...(e.tradiciones ?? []), animal.tradicionId, 'pacto-animal-general'])];
+  const pactos = [...new Set([...(e.pactos ?? []), tradicion.pacto])];
+  const abiertas = [...new Set([...(e.abiertas ?? []), "pacto"])];
+  const pactoAnimal = {
+    id: animal.id, nombre: animal.nombre, d100: resultado,
+    santuario: animal.santuario, modo: animal.modo,
+    modoTecnicaId: animal.modoTecnicaId, tecnicaId: animal.tecnicaId, tradicionId: animal.tradicionId,
+    despertado: Date.now(), nacimiento: true
+  };
+  await guardar(actor, {
+    tradiciones, pactos, abiertas, pactoAnimal,
+    historial: hist(e, `Despertar de Pacto: d100 ${resultado} · ${animal.nombre}. La rama Pacto se abre y queda ligado a su maestro natural.`)
+  });
+  await roll.toMessage?.({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `✦ Transposición inversa · nacimiento del Pacto · ${escH(actor.name)}` });
+  aLaMesa(actor, "✦ La bestia que te reconoce", `<p>El d100 marca <b>${resultado}</b>: tu vínculo de nacimiento es <b>${escH(animal.nombre)}</b>.</p><p>La bestia te llama desde <b>${escH(animal.santuario)}</b>. La transposición inversa te conduce allí automáticamente.</p><p><b>Modo Sabio:</b> ${escH(animal.modo)}. <b>Primera enseñanza:</b> ${escH(animal.arte)}.</p><p>La rama <b>Pacto</b> queda abierta. Sus técnicas aparecen en Aprender; aún debes cumplir su rango, nivel y aprendizaje habitual. El vínculo es permanente y no se vuelve a sortear.</p>`, { soloDueno: true });
+  await asegurarRasgos(actor);
+  await refrescar(actor);
+  await transponerAlSantuarioPacto(actor, animal, solicitante);
+  return pactoAnimal;
+}
+const normalizarBusquedaPacto = s => String(s ?? "").normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+async function transponerAlSantuarioPacto(actor, animal, para) {
+  if (!soyGM()) return false;
+  try {
+    const nombreSantuario = normalizarBusquedaPacto(animal.santuario);
+    let destino = [...(game.scenes?.contents ?? game.scenes ?? [])].find(sc =>
+      sc.getFlag?.(MOD, "pactoSantuario") === animal.id ||
+      normalizarBusquedaPacto(sc.name) === nombreSantuario);
+    if (!destino) {
+      destino = await Scene.create({
+        name: animal.santuario, navigation: false, active: false,
+        width: 2400, height: 1800, padding: 0.1,
+        grid: { type: 1, size: 100, distance: 1, units: "m" },
+        background: { src: "" },
+        flags: { [MOD]: { pactoSantuario: animal.id } }
+      });
+    } else if (destino.getFlag?.(MOD, "pactoSantuario") !== animal.id) {
+      await destino.setFlag(MOD, "pactoSantuario", animal.id);
+    }
+    const activo = actor.getActiveTokens?.()?.[0] ?? null;
+    const fuente = activo?.document ?? activo;
+    const fuenteEscena = fuente?.parent ?? canvas?.scene ?? null;
+    const grid = Math.max(1, Number(destino.grid?.size) || 100);
+    const maestro = [...(destino.tokens?.contents ?? destino.tokens ?? [])].find(t => {
+      const f = t.getFlag?.(MOD, "maestroPactoAnimal") ?? t.flags?.[MOD]?.maestroPactoAnimal;
+      const nombre = normalizarBusquedaPacto(t.name ?? "");
+      return f === animal.id || nombre.includes(normalizarBusquedaPacto(animal.nombre)) ||
+        nombre.includes(`maestro ${normalizarBusquedaPacto(animal.nombre)}`);
+    });
+    const x = maestro ? maestro.x + grid * 2 : Math.round((Number(destino.width) || 2400) / 2 / grid) * grid;
+    const y = maestro ? maestro.y : Math.round((Number(destino.height) || 1800) / 2 / grid) * grid;
+    if (fuente && fuenteEscena?.id === destino.id) {
+      await fuente.update({ x, y });
+    } else {
+      let base;
+      if (fuente?.toObject) base = fuente.toObject();
+      else base = (await actor.getTokenDocument({ hidden: false })).toObject();
+      delete base._id; delete base.id;
+      base.x = x; base.y = y; base.hidden = false; base.actorId = actor.id;
+      base.flags ??= {}; base.flags[MOD] ??= {};
+      base.flags[MOD].pactoAnimalLlegada = animal.id;
+      await destino.createEmbeddedDocuments("Token", [base]);
+      if (fuente && fuenteEscena?.id !== destino.id) await fuente.delete();
+    }
+    game.socket.emit(`module.${MOD}`, { pactoAnimalResultado: true, para, sceneId: destino.id, animal: animal.nombre, santuario: animal.santuario });
+    if (para === game.user.id) await destino.view();
+    return true;
+  } catch (err) {
+    console.error(`${MOD} | transposición inversa de Pacto`, err);
+    aLaMesa(actor, "La llamada encuentra resistencia", `<p>El vínculo con ${escH(animal.nombre)} ya quedó registrado, pero Foundry no pudo mover tu token automáticamente. El destino narrativo es ${escH(animal.santuario)}; el DM debe revisar la escena y el token.</p>`, { soloDueno: true });
+    return false;
+  }
+}
+
+
+/** Perfil dinámico: cada subida de nivel fortalece a la bestia sin exigir Modo Sabio. */
+export function perfilVinculoPacto(actor) {
+  const e=estado(actor)??{};
+  if(!e.pactoAnimal?.id)return null;
+  const entrenamientos=[
+    'pacto-entrenamiento-vigor','pacto-entrenamiento-guardia',
+    'pacto-entrenamiento-instinto','pacto-entrenamiento-fuerza'
+  ].filter(id=>conoce(actor,id));
+  return progresionVinculoAnimal(nivelDe(actor),entrenamientos);
+}
+
+
 export function ofertasActor(actor){
   if(!actor||!editarActor(actor)||!D)return [];
   const e=estado(actor)??{};
@@ -2729,8 +2843,8 @@ async function manejarInterno(d, { interno = false } = {}) {
     const actor = d.actorId ? game.actors.get(d.actorId) : null;
     const remitente = game.users.get?.(d.de) ?? game.users.find(u => u.id === d.de);
     const propio = remitente && actor?.testUserPermission(remitente, "OWNER");
-    if (!interno && !["capaVPedir", "capaVMetal", "capaVClones", "capaVDisipar", "capaVAccionClon"].includes(d.accion)) return;
-    if (!interno && ["capaVPedir", "capaVAccionClon"].includes(d.accion) && !propio) return;
+    if (!interno && !["capaVPedir", "capaVMetal", "capaVClones", "capaVDisipar", "capaVAccionClon", "capaVPactoAnimal"].includes(d.accion)) return;
+    if (!interno && ["capaVPedir", "capaVAccionClon", "capaVPactoAnimal"].includes(d.accion) && !propio) return;
     const api = game.modules.get(MOD)?.api;
     if (d.accion === "capaVBarrera" && actor) {
       if (!herenciaDe(actor)?.barrera || Number(estado(actor)?.valor) >= 0) return;
@@ -2754,6 +2868,9 @@ async function manejarInterno(d, { interno = false } = {}) {
       const r = consumirAccionCompartidaClon(actual, tipo, String(d.cuerpo ?? "").slice(0, 100));
       if (r.ok) await guardar(actor, { accionesClon: r.estado,
         historial: hist(estado(actor), "El grupo de clones gasta " + (tipo === "accion" ? "Acción" : tipo === "adicional" ? "Acción adicional" : "Reacción") + " en " + String(d.cuerpo ?? "un cuerpo").slice(0, 100)) });
+    } else if (d.accion === "capaVPactoAnimal" && actor) {
+      if (!interno && !propio) return;
+      await serializarActor(actor, () => despertarPactoAnimalInterno(actor, d.de));
     } else if (d.accion === "capaVClones" || d.accion === "capaVDisipar") {
       // El que pide debe ser dueño del creador (o del clon que disipa).
       let doc = null; try { doc = fromUuidSync(String(d.actorUuid ?? "")); } catch { doc = null; }
@@ -4761,6 +4878,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
       almacenar() { correr(this,almacenarVerbe(this.actor,Number(valorDe(this,"depositarVerbe")))); },
       cerrarReplicas() { const ef=efectoV(this.actor,"replicas");if(ef)correr(this,ef.delete()); },
       shinobiDM(ev,t) { correr(this,concederShinobi(this.actor,t.dataset.campo,valorDe(this,t.dataset.de),valorDe(this,"shinobiVinculo"))); },
+      despertarPactoAnimal() { confirmar("Despertar voluntario del Pacto", "<p>Con Talento Pacto 15/20 o superior puedes invocar tu vínculo de nacimiento. Se tira un único d100: la especie obtenida será permanente, abrirá Pacto y ejecutará la transposición inversa a su santuario. No podrás repetir el sorteo.</p><p>El despertar es opcional. ¿Quieres hacerlo ahora?</p>").then(ok => ok && correr(this, despertarPactoAnimal(this.actor))); },
       artefactoDM() { correr(this,concederArtefacto(this.actor,valorDe(this,"shinobiArtefacto"))); },
       transferirDM() { correr(this,transferirVerbe(this.actor,game.actors.get(valorDe(this,"shinobiDestino")),Number(valorDe(this,"shinobiCantidad")))); },
       aprender(ev, t) {
@@ -5303,6 +5421,18 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
         : ({ pulso: "Se abre con la dote Control fino del Verbe (Mejorar → Dotes).", mirada: "Se abre si despierta un ojo, en la historia.",
           pacto: "Se abre con un pacto que se gana en la historia.", sangre: "Se abre con una herencia de sangre. No tienes manera de saber si la tienes; si es así, la historia lo dirá." }[r.id]
           ?? (e.entrenosDote?.[`rama:${r.id}`] ? "Estás entrenando para abrirla: sigue en «Entrenando»." : `Se abre entrenando (${planApertura.exitos} días buenos, CD ${planApertura.cd}), con una dote o con un maestro. <button type="button" data-action="abrirRama" data-rama="${r.id}" ${trazos(a).libres < PLAN_RAMA.trazos ? "disabled" : ""}>Abrir · ${PLAN_RAMA.trazos} Trazos</button>`));
+      const animalId = r.id === "pacto" ? (e.pactoAnimal?.id ?? (e.tradiciones ?? []).map(id=>D.pactosAnimales?.find(x=>x.tradicionId===id)?.id).find(Boolean)) : null;
+      const animalVinculado = animalId ? D.pactosAnimales?.find(x => x.id === animalId) : null;
+      const perfilAnimal = animalVinculado ? perfilVinculoPacto(a) : null;
+      const bloqueDespertarAnimal = r.id !== "pacto" ? "" : animalVinculado
+        ? `<div class="ev-pacto-animal"><b>Tu compañero de nacimiento:</b> ${escH(animalVinculado.nombre)} · d100 ${e.pactoAnimal?.d100 ?? "vínculo ya concedido"}<br><span class="ecos-nota">Santuario: ${escH(animalVinculado.santuario)} · Modo Sabio: ${escH(animalVinculado.modo)}.</span>
+          <p><b>Vínculo ${perfilAnimal.hito}/5 · ${escH(perfilAnimal.nombre)}</b> — nivel del invocador ${perfilAnimal.nivel}/20.</p>
+          <p><b>Perfil de compañero:</b> ${perfilAnimal.pg} PG · CA ${perfilAnimal.ca} · ataque +${perfilAnimal.ataque} · daño ${escH(perfilAnimal.dano)} · salvaciones +${perfilAnimal.salvaciones} · CD ${perfilAnimal.cd}.</p>
+          <p class="ecos-nota">Una acción de compañero por ronda en tu iniciativa. ${perfilAnimal.entrenamiento.vigor?"Vigor":""}${perfilAnimal.entrenamiento.guardia?" · Guardia":""}${perfilAnimal.entrenamiento.instinto?" · Instinto":""}${perfilAnimal.entrenamiento.fuerza?" · Fuerza":""}${Object.values(perfilAnimal.entrenamiento).some(Boolean)?" entrenados.":"Sin adiestramientos comprados todavía."}</p>
+          <p class="ecos-nota">Su progreso aumenta automáticamente al subir de nivel. Las técnicas «Comunión natural», «Llamada del compañero», «Orden coordinada» y «Adiestramiento» son comunes a todas las especies y no requieren Modo Sabio.</p></div>`
+        : talento >= 15
+          ? `<div class="ev-pacto-animal"><p><b>Despertar animal opcional disponible.</b> Tu Talento Pacto es ${talento}/20. Un d100 elegirá una especie de nacimiento; el vínculo será permanente y la transposición inversa te llevará automáticamente a su santuario.</p><button type="button" data-action="despertarPactoAnimal"><i class="fa-solid fa-paw"></i> Despertar mi Pacto natural · d100</button></div>`
+          : `<p class="ecos-nota">El despertar de nacimiento puede elegirse voluntariamente con Talento Pacto 15/20 o superior (actual: ${talento}/20).</p>`;
       const rec = (c !== null && !principal) ? recargoRama(ordenRama(a, r.id)) : 0;
       const extra = rec ? ` (incluye ${rec} de más por ser tu ${ordenRama(a, r.id) >= 4 ? "quinta" : "tercera"} rama o más)` : "";
       const ahora = abierta
@@ -5316,7 +5446,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
           : (abierta ? `<span class="ecos-nota">Es el rango más alto.</span>` : "");
       return `<section class="ecos-verbe-rama ${abierta ? "" : "cerrada"}">
         <header><b>${r.nombre}</b>${principal ? " <span class='ecos-verbe-pill'>principal</span>" : ""}${e.segunda === r.id ? " <span class='ecos-verbe-pill'>segunda</span>" : ""}
-          <span>Talento <b>${talento}/20</b> · ${ahora}</span>${boton}</header><p class="ecos-nota">${abierta?"El rango abre un límite de aprendizaje; no enseña automáticamente las técnicas. Desde grado 6 también necesitas las dotes de senda indicadas en cada ficha.":""}</p>
+          <span>Talento <b>${talento}/20</b> · ${ahora}</span>${boton}</header>${bloqueDespertarAnimal}<p class="ecos-nota">${abierta?"El rango abre un límite de aprendizaje; no enseña automáticamente las técnicas. Desde grado 6 también necesitas las dotes de senda indicadas en cada ficha.":""}</p>
         <p class="ecos-nota">${abierta || r.id !== "sangre" ? escH(leadDe(r)) : ""} ${abierta ? "" : `<b>${cerradaPor}</b>`}</p>${vePropia && !["sangre", "mirada"].includes(r.id) ? `<p><button type="button" data-action="vistazo" data-rama="${r.id}" data-tooltip="Mira todas las técnicas de la rama, también las de grados que todavía no alcanzas (sin las de familia ni de linaje)"><i class="fa-solid fa-binoculars"></i> Echa un vistazo a niveles superiores</button></p>` : ""}${dones ? `<details class="ev-dones"><summary>Qué dones gano en esta rama</summary><ul class="ecos-verbe-dones">${dones}</ul></details>` : ""}</section>`;
     }).join("");
     const af = [...natsDe(a)].map(n => {
@@ -6669,12 +6799,20 @@ Hooks.once("ready", async () => {
     return console.error(`${MOD} | capa V: no pude leer sus datos`, err);
   }
   const api = (game.modules.get(MOD).api ??= {});
-  api.verbe = { turnoVerbe, ofertasActor, corregirGastoSimple, gastarMoneda, usarDote, reorientarCultivo, concederShinobi, concederArtefacto, almacenarVerbe, transferirVerbe, editorCatalogo: abrirEditorCatalogo, publicarTecnicaUniversal, despertar: a => dialogoDespertar(a), abrir: a => abrirPanel(a), usoRapido, despierto, estado, maxVerbe, trazos, refrescar, aprender, dotesActivas,
+  api.verbe = { turnoVerbe, ofertasActor, despertarPactoAnimal, perfilVinculoPacto, progresionVinculoAnimal, corregirGastoSimple, gastarMoneda, usarDote, reorientarCultivo, concederShinobi, concederArtefacto, almacenarVerbe, transferirVerbe, editorCatalogo: abrirEditorCatalogo, publicarTecnicaUniversal, despertar: a => dialogoDespertar(a), abrir: a => abrirPanel(a), usoRapido, despierto, estado, maxVerbe, trazos, refrescar, aprender, dotesActivas,
     tecnica: id => tecnicaPorId(id), datos: () => D, aprobar, despertarOjo, costoUso, requisitos, choque: dialogoChoque, olvidar,
     deshacer, rehacer, ajustar, darTrazos, recuperar: recuperarVerbe, devolverVerbe, disiparClon, canalizar, liberarCanalizada, interrumpirCanal, rangoDe, tieneDote, lecturaDe, leerObjetivos, variarReservaNpc, asegurarTiradasVerbe, cambiarModoReserva, sangreDe, conflictoSangre, activarFamilia, cambiarEtapa, estadoDescubrimiento, pedirDescubrimiento, pruebaEntreno, terminarEntrenoYa, guia: abrirGuia, asegurarGuia, asegurarCompendios, modo: () => MODO, ajusteClima, gradoCriatura, extraContraFuerte,
     marcarMetal: (documento, metal = true) => game.user.isGM && ["Item", "Actor"].includes(documento?.documentName)
       ? documento.setFlag(MOD, "metal", !!metal) : false };
-  game.socket.on(`module.${MOD}`, d => { if (d?.capaV && !socketDefensa(d)) manejar(d); });
+  game.socket.on(`module.${MOD}`, d => {
+    if (d?.pactoAnimalResultado && d.para === game.user.id) {
+      const escena = game.scenes?.get?.(d.sceneId);
+      if (escena) Promise.resolve(escena.view()).catch(err => console.warn(`${MOD} | vista del santuario`, err));
+      ui.notifications?.info?.(`Transposición inversa: ${d.animal} · ${d.santuario}`);
+      return;
+    }
+    if (d?.capaV && !socketDefensa(d)) manejar(d);
+  });
   if (soyGM()) asegurarNotaPanteon(D).catch(err=>console.error(`${MOD} | panteón DM`,err));
   if (soyGM()) asegurarDiarioFamilias().catch(err => console.error(`${MOD} | familias`, err));
   asegurarGuia().catch(err => console.error(`${MOD} | capa V: guía`, err));
@@ -6789,6 +6927,9 @@ Hooks.on("updateActor", (actor, cambios, opciones) => {
   if (soyGM() && modoReserva(estado(actor)) === "dados" && (foundry.utils.hasProperty(cambios, sistema.RUTAS.nivel) || foundry.utils.hasProperty(cambios, `flags.${MOD}.${F}.nivel`)))
     asegurarTiradasVerbe(actor).catch(err => console.error(`${MOD} | reserva por dados`, err));
   if (consumoPendiente(actor)?.nonce === estado(actor)?.ultimoUso) consumosPendientes.delete(claveActor(actor));
+  if (estado(actor)?.pactoAnimal?.id &&
+      (foundry.utils.hasProperty(cambios, sistema.RUTAS.nivel) || foundry.utils.hasProperty(cambios, `flags.${MOD}.${F}.nivel`)))
+    refrescarPanel(actor.id);
   if (soyGM() && Number(foundry.utils.getProperty(cambios, `flags.${MOD}.${F}.valor`)) < 0 && herenciaDe(actor)?.barrera) {
     manejar({ accion: "capaVBarrera", actorId: actor.id }, { interno: true });
   }
@@ -6802,6 +6943,7 @@ Hooks.on("updateItem", (item, cambios) => {
   sincronizarUsosItemClon(item, cambios).catch(err => console.error(`${MOD} | usos de clones`, err));
   if (!activo() || item.type !== "class" || !foundry.utils.hasProperty(cambios, "system.levels")) return;
   const actor = item.actor;
+  if (estado(actor)?.pactoAnimal?.id) refrescarPanel(actor.id);
   if (!despierto(actor) || !actor.isOwner) return;
   // Lo rearma un solo cliente: el jugador dueño si está conectado; si no, el DM.
   const jugador = game.users.find(u => u.active && !u.isGM && actor.testUserPermission(u, "OWNER"));

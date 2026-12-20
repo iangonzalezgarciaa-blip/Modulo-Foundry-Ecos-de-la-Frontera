@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readCatalog } from "../tools/catalog.mjs";
 import { TECNICAS_CLAN } from "../tools/shinobi/clanes.mjs";
+import { TECNICAS_PACTO_ANIMAL } from "../tools/shinobi/pacto-animals.mjs";
 
 import { clasificarTecnica } from "../tools/scene-use-rules.mjs";
 
@@ -52,7 +53,7 @@ test("el catálogo tiene técnicas activas de grado 0–1 en las trece ramas", (
   const ramas = new Set(activas.map(t => t.rama));
   assert.equal(ramas.size, 13);
   const bajas = D.kekkeiNaruto.tecnicasGradoBajo;
-  assert.equal(activas.length, 214 + bajas + TECNICAS_CLAN.filter(t=>t.g<=1).length + D.tecnicas.filter(t=>t.umbralTactica && Number(t.g)<=1).length);
+  assert.equal(activas.length, 214 + bajas + TECNICAS_CLAN.filter(t=>t.g<=1).length + TECNICAS_PACTO_ANIMAL.filter(t=>t.g<=1).length + D.tecnicas.filter(t=>t.umbralTactica && Number(t.g)<=1).length);
   const mano = activas.find(t => t.id === "forma-mano");
   assert.ok(mano, "Mano de Verbe debe estar presente");
   const clasificacion = clasificarTecnica(mano);
