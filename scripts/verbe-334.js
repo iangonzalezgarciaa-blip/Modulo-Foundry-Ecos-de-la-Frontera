@@ -27,6 +27,39 @@ export function textoForzarse({ nombre, valor, despues, limite, grado, agotamien
     recuperar: `Mientras estés en negativo, cada punto que recuperas paga solo la mitad de la deuda. Descansa en un Santuario${recDia ? ` (un Descanso Largo te devuelve unos ${recDia})` : ""}; las Monedas Antiguas ayudan. Hasta volver a 0 estás al límite: otro golpe de Verbe puede tumbarte.`
   };
 }
+/** Distancia máxima del escape: 10 ft y 5 más por grado sobre el primero. */
+export const piesEscape = grado => 10 + 5 * Math.max(0, (Number(grado) || 1) - 1);
+/** Prueba de quienes te buscan: las ramas de engaño/sello se oponen con Arcanos; el resto con Percepción. */
+export const pruebaEscape = rama => (["velo", "sello", "umbral", "mirada", "pacto", "sangre"].includes(rama) ? "arc" : "prc");
+/** Identifica actividades D&D que usan manos; las técnicas del Verbe no pasan por este bloqueo. */
+export function usaManos(act) {
+  const it=act?.item;
+  if(!it||metaDe(it))return false;
+  if(["weapon","consumable","tool","equipment","loot"].includes(it.type))return true;
+  if(it.type==="spell")return !!(it.system?.properties?.has?.("somatic")||it.system?.properties?.includes?.("somatic")||it.system?.components?.somatic);
+  return act?.type==="attack";
+}
+/** Selector genérico de casilla para movimientos de escape y otras técnicas; no se usa en Sustitución. */
+export function elegirCasilla(token,maxPies,titulo="Elige a dónde vas") {
+  return new Promise(resolve=>{
+    if(!canvas?.ready||!token)return resolve(null);
+    const grid=canvas.grid.size,porPie=grid/(canvas.scene?.grid?.distance||5);
+    ui.notifications.info(`${titulo}: haz clic en la casilla (hasta ${maxPies} ft). Escape cancela.`);
+    const fin=r=>{canvas.stage.off("pointerdown",clic);window.removeEventListener("keydown",tecla);resolve(r);};
+    const tecla=ev=>{if(ev.key==="Escape")fin(null);};
+    const clic=ev=>{
+      const p=ev.getLocalPosition?.(canvas.stage)??ev.data?.getLocalPosition?.(canvas.stage);
+      if(!p)return;
+      const top=canvas.grid.getTopLeftPoint?.(p)??{x:Math.floor(p.x/grid)*grid,y:Math.floor(p.y/grid)*grid};
+      const dx=Math.abs(top.x-token.document.x),dy=Math.abs(top.y-token.document.y);
+      const pies=Math.round(Math.max(dx,dy)/porPie);
+      if(pies>maxPies)return ui.notifications.warn(`Esa casilla está a ${pies} ft: el máximo es ${maxPies} ft.`);
+      fin(top);
+    };
+    canvas.stage.on("pointerdown",clic);window.addEventListener("keydown",tecla);
+  });
+}
+
 /** Aplica un destino ya elegido; revalida token y distancia antes de mover. */
 export async function moverLibreA(actor, destino, maxPies, motivo) {
   const token = actor?.getActiveTokens?.().find(t => t.id === destino?.tokenId);
