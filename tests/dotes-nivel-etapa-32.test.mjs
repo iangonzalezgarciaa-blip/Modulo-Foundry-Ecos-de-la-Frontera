@@ -53,7 +53,7 @@ test("Charlatán arcano exige Engaño competente y no altera el funcionamiento d
   assert.equal(evaluarDote(feat, { cat: "skill", nivel: 2 }, contextoDe(actorBase({ deception: 1 }))).ok, true);
   assert.equal(evaluarDote(feat, { cat: "skill", nivel: 2 }, contextoDe(actorBase())).ok, false);
   assert.match(feat.descripcion, /Perspicacia.*pasiva/i);
-  assert.match(feat.descripcion, /no te concede capacidad para lanzar/i);
+  assert.match(feat.descripcion, /Tampoco te concede capacidad para lanzar/i);
   assert.match(feat.descripcion, /no modifica los componentes/i);
 });
 
