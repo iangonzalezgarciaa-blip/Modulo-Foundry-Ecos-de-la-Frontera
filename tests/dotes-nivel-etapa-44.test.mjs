@@ -51,7 +51,7 @@ test("la segunda prueba no revela datos que los indicios no permitan sostener", 
   assert.match(feat.descripcion, /especie o identidad exacta/i);
   assert.match(feat.descripcion, /posición actual/i);
   assert.match(feat.descripcion, /ni si siguen en la zona/i);
-  assert.match(feat.descripcion, /señales no sustenten/i);
+  assert.match(feat.descripcion, /información debe limitarse a lo que permitan los indicios observables/i);
 });
 
 test("Survey Wildlife queda cubierto sin ocultar dotes PF2e vecinas", () => {

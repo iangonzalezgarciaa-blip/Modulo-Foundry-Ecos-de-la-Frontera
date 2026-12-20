@@ -304,7 +304,7 @@ test("Rastros del entorno es una dote D&D original, acotada y sin revelar posici
   assert.ok(feat.regla.noRevela.includes("posición actual"));
   assert.ok(feat.regla.noRevela.includes("número de criaturas"));
   assert.match(feat.descripcion, /no revela automáticamente el número/i);
-  assert.match(feat.descripcion, /no confirma que sigan en la zona/i);
+  assert.match(feat.descripcion, /ni si siguen en la zona/i);
   assert.match(feat.descripcion, /una vez la misma área durante 24 horas/i);
   assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
   assert.equal(feat.item.system.description.value, feat.descripcion);
