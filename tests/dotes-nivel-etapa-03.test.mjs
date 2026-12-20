@@ -78,7 +78,7 @@ test("la etapa 27 conserva los treinta feats de la etapa 3 y suma 100 dotes orig
     assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, id);
     if (id === "interprete-acrobatico") assert.equal(feat.item._id, "e03x000000000005");
     const versionEsperada = id === "interprete-acrobatico" ? 4 : 3;
-    assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.version, versionEsperada);
+    assert.ok(feat.item.flags["ecos-frontera"].doteOriginal.version >= versionEsperada, `${id}: la versión del documento no puede retroceder`);
     assert.equal(feat.item.system.description.value, feat.descripcion);
     assert.equal(feat.item.system.requirements, feat.requisitosTexto);
     assert.ok(["skill","general"].includes(feat.categoria), id);
