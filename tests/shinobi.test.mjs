@@ -21,12 +21,12 @@ async function usar(a,id,extra={}){
 test('las transformaciones de clan habilitan las técnicas que exigen su modo activo',async()=>{
   const rangos=Object.fromEntries(D.ramas.map(r=>[r.id,11]));
   const casos=[
-    {nombre:'Inuzuka',tradicion:'colmillo',hitosShinobi:['sotoro-inuzuka'],activar:'cuerpo-clan-inuzuka-sotoro',continuar:'cuerpo-clan-inuzuka-colmillo-lobo',modo:'inuzuka-forma'},
+    {nombre:'Inuzuka',tradicion:'colmillo',ninken:{id:'inuzuka',nombre:'Ninken de prueba'},hitosShinobi:['sotoro-inuzuka'],activar:'cuerpo-clan-inuzuka-sotoro',continuar:'cuerpo-clan-inuzuka-colmillo-lobo',modo:'inuzuka-forma'},
     {nombre:'Onikuma',tradicion:'onikuma-posesion',activar:'pacto-clan-onikuma-posesion',continuar:'pacto-clan-onikuma-desborde',modo:'onikuma-posesion'},
     {nombre:'Tenrō',tradicion:'tenro-manada',activar:'cuerpo-clan-tenro-piel-loba',continuar:'cuerpo-clan-tenro-mordida',modo:'tenro-piel'}
   ];
   for(const c of casos){
-    const a=actor({rangos,tradiciones:[c.tradicion],hitosShinobi:c.hitosShinobi??[]});
+    const a=actor({rangos,tradiciones:[c.tradicion],ninken:c.ninken,hitosShinobi:c.hitosShinobi??[]});
     assert.ok(await usar(a,c.activar),`No se pudo activar la forma de ${c.nombre}.`);
     assert.ok(a.effects.some(e=>e.getFlag('ecos-frontera','verbe')?.modo===c.modo),`La forma de ${c.nombre} no registró su modo activo.`);
     assert.ok(await usar(a,c.continuar),`El modo activo de ${c.nombre} no habilitó su técnica derivada.`);
