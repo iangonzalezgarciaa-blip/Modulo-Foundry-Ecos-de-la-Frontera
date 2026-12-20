@@ -14,6 +14,8 @@ test('las 778 técnicas anteriores conservan sus reglas estructuradas e identifi
  Object.assign(corregidas,correccionesRecientes,correccionesHiden);
  // 3.30 (pedido del autor): las que hacen daño pierden un 30 % de dados y dejan una ruptura; se registran con su motivo.
  Object.assign(corregidas,Object.fromEntries(D.tecnicas.filter(t=>t.rupturaAuto&&!corregidas[t.id]).map(t=>[t.id,[`3.30: re-nivelado táctico (dados ×0,7 y ${t.rupturaAuto.tipo})`]])));
+ // Rediseño autorizado: Sustitución cambia de Forma a Velo y deja de requerir objetos señuelo.
+ corregidas['forma-sustitucion']=['2026-12: rediseño funcional autorizado; técnica de Velo con copia ilusoria y evasión por margen.'];
  // 3.32: las que reciben un efecto propio (se pone en quien la usa) también quedan registradas.
  Object.assign(corregidas,Object.fromEntries(D.tecnicas.filter(t=>!corregidas[t.id]&&t.item.effects?.some(e=>e.flags?.['ecos-frontera']?.verbe?.propio)).map(t=>[t.id,['3.32: efecto propio automático']])));
  // 3.39 (regla del autor): los trucos de daño de grado 0 cuestan 1 Verbe en el catálogo.
