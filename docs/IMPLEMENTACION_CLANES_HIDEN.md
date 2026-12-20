@@ -137,6 +137,7 @@ Los siguientes nombres de consulta pertenecen a Nimerios. Las referencias a los 
 - **Pulso de la Espiral:** técnica de autocuración de 2d8 PG propios, una vez por Descanso Largo. Requiere nivel 11 y el hito individual `vitalidad-uzumaki-despertar`; no cura a terceros, no resucita ni restaura Verbe.
 - **Cadenas de la Espiral:** manifestación excepcional. Requiere la tradición Hiden `uzumaki-fuinjutsu`, la herencia Vitalidad de la Espiral y el hito DM `cadenas-uzumaki-despertar`. La Prisión Adamantina conserva el mismo hito y es solo DM.
 - La mordida curativa de Karin no se generaliza a todos los Uzumaki. Las fórmulas de sellado comunes siguen siendo enseñanzas Hiden independientes de la autocuración.
+- El ID histórico `sello-cadenas-adamantinas` se conserva por compatibilidad. Su aprendizaje nuevo exige `cadenas-uzumaki-despertar`; el requisito se comprueba al aprender y no bloquea una técnica que ya estuviera comprada en una ficha.
 
 ## No se convierten en un árbol de clan
 

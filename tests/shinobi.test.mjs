@@ -347,11 +347,13 @@ test('Vitalidad de la Espiral separa herencia complementaria, Hiden, Pulso y Cad
 
   const pulso=tec('sangre-uzumaki-pulso-vital');
   const cadenas=tec('sello-clan-uzumaki-cadenas');
+  const historica=tec('sello-cadenas-adamantinas');
   const prision=tec('sello-clan-uzumaki-cadenas-sello');
   const marca=tec('sello-clan-uzumaki-marca');
   assert.ok(pulso&&cadenas&&prision&&marca);
   const pulsoMeta=pulso.item.flags['ecos-frontera'].verbe;
   const cadenaMeta=cadenas.item.flags['ecos-frontera'].verbe;
+  const historicaMeta=historica.item.flags['ecos-frontera'].verbe;
   const prisionMeta=prision.item.flags['ecos-frontera'].verbe;
 
   assert.equal(accesoShinobi(pulsoMeta,{estado:{hitosShinobi:[]},herencia:'Vitalidad de la Espiral'}).ok,false);
@@ -368,6 +370,17 @@ test('Vitalidad de la Espiral separa herencia complementaria, Hiden, Pulso y Cad
   assert.equal(accesoShinobi(prisionMeta,conHito).ok,true);
   assert.equal(accesoShinobi(marca,{estado:{tradiciones:['uzumaki-fuinjutsu']}}).ok,true,
     'las fórmulas comunes no piden despertar de Cadenas');
+
+  assert.equal(historica.id,'sello-cadenas-adamantinas','se conserva el ID histórico');
+  assert.equal(historicaMeta.acceso.tradicion,'uzumaki-fuinjutsu');
+  assert.equal(historicaMeta.acceso.hitoAprendizaje,'cadenas-uzumaki-despertar');
+  const legadoSinHito={estado:{tradiciones:['uzumaki-fuinjutsu'],hitosShinobi:[],fuerza:'ninguna'},herencia:'Reserva desbordada'};
+  const legadoConHito={estado:{tradiciones:['uzumaki-fuinjutsu'],hitosShinobi:['cadenas-uzumaki-despertar'],fuerza:'ninguna'},herencia:'Reserva desbordada'};
+  assert.equal(accesoShinobi(historicaMeta,legadoSinHito).ok,false,
+    'el ID histórico exige el hito para aprenderlo de nuevo');
+  assert.equal(accesoShinobi(historicaMeta,legadoConHito).ok,true);
+  assert.equal(accesoShinobi(historicaMeta,legadoSinHito,true).ok,true,
+    'una técnica histórica ya adquirida sigue siendo utilizable sin revocar la compra');
 
   const actividad=Object.values(pulso.item.system.activities)[0];
   assert.equal(actividad.type,'heal');
