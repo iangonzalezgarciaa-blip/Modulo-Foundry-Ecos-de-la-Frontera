@@ -32,7 +32,7 @@ La presencia de una actividad de Foundry no significa que toda la ficción de la
 
 Estas fichas no deben presentarse todas como nombres canónicos:
 
-- **Sustitución** está vinculada en el catálogo a *Kawarimi no Jutsu*. La idea de intercambiar el lugar con un objeto está inspirada en la técnica de reemplazo; los límites de 3 m, los costes de Verbe y las excepciones son reglas propias de la campaña.
+- **Sustitución** está vinculada en el catálogo a *Kawarimi no Jutsu*. Conserva la idea de reemplazo instantáneo, pero esta adaptación de la campaña usa una copia ilusoria y una evasión de una casilla adyacente, no un intercambio físico con un objeto. Los límites de margen, los costes de Verbe y las excepciones son reglas propias de la campaña.
 - **Réplica** está vinculada a *Bunshin no Jutsu*. La copia ilusoria y no física encaja con la técnica básica de clon, pero la probabilidad de desviar ataques (1d20, resultado 11+) y su CA son una adaptación mecánica de la campaña.
 - **Transformación** está vinculada a *Henge no Jutsu*. Es una transformación de apariencia; la prueba de Investigación, el alcance de tamaño y su duración son reglas de esta campaña.
 - **Andar por muros** está vinculado a *Kinobori no Waza*. La ficha también permite caminar sobre agua, capacidad que en Naruto se enseña mediante otra práctica de control de chakra (*Suimen Hokō*). Por tanto, esta ficha combina ambas ideas en una técnica propia.
