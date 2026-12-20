@@ -128,7 +128,7 @@ test('el flujo nativo espera Sustitución antes de continuar y no vuelve a pregu
  await V._prueba.choqueNativo(activity,{}, {message:null});
  assert.equal(prompts,1,'la pregunta de Sustitución ocurre una vez antes de continuar');
  assert.equal(doc.x,destino.x);assert.equal(doc.y,destino.y);
- assert.ok(V.estado(defensor).reaccionUsada===false,'fuera de combate no se agota reacción por ronda');
+ assert.ok(!V.estado(defensor).reaccionUsada,'fuera de combate no se agota reacción por ronda');
 });
 test('Sustitución migra a Velo y mantiene el ID para fichas heredadas',()=>{
  const datos=JSON.parse(JSON.stringify(D));V._prueba.aplicarExcepcionesCatalogo(datos);
