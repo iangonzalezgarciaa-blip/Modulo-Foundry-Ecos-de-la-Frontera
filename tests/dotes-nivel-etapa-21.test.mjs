@@ -32,9 +32,9 @@ test("Artista virtuoso se puede elegir en cualquier hito y exige Interpretación
 });
 
 test("Artista virtuoso conserva elección, frecuencia y límites D&D en el Item Foundry", () => {
-  assert.equal(catalog.version, 24);
-  assert.equal(catalog.etapa, 24);
-  assert.equal(catalog.dotes.length, 88);
+  assert.equal(catalog.version, 26);
+  assert.equal(catalog.etapa, 26);
+  assert.equal(catalog.dotes.length, 98);
   assert.equal(feat.categoria, "skill");
   assert.equal(feat.nivel, 1);
   assert.deepEqual(feat.req.pericias, [{ skill: "prf", rango: 1 }]);
