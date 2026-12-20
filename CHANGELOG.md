@@ -1,3 +1,6 @@
+## 3.92.114 — 2026-12-20
+
+- Actualización automática de Ecos desde main (a9241c3): feat(dotes): completar etapa 46 de Pronóstico de intemperie. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.113 — 2026-12-20
 
 - Actualización automática de Ecos desde main (89728c0): feat(dotes): integrar etapas 38-45. Consulta los commits incluidos para el detalle de los cambios.
