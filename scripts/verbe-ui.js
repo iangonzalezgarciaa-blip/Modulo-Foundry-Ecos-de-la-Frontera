@@ -23,7 +23,7 @@ export const ROLES_RAMA = {
   quietud: ["leaf", "Calma y entorno", "Coordina tu energía con el lugar y mantiene el equilibrio."],
   rastro: ["compass", "Exploración y sentidos", "Encuentra señales y percibe lo que otros pasan por alto."],
   mirada: ["eye", "Ojos y percepción", "Despierta facultades oculares para percibir, analizar y anticiparte."],
-  pacto: ["handshake", "Vínculos y acuerdos", "Establece un vínculo con un aliado y actúa mediante ese pacto."],
+  pacto: ["handshake", "Contratos y bestias", "Llama compañeros, despierta vínculos animales y aprende sus modos naturales."],
   pulso: ["heart-pulse", "Vida y curación", "Siente, regula y restaura el pulso vital."],
   sangre: ["droplet", "Herencia y linaje", "Canaliza los dones de tu herencia y la fuerza de tu sangre."]
 };
