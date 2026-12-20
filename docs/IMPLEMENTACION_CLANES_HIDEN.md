@@ -134,8 +134,9 @@ Los siguientes nombres de consulta pertenecen a Nimerios. Las referencias a los 
 **Clasificación:** herencia complementaria mortal; no es una Kekkei Genkai formal ni sangre divina. En Nimerios, Maethra es patrona cultural y espiritual del clan, no antepasada.
 
 - **Fuerza vital heredada:** rasgo narrativo de resistencia y longevidad; no añade PG máximos, inmunidad ni regeneración automática.
-- **Pulso de la Espiral:** técnica de autocuración de 2d8 PG propios, una vez por Descanso Largo. Requiere nivel 11 y el hito individual `vitalidad-uzumaki-despertar`; no cura a terceros, no resucita ni restaura Verbe.
-- **Cadenas de la Espiral:** manifestación excepcional. Requiere la tradición Hiden `uzumaki-fuinjutsu`, la herencia Vitalidad de la Espiral y el hito DM `cadenas-uzumaki-despertar`. La Prisión Adamantina conserva el mismo hito y es solo DM.
+- **Pulso de la Espiral:** técnica de autocuración de 2d8 PG propios, una vez por Descanso Largo. Requiere nivel 11 y el hito individual `vitalidad-uzumaki-despertar` para aprenderse; una compra histórica no vuelve a comprobar ese hito al usarse. No cura a terceros, no resucita ni restaura Verbe.
+- **Cadenas de la Espiral:** manifestación excepcional. Requiere la tradición Hiden `uzumaki-fuinjutsu`, la herencia Vitalidad de la Espiral y el hito DM `cadenas-uzumaki-despertar` para aprenderse. La Prisión Adamantina conserva el mismo gate y es solo DM. El hito se valida al comprar, no en cada uso posterior.
+- **Regla general de adquisición:** `acceso.hitoAprendizaje` exige un hito al aprender; `acceso.hitos` exige cumplir todos los hitos enumerados. Ninguno revoca técnicas que ya se hayan comprado. Los requisitos permanentes `acceso.hito`, de herencia, tradición y etapa ocular siguen aplicándose en sus propios ámbitos.
 - La mordida curativa de Karin no se generaliza a todos los Uzumaki. Las fórmulas de sellado comunes siguen siendo enseñanzas Hiden independientes de la autocuración.
 - El ID histórico `sello-cadenas-adamantinas` se conserva por compatibilidad. Su aprendizaje nuevo exige `cadenas-uzumaki-despertar`; el requisito se comprueba al aprender y no bloquea una técnica que ya estuviera comprada en una ficha.
 
