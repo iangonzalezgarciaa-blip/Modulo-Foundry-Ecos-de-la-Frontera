@@ -985,14 +985,14 @@ test('Jōgan, Deiton, Kokugan, Senrigan, Tenseigan, Hyōton, Kōton, Ranton, Swi
   assert.deepEqual(flujo.item.flags['ecos-frontera'].verbe.acceso.ojo,{id:'jogan',etapa:1});
   assert.match(flujo.texto,/no abre portales/i);
   const muneco=tecnica('kg-deiton-mud-doll');
-  assert.equal(muneco.item.flags['ecos-frontera'].verbe.manifestacion?.max,1);
-  assert.equal(muneco.item.flags['ecos-frontera'].verbe.manifestacion?.perfil,'apoyo');
-  assert.equal(muneco.item.flags['ecos-frontera'].verbe.manifestacion?.sinRecursosPropios,true);
+  assert.equal(muneco.item.effects[0].flags['ecos-frontera'].verbe.manifestacion?.max,1);
+  assert.equal(muneco.item.effects[0].flags['ecos-frontera'].verbe.manifestacion?.perfil,'apoyo');
+  assert.equal(muneco.item.effects[0].flags['ecos-frontera'].verbe.manifestacion?.sinRecursosPropios,true);
   assert.match(muneco.automatizacion,/no se crea un actor o token automático/i);
   assert.match(muneco.texto,/ahogamiento.*no se automatiza/i);
   const muro=tecnica('kg-deiton-muddy-wall');
   assert.ok(muro.item.effects.some(e=>e.statuses?.includes('restrained')));
-  assert.equal(muro.item.flags['ecos-frontera'].verbe.salvacionRepetida,'str');
+  assert.equal(muro.item.effects[0].flags['ecos-frontera'].verbe.salvacionRepetida,'str');
   assert.match(muro.texto,/No llena pulmones ni causa ahogamiento automático/i);
   for(const id of ['kg-meiton-absorber','kg-meiton-devolver','kg-meiton-estallido','kg-koton-coraza','kg-koton-proyectil','kg-koton-muro','kg-hayaton-impulso','kg-hayaton-impacto']){
     assert.equal(tecnica(id).item.flags['ecos-frontera'].verbe.acceso.hito,'implante-quimera',id+' requiere implante otorgado por el DM');
