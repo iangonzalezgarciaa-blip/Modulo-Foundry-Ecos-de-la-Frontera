@@ -7340,8 +7340,8 @@ Hooks.on("updateActor", (actor, cambios, opciones) => {
   }
   if(soyGM()&&!opciones?.ecosPactoFicha&&!opciones?.ecosPactoAccion&&foundry.utils.hasProperty(cambios,`flags.${MOD}.${F}`)&&estado(actor)?.pactoAnimal?.id)
     asegurarFichaPactoAnimal(actor).catch(err=>console.error(`${MOD} | sincronización de Pacto`,err));
-  const cambioNivelCompanero=foundry.utils.hasProperty(cambios,sistema.RUTAS.nivel)||foundry.utils.hasProperty(cambios,\`flags.\${MOD}.\${F}.nivel\`);
-  if(estado(actor)?.ninken?.id==="inuzuka"&&(cambioNivelCompanero||foundry.utils.hasProperty(cambios,\`flags.\${MOD}.\${F}\`))){
+  const cambioNivelCompanero=foundry.utils.hasProperty(cambios,sistema.RUTAS.nivel)||foundry.utils.hasProperty(cambios,`flags.${MOD}.${F}.nivel`);
+  if(estado(actor)?.ninken?.id==="inuzuka"&&(cambioNivelCompanero||foundry.utils.hasProperty(cambios,`flags.${MOD}.${F}`))){
     refrescarPanel(actor.id);
     if(soyGM()&&!opciones?.ecosNinkenFicha&&!opciones?.ecosNinkenAccion&&!opciones?.ecosPactoAccion)
       asegurarFichaNinken(actor).catch(err=>console.error("Ecos | sincronización de ninken",err));
