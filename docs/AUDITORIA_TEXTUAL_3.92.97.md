@@ -70,4 +70,4 @@ Las reliquias solo actualizan nombres o descripciones generados reconocidos por 
 
 La vista previa utiliza el HTML real con personajes ficticios. La verificación estática, los casos automatizados y las simulaciones de técnicas no sustituyen una partida dentro de Foundry 13 con dnd5e 5.2.5, Plutonium y la versión instalada de Midi-QOL. Las macros sin metadatos de tirada dnd5e no disparan automáticamente la tabla del d20.
 
-Huella estructurada de esta revisión: SHA-256 `a7a6da59fe0ba4e39b51d61d30f813723e4e03ee7cf9adf820a9bedfcac21069`. La huella histórica 3.2.0 y las huellas de texto anteriores se conservan para migración y trazabilidad.
+Huella estructurada de esta revisión: SHA-256 `0986bf7114a32b424dcf2e0730964c4efbc4bce8edb36dfd25f99a466086dd75`. La huella histórica 3.2.0 y las huellas de texto anteriores se conservan para migración y trazabilidad.

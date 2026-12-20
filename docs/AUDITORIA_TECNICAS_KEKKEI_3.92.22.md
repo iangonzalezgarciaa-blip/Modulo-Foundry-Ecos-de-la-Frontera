@@ -902,11 +902,11 @@ Linaje: `senju` · procedencia: manga/anime · naturaleza fuente: agua + tierra
 
 ### Yanaru's Kekkei Genkai — `yanaru`
 
-Linaje: `kg-yanaru` · procedencia: videojuego
+Linaje: `kg-yanaru` · procedencia: novela
 
 - **Enlace mental de los clones** (`kg-yanaru-enlace`) — grado 2; aprender: 2 Trazos; uso base: 3 Verbe; activación: action; alcance: 18 m; duración: 1 minute; usos: sin límite nativo declarado.
   - Acceso/desbloqueo: Sangre: Kekkei Genkai de Yanaru
-  - Efecto y resolución: Puedes comunicar mentalmente órdenes breves y recibir impresiones sensoriales de tus propios clones de sombra. Límites: Solo conecta clones creados por ti. No lee mentes de terceros, no amplía el alcance de la técnica de clonación y no concede acciones adicionales.
+  - Efecto y resolución: Intercambias información mentalmente con tus propios clones de sombra: recibes la información que ellos reúnen y les transmites la tuya. Límites: Solo conecta clones creados por ti. No lee la mente de terceros, no permite coordinar clones ajenos y no concede acciones adicionales ni información que el original o sus clones no hayan obtenido.
   - Activity(s) dnd5e: utility; ActiveEffects: Sin ActiveEffects.
   - Resolución de DM/manual: El DM resuelve desplazamientos, información, cuerpos o preparativos; la tarjeta no crea tokens ni cambia el escenario automáticamente..
 
