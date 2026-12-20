@@ -188,3 +188,8 @@ test("las adaptaciones de la etapa 30 ocultan sus dos entradas PF2e de origen", 
   assert.equal(esFeatPF2eYaConvertido({ _id: "aJUXbe9HJVvv0Mxa", name: "Breath Control" }), true);
   assert.equal(esFeatPF2eYaConvertido({ _id: "iOY6YfGBaOvMNAor", name: "Underwater Marauder" }), true);
 });
+
+
+test("la adaptación de Sofocar llamas oculta su entrada PF2e de origen", () => {
+  assert.equal(esFeatPF2eYaConvertido({ _id: "TZDQM59QbGDLheEM", name: "Stifle Flames" }), true);
+});

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 30,
+  "version": 31,
   "sistema": "dnd5e",
   "titulo": "Dotes originales D&D 5e y adaptaciones PF2e aprobadas",
-  "etapa": 30,
+  "etapa": 31,
   "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego. La etapa 25 incorpora cinco adaptaciones nuevas de conceptos PF2e, reescritas como reglas D&D 5e y niveladas en el catálogo compartido. La etapa 26 añade cinco adaptaciones de rango avanzado (niveles D&D 8, 12 y 16), manteniendo sus prerrequisitos de característica, competencia, dotes previas e idiomas. La etapa 27 incorpora dos adaptaciones de utilidad narrativa de PF2e, reescritas con requisitos y límites propios de D&D 5e: Un hogar en cada puerto y Guía divina. La etapa 28 incorpora Entrenamiento fonético, una adaptación lingüística limitada a imitar y transcribir sonidos sin comprender el idioma. La etapa 29 añade Lengua de señas y Desactivación cautelosa, adaptaciones limitadas a comunicación visual y defensa ante trampas no mágicas.",
   "dotes": [
     {
@@ -6804,6 +6804,82 @@
         }
       },
       "requirements": "Competencia en Atletismo.",
+      "source": {
+        "custom": "Ecos de la Frontera · dote original D&D 5e"
+      }
+    },
+    {
+      "id": "sofocar-llamas",
+      "nombre": "Sofocar llamas",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [],
+        "periciasAlternativas": [
+          [
+            {
+              "skill": "nat",
+              "rango": 1
+            },
+            {
+              "skill": "sur",
+              "rango": 1
+            }
+          ]
+        ],
+        "car": {},
+        "otros": []
+      },
+      "prerrequisitosDotes": [],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "extincion-de-incendios-no-magicos",
+        "bonificadorPrueba": 2,
+        "seAplicaA": "pruebas de característica solicitadas por el DM para extinguir un fuego no mágico o contener su propagación",
+        "limites": [
+          "requiere medios adecuados para actuar",
+          "no apaga automáticamente un incendio",
+          "no afecta a llamas mágicas",
+          "no modifica ataques, daño ni tiradas de salvación contra el fuego"
+        ]
+      },
+      "requisitosTexto": "Competencia en Naturaleza o Supervivencia.",
+      "descripcion": "<p>Has aprendido técnicas para contener incendios sin exponerte innecesariamente. Cuando el DM solicite una prueba de característica para extinguir o contener la propagación de un fuego no mágico, obtienes un bonificador de +2 a esa prueba.</p><p>Necesitas disponer de medios adecuados para actuar, como agua, tierra, arena, una manta o herramientas apropiadas. Esta dote no apaga automáticamente un incendio ni permite extinguir llamas mágicas. No concede bonificadores a tiradas de ataque, daño o salvación contra el fuego.</p>",
+      "img": "icons/svg/book.svg",
+      "item": {
+        "_id": "e03x000000000106",
+        "name": "Sofocar llamas",
+        "type": "feat",
+        "img": "icons/svg/book.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido técnicas para contener incendios sin exponerte innecesariamente. Cuando el DM solicite una prueba de característica para extinguir o contener la propagación de un fuego no mágico, obtienes un bonificador de +2 a esa prueba.</p><p>Necesitas disponer de medios adecuados para actuar, como agua, tierra, arena, una manta o herramientas apropiadas. Esta dote no apaga automáticamente un incendio ni permite extinguir llamas mágicas. No concede bonificadores a tiradas de ataque, daño o salvación contra el fuego.</p>"
+          },
+          "requirements": "Competencia en Naturaleza o Supervivencia.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "sofocar-llamas",
+              "version": 1
+            }
+          }
+        }
+      },
+      "requirements": "Competencia en Naturaleza o Supervivencia.",
       "source": {
         "custom": "Ecos de la Frontera · dote original D&D 5e"
       }

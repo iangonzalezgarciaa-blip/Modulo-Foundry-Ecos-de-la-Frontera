@@ -6,9 +6,9 @@ const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-original
 
 test("el catálogo acumulado contiene 105 feats D&D y documentos Foundry sincronizados", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 30);
-  assert.equal(catalog.etapa, 30);
-  assert.equal(catalog.dotes.length, 105);
+  assert.equal(catalog.version, 31);
+  assert.equal(catalog.etapa, 31);
+  assert.equal(catalog.dotes.length, 106);
   const ids = catalog.dotes.map(feat => feat.id);
   const foundryIds = catalog.dotes.map(feat => feat.item._id);
   assert.equal(new Set(ids).size, ids.length);

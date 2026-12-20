@@ -23,10 +23,10 @@ function actorBase({ athletics = 1, constitution = 13 } = {}) {
   };
 }
 
-test("la etapa 30 contiene 105 dotes y conserva los documentos D&D sincronizados", () => {
-  assert.equal(catalog.version, 30);
-  assert.equal(catalog.etapa, 30);
-  assert.equal(catalog.dotes.length, 105);
+test("la etapa 30 conserva sus dos dotes y el catálogo actual contiene 106 entradas", () => {
+  assert.equal(catalog.version, 31);
+  assert.equal(catalog.etapa, 31);
+  assert.equal(catalog.dotes.length, 106);
   assert.ok(respiracion);
   assert.ok(subacuatico);
   assert.equal(respiracion.item.system.description.value, respiracion.descripcion);

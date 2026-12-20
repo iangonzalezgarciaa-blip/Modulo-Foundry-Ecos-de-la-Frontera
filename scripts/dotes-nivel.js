@@ -169,6 +169,17 @@ export function revisarRequisitos(req = {}, ctx = {}) {
     if (p.rango >= 3) dudas.push(`El rango ${p.rango === 3 ? "maestro" : "legendario"} de PF2e se adapta a Pericia de D&D; confirma esta equivalencia.`);
     if (p.aproximada) dudas.push(`La habilidad PF2e de esta dote se ha aproximado a ${NOMBRE_PERICIA[p.skill] ?? p.skill}; confirma la equivalencia.`);
   }
+  for (const alternativa of req.periciasAlternativas ?? []) {
+    const opciones = Array.isArray(alternativa) ? alternativa : [];
+    const cumple = opciones.some(p => {
+      const tiene = p?.skill === "crafting" ? (ctx.arte ?? 0) : (ctx.pericias?.[p?.skill] ?? 0);
+      return tiene >= (p?.rango >= 2 ? 2 : 1);
+    });
+    if (!cumple) {
+      const nombres = opciones.map(p => NOMBRE_PERICIA[p?.skill] ?? p?.skill).filter(Boolean);
+      faltan.push(`competencia en ${nombres.join(" o ") || "una de las habilidades alternativas"}`);
+    }
+  }
   for (const h of req.herramientas ?? []) {
     const id = String(h?.tool ?? "").trim();
     const pide = h?.rango >= 2 ? 2 : 1;

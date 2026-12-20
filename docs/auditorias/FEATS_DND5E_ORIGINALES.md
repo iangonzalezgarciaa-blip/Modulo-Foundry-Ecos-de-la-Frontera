@@ -477,3 +477,14 @@ El catálogo alcanza **105 dotes originales y adaptadas D&D 5e**. Esta etapa añ
 **Control de la respiración** requiere Constitución 13 y competencia en Atletismo. Permite contener la respiración durante diez veces el tiempo normal determinado por la Constitución y otorga ventaja en las salvaciones contra venenos inhalados y peligros no mágicos que dependan de respirar una sustancia. No permite respirar en un ambiente sin aire ni protege contra sustancias que actúen por contacto o ingestión.
 
 Ambas dotes se resuelven mediante el texto y las reglas habituales de D&D; no añaden automatizaciones al módulo.
+
+
+## Etapa 31 · control de incendios
+
+El catálogo alcanza **106 dotes originales y adaptadas D&D 5e**. Se incorpora **Sofocar llamas**, adaptación simplificada de *Stifle Flames* (PF2e ID TZDQM59QbGDLheEM), como dote de habilidad de nivel 1.
+
+- **Requisito:** competencia en Naturaleza o Supervivencia; el selector acepta cualquiera de las dos.
+- **Beneficio:** +2 a las pruebas de característica que el DM solicite para extinguir o contener un fuego no mágico.
+- **Límites:** requiere medios adecuados; no apaga automáticamente un incendio, no afecta llamas mágicas y no modifica ataques, daño ni salvaciones contra el fuego.
+
+Es distinta de **Fogonero de campaña**: esa dote facilita encender o mantener fuegos de campamento, mientras que Sofocar llamas ayuda a controlarlos o extinguirlos. No requiere automatización nueva.

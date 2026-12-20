@@ -196,3 +196,16 @@ Se incorporan dos adaptaciones de bajo alcance, útiles en escenas bajo el agua 
 **Control de la respiración** requiere Constitución 13 y competencia en Atletismo. El personaje puede contener la respiración durante diez veces el tiempo normal determinado por su Constitución y tiene ventaja en salvaciones contra venenos inhalados y peligros no mágicos que dependan de respirar una sustancia. No permite respirar en un ambiente sin aire ni protege contra sustancias que actúen por contacto o ingestión.
 
 El catálogo alcanza **105 dotes originales/adaptadas de Ecos**. Estas dotes no añaden automatizaciones de Foundry: se resuelven mediante el texto y las reglas habituales de D&D.
+
+
+## Etapa 31 · control de incendios
+
+Se incorpora **Sofocar llamas**, adaptación de *Stifle Flames*, como dote de habilidad de nivel 1:
+
+- **Requisito:** competencia en Naturaleza o Supervivencia. El selector admite cualquiera de las dos, sin exigir ambas.
+- **Beneficio:** obtiene +2 a las pruebas de característica que el DM solicite para extinguir un fuego no mágico o contener su propagación.
+- **Límites:** requiere medios apropiados, no apaga automáticamente un incendio, no afecta llamas mágicas y no modifica ataques, daño ni salvaciones contra el fuego.
+
+La dote complementa **Fogonero de campaña**, que ayuda a encender y mantener fuegos; Sofocar llamas sirve para controlar o extinguir fuegos peligrosos. No se añade una automatización: el DM determina cuándo hay una prueba y qué medios son adecuados.
+
+El catálogo alcanza **106 dotes originales/adaptadas de Ecos**.

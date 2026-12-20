@@ -111,3 +111,14 @@ Los compendios oficiales no se copian al repositorio. La mezcla final siempre de
 Ambas dotes requieren competencia en Atletismo. Control de la respiración también exige Constitución 13. Combate subacuático no concede velocidad de nado, no mejora el movimiento ni elimina desventajas ajenas al agua. Control de la respiración no permite respirar sin aire ni protege contra sustancias que actúen por contacto o ingestión.
 
 El catálogo alcanza **105 dotes originales/adaptadas de Ecos** en la etapa 30. Estas dos opciones son reglas descritas para adjudicación; no añaden automatizaciones de combate ni cambian las reglas generales de movimiento o respiración.
+
+
+### Etapa 31 · control de incendios
+
+| Opción D&D de Ecos | Fuente PF2e usada como inspiración | Nivel D&D | Identidad |
+|---|---|---:|---|
+| **Sofocar llamas** | Stifle Flames | 1 | Añade +2 a las pruebas de característica que el DM solicite para extinguir o contener la propagación de un fuego no mágico. Requiere competencia en Naturaleza o Supervivencia. |
+
+La dote no extingue por sí sola un incendio, necesita medios apropiados y no afecta a llamas mágicas ni a tiradas de ataque, daño o salvación. Es una herramienta de adjudicación narrativa, no una acción de combate automatizada.
+
+El catálogo alcanza **106 dotes originales/adaptadas de Ecos** en la etapa 31.
