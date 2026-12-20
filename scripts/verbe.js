@@ -5961,6 +5961,7 @@ function natural20Sustitucion(roll) {
 }
 function evaluarSustitucion(actor,info={}) {
  if(!despierto(actor)||!conoce(actor,"forma-sustitucion"))return {ok:false,motivo:"No conoce Sustitución."};
+ if(info.area||info.templateId||info.templateUuid)return {ok:false,motivo:"Sustitución no evita efectos de área."};
  const total=Number(info.total),ca=Number(info.ca),grado=Math.max(0,Number(info.grado)||0);
  if(!Number.isFinite(total)||!Number.isFinite(ca))return {ok:false,motivo:"No se dispone de la tirada o de la CA."};
  if(info.natural20||natural20Sustitucion(info.roll))return {ok:false,motivo:"Un 20 natural no puede evitarse con Sustitución."};
@@ -6327,14 +6328,14 @@ async function aplicarDesventaja(wf, roll) {
 /** Midi-QOL: Sustitución pregunta antes que las defensas generales y que el choque. */
 async function defenderAtaque(wf) {
  const roll=wf?.attackRoll;if(!roll)return;
- const grado=gradoAtaque(wf);
+ const grado=gradoAtaque(wf),area=!!(wf.activity?.target?.template?.type||wf.activity?.template?.type||wf.templateUuid);
  for(const tok of [...(wf.targets??[])]) {
   const actor=tok?.actor;if(!actor||!despierto(actor)||actor===wf.actor)continue;
   const ca=sistema.ca(actor)||10,critico=!!roll.isCritical;
   if(Number(roll.total)<ca&&!critico)continue;
   const info={quien:wf.token?.name??wf.actor?.name??"Alguien",con:wf.item?.name??"un ataque",total:Number(roll.total),ca,
-   critico,grado,targetTokenId:tok.id,roll,natural20:natural20Sustitucion(roll)};
-  if(await preguntarSustitucion(actor,info)){excluirBlanco(wf,tok);continue;}
+   critico,grado,targetTokenId:tok.id,roll,natural20:natural20Sustitucion(roll),area};
+  if(!area&&await preguntarSustitucion(actor,info)){excluirBlanco(wf,tok);continue;}
   const bloqueadas=[],opciones=defensasDisponibles(actor,{...info,bloqueadas});
   if(!opciones.length){avisarDefensaBloqueada(actor,wf,grado,bloqueadas);continue;}
   const v=await preguntarDefensa(actor,info),defensaId=String(v??"").split("|")[0];
