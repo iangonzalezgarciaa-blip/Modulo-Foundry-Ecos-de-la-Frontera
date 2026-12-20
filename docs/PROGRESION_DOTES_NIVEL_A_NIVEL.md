@@ -274,3 +274,18 @@ Se completa la equivalencia de **Intimidación colectiva** con *Group Coercion* 
 La adaptación mantiene la base de la fuente —una única coacción dirigida a varias criaturas con resultados independientes—, pero usa el bonificador de competencia de D&D como límite escalable en lugar de importar los rangos de competencia y cantidades de PF2e. Se distingue de **Impresión colectiva**, que usa Persuasión para causar una buena impresión, y de **Intimidación rápida**, que reduce el tiempo de coacción contra un objetivo.
 
 El catálogo permanece en **119 dotes**: esta etapa registra y valida una conversión que ya existía, sin crear otra dote.
+
+
+## Etapa 42 · guardado discreto frente a observadores pasivos
+
+Se completa la equivalencia de **Guardado discreto** con *Experienced Smuggler* (PF2e ID `t3btih0O5RUwWynt`). Se conserva el ID existente de catálogo y Foundry, y se registra la fuente para impedir que se ofrezca una segunda dote duplicada.
+
+- **Nivel y familia:** nivel 1, dote de habilidad existente.
+- **Requisitos:** Destreza 13 y competencia en Juego de manos.
+- **Beneficio base:** al ocultar un objeto Diminuto sobre tu persona frente a observadores pasivos, cualquier resultado del d20 inferior a **10** se trata como 10 antes de añadir el modificador.
+- **Escala:** si tienes **Pericia en Juego de manos**, el mínimo del d20 aumenta a **15**.
+- **Límites:** no ayuda ante una búsqueda activa, observación directa mientras ocultas el objeto ni inspección directa del lugar oculto. No oculta objetos mayores que Diminutos, no evita detección mágica y no garantiza superar la Percepción pasiva.
+
+Se adapta el aumento de PF2e para maestría como Pericia de D&D, sin importar la categoría de competencia legendaria ni conceder éxito automático. Se elimina la ventaja anterior para evitar acumularla con el resultado mínimo; el efecto es consistente y verificable contra observadores pasivos.
+
+El catálogo permanece en **119 dotes** porque se completa una conversión existente en lugar de crear otra.

@@ -140,7 +140,10 @@ test("etapa 7 contiene Guardado discreto y Lector de contratos con documentos D&
   assert.deepEqual(ocultacion.req.car, { dex: 13 });
   assert.equal(ocultacion.accion.tipo, "passive");
   assert.equal(ocultacion.regla.tamanoMaximo, "tiny");
-  assert.match(ocultacion.descripcion, /ventaja/i);
+  assert.equal(ocultacion.regla.resultadoMinimoDado, 10);
+  assert.equal(ocultacion.regla.resultadoMinimoDadoConPericia, 15);
+  assert.match(ocultacion.descripcion, /resultado del d20 inferior a 10 como un 10/i);
+  assert.match(ocultacion.descripcion, /Pericia en Juego de manos/i);
   assert.match(ocultacion.descripcion, /te registra activamente/i);
   assert.match(ocultacion.descripcion, /no vuelve invisible/i);
 
