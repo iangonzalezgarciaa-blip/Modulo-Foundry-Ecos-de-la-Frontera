@@ -169,6 +169,11 @@ test("oculta la ficha PF2e cuando su conversión D&D ya existe en el catálogo d
   assert.equal(esFeatPF2eYaConvertido({ _id: "jM72TjJ965jocBV8", name: "Shield Block" }), true);
   assert.equal(esFeatPF2eYaConvertido({ _id: "bh2jHyyYrkLMsIdX", name: "Prescient Planner" }), true);
   assert.equal(esFeatPF2eYaConvertido({ _id: "qvLcZGsV0HP2O0CG", name: "Battle Planner" }), true);
+  assert.equal(esFeatPF2eYaConvertido({ _id: "fOIUmDGa9gkeCHA0", name: "Supertaster" }), true);
+  assert.equal(esFeatPF2eYaConvertido({ _id: "P04Hw8E6WAWARKHP", name: "Quick Climb" }), true);
+  assert.equal(esFeatPF2eYaConvertido({ _id: "aFoVHsuInMOkTZoQ", name: "Incredible Scout" }), true);
+  assert.equal(esFeatPF2eYaConvertido({ _id: "n0S0tJiOJPQk0Rne", name: "Legendary Linguist" }), true);
+  assert.equal(esFeatPF2eYaConvertido({ _id: "Vk7BzAb3D9r226sI", name: "Legendary Guide" }), true);
   assert.equal(esFeatPF2eYaConvertido({ _id: "S4emcZI9KsvCjSvF", name: "Comical Recovery" }), true);
   assert.equal(esFeatPF2eYaConvertido({ _id: "unknown", name: "Plant Empathy" }), true);
   assert.equal(esFeatPF2eYaConvertido({ _id: "unknown", name: "A feat not converted yet" }), false);
