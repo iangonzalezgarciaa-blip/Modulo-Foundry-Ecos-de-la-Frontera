@@ -1,3 +1,6 @@
+## 3.92.109 — 2026-12-20
+
+- Actualización automática de Ecos desde main (7d40fd5): feat(inuzuka): definir crecimiento y entrenamiento del ninken. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.108 — 2026-12-20
 
 - Completa Vitalidad Uzumaki con cuatro escalones: rasgo inicial, Cadenas (nivel 7/grado 4), Pulso (nivel 11/grado 6) y Prisión (nivel 18/grado 9).
