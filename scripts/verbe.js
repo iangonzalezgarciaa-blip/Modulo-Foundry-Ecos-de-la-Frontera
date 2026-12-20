@@ -7142,14 +7142,14 @@ async function defensaNativa(rolls,activity) {
   if(activity&&ACTIVIDADES_ESCUDRA.has(activity))return;
   const roll=rolls?.[0],atacante=activity?.actor;
   if(!roll||!atacante||game.modules.get("midi-qol")?.active)return;
-  const grado=gradoAtaque({actor:atacante,item:activity.item,activity}),sustituidos=new Set();
+  const grado=gradoAtaque({actor:atacante,item:activity.item,activity}),sustituidos=new Set(),area=!!(activity?.target?.template?.type||activity?.template?.type);
   for(const tok of [...(game.user.targets??[])]) {
     const actor=tok.actor;if(!actor||actor===atacante||!despierto(actor))continue;
     const ca=sistema.ca(actor)||10,critico=!!roll.isCritical,impacta=critico||(!roll.isFumble&&Number(roll.total)>=ca);
     if(!impacta)continue;
     const info={quien:atacante.name,con:activity.item?.name??"un ataque",grado,total:Number(roll.total),ca,critico,
-      natural20:natural20Sustitucion(roll),roll,targetTokenId:tok.id,nativo:true};
-    if(await preguntarSustitucion(actor,info))sustituidos.add(tok);
+      natural20:natural20Sustitucion(roll),roll,targetTokenId:tok.id,nativo:true,area};
+    if(!area&&await preguntarSustitucion(actor,info))sustituidos.add(tok);
   }
   if(sustituidos.size)sustitucionesNativas.set(activity,sustituidos);
 }
