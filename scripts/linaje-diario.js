@@ -63,6 +63,43 @@ export const paginaDeLinaje = id => buscarPaginaLinaje(todasLasPaginas(), id);
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
+
+/** Tabla de progresión de una Genkai para la ventana exclusiva del DM. */
+export function htmlProgresionGenkai(l) {
+  const pasos = l?.progresionGenkai?.pasos;
+  if (!Array.isArray(pasos) || !pasos.length) return "";
+  const accesoTexto = acceso => {
+    const a = acceso ?? {};
+    const partes = [];
+    if (a.herencia) partes.push("Herencia: " + a.herencia);
+    if (Array.isArray(a.herencias) && a.herencias.length) partes.push("Herencias: " + a.herencias.join(", "));
+    if (a.tradicion) partes.push("Tradición: " + a.tradicion);
+    if (a.hitoAprendizaje) partes.push("Hito de aprendizaje: " + a.hitoAprendizaje);
+    if (a.hito) partes.push("Hito: " + a.hito);
+    if (Array.isArray(a.hitos) && a.hitos.length) partes.push("Hitos: " + a.hitos.join(", "));
+    if (a.ojo) {
+      const ojo = typeof a.ojo === "string" ? a.ojo : [a.ojo.id, a.ojo.etapa ? "etapa " + a.ojo.etapa : ""].filter(Boolean).join(" · ");
+      if (ojo) partes.push("Mirada: " + ojo);
+    }
+    if (a.modo) partes.push("Modo: " + a.modo);
+    return partes.length ? partes.map(esc).join(" · ") : "Sin requisito adicional registrado";
+  };
+  const filas = pasos.map(p => `<tr>
+    <td>${Number.isFinite(Number(p.nivelMinimo)) ? Number(p.nivelMinimo) : "—"}</td>
+    <td>${Number.isFinite(Number(p.grado)) ? Number(p.grado) : "—"}</td>
+    <td>${esc(p.nombre ?? p.tecnica ?? "Técnica sin nombre")}</td>
+    <td><code>${esc(p.tecnica ?? "sin-id")}</code></td>
+    <td>${accesoTexto(p.acceso)}</td>
+  </tr>`).join("");
+  return `<section class="ecos-progresion-genkai">
+    <h3>Progresión de aprendizaje · ${esc(l.progresionGenkai.nombre ?? l.nombre ?? "Genkai")}</h3>
+    <table><thead><tr><th>Nivel mínimo</th><th>Grado</th><th>Técnica</th><th>ID de catálogo</th><th>Requisitos que conserva</th></tr></thead><tbody>${filas}</tbody></table>
+    <p class="ecos-nota">Esta tabla indica el nivel mínimo de aprendizaje. No concede la Genkai, técnicas, hitos, implantes ni despertares automáticamente; los requisitos especiales y la autorización del DM siguen vigentes.</p>
+  </section>`;
+}
+
+
+
 /**
  * Reseña breve y segura para el selector exclusivo del DM.
  * Se alimenta de la descripción ya escrita en el catálogo; nunca inventa equivalencias de lore.
@@ -121,12 +158,14 @@ export async function ventanaLinaje(id, { D, resumen = "", pasos = [], actor = n
   const previa = foundry.applications.instances?.get?.("ecos-linaje-diario");
   if (previa) await previa.close({ animate: false });
   const titulo = rotuloLinaje(l, { dm: true });
+  const progresionGenkai = htmlProgresionGenkai(l);
   const loreDivino = typeof l.loreDivino === "string" && l.loreDivino.trim()
     ? `<section class="ecos-lore-linaje"><p><b>Vínculo divino:</b> ${esc(l.vinculoDivino?.deidad ?? l.deidadNombre ?? "Panteón")} (${esc(l.vinculoDivino?.tipo ?? "herencia")}).</p><p><b>Relato de la sangre:</b> ${esc(l.loreDivino)}</p></section>`
     : "";
   const html = `<div class="ecos-linaje-diario">
     ${actor ? `<p class="ecos-nota">Para <b>${esc(actor.name)}</b>.</p>` : ""}
     ${resumen}
+    ${progresionGenkai}
     ${l.loreDivino ? loreDivino : ""}
     ${ojos.length ? `<p><b>Ojo de esta sangre:</b> ${ojos.map(esc).join(", ")}.</p>` : ""}
     ${pasos.length ? `<details open><summary>Cómo dárselo</summary><ol>${pasos.map(x => `<li>${x}</li>`).join("")}</ol></details>` : ""}

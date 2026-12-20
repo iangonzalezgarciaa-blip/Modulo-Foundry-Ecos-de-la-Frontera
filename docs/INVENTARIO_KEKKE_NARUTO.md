@@ -4,6 +4,8 @@
 **Inventario formal integrado:** 32 categorías Kekkei Genkai, una Kekkei Tōta y nueve facultades Kekkei Mōra relacionadas separadas.  
 **Alcance del canon:** el índice reúne apariciones de manga, anime, películas, novelas y videojuegos. No se presenta como «32 manga-canon» ni como transcripción exhaustiva de toda variación de la franquicia.
 
+La ventana de consulta del DM (`ventanaLinaje`) muestra esta progresión en una tabla con nivel mínimo, grado, nombre/ID de técnica y requisitos heredados. La tabla es informativa: no otorga compras ni hitos por abrir la ficha del linaje.
+
 ## Progresión general por linaje
 
 Cada Genkai no ocular enlaza sus técnicas a una progresión de aprendizaje derivada del grado real del catálogo. La escala aplicada es:
