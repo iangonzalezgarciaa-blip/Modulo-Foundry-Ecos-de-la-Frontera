@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { ANIMALES_PACTO, TECNICAS_PACTO_ANIMAL } from '../tools/shinobi/pacto-animals.mjs';
 import { animalPorD100, validarTablaAnimales, puedeDespertarPactoAnimal } from '../scripts/pacto-animals-core.js';
 import { readCatalog } from '../tools/catalog.mjs';
+import { construirShinobi } from '../tools/build-shinobi.mjs';
 import { clasificarReaccionVerbe } from '../scripts/verbe-clash.js';
 
 test('el d100 asigna exactamente una especie en todos sus cien resultados',()=>{
@@ -49,5 +50,47 @@ test('las reacciones de pacto animal reconocen protección de aliados y desplaza
     assert.equal(tecnica.item?.system?.activation?.type,'reaction',`${id} debe usar Reacción`);
     const clasificacion=clasificarReaccionVerbe(tecnica);
     assert.equal(clasificacion.aliado,true,`${id}: ${clasificacion.disparador}`);
+  }
+});
+
+test('las técnicas de control no causan daño si su descripción solo desplaza o derriba',()=>{
+  const D=readCatalog();
+  for(const id of ['lobo','grulla','topo','leon','elefante']){
+    const spec=TECNICAS_PACTO_ANIMAL.find(t=>t.id===`pacto-arte-${id}`);
+    assert.ok(spec?.sinDano,`${id}: debe declarar sinDano`);
+    const tecnica=construirShinobi(spec,D);
+    const actividad=Object.values(tecnica.item.system.activities)[0];
+    assert.equal(actividad.type,'save',id);
+    assert.deepEqual(actividad.damage.parts,[],id);
+    assert.equal(tecnica.dmg,null,id);
+  }
+});
+
+test('Fuego fatuo no aplica Cegado y Aceite de sapo no deja daño adicional permanente',()=>{
+  const D=readCatalog();
+  const zorro=construirShinobi(TECNICAS_PACTO_ANIMAL.find(t=>t.id==='pacto-arte-zorro'),D);
+  assert.equal(zorro.item.effects.some(e=>e.statuses?.includes('blinded')),false);
+  assert.match(zorro.automatizacion,/retira la reacción/);
+  assert.match(zorro.item.system.description.value,/No aplica Cegado/);
+  const sapo=construirShinobi(TECNICAS_PACTO_ANIMAL.find(t=>t.id==='pacto-arte-sapo'),D);
+  assert.equal(sapo.item.effects.length,0);
+  assert.match(sapo.automatizacion,/solo al primer impacto/);
+  const leon=ANIMALES_PACTO.find(a=>a.id==='leon');
+  assert.ok(leon.cambios.some(([key,,value])=>key==='system.bonuses.mwak.damage'&&value==='1d4[bludgeoning]'));
+});
+
+test('los efectos condicionales no automatizados quedan descritos para el DM',()=>{
+  const D=readCatalog();
+  for(const [id,needle] of [
+    ['pacto-arte-mantis','no puede realizar reacciones'],
+    ['pacto-arte-tigre','ya está Derribado'],
+    ['pacto-arte-pantera','espacio libre visible'],
+    ['pacto-arte-rinoceronte','salva Fuerza'],
+    ['pacto-arte-cabra','salva Fuerza'],
+    ['pacto-arte-cocodrilo','prueba enfrentada']
+  ]){
+    const tecnica=D.tecnicas.find(t=>t.id===id);
+    assert.ok(tecnica, id);
+    assert.match(tecnica.automatizacion,new RegExp(needle,'i'),id);
   }
 });
