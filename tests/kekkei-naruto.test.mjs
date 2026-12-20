@@ -83,9 +83,13 @@ test('registra herencias de clan, Hiden, pseudo-Tōta y Shinjutsu sin mezclarlos
   assert.match(uzumaki.facultades,/fuerza vital/i);
   assert.match(uzumaki.singularidades,/manifestación excepcional, no común/i);
   assert.match(uzumaki.separacion,/Hiden/i);
-  assert.equal(uzumaki.progresion[1].tecnica,'sangre-uzumaki-pulso-vital');
-  assert.equal(uzumaki.progresion[1].hito,'vitalidad-uzumaki-despertar');
-  assert.equal(uzumaki.progresion[2].hito,'cadenas-uzumaki-despertar');
+  assert.deepEqual(uzumaki.progresion.map(x=>[x.nivel,x.grado]),[[1,0],[7,4],[11,6],[18,9]]);
+  assert.equal(uzumaki.progresion[1].tecnica,'sello-clan-uzumaki-cadenas');
+  assert.equal(uzumaki.progresion[1].hito,'cadenas-uzumaki-despertar');
+  assert.equal(uzumaki.progresion[2].tecnica,'sangre-uzumaki-pulso-vital');
+  assert.equal(uzumaki.progresion[2].hito,'vitalidad-uzumaki-despertar');
+  assert.equal(uzumaki.progresion[3].tecnica,'sello-clan-uzumaki-cadenas-sello');
+  assert.equal(uzumaki.progresion[3].hito,'cadenas-uzumaki-despertar');
   assert.ok(HERENCIAS_CLAN_COMPLEMENTARIAS.some(x=>x.id==='fluyente'));
   assert.match(HERENCIAS_CLAN_COMPLEMENTARIAS.find(x=>x.id==='fluyente').tipo,/Hiden/);
   assert.match(HIDEN_CLAN.find(x=>x.id==='uzumaki-chains').nota,/No se conceden automáticamente/);
