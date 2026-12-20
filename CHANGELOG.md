@@ -1,3 +1,10 @@
+## 3.92.107 — 2026-12-20
+
+- Los 15 árboles Hiden incorporan progresión ordenada por nivel mínimo, derivada del grado real de cada técnica y copiando sus requisitos efectivos.
+- Completa la progresión Hyūga: seis técnicas en niveles 3, 5, 7, 9, 13 y 16, con Puño Suave e Ikkra/Byakugan en sus etapas correspondientes.
+- Separa el árbol Hiden Hōzuki (Manguera y Manto) de las tres técnicas que pertenecen a la herencia complementaria Cuerpo fluyente.
+- Añade pruebas para escalones, acceso ocular, unicidad de Ikkra y separación de sangre/Hiden; mantiene intactas las entradas históricas.
+
 ## 3.92.106 — 2026-12-20
 
 - Implementa la ficha Hōzuki de Cuerpo fluyente como herencia complementaria con progresión por grado/nivel.

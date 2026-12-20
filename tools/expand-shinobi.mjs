@@ -8,7 +8,7 @@ import addenda from './shinobi/addenda.mjs';
 import elements from './shinobi/elements.mjs';
 import senju from './shinobi/senju.mjs';
 import { CLANES_NARUTO, TRADICIONES_CLAN, ARBOLES_HIDEN, TECNICAS_CLAN, FACULTADES_PERSONALES, ESPECIALIDADES_ABURAME } from './shinobi/clanes.mjs';
-import { registrarKekkeiNaruto, vincularTecnicasKekkei, TECS_KEKKEI, HERENCIAS_CLAN_COMPLEMENTARIAS } from './shinobi/kekkei.mjs';
+import { registrarKekkeiNaruto, vincularTecnicasKekkei, TECS_KEKKEI, HERENCIAS_CLAN_COMPLEMENTARIAS, RANGOS_KEKKEI_GRADOS } from './shinobi/kekkei.mjs';
 import { asegurarHerenciaSenju, asegurarHerenciaUzumaki } from '../scripts/linajes-shinobi.js';
 import { construirShinobi } from './build-shinobi.mjs';
 import { ANIMALES_PACTO, TECNICAS_PACTO_ANIMAL } from './shinobi/pacto-animals.mjs';
@@ -131,6 +131,41 @@ asignarTradicion(["sangre-transferir-cuerpo"],"laboratorio-serpiente");
   const meta=t?.item?.flags?.["ecos-frontera"]?.verbe;
   if(meta){meta.acceso={...(meta.acceso??{}),tradicion:"tsuchigumo"};t.acceso=meta.acceso;}
 }
+
+// Cada árbol Hiden expone un orden de aprendizaje calculado desde el grado real de sus técnicas.
+// Los requisitos de acceso se copian después de asignar tradiciones y etapas oculares; no se inventan permisos.
+const nivelPorGrado = new Map(RANGOS_KEKKEI_GRADOS.map(x => [Number(x.grado), Number(x.nivel)]));
+D.arbolesHiden = D.arbolesHiden.map(arbol => {
+  const progresion = arbol.tecnicas.map((id, indice) => {
+    const tecnica = D.tecnicas.find(x => x.id === id);
+    if (!tecnica) throw new Error(`El árbol Hiden «${arbol.id}» referencia una técnica inexistente: ${id}.`);
+    const meta = tecnica.item?.flags?.["ecos-frontera"]?.verbe;
+    if (!meta) throw new Error(`La técnica Hiden «${id}» no contiene metadatos Verbe.`);
+    const grado = Number(tecnica.g);
+    const nivelMinimo = nivelPorGrado.get(grado);
+    if (!Number.isInteger(grado) || !Number.isInteger(nivelMinimo)) {
+      throw new Error(`No hay nivel mínimo definido para ${id} (grado ${tecnica.g}).`);
+    }
+    const acceso = meta.acceso ?? {};
+    return {
+      orden: indice + 1,
+      tecnica: id,
+      nombre: tecnica.n,
+      grado,
+      nivelMinimo,
+      acceso: {
+        tradicion: acceso.tradicion ?? arbol.tradicion,
+        ...(acceso.ojo ? { ojo: { ...acceso.ojo } } : {}),
+        ...(acceso.herencia ? { herencia: acceso.herencia } : {}),
+        ...(acceso.tipoHerencia ? { tipoHerencia: acceso.tipoHerencia } : {}),
+        ...(acceso.hito ? { hito: acceso.hito } : {}),
+        ...(acceso.hitoAprendizaje ? { hitoAprendizaje: acceso.hitoAprendizaje } : {}),
+        ...(Array.isArray(acceso.hitos) ? { hitos: [...acceso.hitos] } : {})
+      }
+    };
+  }).sort((a, b) => a.nivelMinimo - b.nivelMinimo || a.grado - b.grado || a.orden - b.orden);
+  return { ...arbol, tecnicas: [...arbol.tecnicas], progresion };
+});
 
 // Referencias a técnicas que ya existían: no se infla el catálogo con duplicados de nombre.
 const existentes={

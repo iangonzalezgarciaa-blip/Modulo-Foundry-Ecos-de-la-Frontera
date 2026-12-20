@@ -328,6 +328,40 @@ test('el Compendio DM muestra los 50 relatos divinos y patronazgos sin filtrarlo
   assert.equal(jugadores.includes('Mei Terumī'),false,'el compendio de jugadores no debe revelar referencias canónicas reservadas');
 });
 
+test('los árboles Hiden exponen niveles mínimos reales y respetan las etapas oculares',()=>{
+  const hyuga=D.arbolesHiden.find(x=>x.id==='hyuga');
+  assert.ok(hyuga,'la Senda del Puño Suave debe conservar su árbol Hiden');
+  assert.deepEqual(hyuga.progresion.map(x=>[x.tecnica,x.grado,x.nivelMinimo]),[
+    ['cuerpo-clan-hyuga-tenketsu',2,3],
+    ['cuerpo-rotacion-palmas',3,5],
+    ['cuerpo-guardian-cauces',4,7],
+    ['cuerpo-clan-hyuga-sesenta-y-cuatro',5,9],
+    ['cuerpo-clan-hyuga-paso-ocho',7,13],
+    ['cuerpo-clan-hyuga-leones',8,16]
+  ]);
+  const byId=Object.fromEntries(hyuga.progresion.map(x=>[x.tecnica,x]));
+  for(const id of hyuga.tecnicas){
+    const p=byId[id];
+    assert.ok(p,'cada técnica Hiden necesita su escalón: '+id);
+    assert.equal(p.acceso.tradicion,'puño-suave',id+' debe exigir enseñanza del Puño Suave');
+    assert.equal(p.acceso.ojo?.id,'ikkra',id+' debe depender de Ikkra/Byakugan');
+    const etapaEsperada=id==='cuerpo-clan-hyuga-tenketsu'?1:2;
+    assert.equal(p.acceso.ojo?.etapa,etapaEsperada,id+' debe exigir la etapa ocular correcta');
+  }
+  assert.equal(D.linajes.filter(x=>x.id==='ikkra').length,1,
+    'Byakugan permanece dentro de la línea Ikkra; no se duplica como otra sangre.');
+  assert.equal(D.miradas.filter(x=>x.id==='ikkra').length,1,
+    'la mirada Ikkra conserva un único registro ocular.');
+
+  const hozuki=D.arbolesHiden.find(x=>x.id==='hozuki');
+  assert.deepEqual(hozuki.tecnicas,['forma-clan-hozuki-chorro','cuerpo-clan-hozuki-manto'],
+    'el árbol Hiden Hōzuki solo contiene artes que exigen la tradición acuática');
+  const sangre=D.herencias.find(x=>x.sangre==='fluyente');
+  assert.ok(sangre.progresion.some(x=>x.tecnica==='sangre-fluyente-bala'));
+  assert.ok(sangre.progresion.some(x=>x.tecnica==='sangre-fluyente-agua'));
+  assert.ok(sangre.progresion.some(x=>x.tecnica==='sangre-fluyente-vapor'));
+});
+
 test('Cuerpo fluyente Hōzuki se registra como herencia complementaria y conserva los gates Hiden',()=>{
   const linaje=D.linajes.find(x=>x.id==='fluyente');
   const herencia=D.herencias.find(x=>x.sangre==='fluyente');
