@@ -160,7 +160,8 @@ D.arbolesHiden = D.arbolesHiden.map(arbol => {
         ...(acceso.tipoHerencia ? { tipoHerencia: acceso.tipoHerencia } : {}),
         ...(acceso.hito ? { hito: acceso.hito } : {}),
         ...(acceso.hitoAprendizaje ? { hitoAprendizaje: acceso.hitoAprendizaje } : {}),
-        ...(Array.isArray(acceso.hitos) ? { hitos: [...acceso.hitos] } : {})
+        ...(Array.isArray(acceso.hitos) ? { hitos: [...acceso.hitos] } : {}),
+        ...(acceso.ninken ? { ninken: true } : {})
       }
     };
   }).sort((a, b) => a.nivelMinimo - b.nivelMinimo || a.grado - b.grado || a.orden - b.orden);

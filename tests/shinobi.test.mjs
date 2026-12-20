@@ -350,6 +350,29 @@ test('todos los árboles Hiden conservan una progresión completa, ordenada y en
   }
 });
 
+test('las técnicas Inuzuka requieren un ninken del clan, separado del Pacto de nacimiento',()=>{
+  const meta={acceso:{tradicion:'colmillo',ninken:true}};
+  assert.equal(accesoShinobi(meta,{estado:{tradiciones:['colmillo']}}).ok,false);
+  assert.equal(accesoShinobi(meta,{estado:{tradiciones:['colmillo'],ninken:{id:'inuzuka'}}}).ok,true);
+  assert.equal(accesoShinobi(meta,{estado:{tradiciones:['colmillo'],pactoAnimal:{id:'perro'}}}).ok,false,
+    'un Pacto d100 no sustituye el ninken de nacimiento Inuzuka');
+});
+test('las técnicas conjuntas Inuzuka y los cuatro adiestramientos comparten el requisito ninken',()=>{
+  const ids=[
+    'cuerpo-clan-inuzuka-gatsuga','cuerpo-clan-inuzuka-sotoro',
+    'cuerpo-clan-inuzuka-colmillo-lobo','inuzuka-adiestramiento-vigor',
+    'inuzuka-adiestramiento-guardia','inuzuka-adiestramiento-instinto','inuzuka-adiestramiento-fuerza'
+  ];
+  for(const id of ids){
+    const tecnica=D.tecnicas.find(x=>x.id===id);
+    assert.ok(tecnica,id);
+    assert.equal(tecnica.item.flags['ecos-frontera'].verbe.acceso.ninken,true,id);
+    assert.equal(tecnica.item.flags['ecos-frontera'].verbe.acceso.tradicion,'colmillo',id);
+  }
+  const arbol=D.arbolesHiden.find(x=>x.id==='inuzuka');
+  assert.ok(ids.every(id=>arbol.tecnicas.includes(id)),'el árbol Inuzuka debe incluir técnicas de firma y adiestramientos');
+  assert.ok(ids.every(id=>arbol.progresion.some(x=>x.tecnica===id)),'cada técnica Inuzuka debe tener escalón calculado');
+});
 test('los árboles Hiden exponen niveles mínimos reales y respetan las etapas oculares',()=>{
   const hyuga=D.arbolesHiden.find(x=>x.id==='hyuga');
   assert.ok(hyuga,'la Senda del Puño Suave debe conservar su árbol Hiden');

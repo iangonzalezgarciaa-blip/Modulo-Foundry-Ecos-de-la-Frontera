@@ -112,7 +112,7 @@ test('los efectos condicionales no automatizados quedan descritos para el DM',()
   }
 });
 
-import { progresionVinculoAnimal, competenciaVinculo } from '../scripts/pacto-animals-core.js';
+import { progresionVinculoAnimal, progresionNinken, competenciaVinculo } from '../scripts/pacto-animals-core.js';
 
 test('la progresión de la bestia sigue automáticamente los cinco tramos de nivel del invocador',()=>{
   assert.deepEqual([1,5,9,13,17].map(n=>progresionVinculoAnimal(n).hito),[1,2,3,4,5]);
@@ -180,6 +180,33 @@ import {
 const perfilPrueba={nivel:9,hito:3,nombre:'Resonancia',pg:55,ca:15,ataque:6,dano:'1d10 + 3',
   cd:14,salvaciones:3,competencia:3,entrenamiento:{vigor:true,guardia:false,instinto:true,fuerza:false}};
 
+test('la progresión ninken Inuzuka escala con su dueño sin despertar Pacto ni Modo Sabio',()=>{
+  const n1=progresionNinken(1,[]);
+  const n9=progresionNinken(9,[]);
+  const n20=progresionNinken(20,[]);
+  assert.equal(n1.tipo,'ninken');
+  assert.deepEqual([1,5,9,13,17].map(n=>progresionNinken(n).hito),[1,2,3,4,5]);
+  assert.deepEqual([1,5,9,13,17].map(n=>progresionNinken(n).competencia),[2,3,4,5,6]);
+  assert.ok(n20.pg>n1.pg);
+  assert.ok(n20.ca>n1.ca);
+  assert.ok(n20.ataque>n1.ataque);
+  assert.equal(n1.ordenesPorRonda,1);
+  assert.equal(n1.iniciativaCompartida,true);
+  assert.match(n1.reglas,/No recibe.*Modo Sabio|Modo Sabio/i);
+  assert.match(n1.reglas,/no.*Pacto/i);
+});
+test('los cuatro adiestramientos Inuzuka mejoran el perfil del ninken y no son los IDs de Pacto',()=>{
+  const base=progresionNinken(12,[]);
+  const entrenado=progresionNinken(12,[
+    'inuzuka-adiestramiento-vigor','inuzuka-adiestramiento-guardia',
+    'inuzuka-adiestramiento-instinto','inuzuka-adiestramiento-fuerza'
+  ]);
+  assert.equal(entrenado.pg,base.pg+12);
+  assert.equal(entrenado.ca,base.ca+1);
+  assert.equal(entrenado.ataque,base.ataque+1);
+  assert.match(entrenado.dano,/1d4/);
+  assert.deepEqual(Object.values(entrenado.entrenamiento),[true,true,true,true]);
+});
 test('el compañero se crea como NPC dnd5e, DM propietario y jugador con permiso de observador',()=>{
   const data=datosFichaCompanero({
     animal:{id:'sapo',nombre:'Sapo',habitat:'estanques',santuario:'Santuario de las Mil Charcas'},

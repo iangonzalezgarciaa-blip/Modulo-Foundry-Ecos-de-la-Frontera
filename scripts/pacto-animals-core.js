@@ -61,3 +61,26 @@ export function progresionVinculoAnimal(nivel, tecnicasAprendidas = []) {
     reglas:'Una única acción de compañero por ronda, en la iniciativa del invocador. Sin acción adicional, reacción propia, multiataque ni turno independiente.'
   };
 }
+
+/**
+ * Perfil del ninken Inuzuka: reutiliza las mismas fórmulas de crecimiento,
+ * pero admite solo los cuatro adiestramientos exclusivos del clan.
+ */
+export function progresionNinken(nivel, tecnicasAprendidas = []) {
+  const aprendidas = new Set(Array.isArray(tecnicasAprendidas) ? tecnicasAprendidas : []);
+  const equivalencias = [
+    ["inuzuka-adiestramiento-vigor", "pacto-entrenamiento-vigor"],
+    ["inuzuka-adiestramiento-guardia", "pacto-entrenamiento-guardia"],
+    ["inuzuka-adiestramiento-instinto", "pacto-entrenamiento-instinto"],
+    ["inuzuka-adiestramiento-fuerza", "pacto-entrenamiento-fuerza"]
+  ];
+  const perfil = progresionVinculoAnimal(nivel, equivalencias
+    .filter(([propio]) => aprendidas.has(propio))
+    .map(([, comun]) => comun));
+  return {
+    ...perfil,
+    tipo: "ninken",
+    nombre: ["", "Cría vinculada", "Rastro compartido", "Coordinación", "Manada", "Forma conjunta"][perfil.hito],
+    reglas: "El ninken acompaña al Inuzuka; comparte iniciativa y solo una acción por ronda. No recibe turno independiente, acción adicional, reacción propia, multiataque, Modo Sabio ni acceso a la rama Pacto."
+  };
+}

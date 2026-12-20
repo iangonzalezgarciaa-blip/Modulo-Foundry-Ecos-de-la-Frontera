@@ -8,6 +8,7 @@ export function accesoShinobi(meta, contexto, usar = false) {
   const divino=accesoDivino(meta,{...contexto,fuerza:e.fuerza});if(!divino.ok)return divino;
   if (a.tradicion && !(e.tradiciones ?? []).includes(a.tradicion) && !(contexto.familiasSangre ?? []).includes(a.tradicion)) return { ok:false, familia: esFamilia(a.tradicion), motivo: esFamilia(a.tradicion) ? `Arte de familia (${FAMILIAS[a.tradicion].nombre}): solo la aprende quien nació en esa familia.` : `Pide la tradición ${etiqueta(a.tradicion)}, concedida por el DM.` };
   if (a.vinculoAnimal && !e.pactoAnimal?.id) return {ok:false,motivo:"Necesitas haber despertado un vínculo animal de Pacto para aprender esta enseñanza."};
+  if (a.ninken && !e.ninken?.id) return {ok:false,motivo:"Necesitas un ninken Inuzuka registrado por el DM para aprender esta técnica."};
   const herencias = [...new Set([...(a.herencias ?? []), ...(a.herencia ? [a.herencia] : [])])];
   const herenciasDisponibles = new Set([contexto.herencia, ...(contexto.aliasHerencias ?? []), ...(contexto.herencias ?? [])].filter(Boolean));
   if (herencias.length && !herencias.some(x => herenciasDisponibles.has(x))) return { ok:false, motivo:`Pide una de estas herencias: ${herencias.join(" o ")}.` };
