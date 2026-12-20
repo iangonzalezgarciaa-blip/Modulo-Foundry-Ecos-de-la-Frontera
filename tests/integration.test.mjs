@@ -23,45 +23,22 @@ async function usar(a, id, scaling = 0) {
   return usage.ecosVerbe;
 }
 function prepararDestinoSustitucion(actor) {
-  const sceneId = "scene-test";
-  const makeToken = (id, x, tokenActor, marked = false) => {
-    const document = {
-      id, _id:id, x, y:0, width:1, height:1, hidden:false, parent:{id:sceneId},
-      getFlag:(_scope,key)=>key === "senueloSustitucion" && marked
-    };
-    const token = {id, name:id, x, y:0, width:1, height:1, visible:true, actor:tokenActor, document,
-      center:{x:x+50,y:50}, combatant:null};
-    document.object = token;
-    return token;
-  };
-  const userToken = makeToken(actor.id + "-token", 0, actor, false);
-  const decoyActor = new MockActor(99);
-  decoyActor.type = "npc";
-  decoyActor.hasPlayerOwner = false;
-  decoyActor.system.attributes.hp = {value:12,max:12}; V.estado(decoyActor).despierto = false;
-  const decoyToken = makeToken("decoy-token", 100, decoyActor, true);
-  actor.getActiveTokens = () => [userToken];
-  globalThis.window = {addEventListener(){},removeEventListener(){}};
-  globalThis.canvas = {
-    ready:true,
-    grid:{size:100,units:"ft",measurePath:()=>({distance:5}),getTopLeftPoint:p=>({x:Math.floor(p.x/100)*100,y:Math.floor(p.y/100)*100})},
-    scene:{
-      id:sceneId,grid:{distance:5},
-      updateEmbeddedDocuments:async(_type,changes)=>{
-        for(const change of changes){
-          const token=[userToken,decoyToken].find(t=>t.id===change._id);
-          if(token){
-            Object.assign(token.document,{x:change.x,y:change.y});
-            Object.assign(token,{x:change.x,y:change.y,center:{x:change.x+50,y:change.y+50}});
-          }
-        }
-        return changes;
-      }
-    },
-    tokens:{placeables:[userToken,decoyToken],controlled:[]},
-    dimensions:{sceneRect:{x:0,y:0,width:1000,height:1000}}
-  };
-  return {userToken,decoyToken};
+  const scene={id:"scene-test",grid:{type:1,distance:5},
+    async createEmbeddedDocuments(type,data){
+      assert.equal(type,"Tile");
+      return data.map(d=>({id:"tile-copy",...d,delete:async()=>{}}));
+    }};
+  const id=actor.id+"-token";
+  let token=null;
+  const document={id,_id:id,x:0,y:0,width:1,height:1,rotation:0,texture:{src:"tokens/test.webp"},parent:scene,
+    async update(changes){Object.assign(this,changes);if(token)Object.assign(token,changes);}};
+  token={id,name:actor.name,document,actor,x:0,y:0,width:1,height:1};
+  actor.getActiveTokens=()=>[token];
+  globalThis.window={addEventListener(){},removeEventListener(){}};
+  globalThis.canvas={ready:true,scene,grid:{size:100,units:"ft"},tokens:{placeables:[token],controlled:[]},
+    dimensions:{sceneRect:{x:0,y:0,width:1000,height:1000}}};
+  game.users.get("player").active=false;
+  return {userToken:token,scene,token};
 }
 
 test('ningún corazón se compra sin su naturaleza, ni por aprobación obsoleta', async () => {
@@ -183,19 +160,18 @@ test('los Cerrojos se reinician por descanso, no al cruzar medianoche', async ()
 });
 test('Cargado impide ofrecer y usar reacciones', async () => {
   const a = new MockActor(); a.statuses.add('cargado');
-  a.items.push(new MockItem(V.datosItem(a, tec('forma-sustitucion')), a));
-  assert.deepEqual(V.defensasDisponibles(a), []);
-  assert.equal(await V.usarDefensa(a, 'forma-sustitucion'), false);
+  a.items.push(new MockItem(V.datosItem(a, tec('cuerpo-palma-desvia')), a));
+  assert.deepEqual(V.defensasDisponibles(a,{grado:1}), []);
+  assert.equal(await V.usarDefensa(a, 'cuerpo-palma-desvia',{grado:1}), false);
 });
-test('una reacción se consume una vez y vuelve al comienzo del turno', async () => {
+test('una reacción defensiva se consume una vez y vuelve al comienzo del turno', async () => {
   const a = new MockActor(3, { valor: 18 });
-  prepararDestinoSustitucion(a);
   game.combat = { started: true, combatants: [{ actor: a }] };
-  a.items.push(new MockItem(V.datosItem(a, tec('forma-sustitucion')), a));
-  assert.equal(await V.usarDefensa(a, 'forma-sustitucion|decoy-token'), true);
-  assert.equal(await V.usarDefensa(a, 'forma-sustitucion'), false);
+  a.items.push(new MockItem(V.datosItem(a, tec('cuerpo-palma-desvia')), a));
+  assert.equal(await V.usarDefensa(a, 'cuerpo-palma-desvia',{grado:1}), true);
+  assert.equal(await V.usarDefensa(a, 'cuerpo-palma-desvia',{grado:1}), false);
   await V._prueba.inicioDeTurno({ combatant: { actor: a } });
-  assert.ok(V.defensasDisponibles(a).length);
+  assert.ok(V.defensasDisponibles(a,{grado:1}).length);
 });
 test('una técnica elevada a grado 6 consume su uso alto y sigue disponible a grado base', async () => {
   const a = new MockActor(11, { valor: 50, rangos: { forma: 3 },dotes:['senda-forma-1','senda-forma-2','senda-forma-3'] });
@@ -365,13 +341,13 @@ test('si falla guardar un Cerrojo, no queda su efecto ni se cobra Verbe', async 
   await assert.rejects(V.abrirCerrojo(a, 1));
   assert.equal(a.effects.length, 0); assert.equal(V.estado(a).valor, 10); assert.equal(a.savingThrows, 0);
 });
-test('si falla guardar una defensa, no queda protección gratuita ni reacción gastada', async () => {
+test('si falla guardar una defensa general, se revierten efectos y no se gasta reacción', async () => {
   const a = new MockActor(3, { valor: 10 });
-  const {userToken,decoyToken} = prepararDestinoSustitucion(a);
-  a.items.push(new MockItem(V.datosItem(a, tec('forma-sustitucion')), a)); a.failNextUpdate = true;
-  await assert.rejects(V.usarDefensa(a, 'forma-sustitucion|decoy-token', { grado: 1 }));
-  assert.equal(userToken.document.x, 0); assert.equal(decoyToken.document.x, 100, "el intercambio se revierte si falla el pago");
-  assert.equal(a.effects.length, 0); assert.equal(V.estado(a).valor, 10); assert.ok(!V.estado(a).reaccionUsada);
+  a.items.push(new MockItem(V.datosItem(a, tec('cuerpo-palma-desvia')), a)); a.failNextUpdate = true;
+  await assert.rejects(V.usarDefensa(a, 'cuerpo-palma-desvia', { grado: 1 }));
+  assert.equal(a.effects.length, 0);
+  assert.equal(V.estado(a).valor, 10);
+  assert.ok(!V.estado(a).reaccionUsada);
 });
 test('las excepciones de balance no permiten formularios malformados', () => {
   const a = new MockActor();
@@ -431,26 +407,31 @@ test('la naturaleza de nacimiento cuesta 1 Verbe menos (mínimo 1); la segunda n
   assert.equal(V.costoUso(b, fuego, 3), 5);
 });
 
-test('fuera de combate la reacción no se agota: Sustitución se ofrece cada vez', async () => {
+test('fuera de combate Sustitución puede repetirse y crea una imagen que permite desplazarse', async () => {
   game.combat = null;
-  const a = new MockActor(3, { valor: 18 });
-  prepararDestinoSustitucion(a);
-  a.items.push(new MockItem(V.datosItem(a, tec('forma-sustitucion')), a));
-  assert.equal(await V.usarDefensa(a, 'forma-sustitucion|decoy-token'), true);
-  assert.ok(V.defensasDisponibles(a).length);
+  const atacante=new MockActor(3),a=new MockActor(3,{valor:18});
+  const {token}=prepararDestinoSustitucion(a);
+  a.items.push(new MockItem(V.datosItem(a,tec('forma-sustitucion')),a));
+  const ataque=activity(atacante,'fuego-aliento').item;
+  foundry.applications.api.DialogV2.wait=async()=>`${token.document.x+100},${token.document.y}`;
+  const atacar=async()=>{
+    const wf={actor:atacante,item:ataque,activity:Object.values(ataque.system.activities)[0],
+      attackRoll:{total:14,isCritical:false,dice:[{faces:20,results:[{result:14,active:true}]}]},targets:new Set([token])};
+    await V._prueba.defenderAtaque(wf);
+    assert.equal(wf.targets.size,0);
+  };
+  await atacar();assert.equal(token.document.x,100);
+  await atacar();assert.equal(token.document.x,200);
+  assert.equal(V.estado(a).valor,12,'dos reacciones de 3 Verbe fuera de combate');
 });
 
-test('si conoce la defensa pero no le alcanza, se explica el coste en vez de callar', () => {
+test('si conoce Sustitución pero no tiene Verbe suficiente, se explica el coste exacto', () => {
   game.combat = null;
-  const a = new MockActor(1, { valor: 0 });
-  prepararDestinoSustitucion(a);
-  a.system.attributes.exhaustion = 4;
-  a.items.push(new MockItem(V.datosItem(a, tec('forma-sustitucion')), a));
-  const bloqueadas = [];
-  assert.equal(V.defensasDisponibles(a, { grado: 4, bloqueadas }).length, 0);
-  assert.equal(bloqueadas[0].id, 'forma-sustitucion');
-  assert.ok(bloqueadas[0].extra > 0);
-  assert.match(bloqueadas[0].motivo, /Agotamiento 4|Verbe/);
+  const a = new MockActor(1, { valor: 0 });a.system.attributes.exhaustion=4;
+  a.items.push(new MockItem(V.datosItem(a,tec('forma-sustitucion')),a));
+  const evaluacion=V._prueba.evaluarSustitucion(a,{total:14,ca:10,grado:4});
+  assert.equal(evaluacion.ok,false);assert.equal(evaluacion.costo,9);
+  assert.match(evaluacion.motivo,/Agotamiento 4|Verbe/);
 });
 
 test('las ediciones del DM se aplican al catálogo en uso y se restauran', () => {
