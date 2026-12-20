@@ -4,8 +4,8 @@ Generado con `npm run docs:catalog`. Inventario estático completo: no certifica
 
 Una actividad proporciona tiradas o una tarjeta; un efecto declarado aporta solo sus cambios y estados. La geometría, los objetivos válidos, las repeticiones de salvación, las decisiones narrativas y las reglas especiales requieren revisión en mesa salvo automatización explícita.
 
-El catálogo reúne **1168 técnicas y 516 dotes**.
-La revisión editorial de grados 0–1 procesa **292 técnicas en 13 ramas** y ha reescrito **28 descripciones** con efectos o disparadores imprecisos. Hay **25 reacciones** de estos grados.
+El catálogo reúne **1172 técnicas y 516 dotes**.
+La revisión editorial de grados 0–1 procesa **293 técnicas en 13 ramas** y ha reescrito **28 descripciones** con efectos o disparadores imprecisos. Hay **25 reacciones** de estos grados.
 
 | Rama | Técnicas | Solo utilidad, sin efectos | Reacciones de grado 0–1 |
 |---|---:|---:|---:|
@@ -18,7 +18,7 @@ La revisión editorial de grados 0–1 procesa **292 técnicas en 13 ramas** y h
 | Pulso | 55 | 31 | 1 |
 | Hilo | 76 | 17 | 1 |
 | Quietud | 57 | 29 | 1 |
-| Rastro | 62 | 51 | 2 |
+| Rastro | 66 | 55 | 2 |
 | Sangre | 138 | 39 | 6 |
 | Umbral | 46 | 33 | 1 |
 | Vasija | 51 | 20 | 1 |
@@ -1191,6 +1191,10 @@ La revisión editorial de grados 0–1 procesa **292 técnicas en 13 ramas** y h
 | `kg-deiton-muddy-wall` | Muro de agua lodosa | 5 | sangre | save | 1 |
 | `kg-deiton-mud-doll` | Muñeco de lodo | 7 | sangre | utility | 1 |
 | `sangre-uzumaki-pulso-vital` | Pulso de la Espiral | 6 | sangre | heal | 0 |
+| `rastro-inuzuka-adiestramiento-vigor` | Adiestramiento ninken: vigor | 1 | rastro | utility | 0 |
+| `rastro-inuzuka-adiestramiento-guardia` | Adiestramiento ninken: guardia | 2 | rastro | utility | 0 |
+| `rastro-inuzuka-adiestramiento-instinto` | Adiestramiento ninken: instinto | 3 | rastro | utility | 0 |
+| `rastro-inuzuka-adiestramiento-fuerza` | Adiestramiento ninken: fuerza | 4 | rastro | utility | 0 |
 | `sello-resguardo` | Sello de resguardo | 1 | sello | utility | 0 |
 | `pulso-amortiguador` | Pulso amortiguador | 1 | pulso | utility | 0 |
 | `umbral-paso-fugaz` | Paso fugaz | 1 | umbral | utility | 0 |
