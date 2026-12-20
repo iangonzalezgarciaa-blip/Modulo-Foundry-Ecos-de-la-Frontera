@@ -159,6 +159,11 @@ test('Sustitución migra a Velo y mantiene el ID para fichas heredadas',()=>{
  const t=datos.tecnicas.find(x=>x.id==='forma-sustitucion');
  assert.equal(t.rama,'velo');assert.equal(t.item.flags['ecos-frontera'].verbe.rama,'velo');
  assert.match(t.texto,/copia ilusoria/);assert.match(t.texto,/20 natural/);
+ assert.match(t.texto,/Sustitución instintiva \(nivel 5\)/);
+ assert.match(t.texto,/Sustitución perfeccionada \(nivel 9\)/);
+ assert.match(t.texto,/Sustitución maestra \(nivel 13\)/);
+ assert.match(t.texto,/Sustitución excepcional \(nivel 17\)/);
+ assert.match(t.texto,/cuadrícula cuadrada/);
  assert.doesNotMatch(t.texto,/objeto inanimado|señuelo marcado/);
  assert.equal(datos.defensas['forma-sustitucion'],undefined);
 });
