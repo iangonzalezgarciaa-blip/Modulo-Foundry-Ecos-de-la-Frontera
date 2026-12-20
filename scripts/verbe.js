@@ -6969,14 +6969,20 @@ sistema.gancho("consumoDeUso", (activity, usageConfig, messageConfig, updates) =
   return alConsumir(activity, usageConfig, messageConfig, updates);
 });
 const sustitucionesNativas=new WeakMap();
+const defensasNativasPendientes=new WeakMap();
 sistema.gancho("alUsar", (activity, usageConfig, results) => {
   if (!activo()) return;
   const final=despuesDeUsar(activity, usageConfig);
+  const defensaPendiente=defensasNativasPendientes.get(activity);
   const tieneSustituciones=(sustitucionesNativas.get(activity)?.size??0)>0;
   const tieneChoque=tecnicaChocable(activity.item,activity,"entrante")&&despierto(activity.actor);
-  if (!ACTIVIDADES_ESCUDRA.has(activity) && !game.modules.get("midi-qol")?.active && (tieneChoque||tieneSustituciones)
-    && [...(game.user.targets??[])].some(t=>despierto(t.actor)&&t.actor!==activity.actor)) {
-    final.then(()=>choqueNativo(activity,usageConfig,results)).catch(err=>{console.error(`${MOD} | enfrentamiento nativo`,err);aviso("El enfrentamiento se detuvo: resuélvelo con el DM desde la tarjeta.","error");});
+  const hayObjetivos=[...(game.user.targets??[])].some(t=>despierto(t.actor)&&t.actor!==activity.actor);
+  if (!ACTIVIDADES_ESCUDRA.has(activity) && !game.modules.get("midi-qol")?.active && (defensaPendiente||tieneChoque||tieneSustituciones) && hayObjetivos) {
+    final.then(async()=>{
+      if(defensaPendiente)await defensaPendiente;
+      defensasNativasPendientes.delete(activity);
+      return choqueNativo(activity,usageConfig,results);
+    }).catch(err=>{console.error(`${MOD} | enfrentamiento nativo`,err);aviso("El enfrentamiento se detuvo: resuélvelo con el DM desde la tarjeta.","error");});
     return false;
   }
   final.catch(err=>console.error(`${MOD} | capa V`,err));
@@ -7143,16 +7149,14 @@ async function defensaNativa(rolls,activity) {
   if(activity&&ACTIVIDADES_ESCUDRA.has(activity))return;
   const roll=rolls?.[0],atacante=activity?.actor;
   if(!roll||!atacante||game.modules.get("midi-qol")?.active)return;
-  const meta=activity.item?.getFlag?.(MOD,F),grado=gradoAtaque({actor:atacante,item:activity.item,activity}),sustituidos=new Set();
+  const grado=gradoAtaque({actor:atacante,item:activity.item,activity}),sustituidos=new Set();
   for(const tok of [...(game.user.targets??[])]) {
     const actor=tok.actor;if(!actor||actor===atacante||!despierto(actor))continue;
     const ca=sistema.ca(actor)||10,critico=!!roll.isCritical,impacta=critico||(!roll.isFumble&&Number(roll.total)>=ca);
     if(!impacta)continue;
     const info={quien:atacante.name,con:activity.item?.name??"un ataque",grado,total:Number(roll.total),ca,critico,
-      natural20:natural20Sustitucion(roll),targetTokenId:tok.id,nativo:true};
+      natural20:natural20Sustitucion(roll),roll,targetTokenId:tok.id,nativo:true};
     if(await preguntarSustitucion(actor,info))sustituidos.add(tok);
-    else if(!(meta?.id&&tecnicaChocable(activity.item,activity,"entrante"))&&defensasDisponibles(actor,{grado,area:false}).length)
-      await preguntarDefensa(actor,info);
   }
   if(sustituidos.size)sustitucionesNativas.set(activity,sustituidos);
 }
@@ -7160,8 +7164,9 @@ Hooks.on("dnd5e.rollAttackV2", (rolls, datos) => {
   const activity = datos?.subject;
   if (!activo() || (activity && ACTIVIDADES_ESCUDRA.has(activity))) return;
   const trabajo = colaEnfrentamientos.then(() => defensaNativa(rolls, activity));
+  if(activity&&typeof activity==="object")defensasNativasPendientes.set(activity,trabajo);
   colaEnfrentamientos = trabajo.catch(err => console.error(`${MOD} | defensa`, err));
 });
 
 /** Para las pruebas fuera de Foundry. */
-export const _prueba = { crearClones, pedirClones, subirCarga, golpeCanalizando, revolver, resolverEntreno, iniciarEntrenoNaturaleza, aplicarDesventaja, aplicarExcepcionesCatalogo, aplicarReglasIrrefutables, metaConExcepcion, esImparable, prepararPrecioForzoso, defenderAtaque, defenderArea, defensasDisponibles, evaluarSustitucion, direccionesAdyacentesSustitucion, natural20Sustitucion, elegirSustitucion, despuesDeUsar, ponerDespertar, ponerOjo, alQuitarEfecto, inicioDeTurno, manejar, crearAprobada, asegurarRasgos, rasgoDote, sincronizarUsoCuerpoDespiertoIII, choqueAutomatico, choqueNativo, elegirContraTecnica, pagarContraTecnica, opcionesChoque, excluirBlanco, enfrentamientoAutomatico, marcarAtaqueEscuadra, liberarAtaqueEscuadra, resolverAtaqueEscuadra, resolverReaccionPostDanio, resolverReaccionPostSalvacion };
+export const _prueba = { crearClones, pedirClones, subirCarga, golpeCanalizando, revolver, resolverEntreno, iniciarEntrenoNaturaleza, aplicarDesventaja, aplicarExcepcionesCatalogo, aplicarReglasIrrefutables, metaConExcepcion, esImparable, prepararPrecioForzoso, defenderAtaque, defenderArea, defensaNativa, defensasDisponibles, evaluarSustitucion, direccionesAdyacentesSustitucion, natural20Sustitucion, elegirSustitucion, despuesDeUsar, ponerDespertar, ponerOjo, alQuitarEfecto, inicioDeTurno, manejar, crearAprobada, asegurarRasgos, sincronizarUsoCuerpoDespiertoIII, choqueAutomatico, choqueNativo, elegirContraTecnica, pagarContraTecnica, opcionesChoque, excluirBlanco, enfrentamientoAutomatico, marcarAtaqueEscuadra, liberarAtaqueEscuadra, resolverAtaqueEscuadra, resolverReaccionPostDanio, resolverReaccionPostSalvacion };
