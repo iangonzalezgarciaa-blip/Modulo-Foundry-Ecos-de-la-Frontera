@@ -56,35 +56,41 @@ test('recibir, técnica inexistente y grado manipulado no gastan energía ni can
     foundry.applications.api.DialogV2.wait=async()=>eleccion;const wf=flujo(a,b);await V._prueba.choqueAutomatico(wf);assert.equal(wf.targets.size,1);
   }assert.equal(V.estado(b).valor,antes);
 });
-test('Sustitución se resuelve primero, confirma objeto, mueve al token y evita el daño contra ese objetivo',async()=>{
-  const a=actor(),b=actor();agregar(b,'forma-sustitucion');agregar(b,'fuego-aliento');const token=prepararEscenaSustitucion(b);const wf=flujo(a,b);wf.targets=new Set([token]);wf.attackRoll={total:99,isCritical:false};
-  const pasos=[];foundry.applications.api.DialogV2.wait=async cfg=>{pasos.push(cfg.window.title);return `forma-sustitucion|${token.senueloId}`;};
-  await V._prueba.enfrentamientoAutomatico(wf);assert.equal(wf.targets.size,1);assert.equal([...wf.targets][0].id,token.senueloId);assert.equal(pasos.filter(t=>t.includes('¿Te defiendes?')).length,1,'solo se ofrece una defensa al objetivo original');assert.ok(pasos.some(t=>/defiendes/.test(t)));assert.equal(token.document.x,100);
+test('Sustitución evalúa margen, 20 natural y coste según diferencia de grado',()=>{
+ const b=new MockActor(5,{valor:100});agregar(b,'forma-sustitucion');
+ const base=V._prueba.evaluarSustitucion(b,{total:14,ca:10,grado:3});
+ assert.equal(base.ok,true);assert.equal(base.umbral,4);assert.equal(base.margen,4);assert.equal(base.costo,3);
+ assert.equal(V._prueba.evaluarSustitucion(b,{total:15,ca:10,grado:3}).ok,false);
+ const fuerte=V._prueba.evaluarSustitucion(b,{total:14,ca:10,grado:6});assert.equal(fuerte.costo,9);
+ V.estado(b).dotes=['sustitucion-refleja'];
+ const instintiva=V._prueba.evaluarSustitucion(b,{total:16,ca:10,grado:6});
+ assert.equal(instintiva.ok,true);assert.equal(instintiva.umbral,6);assert.equal(instintiva.costo,10);
+ V.estado(b).dotes=['sustitucion-refleja','sustitucion-amplia'];
+ const perfeccionada=V._prueba.evaluarSustitucion(b,{total:18,ca:10,grado:3});
+ assert.equal(perfeccionada.ok,true);assert.equal(perfeccionada.umbral,8);assert.equal(perfeccionada.recargoMargen,2);
+ assert.equal(V._prueba.evaluarSustitucion(b,{total:30,ca:10,grado:3,natural20:true}).ok,false);
 });
-test('Sustitución cancelada o sin token activo no consume Verbe ni reacción',async()=>{
-  const b=actor();agregar(b,'forma-sustitucion');const antes=V.estado(b).valor;
-  assert.equal(await V.usarDefensa(b,'forma-sustitucion',{grado:1}),false);
-  assert.equal(V.estado(b).valor,antes);assert.ok(!V.estado(b).reaccionUsada);
-});
-test('Sustitución revierte Verbe, reacción y efectos si falla el movimiento',async()=>{
-  const b=actor();agregar(b,'forma-sustitucion');const token=prepararEscenaSustitucion(b);
-  game.combat={started:true,combatants:[{actor:b}]};
-  canvas.scene.updateEmbeddedDocuments=async()=>{throw new Error('fallo al mover el token');};
-  const antes=V.estado(b).valor;
-  await assert.rejects(V.usarDefensa(b,`forma-sustitucion|${token.senueloId}`,{grado:1}));
-  assert.equal(V.estado(b).valor,antes);assert.ok(!V.estado(b).reaccionUsada);assert.equal(b.effects.length,0);
-});
-test('Sustitución: Sustitución con trampa/control no aumenta distancia; solo la mejora de distancia lo hace',async()=>{
-  const b=actor();agregar(b,'forma-sustitucion');
-  const token=prepararEscenaSustitucion(b,{senueloX:200});
-  V.estado(b).cultivos={'forma-sustitucion':{mejoras:['sust-control']}};
-  assert.equal(await V.usarDefensa(b,`forma-sustitucion|${token.senueloId}`,{grado:1}),false,'Sustitución con trampa/control no amplía el alcance');
-  assert.equal(token.document.x,0);
-  V.estado(b).cultivos['forma-sustitucion'].mejoras=['sust-control','sust-distancia'];
-  assert.equal(await V.usarDefensa(b,`forma-sustitucion|${token.senueloId}`,{grado:1}),true,'la mejora de distancia sí permite llegar al señuelo a 10 ft');
-  assert.equal(token.document.x,200);
-});
-test('las técnicas Imparables sobreviven a hojas antiguas, no se interceptan y cobran el precio en la transacción',async()=>{
+test('Sustitución elige una casilla adyacente, crea copia y excluye al defensor del daño',async()=>{
+ const b=new MockActor(11,{valor:100});agregar(b,'forma-sustitucion');
+ const scene={id:'scene-sub',grid:{type:1,distance:5},async createEmbeddedDocuments(type,data){
+  assert.equal(type,'Tile');return data.map(d=>({id:'tile-illus',...d,delete:async()=>{}}));
+ }};
+ const doc={id:'token-sust',_id:'token-sust',x:100,y:100,width:1,height:1,rotation:0,texture:{src:'tokens/test.webp'},parent:scene,
+  async update(change){Object.assign(this,change);}};
+ const token={id:'token-sust',name:b.name,document:doc,actor:b,x:100,y:100,width:1,height:1};
+ b.getActiveTokens=()=>[token];
+ globalThis.canvas={scene,grid:{size:100},dimensions:{sceneRect:{x:0,y:0,width:1000,height:1000}},
+  tokens:{placeables:[token,{id:'other',document:{id:'other',x:300,y:100,width:1,height:1}}]}};
+ const destinos=V._prueba.direccionesAdyacentesSustitucion(token);
+ assert.ok(destinos.some(p=>p.direccion==='N'));
+ const destino=destinos.find(p=>p.direccion==='N');
+ foundry.applications.api.DialogV2.wait=async()=>destino.value;
+ const atacante=new MockActor(11),item=agregar(atacante,'fuego-aliento');
+ const wf={actor:atacante,item,activity:Object.values(item.system.activities)[0],targets:new Set([token]),
+  attackRoll:{total:14,isCritical:false,dice:[{faces:20,results:[{result:14,active:true}]}]}};
+ await V._prueba.defenderAtaque(wf);
+ assert.equal(wf.targets.size,0);assert.equal(doc.x,destino.x);assert.equal(doc.y,destino.y);
+});test('las técnicas Imparables sobreviven a hojas antiguas, no se interceptan y cobran el precio en la transacción',async()=>{
   const tec=V.tecnicaPorId('forma-tierra-puno-montana'),meta=tec.item.flags['ecos-frontera'].verbe;
   assert.equal(meta.imparable,true);assert.equal(meta.precioImparable.agotamiento,1);
   const a=actor(),b=actor();Object.assign(V.estado(a),{nats:['tierra'],canalizada:{id:tec.id,lista:true}});
@@ -102,14 +108,13 @@ test('las técnicas Imparables sobreviven a hojas antiguas, no se interceptan y 
   assert.equal(a.savingThrows,0,'el precio no permite salvación para evitar Agotamiento');
 });
 
-test('Sustitución normaliza la ficha heredada con objeto físico y alcance de 5 ft',()=>{
-  const datos=JSON.parse(JSON.stringify(D));
-  V._prueba.aplicarExcepcionesCatalogo(datos);
-  const t=datos.tecnicas.find(x=>x.id==='forma-sustitucion');
-  assert.match(t.texto,/objeto inanimado, visible/);
-  assert.match(t.texto,/Base 5 ft/);
-  assert.match(t.texto,/Cada mejora Sustitución: distancia añade 5 ft/);
-  assert.doesNotMatch(t.texto,/objeto físico, visible y de tu tamaño o menor a 3 m/);
+test('Sustitución migra a Velo y mantiene el ID para fichas heredadas',()=>{
+ const datos=JSON.parse(JSON.stringify(D));V._prueba.aplicarExcepcionesCatalogo(datos);
+ const t=datos.tecnicas.find(x=>x.id==='forma-sustitucion');
+ assert.equal(t.rama,'velo');assert.equal(t.item.flags['ecos-frontera'].verbe.rama,'velo');
+ assert.match(t.texto,/copia ilusoria/);assert.match(t.texto,/20 natural/);
+ assert.doesNotMatch(t.texto,/objeto inanimado|señuelo marcado/);
+ assert.equal(datos.defensas['forma-sustitucion'],undefined);
 });
 test('Imparable cobra su precio completo dentro del consumo, antes de resolver el ataque',()=>{
   const a=actor(),item=agregar(a,'forma-sustitucion');
