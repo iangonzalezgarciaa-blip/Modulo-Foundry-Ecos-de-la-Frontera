@@ -570,9 +570,24 @@ La regla se apoya en la competencia de herramientas de artesano que ya lee el se
 
 ### Conversiones deliberadamente aplazadas
 
-- **Reparación rápida** (*Quick Repair*, PF2e ID `ASy9AKEIRxPYUi5o`): no se importa la reducción de diez minutos a uno. D&D no ofrece una actividad universal de reparación con ese tiempo base; se conserva la reparación por los medios y reglas aplicables a cada objeto.
+- **Reparación rápida** (*Quick Repair*, PF2e ID `ASy9AKEIRxPYUi5o`): se adapta en la etapa 36 como **Reparador de campo**. No se importa la reducción de diez minutos a uno; se concede +2 a las pruebas de reparación mundana que el DM solicite cuando se usa una herramienta competente y adecuada.
 - **Identificación rápida** (*Quick Identification*, PF2e ID `IlOQuCQIhjJpig3S`): no se reduce la identificación mágica a un minuto. D&D ofrece el conjuro *Identify* y la identificación de un objeto mágico durante un Descanso Corto; crear una vía genérica más rápida alteraría ese procedimiento.
 - **Evaluación del artesano** (*Crafter's Appraisal*, PF2e ID `voYr7ygVcWmlg1f4`): no se sustituye Arcanos, Religión, Naturaleza u Ocultismo por herramientas de artesano para identificar magia, porque D&D no usa una prueba de habilidad universal equivalente para revelar propiedades de objetos mágicos.
 - **Artesanía mágica** (*Magical Crafting*, PF2e ID `xWY5omyIcILNR7y1`) e **Inventor** (PF2e ID `XR95taODq1sq82Du`): se aplazan; fórmulas, requisitos y costes de creación mágica dependen de las reglas de objetos mágicos y de la decisión del DM. No se concede acceso adicional a fabricar objetos mágicos mediante una dote general.
 
 La especialización no duplica **Ojo crítico del comprador**: esta última inspecciona mercancía para hallar defectos que permitan negociar; Especialidad artesana mejora una prueba de fabricación de un tipo de objeto.
+
+
+## Etapa 36 · reparación mundana con herramientas
+
+El catálogo alcanza **116 dotes originales y adaptadas D&D 5e**. Se incorpora **Reparador de campo**, adaptación de *Quick Repair* (PF2e ID `ASy9AKEIRxPYUi5o`), reescrita para no importar el tiempo fijo de reparación de PF2e.
+
+- **Nivel:** 1, dote de habilidad.
+- **Requisito:** competencia con al menos una herramienta de artesano.
+- **Beneficio:** +2 a las pruebas de característica que el DM solicite para reparar un objeto no mágico dañado, siempre que se utilice una herramienta de artesano competente y apropiada para el material y el tipo de reparación.
+- **Límites:** no crea pruebas donde no sean necesarias, no reduce tiempo ni coste, no aporta materiales o piezas, no reconstruye objetos destruidos ni repone componentes perdidos. No sirve para fabricar objetos nuevos, identificar objetos ni reparar objetos mágicos o restaurar sus propiedades mágicas.
+- **Interacción con Remendar:** el conjuro *Remendar (Mending)* conserva sus reglas; si repara el objeto sin una prueba, esta dote no añade nada.
+
+La dote exige competencia real en una de las 17 herramientas de artesano y no acepta herramientas de ladrón como sustituto. Se distingue de **Especialidad artesana**, que mejora fabricación, y de **Herramienta improvisada**, que permite improvisar un instrumento para ciertas pruebas sencillas.
+
+La adaptación no convierte una reparación en una actividad con duración predeterminada. El DM conserva la adjudicación de viabilidad, CD, herramienta, coste, materiales y tiempo conforme al objeto y la situación.
