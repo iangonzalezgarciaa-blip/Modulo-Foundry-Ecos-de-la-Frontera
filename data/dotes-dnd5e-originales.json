@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": 24,
+  "version": 25,
   "sistema": "dnd5e",
-  "titulo": "Dotes originales para D&D 5.ª edición",
-  "etapa": 24,
-  "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego.",
+  "titulo": "Dotes originales D&D 5e y adaptaciones PF2e aprobadas",
+  "etapa": 25,
+  "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego. La etapa 25 incorpora cinco adaptaciones nuevas de conceptos PF2e, reescritas como reglas D&D 5e y niveladas en el catálogo compartido.",
   "dotes": [
     {
       "id": "herbolaria-de-campana",
@@ -5567,6 +5567,314 @@
               "version": 1
             }
           }
+        }
+      }
+    },
+    {
+      "id": "discurso-cifrado",
+      "nombre": "Discurso cifrado",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "dec",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Competencia en Engaño.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "comunicacion-codificada",
+        "codigo": "una sociedad, red o código propio",
+        "criaturasEnsenadas": "bonificador de competencia",
+        "tiempoEnsenanza": "10 minutos por criatura",
+        "alcancePies": 30,
+        "pruebaObservador": "Sabiduría (Percepción) contra CD de Engaño",
+        "repetible": true,
+        "limites": [
+          "solo mensajes breves",
+          "los receptores deben conocer el mismo código",
+          "no transmite pensamientos ni idiomas desconocidos",
+          "detectar la transmisión no revela su contenido"
+        ]
+      },
+      "descripcion": "<p>Has aprendido a ocultar mensajes breves dentro de una conversación o de una secuencia de gestos. Al obtener esta dote, diseña un código discreto asociado a una sociedad, red de contactos o grupo propio. Puedes enseñarlo a un número de criaturas igual a tu bonificador de competencia; cada enseñanza requiere 10 minutos y que el receptor comparta contigo al menos un idioma.</p><p>Quienes conozcan el código pueden intercambiar mensajes breves mientras hablan con normalidad o hacen gestos a 30 pies o menos, siempre que puedan comunicarse por el medio utilizado. Una criatura que observe activamente la transmisión puede intentar una prueba de Sabiduría (Percepción) contra tu CD de Engaño (8 + tu bonificador de competencia + tu modificador de Carisma). Con un éxito, advierte que estáis intercambiando un mensaje, pero no comprende su contenido si no conoce el código.</p><p>El código no transmite pensamientos, instrucciones complejas ni información que el receptor no pueda entender. No sirve para comunicarse a través de barreras que impidan ver u oír la señal. Puedes elegir esta dote más de una vez; cada adquisición crea un código distinto.</p>",
+      "img": "icons/svg/eye.svg",
+      "item": {
+        "_id": "e03x000000000089",
+        "name": "Discurso cifrado",
+        "type": {
+          "value": "feat",
+          "subtype": ""
+        },
+        "img": "icons/svg/eye.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a ocultar mensajes breves dentro de una conversación o de una secuencia de gestos. Al obtener esta dote, diseña un código discreto asociado a una sociedad, red de contactos o grupo propio. Puedes enseñarlo a un número de criaturas igual a tu bonificador de competencia; cada enseñanza requiere 10 minutos y que el receptor comparta contigo al menos un idioma.</p><p>Quienes conozcan el código pueden intercambiar mensajes breves mientras hablan con normalidad o hacen gestos a 30 pies o menos, siempre que puedan comunicarse por el medio utilizado. Una criatura que observe activamente la transmisión puede intentar una prueba de Sabiduría (Percepción) contra tu CD de Engaño (8 + tu bonificador de competencia + tu modificador de Carisma). Con un éxito, advierte que estáis intercambiando un mensaje, pero no comprende su contenido si no conoce el código.</p><p>El código no transmite pensamientos, instrucciones complejas ni información que el receptor no pueda entender. No sirve para comunicarse a través de barreras que impidan ver u oír la señal. Puedes elegir esta dote más de una vez; cada adquisición crea un código distinto.</p>"
+          }
+        },
+        "requirements": "Competencia en Engaño.",
+        "source": {
+          "custom": "Ecos de la Frontera · dote original D&D 5e"
+        }
+      },
+      "repetible": true
+    },
+    {
+      "id": "adiestramiento-de-campo",
+      "nombre": "Adiestramiento de campo",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ani",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "wis": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Sabiduría 13 y competencia en Trato con animales.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "adiestramiento-animal",
+        "tiempo": "1 hora al día durante 7 días",
+        "prueba": "Sabiduría (Trato con animales)",
+        "cd": 13,
+        "criaturas": "bestias no mágicas amistosas o indiferentes, de Inteligencia 4 o menos y tamaño Mediano o inferior",
+        "limite": "un comportamiento sencillo por animal",
+        "ejemplos": [
+          "acudir cuando se le llama",
+          "quedarse en un lugar",
+          "seguir una ruta familiar",
+          "traer un objeto ligero",
+          "vigilar y dar una señal de aviso"
+        ],
+        "noConcede": [
+          "acciones de ataque",
+          "obediencia suicida",
+          "control mental",
+          "vínculo de compañero o familiar",
+          "capacidad para realizar tareas que excedan su anatomía o inteligencia"
+        ]
+      },
+      "descripcion": "<p>Sabes enseñar rutinas sencillas a animales que han tenido tiempo de acostumbrarse a ti. Puedes entrenar una bestia no mágica, amistosa o indiferente, de Inteligencia 4 o menos y tamaño Mediano o inferior. El entrenamiento requiere una hora al día durante siete días. Al terminar, realiza una prueba de Sabiduría (Trato con animales) CD 13.</p><p>Con un éxito, el animal aprende un comportamiento sencillo que pueda comprender y realizar, como acudir cuando lo llamas, quedarse en un lugar, seguir una ruta familiar, traer un objeto ligero o vigilar y dar una señal de aviso. El comportamiento debe ser coherente con su anatomía, inteligencia y adiestramiento. Si falla, el animal no aprende ese comportamiento; puedes volver a intentarlo tras dedicar otra semana al entrenamiento.</p><p>Esta dote no convierte al animal en compañero, montura entrenada o familiar, no le concede acciones de ataque adicionales y no lo obliga a obedecer órdenes peligrosas o contrarias a su naturaleza. No afecta a criaturas mágicas, hostiles, inteligentes ni a animales que no puedan ser tratados con seguridad.</p>",
+      "img": "icons/svg/pawprint.svg",
+      "item": {
+        "_id": "e03x000000000090",
+        "name": "Adiestramiento de campo",
+        "type": {
+          "value": "feat",
+          "subtype": ""
+        },
+        "img": "icons/svg/pawprint.svg",
+        "system": {
+          "description": {
+            "value": "<p>Sabes enseñar rutinas sencillas a animales que han tenido tiempo de acostumbrarse a ti. Puedes entrenar una bestia no mágica, amistosa o indiferente, de Inteligencia 4 o menos y tamaño Mediano o inferior. El entrenamiento requiere una hora al día durante siete días. Al terminar, realiza una prueba de Sabiduría (Trato con animales) CD 13.</p><p>Con un éxito, el animal aprende un comportamiento sencillo que pueda comprender y realizar, como acudir cuando lo llamas, quedarse en un lugar, seguir una ruta familiar, traer un objeto ligero o vigilar y dar una señal de aviso. El comportamiento debe ser coherente con su anatomía, inteligencia y adiestramiento. Si falla, el animal no aprende ese comportamiento; puedes volver a intentarlo tras dedicar otra semana al entrenamiento.</p><p>Esta dote no convierte al animal en compañero, montura entrenada o familiar, no le concede acciones de ataque adicionales y no lo obliga a obedecer órdenes peligrosas o contrarias a su naturaleza. No afecta a criaturas mágicas, hostiles, inteligentes ni a animales que no puedan ser tratados con seguridad.</p>"
+          }
+        },
+        "requirements": "Sabiduría 13 y competencia en Trato con animales.",
+        "source": {
+          "custom": "Ecos de la Frontera · dote original D&D 5e"
+        }
+      }
+    },
+    {
+      "id": "saliente-rapido",
+      "nombre": "Saliente rápido",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ath",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "str": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Fuerza 13 y Pericia en Atletismo.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "encaramarse-en-saliente",
+        "frecuencia": "una vez por turno",
+        "distanciaDesdeBordePies": 5,
+        "costeMovimientoPies": 5,
+        "requisitos": [
+          "al menos una mano libre",
+          "no estar incapacitado",
+          "el borde debe poder soportar tu peso"
+        ],
+        "pruebaSituacional": "Fuerza (Atletismo) a discreción del DM en superficies resbaladizas, frágiles o especialmente difíciles",
+        "limites": [
+          "no concede velocidad de trepar",
+          "no permite superar un borde inalcanzable",
+          "no evita una caída si no hay un borde al que sujetarse"
+        ]
+      },
+      "descripcion": "<p>Has perfeccionado la técnica para aprovechar el impulso al llegar a un borde. Cuando Trepas o Saltas y quedas a 5 pies o menos por debajo de la parte superior de un saliente que puedas alcanzar, puedes gastar 5 pies adicionales de movimiento y una mano libre para impulsarte, subir y terminar de pie sobre esa superficie.</p><p>Solo puedes usar esta técnica una vez por turno. El DM puede pedir una prueba de Fuerza (Atletismo) cuando el borde esté resbaladizo, sea frágil o presente una dificultad especial. Esta dote no concede velocidad de trepar, no permite alcanzar superficies fuera de tu alcance y no evita una caída si no existe un borde al que puedas sujetarte.</p>",
+      "img": "icons/svg/up.svg",
+      "item": {
+        "_id": "e03x000000000091",
+        "name": "Saliente rápido",
+        "type": {
+          "value": "feat",
+          "subtype": ""
+        },
+        "img": "icons/svg/up.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has perfeccionado la técnica para aprovechar el impulso al llegar a un borde. Cuando Trepas o Saltas y quedas a 5 pies o menos por debajo de la parte superior de un saliente que puedas alcanzar, puedes gastar 5 pies adicionales de movimiento y una mano libre para impulsarte, subir y terminar de pie sobre esa superficie.</p><p>Solo puedes usar esta técnica una vez por turno. El DM puede pedir una prueba de Fuerza (Atletismo) cuando el borde esté resbaladizo, sea frágil o presente una dificultad especial. Esta dote no concede velocidad de trepar, no permite alcanzar superficies fuera de tu alcance y no evita una caída si no existe un borde al que puedas sujetarte.</p>"
+          }
+        },
+        "requirements": "Fuerza 13 y Pericia en Atletismo.",
+        "source": {
+          "custom": "Ecos de la Frontera · dote original D&D 5e"
+        }
+      }
+    },
+    {
+      "id": "radiestesia-de-campo",
+      "nombre": "Radiestesia de campo",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "sur",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "wis": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Sabiduría 13 y competencia en Supervivencia.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "deteccion-natural-de-fluidos",
+        "herramienta": "varilla de zahorí o péndulo sencillo",
+        "duracion": "10 minutos",
+        "alcancePies": 300,
+        "prueba": "Sabiduría (Supervivencia)",
+        "cd": 15,
+        "frecuencia": "una vez por área cada 24 horas",
+        "detecta": [
+          "la dirección aproximada de la mayor fuente natural de agua, aceite u otro fluido no corporal"
+        ],
+        "noDetecta": [
+          "criaturas o fluidos corporales",
+          "líquidos almacenados en recipientes portátiles",
+          "fuentes mágicas",
+          "volumen exacto, profundidad o pureza",
+          "la posición exacta de una fuente"
+        ]
+      },
+      "descripcion": "<p>Sabes utilizar una varilla de zahorí o un péndulo como ayuda para buscar fluidos naturales. Si dedicas 10 minutos a examinar un área de hasta 300 pies mientras sostienes una de estas herramientas, puedes realizar una prueba de Sabiduría (Supervivencia) CD 15.</p><p>Con un éxito, el DM señala la dirección aproximada de la mayor fuente natural de agua, aceite u otro fluido no corporal dentro del área. La técnica puede apuntar hacia un manantial subterráneo o una conducción natural oculta, pero no revela la posición exacta, profundidad, cantidad, pureza ni facilidad de acceso de la fuente.</p><p>No detecta fluidos corporales, líquidos guardados en recipientes, fuentes mágicas ni sustancias que no estén presentes de forma natural en el entorno. Solo puedes examinar una misma área una vez cada 24 horas. El DM puede elevar la CD o negar información cuando el terreno, la contaminación o la falta de señales hagan imposible una lectura útil.</p>",
+      "img": "icons/svg/compass.svg",
+      "item": {
+        "_id": "e03x000000000092",
+        "name": "Radiestesia de campo",
+        "type": {
+          "value": "feat",
+          "subtype": ""
+        },
+        "img": "icons/svg/compass.svg",
+        "system": {
+          "description": {
+            "value": "<p>Sabes utilizar una varilla de zahorí o un péndulo como ayuda para buscar fluidos naturales. Si dedicas 10 minutos a examinar un área de hasta 300 pies mientras sostienes una de estas herramientas, puedes realizar una prueba de Sabiduría (Supervivencia) CD 15.</p><p>Con un éxito, el DM señala la dirección aproximada de la mayor fuente natural de agua, aceite u otro fluido no corporal dentro del área. La técnica puede apuntar hacia un manantial subterráneo o una conducción natural oculta, pero no revela la posición exacta, profundidad, cantidad, pureza ni facilidad de acceso de la fuente.</p><p>No detecta fluidos corporales, líquidos guardados en recipientes, fuentes mágicas ni sustancias que no estén presentes de forma natural en el entorno. Solo puedes examinar una misma área una vez cada 24 horas. El DM puede elevar la CD o negar información cuando el terreno, la contaminación o la falta de señales hagan imposible una lectura útil.</p>"
+          }
+        },
+        "requirements": "Sabiduría 13 y competencia en Supervivencia.",
+        "source": {
+          "custom": "Ecos de la Frontera · dote original D&D 5e"
+        }
+      }
+    },
+    {
+      "id": "bloqueo-reactivo",
+      "nombre": "Bloqueo reactivo",
+      "categoria": "general",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [],
+        "car": {
+          "con": 13
+        },
+        "items": [
+          "shield-proficiency"
+        ],
+        "otros": []
+      },
+      "requisitosTexto": "Constitución 13 y competencia con escudos.",
+      "accion": {
+        "tipo": "reaction",
+        "disparador": "Recibes daño contundente, perforante o cortante de un ataque cuerpo a cuerpo mientras empuñas un escudo con el que tienes competencia."
+      },
+      "regla": {
+        "tipo": "bloqueo-reactivo-escudo",
+        "reduccion": "bonificador de competencia + modificador de Constitución (mínimo 1)",
+        "usos": "bonificador de competencia por Descanso Largo",
+        "limites": [
+          "solo reduce daño contundente, perforante o cortante del ataque desencadenante",
+          "requiere una Reacción disponible y un escudo empuñado",
+          "no daña ni destruye el escudo",
+          "no reduce otros tipos de daño de la misma fuente",
+          "la reducción no puede superar el daño físico restante"
+        ]
+      },
+      "descripcion": "<p>Has aprendido a interponer el escudo en el momento justo para amortiguar un golpe. Cuando recibes daño contundente, perforante o cortante de un ataque cuerpo a cuerpo mientras empuñas un escudo con el que tienes competencia, puedes usar tu Reacción para reducir ese daño en una cantidad igual a tu bonificador de competencia + tu modificador de Constitución (mínimo 1).</p><p>Puedes usar este bloqueo un número de veces igual a tu bonificador de competencia y recuperas todos los usos al completar un Descanso Largo. La reducción solo afecta al daño contundente, perforante o cortante del ataque que activa la Reacción; no reduce otros tipos de daño de la misma fuente ni puede reducir una cantidad mayor que el daño físico restante. El escudo no recibe daño ni se rompe por utilizar esta dote.</p>",
+      "img": "icons/svg/shield.svg",
+      "item": {
+        "_id": "e03x000000000093",
+        "name": "Bloqueo reactivo",
+        "type": {
+          "value": "feat",
+          "subtype": ""
+        },
+        "img": "icons/svg/shield.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a interponer el escudo en el momento justo para amortiguar un golpe. Cuando recibes daño contundente, perforante o cortante de un ataque cuerpo a cuerpo mientras empuñas un escudo con el que tienes competencia, puedes usar tu Reacción para reducir ese daño en una cantidad igual a tu bonificador de competencia + tu modificador de Constitución (mínimo 1).</p><p>Puedes usar este bloqueo un número de veces igual a tu bonificador de competencia y recuperas todos los usos al completar un Descanso Largo. La reducción solo afecta al daño contundente, perforante o cortante del ataque que activa la Reacción; no reduce otros tipos de daño de la misma fuente ni puede reducir una cantidad mayor que el daño físico restante. El escudo no recibe daño ni se rompe por utilizar esta dote.</p>"
+          }
+        },
+        "requirements": "Constitución 13 y competencia con escudos.",
+        "source": {
+          "custom": "Ecos de la Frontera · dote original D&D 5e"
         }
       }
     }
