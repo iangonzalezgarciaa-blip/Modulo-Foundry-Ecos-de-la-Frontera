@@ -644,3 +644,18 @@ El catálogo alcanza **119 dotes originales y adaptadas D&D 5e**. Se incorpora *
 - **Límites:** no reproduce materiales, peso exacto, contenido, inscripciones legibles, sellos, mecanismos, estructura interna o propiedades mágicas. No funciona como llave, herramienta, arma, moneda, documento ni recipiente útil y no conserva el valor del original. Al examinarlo se descubre que es improvisado; quien conoce el objeto auténtico reconoce automáticamente la falsificación.
 
 No concede una prueba de Engaño automática ni hace funcional al objeto sustituido. La dote se distingue de **Disfraz de reserva** y **Disfraz rápido**, que alteran la apariencia de criaturas, y de **Lector de contratos**, que analiza documentos reales. Se descarta el requisito de *Pathfinder Agent Dedication*, que no tiene equivalente directo en la progresión de dotes de D&D; se conserva el componente práctico de elaboración mediante competencia con herramientas de artesano.
+
+
+## Etapa 41 · completar Intimidación colectiva
+
+Se completa la equivalencia de **Intimidación colectiva** con *Group Coercion* (PF2e ID `gUqvezs2zzoTXFAI`). La dote D&D ya existía en el catálogo, por lo que no se crea una entrada duplicada: se conserva su ID de catálogo y Foundry, y se registra el ID PF2e para que el selector no ofrezca otra copia.
+
+- **Nivel y familia:** nivel 4, dote de habilidad existente.
+- **Requisitos:** Carisma 13 y competencia en Intimidación.
+- **Uso:** dedicar 1 minuto a comunicar una advertencia o demostración de fuerza que puedan ver y oír los objetivos.
+- **Beneficio:** una sola prueba de Carisma (Intimidación) se compara por separado con la CD de cada criatura del grupo, hasta un número igual al bonificador de competencia del personaje.
+- **Límites:** el DM determina la reacción individual; no impone Asustado, obediencia, huida ni acciones contrarias a los intereses de las criaturas.
+
+La adaptación mantiene la base de la fuente —una única coacción dirigida a varias criaturas con resultados independientes—, pero usa el bonificador de competencia de D&D como límite escalable en lugar de importar los rangos de competencia y cantidades de PF2e. Se distingue de **Impresión colectiva**, que usa Persuasión para causar una buena impresión, y de **Intimidación rápida**, que reduce el tiempo de coacción contra un objetivo.
+
+El catálogo permanece en **119 dotes**: esta etapa registra y valida una conversión que ya existía, sin crear otra dote.
