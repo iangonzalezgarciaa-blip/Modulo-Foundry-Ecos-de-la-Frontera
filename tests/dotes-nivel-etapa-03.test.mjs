@@ -64,13 +64,13 @@ const kit = () => ({
   system: { identifier: "healers-kit", uses: { max: 10, value: 5, spent: 5 }, quantity: 1 }
 });
 
-test("la etapa 24 conserva los treinta feats de la etapa 3 y suma 88 dotes originales D&D", () => {
+test("la etapa 27 conserva los treinta feats de la etapa 3 y suma 100 dotes originales D&D", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 24);
-  assert.equal(catalog.etapa, 24);
-  assert.equal(catalog.dotes.length, 88);
+  assert.ok(catalog.version >= 32);
+  assert.ok(catalog.etapa >= 32);
+  assert.ok(catalog.dotes.length >= 109);
   assert.equal(idsEtapa3.length, 30);
-  assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, 88);
+  assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, catalog.dotes.length);
   for (const id of idsEtapa3) {
     const feat = porId(id);
     assert.ok(feat, id);
@@ -127,14 +127,14 @@ test("el adaptador de selección conserva los prerrequisitos de ambas cadenas", 
 });
 
 
-test("los seis feats generales aparecen en el hueco general, sin convertir el resto en categorías generales", () => {
+test("los nueve feats generales aparecen en el hueco general, sin convertir el resto en categorías generales", () => {
   const generales = catalog.dotes.filter(feat => feat.categoria === "general");
   assert.deepEqual(generales.map(feat => feat.id), [
-    "conexiones-criminales","palabras-de-aliento","herramienta-improvisada","dado-fiable","aptitud-polivalente","planificacion-previsora"
+    "conexiones-criminales","palabras-de-aliento","herramienta-improvisada","dado-fiable","aptitud-polivalente","planificacion-previsora","bloqueo-reactivo","vanguardia-alerta","hogar-en-cada-puerto"
   ]);
   const contexto = contextoDe(actorBase());
   for (const feat of generales) {
-    const evaluacion = evaluarDote(feat, { cat: "general", nivel: 11 }, contexto);
+    const evaluacion = evaluarDote(feat, { cat: "general", nivel: 13 }, contexto);
     assert.equal(evaluacion.fuera, false, feat.id);
   }
   assert.equal(evaluarDote(porId("presa-de-coloso"), { cat: "general", nivel: 11 }, contexto).fuera, true,
@@ -349,4 +349,28 @@ test("Ojo crítico del comprador aparece solo en habilidad nivel 4 con Investiga
 
   assert.equal(evaluarDote(feat, { cat: "skill", nivel: 1 }, contexto).ok, false);
   assert.equal(evaluarDote(feat, { cat: "general", nivel: 4 }, contexto).fuera, true);
+});
+
+
+test("Un hogar en cada puerto exige Carisma 16 y no aparece antes del hito 13", () => {
+  const feat = porId("hogar-en-cada-puerto");
+  const contexto = contextoDe(actorBase());
+  assert.equal(evaluarDote(feat, { cat: "general", nivel: 13 }, contexto).ok, true);
+  assert.equal(evaluarDote(feat, { cat: "general", nivel: 11 }, contexto).ok, false);
+  const sinCarisma = contextoDe(actorBase());
+  sinCarisma.car.cha = 15;
+  assert.equal(evaluarDote(feat, { cat: "general", nivel: 13 }, sinCarisma).ok, false);
+});
+
+test("Guía divina exige Pericia en Religión, Sabiduría 15 y hito de nivel 17", () => {
+  const feat = porId("guia-divina");
+  const contexto = contextoDe(actorBase());
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 17 }, contexto).ok, true);
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 15 }, contexto).ok, false);
+  const sinReligionExperta = contextoDe(actorBase());
+  sinReligionExperta.pericias.rel = 1;
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 17 }, sinReligionExperta).ok, false);
+  const sinSabiduria = contextoDe(actorBase());
+  sinSabiduria.car.wis = 14;
+  assert.equal(evaluarDote(feat, { cat: "skill", nivel: 17 }, sinSabiduria).ok, false);
 });

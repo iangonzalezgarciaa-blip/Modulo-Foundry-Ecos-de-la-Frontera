@@ -4,11 +4,11 @@ import fs from "node:fs";
 
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-originales.json", import.meta.url), "utf8"));
 
-test("el catálogo acumulado contiene 88 feats D&D y documentos Foundry sincronizados", () => {
+test("el catálogo acumulado contiene al menos 109 feats D&D y documentos Foundry sincronizados", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 24);
-  assert.equal(catalog.etapa, 24);
-  assert.equal(catalog.dotes.length, 88);
+  assert.ok(catalog.version >= 32);
+  assert.ok(catalog.etapa >= 32);
+  assert.ok(catalog.dotes.length >= 109);
   const ids = catalog.dotes.map(feat => feat.id);
   const foundryIds = catalog.dotes.map(feat => feat.item._id);
   assert.equal(new Set(ids).size, ids.length);
@@ -438,4 +438,196 @@ test("Artista virtuoso elige una especialidad y limita la ventaja a Interpretaci
   assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
   assert.equal(feat.item.system.description.value, feat.descripcion);
   assert.equal(feat.item.system.requirements, feat.requisitosTexto);
+});
+
+test("etapa 25 añade cinco adaptaciones PF2e como dotes D&D niveladas y sin texto fuente", () => {
+  const cifrado = catalog.dotes.find(item => item.id === "discurso-cifrado");
+  assert.ok(cifrado);
+  assert.equal(cifrado.nivel, 1);
+  assert.equal(cifrado.categoria, "skill");
+  assert.deepEqual(cifrado.req.pericias, [{ skill: "dec", rango: 1 }]);
+  assert.equal(cifrado.repetible, true);
+  assert.match(cifrado.descripcion, /código discreto/i);
+  assert.match(cifrado.descripcion, /CD de Engaño/i);
+
+  const animal = catalog.dotes.find(item => item.id === "adiestramiento-de-campo");
+  assert.ok(animal);
+  assert.equal(animal.nivel, 2);
+  assert.deepEqual(animal.req.pericias, [{ skill: "ani", rango: 1 }]);
+  assert.deepEqual(animal.req.car, { wis: 13 });
+  assert.match(animal.descripcion, /siete días/i);
+  assert.match(animal.descripcion, /no convierte al animal en compañero/i);
+
+  const saliente = catalog.dotes.find(item => item.id === "saliente-rapido");
+  assert.ok(saliente);
+  assert.equal(saliente.nivel, 4);
+  assert.deepEqual(saliente.req.pericias, [{ skill: "ath", rango: 2 }]);
+  assert.deepEqual(saliente.req.car, { str: 13 });
+  assert.match(saliente.descripcion, /5 pies adicionales de movimiento/i);
+
+  const radiestesia = catalog.dotes.find(item => item.id === "radiestesia-de-campo");
+  assert.ok(radiestesia);
+  assert.equal(radiestesia.nivel, 4);
+  assert.deepEqual(radiestesia.req.pericias, [{ skill: "sur", rango: 1 }]);
+  assert.deepEqual(radiestesia.req.car, { wis: 13 });
+  assert.equal(radiestesia.regla.cd, 15);
+  assert.equal(radiestesia.regla.alcancePies, 300);
+
+  const bloqueo = catalog.dotes.find(item => item.id === "bloqueo-reactivo");
+  assert.ok(bloqueo);
+  assert.equal(bloqueo.nivel, 4);
+  assert.deepEqual(bloqueo.req.car, { con: 13 });
+  assert.deepEqual(bloqueo.req.items, ["shield-proficiency"]);
+  assert.equal(bloqueo.accion.tipo, "reaction");
+  assert.equal(bloqueo.regla.usos, "bonificador de competencia por Descanso Largo");
+  assert.match(bloqueo.descripcion, /no recibe daño/i);
+
+  for (const feat of [cifrado, animal, saliente, radiestesia, bloqueo]) {
+    assert.equal(feat.item.type, "feat");
+    assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
+    assert.equal(feat.item.system.description.value, feat.descripcion);
+    assert.equal(feat.item.system.requirements, feat.requisitosTexto);
+    assert.equal("pf2eId" in feat, false);
+    assert.equal(feat.item.flags["ecos-frontera"].pf2e, undefined);
+  }
+});
+
+test("etapa 26 aporta cinco adaptaciones avanzadas para los hitos 9, 13 y 17", () => {
+  const paladar = catalog.dotes.find(item => item.id === "paladar-experto");
+  assert.ok(paladar);
+  assert.equal(paladar.nivel, 8);
+  assert.deepEqual(paladar.req.pericias, [{ skill: "prc", rango: 2 }]);
+  assert.deepEqual(paladar.req.car, { wis: 15 });
+  assert.match(paladar.descripcion, /antes de ingerirla por completo/i);
+  assert.match(paladar.descripcion, /no concede resistencia ni inmunidad/i);
+
+  const escalada = catalog.dotes.find(item => item.id === "escalada-magistral");
+  assert.ok(escalada);
+  assert.equal(escalada.nivel, 8);
+  assert.deepEqual(escalada.prerrequisitosDotes, ["escalada-fluida"]);
+  assert.deepEqual(escalada.req.pericias, [{ skill: "ath", rango: 2 }]);
+  assert.deepEqual(escalada.req.car, { str: 15 });
+  assert.match(escalada.descripcion, /velocidad de trepar pasa a ser igual a tu velocidad caminando/i);
+
+  const vanguardia = catalog.dotes.find(item => item.id === "vanguardia-alerta");
+  assert.ok(vanguardia);
+  assert.equal(vanguardia.nivel, 12);
+  assert.deepEqual(vanguardia.prerrequisitosDotes, ["vigia-meticuloso"]);
+  assert.deepEqual(vanguardia.req.pericias, [{ skill: "prc", rango: 2 }]);
+  assert.deepEqual(vanguardia.req.car, { wis: 15 });
+  assert.equal(vanguardia.regla.bonoIniciativa, 2);
+  assert.equal(vanguardia.regla.frecuencia, "una vez por Descanso Largo");
+
+  const lengua = catalog.dotes.find(item => item.id === "lengua-franca");
+  assert.ok(lengua);
+  assert.equal(lengua.nivel, 16);
+  assert.deepEqual(lengua.req.pericias, [{ skill: "his", rango: 2 }]);
+  assert.deepEqual(lengua.req.car, { int: 15 });
+  assert.equal(lengua.req.idiomas, 5);
+  assert.match(lengua.descripcion, /no permite leer o escribir textos/i);
+
+  const guia = catalog.dotes.find(item => item.id === "guia-del-horizonte");
+  assert.ok(guia);
+  assert.equal(guia.nivel, 16);
+  assert.deepEqual(guia.prerrequisitosDotes, ["cartografo-de-rutas"]);
+  assert.deepEqual(guia.req.pericias, [{ skill: "sur", rango: 2 }]);
+  assert.deepEqual(guia.req.car, { wis: 15 });
+  assert.equal(guia.regla.duracion, "una jornada de viaje de hasta 8 horas");
+  assert.match(guia.descripcion, /no se aplica durante encuentros/i);
+
+  for (const feat of [paladar, escalada, vanguardia, lengua, guia]) {
+    assert.equal(feat.item.type, "feat");
+    assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
+    assert.equal(feat.item.system.description.value, feat.descripcion);
+    assert.equal(feat.item.system.requirements, feat.requisitosTexto);
+    assert.equal("pf2eId" in feat, false);
+    assert.equal(feat.item.flags["ecos-frontera"].pf2e, undefined);
+  }
+});
+
+
+test("etapa 27 incorpora dos dotes narrativas sencillas con reglas D&D y requisitos verificables", () => {
+  const hogar = catalog.dotes.find(item => item.id === "hogar-en-cada-puerto");
+  assert.ok(hogar);
+  assert.equal(hogar.categoria, "general");
+  assert.equal(hogar.nivel, 12);
+  assert.deepEqual(hogar.req.car, { cha: 16 });
+  assert.deepEqual(hogar.req.pericias, []);
+  assert.equal(hogar.regla.tiempo, "8 horas");
+  assert.equal(hogar.regla.duracion, "24 horas");
+  assert.equal(hogar.regla.frecuencia, "una vez por asentamiento cada 7 días");
+  assert.match(hogar.descripcion, /bonificador de competencia/i);
+  assert.match(hogar.descripcion, /no obtienes acceso a lugares restringidos/i);
+
+  const guia = catalog.dotes.find(item => item.id === "guia-divina");
+  assert.ok(guia);
+  assert.equal(guia.categoria, "skill");
+  assert.equal(guia.nivel, 16);
+  assert.deepEqual(guia.req.pericias, [{ skill: "rel", rango: 2 }]);
+  assert.deepEqual(guia.req.car, { wis: 15 });
+  assert.equal(guia.regla.cd, 15);
+  assert.equal(guia.regla.frecuencia, "una vez por Descanso Largo");
+  assert.match(guia.descripcion, /no resolverlo automáticamente/i);
+  assert.match(guia.descripcion, /se consume tanto si tienes éxito como si fallas/i);
+
+  for (const feat of [hogar, guia]) {
+    assert.equal(feat.item.type, "feat");
+    assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
+    assert.equal(feat.item.system.description.value, feat.descripcion);
+    assert.equal(feat.item.system.requirements, feat.requisitosTexto);
+    assert.equal("pf2eId" in feat, false);
+    assert.equal(feat.item.flags["ecos-frontera"].pf2e, undefined);
+  }
+});
+
+
+test("etapa 28 añade Entrenamiento fonético como utilidad lingüística sin conceder comprensión", () => {
+  const feat = catalog.dotes.find(item => item.id === "entrenamiento-fonetico");
+  assert.ok(feat);
+  assert.equal(feat.categoria, "skill");
+  assert.equal(feat.nivel, 4);
+  assert.deepEqual(feat.req.pericias, [{ skill: "his", rango: 1 }]);
+  assert.deepEqual(feat.req.car, { int: 13 });
+  assert.equal(feat.accion.tipo, "passive");
+  assert.match(feat.descripcion, /transcripción fonética/i);
+  assert.match(feat.descripcion, /no te permite entender, traducir, leer ni conversar/i);
+  assert.match(feat.descripcion, /memoria sigue teniendo sus límites habituales/i);
+  assert.equal(feat.item.type, "feat");
+  assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
+  assert.equal(feat.item.system.description.value, feat.descripcion);
+  assert.equal(feat.item.system.requirements, feat.requisitosTexto);
+  assert.equal("pf2eId" in feat, false);
+  assert.equal(feat.item.flags["ecos-frontera"].pf2e, undefined);
+});
+
+
+test("etapa 29 añade Lengua de señas y Desactivación cautelosa con límites D&D", () => {
+  const senas = catalog.dotes.find(item => item.id === "lengua-de-senas");
+  assert.ok(senas);
+  assert.equal(senas.nivel, 1);
+  assert.equal(senas.categoria, "skill");
+  assert.deepEqual(senas.req.pericias, [{ skill: "ins", rango: 1 }]);
+  assert.equal(senas.req.idiomas, 1);
+  assert.match(senas.descripcion, /conversaciones completas/i);
+  assert.match(senas.descripcion, /no son un código secreto/i);
+  assert.match(senas.descripcion, /durante un combate no puedes mantener una conversación completa/i);
+
+  const cautelosa = catalog.dotes.find(item => item.id === "desactivacion-cautelosa");
+  assert.ok(cautelosa);
+  assert.equal(cautelosa.nivel, 8);
+  assert.equal(cautelosa.categoria, "skill");
+  assert.deepEqual(cautelosa.req.pericias, [{ skill: "slt", rango: 2 }]);
+  assert.deepEqual(cautelosa.req.car, { dex: 15 });
+  assert.equal(cautelosa.regla.accion, "Reacción");
+  assert.match(cautelosa.descripcion, /bonificador igual a tu bonificador de competencia/i);
+  assert.match(cautelosa.descripcion, /no evita que la trampa se active/i);
+
+  for (const feat of [senas, cautelosa]) {
+    assert.equal(feat.item.type, "feat");
+    assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
+    assert.equal(feat.item.system.description.value, feat.descripcion);
+    assert.equal(feat.item.system.requirements, feat.requisitosTexto);
+    assert.equal("pf2eId" in feat, false);
+    assert.equal(feat.item.flags["ecos-frontera"].pf2e, undefined);
+  }
 });

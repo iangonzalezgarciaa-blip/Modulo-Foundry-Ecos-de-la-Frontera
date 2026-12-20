@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { etiquetasGenericas, esGenerico, planNombres } from '../scripts/nombres-tokens.js';
+import { etiquetasGenericas, esGenerico, planNombres, VERSION_REPARACION_NOMBRES, debeRepararNombresGenericos } from '../scripts/nombres-tokens.js';
 
 const et = etiquetasGenericas(['Personaje jugador', '', null]);
 
@@ -39,4 +39,16 @@ test('3.24 · si el nombre público también es genérico, no se cambia nada', (
   const plan = planNombres([{ id: 'a', protoName: 'Non-Player Character', publico: 'Non-Player Character' }],
     [{ id: 's', tokens: [{ id: 't', actorId: 'a', name: 'Non-Player Character' }] }], et);
   assert.deepEqual(plan, { prototipos: [], escenas: [] });
+});
+
+test('la reparación global de nombres solo se programa una vez por versión', () => {
+  assert.equal(VERSION_REPARACION_NOMBRES, '1');
+  assert.equal(debeRepararNombresGenericos(undefined), true);
+  assert.equal(debeRepararNombresGenericos(''), true);
+  assert.equal(debeRepararNombresGenericos('0'), true);
+  assert.equal(debeRepararNombresGenericos('1'), false);
+  assert.equal(debeRepararNombresGenericos('2'), false,
+    'un módulo más antiguo no vuelve a ejecutar una reparación ya superada');
+  assert.equal(debeRepararNombresGenericos('versión corrupta'), true,
+    'un valor inválido permite reintentar la migración');
 });

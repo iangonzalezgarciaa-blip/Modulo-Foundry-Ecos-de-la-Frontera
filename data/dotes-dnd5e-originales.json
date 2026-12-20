@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": 24,
+  "version": 35,
   "sistema": "dnd5e",
-  "titulo": "Dotes originales para D&D 5.ª edición",
-  "etapa": 24,
-  "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego.",
+  "titulo": "Dotes originales D&D 5e y adaptaciones PF2e aprobadas",
+  "etapa": 35,
+  "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego. La etapa 25 incorpora cinco adaptaciones nuevas de conceptos PF2e, reescritas como reglas D&D 5e y niveladas en el catálogo compartido. La etapa 26 añade cinco adaptaciones de rango avanzado (niveles D&D 8, 12 y 16), manteniendo sus prerrequisitos de característica, competencia, dotes previas e idiomas. La etapa 27 incorpora dos adaptaciones de utilidad narrativa de PF2e, reescritas con requisitos y límites propios de D&D 5e: Un hogar en cada puerto y Guía divina. La etapa 28 incorpora Entrenamiento fonético, una adaptación lingüística limitada a imitar y transcribir sonidos sin comprender el idioma. La etapa 29 añade Lengua de señas y Desactivación cautelosa, adaptaciones limitadas a comunicación visual y defensa ante trampas no mágicas. La etapa 34 añade Intimidación rápida y Conocedor de sociedades secretas, con reglas sociales D&D y requisitos verificables. La etapa 35 incorpora Especialidad artesana, limitada a una herramienta competente y una familia de objetos no mágicos; no altera tiempos, costes ni fabricación mágica.",
   "dotes": [
     {
       "id": "herbolaria-de-campana",
@@ -5564,6 +5564,2002 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "escurrirse-con-agilidad",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "discurso-cifrado",
+      "nombre": "Discurso cifrado",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "dec",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "requisitosTexto": "Competencia en Engaño.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "comunicacion-codificada",
+        "codigo": "una sociedad, red o código propio",
+        "criaturasEnsenadas": "bonificador de competencia",
+        "tiempoEnsenanza": "10 minutos por criatura",
+        "alcancePies": 30,
+        "pruebaObservador": "Sabiduría (Percepción) contra CD de Engaño",
+        "repetible": true,
+        "limites": [
+          "solo mensajes breves",
+          "los receptores deben conocer el mismo código",
+          "no transmite pensamientos ni idiomas desconocidos",
+          "detectar la transmisión no revela su contenido"
+        ]
+      },
+      "descripcion": "<p>Has aprendido a ocultar mensajes breves dentro de una conversación o de una secuencia de gestos. Al obtener esta dote, diseña un código discreto asociado a una sociedad, red de contactos o grupo propio. Puedes enseñarlo a un número de criaturas igual a tu bonificador de competencia; cada enseñanza requiere 10 minutos y que el receptor comparta contigo al menos un idioma.</p><p>Quienes conozcan el código pueden intercambiar mensajes breves mientras hablan con normalidad o hacen gestos a 30 pies o menos, siempre que puedan comunicarse por el medio utilizado. Una criatura que observe activamente la transmisión puede intentar una prueba de Sabiduría (Percepción) contra tu CD de Engaño (8 + tu bonificador de competencia + tu modificador de Carisma). Con un éxito, advierte que estáis intercambiando un mensaje, pero no comprende su contenido si no conoce el código.</p><p>El código no transmite pensamientos, instrucciones complejas ni información que el receptor no pueda entender. No sirve para comunicarse a través de barreras que impidan ver u oír la señal. Puedes elegir esta dote más de una vez; cada adquisición crea un código distinto.</p>",
+      "img": "icons/svg/eye.svg",
+      "item": {
+        "_id": "e03x000000000089",
+        "name": "Discurso cifrado",
+        "type": "feat",
+        "img": "icons/svg/eye.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a ocultar mensajes breves dentro de una conversación o de una secuencia de gestos. Al obtener esta dote, diseña un código discreto asociado a una sociedad, red de contactos o grupo propio. Puedes enseñarlo a un número de criaturas igual a tu bonificador de competencia; cada enseñanza requiere 10 minutos y que el receptor comparta contigo al menos un idioma.</p><p>Quienes conozcan el código pueden intercambiar mensajes breves mientras hablan con normalidad o hacen gestos a 30 pies o menos, siempre que puedan comunicarse por el medio utilizado. Una criatura que observe activamente la transmisión puede intentar una prueba de Sabiduría (Percepción) contra tu CD de Engaño (8 + tu bonificador de competencia + tu modificador de Carisma). Con un éxito, advierte que estáis intercambiando un mensaje, pero no comprende su contenido si no conoce el código.</p><p>El código no transmite pensamientos, instrucciones complejas ni información que el receptor no pueda entender. No sirve para comunicarse a través de barreras que impidan ver u oír la señal. Puedes elegir esta dote más de una vez; cada adquisición crea un código distinto.</p>"
+          },
+          "requirements": "Competencia en Engaño.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "requirements": "Competencia en Engaño.",
+        "source": {
+          "custom": "Ecos de la Frontera · dote original D&D 5e"
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "discurso-cifrado",
+              "version": 1
+            }
+          }
+        }
+      },
+      "repetible": true
+    },
+    {
+      "id": "adiestramiento-de-campo",
+      "nombre": "Adiestramiento de campo",
+      "categoria": "skill",
+      "nivel": 2,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ani",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "wis": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Sabiduría 13 y competencia en Trato con animales.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "adiestramiento-animal",
+        "tiempo": "1 hora al día durante 7 días",
+        "prueba": "Sabiduría (Trato con animales)",
+        "cd": 13,
+        "criaturas": "bestias no mágicas amistosas o indiferentes, de Inteligencia 4 o menos y tamaño Mediano o inferior",
+        "limite": "un comportamiento sencillo por animal",
+        "ejemplos": [
+          "acudir cuando se le llama",
+          "quedarse en un lugar",
+          "seguir una ruta familiar",
+          "traer un objeto ligero",
+          "vigilar y dar una señal de aviso"
+        ],
+        "noConcede": [
+          "acciones de ataque",
+          "obediencia suicida",
+          "control mental",
+          "vínculo de compañero o familiar",
+          "capacidad para realizar tareas que excedan su anatomía o inteligencia"
+        ]
+      },
+      "descripcion": "<p>Sabes enseñar rutinas sencillas a animales que han tenido tiempo de acostumbrarse a ti. Puedes entrenar una bestia no mágica, amistosa o indiferente, de Inteligencia 4 o menos y tamaño Mediano o inferior. El entrenamiento requiere una hora al día durante siete días. Al terminar, realiza una prueba de Sabiduría (Trato con animales) CD 13.</p><p>Con un éxito, el animal aprende un comportamiento sencillo que pueda comprender y realizar, como acudir cuando lo llamas, quedarse en un lugar, seguir una ruta familiar, traer un objeto ligero o vigilar y dar una señal de aviso. El comportamiento debe ser coherente con su anatomía, inteligencia y adiestramiento. Si falla, el animal no aprende ese comportamiento; puedes volver a intentarlo tras dedicar otra semana al entrenamiento.</p><p>Esta dote no convierte al animal en compañero, montura entrenada o familiar, no le concede acciones de ataque adicionales y no lo obliga a obedecer órdenes peligrosas o contrarias a su naturaleza. No afecta a criaturas mágicas, hostiles, inteligentes ni a animales que no puedan ser tratados con seguridad.</p>",
+      "img": "icons/svg/pawprint.svg",
+      "item": {
+        "_id": "e03x000000000090",
+        "name": "Adiestramiento de campo",
+        "type": "feat",
+        "img": "icons/svg/pawprint.svg",
+        "system": {
+          "description": {
+            "value": "<p>Sabes enseñar rutinas sencillas a animales que han tenido tiempo de acostumbrarse a ti. Puedes entrenar una bestia no mágica, amistosa o indiferente, de Inteligencia 4 o menos y tamaño Mediano o inferior. El entrenamiento requiere una hora al día durante siete días. Al terminar, realiza una prueba de Sabiduría (Trato con animales) CD 13.</p><p>Con un éxito, el animal aprende un comportamiento sencillo que pueda comprender y realizar, como acudir cuando lo llamas, quedarse en un lugar, seguir una ruta familiar, traer un objeto ligero o vigilar y dar una señal de aviso. El comportamiento debe ser coherente con su anatomía, inteligencia y adiestramiento. Si falla, el animal no aprende ese comportamiento; puedes volver a intentarlo tras dedicar otra semana al entrenamiento.</p><p>Esta dote no convierte al animal en compañero, montura entrenada o familiar, no le concede acciones de ataque adicionales y no lo obliga a obedecer órdenes peligrosas o contrarias a su naturaleza. No afecta a criaturas mágicas, hostiles, inteligentes ni a animales que no puedan ser tratados con seguridad.</p>"
+          },
+          "requirements": "Sabiduría 13 y competencia en Trato con animales.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "requirements": "Sabiduría 13 y competencia en Trato con animales.",
+        "source": {
+          "custom": "Ecos de la Frontera · dote original D&D 5e"
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "adiestramiento-de-campo",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "saliente-rapido",
+      "nombre": "Saliente rápido",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ath",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "str": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Fuerza 13 y Pericia en Atletismo.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "encaramarse-en-saliente",
+        "frecuencia": "una vez por turno",
+        "distanciaDesdeBordePies": 5,
+        "costeMovimientoPies": 5,
+        "requisitos": [
+          "al menos una mano libre",
+          "no estar incapacitado",
+          "el borde debe poder soportar tu peso"
+        ],
+        "pruebaSituacional": "Fuerza (Atletismo) a discreción del DM en superficies resbaladizas, frágiles o especialmente difíciles",
+        "limites": [
+          "no concede velocidad de trepar",
+          "no permite superar un borde inalcanzable",
+          "no evita una caída si no hay un borde al que sujetarse"
+        ]
+      },
+      "descripcion": "<p>Has perfeccionado la técnica para aprovechar el impulso al llegar a un borde. Cuando Trepas o Saltas y quedas a 5 pies o menos por debajo de la parte superior de un saliente que puedas alcanzar, puedes gastar 5 pies adicionales de movimiento y una mano libre para impulsarte, subir y terminar de pie sobre esa superficie.</p><p>Solo puedes usar esta técnica una vez por turno. El DM puede pedir una prueba de Fuerza (Atletismo) cuando el borde esté resbaladizo, sea frágil o presente una dificultad especial. Esta dote no concede velocidad de trepar, no permite alcanzar superficies fuera de tu alcance y no evita una caída si no existe un borde al que puedas sujetarte.</p>",
+      "img": "icons/svg/up.svg",
+      "item": {
+        "_id": "e03x000000000091",
+        "name": "Saliente rápido",
+        "type": "feat",
+        "img": "icons/svg/up.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has perfeccionado la técnica para aprovechar el impulso al llegar a un borde. Cuando Trepas o Saltas y quedas a 5 pies o menos por debajo de la parte superior de un saliente que puedas alcanzar, puedes gastar 5 pies adicionales de movimiento y una mano libre para impulsarte, subir y terminar de pie sobre esa superficie.</p><p>Solo puedes usar esta técnica una vez por turno. El DM puede pedir una prueba de Fuerza (Atletismo) cuando el borde esté resbaladizo, sea frágil o presente una dificultad especial. Esta dote no concede velocidad de trepar, no permite alcanzar superficies fuera de tu alcance y no evita una caída si no existe un borde al que puedas sujetarte.</p>"
+          },
+          "requirements": "Fuerza 13 y Pericia en Atletismo.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "requirements": "Fuerza 13 y Pericia en Atletismo.",
+        "source": {
+          "custom": "Ecos de la Frontera · dote original D&D 5e"
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "saliente-rapido",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "radiestesia-de-campo",
+      "nombre": "Radiestesia de campo",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "sur",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "wis": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Sabiduría 13 y competencia en Supervivencia.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "deteccion-natural-de-fluidos",
+        "herramienta": "varilla de zahorí o péndulo sencillo",
+        "duracion": "10 minutos",
+        "alcancePies": 300,
+        "prueba": "Sabiduría (Supervivencia)",
+        "cd": 15,
+        "frecuencia": "una vez por área cada 24 horas",
+        "detecta": [
+          "la dirección aproximada de la mayor fuente natural de agua, aceite u otro fluido no corporal"
+        ],
+        "noDetecta": [
+          "criaturas o fluidos corporales",
+          "líquidos almacenados en recipientes portátiles",
+          "fuentes mágicas",
+          "volumen exacto, profundidad o pureza",
+          "la posición exacta de una fuente"
+        ]
+      },
+      "descripcion": "<p>Sabes utilizar una varilla de zahorí o un péndulo como ayuda para buscar fluidos naturales. Si dedicas 10 minutos a examinar un área de hasta 300 pies mientras sostienes una de estas herramientas, puedes realizar una prueba de Sabiduría (Supervivencia) CD 15.</p><p>Con un éxito, el DM señala la dirección aproximada de la mayor fuente natural de agua, aceite u otro fluido no corporal dentro del área. La técnica puede apuntar hacia un manantial subterráneo o una conducción natural oculta, pero no revela la posición exacta, profundidad, cantidad, pureza ni facilidad de acceso de la fuente.</p><p>No detecta fluidos corporales, líquidos guardados en recipientes, fuentes mágicas ni sustancias que no estén presentes de forma natural en el entorno. Solo puedes examinar una misma área una vez cada 24 horas. El DM puede elevar la CD o negar información cuando el terreno, la contaminación o la falta de señales hagan imposible una lectura útil.</p>",
+      "img": "icons/svg/compass.svg",
+      "item": {
+        "_id": "e03x000000000092",
+        "name": "Radiestesia de campo",
+        "type": "feat",
+        "img": "icons/svg/compass.svg",
+        "system": {
+          "description": {
+            "value": "<p>Sabes utilizar una varilla de zahorí o un péndulo como ayuda para buscar fluidos naturales. Si dedicas 10 minutos a examinar un área de hasta 300 pies mientras sostienes una de estas herramientas, puedes realizar una prueba de Sabiduría (Supervivencia) CD 15.</p><p>Con un éxito, el DM señala la dirección aproximada de la mayor fuente natural de agua, aceite u otro fluido no corporal dentro del área. La técnica puede apuntar hacia un manantial subterráneo o una conducción natural oculta, pero no revela la posición exacta, profundidad, cantidad, pureza ni facilidad de acceso de la fuente.</p><p>No detecta fluidos corporales, líquidos guardados en recipientes, fuentes mágicas ni sustancias que no estén presentes de forma natural en el entorno. Solo puedes examinar una misma área una vez cada 24 horas. El DM puede elevar la CD o negar información cuando el terreno, la contaminación o la falta de señales hagan imposible una lectura útil.</p>"
+          },
+          "requirements": "Sabiduría 13 y competencia en Supervivencia.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "requirements": "Sabiduría 13 y competencia en Supervivencia.",
+        "source": {
+          "custom": "Ecos de la Frontera · dote original D&D 5e"
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "radiestesia-de-campo",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "bloqueo-reactivo",
+      "nombre": "Bloqueo reactivo",
+      "categoria": "general",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [],
+        "car": {
+          "con": 13
+        },
+        "items": [
+          "shield-proficiency"
+        ],
+        "otros": []
+      },
+      "requisitosTexto": "Constitución 13 y competencia con escudos.",
+      "accion": {
+        "tipo": "reaction",
+        "disparador": "Recibes daño contundente, perforante o cortante de un ataque cuerpo a cuerpo mientras empuñas un escudo con el que tienes competencia."
+      },
+      "regla": {
+        "tipo": "bloqueo-reactivo-escudo",
+        "reduccion": "bonificador de competencia + modificador de Constitución (mínimo 1)",
+        "usos": "bonificador de competencia por Descanso Largo",
+        "limites": [
+          "solo reduce daño contundente, perforante o cortante del ataque desencadenante",
+          "requiere una Reacción disponible y un escudo empuñado",
+          "no daña ni destruye el escudo",
+          "no reduce otros tipos de daño de la misma fuente",
+          "la reducción no puede superar el daño físico restante"
+        ]
+      },
+      "descripcion": "<p>Has aprendido a interponer el escudo en el momento justo para amortiguar un golpe. Cuando recibes daño contundente, perforante o cortante de un ataque cuerpo a cuerpo mientras empuñas un escudo con el que tienes competencia, puedes usar tu Reacción para reducir ese daño en una cantidad igual a tu bonificador de competencia + tu modificador de Constitución (mínimo 1).</p><p>Puedes usar este bloqueo un número de veces igual a tu bonificador de competencia y recuperas todos los usos al completar un Descanso Largo. La reducción solo afecta al daño contundente, perforante o cortante del ataque que activa la Reacción; no reduce otros tipos de daño de la misma fuente ni puede reducir una cantidad mayor que el daño físico restante. El escudo no recibe daño ni se rompe por utilizar esta dote.</p>",
+      "img": "icons/svg/shield.svg",
+      "item": {
+        "_id": "e03x000000000093",
+        "name": "Bloqueo reactivo",
+        "type": "feat",
+        "img": "icons/svg/shield.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a interponer el escudo en el momento justo para amortiguar un golpe. Cuando recibes daño contundente, perforante o cortante de un ataque cuerpo a cuerpo mientras empuñas un escudo con el que tienes competencia, puedes usar tu Reacción para reducir ese daño en una cantidad igual a tu bonificador de competencia + tu modificador de Constitución (mínimo 1).</p><p>Puedes usar este bloqueo un número de veces igual a tu bonificador de competencia y recuperas todos los usos al completar un Descanso Largo. La reducción solo afecta al daño contundente, perforante o cortante del ataque que activa la Reacción; no reduce otros tipos de daño de la misma fuente ni puede reducir una cantidad mayor que el daño físico restante. El escudo no recibe daño ni se rompe por utilizar esta dote.</p>"
+          },
+          "requirements": "Constitución 13 y competencia con escudos.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "requirements": "Constitución 13 y competencia con escudos.",
+        "source": {
+          "custom": "Ecos de la Frontera · dote original D&D 5e"
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "bloqueo-reactivo",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "paladar-experto",
+      "nombre": "Paladar experto",
+      "categoria": "skill",
+      "nivel": 8,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "prc",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "wis": 15
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Sabiduría 15 y Pericia en Percepción.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "detectar-toxinas-por-sabor",
+        "prueba": "Sabiduría (Percepción)",
+        "cd": "CD del veneno o CD 15 si no existe",
+        "momento": "antes de ingerir una pequeña muestra",
+        "detecta": [
+          "alimentos o bebidas con veneno no mágico",
+          "contaminación o alteraciones no mágicas perceptibles por sabor u olor"
+        ],
+        "noDetecta": [
+          "identidad exacta o composición del veneno",
+          "venenos mágicos o efectos sin sabor u olor perceptible",
+          "contaminantes sin rastro detectable"
+        ],
+        "beneficio": "si detectas el peligro a tiempo, puedes escupir la muestra y evitar ingerir esa dosis"
+      },
+      "descripcion": "<p>Has refinado el gusto y el olfato hasta reconocer alteraciones sutiles en alimentos y bebidas. Cuando pruebas una pequeña muestra antes de consumirla por completo, puedes realizar una prueba de Sabiduría (Percepción) para advertir si contiene un veneno no mágico o una contaminación perceptible por sabor u olor. La CD es la del veneno; si no tiene una CD definida, el DM establece CD 15.</p><p>Con un éxito, detectas que la muestra es peligrosa antes de ingerirla por completo y puedes escupirla para evitar esa dosis. No identificas automáticamente el veneno ni sus ingredientes. Esta dote no detecta sustancias mágicas, venenos sin señales perceptibles ni peligros que no puedan descubrirse mediante el gusto u olfato. No concede resistencia ni inmunidad al veneno y no protege a otras criaturas que consuman la misma comida.</p>",
+      "img": "icons/consumables/potions/potion-bottle-corked-orange.webp",
+      "item": {
+        "_id": "e03x000000000094",
+        "name": "Paladar experto",
+        "type": "feat",
+        "img": "icons/consumables/potions/potion-bottle-corked-orange.webp",
+        "system": {
+          "description": {
+            "value": "<p>Has refinado el gusto y el olfato hasta reconocer alteraciones sutiles en alimentos y bebidas. Cuando pruebas una pequeña muestra antes de consumirla por completo, puedes realizar una prueba de Sabiduría (Percepción) para advertir si contiene un veneno no mágico o una contaminación perceptible por sabor u olor. La CD es la del veneno; si no tiene una CD definida, el DM establece CD 15.</p><p>Con un éxito, detectas que la muestra es peligrosa antes de ingerirla por completo y puedes escupirla para evitar esa dosis. No identificas automáticamente el veneno ni sus ingredientes. Esta dote no detecta sustancias mágicas, venenos sin señales perceptibles ni peligros que no puedan descubrirse mediante el gusto u olfato. No concede resistencia ni inmunidad al veneno y no protege a otras criaturas que consuman la misma comida.</p>"
+          },
+          "requirements": "Sabiduría 15 y Pericia en Percepción.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "requirements": "Sabiduría 15 y Pericia en Percepción.",
+        "source": {
+          "custom": "Ecos de la Frontera · dote original D&D 5e"
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "paladar-experto",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "escalada-magistral",
+      "nombre": "Escalada magistral",
+      "categoria": "skill",
+      "nivel": 8,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ath",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "str": 15
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Fuerza 15, Pericia en Atletismo y Escalada fluida.",
+      "prerrequisitosDotes": [
+        "escalada-fluida"
+      ],
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "mejora-velocidad-trepar",
+        "sustituye": "Escalada fluida",
+        "velocidadTrepar": "igual a tu velocidad caminando",
+        "requisitos": [
+          "una mano libre",
+          "no llevar armadura pesada"
+        ],
+        "limites": [
+          "no permite trepar superficies sin asideros",
+          "no elimina pruebas de Atletismo en superficies difíciles",
+          "no concede velocidad de trepar si no tienes Escalada fluida"
+        ]
+      },
+      "descripcion": "<p>Tu técnica para escalar se ha vuelto tan eficiente que puedes ascender casi tan deprisa como corres. Si tienes la dote Escalada fluida, tu velocidad de trepar pasa a ser igual a tu velocidad caminando en lugar de la mitad.</p><p>Sigues necesitando al menos una mano libre y no puedes llevar armadura pesada para obtener este beneficio. La dote no permite trepar superficies lisas o sin asideros, no evita las pruebas de Fuerza (Atletismo) cuando el DM las considere necesarias y no modifica tu movimiento durante un encuentro más allá de la velocidad de trepar indicada.</p>",
+      "img": "icons/environment/traps/ladder.webp",
+      "item": {
+        "_id": "e03x000000000095",
+        "name": "Escalada magistral",
+        "type": "feat",
+        "img": "icons/environment/traps/ladder.webp",
+        "system": {
+          "description": {
+            "value": "<p>Tu técnica para escalar se ha vuelto tan eficiente que puedes ascender casi tan deprisa como corres. Si tienes la dote Escalada fluida, tu velocidad de trepar pasa a ser igual a tu velocidad caminando en lugar de la mitad.</p><p>Sigues necesitando al menos una mano libre y no puedes llevar armadura pesada para obtener este beneficio. La dote no permite trepar superficies lisas o sin asideros, no evita las pruebas de Fuerza (Atletismo) cuando el DM las considere necesarias y no modifica tu movimiento durante un encuentro más allá de la velocidad de trepar indicada.</p>"
+          },
+          "requirements": "Fuerza 15, Pericia en Atletismo y Escalada fluida.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "requirements": "Fuerza 15, Pericia en Atletismo y Escalada fluida.",
+        "source": {
+          "custom": "Ecos de la Frontera · dote original D&D 5e"
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "escalada-magistral",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "vanguardia-alerta",
+      "nombre": "Vanguardia alerta",
+      "categoria": "general",
+      "nivel": 12,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "prc",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "wis": 15
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Sabiduría 15, Pericia en Percepción y Vigía meticuloso.",
+      "prerrequisitosDotes": [
+        "vigia-meticuloso"
+      ],
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "iniciativa-de-grupo-por-exploracion",
+        "preparacion": "10 minutos de exploración y reconocimiento",
+        "objetivos": "hasta tu bonificador de competencia de aliados que puedan recibir tus señales",
+        "bonoIniciativa": 2,
+        "ventana": "el siguiente encuentro que comience durante la siguiente hora",
+        "frecuencia": "una vez por Descanso Largo",
+        "limites": [
+          "los datos de exploración deben seguir siendo correctos",
+          "no concede sorpresa ni evita la condición Sorprendido",
+          "no se aplica si el grupo ignora tus señales",
+          "no se acumula consigo misma"
+        ]
+      },
+      "descripcion": "<p>Sabes convertir una exploración cuidadosa en una advertencia útil para tus compañeros. Si dedicas al menos 10 minutos a reconocer el terreno y señalar posibles peligros, puedes preparar a un número de aliados igual a tu bonificador de competencia que puedan ver o recibir tus señales.</p><p>Si comienza un encuentro durante la siguiente hora y la información que reuniste sigue siendo válida, cada aliado preparado obtiene un bonificador de +2 a su tirada de iniciativa. El beneficio termina cuando comienza ese encuentro o transcurre una hora, lo que ocurra primero. Puedes preparar a tu grupo de esta manera una vez por Descanso Largo.</p><p>Esta dote no concede sorpresa, no evita que una criatura quede Sorprendida y no funciona cuando el enemigo aparece en una situación que no podía ser detectada durante tu reconocimiento. No se acumula consigo misma ni con otra aplicación de esta misma dote.</p>",
+      "img": "icons/svg/eye.svg",
+      "item": {
+        "_id": "e03x000000000096",
+        "name": "Vanguardia alerta",
+        "type": "feat",
+        "img": "icons/svg/eye.svg",
+        "system": {
+          "description": {
+            "value": "<p>Sabes convertir una exploración cuidadosa en una advertencia útil para tus compañeros. Si dedicas al menos 10 minutos a reconocer el terreno y señalar posibles peligros, puedes preparar a un número de aliados igual a tu bonificador de competencia que puedan ver o recibir tus señales.</p><p>Si comienza un encuentro durante la siguiente hora y la información que reuniste sigue siendo válida, cada aliado preparado obtiene un bonificador de +2 a su tirada de iniciativa. El beneficio termina cuando comienza ese encuentro o transcurre una hora, lo que ocurra primero. Puedes preparar a tu grupo de esta manera una vez por Descanso Largo.</p><p>Esta dote no concede sorpresa, no evita que una criatura quede Sorprendida y no funciona cuando el enemigo aparece en una situación que no podía ser detectada durante tu reconocimiento. No se acumula consigo misma ni con otra aplicación de esta misma dote.</p>"
+          },
+          "requirements": "Sabiduría 15, Pericia en Percepción y Vigía meticuloso.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "requirements": "Sabiduría 15, Pericia en Percepción y Vigía meticuloso.",
+        "source": {
+          "custom": "Ecos de la Frontera · dote original D&D 5e"
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "vanguardia-alerta",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lengua-franca",
+      "nombre": "Lengua franca",
+      "categoria": "skill",
+      "nivel": 16,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "his",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "int": 15
+        },
+        "idiomas": 5,
+        "otros": []
+      },
+      "requisitosTexto": "Inteligencia 15, Pericia en Historia y conocimiento de al menos cinco idiomas.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "comunicacion-universal-limitada",
+        "preparacion": "1 minuto de interacción",
+        "objetivos": "criaturas que tengan un idioma y puedan percibir tu modo de comunicación",
+        "alcance": "conversación normal",
+        "beneficio": "intercambio de conceptos básicos mediante palabras simplificadas, gestos y referencias compartidas",
+        "limites": [
+          "no traduce ni enseña idiomas",
+          "no permite leer o escribir textos desconocidos",
+          "no transmite conceptos abstractos o matices complejos",
+          "no funciona con criaturas sin idioma o que no puedan percibir la comunicación"
+        ]
+      },
+      "descripcion": "<p>Has estudiado suficientes lenguas y formas de comunicación como para improvisar una lengua franca sencilla. Si interactúas durante al menos 1 minuto con una criatura que tenga un idioma, puedes establecer una forma básica de comunicar ideas mediante palabras simplificadas, gestos y referencias compartidas, siempre que puedas percibir cómo se comunica.</p><p>Mientras ambos podáis ver u oír las señales del otro, podéis transmitir conceptos sencillos como necesidades, direcciones, cantidades aproximadas, peligro inmediato o intenciones básicas. Esta comunicación no traduce ni enseña idiomas, no permite leer o escribir textos que no conozcas y no transmite promesas, explicaciones técnicas, engaños complejos ni otros matices abstractos.</p><p>No funciona con criaturas que carezcan de idioma, sean incapaces de razonar o no puedan percibir tu medio de comunicación. El DM determina qué ideas pueden transmitirse de forma suficiente en cada situación. La dote no reemplaza conjuros como Comprender idiomas o Don de lenguas cuando se necesita comprensión precisa.</p>",
+      "img": "icons/sundries/books/book-open-brown.webp",
+      "item": {
+        "_id": "e03x000000000097",
+        "name": "Lengua franca",
+        "type": "feat",
+        "img": "icons/sundries/books/book-open-brown.webp",
+        "system": {
+          "description": {
+            "value": "<p>Has estudiado suficientes lenguas y formas de comunicación como para improvisar una lengua franca sencilla. Si interactúas durante al menos 1 minuto con una criatura que tenga un idioma, puedes establecer una forma básica de comunicar ideas mediante palabras simplificadas, gestos y referencias compartidas, siempre que puedas percibir cómo se comunica.</p><p>Mientras ambos podáis ver u oír las señales del otro, podéis transmitir conceptos sencillos como necesidades, direcciones, cantidades aproximadas, peligro inmediato o intenciones básicas. Esta comunicación no traduce ni enseña idiomas, no permite leer o escribir textos que no conozcas y no transmite promesas, explicaciones técnicas, engaños complejos ni otros matices abstractos.</p><p>No funciona con criaturas que carezcan de idioma, sean incapaces de razonar o no puedan percibir tu medio de comunicación. El DM determina qué ideas pueden transmitirse de forma suficiente en cada situación. La dote no reemplaza conjuros como Comprender idiomas o Don de lenguas cuando se necesita comprensión precisa.</p>"
+          },
+          "requirements": "Inteligencia 15, Pericia en Historia y conocimiento de al menos cinco idiomas.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "requirements": "Inteligencia 15, Pericia en Historia y conocimiento de al menos cinco idiomas.",
+        "source": {
+          "custom": "Ecos de la Frontera · dote original D&D 5e"
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "lengua-franca",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "guia-del-horizonte",
+      "nombre": "Guía del horizonte",
+      "categoria": "skill",
+      "nivel": 16,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "sur",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "wis": 15
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Sabiduría 15, Pericia en Supervivencia y Cartógrafo de rutas.",
+      "prerrequisitosDotes": [
+        "cartografo-de-rutas"
+      ],
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "liderazgo-de-viaje-salvaje",
+        "objetivos": "hasta tu bonificador de competencia de aliados que sigan tu ruta",
+        "duracion": "una jornada de viaje de hasta 8 horas",
+        "frecuencia": "una vez por Descanso Largo",
+        "beneficio": "el ritmo de viaje del grupo no se reduce por terreno difícil natural",
+        "limites": [
+          "solo afecta a viajes por terreno natural que puedas reconocer",
+          "no se aplica durante encuentros",
+          "no permite cruzar barreras infranqueables o peligros no superados",
+          "no elimina el efecto de clima extremo ni de terreno mágico"
+        ]
+      },
+      "descripcion": "<p>Tu dominio de la naturaleza te permite conducir a un grupo por rutas que otros considerarían demasiado difíciles. Tras dedicar al menos 1 hora a reconocer o preparar una ruta natural, puedes guiar hasta un número de aliados igual a tu bonificador de competencia durante una jornada de viaje de hasta 8 horas.</p><p>Mientras los aliados sigan tu ruta y permanezcan contigo, el ritmo de viaje del grupo no se reduce por terreno difícil natural que hayas podido reconocer. Este beneficio no se aplica durante encuentros, no permite atravesar barreras infranqueables ni peligros que el grupo no haya superado, y no elimina los efectos de clima extremo, terreno mágico o falta de suministros.</p><p>Puedes guiar de esta manera una jornada de viaje por Descanso Largo. Si cambian las condiciones o el grupo abandona la ruta preparada, el DM puede determinar que el beneficio termina.</p>",
+      "img": "icons/svg/compass.svg",
+      "item": {
+        "_id": "e03x000000000098",
+        "name": "Guía del horizonte",
+        "type": "feat",
+        "img": "icons/svg/compass.svg",
+        "system": {
+          "description": {
+            "value": "<p>Tu dominio de la naturaleza te permite conducir a un grupo por rutas que otros considerarían demasiado difíciles. Tras dedicar al menos 1 hora a reconocer o preparar una ruta natural, puedes guiar hasta un número de aliados igual a tu bonificador de competencia durante una jornada de viaje de hasta 8 horas.</p><p>Mientras los aliados sigan tu ruta y permanezcan contigo, el ritmo de viaje del grupo no se reduce por terreno difícil natural que hayas podido reconocer. Este beneficio no se aplica durante encuentros, no permite atravesar barreras infranqueables ni peligros que el grupo no haya superado, y no elimina los efectos de clima extremo, terreno mágico o falta de suministros.</p><p>Puedes guiar de esta manera una jornada de viaje por Descanso Largo. Si cambian las condiciones o el grupo abandona la ruta preparada, el DM puede determinar que el beneficio termina.</p>"
+          },
+          "requirements": "Sabiduría 15, Pericia en Supervivencia y Cartógrafo de rutas.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "requirements": "Sabiduría 15, Pericia en Supervivencia y Cartógrafo de rutas.",
+        "source": {
+          "custom": "Ecos de la Frontera · dote original D&D 5e"
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "guia-del-horizonte",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hogar-en-cada-puerto",
+      "nombre": "Un hogar en cada puerto",
+      "categoria": "general",
+      "nivel": 12,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [],
+        "car": {
+          "cha": 16
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Carisma 16.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "alojamiento-de-confianza",
+        "tiempo": "8 horas",
+        "duracion": "24 horas",
+        "objetivos": "tú y hasta un número de aliados igual a tu bonificador de competencia",
+        "beneficio": "alojamiento cómodo y comidas corrientes gratuitas",
+        "frecuencia": "una vez por asentamiento cada 7 días",
+        "limites": [
+          "requiere una villa, pueblo o ciudad con al menos un residente dispuesto a acogerte",
+          "el DM determina la disponibilidad según la actitud local y la conducta previa del personaje",
+          "no concede acceso a lugares restringidos, protección legal ni servicios especiales",
+          "no puede venderse, transferirse ni convertirse en una fuente de ingresos"
+        ]
+      },
+      "descripcion": "<p>Tu reputación y tu trato con las comunidades te permiten encontrar a personas dispuestas a darte cobijo. En una villa, pueblo o ciudad donde no seas conocido como una amenaza, puedes dedicar 8 horas de descanso o tiempo libre a localizar a un residente que acepte alojarte a ti y a un número de aliados dispuestos igual a tu bonificador de competencia.</p><p>Durante las siguientes 24 horas, el anfitrión os proporciona alojamiento cómodo y comidas corrientes sin cobraros. El DM decide si existe una persona dispuesta a acogeros, teniendo en cuenta la actitud del asentamiento y tu conducta previa. No obtienes acceso a lugares restringidos, protección legal ni servicios especiales. Puedes usar esta dote una vez por asentamiento cada 7 días.</p>",
+      "img": "icons/svg/house.svg",
+      "item": {
+        "_id": "e03x000000000099",
+        "name": "Un hogar en cada puerto",
+        "type": "feat",
+        "img": "icons/svg/house.svg",
+        "system": {
+          "description": {
+            "value": "<p>Tu reputación y tu trato con las comunidades te permiten encontrar a personas dispuestas a darte cobijo. En una villa, pueblo o ciudad donde no seas conocido como una amenaza, puedes dedicar 8 horas de descanso o tiempo libre a localizar a un residente que acepte alojarte a ti y a un número de aliados dispuestos igual a tu bonificador de competencia.</p><p>Durante las siguientes 24 horas, el anfitrión os proporciona alojamiento cómodo y comidas corrientes sin cobraros. El DM decide si existe una persona dispuesta a acogeros, teniendo en cuenta la actitud del asentamiento y tu conducta previa. No obtienes acceso a lugares restringidos, protección legal ni servicios especiales. Puedes usar esta dote una vez por asentamiento cada 7 días.</p>"
+          },
+          "requirements": "Carisma 16.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "requirements": "Carisma 16.",
+        "source": {
+          "custom": "Ecos de la Frontera · dote original D&D 5e"
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "hogar-en-cada-puerto",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "guia-divina",
+      "nombre": "Guía divina",
+      "categoria": "skill",
+      "nivel": 16,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "rel",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "wis": 15
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Sabiduría 15 y Pericia en Religión.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "orientacion-espiritual",
+        "preparacion": "10 minutos de estudio o meditación",
+        "prueba": "Sabiduría (Religión)",
+        "cd": 15,
+        "frecuencia": "una vez por Descanso Largo",
+        "resultado": "pista simbólica, parábola o enfoque útil proporcionado por el DM",
+        "limites": [
+          "la pista debe basarse en información que el personaje podría conocer",
+          "no resuelve automáticamente acertijos ni problemas",
+          "no revela secretos que el DM no haya puesto al alcance del personaje",
+          "el uso se consume tanto si la prueba tiene éxito como si falla"
+        ]
+      },
+      "descripcion": "<p>Has aprendido a buscar orientación en los textos sagrados, las enseñanzas de tu fe o las reflexiones de una filosofía que conozcas. Cuando te enfrentes a un problema o acertijo, puedes dedicar 10 minutos a estudiarlo en ese contexto y realizar una prueba de Sabiduría (Religión) CD 15.</p><p>Con un éxito, el DM te ofrece una pista simbólica, una parábola o un enfoque útil relacionado con la información que tu personaje podría conocer. La pista debe ayudarte a reconsiderar el problema, no resolverlo automáticamente. Esta dote no revela secretos que el DM no haya puesto al alcance del personaje ni concede conocimiento imposible de obtener. Puedes intentar recibir esta orientación una vez por Descanso Largo; el uso se consume tanto si tienes éxito como si fallas.</p>",
+      "img": "icons/svg/book.svg",
+      "item": {
+        "_id": "e03x000000000100",
+        "name": "Guía divina",
+        "type": "feat",
+        "img": "icons/svg/book.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a buscar orientación en los textos sagrados, las enseñanzas de tu fe o las reflexiones de una filosofía que conozcas. Cuando te enfrentes a un problema o acertijo, puedes dedicar 10 minutos a estudiarlo en ese contexto y realizar una prueba de Sabiduría (Religión) CD 15.</p><p>Con un éxito, el DM te ofrece una pista simbólica, una parábola o un enfoque útil relacionado con la información que tu personaje podría conocer. La pista debe ayudarte a reconsiderar el problema, no resolverlo automáticamente. Esta dote no revela secretos que el DM no haya puesto al alcance del personaje ni concede conocimiento imposible de obtener. Puedes intentar recibir esta orientación una vez por Descanso Largo; el uso se consume tanto si tienes éxito como si fallas.</p>"
+          },
+          "requirements": "Sabiduría 15 y Pericia en Religión.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "requirements": "Sabiduría 15 y Pericia en Religión.",
+        "source": {
+          "custom": "Ecos de la Frontera · dote original D&D 5e"
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "guia-divina",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "entrenamiento-fonetico",
+      "nombre": "Entrenamiento fonético",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "his",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "int": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Inteligencia 13 y competencia en Historia.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "transcripcion-fonetica",
+        "beneficio": "reproducir o registrar fonéticamente palabras y frases breves en una lengua desconocida",
+        "entrada": "palabras y frases escuchadas claramente",
+        "formato": "transcripción fonética propia, sin traducción",
+        "limites": [
+          "no permite comprender, traducir, leer ni conversar en el idioma",
+          "no reproduce la voz, identidad ni emoción exacta de la persona",
+          "las conversaciones extensas deben transcribirse mientras se escuchan",
+          "no permite registrar sonidos que no se hayan percibido claramente"
+        ]
+      },
+      "descripcion": "<p>Has entrenado el oído para reproducir con fidelidad los sonidos de lenguas que no comprendes. Cuando escuches con claridad a una criatura hablar un idioma que no conoces, puedes repetir en voz alta palabras o frases breves que acabas de oír, conservando sus sonidos y pausas con una pronunciación aproximada.</p><p>También puedes escribir una transcripción fonética de las palabras y frases que escuchas, de modo que otra criatura pueda pronunciarlas o reconocerlas más adelante. La transcripción representa sonidos, no significado. Para registrar una conversación extensa necesitas escribirla mientras la escuchas; tu memoria sigue teniendo sus límites habituales.</p><p>Esta dote no te permite entender, traducir, leer ni conversar en ese idioma. Tampoco reproduce la voz exacta, identidad o emoción de quien hablaba: solo te ayuda a imitar y registrar los sonidos que hayas percibido claramente.</p>",
+      "img": "icons/sundries/books/book-open-brown.webp",
+      "item": {
+        "_id": "e03x000000000101",
+        "name": "Entrenamiento fonético",
+        "type": "feat",
+        "img": "icons/sundries/books/book-open-brown.webp",
+        "system": {
+          "description": {
+            "value": "<p>Has entrenado el oído para reproducir con fidelidad los sonidos de lenguas que no comprendes. Cuando escuches con claridad a una criatura hablar un idioma que no conoces, puedes repetir en voz alta palabras o frases breves que acabas de oír, conservando sus sonidos y pausas con una pronunciación aproximada.</p><p>También puedes escribir una transcripción fonética de las palabras y frases que escuchas, de modo que otra criatura pueda pronunciarlas o reconocerlas más adelante. La transcripción representa sonidos, no significado. Para registrar una conversación extensa necesitas escribirla mientras la escuchas; tu memoria sigue teniendo sus límites habituales.</p><p>Esta dote no te permite entender, traducir, leer ni conversar en ese idioma. Tampoco reproduce la voz exacta, identidad o emoción de quien hablaba: solo te ayuda a imitar y registrar los sonidos que hayas percibido claramente.</p>"
+          },
+          "requirements": "Inteligencia 13 y competencia en Historia.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "requirements": "Inteligencia 13 y competencia en Historia.",
+        "source": {
+          "custom": "Ecos de la Frontera · dote original D&D 5e"
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "entrenamiento-fonetico",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lengua-de-senas",
+      "nombre": "Lengua de señas",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ins",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "idiomas": 1,
+        "otros": []
+      },
+      "prerrequisitosDotes": [],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "lengua-visual",
+        "alcance": "30 pies, si ambos pueden ver claramente las manos",
+        "idiomas": "modalidad de señas de cada idioma conocido",
+        "beneficio": "conversación completa entre criaturas que conozcan la misma lengua de señas",
+        "limites": [
+          "las conversaciones complejas requieren ambas manos y atención visual",
+          "durante un combate solo permite gestos breves y evidentes",
+          "no funciona con oscuridad, obstáculos opacos ni visibilidad insuficiente",
+          "no es un código secreto y no permite comunicación con criaturas que no conozcan esa lengua de señas"
+        ]
+      },
+      "requisitosTexto": "Competencia en Perspicacia y conocimiento de al menos un idioma.",
+      "descripcion": "<p>Has aprendido las lenguas de señas asociadas a los idiomas que conoces. Puedes comunicarte mediante signos con cualquier criatura que conozca la misma lengua de señas, siempre que ambos podáis ver claramente las manos y los gestos del otro y estéis a 30 pies o menos. La comunicación puede transmitir conceptos y conversaciones completas, igual que el idioma hablado correspondiente.</p><p>Las conversaciones complejas requieren las dos manos y atención visual. Durante un combate no puedes mantener una conversación completa de esta forma; sí puedes transmitir gestos breves y evidentes, como señalar una posición o advertir de un peligro. La comunicación no funciona con oscuridad, obstáculos opacos ni visibilidad insuficiente.</p><p>Las señas no son un código secreto: cualquier criatura que conozca esa lengua puede comprenderlas, y los observadores pueden advertir que os estáis comunicando. Cuando aprendas otro idioma hablado, también aprendes su modalidad de señas.</p>",
+      "img": "icons/svg/book.svg",
+      "item": {
+        "_id": "e03x000000000102",
+        "name": "Lengua de señas",
+        "type": "feat",
+        "img": "icons/svg/book.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido las lenguas de señas asociadas a los idiomas que conoces. Puedes comunicarte mediante signos con cualquier criatura que conozca la misma lengua de señas, siempre que ambos podáis ver claramente las manos y los gestos del otro y estéis a 30 pies o menos. La comunicación puede transmitir conceptos y conversaciones completas, igual que el idioma hablado correspondiente.</p><p>Las conversaciones complejas requieren las dos manos y atención visual. Durante un combate no puedes mantener una conversación completa de esta forma; sí puedes transmitir gestos breves y evidentes, como señalar una posición o advertir de un peligro. La comunicación no funciona con oscuridad, obstáculos opacos ni visibilidad insuficiente.</p><p>Las señas no son un código secreto: cualquier criatura que conozca esa lengua puede comprenderlas, y los observadores pueden advertir que os estáis comunicando. Cuando aprendas otro idioma hablado, también aprendes su modalidad de señas.</p>"
+          },
+          "requirements": "Competencia en Perspicacia y conocimiento de al menos un idioma.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "requirements": "Competencia en Perspicacia y conocimiento de al menos un idioma.",
+        "source": {
+          "custom": "Ecos de la Frontera · dote original D&D 5e"
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "lengua-de-senas",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "desactivacion-cautelosa",
+      "nombre": "Desactivación cautelosa",
+      "categoria": "skill",
+      "nivel": 8,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "slt",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "dex": 15
+        },
+        "otros": []
+      },
+      "prerrequisitosDotes": [],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "defensa-contra-trampa-desencadenada",
+        "disparador": "fallas al desactivar una trampa no mágica y tu fallo la activa contra ti",
+        "accion": "Reacción",
+        "opciones": [
+          "bonificador igual al bonificador de competencia a la CA contra el ataque desencadenado",
+          "ventaja en la salvación contra el efecto desencadenado"
+        ],
+        "alcance": "solo el primer ataque o efecto que requiere salvación de esa activación",
+        "limites": [
+          "no impide que la trampa se active",
+          "no protege a otras criaturas",
+          "no afecta a ataques o efectos posteriores de trampas complejas",
+          "requiere tener la Reacción disponible"
+        ]
+      },
+      "requisitosTexto": "Destreza 15 y Pericia en Juego de Manos.",
+      "descripcion": "<p>Has aprendido a protegerte en el instante en que un mecanismo se activa contra ti. Cuando fallas una prueba para desactivar una trampa no mágica y ese fallo provoca que la trampa se active contra ti, puedes usar tu Reacción antes de que se resuelva el efecto desencadenado. Elige una de estas defensas:</p><ul><li>Si la trampa realiza una tirada de ataque contra ti, obtienes un bonificador igual a tu bonificador de competencia a tu CA contra ese ataque.</li><li>Si la trampa te obliga a realizar una tirada de salvación, tienes ventaja en esa tirada de salvación.</li></ul><p>La defensa solo se aplica al primer ataque o efecto que te obligue a realizar una salvación como consecuencia directa de ese fallo. No evita que la trampa se active, no protege a otras criaturas y no afecta a los ataques o efectos posteriores de una trampa compleja. Debes tener tu Reacción disponible.</p>",
+      "img": "icons/svg/book.svg",
+      "item": {
+        "_id": "e03x000000000103",
+        "name": "Desactivación cautelosa",
+        "type": "feat",
+        "img": "icons/svg/book.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a protegerte en el instante en que un mecanismo se activa contra ti. Cuando fallas una prueba para desactivar una trampa no mágica y ese fallo provoca que la trampa se active contra ti, puedes usar tu Reacción antes de que se resuelva el efecto desencadenado. Elige una de estas defensas:</p><ul><li>Si la trampa realiza una tirada de ataque contra ti, obtienes un bonificador igual a tu bonificador de competencia a tu CA contra ese ataque.</li><li>Si la trampa te obliga a realizar una tirada de salvación, tienes ventaja en esa tirada de salvación.</li></ul><p>La defensa solo se aplica al primer ataque o efecto que te obligue a realizar una salvación como consecuencia directa de ese fallo. No evita que la trampa se active, no protege a otras criaturas y no afecta a los ataques o efectos posteriores de una trampa compleja. Debes tener tu Reacción disponible.</p>"
+          },
+          "requirements": "Destreza 15 y Pericia en Juego de Manos.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "requirements": "Destreza 15 y Pericia en Juego de Manos.",
+        "source": {
+          "custom": "Ecos de la Frontera · dote original D&D 5e"
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "desactivacion-cautelosa",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "control-de-la-respiracion",
+      "nombre": "Control de la respiración",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ath",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "con": 13
+        },
+        "otros": []
+      },
+      "prerrequisitosDotes": [],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "control-respiratorio",
+        "multiplicadorTiempo": 10,
+        "salvaciones": "ventaja contra venenos inhalados y peligros no mágicos cuyo efecto dependa de respirar una sustancia",
+        "limites": [
+          "no permite respirar en un ambiente sin aire",
+          "no protege contra sustancias que actúan por contacto o ingestión",
+          "no evita el ahogamiento cuando se agota el tiempo para contener la respiración"
+        ]
+      },
+      "requisitosTexto": "Constitución 13 y competencia en Atletismo.",
+      "descripcion": "<p>Tu entrenamiento físico te permite administrar mejor el aire. Puedes contener la respiración durante diez veces el tiempo normal que determine tu Constitución. Además, tienes ventaja en las tiradas de salvación contra venenos inhalados y otros peligros no mágicos cuyo efecto dependa de que respires una sustancia.</p><p>Esta dote no te permite respirar en un ambiente sin aire, no protege contra sustancias que actúen por contacto o ingestión y no evita que te ahogues cuando se agota el tiempo durante el que puedes contener la respiración.</p>",
+      "img": "icons/svg/book.svg",
+      "item": {
+        "_id": "e03x000000000104",
+        "name": "Control de la respiración",
+        "type": "feat",
+        "img": "icons/svg/book.svg",
+        "system": {
+          "description": {
+            "value": "<p>Tu entrenamiento físico te permite administrar mejor el aire. Puedes contener la respiración durante diez veces el tiempo normal que determine tu Constitución. Además, tienes ventaja en las tiradas de salvación contra venenos inhalados y otros peligros no mágicos cuyo efecto dependa de que respires una sustancia.</p><p>Esta dote no te permite respirar en un ambiente sin aire, no protege contra sustancias que actúen por contacto o ingestión y no evita que te ahogues cuando se agota el tiempo durante el que puedes contener la respiración.</p>"
+          },
+          "requirements": "Constitución 13 y competencia en Atletismo.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "control-de-la-respiracion",
+              "version": 1
+            }
+          }
+        }
+      },
+      "requirements": "Constitución 13 y competencia en Atletismo.",
+      "source": {
+        "custom": "Ecos de la Frontera · dote original D&D 5e"
+      }
+    },
+    {
+      "id": "combate-subacuatico",
+      "nombre": "Combate subacuático",
+      "categoria": "skill",
+      "nivel": 2,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ath",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "prerrequisitosDotes": [],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "combate-subacuatico",
+        "requiere": "el personaje y su objetivo están completamente sumergidos",
+        "beneficio": "ignora la desventaja causada exclusivamente por el combate subacuático al atacar cuerpo a cuerpo con armas contundentes o cortantes",
+        "limites": [
+          "solo se aplica si el personaje no tiene velocidad de nado",
+          "no elimina desventajas procedentes de otras fuentes",
+          "no concede velocidad de nado ni mejora el movimiento",
+          "no modifica alcance, visibilidad ni daño"
+        ]
+      },
+      "requisitosTexto": "Competencia en Atletismo.",
+      "descripcion": "<p>Has aprendido a combatir aprovechando la resistencia del agua. Si no tienes velocidad de nado y tú y tu objetivo estáis completamente sumergidos, no sufres la desventaja que el combate subacuático impone a tus ataques cuerpo a cuerpo con armas contundentes o cortantes.</p><p>Esto solo elimina la desventaja procedente de luchar bajo el agua: cualquier otra fuente de desventaja se aplica normalmente. La dote no te concede velocidad de nado, no mejora tu movimiento ni modifica el alcance, la visibilidad o el daño de tus ataques.</p>",
+      "img": "icons/svg/book.svg",
+      "item": {
+        "_id": "e03x000000000105",
+        "name": "Combate subacuático",
+        "type": "feat",
+        "img": "icons/svg/book.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a combatir aprovechando la resistencia del agua. Si no tienes velocidad de nado y tú y tu objetivo estáis completamente sumergidos, no sufres la desventaja que el combate subacuático impone a tus ataques cuerpo a cuerpo con armas contundentes o cortantes.</p><p>Esto solo elimina la desventaja procedente de luchar bajo el agua: cualquier otra fuente de desventaja se aplica normalmente. La dote no te concede velocidad de nado, no mejora tu movimiento ni modifica el alcance, la visibilidad o el daño de tus ataques.</p>"
+          },
+          "requirements": "Competencia en Atletismo.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "combate-subacuatico",
+              "version": 1
+            }
+          }
+        }
+      },
+      "requirements": "Competencia en Atletismo.",
+      "source": {
+        "custom": "Ecos de la Frontera · dote original D&D 5e"
+      }
+    },
+    {
+      "id": "sofocar-llamas",
+      "nombre": "Sofocar llamas",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [],
+        "periciasAlternativas": [
+          [
+            {
+              "skill": "nat",
+              "rango": 1
+            },
+            {
+              "skill": "sur",
+              "rango": 1
+            }
+          ]
+        ],
+        "car": {},
+        "otros": []
+      },
+      "prerrequisitosDotes": [],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "extincion-de-incendios-no-magicos",
+        "bonificadorPrueba": 2,
+        "seAplicaA": "pruebas de característica solicitadas por el DM para extinguir un fuego no mágico o contener su propagación",
+        "limites": [
+          "requiere medios adecuados para actuar",
+          "no apaga automáticamente un incendio",
+          "no afecta a llamas mágicas",
+          "no modifica ataques, daño ni tiradas de salvación contra el fuego"
+        ]
+      },
+      "requisitosTexto": "Competencia en Naturaleza o Supervivencia.",
+      "descripcion": "<p>Has aprendido técnicas para contener incendios sin exponerte innecesariamente. Cuando el DM solicite una prueba de característica para extinguir o contener la propagación de un fuego no mágico, obtienes un bonificador de +2 a esa prueba.</p><p>Necesitas disponer de medios adecuados para actuar, como agua, tierra, arena, una manta o herramientas apropiadas. Esta dote no apaga automáticamente un incendio ni permite extinguir llamas mágicas. No concede bonificadores a tiradas de ataque, daño o salvación contra el fuego.</p>",
+      "img": "icons/svg/book.svg",
+      "item": {
+        "_id": "e03x000000000106",
+        "name": "Sofocar llamas",
+        "type": "feat",
+        "img": "icons/svg/book.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido técnicas para contener incendios sin exponerte innecesariamente. Cuando el DM solicite una prueba de característica para extinguir o contener la propagación de un fuego no mágico, obtienes un bonificador de +2 a esa prueba.</p><p>Necesitas disponer de medios adecuados para actuar, como agua, tierra, arena, una manta o herramientas apropiadas. Esta dote no apaga automáticamente un incendio ni permite extinguir llamas mágicas. No concede bonificadores a tiradas de ataque, daño o salvación contra el fuego.</p>"
+          },
+          "requirements": "Competencia en Naturaleza o Supervivencia.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "sofocar-llamas",
+              "version": 1
+            }
+          }
+        }
+      },
+      "requirements": "Competencia en Naturaleza o Supervivencia.",
+      "source": {
+        "custom": "Ecos de la Frontera · dote original D&D 5e"
+      }
+    },
+    {
+      "id": "auxiliar-de-armaduras",
+      "nombre": "Auxiliar de armaduras",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ath",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "prerrequisitosDotes": [],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "reduccion-tiempo-colocacion-armadura",
+        "prueba": "Fuerza (Atletismo)",
+        "cd": 12,
+        "beneficio": "reduce a la mitad el tiempo normal para ponerse una armadura",
+        "permiteAyudarA": "una criatura voluntaria",
+        "limites": [
+          "una armadura por intento",
+          "no reduce el tiempo de retirada",
+          "no altera clase de armadura ni competencia",
+          "no funciona como acción de combate ni permite usar armaduras inadecuadas"
+        ]
+      },
+      "requisitosTexto": "Competencia en Atletismo.",
+      "descripcion": "<p>Has aprendido a ajustar correas, cierres y piezas de protección para colocar una armadura con mayor rapidez. Cuando te pones una armadura adecuada para ti, puedes realizar una prueba de Fuerza (Atletismo) CD 12 durante el proceso. Si tienes éxito, reduces a la mitad el tiempo normal necesario para ponértela.</p><p>También puedes ayudar a una criatura voluntaria a ponerse su armadura: debes dedicar el proceso a trabajar con ella y superar la misma prueba; si tienes éxito, su tiempo de colocación se reduce a la mitad.</p><p>Cada intento se aplica a una única armadura y requiere disponer del tiempo necesario para colocársela. Esta dote no funciona en combate, no reduce el tiempo para quitarse una armadura, no modifica la CA ni concede competencia con armaduras para las que no estés cualificado.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000107",
+        "name": "Auxiliar de armaduras",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a ajustar correas, cierres y piezas de protección para colocar una armadura con mayor rapidez. Cuando te pones una armadura adecuada para ti, puedes realizar una prueba de Fuerza (Atletismo) CD 12 durante el proceso. Si tienes éxito, reduces a la mitad el tiempo normal necesario para ponértela.</p><p>También puedes ayudar a una criatura voluntaria a ponerse su armadura: debes dedicar el proceso a trabajar con ella y superar la misma prueba; si tienes éxito, su tiempo de colocación se reduce a la mitad.</p><p>Cada intento se aplica a una única armadura y requiere disponer del tiempo necesario para colocársela. Esta dote no funciona en combate, no reduce el tiempo para quitarse una armadura, no modifica la CA ni concede competencia con armaduras para las que no estés cualificado.</p>"
+          },
+          "requirements": "Competencia en Atletismo.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "auxiliar-de-armaduras",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "charlatan-arcano",
+      "nombre": "Charlatán arcano",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "dec",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "prerrequisitosDotes": [],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "simular-lanzamiento-con-objeto-magico",
+        "prueba": "Carisma (Engaño)",
+        "defensa": "Sabiduría (Perspicacia) pasiva de cada observador",
+        "disparador": "activas un objeto mágico que produce el efecto de un conjuro",
+        "beneficio": "un observador puede atribuirte la ejecución aparente del conjuro",
+        "limites": [
+          "no oculta el objeto mágico ni la activación que sea visible",
+          "no concede capacidad para lanzar o aprender conjuros",
+          "no cambia componentes, alcance, duración, concentración ni requisitos del objeto",
+          "no altera el efecto mágico ni engaña automáticamente a quien conoce el objeto o su funcionamiento"
+        ]
+      },
+      "requisitosTexto": "Competencia en Engaño.",
+      "descripcion": "<p>Has estudiado los gestos y las palabras de los lanzadores de conjuros y sabes presentarlos como parte de tu propia actuación. Cuando activas un objeto mágico para producir el efecto de un conjuro, puedes realizar una prueba de Carisma (Engaño). Compara el resultado con la Sabiduría (Perspicacia) pasiva de cada observador que pueda percibir la activación. Si tu resultado la iguala o supera, ese observador puede creer que ejecutaste personalmente el conjuro en lugar de atribuir el efecto al objeto.</p><p>La actuación no oculta el objeto mágico, las palabras, los gestos ni la activación que sean claramente visibles o audibles. Tampoco te concede capacidad para lanzar o aprender conjuros, ni modifica los componentes, el alcance, la duración, la concentración, los requisitos del objeto o el efecto mágico. Una criatura que conozca el objeto o haya identificado su funcionamiento puede reconocer la fuente real.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000108",
+        "name": "Charlatán arcano",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has estudiado los gestos y las palabras de los lanzadores de conjuros y sabes presentarlos como parte de tu propia actuación. Cuando activas un objeto mágico para producir el efecto de un conjuro, puedes realizar una prueba de Carisma (Engaño). Compara el resultado con la Sabiduría (Perspicacia) pasiva de cada observador que pueda percibir la activación. Si tu resultado la iguala o supera, ese observador puede creer que ejecutaste personalmente el conjuro en lugar de atribuir el efecto al objeto.</p><p>La actuación no oculta el objeto mágico, las palabras, los gestos ni la activación que sean claramente visibles o audibles. Tampoco te concede capacidad para lanzar o aprender conjuros, ni modifica los componentes, el alcance, la duración, la concentración, los requisitos del objeto o el efecto mágico. Una criatura que conozca el objeto o haya identificado su funcionamiento puede reconocer la fuente real.</p>"
+          },
+          "requirements": "Competencia en Engaño.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "charlatan-arcano",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "etiqueta-cortesana",
+      "nombre": "Etiqueta cortesana",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "his",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "prerrequisitosDotes": [],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "conocimiento-protocolo-nobiliario",
+        "prueba": "Inteligencia (Historia)",
+        "beneficio": "ventaja para reconocer casas nobles, heráldica, linajes, títulos y protocolos de corte",
+        "limites": [
+          "no concede identidad o título nobiliario",
+          "no proporciona invitaciones, autoridad, acceso ni aliados",
+          "no mejora automáticamente la actitud de un interlocutor",
+          "no revela secretos familiares o políticos"
+        ]
+      },
+      "requisitosTexto": "Competencia en Historia.",
+      "descripcion": "<p>Has estudiado las costumbres de las casas nobles y sabes interpretar sus títulos, escudos y ceremonias. Tienes ventaja en las pruebas de Inteligencia (Historia) para reconocer casas nobles, heráldica, linajes, títulos, precedencias y protocolos de corte.</p><p>Cuando tratas con la nobleza, puedes adoptar el trato formal propio de un invitado o asistente familiarizado con esas costumbres. Esta dote no te concede un título, una identidad noble, una invitación, autoridad ni acceso; tampoco mejora automáticamente la disposición de quienes te reciben ni revela secretos familiares o políticos.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000109",
+        "name": "Etiqueta cortesana",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has estudiado las costumbres de las casas nobles y sabes interpretar sus títulos, escudos y ceremonias. Tienes ventaja en las pruebas de Inteligencia (Historia) para reconocer casas nobles, heráldica, linajes, títulos, precedencias y protocolos de corte.</p><p>Cuando tratas con la nobleza, puedes adoptar el trato formal propio de un invitado o asistente familiarizado con esas costumbres. Esta dote no te concede un título, una identidad noble, una invitación, autoridad ni acceso; tampoco mejora automáticamente la disposición de quienes te reciben ni revela secretos familiares o políticos.</p>"
+          },
+          "requirements": "Competencia en Historia.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "etiqueta-cortesana",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "carterista",
+      "nombre": "Carterista",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "slt",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "prerrequisitosDotes": [],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "robo-discreto-objeto-accesible",
+        "prueba": "Destreza (Juego de manos)",
+        "beneficio": "ventaja para sustraer un objeto pequeño y accesible del equipo de una criatura que no advierte el intento",
+        "limites": [
+          "el objeto debe estar suelto y ser accesible en bolsillo o bolsa abierta",
+          "no afecta objetos empuñados, vestidos, cerrados con llave o firmemente sujetos",
+          "no concede éxito automático",
+          "si el objetivo vigila o detecta el intento se usa la prueba normal",
+          "no elimina la acción ni las consecuencias de fallar"
+        ]
+      },
+      "requisitosTexto": "Competencia en Juego de manos.",
+      "descripcion": "<p>Has aprendido a retirar objetos pequeños sin llamar la atención. Tienes ventaja en las pruebas de Destreza (Juego de manos) que realices para sustraer una moneda, una llave u otro objeto pequeño y accesible de un bolsillo o bolsa abierta de una criatura que no advierta el intento.</p><p>El objeto debe estar suelto y poder retirarse sin desvestir ni desarmar al objetivo. Esta ventaja no se aplica a objetos empuñados, vestidos, cerrados con llave o firmemente sujetos, ni cuando la criatura vigila activamente sus pertenencias o ha advertido tu maniobra. El DM determina la prueba enfrentada o la Percepción pasiva apropiada. La dote no garantiza el éxito ni elimina la acción o las consecuencias normales de fallar.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000110",
+        "name": "Carterista",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a retirar objetos pequeños sin llamar la atención. Tienes ventaja en las pruebas de Destreza (Juego de manos) que realices para sustraer una moneda, una llave u otro objeto pequeño y accesible de un bolsillo o bolsa abierta de una criatura que no advierta el intento.</p><p>El objeto debe estar suelto y poder retirarse sin desvestir ni desarmar al objetivo. Esta ventaja no se aplica a objetos empuñados, vestidos, cerrados con llave o firmemente sujetos, ni cuando la criatura vigila activamente sus pertenencias o ha advertido tu maniobra. El DM determina la prueba enfrentada o la Percepción pasiva apropiada. La dote no garantiza el éxito ni elimina la acción o las consecuencias normales de fallar.</p>"
+          },
+          "requirements": "Competencia en Juego de manos.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "carterista",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "sustraccion-sutil",
+      "nombre": "Sustracción sutil",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "slt",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "dex": 13
+        },
+        "otros": []
+      },
+      "prerrequisitosDotes": [
+        "carterista"
+      ],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "dificultar-deteccion-robo-testigos",
+        "pruebaObservadores": "Sabiduría (Percepción)",
+        "efecto": "desventaja o -5 a Percepción pasiva de observadores distintos del objetivo para advertir la maniobra",
+        "limites": [
+          "se aplica solo después de tener éxito al sustraer el objeto",
+          "no afecta al objetivo del robo ni a criaturas que estén observando directamente la mano",
+          "no oculta el objeto una vez visible",
+          "no impide que el objetivo descubra la falta al revisar sus pertenencias"
+        ]
+      },
+      "requisitosTexto": "Destreza 13, Pericia en Juego de manos y dote Carterista.",
+      "descripcion": "<p>Has perfeccionado el movimiento de tus manos para que los testigos no adviertan el instante exacto en que retiras algo. Cuando tienes éxito en una prueba de Destreza (Juego de manos) para sustraer un objeto pequeño de una criatura, los observadores distintos del objetivo tienen desventaja en las pruebas de Sabiduría (Percepción) que el DM solicite para advertir la maniobra. Si se utiliza Percepción pasiva, su valor se reduce en 5 para detectar ese movimiento.</p><p>Este beneficio no se aplica a la criatura a la que robas ni a quien esté observando directamente tu mano o el objeto. Tampoco oculta el objeto después de que quede a la vista ni impide que el objetivo descubra la falta al revisar sus pertenencias. Debes tener la dote Carterista, Destreza 13 y Pericia en Juego de manos.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000111",
+        "name": "Sustracción sutil",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has perfeccionado el movimiento de tus manos para que los testigos no adviertan el instante exacto en que retiras algo. Cuando tienes éxito en una prueba de Destreza (Juego de manos) para sustraer un objeto pequeño de una criatura, los observadores distintos del objetivo tienen desventaja en las pruebas de Sabiduría (Percepción) que el DM solicite para advertir la maniobra. Si se utiliza Percepción pasiva, su valor se reduce en 5 para detectar ese movimiento.</p><p>Este beneficio no se aplica a la criatura a la que robas ni a quien esté observando directamente tu mano o el objeto. Tampoco oculta el objeto después de que quede a la vista ni impide que el objetivo descubra la falta al revisar sus pertenencias. Debes tener la dote Carterista, Destreza 13 y Pericia en Juego de manos.</p>"
+          },
+          "requirements": "Destreza 13, Pericia en Juego de manos y dote Carterista.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "sustraccion-sutil",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "disfraz-rapido",
+      "nombre": "Disfraz rápido",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "dec",
+            "rango": 2
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "prerrequisitosDotes": [],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "reducir-tiempo-preparar-disfraz",
+        "habilidad": "kit de disfraz",
+        "fraccionTiempo": 0.1,
+        "tiempoMinimo": "1 minuto",
+        "limites": [
+          "requiere kit de disfraz y materiales adecuados",
+          "solo reduce el tiempo de preparación de un disfraz no mágico",
+          "no modifica las pruebas necesarias para sostener una identidad",
+          "no cambia voz, documentos, altura, especie o rasgos físicos mediante magia",
+          "no incluye el tiempo de conseguir ropa o materiales que falten"
+        ]
+      },
+      "requisitosTexto": "Pericia en Engaño.",
+      "descripcion": "<p>Sabes preparar un aspecto convincente con rapidez. Cuando utilizas un kit de disfraz para crear un disfraz no mágico, reduces a una décima parte el tiempo normal de preparación, hasta un mínimo de 1 minuto. Debes disponer del kit, los materiales y la ropa necesarios.</p><p>Esta dote solo reduce el tiempo de preparar el disfraz: no modifica las pruebas de característica que el DM solicite, no te permite imitar automáticamente a una persona concreta, no cambia tu voz mediante magia ni crea documentos, ropa o materiales que no tengas. Tampoco reduce el tiempo necesario para conseguir los elementos que falten.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000112",
+        "name": "Disfraz rápido",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Sabes preparar un aspecto convincente con rapidez. Cuando utilizas un kit de disfraz para crear un disfraz no mágico, reduces a una décima parte el tiempo normal de preparación, hasta un mínimo de 1 minuto. Debes disponer del kit, los materiales y la ropa necesarios.</p><p>Esta dote solo reduce el tiempo de preparar el disfraz: no modifica las pruebas de característica que el DM solicite, no te permite imitar automáticamente a una persona concreta, no cambia tu voz mediante magia ni crea documentos, ropa o materiales que no tengas. Tampoco reduce el tiempo necesario para conseguir los elementos que falten.</p>"
+          },
+          "requirements": "Pericia en Engaño.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "disfraz-rapido",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "intimidacion-rapida",
+      "nombre": "Intimidación rápida",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "itm",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "prerrequisitosDotes": [],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "coaccion-conversada-reducir-tiempo",
+        "prueba": "Carisma (Intimidación)",
+        "tiempoNormal": "1 minuto de conversación",
+        "tiempoReducido": "1 asalto de conversación",
+        "requisito": "debe existir conversación comprensible con el objetivo",
+        "limites": [
+          "no se puede usar en combate",
+          "no funciona sin conversar con el objetivo",
+          "no impone la condición Asustado",
+          "no obliga a obedecer ni cambia automáticamente la actitud del objetivo"
+        ]
+      },
+      "requisitosTexto": "Competencia en Intimidación.",
+      "descripcion": "<p>Sabes ejercer presión mediante insinuaciones y amenazas veladas sin prolongar innecesariamente la conversación. Cuando el DM solicite una prueba de Carisma (Intimidación) para coaccionar a una criatura, puedes completar la conversación necesaria en un asalto en lugar de 1 minuto.</p><p>Debes hablar con la criatura o comunicarte con ella de un modo que entienda. Esta dote no permite coaccionar durante un combate ni sin conversar con el objetivo. No impone la condición Asustado, no obliga a obedecer y no cambia la reacción que el DM determine según las motivaciones, los riesgos y los intereses de la criatura.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000113",
+        "name": "Intimidación rápida",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Sabes ejercer presión mediante insinuaciones y amenazas veladas sin prolongar innecesariamente la conversación. Cuando el DM solicite una prueba de Carisma (Intimidación) para coaccionar a una criatura, puedes completar la conversación necesaria en un asalto en lugar de 1 minuto.</p><p>Debes hablar con la criatura o comunicarte con ella de un modo que entienda. Esta dote no permite coaccionar durante un combate ni sin conversar con el objetivo. No impone la condición Asustado, no obliga a obedecer y no cambia la reacción que el DM determine según las motivaciones, los riesgos y los intereses de la criatura.</p>"
+          },
+          "requirements": "Competencia en Intimidación.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "intimidacion-rapida",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "conocedor-sociedades-secretas",
+      "nombre": "Conocedor de sociedades secretas",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "arc",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "prerrequisitosDotes": [],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "infiltracion-sociedades-secretas",
+        "habilidad": "Inteligencia (Arcanos)",
+        "sustituciones": [
+          {
+            "contexto": "reunir información sobre cultos, logias y sociedades secretas",
+            "reemplaza": "Carisma (Persuasión)"
+          },
+          {
+            "contexto": "hacerse pasar por miembro cuando el engaño depende de signos, rituales o terminología",
+            "reemplaza": "Carisma (Engaño)"
+          }
+        ],
+        "reconocimiento": {
+          "propioGrupo": "reconoce automáticamente a miembros conocidos que no oculten deliberadamente su afiliación",
+          "miembros": "reconocen la pertenencia y posición del personaje salvo que este las oculte"
+        },
+        "limites": [
+          "no concede membresía ni permite inventar que se pertenece a una organización",
+          "no concede acceso, credenciales, secretos ni una identidad convincente automática",
+          "la sustitución de Engaño solo se aplica cuando la impostura depende de signos, rituales o terminología",
+          "no sustituye mentiras o actuaciones ajenas a esos conocimientos"
+        ]
+      },
+      "requisitosTexto": "Competencia en Arcanos.",
+      "descripcion": "<p>Estudias las señales, los símbolos y las claves que utilizan cultos clandestinos, logias y otras sociedades secretas para reconocerse. Cuando reúnes información sobre una de esas organizaciones, puedes usar Inteligencia (Arcanos) en lugar de Carisma (Persuasión). Cuando intentas hacerte pasar por miembro y la situación depende de reconocer sus signos, rituales o terminología, puedes usar Inteligencia (Arcanos) en lugar de Carisma (Engaño).</p><p>Si perteneces realmente a una organización de ese tipo, reconoces automáticamente a sus miembros conocidos salvo que oculten deliberadamente su afiliación; ellos reconocen tu pertenencia y posición salvo que tú las ocultes. El DM determina qué organizaciones existen, qué señales conocen sus miembros y si tu pertenencia es válida. Esta dote no te concede membresía, acceso, credenciales, secretos ni una identidad convincente por sí sola, y no sustituye las pruebas de Engaño necesarias para sostener mentiras que excedan esos conocimientos.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000114",
+        "name": "Conocedor de sociedades secretas",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Estudias las señales, los símbolos y las claves que utilizan cultos clandestinos, logias y otras sociedades secretas para reconocerse. Cuando reúnes información sobre una de esas organizaciones, puedes usar Inteligencia (Arcanos) en lugar de Carisma (Persuasión). Cuando intentas hacerte pasar por miembro y la situación depende de reconocer sus signos, rituales o terminología, puedes usar Inteligencia (Arcanos) en lugar de Carisma (Engaño).</p><p>Si perteneces realmente a una organización de ese tipo, reconoces automáticamente a sus miembros conocidos salvo que oculten deliberadamente su afiliación; ellos reconocen tu pertenencia y posición salvo que tú las ocultes. El DM determina qué organizaciones existen, qué señales conocen sus miembros y si tu pertenencia es válida. Esta dote no te concede membresía, acceso, credenciales, secretos ni una identidad convincente por sí sola, y no sustituye las pruebas de Engaño necesarias para sostener mentiras que excedan esos conocimientos.</p>"
+          },
+          "requirements": "Competencia en Arcanos.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "conocedor-sociedades-secretas",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "especialidad-artesana",
+      "nombre": "Especialidad artesana",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "herramientasAlternativas": [
+          [
+            {
+              "tool": "alchemist",
+              "rango": 1
+            },
+            {
+              "tool": "brewer",
+              "rango": 1
+            },
+            {
+              "tool": "calligrapher",
+              "rango": 1
+            },
+            {
+              "tool": "carpenter",
+              "rango": 1
+            },
+            {
+              "tool": "cartographer",
+              "rango": 1
+            },
+            {
+              "tool": "cobbler",
+              "rango": 1
+            },
+            {
+              "tool": "cook",
+              "rango": 1
+            },
+            {
+              "tool": "glassblower",
+              "rango": 1
+            },
+            {
+              "tool": "jeweler",
+              "rango": 1
+            },
+            {
+              "tool": "leatherworker",
+              "rango": 1
+            },
+            {
+              "tool": "mason",
+              "rango": 1
+            },
+            {
+              "tool": "painter",
+              "rango": 1
+            },
+            {
+              "tool": "potter",
+              "rango": 1
+            },
+            {
+              "tool": "smith",
+              "rango": 1
+            },
+            {
+              "tool": "tinker",
+              "rango": 1
+            },
+            {
+              "tool": "weaver",
+              "rango": 1
+            },
+            {
+              "tool": "woodcarver",
+              "rango": 1
+            }
+          ]
+        ],
+        "pericias": [],
+        "car": {},
+        "otros": []
+      },
+      "prerrequisitosDotes": [],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "especialidad-artesana-fabricacion",
+        "herramienta": "una herramienta de artesano en la que ya tengas competencia",
+        "especialidad": "una categoría concreta de objetos no mágicos que esa herramienta pueda fabricar",
+        "bonificador": 2,
+        "prueba": "prueba de característica solicitada por el DM que utilice la herramienta elegida para fabricar un objeto de la especialidad",
+        "limites": [
+          "se elige una sola herramienta competente y una especialidad concreta al adquirir la dote",
+          "no concede competencia con herramientas",
+          "no crea una prueba si las reglas de fabricación no la requieren",
+          "no reduce tiempo, coste, materias primas ni requisitos de fabricación",
+          "no se aplica a reparaciones, tasación o identificación de objetos",
+          "no se aplica a la fabricación de objetos mágicos"
+        ]
+      },
+      "requisitosTexto": "Competencia con al menos una herramienta de artesano.",
+      "descripcion": "<p>Has centrado tu oficio en una especialidad concreta. Al obtener esta dote, elige una herramienta de artesano con la que ya tengas competencia y define con el DM una especialidad de objetos que puedas fabricar con ella, como herrería, joyería, carpintería, encuadernación, alfarería, trabajo del cuero, vidrio, tejido, costura o cantería.</p><p>Cuando realices una prueba de característica solicitada por el DM que utilice esa herramienta expresamente para fabricar un objeto no mágico de tu especialidad, suma +2 al resultado.</p><p>Elige una sola combinación de herramienta y especialidad; anótala en tu dote. Esta opción no concede competencia con herramientas, no crea una prueba cuando las reglas de fabricación no la requieren, ni reduce el tiempo, el coste, las materias primas o los demás requisitos. No se aplica a reparar, tasar o identificar objetos ni a fabricar objetos mágicos.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000115",
+        "name": "Especialidad artesana",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has centrado tu oficio en una especialidad concreta. Al obtener esta dote, elige una herramienta de artesano con la que ya tengas competencia y define con el DM una especialidad de objetos que puedas fabricar con ella, como herrería, joyería, carpintería, encuadernación, alfarería, trabajo del cuero, vidrio, tejido, costura o cantería.</p><p>Cuando realices una prueba de característica solicitada por el DM que utilice esa herramienta expresamente para fabricar un objeto no mágico de tu especialidad, suma +2 al resultado.</p><p>Elige una sola combinación de herramienta y especialidad; anótala en tu dote. Esta opción no concede competencia con herramientas, no crea una prueba cuando las reglas de fabricación no la requieren, ni reduce el tiempo, el coste, las materias primas o los demás requisitos. No se aplica a reparar, tasar o identificar objetos ni a fabricar objetos mágicos.</p>"
+          },
+          "requirements": "Competencia con al menos una herramienta de artesano.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "especialidad-artesana",
               "version": 1
             }
           }

@@ -9,6 +9,7 @@ const catalog = JSON.parse(fs.readFileSync(source, "utf8"));
 const errors = [];
 const allowedCategories = new Set(["class", "ancestry", "skill", "general"]);
 const allowedActions = new Set(["passive", "action", "bonusAction", "reaction"]);
+const allowedTools = new Set(["thief", "alchemist", "brewer", "calligrapher", "carpenter", "cartographer", "cobbler", "cook", "glassblower", "jeweler", "leatherworker", "mason", "painter", "potter", "smith", "tinker", "weaver", "woodcarver"]);
 const ids = new Set();
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const forbidden = [
@@ -53,6 +54,20 @@ for (const feat of catalog.dotes ?? []) {
       errors.push(label + ": habilidad D&D desconocida: " + skill.skill);
     }
     if (![1,2].includes(skill.rango)) errors.push(label + ": el requisito de habilidad debe usar competencia o pericia D&D.");
+  }
+  for (const tool of feat.req?.herramientas ?? []) {
+    if (!allowedTools.has(tool?.tool)) errors.push(label + ": herramienta D&D desconocida: " + String(tool?.tool ?? ""));
+    if (![1,2].includes(tool?.rango)) errors.push(label + ": el requisito de herramienta debe usar competencia o pericia D&D.");
+  }
+  for (const group of feat.req?.herramientasAlternativas ?? []) {
+    if (!Array.isArray(group) || group.length === 0) {
+      errors.push(label + ": las alternativas de herramientas deben ser una lista no vacía.");
+      continue;
+    }
+    for (const tool of group) {
+      if (!allowedTools.has(tool?.tool)) errors.push(label + ": herramienta D&D desconocida en alternativas: " + String(tool?.tool ?? ""));
+      if (![1,2].includes(tool?.rango)) errors.push(label + ": el requisito alternativo de herramienta debe usar competencia o pericia D&D.");
+    }
   }
   for (const objeto of feat.req?.objetos ?? []) {
     if (!slug.test(objeto?.id ?? "") || !Number.isInteger(objeto?.cargas ?? 1) || (objeto?.cargas ?? 1) < 1 || !objeto?.etiqueta) {

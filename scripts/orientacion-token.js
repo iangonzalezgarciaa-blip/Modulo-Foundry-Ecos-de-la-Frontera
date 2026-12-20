@@ -286,30 +286,26 @@ function posicionarMarcaOrientacion(token, grafico) {
  * Foundry reemplaza el placeable después de actualizar el TokenDocument.
  */
 export function sincronizarPosicionesMarcasOrientacion() {
-  const placeables = canvas?.tokens?.placeables ?? [];
-  const porUuid = new Map();
-  for (const token of placeables) {
-    const uuid = getDoc(token)?.uuid;
-    if (uuid && token && !token.destroyed) porUuid.set(uuid, token);
-  }
+  // Cada Graphics conserva el Placeable vigente. No hace falta recorrer todos los
+  // tokens del canvas ni reconstruir un Map en cada frame del ticker.
   for (const [uuid, grafico] of MARCAS_ORIENTACION) {
     if (!grafico || grafico.destroyed) {
       MARCAS_ORIENTACION.delete(uuid);
       continue;
     }
-    const token = porUuid.get(uuid);
-    if (!token || token.visible === false) {
+    const token = grafico._ecosTokenPlaceable;
+    if (!token || token.destroyed || getDoc(token)?.uuid !== uuid || token.visible === false) {
       grafico.visible = false;
       continue;
     }
-    token.ecosOrientacion = grafico;
-    grafico._ecosTokenPlaceable = token;
     posicionarMarcaOrientacion(token, grafico);
     grafico.visible = true;
   }
 }
 
 function instalarSincronizadorMarcasOrientacion() {
+  // No mantener un ticker activo cuando la escena no tiene marcas.
+  if (!MARCAS_ORIENTACION.size) return;
   const ticker = canvas?.app?.ticker;
   if (!ticker?.add) return;
   if (TICKER_MARCAS_ORIENTACION === ticker) return;
@@ -331,6 +327,7 @@ function destruirGraficoOrientacion(grafico) {
 
 /** Limpia también marcas huérfanas de versiones anteriores que ya no tienen Token asociado. */
 export function limpiarMarcasOrientacion() {
+  retirarSincronizadorMarcasOrientacion();
   const parent = capaMarcasOrientacion();
   const graficos = new Set([
     ...MARCAS_ORIENTACION.values(),
@@ -357,6 +354,7 @@ function quitarDibujo(token) {
   for (const grafico of graficos) destruirGraficoOrientacion(grafico);
   if (uuid) MARCAS_ORIENTACION.delete(uuid);
   if (token) token.ecosOrientacion = null;
+  if (!MARCAS_ORIENTACION.size) retirarSincronizadorMarcasOrientacion();
 }
 
 /** Dibuja los sectores perimetrales y conserva un único Graphics por Token UUID. */
@@ -398,6 +396,7 @@ export function dibujarMarcaOrientacion(token) {
     g._ecosTokenPlaceable = token;
     token.ecosOrientacion = g;
     MARCAS_ORIENTACION.set(uuid, g);
+    if (!TICKER_MARCAS_ORIENTACION) instalarSincronizadorMarcasOrientacion();
 
     // ControlsLayer usa coordenadas globales del canvas; la geometría es local al token.
     posicionarMarcaOrientacion(token, g);
@@ -408,7 +407,7 @@ export function dibujarMarcaOrientacion(token) {
     const orientacion = rotacionOrientacion(doc);
     const geometria = [w, h, orientacion, hex ? 1 : 0].join(":");
 
-    // La posición se sincroniza cada frame; los arcos solo se reconstruyen si cambia la geometría.
+    // La posición se sincroniza durante el movimiento; los arcos solo se reconstruyen si cambia la geometría.
     if (g._ecosGeometria !== geometria) {
       const half = (hex ? 30 : 67.5) * Math.PI / 180;
       const front = (90 + orientacion) * Math.PI / 180;
@@ -923,8 +922,8 @@ function registrarAjustes() {
       onChange: enabled => {
         if (!enabled) limpiarMarcasOrientacion();
         else {
-          instalarSincronizadorMarcasOrientacion();
           (canvas?.tokens?.placeables ?? []).forEach(dibujarMarcaOrientacion);
+          instalarSincronizadorMarcasOrientacion();
         }
       } }],
     ["penalizacionFlanco", { name: "Penalización desde el flanco", hint: "Puntos que pierde la CA frente a ataques desde el flanco. Predeterminado: 2.", scope: "world", config: true, type: Number, default: 2 }],
@@ -963,8 +962,8 @@ function instalar() {
     // Retira Graphics antiguos/huérfanos antes de reconstruir una marca por token.
     limpiarMarcasOrientacion();
     instalarControlRuedaMirada();
-    instalarSincronizadorMarcasOrientacion();
     (canvas?.tokens?.placeables ?? []).forEach(dibujarMarcaOrientacion);
+    instalarSincronizadorMarcasOrientacion();
     if (game.settings.get(MOD, "orientacionCombate") !== false) aplicarBloqueoRotacion(true).catch(() => null);
   });
 

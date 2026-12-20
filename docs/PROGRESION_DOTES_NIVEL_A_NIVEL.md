@@ -1,0 +1,193 @@
+# Progresión de dotes nivel a nivel
+
+## Regla de selección
+
+Ecos conserva sus catorce hitos adicionales: niveles **2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15, 17, 18 y 20**. Cada hito abre una única elección universal. El jugador puede escoger cualquier dote disponible de D&D 5e, de Ecos o de una conversión PF2e aprobada, siempre que cumpla el nivel mínimo y todos los prerrequisitos.
+
+El nivel del hito define el **nivel máximo de la dote que se puede elegir**: en el hito 2 entran opciones de nivel 1 y 2; en el hito 5, las de nivel 1 a 5, y así sucesivamente. Una dote de nivel bajo que no se elija sigue disponible en los hitos siguientes. Elegir una opción de nivel bajo tampoco impide escoger más adelante una de nivel alto.
+
+La familia (Origen, General, Clase/combate, Habilidad o Especie/linaje) es un filtro del selector, nunca un límite del hito. El hueco de Linaje de nivel 1 sigue independiente.
+
+## Escalones de disponibilidad
+
+| Hito de personaje | Dotes disponibles | Ejemplos de la mezcla |
+|---:|---|---|
+| **2** | Dotes de nivel 1–2 | D&D 2024 de Origen y talentos Ecos como **Desvío instintivo**, **Discurso cifrado**, **Voz serena**, **Ojo del embustero**, **Rastros del entorno** y **Adiestramiento de campo**, **Lengua de señas** (requiere competencia en Perspicacia y un idioma conocido). |
+| **3** | Dotes de nivel 1–3 | Todo lo anterior y cualquier dote oficial de nivel 3 disponible en los compendios instalados. |
+| **5** | Dotes de nivel 1–5 | Dotes oficiales 2014 y Generales 2024; talentos Ecos como **Entrenamiento fonético**, **Saliente rápido**, **Radiestesia de campo**, **Bloqueo reactivo**, **Examen forense** y **Paso de incógnito**. |
+| **6** | Dotes de nivel 1–6 | Se añaden las opciones de nivel 6 presentes en las fuentes instaladas. |
+| **7** | Dotes de nivel 1–7 | Se añaden las opciones de nivel 7 presentes en las fuentes instaladas. |
+| **9** | Dotes de nivel 1–9 | **Paladar experto**, **Escalada magistral** (esta última requiere Escalada fluida y Pericia en Atletismo) y **Desactivación cautelosa** (Destreza 15 y Pericia en Juego de Manos), junto con las opciones oficiales del mismo tramo. |
+| **10** | Dotes de nivel 1–10 | Se añaden las opciones de nivel 10 presentes en las fuentes instaladas. |
+| **11** | Dotes de nivel 1–11 | Se añaden las opciones de nivel 11 presentes en las fuentes instaladas. |
+| **13** | Dotes de nivel 1–13 | **Vanguardia alerta** requiere Vigía meticuloso, Pericia en Percepción y Sabiduría 15; **Un hogar en cada puerto** requiere Carisma 16 y permite conseguir alojamiento y comidas por una noche. |
+| **14** | Dotes de nivel 1–14 | Se añaden las opciones de nivel 14 presentes en las fuentes instaladas. |
+| **15** | Dotes de nivel 1–15 | Se añaden las opciones de nivel 15 presentes en las fuentes instaladas. |
+| **17** | Dotes de nivel 1–17 | **Lengua franca** (Inteligencia 15, Pericia en Historia y cinco idiomas), **Guía del horizonte** (Pericia en Supervivencia y Cartógrafo de rutas) y **Guía divina** (Sabiduría 15 y Pericia en Religión). |
+| **18** | Dotes de nivel 1–18 | Se añaden las opciones de nivel 18 presentes en las fuentes instaladas. |
+| **20** | Dotes de nivel 1–20 | Dones Épicos de D&D 2024 y demás opciones hasta nivel 20 que cumplan sus requisitos. |
+
+El selector no inventa opciones para un escalón si los compendios no las contienen: muestra todas las opciones reales disponibles hasta el nivel del hito. Las dotes oficiales se leen de los compendios que estén instalados; si el mundo no tiene una fuente, esa opción no puede aparecer.
+
+## Mezcla PF2e → D&D integrada
+
+Las conversiones se redactan como reglas D&D 5e nuevas. No conservan acciones de tres tiempos, grados de éxito, MAP, bonificadores tipados, CD de clase ni escalados propios de PF2e.
+
+### Etapa 25 · escalones 1, 2 y 4
+
+| Opción D&D de Ecos | Fuente PF2e usada como inspiración | Nivel D&D | Identidad |
+|---|---|---:|---|
+| **Discurso cifrado** | Secret Speech | 1 | Enseña un código breve para conversar sin revelar el contenido a observadores. Se puede escoger más de una vez para códigos distintos. |
+| **Adiestramiento de campo** | Train Animal | 2 | Entrena una conducta sencilla a una bestia no mágica durante siete días; no crea un compañero ni controla criaturas. |
+| **Saliente rápido** | Rapid Mantel | 4 | Aprovecha un salto o trepa para subir a un borde alcanzable gastando movimiento adicional. |
+| **Radiestesia de campo** | Folk Dowsing | 4 | Usa varilla o péndulo para señalar la dirección aproximada de una fuente natural de fluidos. |
+| **Bloqueo reactivo** | Shield Block | 4 | Usa una Reacción y usos diarios limitados para reducir daño físico mientras empuña un escudo competente. |
+
+### Etapa 26 · escalones 8, 12 y 16
+
+| Opción D&D de Ecos | Fuente PF2e usada como inspiración | Nivel D&D | Identidad |
+|---|---|---:|---|
+| **Paladar experto** | Supertaster | 8 | Prueba una muestra y puede detectar veneno no mágico o contaminación perceptible antes de ingerirla. |
+| **Escalada magistral** | Quick Climb | 8 | Mejora a velocidad caminando la velocidad de trepar de Escalada fluida; requiere la dote base y Pericia en Atletismo. |
+| **Vanguardia alerta** | Incredible Scout | 12 | Tras reconocer el terreno, prepara a un grupo para obtener +2 a iniciativa en el siguiente encuentro dentro de una hora. |
+| **Lengua franca** | Legendary Linguist | 16 | Permite transmitir conceptos básicos a criaturas con idioma mediante palabras simplificadas, gestos y referencias compartidas; exige cinco idiomas. |
+| **Guía del horizonte** | Legendary Guide | 16 | Lidera una jornada de viaje natural sin que el terreno difícil natural reduzca el ritmo del grupo; requiere Cartógrafo de rutas y Pericia en Supervivencia. |
+
+Las identidades fuente se ocultan del selector cuando ya existe su contraparte de Ecos. El compendio PF2e antiguo se conserva para compatibilidad con fichas previas, pero no se ofrece como una segunda elección con el mismo talento.
+
+### Etapa 27 · utilidad social y orientación narrativa
+
+| Opción D&D de Ecos | Fuente PF2e usada como inspiración | Nivel D&D | Identidad |
+|---|---|---:|---|
+| **Un hogar en cada puerto** | A Home in Every Port | 12 | Consigue alojamiento cómodo y comidas corrientes durante 24 horas para ti y aliados; una vez por asentamiento cada 7 días. |
+| **Guía divina** | Divine Guidance | 16 | Tras 10 minutos de estudio o meditación, una prueba de Religión puede obtener una pista del DM; una vez por Descanso Largo y sin revelar secretos inaccesibles. |
+
+Ambas opciones son deliberadamente narrativas: no crean seguidores, objetos, dinero ni efectos mágicos automáticos. La primera depende de que exista un residente dispuesto; la segunda entrega una orientación, no la solución del problema.
+
+### Etapa 28 · reproducción y transcripción de idiomas
+
+| Opción D&D de Ecos | Fuente PF2e usada como inspiración | Nivel D&D | Identidad |
+|---|---|---:|---|
+| **Entrenamiento fonético** | Phonetic Training | 4 | Reproduce palabras y frases breves de una lengua desconocida y permite escribir una transcripción fonética; no concede comprensión, traducción ni conversación. |
+
+La dote requiere Inteligencia 13 y competencia en Historia. Es una herramienta para conservar sonidos y facilitar su reproducción posterior, no un sustituto de las dotes Lengua franca, Lingüista ni de la magia de comprensión de idiomas.
+
+### Etapa 29 · comunicación visual y seguridad ante trampas
+
+| Opción D&D de Ecos | Fuente PF2e usada como inspiración | Nivel D&D | Identidad |
+|---|---|---:|---|
+| **Lengua de señas** | Sign Language | 1 | Permite mantener conversaciones visuales completas en los idiomas conocidos cuando ambas criaturas conocen la misma modalidad de señas; exige visibilidad y no funciona como código secreto. |
+| **Desactivación cautelosa** | Wary Disarmament | 8 | Si fallas al desactivar una trampa no mágica que se activa contra ti, puedes gastar tu Reacción para obtener un bono a la CA contra el ataque desencadenado o ventaja en la salvación correspondiente. |
+
+Lengua de señas complementa Código de señales: el código transmite unas pocas señales pactadas sin requerir una lengua compartida, mientras que la dote nueva permite conversaciones completas pero exige conocer la misma lengua de señas. Desactivación cautelosa no evita que una trampa se active; solo protege al personaje del primer efecto de su propio fallo.
+
+## Requisitos que verifica la hoja
+
+La validación utiliza los datos reales de la ficha D&D:
+
+- **Características:** los valores de Fuerza, Destreza, Constitución, Inteligencia, Sabiduría y Carisma.
+- **Competencia y Pericia:** rango 1 para competencia y rango 2 para Pericia.
+- **Rasgos de clase:** por ejemplo Estilo de combate, Lanzamiento de conjuros y Magia del pacto, solo si la hoja los contiene.
+- **Escudos:** la competencia se comprueba en las proficiencias de armadura de la hoja.
+- **Idiomas:** se cuentan los idiomas de la ficha (incluidos los personalizados), para Lengua franca.
+- **Dotes anteriores:** las cadenas se validan por identificador, no por coincidencia aproximada de nombre.
+- **Nivel:** la dote no aparece antes de su mínimo D&D.
+
+Los requisitos que no están estructurados o no pueden validarse de forma segura siguen señalados para el DM y no se convierten en requisitos cumplidos por defecto.
+
+## Equilibrio y propiedad del catálogo
+
+El catálogo tiene **103 dotes originales/adaptadas de Ecos** en la etapa 29. No significa que las 6.469 entradas del inventario PF2e estén convertidas: la importación es un inventario de trabajo, no una aprobación masiva. Las opciones nuevas se redactan y nivelan en D&D una a una, y las fichas de origen se suprimen del selector cuando existe una contraparte.
+
+Los compendios oficiales no se copian al repositorio. La mezcla final siempre depende del contenido que esté instalado en el mundo de Foundry. La progresión de catorce elecciones es una regla de campaña de Ecos, no una regla básica de D&D 5e.
+
+### Etapa 30 · supervivencia acuática
+
+| Opción D&D de Ecos | Fuente PF2e usada como inspiración | Nivel D&D | Identidad |
+|---|---|---:|---|
+| **Combate subacuático** | Underwater Marauder | 2 | Permite usar armas contundentes y cortantes cuerpo a cuerpo bajo el agua sin la desventaja específica del combate subacuático, si el personaje no tiene velocidad de nado. |
+| **Control de la respiración** | Breath Control | 4 | Multiplica por diez el tiempo durante el que el personaje puede contener la respiración y concede ventaja contra venenos inhalados y peligros no mágicos que dependan de respirar una sustancia. |
+
+Ambas dotes requieren competencia en Atletismo. Control de la respiración también exige Constitución 13. Combate subacuático no concede velocidad de nado, no mejora el movimiento ni elimina desventajas ajenas al agua. Control de la respiración no permite respirar sin aire ni protege contra sustancias que actúen por contacto o ingestión.
+
+El catálogo alcanza **105 dotes originales/adaptadas de Ecos** en la etapa 30. Estas dos opciones son reglas descritas para adjudicación; no añaden automatizaciones de combate ni cambian las reglas generales de movimiento o respiración.
+
+
+### Etapa 31 · control de incendios
+
+| Opción D&D de Ecos | Fuente PF2e usada como inspiración | Nivel D&D | Identidad |
+|---|---|---:|---|
+| **Sofocar llamas** | Stifle Flames | 1 | Añade +2 a las pruebas de característica que el DM solicite para extinguir o contener la propagación de un fuego no mágico. Requiere competencia en Naturaleza o Supervivencia. |
+
+La dote no extingue por sí sola un incendio, necesita medios apropiados y no afecta a llamas mágicas ni a tiradas de ataque, daño o salvación. Es una herramienta de adjudicación narrativa, no una acción de combate automatizada.
+
+El catálogo alcanza **106 dotes originales/adaptadas de Ecos** en la etapa 31.
+### Etapa 32 · equipo, engaño arcano y etiqueta nobiliaria
+
+| Dote D&D de Ecos | Inspiración revisada | Nivel D&D | Identidad |
+|---|---|---:|---|
+| **Auxiliar de armaduras** | Armor Assist | 1 | Con Atletismo competente, reduce a la mitad el tiempo normal para ponerse una armadura tras superar Fuerza (Atletismo) CD 12. Puede ayudar a una criatura voluntaria durante el proceso. |
+| **Charlatán arcano** | Charlatan | 1 | Al activar un objeto mágico que produce un conjuro, puede hacer que los observadores atribuyan el efecto a su propia actuación mediante Engaño contra Perspicacia pasiva. |
+| **Etiqueta cortesana** | Courtly Graces | 1 | Ventaja en Historia para reconocer heráldica, linajes, títulos y protocolo nobiliario; permite desenvolverse con etiqueta formal sin otorgar rango ni acceso. |
+
+Las tres dotes se integran como opciones de habilidad. Sus requisitos son competencias D&D comprobables (Atletismo, Engaño e Historia). Sus límites impiden que la ayuda con armaduras se convierta en una acción de combate, que Charlatán arcano conceda lanzamiento de conjuros o que Etiqueta cortesana otorgue autoridad o privilegios sociales automáticos.
+
+El catálogo alcanza **109 dotes originales/adaptadas de Ecos** en la etapa 32.
+### Etapa 33 · carterismo e infiltración mediante disfraces
+
+| Dote D&D de Ecos | Fuente PF2e revisada | Nivel D&D | Requisito principal |
+|---|---|---:|---|
+| **Carterista** | Pickpocket | 1 | Competencia en Juego de manos. |
+| **Sustracción sutil** | Subtle Theft | 4 | Destreza 13, Pericia en Juego de manos y Carterista. |
+| **Disfraz rápido** | Quick Disguise | 4 | Pericia en Engaño. |
+
+**Carterista** concede ventaja solo al sustraer un objeto pequeño, suelto y accesible de un objetivo que no advierte el intento. No permite quitar objetos empuñados, vestidos, cerrados o firmemente sujetos.
+
+**Sustracción sutil** utiliza la progresión de D&D: tras un robo exitoso, los testigos distintos de la víctima tienen desventaja en las pruebas para advertir el movimiento, o -5 a su Percepción pasiva. No elimina la posibilidad de que la víctima note la falta después.
+
+**Disfraz rápido** reduce a una décima parte el tiempo de preparar un disfraz no mágico mediante el kit correspondiente, con un mínimo de un minuto. No altera las pruebas de Engaño ni concede recursos o capacidades mágicas.
+
+El catálogo alcanza **112 dotes** en la etapa 33. Las tres entradas originales PF2e quedan marcadas para que el selector no ofrezca copias simultáneas.
+
+## Etapa 34 · coacción breve y sociedades secretas
+
+El catálogo alcanza **114 dotes originales y adaptadas D&D 5e**. Esta etapa incorpora dos opciones de habilidad investigadas y reescritas con los límites de D&D:
+
+### Intimidación rápida
+- **Inspiración revisada:** *Quick Coercion* (PF2e ID `ar2DUlvDK4LDcH9J`).
+- **Requisito:** competencia en Intimidación.
+- **Beneficio:** permite completar en un asalto de conversación, en lugar de un minuto, la conversación necesaria para una prueba de Carisma (Intimidación) destinada a coaccionar a una criatura.
+- **Límites:** exige conversar con un objetivo que pueda entender la amenaza; no funciona en combate, no impone la condición Asustado ni obliga al objetivo a obedecer. El DM conserva la decisión sobre la reacción y los riesgos que acepta la criatura.
+
+### Conocedor de sociedades secretas
+- **Inspiración revisada:** *Schooled in Secrets* (PF2e ID `lEgYzFHransLkSvI`).
+- **Requisito:** competencia en Arcanos.
+- **Beneficio:** permite usar Inteligencia (Arcanos) en lugar de Carisma (Persuasión) al reunir información sobre cultos clandestinos, logias y sociedades secretas; también permite sustituir Carisma (Engaño) al hacerse pasar por miembro cuando la impostura depende de reconocer sus signos, rituales o terminología.
+- **Reconocimiento:** quien pertenece realmente a una organización puede reconocer a sus miembros conocidos que no oculten su afiliación; estos reconocen su pertenencia y posición salvo que las oculte.
+- **Límites:** no concede membresía, invitaciones, credenciales, acceso, secretos ni identidades automáticas. La sustitución de Engaño no cubre mentiras o actuaciones ajenas al conocimiento de la organización.
+
+Ambas dotes usan requisitos estructurados, Items Foundry de tipo feat e identificadores únicos. Sus IDs fuente quedan marcados como convertidos para evitar que el selector ofrezca una segunda copia PF2e.
+
+La revisión de esta etapa también descarta la conversión inmediata de **Callejeo** porque sus tareas de rumores y búsqueda urbana ya están cubiertas por Confraternizador, Ojos de la ciudad e Indagación discreta. **Aprovechar contactos** y **Contactos rápidos** quedan pendientes hasta definir una red general de contactos distinta de Contactos del submundo, Etiqueta cortesana y Negociador sereno. La revisión individual del inventario PF2e continúa abierta.
+
+
+## Etapa 35 · especialización de oficio
+
+El catálogo alcanza **115 dotes originales y adaptadas D&D 5e**. Se incorpora **Especialidad artesana**, inspirada en *Specialty Crafting* (PF2e ID `QLeMH5mQgh28sa5o`).
+
+- **Nivel:** 1, dote de habilidad.
+- **Requisito:** competencia con al menos una herramienta de artesano.
+- **Elección:** al obtenerla, el personaje registra una herramienta de artesano en la que ya tenga competencia y una categoría concreta de objetos no mágicos que pueda fabricar con ella.
+- **Beneficio:** +2 a una prueba de característica solicitada por el DM que use esa herramienta expresamente para fabricar un objeto de la especialidad elegida.
+- **Límites:** no concede competencia, no crea tiradas donde las reglas de fabricación no las exijan, no reduce tiempo, coste ni materiales y no se aplica a reparaciones, tasación, identificación ni objetos mágicos.
+
+La regla se apoya en la competencia de herramientas de artesano que ya lee el selector. La hoja comprueba que el personaje tenga competencia en al menos una herramienta de artesano; el jugador y el DM registran la herramienta concreta y la especialidad elegida en la dote.
+
+### Conversiones deliberadamente aplazadas
+
+- **Reparación rápida** (*Quick Repair*, PF2e ID `ASy9AKEIRxPYUi5o`): no se importa la reducción de diez minutos a uno. D&D no ofrece una actividad universal de reparación con ese tiempo base; se conserva la reparación por los medios y reglas aplicables a cada objeto.
+- **Identificación rápida** (*Quick Identification*, PF2e ID `IlOQuCQIhjJpig3S`): no se reduce la identificación mágica a un minuto. D&D ofrece el conjuro *Identify* y la identificación de un objeto mágico durante un Descanso Corto; crear una vía genérica más rápida alteraría ese procedimiento.
+- **Evaluación del artesano** (*Crafter's Appraisal*, PF2e ID `voYr7ygVcWmlg1f4`): no se sustituye Arcanos, Religión, Naturaleza u Ocultismo por herramientas de artesano para identificar magia, porque D&D no usa una prueba de habilidad universal equivalente para revelar propiedades de objetos mágicos.
+- **Artesanía mágica** (*Magical Crafting*, PF2e ID `xWY5omyIcILNR7y1`) e **Inventor** (PF2e ID `XR95taODq1sq82Du`): se aplazan; fórmulas, requisitos y costes de creación mágica dependen de las reglas de objetos mágicos y de la decisión del DM. No se concede acceso adicional a fabricar objetos mágicos mediante una dote general.
+
+La especialización no duplica **Ojo crítico del comprador**: esta última inspecciona mercancía para hallar defectos que permitan negociar; Especialidad artesana mejora una prueba de fabricación de un tipo de objeto.

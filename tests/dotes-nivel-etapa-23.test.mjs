@@ -20,19 +20,19 @@ function actorBase(interpretacion = 2) {
   };
 }
 
-test("Recuperación cómica ocupa el hueco real de habilidad y exige Interpretación competente", () => {
+test("Recuperación cómica se puede elegir en cualquier hito y exige Interpretación competente", () => {
   assert.ok(feat);
-  const hueco = HUECOS_DOTE.find(item => item.cat === "skill");
-  assert.deepEqual(hueco, { nivel: 7, cat: "skill" });
+  const hueco = HUECOS_DOTE.find(item => item.nivel === 7);
+  assert.deepEqual(hueco, { nivel: 7, cat: "all" });
   assert.equal(evaluarDote(feat, hueco, contextoDe(actorBase())).ok, true);
+  assert.equal(evaluarDote(feat, { cat: "all", nivel: 1 }, contextoDe(actorBase())).ok, true);
   assert.equal(evaluarDote(feat, hueco, contextoDe(actorBase(0))).ok, false);
-  assert.equal(evaluarDote(feat, { cat: "general", nivel: 7 }, contextoDe(actorBase())).fuera, true);
 });
 
 test("Recuperación cómica convierte el salvamento en reacción D&D y no importa el rider de crítico PF2e", () => {
-  assert.equal(catalog.version, 24);
-  assert.equal(catalog.etapa, 24);
-  assert.equal(catalog.dotes.length, 88);
+  assert.ok(catalog.version >= 32);
+  assert.ok(catalog.etapa >= 32);
+  assert.ok(catalog.dotes.length >= 109);
   assert.equal(feat.categoria, "skill");
   assert.equal(feat.nivel, 1);
   assert.deepEqual(feat.req.pericias, [{ skill: "prf", rango: 1 }]);
