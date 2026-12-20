@@ -5948,10 +5948,7 @@
       "item": {
         "_id": "e03x000000000094",
         "name": "Paladar experto",
-        "type": {
-          "value": "feat",
-          "subtype": ""
-        },
+        "type": "feat",
         "img": "icons/consumables/potions/potion-bottle-corked-orange.webp",
         "system": {
           "description": {
@@ -5961,6 +5958,14 @@
         "requirements": "Sabiduría 15 y Pericia en Percepción.",
         "source": {
           "custom": "Ecos de la Frontera · dote original D&D 5e"
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "paladar-experto",
+              "version": 1
+            }
+          }
         }
       }
     },
@@ -6010,10 +6015,7 @@
       "item": {
         "_id": "e03x000000000095",
         "name": "Escalada magistral",
-        "type": {
-          "value": "feat",
-          "subtype": ""
-        },
+        "type": "feat",
         "img": "icons/environment/traps/ladder.webp",
         "system": {
           "description": {
@@ -6023,6 +6025,14 @@
         "requirements": "Fuerza 15, Pericia en Atletismo y Escalada fluida.",
         "source": {
           "custom": "Ecos de la Frontera · dote original D&D 5e"
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "escalada-magistral",
+              "version": 1
+            }
+          }
         }
       }
     },
@@ -6072,10 +6082,7 @@
       "item": {
         "_id": "e03x000000000096",
         "name": "Vanguardia alerta",
-        "type": {
-          "value": "feat",
-          "subtype": ""
-        },
+        "type": "feat",
         "img": "icons/svg/eye.svg",
         "system": {
           "description": {
@@ -6085,6 +6092,14 @@
         "requirements": "Sabiduría 15, Pericia en Percepción y Vigía meticuloso.",
         "source": {
           "custom": "Ecos de la Frontera · dote original D&D 5e"
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "vanguardia-alerta",
+              "version": 1
+            }
+          }
         }
       }
     },
@@ -6131,10 +6146,7 @@
       "item": {
         "_id": "e03x000000000097",
         "name": "Lengua franca",
-        "type": {
-          "value": "feat",
-          "subtype": ""
-        },
+        "type": "feat",
         "img": "icons/sundries/books/book-open-brown.webp",
         "system": {
           "description": {
@@ -6144,6 +6156,14 @@
         "requirements": "Inteligencia 15, Pericia en Historia y conocimiento de al menos cinco idiomas.",
         "source": {
           "custom": "Ecos de la Frontera · dote original D&D 5e"
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "lengua-franca",
+              "version": 1
+            }
+          }
         }
       }
     },
@@ -6192,10 +6212,7 @@
       "item": {
         "_id": "e03x000000000098",
         "name": "Guía del horizonte",
-        "type": {
-          "value": "feat",
-          "subtype": ""
-        },
+        "type": "feat",
         "img": "icons/svg/compass.svg",
         "system": {
           "description": {
@@ -6205,6 +6222,14 @@
         "requirements": "Sabiduría 15, Pericia en Supervivencia y Cartógrafo de rutas.",
         "source": {
           "custom": "Ecos de la Frontera · dote original D&D 5e"
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "guia-del-horizonte",
+              "version": 1
+            }
+          }
         }
       }
     }
