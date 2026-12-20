@@ -162,6 +162,14 @@ test("oculta la ficha PF2e cuando su conversión D&D ya existe en el catálogo d
   assert.equal(esFeatPF2eYaConvertido({ _id: "KxaYlC50zzHysJj8", name: "Titan Wrestler" }), true);
   assert.equal(esFeatPF2eYaConvertido({ _id: "dNH8OHEvx3vI9NBQ", name: "Nimble Dodge" }), true);
   assert.equal(esFeatPF2eYaConvertido({ _id: "KpFetnUqTiweypZk", name: "Group Impression" }), true);
+  assert.equal(esFeatPF2eYaConvertido({ _id: "wbjTkaKRygpaZS0r", name: "Secret Speech" }), true);
+  assert.equal(esFeatPF2eYaConvertido({ _id: "nowEaHgIyij7im8F", name: "Train Animal" }), true);
+  assert.equal(esFeatPF2eYaConvertido({ _id: "FJK7JTLSgugRIlvS", name: "Rapid Mantel" }), true);
+  assert.equal(esFeatPF2eYaConvertido({ _id: "FbGPETHJR9VKxf9i", name: "Folk Dowsing" }), true);
+  assert.equal(esFeatPF2eYaConvertido({ _id: "jM72TjJ965jocBV8", name: "Shield Block" }), true);
+  assert.equal(esFeatPF2eYaConvertido({ _id: "bh2jHyyYrkLMsIdX", name: "Prescient Planner" }), true);
+  assert.equal(esFeatPF2eYaConvertido({ _id: "qvLcZGsV0HP2O0CG", name: "Battle Planner" }), true);
+  assert.equal(esFeatPF2eYaConvertido({ _id: "S4emcZI9KsvCjSvF", name: "Comical Recovery" }), true);
   assert.equal(esFeatPF2eYaConvertido({ _id: "unknown", name: "Plant Empathy" }), true);
   assert.equal(esFeatPF2eYaConvertido({ _id: "unknown", name: "A feat not converted yet" }), false);
 });
