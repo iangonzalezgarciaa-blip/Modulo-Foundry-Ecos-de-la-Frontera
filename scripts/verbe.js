@@ -5917,7 +5917,11 @@ export function turnoVerbeHTML(actor) {
 export function gradoAtaque(wf) {
   const meta = wf?.item?.getFlag?.(MOD, F);
   if (meta?.id) return (Number(meta.g) || 0) + (Number(wf.item?.flags?.dnd5e?.scaling) || 0);
-  if (wf?.item?.type === "spell") return Number(wf.castData?.castLevel ?? wf.itemLevel ?? wf.item.system?.level) || 0;
+  if (wf?.item?.type === "spell") {
+    const base = Number(wf.item.system?.level) || 0;
+    const escalado = Number(wf.item.flags?.dnd5e?.scaling) || 0;
+    return Math.max(base, base + escalado, Number(wf.castData?.castLevel) || 0, Number(wf.itemLevel) || 0);
+  }
   const a = wf?.actor;
   const n = a?.type === "character" ? sistema.nivel(a) : (despierto(a) ? nivelDe(a) : sistema.vd(a));
   return Math.ceil(n / 2);
