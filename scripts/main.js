@@ -5038,7 +5038,7 @@ Hooks.on("getSceneControlButtons", controls => {
       api?.panelAcciones?.alternar?.();
     }
   };
-  if (game.user.isGM) tokens.tools.ecosSorpresa = {  if (game.user.isGM) tokens.tools.ecosSorpresa = {
+  if (game.user.isGM) tokens.tools.ecosSorpresa = {
     name: "ecosSorpresa",
     title: "Sorpresa: quien no lo vio venir tira iniciativa con desventaja, no reacciona (ni D&D, ni Verbe, ni choques) y lo atacan con ventaja hasta el final de su primer turno",
     icon: "fa-solid fa-eye-slash",
