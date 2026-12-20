@@ -193,6 +193,7 @@ test('el compañero se crea como NPC dnd5e, DM propietario y jugador con permiso
   assert.equal(data.system.attributes.ac.flat,15);
   assert.equal(data.flags['ecos-frontera'].pactoCompanero.invocadorUuid,'Actor.invocador');
   assert.equal(data.flags['ecos-frontera'].noXP,true);
+  assert.equal(data.prototypeToken.actorLink,true,'el token debe quedar enlazado al Actor PNJ');
   assert.equal(Object.keys(data.items).length,1);
   assert.equal(Object.keys(data.items[0].system.activities).length,1);
   assert.equal(data.items[0].system.activities['f0b3ca7a2e4d1c89'].activation.type,'action');
