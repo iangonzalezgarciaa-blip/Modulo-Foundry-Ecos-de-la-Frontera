@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ANIMALES_PACTO, TECNICAS_PACTO_ANIMAL } from '../tools/shinobi/pacto-animals.mjs';
 import { animalPorD100, validarTablaAnimales, puedeDespertarPactoAnimal } from '../scripts/pacto-animals-core.js';
+import { readCatalog } from '../tools/catalog.mjs';
+import { clasificarReaccionVerbe } from '../scripts/verbe-clash.js';
 
 test('el d100 asigna exactamente una especie en todos sus cien resultados',()=>{
   assert.deepEqual(validarTablaAnimales(ANIMALES_PACTO),[]);
@@ -37,4 +39,15 @@ test('el despertar es voluntario y exige talento Pacto 15 sin vínculo anterior'
   assert.equal(puedeDespertarPactoAnimal(15),true);
   assert.equal(puedeDespertarPactoAnimal(20),true);
   assert.equal(puedeDespertarPactoAnimal(20,{id:'sapo'}),false);
+});
+
+test('las reacciones de pacto animal reconocen protección de aliados y desplazamientos',()=>{
+  const D=readCatalog();
+  for(const id of ['pacto-arte-tortuga','pacto-arte-nutria']){
+    const tecnica=D.tecnicas.find(t=>t.id===id);
+    assert.ok(tecnica,`falta ${id} en el catálogo publicado`);
+    assert.equal(tecnica.item?.system?.activation?.type,'reaction',`${id} debe usar Reacción`);
+    const clasificacion=clasificarReaccionVerbe(tecnica);
+    assert.equal(clasificacion.aliado,true,`${id}: ${clasificacion.disparador}`);
+  }
 });
