@@ -5612,10 +5612,7 @@
       "item": {
         "_id": "e03x000000000089",
         "name": "Discurso cifrado",
-        "type": {
-          "value": "feat",
-          "subtype": ""
-        },
+        "type": "feat",
         "img": "icons/svg/eye.svg",
         "system": {
           "description": {
@@ -5625,6 +5622,14 @@
         "requirements": "Competencia en Engaño.",
         "source": {
           "custom": "Ecos de la Frontera · dote original D&D 5e"
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "discurso-cifrado",
+              "version": 1
+            }
+          }
         }
       },
       "repetible": true
@@ -5680,10 +5685,7 @@
       "item": {
         "_id": "e03x000000000090",
         "name": "Adiestramiento de campo",
-        "type": {
-          "value": "feat",
-          "subtype": ""
-        },
+        "type": "feat",
         "img": "icons/svg/pawprint.svg",
         "system": {
           "description": {
@@ -5693,6 +5695,14 @@
         "requirements": "Sabiduría 13 y competencia en Trato con animales.",
         "source": {
           "custom": "Ecos de la Frontera · dote original D&D 5e"
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "adiestramiento-de-campo",
+              "version": 1
+            }
+          }
         }
       }
     },
@@ -5742,10 +5752,7 @@
       "item": {
         "_id": "e03x000000000091",
         "name": "Saliente rápido",
-        "type": {
-          "value": "feat",
-          "subtype": ""
-        },
+        "type": "feat",
         "img": "icons/svg/up.svg",
         "system": {
           "description": {
@@ -5755,6 +5762,14 @@
         "requirements": "Fuerza 13 y Pericia en Atletismo.",
         "source": {
           "custom": "Ecos de la Frontera · dote original D&D 5e"
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "saliente-rapido",
+              "version": 1
+            }
+          }
         }
       }
     },
@@ -5806,10 +5821,7 @@
       "item": {
         "_id": "e03x000000000092",
         "name": "Radiestesia de campo",
-        "type": {
-          "value": "feat",
-          "subtype": ""
-        },
+        "type": "feat",
         "img": "icons/svg/compass.svg",
         "system": {
           "description": {
@@ -5819,6 +5831,14 @@
         "requirements": "Sabiduría 13 y competencia en Supervivencia.",
         "source": {
           "custom": "Ecos de la Frontera · dote original D&D 5e"
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "radiestesia-de-campo",
+              "version": 1
+            }
+          }
         }
       }
     },
@@ -5862,10 +5882,7 @@
       "item": {
         "_id": "e03x000000000093",
         "name": "Bloqueo reactivo",
-        "type": {
-          "value": "feat",
-          "subtype": ""
-        },
+        "type": "feat",
         "img": "icons/svg/shield.svg",
         "system": {
           "description": {
@@ -5875,6 +5892,14 @@
         "requirements": "Constitución 13 y competencia con escudos.",
         "source": {
           "custom": "Ecos de la Frontera · dote original D&D 5e"
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "bloqueo-reactivo",
+              "version": 1
+            }
+          }
         }
       }
     },
