@@ -62,11 +62,12 @@ test('Sustitución evalúa margen, 20 natural y coste según diferencia de grado
  assert.equal(base.ok,true);assert.equal(base.umbral,4);assert.equal(base.margen,4);assert.equal(base.costo,3);
  assert.equal(V._prueba.evaluarSustitucion(b,{total:15,ca:10,grado:3}).ok,false);
  const fuerte=V._prueba.evaluarSustitucion(b,{total:14,ca:10,grado:6});assert.equal(fuerte.costo,9);
- V.estado(b).dotes=['sustitucion-refleja'];
- const instintiva=V._prueba.evaluarSustitucion(b,{total:16,ca:10,grado:6});
- assert.equal(instintiva.ok,true);assert.equal(instintiva.umbral,6);assert.equal(instintiva.costo,10);
- V.estado(b).dotes=['sustitucion-refleja','sustitucion-amplia'];
- const perfeccionada=V._prueba.evaluarSustitucion(b,{total:18,ca:10,grado:3});
+ const avanzado=new MockActor(9,{valor:100});agregar(avanzado,'forma-sustitucion');
+ V.estado(avanzado).dotes=['sustitucion-refleja'];
+ const instintiva=V._prueba.evaluarSustitucion(avanzado,{total:16,ca:10,grado:6});
+ assert.equal(instintiva.ok,true);assert.equal(instintiva.umbral,6);assert.equal(instintiva.costo,6);
+ V.estado(avanzado).dotes=['sustitucion-refleja','sustitucion-amplia'];
+ const perfeccionada=V._prueba.evaluarSustitucion(avanzado,{total:18,ca:10,grado:3});
  assert.equal(perfeccionada.ok,true);assert.equal(perfeccionada.umbral,8);assert.equal(perfeccionada.recargoMargen,2);
  assert.equal(V._prueba.evaluarSustitucion(b,{total:30,ca:10,grado:3,natural20:true}).ok,false);
 });
