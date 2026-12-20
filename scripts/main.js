@@ -88,7 +88,8 @@ import { topeDGLugar, recuperacionDGLarga, presupuestoCorto, ajustarRecuperacion
 import { tipoCuracionVerbe, tratarHeridaConPulso } from "./verbe-medicina.js";
 import { infoTirada, opcionesModo, modoDeMensaje, modoActual, modoNormal, modosNuevos, objetivosMensaje, cambio, quitar, puenteRitmoViaje } from "./compat.js";
 import { sistema } from "./sistema/index.js";
-import { etiquetasGenericas, esGenerico, planNombres } from "./nombres-tokens.js";
+import { etiquetasGenericas, esGenerico, planNombres, VERSION_REPARACION_NOMBRES, debeRepararNombresGenericos } from "./nombres-tokens.js";
+import { afectaPaginaEstadoActor, afectaPaginaEstadoEfecto, afectaProcesarActualizacion } from "./estado-rendimiento.js";
 import { sostenDeSangre } from "./sangre-sosten.js";
 import { instalarPreguntaDadoVidaSoul, ponerToggleDadoVidaSoul, ponerBotonRerollDadoVida, registrarMonedaAntigua, debePreguntarTiradaD20, debePreguntarSalvacionMuerte } from "./soul-hit-die.js";
 
@@ -4811,6 +4812,7 @@ function registrarAjustes() {
     scope: "world", config: true, type: Boolean, default: true
   });
   game.settings.register(MOD, "migracion", { scope: "world", config: false, type: String, default: "" });
+  game.settings.register(MOD, "reparacionNombresGenericos", { scope: "world", config: false, type: String, default: "" });
   game.settings.register(MOD, "contenido", { scope: "world", config: false, type: String, default: "" });
   // Configuración de otros módulos: qué receta (y versión) ya se aplicó, en el mundo y en cada cliente.
   game.settings.register(MOD, "modulosConfigurados", { scope: "world", config: false, type: Object, default: {} });
@@ -5181,16 +5183,20 @@ Hooks.on("preUpdateActor", (actor, changes, options) => {
 
 Hooks.on("updateActor", (actor, changes, options) => {
   if (!soyGM() || !esPJ(actor)) return;
-  actualizarEstado();
+  if (afectaPaginaEstadoActor(changes, MOD)) actualizarEstado();
   if (foundry.utils.hasProperty(changes, `flags.${MOD}.oficio`)) sincronizarDescuentosLuego();
-  procesarActualizacion(actor, changes, options).catch(err => console.error(`${MOD} |`, err));
+  if (afectaProcesarActualizacion(changes, options)) {
+    procesarActualizacion(actor, changes, options).catch(err => console.error(`${MOD} |`, err));
+  } else {
+    revisarCaracteristicas(actor).catch(err => console.error(`${MOD} | características`, err));
+  }
 });
 
 for (const h of ["createActiveEffect", "updateActiveEffect", "deleteActiveEffect"]) {
   Hooks.on(h, effect => {
     const actor = effect.parent;
     if (!soyGM() || !(actor instanceof Actor) || !esPJ(actor)) return;
-    actualizarEstado();
+    if (afectaPaginaEstadoEfecto(effect, MOD)) actualizarEstado();
     if ((h === "deleteActiveEffect") && effect.statuses.has("dead") && actor.getFlag(MOD, "muerto")) {
       setTimeout(() => { if (!actor.statuses.has("dead")) actor.unsetFlag(MOD, "muerto"); }, 100);
       return;
@@ -5808,7 +5814,12 @@ async function arreglarNombresGenericos() {
 Hooks.once("ready", async () => {
   if (!game.user?.isGM || (game.users?.activeGM && !game.users.activeGM.isSelf)) return;
   try {
+    const versionGuardada = game.settings.get(MOD, "reparacionNombresGenericos");
+    if (!debeRepararNombresGenericos(versionGuardada)) return;
     const r = await arreglarNombresGenericos();
+    // Solo marcamos la reparación como completada si terminaron todos los cambios.
+    // Si falla la actualización de una escena, el siguiente inicio puede reintentarla.
+    await game.settings.set(MOD, "reparacionNombresGenericos", VERSION_REPARACION_NOMBRES);
     if (r.prototipos || r.tokens) {
       console.log(`${MOD} | nombres genéricos arreglados`, r);
       ChatMessage.create({ whisper: [game.user.id], speaker: { alias: "Ecos" }, content: `<p><b>Nombres de token:</b> ${r.tokens} token(s) y ${r.prototipos} ficha(s) se llamaban «Non-Player Character» o «Player Character»; ahora muestran el nombre público de su ficha. Los nombres que pusiste a mano no se tocaron.</p>` });

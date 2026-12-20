@@ -10,6 +10,7 @@
  */
 
 import { VERSION_PROGRESION, NIVEL_GRADO, limiteEscalado, accesoObtencion, permisoCuota, cuotasPoder, pisoCosto, limiteDadosExtra, requisitoDote, validarConcentraciones, accionesVerbePorTurno, permisoTurno, gradoReplicas, permiteDosOceanos } from "./verbe-progression.js";
+import { actoresVerbeAlInicio } from "./verbe-arranque.js";
 import { abrirReliquias } from "./relics.js";
 import { actoresPresentes } from './mesa-actores.js';
 import { prepararRecibo, registrarPaso } from "./mesa-resolucion.js";
@@ -60,6 +61,7 @@ import { configurarAtaque, configurarSalvacion, despuesAtaque, normalizarHielo,
 import { pasoInicial, progresoHTML, estadoUsoHTML, tarjetaHTML, avisosJugadorHTML, ROLES_RAMA } from "./verbe-ui.js";
 import { FAMILIAS, esFamilia, familiaDeSangre, marcarFamilias, familiaDeTecnica, aPiesTexto, textosAPies, piesAMetros, planEstudio, practicar, naturalezaPorDado,
   reservaPorCon, recuperacionLargaCon, golpeDeTexto, dadosGolpe, armaSirve, diasParaLlenar, gastoVerbe, economiaVerbe, TIEMPOS_EXPLICADOS, agregarReaccionesRango01, auditarTecnicasGrado01 } from "./verbe-327.js";
+import { urlDatosVerbe } from "./verbe-cache.js";
 
 const MOD = "ecos-frontera";
 const F = "verbe";
@@ -182,7 +184,10 @@ async function descifrar(texto) {
 }
 
 async function cargarDatos() {
-  const r = await fetch(`${RUTA}/data/verbe.txt?v=${Date.now()}`, { cache: "no-store" });
+  // El catálogo solo cambia al publicar una versión nueva del módulo. Una URL versionada
+  // permite reutilizar la respuesta HTTP cacheada sin confundirla con la de otra versión.
+  const version = game.modules.get(MOD)?.version ?? "0";
+  const r = await fetch(urlDatosVerbe({ ruta: RUTA, version }));
   return r.ok ? descifrar(await r.text()) : null;
 }
 /** 3.27: familias por nacimiento y todo en pies, antes de guardar la base del catálogo. */
@@ -483,12 +488,20 @@ async function golpeCanalizando(actor, dano) {
 /** Rearma las técnicas de todas las fichas despiertas (también tokens no vinculados) si cambió su ficha base. */
 export async function rearmarMundo() {
   if (!soyGM()) return 0;
-  const actores = [...(game.actors ?? [])];
-  for (const sc of game.scenes ?? []) for (const t of sc.tokens ?? []) if (!t.actorLink && t.actor) actores.push(t.actor);
+  // Una sola pasada cubre las fichas del mundo y los actores sintéticos no vinculados.
+  // Las fichas persistentes también aseguran rasgos; los sintéticos solo refrescan técnicas.
+  const actores = actoresVerbeAlInicio(game.actors ?? [], game.scenes ?? []);
   let n = 0;
-  for (const a of actores) {
-    if (!despierto(a) || !itemsTecnica(a).length) continue;
-    try { await refrescar(a); n++; } catch (err) { console.warn(`${MOD} | rearmar ${a.name}`, err); }
+  for (const { actor, esMundo } of actores) {
+    if (!despierto(actor)) continue;
+    try {
+      if (esMundo) await asegurarRasgos(actor);
+      const tieneTecnicas = itemsTecnica(actor).length > 0;
+      if (esMundo || tieneTecnicas) await refrescar(actor);
+      if (tieneTecnicas) n++;
+    } catch (err) {
+      console.warn(`${MOD} | rearmar ${actor.name}`, err);
+    }
   }
   return n;
 }
@@ -7021,7 +7034,7 @@ Hooks.once("ready", async () => {
     aplicarEdicionesMundo();
     instalarRepeticionCuerpoDespiertoIII();
     if (soyGM()) setTimeout(() => revisarSangres().catch(err => console.warn(`${MOD} | sangre`, err)), 3000);
-    if (soyGM()) setTimeout(() => rearmarMundo().catch(err => console.warn(`${MOD} | rearmar`, err)), 5000);
+
     // 3.65: aviso único al DM: el Control del Verbe pasa a Inteligencia; las fichas que ya lo tiraban con Sabiduría se respetan.
     if (soyGM() && !ajuste("aviso365", false)) setTimeout(async () => {
       const con = (game.actors ?? []).filter(x => despierto(x) && x.system?.skills?.cvb?.ability === "wis" && !tieneDote(x, "control-instinto")).map(x => escH(x.name));
@@ -7050,12 +7063,8 @@ Hooks.once("ready", async () => {
   if (soyGM()) asegurarNotaPanteon(D).catch(err=>console.error(`${MOD} | panteón DM`,err));
   if (soyGM()) asegurarDiarioFamilias().catch(err => console.error(`${MOD} | familias`, err));
   asegurarGuia().catch(err => console.error(`${MOD} | capa V: guía`, err));
-  // Las hojas que ya despertaron reciben los rasgos que les falten (los dones de nacimiento, por ejemplo).
-  if (soyGM()) {
-    (async () => {
-      for (const a of game.actors) if (despierto(a)) { await asegurarRasgos(a); await refrescar(a); }
-    })().catch(err => console.error(`${MOD} | capa V: rasgos`, err));
-  }
+  // Una sola pasada unifica la reparación de rasgos y el refresco de técnicas/reliquias.
+  if (soyGM()) rearmarMundo().catch(err => console.error(`${MOD} | capa V: rearmar mundo`, err));
   // Las hojas que ya estaban abiertas, otra vez con la barra y el botón.
   for (const app of foundry.applications.instances?.values?.() ?? []) if ((app.document instanceof Actor) && app.rendered) app.render();
 });

@@ -406,3 +406,173 @@ El catálogo alcanza **88 feats originales D&D 5e**. Se incorpora **Escurrirse c
 - **Límites:** no permite entrar en aberturas menores que las admitidas por las reglas normales, cambiar de tamaño, atravesar objetos o criaturas, ni obtener velocidades de trepar, nadar, excavar o volar.
 
 La dote adapta el coste de movimiento de apretujarse a las reglas de D&D 5e. No importa la distancia fija por ronda ni los grados de éxito de la fuente; tampoco elimina las vulnerabilidades que hacen peligroso combatir en un espacio estrecho. Su efecto es pasivo y se aplica solo mientras el personaje realmente se desplaza apretujado.
+
+
+## Etapa 25 · cinco adaptaciones PF2e niveladas en D&D
+
+El catálogo alcanza **93 dotes originales y adaptadas D&D 5e**. Esta etapa añade cinco talentos al conjunto común: **Discurso cifrado** (nivel 1), **Adiestramiento de campo** (nivel 2), **Saliente rápido** (nivel 4), **Radiestesia de campo** (nivel 4) y **Bloqueo reactivo** (nivel 4). Sus contrapartes PF2e se conservan en el compendio de origen para compatibilidad de fichas antiguas, pero ya no aparecen como elecciones duplicadas.
+
+- Discurso cifrado se puede escoger varias veces para aprender códigos distintos.
+- Adiestramiento de campo enseña una conducta sencilla a una bestia no mágica tras siete días de entrenamiento.
+- Saliente rápido usa movimiento y una mano libre para alcanzar un borde.
+- Radiestesia de campo da dirección aproximada a la mayor fuente natural de fluido del área.
+- Bloqueo reactivo exige Constitución 13 y competencia con escudos; usa Reacción y usos limitados por Descanso Largo.
+
+## Etapa 26 · cinco adaptaciones PF2e de rango avanzado
+
+El catálogo alcanza **98 dotes originales y adaptadas D&D 5e**. La tanda añade **Paladar experto** (nivel 8), **Escalada magistral** (nivel 8), **Vanguardia alerta** (nivel 12), **Lengua franca** (nivel 16) y **Guía del horizonte** (nivel 16).
+
+- Paladar experto requiere Pericia en Percepción y Sabiduría 15; detecta venenos no mágicos perceptibles antes de ingerir una muestra.
+- Escalada magistral exige Escalada fluida, Pericia en Atletismo y Fuerza 15; eleva la velocidad de trepar a la velocidad caminando.
+- Vanguardia alerta exige Vigía meticuloso, Pericia en Percepción y Sabiduría 15; después de reconocer el terreno prepara a un grupo con +2 a iniciativa en un encuentro próximo.
+- Lengua franca exige Pericia en Historia, Inteligencia 15 y cinco idiomas registrados; permite intercambiar conceptos básicos con criaturas con idioma, sin traducir textos ni sustituir magia.
+- Guía del horizonte exige Cartógrafo de rutas, Pericia en Supervivencia y Sabiduría 15; ayuda a un grupo a mantener su ritmo de viaje por terreno difícil natural durante una jornada.
+
+Los cinco talentos avanzados usan niveles mínimos D&D 8, 12 o 16, por lo que empiezan a aparecer en los hitos 9, 13 y 17, respectivamente. Sus reglas y límites están documentados en `docs/PROGRESION_DOTES_NIVEL_A_NIVEL.md`.
+
+
+
+## Etapa 27 · utilidad social y guía narrativa
+
+El catálogo alcanza **100 dotes originales y adaptadas D&D 5e**. Esta tanda añade dos opciones PF2e reescritas con reglas propias de D&D:
+
+- **Un hogar en cada puerto** (nivel 12): requiere Carisma 16. Tras 8 horas, permite encontrar alojamiento cómodo y comidas por 24 horas para el personaje y hasta tantos aliados como su bonificador de competencia. Solo una vez por asentamiento cada 7 días, y el DM decide si hay un anfitrión dispuesto.
+- **Guía divina** (nivel 16): requiere Sabiduría 15 y Pericia en Religión. Dedica 10 minutos a estudiar o meditar y realiza Sabiduría (Religión) CD 15 para recibir una pista orientadora del DM. Solo una vez por Descanso Largo y no revela secretos inaccesibles ni resuelve automáticamente el problema.
+
+Se excluyeron opciones que dependían de economía de acciones, subsistemas de exploración o magia de PF2e difícil de traducir. Estas dos adaptaciones no requieren automatizaciones nuevas en Foundry; sus límites quedan explícitos en la descripción y el DM resuelve la parte narrativa.
+
+
+## Etapa 28 · entrenamiento fonético
+
+El catálogo alcanza **101 dotes originales y adaptadas D&D 5e**. Se incorpora **Entrenamiento fonético** (nivel 4), inspirada en *Phonetic Training*:
+
+- Requiere Inteligencia 13 y competencia en Historia.
+- Permite reproducir y transcribir fonéticamente palabras o frases breves de una lengua desconocida que se hayan escuchado con claridad.
+- La transcripción conserva sonidos, no significado. No permite entender, traducir, leer ni conversar en esa lengua.
+
+La adaptación mantiene el efecto lingüístico de la fuente sin crear reglas de descifrado, traducción ni memoria extraordinaria. El efecto se resuelve manualmente en mesa.
+
+
+## Etapa 29 · comunicación visual y desactivación cautelosa
+
+El catálogo alcanza **103 dotes originales y adaptadas D&D 5e**. Esta etapa adapta dos opciones PF2e:
+
+- **Lengua de señas** (nivel 1): requiere competencia en Perspicacia y un idioma conocido. Aprende modalidades de señas asociadas a los idiomas del personaje y permite conversaciones completas con criaturas que conozcan la misma lengua visual. Requiere visibilidad, atención y ambas manos para mensajes complejos; no es secreta ni sirve para conversar de forma completa en combate.
+- **Desactivación cautelosa** (nivel 8): requiere Destreza 15 y Pericia en Juego de Manos. Si el personaje falla al desactivar una trampa no mágica y esta se activa contra él, puede gastar su Reacción para obtener un bonificador igual a su bonificador de competencia a la CA contra el ataque desencadenado o ventaja en la salvación contra el efecto inicial. No evita la activación ni protege contra efectos posteriores.
+
+Ambas adaptaciones reutilizan competencias y Reacciones de D&D, sin crear nuevos subsistemas o automatizaciones específicas.
+
+
+## Etapa 30 · supervivencia acuática y respiración
+
+El catálogo alcanza **105 dotes originales y adaptadas D&D 5e**. Esta etapa añade dos opciones PF2e reescritas con límites propios de D&D:
+
+| Fuente PF2e | Dote D&D de Ecos | Nivel D&D |
+|---|---|---:|
+| Underwater Marauder (iOY6YfGBaOvMNAor) | Combate subacuático | 2 |
+| Breath Control (aJUXbe9HJVvv0Mxa) | Control de la respiración | 4 |
+
+**Combate subacuático** requiere competencia en Atletismo y puede elegirse desde el hito 2. Si el personaje no tiene velocidad de nado y tanto él como su objetivo están completamente sumergidos, ignora la desventaja que provenga exclusivamente del combate subacuático al atacar cuerpo a cuerpo con armas contundentes o cortantes. No concede velocidad de nado, no mejora el movimiento y no elimina otras fuentes de desventaja.
+
+**Control de la respiración** requiere Constitución 13 y competencia en Atletismo. Permite contener la respiración durante diez veces el tiempo normal determinado por la Constitución y otorga ventaja en las salvaciones contra venenos inhalados y peligros no mágicos que dependan de respirar una sustancia. No permite respirar en un ambiente sin aire ni protege contra sustancias que actúen por contacto o ingestión.
+
+Ambas dotes se resuelven mediante el texto y las reglas habituales de D&D; no añaden automatizaciones al módulo.
+
+
+## Etapa 31 · control de incendios
+
+El catálogo alcanza **106 dotes originales y adaptadas D&D 5e**. Se incorpora **Sofocar llamas**, adaptación simplificada de *Stifle Flames* (PF2e ID TZDQM59QbGDLheEM), como dote de habilidad de nivel 1.
+
+- **Requisito:** competencia en Naturaleza o Supervivencia; el selector acepta cualquiera de las dos.
+- **Beneficio:** +2 a las pruebas de característica que el DM solicite para extinguir o contener un fuego no mágico.
+- **Límites:** requiere medios adecuados; no apaga automáticamente un incendio, no afecta llamas mágicas y no modifica ataques, daño ni salvaciones contra el fuego.
+
+Es distinta de **Fogonero de campaña**: esa dote facilita encender o mantener fuegos de campamento, mientras que Sofocar llamas ayuda a controlarlos o extinguirlos. No requiere automatización nueva.
+## Etapa 32 · equipo, engaño arcano y etiqueta nobiliaria
+
+El catálogo alcanza **109 dotes originales y adaptadas D&D 5e**. Esta etapa añade tres dotes de habilidad de nivel 1, redactadas desde cero y con límites específicos de D&D:
+
+### Auxiliar de armaduras
+- **Requisito:** competencia en Atletismo.
+- **Beneficio:** una prueba de Fuerza (Atletismo) CD 12 durante la colocación de una armadura reduce a la mitad el tiempo normal. También permite ayudar a una criatura voluntaria, dedicando el proceso a colocarle la armadura y superando la misma prueba.
+- **Límites:** se aplica a una armadura por intento; no funciona en combate, no reduce el tiempo para quitarla, no modifica CA ni concede competencia con armaduras. La regla usa los tiempos de colocación de D&D 5e y no importa acciones de PF2e.
+
+### Charlatán arcano
+- **Requisito:** competencia en Engaño.
+- **Beneficio:** al activar un objeto mágico que produce el efecto de un conjuro, realiza Carisma (Engaño) contra la Sabiduría (Perspicacia) pasiva de cada observador. Quien no supere la prueba puede atribuirte la ejecución aparente del conjuro.
+- **Límites:** no oculta el objeto ni su activación visible o audible, no concede lanzamiento de conjuros, no altera sus componentes, alcance, duración, concentración o requisitos y no engaña automáticamente a quien conoce el objeto o su funcionamiento.
+
+### Etiqueta cortesana
+- **Requisito:** competencia en Historia.
+- **Beneficio:** ventaja en Inteligencia (Historia) para reconocer casas nobles, heráldica, linajes, títulos, precedencias y protocolos de corte. Permite desenvolverse con el trato formal adecuado al interactuar con la nobleza.
+- **Límites:** no concede títulos, identidades, invitaciones, autoridad, acceso, aliados ni mejoras automáticas de actitud; tampoco revela secretos familiares o políticos.
+
+Las tres opciones se ofrecen en la familia de habilidad y se verifican por competencia y nivel. No requieren botones ni cambios de combate: sus efectos se resuelven con las pruebas y adjudicaciones normales de D&D. La etapa no declara cerrada la revisión individual del inventario fuente de 6.469 feats PF2e.
+## Etapa 33 · carterismo e infiltración mediante disfraces
+
+El catálogo alcanza **112 dotes originales y adaptadas D&D 5e**. Se incorporan tres dotes de habilidad que amplían la línea de subterfugio sin copiar beneficios ya presentes:
+
+### Carterista
+- **Inspiración revisada:** *Pickpocket*.
+- **Requisito:** competencia en Juego de manos.
+- **Beneficio:** ventaja en Destreza (Juego de manos) para sustraer un objeto pequeño, suelto y accesible de una criatura que no advierta el intento.
+- **Límites:** no afecta objetos empuñados, vestidos, cerrados o firmemente sujetos; no se aplica si el objetivo vigila activamente sus pertenencias y no garantiza el éxito.
+
+### Sustracción sutil
+- **Inspiración revisada:** *Subtle Theft*.
+- **Requisitos:** Destreza 13, Pericia en Juego de manos y la dote Carterista.
+- **Beneficio:** después de un robo exitoso, los observadores distintos del objetivo tienen desventaja en las pruebas de Percepción para advertir el movimiento; la Percepción pasiva se reduce en 5.
+- **Límites:** no protege frente a alguien que observa directamente la mano o el objeto, no oculta el objeto una vez visible y no evita que la víctima descubra la falta al revisar sus pertenencias.
+
+### Disfraz rápido
+- **Inspiración revisada:** *Quick Disguise*.
+- **Requisito:** Pericia en Engaño.
+- **Beneficio:** al utilizar un kit de disfraz, reduce a una décima parte el tiempo normal para preparar un disfraz no mágico, con un mínimo de un minuto.
+- **Límites:** requiere materiales y ropa disponibles; no altera las pruebas de Engaño, no imita automáticamente a otra persona, no cambia mágicamente la voz ni crea documentos o materiales.
+
+Las tres dotes se integran como Items de tipo feat de Foundry, con requisitos estructurados y límites de aplicación. **Carterista** y **Sustracción sutil** forman una progresión: la segunda exige la primera. **Disfraz rápido** complementa Disfraz de reserva, porque acelera la preparación de un disfraz nuevo y no el cambio a uno que ya estaba preparado.
+
+La conversión no importa penalizadores numéricos de PF2e ni sus estados de «no detectado»: utiliza ventaja, desventaja y Percepción pasiva de D&D 5e.
+
+## Etapa 34 · coacción breve y sociedades secretas
+
+El catálogo alcanza **114 dotes originales y adaptadas D&D 5e**. Esta etapa incorpora dos opciones de habilidad investigadas y reescritas con los límites de D&D:
+
+### Intimidación rápida
+- **Inspiración revisada:** *Quick Coercion* (PF2e ID `ar2DUlvDK4LDcH9J`).
+- **Requisito:** competencia en Intimidación.
+- **Beneficio:** permite completar en un asalto de conversación, en lugar de un minuto, la conversación necesaria para una prueba de Carisma (Intimidación) destinada a coaccionar a una criatura.
+- **Límites:** exige conversar con un objetivo que pueda entender la amenaza; no funciona en combate, no impone la condición Asustado ni obliga al objetivo a obedecer. El DM conserva la decisión sobre la reacción y los riesgos que acepta la criatura.
+
+### Conocedor de sociedades secretas
+- **Inspiración revisada:** *Schooled in Secrets* (PF2e ID `lEgYzFHransLkSvI`).
+- **Requisito:** competencia en Arcanos.
+- **Beneficio:** permite usar Inteligencia (Arcanos) en lugar de Carisma (Persuasión) al reunir información sobre cultos clandestinos, logias y sociedades secretas; también permite sustituir Carisma (Engaño) al hacerse pasar por miembro cuando la impostura depende de reconocer sus signos, rituales o terminología.
+- **Reconocimiento:** quien pertenece realmente a una organización puede reconocer a sus miembros conocidos que no oculten su afiliación; estos reconocen su pertenencia y posición salvo que las oculte.
+- **Límites:** no concede membresía, invitaciones, credenciales, acceso, secretos ni identidades automáticas. La sustitución de Engaño no cubre mentiras o actuaciones ajenas al conocimiento de la organización.
+
+Ambas dotes usan requisitos estructurados, Items Foundry de tipo feat e identificadores únicos. Sus IDs fuente quedan marcados como convertidos para evitar que el selector ofrezca una segunda copia PF2e.
+
+La revisión de esta etapa también descarta la conversión inmediata de **Callejeo** porque sus tareas de rumores y búsqueda urbana ya están cubiertas por Confraternizador, Ojos de la ciudad e Indagación discreta. **Aprovechar contactos** y **Contactos rápidos** quedan pendientes hasta definir una red general de contactos distinta de Contactos del submundo, Etiqueta cortesana y Negociador sereno. La revisión individual del inventario PF2e continúa abierta.
+
+
+## Etapa 35 · especialización de oficio
+
+El catálogo alcanza **115 dotes originales y adaptadas D&D 5e**. Se incorpora **Especialidad artesana**, inspirada en *Specialty Crafting* (PF2e ID `QLeMH5mQgh28sa5o`).
+
+- **Nivel:** 1, dote de habilidad.
+- **Requisito:** competencia con al menos una herramienta de artesano.
+- **Elección:** al obtenerla, el personaje registra una herramienta de artesano en la que ya tenga competencia y una categoría concreta de objetos no mágicos que pueda fabricar con ella.
+- **Beneficio:** +2 a una prueba de característica solicitada por el DM que use esa herramienta expresamente para fabricar un objeto de la especialidad elegida.
+- **Límites:** no concede competencia, no crea tiradas donde las reglas de fabricación no las exijan, no reduce tiempo, coste ni materiales y no se aplica a reparaciones, tasación, identificación ni objetos mágicos.
+
+La regla se apoya en la competencia de herramientas de artesano que ya lee el selector. La hoja comprueba que el personaje tenga competencia en al menos una herramienta de artesano; el jugador y el DM registran la herramienta concreta y la especialidad elegida en la dote.
+
+### Conversiones deliberadamente aplazadas
+
+- **Reparación rápida** (*Quick Repair*, PF2e ID `ASy9AKEIRxPYUi5o`): no se importa la reducción de diez minutos a uno. D&D no ofrece una actividad universal de reparación con ese tiempo base; se conserva la reparación por los medios y reglas aplicables a cada objeto.
+- **Identificación rápida** (*Quick Identification*, PF2e ID `IlOQuCQIhjJpig3S`): no se reduce la identificación mágica a un minuto. D&D ofrece el conjuro *Identify* y la identificación de un objeto mágico durante un Descanso Corto; crear una vía genérica más rápida alteraría ese procedimiento.
+- **Evaluación del artesano** (*Crafter's Appraisal*, PF2e ID `voYr7ygVcWmlg1f4`): no se sustituye Arcanos, Religión, Naturaleza u Ocultismo por herramientas de artesano para identificar magia, porque D&D no usa una prueba de habilidad universal equivalente para revelar propiedades de objetos mágicos.
+- **Artesanía mágica** (*Magical Crafting*, PF2e ID `xWY5omyIcILNR7y1`) e **Inventor** (PF2e ID `XR95taODq1sq82Du`): se aplazan; fórmulas, requisitos y costes de creación mágica dependen de las reglas de objetos mágicos y de la decisión del DM. No se concede acceso adicional a fabricar objetos mágicos mediante una dote general.
+
+La especialización no duplica **Ojo crítico del comprador**: esta última inspecciona mercancía para hallar defectos que permitan negociar; Especialidad artesana mejora una prueba de fabricación de un tipo de objeto.

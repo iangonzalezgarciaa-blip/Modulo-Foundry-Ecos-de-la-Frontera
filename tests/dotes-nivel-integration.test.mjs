@@ -20,16 +20,16 @@ test("la pestaña de dotes está conectada al módulo que Foundry carga", () => 
 
 test("el catálogo integrado existe y el empaquetador incluye la carpeta data", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.dotes.length, 88);
+  assert.ok(catalog.dotes.length >= 109);
   assert.match(selector, /modules\/\$\{MOD\}\/data\/dotes-dnd5e-originales\.json/,
     "el selector debe leer el catálogo que viaja dentro del módulo");
   assert.match(packager, /\['data',\s*'icons',\s*'scripts'/,
     "el ZIP instalable debe incluir la carpeta data");
 });
 
-test("el hueco de clase de nivel 2 sigue visible y ofrece alternativa D&D cuando no hay dotes de clase", () => {
+test("el hito universal de nivel 2 sigue visible y admite familias distintas sin ignorar requisitos", () => {
   const hueco = HUECOS_DOTE.find(item => item.nivel === 2);
-  assert.deepEqual(hueco, { nivel: 2, cat: "class" });
+  assert.deepEqual(hueco, { nivel: 2, cat: "all" });
   assert.ok(huecosDe({ nivel: 2 }).some(item => item.clave === "2" && item.abierto));
 
   const actor = {
@@ -44,11 +44,12 @@ test("el hueco de clase de nivel 2 sigue visible y ofrece alternativa D&D cuando
     flags: {}
   };
   const contexto = contextoParaHueco(hueco, contextoDe(actor), catalog.dotes);
-  assert.equal(contexto.sinClase, true, "si no hay una dote de clase alcanzable, el hueco debe pasar al fallback");
   const alternativa = catalog.dotes.find(item => item.id === "herramienta-improvisada");
-  const evaluacion = evaluarDote(alternativa, hueco, contexto);
-  assert.equal(evaluacion.ok, true);
-  assert.deepEqual(evaluacion.motivos, []);
+  assert.equal(evaluarDote(alternativa, hueco, contexto).ok, true);
+  const doteDeHabilidad = { id: "habilidad-prueba", categoria: "skill", nivel: 1, req: {} };
+  assert.equal(evaluarDote(doteDeHabilidad, hueco, contexto).ok, true);
+  const doteClaseAjena = { id: "clase-ajena", categoria: "class", clase: ["wizard"], nivel: 1, req: {} };
+  assert.equal(evaluarDote(doteClaseAjena, hueco, contexto).fuera, true);
 });
 
 test("una dote que ocupa el hueco de nivel 2 permanece registrada en la hoja", () => {

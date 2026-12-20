@@ -1,10 +1,19 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normalizarUnidades, datosLiderToken, asignarMiembros, validarSeleccionEscuadra, quitarMiembros, quitarMiembro, resumenIniciativa, firmaActividadAtaque, buscarActividadAtaque, combatientesBloqueadosEnRonda, unidadesUsadasEnRonda, actorPuedeAtacar, resolverImpactoAtaque, planCierreTurnoUnidad, normalizarBusquedaEscuadra, coincideBusquedaEscuadra, validarNombreEscuadra, bonoCoordinacionEscuadra, calcularDCEscuadra, ejecutarEnSecuencia } from "../scripts/unidades-combate.js";
+import { normalizarUnidades, datosLiderToken, asignarMiembros, validarSeleccionEscuadra, quitarMiembros, quitarMiembro, resumenIniciativa, firmaActividadAtaque, buscarActividadAtaque, combatientesBloqueadosEnRonda, unidadesUsadasEnRonda, actorPuedeAtacar, resolverImpactoAtaque, planCierreTurnoUnidad, normalizarBusquedaEscuadra, coincideBusquedaEscuadra, validarNombreEscuadra, bonoCoordinacionEscuadra, calcularDCEscuadra, ejecutarEnSecuencia, esActualizacionSoloMovimientoToken } from "../scripts/unidades-combate.js";
 
 const a = "Scene.escena1.Token.a";
 const b = "Scene.escena1.Token.b";
 const c = "Scene.escena1.Token.c";
+
+test("el desplazamiento o giro puro de un token no requiere volver a renderizar las unidades", () => {
+  assert.equal(esActualizacionSoloMovimientoToken({ x: 100, y: 200 }), true);
+  assert.equal(esActualizacionSoloMovimientoToken({ x: 100, y: 200, elevation: 5, rotation: 90 }), true);
+  assert.equal(esActualizacionSoloMovimientoToken({ x: 100, y: 200, hidden: true }), false);
+  assert.equal(esActualizacionSoloMovimientoToken({ name: "Guardia" }), false);
+  assert.equal(esActualizacionSoloMovimientoToken({}), false);
+  assert.equal(esActualizacionSoloMovimientoToken(null), false);
+});
 
 test("las unidades solo aceptan UUID de tokens de escena y eliminan IDs duplicados", () => {
   const r = normalizarUnidades([{ id: "A", nombre: "  Escuadra A  ", miembros: [a, a, "Actor.npc", b] }]);

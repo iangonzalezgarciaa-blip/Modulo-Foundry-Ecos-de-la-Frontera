@@ -333,3 +333,41 @@ La fuente de investigación continúa en revisión individual. Esta etapa no cer
 - Se conservan las desventajas al atacar y en salvaciones de Destreza, así como la ventaja de los ataques contra la criatura mientras permanece apretujada. No se concede tamaño reducido, paso por aberturas menores ni velocidades especiales.
 - No se importan los 5 pies por ronda ni los grados de éxito de la fuente. El Item es una dote pasiva D&D original y el selector comprueba competencia, categoría y nivel.
 - La etapa no certifica las 6.469 dotes fuente; continúa la revisión individual y se mantienen pendientes las ideas sin equivalencia fiel.
+## Actualización de cobertura · etapa 32
+
+El catálogo jugable de D&D alcanza **109 dotes originales y adaptadas** (versión interna 32). Se incorporan tres opciones investigadas individualmente:
+
+- **Auxiliar de armaduras** (Armor Assist): reducción a la mitad del tiempo normal para ponerse una armadura tras una prueba de Fuerza (Atletismo) CD 12; puede ayudar a una criatura voluntaria. No acelera la retirada ni funciona en combate.
+- **Charlatán arcano** (Charlatan): una prueba de Carisma (Engaño) permite que un observador atribuya al personaje el efecto de un conjuro producido por un objeto mágico. No oculta el objeto ni altera el funcionamiento de la magia.
+- **Etiqueta cortesana** (Courtly Graces): ventaja en Historia para reconocer heráldica, linajes y protocolo nobiliario; no concede títulos, acceso ni autoridad.
+
+Los tres diseños tienen requisitos D&D estructurados y pruebas de selector. Los IDs de sus entradas fuente se marcan como ya adaptados para que no aparezcan duplicadas. La auditoría individual de los 6.469 feats de investigación sigue en curso; las etapas anteriores se detallan en FEATS_DND5E_ORIGINALES.md.
+## Actualización de cobertura · etapa 33
+
+El catálogo jugable alcanza **112 dotes originales y adaptadas D&D 5e**. Se integran tres ideas de habilidad con reglas D&D propias:
+
+- **Carterista** (*Pickpocket*, ID `jDdOqFmZLwE4dblQ`): ventaja en Destreza (Juego de manos) para sustraer un objeto pequeño y accesible de una criatura que no advierta el intento; no permite retirar objetos empuñados, vestidos, cerrados o sujetos.
+- **Sustracción sutil** (*Subtle Theft*, ID `hVZbnsDuXihggylt`): exige Carterista, Destreza 13 y Pericia en Juego de manos; dificulta que terceros adviertan un robo exitoso mediante desventaja o -5 a Percepción pasiva. No protege frente a observadores directos ni impide que la víctima note la falta después.
+- **Disfraz rápido** (*Quick Disguise*, ID `e4KB4pSkx2lDBNw3`): Pericia en Engaño; reduce a una décima parte el tiempo de preparar un disfraz no mágico con kit, con mínimo de un minuto. No crea materiales, documentos ni efectos mágicos.
+
+Se añadieron requisitos y límites expresos y se registró la equivalencia con los IDs PF2e para ocultar las entradas fuente ya convertidas. Se mantiene abierta la revisión individual de las 6.469 entradas de investigación; no todas son equivalentes válidas en D&D.
+
+## Actualización de cobertura · etapa 34
+
+El catálogo jugable alcanza **114 dotes originales y adaptadas D&D 5e**. Se añaden dos adaptaciones:
+
+- **Intimidación rápida** (*Quick Coercion*, ID `ar2DUlvDK4LDcH9J`): competencia en Intimidación; reduce de un minuto a un asalto la conversación necesaria para coaccionar a una criatura. Sigue prohibida durante el combate y no obliga al objetivo a obedecer ni le impone Asustado.
+- **Conocedor de sociedades secretas** (*Schooled in Secrets*, ID `lEgYzFHransLkSvI`): competencia en Arcanos; usa Inteligencia (Arcanos) para reunir información sobre organizaciones secretas y, cuando la impostura depende de sus signos o rituales, para hacerse pasar por miembro. No concede pertenencia ni acceso.
+
+Se registran ambos IDs fuente en el mapa de equivalencias para ocultar las entradas originales y evitar duplicados. **Callejeo** se aplaza por solapamiento con Confraternizador, Ojos de la ciudad e Indagación discreta; **Aprovechar contactos** y **Contactos rápidos** esperan una definición de contactos generales separada de las dotes sociales y clandestinas ya existentes. La revisión individual de los 6.469 feats PF2e no está cerrada.
+
+
+## Actualización de cobertura · etapa 35
+
+El catálogo jugable alcanza **115 dotes originales y adaptadas D&D 5e**. Se incorpora:
+
+- **Especialidad artesana** (*Specialty Crafting*, ID `QLeMH5mQgh28sa5o`): requiere competencia con una herramienta de artesano; el personaje elige una herramienta competente y una categoría específica de objetos no mágicos. Obtiene +2 a las pruebas de característica que el DM solicite para fabricar objetos de esa especialidad usando esa herramienta.
+- No concede competencia, no crea pruebas que las reglas no exijan, no reduce tiempos, costes ni materiales, y no se aplica a reparaciones, tasación, identificación o creación de objetos mágicos.
+- La prueba del selector comprueba la competencia en herramientas de artesano que ya expone la hoja. La herramienta y especialidad concreta se registran en la propia dote.
+
+Se aplazan **Quick Repair** (no existe un tiempo universal de reparación de diez minutos que pueda reducirse a uno), **Quick Identification** (D&D ya permite *Identify* o estudiar un objeto mágico durante un Descanso Corto), **Crafter's Appraisal**, **Magical Crafting** e **Inventor** (no tienen una equivalencia general segura sin reescribir las reglas de identificación o fabricación mágica).

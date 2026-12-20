@@ -424,9 +424,20 @@ test("las marcas de orientación usan ControlsLayer y nunca contaminan TokenLaye
 
     // El ticker acompaña el token durante el arrastre sin dejar una copia en su posición anterior.
     const geometriaInicial = JSON.stringify(graphics.arcs);
+    const placeablesOriginales = tokenLayer.placeables;
+    let lecturasDePlaceables = 0;
+    Object.defineProperty(tokenLayer, "placeables", {
+      configurable: true,
+      get() { lecturasDePlaceables++; return placeablesOriginales; }
+    });
     token.x = 310;
     token.y = 75;
     sincronizarPosicionesMarcasOrientacion();
+    assert.equal(lecturasDePlaceables, 0,
+      "el ticker utiliza la referencia del token marcada y no vuelve a escanear todos los placeables");
+    Object.defineProperty(tokenLayer, "placeables", {
+      configurable: true, writable: true, value: placeablesOriginales
+    });
     assert.equal(token.ecosOrientacion, graphics);
     assert.equal(graphics.x, 310);
     assert.equal(graphics.y, 75);
