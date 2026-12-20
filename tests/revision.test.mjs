@@ -93,19 +93,15 @@ test('las naturalezas de linaje adicionales no se eliminan ni se sustituyen',()=
   const a=new MockActor(11,{linaje:'ignis',fuerza:'plena',nats:['agua']});
   assert.deepEqual([...V.natsDe(a)].sort(),['agua','fuego','tierra','viento']);
 });
-test('Sustitución no vende dados o CD y sí distancia y reducción del recargo, con costes efectivos',async()=>{
-  const a=new MockActor(5,{valor:34});await aprenderGratis(a,'forma-sustitucion');
-  const opts=opcionesCultivo(tec('forma-sustitucion'),{},2);
-  assert.equal(opts.find(o=>o.id==='dado').ok,false);assert.equal(opts.find(o=>o.id==='cd').ok,false);
-  assert.equal(await V.cultivar(a,'forma-sustitucion','dado'),false);
-  await V.cultivar(a,'forma-sustitucion','sust-distancia');
-  assert.equal(V.estado(a).gastados,1);
-  prepararSenueloSustitucion(a);
-  assert.match(V.defensasDisponibles(a,{grado:5})[0].aviso,/10 ft/);
-  const antes=V.defensasDisponibles(a,{grado:5})[0].costo;
-  await V.cultivar(a,'forma-sustitucion','sust-control');
-  assert.equal(V.estado(a).gastados,4); // 1 + (segundo nivel 2 + recargo 1)
-  assert.equal(V.defensasDisponibles(a,{grado:5})[0].costo,antes-1);
+test('las dotes de Sustitución se desbloquean por nivel y mejoran margen y coste',async()=>{
+  const a=new MockActor(9,{valor:34});await aprenderGratis(a,'forma-sustitucion');
+  assert.equal(V._prueba.evaluarSustitucion(a,{total:16,ca:10,grado:3}).ok,false);
+  await V.comprarDote(a,'sustitucion-refleja');
+  const instintiva=V._prueba.evaluarSustitucion(a,{total:16,ca:10,grado:3});
+  assert.equal(instintiva.ok,true);assert.equal(instintiva.umbral,6);
+  await V.comprarDote(a,'sustitucion-amplia');
+  const perfeccionada=V._prueba.evaluarSustitucion(a,{total:18,ca:10,grado:3});
+  assert.equal(perfeccionada.ok,true);assert.equal(perfeccionada.umbral,8);assert.equal(perfeccionada.recargoMargen,2);
 });
 test('la mejora válida se refleja en la actividad y no permite exceder sus topes',async()=>{
   const a=new MockActor(11);await aprenderGratis(a,'fuego-aliento');
