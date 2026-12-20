@@ -20,10 +20,10 @@ La familia (Origen, General, Clase/combate, Habilidad o Especie/linaje) es un fi
 | **9** | Dotes de nivel 1–9 | **Paladar experto** y **Escalada magistral** (esta última requiere Escalada fluida y Pericia en Atletismo), junto con las opciones oficiales del mismo tramo. |
 | **10** | Dotes de nivel 1–10 | Se añaden las opciones de nivel 10 presentes en las fuentes instaladas. |
 | **11** | Dotes de nivel 1–11 | Se añaden las opciones de nivel 11 presentes en las fuentes instaladas. |
-| **13** | Dotes de nivel 1–13 | **Vanguardia alerta** requiere Vigía meticuloso, Pericia en Percepción y Sabiduría 15; también entran las dotes oficiales de nivel 13. |
+| **13** | Dotes de nivel 1–13 | **Vanguardia alerta** requiere Vigía meticuloso, Pericia en Percepción y Sabiduría 15; **Un hogar en cada puerto** requiere Carisma 16 y permite conseguir alojamiento y comidas por una noche. |
 | **14** | Dotes de nivel 1–14 | Se añaden las opciones de nivel 14 presentes en las fuentes instaladas. |
 | **15** | Dotes de nivel 1–15 | Se añaden las opciones de nivel 15 presentes en las fuentes instaladas. |
-| **17** | Dotes de nivel 1–17 | **Lengua franca** (Inteligencia 15, Pericia en Historia y cinco idiomas) y **Guía del horizonte** (Pericia en Supervivencia y Cartógrafo de rutas), además de opciones oficiales de ese tramo. |
+| **17** | Dotes de nivel 1–17 | **Lengua franca** (Inteligencia 15, Pericia en Historia y cinco idiomas), **Guía del horizonte** (Pericia en Supervivencia y Cartógrafo de rutas) y **Guía divina** (Sabiduría 15 y Pericia en Religión). |
 | **18** | Dotes de nivel 1–18 | Se añaden las opciones de nivel 18 presentes en las fuentes instaladas. |
 | **20** | Dotes de nivel 1–20 | Dones Épicos de D&D 2024 y demás opciones hasta nivel 20 que cumplan sus requisitos. |
 
@@ -55,6 +55,15 @@ Las conversiones se redactan como reglas D&D 5e nuevas. No conservan acciones de
 
 Las identidades fuente se ocultan del selector cuando ya existe su contraparte de Ecos. El compendio PF2e antiguo se conserva para compatibilidad con fichas previas, pero no se ofrece como una segunda elección con el mismo talento.
 
+### Etapa 27 · utilidad social y orientación narrativa
+
+| Opción D&D de Ecos | Fuente PF2e usada como inspiración | Nivel D&D | Identidad |
+|---|---|---:|---|
+| **Un hogar en cada puerto** | A Home in Every Port | 12 | Consigue alojamiento cómodo y comidas corrientes durante 24 horas para ti y aliados; una vez por asentamiento cada 7 días. |
+| **Guía divina** | Divine Guidance | 16 | Tras 10 minutos de estudio o meditación, una prueba de Religión puede obtener una pista del DM; una vez por Descanso Largo y sin revelar secretos inaccesibles. |
+
+Ambas opciones son deliberadamente narrativas: no crean seguidores, objetos, dinero ni efectos mágicos automáticos. La primera depende de que exista un residente dispuesto; la segunda entrega una orientación, no la solución del problema.
+
 ## Requisitos que verifica la hoja
 
 La validación utiliza los datos reales de la ficha D&D:
@@ -71,6 +80,6 @@ Los requisitos que no están estructurados o no pueden validarse de forma segura
 
 ## Equilibrio y propiedad del catálogo
 
-El catálogo tiene **98 dotes originales/adaptadas de Ecos** en la etapa 26. No significa que las 6.469 entradas del inventario PF2e estén convertidas: la importación es un inventario de trabajo, no una aprobación masiva. Las opciones nuevas se redactan y nivelan en D&D una a una, y las fichas de origen se suprimen del selector cuando existe una contraparte.
+El catálogo tiene **100 dotes originales/adaptadas de Ecos** en la etapa 27. No significa que las 6.469 entradas del inventario PF2e estén convertidas: la importación es un inventario de trabajo, no una aprobación masiva. Las opciones nuevas se redactan y nivelan en D&D una a una, y las fichas de origen se suprimen del selector cuando existe una contraparte.
 
 Los compendios oficiales no se copian al repositorio. La mezcla final siempre depende del contenido que esté instalado en el mundo de Foundry. La progresión de catorce elecciones es una regla de campaña de Ecos, no una regla básica de D&D 5e.

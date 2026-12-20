@@ -430,3 +430,13 @@ El catálogo alcanza **98 dotes originales y adaptadas D&D 5e**. La tanda añade
 
 Los cinco talentos avanzados usan niveles mínimos D&D 8, 12 o 16, por lo que empiezan a aparecer en los hitos 9, 13 y 17, respectivamente. Sus reglas y límites están documentados en `docs/PROGRESION_DOTES_NIVEL_A_NIVEL.md`.
 
+
+
+## Etapa 27 · utilidad social y guía narrativa
+
+El catálogo alcanza **100 dotes originales y adaptadas D&D 5e**. Esta tanda añade dos opciones PF2e reescritas con reglas propias de D&D:
+
+- **Un hogar en cada puerto** (nivel 12): requiere Carisma 16. Tras 8 horas, permite encontrar alojamiento cómodo y comidas por 24 horas para el personaje y hasta tantos aliados como su bonificador de competencia. Solo una vez por asentamiento cada 7 días, y el DM decide si hay un anfitrión dispuesto.
+- **Guía divina** (nivel 16): requiere Sabiduría 15 y Pericia en Religión. Dedica 10 minutos a estudiar o meditar y realiza Sabiduría (Religión) CD 15 para recibir una pista orientadora del DM. Solo una vez por Descanso Largo y no revela secretos inaccesibles ni resuelve automáticamente el problema.
+
+Se excluyeron opciones que dependían de economía de acciones, subsistemas de exploración o magia de PF2e difícil de traducir. Estas dos adaptaciones no requieren automatizaciones nuevas en Foundry; sus límites quedan explícitos en la descripción y el DM resuelve la parte narrativa.

@@ -138,3 +138,17 @@ Antes de aprobar una conversión, el DM debe comprobar individualmente:
 Una opción se considera lista para jugadores cuando tiene nivel, familia, requisitos, texto D&D, efectos, costes, límites y pruebas revisados. Una conversión automática, parcial o manual puede seguir siendo útil para el DM, pero no se incorpora a la selección de jugadores hasta que pase la revisión individual.
 
 Esta política evita declarar como convertidas y equilibradas miles de entradas solo porque el conversor pudo importarlas.
+
+
+## Etapa 27 · utilidad social y orientación narrativa
+
+Se añaden dos conversiones sencillas, sin nuevas automatizaciones de combate ni subsistemas:
+
+| Fuente PF2e | Dote D&D de Ecos | Nivel D&D |
+|---|---|---:|
+| A Home in Every Port | Un hogar en cada puerto | 12 |
+| Divine Guidance | Guía divina | 16 |
+
+**Un hogar en cada puerto** requiere Carisma 16 y permite encontrar alojamiento cómodo y comidas corrientes para el personaje y hasta tantos aliados como su bonificador de competencia, durante 24 horas. El uso se limita a una vez por asentamiento cada siete días y depende de que exista un residente dispuesto.
+
+**Guía divina** exige Sabiduría 15 y Pericia en Religión. Tras diez minutos de estudio o meditación, una prueba de Sabiduría (Religión) CD 15 puede dar una pista simbólica proporcionada por el DM. El uso se limita a una vez por Descanso Largo; no resuelve el acertijo ni revela información inaccesible para el personaje.

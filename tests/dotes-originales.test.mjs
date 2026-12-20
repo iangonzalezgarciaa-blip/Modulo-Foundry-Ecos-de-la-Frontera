@@ -6,9 +6,9 @@ const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-original
 
 test("el catálogo acumulado contiene 98 feats D&D y documentos Foundry sincronizados", () => {
   assert.equal(catalog.sistema, "dnd5e");
-  assert.equal(catalog.version, 26);
-  assert.equal(catalog.etapa, 26);
-  assert.equal(catalog.dotes.length, 98);
+  assert.equal(catalog.version, 27);
+  assert.equal(catalog.etapa, 27);
+  assert.equal(catalog.dotes.length, 100);
   const ids = catalog.dotes.map(feat => feat.id);
   const foundryIds = catalog.dotes.map(feat => feat.item._id);
   assert.equal(new Set(ids).size, ids.length);
@@ -536,6 +536,41 @@ test("etapa 26 aporta cinco adaptaciones avanzadas para los hitos 9, 13 y 17", (
   assert.match(guia.descripcion, /no se aplica durante encuentros/i);
 
   for (const feat of [paladar, escalada, vanguardia, lengua, guia]) {
+    assert.equal(feat.item.type, "feat");
+    assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
+    assert.equal(feat.item.system.description.value, feat.descripcion);
+    assert.equal(feat.item.system.requirements, feat.requisitosTexto);
+    assert.equal("pf2eId" in feat, false);
+    assert.equal(feat.item.flags["ecos-frontera"].pf2e, undefined);
+  }
+});
+
+
+test("etapa 27 incorpora dos dotes narrativas sencillas con reglas D&D y requisitos verificables", () => {
+  const hogar = catalog.dotes.find(item => item.id === "hogar-en-cada-puerto");
+  assert.ok(hogar);
+  assert.equal(hogar.categoria, "general");
+  assert.equal(hogar.nivel, 12);
+  assert.deepEqual(hogar.req.car, { cha: 16 });
+  assert.deepEqual(hogar.req.pericias, []);
+  assert.equal(hogar.regla.tiempo, "8 horas");
+  assert.equal(hogar.regla.duracion, "24 horas");
+  assert.equal(hogar.regla.frecuencia, "una vez por asentamiento cada 7 días");
+  assert.match(hogar.descripcion, /bonificador de competencia/i);
+  assert.match(hogar.descripcion, /no obtienes acceso a lugares restringidos/i);
+
+  const guia = catalog.dotes.find(item => item.id === "guia-divina");
+  assert.ok(guia);
+  assert.equal(guia.categoria, "skill");
+  assert.equal(guia.nivel, 16);
+  assert.deepEqual(guia.req.pericias, [{ skill: "rel", rango: 2 }]);
+  assert.deepEqual(guia.req.car, { wis: 15 });
+  assert.equal(guia.regla.cd, 15);
+  assert.equal(guia.regla.frecuencia, "una vez por Descanso Largo");
+  assert.match(guia.descripcion, /no resolverlo automáticamente/i);
+  assert.match(guia.descripcion, /se consume tanto si tienes éxito como si fallas/i);
+
+  for (const feat of [hogar, guia]) {
     assert.equal(feat.item.type, "feat");
     assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
     assert.equal(feat.item.system.description.value, feat.descripcion);

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": 26,
+  "version": 27,
   "sistema": "dnd5e",
   "titulo": "Dotes originales D&D 5e y adaptaciones PF2e aprobadas",
-  "etapa": 26,
-  "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego. La etapa 25 incorpora cinco adaptaciones nuevas de conceptos PF2e, reescritas como reglas D&D 5e y niveladas en el catálogo compartido. La etapa 26 añade cinco adaptaciones de rango avanzado (niveles D&D 8, 12 y 16), manteniendo sus prerrequisitos de característica, competencia, dotes previas e idiomas.",
+  "etapa": 27,
+  "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego. La etapa 25 incorpora cinco adaptaciones nuevas de conceptos PF2e, reescritas como reglas D&D 5e y niveladas en el catálogo compartido. La etapa 26 añade cinco adaptaciones de rango avanzado (niveles D&D 8, 12 y 16), manteniendo sus prerrequisitos de característica, competencia, dotes previas e idiomas. La etapa 27 incorpora dos adaptaciones de utilidad narrativa de PF2e, reescritas con requisitos y límites propios de D&D 5e: Un hogar en cada puerto y Guía divina.",
   "dotes": [
     {
       "id": "herbolaria-de-campana",
@@ -6307,6 +6307,145 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "guia-del-horizonte",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "hogar-en-cada-puerto",
+      "nombre": "Un hogar en cada puerto",
+      "categoria": "general",
+      "nivel": 12,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [],
+        "car": {
+          "cha": 16
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Carisma 16.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "alojamiento-de-confianza",
+        "tiempo": "8 horas",
+        "duracion": "24 horas",
+        "objetivos": "tú y hasta un número de aliados igual a tu bonificador de competencia",
+        "beneficio": "alojamiento cómodo y comidas corrientes gratuitas",
+        "frecuencia": "una vez por asentamiento cada 7 días",
+        "limites": [
+          "requiere una villa, pueblo o ciudad con al menos un residente dispuesto a acogerte",
+          "el DM determina la disponibilidad según la actitud local y la conducta previa del personaje",
+          "no concede acceso a lugares restringidos, protección legal ni servicios especiales",
+          "no puede venderse, transferirse ni convertirse en una fuente de ingresos"
+        ]
+      },
+      "descripcion": "<p>Tu reputación y tu trato con las comunidades te permiten encontrar a personas dispuestas a darte cobijo. En una villa, pueblo o ciudad donde no seas conocido como una amenaza, puedes dedicar 8 horas de descanso o tiempo libre a localizar a un residente que acepte alojarte a ti y a un número de aliados dispuestos igual a tu bonificador de competencia.</p><p>Durante las siguientes 24 horas, el anfitrión os proporciona alojamiento cómodo y comidas corrientes sin cobraros. El DM decide si existe una persona dispuesta a acogeros, teniendo en cuenta la actitud del asentamiento y tu conducta previa. No obtienes acceso a lugares restringidos, protección legal ni servicios especiales. Puedes usar esta dote una vez por asentamiento cada 7 días.</p>",
+      "img": "icons/svg/house.svg",
+      "item": {
+        "_id": "e03x000000000099",
+        "name": "Un hogar en cada puerto",
+        "type": "feat",
+        "img": "icons/svg/house.svg",
+        "system": {
+          "description": {
+            "value": "<p>Tu reputación y tu trato con las comunidades te permiten encontrar a personas dispuestas a darte cobijo. En una villa, pueblo o ciudad donde no seas conocido como una amenaza, puedes dedicar 8 horas de descanso o tiempo libre a localizar a un residente que acepte alojarte a ti y a un número de aliados dispuestos igual a tu bonificador de competencia.</p><p>Durante las siguientes 24 horas, el anfitrión os proporciona alojamiento cómodo y comidas corrientes sin cobraros. El DM decide si existe una persona dispuesta a acogeros, teniendo en cuenta la actitud del asentamiento y tu conducta previa. No obtienes acceso a lugares restringidos, protección legal ni servicios especiales. Puedes usar esta dote una vez por asentamiento cada 7 días.</p>"
+          },
+          "requirements": "Carisma 16.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "requirements": "Carisma 16.",
+        "source": {
+          "custom": "Ecos de la Frontera · dote original D&D 5e"
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "hogar-en-cada-puerto",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "guia-divina",
+      "nombre": "Guía divina",
+      "categoria": "skill",
+      "nivel": 16,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "rel",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "wis": 15
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Sabiduría 15 y Pericia en Religión.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "orientacion-espiritual",
+        "preparacion": "10 minutos de estudio o meditación",
+        "prueba": "Sabiduría (Religión)",
+        "cd": 15,
+        "frecuencia": "una vez por Descanso Largo",
+        "resultado": "pista simbólica, parábola o enfoque útil proporcionado por el DM",
+        "limites": [
+          "la pista debe basarse en información que el personaje podría conocer",
+          "no resuelve automáticamente acertijos ni problemas",
+          "no revela secretos que el DM no haya puesto al alcance del personaje",
+          "el uso se consume tanto si la prueba tiene éxito como si falla"
+        ]
+      },
+      "descripcion": "<p>Has aprendido a buscar orientación en los textos sagrados, las enseñanzas de tu fe o las reflexiones de una filosofía que conozcas. Cuando te enfrentes a un problema o acertijo, puedes dedicar 10 minutos a estudiarlo en ese contexto y realizar una prueba de Sabiduría (Religión) CD 15.</p><p>Con un éxito, el DM te ofrece una pista simbólica, una parábola o un enfoque útil relacionado con la información que tu personaje podría conocer. La pista debe ayudarte a reconsiderar el problema, no resolverlo automáticamente. Esta dote no revela secretos que el DM no haya puesto al alcance del personaje ni concede conocimiento imposible de obtener. Puedes intentar recibir esta orientación una vez por Descanso Largo; el uso se consume tanto si tienes éxito como si fallas.</p>",
+      "img": "icons/svg/book.svg",
+      "item": {
+        "_id": "e03x000000000100",
+        "name": "Guía divina",
+        "type": "feat",
+        "img": "icons/svg/book.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a buscar orientación en los textos sagrados, las enseñanzas de tu fe o las reflexiones de una filosofía que conozcas. Cuando te enfrentes a un problema o acertijo, puedes dedicar 10 minutos a estudiarlo en ese contexto y realizar una prueba de Sabiduría (Religión) CD 15.</p><p>Con un éxito, el DM te ofrece una pista simbólica, una parábola o un enfoque útil relacionado con la información que tu personaje podría conocer. La pista debe ayudarte a reconsiderar el problema, no resolverlo automáticamente. Esta dote no revela secretos que el DM no haya puesto al alcance del personaje ni concede conocimiento imposible de obtener. Puedes intentar recibir esta orientación una vez por Descanso Largo; el uso se consume tanto si tienes éxito como si fallas.</p>"
+          },
+          "requirements": "Sabiduría 15 y Pericia en Religión.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "requirements": "Sabiduría 15 y Pericia en Religión.",
+        "source": {
+          "custom": "Ecos de la Frontera · dote original D&D 5e"
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "guia-divina",
               "version": 1
             }
           }
