@@ -1,3 +1,6 @@
+## 3.92.98 — 2026-12-20
+
+- Actualización automática de Ecos desde main (f1d4001): feat(shinobi): completar linajes, Hiden y progresión Genkai. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.97 — en preparación
 - Se sincronizó la tabla de entrenamiento de Sustitución con las cuatro dotes y costes del catálogo actual; las auditorías de balance y escenas pasan.
 
