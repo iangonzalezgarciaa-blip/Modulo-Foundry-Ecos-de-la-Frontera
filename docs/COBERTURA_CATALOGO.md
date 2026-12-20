@@ -30,7 +30,7 @@ La revisión editorial de grados 0–1 procesa **292 técnicas en 13 ramas** y h
 | `forma-punta` | Punta de Verbe | 0 | forma | attack | 0 |
 | `forma-mano` | Mano de Verbe | 0 | forma | utility | 0 |
 | `forma-brillo` | Brillo | 0 | forma | utility | 0 |
-| `forma-sustitucion` | Sustitución | 1 | forma | utility | 0 |
+| `forma-sustitucion` | Sustitución | 1 | velo | reaction | 0 |
 | `forma-replica` | Réplica | 1 | forma | utility | 0 |
 | `forma-transformacion` | Transformación | 1 | forma | utility | 0 |
 | `forma-andar` | Andar por muros | 1 | forma | utility | 0 |
@@ -1200,7 +1200,7 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 | `sellos-rapidos` | Sellos rápidos | 3 | — | Texto/mesa |
 | `arma-tecnica` | Arma y técnica | 3 | nivel 5 | Texto/mesa |
 | `tecnica-reserva` | Técnica de reserva | 3 | — | lógica propia |
-| `sustitucion-refleja` | Sustitución refleja | 2 | Sustitución | lógica propia |
+| `sustitucion-refleja` | Sustitución instintiva | 2 | Sustitución; nivel 5 | lógica propia |
 | `golpe-verbe` | Golpe de Verbe | 2 | — | Texto/mesa |
 | `choque-perfecto` | Choque perfecto | 2 | Leer el flujo; nivel 3 | lógica propia |
 | `pulso-largo` | Pulso largo | 2 | — | Texto/mesa |
@@ -1281,9 +1281,9 @@ Campos mecánicos registrados: se consumen por distintos adaptadores del módulo
 | `golpe-firme` | Golpe firme | 3 | nivel 5 | efecto pasivo |
 | `castigo-del-verbe` | Castigo del Verbe | 3 | nivel 5 | Texto/mesa |
 | `sin-retroceso` | Sin retroceso | 2 | — | Texto/mesa |
-| `sustitucion-amplia` | Sustitución amplia | 3 | Sustitución; nivel 5 | lógica propia |
-| `sustitucion-lejana` | Sustitución lejana | 2 | Sustitución | lógica propia |
-| `sustitucion-trampa` | Sustitución con trampa | 3 | Sustitución; nivel 5 | lógica propia |
+| `sustitucion-amplia` | Sustitución perfeccionada | 3 | Sustitución instintiva; nivel 9 | lógica propia |
+| `sustitucion-lejana` | Sustitución maestra | 4 | Sustitución perfeccionada; nivel 13 | lógica propia |
+| `sustitucion-trampa` | Sustitución excepcional | 5 | Sustitución maestra; nivel 17 | lógica propia |
 | `guardia-alta` | Guardia alta | 2 | — | Texto/mesa |
 | `reflejo-verbe` | Reflejo del Verbe | 3 | — | Texto/mesa |
 | `doble-reflejo` | Doble reflejo | 4 | nivel 11 | Texto/mesa |
