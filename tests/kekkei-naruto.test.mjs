@@ -4,7 +4,7 @@ import {readCatalog,validateCatalog} from '../tools/catalog.mjs';
 import {
   KEKKEI_GENKAI, KEKKEI_TOTA, KEKKEI_MORA_RELACIONADA,
   HERENCIAS_CLAN_COMPLEMENTARIAS, HIDEN_CLAN, SHINJUTSU, PSEUDO_KEKKEI_TOTA, EXCLUSIONES_SHINJUTSU,
-  RANGOS_KEKKEI_ECOS, RANGOS_KEKKEI_GRADOS, TECNICAS_KEKKEI, registrarKekkeiNaruto
+  RANGOS_KEKKEI_ECOS, RANGOS_KEKKEI_GRADOS, TECNICAS_KEKKEI, registrarKekkeiNaruto, vincularTecnicasKekkei
 } from '../tools/shinobi/kekkei.mjs';
 import {accesoShinobi} from '../scripts/verbe-shinobi.js';
 import {tecnicaSanguineaVisible} from '../scripts/linajes-shinobi.js';
@@ -108,6 +108,22 @@ test('registra herencias de clan, Hiden, pseudo-Tōta y Shinjutsu sin mezclarlos
   assert.equal(K.shinjutsu.length,8);
   assert.equal(K.totalGenkai,32);
   assert.equal(K.totalTota,1);
+});
+test('Cuerpo fluyente ordena sus facultades por nivel real y distingue herencia de Hiden',()=>{
+  const h=HERENCIAS_CLAN_COMPLEMENTARIAS.find(x=>x.id==='fluyente');
+  assert.ok(h,'Cuerpo fluyente debe figurar como herencia complementaria');
+  const etapas=h.progresion;
+  assert.deepEqual(etapas.map(x=>[x.nivel,x.grado]),[[1,0],[5,3],[5,3],[7,4],[11,6],[13,7]]);
+  for(const etapa of etapas){
+    const rango=RANGOS_KEKKEI_GRADOS.find(x=>x.grado===etapa.grado);
+    assert.equal(rango?.nivel,etapa.nivel,'el nivel debe derivarse del grado de técnica');
+    if(etapa.tecnica)assert.ok(D.tecnicas.some(t=>t.id===etapa.tecnica),etapa.tecnica+' debe existir en el catálogo');
+  }
+  assert.deepEqual(etapas.filter(x=>x.via==='hiden').map(x=>x.tecnica),[
+    'forma-clan-hozuki-chorro','cuerpo-clan-hozuki-manto'
+  ]);
+  assert.ok(etapas.filter(x=>x.via==='hiden').every(x=>x.acceso.tradicion==='hozukis-agua'));
+  assert.ok(etapas.filter(x=>x.via==='herencia').every(x=>x.acceso.herencia==='Cuerpo fluyente'));
 });
 test('cada entrada conserva equivalencias canónicas sin revelarlas en el nombre del jugador',()=>{
   for(const e of KEKKEI_GENKAI){
@@ -445,6 +461,35 @@ test('cada técnica enlazada a una Kekkei conserva acceso hereditario/ocular y f
     }
   }
   assert.ok(revisadas>=32,'la auditoría debe recorrer las técnicas enlazadas, no solo comprobar 32 nombres');
+});
+
+test('los hitos de aprendizaje se registran, validan y solo se exigen al aprender',()=>{
+  const referencias=D.tecnicas
+    .map(t=>({id:t.id,acceso:t.item?.flags?.['ecos-frontera']?.verbe?.acceso??{}}))
+    .filter(x=>x.acceso.hitoAprendizaje);
+  assert.ok(referencias.length>0,'el catálogo debe ejercitar al menos un hito de aprendizaje');
+  for(const {id,acceso} of referencias){
+    assert.ok(D.hitosShinobi.some(h=>h.id===acceso.hitoAprendizaje),id+' debe registrar el hito en el compendio DM');
+    const requisito={acceso:{hitoAprendizaje:acceso.hitoAprendizaje}};
+    assert.equal(accesoShinobi(requisito,{estado:{hitosShinobi:[]}},false).ok,false,id+' bloquea el aprendizaje sin hito');
+    assert.equal(accesoShinobi(requisito,{estado:{hitosShinobi:[acceso.hitoAprendizaje]}},false).ok,true,id+' permite aprender al recibir el hito');
+    assert.equal(accesoShinobi(requisito,{estado:{hitosShinobi:[]}},true).ok,true,id+' no revoca un aprendizaje histórico al usarlo');
+  }
+  const aislado=structuredClone(D);
+  const objetivo=aislado.tecnicas.find(t=>t.item?.flags?.['ecos-frontera']?.verbe?.acceso?.hitoAprendizaje);
+  const hito=objetivo.item.flags['ecos-frontera'].verbe.acceso.hitoAprendizaje;
+  aislado.hitosShinobi=aislado.hitosShinobi.filter(x=>x.id!==hito);
+  assert.ok(validateCatalog(aislado).some(x=>x.includes(`${objetivo.id}: requisito inexistente hitoAprendizaje`)),
+    'el validador debe detectar hitos de aprendizaje no registrados');
+});
+
+test('el compilador registra en el compendio DM los hitos usados solo para aprender',()=>{
+  const aislado=structuredClone(D);
+  const id='hito-hereditario-de-regresion';
+  aislado.hitosShinobi=aislado.hitosShinobi.filter(x=>x.id!==id);
+  aislado.tecnicas.push({id:'tecnica-hereditaria-de-regresion',acceso:{hitoAprendizaje:id}});
+  vincularTecnicasKekkei(aislado);
+  assert.ok(aislado.hitosShinobi.some(x=>x.id===id&&x.referenciadoPor==='tecnica-hereditaria-de-regresion'));
 });
 
 test('el desplegable de despertar muestra al DM la referencia de cada Genkai y no la revela al jugador',()=>{

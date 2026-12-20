@@ -134,10 +134,28 @@ Los siguientes nombres de consulta pertenecen a Nimerios. Las referencias a los 
 **Clasificación:** herencia complementaria mortal; no es una Kekkei Genkai formal ni sangre divina. En Nimerios, Maethra es patrona cultural y espiritual del clan, no antepasada.
 
 - **Fuerza vital heredada:** rasgo narrativo de resistencia y longevidad; no añade PG máximos, inmunidad ni regeneración automática.
-- **Pulso de la Espiral:** técnica de autocuración de 2d8 PG propios, una vez por Descanso Largo. Requiere nivel 11 y el hito individual `vitalidad-uzumaki-despertar`; no cura a terceros, no resucita ni restaura Verbe.
-- **Cadenas de la Espiral:** manifestación excepcional. Requiere la tradición Hiden `uzumaki-fuinjutsu`, la herencia Vitalidad de la Espiral y el hito DM `cadenas-uzumaki-despertar`. La Prisión Adamantina conserva el mismo hito y es solo DM.
+- **Pulso de la Espiral:** técnica de autocuración de 2d8 PG propios, una vez por Descanso Largo. Requiere nivel 11 y el hito individual `vitalidad-uzumaki-despertar` para aprenderse; una compra histórica no vuelve a comprobar ese hito al usarse. No cura a terceros, no resucita ni restaura Verbe.
+- **Cadenas de la Espiral:** manifestación excepcional. Requiere la tradición Hiden `uzumaki-fuinjutsu`, la herencia Vitalidad de la Espiral y el hito DM `cadenas-uzumaki-despertar` para aprenderse. La Prisión Adamantina conserva el mismo gate y es solo DM. El hito se valida al comprar, no en cada uso posterior.
+- **Regla general de adquisición:** `acceso.hitoAprendizaje` exige un hito al aprender; `acceso.hitos` exige cumplir todos los hitos enumerados. Ninguno revoca técnicas que ya se hayan comprado. Los requisitos permanentes `acceso.hito`, de herencia, tradición y etapa ocular siguen aplicándose en sus propios ámbitos.
 - La mordida curativa de Karin no se generaliza a todos los Uzumaki. Las fórmulas de sellado comunes siguen siendo enseñanzas Hiden independientes de la autocuración.
 - El ID histórico `sello-cadenas-adamantinas` se conserva por compatibilidad. Su aprendizaje nuevo exige `cadenas-uzumaki-despertar`; el requisito se comprueba al aprender y no bloquea una técnica que ya estuviera comprada en una ficha.
+
+## Cuerpo fluyente · Clan Hōzuki
+
+**Clasificación:** herencia complementaria corporal y tradición Hiden; no se suma a las 32 Kekkei Genkai formales. Thalos es patrono cultural del clan en Nimerios, no antepasado de sus portadores.
+
+| Nivel mínimo | Grado | Aprendizaje | Vía de acceso |
+|---:|---:|---|---|
+| 1 | 0 | Cuerpo fluyente latente: confirma la herencia y habilita el aprendizaje; no da una técnica gratuita. | Herencia Cuerpo fluyente |
+| 5 | 3 | Bala del dedo de agua. | Herencia Cuerpo fluyente |
+| 5 | 3 | Manguera de Presión. | Herencia + Hiden `hozukis-agua` |
+| 7 | 4 | Cuerpo de la corriente viva. | Herencia Cuerpo fluyente |
+| 11 | 6 | Manto de Agua Viva. | Herencia + Hiden `hozukis-agua` |
+| 13 | 7 | Doble del vapor aceitoso. | Herencia Cuerpo fluyente |
+
+Los mínimos se derivan de la escala de grados del catálogo (grado 0: nivel 1; 3: nivel 5; 4: nivel 7; 6: nivel 11; 7: nivel 13). El registro no entrega técnicas automáticamente: cada una se aprende por separado. Las artes Hiden de Presión y Manto exigen la tradición de clan además de la herencia; no se desbloquean solo por sangre.
+
+**Límites mecánicos:** la hidratación/agua disponible es relevante; Raiton sigue siendo una vulnerabilidad. El cuerpo fluyente no concede intangibilidad general, inmunidad a estados ni resistencia a todo daño. La forma completa da resistencia a contundente y nado de 18 m; el Manto es una transformación parcial y breve con nado de 12 m, no una mejora superior ni una inmunidad nueva. El Doble de vapor aceitoso conserva su límite: una explosión por turno, 5d6 de fuego en 3 m, DES mitad; enfriarlo impide la siguiente explosión.
 
 ## No se convierten en un árbol de clan
 

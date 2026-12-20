@@ -28,8 +28,9 @@ export function validateCatalog(D) {
     if (!activities.length) errors.push(`${t.id}: sin actividad`);
     if(meta?.shinobi){
       const acceso=meta.acceso??{};
-      for(const[campo,lista,clave]of [['tradicion',D.tradicionesShinobi,'id'],['hito',D.hitosShinobi,'id'],['herencia',D.linajes,'req'],['artefacto',D.artefactosShinobi,'id'],['bestia',D.bestiasShinobi,'id']])
+      for(const[campo,lista,clave]of [['tradicion',D.tradicionesShinobi,'id'],['hito',D.hitosShinobi,'id'],['hitoAprendizaje',D.hitosShinobi,'id'],['herencia',D.linajes,'req'],['artefacto',D.artefactosShinobi,'id'],['bestia',D.bestiasShinobi,'id']])
         if(acceso[campo]&&!lista?.some(x=>x[clave]===acceso[campo]||(campo==='herencia'&&(x.herencia===acceso[campo]||(x.aliasHerencias??[]).includes(acceso[campo])))))errors.push(`${t.id}: requisito inexistente ${campo}`);
+      for(const id of acceso.hitos??[])if(!D.hitosShinobi?.some(x=>x.id===id))errors.push(`${t.id}: requisito inexistente hito ${id}`);
       for(const herencia of acceso.herencias??[])if(!D.linajes.some(x=>x.req===herencia||x.herencia===herencia||(x.aliasHerencias??[]).includes(herencia)))errors.push(`${t.id}: herencia inexistente ${herencia}`);
       if(acceso.ojo&&!D.miradas.some(m=>m.id===acceso.ojo.id&&m.etapas.length>=acceso.ojo.etapa))errors.push(`${t.id}: ojo o etapa inexistentes`);
       if(t.previa&&!D.tecnicas.some(x=>x.id===t.previa))errors.push(`${t.id}: previa inexistente`);

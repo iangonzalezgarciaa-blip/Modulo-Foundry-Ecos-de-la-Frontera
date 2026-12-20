@@ -328,6 +328,32 @@ test('el Compendio DM muestra los 50 relatos divinos y patronazgos sin filtrarlo
   assert.equal(jugadores.includes('Mei Terumī'),false,'el compendio de jugadores no debe revelar referencias canónicas reservadas');
 });
 
+test('Cuerpo fluyente Hōzuki se registra como herencia complementaria y conserva los gates Hiden',()=>{
+  const linaje=D.linajes.find(x=>x.id==='fluyente');
+  const herencia=D.herencias.find(x=>x.sangre==='fluyente');
+  assert.ok(linaje,'Cuerpo fluyente debe estar registrado como linaje');
+  assert.ok(herencia,'Cuerpo fluyente debe estar registrado como herencia');
+  assert.equal(linaje.tipoHerencia,'complementaria');
+  assert.equal(linaje.deidadAsociada,'thalos');
+  assert.equal(herencia.tipo,'herencia complementaria de clan');
+  assert.deepEqual(herencia.progresion.map(x=>x.nivel),[1,5,5,7,11,13]);
+
+  const bala=tec('sangre-fluyente-bala').item.flags['ecos-frontera'].verbe;
+  const corriente=tec('sangre-fluyente-agua').item.flags['ecos-frontera'].verbe;
+  const manguera=tec('forma-clan-hozuki-chorro').item.flags['ecos-frontera'].verbe;
+  const manto=tec('cuerpo-clan-hozuki-manto').item.flags['ecos-frontera'].verbe;
+  const doble=tec('sangre-fluyente-vapor').item.flags['ecos-frontera'].verbe;
+  for(const meta of [bala,corriente,manguera,manto,doble])assert.equal(meta.acceso.herencia,'Cuerpo fluyente');
+  assert.equal(manguera.acceso.tradicion,'hozukis-agua');
+  assert.equal(manto.acceso.tradicion,'hozukis-agua');
+  assert.equal(accesoShinobi(manguera,{estado:{tradiciones:[]},herencia:'Cuerpo fluyente'}).ok,false,
+    'la sangre sola no entrega artes acuáticas Hiden');
+  assert.equal(accesoShinobi(manguera,{estado:{tradiciones:['hozukis-agua']},herencia:'Cuerpo fluyente'}).ok,true);
+  assert.equal(accesoShinobi(manto,{estado:{tradiciones:['hozukis-agua']},herencia:'Cuerpo fluyente'}).ok,true);
+  assert.equal(accesoShinobi(corriente,{estado:{tradiciones:[]},herencia:'Cuerpo fluyente'}).ok,true,
+    'la facultad hereditaria no debe exigir una tradición Hiden ajena');
+  assert.match(doble.limite,/una acción ofensiva|una explosión por turno/i);
+});
 test('Vitalidad de la Espiral separa herencia complementaria, Hiden, Pulso y Cadenas',()=>{
   const catalogo={linajes:[],herencias:[],tecnicas:[],combos:{}};
   assert.equal(asegurarHerenciaUzumaki(catalogo),true);
@@ -338,6 +364,10 @@ test('Vitalidad de la Espiral separa herencia complementaria, Hiden, Pulso y Cad
   const linaje=D.linajes.find(x=>x.id==='uzumaki');
   const herencia=D.herencias.find(x=>x.sangre==='uzumaki');
   assert.ok(linaje,'Uzumaki debe estar registrado en el catálogo');
+  assert.ok(D.hitosShinobi.some(x=>x.id==='vitalidad-uzumaki-despertar'),
+    'el generador debe conservar el hito de Pulso aun cuando el acceso viva en las flags Foundry');
+  assert.ok(D.hitosShinobi.some(x=>x.id==='cadenas-uzumaki-despertar'),
+    'el generador debe registrar el despertar excepcional de las Cadenas');
   assert.equal(linaje.tipoHerencia,'complementaria');
   assert.equal(linaje.deidadAsociada,'maethra');
   assert.equal(herencia.tipo,'herencia complementaria de clan');
@@ -352,7 +382,16 @@ test('Vitalidad de la Espiral separa herencia complementaria, Hiden, Pulso y Cad
   const marca=tec('sello-clan-uzumaki-marca');
   assert.ok(pulso&&cadenas&&prision&&marca);
   const pulsoMeta=pulso.item.flags['ecos-frontera'].verbe;
+  assert.equal(pulsoMeta.acceso.hitoAprendizaje,'vitalidad-uzumaki-despertar',
+    'Pulso debe exigir el hito para aprenderlo, no para usar una compra histórica.');
+  assert.equal(pulsoMeta.acceso.hito,undefined);
+  assert.equal(accesoShinobi(pulsoMeta,{estado:{hitosShinobi:[]},herencia:'Vitalidad de la Espiral'},true).ok,true,
+    'una compra histórica de Pulso sigue siendo utilizable sin conservar el hito de aprendizaje');
   const cadenaMeta=cadenas.item.flags['ecos-frontera'].verbe;
+  assert.equal(cadenaMeta.acceso.hitoAprendizaje,'cadenas-uzumaki-despertar');
+  assert.equal(cadenaMeta.acceso.hito,undefined);
+  assert.equal(accesoShinobi(cadenaMeta,{estado:{tradiciones:['uzumaki-fuinjutsu'],hitosShinobi:[]},herencia:'Vitalidad de la Espiral'},true).ok,true,
+    'las Cadenas ya aprendidas no pierden su uso si el hito de adquisición deja de figurar');
   const historicaMeta=historica.item.flags['ecos-frontera'].verbe;
   const prisionMeta=prision.item.flags['ecos-frontera'].verbe;
 
@@ -367,7 +406,11 @@ test('Vitalidad de la Espiral separa herencia complementaria, Hiden, Pulso y Cad
   assert.equal(accesoShinobi(cadenaMeta,conHito).ok,true);
   assert.equal(accesoShinobi(cadenaMeta,{...conHito,herencia:'otra'}).ok,false);
   assert.equal(accesoShinobi(prisionMeta,soloTradicion).ok,false,'la Prisión también exige el hito individual');
+  assert.equal(prisionMeta.acceso.hitoAprendizaje,'cadenas-uzumaki-despertar');
+  assert.equal(prisionMeta.acceso.hito,undefined);
   assert.equal(accesoShinobi(prisionMeta,conHito).ok,true);
+  assert.equal(accesoShinobi(prisionMeta,{...soloTradicion},true).ok,true,
+    'la Prisión autorizada y ya aprendida no vuelve a exigir el hito de adquisición');
   assert.equal(accesoShinobi(marca,{estado:{tradiciones:['uzumaki-fuinjutsu']}}).ok,true,
     'las fórmulas comunes no piden despertar de Cadenas');
 
@@ -410,4 +453,20 @@ test('las píldoras Akimichi exigen la secuencia verde-amarilla-roja y cobran el
   await V._prueba.alQuitarEfecto(rojaActiva,{ecosSinCierre:true});
   assert.equal(a.system.attributes.hp.value,0,'al terminar, la píldora roja deja al usuario inconsciente a 0 PG');
   assert.equal(a.system.attributes.exhaustion,2,'al terminar, la píldora roja aplica dos niveles de Agotamiento');
+});
+
+test('los hitos de aprendizaje plurales exigen todos los requisitos solo al aprender',()=>{
+  const tecnica={acceso:{
+    herencia:'Vitalidad de la Espiral',
+    hitoAprendizaje:'maestro-de-sellos',
+    hitos:['pergamino-recuperado','entrenamiento-completado']
+  }};
+  const base={herencia:'Vitalidad de la Espiral',estado:{hitosShinobi:[]}};
+  assert.equal(accesoShinobi(tecnica,base).ok,false,'no debe comprar sin ninguno de los hitos');
+  assert.equal(accesoShinobi(tecnica,{...base,estado:{hitosShinobi:['maestro-de-sellos','pergamino-recuperado']}}).ok,false,
+    'no debe bastar con solo una parte de la lista plural');
+  assert.equal(accesoShinobi(tecnica,{...base,estado:{hitosShinobi:['maestro-de-sellos','pergamino-recuperado','entrenamiento-completado']}}).ok,true,
+    'debe permitir aprender al cumplir los tres hitos');
+  assert.equal(accesoShinobi(tecnica,base,true).ok,true,
+    'los hitos de adquisición no bloquean la ejecución de una técnica ya comprada');
 });
