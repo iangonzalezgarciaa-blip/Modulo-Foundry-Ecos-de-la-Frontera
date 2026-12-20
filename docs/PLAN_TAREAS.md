@@ -418,5 +418,5 @@ Estas tareas quedan en cola y **no forman parte de la implementación actual de 
 - [ ] **NARUTO-KG-PLAY · Completar las herencias complementarias y facultades únicas pendientes.** Mantener requisitos, progresión, coste, límites, acceso por linaje/hito y compatibilidad con Foundry. Hiden, Shinjutsu, Mōra y pseudo-Tōta siguen fuera del conteo Genkai/Tōta formal. No alterar los 21 legados originales ni reasignar compras existentes sin migración y pruebas.
   - [x] Vitalidad Uzumaki: fuerza vital, Pulso y Cadenas con hitos separados; el despertar excepcional no se concede automáticamente.
   - [x] Cuerpo fluyente Hōzuki: seis escalones registrados, cinco técnicas enlazadas y distinción entre técnicas hereditarias y dos enseñanzas Hiden.
-  - [ ] Revisar la progresión Hiden Hyūga y sus dependencias del Byakugan, sin duplicar la sangre ocular como tradición.
+  - [x] Hiden Hyūga: seis escalones derivados del grado real; Puño Suave exige tradición e Ikkra (etapa 1 para Tenketsu y etapa 2 para las demás), sin duplicar el Byakugan ni migrar compras históricas.
   - [ ] Decidir qué Shinjutsu se admitirán como facultades jugables y diseñar sus costes, recipientes y límites antes de activarlos.

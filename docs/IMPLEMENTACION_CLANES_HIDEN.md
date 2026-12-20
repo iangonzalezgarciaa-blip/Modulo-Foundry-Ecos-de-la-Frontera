@@ -157,6 +157,27 @@ Los mínimos se derivan de la escala de grados del catálogo (grado 0: nivel 1; 
 
 **Límites mecánicos:** la hidratación/agua disponible es relevante; Raiton sigue siendo una vulnerabilidad. El cuerpo fluyente no concede intangibilidad general, inmunidad a estados ni resistencia a todo daño. La forma completa da resistencia a contundente y nado de 18 m; el Manto es una transformación parcial y breve con nado de 12 m, no una mejora superior ni una inmunidad nueva. El Doble de vapor aceitoso conserva su límite: una explosión por turno, 5d6 de fuego en 3 m, DES mitad; enfriarlo impide la siguiente explosión.
 
+## Senda del Puño Suave · Clan Hyūga
+
+**Clasificación:** Hiden de clan. Byakugan permanece como la facultad ocular de la única línea Ikkra; el árbol no crea una segunda sangre ni concede la mirada al aprender sus técnicas. Todos los escalones exigen la tradición `puño-suave` y el nivel ocular indicado.
+
+| Nivel mínimo | Grado | Aprendizaje | Requisito ocular |
+|---:|---:|---|---|
+| 3 | 2 | Palma de los Tenketsu. | Ikkra etapa 1 |
+| 5 | 3 | Rotación Celeste (registro legado). | Ikkra etapa 2 |
+| 7 | 4 | Guardia de los Sesenta y Cuatro. | Ikkra etapa 2 |
+| 9 | 5 | Sesenta y Cuatro Palmas. | Ikkra etapa 2 |
+| 13 | 7 | Paso Protector de Ocho Trigramas: forma defensiva avanzada. | Ikkra etapa 2 |
+| 16 | 8 | Puños Gemelos del León: maestría ofensiva. | Ikkra etapa 2 |
+
+Los niveles mínimos se calculan a partir de la tabla general de grados, no de una lista manual duplicada. El árbol ordena las seis técnicas y conserva sus requisitos reales de acceso; aprender una técnica no despierta ni aumenta Ikkra. Las etapas oculares se obtienen por la progresión propia de la Mirada y los hitos del DM.
+
+**Compatibilidad histórica:** se conserva `cuerpo-leones-gemelos` (grado 5, utilidad) sin cambiar sus datos ni reasignar compras. La entrada `cuerpo-clan-hyuga-leones` (grado 8, ataque) representa la maestría ofensiva, con una sola tirada y sin ataques extra por usar ambas manos. También se conservan las entradas previas de Rotación Celeste y Guardia; la nueva ruta no migra personajes ni elimina técnicas existentes.
+
+## Hiden Hōzuki separado de Cuerpo fluyente
+
+El árbol `hozuki` contiene solo **Manguera de Presión** y **Manto de Agua Viva**, que exigen la tradición `hozukis-agua` además de la herencia complementaria. **Bala del dedo de agua**, **Cuerpo de la corriente viva** y **Doble del vapor aceitoso** permanecen en la progresión de Cuerpo fluyente y no se etiquetan como Hiden: su aprendizaje depende de la herencia, no de la tradición acuática.
+
 ## No se convierten en un árbol de clan
 
 - Hatake, Hōki, Karatachi, Shimura, Yotsuki, Izuno, Yoimura, Kagetsu, Wagarashi y Wasabi: familia identificada, pero no una facultad de clan confirmada.

@@ -121,5 +121,14 @@
   ],
   "quietud-tsuchigumo": [
     "3.92.94: Acceso Hiden por tradición/clan: se restringe el aprendizaje a enseñanza autorizada sin cambiar grado, coste, dados, activación, alcance ni efectos."
+  ],
+  "sangre-fluyente-agua": [
+    "3.92.106: se marca explícitamente el acceso como herencia complementaria Hōzuki para no exigir fuerza divina. Se conservan ID, grado, coste, dados, activación, alcance, texto y efectos."
+  ],
+  "sangre-fluyente-bala": [
+    "3.92.106: se marca explícitamente el acceso como herencia complementaria Hōzuki para no exigir fuerza divina. Se conservan ID, grado, coste, dados, activación, alcance, texto y efectos."
+  ],
+  "sangre-fluyente-vapor": [
+    "3.92.106: se marca explícitamente el acceso como herencia complementaria Hōzuki para no exigir fuerza divina. Se conservan ID, grado, coste, dados, activación, alcance, texto y efectos."
   ]
 }
