@@ -65,17 +65,19 @@ const escapar = value => String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","
 export function datosFichaCompanero({
   animal, perfil, invocadorUuid, invocadorNombre, folderId=null,
   propietarios=[], img="icons/svg/mystery-man.svg", modulo="ecos-frontera",
-  pgActual=null, pgMaxAnterior=null
+  pgActual=null, pgMaxAnterior=null, tipoVinculo="pacto", vinculoId=null
 }) {
   if(!animal?.id||!perfil||!invocadorUuid)throw new TypeError("Faltan el animal, el perfil o el Actor invocador.");
-  const nombre=`Compañero de Pacto · ${animal.nombre}`;
+  const esNinken=tipoVinculo==="ninken";
+  const nombre=esNinken?`Ninken Inuzuka · ${animal.nombre}`:`Compañero de Pacto · ${animal.nombre}`;
+  const idVinculo=String(vinculoId??animal.id);
   const huella=huellaFichaCompanero(animal.id,perfil);
   const pgActualizado=conservarHeridasCompanero(pgActual,pgMaxAnterior,perfil.pg);
   const tamano=tamanoCompanero(animal.id),dimension=extensionTokenCompanero(animal.id);
   const especie=escapar(animal.nombre);
   const invocador=escapar(invocadorNombre);
-  const bio=`<h2>${especie} · Compañero de Pacto</h2>
-<p><b>Invocador vinculado:</b> ${invocador}</p>
+  const bio=`<h2>${especie} · ${esNinken?"Ninken Inuzuka":"Compañero de Pacto"}</h2>
+<p><b>${esNinken?"Compañero de clan":"Invocador vinculado"}:</b> ${invocador}</p>
 <p><b>Etapa del vínculo:</b> ${escapar(perfil.nombre)} · nivel ${perfil.nivel}/20.</p>
 <p><b>Perfil:</b> ${perfil.pg} PG · CA ${perfil.ca} · ataque +${perfil.ataque} · daño ${escapar(perfil.dano)} · salvaciones +${perfil.salvaciones} · CD ${perfil.cd}.</p>
 <p><b>Movimiento:</b> ${escapar(animal.habitat??"adaptado a su especie")}.</p>
@@ -119,7 +121,7 @@ export function datosFichaCompanero({
     prototypeToken:{
       name:nombre,actorLink:true,disposition:1,width:dimension,height:dimension,
       texture:{src:img},bar1:{attribute:"attributes.hp"},
-      flags:{[modulo]:{pactoCompanero:{invocadorUuid,animalId:animal.id}}}
+      flags:{[modulo]:{pactoCompanero:{invocadorUuid,animalId:animal.id,vinculoId:idVinculo,tipoVinculo}}}
     },
     system:{
       abilities:Object.fromEntries(["str","dex","con","int","wis","cha"].map(key=>[key,{value:10,proficient:0,bonuses:{check:"",save:String(perfil.salvaciones)}}])),
@@ -158,7 +160,7 @@ export function datosFichaCompanero({
         equipoVerbe:true,
         noXP:true,
         pactoCompanero:{
-          version:1,invocadorUuid,animalId:animal.id,
+          version:1,invocadorUuid,animalId:animal.id,vinculoId:idVinculo,tipoVinculo,
           nivel:perfil.nivel,huella,
           gestion:"dm",accionCompartida:true
         }

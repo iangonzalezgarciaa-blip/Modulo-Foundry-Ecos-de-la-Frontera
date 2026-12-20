@@ -38,7 +38,7 @@ import { ESTADO_MANO_ROTA, ESTADO_IMPETU, consecuenciasDelChoque } from "./choqu
 import { ESTADOS_RUPTURA, DEFENSAS, defensaDe, ponerDefensa, bonoDefensa, defensaSugerida, configurarProveedorDotesActivas } from "./ruptura.js";
 import { DADOS_VERBE, dadoNivel, modoReserva, reservaBase, nivelesSinTirar } from "./verbe-reserva.js";
 import { RAMAS_TALENTO_IDS, normalizarTalentos, talentosDesdeResultados, talentoDesdeD20, ajustarPlanPorTalento, talentoDe, caracteristicaTecnicaCuerpo, NOMBRE_CARACTERISTICA_CUERPO } from "./verbe-talento.js";
-import { animalPorD100, TALENTO_MINIMO_DESPERTAR_PACTO, puedeDespertarPactoAnimal, progresionVinculoAnimal } from "./pacto-animals-core.js";
+import { animalPorD100, TALENTO_MINIMO_DESPERTAR_PACTO, puedeDespertarPactoAnimal, progresionVinculoAnimal, progresionNinken } from "./pacto-animals-core.js";
 import { datosFichaCompanero, estadoAccionPacto, consumirAccionPacto } from "./pacto-companero.js";
 import { ETAPAS, ETAPA_MAX, etapaDe, datosEtapa, permisoEtapa, DESCUBRIR, MODOS_NATURALEZA, MODOS_SEGUNDA, modoSegunda, modoNaturaleza, siguienteDescubrimiento, requisitoDescubrir, diasRestantes } from "./verbe-etapas.js";
 import { CAMPOS_TECNICA, CAMPOS_DOTE, leerCamposTecnica, leerCamposDote, diferencias, aplicarEdicionTecnica, catalogoConEdiciones } from "./verbe-ediciones.js";
@@ -769,10 +769,16 @@ function contextoAccionCompaneroPacto(activity) {
   const link=companion?.getFlag?.(MOD,"pactoCompanero");
   if(!link?.invocadorUuid)return null;
   const invocador=resolverActorPacto(link.invocadorUuid);
-  if(!invocador||estado(invocador)?.pactoAnimal?.id!==link.animalId)return null;
+  if(!invocador)return null;
+  const tipoVinculo=link.tipoVinculo??"pacto";
+  const campoEstado=tipoVinculo==="ninken"?"ninken":"pactoAnimal";
+  const vinculo=estado(invocador)?.[campoEstado];
+  if(tipoVinculo==="ninken"){
+    if(vinculo?.id!=="inuzuka"||link.vinculoId!=="inuzuka")return null;
+  }else if(vinculo?.id!==link.animalId)return null;
   const activacion=activity?.activation?.type??activity?.system?.activation?.type??
     activity?.item?.system?.activities?.[activity?.id]?.activation?.type;
-  return {companion,invocador,activacion};
+  return {companion,invocador,activacion,campoEstado,tipoVinculo};
 }
 /** Solo el DM activa el ataque de la ficha; el compañero no adquiere un turno propio. */
 Hooks.on("dnd5e.preUseActivity",activity=>{
@@ -789,7 +795,7 @@ Hooks.on("dnd5e.preUseActivity",activity=>{
     return false;
   }
   const combate=String(game.combat.id??"combate"),ronda=Number(game.combat.round)||0;
-  const guardado=estadoAccionPacto(estado(ctx.invocador)?.pactoAnimal?.acciones,{combate,ronda});
+  const guardado=estadoAccionPacto(estado(ctx.invocador)?.[ctx.campoEstado]?.acciones,{combate,ronda});
   const memo=ACCIONES_COMPANERO_PACTO.get(ctx.invocador.uuid);
   const actual=memo?.combate===combate&&memo?.ronda===ronda?memo:guardado;
   if(actual.usada||actual.pendiente){
@@ -803,12 +809,12 @@ Hooks.on("dnd5e.postUseActivity",activity=>{
   const ctx=ACTIVIDAD_PACTO_PENDIENTE.get(activity);
   if(!ctx)return;
   ACTIVIDAD_PACTO_PENDIENTE.delete(activity);
-  const actual=estadoAccionPacto(estado(ctx.invocador)?.pactoAnimal?.acciones,{combate:ctx.combate,ronda:ctx.ronda});
+  const actual=estadoAccionPacto(estado(ctx.invocador)?.[ctx.campoEstado]?.acciones,{combate:ctx.combate,ronda:ctx.ronda});
   const r=consumirAccionPacto(actual,{combate:ctx.combate,ronda:ctx.ronda,actorNombre:ctx.companion.name});
   if(!r.ok)return;
   ACCIONES_COMPANERO_PACTO.set(ctx.invocador.uuid,r.estado);
   const e=foundry.utils.deepClone(estado(ctx.invocador)??{});
-  e.pactoAnimal={...(e.pactoAnimal??{}),acciones:r.estado};
+  e[ctx.campoEstado]={...(e[ctx.campoEstado]??{}),acciones:r.estado};
   ctx.invocador.update({[`flags.${MOD}.${F}`]:e},{ecosPactoAccion:true})
     .catch(err=>console.error(`${MOD} | acción compartida de Pacto`,err));
 });
@@ -1923,6 +1929,15 @@ export function perfilVinculoPacto(actor) {
   ].filter(id=>conoce(actor,id));
   return progresionVinculoAnimal(nivelDe(actor),entrenamientos);
 }
+export function perfilVinculoNinken(actor) {
+  const e=estado(actor)??{};
+  if(e.ninken?.id!=="inuzuka")return null;
+  const entrenamientos=[
+    "rastro-inuzuka-adiestramiento-vigor","rastro-inuzuka-adiestramiento-guardia",
+    "rastro-inuzuka-adiestramiento-instinto","rastro-inuzuka-adiestramiento-fuerza"
+  ].filter(id=>conoce(actor,id));
+  return progresionNinken(nivelDe(actor),entrenamientos);
+}
 /* ------------------------------------------------------------------ */
 /*  Ficha PNJ persistente del compañero natural                       */
 /* ------------------------------------------------------------------ */
@@ -1931,6 +1946,10 @@ const ADIESTRAMIENTOS_PACTO = new Set([
   "pacto-entrenamiento-vigor","pacto-entrenamiento-guardia",
   "pacto-entrenamiento-instinto","pacto-entrenamiento-fuerza"
 ]);
+const ADIESTRAMIENTOS_NINKEN = new Set([
+  "rastro-inuzuka-adiestramiento-vigor","rastro-inuzuka-adiestramiento-guardia",
+  "rastro-inuzuka-adiestramiento-instinto","rastro-inuzuka-adiestramiento-fuerza"
+]);
 function resolverActorPacto(uuid) {
   if(!uuid)return null;
   try {
@@ -1938,14 +1957,18 @@ function resolverActorPacto(uuid) {
     return doc instanceof Actor?doc:doc?.actor instanceof Actor?doc.actor:null;
   } catch { return null; }
 }
-function companionDe(actor) {
-  const e=estado(actor)?.pactoAnimal;
+function companionDe(actor,tipoVinculo="pacto") {
+  const campo=tipoVinculo==="ninken"?"ninken":"pactoAnimal";
+  const e=estado(actor)?.[campo];
+  const coincide=a=>{
+    const link=a?.getFlag?.(MOD,"pactoCompanero");
+    return !!link&&link.invocadorUuid===actor?.uuid&&(link.tipoVinculo??"pacto")===tipoVinculo;
+  };
   const directo=resolverActorPacto(e?.actorUuid);
-  if(directo?.getFlag?.(MOD,"pactoCompanero")?.invocadorUuid===actor?.uuid)return directo;
-  return [...(game.actors?.contents??game.actors??[])].find(a=>
-    a.type==="npc" && a.getFlag?.(MOD,"pactoCompanero")?.invocadorUuid===actor?.uuid
-  )??null;
+  if(coincide(directo))return directo;
+  return [...(game.actors?.contents??game.actors??[])].find(a=>a.type==="npc"&&coincide(a))??null;
 }
+function ninkenDe(actor) { return companionDe(actor,"ninken"); }
 function propietariosPacto(actor) {
   return [...(game.users?.contents??game.users??[])].filter(u=>
     !u.isGM && actor?.testUserPermission?.(u,"OWNER")
@@ -1956,7 +1979,7 @@ function fichaCompaneroVigente(actor,companion,huella) {
     companion.getFlag?.(MOD,"pactoCompanero")?.invocadorUuid===actor.uuid &&
     companion.getFlag?.(MOD,"pactoCompanero")?.huella===huella;
 }
-async function crearTokenPacto(scene,actor,companion,animalId) {
+async function crearTokenPacto(scene,actor,companion,animalId,tipoVinculo="pacto",vinculoId=animalId) {
   if(!scene||!actor||!companion)return null;
   const todasLasEscenas=[...(game.scenes?.contents??game.scenes??[])];
   let existente=null;
@@ -1991,7 +2014,7 @@ async function crearTokenPacto(scene,actor,companion,animalId) {
   delete data._id;delete data.id;
   data.hidden=false;data.disposition=globalThis.CONST?.TOKEN_DISPOSITIONS?.FRIENDLY??1;
   data.flags??={};data.flags[MOD]??={};
-  data.flags[MOD].pactoCompanero={invocadorUuid:actor.uuid,animalId,gestion:"dm"};
+  data.flags[MOD].pactoCompanero={invocadorUuid:actor.uuid,animalId,vinculoId,tipoVinculo,gestion:"dm"};
   const [token]=await scene.createEmbeddedDocuments("Token",[data]);
   return token??null;
 }
@@ -2085,6 +2108,84 @@ export async function asegurarFichaPactoAnimal(actor,{sceneId=null}={}) {
   FICHAS_PACTO_EN_CURSO.set(actor.uuid,trabajo);
   return trabajo;
 }
+/** Ficha NPC persistente del ninken Inuzuka. Solo el DM crea y administra este Actor. */
+export async function asegurarFichaNinken(actor,{sceneId=null}={}) {
+  if(!soyGM()||!actor||estado(actor)?.ninken?.id!=="inuzuka")return false;
+  const clave=String(actor.uuid)+":ninken";
+  const anterior=FICHAS_PACTO_EN_CURSO.get(clave);
+  if(anterior)return anterior;
+  const trabajo=(async()=>{
+    const e=estado(actor)??{},vinculo=e.ninken;
+    const base=D.pactosAnimales?.find(x=>x.id==="perro");
+    const animal=base?{...base,nombre:String(vinculo.nombre??"Ninken").slice(0,60),santuario:"Konohagakure",habitat:"Compañero de clan Inuzuka"}:null;
+    const perfil=perfilVinculoNinken(actor);
+    if(!animal||!perfil)return false;
+    let carpeta=game.folders?.find?.(x=>x.type==="Actor"&&x.name==="Compañeros de Pacto");
+    if(!carpeta&&globalThis.Folder?.create)carpeta=await Folder.create({name:"Compañeros de Pacto",type:"Actor"});
+    const propietarios=propietariosPacto(actor);
+    let companion=ninkenDe(actor);
+    const datos=datosFichaCompanero({animal,perfil,invocadorUuid:actor.uuid,invocadorNombre:actor.name,folderId:carpeta?.id??companion?.folder?.id??null,propietarios,img:"icons/svg/mystery-man.svg",pgActual:companion?.system?.attributes?.hp?.value??null,pgMaxAnterior:companion?.system?.attributes?.hp?.max??null,modulo:MOD,tipoVinculo:"ninken",vinculoId:"inuzuka"});
+    const meta=datos.flags[MOD].pactoCompanero;
+    if(!companion){
+      const [created]=await Actor.createDocuments([datos]);
+      companion=created;
+      if(!companion)throw new Error("Foundry no devolvió la ficha PNJ del ninken.");
+    }else{
+      const huellaAnterior=companion.getFlag(MOD,"pactoCompanero")?.huella;
+      if(huellaAnterior!==meta.huella){
+        await companion.update({name:datos.name,img:datos.img,folder:datos.folder,ownership:datos.ownership,prototypeToken:datos.prototypeToken,"system.attributes.ac.calc":datos.system.attributes.ac.calc,"system.attributes.ac.flat":datos.system.attributes.ac.flat,"system.attributes.hp.value":datos.system.attributes.hp.value,"system.attributes.hp.max":datos.system.attributes.hp.max,"system.attributes.hp.formula":datos.system.attributes.hp.formula,"system.attributes.movement":datos.system.attributes.movement,"system.details.biography.value":datos.system.details.biography.value,"system.details.biography.public":datos.system.details.biography.public,"system.details.bond":datos.system.details.bond,"flags.ecos-frontera.pactoCompanero":meta});
+        const abilities={};
+        for(const id of ["str","dex","con","int","wis","cha"])abilities["system.abilities."+id+".bonuses.save"]=String(perfil.salvaciones);
+        await companion.update(abilities);
+      }
+      if(!carpeta&&companion.folder)carpeta=companion.folder;
+      if(carpeta&&companion.folder?.id!==carpeta.id)await companion.update({folder:carpeta.id});
+      if(JSON.stringify(companion.ownership??{})!==JSON.stringify(datos.ownership))await companion.update({ownership:datos.ownership});
+    }
+    await actualizarItemAtaquePacto(companion,datos.items[0]);
+    const actualizado=foundry.utils.deepClone(e);
+    const estadoNuevo={...vinculo,animalId:"perro",actorId:companion.id,actorUuid:companion.uuid,huellaFicha:meta.huella};
+    if(vinculo.actorUuid!==estadoNuevo.actorUuid||vinculo.huellaFicha!==meta.huella){
+      actualizado.ninken=estadoNuevo;
+      await actor.update({"flags.ecos-frontera.verbe":actualizado},{ecosNinkenFicha:true});
+    }
+    const escena=sceneId?game.scenes?.get?.(sceneId):null;
+    const escenaOrigen=actor.getActiveTokens?.()?.[0]?.document?.parent??canvas?.scene??null;
+    const destino=escena??escenaOrigen;
+    if(destino)await crearTokenPacto(destino,actor,companion,"perro","ninken","inuzuka");
+    refrescarPanel(actor.id);
+    return companion;
+  })().catch(err=>{
+    console.error("Ecos | ficha del ninken",err);
+    aLaMesa(actor,"No se pudo crear la ficha del ninken","<p>El vínculo Inuzuka sigue registrado, pero Foundry no pudo crear o sincronizar la ficha PNJ. Revisa la consola del DM: "+escH(err?.message??"error desconocido")+".</p>");
+    return false;
+  }).finally(()=>FICHAS_PACTO_EN_CURSO.delete(clave));
+  FICHAS_PACTO_EN_CURSO.set(clave,trabajo);
+  return trabajo;
+}
+/** El DM asigna una sola vez el ninken; nunca usa el d100 ni abre la rama Pacto. */
+export async function registrarNinkenInuzuka(actor,nombre) {
+  if(!soyGM()||!actor)return false;
+  const e=estado(actor)??{};
+  if(!(e.tradiciones??[]).includes("colmillo"))return rechazar("Primero el DM debe conceder la tradición Inuzuka «colmillo».","warn");
+  if(e.ninken?.id)return rechazar("Este personaje ya tiene un ninken asignado. El vínculo no se duplica ni se vuelve a sortear.","warn");
+  const limpio=String(nombre??"").replace(/[<>]/g,"").replace(/[\r\n\t]+/g," ").replace(/\s+/g," ").trim().slice(0,60);
+  if(!limpio)return rechazar("Escribe un nombre para el ninken antes de registrarlo.","warn");
+  const actualizado=foundry.utils.deepClone(e);
+  actualizado.ninken={id:"inuzuka",animalId:"perro",nombre:limpio,despertado:Date.now(),gestion:"dm"};
+  actualizado.historial=hist(e,"El DM registra a "+limpio+" como ninken de "+actor.name+". No es un Pacto de nacimiento ni concede Modo Sabio.");
+  await actor.update({"flags.ecos-frontera.verbe":actualizado},{ecosNinkenFicha:true});
+  const ficha=await asegurarFichaNinken(actor);
+  return ficha?actualizado.ninken:false;
+}
+async function solicitarFichaNinken(actor) {
+  if(!actor?.isOwner||estado(actor)?.ninken?.id!=="inuzuka")return false;
+  if(soyGM())return asegurarFichaNinken(actor);
+  alDM({accion:"capaVPactoFicha",actorId:actor.id,tipoVinculo:"ninken"});
+  aviso("Solicité al DM la creación o actualización de la ficha del ninken.");
+  return true;
+}
+
 async function solicitarFichaPactoAnimal(actor) {
   if(!actor?.isOwner||!estado(actor)?.pactoAnimal?.id)return false;
   if(soyGM())return asegurarFichaPactoAnimal(actor);
@@ -3130,7 +3231,8 @@ async function manejarInterno(d, { interno = false } = {}) {
       await serializarActor(actor, () => despertarPactoAnimalInterno(actor, d.de));
     } else if (d.accion === "capaVPactoFicha" && actor) {
       if (!interno && !propio) return;
-      await asegurarFichaPactoAnimal(actor);
+      if(d.tipoVinculo==="ninken")await asegurarFichaNinken(actor);
+      else await asegurarFichaPactoAnimal(actor);
     } else if (d.accion === "capaVClones" || d.accion === "capaVDisipar") {
       // El que pide debe ser dueño del creador (o del clon que disipa).
       let doc = null; try { doc = fromUuidSync(String(d.actorUuid ?? "")); } catch { doc = null; }
@@ -5151,6 +5253,19 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
       cerrarReplicas() { const ef=efectoV(this.actor,"replicas");if(ef)correr(this,ef.delete()); },
       shinobiDM(ev,t) { correr(this,concederShinobi(this.actor,t.dataset.campo,valorDe(this,t.dataset.de),valorDe(this,"shinobiVinculo"))); },
       despertarPactoAnimal() { confirmar("Despertar voluntario del Pacto", "<p>Con Talento Pacto 15/20 o superior puedes invocar tu vínculo de nacimiento. Se tira un único d100: la especie obtenida será permanente, abrirá Pacto y ejecutará la transposición inversa a su santuario. Allí el DM creará la ficha PNJ persistente de tu compañero. No podrás repetir el sorteo.</p><p>El despertar es opcional. ¿Quieres hacerlo ahora?</p>").then(ok => ok && correr(this, despertarPactoAnimal(this.actor))); },
+      crearNinkenInuzuka() {
+        const nombre = valorDe(this, "ninkenNombre");
+        if (!nombre) return aviso("Escribe el nombre de tu ninken.", "warn");
+        confirmar("Registrar ninken Inuzuka", "<p>El DM registrará a <b>" + escH(nombre) + "</b> como compañero único de este Inuzuka. No genera un d100, no abre la rama Pacto y no concede Modo Sabio. ¿Crear la ficha ahora?</p>").then(ok => ok && correr(this, registrarNinkenInuzuka(this.actor, nombre)));
+      },
+      sincronizarFichaNinken() { correr(this, solicitarFichaNinken(this.actor)); },
+      async abrirFichaNinken() {
+        if (!game.user.isGM) return aviso("Solo el DM puede abrir y editar la ficha del ninken.", "warn");
+        let companion = ninkenDe(this.actor);
+        if (!companion) companion = await asegurarFichaNinken(this.actor);
+        if (companion?.sheet) companion.sheet.render(true);
+        else aviso("No se pudo abrir la ficha del ninken.", "warn");
+      },
       sincronizarFichaPacto() { correr(this,solicitarFichaPactoAnimal(this.actor)); },
       async abrirFichaPacto() {
         if(!game.user.isGM)return aviso("Solo el DM puede abrir y editar la ficha de compañero.","warn");
@@ -5717,6 +5832,18 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
       const perfilAnimal = animalVinculado ? perfilVinculoPacto(a) : null;
       const fichaCompanero = animalVinculado ? (e.pactoAnimal?.actorUuid ? "Ficha PNJ vinculada" : "Ficha pendiente de sincronizar con el DM") : "";
       const botonFichaCompanero = animalVinculado ? `<p class="ecos-nota"><b>${fichaCompanero}.</b> La ficha vive en «Compañeros de Pacto», es propiedad del DM y conserva PG, ataque y adiestramientos al actualizarse.</p><p><button type="button" data-action="sincronizarFichaPacto"><i class="fa-solid fa-arrows-rotate"></i> Solicitar actualización de ficha</button> ${dm() ? `<button type="button" data-action="abrirFichaPacto"><i class="fa-solid fa-paw"></i> Abrir ficha PNJ</button>` : ""}</p>` : "";
+      const ninkenVinculado = r.id === "cuerpo" && (e.tradiciones ?? []).includes("colmillo") ? e.ninken : null;
+      const perfilNinken = ninkenVinculado?.id === "inuzuka" ? perfilVinculoNinken(a) : null;
+      const botonAbrirNinken = dm() ? "<button type=\"button\" data-action=\"abrirFichaNinken\"><i class=\"fa-solid fa-paw\"></i> Abrir ficha PNJ</button>" : "";
+      const bloqueNinken = r.id !== "cuerpo" || !(e.tradiciones ?? []).includes("colmillo") ? "" : ninkenVinculado?.id === "inuzuka"
+        ? "<div class=\"ev-pacto-animal\"><b>Ninken Inuzuka:</b> " + escH(ninkenVinculado.nombre ?? "Ninken") + " · ficha " + (ninkenVinculado.actorUuid ? "vinculada" : "pendiente de crear por el DM") + "." +
+          "<p><b>Vínculo " + perfilNinken.hito + "/5 · " + escH(perfilNinken.nombre) + "</b> — nivel del Inuzuka " + perfilNinken.nivel + "/20.</p>" +
+          "<p><b>Perfil:</b> " + perfilNinken.pg + " PG · CA " + perfilNinken.ca + " · ataque +" + perfilNinken.ataque + " · daño " + escH(perfilNinken.dano) + " · salvaciones +" + perfilNinken.salvaciones + ".</p>" +
+          "<p class=\"ecos-nota\">Una acción por ronda en la iniciativa del Inuzuka; no tiene turno independiente, Modo Sabio ni rama Pacto. Adiestramientos: " + (Object.entries(perfilNinken.entrenamiento).filter(([,v])=>v).map(([k])=>k).join(", ") || "ninguno") + ".</p>" +
+          "<p><button type=\"button\" data-action=\"sincronizarFichaNinken\"><i class=\"fa-solid fa-arrows-rotate\"></i> Sincronizar ficha</button> " + botonAbrirNinken + "</p></div>"
+        : dm()
+          ? "<div class=\"ev-pacto-animal\"><p><b>Registrar compañero ninken.</b> Solo el DM puede asignarlo; queda ligado a este Inuzuka y no abre Pacto ni Modo Sabio.</p><label>Nombre del ninken <input type=\"text\" name=\"ninkenNombre\" maxlength=\"60\" placeholder=\"Nombre del compañero\"></label> <button type=\"button\" data-action=\"crearNinkenInuzuka\"><i class=\"fa-solid fa-paw\"></i> Registrar y crear ficha</button></div>"
+          : "<p class=\"ecos-nota\">Tradición Inuzuka activa. Pide al DM que registre a tu ninken y cree su ficha de compañero.</p>";
       const bloqueDespertarAnimal = r.id !== "pacto" ? "" : animalVinculado
         ? `<div class="ev-pacto-animal"><b>Tu compañero de nacimiento:</b> ${escH(animalVinculado.nombre)} · d100 ${e.pactoAnimal?.d100 ?? "vínculo ya concedido"}<br><span class="ecos-nota">Santuario: ${escH(animalVinculado.santuario)} · Modo Sabio: ${escH(animalVinculado.modo)}.</span>
           <p><b>Vínculo ${perfilAnimal.hito}/5 · ${escH(perfilAnimal.nombre)}</b> — nivel del invocador ${perfilAnimal.nivel}/20.</p>
@@ -5739,7 +5866,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
           : (abierta ? `<span class="ecos-nota">Es el rango más alto.</span>` : "");
       return `<section class="ecos-verbe-rama ${abierta ? "" : "cerrada"}">
         <header><b>${r.nombre}</b>${principal ? " <span class='ecos-verbe-pill'>principal</span>" : ""}${e.segunda === r.id ? " <span class='ecos-verbe-pill'>segunda</span>" : ""}
-          <span>Talento <b>${talento}/20</b> · ${ahora}</span>${boton}</header>${bloqueDespertarAnimal}<p class="ecos-nota">${abierta?"El rango abre un límite de aprendizaje; no enseña automáticamente las técnicas. Desde grado 6 también necesitas las dotes de senda indicadas en cada ficha.":""}</p>
+          <span>Talento <b>${talento}/20</b> · ${ahora}</span>${boton}</header>${bloqueDespertarAnimal}${bloqueNinken}<p class="ecos-nota">${abierta?"El rango abre un límite de aprendizaje; no enseña automáticamente las técnicas. Desde grado 6 también necesitas las dotes de senda indicadas en cada ficha.":""}</p>
         <p class="ecos-nota">${abierta || r.id !== "sangre" ? escH(leadDe(r)) : ""} ${abierta ? "" : `<b>${cerradaPor}</b>`}</p>${vePropia && !["sangre", "mirada"].includes(r.id) ? `<p><button type="button" data-action="vistazo" data-rama="${r.id}" data-tooltip="Mira todas las técnicas de la rama, también las de grados que todavía no alcanzas (sin las de familia ni de linaje)"><i class="fa-solid fa-binoculars"></i> Echa un vistazo a niveles superiores</button></p>` : ""}${dones ? `<details class="ev-dones"><summary>Qué dones gano en esta rama</summary><ul class="ecos-verbe-dones">${dones}</ul></details>` : ""}</section>`;
     }).join("");
     const af = [...natsDe(a)].map(n => {
@@ -7177,8 +7304,10 @@ Hooks.on("refreshToken", token => { if (activo()) barraToken(token); });
 /** El aprendizaje y retirada de adiestramientos actualiza la ficha PNJ. */
 function revisarAdiestramientoPacto(item) {
   const actor=item?.actor,id=item?.getFlag?.(MOD,F)?.id;
-  if(!ADIESTRAMIENTOS_PACTO.has(id)||!estado(actor)?.pactoAnimal?.id)return;
-  actualizarFichaPactoPorAprendizaje(actor).catch(err=>console.error(`${MOD} | adiestramiento del compañero`,err));
+  if(ADIESTRAMIENTOS_PACTO.has(id)&&estado(actor)?.pactoAnimal?.id)
+    actualizarFichaPactoPorAprendizaje(actor).catch(err=>console.error("Ecos | adiestramiento del compañero",err));
+  if(ADIESTRAMIENTOS_NINKEN.has(id)&&estado(actor)?.ninken?.id==="inuzuka")
+    asegurarFichaNinken(actor).catch(err=>console.error("Ecos | adiestramiento ninken",err));
 }
 Hooks.on("createItem",item=>{if(activo())revisarAdiestramientoPacto(item);});
 Hooks.on("deleteItem",item=>{if(activo())revisarAdiestramientoPacto(item);});
@@ -7211,6 +7340,12 @@ Hooks.on("updateActor", (actor, cambios, opciones) => {
   }
   if(soyGM()&&!opciones?.ecosPactoFicha&&!opciones?.ecosPactoAccion&&foundry.utils.hasProperty(cambios,`flags.${MOD}.${F}`)&&estado(actor)?.pactoAnimal?.id)
     asegurarFichaPactoAnimal(actor).catch(err=>console.error(`${MOD} | sincronización de Pacto`,err));
+  const cambioNivelCompanero=foundry.utils.hasProperty(cambios,sistema.RUTAS.nivel)||foundry.utils.hasProperty(cambios,`flags.${MOD}.${F}.nivel`);
+  if(estado(actor)?.ninken?.id==="inuzuka"&&(cambioNivelCompanero||foundry.utils.hasProperty(cambios,`flags.${MOD}.${F}`))){
+    refrescarPanel(actor.id);
+    if(soyGM()&&!opciones?.ecosNinkenFicha&&!opciones?.ecosNinkenAccion&&!opciones?.ecosPactoAccion)
+      asegurarFichaNinken(actor).catch(err=>console.error("Ecos | sincronización de ninken",err));
+  }
   if (soyGM() && Number(foundry.utils.getProperty(cambios, `flags.${MOD}.${F}.valor`)) < 0 && herenciaDe(actor)?.barrera) {
     manejar({ accion: "capaVBarrera", actorId: actor.id }, { interno: true });
   }

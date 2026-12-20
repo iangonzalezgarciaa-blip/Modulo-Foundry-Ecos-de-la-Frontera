@@ -422,7 +422,7 @@ El catálogo alcanza **118 dotes originales y adaptadas D&D 5e**. Se incorpora *
 - **Límites:** la carne debe ser apta para el consumo y el DM decide si el estado del cuerpo permite aprovecharla. No hace comestible la carne venenosa, contaminada o deteriorada, no la conserva más allá de lo normal y no genera componentes, materiales valiosos ni trofeos.
 - **Distinción:** **Recolector eficiente** aumenta el alimento que encuentras al forrajear; esta dote aprovecha una presa concreta. No se duplican ni sustituyen entre sí.
 
-No se convierte *Survey Wildlife* (PF2e ID `tGIXuk0XeWmG04CX`) en otra dote: su inspección de huellas, refugios y señales se solapa en buena parte con **Rastros del entorno**, aunque su prueba posterior de conocimiento de criaturas queda como diferencia pendiente de revisar. Tampoco se fuerza una dote de tasación mundana: las fuentes encontradas para evaluación de objetos son de identificación mágica o de negociación, no una tasación general compatible con D&D 5e. `Crafter's Appraisal` y `Quick Identification` continúan pendientes por afectar a la identificación mágica.
+La diferencia restante de *Survey Wildlife* (PF2e ID `tGIXuk0XeWmG04CX`) queda completada en la **etapa 44** mediante la segunda prueba de conocimiento de **Rastros del entorno**. No se crea una dote adicional ni se duplica la inspección que ya existía. Tampoco se fuerza una dote de tasación mundana: las fuentes encontradas para evaluación de objetos son de identificación mágica o de negociación, no una tasación general compatible con D&D 5e. `Crafter's Appraisal` y `Quick Identification` continúan pendientes por afectar a la identificación mágica.
 
 
 ## Etapa 40 · facsímil de campo
@@ -481,3 +481,17 @@ Se completa la equivalencia de **Intérprete acrobático** con *Acrobatic Perfor
 La conversión conserva el uso alternativo de habilidad de la dote D&D existente y traduce el +1 circunstancial de PF2e a un bonificador plano, sin duplicar el bonificador de competencia.
 
 El catálogo permanece en **119 dotes** porque esta etapa completa una conversión existente, no crea otra dote.
+
+
+## Etapa 44 · completar Rastros del entorno
+
+Se completa la equivalencia de **Rastros del entorno** con *Survey Wildlife* (PF2e ID `tGIXuk0XeWmG04CX`). La dote D&D ya existía: se conserva su ID de catálogo y Foundry (`e03x000000000077`), sin añadir una ficha duplicada.
+
+- **Nivel y familia:** nivel 1, dote de habilidad existente.
+- **Requisito:** Sabiduría 13 y competencia en Supervivencia.
+- **Primera prueba:** se mantienen los 10 minutos de inspección del área natural de hasta 300 pies, la prueba de Sabiduría (Supervivencia) CD 13 y la información básica sobre rastros observables.
+- **Segunda prueba:** tras superar la inspección, se puede realizar una prueba de conocimiento apropiada, con característica y habilidad elegidas por el DM según los indicios, para deducir más sobre las criaturas que podrían haberlos dejado.
+- **Penalizador:** la segunda prueba recibe −2 al resultado total. Se elimina si el personaje tiene **Pericia en Supervivencia**, traducción D&D del dominio avanzado de la fuente.
+- **Límites:** la segunda prueba no crea información que las señales no contengan. No revela automáticamente cantidad, identidad o especie exacta, posición actual ni presencia actual de las criaturas. Fallarla no revoca la información de la primera prueba.
+
+La conversión conserva una sola inspección por área cada 24 horas y la adjudicación del DM. Se registra el ID PF2e para ocultar la entrada fuente y evitar duplicados.

@@ -59,7 +59,8 @@ const PF2E_CUBIERTOS_POR_DND = Object.freeze({
   "xLD9EmkEmT8hgwv7": ["Facsímil de campo"],
   "gUqvezs2zzoTXFAI": ["Intimidación colectiva"],
   "t3btih0O5RUwWynt": ["Guardado discreto"],
-  "f0faBEUPtspdutKx": ["Intérprete acrobático"]
+  "f0faBEUPtspdutKx": ["Intérprete acrobático"],
+  "tGIXuk0XeWmG04CX": ["Rastros del entorno"]
 });
 const PF2E_CUBIERTOS_POR_NOMBRE = new Set(["plant empathy", "empatia vegetal"]);
 

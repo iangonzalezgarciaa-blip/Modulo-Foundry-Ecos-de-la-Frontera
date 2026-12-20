@@ -21,12 +21,12 @@ async function usar(a,id,extra={}){
 test('las transformaciones de clan habilitan las técnicas que exigen su modo activo',async()=>{
   const rangos=Object.fromEntries(D.ramas.map(r=>[r.id,11]));
   const casos=[
-    {nombre:'Inuzuka',tradicion:'colmillo',hitosShinobi:['sotoro-inuzuka'],activar:'cuerpo-clan-inuzuka-sotoro',continuar:'cuerpo-clan-inuzuka-colmillo-lobo',modo:'inuzuka-forma'},
+    {nombre:'Inuzuka',tradicion:'colmillo',ninken:{id:'inuzuka',nombre:'Ninken de prueba'},hitosShinobi:['sotoro-inuzuka'],activar:'cuerpo-clan-inuzuka-sotoro',continuar:'cuerpo-clan-inuzuka-colmillo-lobo',modo:'inuzuka-forma'},
     {nombre:'Onikuma',tradicion:'onikuma-posesion',activar:'pacto-clan-onikuma-posesion',continuar:'pacto-clan-onikuma-desborde',modo:'onikuma-posesion'},
     {nombre:'Tenrō',tradicion:'tenro-manada',activar:'cuerpo-clan-tenro-piel-loba',continuar:'cuerpo-clan-tenro-mordida',modo:'tenro-piel'}
   ];
   for(const c of casos){
-    const a=actor({rangos,tradiciones:[c.tradicion],hitosShinobi:c.hitosShinobi??[]});
+    const a=actor({rangos,tradiciones:[c.tradicion],ninken:c.ninken,hitosShinobi:c.hitosShinobi??[]});
     assert.ok(await usar(a,c.activar),`No se pudo activar la forma de ${c.nombre}.`);
     assert.ok(a.effects.some(e=>e.getFlag('ecos-frontera','verbe')?.modo===c.modo),`La forma de ${c.nombre} no registró su modo activo.`);
     assert.ok(await usar(a,c.continuar),`El modo activo de ${c.nombre} no habilitó su técnica derivada.`);
@@ -328,6 +328,51 @@ test('el Compendio DM muestra los 50 relatos divinos y patronazgos sin filtrarlo
   assert.equal(jugadores.includes('Mei Terumī'),false,'el compendio de jugadores no debe revelar referencias canónicas reservadas');
 });
 
+test('todos los árboles Hiden conservan una progresión completa, ordenada y enlazada al catálogo',()=>{
+  assert.ok(Array.isArray(D.arbolesHiden)&&D.arbolesHiden.length>0);
+  for(const arbol of D.arbolesHiden){
+    assert.equal(arbol.progresion.length,arbol.tecnicas.length,
+      arbol.id+' debe ofrecer un escalón por cada técnica');
+    assert.deepEqual(arbol.progresion.map(x=>x.nivelMinimo),
+      [...arbol.progresion.map(x=>x.nivelMinimo)].sort((a,b)=>a-b),
+      arbol.id+' debe ordenar sus técnicas por nivel mínimo');
+    for(const paso of arbol.progresion){
+      const tecnica=D.tecnicas.find(x=>x.id===paso.tecnica);
+      assert.ok(tecnica,arbol.id+' enlaza una técnica real: '+paso.tecnica);
+      assert.equal(paso.grado,Number(tecnica.g),paso.tecnica+' debe mantener el grado del catálogo');
+      assert.ok(Number.isInteger(paso.nivelMinimo)&&paso.nivelMinimo>=1,
+        paso.tecnica+' debe tener un nivel mínimo válido');
+      const meta=tecnica.item?.flags?.["ecos-frontera"]?.verbe;
+      const tradicionEsperada=meta?.acceso?.tradicion??arbol.tradicion;
+      assert.equal(paso.acceso.tradicion,tradicionEsperada,
+        paso.tecnica+' debe conservar el requisito de tradición efectivo de la técnica');
+    }
+  }
+});
+
+test('las técnicas Inuzuka requieren un ninken del clan, separado del Pacto de nacimiento',()=>{
+  const meta={acceso:{tradicion:'colmillo',ninken:true}};
+  assert.equal(accesoShinobi(meta,{estado:{tradiciones:['colmillo']}}).ok,false);
+  assert.equal(accesoShinobi(meta,{estado:{tradiciones:['colmillo'],ninken:{id:'inuzuka'}}}).ok,true);
+  assert.equal(accesoShinobi(meta,{estado:{tradiciones:['colmillo'],pactoAnimal:{id:'perro'}}}).ok,false,
+    'un Pacto d100 no sustituye el ninken de nacimiento Inuzuka');
+});
+test('las técnicas conjuntas Inuzuka y los cuatro adiestramientos comparten el requisito ninken',()=>{
+  const ids=[
+    'cuerpo-clan-inuzuka-gatsuga','cuerpo-clan-inuzuka-sotoro',
+    'cuerpo-clan-inuzuka-colmillo-lobo','rastro-inuzuka-adiestramiento-vigor',
+    'rastro-inuzuka-adiestramiento-guardia','rastro-inuzuka-adiestramiento-instinto','rastro-inuzuka-adiestramiento-fuerza'
+  ];
+  for(const id of ids){
+    const tecnica=D.tecnicas.find(x=>x.id===id);
+    assert.ok(tecnica,id);
+    assert.equal(tecnica.item.flags['ecos-frontera'].verbe.acceso.ninken,true,id);
+    assert.equal(tecnica.item.flags['ecos-frontera'].verbe.acceso.tradicion,'colmillo',id);
+  }
+  const arbol=D.arbolesHiden.find(x=>x.id==='inuzuka');
+  assert.ok(ids.every(id=>arbol.tecnicas.includes(id)),'el árbol Inuzuka debe incluir técnicas de firma y adiestramientos');
+  assert.ok(ids.every(id=>arbol.progresion.some(x=>x.tecnica===id)),'cada técnica Inuzuka debe tener escalón calculado');
+});
 test('los árboles Hiden exponen niveles mínimos reales y respetan las etapas oculares',()=>{
   const hyuga=D.arbolesHiden.find(x=>x.id==='hyuga');
   assert.ok(hyuga,'la Senda del Puño Suave debe conservar su árbol Hiden');
@@ -398,6 +443,9 @@ test('Vitalidad de la Espiral separa herencia complementaria, Hiden, Pulso y Cad
   assert.equal(asegurarHerenciaUzumaki(catalogo),true,'el registro es idempotente');
   assert.equal(catalogo.linajes.filter(x=>x.id==='uzumaki').length,1);
   assert.equal(catalogo.herencias.filter(x=>x.sangre==='uzumaki').length,1);
+  const heredada=catalogo.herencias.find(x=>x.sangre==='uzumaki');
+  assert.deepEqual(heredada.progresion.map(x=>[x.nivel,x.grado]),[[1,0],[7,4],[11,6],[18,9]],
+    'la función idempotente del registro debe exponer el mismo escalonado completo que el compilador');
 
   const linaje=D.linajes.find(x=>x.id==='uzumaki');
   const herencia=D.herencias.find(x=>x.sangre==='uzumaki');
@@ -409,9 +457,25 @@ test('Vitalidad de la Espiral separa herencia complementaria, Hiden, Pulso y Cad
   assert.equal(linaje.tipoHerencia,'complementaria');
   assert.equal(linaje.deidadAsociada,'maethra');
   assert.equal(herencia.tipo,'herencia complementaria de clan');
-  assert.equal(herencia.progresion[1].tecnica,'sangre-uzumaki-pulso-vital');
-  assert.equal(herencia.progresion[1].hito,'vitalidad-uzumaki-despertar');
-  assert.equal(herencia.progresion[2].hito,'cadenas-uzumaki-despertar');
+  assert.deepEqual(herencia.progresion.map(x=>[x.nivel,x.grado]),[[1,0],[7,4],[11,6],[18,9]]);
+  assert.deepEqual(herencia.progresion.map(x=>x.tecnica??null),[
+    null,'sello-clan-uzumaki-cadenas','sangre-uzumaki-pulso-vital','sello-clan-uzumaki-cadenas-sello'
+  ]);
+  assert.equal(herencia.progresion[1].hito,'cadenas-uzumaki-despertar');
+  assert.equal(herencia.progresion[1].via,'hiden');
+  assert.equal(herencia.progresion[1].acceso.tradicion,'uzumaki-fuinjutsu');
+  assert.equal(herencia.progresion[2].hito,'vitalidad-uzumaki-despertar');
+  assert.equal(herencia.progresion[2].via,'herencia');
+  assert.equal(herencia.progresion[3].hito,'cadenas-uzumaki-despertar');
+  assert.equal(herencia.progresion[3].via,'hiden');
+  for(const paso of herencia.progresion.slice(1)){
+    const tecnica=tec(paso.tecnica);
+    assert.ok(tecnica,paso.tecnica+' debe existir');
+    assert.equal(tecnica.g,paso.grado,'grado de progresión debe coincidir con el catálogo');
+    assert.equal(paso.acceso.herencia,'Vitalidad de la Espiral');
+    assert.equal(paso.acceso.hitoAprendizaje,paso.hito);
+    if(paso.via==='hiden')assert.equal(paso.acceso.tradicion,'uzumaki-fuinjutsu');
+  }
 
   const pulso=tec('sangre-uzumaki-pulso-vital');
   const cadenas=tec('sello-clan-uzumaki-cadenas');

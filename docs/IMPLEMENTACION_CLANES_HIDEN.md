@@ -134,8 +134,17 @@ Los siguientes nombres de consulta pertenecen a Nimerios. Las referencias a los 
 **Clasificación:** herencia complementaria mortal; no es una Kekkei Genkai formal ni sangre divina. En Nimerios, Maethra es patrona cultural y espiritual del clan, no antepasada.
 
 - **Fuerza vital heredada:** rasgo narrativo de resistencia y longevidad; no añade PG máximos, inmunidad ni regeneración automática.
-- **Pulso de la Espiral:** técnica de autocuración de 2d8 PG propios, una vez por Descanso Largo. Requiere nivel 11 y el hito individual `vitalidad-uzumaki-despertar` para aprenderse; una compra histórica no vuelve a comprobar ese hito al usarse. No cura a terceros, no resucita ni restaura Verbe.
-- **Cadenas de la Espiral:** manifestación excepcional. Requiere la tradición Hiden `uzumaki-fuinjutsu`, la herencia Vitalidad de la Espiral y el hito DM `cadenas-uzumaki-despertar` para aprenderse. La Prisión Adamantina conserva el mismo gate y es solo DM. El hito se valida al comprar, no en cada uso posterior.
+| Nivel mínimo | Grado | Escalón | Requisitos de aprendizaje |
+|---:|---:|---|---|
+| 1 | 0 | Fuerza vital heredada. | Ascendencia Uzumaki confirmada por el DM; rasgo narrativo, sin PG extra ni regeneración. |
+| 7 | 4 | Cadenas de la Espiral. | Herencia + tradición `uzumaki-fuinjutsu` + hito DM `cadenas-uzumaki-despertar`. |
+| 11 | 6 | Pulso de la Espiral. | Herencia + hito `vitalidad-uzumaki-despertar`; cura 2d8 PG propios una vez por Descanso Largo. |
+| 18 | 9 | Prisión de la Espiral Adamantina. | Herencia + tradición `uzumaki-fuinjutsu` + hito DM `cadenas-uzumaki-despertar`; es la maestría avanzada de Cadenas. |
+
+Los niveles 7, 11 y 18 se derivan de los grados 4, 6 y 9 del catálogo. Cadenas y Prisión se aprenden aparte y no se conceden al escoger el linaje; el despertar de Cadenas es excepcional y el DM controla su concesión. El hito de aprendizaje no bloquea después el uso de una técnica ya comprada.
+
+- **Pulso de la Espiral:** no cura a terceros, no resucita ni restaura Verbe. Una compra histórica no vuelve a comprobar el hito al usarse.
+- **Cadenas y Prisión:** ambas requieren herencia, tradición Hiden y el despertar individual. La Prisión, por ser grado 9 y nivel mínimo 18, queda como dominio avanzado; no aumenta por sí sola la cantidad de acciones ni concede control automático sobre cualquier objetivo.
 - **Regla general de adquisición:** `acceso.hitoAprendizaje` exige un hito al aprender; `acceso.hitos` exige cumplir todos los hitos enumerados. Ninguno revoca técnicas que ya se hayan comprado. Los requisitos permanentes `acceso.hito`, de herencia, tradición y etapa ocular siguen aplicándose en sus propios ámbitos.
 - La mordida curativa de Karin no se generaliza a todos los Uzumaki. Las fórmulas de sellado comunes siguen siendo enseñanzas Hiden independientes de la autocuración.
 - El ID histórico `sello-cadenas-adamantinas` se conserva por compatibilidad. Su aprendizaje nuevo exige `cadenas-uzumaki-despertar`; el requisito se comprueba al aprender y no bloquea una técnica que ya estuviera comprada en una ficha.
@@ -177,6 +186,41 @@ Los niveles mínimos se calculan a partir de la tabla general de grados, no de u
 ## Hiden Hōzuki separado de Cuerpo fluyente
 
 El árbol `hozuki` contiene solo **Manguera de Presión** y **Manto de Agua Viva**, que exigen la tradición `hozukis-agua` además de la herencia complementaria. **Bala del dedo de agua**, **Cuerpo de la corriente viva** y **Doble del vapor aceitoso** permanecen en la progresión de Cuerpo fluyente y no se etiquetan como Hiden: su aprendizaje depende de la herencia, no de la tradición acuática.
+
+## Senda del Rastro y la Garra · Clan Inuzuka
+
+**Clasificación:** Hiden y entrenamiento de clan, no Kekkei Genkai. El ninken es un compañero de nacimiento ligado al Inuzuka; el DM lo registra una sola vez, le asigna nombre y crea una ficha NPC persistente. No se obtiene con el sorteo d100 de Pacto, no concede la rama Pacto ni habilita Modo Sabio.
+
+### Crecimiento del ninken
+
+El perfil se actualiza con el nivel del Inuzuka. Los cinco hitos de vínculo se alcanzan en los niveles 1, 5, 9, 13 y 17:
+
+| Nivel del Inuzuka | Hito | Competencia | PG base | CA base | Ataque base | Daño natural base |
+|---:|---|---:|---:|---:|---:|---|
+| 1–4 | Confianza | +2 | 5 + 4 × nivel + 2 × PB | 12 + PB | PB + 3 | 1d6 + PB |
+| 5–8 | Coordinación | +3 | misma fórmula | misma fórmula | misma fórmula | 1d8 + PB |
+| 9–12 | Resonancia | +4 | misma fórmula | misma fórmula | misma fórmula | 1d10 + PB |
+| 13–16 | Armonía | +5 | misma fórmula | misma fórmula | misma fórmula | 2d6 + PB |
+| 17–20 | Pacto de manada | +6 | misma fórmula | misma fórmula | misma fórmula | 2d8 + PB |
+
+La fórmula de PG base es (5 + 4 	imes nivel + 2 	imes PB). Las cifras se calculan automáticamente; no se vuelven a tirar al subir de nivel. Al sincronizar la ficha se conservan las heridas ya sufridas. El perfil no crea un segundo actor de jugador: la ficha NPC y su token pertenecen al DM; el Inuzuka dispone de permiso Observer.
+
+### Cuatro adiestramientos
+
+| Técnica | Efecto permanente |
+|---|---|
+| Adiestramiento ninken: vigor | Añade PG máximos iguales al nivel del Inuzuka. |
+| Adiestramiento ninken: guardia | +1 CA. |
+| Adiestramiento ninken: instinto | +1 ataque y +1 a salvaciones/CD del perfil. |
+| Adiestramiento ninken: fuerza | +1d4 al daño del ataque natural básico. |
+
+Cada adiestramiento se aprende por separado. Su bonificación no se acumula consigo misma por repetir el entrenamiento y desaparece si la técnica se retira.
+
+### Economía de acciones y técnicas conjuntas
+
+El ninken comparte la iniciativa del Inuzuka y dispone de **una sola acción por ronda**. Gatsūga, Sōtōrō y Garōga consumen ese mismo presupuesto compartido: no conceden acciones adicionales, reacciones propias, multiataque ni turno independiente. La ficha no da experiencia ni botín por sí misma.
+
+**Validación pendiente de mesa:** la progresión, el control de acceso, el constructor NPC y la economía de acciones tienen pruebas automatizadas. Falta que el DM pruebe en una escena real el registro, sincronización, conservación de heridas, permisos y colocación del token en Foundry.
 
 ## No se convierten en un árbol de clan
 

@@ -1,3 +1,25 @@
+## 3.92.111 — 2026-12-20
+
+- Genera progresión para cada Genkai no ocular desde sus técnicas enlazadas, grado real, nivel mínimo y requisitos de acceso existentes.
+- Mantiene las miradas oculares y evoluciones Mangekyō/Tenseigan en su sistema específico, sin duplicar linajes ni alterar el recuento 32 Genkai / 1 Tōta.
+- Añade pruebas de cobertura para todas las Genkai no oculares; la progresión indica elegibilidad y no concede técnicas o hitos automáticamente.
+- Documenta la escala grado/nivel y el alcance de la progresión.
+
+## 3.92.110 — 2026-12-20
+
+- Añade prueba de contrato del NPC ninken: tipo de vínculo y clan, token enlazado, propiedad DM, permiso Observer y economía de una acción compartida.
+- Documenta los cinco hitos de crecimiento, fórmulas de PG/CA/ataque/daño y los cuatro adiestramientos Inuzuka.
+- Actualiza la auditoría y el plan: automatización cubierta por CI; playtest en Foundry sigue pendiente.
+
+## 3.92.109 — 2026-12-20
+
+- Actualización automática de Ecos desde main (7d40fd5): feat(inuzuka): definir crecimiento y entrenamiento del ninken. Consulta los commits incluidos para el detalle de los cambios.
+## 3.92.108 — 2026-12-20
+
+- Completa Vitalidad Uzumaki con cuatro escalones: rasgo inicial, Cadenas (nivel 7/grado 4), Pulso (nivel 11/grado 6) y Prisión (nivel 18/grado 9).
+- Cadenas y Prisión permanecen como enseñanzas Hiden; ambas exigen herencia, tradición `uzumaki-fuinjutsu` y el hito excepcional del DM.
+- Sincroniza el registro idempotente, la ficha de herencia, documentación y pruebas para evitar niveles nulos o divergencia entre el índice y el compilador.
+
 ## 3.92.107 — 2026-12-20
 
 - Los 15 árboles Hiden incorporan progresión ordenada por nivel mínimo, derivada del grado real de cada técnica y copiando sus requisitos efectivos.

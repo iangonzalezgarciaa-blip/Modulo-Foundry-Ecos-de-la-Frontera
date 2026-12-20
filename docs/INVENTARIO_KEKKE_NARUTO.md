@@ -4,6 +4,28 @@
 **Inventario formal integrado:** 32 categorías Kekkei Genkai, una Kekkei Tōta y nueve facultades Kekkei Mōra relacionadas separadas.  
 **Alcance del canon:** el índice reúne apariciones de manga, anime, películas, novelas y videojuegos. No se presenta como «32 manga-canon» ni como transcripción exhaustiva de toda variación de la franquicia.
 
+## Progresión general por linaje
+
+Cada Genkai no ocular enlaza sus técnicas a una progresión de aprendizaje derivada del grado real del catálogo. La escala aplicada es:
+
+| Grado | Nivel mínimo |
+|---:|---:|
+| 0–1 | 1 |
+| 2 | 3 |
+| 3 | 5 |
+| 4 | 7 |
+| 5 | 9 |
+| 6 | 11 |
+| 7 | 13 |
+| 8 | 16 |
+| 9 | 18 |
+| 10 | 19 |
+| 11 | 20 |
+
+El registro se genera en cada linaje como `progresionGenkai` e incluye técnica, grado, nivel mínimo y requisitos de acceso que ya tenía. Es una guía de elegibilidad: **no concede la técnica ni el hito automáticamente**. Las vías especiales —implante, trasplante, ritual o condición de obtención— permanecen vigentes.
+
+Las miradas oculares y sus evoluciones (Aster/Sharingan, Ikkra/Byakugan, Orbe/Rinnegan, Mangekyō y Tenseigan, entre otras) quedan fuera de la progresión genérica; conservan su propio registro de etapas en `D.miradas`. Así se evita duplicar raíces oculares como nuevas sangres.
+
 ## Criterio
 
 Los 32 registros se contrastan con la categoría de Kekkei Genkai, y cada fila conserva el medio señalado en el registro fuente. **No son 32 linajes independientes:** el índice tiene 30 raíces de linaje y dos evoluciones oculares que reutilizan Aster (Mangekyō) e Ikkra (Tenseigan). Las equivalencias internas de Nimerios se añaden sin renombrar IDs, sin duplicar Aster/Ikkra/Orbe/Senju/Varro y sin convertir tradiciones Hiden en sangre hereditaria. Mei Terumī aparece legítimamente en dos entradas distintas: Ebullición (Futton) y Lava (Yōton); son dos Kekkei Genkai diferentes, no una duplicación de una misma línea. Las entradas con `sinHerencia` son etapas oculares vinculadas a una sangre existente: no crean un segundo registro de herencia.
