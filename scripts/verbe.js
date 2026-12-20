@@ -5253,6 +5253,19 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
       cerrarReplicas() { const ef=efectoV(this.actor,"replicas");if(ef)correr(this,ef.delete()); },
       shinobiDM(ev,t) { correr(this,concederShinobi(this.actor,t.dataset.campo,valorDe(this,t.dataset.de),valorDe(this,"shinobiVinculo"))); },
       despertarPactoAnimal() { confirmar("Despertar voluntario del Pacto", "<p>Con Talento Pacto 15/20 o superior puedes invocar tu vínculo de nacimiento. Se tira un único d100: la especie obtenida será permanente, abrirá Pacto y ejecutará la transposición inversa a su santuario. Allí el DM creará la ficha PNJ persistente de tu compañero. No podrás repetir el sorteo.</p><p>El despertar es opcional. ¿Quieres hacerlo ahora?</p>").then(ok => ok && correr(this, despertarPactoAnimal(this.actor))); },
+      crearNinkenInuzuka() {
+        const nombre = valorDe(this, "ninkenNombre");
+        if (!nombre) return aviso("Escribe el nombre de tu ninken.", "warn");
+        confirmar("Registrar ninken Inuzuka", "<p>El DM registrará a <b>" + escH(nombre) + "</b> como compañero único de este Inuzuka. No genera un d100, no abre la rama Pacto y no concede Modo Sabio. ¿Crear la ficha ahora?</p>").then(ok => ok && correr(this, registrarNinkenInuzuka(this.actor, nombre)));
+      },
+      sincronizarFichaNinken() { correr(this, solicitarFichaNinken(this.actor)); },
+      async abrirFichaNinken() {
+        if (!game.user.isGM) return aviso("Solo el DM puede abrir y editar la ficha del ninken.", "warn");
+        let companion = ninkenDe(this.actor);
+        if (!companion) companion = await asegurarFichaNinken(this.actor);
+        if (companion?.sheet) companion.sheet.render(true);
+        else aviso("No se pudo abrir la ficha del ninken.", "warn");
+      },
       sincronizarFichaPacto() { correr(this,solicitarFichaPactoAnimal(this.actor)); },
       async abrirFichaPacto() {
         if(!game.user.isGM)return aviso("Solo el DM puede abrir y editar la ficha de compañero.","warn");
@@ -5819,6 +5832,18 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
       const perfilAnimal = animalVinculado ? perfilVinculoPacto(a) : null;
       const fichaCompanero = animalVinculado ? (e.pactoAnimal?.actorUuid ? "Ficha PNJ vinculada" : "Ficha pendiente de sincronizar con el DM") : "";
       const botonFichaCompanero = animalVinculado ? `<p class="ecos-nota"><b>${fichaCompanero}.</b> La ficha vive en «Compañeros de Pacto», es propiedad del DM y conserva PG, ataque y adiestramientos al actualizarse.</p><p><button type="button" data-action="sincronizarFichaPacto"><i class="fa-solid fa-arrows-rotate"></i> Solicitar actualización de ficha</button> ${dm() ? `<button type="button" data-action="abrirFichaPacto"><i class="fa-solid fa-paw"></i> Abrir ficha PNJ</button>` : ""}</p>` : "";
+      const ninkenVinculado = r.id === "cuerpo" && (e.tradiciones ?? []).includes("colmillo") ? e.ninken : null;
+      const perfilNinken = ninkenVinculado?.id === "inuzuka" ? perfilVinculoNinken(a) : null;
+      const botonAbrirNinken = dm() ? "<button type=\"button\" data-action=\"abrirFichaNinken\"><i class=\"fa-solid fa-paw\"></i> Abrir ficha PNJ</button>" : "";
+      const bloqueNinken = r.id !== "cuerpo" || !(e.tradiciones ?? []).includes("colmillo") ? "" : ninkenVinculado?.id === "inuzuka"
+        ? "<div class=\"ev-pacto-animal\"><b>Ninken Inuzuka:</b> " + escH(ninkenVinculado.nombre ?? "Ninken") + " · ficha " + (ninkenVinculado.actorUuid ? "vinculada" : "pendiente de crear por el DM") + "." +
+          "<p><b>Vínculo " + perfilNinken.hito + "/5 · " + escH(perfilNinken.nombre) + "</b> — nivel del Inuzuka " + perfilNinken.nivel + "/20.</p>" +
+          "<p><b>Perfil:</b> " + perfilNinken.pg + " PG · CA " + perfilNinken.ca + " · ataque +" + perfilNinken.ataque + " · daño " + escH(perfilNinken.dano) + " · salvaciones +" + perfilNinken.salvaciones + ".</p>" +
+          "<p class=\"ecos-nota\">Una acción por ronda en la iniciativa del Inuzuka; no tiene turno independiente, Modo Sabio ni rama Pacto. Adiestramientos: " + (Object.entries(perfilNinken.entrenamiento).filter(([,v])=>v).map(([k])=>k).join(", ") || "ninguno") + ".</p>" +
+          "<p><button type=\"button\" data-action=\"sincronizarFichaNinken\"><i class=\"fa-solid fa-arrows-rotate\"></i> Sincronizar ficha</button> " + botonAbrirNinken + "</p></div>"
+        : dm()
+          ? "<div class=\"ev-pacto-animal\"><p><b>Registrar compañero ninken.</b> Solo el DM puede asignarlo; queda ligado a este Inuzuka y no abre Pacto ni Modo Sabio.</p><label>Nombre del ninken <input type=\"text\" name=\"ninkenNombre\" maxlength=\"60\" placeholder=\"Nombre del compañero\"></label> <button type=\"button\" data-action=\"crearNinkenInuzuka\"><i class=\"fa-solid fa-paw\"></i> Registrar y crear ficha</button></div>"
+          : "<p class=\"ecos-nota\">Tradición Inuzuka activa. Pide al DM que registre a tu ninken y cree su ficha de compañero.</p>";
       const bloqueDespertarAnimal = r.id !== "pacto" ? "" : animalVinculado
         ? `<div class="ev-pacto-animal"><b>Tu compañero de nacimiento:</b> ${escH(animalVinculado.nombre)} · d100 ${e.pactoAnimal?.d100 ?? "vínculo ya concedido"}<br><span class="ecos-nota">Santuario: ${escH(animalVinculado.santuario)} · Modo Sabio: ${escH(animalVinculado.modo)}.</span>
           <p><b>Vínculo ${perfilAnimal.hito}/5 · ${escH(perfilAnimal.nombre)}</b> — nivel del invocador ${perfilAnimal.nivel}/20.</p>
@@ -5841,7 +5866,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
           : (abierta ? `<span class="ecos-nota">Es el rango más alto.</span>` : "");
       return `<section class="ecos-verbe-rama ${abierta ? "" : "cerrada"}">
         <header><b>${r.nombre}</b>${principal ? " <span class='ecos-verbe-pill'>principal</span>" : ""}${e.segunda === r.id ? " <span class='ecos-verbe-pill'>segunda</span>" : ""}
-          <span>Talento <b>${talento}/20</b> · ${ahora}</span>${boton}</header>${bloqueDespertarAnimal}<p class="ecos-nota">${abierta?"El rango abre un límite de aprendizaje; no enseña automáticamente las técnicas. Desde grado 6 también necesitas las dotes de senda indicadas en cada ficha.":""}</p>
+          <span>Talento <b>${talento}/20</b> · ${ahora}</span>${boton}</header>${bloqueDespertarAnimal}${bloqueNinken}<p class="ecos-nota">${abierta?"El rango abre un límite de aprendizaje; no enseña automáticamente las técnicas. Desde grado 6 también necesitas las dotes de senda indicadas en cada ficha.":""}</p>
         <p class="ecos-nota">${abierta || r.id !== "sangre" ? escH(leadDe(r)) : ""} ${abierta ? "" : `<b>${cerradaPor}</b>`}</p>${vePropia && !["sangre", "mirada"].includes(r.id) ? `<p><button type="button" data-action="vistazo" data-rama="${r.id}" data-tooltip="Mira todas las técnicas de la rama, también las de grados que todavía no alcanzas (sin las de familia ni de linaje)"><i class="fa-solid fa-binoculars"></i> Echa un vistazo a niveles superiores</button></p>` : ""}${dones ? `<details class="ev-dones"><summary>Qué dones gano en esta rama</summary><ul class="ecos-verbe-dones">${dones}</ul></details>` : ""}</section>`;
     }).join("");
     const af = [...natsDe(a)].map(n => {
