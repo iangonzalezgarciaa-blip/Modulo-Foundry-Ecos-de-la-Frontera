@@ -18,7 +18,7 @@ test("la etapa 40 completa Facsímil de campo con IDs de catálogo y Foundry ún
   assert.equal(feat.categoria, "skill");
   assert.deepEqual(feat.req.car, {});
   assert.deepEqual(feat.req.herramientasAlternativas, [[{tool:"alchemist",rango:1},{tool:"brewer",rango:1},{tool:"calligrapher",rango:1},{tool:"carpenter",rango:1},{tool:"cartographer",rango:1},{tool:"cobbler",rango:1},{tool:"cook",rango:1},{tool:"glassblower",rango:1},{tool:"jeweler",rango:1},{tool:"leatherworker",rango:1},{tool:"mason",rango:1},{tool:"painter",rango:1},{tool:"potter",rango:1},{tool:"smith",rango:1},{tool:"tinker",rango:1},{tool:"weaver",rango:1},{tool:"woodcarver",rango:1} ]]);
-  assert.equal(feat.accion.tipo, "passive");
+  assert.equal(feat.accion.tipo, "action");
   assert.equal(feat.accion.duracion, "1 minuto");
   assert.equal(feat.item.type, "feat");
   assert.equal(feat.item.system.description.value, feat.descripcion);

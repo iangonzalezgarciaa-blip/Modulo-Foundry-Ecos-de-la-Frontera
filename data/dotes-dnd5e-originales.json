@@ -7938,7 +7938,7 @@
       "prerrequisitosDotes": [],
       "repetible": false,
       "accion": {
-        "tipo": "passive",
+        "tipo": "action",
         "duracion": "1 minuto"
       },
       "regla": {
