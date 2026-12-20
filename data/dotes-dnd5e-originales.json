@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": 25,
+  "version": 26,
   "sistema": "dnd5e",
   "titulo": "Dotes originales D&D 5e y adaptaciones PF2e aprobadas",
-  "etapa": 25,
-  "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego. La etapa 25 incorpora cinco adaptaciones nuevas de conceptos PF2e, reescritas como reglas D&D 5e y niveladas en el catálogo compartido.",
+  "etapa": 26,
+  "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego. La etapa 25 incorpora cinco adaptaciones nuevas de conceptos PF2e, reescritas como reglas D&D 5e y niveladas en el catálogo compartido. La etapa 26 añade cinco adaptaciones de rango avanzado (niveles D&D 8, 12 y 16), manteniendo sus prerrequisitos de característica, competencia, dotes previas e idiomas.",
   "dotes": [
     {
       "id": "herbolaria-de-campana",
@@ -5873,6 +5873,311 @@
           }
         },
         "requirements": "Constitución 13 y competencia con escudos.",
+        "source": {
+          "custom": "Ecos de la Frontera · dote original D&D 5e"
+        }
+      }
+    },
+    {
+      "id": "paladar-experto",
+      "nombre": "Paladar experto",
+      "categoria": "skill",
+      "nivel": 8,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "prc",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "wis": 15
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Sabiduría 15 y Pericia en Percepción.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "detectar-toxinas-por-sabor",
+        "prueba": "Sabiduría (Percepción)",
+        "cd": "CD del veneno o CD 15 si no existe",
+        "momento": "antes de ingerir una pequeña muestra",
+        "detecta": [
+          "alimentos o bebidas con veneno no mágico",
+          "contaminación o alteraciones no mágicas perceptibles por sabor u olor"
+        ],
+        "noDetecta": [
+          "identidad exacta o composición del veneno",
+          "venenos mágicos o efectos sin sabor u olor perceptible",
+          "contaminantes sin rastro detectable"
+        ],
+        "beneficio": "si detectas el peligro a tiempo, puedes escupir la muestra y evitar ingerir esa dosis"
+      },
+      "descripcion": "<p>Has refinado el gusto y el olfato hasta reconocer alteraciones sutiles en alimentos y bebidas. Cuando pruebas una pequeña muestra antes de consumirla por completo, puedes realizar una prueba de Sabiduría (Percepción) para advertir si contiene un veneno no mágico o una contaminación perceptible por sabor u olor. La CD es la del veneno; si no tiene una CD definida, el DM establece CD 15.</p><p>Con un éxito, detectas que la muestra es peligrosa antes de ingerirla por completo y puedes escupirla para evitar esa dosis. No identificas automáticamente el veneno ni sus ingredientes. Esta dote no detecta sustancias mágicas, venenos sin señales perceptibles ni peligros que no puedan descubrirse mediante el gusto u olfato. No concede resistencia ni inmunidad al veneno y no protege a otras criaturas que consuman la misma comida.</p>",
+      "img": "icons/consumables/potions/potion-bottle-corked-orange.webp",
+      "item": {
+        "_id": "e03x000000000094",
+        "name": "Paladar experto",
+        "type": {
+          "value": "feat",
+          "subtype": ""
+        },
+        "img": "icons/consumables/potions/potion-bottle-corked-orange.webp",
+        "system": {
+          "description": {
+            "value": "<p>Has refinado el gusto y el olfato hasta reconocer alteraciones sutiles en alimentos y bebidas. Cuando pruebas una pequeña muestra antes de consumirla por completo, puedes realizar una prueba de Sabiduría (Percepción) para advertir si contiene un veneno no mágico o una contaminación perceptible por sabor u olor. La CD es la del veneno; si no tiene una CD definida, el DM establece CD 15.</p><p>Con un éxito, detectas que la muestra es peligrosa antes de ingerirla por completo y puedes escupirla para evitar esa dosis. No identificas automáticamente el veneno ni sus ingredientes. Esta dote no detecta sustancias mágicas, venenos sin señales perceptibles ni peligros que no puedan descubrirse mediante el gusto u olfato. No concede resistencia ni inmunidad al veneno y no protege a otras criaturas que consuman la misma comida.</p>"
+          }
+        },
+        "requirements": "Sabiduría 15 y Pericia en Percepción.",
+        "source": {
+          "custom": "Ecos de la Frontera · dote original D&D 5e"
+        }
+      }
+    },
+    {
+      "id": "escalada-magistral",
+      "nombre": "Escalada magistral",
+      "categoria": "skill",
+      "nivel": 8,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ath",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "str": 15
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Fuerza 15, Pericia en Atletismo y Escalada fluida.",
+      "prerrequisitosDotes": [
+        "escalada-fluida"
+      ],
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "mejora-velocidad-trepar",
+        "sustituye": "Escalada fluida",
+        "velocidadTrepar": "igual a tu velocidad caminando",
+        "requisitos": [
+          "una mano libre",
+          "no llevar armadura pesada"
+        ],
+        "limites": [
+          "no permite trepar superficies sin asideros",
+          "no elimina pruebas de Atletismo en superficies difíciles",
+          "no concede velocidad de trepar si no tienes Escalada fluida"
+        ]
+      },
+      "descripcion": "<p>Tu técnica para escalar se ha vuelto tan eficiente que puedes ascender casi tan deprisa como corres. Si tienes la dote Escalada fluida, tu velocidad de trepar pasa a ser igual a tu velocidad caminando en lugar de la mitad.</p><p>Sigues necesitando al menos una mano libre y no puedes llevar armadura pesada para obtener este beneficio. La dote no permite trepar superficies lisas o sin asideros, no evita las pruebas de Fuerza (Atletismo) cuando el DM las considere necesarias y no modifica tu movimiento durante un encuentro más allá de la velocidad de trepar indicada.</p>",
+      "img": "icons/environment/traps/ladder.webp",
+      "item": {
+        "_id": "e03x000000000095",
+        "name": "Escalada magistral",
+        "type": {
+          "value": "feat",
+          "subtype": ""
+        },
+        "img": "icons/environment/traps/ladder.webp",
+        "system": {
+          "description": {
+            "value": "<p>Tu técnica para escalar se ha vuelto tan eficiente que puedes ascender casi tan deprisa como corres. Si tienes la dote Escalada fluida, tu velocidad de trepar pasa a ser igual a tu velocidad caminando en lugar de la mitad.</p><p>Sigues necesitando al menos una mano libre y no puedes llevar armadura pesada para obtener este beneficio. La dote no permite trepar superficies lisas o sin asideros, no evita las pruebas de Fuerza (Atletismo) cuando el DM las considere necesarias y no modifica tu movimiento durante un encuentro más allá de la velocidad de trepar indicada.</p>"
+          }
+        },
+        "requirements": "Fuerza 15, Pericia en Atletismo y Escalada fluida.",
+        "source": {
+          "custom": "Ecos de la Frontera · dote original D&D 5e"
+        }
+      }
+    },
+    {
+      "id": "vanguardia-alerta",
+      "nombre": "Vanguardia alerta",
+      "categoria": "general",
+      "nivel": 12,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "prc",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "wis": 15
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Sabiduría 15, Pericia en Percepción y Vigía meticuloso.",
+      "prerrequisitosDotes": [
+        "vigia-meticuloso"
+      ],
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "iniciativa-de-grupo-por-exploracion",
+        "preparacion": "10 minutos de exploración y reconocimiento",
+        "objetivos": "hasta tu bonificador de competencia de aliados que puedan recibir tus señales",
+        "bonoIniciativa": 2,
+        "ventana": "el siguiente encuentro que comience durante la siguiente hora",
+        "frecuencia": "una vez por Descanso Largo",
+        "limites": [
+          "los datos de exploración deben seguir siendo correctos",
+          "no concede sorpresa ni evita la condición Sorprendido",
+          "no se aplica si el grupo ignora tus señales",
+          "no se acumula consigo misma"
+        ]
+      },
+      "descripcion": "<p>Sabes convertir una exploración cuidadosa en una advertencia útil para tus compañeros. Si dedicas al menos 10 minutos a reconocer el terreno y señalar posibles peligros, puedes preparar a un número de aliados igual a tu bonificador de competencia que puedan ver o recibir tus señales.</p><p>Si comienza un encuentro durante la siguiente hora y la información que reuniste sigue siendo válida, cada aliado preparado obtiene un bonificador de +2 a su tirada de iniciativa. El beneficio termina cuando comienza ese encuentro o transcurre una hora, lo que ocurra primero. Puedes preparar a tu grupo de esta manera una vez por Descanso Largo.</p><p>Esta dote no concede sorpresa, no evita que una criatura quede Sorprendida y no funciona cuando el enemigo aparece en una situación que no podía ser detectada durante tu reconocimiento. No se acumula consigo misma ni con otra aplicación de esta misma dote.</p>",
+      "img": "icons/svg/eye.svg",
+      "item": {
+        "_id": "e03x000000000096",
+        "name": "Vanguardia alerta",
+        "type": {
+          "value": "feat",
+          "subtype": ""
+        },
+        "img": "icons/svg/eye.svg",
+        "system": {
+          "description": {
+            "value": "<p>Sabes convertir una exploración cuidadosa en una advertencia útil para tus compañeros. Si dedicas al menos 10 minutos a reconocer el terreno y señalar posibles peligros, puedes preparar a un número de aliados igual a tu bonificador de competencia que puedan ver o recibir tus señales.</p><p>Si comienza un encuentro durante la siguiente hora y la información que reuniste sigue siendo válida, cada aliado preparado obtiene un bonificador de +2 a su tirada de iniciativa. El beneficio termina cuando comienza ese encuentro o transcurre una hora, lo que ocurra primero. Puedes preparar a tu grupo de esta manera una vez por Descanso Largo.</p><p>Esta dote no concede sorpresa, no evita que una criatura quede Sorprendida y no funciona cuando el enemigo aparece en una situación que no podía ser detectada durante tu reconocimiento. No se acumula consigo misma ni con otra aplicación de esta misma dote.</p>"
+          }
+        },
+        "requirements": "Sabiduría 15, Pericia en Percepción y Vigía meticuloso.",
+        "source": {
+          "custom": "Ecos de la Frontera · dote original D&D 5e"
+        }
+      }
+    },
+    {
+      "id": "lengua-franca",
+      "nombre": "Lengua franca",
+      "categoria": "skill",
+      "nivel": 16,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "his",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "int": 15
+        },
+        "idiomas": 5,
+        "otros": []
+      },
+      "requisitosTexto": "Inteligencia 15, Pericia en Historia y conocimiento de al menos cinco idiomas.",
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "comunicacion-universal-limitada",
+        "preparacion": "1 minuto de interacción",
+        "objetivos": "criaturas que tengan un idioma y puedan percibir tu modo de comunicación",
+        "alcance": "conversación normal",
+        "beneficio": "intercambio de conceptos básicos mediante palabras simplificadas, gestos y referencias compartidas",
+        "limites": [
+          "no traduce ni enseña idiomas",
+          "no permite leer o escribir textos desconocidos",
+          "no transmite conceptos abstractos o matices complejos",
+          "no funciona con criaturas sin idioma o que no puedan percibir la comunicación"
+        ]
+      },
+      "descripcion": "<p>Has estudiado suficientes lenguas y formas de comunicación como para improvisar una lengua franca sencilla. Si interactúas durante al menos 1 minuto con una criatura que tenga un idioma, puedes establecer una forma básica de comunicar ideas mediante palabras simplificadas, gestos y referencias compartidas, siempre que puedas percibir cómo se comunica.</p><p>Mientras ambos podáis ver u oír las señales del otro, podéis transmitir conceptos sencillos como necesidades, direcciones, cantidades aproximadas, peligro inmediato o intenciones básicas. Esta comunicación no traduce ni enseña idiomas, no permite leer o escribir textos que no conozcas y no transmite promesas, explicaciones técnicas, engaños complejos ni otros matices abstractos.</p><p>No funciona con criaturas que carezcan de idioma, sean incapaces de razonar o no puedan percibir tu medio de comunicación. El DM determina qué ideas pueden transmitirse de forma suficiente en cada situación. La dote no reemplaza conjuros como Comprender idiomas o Don de lenguas cuando se necesita comprensión precisa.</p>",
+      "img": "icons/sundries/books/book-open-brown.webp",
+      "item": {
+        "_id": "e03x000000000097",
+        "name": "Lengua franca",
+        "type": {
+          "value": "feat",
+          "subtype": ""
+        },
+        "img": "icons/sundries/books/book-open-brown.webp",
+        "system": {
+          "description": {
+            "value": "<p>Has estudiado suficientes lenguas y formas de comunicación como para improvisar una lengua franca sencilla. Si interactúas durante al menos 1 minuto con una criatura que tenga un idioma, puedes establecer una forma básica de comunicar ideas mediante palabras simplificadas, gestos y referencias compartidas, siempre que puedas percibir cómo se comunica.</p><p>Mientras ambos podáis ver u oír las señales del otro, podéis transmitir conceptos sencillos como necesidades, direcciones, cantidades aproximadas, peligro inmediato o intenciones básicas. Esta comunicación no traduce ni enseña idiomas, no permite leer o escribir textos que no conozcas y no transmite promesas, explicaciones técnicas, engaños complejos ni otros matices abstractos.</p><p>No funciona con criaturas que carezcan de idioma, sean incapaces de razonar o no puedan percibir tu medio de comunicación. El DM determina qué ideas pueden transmitirse de forma suficiente en cada situación. La dote no reemplaza conjuros como Comprender idiomas o Don de lenguas cuando se necesita comprensión precisa.</p>"
+          }
+        },
+        "requirements": "Inteligencia 15, Pericia en Historia y conocimiento de al menos cinco idiomas.",
+        "source": {
+          "custom": "Ecos de la Frontera · dote original D&D 5e"
+        }
+      }
+    },
+    {
+      "id": "guia-del-horizonte",
+      "nombre": "Guía del horizonte",
+      "categoria": "skill",
+      "nivel": 16,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "sur",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "wis": 15
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Sabiduría 15, Pericia en Supervivencia y Cartógrafo de rutas.",
+      "prerrequisitosDotes": [
+        "cartografo-de-rutas"
+      ],
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "liderazgo-de-viaje-salvaje",
+        "objetivos": "hasta tu bonificador de competencia de aliados que sigan tu ruta",
+        "duracion": "una jornada de viaje de hasta 8 horas",
+        "frecuencia": "una vez por Descanso Largo",
+        "beneficio": "el ritmo de viaje del grupo no se reduce por terreno difícil natural",
+        "limites": [
+          "solo afecta a viajes por terreno natural que puedas reconocer",
+          "no se aplica durante encuentros",
+          "no permite cruzar barreras infranqueables o peligros no superados",
+          "no elimina el efecto de clima extremo ni de terreno mágico"
+        ]
+      },
+      "descripcion": "<p>Tu dominio de la naturaleza te permite conducir a un grupo por rutas que otros considerarían demasiado difíciles. Tras dedicar al menos 1 hora a reconocer o preparar una ruta natural, puedes guiar hasta un número de aliados igual a tu bonificador de competencia durante una jornada de viaje de hasta 8 horas.</p><p>Mientras los aliados sigan tu ruta y permanezcan contigo, el ritmo de viaje del grupo no se reduce por terreno difícil natural que hayas podido reconocer. Este beneficio no se aplica durante encuentros, no permite atravesar barreras infranqueables ni peligros que el grupo no haya superado, y no elimina los efectos de clima extremo, terreno mágico o falta de suministros.</p><p>Puedes guiar de esta manera una jornada de viaje por Descanso Largo. Si cambian las condiciones o el grupo abandona la ruta preparada, el DM puede determinar que el beneficio termina.</p>",
+      "img": "icons/svg/compass.svg",
+      "item": {
+        "_id": "e03x000000000098",
+        "name": "Guía del horizonte",
+        "type": {
+          "value": "feat",
+          "subtype": ""
+        },
+        "img": "icons/svg/compass.svg",
+        "system": {
+          "description": {
+            "value": "<p>Tu dominio de la naturaleza te permite conducir a un grupo por rutas que otros considerarían demasiado difíciles. Tras dedicar al menos 1 hora a reconocer o preparar una ruta natural, puedes guiar hasta un número de aliados igual a tu bonificador de competencia durante una jornada de viaje de hasta 8 horas.</p><p>Mientras los aliados sigan tu ruta y permanezcan contigo, el ritmo de viaje del grupo no se reduce por terreno difícil natural que hayas podido reconocer. Este beneficio no se aplica durante encuentros, no permite atravesar barreras infranqueables ni peligros que el grupo no haya superado, y no elimina los efectos de clima extremo, terreno mágico o falta de suministros.</p><p>Puedes guiar de esta manera una jornada de viaje por Descanso Largo. Si cambian las condiciones o el grupo abandona la ruta preparada, el DM puede determinar que el beneficio termina.</p>"
+          }
+        },
+        "requirements": "Sabiduría 15, Pericia en Supervivencia y Cartógrafo de rutas.",
         "source": {
           "custom": "Ecos de la Frontera · dote original D&D 5e"
         }
