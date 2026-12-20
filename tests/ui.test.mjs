@@ -75,6 +75,9 @@ test('una defensa no se lanza como utilidad ni cobra energía antes de su dispar
   assert.equal(usos, 0); assert.equal(V.estado(a).valor, 10);
   const p = panel(a); p.pestana = 'jugar'; const html = await p._renderHTML();
   assert.match(html, /copia ilusoria/);
+  assert.match(html, /M = total del ataque/);
+  assert.match(html, /Casilla adyacente/);
+  assert.doesNotMatch(html, /objeto de tu tamaño o menor a 10 ft/);
   assert.doesNotMatch(html, /data-action="usar" data-id="forma-sustitucion"/);
 });
 test('varias actividades se eligen en la ficha; el panel no ejecuta una arbitrariamente', async () => {
