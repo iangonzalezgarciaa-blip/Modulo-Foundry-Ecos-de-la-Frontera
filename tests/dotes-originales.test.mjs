@@ -4,7 +4,7 @@ import fs from "node:fs";
 
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-originales.json", import.meta.url), "utf8"));
 
-test("el catálogo acumulado contiene 98 feats D&D y documentos Foundry sincronizados", () => {
+test("el catálogo acumulado contiene 100 feats D&D y documentos Foundry sincronizados", () => {
   assert.equal(catalog.sistema, "dnd5e");
   assert.equal(catalog.version, 27);
   assert.equal(catalog.etapa, 27);
