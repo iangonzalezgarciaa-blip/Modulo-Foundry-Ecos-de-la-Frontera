@@ -1,12 +1,12 @@
 # Inventario maestro · Kekkei Genkai y Kekkei Tōta
 
 **Módulo:** Ecos de la Frontera · inventario auditado y sincronizado con la versión 3.92.17.  
-**Inventario integrado:** 32 categorías Kekkei Genkai, una Kekkei Tōta y nueve facultades Kekkei Mōra relacionadas separadas.  
+**Inventario formal integrado:** 32 categorías Kekkei Genkai, una Kekkei Tōta y nueve facultades Kekkei Mōra relacionadas separadas.  
 **Alcance del canon:** el índice reúne apariciones de manga, anime, películas, novelas y videojuegos. No se presenta como «32 manga-canon» ni como transcripción exhaustiva de toda variación de la franquicia.
 
 ## Criterio
 
-Los 32 registros se contrastan con la categoría de Kekkei Genkai, y cada fila conserva el medio señalado en el registro fuente. Las equivalencias internas de Nimerios se añaden sin renombrar IDs, sin duplicar Aster/Ikkra/Orbe/Senju/Varro y sin convertir tradiciones Hiden en sangre hereditaria. Las entradas con `sinHerencia` son etapas oculares vinculadas a una sangre existente: no crean un segundo registro de herencia.
+Los 32 registros se contrastan con la categoría de Kekkei Genkai, y cada fila conserva el medio señalado en el registro fuente. **No son 32 linajes independientes:** el índice tiene 30 raíces de linaje y dos evoluciones oculares que reutilizan Aster (Mangekyō) e Ikkra (Tenseigan). Las equivalencias internas de Nimerios se añaden sin renombrar IDs, sin duplicar Aster/Ikkra/Orbe/Senju/Varro y sin convertir tradiciones Hiden en sangre hereditaria. Mei Terumī aparece legítimamente en dos entradas distintas: Ebullición (Futton) y Lava (Yōton); son dos Kekkei Genkai diferentes, no una duplicación de una misma línea. Las entradas con `sinHerencia` son etapas oculares vinculadas a una sangre existente: no crean un segundo registro de herencia.
 
 Las composiciones elementales solo se hacen requisito cuando están confirmadas por la fuente. En particular, Bakuton, Jiton y Shakuton no reciben como requisito combinaciones elementales que solo se han propuesto en wikis o inferido a partir de personajes.
 
@@ -88,13 +88,51 @@ Los grados 0–11 tienen su propio umbral de nivel. Tener la sangre no concede a
 - **Swift Release · Jinton (迅遁):** entrada corporal/velocidad, procedente de película. Se mantiene como Genkai y no se confunde con Elemento Polvo.
 - **Dust Release · Jinton (塵遁):** la única Tōta de este inventario. Los kanji difieren; compartir romanización no los convierte en la misma técnica.
 
+## Herencias de clan complementarias (no son Genkai formales)
+
+| Clan | Rasgo | Qué debe conservarse separado |
+|---|---|---|
+| Uzumaki | Fuerza vital excepcional, recuperación y longevidad. | Las cadenas adamantinas son una manifestación especial de algunas portadoras (sobre todo Kushina y, en menor medida, Karin), no un don universal de todo miembro. La mordida curativa pertenece a Karin. |
+| Hōzuki | Cuerpo fluyente / hidratación corporal, ya registrado como herencia complementaria. | Su licuefacción no se cuenta en las 32 Genkai formales; las técnicas acuáticas secretas son enseñanzas de clan distintas. |
+
+La vitalidad Uzumaki debe registrarse como rasgo hereditario complementario, no elevarse artificialmente a Kekkei Genkai. Las cadenas adamantinas pueden tener acceso individual o por hito; no se conceden por defecto a todo personaje Uzumaki. Las artes de sellado del clan se enseñan como Hiden y no se heredan automáticamente por sangre.
+
+## Hiden · tradiciones secretas, no mutaciones
+
+| Tradición / técnica | Clan | Tratamiento |
+|---|---|---|
+| Artes de sombra | Nara | Hiden enseñado; no Genkai. |
+| Transferencia mental | Yamanaka | Hiden enseñado; no Genkai. |
+| Expansión corporal | Akimichi | Hiden enseñado; no Genkai. |
+| Simbiosis con insectos | Aburame | Hiden enseñado; no Genkai. |
+| Cooperación con ninken | Inuzuka | Hiden enseñado; no Genkai. |
+| Técnicas avanzadas del Puño Suave | Hyūga | Las técnicas avanzadas son Hiden; el Byakugan es la Genkai y no se duplica. |
+| Artes de sellado de la Espiral | Uzumaki | Fūinjutsu de clan transmitido por enseñanza. |
+| Cadenas de Sellado Adamantinas | Uzumaki | Hiden de Fūinjutsu; Kushina y Karin (manifestación incompleta). No universal. |
+| Técnica de Hidratación (Suika no Jutsu) | Hōzuki | Hiden corporal; queda como Cuerpo fluyente complementario, no Genkai formal. |
+| Técnicas acuáticas secretas / Water Gun | Hōzuki | Hiden derivado de la hidratación corporal. |
+
+## Kekkei Tōta formal y pseudo-Tōta
+
+- **Formal:** Dust Release · Jinton (塵遁), la única Tōta confirmada en el inventario.
+- **Pseudo-Tōta:** Gaara Hiden: A Sandstorm Mirage describe combinar Lava Release (Yōton) y Steel Release (Kōton) en un ataque. Se registra como ejemplo de combinación pseudo-Tōta, no como nueva Tōta formal ni como nueva línea de sangre.
+
+## Shinjutsu · facultades divinas de Boruto
+
+El Shinjutsu es una categoría aparte vinculada principalmente a los Ōtsutsuki. No debe mezclarse con Kekkei Genkai, Kekkei Tōta o Kekkei Mōra. El registro de DM incorpora Kāma, Sukunahikona, Daikokuten, Omnipotencia, Prescience/Diez Direcciones (una sola facultad), Senrigan, Marcas de Garras y Reflexión. La transferencia de Kāma o de células de Shibai explica algunos portadores humanos; no convierte esos poderes en herencias familiares comunes. Senrigan figura en dos clasificaciones (ojo/Genkai y Shinjutsu), pero sigue enlazado a una sola entrada de linaje. La visión fragmentaria del futuro de Momoshiki no se suma como Shinjutsu: el sitio oficial la distingue de Prescience y limita su alcance.
+
 ## Hiden y herencia
 
-La arcilla explosiva de Deidara sigue siendo una tradición Hiden; no otorga Bakuton automáticamente. Magnetismo permanece en la categoría de Kekkei Genkai y fuera del listado público de tradiciones Hiden. Hōzuki/Suika no Jutsu se conserva como rasgo de clan y no se fuerza como una nueva Genkai formal sin evidencia suficiente. Shikotsumyaku se etiqueta junto a las técnicas óseas de Varro sin reemplazar el linaje de Varro.
+La arcilla explosiva de Deidara sigue siendo una tradición Hiden; no otorga Bakuton automáticamente. Magnetismo permanece en la categoría de Kekkei Genkai y fuera del listado público de tradiciones Hiden. Hōzuki/Suika no Jutsu se registra como Hiden corporal complementario (Técnica de Hidratación), no como una Genkai formal adicional. Shikotsumyaku se etiqueta junto a las técnicas óseas de Varro sin reemplazar el linaje de Varro.
 
 ## Fuentes y límites
 
 - [Narutopedia · categoría Kekkei Genkai](https://naruto.fandom.com/wiki/Category:Kekkei_Genkai)
+- [Sitio oficial · Shinjutsu](https://naruto-official.com/es/news/01_1682)
+- [Sitio oficial · Sukunahikona](https://naruto-official.com/es/news/01_1713)
+- [Sitio oficial · Daikokuten](https://naruto-official.com/es/news/01_1712)
+- [Sitio oficial · Omnipotencia](https://naruto-official.com/es/news/01_1691)
+- [Sitio oficial · Prescience](https://naruto-official.com/es/news/01_2243)
 - [Narutopedia · Kekkei Tōta](https://naruto.fandom.com/wiki/Kekkei_T%C5%8Dta)
 - [Narutopedia · Nature Transformation](https://naruto.fandom.com/wiki/Nature_Transformation)
 

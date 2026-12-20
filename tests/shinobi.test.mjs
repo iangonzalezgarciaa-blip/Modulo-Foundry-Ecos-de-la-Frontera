@@ -2,6 +2,7 @@ import test, {beforeEach} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {readCatalog,validateCatalog} from '../tools/catalog.mjs';
+import {CLANES_NARUTO,TECNICAS_CLAN,FACULTADES_PERSONALES} from '../tools/shinobi/clanes.mjs';
 import {accesoShinobi,dividirReserva,depositoReserva} from '../scripts/verbe-shinobi.js';
 import {MockActor,MockItem,resetEnvironment} from './helpers/foundry.mjs';
 import * as V from '../scripts/verbe.js';
@@ -14,9 +15,9 @@ async function usar(a,id,extra={}){
   if(V.alConsumir(activity,usage,{},updates)===false)return false;
   await a.update(updates.actor);await V._prueba.despuesDeUsar(activity,usage);return usage.ecosVerbe;
 }
-test('repertorio: conserva 401, añade 353 y más del 90% queda fuera de Forma',()=>{
+test('repertorio: conserva 401, integra linajes, clanes y árboles Hiden, con más del 90% fuera de Forma',()=>{
   const nuevos=D.tecnicas.filter(t=>t.item.flags['ecos-frontera'].verbe.shinobi);
-  assert.equal(D.tecnicas.length,754+(D.divinidad?.nuevas??0)+(D.vida?.nuevas??0)+(D.entrenamiento?.nuevas??0)+(D.contra?.nuevas??0)+(D.cargadas?.nuevas??0)+(D.clones?.tecnicas??0)+(D.formaPura?.nuevas??0)+(D.ruptura?.tecnicas??0)+(D.reglas334?.escapes??0)+9+(D.kekkeiNaruto?.tecnicas??0)+(D.umbralTacticas?.nuevas??0));assert.equal(nuevos.length,358+(D.kekkeiNaruto?.tecnicas??0));
+  assert.equal(D.tecnicas.length,754+(D.divinidad?.nuevas??0)+(D.vida?.nuevas??0)+(D.entrenamiento?.nuevas??0)+(D.contra?.nuevas??0)+(D.cargadas?.nuevas??0)+(D.clones?.tecnicas??0)+(D.formaPura?.nuevas??0)+(D.ruptura?.tecnicas??0)+(D.reglas334?.escapes??0)+9+(D.kekkeiNaruto?.tecnicas??0)+(D.umbralTacticas?.nuevas??0)+TECNICAS_CLAN.length);assert.equal(nuevos.length,358+(D.kekkeiNaruto?.tecnicas??0)+TECNICAS_CLAN.length);
   assert.ok(nuevos.filter(t=>t.rama!=='forma').length/nuevos.length>.9);
   assert.deepEqual(validateCatalog(D),[]);
 });
@@ -256,4 +257,38 @@ test('el vistazo de sangre oculta técnicas al jugador hasta que el DM revela su
     if(waitOriginal===undefined) delete foundry.applications.api.DialogV2.wait;
     else foundry.applications.api.DialogV2.wait=waitOriginal;
   }
+});
+
+
+test('clanes y árboles Hiden están registrados en el DM, con patronazgo sin crear nuevas sangres',()=>{
+  assert.equal(CLANES_NARUTO.length,52);
+  assert.equal(D.clanesShinobi.length,52);
+  assert.equal(new Set(D.clanesShinobi.map(x=>x.id)).size,52);
+  const dioses=new Set(["maethra","ignis","orun","thalos","nerys","ashka","vhaeros","aster","cendra","varro","nocta","bastio","ennia","moneta","gracefeel","cazador","verde","ikkra","ahnkree","seyra","dhoren"]);
+  for(const c of D.clanesShinobi){
+    assert.ok(c.nombre&&c.referencia&&c.aldea&&c.categoria&&c.medio,c.id+" debe documentar origen y continuidad");
+    assert.ok(dioses.has(c.deidadAsociada),c.id+" debe enlazar a una deidad existente");
+    assert.ok(c.vinculoDivino,c.id+" debe explicar que el vínculo es patronazgo/eco");
+  }
+  assert.equal(D.arbolesHiden.length,15);
+  for(const a of D.arbolesHiden){
+    assert.ok(D.tradicionesShinobi.some(x=>x.id===a.tradicion),a.id+" tradición inexistente");
+    for(const id of a.tecnicas)assert.ok(D.tecnicas.some(x=>x.id===id),a.id+" referencia rota: "+id);
+  }
+  for(const t of TECNICAS_CLAN){
+    const existente=D.tecnicas.find(x=>x.id===t.id);
+    assert.ok(existente,"técnica no construida: "+t.rama+"-"+t.id);
+    assert.ok(existente.g>=0&&existente.g<=11);
+    assert.ok(existente.item.system.activities&&Object.keys(existente.item.system.activities).length);
+  }
+  assert.ok(D.facultadesPersonales.some(x=>x.id==="hidan"));
+  assert.ok(D.facultadesPersonales.some(x=>x.id==="kakuzu"));
+  assert.ok(D.facultadesPersonales.some(x=>x.id==="deidara"));
+  assert.ok(D.facultadesPersonales.some(x=>x.id==="sasori"));
+  for(const facultad of FACULTADES_PERSONALES){
+    assert.ok(facultad.nombre&&facultad.referencia,facultad.id+" separa nombre Nimerios y referencia canónica");
+    assert.ok(facultad.tecnicas.length>0,facultad.id+" no debe quedar sin técnicas enlazadas");
+    for(const id of facultad.tecnicas)assert.ok(D.tecnicas.some(t=>t.id===id),facultad.id+" técnica no enlazada: "+id);
+  }
+  assert.deepEqual(validateCatalog(D),[]);
 });

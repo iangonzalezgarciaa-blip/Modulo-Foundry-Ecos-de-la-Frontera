@@ -4,22 +4,22 @@ Generado con `npm run docs:catalog`. Inventario estático completo: no certifica
 
 Una actividad proporciona tiradas o una tarjeta; un efecto declarado aporta solo sus cambios y estados. La geometría, los objetivos válidos, las repeticiones de salvación, las decisiones narrativas y las reglas especiales requieren revisión en mesa salvo automatización explícita.
 
-El catálogo reúne **1002 técnicas y 516 dotes**.
-La revisión editorial de grados 0–1 procesa **246 técnicas en 13 ramas** y ha reescrito **28 descripciones** con efectos o disparadores imprecisos. Hay **24 reacciones** de estos grados.
+El catálogo reúne **1060 técnicas y 516 dotes**.
+La revisión editorial de grados 0–1 procesa **249 técnicas en 13 ramas** y ha reescrito **28 descripciones** con efectos o disparadores imprecisos. Hay **24 reacciones** de estos grados.
 
 | Rama | Técnicas | Solo utilidad, sin efectos | Reacciones de grado 0–1 |
 |---|---:|---:|---:|
-| Forma | 206 | 47 | 3 |
-| Velo | 59 | 25 | 3 |
-| Cuerpo | 71 | 25 | 2 |
+| Forma | 209 | 47 | 3 |
+| Velo | 64 | 28 | 3 |
+| Cuerpo | 87 | 25 | 2 |
 | Mirada | 70 | 34 | 1 |
-| Sello | 78 | 43 | 1 |
-| Pacto | 63 | 33 | 1 |
+| Sello | 87 | 48 | 1 |
+| Pacto | 70 | 33 | 1 |
 | Pulso | 55 | 31 | 1 |
-| Hilo | 71 | 17 | 1 |
-| Quietud | 55 | 29 | 1 |
-| Rastro | 56 | 46 | 2 |
-| Sangre | 121 | 38 | 6 |
+| Hilo | 76 | 17 | 1 |
+| Quietud | 57 | 29 | 1 |
+| Rastro | 60 | 49 | 2 |
+| Sangre | 128 | 39 | 6 |
 | Umbral | 46 | 33 | 1 |
 | Vasija | 51 | 20 | 1 |
 
@@ -1025,6 +1025,64 @@ La revisión editorial de grados 0–1 procesa **246 técnicas en 13 ramas** y h
 | `kg-futton-niebla` | Niebla de ebullición | 3 | sangre | save | 1 |
 | `kg-kaguya-astillas` | Lluvia de astillas óseas | 2 | sangre | attack | 1 |
 | `kg-tensigan-capa` | Manto de Verbe celestial | 9 | mirada | utility | 1 |
+| `forma-clan-nara-red` | Red del Ocaso | 5 | forma | save | 1 |
+| `hilo-clan-nara-anzuelo` | Lazo de la Sombra Distante | 7 | hilo | save | 1 |
+| `sello-clan-nara-campo` | Campo de las Sombras Enlazadas | 9 | sello | utility | 0 |
+| `velo-clan-yamanaka-enlace` | Red de los Seis Pensamientos | 4 | velo | utility | 0 |
+| `rastro-clan-yamanaka-sonda` | Sonda de la Memoria Reciente | 6 | rastro | save | 0 |
+| `velo-clan-yamanaka-onda` | Onda de Interferencia Mental | 8 | velo | save | 2 |
+| `cuerpo-clan-akimichi-palma` | Palma del Coloso | 4 | cuerpo | attack | 1 |
+| `cuerpo-clan-akimichi-montana` | Montaña Rodante | 7 | cuerpo | save | 1 |
+| `cuerpo-clan-akimichi-mariposa` | Alas de la Mariposa Carmesí | 9 | cuerpo | utility | 1 |
+| `rastro-clan-aburame-sensor` | Olfato del Enjambre | 4 | rastro | utility | 0 |
+| `sello-clan-aburame-capullo` | Capullo de Insectos | 6 | sello | save | 1 |
+| `rastro-clan-aburame-muro` | Muro de la Colonia | 8 | rastro | utility | 0 |
+| `cuerpo-clan-inuzuka-gatsuga` | Colmillo Perforante | 3 | cuerpo | attack | 1 |
+| `cuerpo-clan-inuzuka-sotoro` | Bestia de Dos Cabezas | 6 | cuerpo | utility | 1 |
+| `cuerpo-clan-inuzuka-colmillo-lobo` | Colmillo del Lobo Doble | 8 | cuerpo | save | 1 |
+| `cuerpo-clan-hyuga-tenketsu` | Palma de los Tenketsu | 2 | cuerpo | attack | 1 |
+| `cuerpo-clan-hyuga-sesenta-y-cuatro` | Sesenta y Cuatro Palmas | 5 | cuerpo | save | 1 |
+| `cuerpo-clan-hyuga-paso-ocho` | Paso Protector de Ocho Trigramas | 7 | cuerpo | utility | 1 |
+| `cuerpo-clan-hyuga-leones` | Puños Gemelos del León | 8 | cuerpo | attack | 1 |
+| `sello-clan-uzumaki-marca` | Marca de Contención de la Espiral | 1 | sello | utility | 0 |
+| `sello-clan-uzumaki-cadenas` | Cadenas de la Espiral | 4 | sello | save | 1 |
+| `sello-clan-uzumaki-barrera` | Barrera de los Cuatro Nudos | 6 | sello | utility | 0 |
+| `sello-clan-uzumaki-cadenas-sello` | Prisión de la Espiral Adamantina | 9 | sello | save | 1 |
+| `forma-clan-hozuki-chorro` | Manguera de Presión | 3 | forma | attack | 1 |
+| `cuerpo-clan-hozuki-manto` | Manto de Agua Viva | 6 | cuerpo | utility | 1 |
+| `rastro-clan-kamizuru-abeja-mensaje` | Abeja Mensajera | 1 | rastro | utility | 0 |
+| `pacto-clan-kamizuru-cera` | Cera de la Colmena | 4 | pacto | save | 1 |
+| `pacto-clan-kamizuru-enjambre` | Enjambre de la Reina | 6 | pacto | utility | 1 |
+| `pacto-clan-kamizuru-mordida` | Marea de Aguijones | 8 | pacto | save | 2 |
+| `velo-clan-kedoin-mascara` | Máscara Prestada | 1 | velo | utility | 0 |
+| `velo-clan-kedoin-identidad` | Identidad Bajo la Piel | 4 | velo | utility | 0 |
+| `velo-clan-kedoin-cebo` | Réplica de la Máscara | 6 | velo | utility | 1 |
+| `hilo-clan-fuma-hilos` | Hilos del Shuriken Giratorio | 2 | hilo | save | 1 |
+| `hilo-clan-fuma-espiral` | Espiral de Acero | 4 | hilo | attack | 1 |
+| `hilo-clan-fuma-red` | Red del Hilo Oculto | 6 | hilo | save | 1 |
+| `sello-clan-tsuchigumo-ancla` | Ancla de la Furia | 3 | sello | utility | 0 |
+| `sello-clan-tsuchigumo-celda` | Celdas de la Araña | 6 | sello | save | 1 |
+| `quietud-clan-tsuchigumo-despertar` | Desatar la Primera Trama | 8 | quietud | utility | 1 |
+| `pacto-clan-onikuma-guardian` | Guardián de la Piel Prestada | 2 | pacto | utility | 1 |
+| `pacto-clan-onikuma-posesion` | Préstamo del Cuerpo | 5 | pacto | utility | 1 |
+| `pacto-clan-onikuma-desborde` | Desborde del Guardián | 7 | pacto | save | 1 |
+| `sangre-jiongu-fibras-cortantes` | Fibras del Rencor | 3 | sangre | attack | 1 |
+| `sangre-jiongu-mascara-fuego` | Máscara del Corazón Ígneo | 5 | sangre | save | 1 |
+| `sangre-jiongu-mascara-rayo` | Máscara del Corazón Eléctrico | 5 | sangre | save | 1 |
+| `sangre-jiongu-mascara-viento` | Máscara del Corazón del Vendaval | 5 | sangre | save | 1 |
+| `quietud-jiongu-corazones-unisono` | Sinfonía de los Cinco Corazones | 9 | quietud | save | 1 |
+| `sello-jashin-sello-voto` | Marca del Voto Carmesí | 4 | sello | utility | 0 |
+| `cuerpo-orochimaru-muda` | Muda de la Serpiente Blanca | 6 | cuerpo | heal | 0 |
+| `hilo-konan-lluvia-papel` | Lluvia de Hojas Cortantes | 6 | hilo | save | 1 |
+| `cuerpo-clan-funato-aliento` | Aliento de la Marea Profunda | 2 | cuerpo | utility | 1 |
+| `forma-clan-funato-ola` | Ola del Dragón Marino | 5 | forma | save | 2 |
+| `cuerpo-clan-funato-garra` | Garra de la Serpiente Marina | 7 | cuerpo | attack | 1 |
+| `cuerpo-clan-tenro-piel-loba` | Piel de la Manada Gris | 2 | cuerpo | utility | 1 |
+| `pacto-clan-tenro-manada` | Manada de Lobos Armados | 5 | pacto | utility | 1 |
+| `cuerpo-clan-tenro-mordida` | Mordida del Alfa | 7 | cuerpo | attack | 1 |
+| `sangre-jiongu-mascara-agua` | Máscara del Corazón de la Marea | 5 | sangre | save | 1 |
+| `sangre-jiongu-mascara-tierra` | Máscara del Corazón de la Piedra | 5 | sangre | save | 1 |
+| `sangre-jiongu-extraer-corazon` | Cosecha de Corazón | 8 | sangre | utility | 0 |
 | `sello-resguardo` | Sello de resguardo | 1 | sello | utility | 0 |
 | `pulso-amortiguador` | Pulso amortiguador | 1 | pulso | utility | 0 |
 | `umbral-paso-fugaz` | Paso fugaz | 1 | umbral | utility | 0 |

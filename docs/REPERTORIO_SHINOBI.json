@@ -1,25 +1,25 @@
 {
   "base": 401,
-  "total": 974,
-  "nuevas": 396,
+  "total": 1032,
+  "nuevas": 454,
   "ramas": [
     {
       "id": "forma",
       "nombre": "Forma",
-      "total": 206,
-      "nuevas": 26
+      "total": 209,
+      "nuevas": 29
     },
     {
       "id": "velo",
       "nombre": "Velo",
-      "total": 59,
-      "nuevas": 14
+      "total": 64,
+      "nuevas": 19
     },
     {
       "id": "cuerpo",
       "nombre": "Cuerpo",
-      "total": 71,
-      "nuevas": 37
+      "total": 87,
+      "nuevas": 53
     },
     {
       "id": "mirada",
@@ -30,14 +30,14 @@
     {
       "id": "sello",
       "nombre": "Sello",
-      "total": 77,
-      "nuevas": 37
+      "total": 86,
+      "nuevas": 46
     },
     {
       "id": "pacto",
       "nombre": "Pacto",
-      "total": 63,
-      "nuevas": 27
+      "total": 70,
+      "nuevas": 34
     },
     {
       "id": "pulso",
@@ -48,26 +48,26 @@
     {
       "id": "hilo",
       "nombre": "Hilo",
-      "total": 71,
-      "nuevas": 40
+      "total": 76,
+      "nuevas": 45
     },
     {
       "id": "quietud",
       "nombre": "Quietud",
-      "total": 55,
-      "nuevas": 19
+      "total": 57,
+      "nuevas": 21
     },
     {
       "id": "rastro",
       "nombre": "Rastro",
-      "total": 56,
-      "nuevas": 17
+      "total": 60,
+      "nuevas": 21
     },
     {
       "id": "sangre",
       "nombre": "Sangre",
-      "total": 97,
-      "nuevas": 67
+      "total": 104,
+      "nuevas": 74
     },
     {
       "id": "umbral",
@@ -2867,6 +2867,412 @@
       "pagina": 18,
       "rama": "sangre",
       "grado": 11
+    },
+    {
+      "id": "forma-clan-nara-red",
+      "referencia": "Kage Nui: red de captura",
+      "pagina": 26,
+      "rama": "forma",
+      "grado": 5
+    },
+    {
+      "id": "hilo-clan-nara-anzuelo",
+      "referencia": "Kage Enmaku",
+      "pagina": 26,
+      "rama": "hilo",
+      "grado": 7
+    },
+    {
+      "id": "sello-clan-nara-campo",
+      "referencia": "Kage Shibari: formación",
+      "pagina": 26,
+      "rama": "sello",
+      "grado": 9
+    },
+    {
+      "id": "velo-clan-yamanaka-enlace",
+      "referencia": "Shinra Shintenshin",
+      "pagina": 26,
+      "rama": "velo",
+      "grado": 4
+    },
+    {
+      "id": "rastro-clan-yamanaka-sonda",
+      "referencia": "Shinra Shinranshin",
+      "pagina": 26,
+      "rama": "rastro",
+      "grado": 6
+    },
+    {
+      "id": "velo-clan-yamanaka-onda",
+      "referencia": "Shinran En",
+      "pagina": 26,
+      "rama": "velo",
+      "grado": 8
+    },
+    {
+      "id": "cuerpo-clan-akimichi-palma",
+      "referencia": "Nikudan Sensha: impacto",
+      "pagina": 27,
+      "rama": "cuerpo",
+      "grado": 4
+    },
+    {
+      "id": "cuerpo-clan-akimichi-montana",
+      "referencia": "Nikudan Hari Sensha: embestida",
+      "pagina": 27,
+      "rama": "cuerpo",
+      "grado": 7
+    },
+    {
+      "id": "cuerpo-clan-akimichi-mariposa",
+      "referencia": "Chō Mōdo: forma avanzada",
+      "pagina": 27,
+      "rama": "cuerpo",
+      "grado": 9
+    },
+    {
+      "id": "rastro-clan-aburame-sensor",
+      "referencia": "Kikaichū: rastreo",
+      "pagina": 27,
+      "rama": "rastro",
+      "grado": 4
+    },
+    {
+      "id": "sello-clan-aburame-capullo",
+      "referencia": "Mushi Mayu",
+      "pagina": 27,
+      "rama": "sello",
+      "grado": 6
+    },
+    {
+      "id": "rastro-clan-aburame-muro",
+      "referencia": "Mushi Kabe",
+      "pagina": 27,
+      "rama": "rastro",
+      "grado": 8
+    },
+    {
+      "id": "cuerpo-clan-inuzuka-gatsuga",
+      "referencia": "Gatsūga",
+      "pagina": 27,
+      "rama": "cuerpo",
+      "grado": 3
+    },
+    {
+      "id": "cuerpo-clan-inuzuka-sotoro",
+      "referencia": "Sōtōrō",
+      "pagina": 27,
+      "rama": "cuerpo",
+      "grado": 6
+    },
+    {
+      "id": "cuerpo-clan-inuzuka-colmillo-lobo",
+      "referencia": "Garōga",
+      "pagina": 27,
+      "rama": "cuerpo",
+      "grado": 8
+    },
+    {
+      "id": "cuerpo-clan-hyuga-tenketsu",
+      "referencia": "Jūken: cierre puntual",
+      "pagina": 22,
+      "rama": "cuerpo",
+      "grado": 2
+    },
+    {
+      "id": "cuerpo-clan-hyuga-sesenta-y-cuatro",
+      "referencia": "Hakke Rokujūyon Shō",
+      "pagina": 22,
+      "rama": "cuerpo",
+      "grado": 5
+    },
+    {
+      "id": "cuerpo-clan-hyuga-paso-ocho",
+      "referencia": "Hakkeshō Kaiten",
+      "pagina": 22,
+      "rama": "cuerpo",
+      "grado": 7
+    },
+    {
+      "id": "cuerpo-clan-hyuga-leones",
+      "referencia": "Jūho Sōshiken",
+      "pagina": 22,
+      "rama": "cuerpo",
+      "grado": 8
+    },
+    {
+      "id": "sello-clan-uzumaki-marca",
+      "referencia": "Uzumaki Fūinjutsu: marca",
+      "pagina": 29,
+      "rama": "sello",
+      "grado": 1
+    },
+    {
+      "id": "sello-clan-uzumaki-cadenas",
+      "referencia": "Kongō Fūsa",
+      "pagina": 29,
+      "rama": "sello",
+      "grado": 4
+    },
+    {
+      "id": "sello-clan-uzumaki-barrera",
+      "referencia": "Fūinjutsu: barrera",
+      "pagina": 29,
+      "rama": "sello",
+      "grado": 6
+    },
+    {
+      "id": "sello-clan-uzumaki-cadenas-sello",
+      "referencia": "Kongō Fūsa: sello",
+      "pagina": 29,
+      "rama": "sello",
+      "grado": 9
+    },
+    {
+      "id": "forma-clan-hozuki-chorro",
+      "referencia": "Suiton: presión Hōzuki",
+      "pagina": 28,
+      "rama": "forma",
+      "grado": 3
+    },
+    {
+      "id": "cuerpo-clan-hozuki-manto",
+      "referencia": "Suika no Jutsu: manto",
+      "pagina": 28,
+      "rama": "cuerpo",
+      "grado": 6
+    },
+    {
+      "id": "rastro-clan-kamizuru-abeja-mensaje",
+      "referencia": "Kamizuru: abeja mensajera",
+      "pagina": 44,
+      "rama": "rastro",
+      "grado": 1
+    },
+    {
+      "id": "pacto-clan-kamizuru-cera",
+      "referencia": "Hachimitsu no Jutsu",
+      "pagina": 44,
+      "rama": "pacto",
+      "grado": 4
+    },
+    {
+      "id": "pacto-clan-kamizuru-enjambre",
+      "referencia": "Kamizuru: formación de abejas",
+      "pagina": 44,
+      "rama": "pacto",
+      "grado": 6
+    },
+    {
+      "id": "pacto-clan-kamizuru-mordida",
+      "referencia": "Kamizuru: aguijones",
+      "pagina": 44,
+      "rama": "pacto",
+      "grado": 8
+    },
+    {
+      "id": "velo-clan-kedoin-mascara",
+      "referencia": "Kao Utsushi no Jutsu",
+      "pagina": 44,
+      "rama": "velo",
+      "grado": 1
+    },
+    {
+      "id": "velo-clan-kedoin-identidad",
+      "referencia": "Kedōin: imitación profunda",
+      "pagina": 44,
+      "rama": "velo",
+      "grado": 4
+    },
+    {
+      "id": "velo-clan-kedoin-cebo",
+      "referencia": "Kedōin: señuelo",
+      "pagina": 44,
+      "rama": "velo",
+      "grado": 6
+    },
+    {
+      "id": "hilo-clan-fuma-hilos",
+      "referencia": "Chakra no Ito",
+      "pagina": 26,
+      "rama": "hilo",
+      "grado": 2
+    },
+    {
+      "id": "hilo-clan-fuma-espiral",
+      "referencia": "Fūma Shuriken: doble giro",
+      "pagina": 26,
+      "rama": "hilo",
+      "grado": 4
+    },
+    {
+      "id": "hilo-clan-fuma-red",
+      "referencia": "Chakra no Ito: red",
+      "pagina": 26,
+      "rama": "hilo",
+      "grado": 6
+    },
+    {
+      "id": "sello-clan-tsuchigumo-ancla",
+      "referencia": "Tsuchigumo: sello de cierre",
+      "pagina": 44,
+      "rama": "sello",
+      "grado": 3
+    },
+    {
+      "id": "sello-clan-tsuchigumo-celda",
+      "referencia": "Tsuchigumo: prisión ritual",
+      "pagina": 44,
+      "rama": "sello",
+      "grado": 6
+    },
+    {
+      "id": "quietud-clan-tsuchigumo-despertar",
+      "referencia": "Tsuchigumo: primera apertura",
+      "pagina": 44,
+      "rama": "quietud",
+      "grado": 8
+    },
+    {
+      "id": "pacto-clan-onikuma-guardian",
+      "referencia": "Onikuma: invocación",
+      "pagina": 44,
+      "rama": "pacto",
+      "grado": 2
+    },
+    {
+      "id": "pacto-clan-onikuma-posesion",
+      "referencia": "Onikuma: posesión",
+      "pagina": 44,
+      "rama": "pacto",
+      "grado": 5
+    },
+    {
+      "id": "pacto-clan-onikuma-desborde",
+      "referencia": "Onikuma: ruptura",
+      "pagina": 44,
+      "rama": "pacto",
+      "grado": 7
+    },
+    {
+      "id": "sangre-jiongu-fibras-cortantes",
+      "referencia": "Jiongu",
+      "pagina": 43,
+      "rama": "sangre",
+      "grado": 3
+    },
+    {
+      "id": "sangre-jiongu-mascara-fuego",
+      "referencia": "Jiongu: máscara de fuego",
+      "pagina": 43,
+      "rama": "sangre",
+      "grado": 5
+    },
+    {
+      "id": "sangre-jiongu-mascara-rayo",
+      "referencia": "Jiongu: máscara de rayo",
+      "pagina": 43,
+      "rama": "sangre",
+      "grado": 5
+    },
+    {
+      "id": "sangre-jiongu-mascara-viento",
+      "referencia": "Jiongu: máscara de viento",
+      "pagina": 43,
+      "rama": "sangre",
+      "grado": 5
+    },
+    {
+      "id": "quietud-jiongu-corazones-unisono",
+      "referencia": "Jiongu: sincronía",
+      "pagina": 43,
+      "rama": "quietud",
+      "grado": 9
+    },
+    {
+      "id": "sello-jashin-sello-voto",
+      "referencia": "Ritual de Jashin",
+      "pagina": 43,
+      "rama": "sello",
+      "grado": 4
+    },
+    {
+      "id": "cuerpo-orochimaru-muda",
+      "referencia": "Fushi no Saisei: muda",
+      "pagina": 35,
+      "rama": "cuerpo",
+      "grado": 6
+    },
+    {
+      "id": "hilo-konan-lluvia-papel",
+      "referencia": "Shikigami no Mai: lluvia",
+      "pagina": 43,
+      "rama": "hilo",
+      "grado": 6
+    },
+    {
+      "id": "cuerpo-clan-funato-aliento",
+      "referencia": "Adaptación Nimerios del poder del Dragón Marino",
+      "pagina": 44,
+      "rama": "cuerpo",
+      "grado": 2
+    },
+    {
+      "id": "forma-clan-funato-ola",
+      "referencia": "Adaptación Nimerios del poder del Dragón Marino",
+      "pagina": 44,
+      "rama": "forma",
+      "grado": 5
+    },
+    {
+      "id": "cuerpo-clan-funato-garra",
+      "referencia": "Adaptación Nimerios del poder del Dragón Marino",
+      "pagina": 44,
+      "rama": "cuerpo",
+      "grado": 7
+    },
+    {
+      "id": "cuerpo-clan-tenro-piel-loba",
+      "referencia": "Adaptación Nimerios de Kizuna Drive",
+      "pagina": 44,
+      "rama": "cuerpo",
+      "grado": 2
+    },
+    {
+      "id": "pacto-clan-tenro-manada",
+      "referencia": "Tenrō: formación lupina",
+      "pagina": 44,
+      "rama": "pacto",
+      "grado": 5
+    },
+    {
+      "id": "cuerpo-clan-tenro-mordida",
+      "referencia": "Tenrō: golpe lupino",
+      "pagina": 44,
+      "rama": "cuerpo",
+      "grado": 7
+    },
+    {
+      "id": "sangre-jiongu-mascara-agua",
+      "referencia": "Jiongu: máscara de agua",
+      "pagina": 43,
+      "rama": "sangre",
+      "grado": 5
+    },
+    {
+      "id": "sangre-jiongu-mascara-tierra",
+      "referencia": "Jiongu: máscara de tierra",
+      "pagina": 43,
+      "rama": "sangre",
+      "grado": 5
+    },
+    {
+      "id": "sangre-jiongu-extraer-corazon",
+      "referencia": "Jiongu: extracción ritual",
+      "pagina": 43,
+      "rama": "sangre",
+      "grado": 8
     }
   ]
 }
