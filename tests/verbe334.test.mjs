@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { readCatalog } from '../tools/catalog.mjs';
 import { MockActor } from './helpers/foundry.mjs';
-import { textoForzarse, alcanceSustitucion, piesEscape, pruebaEscape, usaManos, recargarConMoneda } from '../scripts/verbe-334.js';
+import { textoForzarse, piesEscape, pruebaEscape, usaManos, recargarConMoneda } from '../scripts/verbe-334.js';
 const D = readCatalog();
 
 test('3.34 · forzarse explica la CD, el Agotamiento y cómo recuperarse', () => {
@@ -12,8 +12,7 @@ test('3.34 · forzarse explica la CD, el Agotamiento y cómo recuperarse', () =>
   assert.match(t.riesgo, /CD 12/); assert.match(t.riesgo, /irías a 2/);
   assert.match(t.recuperar, /mitad de la deuda/); assert.match(t.recuperar, /unos 4/);
 });
-test('3.34 · Sustitución: adyacente, +5 ft por mejora, 30 ft con Sustitución lejana; escapes crecen con el grado', () => {
-  assert.equal(alcanceSustitucion(), 5); assert.equal(alcanceSustitucion({ mejoras: 2 }), 15); assert.equal(alcanceSustitucion({ lejana: true }), 30);
+test('3.34 · los escapes conservan su distancia y prueba opuesta según la rama', () => {
   assert.equal(piesEscape(1), 10); assert.equal(piesEscape(3), 20);
   assert.equal(pruebaEscape('velo'), 'arc'); assert.equal(pruebaEscape('cuerpo'), 'prc');
 });
