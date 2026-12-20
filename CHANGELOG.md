@@ -1,3 +1,10 @@
+## 3.92.95 — en preparación
+
+- **Pacto animal y crecimiento del compañero:** el vínculo escala automáticamente con el nivel del invocador en cinco etapas; el perfil del compañero actualiza PG, CA, ataque, daño, salvaciones y CD.
+- Técnicas universales aprendibles por cualquier especie: Comunión natural, Llamada del compañero, Orden coordinada y cuatro adiestramientos permanentes de vigor, guardia, instinto y fuerza. Ninguna exige Modo Sabio.
+- El compañero comparte iniciativa y tiene una sola acción por ronda; el crecimiento no crea turnos, multiataques ni recursos independientes.
+- Se conserva el despertar voluntario con Talento Pacto 15+, d100 único, tradición individual, rama abierta y transposición al santuario.
+
 ## 3.92.94 — 2026-12-20
 
 - Actualización automática de Ecos desde main (886cc9c): chore: refresh stale PR branches [refresh-pr-branches]. Consulta los commits incluidos para el detalle de los cambios.
