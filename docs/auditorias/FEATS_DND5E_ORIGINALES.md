@@ -461,3 +461,19 @@ El catálogo alcanza **103 dotes originales y adaptadas D&D 5e**. Esta etapa ada
 - **Desactivación cautelosa** (nivel 8): requiere Destreza 15 y Pericia en Juego de Manos. Si el personaje falla al desactivar una trampa no mágica y esta se activa contra él, puede gastar su Reacción para obtener un bonificador igual a su bonificador de competencia a la CA contra el ataque desencadenado o ventaja en la salvación contra el efecto inicial. No evita la activación ni protege contra efectos posteriores.
 
 Ambas adaptaciones reutilizan competencias y Reacciones de D&D, sin crear nuevos subsistemas o automatizaciones específicas.
+
+
+## Etapa 30 · supervivencia acuática y respiración
+
+El catálogo alcanza **105 dotes originales y adaptadas D&D 5e**. Esta etapa añade dos opciones PF2e reescritas con límites propios de D&D:
+
+| Fuente PF2e | Dote D&D de Ecos | Nivel D&D |
+|---|---|---:|
+| Underwater Marauder (iOY6YfGBaOvMNAor) | Combate subacuático | 2 |
+| Breath Control (aJUXbe9HJVvv0Mxa) | Control de la respiración | 4 |
+
+**Combate subacuático** requiere competencia en Atletismo. Si el personaje no tiene velocidad de nado y tanto él como su objetivo están completamente sumergidos, ignora la desventaja que provenga exclusivamente del combate subacuático al atacar cuerpo a cuerpo con armas contundentes o cortantes. No concede velocidad de nado, no mejora el movimiento y no elimina otras fuentes de desventaja.
+
+**Control de la respiración** requiere Constitución 13 y competencia en Atletismo. Permite contener la respiración durante diez veces el tiempo normal determinado por la Constitución y otorga ventaja en las salvaciones contra venenos inhalados y peligros no mágicos que dependan de respirar una sustancia. No permite respirar en un ambiente sin aire ni protege contra sustancias que actúen por contacto o ingestión.
+
+Ambas dotes se resuelven mediante el texto y las reglas habituales de D&D; no añaden automatizaciones al módulo.

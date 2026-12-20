@@ -100,3 +100,14 @@ Los requisitos que no están estructurados o no pueden validarse de forma segura
 El catálogo tiene **103 dotes originales/adaptadas de Ecos** en la etapa 29. No significa que las 6.469 entradas del inventario PF2e estén convertidas: la importación es un inventario de trabajo, no una aprobación masiva. Las opciones nuevas se redactan y nivelan en D&D una a una, y las fichas de origen se suprimen del selector cuando existe una contraparte.
 
 Los compendios oficiales no se copian al repositorio. La mezcla final siempre depende del contenido que esté instalado en el mundo de Foundry. La progresión de catorce elecciones es una regla de campaña de Ecos, no una regla básica de D&D 5e.
+
+### Etapa 30 · supervivencia acuática
+
+| Opción D&D de Ecos | Fuente PF2e usada como inspiración | Nivel D&D | Identidad |
+|---|---|---:|---|
+| **Combate subacuático** | Underwater Marauder | 2 | Permite usar armas contundentes y cortantes cuerpo a cuerpo bajo el agua sin la desventaja específica del combate subacuático, si el personaje no tiene velocidad de nado. |
+| **Control de la respiración** | Breath Control | 4 | Multiplica por diez el tiempo durante el que el personaje puede contener la respiración y concede ventaja contra venenos inhalados y peligros no mágicos que dependan de respirar una sustancia. |
+
+Ambas dotes requieren competencia en Atletismo. Control de la respiración también exige Constitución 13. Combate subacuático no concede velocidad de nado, no mejora el movimiento ni elimina desventajas ajenas al agua. Control de la respiración no permite respirar sin aire ni protege contra sustancias que actúen por contacto o ingestión.
+
+El catálogo alcanza **105 dotes originales/adaptadas de Ecos** en la etapa 30. Estas dos opciones son reglas descritas para adjudicación; no añaden automatizaciones de combate ni cambian las reglas generales de movimiento o respiración.

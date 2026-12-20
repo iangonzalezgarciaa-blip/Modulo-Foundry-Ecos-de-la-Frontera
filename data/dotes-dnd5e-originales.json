@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 29,
+  "version": 30,
   "sistema": "dnd5e",
   "titulo": "Dotes originales D&D 5e y adaptaciones PF2e aprobadas",
-  "etapa": 29,
+  "etapa": 30,
   "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego. La etapa 25 incorpora cinco adaptaciones nuevas de conceptos PF2e, reescritas como reglas D&D 5e y niveladas en el catálogo compartido. La etapa 26 añade cinco adaptaciones de rango avanzado (niveles D&D 8, 12 y 16), manteniendo sus prerrequisitos de característica, competencia, dotes previas e idiomas. La etapa 27 incorpora dos adaptaciones de utilidad narrativa de PF2e, reescritas con requisitos y límites propios de D&D 5e: Un hogar en cada puerto y Guía divina. La etapa 28 incorpora Entrenamiento fonético, una adaptación lingüística limitada a imitar y transcribir sonidos sin comprender el idioma. La etapa 29 añade Lengua de señas y Desactivación cautelosa, adaptaciones limitadas a comunicación visual y defensa ante trampas no mágicas.",
   "dotes": [
     {
@@ -6665,6 +6665,145 @@
               "id": "desactivacion-cautelosa",
               "version": 1
             }
+          }
+        }
+      }
+    },
+    {
+      "id": "control-de-la-respiracion",
+      "nombre": "Control de la respiración",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ath",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "con": 13
+        },
+        "otros": []
+      },
+      "prerrequisitosDotes": [],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "control-respiratorio",
+        "multiplicadorTiempo": 10,
+        "salvaciones": "ventaja contra venenos inhalados y peligros no mágicos cuyo efecto dependa de respirar una sustancia",
+        "limites": [
+          "no permite respirar en un ambiente sin aire",
+          "no protege contra sustancias que actúan por contacto o ingestión",
+          "no evita el ahogamiento cuando se agota el tiempo para contener la respiración"
+        ]
+      },
+      "requisitosTexto": "Constitución 13 y competencia en Atletismo.",
+      "descripcion": "<p>Tu entrenamiento físico te permite administrar mejor el aire. Puedes contener la respiración durante diez veces el tiempo normal que determine tu Constitución. Además, tienes ventaja en las tiradas de salvación contra venenos inhalados y otros peligros no mágicos cuyo efecto dependa de que respires una sustancia.</p><p>Esta dote no te permite respirar en un ambiente sin aire, no protege contra sustancias que actúen por contacto o ingestión y no evita que te ahogues cuando se agota el tiempo durante el que puedes contener la respiración.</p>",
+      "img": "icons/svg/book.svg",
+      "item": {
+        "_id": "e03x000000000104",
+        "name": "Control de la respiración",
+        "type": "feat",
+        "img": "icons/svg/book.svg",
+        "system": {
+          "description": {
+            "value": "<p>Tu entrenamiento físico te permite administrar mejor el aire. Puedes contener la respiración durante diez veces el tiempo normal que determine tu Constitución. Además, tienes ventaja en las tiradas de salvación contra venenos inhalados y otros peligros no mágicos cuyo efecto dependa de que respires una sustancia.</p><p>Esta dote no te permite respirar en un ambiente sin aire, no protege contra sustancias que actúen por contacto o ingestión y no evita que te ahogues cuando se agota el tiempo durante el que puedes contener la respiración.</p>"
+          },
+          "requirements": "Constitución 13 y competencia en Atletismo.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        }
+      },
+      "requirements": "Constitución 13 y competencia en Atletismo.",
+      "source": {
+        "custom": "Ecos de la Frontera · dote original D&D 5e"
+      },
+      "flags": {
+        "ecos-frontera": {
+          "doteOriginal": {
+            "id": "control-de-la-respiracion",
+            "version": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "combate-subacuatico",
+      "nombre": "Combate subacuático",
+      "categoria": "skill",
+      "nivel": 2,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ath",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "prerrequisitosDotes": [],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "combate-subacuatico",
+        "requiere": "el personaje y su objetivo están completamente sumergidos",
+        "beneficio": "ignora la desventaja causada exclusivamente por el combate subacuático al atacar cuerpo a cuerpo con armas contundentes o cortantes",
+        "limites": [
+          "solo se aplica si el personaje no tiene velocidad de nado",
+          "no elimina desventajas procedentes de otras fuentes",
+          "no concede velocidad de nado ni mejora el movimiento",
+          "no modifica alcance, visibilidad ni daño"
+        ]
+      },
+      "requisitosTexto": "Competencia en Atletismo.",
+      "descripcion": "<p>Has aprendido a combatir aprovechando la resistencia del agua. Si no tienes velocidad de nado y tú y tu objetivo estáis completamente sumergidos, no sufres la desventaja que el combate subacuático impone a tus ataques cuerpo a cuerpo con armas contundentes o cortantes.</p><p>Esto solo elimina la desventaja procedente de luchar bajo el agua: cualquier otra fuente de desventaja se aplica normalmente. La dote no te concede velocidad de nado, no mejora tu movimiento ni modifica el alcance, la visibilidad o el daño de tus ataques.</p>",
+      "img": "icons/svg/book.svg",
+      "item": {
+        "_id": "e03x000000000105",
+        "name": "Combate subacuático",
+        "type": "feat",
+        "img": "icons/svg/book.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a combatir aprovechando la resistencia del agua. Si no tienes velocidad de nado y tú y tu objetivo estáis completamente sumergidos, no sufres la desventaja que el combate subacuático impone a tus ataques cuerpo a cuerpo con armas contundentes o cortantes.</p><p>Esto solo elimina la desventaja procedente de luchar bajo el agua: cualquier otra fuente de desventaja se aplica normalmente. La dote no te concede velocidad de nado, no mejora tu movimiento ni modifica el alcance, la visibilidad o el daño de tus ataques.</p>"
+          },
+          "requirements": "Competencia en Atletismo.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        }
+      },
+      "requirements": "Competencia en Atletismo.",
+      "source": {
+        "custom": "Ecos de la Frontera · dote original D&D 5e"
+      },
+      "flags": {
+        "ecos-frontera": {
+          "doteOriginal": {
+            "id": "combate-subacuatico",
+            "version": 1
           }
         }
       }

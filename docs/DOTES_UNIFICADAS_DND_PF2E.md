@@ -179,3 +179,20 @@ Se incorporan dos adaptaciones sencillas:
 **Desactivación cautelosa** requiere Destreza 15 y Pericia en Juego de Manos. Si fallas al desactivar una trampa no mágica y tu fallo la activa contra ti, puedes usar tu Reacción antes de resolver el efecto para obtener un bonificador igual a tu bonificador de competencia a la CA contra el ataque desencadenado o ventaja en la salvación correspondiente. Solo protege del primer efecto, no desactiva la trampa ni protege a otras criaturas.
 
 El catálogo alcanza **103 dotes originales/adaptadas de Ecos**. No se han añadido automatizaciones nuevas: la comunicación y la reacción se resuelven mediante las reglas descritas y la gestión normal de la Reacción en D&D.
+
+
+
+## Etapa 30 · supervivencia acuática
+
+Se incorporan dos adaptaciones de bajo alcance, útiles en escenas bajo el agua sin crear un subsistema nuevo:
+
+| Fuente PF2e | Dote D&D de Ecos | Nivel D&D |
+|---|---|---:|
+| Underwater Marauder | Combate subacuático | 2 |
+| Breath Control | Control de la respiración | 4 |
+
+**Combate subacuático** requiere competencia en Atletismo. Si el personaje no tiene velocidad de nado y tanto él como su objetivo están completamente sumergidos, ignora la desventaja que provenga exclusivamente del combate subacuático al atacar cuerpo a cuerpo con armas contundentes o cortantes. No concede velocidad de nado ni elimina otras fuentes de desventaja.
+
+**Control de la respiración** requiere Constitución 13 y competencia en Atletismo. El personaje puede contener la respiración durante diez veces el tiempo normal determinado por su Constitución y tiene ventaja en salvaciones contra venenos inhalados y peligros no mágicos que dependan de respirar una sustancia. No permite respirar en un ambiente sin aire ni protege contra sustancias que actúen por contacto o ingestión.
+
+El catálogo alcanza **105 dotes originales/adaptadas de Ecos**. Estas dotes no añaden automatizaciones de Foundry: se resuelven mediante el texto y las reglas habituales de D&D.

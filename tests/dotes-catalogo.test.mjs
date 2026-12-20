@@ -182,3 +182,9 @@ test("oculta la ficha PF2e cuando su conversión D&D ya existe en el catálogo d
   assert.equal(esFeatPF2eYaConvertido({ _id: "unknown", name: "Plant Empathy" }), true);
   assert.equal(esFeatPF2eYaConvertido({ _id: "unknown", name: "A feat not converted yet" }), false);
 });
+
+
+test("las adaptaciones de la etapa 30 ocultan sus dos entradas PF2e de origen", () => {
+  assert.equal(esFeatPF2eYaConvertido({ _id: "aJUXbe9HJVvv0Mxa", name: "Breath Control" }), true);
+  assert.equal(esFeatPF2eYaConvertido({ _id: "iOY6YfGBaOvMNAor", name: "Underwater Marauder" }), true);
+});

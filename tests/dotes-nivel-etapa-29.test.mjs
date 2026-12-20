@@ -30,9 +30,9 @@ function actorBase({ insight = 1, sleight = 2, dex = 15, languages = ["common"] 
 }
 
 test("Lengua de señas se ofrece desde el hito 2 y exige Perspicacia e idioma registrado", () => {
-  assert.equal(catalog.version, 29);
-  assert.equal(catalog.etapa, 29);
-  assert.equal(catalog.dotes.length, 103);
+  assert.equal(catalog.version, 30);
+  assert.equal(catalog.etapa, 30);
+  assert.equal(catalog.dotes.length, 105);
   assert.ok(senas);
   const contexto = contextoDe(actorBase());
   assert.equal(evaluarDote(senas, { cat: "skill", nivel: 2 }, contexto).ok, true);
