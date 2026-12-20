@@ -454,9 +454,10 @@ test('los hitos de aprendizaje se registran, validan y solo se exigen al aprende
   assert.ok(referencias.length>0,'el catálogo debe ejercitar al menos un hito de aprendizaje');
   for(const {id,acceso} of referencias){
     assert.ok(D.hitosShinobi.some(h=>h.id===acceso.hitoAprendizaje),id+' debe registrar el hito en el compendio DM');
-    assert.equal(accesoShinobi({acceso},{estado:{hitosShinobi:[]}},false).ok,false,id+' bloquea el aprendizaje sin hito');
-    assert.equal(accesoShinobi({acceso},{estado:{hitosShinobi:[acceso.hitoAprendizaje]}},false).ok,true,id+' permite aprender al recibir el hito');
-    assert.equal(accesoShinobi({acceso},{estado:{hitosShinobi:[]}},true).ok,true,id+' no revoca un aprendizaje histórico al usarlo');
+    const requisito={acceso:{hitoAprendizaje:acceso.hitoAprendizaje}};
+    assert.equal(accesoShinobi(requisito,{estado:{hitosShinobi:[]}},false).ok,false,id+' bloquea el aprendizaje sin hito');
+    assert.equal(accesoShinobi(requisito,{estado:{hitosShinobi:[acceso.hitoAprendizaje]}},false).ok,true,id+' permite aprender al recibir el hito');
+    assert.equal(accesoShinobi(requisito,{estado:{hitosShinobi:[]}},true).ok,true,id+' no revoca un aprendizaje histórico al usarlo');
   }
   const aislado=structuredClone(D);
   const objetivo=aislado.tecnicas.find(t=>t.item?.flags?.['ecos-frontera']?.verbe?.acceso?.hitoAprendizaje);
