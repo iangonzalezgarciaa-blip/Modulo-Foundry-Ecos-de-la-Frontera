@@ -1,3 +1,6 @@
+## 3.92.115 — 2026-12-20
+
+- Actualización automática de Ecos desde main (50103fa): feat(dotes): completar etapa 47 de Ojo del embustero. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.114 — 2026-12-20
 
 - Actualización automática de Ecos desde main (a9241c3): feat(dotes): completar etapa 46 de Pronóstico de intemperie. Consulta los commits incluidos para el detalle de los cambios.
