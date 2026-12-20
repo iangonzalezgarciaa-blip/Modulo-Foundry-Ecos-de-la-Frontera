@@ -116,7 +116,9 @@ export function clasificarReaccionVerbe(t) {
     || /cuando ves a alguien usar/i.test(disparador);
   const aliado = /(?:aliado|criatura que ves|alguien a quien quieres|persona que quieres).{0,150}(?:caer a 0|caer a cero|morir|recibe daño|está a punto de morir|va a caer|necesita ayuda|recibe una herida)|(?:caer a 0|caer a cero).{0,100}aliado/i.test(disparador)
     || /cuando el aliado marcado coopere/i.test(disparador)
-    || /cuando una criatura que ves recibe daño, le coses/i.test(disparador);
+    || /cuando una criatura que ves recibe daño, le coses/i.test(disparador)
+    || /cuando (?:tú o )?(?:un )?aliado(?: adyacente)?(?: a [\d,.]+\s*m)? (?:vaya a recibir|va a recibir|reciba) un ataque/i.test(disparador)
+    || /cuando un aliado(?: adyacente)?(?: a [\d,.]+\s*m)? (?:sea empujado|sea desplazado|reciba un empujón)/i.test(disparador);
   const danoRequerido = /daño de fuego/i.test(disparador) ? ['fire']
     : /contundente|cortante|perforante/i.test(disparador) ? ['bludgeoning','slashing','piercing']
     : /daño elemental/i.test(disparador) ? ['acid','cold','fire','lightning','thunder'] : [];
