@@ -6125,7 +6125,7 @@ export function defensasDisponibles(actor, { grado = 0, area = false, nativo = f
   // cuando su disparador menciona explícitamente salvación, zona o daño de efecto.
   for (const item of itemsTecnica(actor)) {
     const meta = item.getFlag(MOD, F), id = meta?.id;
-    if (!id || D.defensas[id] || lista.some(o => o.id === id)) continue;
+    if (!id || id === "forma-sustitucion" || D.defensas[id] || lista.some(o => o.id === id)) continue;
     const tec = tecnicaPorId(id, actor);
     if (!reaccionDefensiva(tec, { area, tecnica, rama, fase, tiposDano })) continue;
     const costo = costoUso(actor, meta, tec.g);
