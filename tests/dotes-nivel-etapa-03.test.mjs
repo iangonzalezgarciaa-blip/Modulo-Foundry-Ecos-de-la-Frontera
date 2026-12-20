@@ -127,10 +127,10 @@ test("el adaptador de selección conserva los prerrequisitos de ambas cadenas", 
 });
 
 
-test("los nueve feats generales aparecen en el hueco general, sin convertir el resto en categorías generales", () => {
+test("los diez feats generales aparecen en el hueco general, sin convertir el resto en categorías generales", () => {
   const generales = catalog.dotes.filter(feat => feat.categoria === "general");
   assert.deepEqual(generales.map(feat => feat.id), [
-    "conexiones-criminales","palabras-de-aliento","herramienta-improvisada","dado-fiable","aptitud-polivalente","planificacion-previsora","bloqueo-reactivo","vanguardia-alerta","hogar-en-cada-puerto"
+    "conexiones-criminales","palabras-de-aliento","herramienta-improvisada","dado-fiable","aptitud-polivalente","planificacion-previsora","bloqueo-reactivo","vanguardia-alerta","hogar-en-cada-puerto","remiendo-provisional"
   ]);
   const contexto = contextoDe(actorBase());
   for (const feat of generales) {
