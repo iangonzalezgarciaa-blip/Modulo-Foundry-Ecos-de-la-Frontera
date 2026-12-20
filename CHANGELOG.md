@@ -1,3 +1,6 @@
+## 3.92.101 — 2026-12-20
+
+- Actualización automática de Ecos desde main (ba12c43): fix(compendio): mostrar los relatos divinos al DM. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.100 — 2026-12-20
 
 - Actualización automática de Ecos desde main (48f6d99): feat(dotes): añadir Reparador de campo y cerrar etapa 36. Consulta los commits incluidos para el detalle de los cambios.
