@@ -1,3 +1,10 @@
+## 3.92.97 — en preparación
+
+- Ficha PNJ persistente del compañero de Pacto creada por el DM, con Actor nativo, token enlazado y ataque natural.
+- El DM conserva edición; el invocador puede consultar. No copia inventario, Verbe ni recursos del personaje.
+- Sincroniza PG, CA, ataque, daño, salvaciones, tamaño y movimiento al subir de nivel o entrenar; conserva heridas y no revive a 0 PG.
+- El token es único y comparte iniciativa; el ataque solo ocurre en el turno del invocador y consume una acción por ronda.
+
 ## 3.92.96 — 2026-12-20
 
 - Auditoría estructural aprobada para el traslado de Sustitución a Velo y la progresión de sus cuatro dotes.
