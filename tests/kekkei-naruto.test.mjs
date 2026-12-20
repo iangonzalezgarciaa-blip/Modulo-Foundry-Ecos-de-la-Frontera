@@ -4,7 +4,7 @@ import {readCatalog,validateCatalog} from '../tools/catalog.mjs';
 import {
   KEKKEI_GENKAI, KEKKEI_TOTA, KEKKEI_MORA_RELACIONADA,
   HERENCIAS_CLAN_COMPLEMENTARIAS, HIDEN_CLAN, SHINJUTSU, PSEUDO_KEKKEI_TOTA, EXCLUSIONES_SHINJUTSU,
-  RANGOS_KEKKEI_ECOS, RANGOS_KEKKEI_GRADOS, TECNICAS_KEKKEI, registrarKekkeiNaruto
+  RANGOS_KEKKEI_ECOS, RANGOS_KEKKEI_GRADOS, TECNICAS_KEKKEI, registrarKekkeiNaruto, vincularTecnicasKekkei
 } from '../tools/shinobi/kekkei.mjs';
 import {accesoShinobi} from '../scripts/verbe-shinobi.js';
 import {tecnicaSanguineaVisible} from '../scripts/linajes-shinobi.js';
@@ -445,6 +445,34 @@ test('cada técnica enlazada a una Kekkei conserva acceso hereditario/ocular y f
     }
   }
   assert.ok(revisadas>=32,'la auditoría debe recorrer las técnicas enlazadas, no solo comprobar 32 nombres');
+});
+
+test('los hitos de aprendizaje se registran, validan y solo se exigen al aprender',()=>{
+  const referencias=D.tecnicas
+    .map(t=>({id:t.id,acceso:t.item?.flags?.['ecos-frontera']?.verbe?.acceso??{}}))
+    .filter(x=>x.acceso.hitoAprendizaje);
+  assert.ok(referencias.length>0,'el catálogo debe ejercitar al menos un hito de aprendizaje');
+  for(const {id,acceso} of referencias){
+    assert.ok(D.hitosShinobi.some(h=>h.id===acceso.hitoAprendizaje),id+' debe registrar el hito en el compendio DM');
+    assert.equal(accesoShinobi({acceso},{estado:{hitosShinobi:[]}},false).ok,false,id+' bloquea el aprendizaje sin hito');
+    assert.equal(accesoShinobi({acceso},{estado:{hitosShinobi:[acceso.hitoAprendizaje]}},false).ok,true,id+' permite aprender al recibir el hito');
+    assert.equal(accesoShinobi({acceso},{estado:{hitosShinobi:[]}},true).ok,true,id+' no revoca un aprendizaje histórico al usarlo');
+  }
+  const aislado=structuredClone(D);
+  const objetivo=aislado.tecnicas.find(t=>t.item?.flags?.['ecos-frontera']?.verbe?.acceso?.hitoAprendizaje);
+  const hito=objetivo.item.flags['ecos-frontera'].verbe.acceso.hitoAprendizaje;
+  aislado.hitosShinobi=aislado.hitosShinobi.filter(x=>x.id!==hito);
+  assert.ok(validateCatalog(aislado).some(x=>x.includes(`${objetivo.id}: requisito inexistente hitoAprendizaje`)),
+    'el validador debe detectar hitos de aprendizaje no registrados');
+});
+
+test('el compilador registra en el compendio DM los hitos usados solo para aprender',()=>{
+  const aislado=structuredClone(D);
+  const id='hito-hereditario-de-regresion';
+  aislado.hitosShinobi=aislado.hitosShinobi.filter(x=>x.id!==id);
+  aislado.tecnicas.push({id:'tecnica-hereditaria-de-regresion',acceso:{hitoAprendizaje:id}});
+  vincularTecnicasKekkei(aislado);
+  assert.ok(aislado.hitosShinobi.some(x=>x.id===id&&x.referenciadoPor==='tecnica-hereditaria-de-regresion'));
 });
 
 test('el desplegable de despertar muestra al DM la referencia de cada Genkai y no la revela al jugador',()=>{
