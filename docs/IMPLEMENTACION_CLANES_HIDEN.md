@@ -129,6 +129,15 @@ Los siguientes nombres de consulta pertenecen a Nimerios. Las referencias a los 
 | Fórmula del Umbral Relámpago | Minato · Hiraishin no Jutsu | Técnica espacio-temporal | Enlaza fórmula, marca, salto y alcance extendido; requiere marcas preparadas y destinos válidos, no sangre Namikaze. |
 | Disciplina de los Ocho Cerrojos | Might Duy · Might Guy · Rock Lee · Hachimon | Disciplina marcial | Enlaza los lotos y las formas superiores de taijutsu. El coste corporal y el riesgo no se convierten en una Genkai Lee. |
 
+## Vitalidad de la Espiral · Clan Uzumaki
+
+**Clasificación:** herencia complementaria mortal; no es una Kekkei Genkai formal ni sangre divina. En Nimerios, Maethra es patrona cultural y espiritual del clan, no antepasada.
+
+- **Fuerza vital heredada:** rasgo narrativo de resistencia y longevidad; no añade PG máximos, inmunidad ni regeneración automática.
+- **Pulso de la Espiral:** técnica de autocuración de 2d8 PG propios, una vez por Descanso Largo. Requiere nivel 11 y el hito individual `vitalidad-uzumaki-despertar`; no cura a terceros, no resucita ni restaura Verbe.
+- **Cadenas de la Espiral:** manifestación excepcional. Requiere la tradición Hiden `uzumaki-fuinjutsu`, la herencia Vitalidad de la Espiral y el hito DM `cadenas-uzumaki-despertar`. La Prisión Adamantina conserva el mismo hito y es solo DM.
+- La mordida curativa de Karin no se generaliza a todos los Uzumaki. Las fórmulas de sellado comunes siguen siendo enseñanzas Hiden independientes de la autocuración.
+
 ## No se convierten en un árbol de clan
 
 - Hatake, Hōki, Karatachi, Shimura, Yotsuki, Izuno, Yoimura, Kagetsu, Wagarashi y Wasabi: familia identificada, pero no una facultad de clan confirmada.
