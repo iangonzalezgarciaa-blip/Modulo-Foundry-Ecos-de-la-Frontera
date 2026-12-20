@@ -6338,9 +6338,10 @@ async function defenderAtaque(wf) {
   if(!area&&await preguntarSustitucion(actor,info)){excluirBlanco(wf,tok);continue;}
   const bloqueadas=[],opciones=defensasDisponibles(actor,{...info,bloqueadas});
   if(!opciones.length){avisarDefensaBloqueada(actor,wf,grado,bloqueadas);continue;}
-  const v=await preguntarDefensa(actor,info),defensaId=String(v??"").split("|")[0];
-  if(v&&D.defensas[defensaId]?.tipo==="desventaja")await aplicarDesventaja(wf,roll);
-  if(v&&(D.defensas[defensaId]?.tipo==="falla"||(!roll.isCritical&&roll.total<sistema.ca(actor))))excluirBlanco(wf,tok);
+  const v=await preguntarDefensa(actor,info),defensaId=String(v??"").split("|")[0],def=D.defensas[defensaId];
+  if(v&&def?.tipo==="desventaja")await aplicarDesventaja(wf,roll);
+  const caFinal=ca+(def?.tipo==="ca"?(Number(def.ca)||0):0);
+  if(v&&(def?.tipo==="falla"||(!roll.isCritical&&Number(roll.total)<caFinal)))excluirBlanco(wf,tok);
  }
 }
 
@@ -7161,13 +7162,14 @@ async function defensaNativa(rolls,activity) {
     if(!area&&await preguntarSustitucion(actor,info)){sustituidos.add(tok);continue;}
     const opciones=defensasDisponibles(actor,{...info,grado,area});
     if(!opciones.length)continue;
-    const defensa=await preguntarDefensa(actor,info),defensaId=String(defensa??"").split("|")[0];
-    if(defensa&&D.defensas[defensaId]?.tipo==="desventaja") {
+    const defensa=await preguntarDefensa(actor,info),defensaId=String(defensa??"").split("|")[0],def=D.defensas[defensaId];
+    if(defensa&&def?.tipo==="desventaja") {
       const wf={actor:atacante,item:activity.item,activity,attackRoll:roll,
         setAttackRoll:async nuevo=>{rolls[0]=nuevo;}};
       await aplicarDesventaja(wf,roll);
     }
-    if(defensa&&(area||D.defensas[defensaId]?.tipo==="falla"))excluidos.add(tok);
+    const caFinal=ca+(def?.tipo==="ca"?(Number(def.ca)||0):0);
+    if(defensa&&(area||def?.tipo==="falla"||(!roll.isCritical&&Number(roll.total)<caFinal)))excluidos.add(tok);
   }
   if(sustituidos.size)sustitucionesNativas.set(activity,sustituidos);
   if(procesados.size)defensasNativasProcesadas.set(activity,procesados);
