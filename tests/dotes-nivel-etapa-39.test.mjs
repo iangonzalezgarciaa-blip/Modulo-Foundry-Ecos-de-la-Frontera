@@ -42,7 +42,7 @@ test("la dote aprovecha una presa grande y reciente una sola vez", () => {
 test("la carne no crea recursos extra ni sustituye otras reglas de aprovechamiento", () => {
   assert.match(feat.descripcion, /no vuelve comestible una carne venenosa, contaminada o deteriorada/i);
   assert.match(feat.descripcion, /no conserva los alimentos más allá de lo normal/i);
-  assert.match(feat.descripcion, /no extrae materiales valiosos, componentes de fabricación ni trofeos especiales/i);
+  assert.match(feat.descripcion, /tampoco extrae materiales valiosos, componentes de fabricación ni trofeos especiales/i);
   assert.ok(feat.regla.limites.length >= 5);
   const forager = catalog.dotes.find(item => item.id === "recolector-eficiente");
   assert.ok(forager);
