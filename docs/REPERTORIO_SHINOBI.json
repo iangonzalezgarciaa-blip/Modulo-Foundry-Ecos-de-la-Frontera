@@ -1,7 +1,7 @@
 {
   "base": 401,
-  "total": 1032,
-  "nuevas": 454,
+  "total": 1119,
+  "nuevas": 541,
   "ramas": [
     {
       "id": "forma",
@@ -36,8 +36,8 @@
     {
       "id": "pacto",
       "nombre": "Pacto",
-      "total": 70,
-      "nuevas": 34
+      "total": 157,
+      "nuevas": 121
     },
     {
       "id": "pulso",
@@ -3273,6 +3273,615 @@
       "pagina": 43,
       "rama": "sangre",
       "grado": 8
+    },
+    {
+      "id": "pacto-modo-sabio-sapo",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-sapo",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-serpiente",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-serpiente",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-babosa",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-babosa",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-perro",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-perro",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-lobo",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-lobo",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-zorro",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-zorro",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-cuervo",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-cuervo",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-halcon",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-halcon",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-buho",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-buho",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-mono",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-mono",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-tortuga",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-tortuga",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-oso",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-oso",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-ciervo",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-ciervo",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-comadreja",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-comadreja",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-salamandra",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-salamandra",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-almeja",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-almeja",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-abeja",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-abeja",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-arana",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-arana",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-murcielago",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-murcielago",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-mantis",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-mantis",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-mariposa",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-mariposa",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-grulla",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-grulla",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-garza",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-garza",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-nutria",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-nutria",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-castor",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-castor",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-topo",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-topo",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-leon",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-leon",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-tigre",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-tigre",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-pantera",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-pantera",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-tiburon",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-tiburon",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-pulpo",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-pulpo",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-carpa",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-carpa",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-cocodrilo",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-cocodrilo",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-rinoceronte",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-rinoceronte",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-elefante",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-elefante",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-cabra",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-cabra",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-caballo",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-caballo",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-escorpion",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-escorpion",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-hormiga",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-hormiga",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-modo-sabio-libelula",
+      "referencia": "Tradiciones naturales de Nimerios",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-arte-libelula",
+      "referencia": "Enseñanzas del pacto natural",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-comunion-natural",
+      "referencia": "Disciplina común de los pactos",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-llamada-natural",
+      "referencia": "Disciplina común de los pactos",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-orden-coordinada",
+      "referencia": "Disciplina común de los pactos",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 2
+    },
+    {
+      "id": "pacto-entrenamiento-vigor",
+      "referencia": "Entrenamiento del vínculo animal",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 1
+    },
+    {
+      "id": "pacto-entrenamiento-guardia",
+      "referencia": "Entrenamiento del vínculo animal",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 2
+    },
+    {
+      "id": "pacto-entrenamiento-instinto",
+      "referencia": "Entrenamiento del vínculo animal",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 3
+    },
+    {
+      "id": "pacto-entrenamiento-fuerza",
+      "referencia": "Entrenamiento del vínculo animal",
+      "pagina": 42,
+      "rama": "pacto",
+      "grado": 4
     }
   ]
 }
