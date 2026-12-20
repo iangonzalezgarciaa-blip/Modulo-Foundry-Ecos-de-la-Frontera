@@ -27,65 +27,6 @@ export function textoForzarse({ nombre, valor, despues, limite, grado, agotamien
     recuperar: `Mientras estés en negativo, cada punto que recuperas paga solo la mitad de la deuda. Descansa en un Santuario${recDia ? ` (un Descanso Largo te devuelve unos ${recDia})` : ""}; las Monedas Antiguas ayudan. Hasta volver a 0 estás al límite: otro golpe de Verbe puede tumbarte.`
   };
 }
-/** Hasta dónde mueve la Sustitución: 5 ft, +5 por mejora cultivada, 30 ft con Sustitución lejana. */
-export function alcanceSustitucion({ mejoras = 0, lejana = false } = {}) {
-  return lejana ? 30 : 5 + 5 * Math.max(0, Number(mejoras) || 0);
-}
-/** Distancia del escape según el grado al que se usa: 10 ft y 5 más por grado sobre 1. */
-export const piesEscape = grado => 10 + 5 * Math.max(0, (Number(grado) || 1) - 1);
-/** ¿Qué prueba hacen los que te buscan? Las ramas de engaño y sello se ven con Arcanos; el resto, con Percepción. */
-export const pruebaEscape = rama => (["velo", "sello", "umbral", "mirada", "pacto", "sangre"].includes(rama) ? "arc" : "prc");
-/** ¿Esta actividad de D&D usa las manos o pide moverse? (armas, conjuros con gestos, objetos, herramientas). */
-export function usaManos(act) {
-  const it = act?.item;
-  if (!it || metaDe(it)) return false;
-  if (["weapon", "consumable", "tool", "equipment", "loot"].includes(it.type)) return true;
-  if (it.type === "spell") return !!(it.system?.properties?.has?.("somatic") || it.system?.properties?.includes?.("somatic") || it.system?.components?.somatic);
-  return act?.type === "attack";
-}
-
-/* ---------------- Foundry ---------------- */
-/** Elige una casilla con el ratón a no más de `maxPies` del token. */
-export function elegirCasilla(token, maxPies, titulo = "Elige a dónde vas") {
-  return new Promise(resolve => {
-    if (!canvas?.ready || !token) return resolve(null);
-    const g = canvas.grid.size, porPie = g / (canvas.scene?.grid?.distance || 5);
-    ui.notifications.info(`${titulo}: haz clic en la casilla (hasta ${maxPies} ft). Escape cancela.`);
-    const fin = r => { canvas.stage.off("pointerdown", clic); window.removeEventListener("keydown", tecla); resolve(r); };
-    const tecla = ev => { if (ev.key === "Escape") fin(null); };
-    const clic = ev => {
-      const p = ev.getLocalPosition?.(canvas.stage) ?? ev.data?.getLocalPosition?.(canvas.stage);
-      if (!p) return;
-      const tl = canvas.grid.getTopLeftPoint?.(p) ?? { x: Math.floor(p.x / g) * g, y: Math.floor(p.y / g) * g };
-      const dx = Math.abs(tl.x - token.document.x), dy = Math.abs(tl.y - token.document.y);
-      const pies = Math.round(Math.max(dx, dy) / porPie);
-      if (pies > maxPies) return ui.notifications.warn(`Esa casilla está a ${pies} ft: el máximo es ${maxPies} ft.`);
-      fin(tl);
-    };
-    canvas.stage.on("pointerdown", clic);
-    window.addEventListener("keydown", tecla);
-  });
-}
-/**
- * Antes de pagar Sustitución, exige que quien la usa confirme la existencia de un objeto real, visible e inanimado
- * en la casilla elegida. El DM conserva la decisión de si el objeto tiene tamaño y condiciones válidas.
- */
-export async function seleccionarDestinoSustitucion(actor, maxPies, { area = false } = {}) {
-  const token = actor?.getActiveTokens?.()[0];
-  if (typeof canvas === "undefined" || !canvas?.ready || !token) {
-    ui.notifications.warn("Sustitución requiere un token activo en una escena y un objeto físico válido.");
-    return null;
-  }
-  const valido = await foundry.applications.api.DialogV2.confirm({
-    window: { title: "Comprobar objeto de Sustitución", icon: "fa-solid fa-box" },
-    content: area ? "<p>Antes de gastar Verbe, confirma que el DM admite un <b>objeto inanimado, visible, de tu tamaño o menor y completamente fuera del área</b> en la casilla que vas a elegir. No sirve una casilla vacía ni otra criatura. Si no existe un sustituto válido, cancela: el área seguirá afectándote.</p>" : "<p>Antes de gastar Verbe, confirma que el DM admite un <b>objeto inanimado, visible y de tu tamaño o menor</b> en la casilla que vas a elegir. No sirve una casilla vacía ni otra criatura. Si no existe un sustituto válido, cancela: el ataque seguirá contra ti.</p>",
-    yes: { label: "Sí, hay un objeto válido" }, no: { label: "Cancelar" }, rejectClose: false
-  });
-  if (!valido) return null;
-  const dest = await elegirCasilla(token, maxPies, "Elige la casilla ocupada por el objeto de Sustitución");
-  return dest ? { ...dest, tokenId: token.id } : null;
-}
-
 /** Aplica un destino ya elegido; revalida token y distancia antes de mover. */
 export async function moverLibreA(actor, destino, maxPies, motivo) {
   const token = actor?.getActiveTokens?.().find(t => t.id === destino?.tokenId);
