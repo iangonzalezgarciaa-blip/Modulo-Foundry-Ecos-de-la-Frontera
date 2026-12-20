@@ -338,6 +338,10 @@ test('Vitalidad de la Espiral separa herencia complementaria, Hiden, Pulso y Cad
   const linaje=D.linajes.find(x=>x.id==='uzumaki');
   const herencia=D.herencias.find(x=>x.sangre==='uzumaki');
   assert.ok(linaje,'Uzumaki debe estar registrado en el catálogo');
+  assert.ok(D.hitosShinobi.some(x=>x.id==='vitalidad-uzumaki-despertar'),
+    'el generador debe conservar el hito de Pulso aun cuando el acceso viva en las flags Foundry');
+  assert.ok(D.hitosShinobi.some(x=>x.id==='cadenas-uzumaki-despertar'),
+    'el generador debe registrar el despertar excepcional de las Cadenas');
   assert.equal(linaje.tipoHerencia,'complementaria');
   assert.equal(linaje.deidadAsociada,'maethra');
   assert.equal(herencia.tipo,'herencia complementaria de clan');
