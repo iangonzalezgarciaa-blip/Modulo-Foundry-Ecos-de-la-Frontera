@@ -308,3 +308,22 @@ test('clanes y árboles Hiden están registrados en el DM, con patronazgo sin cr
   }
   assert.deepEqual(validateCatalog(D),[]);
 });
+
+test('las píldoras Akimichi exigen la secuencia verde-amarilla-roja y cobran el precio final',async()=>{
+  const a=actor({valor:80,tradiciones:['expansion'],hitosShinobi:['pildora-chile-rojo','mariposa-akimichi']});
+  const verde='cuerpo-clan-akimichi-pildora-verde', amarilla='cuerpo-clan-akimichi-pildora-amarilla', roja='cuerpo-clan-akimichi-pildora-roja';
+  assert.equal(await usar(a,amarilla),false,'la amarilla no puede saltarse la verde');
+  assert.equal(await usar(a,roja),false,'la roja no puede saltarse la amarilla');
+  assert.ok(await usar(a,verde));
+  assert.ok(a.effects.some(e=>e.getFlag('ecos-frontera','verbe')?.modo==='akimichi-pildora-verde'));
+  assert.ok(await usar(a,amarilla));
+  assert.equal(a.effects.filter(e=>e.getFlag('ecos-frontera','verbe')?.grupoModo==='akimichi-mariposa').length,1,'la amarilla sustituye a la verde, no acumula el modo');
+  assert.equal(await usar(a,verde),false,'cada etapa solo puede ingerirse una vez por Descanso Largo');
+  assert.ok(await usar(a,roja));
+  const rojaActiva=a.effects.find(e=>e.getFlag('ecos-frontera','verbe')?.caerAlTerminar);
+  assert.ok(rojaActiva,'la píldora roja debe registrar su secuela de cierre');
+  assert.equal(await usar(a,'cuerpo-clan-akimichi-mariposa'),false,'la forma controlada no puede reemplazar la roja para eludir su precio');
+  await V._prueba.alQuitarEfecto(rojaActiva,{ecosSinCierre:true});
+  assert.equal(a.system.attributes.hp.value,0,'al terminar, la píldora roja deja al usuario inconsciente a 0 PG');
+  assert.equal(a.system.attributes.exhaustion,2,'al terminar, la píldora roja aplica dos niveles de Agotamiento');
+});

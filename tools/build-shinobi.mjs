@@ -30,7 +30,7 @@ export function construirShinobi(s,D) {
     efectos.push({_id:eid,name:s.nombre,img:'systems/dnd5e/icons/svg/items/feature.svg',statuses:autoEstados,changes:cambios,
       duration:dur?{seconds:dur,rounds:Math.ceil(dur/6)}:{seconds:6,rounds:1},transfer:false,disabled:false,
       description:`<p>${esc(s.texto)}</p><p>${esc(s.fin??'Termina al vencer su duración o perder Concentración, cuando proceda.')}</p>`,
-      flags:{'ecos-frontera':{verbe:{shinobi:true,aplicarUsuario:self,...(s.regenera?{regenera:s.regenera}:{}),modo:s.modo??null,grupoModo:s.grupoModo??s.modo??(s.tipo==='summon'?'manifestaciones':null),
+      flags:{'ecos-frontera':{verbe:{shinobi:true,aplicarUsuario:self,...(s.regenera?{regenera:s.regenera}:{}),...(s.caerAlTerminar?{caerAlTerminar:true,agotamientoAlTerminar:Math.max(0,Math.trunc(Number(s.agotamientoAlTerminar)||0))}:{}),modo:s.modo??null,grupoModo:s.grupoModo??s.modo??(s.tipo==='summon'?'manifestaciones':null),
         ...(s.tipo==='control'?{salvacionRepetida:s.salvacionRepetida??s.salv??'wis'}:{}),...(s.rama==='mirada'&&s.id.startsWith('kg-')&&s.id.endsWith('-abrir')&&s.acceso?.ojo?.id?{ojo:s.acceso.ojo.id}:{}),...(s.tipo==='summon'?{manifestacion:{max:s.cantidad??1,perfil:s.perfil??'apoyo',sinRecursosPropios:true}}:{})}}}});
     if(!self)act.effects.push({_id:eid,onSave:false});
   }

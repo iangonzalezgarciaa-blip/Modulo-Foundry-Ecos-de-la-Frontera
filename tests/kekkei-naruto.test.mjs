@@ -862,3 +862,83 @@ test('Shōton/Cristal vivo: las cuatro técnicas están enlazadas, tienen acceso
 });
 
 
+
+test('las Genkai restantes tienen progresión por etapas, enlazan técnicas reales y no duplican identidades históricas',()=>{
+  const porId=id=>K.genkai.find(x=>x.id===id);
+  const esperadas={
+    bakuton:['kg-bakuton-onda-suelo','kg-bakuton-palmas-defensa'],
+    iburi:['kg-iburi-infiltracion'],
+    kurama:['kg-kurama-escenario-ilusorio'],
+    ketsuryugan:['mirada-carmesi-transformacion','mirada-carmesi-dragon'],
+    ranmaru:['mirada-brasa-ver-tras-velo','mirada-brasa-red-falsa','mirada-brasa-luz-vital','rastro-sensor-carmesí'],
+    sakonu:['kg-sakon-punos-conectados','kg-sakon-invasion-celular'],
+    shakuton:['kg-shakuton-oleada'],
+    shikotsumyaku:['sangre-varro-bosque']
+  };
+  for(const [id,nuevas] of Object.entries(esperadas)){
+    const e=porId(id);
+    assert.ok(e,id+': registro Genkai presente');
+    for(const tecnicaId of nuevas){
+      assert.ok(e.tecnicas.includes(tecnicaId),id+': falta enlace '+tecnicaId);
+      assert.ok(tecnica(tecnicaId),id+': no existe '+tecnicaId+' en el catálogo');
+    }
+    assert.deepEqual(e.tecnicasFaltantes??[],[],id+': quedan enlaces a técnicas sin implementar');
+  }
+
+  for(const id of [
+    'kg-bakuton-onda-suelo','kg-bakuton-palmas-defensa','kg-iburi-infiltracion',
+    'kg-kurama-escenario-ilusorio','mirada-carmesi-transformacion','mirada-carmesi-dragon',
+    'mirada-brasa-ver-tras-velo','mirada-brasa-red-falsa','mirada-brasa-luz-vital',
+    'kg-sakon-punos-conectados','kg-sakon-invasion-celular','kg-shakuton-oleada'
+  ]){
+    const t=tecnica(id),meta=t.item.flags['ecos-frontera'].verbe;
+    assert.equal(t.item.system.level,t.g,id+': nivel nativo sincronizado con grado');
+    assert.equal(t.costo,D.costo[t.g],id+': coste Verbe por grado');
+    assert.equal(t.trazos,Math.max(1,t.g)+(t.rara?1:0),id+': coste de aprendizaje');
+    assert.equal(Object.keys(t.item.system.activities).length,1,id+': una actividad nativa');
+    assert.ok(meta.acceso?.herencia||meta.acceso?.ojo,id+': falta requisito sanguíneo u ocular');
+  }
+
+  const carmesi=D.miradas.find(x=>x.id==='carmesi');
+  const brasa=D.miradas.find(x=>x.id==='brasa');
+  assert.deepEqual(carmesi.etapas,[
+    'Percepción sanguínea y lectura de flujo.',
+    'Ilusión y control de sangre expuesta.',
+    'Dominio del hierro vital: transformación sanguínea y dragón carmesí.'
+  ]);
+  assert.deepEqual(carmesi.trazos,[3,5,8]);
+  assert.deepEqual(carmesi.niveles,[5,11,16]);
+  assert.deepEqual(brasa.etapas,[
+    'Percepción vital, firmas de chakra y lectura del entorno.',
+    'Visión y escucha a través de obstáculos ordinarios.',
+    'Polvo carmesí: rutas de chakra falsas y transferencia limitada de fuerza vital.'
+  ]);
+  assert.deepEqual(brasa.trazos,[3,5,8]);
+  assert.deepEqual(brasa.niveles,[5,11,16]);
+
+  const dragon=tecnica('mirada-carmesi-dragon').item.flags['ecos-frontera'].verbe;
+  assert.deepEqual(dragon.acceso.ojo,{id:'carmesi',etapa:3});
+  const luz=tecnica('mirada-brasa-luz-vital').item.flags['ecos-frontera'].verbe;
+  assert.deepEqual(luz.acceso.ojo,{id:'brasa',etapa:3});
+  assert.ok(luz.acceso.hito);
+  assert.ok(D.hitosShinobi.some(x=>x.id===luz.acceso.hito),'la transferencia vital debe requerir un hito DM registrado');
+
+  const shakuton=tecnica('kg-shakuton-oleada').item.flags['ecos-frontera'].verbe;
+  assert.equal(shakuton.familiaUso,'shakuton-orbes');
+  assert.equal(tecnica('sangre-calor-esferas').item.flags['ecos-frontera'].verbe.familiaUso,'shakuton-orbes',
+    'la esfera y la gran explosión comparten el mismo uso limitado');
+
+  assert.ok(tecnica('sangre-varro-bosque'),'Sawarabi debe conservar su ID histórico');
+  assert.equal(tecnica('kg-kaguya-sawarabi'),undefined,'no crear una copia del Bosque de huesos histórico');
+  assert.ok(tecnica('sangre-varro-bosque').item.flags['ecos-frontera'].verbe.acceso.herencias.includes('Shikotsumyaku') ||
+    tecnica('sangre-varro-bosque').item.flags['ecos-frontera'].verbe.acceso.herencia==='Shikotsumyaku' ||
+    tecnica('sangre-varro-bosque').item.flags['ecos-frontera'].verbe.acceso.herencias.includes('Hueso vivo') ||
+    tecnica('sangre-varro-bosque').item.flags['ecos-frontera'].verbe.acceso.herencia==='Hueso vivo',
+    'Sawarabi admite el acceso sanguíneo sin cambiar de identidad');
+
+  assert.equal(porId('rinha').tecnicas.length,1,'Rinha mantiene una sola facultad documentada');
+  assert.equal(porId('ryuzetsu').tecnicas.length,1,'Ryūzetsu mantiene su único rito documentado');
+  assert.equal(tecnica('kg-rinha-reflejo').item.flags['ecos-frontera'].verbe.acceso.herencia,'Kekkei Genkai del clan Rinha');
+  assert.equal(tecnica('kg-ryuzetsu-renacimiento').item.flags['ecos-frontera'].verbe.acceso.hito,'ryuzetsu-sacrificio');
+  assert.deepEqual(validateCatalog(D),[]);
+});

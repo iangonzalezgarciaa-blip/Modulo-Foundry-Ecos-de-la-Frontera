@@ -29,6 +29,7 @@ export function accesoShinobi(meta, contexto, usar = false) {
   if (a.ojo && !meta.abrirOjo && !contexto.ojosAbiertos?.includes(a.ojo.id)) return { ok:false, motivo:"Primero abre la Mirada que utiliza esta técnica." };
   if (a.modo && !contexto.modos?.includes(a.modo)) return { ok:false, motivo:`Primero activa el modo ${etiqueta(a.modo)}.` };
   for(const modo of a.modos??[])if(!contexto.modos?.includes(modo))return {ok:false,motivo:`Primero activa el modo ${etiqueta(modo)}.`};
+  for(const modo of a.modosBloqueados??[])if(contexto.modos?.includes(modo))return {ok:false,motivo:`No puedes usar esta técnica mientras esté activo el modo ${etiqueta(modo)}.`};
   if (a.artefacto && !contexto.artefactos?.includes(a.artefacto)) return { ok:false, motivo:`Pide el artefacto equipado ${etiqueta(a.artefacto)}.` };
   if (meta.ritual && !e.permisosRituales?.[meta.id]) return { ok:false, motivo:"El DM debe verificar los preparativos y autorizar este ritual una vez." };
   if (meta.familiaUso && e.usosFamilia?.[meta.familiaUso]) return { ok:false, motivo:"Ya gastó este poder o una de sus variantes desde el último largo." };
