@@ -30,7 +30,7 @@ export function construirShinobi(s,D) {
       duration:dur?{seconds:dur,rounds:Math.ceil(dur/6)}:{seconds:6,rounds:1},transfer:false,disabled:false,
       description:`<p>${esc(s.texto)}</p><p>${esc(s.fin??'Termina al vencer su duración o perder Concentración, cuando proceda.')}</p>`,
       flags:{'ecos-frontera':{verbe:{shinobi:true,aplicarUsuario:self,...(s.regenera?{regenera:s.regenera}:{}),modo:s.modo??null,grupoModo:s.grupoModo??s.modo??(s.tipo==='summon'?'manifestaciones':null),
-        ...(s.tipo==='control'&&s.salvacionRepetida?{salvacionRepetida:s.salvacionRepetida}:{}),...(s.rama==='mirada'&&s.id.startsWith('kg-')&&s.id.endsWith('-abrir')&&s.acceso?.ojo?.id?{ojo:s.acceso.ojo.id}:{}),...(s.tipo==='summon'?{manifestacion:{max:s.cantidad??1,perfil:s.perfil??'apoyo',sinRecursosPropios:true}}:{})}}}});
+        ...(s.salvacionRepetida||s.tipo==='control'?{salvacionRepetida:s.salvacionRepetida??s.salv??'wis'}:{}),...(s.rama==='mirada'&&s.id.startsWith('kg-')&&s.id.endsWith('-abrir')&&s.acceso?.ojo?.id?{ojo:s.acceso.ojo.id}:{}),...(s.tipo==='summon'?{manifestacion:{max:s.cantidad??1,perfil:s.perfil??'apoyo',sinRecursosPropios:true}}:{})}}}});
     if(!self)act.effects.push({_id:eid,onSave:false});
   }
   const alcance=s.alcance??(s.tipo==='buff'||s.tipo==='summon'?0:18);
@@ -46,7 +46,7 @@ export function construirShinobi(s,D) {
     shinobi:true,acceso:s.acceso??{},...(s.rama==='mirada'&&s.id.endsWith('-abrir')?{abrirOjo:true}:{}),...(divisor>1?{divisorDados:divisor}:{}),...(s.desgasteOjo?{desgasteOjo:s.desgasteOjo}:{}),...(s.sacrificarOjo?{sacrificarOjo:s.sacrificarOjo}:{}),...(s.ritual||s.tipo==='ritual'?{ritual:true}:{}),...(s.familiaUso?{familiaUso:s.familiaUso}:{}),
     ...(s.dividirVerbe?{dividirVerbe:true,copias:s.cantidad??1}:{}),...(s.liberarReserva?{liberarReserva:true}:{}),...(s.prestamo?{prestamo:true}:{}),
     ...(s.costoPG?{costoPG:s.costoPG}:{}),...(s.curacionCasa?{curacionCasa:s.curacionCasa}:{}),...(s.cargaAbsorbida?{cargaAbsorbida:s.cargaAbsorbida}:{}),...(s.consumirCarga?{consumirCarga:s.consumirCarga}:{}),...(s.soloDM?{soloDM:true}:{}),
-    ...(s.tipo==='control'?{salvacionRepetida:s.salvacionRepetida??s.salv??'wis'}:{})};
+    ...(s.salvacionRepetida||s.tipo==='control'?{salvacionRepetida:s.salvacionRepetida??s.salv??'wis'}:{})};
   const item={name:s.nombre,type:'spell',img:`systems/dnd5e/icons/svg/schools/${({velo:'illusion',sello:'abjuration',pulso:'necromancy',pacto:'conjuration',umbral:'conjuration',rastro:'divination',mirada:'divination',cuerpo:'transmutation',sangre:'transmutation',vasija:'evocation'})[s.rama]??'evocation'}.svg`,effects:efectos,
     system:{description:{value:html,chat:''},level:g,school:rama.escuela,method:'verbe',prepared:2,activation:{type:at,value:av,condition:s.disparador??''},
       duration:{units:dur?(dur<60&&dur%6===0?'round':'minute'):'inst',value:dur?(dur<60&&dur%6===0?dur/6:dur/60):null},range:alcance?{units:'m',value:alcance}:{units:'self'},properties:[...(s.gestos===false?[]:['somatic']),...(conc?['concentration']:[])],
