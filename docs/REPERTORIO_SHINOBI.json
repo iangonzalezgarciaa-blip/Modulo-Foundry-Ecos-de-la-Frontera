@@ -1,7 +1,7 @@
 {
   "base": 401,
-  "total": 1139,
-  "nuevas": 561,
+  "total": 1140,
+  "nuevas": 562,
   "ramas": [
     {
       "id": "forma",
@@ -66,8 +66,8 @@
     {
       "id": "sangre",
       "nombre": "Sangre",
-      "total": 113,
-      "nuevas": 83
+      "total": 114,
+      "nuevas": 84
     },
     {
       "id": "umbral",
@@ -3140,6 +3140,13 @@
       "pagina": 22,
       "rama": "cuerpo",
       "grado": 8
+    },
+    {
+      "id": "sangre-uzumaki-pulso-vital",
+      "referencia": "Herencia de la Espiral",
+      "pagina": 29,
+      "rama": "sangre",
+      "grado": 6
     },
     {
       "id": "sello-clan-uzumaki-marca",
