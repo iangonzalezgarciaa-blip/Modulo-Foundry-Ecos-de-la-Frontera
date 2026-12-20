@@ -534,13 +534,13 @@ export function registrarKekkeiNaruto(D) {
 
 export function vincularTecnicasKekkei(D) {
   const result = vincularKekkeiTecnicas(D);
-  // Cada hito ya exigido por una técnica queda registrado en el compendio del DM.
+  // Cada hito de uso o de aprendizaje queda registrado en el compendio del DM.
   // Registrar su definición no concede el hito al personaje: el DM sigue otorgándolo.
   D.hitosShinobi ??= [];
   const conocidos = new Set(D.hitosShinobi.map(x => x.id));
   for (const t of D.tecnicas ?? []) {
     const acceso = t.item?.flags?.["ecos-frontera"]?.verbe?.acceso ?? t.acceso ?? {};
-    for (const id of [acceso.hito, ...(acceso.hitos ?? [])].filter(x => typeof x === "string" && x.trim())) {
+    for (const id of [acceso.hito, acceso.hitoAprendizaje, ...(acceso.hitos ?? [])].filter(x => typeof x === "string" && x.trim())) {
       if (conocidos.has(id)) continue;
       D.hitosShinobi.push({id,nombre:id.replaceAll("-"," "),abreSangre:false,referenciadoPor:t.id});
       conocidos.add(id);
