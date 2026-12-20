@@ -69,10 +69,10 @@ export function progresionVinculoAnimal(nivel, tecnicasAprendidas = []) {
 export function progresionNinken(nivel, tecnicasAprendidas = []) {
   const aprendidas = new Set(Array.isArray(tecnicasAprendidas) ? tecnicasAprendidas : []);
   const equivalencias = [
-    ["inuzuka-adiestramiento-vigor", "pacto-entrenamiento-vigor"],
-    ["inuzuka-adiestramiento-guardia", "pacto-entrenamiento-guardia"],
-    ["inuzuka-adiestramiento-instinto", "pacto-entrenamiento-instinto"],
-    ["inuzuka-adiestramiento-fuerza", "pacto-entrenamiento-fuerza"]
+    ["rastro-inuzuka-adiestramiento-vigor", "pacto-entrenamiento-vigor"],
+    ["rastro-inuzuka-adiestramiento-guardia", "pacto-entrenamiento-guardia"],
+    ["rastro-inuzuka-adiestramiento-instinto", "pacto-entrenamiento-instinto"],
+    ["rastro-inuzuka-adiestramiento-fuerza", "pacto-entrenamiento-fuerza"]
   ];
   const perfil = progresionVinculoAnimal(nivel, equivalencias
     .filter(([propio]) => aprendidas.has(propio))

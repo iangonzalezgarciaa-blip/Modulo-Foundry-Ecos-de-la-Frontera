@@ -360,8 +360,8 @@ test('las técnicas Inuzuka requieren un ninken del clan, separado del Pacto de 
 test('las técnicas conjuntas Inuzuka y los cuatro adiestramientos comparten el requisito ninken',()=>{
   const ids=[
     'cuerpo-clan-inuzuka-gatsuga','cuerpo-clan-inuzuka-sotoro',
-    'cuerpo-clan-inuzuka-colmillo-lobo','inuzuka-adiestramiento-vigor',
-    'inuzuka-adiestramiento-guardia','inuzuka-adiestramiento-instinto','inuzuka-adiestramiento-fuerza'
+    'cuerpo-clan-inuzuka-colmillo-lobo','rastro-inuzuka-adiestramiento-vigor',
+    'rastro-inuzuka-adiestramiento-guardia','rastro-inuzuka-adiestramiento-instinto','rastro-inuzuka-adiestramiento-fuerza'
   ];
   for(const id of ids){
     const tecnica=D.tecnicas.find(x=>x.id===id);

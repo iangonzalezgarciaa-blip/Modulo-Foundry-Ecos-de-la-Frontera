@@ -198,8 +198,8 @@ test('la progresión ninken Inuzuka escala con su dueño sin despertar Pacto ni 
 test('los cuatro adiestramientos Inuzuka mejoran el perfil del ninken y no son los IDs de Pacto',()=>{
   const base=progresionNinken(12,[]);
   const entrenado=progresionNinken(12,[
-    'inuzuka-adiestramiento-vigor','inuzuka-adiestramiento-guardia',
-    'inuzuka-adiestramiento-instinto','inuzuka-adiestramiento-fuerza'
+    'rastro-inuzuka-adiestramiento-vigor','rastro-inuzuka-adiestramiento-guardia',
+    'rastro-inuzuka-adiestramiento-instinto','rastro-inuzuka-adiestramiento-fuerza'
   ]);
   assert.equal(entrenado.pg,base.pg+12);
   assert.equal(entrenado.ca,base.ca+1);
