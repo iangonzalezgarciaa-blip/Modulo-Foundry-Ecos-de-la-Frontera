@@ -9,28 +9,18 @@ beforeEach(()=>{resetEnvironment();delete globalThis.canvas;delete globalThis.wi
 function agregar(a,id){const t=D.tecnicas.find(t=>t.id===id),i=new MockItem(V.datosItem(a,t),a);a.items.push(i);return i;}
 const actor=()=>new MockActor(11,{valor:100,nats:['fuego','agua','viento'],principal:'forma',rangos:{forma:3}});
 function flujo(a,b,id='fuego-aliento') {const item=agregar(a,id);return {actor:a,item,activity:Object.values(item.system.activities)[0],targets:new Set([{actor:b,name:b.name}])};}
-function prepararEscenaSustitucion(actor,{senueloX=100}={}){
-  const sceneId="scene-clash";
-  const make=(id,x,tokenActor,marked=false)=>{
-    const document={id,_id:id,x,y:0,width:1,height:1,hidden:false,parent:{id:sceneId},getFlag:(_scope,key)=>key==="senueloSustitucion"&&marked};
-    const token={id,name:id,x,y:0,width:1,height:1,visible:true,actor:tokenActor,document,center:{x:x+50,y:50},combatant:null};
-    document.object=token;return token;
-  };
-  const userToken=make(actor.id+"-token",0,actor);
-  const npc=new MockActor(1,{}, {type:"npc",isOwner:false,hasPlayerOwner:false});
-  npc.name="Señuelo inerte";npc.system.attributes.hp={value:10,max:10};V.estado(npc).despierto=false;V.estado(npc).despierto=false;
-  const decoyToken=make(actor.id+"-senuelo",senueloX,npc,true);
-  const scene={id:sceneId,grid:{distance:5},async updateEmbeddedDocuments(_type,changes){
-    for(const change of changes){const token=[userToken,decoyToken].find(t=>t.id===change._id);if(!token)throw new Error("Token inexistente");
-      Object.assign(token.document,{x:change.x,y:change.y});Object.assign(token,{x:change.x,y:change.y,center:{x:change.x+50,y:change.y+50}});}
-    return changes;
-  }};
-  actor.getActiveTokens=()=>[userToken];
-  userToken.senueloId=decoyToken.id;
+function prepararTokenObjetivo(actor){
+  const scene={id:"scene-clash",grid:{type:1,distance:5}};
+  const document={id:actor.id+"-token",_id:actor.id+"-token",x:0,y:0,width:1,height:1,hidden:false,parent:scene};
+  const token={id:document.id,name:actor.name,x:0,y:0,width:1,height:1,visible:true,actor,document,center:{x:50,y:50}};
+  document.object=token;
+  actor.getActiveTokens=()=>[token];
   globalThis.window={addEventListener(){},removeEventListener(){}};
-  globalThis.canvas={ready:true,grid:{size:100,units:"ft",measurePath:points=>({distance:Math.hypot(points[1].x-points[0].x,points[1].y-points[0].y)/100*5}),getTopLeftPoint:p=>({x:Math.floor(p.x/100)*100,y:Math.floor(p.y/100)*100})},scene,tokens:{placeables:[userToken,decoyToken],controlled:[]},dimensions:{sceneRect:{x:0,y:0,width:1000,height:1000}}};
-  return userToken;
+  globalThis.canvas={ready:true,grid:{type:1,size:100,units:"ft"},scene,tokens:{placeables:[token],controlled:[]},
+    dimensions:{sceneRect:{x:0,y:0,width:1000,height:1000}}};
+  return token;
 }
+
 test('marcar una hoja despierta basta; curación, utilidad y actores dormidos no son choques',async()=>{
   const a=actor(),b=actor();const wf=flujo(a,b);assert.equal(tecnicaChocable(wf.item,wf.activity),true);
   assert.equal(tecnicaChocable(agregar(b,'forma-andar')),false);assert.equal(tecnicaChocable(agregar(b,'pulso-cerrar')),false);
@@ -77,7 +67,7 @@ test('Sustitución evalúa margen, 20 natural y coste según diferencia de grado
 });
 test('Midi-QOL no ofrece Sustitución contra ataques con plantilla de área',async()=>{
  const atacante=actor(),defensor=actor();agregar(defensor,'forma-sustitucion');
- const token=prepararEscenaSustitucion(defensor),item=agregar(atacante,'fuego-aliento');
+ const token=prepararTokenObjetivo(defensor),item=agregar(atacante,'fuego-aliento');
  let prompts=0;foundry.applications.api.DialogV2.wait=async()=>{prompts++;return 'no';};
  const wf={actor:atacante,item,activity:{...Object.values(item.system.activities)[0],target:{template:{type:'circle'}}},
   attackRoll:{total:14,isCritical:false,dice:[{faces:20,results:[{result:14,active:true}]}]},targets:new Set([token])};
