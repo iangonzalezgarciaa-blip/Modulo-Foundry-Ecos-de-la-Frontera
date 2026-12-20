@@ -1,3 +1,6 @@
+## 3.92.99 — 2026-12-20
+
+- Actualización automática de Ecos desde main (26fbb09): merge: integrar dotes etapa 35 y optimización de rendimiento. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.98 — 2026-12-20
 
 - Actualización automática de Ecos desde main (f1d4001): feat(shinobi): completar linajes, Hiden y progresión Genkai. Consulta los commits incluidos para el detalle de los cambios.
