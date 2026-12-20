@@ -2,9 +2,9 @@
 
 ## Estado
 
-Auditoría iniciada en `main` el 6 de diciembre y actualizada en la rama `audit/sustitucion-choque-herencias-2026-12-06` el 9 de diciembre de 2026. Los apartados 1–6 conservan el diagnóstico y las propuestas iniciales; los apartados 7–12 registran la implementación real y sus pruebas. La validación interactiva dentro de Foundry sigue siendo responsabilidad del autor.
+**Rediseño autorizado el 19 de diciembre de 2026:** Sustitución deja de ser un intercambio físico con señuelos y pasa a ser una reacción de Velo. La lógica anterior de señuelos, objetos, Sustitución amplia y trampas que aparece en los apartados históricos siguientes queda **obsoleta** y no describe el comportamiento actual.
 
-**Estado actual del bloque:** Sustitución física, Sustitución amplia, Sustitución lejana y Sustitución con trampa implementadas; choque de técnicas ofensivas y controles hostiles; dos facultades irrefutables con precio obligatorio; comparación de los 21 árboles hereditarios y refuerzo de Dhoren y Cazador. La suite automatizada cubre estos flujos; no se confunde esa cobertura con una prueba de mesa.
+La nueva regla crea una copia ilusoria temporal en la casilla original, mueve al defensor a una casilla adyacente libre y excluye al personaje de la resolución del ataque. La tarjeta de la técnica describe disparadores, límites, umbral de margen, coste base y recargos por margen y diferencia de grado. Las cuatro dotes antiguas conservan sus identificadores para compatibilidad de fichas y se convierten en una progresión de nivel 5/9/13/17. La prueba real en Foundry sigue pendiente de validación de mesa.
 
 Archivos inspeccionados:
 - `scripts/verbe-clash.js`
