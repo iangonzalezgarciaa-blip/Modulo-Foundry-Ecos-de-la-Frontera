@@ -1,11 +1,11 @@
-# Cobertura declarada del catálogo 3.92.93
+# Cobertura declarada del catálogo 3.92.94
 
 Generado con `npm run docs:catalog`. Inventario estático completo: no certifica que el texto de cada poder esté automatizado.
 
 Una actividad proporciona tiradas o una tarjeta; un efecto declarado aporta solo sus cambios y estados. La geometría, los objetivos válidos, las repeticiones de salvación, las decisiones narrativas y las reglas especiales requieren revisión en mesa salvo automatización explícita.
 
-El catálogo reúne **1002 técnicas y 516 dotes**.
-La revisión editorial de grados 0–1 procesa **246 técnicas en 13 ramas** y ha reescrito **28 descripciones** con efectos o disparadores imprecisos. Hay **24 reacciones** de estos grados.
+El catálogo reúne **1082 técnicas y 516 dotes**.
+La revisión editorial de grados 0–1 procesa **286 técnicas en 13 ramas** y ha reescrito **28 descripciones** con efectos o disparadores imprecisos. Hay **26 reacciones** de estos grados.
 
 | Rama | Técnicas | Solo utilidad, sin efectos | Reacciones de grado 0–1 |
 |---|---:|---:|---:|
@@ -14,7 +14,7 @@ La revisión editorial de grados 0–1 procesa **246 técnicas en 13 ramas** y h
 | Cuerpo | 71 | 25 | 2 |
 | Mirada | 70 | 34 | 1 |
 | Sello | 78 | 43 | 1 |
-| Pacto | 63 | 33 | 1 |
+| Pacto | 143 | 44 | 3 |
 | Pulso | 55 | 31 | 1 |
 | Hilo | 71 | 17 | 1 |
 | Quietud | 55 | 29 | 1 |
@@ -1025,6 +1025,86 @@ La revisión editorial de grados 0–1 procesa **246 técnicas en 13 ramas** y h
 | `kg-futton-niebla` | Niebla de ebullición | 3 | sangre | save | 1 |
 | `kg-kaguya-astillas` | Lluvia de astillas óseas | 2 | sangre | attack | 1 |
 | `kg-tensigan-capa` | Manto de Verbe celestial | 9 | mirada | utility | 1 |
+| `pacto-modo-sabio-sapo` | Quietud del Anuro | 3 | pacto | utility | 1 |
+| `pacto-arte-sapo` | Aceite de los sapos | 1 | pacto | utility | 1 |
+| `pacto-modo-sabio-serpiente` | Quietud de la Escama | 3 | pacto | utility | 1 |
+| `pacto-arte-serpiente` | Mordida de la muda | 1 | pacto | save | 2 |
+| `pacto-modo-sabio-babosa` | Quietud de la Savia | 3 | pacto | utility | 1 |
+| `pacto-arte-babosa` | Canalizar la savia curativa | 1 | pacto | heal | 0 |
+| `pacto-modo-sabio-perro` | Quietud del Sabueso | 3 | pacto | utility | 1 |
+| `pacto-arte-perro` | Rastro del corazón | 1 | pacto | utility | 0 |
+| `pacto-modo-sabio-lobo` | Quietud de la Manada | 3 | pacto | utility | 1 |
+| `pacto-arte-lobo` | Aullido de la manada | 1 | pacto | save | 2 |
+| `pacto-modo-sabio-zorro` | Quietud del Zorro Cambiante | 3 | pacto | utility | 1 |
+| `pacto-arte-zorro` | Fuego fatuo | 1 | pacto | save | 2 |
+| `pacto-modo-sabio-cuervo` | Quietud del Cuervo Testigo | 3 | pacto | utility | 1 |
+| `pacto-arte-cuervo` | Lluvia de plumas | 1 | pacto | save | 1 |
+| `pacto-modo-sabio-halcon` | Quietud del Halcón | 3 | pacto | utility | 1 |
+| `pacto-arte-halcon` | Picado del horizonte | 1 | pacto | attack | 1 |
+| `pacto-modo-sabio-buho` | Quietud del Búho | 3 | pacto | utility | 1 |
+| `pacto-arte-buho` | Ojos de la noche | 1 | pacto | utility | 0 |
+| `pacto-modo-sabio-mono` | Quietud del Primate | 3 | pacto | utility | 1 |
+| `pacto-arte-mono` | Bastón de la rama viva | 1 | pacto | attack | 1 |
+| `pacto-modo-sabio-tortuga` | Quietud del Caparazón | 3 | pacto | utility | 1 |
+| `pacto-arte-tortuga` | Muralla de concha | 1 | pacto | utility | 0 |
+| `pacto-modo-sabio-oso` | Quietud del Oso | 3 | pacto | utility | 1 |
+| `pacto-arte-oso` | Abrazo de montaña | 1 | pacto | save | 1 |
+| `pacto-modo-sabio-ciervo` | Quietud del Ciervo | 3 | pacto | utility | 1 |
+| `pacto-arte-ciervo` | Brotes restauradores | 1 | pacto | utility | 0 |
+| `pacto-modo-sabio-comadreja` | Quietud de la Comadreja | 3 | pacto | utility | 1 |
+| `pacto-arte-comadreja` | Paso entre grietas | 1 | pacto | utility | 0 |
+| `pacto-modo-sabio-salamandra` | Quietud de la Salamandra | 3 | pacto | utility | 1 |
+| `pacto-arte-salamandra` | Aliento de brasa húmeda | 1 | pacto | save | 1 |
+| `pacto-modo-sabio-almeja` | Quietud de la Perla | 3 | pacto | utility | 1 |
+| `pacto-arte-almeja` | Niebla de espejismo | 1 | pacto | utility | 0 |
+| `pacto-modo-sabio-abeja` | Quietud de la Colmena | 3 | pacto | utility | 1 |
+| `pacto-arte-abeja` | Aguijón de polen | 1 | pacto | save | 2 |
+| `pacto-modo-sabio-arana` | Quietud de la Tejedora | 3 | pacto | utility | 1 |
+| `pacto-arte-arana` | Red de seda espiritual | 1 | pacto | save | 1 |
+| `pacto-modo-sabio-murcielago` | Quietud del Murciélago | 3 | pacto | utility | 1 |
+| `pacto-arte-murcielago` | Pulso de ultrasonido | 1 | pacto | save | 2 |
+| `pacto-modo-sabio-mantis` | Quietud de la Mantis | 3 | pacto | utility | 1 |
+| `pacto-arte-mantis` | Corte de las dos hojas | 1 | pacto | attack | 1 |
+| `pacto-modo-sabio-mariposa` | Quietud de las Alas | 3 | pacto | utility | 1 |
+| `pacto-arte-mariposa` | Polvo de renovación | 1 | pacto | heal | 0 |
+| `pacto-modo-sabio-grulla` | Quietud de la Grulla | 3 | pacto | utility | 1 |
+| `pacto-arte-grulla` | Viento de las alas largas | 1 | pacto | save | 1 |
+| `pacto-modo-sabio-garza` | Quietud de la Garza | 3 | pacto | utility | 1 |
+| `pacto-arte-garza` | Lanza de junco | 1 | pacto | attack | 1 |
+| `pacto-modo-sabio-nutria` | Quietud de la Nutria | 3 | pacto | utility | 1 |
+| `pacto-arte-nutria` | Remolino protector | 1 | pacto | utility | 0 |
+| `pacto-modo-sabio-castor` | Quietud del Castor | 3 | pacto | utility | 1 |
+| `pacto-arte-castor` | Dique instantáneo | 1 | pacto | utility | 0 |
+| `pacto-modo-sabio-topo` | Quietud del Topo | 3 | pacto | utility | 1 |
+| `pacto-arte-topo` | Temblor de madriguera | 1 | pacto | save | 2 |
+| `pacto-modo-sabio-leon` | Quietud del León | 3 | pacto | utility | 1 |
+| `pacto-arte-leon` | Rugido del soberano | 1 | pacto | save | 2 |
+| `pacto-modo-sabio-tigre` | Quietud del Tigre | 3 | pacto | utility | 1 |
+| `pacto-arte-tigre` | Zarpazo del relámpago | 1 | pacto | attack | 1 |
+| `pacto-modo-sabio-pantera` | Quietud de la Pantera | 3 | pacto | utility | 1 |
+| `pacto-arte-pantera` | Salto de la sombra | 1 | pacto | attack | 1 |
+| `pacto-modo-sabio-tiburon` | Quietud del Tiburón | 3 | pacto | utility | 1 |
+| `pacto-arte-tiburon` | Mordida de la corriente | 1 | pacto | attack | 1 |
+| `pacto-modo-sabio-pulpo` | Quietud del Pulpo | 3 | pacto | utility | 1 |
+| `pacto-arte-pulpo` | Ocho lazos | 1 | pacto | save | 1 |
+| `pacto-modo-sabio-carpa` | Quietud de la Carpa | 3 | pacto | utility | 1 |
+| `pacto-arte-carpa` | Salto de la cascada | 1 | pacto | utility | 0 |
+| `pacto-modo-sabio-cocodrilo` | Quietud del Cocodrilo | 3 | pacto | utility | 1 |
+| `pacto-arte-cocodrilo` | Mordida de presa | 1 | pacto | attack | 1 |
+| `pacto-modo-sabio-rinoceronte` | Quietud del Rinoceronte | 3 | pacto | utility | 1 |
+| `pacto-arte-rinoceronte` | Carga del bastión | 1 | pacto | attack | 1 |
+| `pacto-modo-sabio-elefante` | Quietud del Elefante | 3 | pacto | utility | 1 |
+| `pacto-arte-elefante` | Pisada del guardián | 1 | pacto | save | 2 |
+| `pacto-modo-sabio-cabra` | Quietud de la Cabra | 3 | pacto | utility | 1 |
+| `pacto-arte-cabra` | Cornada ascendente | 1 | pacto | attack | 1 |
+| `pacto-modo-sabio-caballo` | Quietud del Caballo | 3 | pacto | utility | 1 |
+| `pacto-arte-caballo` | Galope del vendaval | 1 | pacto | utility | 0 |
+| `pacto-modo-sabio-escorpion` | Quietud del Escorpión | 3 | pacto | utility | 1 |
+| `pacto-arte-escorpion` | Aguijón de arena | 1 | pacto | save | 2 |
+| `pacto-modo-sabio-hormiga` | Quietud de la Colonia | 3 | pacto | utility | 1 |
+| `pacto-arte-hormiga` | Fuerza de mil cuerpos | 1 | pacto | utility | 0 |
+| `pacto-modo-sabio-libelula` | Quietud de la Libélula | 3 | pacto | utility | 1 |
+| `pacto-arte-libelula` | Destello de las alas | 1 | pacto | attack | 1 |
 | `sello-resguardo` | Sello de resguardo | 1 | sello | utility | 0 |
 | `pulso-amortiguador` | Pulso amortiguador | 1 | pulso | utility | 0 |
 | `umbral-paso-fugaz` | Paso fugaz | 1 | umbral | utility | 0 |
