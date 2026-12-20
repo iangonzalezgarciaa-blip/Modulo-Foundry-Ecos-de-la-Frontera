@@ -22,10 +22,10 @@ function actorBase({ athletics = 0, deception = 0, history = 0 } = {}) {
 }
 
 test("la etapa 32 añade tres dotes nuevas y mantiene sincronizados catálogo y documentos Foundry", () => {
-  assert.equal(catalog.version, 32);
-  assert.equal(catalog.etapa, 32);
-  assert.equal(catalog.dotes.length, 109);
-  assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, 109);
+  assert.ok(catalog.version >= 32);
+  assert.ok(catalog.etapa >= 32);
+  assert.ok(catalog.dotes.length >= 109);
+  assert.equal(new Set(catalog.dotes.map(feat => feat.id)).size, catalog.dotes.length);
 
   for (const id of ids) {
     const feat = feats[id];

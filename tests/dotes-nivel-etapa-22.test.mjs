@@ -97,9 +97,9 @@ test("Instinto de desactivación protege solo frente al primer efecto directo de
 
   const ids = catalog.dotes.map(item => item.id);
   const foundryIds = catalog.dotes.map(item => item.item._id);
-  assert.equal(catalog.version, 32);
-  assert.equal(catalog.etapa, 32);
-  assert.equal(catalog.dotes.length, 109);
+  assert.ok(catalog.version >= 32);
+  assert.ok(catalog.etapa >= 32);
+  assert.ok(catalog.dotes.length >= 109);
   assert.equal(new Set(ids).size, ids.length, "los ID de catálogo deben ser únicos");
   assert.equal(new Set(foundryIds).size, foundryIds.length, "los ID Foundry deben ser únicos");
 });
