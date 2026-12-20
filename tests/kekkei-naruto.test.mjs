@@ -81,7 +81,7 @@ test('registra herencias de clan, Hiden, pseudo-Tōta y Shinjutsu sin mezclarlos
   const uzumaki=HERENCIAS_CLAN_COMPLEMENTARIAS.find(x=>x.id==='uzumaki');
   assert.ok(uzumaki);
   assert.match(uzumaki.facultades,/fuerza vital/i);
-  assert.match(uzumaki.singularidades,/no se presumen en todos/i);
+  assert.match(uzumaki.singularidades,/manifestación excepcional, no común/i);
   assert.match(uzumaki.separacion,/Hiden/i);
   assert.equal(uzumaki.progresion[1].tecnica,'sangre-uzumaki-pulso-vital');
   assert.equal(uzumaki.progresion[1].hito,'vitalidad-uzumaki-despertar');
