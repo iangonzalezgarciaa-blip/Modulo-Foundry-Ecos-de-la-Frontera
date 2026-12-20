@@ -560,3 +560,20 @@ La equivalencia conserva el uso de Intimidación basado en señales visuales de 
 
 
 La equivalencia de *Intimidating Glare* (PF2e ID `xQMz6eDgX75WX2ce`) queda completada en la **etapa 48** mediante la ficha D&D existente **Mirada intimidante**. No se añade una dote adicional.
+
+
+## Etapa 49 · completar Descenso amortiguado
+
+Se completa la equivalencia de **Descenso amortiguado** con *Cat Fall* (PF2e ID `LQw0yIMDUJJkq1nD`). La dote D&D ya existía; conserva su ID de catálogo y Foundry (`e02x000000000001`), nivel y competencia requerida, sin crear una ficha duplicada.
+
+- **Nivel y familia:** nivel 1, dote de habilidad existente.
+- **Requisito:** competencia en Acrobacias.
+- **Beneficio base:** trata cada caída como si su distancia fuera **10 pies menor** al calcular el daño.
+- **Con Pericia:** la reducción es de **25 pies** en lugar de 10.
+- **Uso:** beneficio pasivo; se aplica en cada caída, sin gastar Reacción ni usos por descanso.
+- **Límites:** la distancia efectiva no baja de 0 pies. No evita la caída, no cambia la posición final ni elimina otras consecuencias adjudicadas por el DM. No se importan las escalas Maestro/Legendario de PF2e, que no tienen equivalencia directa en la progresión de competencia D&D 5e.
+
+La conversión conserva la mecánica central de Cat Fall —acortar la distancia que cuenta para el daño— y traduce los grados de competencia a dos escalones D&D comprobables: competencia y Pericia en Acrobacias. Se registra el ID PF2e para ocultar la entrada fuente y evitar duplicados.
+
+
+La equivalencia de *Cat Fall* (PF2e ID `LQw0yIMDUJJkq1nD`) queda completada en la **etapa 49** mediante la ficha D&D existente **Descenso amortiguado**. No se añade una dote adicional.
