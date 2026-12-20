@@ -6598,11 +6598,15 @@ async function resolverReaccionPostSalvacion({
 
 /** En el flujo nativo se pausa la continuación síncrona después de pagar una sola vez. */
 async function choqueNativo(activity,usage,results){
-  const excluidosPrevios=sustitucionesNativas.get(activity)??new Set();
+  const sustituidos=sustitucionesNativas.get(activity)??new Set();
+  const bloqueados=defensasNativasExcluidos.get(activity)??new Set();
+  const procesados=defensasNativasProcesadas.get(activity)??new Set();
+  const excluidosPrevios=new Set([...sustituidos,...bloqueados]);
   const wf={actor:activity.actor,item:activity.item,activity,_ecosMensaje:results?.message,
     targets:new Set(game.user.targets??[]),ecosExcluidos:new Set(excluidosPrevios),castData:{castLevel:activity.item.system.level}};
   for(const tok of [...wf.targets]){
     if(excluidosPrevios.has(tok)){wf.targets.delete(tok);continue;}
+    if(procesados.has(tok))continue;
     if(!despierto(tok.actor)||tok.actor===wf.actor)continue;
     const area=!!activity.target?.template?.type;
     const info={quien:wf.actor.name,con:wf.item.name,grado:gradoAtaque(wf),previo:true,area,nativo:true,targetTokenId:tok.id,
@@ -6962,6 +6966,8 @@ sistema.gancho("consumoDeUso", (activity, usageConfig, messageConfig, updates) =
   return alConsumir(activity, usageConfig, messageConfig, updates);
 });
 const sustitucionesNativas=new WeakMap();
+const defensasNativasProcesadas=new WeakMap();
+const defensasNativasExcluidos=new WeakMap();
 const defensasNativasPendientes=new WeakMap();
 sistema.gancho("alUsar", (activity, usageConfig, results) => {
   if (!activo()) return;
@@ -7142,16 +7148,30 @@ async function defensaNativa(rolls,activity) {
   if(activity&&ACTIVIDADES_ESCUDRA.has(activity))return;
   const roll=rolls?.[0],atacante=activity?.actor;
   if(!roll||!atacante||game.modules.get("midi-qol")?.active)return;
-  const grado=gradoAtaque({actor:atacante,item:activity.item,activity}),sustituidos=new Set(),area=!!(activity?.target?.template?.type||activity?.template?.type);
+  const grado=gradoAtaque({actor:atacante,item:activity.item,activity}),sustituidos=new Set(),excluidos=new Set(),procesados=new Set();
+  const area=!!(activity?.target?.template?.type||activity?.template?.type);
+  const templateId=area?(activity.templateUuid??activity.template?.document?.uuid??activity.template?.document?.id??activity.template?.id??null):null;
   for(const tok of [...(game.user.targets??[])]) {
     const actor=tok.actor;if(!actor||actor===atacante||!despierto(actor))continue;
+    procesados.add(tok);
     const ca=sistema.ca(actor)||10,critico=!!roll.isCritical,impacta=critico||(!roll.isFumble&&Number(roll.total)>=ca);
     if(!impacta)continue;
     const info={quien:atacante.name,con:activity.item?.name??"un ataque",grado,total:Number(roll.total),ca,critico,
-      natural20:natural20Sustitucion(roll),roll,targetTokenId:tok.id,nativo:true,area};
-    if(!area&&await preguntarSustitucion(actor,info))sustituidos.add(tok);
+      natural20:natural20Sustitucion(roll),roll,targetTokenId:tok.id,nativo:true,area,templateId};
+    if(!area&&await preguntarSustitucion(actor,info)){sustituidos.add(tok);continue;}
+    const opciones=defensasDisponibles(actor,{...info,grado,area});
+    if(!opciones.length)continue;
+    const defensa=await preguntarDefensa(actor,info),defensaId=String(defensa??"").split("|")[0];
+    if(defensa&&D.defensas[defensaId]?.tipo==="desventaja") {
+      const wf={actor:atacante,item:activity.item,activity,attackRoll:roll,
+        setAttackRoll:async nuevo=>{rolls[0]=nuevo;}};
+      await aplicarDesventaja(wf,roll);
+    }
+    if(defensa&&(area||D.defensas[defensaId]?.tipo==="falla"))excluidos.add(tok);
   }
   if(sustituidos.size)sustitucionesNativas.set(activity,sustituidos);
+  if(procesados.size)defensasNativasProcesadas.set(activity,procesados);
+  if(excluidos.size)defensasNativasExcluidos.set(activity,excluidos);
 }
 Hooks.on("dnd5e.rollAttackV2", (rolls, datos) => {
   const activity = datos?.subject;
