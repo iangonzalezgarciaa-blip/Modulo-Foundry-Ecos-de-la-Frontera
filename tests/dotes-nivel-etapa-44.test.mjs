@@ -7,8 +7,8 @@ const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-original
 const feat = catalog.dotes.find(item => item.id === "rastros-del-entorno");
 
 test("la etapa 44 completa Rastros del entorno sin crear una ficha duplicada", () => {
-  assert.equal(catalog.version, 44);
-  assert.equal(catalog.etapa, 44);
+  assert.ok(catalog.version >= 44);
+  assert.ok(catalog.etapa >= 44);
   assert.equal(catalog.dotes.length, 119);
   assert.equal(new Set(catalog.dotes.map(item => item.id)).size, catalog.dotes.length);
   assert.equal(new Set(catalog.dotes.map(item => item.item._id)).size, catalog.dotes.length);

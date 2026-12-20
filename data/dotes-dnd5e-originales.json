@@ -1726,7 +1726,7 @@
         "pruebaBajoPresion": {
           "cuando": [
             "durante un encuentro",
-            "cuando la lectura sea difícil por movimiento, habla muy rápida o boca parcialmente oculta"
+            "cuando la lectura sea difícil por movimiento, habla muy deprisa o boca parcialmente oculta"
           ],
           "prueba": "Sabiduría (Percepción)",
           "cd": "determinada por el DM según las circunstancias",
@@ -1739,7 +1739,7 @@
           "penalizador a la CA"
         ]
       },
-      "descripcion": "<p>Cuando puedes ver claramente la boca de una criatura que habla un idioma que conoces, puedes comprender lo que dice aunque no escuches su voz, siempre que esté a 60 pies o menos y haya iluminación y visibilidad suficientes.</p><p>Cuando estás en tu tiempo libre y no hay presión, puedes leer sus labios automáticamente. Durante un encuentro o si la lectura resulta difícil —por ejemplo, porque el hablante se mueve, articula muy deprisa o tiene la boca parcialmente oculta— debes superar una prueba de Sabiduría (Percepción) con una CD que determine el DM según las circunstancias. Mientras lees bajo presión, debes mantener la vista en la boca del hablante; el DM decide si esa atención te impide vigilar simultáneamente otros peligros que requieran atención visual.</p><p>Esta dote no permite entender idiomas desconocidos, leer pensamientos ni deducir palabras que no se pronunciaron. No impone condiciones ni reduce tu CA: la dificultad de la lectura se resuelve mediante la prueba indicada y la atención que requiere.</p>",
+      "descripcion": "<p>Cuando puedes ver claramente la boca de una criatura que habla un idioma que conoces, puedes comprender lo que dice aunque no escuches su voz, siempre que esté a 60 pies o menos y haya iluminación y visibilidad suficientes.</p><p>Cuando estás en tu tiempo libre y no hay presión, puedes leer sus labios automáticamente. Durante un encuentro o si la lectura resulta difícil —por ejemplo, porque el hablante se mueve, habla muy deprisa o tiene la boca parcialmente oculta— debes superar una prueba de Sabiduría (Percepción) con una CD que determine el DM según las circunstancias. Mientras lees bajo presión, debes mantener la vista en la boca del hablante; el DM decide si esa atención te impide vigilar simultáneamente otros peligros que requieran atención visual.</p><p>Esta dote no permite entender idiomas desconocidos, leer pensamientos ni deducir palabras que no se pronunciaron. No impone condiciones ni reduce tu CA: la dificultad de la lectura se resuelve mediante la prueba indicada y la atención que requiere.</p>",
       "img": "icons/svg/item-bag.svg",
       "item": {
         "_id": "e02x000000000025",
@@ -1748,7 +1748,7 @@
         "img": "icons/svg/item-bag.svg",
         "system": {
           "description": {
-            "value": "<p>Cuando puedes ver claramente la boca de una criatura que habla un idioma que conoces, puedes comprender lo que dice aunque no escuches su voz, siempre que esté a 60 pies o menos y haya iluminación y visibilidad suficientes.</p><p>Cuando estás en tu tiempo libre y no hay presión, puedes leer sus labios automáticamente. Durante un encuentro o si la lectura resulta difícil —por ejemplo, porque el hablante se mueve, articula muy deprisa o tiene la boca parcialmente oculta— debes superar una prueba de Sabiduría (Percepción) con una CD que determine el DM según las circunstancias. Mientras lees bajo presión, debes mantener la vista en la boca del hablante; el DM decide si esa atención te impide vigilar simultáneamente otros peligros que requieran atención visual.</p><p>Esta dote no permite entender idiomas desconocidos, leer pensamientos ni deducir palabras que no se pronunciaron. No impone condiciones ni reduce tu CA: la dificultad de la lectura se resuelve mediante la prueba indicada y la atención que requiere.</p>"
+            "value": "<p>Cuando puedes ver claramente la boca de una criatura que habla un idioma que conoces, puedes comprender lo que dice aunque no escuches su voz, siempre que esté a 60 pies o menos y haya iluminación y visibilidad suficientes.</p><p>Cuando estás en tu tiempo libre y no hay presión, puedes leer sus labios automáticamente. Durante un encuentro o si la lectura resulta difícil —por ejemplo, porque el hablante se mueve, habla muy deprisa o tiene la boca parcialmente oculta— debes superar una prueba de Sabiduría (Percepción) con una CD que determine el DM según las circunstancias. Mientras lees bajo presión, debes mantener la vista en la boca del hablante; el DM decide si esa atención te impide vigilar simultáneamente otros peligros que requieran atención visual.</p><p>Esta dote no permite entender idiomas desconocidos, leer pensamientos ni deducir palabras que no se pronunciaron. No impone condiciones ni reduce tu CA: la dificultad de la lectura se resuelve mediante la prueba indicada y la atención que requiere.</p>"
           },
           "requirements": "Competencia en Percepción.",
           "type": {
