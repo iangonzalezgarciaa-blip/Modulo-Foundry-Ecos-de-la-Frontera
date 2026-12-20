@@ -1,3 +1,6 @@
+## 3.92.113 — 2026-12-20
+
+- Actualización automática de Ecos desde main (89728c0): feat(dotes): integrar etapas 38-45. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.112 — 2026-12-20
 
 - Expone la progresión Genkai en la ventana de consulta del DM: nivel mínimo, grado, técnica enlazada y requisitos preservados.
