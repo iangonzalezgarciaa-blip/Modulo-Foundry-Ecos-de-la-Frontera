@@ -59,6 +59,8 @@ test('recibir, técnica inexistente y grado manipulado no gastan energía ni can
 test('Sustitución evalúa margen, 20 natural y coste según diferencia de grado',()=>{
  const b=new MockActor(5,{valor:100});agregar(b,'forma-sustitucion');
  const base=V._prueba.evaluarSustitucion(b,{total:14,ca:10,grado:3});
+ assert.equal(V._prueba.defensasDisponibles(b,{grado:1}).some(o=>o.id==='forma-sustitucion'),false,
+  'Sustitución no se vuelve a ofrecer dentro del menú genérico tras rechazarla');
  assert.equal(base.ok,true);assert.equal(base.umbral,4);assert.equal(base.margen,4);assert.equal(base.costo,3);
  assert.equal(V._prueba.evaluarSustitucion(b,{total:15,ca:10,grado:3}).ok,false);
  const fuerte=V._prueba.evaluarSustitucion(b,{total:14,ca:10,grado:6});assert.equal(fuerte.costo,9);
