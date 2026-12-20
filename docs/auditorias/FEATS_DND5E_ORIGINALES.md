@@ -631,3 +631,16 @@ El catálogo alcanza **118 dotes originales y adaptadas D&D 5e**. Se incorpora *
 - **Distinción:** **Recolector eficiente** aumenta el alimento que encuentras al forrajear; esta dote aprovecha una presa concreta. No se duplican ni sustituyen entre sí.
 
 No se convierte *Survey Wildlife* (PF2e ID `tGIXuk0XeWmG04CX`) en otra dote: su inspección de huellas, refugios y señales se solapa en buena parte con **Rastros del entorno**, aunque su prueba posterior de conocimiento de criaturas queda como diferencia pendiente de revisar. Tampoco se fuerza una dote de tasación mundana: las fuentes encontradas para evaluación de objetos son de identificación mágica o de negociación, no una tasación general compatible con D&D 5e. `Crafter's Appraisal` y `Quick Identification` continúan pendientes por afectar a la identificación mágica.
+
+
+## Etapa 40 · facsímil de campo
+
+El catálogo alcanza **119 dotes originales y adaptadas D&D 5e**. Se incorpora **Facsímil de campo**, adaptación de *Craft Facsimile* (PF2e ID `xLD9EmkEmT8hgwv7`), reescrita para las herramientas y límites de D&D 5e.
+
+- **Nivel y familia:** nivel 4, dote de habilidad.
+- **Requisito:** competencia con al menos una herramienta de artesano adecuada.
+- **Uso:** con materiales disponibles, dedica 1 minuto a fabricar una imitación rudimentaria de un objeto mundano que puedas ver y que quepa en una mano.
+- **Beneficio:** reproduce aproximadamente su silueta, tamaño y aspecto exterior; sirve como señuelo o sustituto visual mientras no sea examinado.
+- **Límites:** no reproduce materiales, peso exacto, contenido, inscripciones legibles, sellos, mecanismos, estructura interna o propiedades mágicas. No funciona como llave, herramienta, arma, moneda, documento ni recipiente útil y no conserva el valor del original. Al examinarlo se descubre que es improvisado; quien conoce el objeto auténtico reconoce automáticamente la falsificación.
+
+No concede una prueba de Engaño automática ni hace funcional al objeto sustituido. La dote se distingue de **Disfraz de reserva** y **Disfraz rápido**, que alteran la apariencia de criaturas, y de **Lector de contratos**, que analiza documentos reales. Se descarta el requisito de *Pathfinder Agent Dedication*, que no tiene equivalente directo en la progresión de dotes de D&D; se conserva el componente práctico de elaboración mediante competencia con herramientas de artesano.
