@@ -54,8 +54,8 @@ test("la segunda prueba no revela datos que los indicios no permitan sostener", 
   assert.match(feat.descripcion, /información debe limitarse a lo que permitan los indicios observables/i);
 });
 
-test("Survey Wildlife queda cubierto sin ocultar dotes PF2e vecinas", () => {
+test("Survey Wildlife y Predict Weather quedan cubiertos sin ocultar dotes PF2e vecinas", () => {
   assert.equal(esFeatPF2eYaConvertido({_id:"tGIXuk0XeWmG04CX",name:"Survey Wildlife"}), true);
   assert.equal(esFeatPF2eYaConvertido({_id:"BocFD2KV0qgUC76x",name:"Additional Lore"}), false);
-  assert.equal(esFeatPF2eYaConvertido({_id:"Peyf3L7c9esRTsgR",name:"Predict Weather"}), false);
+  assert.equal(esFeatPF2eYaConvertido({_id:"Peyf3L7c9esRTsgR",name:"Predict Weather"}), true);
 });

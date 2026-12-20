@@ -512,3 +512,21 @@ La equivalencia conserva la identidad de la dote D&D existente y traduce la prue
 
 
 La equivalencia de *Read Lips* (PF2e ID `yUuU9xyotrpwpTyC`) queda completada en la **etapa 45** mediante la ficha D&D existente **Lectura labial**. No se añade una segunda dote.
+
+
+La equivalencia de *Predict Weather* (PF2e ID `Peyf3L7c9esRTsgR`) queda completada en la **etapa 46** mediante la ficha D&D existente **Pronóstico de intemperie**. No se crea una segunda dote.
+
+
+## Etapa 46 · completar Pronóstico de intemperie
+
+Se completa la equivalencia de **Pronóstico de intemperie** con *Predict Weather* (PF2e ID `Peyf3L7c9esRTsgR`). La dote D&D ya existía; conserva su ID de catálogo y Foundry (`e02x000000000010`), nivel y requisitos, sin crear una ficha duplicada.
+
+- **Nivel y familia:** nivel 1, dote de habilidad existente.
+- **Requisitos:** Sabiduría 13 y competencia en Supervivencia.
+- **Uso:** observar el cielo y el entorno durante 10 minutos al aire libre; solo se permite un intento cada 24 horas.
+- **CD:** 15 en condiciones normales; baja a 10 con una vista dominante de la región y sube a 25 cuando la visibilidad es muy deficiente. Se aplica solo el ajuste pertinente.
+- **Información:** con éxito, el DM informa de la precipitación, temperatura y viento más probables en un radio de 5 millas durante las próximas 24 horas y de si se espera un fenómeno meteorológico natural significativo. La dote no revela necesariamente el tipo exacto ni la hora precisa del fenómeno.
+- **Preparación:** si se prevé un fenómeno, obtienes **+1** a tu primera prueba de Sabiduría (Supervivencia) durante esas 24 horas para preparar refugio, ruta o equipo frente a él. El bono se consume una vez.
+- **Límites:** no predice fenómenos mágicos o provocados deliberadamente ni condiciones fuera del área. Un fallo no produce información falsa. No se importan grados de éxito ni fallo crítico PF2e; la prueba usa el resultado binario D&D.
+
+La adaptación conserva la CD y el alcance de la ficha D&D y traslada los ajustes de visibilidad a una escala D&D. Los grados de éxito de PF2e se simplifican: se conserva un único resultado de éxito, con una bonificación pequeña y consumible para preparar la respuesta.
