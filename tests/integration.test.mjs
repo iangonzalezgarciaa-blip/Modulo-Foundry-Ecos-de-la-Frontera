@@ -341,13 +341,21 @@ test('si falla guardar un Cerrojo, no queda su efecto ni se cobra Verbe', async 
   await assert.rejects(V.abrirCerrojo(a, 1));
   assert.equal(a.effects.length, 0); assert.equal(V.estado(a).valor, 10); assert.equal(a.savingThrows, 0);
 });
-test('si falla guardar una defensa general, se revierten efectos y no se gasta reacción', async () => {
+test('si falla el pago de Sustitución, se revierten imagen y movimiento sin gastar reacción', async () => {
   const a = new MockActor(3, { valor: 10 });
-  a.items.push(new MockItem(V.datosItem(a, tec('cuerpo-palma-desvia')), a)); a.failNextUpdate = true;
-  await assert.rejects(V.usarDefensa(a, 'cuerpo-palma-desvia', { grado: 1 }));
-  assert.equal(a.effects.length, 0);
-  assert.equal(V.estado(a).valor, 10);
+  const {userToken,scene} = prepararDestinoSustitucion(a);
+  a.items.push(new MockItem(V.datosItem(a,tec('forma-sustitucion')),a));
+  a.failNextUpdate=true;
+  foundry.applications.api.DialogV2.wait=async()=>`100,${userToken.document.y}`;
+  const atacante=new MockActor(3),item=activity(atacante,'fuego-aliento').item;
+  const wf={actor:atacante,item,activity:Object.values(item.system.activities)[0],
+    attackRoll:{total:14,isCritical:false,dice:[{faces:20,results:[{result:14,active:true}]}]},targets:new Set([userToken])};
+  await V._prueba.defenderAtaque(wf);
+  assert.equal(userToken.document.x,0,"el token vuelve a su casilla original");
+  assert.equal(a.effects.length,0);
+  assert.equal(V.estado(a).valor,10);
   assert.ok(!V.estado(a).reaccionUsada);
+  assert.equal(wf.targets.size,1,"sin pago no se excluye al objetivo del ataque");
 });
 test('las excepciones de balance no permiten formularios malformados', () => {
   const a = new MockActor();
