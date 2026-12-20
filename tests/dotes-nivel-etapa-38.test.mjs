@@ -7,9 +7,9 @@ const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-original
 const feat = catalog.dotes.find(item => item.id === "examen-forense");
 
 test("la etapa 38 completa Forensic Acumen sin crear una dote duplicada", () => {
-  assert.equal(catalog.version, 38);
-  assert.equal(catalog.etapa, 38);
-  assert.equal(catalog.dotes.length, 117);
+  assert.ok(catalog.version >= 38);
+  assert.ok(catalog.etapa >= 38);
+  assert.ok(catalog.dotes.length >= 117);
   assert.equal(new Set(catalog.dotes.map(item => item.id)).size, catalog.dotes.length);
   assert.equal(new Set(catalog.dotes.map(item => item.item._id)).size, catalog.dotes.length);
   assert.ok(feat);

@@ -232,3 +232,17 @@ Se completa la conversión de **Perspicacia forense** (*Forensic Acumen*, PF2e I
 - **Límites:** no revela automáticamente el arma, veneno, enfermedad o responsable exactos; no determina la hora exacta de muerte ni explica causas mágicas sin evidencia adicional. Los restos alterados o deteriorados pueden impedir una conclusión útil.
 
 El ID de origen queda registrado para ocultar la entrada PF2e y evitar opciones duplicadas. No se importa la escala de rangos de competencia ni los grados de éxito PF2e. El catálogo permanece en **117 dotes** porque esta etapa completa una conversión de una dote ya existente.
+
+
+## Etapa 39 · aprovechamiento de la presa
+
+El catálogo alcanza **118 dotes originales y adaptadas D&D 5e**. Se incorpora **Aprovechamiento de la presa**, adaptación de *All of the Animal* (PF2e ID `gnH9SpdNQegDqIar`).
+
+- **Nivel y familia:** nivel 1, dote de habilidad.
+- **Requisito:** competencia en Supervivencia.
+- **Uso:** dedicar 1 hora a aprovechar el cadáver de una Bestia de tamaño Grande o superior que haya muerto durante las últimas 24 horas.
+- **Beneficio:** obtienes alimento suficiente para ti y una criatura Mediana adicional durante un día. Solo una vez por cadáver.
+- **Límites:** la carne debe ser apta para el consumo y el DM decide si el estado del cuerpo permite aprovecharla. No hace comestible la carne venenosa, contaminada o deteriorada, no la conserva más allá de lo normal y no genera componentes, materiales valiosos ni trofeos.
+- **Distinción:** **Recolector eficiente** aumenta el alimento que encuentras al forrajear; esta dote aprovecha una presa concreta. No se duplican ni sustituyen entre sí.
+
+No se convierte *Survey Wildlife* (PF2e ID `tGIXuk0XeWmG04CX`) en otra dote: su inspección de huellas, refugios y señales se solapa en buena parte con **Rastros del entorno**, aunque su prueba posterior de conocimiento de criaturas queda como diferencia pendiente de revisar. Tampoco se fuerza una dote de tasación mundana: las fuentes encontradas para evaluación de objetos son de identificación mágica o de negociación, no una tasación general compatible con D&D 5e. `Crafter's Appraisal` y `Quick Identification` continúan pendientes por afectar a la identificación mágica.
