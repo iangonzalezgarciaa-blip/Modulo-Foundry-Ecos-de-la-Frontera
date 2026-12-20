@@ -5191,15 +5191,23 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
       ...(acceso.modos ?? []).map(m => `Modo requerido al usarla: ${m}`)
     ].filter(Boolean);
     const requisitosVisibles = [...new Set(etiquetasRequisito)].join(" · ");
-    const disparadorReaccion = t.t === "R"
-      ? (item?.system?.activation?.condition || String(textoDe(t)).split(/[.;]/)[0])
-      : null;
-    const defensa = !compra && !!D.defensas?.[t.id];
+    const sustitucion = t.id === "forma-sustitucion";
+    const disparadorReaccion = sustitucion
+      ? "Cuando un ataque directo con tirada va a impactarte. M = total del ataque − CA; el límite base es 4 (6, 8 y 10 con la progresión de dotes). Un 20 natural impide usarla."
+      : t.t === "R" ? (item?.system?.activation?.condition || String(textoDe(t)).split(/[.;]/)[0]) : null;
+    const defensa = !compra && (!!D.defensas?.[t.id] || sustitucion);
     const carga = !compra && cargaDe(meta), canal = carga ? efectoCanal(a) : null, flc = canal?.getFlag(MOD, F)?.canalizar;
     const mia = flc?.id === t.id, otraCanal = !!canal && !mia;
-    return tarjetaHTML({ id: t.id, nombre: item?.name ?? t.n, texto: textoDe(t), resolucion: t.t === 'R' || item?.system?.activation?.type === 'reaction' ? 'Se usa fuera de tu turno, únicamente cuando ocurre el disparador indicado. Consume tu reacción del Verbe de esta ronda; es independiente de tu reacción normal de D&D. Declara que la usas antes de resolver el daño o en el momento que indique su disparador.' : resolucionTexto(t), grado: t.g, rama: nombreRama(t.rama),
+    return tarjetaHTML({ id: t.id, nombre: item?.name ?? t.n, texto: textoDe(t), resolucion: sustitucion
+      ? "Cuando el ataque te alcanzaría, el sistema pregunta antes de aplicar el daño y antes del choque. Si aceptas, elige una casilla adyacente libre; la imagen queda en tu casilla original y se desvanece. No necesitas objeto ni gastas movimiento normal. Consume tu reacción de Verbe en combate."
+      : t.t === 'R' || item?.system?.activation?.type === 'reaction' ? 'Se usa fuera de tu turno, únicamente cuando ocurre el disparador indicado. Consume tu reacción del Verbe de esta ronda; es independiente de tu reacción normal de D&D. Declara que la usas antes de resolver el daño o en el momento que indique su disparador.' : resolucionTexto(t), grado: t.g, rama: nombreRama(t.rama),
       fav: compra ? null : !!fav, tipoUso: tipoK, tipoNombre: TIPOS_USO.find(([k]) => k === tipoK)?.[1] ?? null,
-      chips: chipsCifras(cif), pasos: pasosUso(cif, compra ? { costo: uso.costo } : uso), estadosInfo: (cif?.estados ?? []).filter(x => x.texto),
+      chips: chipsCifras(cif), pasos: sustitucion ? [
+        "Calcula el margen: total del ataque menos tu CA. La técnica base permite un margen de hasta 4; las dotes elevan ese límite a 6, 8 y 10.",
+        "No puedes usarla ante un 20 natural, un área, una salvación, un efecto automático ni algo que siga tu identidad.",
+        "Acepta la reacción y elige una casilla adyacente libre. La copia ilusoria permanece en tu casilla original y se desvanece; tu token se mueve sin gastar movimiento.",
+        "El coste final es 2 Verbe base + recargo por margen + 2 por cada grado del ataque por encima de tu grado máximo, menos los descuentos de tus dotes. Se muestra antes de confirmar."
+      ] : pasosUso(cif, compra ? { costo: uso.costo } : uso), estadosInfo: (cif?.estados ?? []).filter(x => x.texto),
       naturaleza: meta.infusion || t.nat ? nombreNat(meta.infusion || t.nat) : null,
       requisitos: requisitosVisibles, disparador: disparadorReaccion,
       tiempo: TIEMPO_L[t.t] ?? t.t ?? "Ver ficha", alcance: t.alc ? alcanceL(t.alc, t.area) : "Ver ficha", area: t.area,
@@ -5210,9 +5218,12 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
         : carga ? (mia ? `Liberar · carga ${flc.carga}/${flc.max}` : "Canalizar (empieza a cargar)") : "Usar técnica",
       bloqueada: compra ? !r.ok || r.probar : carga ? (mia ? flc.carga < flc.min : otraCanal || !uso.costo && !uso.ok && !/cargada/.test(uso.motivo ?? "")) : !defensa && !uso.ok,
       riesgo: !compra && uso.ok && uso.despues < 0,
-      estado: compra ? `<p class="ev-disponibilidad">${r.ok ? `Te quedarán ${trazos(a).libres - t.trazos} Trazos después de aprenderla.` : escH(r.motivo)}</p>` : estadoUsoHTML(uso),
+      estado: compra ? `<p class="ev-disponibilidad">${r.ok ? `Te quedarán ${trazos(a).libres - t.trazos} Trazos después de aprenderla.` : escH(r.motivo)}</p>`
+        : sustitucion ? '<p class="ev-disponibilidad">Coste base: 2 Verbe. El recargo final depende del margen y de la diferencia de grado del ataque; la ventana te muestra el total antes de aceptar.</p>'
+        : estadoUsoHTML(uso),
       nota: compra ? (r.pideDM ? "Requiere aprobación del DM antes de aprenderla." : "Aprender no gasta Verbe. Lo gastarás al usarla.")
-        : defensa ? (game.modules?.get?.("midi-qol")?.active ? "Se ofrece sola al recibir un ataque. El coste final depende del ataque." : "Se ofrece sola cuando te atacan con una técnica del Verbe. Contra un arma o un conjuro, avísale al DM y pulsa «Cómo usar esta defensa». El coste final depende del ataque.")
+        : sustitucion ? "No se activa manualmente desde la ficha. Se ofrece automáticamente antes de resolver un ataque con tirada; selecciona una casilla vecina libre. No funciona ante áreas, salvaciones ni un 20 natural."
+        : defensa ? "Se ofrece automáticamente cuando ocurre su disparador. El coste final depende del efecto y del ataque."
           : (uso.extra ? `Incluye ${uso.extra} Verbe extra por el objetivo marcado.` : t.g > 0 && gradoUsable(a, meta) > t.g ? "Puedes elevar el grado en la ventana de uso; el coste aumentará." : "Marca el objetivo si afecta a otra criatura.") });
   }
 
