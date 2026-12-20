@@ -1,3 +1,6 @@
+## 3.92.94 — 2026-12-20
+
+- Actualización automática de Ecos desde main (886cc9c): chore: refresh stale PR branches [refresh-pr-branches]. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.93 — 2026-12-19
 
 - Actualización automática de Ecos desde main (f5b63a6): chore(repo): preserve branch tips before cleanup. Consulta los commits incluidos para el detalle de los cambios.
