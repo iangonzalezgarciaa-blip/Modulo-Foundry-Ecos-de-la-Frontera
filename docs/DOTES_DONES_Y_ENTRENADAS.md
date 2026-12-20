@@ -112,10 +112,10 @@ Regla del autor (12-nov-2026): las dotes que son **dones** (de nacimiento, de la
 | Guardia alta | Defensa | 2 | Entrenada · 1 bloque bueno de 4 h (unas 4 h) · CD 12 |
 | Guardia del otro | Defensa | 3 | Entrenada · 2 bloques buenos de 4 h (unas 8 h) · CD 13 |
 | Reflejo del Verbe | Defensa | 3 | Entrenada · 2 bloques buenos de 4 h (unas 8 h) · CD 13 |
-| Sustitución amplia | Defensa | 3 | Entrenada · 2 bloques buenos de 4 h (unas 8 h) · CD 13 |
-| Sustitución con trampa | Defensa | 3 | Entrenada · 2 bloques buenos de 4 h (unas 8 h) · CD 13 |
-| Sustitución lejana | Defensa | 2 | Entrenada · 1 bloque bueno de 4 h (unas 4 h) · CD 12 |
-| Sustitución refleja | Defensa | 2 | Entrenada · 1 bloque bueno de 4 h (unas 4 h) · CD 12 |
+| Sustitución excepcional | Defensa | 5 | Entrenada · 3 días buenos · CD 15 |
+| Sustitución instintiva | Defensa | 2 | Entrenada · 1 bloque bueno de 4 h (unas 4 h) · CD 12 |
+| Sustitución maestra | Defensa | 4 | Entrenada · 2 días buenos · CD 14 |
+| Sustitución perfeccionada | Defensa | 3 | Entrenada · 2 bloques buenos de 4 h (unas 8 h) · CD 13 |
 | Despertador | Enseñar y despertar | 6 | Entrenada · 4 días buenos · CD 16 |
 | Maestro del Verbe | Enseñar y despertar | 6 | Entrenada · 4 días buenos · CD 16 |
 | Aguante de la bestia | Estilos de rama | 3 | Entrenada · 2 bloques buenos de 4 h (unas 8 h) · CD 13 |
