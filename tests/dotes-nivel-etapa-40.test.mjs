@@ -37,7 +37,7 @@ test("el facsímil solo reproduce el aspecto exterior de un objeto pequeño", ()
 
 test("el facsímil no funciona ni suplanta una prueba social", () => {
   assert.match(feat.descripcion, /no funciona como llave, herramienta, arma, moneda, documento, recipiente útil u objeto mágico/i);
-  assert.match(feat.descripcion, /no conserva el valor económico del original/i);
+  assert.match(feat.descripcion, /tampoco conserva el valor económico del original/i);
   assert.match(feat.descripcion, /quien examine el facsímil descubre que es una imitación improvisada/i);
   assert.match(feat.descripcion, /reconoce automáticamente que no es auténtico/i);
   assert.match(feat.descripcion, /no garantiza que alguien crea una mentira/i);
