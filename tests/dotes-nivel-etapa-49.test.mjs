@@ -45,7 +45,7 @@ test("el beneficio no consume Reacción ni usos y no evita otras consecuencias",
   assert.ok(feat.regla.noAfecta.includes("no elimina consecuencias adicionales adjudicadas por el DM"));
   assert.match(feat.descripcion, /no evita que caigas/i);
   assert.match(feat.descripcion, /no cambia tu posición final/i);
-  assert.match(feat.descripcion, /no elimina daño o efectos adicionales/i);
+  assert.match(feat.descripcion, /ni elimina daño o efectos adicionales/i);
 });
 
 test("Cat Fall queda cubierto sin ocultar dotes de salto vecinas", () => {
