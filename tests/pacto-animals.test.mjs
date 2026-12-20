@@ -78,6 +78,7 @@ test('los agarres breves no programan salvaciones repetidas; la red persistente 
   }
   const araña=construirShinobi(TECNICAS_PACTO_ANIMAL.find(t=>t.id==='pacto-arte-arana'),D);
   assert.equal(araña.item.flags['ecos-frontera'].verbe.salvacionRepetida,'dex');
+  assert.equal(araña.item.flags['ecos-frontera'].verbe.salvacionRepetida,'dex');
   assert.equal(araña.item.effects[0]?.flags?.['ecos-frontera']?.verbe?.salvacionRepetida,'dex');
 });
 
