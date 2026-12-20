@@ -74,6 +74,6 @@ test("Especialidad artesana ofrece un beneficio limitado a fabricar objetos de u
 
 test("el feat PF2e de especialidad artesana se oculta para evitar elecciones duplicadas", () => {
   assert.equal(esFeatPF2eYaConvertido({_id:"QLeMH5mQgh28sa5o",name:"Specialty Crafting"}),true);
-  assert.equal(esFeatPF2eYaConvertido({_id:"ASy9AKEIRxPYUi5o",name:"Quick Repair"}),false);
+  assert.equal(esFeatPF2eYaConvertido({_id:"ASy9AKEIRxPYUi5o",name:"Quick Repair"}),true);
   assert.equal(esFeatPF2eYaConvertido({_id:"IlOQuCQIhjJpig3S",name:"Quick Identification"}),false);
 });

@@ -55,7 +55,7 @@ test("Reparador de campo solo bonifica reparaciones mundanas y no altera tiempos
   assert.match(feat.descripcion,/suma \+2 al resultado/i);
   assert.match(feat.descripcion,/no reduce el tiempo ni el coste/i);
   assert.match(feat.descripcion,/no reconstruye objetos destruidos/i);
-  assert.match(feat.descripcion,/no sustituye el conjuro Remendar/i);
+  assert.match(feat.descripcion,/Tampoco sustituye el conjuro Remendar/i);
   assert.match(feat.descripcion,/si ese conjuro resuelve la reparación sin una prueba/i);
 });
 
