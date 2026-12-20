@@ -156,3 +156,23 @@ test('3.53 · la guía nombra los huecos y cómo revertir', () => {
   for (const t of ['Dotes', 'Linaje', 'Deshacer', 'Pericia', 'Lo confirma el DM']) assert.ok(g.includes(t), t);
   assert.ok(!/naruto|abyss|pathfinder society/i.test(g));
 });
+
+test('Bloqueo reactivo exige competencia real con escudos en la hoja D&D', () => {
+  const conEscudo = new MockActor(5);
+  conEscudo.system.traits = { armorProf: { value: ['lgt', 'med', 'shl'] } };
+  const contextoConEscudo = D.contextoDe(conEscudo);
+  assert.ok(contextoConEscudo.requisitosItems.has('shield-proficiency'));
+  assert.deepEqual(
+    D.revisarRequisitos({ items: ['shield-proficiency'] }, contextoConEscudo).faltan,
+    []
+  );
+
+  const sinEscudo = new MockActor(5);
+  sinEscudo.system.traits = { armorProf: { value: ['lgt', 'med'] } };
+  const contextoSinEscudo = D.contextoDe(sinEscudo);
+  assert.equal(contextoSinEscudo.requisitosItems.has('shield-proficiency'), false);
+  assert.match(
+    D.revisarRequisitos({ items: ['shield-proficiency'] }, contextoSinEscudo).faltan[0],
+    /shield proficiency/
+  );
+});
