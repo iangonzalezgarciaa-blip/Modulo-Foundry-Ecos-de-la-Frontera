@@ -6340,29 +6340,10 @@ function avisarDefensaBloqueada(actor, wf, grado, bloqueadas) {
   return aLaMesa(actor, "✦ Defensa no disponible", `<p>${escH(wf?.token?.name ?? wf?.actor?.name ?? "Alguien")} golpea a ${escH(actor.name)} con ${escH(wf?.item?.name ?? "un ataque")}. Tiene Verbe ${Number(estado(actor)?.valor) || 0}.</p><ul>${filas}</ul>`, { soloDueno: true });
 }
 
-/** midi-qol, antes de las salvaciones de un área: Sustitución amplia. */
-/** Midi-QOL: Sustitución amplia solo evade un área física si el señuelo queda fuera de la plantilla. */
-async function defenderArea(wf) {
-  const partes = wf?.activity?.damage?.parts ?? [];
-  const areaFisica = partes.some(p => [...(p.types ?? [])].some(t => !["healing", "temphp"].includes(String(t).toLowerCase())));
-  const templateId = idPlantillaWorkflow(wf);
-  if (!areaFisica || !templateId || !(wf?.activity?.target?.template?.type || wf.templateUuid || wf.template)) return;
-  const grado = gradoAtaque(wf);
-  for (const tok of [...(wf.targets ?? [])]) {
-    const actor = tok?.actor;
-    if (!actor || !despierto(actor) || actor === wf.actor || !doteActiva(actor, {id:"sustitucion-amplia"})) continue;
-    const info = { quien: wf.token?.name ?? wf.actor?.name ?? "Alguien", con: wf.item?.name ?? "un área",
-      grado, area: true, targetTokenId: tok.id, templateId };
-    if (!defensasDisponibles(actor, info).length) continue;
-    const v = await preguntarDefensa(actor, info);
-    const [defensaId, senueloId] = String(v ?? "").split("|");
-    if (defensaId === "forma-sustitucion" && senueloId) {
-      const senuelo = tokenPorIdEscena(senueloId);
-      if (senuelo) redirigirBlanco(wf, tok, senuelo);
-    } else if (v) excluirBlanco(wf, tok);
-  }
+/** Sustitución es exclusivamente una evasión de ataque directo con tirada. Nunca evita áreas ni salvaciones. */
+async function defenderArea(_wf) {
+  return;
 }
-
 /** Excluye solo al defensor; un área no desaparece para los demás. */
 function excluirBlanco(wf,tok) {
   (wf.ecosExcluidos??=new Set()).add(tok);
