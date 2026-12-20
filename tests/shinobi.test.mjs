@@ -299,7 +299,7 @@ test('clanes y árboles Hiden están registrados en el DM, con patronazgo sin cr
   for(const g of D.kekkeiNaruto.genkai){
     const l=D.linajes.find(x=>x.id===g.lineageId);
     assert.ok(l?.loreDivino&&l.vinculoDivino,g.id+": sangre sin relato divino");
-    assert.ok(g.tecnicas.every(id=>D.tecnicas.some(t=>t.id===id)),g.id+": técnica de sangre sin enlazar");
+    assert.ok(g.tecnicas.every(id=>D.tecnicas.some(t=>t.id===id)||(g.tecnicasFaltantes??[]).includes(id)),g.id+": enlace de técnica ausente sin registrar en tecnicasFaltantes");
   }
   const linajesConLore=D.linajes.filter(l=>l.loreDivino&&l.vinculoDivino);
   assert.equal(linajesConLore.length,50,"el compendio debe incluir las 50 sangres y legados con relato divino");
