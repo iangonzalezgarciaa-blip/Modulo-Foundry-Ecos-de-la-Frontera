@@ -342,7 +342,8 @@ test('Cuerpo fluyente Hōzuki se registra como herencia complementaria y conserv
   const corriente=tec('sangre-fluyente-agua').item.flags['ecos-frontera'].verbe;
   const manguera=tec('forma-clan-hozuki-chorro').item.flags['ecos-frontera'].verbe;
   const manto=tec('cuerpo-clan-hozuki-manto').item.flags['ecos-frontera'].verbe;
-  const doble=tec('sangre-fluyente-vapor').item.flags['ecos-frontera'].verbe;
+  const dobleTecnica=tec('sangre-fluyente-vapor');
+  const doble=dobleTecnica.item.flags['ecos-frontera'].verbe;
   for(const meta of [bala,corriente,manguera,manto,doble])assert.equal(meta.acceso.herencia,'Cuerpo fluyente');
   for(const meta of [bala,corriente,doble])assert.equal(meta.acceso.tipoHerencia,'complementaria',
     'las técnicas de sangre Hōzuki deben usar el contrato de herencia complementaria, no el de sangre divina');
@@ -354,7 +355,8 @@ test('Cuerpo fluyente Hōzuki se registra como herencia complementaria y conserv
   assert.equal(accesoShinobi(manto,{estado:{tradiciones:['hozukis-agua']},herencia:'Cuerpo fluyente'}).ok,true);
   assert.equal(accesoShinobi(corriente,{estado:{tradiciones:[]},herencia:'Cuerpo fluyente'}).ok,true,
     'la facultad hereditaria no debe exigir una tradición Hiden ajena');
-  assert.match(doble.limite,/una acción ofensiva|una explosión por turno/i);
+  assert.match(dobleTecnica.item.system.description.value,/una acción ofensiva|una explosión por turno/i,
+    'el límite del clon debe constar en la descripción nativa de Foundry');
 });
 test('Vitalidad de la Espiral separa herencia complementaria, Hiden, Pulso y Cadenas',()=>{
   const catalogo={linajes:[],herencias:[],tecnicas:[],combos:{}};
