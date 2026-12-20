@@ -22,7 +22,7 @@ async function usar(a, id, scaling = 0) {
   await V._prueba.despuesDeUsar(act, usage);
   return usage.ecosVerbe;
 }
-function prepararDestinoSustitucion(actor) {
+function prepararEscenaCopiaSustitucion(actor) {
   const scene={id:"scene-test",grid:{type:1,distance:5},
     async createEmbeddedDocuments(type,data){
       assert.equal(type,"Tile");
@@ -343,7 +343,7 @@ test('si falla guardar un Cerrojo, no queda su efecto ni se cobra Verbe', async 
 });
 test('si falla el pago de Sustitución, se revierten imagen y movimiento sin gastar reacción', async () => {
   const a = new MockActor(3, { valor: 10 });
-  const {userToken,scene} = prepararDestinoSustitucion(a);
+  const {userToken,scene} = prepararEscenaCopiaSustitucion(a);
   a.items.push(new MockItem(V.datosItem(a,tec('forma-sustitucion')),a));
   a.failNextUpdate=true;
   foundry.applications.api.DialogV2.wait=async()=>`100,${userToken.document.y}`;
@@ -418,7 +418,7 @@ test('la naturaleza de nacimiento cuesta 1 Verbe menos (mínimo 1); la segunda n
 test('fuera de combate Sustitución puede repetirse y crea una imagen que permite desplazarse', async () => {
   game.combat = null;
   const atacante=new MockActor(3),a=new MockActor(3,{valor:18});
-  const {token}=prepararDestinoSustitucion(a);
+  const {token}=prepararEscenaCopiaSustitucion(a);
   a.items.push(new MockItem(V.datosItem(a,tec('forma-sustitucion')),a));
   const ataque=activity(atacante,'fuego-aliento').item;
   foundry.applications.api.DialogV2.wait=async()=>`${token.document.x+100},${token.document.y}`;
