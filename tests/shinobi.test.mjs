@@ -342,8 +342,10 @@ test('todos los árboles Hiden conservan una progresión completa, ordenada y en
       assert.equal(paso.grado,Number(tecnica.g),paso.tecnica+' debe mantener el grado del catálogo');
       assert.ok(Number.isInteger(paso.nivelMinimo)&&paso.nivelMinimo>=1,
         paso.tecnica+' debe tener un nivel mínimo válido');
-      assert.equal(paso.acceso.tradicion,arbol.tradicion,
-        paso.tecnica+' debe conservar la tradición del árbol');
+      const meta=tecnica.item?.flags?.["ecos-frontera"]?.verbe;
+      const tradicionEsperada=meta?.acceso?.tradicion??arbol.tradicion;
+      assert.equal(paso.acceso.tradicion,tradicionEsperada,
+        paso.tecnica+' debe conservar el requisito de tradición efectivo de la técnica');
     }
   }
 });
