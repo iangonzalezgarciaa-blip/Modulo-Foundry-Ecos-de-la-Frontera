@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": 37,
+  "version": 45,
   "sistema": "dnd5e",
   "titulo": "Dotes originales D&D 5e y adaptaciones PF2e aprobadas",
-  "etapa": 37,
-  "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego. La etapa 25 incorpora cinco adaptaciones nuevas de conceptos PF2e, reescritas como reglas D&D 5e y niveladas en el catálogo compartido. La etapa 26 añade cinco adaptaciones de rango avanzado (niveles D&D 8, 12 y 16), manteniendo sus prerrequisitos de característica, competencia, dotes previas e idiomas. La etapa 27 incorpora dos adaptaciones de utilidad narrativa de PF2e, reescritas con requisitos y límites propios de D&D 5e: Un hogar en cada puerto y Guía divina. La etapa 28 incorpora Entrenamiento fonético, una adaptación lingüística limitada a imitar y transcribir sonidos sin comprender el idioma. La etapa 29 añade Lengua de señas y Desactivación cautelosa, adaptaciones limitadas a comunicación visual y defensa ante trampas no mágicas. La etapa 34 añade Intimidación rápida y Conocedor de sociedades secretas, con reglas sociales D&D y requisitos verificables. La etapa 35 incorpora Especialidad artesana, limitada a una herramienta competente y una familia de objetos no mágicos; no altera tiempos, costes ni fabricación mágica. La etapa 36 añade Reparador de campo: +2 a pruebas de reparación mundana solicitadas por el DM cuando se usa una herramienta de artesano competente y adecuada, sin reducir tiempo/coste ni alterar el conjuro Remendar. La etapa 37 incorpora Remiendo provisional, una acción para recuperar temporalmente la función mundana básica de un objeto no mágico dañado pero no destruido; no restaura puntos de golpe ni piezas, y el arreglo termina al recibir daño o repararse normalmente.",
+  "etapa": 45,
+  "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego. La etapa 25 incorpora cinco adaptaciones nuevas de conceptos PF2e, reescritas como reglas D&D 5e y niveladas en el catálogo compartido. La etapa 26 añade cinco adaptaciones de rango avanzado (niveles D&D 8, 12 y 16), manteniendo sus prerrequisitos de característica, competencia, dotes previas e idiomas. La etapa 27 incorpora dos adaptaciones de utilidad narrativa de PF2e, reescritas con requisitos y límites propios de D&D 5e: Un hogar en cada puerto y Guía divina. La etapa 28 incorpora Entrenamiento fonético, una adaptación lingüística limitada a imitar y transcribir sonidos sin comprender el idioma. La etapa 29 añade Lengua de señas y Desactivación cautelosa, adaptaciones limitadas a comunicación visual y defensa ante trampas no mágicas. La etapa 34 añade Intimidación rápida y Conocedor de sociedades secretas, con reglas sociales D&D y requisitos verificables. La etapa 35 incorpora Especialidad artesana, limitada a una herramienta competente y una familia de objetos no mágicos; no altera tiempos, costes ni fabricación mágica. La etapa 36 añade Reparador de campo: +2 a pruebas de reparación mundana solicitadas por el DM cuando se usa una herramienta de artesano competente y adecuada, sin reducir tiempo/coste ni alterar el conjuro Remendar. La etapa 37 incorpora Remiendo provisional, una acción para recuperar temporalmente la función mundana básica de un objeto no mágico dañado pero no destruido; no restaura puntos de golpe ni piezas, y el arreglo termina al recibir daño o repararse normalmente. La etapa 38 completa la adaptación de Perspicacia forense (*Forensic Acumen*) mediante Examen forense: reduce el examen a 5 minutos y añade una prueba de seguimiento inmediata con +2, siempre limitada a la evidencia física disponible. La etapa 39 adapta All of the Animal como Aprovechamiento de la presa: una hora de trabajo sobre una Bestia Grande o mayor muerta en las últimas 24 horas proporciona alimento diario para el personaje y una criatura Mediana adicional, una sola vez por cadáver y sin generar materiales, botín ni conservación automática. La etapa 40 adapta Craft Facsimile como Facsímil de campo: permite crear en un minuto una imitación visual rudimentaria de un objeto mundano pequeño con herramientas de artesano competentes y materiales disponibles. No reproduce funciones, mecanismos, documentación, valores ni propiedades mágicas y se descubre al examinarla. La etapa 41 completa la cobertura de Group Coercion mediante la dote existente Intimidación colectiva: una sola prueba de Intimidación se compara con la CD individual de cada objetivo de un grupo que pueda ver y oír la advertencia. Se registra su ID PF2e para evitar una segunda entrada y se conservan los límites de D&D sobre miedo y obediencia. La etapa 42 completa Experienced Smuggler mediante Guardado discreto: para esconder un objeto Diminuto sobre la persona frente a observadores pasivos, el resultado del d20 tiene un mínimo de 10, o 15 si el personaje tiene Pericia en Juego de manos. Las búsquedas activas y la observación directa no reciben este beneficio. La etapa 43 completa Acrobatic Performer mediante Intérprete acrobático: permite usar Acrobacias para actuaciones físicas y añade +1 cuando el personaje también tiene competencia en Interpretación. Se conserva la ficha original y se registra la equivalencia PF2e para impedir duplicados. La etapa 44 completa Survey Wildlife mediante la dote existente Rastros del entorno: tras superar la inspección de señales, permite una segunda prueba de conocimiento con penalizador −2, anulado por Pericia en Supervivencia; no crea una dote nueva ni revela datos que los indicios no permitan sostener. La etapa 45 completa la equivalencia de Read Lips mediante la dote D&D existente Lectura labial: lectura automática en condiciones tranquilas y prueba de Sabiduría (Percepción) en encuentros o circunstancias difíciles; conserva la ficha y evita duplicados, sin trasladar condiciones PF2e que no existen en D&D 5e.",
   "dotes": [
     {
       "id": "herbolaria-de-campana",
@@ -1721,9 +1721,25 @@
           "ver claramente la boca",
           "conocer el idioma",
           "iluminación y visibilidad suficientes"
+        ],
+        "modalidadLibre": "lectura automática cuando no hay presión ni dificultad",
+        "pruebaBajoPresion": {
+          "cuando": [
+            "durante un encuentro",
+            "cuando la lectura sea difícil por movimiento, habla muy deprisa o boca parcialmente oculta"
+          ],
+          "prueba": "Sabiduría (Percepción)",
+          "cd": "determinada por el DM según las circunstancias",
+          "requisito": "ver claramente la boca y conocer el idioma",
+          "atencion": "mantener la vista en la boca del hablante ocupa la atención visual; el DM determina si impide vigilar a la vez otros peligros que requieran esa atención"
+        },
+        "noImpone": [
+          "condición Fascinado",
+          "condición Desprevenido",
+          "penalizador a la CA"
         ]
       },
-      "descripcion": "<p>Cuando puedes ver claramente la boca de una criatura que habla un idioma que conoces, puedes comprender lo que dice aunque no escuches su voz, siempre que esté a 60 pies o menos y tengas visibilidad suficiente.</p><p>El DM puede pedir una prueba de Sabiduría (Percepción) si la criatura se mueve, habla muy deprisa o su boca está parcialmente oculta. No permite leer pensamientos ni entender idiomas desconocidos.</p>",
+      "descripcion": "<p>Cuando puedes ver claramente la boca de una criatura que habla un idioma que conoces, puedes comprender lo que dice aunque no escuches su voz, siempre que esté a 60 pies o menos y haya iluminación y visibilidad suficientes.</p><p>Cuando estás en tu tiempo libre y no hay presión, puedes leer sus labios automáticamente. Durante un encuentro o si la lectura resulta difícil —por ejemplo, porque el hablante se mueve, habla muy deprisa o tiene la boca parcialmente oculta— debes superar una prueba de Sabiduría (Percepción) con una CD que determine el DM según las circunstancias. Mientras lees bajo presión, debes mantener la vista en la boca del hablante; el DM decide si esa atención te impide vigilar simultáneamente otros peligros que requieran atención visual.</p><p>Esta dote no permite entender idiomas desconocidos, leer pensamientos ni deducir palabras que no se pronunciaron. No impone condiciones ni reduce tu CA: la dificultad de la lectura se resuelve mediante la prueba indicada y la atención que requiere.</p>",
       "img": "icons/svg/item-bag.svg",
       "item": {
         "_id": "e02x000000000025",
@@ -1732,7 +1748,7 @@
         "img": "icons/svg/item-bag.svg",
         "system": {
           "description": {
-            "value": "<p>Cuando puedes ver claramente la boca de una criatura que habla un idioma que conoces, puedes comprender lo que dice aunque no escuches su voz, siempre que esté a 60 pies o menos y tengas visibilidad suficiente.</p><p>El DM puede pedir una prueba de Sabiduría (Percepción) si la criatura se mueve, habla muy deprisa o su boca está parcialmente oculta. No permite leer pensamientos ni entender idiomas desconocidos.</p>"
+            "value": "<p>Cuando puedes ver claramente la boca de una criatura que habla un idioma que conoces, puedes comprender lo que dice aunque no escuches su voz, siempre que esté a 60 pies o menos y haya iluminación y visibilidad suficientes.</p><p>Cuando estás en tu tiempo libre y no hay presión, puedes leer sus labios automáticamente. Durante un encuentro o si la lectura resulta difícil —por ejemplo, porque el hablante se mueve, habla muy deprisa o tiene la boca parcialmente oculta— debes superar una prueba de Sabiduría (Percepción) con una CD que determine el DM según las circunstancias. Mientras lees bajo presión, debes mantener la vista en la boca del hablante; el DM decide si esa atención te impide vigilar simultáneamente otros peligros que requieran atención visual.</p><p>Esta dote no permite entender idiomas desconocidos, leer pensamientos ni deducir palabras que no se pronunciaron. No impone condiciones ni reduce tu CA: la dificultad de la lectura se resuelve mediante la prueba indicada y la atención que requiere.</p>"
           },
           "requirements": "Competencia en Percepción.",
           "type": {
@@ -1747,7 +1763,7 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "lectura-labial",
-              "version": 2
+              "version": 3
             }
           }
         }
@@ -2356,9 +2372,11 @@
       "regla": {
         "tipo": "sustituir-habilidad-interpretacion",
         "por": "Acrobacias",
-        "ambito": "actuación física basada principalmente en equilibrio, giros y piruetas"
+        "ambito": "actuación física basada principalmente en equilibrio, giros y piruetas",
+        "bonificadorSiTieneCompetenciaEnInterpretacion": 1,
+        "bonificador": "+1 al resultado de Acrobacias cuando el personaje también tiene competencia en Interpretación"
       },
-      "descripcion": "<p>Has convertido tus proezas físicas en parte de tu repertorio escénico. Cuando realizas una actuación cuyo atractivo principal sean saltos, equilibrios, giros o acrobacias, puedes hacer una prueba de Destreza (Acrobacias) en lugar de Carisma (Interpretación).</p><p>Esta sustitución no se aplica a discursos, música, actuación dramática ni a intentos de engañar o influir mediante palabras.</p>",
+      "descripcion": "<p>Has convertido tus proezas físicas en parte de tu repertorio escénico. Cuando realizas una actuación cuyo atractivo principal sean saltos, equilibrios, giros o acrobacias, puedes hacer una prueba de Destreza (Acrobacias) en lugar de Carisma (Interpretación).</p><p>Si también tienes competencia en Interpretación, suma +1 al resultado de esa prueba de Acrobacias. Este beneficio adicional solo se aplica a la actuación acrobática; no concede una bonificación a pruebas de Interpretación que no utilicen Acrobacias.</p><p>Esta sustitución no se aplica a discursos, música, actuación dramática ni a intentos de engañar o influir mediante palabras.</p>",
       "img": "icons/svg/item-bag.svg",
       "item": {
         "_id": "e03x000000000005",
@@ -2367,7 +2385,7 @@
         "img": "icons/svg/item-bag.svg",
         "system": {
           "description": {
-            "value": "<p>Has convertido tus proezas físicas en parte de tu repertorio escénico. Cuando realizas una actuación cuyo atractivo principal sean saltos, equilibrios, giros o acrobacias, puedes hacer una prueba de Destreza (Acrobacias) en lugar de Carisma (Interpretación).</p><p>Esta sustitución no se aplica a discursos, música, actuación dramática ni a intentos de engañar o influir mediante palabras.</p>"
+            "value": "<p>Has convertido tus proezas físicas en parte de tu repertorio escénico. Cuando realizas una actuación cuyo atractivo principal sean saltos, equilibrios, giros o acrobacias, puedes hacer una prueba de Destreza (Acrobacias) en lugar de Carisma (Interpretación).</p><p>Si también tienes competencia en Interpretación, suma +1 al resultado de esa prueba de Acrobacias. Este beneficio adicional solo se aplica a la actuación acrobática; no concede una bonificación a pruebas de Interpretación que no utilicen Acrobacias.</p><p>Esta sustitución no se aplica a discursos, música, actuación dramática ni a intentos de engañar o influir mediante palabras.</p>"
           },
           "requirements": "Competencia en Acrobacias.",
           "type": {
@@ -2382,7 +2400,7 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "interprete-acrobatico",
-              "version": 3
+              "version": 4
             }
           }
         }
@@ -4187,10 +4205,13 @@
         "tipo": "ocultar-objeto-pequeno",
         "prueba": "Destreza (Juego de manos)",
         "tamanoMaximo": "tiny",
-        "ventaja": "cuando el objeto se enfrenta a la Percepción pasiva",
-        "sinVentaja": "cuando una criatura te registra activamente"
+        "resultadoMinimoDado": 10,
+        "resultadoMinimoDadoConPericia": 15,
+        "condicionMinimoConPericia": "Pericia en Juego de manos",
+        "observador": "Percepción pasiva",
+        "sinBeneficio": "registro activo, observación directa mientras se oculta el objeto o inspección directa del lugar oculto"
       },
-      "descripcion": "<p>Has aprendido a ocultar objetos diminutos entre la ropa y el equipo que llevas encima. Cuando haces una prueba de Destreza (Juego de manos) para esconder un objeto de tamaño Diminuto sobre tu persona, tienes ventaja si nadie te está registrando activamente. Los observadores pasivos usan su Sabiduría (Percepción) pasiva para advertirlo.</p><p>Si una criatura te registra activamente, resuelve la prueba sin ventaja. Esta dote no vuelve invisible el objeto, no oculta objetos mayores que Diminutos, no evita la detección mágica y no garantiza el éxito de la prueba.</p>",
+      "descripcion": "<p>Has aprendido a ocultar objetos diminutos entre la ropa y el equipo que llevas encima. Cuando haces una prueba de Destreza (Juego de manos) para esconder un objeto de tamaño Diminuto sobre tu persona y solo podrían descubrirlo observadores pasivos, trata cualquier resultado del d20 inferior a 10 como un 10 antes de añadir tu modificador.</p><p>Si tienes Pericia en Juego de manos, trata cualquier resultado inferior a 15 como un 15. Este beneficio solo se aplica frente a observadores pasivos. Si una criatura te registra activamente, te observa mientras ocultas el objeto o inspecciona directamente el lugar donde lo llevas, resuelve la prueba con normalidad. El DM compara el resultado con la Percepción pasiva correspondiente.</p><p>Esta dote no vuelve invisible el objeto, no oculta objetos mayores que Diminutos, no evita la detección mágica y no garantiza que superes la Percepción pasiva de quien te observa.</p>",
       "img": "icons/svg/item-bag.svg",
       "item": {
         "_id": "e03x000000000069",
@@ -4199,7 +4220,7 @@
         "img": "icons/svg/item-bag.svg",
         "system": {
           "description": {
-            "value": "<p>Has aprendido a ocultar objetos diminutos entre la ropa y el equipo que llevas encima. Cuando haces una prueba de Destreza (Juego de manos) para esconder un objeto de tamaño Diminuto sobre tu persona, tienes ventaja si nadie te está registrando activamente. Los observadores pasivos usan su Sabiduría (Percepción) pasiva para advertirlo.</p><p>Si una criatura te registra activamente, resuelve la prueba sin ventaja. Esta dote no vuelve invisible el objeto, no oculta objetos mayores que Diminutos, no evita la detección mágica y no garantiza el éxito de la prueba.</p>"
+            "value": "<p>Has aprendido a ocultar objetos diminutos entre la ropa y el equipo que llevas encima. Cuando haces una prueba de Destreza (Juego de manos) para esconder un objeto de tamaño Diminuto sobre tu persona y solo podrían descubrirlo observadores pasivos, trata cualquier resultado del d20 inferior a 10 como un 10 antes de añadir tu modificador.</p><p>Si tienes Pericia en Juego de manos, trata cualquier resultado inferior a 15 como un 15. Este beneficio solo se aplica frente a observadores pasivos. Si una criatura te registra activamente, te observa mientras ocultas el objeto o inspecciona directamente el lugar donde lo llevas, resuelve la prueba con normalidad. El DM compara el resultado con la Percepción pasiva correspondiente.</p><p>Esta dote no vuelve invisible el objeto, no oculta objetos mayores que Diminutos, no evita la detección mágica y no garantiza que superes la Percepción pasiva de quien te observa.</p>"
           },
           "requirements": "Destreza 13 y competencia en Juego de manos.",
           "type": {
@@ -4306,24 +4327,27 @@
       "requisitosTexto": "Sabiduría 13 y competencia en Medicina.",
       "accion": {
         "tipo": "action",
-        "duracion": "10 minutos",
+        "duracion": "5 minutos",
         "frecuencia": "una vez por cadáver"
       },
       "regla": {
         "tipo": "examen-forense",
         "prueba": "Sabiduría (Medicina)",
         "cd": 15,
-        "duracion": "10 minutos",
+        "duracion": "5 minutos",
         "frecuencia": "una vez por cadáver",
-        "beneficio": "el DM comunica una pista física sobre una categoría amplia de lesión o causa posible; ventaja en la siguiente prueba de Medicina o Investigación relacionada con esa pista durante 1 hora",
+        "beneficio": "el DM comunica una pista física y una categoría amplia compatible; si el examen tiene éxito, permite una prueba de seguimiento inmediata con +2 para profundizar en esa misma evidencia",
+        "pruebaSeguimiento": "prueba de característica y habilidad pertinentes a la pista, determinadas por el DM",
+        "bonificadorSeguimiento": 2,
+        "decisionDM": "el DM determina qué inferencia puede sostenerse con las señales físicas disponibles y qué prueba resulta pertinente",
         "limites": [
-          "no identifica el arma, toxina o enfermedad exactos",
-          "no identifica al responsable ni la hora exacta de muerte",
-          "no detecta ni explica por sí sola causas mágicas",
-          "no se repite en el mismo cadáver sin nueva evidencia"
+          "no identifica automáticamente el arma, veneno, enfermedad o responsable exactos",
+          "no determina la hora exacta de muerte",
+          "no revela ni explica causas mágicas sin evidencia adicional",
+          "no se repite sobre el mismo cadáver salvo que aparezca nueva evidencia relevante"
         ]
       },
-      "descripcion": "<p>Has estudiado cómo interpretar las señales físicas que deja una lesión o una muerte. Si dedicas 10 minutos a examinar un cadáver o restos suficientemente conservados, puedes realizar una prueba de Sabiduría (Medicina) CD 15.</p><p>Con un éxito, el DM te comunica una pista física relevante y una categoría amplia compatible con ella, como traumatismo, enfermedad, intoxicación, asfixia o exposición ambiental. Además, tienes ventaja en la siguiente prueba de Medicina o Inteligencia (Investigación) que realices para analizar esa misma pista durante la hora siguiente.</p><p>Solo puedes examinar una vez cada cadáver. Un cuerpo alterado, incompleto o deteriorado puede elevar la CD o impedir obtener información útil. La dote no identifica por sí sola el arma, veneno, enfermedad o responsable exactos; tampoco determina la hora exacta de muerte ni revela o explica causas mágicas sin evidencia adicional.</p>",
+      "descripcion": "<p>Has estudiado cómo interpretar las señales físicas que deja una lesión o una muerte. Si dedicas 5 minutos a examinar un cadáver o restos suficientemente conservados, puedes realizar una prueba de Sabiduría (Medicina) CD 15. Solo puedes hacer este examen una vez por cadáver.</p><p>Con un éxito, el DM te comunica una pista física relevante y una categoría amplia compatible con ella, como traumatismo, enfermedad, intoxicación, asfixia o exposición ambiental. Inmediatamente después, puedes realizar una prueba de seguimiento para profundizar en esa misma evidencia, con un bonificador de +2. El DM determina qué característica y habilidad son pertinentes —por ejemplo, Inteligencia (Investigación) para analizar el patrón de una herida o Sabiduría (Medicina) para estudiar sus efectos— y qué conclusión puede sostenerse con las señales disponibles.</p><p>La prueba de seguimiento no revela automáticamente el arma, veneno, enfermedad o responsable exactos; tampoco determina la hora exacta de muerte ni revela o explica causas mágicas sin evidencia adicional. Un cuerpo alterado, incompleto o deteriorado puede elevar la CD o impedir obtener información útil.</p>",
       "img": "icons/svg/item-bag.svg",
       "item": {
         "_id": "e03x000000000071",
@@ -4332,7 +4356,7 @@
         "img": "icons/svg/item-bag.svg",
         "system": {
           "description": {
-            "value": "<p>Has estudiado cómo interpretar las señales físicas que deja una lesión o una muerte. Si dedicas 10 minutos a examinar un cadáver o restos suficientemente conservados, puedes realizar una prueba de Sabiduría (Medicina) CD 15.</p><p>Con un éxito, el DM te comunica una pista física relevante y una categoría amplia compatible con ella, como traumatismo, enfermedad, intoxicación, asfixia o exposición ambiental. Además, tienes ventaja en la siguiente prueba de Medicina o Inteligencia (Investigación) que realices para analizar esa misma pista durante la hora siguiente.</p><p>Solo puedes examinar una vez cada cadáver. Un cuerpo alterado, incompleto o deteriorado puede elevar la CD o impedir obtener información útil. La dote no identifica por sí sola el arma, veneno, enfermedad o responsable exactos; tampoco determina la hora exacta de muerte ni revela o explica causas mágicas sin evidencia adicional.</p>"
+            "value": "<p>Has estudiado cómo interpretar las señales físicas que deja una lesión o una muerte. Si dedicas 5 minutos a examinar un cadáver o restos suficientemente conservados, puedes realizar una prueba de Sabiduría (Medicina) CD 15. Solo puedes hacer este examen una vez por cadáver.</p><p>Con un éxito, el DM te comunica una pista física relevante y una categoría amplia compatible con ella, como traumatismo, enfermedad, intoxicación, asfixia o exposición ambiental. Inmediatamente después, puedes realizar una prueba de seguimiento para profundizar en esa misma evidencia, con un bonificador de +2. El DM determina qué característica y habilidad son pertinentes —por ejemplo, Inteligencia (Investigación) para analizar el patrón de una herida o Sabiduría (Medicina) para estudiar sus efectos— y qué conclusión puede sostenerse con las señales disponibles.</p><p>La prueba de seguimiento no revela automáticamente el arma, veneno, enfermedad o responsable exactos; tampoco determina la hora exacta de muerte ni revela o explica causas mágicas sin evidencia adicional. Un cuerpo alterado, incompleto o deteriorado puede elevar la CD o impedir obtener información útil.</p>"
           },
           "requirements": "Sabiduría 13 y competencia en Medicina.",
           "type": {
@@ -4748,9 +4772,17 @@
           "posición actual",
           "intención",
           "si las criaturas siguen en la zona"
-        ]
+        ],
+        "pruebaConocimiento": {
+          "tipo": "interpretacion-de-indicios",
+          "requisito": "primeraPruebaExitosa",
+          "prueba": "prueba de característica y habilidad apropiadas para reconocer criaturas a partir de las señales, a criterio del DM",
+          "penalizadorResultado": -2,
+          "sinPenalizadorCon": "Pericia en Supervivencia",
+          "limite": "solo información que pueda inferirse de las señales naturales observadas"
+        }
       },
-      "descripcion": "<p>Has aprendido a interpretar las señales que deja la actividad de las criaturas en la naturaleza. Si dedicas 10 minutos a examinar un área natural de hasta 300 pies a tu alrededor, puedes realizar una prueba de Sabiduría (Supervivencia) CD 13.</p><p>Con un éxito, el DM te indica si encuentra señales naturales recientes de paso, alimentación, refugio o anidación durante las últimas 24 horas. Cuando los indicios sean suficientes, también puede señalar una categoría amplia de criaturas —como bestias, humanoides u otras criaturas— y la dirección general de la actividad más marcada.</p><p>Esta inspección no revela el número, la especie exacta, la identidad, la posición actual ni la intención de las criaturas, y no confirma que sigan en la zona. Depende de que existan señales naturales observables: no detecta rastros desaparecidos, ocultos o situados fuera del área examinada. Solo puedes inspeccionar una vez la misma área durante 24 horas. La lluvia intensa, el tránsito u otros cambios ambientales pueden elevar la CD o impedir obtener información útil.</p>",
+      "descripcion": "<p>Has aprendido a interpretar las señales que deja la actividad de las criaturas en la naturaleza. Si dedicas 10 minutos a examinar un área natural de hasta 300 pies a tu alrededor, puedes realizar una prueba de Sabiduría (Supervivencia) CD 13.</p><p>Con un éxito, el DM te indica si encuentra señales naturales recientes de paso, alimentación, refugio o anidación durante las últimas 24 horas. Cuando los indicios sean suficientes, también puede señalar una categoría amplia de criaturas —como bestias, humanoides u otras criaturas— y la dirección general de la actividad más marcada.</p><p>Después de superar esta inspección, puedes intentar una segunda prueba de conocimiento apropiada —con la característica y habilidad que determine el DM según las señales— para deducir algo más sobre las criaturas que podrían haberlas dejado. Aplica un penalizador de −2 al resultado total de esta segunda prueba. Si tienes Pericia en Supervivencia, no aplicas ese penalizador. Esta segunda prueba es independiente: fallarla no elimina la información obtenida con la inspección inicial.</p><p>La información debe limitarse a lo que permitan los indicios observables. La inspección no revela automáticamente el número de criaturas, su especie o identidad exacta, su posición actual, su intención ni si siguen en la zona. No detecta rastros desaparecidos, ocultos o situados fuera del área examinada. Solo puedes inspeccionar una vez la misma área durante 24 horas. La lluvia intensa, el tránsito u otros cambios ambientales pueden elevar la CD o impedir obtener información útil.</p>",
       "img": "icons/svg/item-bag.svg",
       "item": {
         "_id": "e03x000000000077",
@@ -4759,7 +4791,7 @@
         "img": "icons/svg/item-bag.svg",
         "system": {
           "description": {
-            "value": "<p>Has aprendido a interpretar las señales que deja la actividad de las criaturas en la naturaleza. Si dedicas 10 minutos a examinar un área natural de hasta 300 pies a tu alrededor, puedes realizar una prueba de Sabiduría (Supervivencia) CD 13.</p><p>Con un éxito, el DM te indica si encuentra señales naturales recientes de paso, alimentación, refugio o anidación durante las últimas 24 horas. Cuando los indicios sean suficientes, también puede señalar una categoría amplia de criaturas —como bestias, humanoides u otras criaturas— y la dirección general de la actividad más marcada.</p><p>Esta inspección no revela el número, la especie exacta, la identidad, la posición actual ni la intención de las criaturas, y no confirma que sigan en la zona. Depende de que existan señales naturales observables: no detecta rastros desaparecidos, ocultos o situados fuera del área examinada. Solo puedes inspeccionar una vez la misma área durante 24 horas. La lluvia intensa, el tránsito u otros cambios ambientales pueden elevar la CD o impedir obtener información útil.</p>"
+            "value": "<p>Has aprendido a interpretar las señales que deja la actividad de las criaturas en la naturaleza. Si dedicas 10 minutos a examinar un área natural de hasta 300 pies a tu alrededor, puedes realizar una prueba de Sabiduría (Supervivencia) CD 13.</p><p>Con un éxito, el DM te indica si encuentra señales naturales recientes de paso, alimentación, refugio o anidación durante las últimas 24 horas. Cuando los indicios sean suficientes, también puede señalar una categoría amplia de criaturas —como bestias, humanoides u otras criaturas— y la dirección general de la actividad más marcada.</p><p>Después de superar esta inspección, puedes intentar una segunda prueba de conocimiento apropiada —con la característica y habilidad que determine el DM según las señales— para deducir algo más sobre las criaturas que podrían haberlas dejado. Aplica un penalizador de −2 al resultado total de esta segunda prueba. Si tienes Pericia en Supervivencia, no aplicas ese penalizador. Esta segunda prueba es independiente: fallarla no elimina la información obtenida con la inspección inicial.</p><p>La información debe limitarse a lo que permitan los indicios observables. La inspección no revela automáticamente el número de criaturas, su especie o identidad exacta, su posición actual, su intención ni si siguen en la zona. No detecta rastros desaparecidos, ocultos o situados fuera del área examinada. Solo puedes inspeccionar una vez la misma área durante 24 horas. La lluvia intensa, el tránsito u otros cambios ambientales pueden elevar la CD o impedir obtener información útil.</p>"
           },
           "requirements": "Sabiduría 13 y competencia en Supervivencia.",
           "type": {
@@ -4774,7 +4806,7 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "rastros-del-entorno",
-              "version": 1
+              "version": 2
             }
           }
         }
@@ -7763,6 +7795,230 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "remiendo-provisional",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "aprovechamiento-de-la-presa",
+      "nombre": "Aprovechamiento de la presa",
+      "categoria": "skill",
+      "nivel": 1,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "sur",
+            "rango": 1
+          }
+        ],
+        "car": {},
+        "otros": []
+      },
+      "prerrequisitosDotes": [],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive",
+        "duracion": "1 hora",
+        "frecuencia": "una vez por cadáver"
+      },
+      "regla": {
+        "tipo": "aprovechar-carne-presa",
+        "criatura": "bestia (tipo de criatura Bestia)",
+        "tamañoMinimo": "Grande",
+        "antiguedadMaximaHoras": 24,
+        "tiempo": "1 hora",
+        "frecuencia": "una vez por cadáver",
+        "alimento": "un día para el personaje y una criatura Mediana adicional",
+        "cantidad": "dos raciones diarias para criaturas Medianas",
+        "condiciones": [
+          "la carne debe ser comestible",
+          "el DM determina si el cadáver conserva partes aptas para el consumo"
+        ],
+        "consumo": "se utiliza la carne destinada a las dos raciones",
+        "limites": [
+          "no se aplica a criaturas que no sean Bestias",
+          "no vuelve comestible la carne venenosa, contaminada o deteriorada",
+          "no conserva la carne más allá de lo normal",
+          "no extrae componentes, materiales valiosos ni trofeos especiales",
+          "solo puede aprovecharse una vez cada cadáver"
+        ]
+      },
+      "requisitosTexto": "Competencia en Supervivencia.",
+      "descripcion": "<p>Has aprendido a extraer el máximo alimento de una presa. Cuando aprovechas el cadáver de una bestia de tamaño Grande o superior que haya muerto en las últimas 24 horas, puedes dedicar 1 hora a separar y preparar su carne. Obtienes alimento suficiente para ti y una criatura Mediana adicional durante un día, siempre que la carne sea comestible y el DM determine que el cadáver conserva partes aptas para el consumo.</p><p>Solo puedes obtener este beneficio una vez por cadáver. Aprovecharlo consume la carne destinada a esas dos raciones; no obtienes alimento adicional por repetir el proceso sobre los mismos restos.</p><p>Esta dote no se aplica a criaturas que no sean Bestias, no vuelve comestible una carne venenosa, contaminada o deteriorada y no conserva los alimentos más allá de lo normal. Tampoco extrae materiales valiosos, componentes de fabricación ni trofeos especiales: esos usos dependen de otras reglas y de la decisión del DM.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000118",
+        "name": "Aprovechamiento de la presa",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a extraer el máximo alimento de una presa. Cuando aprovechas el cadáver de una bestia de tamaño Grande o superior que haya muerto en las últimas 24 horas, puedes dedicar 1 hora a separar y preparar su carne. Obtienes alimento suficiente para ti y una criatura Mediana adicional durante un día, siempre que la carne sea comestible y el DM determine que el cadáver conserva partes aptas para el consumo.</p><p>Solo puedes obtener este beneficio una vez por cadáver. Aprovecharlo consume la carne destinada a esas dos raciones; no obtienes alimento adicional por repetir el proceso sobre los mismos restos.</p><p>Esta dote no se aplica a criaturas que no sean Bestias, no vuelve comestible una carne venenosa, contaminada o deteriorada y no conserva los alimentos más allá de lo normal. Tampoco extrae materiales valiosos, componentes de fabricación ni trofeos especiales: esos usos dependen de otras reglas y de la decisión del DM.</p>"
+          },
+          "requirements": "Competencia en Supervivencia.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · adaptación de PF2e"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "aprovechamiento-de-la-presa",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "facsimil-de-campo",
+      "nombre": "Facsímil de campo",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "herramientasAlternativas": [
+          [
+            {
+              "tool": "alchemist",
+              "rango": 1
+            },
+            {
+              "tool": "brewer",
+              "rango": 1
+            },
+            {
+              "tool": "calligrapher",
+              "rango": 1
+            },
+            {
+              "tool": "carpenter",
+              "rango": 1
+            },
+            {
+              "tool": "cartographer",
+              "rango": 1
+            },
+            {
+              "tool": "cobbler",
+              "rango": 1
+            },
+            {
+              "tool": "cook",
+              "rango": 1
+            },
+            {
+              "tool": "glassblower",
+              "rango": 1
+            },
+            {
+              "tool": "jeweler",
+              "rango": 1
+            },
+            {
+              "tool": "leatherworker",
+              "rango": 1
+            },
+            {
+              "tool": "mason",
+              "rango": 1
+            },
+            {
+              "tool": "painter",
+              "rango": 1
+            },
+            {
+              "tool": "potter",
+              "rango": 1
+            },
+            {
+              "tool": "smith",
+              "rango": 1
+            },
+            {
+              "tool": "tinker",
+              "rango": 1
+            },
+            {
+              "tool": "weaver",
+              "rango": 1
+            },
+            {
+              "tool": "woodcarver",
+              "rango": 1
+            }
+          ]
+        ],
+        "pericias": [],
+        "car": {},
+        "otros": []
+      },
+      "prerrequisitosDotes": [],
+      "repetible": false,
+      "accion": {
+        "tipo": "action",
+        "duracion": "1 minuto"
+      },
+      "regla": {
+        "tipo": "facsimil-mundano",
+        "duracion": "1 minuto de trabajo",
+        "objetivo": "objeto mundano visible que quepa en una mano",
+        "requisito": "materiales disponibles y competencia con una herramienta de artesano adecuada",
+        "reproduccion": [
+          "silueta aproximada",
+          "tamaño exterior aproximado",
+          "aspecto exterior general"
+        ],
+        "engaño": "solo puede pasar por sustituto visual mientras nadie lo examine; no garantiza superar pruebas sociales",
+        "deteccion": {
+          "inspeccion": "revela que es una imitación improvisada",
+          "familiaridad": "quien conozca el original identifica automáticamente que el facsímil no es auténtico"
+        },
+        "limites": [
+          "no reproduce material exacto, peso preciso, contenido ni estructura interna",
+          "no crea inscripciones legibles, sellos ni documentos",
+          "no funciona como llave, herramienta, arma, moneda ni recipiente útil",
+          "no reproduce mecanismos, efectos, propiedades ni activaciones mágicas",
+          "no conserva el valor económico ni los beneficios del original",
+          "requiere ver el original y disponer de materiales suficientes"
+        ]
+      },
+      "requisitosTexto": "Competencia con al menos una herramienta de artesano adecuada.",
+      "descripcion": "<p>Sabes preparar sustitutos rudimentarios para objetos pequeños. Con materiales disponibles y una herramienta de artesano con la que tengas competencia, puedes dedicar 1 minuto a crear un facsímil mundano de un objeto que puedas ver y que quepa en una mano. Reproduce de forma aproximada su silueta, tamaño y aspecto exterior, y puede servir como señuelo o sustituto visual mientras nadie lo examine.</p><p>El facsímil no reproduce el material exacto, peso preciso, contenido, inscripciones legibles, sellos, mecanismos, estructura interna ni propiedades del original. No funciona como llave, herramienta, arma, moneda, documento, recipiente útil u objeto mágico. Tampoco conserva el valor económico del original ni concede sus beneficios.</p><p>Quien examine el facsímil descubre que es una imitación improvisada; una criatura familiarizada con el objeto original reconoce automáticamente que no es auténtico. A simple vista puede confundirse con un sustituto, pero esta dote no garantiza que alguien crea una mentira, no impone una actitud ni sustituye una prueba de Engaño. Necesitas ver el original y disponer de materiales suficientes; el DM decide si la forma del objeto puede reproducirse con los medios disponibles.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000119",
+        "name": "Facsímil de campo",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Sabes preparar sustitutos rudimentarios para objetos pequeños. Con materiales disponibles y una herramienta de artesano con la que tengas competencia, puedes dedicar 1 minuto a crear un facsímil mundano de un objeto que puedas ver y que quepa en una mano. Reproduce de forma aproximada su silueta, tamaño y aspecto exterior, y puede servir como señuelo o sustituto visual mientras nadie lo examine.</p><p>El facsímil no reproduce el material exacto, peso preciso, contenido, inscripciones legibles, sellos, mecanismos, estructura interna ni propiedades del original. No funciona como llave, herramienta, arma, moneda, documento, recipiente útil u objeto mágico. Tampoco conserva el valor económico del original ni concede sus beneficios.</p><p>Quien examine el facsímil descubre que es una imitación improvisada; una criatura familiarizada con el objeto original reconoce automáticamente que no es auténtico. A simple vista puede confundirse con un sustituto, pero esta dote no garantiza que alguien crea una mentira, no impone una actitud ni sustituye una prueba de Engaño. Necesitas ver el original y disponer de materiales suficientes; el DM decide si la forma del objeto puede reproducirse con los medios disponibles.</p>"
+          },
+          "requirements": "Competencia con al menos una herramienta de artesano adecuada.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · adaptación de PF2e"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "facsimil-de-campo",
               "version": 1
             }
           }

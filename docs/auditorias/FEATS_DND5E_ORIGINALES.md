@@ -192,7 +192,7 @@ El catálogo alcanza **71 feats originales D&D 5e**. Esta etapa añade **Examen 
 
 | Feat original | Nivel | Requisitos D&D | Resolución |
 |---|---:|---|---|
-| **Examen forense** | 4 | Sabiduría 13 y competencia en Medicina | Tras 10 minutos, prueba de Sabiduría (Medicina) CD 15. Con éxito, el DM comunica una pista física y una categoría amplia compatible; la siguiente prueba de Medicina o Investigación sobre esa pista tiene ventaja durante una hora. Una vez por cadáver. |
+| **Examen forense** | 4 | Sabiduría 13 y competencia en Medicina | Tras 5 minutos, Sabiduría (Medicina) CD 15. Con éxito, el DM comunica una pista y categoría amplia; permite una prueba inmediata de seguimiento con +2, limitada a esa evidencia. Una vez por cadáver. |
 
 El DM puede elevar la CD o negar información útil si los restos están alterados, incompletos o deteriorados. No identifica automáticamente el arma, veneno, enfermedad, autor o la hora exacta de muerte; tampoco revela causas mágicas. La dote no crea un procedimiento de autopsia automático ni sustituye el criterio del DM.
 
@@ -605,3 +605,115 @@ El catálogo alcanza **117 dotes originales y adaptadas D&D 5e**. Se incorpora *
 No sustituye a **Herramienta improvisada** (crear un útil circunstancial para una prueba), **Reparador de campo** (+2 a una reparación real con herramienta competente) ni **Especialidad artesana** (+2 al fabricar una categoría concreta). Es un apaño temporal, no una reparación duradera.
 
 Se registra el ID de origen para ocultar la entrada PF2e y evitar duplicados. La regla queda descrita en la ficha y se adjudica manualmente; no altera PG, estados ni el motor de objetos de Foundry.
+
+
+## Etapa 38 · completar la adaptación de Perspicacia forense
+
+Se completa la conversión de **Perspicacia forense** (*Forensic Acumen*, PF2e ID `Ws9JlysHcFoz6WAQ`) mediante la dote existente **Examen forense**. No se crea otra dote con el mismo uso: se conserva su ID de catálogo y Foundry, y se actualiza la regla para ajustarla mejor a D&D 5e.
+
+- **Uso:** examen de un cadáver o restos suficientemente conservados durante **5 minutos**, una vez por cadáver; prueba de Sabiduría (Medicina) CD 15.
+- **Éxito:** el DM comunica una pista física y una categoría amplia compatible. A continuación, el personaje puede realizar una prueba inmediata de seguimiento con **+2** para profundizar en esa misma evidencia.
+- **Prueba de seguimiento:** el DM determina la característica y habilidad adecuadas —por ejemplo, Investigación para analizar el patrón de una herida o Medicina para estudiar sus efectos— y limita la conclusión a lo que las señales permitan sostener.
+- **Límites:** no revela automáticamente el arma, veneno, enfermedad o responsable exactos; no determina la hora exacta de muerte ni explica causas mágicas sin evidencia adicional. Los restos alterados o deteriorados pueden impedir una conclusión útil.
+
+El ID de origen queda registrado para ocultar la entrada PF2e y evitar opciones duplicadas. No se importa la escala de rangos de competencia ni los grados de éxito PF2e. El catálogo permanece en **117 dotes** porque esta etapa completa una conversión de una dote ya existente.
+
+
+## Etapa 39 · aprovechamiento de la presa
+
+El catálogo alcanza **118 dotes originales y adaptadas D&D 5e**. Se incorpora **Aprovechamiento de la presa**, adaptación de *All of the Animal* (PF2e ID `gnH9SpdNQegDqIar`).
+
+- **Nivel y familia:** nivel 1, dote de habilidad.
+- **Requisito:** competencia en Supervivencia.
+- **Uso:** dedicar 1 hora a aprovechar el cadáver de una Bestia de tamaño Grande o superior que haya muerto durante las últimas 24 horas.
+- **Beneficio:** obtienes alimento suficiente para ti y una criatura Mediana adicional durante un día. Solo una vez por cadáver.
+- **Límites:** la carne debe ser apta para el consumo y el DM decide si el estado del cuerpo permite aprovecharla. No hace comestible la carne venenosa, contaminada o deteriorada, no la conserva más allá de lo normal y no genera componentes, materiales valiosos ni trofeos.
+- **Distinción:** **Recolector eficiente** aumenta el alimento que encuentras al forrajear; esta dote aprovecha una presa concreta. No se duplican ni sustituyen entre sí.
+
+No se convierte *Survey Wildlife* (PF2e ID `tGIXuk0XeWmG04CX`) en otra dote: su inspección de huellas, refugios y señales se solapa en buena parte con **Rastros del entorno**, aunque su prueba posterior de conocimiento de criaturas queda como diferencia pendiente de revisar. Tampoco se fuerza una dote de tasación mundana: las fuentes encontradas para evaluación de objetos son de identificación mágica o de negociación, no una tasación general compatible con D&D 5e. `Crafter's Appraisal` y `Quick Identification` continúan pendientes por afectar a la identificación mágica.
+
+
+## Etapa 40 · facsímil de campo
+
+El catálogo alcanza **119 dotes originales y adaptadas D&D 5e**. Se incorpora **Facsímil de campo**, adaptación de *Craft Facsimile* (PF2e ID `xLD9EmkEmT8hgwv7`), reescrita para las herramientas y límites de D&D 5e.
+
+- **Nivel y familia:** nivel 4, dote de habilidad.
+- **Requisito:** competencia con al menos una herramienta de artesano adecuada.
+- **Uso:** con materiales disponibles, dedica 1 minuto a fabricar una imitación rudimentaria de un objeto mundano que puedas ver y que quepa en una mano.
+- **Beneficio:** reproduce aproximadamente su silueta, tamaño y aspecto exterior; sirve como señuelo o sustituto visual mientras no sea examinado.
+- **Límites:** no reproduce materiales, peso exacto, contenido, inscripciones legibles, sellos, mecanismos, estructura interna o propiedades mágicas. No funciona como llave, herramienta, arma, moneda, documento ni recipiente útil y no conserva el valor del original. Al examinarlo se descubre que es improvisado; quien conoce el objeto auténtico reconoce automáticamente la falsificación.
+
+No concede una prueba de Engaño automática ni hace funcional al objeto sustituido. La dote se distingue de **Disfraz de reserva** y **Disfraz rápido**, que alteran la apariencia de criaturas, y de **Lector de contratos**, que analiza documentos reales. Se descarta el requisito de *Pathfinder Agent Dedication*, que no tiene equivalente directo en la progresión de dotes de D&D; se conserva el componente práctico de elaboración mediante competencia con herramientas de artesano.
+
+
+## Etapa 41 · completar Intimidación colectiva
+
+Se completa la equivalencia de **Intimidación colectiva** con *Group Coercion* (PF2e ID `gUqvezs2zzoTXFAI`). La dote D&D ya existía en el catálogo, por lo que no se crea una entrada duplicada: se conserva su ID de catálogo y Foundry, y se registra el ID PF2e para que el selector no ofrezca otra copia.
+
+- **Nivel y familia:** nivel 4, dote de habilidad existente.
+- **Requisitos:** Carisma 13 y competencia en Intimidación.
+- **Uso:** dedicar 1 minuto a comunicar una advertencia o demostración de fuerza que puedan ver y oír los objetivos.
+- **Beneficio:** una sola prueba de Carisma (Intimidación) se compara por separado con la CD de cada criatura del grupo, hasta un número igual al bonificador de competencia del personaje.
+- **Límites:** el DM determina la reacción individual; no impone Asustado, obediencia, huida ni acciones contrarias a los intereses de las criaturas.
+
+La adaptación mantiene la base de la fuente —una única coacción dirigida a varias criaturas con resultados independientes—, pero usa el bonificador de competencia de D&D como límite escalable en lugar de importar los rangos de competencia y cantidades de PF2e. Se distingue de **Impresión colectiva**, que usa Persuasión para causar una buena impresión, y de **Intimidación rápida**, que reduce el tiempo de coacción contra un objetivo.
+
+El catálogo permanece en **119 dotes**: esta etapa registra y valida una conversión que ya existía, sin crear otra dote.
+
+
+## Etapa 42 · guardado discreto frente a observadores pasivos
+
+Se completa la equivalencia de **Guardado discreto** con *Experienced Smuggler* (PF2e ID `t3btih0O5RUwWynt`). Se conserva el ID existente de catálogo y Foundry, y se registra la fuente para impedir que se ofrezca una segunda dote duplicada.
+
+- **Nivel y familia:** nivel 1, dote de habilidad existente.
+- **Requisitos:** Destreza 13 y competencia en Juego de manos.
+- **Beneficio base:** al ocultar un objeto Diminuto sobre tu persona frente a observadores pasivos, cualquier resultado del d20 inferior a **10** se trata como 10 antes de añadir el modificador.
+- **Escala:** si tienes **Pericia en Juego de manos**, el mínimo del d20 aumenta a **15**.
+- **Límites:** no ayuda ante una búsqueda activa, observación directa mientras ocultas el objeto ni inspección directa del lugar oculto. No oculta objetos mayores que Diminutos, no evita detección mágica y no garantiza superar la Percepción pasiva.
+
+Se adapta el aumento de PF2e para maestría como Pericia de D&D, sin importar la categoría de competencia legendaria ni conceder éxito automático. Se elimina la ventaja anterior para evitar acumularla con el resultado mínimo; el efecto es consistente y verificable contra observadores pasivos.
+
+El catálogo permanece en **119 dotes** porque se completa una conversión existente en lugar de crear otra.
+
+
+## Etapa 43 · completar Intérprete acrobático
+
+Se completa la equivalencia de **Intérprete acrobático** con *Acrobatic Performer* (PF2e ID `f0faBEUPtspdutKx`). La dote ya existía; se conserva su ID de catálogo y Foundry, se actualiza su texto y se registra la fuente para evitar una segunda entrada.
+
+- **Nivel y familia:** nivel 1, dote de habilidad existente.
+- **Requisito:** competencia en Acrobacias.
+- **Beneficio base:** puedes usar Destreza (Acrobacias) en lugar de Carisma (Interpretación) para una actuación cuyo atractivo principal sean saltos, equilibrios, giros o piruetas.
+- **Beneficio adicional:** si también tienes competencia en Interpretación, sumas **+1** al resultado de esa prueba de Acrobacias.
+- **Límites:** el +1 solo se aplica a la actuación acrobática; no afecta a discursos, música, actuación dramática, intentos de engaño o influencia verbal.
+
+La conversión conserva el uso alternativo de habilidad de la dote D&D existente y traduce el +1 circunstancial de PF2e a un bonificador plano, sin duplicar el bonificador de competencia.
+
+El catálogo permanece en **119 dotes** porque esta etapa completa una conversión existente, no crea otra dote.
+
+
+## Etapa 44 · completar Rastros del entorno
+
+Se completa la equivalencia de **Rastros del entorno** con *Survey Wildlife* (PF2e ID `tGIXuk0XeWmG04CX`). La dote D&D ya existía: se conserva su ID de catálogo y Foundry (`e03x000000000077`), sin añadir una ficha duplicada.
+
+- **Nivel y familia:** nivel 1, dote de habilidad existente.
+- **Requisito:** Sabiduría 13 y competencia en Supervivencia.
+- **Primera prueba:** se mantienen los 10 minutos de inspección del área natural de hasta 300 pies, la prueba de Sabiduría (Supervivencia) CD 13 y la información básica sobre rastros observables.
+- **Segunda prueba:** tras superar la inspección, se puede realizar una prueba de conocimiento apropiada, con característica y habilidad elegidas por el DM según los indicios, para deducir más sobre las criaturas que podrían haberlos dejado.
+- **Penalizador:** la segunda prueba recibe −2 al resultado total. Se elimina si el personaje tiene **Pericia en Supervivencia**, traducción D&D del dominio avanzado de la fuente.
+- **Límites:** la segunda prueba no crea información que las señales no contengan. No revela automáticamente cantidad, identidad o especie exacta, posición actual ni presencia actual de las criaturas. Fallarla no revoca la información de la primera prueba.
+
+La conversión conserva una sola inspección por área cada 24 horas y la adjudicación del DM. Se registra el ID PF2e para ocultar la entrada fuente y evitar duplicados.
+
+
+## Etapa 45 · completar Lectura labial
+
+Se completa la equivalencia de **Lectura labial** con *Read Lips* (PF2e ID `yUuU9xyotrpwpTyC`). La dote D&D ya existía; se conserva su ID de catálogo y Foundry (`e02x000000000025`), su nivel y sus requisitos, sin crear una ficha duplicada.
+
+- **Nivel y familia:** nivel 4, dote de habilidad existente.
+- **Requisito:** competencia en Percepción.
+- **Uso tranquilo:** cuando no hay presión ni dificultad, puedes leer automáticamente los labios de una criatura visible que esté a 60 pies o menos y hable un idioma que conozcas.
+- **Encuentros y dificultad:** durante un encuentro o cuando el hablante se mueve, articula muy deprisa o tiene la boca parcialmente oculta, debes superar una prueba de Sabiduría (Percepción) con CD determinada por el DM.
+- **Atención:** bajo presión debes mantener la vista en la boca del hablante. El DM determina si esa atención visual impide vigilar al mismo tiempo otros peligros.
+- **Límites:** no permite entender idiomas desconocidos ni leer pensamientos. No importa las condiciones Fascinado o Desprevenido ni aplica penalizadores a la CA: la dificultad se resuelve con la prueba de Percepción y la atención que exige.
+
+La equivalencia conserva la identidad de la dote D&D existente y traduce la prueba de Sociedad de PF2e a Sabiduría (Percepción). Las condiciones de PF2e que no tienen correspondencia directa se expresan como coste de atención, sin introducir estados o penalizadores ajenos a D&D 5e. El ID de origen queda registrado para ocultar la entrada PF2e y evitar duplicados.

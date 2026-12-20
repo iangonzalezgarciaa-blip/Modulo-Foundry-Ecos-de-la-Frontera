@@ -140,7 +140,10 @@ test("etapa 7 contiene Guardado discreto y Lector de contratos con documentos D&
   assert.deepEqual(ocultacion.req.car, { dex: 13 });
   assert.equal(ocultacion.accion.tipo, "passive");
   assert.equal(ocultacion.regla.tamanoMaximo, "tiny");
-  assert.match(ocultacion.descripcion, /ventaja/i);
+  assert.equal(ocultacion.regla.resultadoMinimoDado, 10);
+  assert.equal(ocultacion.regla.resultadoMinimoDadoConPericia, 15);
+  assert.match(ocultacion.descripcion, /resultado del d20 inferior a 10 como un 10/i);
+  assert.match(ocultacion.descripcion, /Pericia en Juego de manos/i);
   assert.match(ocultacion.descripcion, /te registra activamente/i);
   assert.match(ocultacion.descripcion, /no vuelve invisible/i);
 
@@ -171,12 +174,15 @@ test("etapa 8 contiene Examen forense con alcance físico limitado y requisitos 
   assert.equal(feat.nivel, 4);
   assert.deepEqual(feat.req.pericias, [{ skill: "med", rango: 1 }]);
   assert.deepEqual(feat.req.car, { wis: 13 });
-  assert.equal(feat.accion.duracion, "10 minutos");
+  assert.equal(feat.accion.duracion, "5 minutos");
   assert.equal(feat.accion.frecuencia, "una vez por cadáver");
   assert.equal(feat.regla.cd, 15);
   assert.match(feat.descripcion, /una pista física relevante/i);
-  assert.match(feat.descripcion, /una vez cada cadáver/i);
-  assert.match(feat.descripcion, /no identifica por sí sola/i);
+  assert.match(feat.descripcion, /inmediatamente después, puedes realizar una prueba de seguimiento/i);
+  assert.match(feat.descripcion, /bonificador de \+2/i);
+  assert.equal(feat.regla.bonificadorSeguimiento, 2);
+  assert.match(feat.descripcion, /una vez por cadáver/i);
+  assert.match(feat.descripcion, /no revela automáticamente/i);
   assert.match(feat.descripcion, /causas mágicas/i);
   assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
   assert.equal(feat.item.system.description.value, feat.descripcion);
@@ -297,8 +303,8 @@ test("Rastros del entorno es una dote D&D original, acotada y sin revelar posici
   assert.equal(feat.regla.frecuencia, "una vez por área cada 24 horas");
   assert.ok(feat.regla.noRevela.includes("posición actual"));
   assert.ok(feat.regla.noRevela.includes("número de criaturas"));
-  assert.match(feat.descripcion, /no revela el número/i);
-  assert.match(feat.descripcion, /no confirma que sigan en la zona/i);
+  assert.match(feat.descripcion, /no revela automáticamente el número/i);
+  assert.match(feat.descripcion, /ni si siguen en la zona/i);
   assert.match(feat.descripcion, /una vez la misma área durante 24 horas/i);
   assert.equal(feat.item.flags["ecos-frontera"].doteOriginal.id, feat.id);
   assert.equal(feat.item.system.description.value, feat.descripcion);
