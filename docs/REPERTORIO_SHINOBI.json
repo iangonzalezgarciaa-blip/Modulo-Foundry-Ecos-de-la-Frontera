@@ -1,7 +1,7 @@
 {
   "base": 401,
-  "total": 1136,
-  "nuevas": 558,
+  "total": 1139,
+  "nuevas": 561,
   "ramas": [
     {
       "id": "forma",
@@ -24,8 +24,8 @@
     {
       "id": "mirada",
       "nombre": "Mirada",
-      "total": 75,
-      "nuevas": 48
+      "total": 76,
+      "nuevas": 49
     },
     {
       "id": "sello",
@@ -66,8 +66,8 @@
     {
       "id": "sangre",
       "nombre": "Sangre",
-      "total": 111,
-      "nuevas": 81
+      "total": 113,
+      "nuevas": 83
     },
     {
       "id": "umbral",
@@ -2951,6 +2951,27 @@
       "pagina": 18,
       "rama": "sangre",
       "grado": 8
+    },
+    {
+      "id": "kg-jogan-flujo",
+      "referencia": "Jōgan",
+      "pagina": 23,
+      "rama": "mirada",
+      "grado": 3
+    },
+    {
+      "id": "kg-deiton-muddy-wall",
+      "referencia": "Mud Release · Deiton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 5
+    },
+    {
+      "id": "kg-deiton-mud-doll",
+      "referencia": "Mud Release · Deiton",
+      "pagina": 18,
+      "rama": "sangre",
+      "grado": 7
     },
     {
       "id": "forma-clan-nara-red",
