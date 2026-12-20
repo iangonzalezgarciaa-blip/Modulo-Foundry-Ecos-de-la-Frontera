@@ -3,6 +3,7 @@
 - Completa los hitos de adquisición para herencias Uzumaki: Pulso de la Espiral y Cadenas Adamantinas exigen su despertar al aprenderse, sin revocar técnicas ya compradas.
 - El acceso plural `acceso.hitos` exige todos los hitos de aprendizaje; los hitos permanentes `acceso.hito` mantienen su comprobación durante el uso.
 - El generador conserva hitos de técnicas históricas guardados en las flags de Foundry y sincroniza el catálogo mediante una reparación idempotente.
+- La integración queda en `main`; las fichas antiguas mantienen las técnicas ya compradas y el DM conserva la concesión manual de los hitos.
 - Añade pruebas de regresión para adquisición, uso histórico y listas de hitos; validación completa en CI.
 
 ## 3.92.104 — 2026-12-20
