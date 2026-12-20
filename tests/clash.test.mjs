@@ -10,8 +10,10 @@ function agregar(a,id){const t=D.tecnicas.find(t=>t.id===id),i=new MockItem(V.da
 const actor=()=>new MockActor(11,{valor:100,nats:['fuego','agua','viento'],principal:'forma',rangos:{forma:3}});
 function flujo(a,b,id='fuego-aliento') {const item=agregar(a,id);return {actor:a,item,activity:Object.values(item.system.activities)[0],targets:new Set([{actor:b,name:b.name}])};}
 function prepararTokenObjetivo(actor){
-  const scene={id:"scene-clash",grid:{type:1,distance:5}};
-  const document={id:actor.id+"-token",_id:actor.id+"-token",x:0,y:0,width:1,height:1,hidden:false,parent:scene};
+  const scene={id:"scene-clash",grid:{type:1,distance:5},async createEmbeddedDocuments(type,data){
+    assert.equal(type,"Tile");return data.map(d=>({id:"illus-copy",...d,delete:async()=>{}}));
+  }};
+  const document={id:actor.id+"-token",_id:actor.id+"-token",x:0,y:0,width:1,height:1,hidden:false,texture:{src:"tokens/illus-test.webp"},parent:scene};
   const token={id:document.id,name:actor.name,x:0,y:0,width:1,height:1,visible:true,actor,document,center:{x:50,y:50}};
   document.object=token;
   actor.getActiveTokens=()=>[token];
@@ -62,6 +64,8 @@ test('Sustitución evalúa margen, 20 natural y coste según diferencia de grado
  const perfeccionada=V._prueba.evaluarSustitucion(avanzado,{total:18,ca:10,grado:3});
  assert.equal(perfeccionada.ok,true);assert.equal(perfeccionada.umbral,8);assert.equal(perfeccionada.recargoMargen,2);
  assert.equal(V._prueba.evaluarSustitucion(b,{total:30,ca:10,grado:3,natural20:true}).ok,false);
+ assert.equal(V._prueba.evaluarSustitucion(b,{total:30,ca:10,grado:3,roll:{dice:[{faces:20,results:[{result:20,active:true,discarded:false}]}]}}).ok,false,
+  'un 20 natural detectado en la tirada real siempre bloquea Sustitución');
  assert.equal(V._prueba.evaluarSustitucion(b,{total:14,ca:10,grado:3,area:true}).ok,false,
   'una dote de margen nunca permite escapar de un área');
 });
@@ -73,6 +77,19 @@ test('Midi-QOL no ofrece Sustitución contra ataques con plantilla de área',asy
   attackRoll:{total:14,isCritical:false,dice:[{faces:20,results:[{result:14,active:true}]}]},targets:new Set([token])};
  await V._prueba.defenderAtaque(wf);
  assert.equal(prompts,0);assert.equal(wf.targets.size,1);
+});
+test('Unarmed Strike abre Sustitución como cualquier ataque con tirada',async()=>{
+ const defensor=actor();agregar(defensor,'forma-sustitucion');
+ const token=prepararTokenObjetivo(defensor),atacante=new MockActor(11,{valor:100});
+ const item=new MockItem({name:'Unarmed Strike',type:'weapon',system:{},flags:{}},atacante);
+ const destino=V._prueba.direccionesAdyacentesSustitucion(token).find(p=>p.direccion==='N');
+ assert.ok(destino,'hay una casilla vecina libre');
+ foundry.applications.api.DialogV2.wait=async()=>destino.value;
+ const wf={actor:atacante,item,activity:{type:'attack',actor:atacante,item},targets:new Set([token]),
+  attackRoll:{total:14,isCritical:false,dice:[{faces:20,results:[{result:14,active:true,discarded:false}]}]}};
+ await V._prueba.defenderAtaque(wf);
+ assert.equal(wf.targets.size,0,'Sustitución saca al defensor de los objetivos de daño');
+ assert.equal(token.document.x,destino.x);assert.equal(token.document.y,destino.y);
 });
 test('Sustitución elige una casilla adyacente, crea copia y excluye al defensor del daño',async()=>{
  const b=new MockActor(11,{valor:100});agregar(b,'forma-sustitucion');
