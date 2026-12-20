@@ -171,10 +171,13 @@ test("etapa 8 contiene Examen forense con alcance físico limitado y requisitos 
   assert.equal(feat.nivel, 4);
   assert.deepEqual(feat.req.pericias, [{ skill: "med", rango: 1 }]);
   assert.deepEqual(feat.req.car, { wis: 13 });
-  assert.equal(feat.accion.duracion, "10 minutos");
+  assert.equal(feat.accion.duracion, "5 minutos");
   assert.equal(feat.accion.frecuencia, "una vez por cadáver");
   assert.equal(feat.regla.cd, 15);
   assert.match(feat.descripcion, /una pista física relevante/i);
+  assert.match(feat.descripcion, /prueba de seguimiento inmediata/i);
+  assert.match(feat.descripcion, /bonificador de \+2/i);
+  assert.equal(feat.regla.bonificadorSeguimiento, 2);
   assert.match(feat.descripcion, /una vez cada cadáver/i);
   assert.match(feat.descripcion, /no identifica por sí sola/i);
   assert.match(feat.descripcion, /causas mágicas/i);

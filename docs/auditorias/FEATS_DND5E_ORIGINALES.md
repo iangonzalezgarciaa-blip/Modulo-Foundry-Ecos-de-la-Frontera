@@ -192,7 +192,7 @@ El catálogo alcanza **71 feats originales D&D 5e**. Esta etapa añade **Examen 
 
 | Feat original | Nivel | Requisitos D&D | Resolución |
 |---|---:|---|---|
-| **Examen forense** | 4 | Sabiduría 13 y competencia en Medicina | Tras 10 minutos, prueba de Sabiduría (Medicina) CD 15. Con éxito, el DM comunica una pista física y una categoría amplia compatible; la siguiente prueba de Medicina o Investigación sobre esa pista tiene ventaja durante una hora. Una vez por cadáver. |
+| **Examen forense** | 4 | Sabiduría 13 y competencia en Medicina | Tras 5 minutos, Sabiduría (Medicina) CD 15. Con éxito, el DM comunica una pista y categoría amplia; permite una prueba inmediata de seguimiento con +2, limitada a esa evidencia. Una vez por cadáver. |
 
 El DM puede elevar la CD o negar información útil si los restos están alterados, incompletos o deteriorados. No identifica automáticamente el arma, veneno, enfermedad, autor o la hora exacta de muerte; tampoco revela causas mágicas. La dote no crea un procedimiento de autopsia automático ni sustituye el criterio del DM.
 
@@ -605,3 +605,15 @@ El catálogo alcanza **117 dotes originales y adaptadas D&D 5e**. Se incorpora *
 No sustituye a **Herramienta improvisada** (crear un útil circunstancial para una prueba), **Reparador de campo** (+2 a una reparación real con herramienta competente) ni **Especialidad artesana** (+2 al fabricar una categoría concreta). Es un apaño temporal, no una reparación duradera.
 
 Se registra el ID de origen para ocultar la entrada PF2e y evitar duplicados. La regla queda descrita en la ficha y se adjudica manualmente; no altera PG, estados ni el motor de objetos de Foundry.
+
+
+## Etapa 38 · completar la adaptación de Perspicacia forense
+
+Se completa la conversión de **Perspicacia forense** (*Forensic Acumen*, PF2e ID `Ws9JlysHcFoz6WAQ`) mediante la dote existente **Examen forense**. No se crea otra dote con el mismo uso: se conserva su ID de catálogo y Foundry, y se actualiza la regla para ajustarla mejor a D&D 5e.
+
+- **Uso:** examen de un cadáver o restos suficientemente conservados durante **5 minutos**, una vez por cadáver; prueba de Sabiduría (Medicina) CD 15.
+- **Éxito:** el DM comunica una pista física y una categoría amplia compatible. A continuación, el personaje puede realizar una prueba inmediata de seguimiento con **+2** para profundizar en esa misma evidencia.
+- **Prueba de seguimiento:** el DM determina la característica y habilidad adecuadas —por ejemplo, Investigación para analizar el patrón de una herida o Medicina para estudiar sus efectos— y limita la conclusión a lo que las señales permitan sostener.
+- **Límites:** no revela automáticamente el arma, veneno, enfermedad o responsable exactos; no determina la hora exacta de muerte ni explica causas mágicas sin evidencia adicional. Los restos alterados o deteriorados pueden impedir una conclusión útil.
+
+El ID de origen queda registrado para ocultar la entrada PF2e y evitar opciones duplicadas. No se importa la escala de rangos de competencia ni los grados de éxito PF2e. El catálogo permanece en **117 dotes** porque esta etapa completa una conversión de una dote ya existente.

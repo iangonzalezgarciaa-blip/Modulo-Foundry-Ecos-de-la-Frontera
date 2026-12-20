@@ -163,7 +163,7 @@ Las nuevas entradas de la etapa 7 son diseños originales; el catálogo fuente s
 ## Actualización de cobertura · etapa 8 · 12-12-2026
 
 - El catálogo jugable D&D pasa de **70 a 71** feats originales: se añade **Examen forense**, con Documento Foundry propio, requisitos estructurados y pruebas de selección.
-- La fuente investigada es Forensic Acumen. Su idea se adapta a Sabiduría (Medicina) CD 15, 10 minutos, una vez por cadáver; el beneficio queda limitado a una pista física y ventaja en una comprobación posterior de Medicina o Investigación relacionada.
+- La adaptación inicial se completa en la etapa 38: Examen forense usa Sabiduría (Medicina) CD 15 tras 5 minutos y permite una prueba inmediata de seguimiento con +2, limitada a la misma evidencia física. Se conserva una sola opción jugable y se marca el ID fuente como convertido.
 - No se traslada el bonificador tipado ni la escala de competencia maestra/legendaria de la fuente. No se identifica automáticamente arma, toxina, enfermedad, autor, hora exacta o causa mágica.
 - Examen forense no duplica Diagnóstico metódico: uno examina cadáveres y restos; el otro evalúa síntomas de criaturas vivas.
 
@@ -397,3 +397,15 @@ El catálogo alcanza **117 dotes originales y adaptadas D&D 5e**. Se incorpora *
 No sustituye a **Herramienta improvisada** (crear un útil circunstancial para una prueba), **Reparador de campo** (+2 a una reparación real con herramienta competente) ni **Especialidad artesana** (+2 al fabricar una categoría concreta). Es un apaño temporal, no una reparación duradera.
 
 Se registra el ID de origen para ocultar la entrada PF2e y evitar duplicados. La regla queda descrita en la ficha y se adjudica manualmente; no altera PG, estados ni el motor de objetos de Foundry.
+
+
+## Etapa 38 · completar la adaptación de Perspicacia forense
+
+Se completa la conversión de **Perspicacia forense** (*Forensic Acumen*, PF2e ID `Ws9JlysHcFoz6WAQ`) mediante la dote existente **Examen forense**. No se crea otra dote con el mismo uso: se conserva su ID de catálogo y Foundry, y se actualiza la regla para ajustarla mejor a D&D 5e.
+
+- **Uso:** examen de un cadáver o restos suficientemente conservados durante **5 minutos**, una vez por cadáver; prueba de Sabiduría (Medicina) CD 15.
+- **Éxito:** el DM comunica una pista física y una categoría amplia compatible. A continuación, el personaje puede realizar una prueba inmediata de seguimiento con **+2** para profundizar en esa misma evidencia.
+- **Prueba de seguimiento:** el DM determina la característica y habilidad adecuadas —por ejemplo, Investigación para analizar el patrón de una herida o Medicina para estudiar sus efectos— y limita la conclusión a lo que las señales permitan sostener.
+- **Límites:** no revela automáticamente el arma, veneno, enfermedad o responsable exactos; no determina la hora exacta de muerte ni explica causas mágicas sin evidencia adicional. Los restos alterados o deteriorados pueden impedir una conclusión útil.
+
+El ID de origen queda registrado para ocultar la entrada PF2e y evitar opciones duplicadas. No se importa la escala de rangos de competencia ni los grados de éxito PF2e. El catálogo permanece en **117 dotes** porque esta etapa completa una conversión de una dote ya existente.

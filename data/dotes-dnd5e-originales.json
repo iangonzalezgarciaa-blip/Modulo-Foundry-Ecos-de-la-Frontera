@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": 37,
+  "version": 38,
   "sistema": "dnd5e",
   "titulo": "Dotes originales D&D 5e y adaptaciones PF2e aprobadas",
-  "etapa": 37,
-  "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego. La etapa 25 incorpora cinco adaptaciones nuevas de conceptos PF2e, reescritas como reglas D&D 5e y niveladas en el catálogo compartido. La etapa 26 añade cinco adaptaciones de rango avanzado (niveles D&D 8, 12 y 16), manteniendo sus prerrequisitos de característica, competencia, dotes previas e idiomas. La etapa 27 incorpora dos adaptaciones de utilidad narrativa de PF2e, reescritas con requisitos y límites propios de D&D 5e: Un hogar en cada puerto y Guía divina. La etapa 28 incorpora Entrenamiento fonético, una adaptación lingüística limitada a imitar y transcribir sonidos sin comprender el idioma. La etapa 29 añade Lengua de señas y Desactivación cautelosa, adaptaciones limitadas a comunicación visual y defensa ante trampas no mágicas. La etapa 34 añade Intimidación rápida y Conocedor de sociedades secretas, con reglas sociales D&D y requisitos verificables. La etapa 35 incorpora Especialidad artesana, limitada a una herramienta competente y una familia de objetos no mágicos; no altera tiempos, costes ni fabricación mágica. La etapa 36 añade Reparador de campo: +2 a pruebas de reparación mundana solicitadas por el DM cuando se usa una herramienta de artesano competente y adecuada, sin reducir tiempo/coste ni alterar el conjuro Remendar. La etapa 37 incorpora Remiendo provisional, una acción para recuperar temporalmente la función mundana básica de un objeto no mágico dañado pero no destruido; no restaura puntos de golpe ni piezas, y el arreglo termina al recibir daño o repararse normalmente.",
+  "etapa": 38,
+  "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego. La etapa 25 incorpora cinco adaptaciones nuevas de conceptos PF2e, reescritas como reglas D&D 5e y niveladas en el catálogo compartido. La etapa 26 añade cinco adaptaciones de rango avanzado (niveles D&D 8, 12 y 16), manteniendo sus prerrequisitos de característica, competencia, dotes previas e idiomas. La etapa 27 incorpora dos adaptaciones de utilidad narrativa de PF2e, reescritas con requisitos y límites propios de D&D 5e: Un hogar en cada puerto y Guía divina. La etapa 28 incorpora Entrenamiento fonético, una adaptación lingüística limitada a imitar y transcribir sonidos sin comprender el idioma. La etapa 29 añade Lengua de señas y Desactivación cautelosa, adaptaciones limitadas a comunicación visual y defensa ante trampas no mágicas. La etapa 34 añade Intimidación rápida y Conocedor de sociedades secretas, con reglas sociales D&D y requisitos verificables. La etapa 35 incorpora Especialidad artesana, limitada a una herramienta competente y una familia de objetos no mágicos; no altera tiempos, costes ni fabricación mágica. La etapa 36 añade Reparador de campo: +2 a pruebas de reparación mundana solicitadas por el DM cuando se usa una herramienta de artesano competente y adecuada, sin reducir tiempo/coste ni alterar el conjuro Remendar. La etapa 37 incorpora Remiendo provisional, una acción para recuperar temporalmente la función mundana básica de un objeto no mágico dañado pero no destruido; no restaura puntos de golpe ni piezas, y el arreglo termina al recibir daño o repararse normalmente. La etapa 38 completa la adaptación de Perspicacia forense (*Forensic Acumen*) mediante Examen forense: reduce el examen a 5 minutos y añade una prueba de seguimiento inmediata con +2, siempre limitada a la evidencia física disponible.",
   "dotes": [
     {
       "id": "herbolaria-de-campana",
@@ -4306,24 +4306,27 @@
       "requisitosTexto": "Sabiduría 13 y competencia en Medicina.",
       "accion": {
         "tipo": "action",
-        "duracion": "10 minutos",
+        "duracion": "5 minutos",
         "frecuencia": "una vez por cadáver"
       },
       "regla": {
         "tipo": "examen-forense",
         "prueba": "Sabiduría (Medicina)",
         "cd": 15,
-        "duracion": "10 minutos",
+        "duracion": "5 minutos",
         "frecuencia": "una vez por cadáver",
-        "beneficio": "el DM comunica una pista física sobre una categoría amplia de lesión o causa posible; ventaja en la siguiente prueba de Medicina o Investigación relacionada con esa pista durante 1 hora",
+        "beneficio": "el DM comunica una pista física y una categoría amplia compatible; si el examen tiene éxito, permite una prueba de seguimiento inmediata con +2 para profundizar en esa misma evidencia",
+        "pruebaSeguimiento": "prueba de característica y habilidad pertinentes a la pista, determinadas por el DM",
+        "bonificadorSeguimiento": 2,
+        "decisionDM": "el DM determina qué inferencia puede sostenerse con las señales físicas disponibles y qué prueba resulta pertinente",
         "limites": [
-          "no identifica el arma, toxina o enfermedad exactos",
-          "no identifica al responsable ni la hora exacta de muerte",
-          "no detecta ni explica por sí sola causas mágicas",
-          "no se repite en el mismo cadáver sin nueva evidencia"
+          "no identifica automáticamente el arma, veneno, enfermedad o responsable exactos",
+          "no determina la hora exacta de muerte",
+          "no revela ni explica causas mágicas sin evidencia adicional",
+          "no se repite sobre el mismo cadáver salvo que aparezca nueva evidencia relevante"
         ]
       },
-      "descripcion": "<p>Has estudiado cómo interpretar las señales físicas que deja una lesión o una muerte. Si dedicas 10 minutos a examinar un cadáver o restos suficientemente conservados, puedes realizar una prueba de Sabiduría (Medicina) CD 15.</p><p>Con un éxito, el DM te comunica una pista física relevante y una categoría amplia compatible con ella, como traumatismo, enfermedad, intoxicación, asfixia o exposición ambiental. Además, tienes ventaja en la siguiente prueba de Medicina o Inteligencia (Investigación) que realices para analizar esa misma pista durante la hora siguiente.</p><p>Solo puedes examinar una vez cada cadáver. Un cuerpo alterado, incompleto o deteriorado puede elevar la CD o impedir obtener información útil. La dote no identifica por sí sola el arma, veneno, enfermedad o responsable exactos; tampoco determina la hora exacta de muerte ni revela o explica causas mágicas sin evidencia adicional.</p>",
+      "descripcion": "<p>Has estudiado cómo interpretar las señales físicas que deja una lesión o una muerte. Si dedicas 5 minutos a examinar un cadáver o restos suficientemente conservados, puedes realizar una prueba de Sabiduría (Medicina) CD 15. Solo puedes hacer este examen una vez por cadáver.</p><p>Con un éxito, el DM te comunica una pista física relevante y una categoría amplia compatible con ella, como traumatismo, enfermedad, intoxicación, asfixia o exposición ambiental. Inmediatamente después, puedes realizar una prueba de seguimiento para profundizar en esa misma evidencia, con un bonificador de +2. El DM determina qué característica y habilidad son pertinentes —por ejemplo, Inteligencia (Investigación) para analizar el patrón de una herida o Sabiduría (Medicina) para estudiar sus efectos— y qué conclusión puede sostenerse con las señales disponibles.</p><p>La prueba de seguimiento no revela automáticamente el arma, veneno, enfermedad o responsable exactos; tampoco determina la hora exacta de muerte ni revela o explica causas mágicas sin evidencia adicional. Un cuerpo alterado, incompleto o deteriorado puede elevar la CD o impedir obtener información útil.</p>",
       "img": "icons/svg/item-bag.svg",
       "item": {
         "_id": "e03x000000000071",
@@ -4332,7 +4335,7 @@
         "img": "icons/svg/item-bag.svg",
         "system": {
           "description": {
-            "value": "<p>Has estudiado cómo interpretar las señales físicas que deja una lesión o una muerte. Si dedicas 10 minutos a examinar un cadáver o restos suficientemente conservados, puedes realizar una prueba de Sabiduría (Medicina) CD 15.</p><p>Con un éxito, el DM te comunica una pista física relevante y una categoría amplia compatible con ella, como traumatismo, enfermedad, intoxicación, asfixia o exposición ambiental. Además, tienes ventaja en la siguiente prueba de Medicina o Inteligencia (Investigación) que realices para analizar esa misma pista durante la hora siguiente.</p><p>Solo puedes examinar una vez cada cadáver. Un cuerpo alterado, incompleto o deteriorado puede elevar la CD o impedir obtener información útil. La dote no identifica por sí sola el arma, veneno, enfermedad o responsable exactos; tampoco determina la hora exacta de muerte ni revela o explica causas mágicas sin evidencia adicional.</p>"
+            "value": "<p>Has estudiado cómo interpretar las señales físicas que deja una lesión o una muerte. Si dedicas 5 minutos a examinar un cadáver o restos suficientemente conservados, puedes realizar una prueba de Sabiduría (Medicina) CD 15. Solo puedes hacer este examen una vez por cadáver.</p><p>Con un éxito, el DM te comunica una pista física relevante y una categoría amplia compatible con ella, como traumatismo, enfermedad, intoxicación, asfixia o exposición ambiental. Inmediatamente después, puedes realizar una prueba de seguimiento para profundizar en esa misma evidencia, con un bonificador de +2. El DM determina qué característica y habilidad son pertinentes —por ejemplo, Inteligencia (Investigación) para analizar el patrón de una herida o Sabiduría (Medicina) para estudiar sus efectos— y qué conclusión puede sostenerse con las señales disponibles.</p><p>La prueba de seguimiento no revela automáticamente el arma, veneno, enfermedad o responsable exactos; tampoco determina la hora exacta de muerte ni revela o explica causas mágicas sin evidencia adicional. Un cuerpo alterado, incompleto o deteriorado puede elevar la CD o impedir obtener información útil.</p>"
           },
           "requirements": "Sabiduría 13 y competencia en Medicina.",
           "type": {
