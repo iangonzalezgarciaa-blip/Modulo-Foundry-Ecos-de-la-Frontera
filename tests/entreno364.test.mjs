@@ -157,7 +157,7 @@ test('3.92 · los requisitos oculares, afinidad y técnicas previas revalidan do
   const H=await import('./helpers/foundry.mjs');
   const V=await import('../scripts/verbe.js');
   H.resetEnvironment();V.usarDatos(D,'activo');
-  const a=new H.MockActor(20,{dotes:['parpado-firme','infusion-rapida','sustitucion-lejana','sustitucion-amplia'],
+  const a=new H.MockActor(20,{dotes:['parpado-firme','infusion-rapida','sustitucion-refleja','sustitucion-amplia','sustitucion-lejana','sustitucion-trampa'],
     afinidad:{fuego:1},miradas:{},nats:['fuego']});
   assert.equal(V.estiloActivo(a,'parpado-firme'),false,'Párpado firme pide una Mirada despierta');
   assert.equal(V.estiloActivo(a,'infusion-rapida'),false,'Infusión rápida pide afinidad Entrenada');
