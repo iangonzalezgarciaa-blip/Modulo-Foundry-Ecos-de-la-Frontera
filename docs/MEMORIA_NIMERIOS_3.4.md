@@ -370,6 +370,238 @@ Clasificación de campaña: menor. Entrada del panteón de la campaña.
 
 Para el DM: Dios menor joven de las Luces: dinteles, cerraduras y refugios; aprendiz de Varro elevado por guardianes de puentes.
 
+## Syrgath · Panteón
+
+Estado: referencia.
+
+Clasificación de campaña: menor. Entrada del panteón de la campaña.
+
+Para el DM: Señor del Vapor de la Forja. vapor, presión, agua templada y metal trabajado. Dios menor nacido del encuentro entre la forja de Ignis y las aguas de Thalos.
+
+## Ilyndra · Panteón
+
+Estado: referencia.
+
+Clasificación de campaña: menor. Entrada del panteón de la campaña.
+
+Para el DM: La Faceta que Recuerda. cristal, reflejo, memoria material y refugios facetados. Diosa menor surgida del sueño de Ikkra; el cristal es una rama de ese sueño.
+
+## Nharvek · Panteón
+
+Estado: referencia.
+
+Clasificación de campaña: menor. Entrada del panteón de la campaña.
+
+Para el DM: El Guardián del Umbral Oscuro. absorción limitada, sombra, energía retenida y devolución. Dios menor de la corte nocturna; su vínculo no transforma una implantación de Chimera en herencia familiar.
+
+## Vorgal · Panteón
+
+Estado: referencia.
+
+Clasificación de campaña: menor. Entrada del panteón de la campaña.
+
+Para el DM: El Martillo de la Chispa. detonación, presión, percusión y ruptura controlada. Dios menor de la forja de Ignis; no representa la arcilla explosiva ni una composición elemental no confirmada.
+
+## Sahum · Panteón
+
+Estado: referencia.
+
+Clasificación de campaña: menor. Entrada del panteón de la campaña.
+
+Para el DM: El Aliento que Permanece. humo, hogar, tránsito por rendijas y señales. Dios menor nacido del humo de los hogares de Cendra; conserva límites físicos.
+
+## Eirvann · Panteón
+
+Estado: referencia.
+
+Clasificación de campaña: menor. Entrada del panteón de la campaña.
+
+Para el DM: El Canto Bajo la Escarcha. hielo, espejos, agujas y promesas conservadas. Dios menor de los juramentos fríos; conserva un eco de Nerys sin resucitar a la Primordial cosechada.
+
+## Averion · Panteón
+
+Estado: referencia.
+
+Clasificación de campaña: menor. Entrada del panteón de la campaña.
+
+Para el DM: El Ojo de la Fisura Serena. anomalías, trayectorias espaciales y rastros de paso. Dios menor nacido de un fragmento de Orun; el alcance del Jōgan conserva sus incertidumbres documentadas.
+
+## Mordhiel · Panteón
+
+Estado: referencia.
+
+Clasificación de campaña: menor. Entrada del panteón de la campaña.
+
+Para el DM: El Sueño de la Forma Inconclusa. mutación, energía natural y adaptación corporal. Dios menor de un sueño de Ahn-Kree; su herencia conserva inestabilidad y coste.
+
+## Rhovan · Panteón
+
+Estado: referencia.
+
+Clasificación de campaña: menor. Entrada del panteón de la campaña.
+
+Para el DM: El Testigo de la Sangre Rubí. sangre expuesta, juramentos, precio y vínculos vitales. Dios menor vinculado a la Balanza; el ojo no controla la sangre intacta de cualquier criatura.
+
+## Kavren · Panteón
+
+Estado: referencia.
+
+Clasificación de campaña: menor. Entrada del panteón de la campaña.
+
+Para el DM: El Custodio de lo Pequeño. pliegues, almacenamiento, cerraduras y espacios contenidos. Dios menor del umbral; no convierte seres vivos en objetos almacenables.
+
+## Ossyra · Panteón
+
+Estado: referencia.
+
+Clasificación de campaña: menor. Entrada del panteón de la campaña.
+
+Para el DM: La Escena que Respira. sueño, ilusión, memoria sensorial y escenario. Diosa menor del sueño de Nocta; una ilusión no sustituye la realidad ni la voluntad del testigo.
+
+## Caldris · Panteón
+
+Estado: referencia.
+
+Clasificación de campaña: menor. Entrada del panteón de la campaña.
+
+Para el DM: El Señor de la Piedra Fundida. lava, roca caliente, corrosión y transformación del terreno. Dios menor de la forja profunda; no es el Fuego Ordenador ni sustituye a Thalos.
+
+## Ferrakar · Panteón
+
+Estado: referencia.
+
+Clasificación de campaña: menor. Entrada del panteón de la campaña.
+
+Para el DM: El Imán de los Puentes. metal, atracción, equilibrio de cargas y construcción. Dios menor del oficio de Varro; la composición elemental del Jiton sigue sin confirmarse.
+
+## Murdath · Panteón
+
+Estado: referencia.
+
+Clasificación de campaña: menor. Entrada del panteón de la campaña.
+
+Para el DM: El Barro que Recibe la Semilla. lodo, suelo húmedo, raíces y cimientos. Dios menor del suelo vivo de Maethra; su barro depende del terreno y no crea materia sin límite.
+
+## Ryel · Panteón
+
+Estado: referencia.
+
+Clasificación de campaña: menor. Entrada del panteón de la campaña.
+
+Para el DM: El Ojo de la Brasa Oculta. percepción vital, firmas, penumbra y luz escondida. Dios menor nacido de una faceta del sueño de Ikkra; no comparte automáticamente el Ojo de vidrio de Odonata.
+
+## Mirenne · Panteón
+
+Estado: referencia.
+
+Clasificación de campaña: menor. Entrada del panteón de la campaña.
+
+Para el DM: La Testigo del Reflejo Prestado. reflejo corporal, registro, imitación y memoria ajena. Diosa menor de la escritura de Aster; recordar a otro no concede su identidad ni sus poderes.
+
+## Eshkar · Panteón
+
+Estado: referencia.
+
+Clasificación de campaña: menor. Entrada del panteón de la campaña.
+
+Para el DM: El Cartógrafo de las Seis Sendas. atracción, repulsión, vida, muerte y rutas entre fuerzas. Dios menor de los fragmentos de Orun; no es el Primordial entero ni concede todas sus respuestas.
+
+## Aruval · Panteón
+
+Estado: referencia.
+
+Clasificación de campaña: menor. Entrada del panteón de la campaña.
+
+Para el DM: El Costurero del Último Aliento. cuerpo, alma, entrega vital y retorno ritual. Dios menor de la Aguja; la Reencarnación del Dragón conserva su precio y no es curación gratuita.
+
+## Tessara · Panteón
+
+Estado: referencia.
+
+Clasificación de campaña: menor. Entrada del panteón de la campaña.
+
+Para el DM: La Señora de la Carne Enlazada. gemelos, unión corporal, rescate y límites compartidos. Diosa menor nacida del nudo de Seyra; la unión no crea vidas ni turnos adicionales.
+
+## Solaeth · Panteón
+
+Estado: referencia.
+
+Clasificación de campaña: menor. Entrada del panteón de la campaña.
+
+Para el DM: El Alba que Roba la Humedad. calor seco, evaporación, desgaste y luz severa. Dios menor descendiente de Vhaeros; su calor no es el fuego ordenador de Ignis.
+
+## Luneth · Panteón
+
+Estado: referencia.
+
+Clasificación de campaña: menor. Entrada del panteón de la campaña.
+
+Para el DM: La Observadora de los Instantes Lejanos. observación distante, testimonio, tiempo recordado y vigilancia. Diosa menor de la escritura de Aster; mirar un hecho no permite cambiarlo.
+
+## Ossar · Panteón
+
+Estado: referencia.
+
+Clasificación de campaña: menor. Entrada del panteón de la campaña.
+
+Para el DM: El Artesano del Hueso Vivo. hueso, estructura, soporte y cuerpo como herramienta. Dios menor del oficio de Varro; la afinidad ósea no concede automáticamente todo su legado.
+
+## Valdren · Panteón
+
+Estado: referencia.
+
+Clasificación de campaña: menor. Entrada del panteón de la campaña.
+
+Para el DM: El Forjador de la Piel de Acero. acero, endurecimiento, armadura y forma persistente. Dios menor del taller de Varro; la obtención por Chimera sigue siendo implantación, no clan hereditario.
+
+## Raikhar · Panteón
+
+Estado: referencia.
+
+Clasificación de campaña: menor. Entrada del panteón de la campaña.
+
+Para el DM: El Señor de la Tormenta Clara. tormenta, agua luminosa, rayo y trayectorias curvas. Dios menor de la última voz de Ashka; su tormenta no resucita a la Primordial cosechada.
+
+## Aeral · Panteón
+
+Estado: referencia.
+
+Clasificación de campaña: menor. Entrada del panteón de la campaña.
+
+Para el DM: El Paso que Llega Primero. velocidad, impulso, trayecto y decisión. Dios menor de la última voz de Ashka; Swift Release no es Prisma del polvo.
+
+## Tharvion · Panteón
+
+Estado: referencia.
+
+Clasificación de campaña: menor. Entrada del panteón de la campaña.
+
+Para el DM: El Corazón del Vórtice Errante. tifón, remolino, viento circular y desplazamiento. Dios menor de la tormenta de Ashka; la composición elemental de esta herencia sigue sin confirmarse.
+
+## Druvahn · Panteón
+
+Estado: referencia.
+
+Clasificación de campaña: menor. Entrada del panteón de la campaña.
+
+Para el DM: El Guardián del Primer Leño. madera viva, construcción, refugio y crecimiento dirigido. Dios menor patrono de la tradición Mokuton. El clan Senju sigue siendo mortal y no desciende de Maethra ni de Druvahn.
+
+## Voxen · Panteón
+
+Estado: referencia.
+
+Clasificación de campaña: menor. Entrada del panteón de la campaña.
+
+Para el DM: El Enlace de las Voces Distantes. comunicación mental, coordinación y memoria compartida. Dios menor de la última voz de Ashka; comunicar no significa leer ni controlar la mente.
+
+## Aethrion · Panteón
+
+Estado: referencia.
+
+Clasificación de campaña: menor. Entrada del panteón de la campaña.
+
+Para el DM: Dios menor de una tradición Tōta; no es una sangre, una nueva Kekkei Genkai ni Swift Release.
+
 ## Rayo negro · Tradiciones
 
 Estado: propuesta.
