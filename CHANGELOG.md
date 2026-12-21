@@ -1,3 +1,6 @@
+## 3.92.116 — 2026-12-21
+
+- Actualización automática de Ecos desde main (0df64ac): feat(lore): publicar revisión actualizada del panteón en diario DM. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.115 — 2026-12-20
 
 - Actualización automática de Ecos desde main (50103fa): feat(dotes): completar etapa 47 de Ojo del embustero. Consulta los commits incluidos para el detalle de los cambios.
