@@ -44,7 +44,7 @@ test('28 linajes independientes reciben una deidad propia sin alterar los seis P
   const senju = D.linajes.find(x => x.id === 'senju');
   assert.equal(senju.deidad, 'druvahn');
   assert.equal(senju.vinculoDivino.tipo, 'patronazgo mortal');
-  assert.match(senju.loreDivino, /sigue siendo una herencia mortal/i);
+  assert.match(senju.loreDivino, /herencia mortal de Agua y Tierra/i);
 
   for (const id of ['kg-meiton','kg-koton','kg-swift']) {
     assert.equal(D.linajes.find(x => x.id === id).obtencionKekkei.tipo, 'implante-quimera');
