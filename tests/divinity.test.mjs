@@ -53,15 +53,23 @@ test('una herencia retirada bloquea una técnica antigua ya aprendida',()=>{
   const a=new MockActor(20,{linaje:'ignis',fuerza:'plena',rangos:{sangre:5}}),it=new MockItem(V.datosItem(a,t('sangre-eco')),a);a.items.push(it);
   assert.equal(V.alConsumir({item:it,actor:a},{},{},{}),false);
 });
-test('el diario del panteón es privado, idempotente y conserva texto editado por el DM',async()=>{
+test('el panteón añade una revisión nueva sin sobrescribir la página antigua del DM',async()=>{
   game.journal=collection();let creados=0;
-  globalThis.JournalEntry={create:async data=>{
-    creados++;const j={...data,pages:collection(),getFlag(m,k){return this.flags[m][k];},async update(d){Object.assign(this,d);},async createEmbeddedDocuments(type,docs){return docs.map(d=>{const p={...d,getFlag(m,k){return this.flags[m][k];},async update(u){Object.assign(this,u);}};this.pages.push(p);return p;});}};
-    game.journal.push(j);return j;
-  }};
-  const a=await asegurarNotaPanteon(D);assert.equal(creados,1);assert.equal(a.diario.ownership.default,0);
-  a.pagina.text.content='Mi versión del panteón';a.pagina.ownership.player=3;a.diario.ownership.player=3;
-  const b=await asegurarNotaPanteon(D);assert.equal(creados,1);assert.equal(b.diario.pages.length,1);assert.equal(b.pagina.text.content,'Mi versión del panteón');
+  const antigua={name:'Revisión histórica 3.2',type:'text',ownership:{default:0},text:{content:'Canon histórico del DM'},flags:{'ecos-frontera':{panteonRevision:2}},
+    getFlag(m,k){return this.flags[m][k];},async update(d){Object.assign(this,d);}};
+  const diario={name:'Ecos · Panteón y sangre divina (solo DM)',ownership:{default:0},flags:{'ecos-frontera':{panteonDM:1}},pages:collection([antigua]),
+    getFlag(m,k){return this.flags[m][k];},async update(d){Object.assign(this,d);},
+    async createEmbeddedDocuments(type,docs){assert.equal(type,'JournalEntryPage');return docs.map(d=>{const p={...d,getFlag(m,k){return this.flags[m][k];},async update(u){Object.assign(this,u);}};this.pages.push(p);return p;});}};
+  game.journal.push(diario);
+  globalThis.JournalEntry={create:async()=>{creados++;throw new Error('No debe crear un segundo diario');}};
+  const a=await asegurarNotaPanteon(D);
+  assert.equal(creados,0);assert.equal(a.diario.ownership.default,0);
+  assert.equal(a.diario.pages.length,2);assert.equal(antigua.text.content,'Canon histórico del DM');
+  assert.equal(a.pagina.getFlag('ecos-frontera','panteonRevision'),3);
+  assert.match(a.pagina.text.content,/Syrgath/);assert.match(a.pagina.text.content,/Aethrion/);
+  a.pagina.text.content='Mi versión nueva del panteón';a.pagina.ownership.player=3;a.diario.ownership.player=3;
+  const b=await asegurarNotaPanteon(D);
+  assert.equal(creados,0);assert.equal(b.diario.pages.length,2);assert.equal(b.pagina.text.content,'Mi versión nueva del panteón');
   assert.equal(b.diario.ownership.player,0);assert.equal(b.pagina.ownership.player,0);
   game.user=game.users.get('player');assert.equal(await asegurarNotaPanteon(D),null);
 });
