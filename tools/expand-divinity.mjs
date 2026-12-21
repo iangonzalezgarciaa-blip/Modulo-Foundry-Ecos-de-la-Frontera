@@ -4,6 +4,7 @@ import {construirShinobi} from './build-shinobi.mjs';
 import {panteon,linajesNuevos,tecnicasDivinas} from './divinity-catalog.mjs';
 import {NIVEL_GRADO,etapaGrado} from '../scripts/verbe-progression.js';
 import {notaPanteonHTML} from '../scripts/verbe-divinity.js';
+import {aplicarDeidadesKekkei} from '../scripts/linajes-divinos-kekkei.js';
 const D=readCatalog(); D.panteon=panteon;
 for(const l of linajesNuevos){
   const dios=panteon.find(d=>d.id===l.id), {texto,forma,...datos}=l;
@@ -27,6 +28,7 @@ for(const s of tecnicasDivinas){
 }
 // Las herencias originales también se verifican al usar, aunque la ficha sea antigua.
 for(const t of D.tecnicas){const l=D.linajes.find(l=>l.req===t.req&&l.req);if(l){const m=t.item.flags['ecos-frontera'].verbe;m.acceso={...m.acceso,herencia:l.req};}}
+const informeDeidadesKekkei=aplicarDeidadesKekkei(D);
 D.divinidad={version:1,nuevas:tecnicasDivinas.length,primeros:panteon.filter(d=>d.jerarquia==='primordial').map(d=>d.id)};
 const errores=validateCatalog(D);if(errores.length)throw Error(errores.join('\n'));writeCatalog(D);
 const obtencionURL=new URL('../docs/DOTES_Y_OBTENCION.json',import.meta.url),obtencion=JSON.parse(fs.readFileSync(obtencionURL));obtencion.tecnicas=D.tecnicas.length;fs.writeFileSync(obtencionURL,JSON.stringify(obtencion,null,2)+'\n');

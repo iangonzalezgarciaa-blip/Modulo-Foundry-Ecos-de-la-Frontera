@@ -33,6 +33,7 @@ import { botonDeshacer } from "./deshacer.js";
 import { clonDe, limitesClones, repartoClones, progresionClon, valorRecursoCompartido, usosCompartidos, creditoEntrenamiento, usarBancoClones, HORAS_DIA_ENTRENO, estadoAccionesCompartidasClon, puedeUsarAccionCompartidaClon, consumirAccionCompartidaClon } from "./verbe-clones.js";
 import { iconoTecnica, iconoDote, esGenerico } from "./verbe-iconos.js";
 import { ventanaLinaje, linajeDeEleccion, pasosOjo, rotuloLinaje, descripcionBreveLinaje, opcionLinajeTexto } from "./linaje-diario.js";
+import { aplicarDeidadesKekkei, asegurarDiarioKekkei } from "./linajes-divinos-kekkei.js";
 import { linajePortador, LINAJE_ALA } from "./sangre-sosten.js";
 import { ESTADO_MANO_ROTA, ESTADO_IMPETU, consecuenciasDelChoque } from "./choque-consecuencias.js";
 import { ESTADOS_RUPTURA, DEFENSAS, defensaDe, ponerDefensa, bonoDefensa, defensaSugerida, configurarProveedorDotesActivas } from "./ruptura.js";
@@ -7154,6 +7155,13 @@ Hooks.once("ready", async () => {
   try {
     D = await cargarDatos();
     if (!D) return console.warn(`${MOD} | capa V: no encuentro sus datos`);
+    // Los vínculos divinos Kekkei se aplican en memoria a todas las hojas.
+    aplicarDeidadesKekkei(D);
+    // Los diarios nuevos son privados y solo los crea el GM; la operación es idempotente.
+    if (soyGM()) {
+      const diarioKekkei = await asegurarDiarioKekkei(D);
+      if (diarioKekkei && diarioKekkei.creadas) console.info(MOD + " | Mundo 11: " + diarioKekkei.creadas + " páginas divinas Kekkei añadidas.");
+    }
     asegurarHerenciaSenju(D);
     aplicarNombresMundo(D, nombresDelMundo());
     prepararDatos327(D);

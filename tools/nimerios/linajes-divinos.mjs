@@ -5,6 +5,7 @@
  * cada herencia en descendencia literal ni conceder legados por compartir técnicas.
  */
 import { readCatalog, writeCatalog, validateCatalog } from "../catalog.mjs";
+import { aplicarDeidadesKekkei } from "../../scripts/linajes-divinos-kekkei.js";
 
 const DIOSES = {
   maethra: { nombre:"Maethra", jerarquia:"primordial", primigenio:"maethra", canon:"La mayor de los Primeros; vida, bosques, bestias, sueños y caminos. Duerme bajo la Fisura." },
@@ -263,9 +264,11 @@ export function aplicarLinajesDivinos(D) {
     dioses: Object.entries(DIOSES).map(([id, d]) => ({ id, nombre: d.nombre, jerarquia: d.jerarquia, primigenio: d.primigenio, canon: d.canon }))
   };
 
+  const deidadesKekkei = aplicarDeidadesKekkei(D);
+
   const fallos = validateCatalog(D);
   if (fallos.length) throw new Error(fallos.join("\n"));
-  return { linajes: Object.keys(LINAJES).length, beneficios: (D.dotes ?? []).filter(d => d.vinculoDivino).length };
+  return { linajes: Object.keys(LINAJES).length, beneficios: (D.dotes ?? []).filter(d => d.vinculoDivino).length, deidadesKekkei: deidadesKekkei.deidades, linajesKekkei: deidadesKekkei.linajes };
 }
 
 if (import.meta.url === "file://" + process.argv[1]) {
