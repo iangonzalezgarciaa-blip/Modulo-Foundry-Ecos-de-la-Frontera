@@ -7,18 +7,18 @@ const categories = ["oficio", "fuera", "combate"];
 const slots = [2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15, 17, 18, 20];
 const classes = ["barbarian", "bard", "cleric", "druid", "fighter", "monk", "paladin", "ranger", "rogue", "sorcerer", "warlock", "wizard", "artificer"];
 
-test("el catálogo reúne 162 mega-dones, sin sustituir el inventario histórico", () => {
-  assert.equal(catalog.megaDones.length, 162);
-  assert.equal(catalog.totalSolitarios, 120);
+test("el catálogo reúne 164 mega-dones, sin sustituir el inventario histórico", () => {
+  assert.equal(catalog.megaDones.length, 164);
+  assert.equal(catalog.totalSolitarios, 122);
   assert.equal(catalog.totalEncadenados, 42);
 });
 
 test("cada nivel tiene opciones independientes de las tres clasificaciones", () => {
   for (let level = 1; level <= 20; level++) {
     const rows = catalog.megaDones.filter(d => d.nivel === level && d.tipo === "solitaria");
-    assert.equal(rows.length, 6, `nivel ${level}`);
+    assert.equal(rows.length, level === 1 ? 8 : 6, `nivel ${level}`);
     for (const category of categories) {
-      assert.equal(rows.filter(d => d.categoria === category).length, 2, `nivel ${level} · ${category}`);
+      assert.equal(rows.filter(d => d.categoria === category).length, level === 1 && category === "combate" ? 4 : 2, `nivel ${level} · ${category}`);
     }
   }
 });
@@ -52,6 +52,19 @@ test("los oficios inventados y derivados son válidos, con coste y límites acor
   assert.match(catalog.reglaOficios, /coste/i);
   assert.match(catalog.reglaOficios, /límites/i);
   assert.ok(catalog.megaDones.some(d => d.categoria === "oficio" && /autómatas|umbral|golems/i.test(d.nombre)));
+});
+
+test("los dos mega-dones de preservación conservan las cuatro elecciones previas con reglas D&D originales", () => {
+  const claudia = catalog.megaDones.find(d => d.id === "coloso-polimata");
+  const odonata = catalog.megaDones.find(d => d.id === "guardiana-del-brezal");
+  assert.ok(claudia && odonata);
+  assert.equal(claudia.nivel, 1);
+  assert.equal(odonata.nivel, 1);
+  assert.ok(claudia.aliases.includes("presa-de-coloso"));
+  assert.ok(claudia.aliases.includes("aptitud-polivalente"));
+  assert.ok(odonata.aliases.includes("desvio-instintivo"));
+  assert.ok(odonata.aliases.includes("herbolaria-de-campana"));
+  assert.doesNotMatch(claudia.descripcion + odonata.descripcion, /PF2e|Pathfinder|Paizo/i);
 });
 
 test("cada mega-don tiene nombre, nivel, clasificación y una regla escrita", () => {
