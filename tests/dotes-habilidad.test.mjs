@@ -402,8 +402,11 @@ test("Coloso Polímata conserva la maniobra de tamaño y la aptitud versátil en
   const actorBase = actor({ ath: 1 });
   actorBase.items.push(mega("coloso-polimata"));
   assert.equal(limiteCategoriasTamanoManiobra(actorBase), 2);
+  assert.equal(puedeManiobrarPorTamano(actorBase, { system: { traits: { size: "huge" } } }, "grapple"), true);
+  assert.equal(puedeManiobrarPorTamano(actorBase, { system: { traits: { size: "grg" } } }, "shove"), false);
   actorBase.system.skills.ath.value = 2;
   assert.equal(limiteCategoriasTamanoManiobra(actorBase), 3);
+  assert.equal(puedeManiobrarPorTamano(actorBase, { system: { traits: { size: "grg" } } }, "grapple"), true);
   assert.equal(tieneDoteOriginal(actorBase, "presa-de-coloso"), true);
   assert.equal(tieneDoteOriginal(actorBase, "aptitud-polivalente"), true);
 });
