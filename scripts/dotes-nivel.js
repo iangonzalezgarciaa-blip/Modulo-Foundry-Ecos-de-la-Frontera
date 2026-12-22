@@ -10,6 +10,43 @@ import { PACKS } from "./pf2e-dotes.js";
 import { restaurarMegaDonHeredado } from "./migracion-mega-dones.js";
 import { esPackCandidatoDotes, metadataFeatNativo, claveDedupeFeat } from "./dotes-catalogo.js";
 
+const TOOL_DISPLAY = Object.freeze({
+  alchemist: "suministros de alquimista", brewer: "suministros de cervecero",
+  calligrapher: "suministros de calígrafo", carpenter: "herramientas de carpintero",
+  cartographer: "herramientas de cartógrafo", cobbler: "herramientas de zapatero",
+  cook: "utensilios de cocinero", glassblower: "herramientas de soplador de vidrio",
+  jeweler: "herramientas de joyero", leatherworker: "herramientas de peletero",
+  mason: "herramientas de albañil", painter: "suministros de pintor",
+  potter: "herramientas de alfarero", smith: "herramientas de herrero",
+  tinker: "herramientas de hojalatero", weaver: "herramientas de tejedor",
+  woodcarver: "herramientas de tallador de madera"
+});
+function idEfectoOficio(value) {
+  let hash = 2166136261;
+  for (const char of String(value)) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619);
+  return (hash >>> 0).toString(16).padStart(8, "0").repeat(2).slice(0, 16);
+}
+
+/** Efectos D&D transferibles para competencia o Pericia con herramientas de artesano. */
+export function efectosHerramientasOficio(d = {}) {
+  const tools = [...new Set([...(d.herramientas ?? []), ...(d.herramientasPericia ?? [])])];
+  const expertise = new Set(d.herramientasPericia ?? []);
+  return tools.filter(tool => TOOL_DISPLAY[tool]).map(tool => ({
+    _id: idEfectoOficio(String(d.id ?? "oficio") + "-herramienta-" + tool),
+    name: (expertise.has(tool) ? "Pericia: " : "Competencia: ") + TOOL_DISPLAY[tool],
+    img: "icons/tools/smithing/hammer-anvil.webp",
+    disabled: false,
+    transfer: true,
+    changes: [{
+      key: "system.tools." + tool + ".value",
+      mode: 4,
+      value: expertise.has(tool) ? "2" : "1",
+      priority: 20
+    }]
+  }));
+}
+
+
 const MOD = "ecos-frontera";
 export const PESTANA = "ecosDotes";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -572,6 +609,8 @@ function metadataMegaDon(d = {}, nombres = new Map()) {
   return {
     id: d.id, nombre: d.nombre, categoria: d.categoria, nivel: d.nivel,
     familia: d.familia ?? "", oficio: d.oficio ?? "",
+    herramientas: [...(d.herramientas ?? [])], herramientasPericia: [...(d.herramientasPericia ?? [])],
+    herramientasElegibles: [...(d.herramientasElegibles ?? [])],
     tipoMegaDon: d.tipo ?? "solitaria", megaDon: true,
     clase: [...(d.clase ?? [])], req: d.req ?? { pericias: [], car: {}, otros: [] },
     prerrequisitosDotes,
@@ -614,20 +653,23 @@ async function indiceMegaDones() {
       d.clase?.length ? `<p><strong>Especialidad de clase:</strong> ${esc(d.clase.map(id => CLASE_ES[id] ?? id).join(" o "))}.</p>` : "",
       `<p><em>${d.tipo === "encadenada" ? "Camino encadenado: ocupa un hueco y exige haber elegido el eslabón anterior." : "Mega-don solitario: puedes elegirlo sin invertir elecciones anteriores."}</em></p>`
     ].filter(Boolean).join("");
-    const efectos = d.id === "coloso-polimata" ? [{
-      _id: "colosoPalanca001",
-      name: "Palanca poderosa",
-      img: "icons/svg/up.svg",
-      origin: null,
-      disabled: false,
-      transfer: true,
-      changes: [{
-        key: "system.attributes.encumbrance.multipliers.overall",
-        mode: 1,
-        value: "2",
-        priority: 20
-      }]
-    }] : [];
+    const efectos = [
+      ...efectosHerramientasOficio(d),
+      ...(d.id === "coloso-polimata" ? [{
+        _id: "colosoPalanca001",
+        name: "Palanca poderosa",
+        img: "icons/svg/up.svg",
+        origin: null,
+        disabled: false,
+        transfer: true,
+        changes: [{
+          key: "system.attributes.encumbrance.multipliers.overall",
+          mode: 1,
+          value: "2",
+          priority: 20
+        }]
+      }] : [])
+    ];
     const item = {
       _id: uid(d.id), name: d.nombre, type: "feat",
       img: d.categoria === "oficio" ? "icons/svg/item-bag.svg" : d.categoria === "fuera" ? "icons/svg/book.svg" : "icons/svg/sword.svg",
@@ -640,7 +682,7 @@ async function indiceMegaDones() {
       },
       flags: { [MOD]: {
         doteOriginal: { id: d.id, aliases: [...(d.aliases ?? [])], version: 1 },
-        megaDon: { id: d.id, categoria: d.categoria, nivel: d.nivel, tipo: d.tipo, familia: d.familia ?? "", oficio: d.oficio ?? "" }
+        megaDon: { id: d.id, categoria: d.categoria, nivel: d.nivel, tipo: d.tipo, familia: d.familia ?? "", oficio: d.oficio ?? "", herramientas: [...(d.herramientas ?? [])], herramientasPericia: [...(d.herramientasPericia ?? [])] }
       } }
     };
     return { _id: item._id, name: d.nombre, img: item.img, req: requisitos, descripcion: item.system.description.value, item, f, origen: "ecos" };
@@ -913,6 +955,20 @@ export async function tomarDote(actor, hueco, entrada, { tipo = "dotes" } = {}) 
     }
   }
   const data = origen === "ecos" ? foundry.utils.deepClone(doc) : game.items.fromCompendium(doc, { clearFolder: true });
+  if (entrada?.f?.herramientasElegibles?.length) {
+    const opciones = entrada.f.herramientasElegibles.filter(tool => TOOL_DISPLAY[tool]);
+    const opcionesHTML = opciones.map(tool => '<option value="' + esc(tool) + '">' + esc(TOOL_DISPLAY[tool]) + '</option>').join("");
+    const eleccion = await foundry.applications.api.DialogV2.input({
+      window: { title: "Especialidad del Oficio" },
+      content: '<p>Elige las herramientas de tu oficio. Foundry registrará la competencia en tu ficha.</p><label>Herramientas <select name="herramienta">' + opcionesHTML + '</select></label>',
+      ok: { label: "Registrar especialidad" },
+      rejectClose: false
+    });
+    if (!eleccion?.herramienta || !opciones.includes(eleccion.herramienta)) return null;
+    data.effects = [...(data.effects ?? []), ...efectosHerramientasOficio({ id: entrada.f.id, herramientas: [eleccion.herramienta] })];
+    foundry.utils.setProperty(data, "flags." + MOD + ".megaDon.herramientas", [eleccion.herramienta]);
+    foundry.utils.setProperty(data, "flags." + MOD + ".megaDon.herramientasElegidas", [eleccion.herramienta]);
+  }
   foundry.utils.setProperty(data, `flags.${MOD}.huecoDote`, hueco?.clave ?? null);
   if (origen === "ecos") {
     foundry.utils.setProperty(data, `flags.${MOD}.doteOriginal.elegidaPor`, game.user.id);
