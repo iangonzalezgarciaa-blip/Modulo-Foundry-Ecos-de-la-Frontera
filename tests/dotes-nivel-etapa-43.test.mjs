@@ -32,9 +32,9 @@ test("el +1 solo se aplica si también tiene competencia en Interpretación", ()
   assert.match(feat.descripcion, /no se aplica a discursos, música, actuación dramática/i);
 });
 
-test("Acrobatic Performer queda cubierto sin ocultar fuentes vecinas", () => {
+test("Acrobatic Performer y Bon Mot quedan cubiertos sin ocultar fuentes vecinas", () => {
   assert.equal(esFeatPF2eYaConvertido({_id:"f0faBEUPtspdutKx",name:"Acrobatic Performer"}), true);
   assert.equal(esFeatPF2eYaConvertido({_id:"0N8TtGSk5enoLBZ8",name:"Eye for Numbers"}), false);
   assert.equal(esFeatPF2eYaConvertido({_id:"xqAdXRd2gSQcqp5E",name:"Impressive Performance"}), false);
-  assert.equal(esFeatPF2eYaConvertido({_id:"0GF2j54roPFIDmXf",name:"Bon Mot"}), false);
+  assert.equal(esFeatPF2eYaConvertido({_id:"0GF2j54roPFIDmXf",name:"Bon Mot"}), true);
 });
