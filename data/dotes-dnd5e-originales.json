@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 51,
+  "version": 52,
   "sistema": "dnd5e",
   "titulo": "Dotes menores y caminos de especialización",
-  "etapa": 51,
+  "etapa": 52,
   "politica": "Cada dote menor define una especialidad reconocible. Las dotes universales, de clase y de anatomía conservan requisitos verificables; las cadenas son breves, los efectos tienen límites de uso y cada camino ofrece aplicación en combate y fuera de él. Las opciones anatómicas solo se ofrecen cuando la especie posee el rasgo físico exigido.",
   "dotes": [
     {
@@ -10317,6 +10317,175 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "calibracion-de-campo",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "baluarte-inamovible",
+      "nombre": "Baluarte inamovible",
+      "categoria": "general",
+      "nivel": 17,
+      "rareza": "common",
+      "familia": "Protección y resistencia",
+      "etiquetas": [
+        "tanque",
+        "aguante",
+        "anclaje",
+        "protección"
+      ],
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ath",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "con": 17
+        },
+        "otros": []
+      },
+      "prerrequisitosDotes": [
+        "bastion-de-ultima-hora"
+      ],
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "anclaje-defensivo",
+        "ventajas": [
+          "Atletismo para resistir empujones o arrastres",
+          "salvaciones de Fuerza o Destreza para evitar Derribado"
+        ],
+        "fueraCombate": [
+          "apuntalar puertas, compuertas y estructuras no mágicas"
+        ],
+        "exclusiones": [
+          "teletransporte",
+          "desplazamientos sin tirada o salvación"
+        ]
+      },
+      "descripcion": "Has aprendido a convertir tu postura en una muralla. Mientras estés consciente y apoyado sobre una superficie capaz de sostenerte, tienes ventaja en las pruebas de Fuerza (Atletismo) para resistir que te empujen o arrastren, y en las salvaciones de Fuerza o Destreza para evitar quedar Derribado por un efecto que puedas percibir. Este beneficio no impide el teletransporte ni anula desplazamientos que no permitan resistirse. Fuera de combate, cuando apuntalas una puerta, mantienes una compuerta o sostienes una estructura no mágica para que el grupo pase, tienes ventaja en las pruebas de Fuerza pertinentes; el DM determina si el peso, el anclaje o el daño superan tu capacidad.",
+      "requisitosTexto": "Constitución 17, competencia en Atletismo y la dote Bastión de última hora.",
+      "img": "icons/svg/shield.svg",
+      "fuente": "Ecos de la Frontera · dote original D&D 5e",
+      "item": {
+        "_id": "e03x000000000141",
+        "name": "Baluarte inamovible",
+        "type": "feat",
+        "img": "icons/svg/shield.svg",
+        "system": {
+          "description": {
+            "value": "Has aprendido a convertir tu postura en una muralla. Mientras estés consciente y apoyado sobre una superficie capaz de sostenerte, tienes ventaja en las pruebas de Fuerza (Atletismo) para resistir que te empujen o arrastren, y en las salvaciones de Fuerza o Destreza para evitar quedar Derribado por un efecto que puedas percibir. Este beneficio no impide el teletransporte ni anula desplazamientos que no permitan resistirse. Fuera de combate, cuando apuntalas una puerta, mantienes una compuerta o sostienes una estructura no mágica para que el grupo pase, tienes ventaja en las pruebas de Fuerza pertinentes; el DM determina si el peso, el anclaje o el daño superan tu capacidad."
+          },
+          "requirements": "Constitución 17, competencia en Atletismo y la dote Bastión de última hora.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "baluarte-inamovible",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "aplastamiento-simultaneo",
+      "nombre": "Aplastamiento simultáneo",
+      "categoria": "skill",
+      "nivel": 16,
+      "rareza": "common",
+      "familia": "Lucha libre",
+      "etiquetas": [
+        "agarre",
+        "brazos múltiples",
+        "aplastamiento",
+        "daño contundente",
+        "control corporal"
+      ],
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ath",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "str": 17
+        },
+        "otros": [],
+        "anatomia": [
+          "brazos-multiples"
+        ]
+      },
+      "prerrequisitosDotes": [
+        "presa-multiple",
+        "aplastamiento-metodico"
+      ],
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "aplastamiento-multiple",
+        "objetivosMaximos": 2,
+        "salvacion": "Fuerza",
+        "cd": "8 + bonificador de competencia + modificador de Fuerza",
+        "dano": "2d6 contundente por objetivo; mitad con éxito",
+        "frecuencia": "una vez por Descanso Corto o Largo",
+        "requiere": [
+          "dos criaturas Agarradas por ti",
+          "alcance normal",
+          "dos brazos manipuladores libres"
+        ],
+        "fueraCombate": "mantener dos criaturas controladas mientras se usan los brazos restantes para tareas sencillas",
+        "limites": [
+          "no rompe el Agarre",
+          "no impide escapar",
+          "no deja Inconsciente automáticamente",
+          "no empuñar armas o escudos con brazos ocupados"
+        ]
+      },
+      "descripcion": "Tu coordinación te permite comprimir dos presas a la vez. Una vez por Descanso Corto o Largo, como Acción mientras tengas al menos dos criaturas Agarradas por ti y dentro de tu alcance, elige hasta dos de ellas. Cada objetivo realiza una salvación de Fuerza contra una CD igual a 8 + tu bonificador de competencia + tu modificador de Fuerza. Si falla, recibe 2d6 de daño contundente; si tiene éxito, recibe la mitad. El daño no rompe el Agarre, no deja al objetivo Inconsciente automáticamente ni impide que intente escapar mediante las reglas normales. No puedes elegir una criatura de más de una categoría de tamaño superior a la tuya. Fuera de combate, puedes mantener controlados a dos prisioneros, pacientes o compañeros voluntarios con dos brazos mientras usas los restantes para abrir una puerta o realizar una tarea sencilla; no puedes empuñar armas ni escudos con brazos ocupados.",
+      "requisitosTexto": "Fuerza 17, Pericia en Atletismo, cuatro brazos manipuladores, Presa múltiple y Aplastamiento metódico.",
+      "img": "icons/svg/combat.svg",
+      "fuente": "Ecos de la Frontera · dote original D&D 5e",
+      "item": {
+        "_id": "e03x000000000142",
+        "name": "Aplastamiento simultáneo",
+        "type": "feat",
+        "img": "icons/svg/combat.svg",
+        "system": {
+          "description": {
+            "value": "Tu coordinación te permite comprimir dos presas a la vez. Una vez por Descanso Corto o Largo, como Acción mientras tengas al menos dos criaturas Agarradas por ti y dentro de tu alcance, elige hasta dos de ellas. Cada objetivo realiza una salvación de Fuerza contra una CD igual a 8 + tu bonificador de competencia + tu modificador de Fuerza. Si falla, recibe 2d6 de daño contundente; si tiene éxito, recibe la mitad. El daño no rompe el Agarre, no deja al objetivo Inconsciente automáticamente ni impide que intente escapar mediante las reglas normales. No puedes elegir una criatura de más de una categoría de tamaño superior a la tuya. Fuera de combate, puedes mantener controlados a dos prisioneros, pacientes o compañeros voluntarios con dos brazos mientras usas los restantes para abrir una puerta o realizar una tarea sencilla; no puedes empuñar armas ni escudos con brazos ocupados."
+          },
+          "requirements": "Fuerza 17, Pericia en Atletismo, cuatro brazos manipuladores, Presa múltiple y Aplastamiento metódico.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original D&D 5e"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "aplastamiento-simultaneo",
               "version": 1
             }
           }

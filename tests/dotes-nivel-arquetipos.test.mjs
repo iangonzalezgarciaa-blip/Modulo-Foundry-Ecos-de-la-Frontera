@@ -15,9 +15,9 @@ function actor(classId,level=14,anatomia=[]){
 }
 
 test("etapa 50 añade 20 dotes distintas, ordenadas por familia y con IDs únicos",()=>{
- assert.equal(catalog.version,51);
- assert.equal(catalog.etapa,51);
- assert.equal(catalog.dotes.length,140);
+ assert.equal(catalog.version,52);
+ assert.equal(catalog.etapa,52);
+ assert.equal(catalog.dotes.length,142);
  assert.equal(new Set(catalog.dotes.map(d=>d.id)).size,140);
  assert.equal(new Set(catalog.dotes.map(d=>d.item._id)).size,140);
  for(const d of catalog.dotes){
@@ -90,4 +90,32 @@ test("una dote de ascendencia sin especie compatible no se ofrece como universal
  const ctx=contextoDe(actor("fighter",14));
  const invalid={id:"ancestry-sin-raza",categoria:"ancestry",nivel:1,ascendencia:[],req:{}};
  assert.equal(evaluarDote(invalid,{cat:"all",nivel:4},ctx).fuera,true);
+});
+
+test("el guardián completa su camino de resistencia sin saltarse Bastión de última hora",()=>{
+ const ctx=contextoDe(actor("fighter",17));
+ const feat=byId("baluarte-inamovible");
+ assert.equal(feat.nivel,17);
+ assert.deepEqual(feat.prerrequisitosDotes,["bastion-de-ultima-hora"]);
+ assert.equal(evaluarDote(feat,{cat:"all",nivel:17},ctx).ok,false);
+ const ids=["vigia-de-la-vanguardia","muro-de-la-compania","bastion-de-ultima-hora"];
+ const conCadena={...ctx,tomadas:new Set(ids),dotesTomadas:new Set(ids)};
+ assert.equal(evaluarDote(feat,{cat:"all",nivel:17},conCadena).ok,true);
+ assert.match(feat.descripcion,/empujen o arrastren/i);
+ assert.match(feat.descripcion,/apuntalas una puerta/i);
+});
+
+test("Aplastamiento simultáneo amplía la lucha múltiple y exige cuatro brazos reales",()=>{
+ const feat=byId("aplastamiento-simultaneo");
+ const ctx=contextoDe(actor("fighter",17,["brazos-multiples"]));
+ const humano=contextoDe(actor("fighter",17));
+ const ids=["agarre-de-luchador","llave-articular","aplastamiento-metodico","presa-multiple"];
+ const conCadena={...ctx,tomadas:new Set(ids),dotesTomadas:new Set(ids)};
+ const sinBrazos={...humano,tomadas:new Set(ids),dotesTomadas:new Set(ids)};
+ assert.deepEqual(feat.req.anatomia,["brazos-multiples"]);
+ assert.equal(evaluarDote(feat,{cat:"all",nivel:17},conCadena).ok,true);
+ assert.equal(evaluarDote(feat,{cat:"all",nivel:17},sinBrazos).fuera,true);
+ assert.match(feat.descripcion,/dos de ellas/i);
+ assert.match(feat.descripcion,/2d6 de daño contundente/i);
+ assert.match(feat.descripcion,/una vez por Descanso Corto o Largo/i);
 });

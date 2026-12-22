@@ -228,3 +228,10 @@ Las dotes nuevas muestran únicamente requisitos y reglas de juego. La elegibili
 
 
 Artífice cuenta con Calibración de campo como dote de clase nivel 4. Las trece clases contempladas tienen una opción distintiva. Thri-Kreen y Uhrak se reconocen como especies multibrazo; Athamasi no desbloquea agarres múltiples porque sus brazos auxiliares no pueden manipular objetos.
+
+
+## Filtro de especialidad y navegación
+
+El selector separa el tipo mecánico de la especialidad del personaje. El buscador encuentra por nombre, descripción, habilidad, clase, especie, requisito y etiquetas; el filtro **Camino u oficio** permite limitar directamente la lista a una familia como Medicina y cuidado, Oficios y equipo, Exploración y supervivencia, Protección y resistencia o Lucha libre. El nivel sigue siendo un filtro independiente.
+
+Los resultados se muestran en bloques de 120 para evitar una lista pesada. **Mostrar más** añade el siguiente bloque sin obligar a recorrer fichas irrelevantes. La ficha elegida se mantiene en un panel separado y muestra familia, etiquetas, requisitos y descripción completa.

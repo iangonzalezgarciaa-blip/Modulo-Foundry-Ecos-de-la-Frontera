@@ -424,3 +424,19 @@ La anatomía multibrazo se reconoce en Thri-Kreen y Uhrak. Las extremidades secu
 ## Revisión de continuidad acuática
 
 Se distingue entre la técnica que evita la desventaja de ataques contundentes/cortantes bajo el agua (**Estilo de combate acuático**, nivel 1) y su continuación (**Combate subacuático**, nivel 2). La segunda requiere la primera y concede velocidad de nado igual a la velocidad caminando mientras no se lleve armadura pesada, además de ventaja en Atletismo para resistir corrientes y maniobrar en agua agitada. Ya no repite el mismo beneficio de combate.
+
+
+## Etapa 52 · cerrar caminos de resistencia y lucha libre
+
+Se añaden dos especialidades finales, con sus requisitos y límites:
+
+- **Baluarte inamovible** (nivel 17): cierra la cadena Vigía de la vanguardia → Muro de la compañía → Bastión de última hora. Refuerza la capacidad de sostener una posición frente a empujones, arrastres y derribos, y sirve para apuntalar puertas, compuertas o estructuras mientras el grupo pasa.
+- **Aplastamiento simultáneo** (nivel 16): requiere Presa múltiple, Aplastamiento metódico y cuatro brazos manipuladores. Una vez por Descanso Corto o Largo, permite comprimir hasta dos criaturas Agarradas, con salvación de Fuerza y daño contundente. No rompe el Agarre ni impide los intentos normales de escape; fuera de combate permite mantener controladas dos criaturas y usar los brazos restantes para tareas sencillas.
+
+El catálogo queda en **142 dotes**. Se mantiene una progresión corta: cada escalón amplía una capacidad distinta, sin añadir opciones de relleno para todos los niveles.
+
+### Búsqueda por caminos y oficios
+
+El selector incorpora un filtro directo de **Camino u oficio** junto al tipo de dote, el nivel y la búsqueda textual. Entre las familias se encuentran Medicina y cuidado, Exploración y supervivencia, Investigación y sentidos, Influencia e intriga, Oficios y equipo, Protección y resistencia, Lucha libre y las especialidades de clase. Las etiquetas siguen indexadas en el buscador.
+
+La lista mantiene el render inicial de 120 resultados por rendimiento, pero ahora ofrece **Mostrar más** en bloques de 120. Cambiar una búsqueda o filtro reinicia el bloque visible, sin perder el texto de búsqueda ni el panel de detalle.

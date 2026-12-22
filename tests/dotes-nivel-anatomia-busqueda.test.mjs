@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { contextoDe, evaluarDote, slugsAscendencia, textoIndiceDote } from "../scripts/dotes-nivel.js";
+import { contextoDe, evaluarDote, slugsAscendencia, textoIndiceDote, familiasDisponiblesDotes, coincideFamiliaDote } from "../scripts/dotes-nivel.js";
 
 function actorConRaza(name, identifier, extras = []) {
   return {
@@ -82,4 +82,16 @@ test("el buscador indexa nombre, clase, especie, etiquetas, requisitos y descrip
   for (const termino of ["llave", "atletismo", "protege", "lucha libre", "guerrero", "thri-kreen", "agarre", "fuerza"]) {
     assert.ok(texto.includes(termino), "el buscador debe indexar " + termino);
   }
+});
+
+test("el selector permite filtrar directamente por camino u oficio",()=>{
+ const entradas=catalog.dotes.map(f=>({f}));
+ const familias=familiasDisponiblesDotes(entradas);
+ assert.ok(familias.includes("Oficios y equipo"));
+ assert.ok(familias.includes("Medicina y cuidado"));
+ assert.ok(familias.includes("Protección y resistencia"));
+ assert.ok(familias.includes("Lucha libre"));
+ assert.equal(coincideFamiliaDote({f:{familia:"Lucha libre"}},"Lucha libre"),true);
+ assert.equal(coincideFamiliaDote({f:{familia:"Oficios y equipo"}},"Lucha libre"),false);
+ assert.equal(coincideFamiliaDote({f:{familia:"Oficios y equipo"}},""),true);
 });
