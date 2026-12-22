@@ -191,7 +191,7 @@ test('3.93 · las 27 acciones normales tienen instrucciones claras y nombran qui
 });
 
 
-test('Titan Wrestler bloquea en preUseActivity un blanco demasiado grande y no altera otras acciones', () => {
+test('Coloso Polímata bloquea en preUseActivity un blanco demasiado grande y no altera otras acciones', () => {
   const oldGame = globalThis.game;
   const oldUi = globalThis.ui;
   const avisos = [];
@@ -214,7 +214,7 @@ test('Titan Wrestler bloquea en preUseActivity un blanco demasiado grande y no a
     });
     assert.equal(_validarTamanoEnUsoParaPruebas(activity(titan)), false,
       'Atletismo entrenado + Titan permite dos categorías, no cuatro');
-    assert.match(avisos.at(-1), /Presa de coloso/);
+    assert.match(avisos.at(-1), /Coloso Polímata/);
     assert.equal(_validarTamanoEnUsoParaPruebas(activity(sinDote)), false,
       'sin Titan, ni Pericia basta para cambiar el límite base');
     assert.equal(_validarTamanoEnUsoParaPruebas({
@@ -226,7 +226,7 @@ test('Titan Wrestler bloquea en preUseActivity un blanco demasiado grande y no a
   }
 });
 
-test('3.94 · Presa de coloso amplía solo Grapple y Shove; Dominio de colosos amplía a tres tamaños', () => {
+test('3.94 · Coloso Polímata amplía solo Presa y Empujón con Atletismo experto', () => {
   const crearActor = (atletismo, feats = []) => ({
     items: feats.map(id => ({
       type: 'feat',
@@ -299,7 +299,7 @@ test('3.96 · el hook de actividad bloquea solo Presa y Empujón cuando exceden 
       name, actor: who
     });
     assert.equal(_validarTamanoEnUsoParaPruebas(activity(actor, 'Presa')), false);
-    assert.match(avisos.at(-1), /Presa de coloso/);
+    assert.match(avisos.at(-1), /Coloso Polímata/);
     assert.equal(_validarTamanoEnUsoParaPruebas(activity(actor, 'Empujón: derribar')), false);
     assert.equal(_validarTamanoEnUsoParaPruebas(activity(actor, 'Empujón: apartar')), false);
     assert.equal(_validarTamanoEnUsoParaPruebas(activity(actor, 'Zancadilla')), undefined);
