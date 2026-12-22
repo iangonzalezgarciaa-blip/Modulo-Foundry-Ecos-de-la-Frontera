@@ -1245,3 +1245,29 @@ test("no automatiza habilidades PF2e que no tienen equivalencia directa en D&D",
   assert.equal(adaptacion.estado, "manual");
   assert.equal(adaptacion.versionMotor, VERSION_IMPORTADOR_PF2E);
 });
+
+
+test("Coloso Polímata activa Aptitud versátil D&D sin mostrar referencias de origen", () => {
+  const feat = {
+    type: "feat",
+    name: "Coloso Polímata",
+    flags: { "ecos-frontera": { doteOriginal: {
+      id: "coloso-polimata",
+      aliases: ["presa-de-coloso", "aptitud-polivalente"]
+    } } }
+  };
+  const actor = {
+    items: [feat],
+    system: {
+      attributes: { prof: 3 },
+      skills: { acr: { effectValue: 0, ability: "dex" } }
+    }
+  };
+  assert.equal(tieneDoteImprovisacionNoEntrenada(actor.items), true);
+  const config = { subject: { actor }, skill: "acr", bonus: 0 };
+  const message = { data: {} };
+  assert.equal(aplicarImprovisacionEnTirada(config, null, message), true);
+  assert.equal(config.bonus, 1);
+  assert.match(message.data.flavor, /Aptitud versátil/);
+  assert.doesNotMatch(message.data.flavor, /PF2e|Pathfinder|Paizo|Improvisación no entrenada/i);
+});
