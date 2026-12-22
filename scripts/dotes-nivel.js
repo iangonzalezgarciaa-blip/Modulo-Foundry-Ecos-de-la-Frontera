@@ -328,7 +328,7 @@ export function evaluarDote(f = {}, hueco = null, ctx = {}) {
     // opciones alcanzables, se habilita el fallback general/habilidad.
     if (hueco.cat === "class" && ctx.sinClase) cats = ["general", "skill"];
     if (hueco.cat === "ancestry" && (ctx.sinEspecieCompatible ?? ctx.sinAscendencia)) cats = ["general", "skill"];
-    if (!cats.includes(f.categoria)) return { ok: false, fuera: true, motivos: [], dudas: [] };
+    if (!f.megaDon && !cats.includes(f.categoria)) return { ok: false, fuera: true, motivos: [], dudas: [] };
     if ((f.categoria === "class" || f.categoria === "combate") && (f.clase ?? []).length) {
       const nc = Math.max(0, ...(f.clase ?? []).map(c => Number(ctx.clases?.[c]) || 0));
       if (!nc) return { ok: false, fuera: true, motivos: [], dudas: [] };
