@@ -440,3 +440,17 @@ El catálogo queda en **142 dotes**. Se mantiene una progresión corta: cada esc
 El selector incorpora un filtro directo de **Camino u oficio** junto al tipo de dote, el nivel y la búsqueda textual. Entre las familias se encuentran Medicina y cuidado, Exploración y supervivencia, Investigación y sentidos, Influencia e intriga, Oficios y equipo, Protección y resistencia, Lucha libre y las especialidades de clase. Las etiquetas siguen indexadas en el buscador.
 
 La lista mantiene el render inicial de 120 resultados por rendimiento, pero ahora ofrece **Mostrar más** en bloques de 120. Cambiar una búsqueda o filtro reinicia el bloque visible, sin perder el texto de búsqueda ni el panel de detalle.
+
+
+## Etapa 53 · vigía del territorio e instinto antinatural
+
+Se añaden dos dotes originales que forman una progresión corta a partir de **Conocedor del terreno**. La elección de terreno se hace una sola vez en la dote base y las dos especialidades avanzadas usan ese mismo entorno; no se importa la selección repetible de la fuente PF2e.
+
+- **Vigía agreste** (nivel 4): requiere Sabiduría 13, Pericia en Supervivencia y Conocedor del terreno. En una zona natural del terreno elegido, permite usar Sabiduría (Supervivencia) para iniciativa, detectar trampas naturales y desactivar lazos sencillos no mágicos. No sustituye herramientas para cerraduras, mecanismos complejos ni trampas mágicas.
+- **Instinto antinatural** (nivel 8): requiere Sabiduría 15, Pericia en Supervivencia y Vigía agreste. En ese mismo terreno concede +2 a iniciativa cuando participa una amenaza hostil del tipo indicado, +2 a Percepción para detectar esas criaturas y ventaja al seguir o interpretar sus rastros.
+
+La adaptación de **Avistador agreste** se limita a un único terreno ya elegido mediante Conocedor del terreno. **¡Eso no es natural!** inspira la vigilancia contra aberraciones, hadas, muertos vivientes y criaturas de otros planos; se descarta su bonificador a un ritual concreto porque depende de una regla de PF2e que no tiene correspondencia general en D&D 5e.
+
+Estas dotes se describen como capacidades pasivas adjudicadas por el DM: el selector valida nivel, Pericia en Supervivencia y prerrequisitos, pero esta etapa no añade automatización de iniciativa, Percepción ni desactivación de trampas al motor de Foundry. Se diferencian de **Vanguardia alerta**, que prepara a varios aliados para una emboscada, mientras estas dos especialidades refuerzan la vigilancia personal en un terreno concreto.
+
+El catálogo alcanza **144 dotes** (versión/etapa 53). La revisión individual de las 6.469 dotes fuente continúa abierta; estas dos adaptaciones no certifican el inventario completo.

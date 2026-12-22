@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 52,
+  "version": 53,
   "sistema": "dnd5e",
   "titulo": "Dotes menores y caminos de especialización",
-  "etapa": 52,
+  "etapa": 53,
   "politica": "Cada dote menor define una especialidad reconocible. Las dotes universales, de clase y de anatomía conservan requisitos verificables; las cadenas son breves, los efectos tienen límites de uso y cada camino ofrece aplicación en combate y fuera de él. Las opciones anatómicas solo se ofrecen cuando la especie posee el rasgo físico exigido.",
   "dotes": [
     {
@@ -10491,6 +10491,200 @@
           }
         }
       }
+    },
+    {
+      "id": "vigia-agreste",
+      "nombre": "Vigía agreste",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "sur",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "wis": 13
+        },
+        "otros": []
+      },
+      "prerrequisitosDotes": [
+        "conocedor-del-terreno"
+      ],
+      "nombresPrerrequisitos": [
+        "Conocedor del terreno"
+      ],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "vigilancia-y-trampas-del-terreno",
+        "terreno": "el terreno elegido con Conocedor del terreno",
+        "iniciativa": {
+          "prueba": "Sabiduría (Supervivencia)",
+          "sustituye": "Destreza",
+          "limite": "solo en una zona natural del terreno elegido"
+        },
+        "deteccionTrampas": {
+          "prueba": "Sabiduría (Supervivencia)",
+          "sustituye": "Sabiduría (Percepción)",
+          "alcance": "trampas y lazos no mágicos del terreno elegido"
+        },
+        "desactivacion": {
+          "prueba": "Sabiduría (Supervivencia)",
+          "objetivos": "trampas sencillas no mágicas de materiales naturales o improvisados"
+        },
+        "excluye": [
+          "trampas mágicas",
+          "cerraduras",
+          "mecanismos de precisión",
+          "dispositivos complejos",
+          "tareas que requieren herramientas específicas"
+        ]
+      },
+      "descripcion": "<p>Has aprendido a leer un territorio como si fuera parte de tu cuerpo. Esta dote amplía <strong>Conocedor del terreno</strong> y solo funciona en el terreno natural que elegiste con esa dote. No se aplica dentro de edificios, fortalezas ni otras estructuras construidas, aunque estén rodeadas por ese terreno.</p><p><strong>Alerta de combate.</strong> Cuando tires iniciativa en ese terreno, puedes usar una prueba de Sabiduría (Supervivencia) en lugar de la prueba normal de Destreza. Elige una sola fórmula antes de tirar; no sumas ambos modificadores ni recibes dos tiradas.</p><p><strong>Trampas naturales.</strong> Cuando buscas trampas o lazos no mágicos ocultos en ese terreno, puedes usar Sabiduría (Supervivencia) en lugar de Sabiduría (Percepción) para detectarlos. Si descubres una trampa sencilla construida con materiales naturales o improvisados —como ramas, lianas, cuerdas, redes o estacas—, también puedes intentar desactivarla con Sabiduría (Supervivencia), en lugar de la prueba habitual que determine el DM.</p><p>Esta dote no detecta trampas automáticamente ni permite desactivar cerraduras, mecanismos de precisión, dispositivos complejos o trampas mágicas. El DM determina si una trampa es lo bastante sencilla y natural para aplicar la sustitución, así como la CD y el tiempo necesarios. Si la tarea exige herramientas específicas por su diseño, sigues necesitándolas.</p>",
+      "img": "icons/svg/eye.svg",
+      "item": {
+        "_id": "e03x000000000143",
+        "name": "Vigía agreste",
+        "type": "feat",
+        "img": "icons/svg/eye.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a leer un territorio como si fuera parte de tu cuerpo. Esta dote amplía <strong>Conocedor del terreno</strong> y solo funciona en el terreno natural que elegiste con esa dote. No se aplica dentro de edificios, fortalezas ni otras estructuras construidas, aunque estén rodeadas por ese terreno.</p><p><strong>Alerta de combate.</strong> Cuando tires iniciativa en ese terreno, puedes usar una prueba de Sabiduría (Supervivencia) en lugar de la prueba normal de Destreza. Elige una sola fórmula antes de tirar; no sumas ambos modificadores ni recibes dos tiradas.</p><p><strong>Trampas naturales.</strong> Cuando buscas trampas o lazos no mágicos ocultos en ese terreno, puedes usar Sabiduría (Supervivencia) en lugar de Sabiduría (Percepción) para detectarlos. Si descubres una trampa sencilla construida con materiales naturales o improvisados —como ramas, lianas, cuerdas, redes o estacas—, también puedes intentar desactivarla con Sabiduría (Supervivencia), en lugar de la prueba habitual que determine el DM.</p><p>Esta dote no detecta trampas automáticamente ni permite desactivar cerraduras, mecanismos de precisión, dispositivos complejos o trampas mágicas. El DM determina si una trampa es lo bastante sencilla y natural para aplicar la sustitución, así como la CD y el tiempo necesarios. Si la tarea exige herramientas específicas por su diseño, sigues necesitándolas.</p>"
+          },
+          "requirements": "Sabiduría 13, Pericia en Supervivencia y Conocedor del terreno.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "vigia-agreste",
+              "version": 1
+            }
+          }
+        }
+      },
+      "requisitosTexto": "Sabiduría 13, Pericia en Supervivencia y Conocedor del terreno.",
+      "familia": "Exploración y supervivencia",
+      "etiquetas": [
+        "exploración",
+        "supervivencia",
+        "terreno",
+        "iniciativa",
+        "trampas"
+      ],
+      "fuente": "Ecos de la Frontera · dote original D&D 5e"
+    },
+    {
+      "id": "instinto-antinatural",
+      "nombre": "Instinto antinatural",
+      "categoria": "skill",
+      "nivel": 8,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "sur",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "wis": 15
+        },
+        "otros": []
+      },
+      "prerrequisitosDotes": [
+        "vigia-agreste"
+      ],
+      "nombresPrerrequisitos": [
+        "Vigía agreste"
+      ],
+      "repetible": false,
+      "accion": {
+        "tipo": "passive"
+      },
+      "regla": {
+        "tipo": "alerta-contra-amenazas-antinaturales",
+        "terreno": "el terreno elegido con Conocedor del terreno",
+        "criaturas": [
+          "aberraciones",
+          "hadas",
+          "muertos vivientes",
+          "criaturas procedentes de otro plano"
+        ],
+        "iniciativa": {
+          "bonificador": 2,
+          "condicion": "al menos una criatura hostil del encuentro cumple uno de los tipos o el origen indicados"
+        },
+        "percepcion": {
+          "bonificador": 2,
+          "alcance": "pruebas activas y Percepción pasiva para detectar o localizar esas criaturas escondidas"
+        },
+        "rastreo": {
+          "prueba": "Sabiduría (Supervivencia)",
+          "ventaja": true,
+          "alcance": "seguir rastros o interpretar señales en el terreno elegido"
+        },
+        "limites": [
+          "no concede detección automática",
+          "no identifica número, especie exacta, posición o intención sin indicios",
+          "no concede visión especial ni sorpresa"
+        ]
+      },
+      "descripcion": "<p>Tu experiencia en un territorio te permite reconocer amenazas que no pertenecen al orden natural. Esta dote solo funciona en el terreno natural que elegiste con <strong>Conocedor del terreno</strong>, y requiere que estés en una zona que realmente corresponda a ese entorno.</p><p><strong>Alerta sobrenatural.</strong> Cuando tires iniciativa en ese terreno y al menos una criatura hostil del encuentro sea una aberración, hada o muerto viviente, o proceda de otro plano distinto del que ocupas, obtienes un bonificador de +2 a esa tirada. El bonificador se aplica una sola vez, aunque haya varias criaturas que cumplan la condición.</p><p><strong>Sentidos de guardia.</strong> Obtienes un bonificador de +2 a las pruebas de Sabiduría (Percepción), y a tu Percepción pasiva cuando corresponda, para detectar o localizar a esas criaturas si se esconden en el terreno elegido.</p><p><strong>Rastreo de lo antinatural.</strong> Fuera de combate, tienes ventaja en las pruebas de Sabiduría (Supervivencia) para seguir rastros o interpretar señales dejadas por esas criaturas en el terreno elegido. El DM comunica únicamente la información que los indicios permitan deducir: esta dote no revela por sí sola el número exacto, la identidad, la posición actual ni las intenciones de las criaturas.</p><p>La dote no detecta automáticamente criaturas invisibles, no atraviesa barreras ni planos y no concede visión especial, sorpresa o conocimiento de la presencia de un enemigo sin indicios que puedan percibirse.</p>",
+      "img": "icons/svg/eye.svg",
+      "item": {
+        "_id": "e03x000000000144",
+        "name": "Instinto antinatural",
+        "type": "feat",
+        "img": "icons/svg/eye.svg",
+        "system": {
+          "description": {
+            "value": "<p>Tu experiencia en un territorio te permite reconocer amenazas que no pertenecen al orden natural. Esta dote solo funciona en el terreno natural que elegiste con <strong>Conocedor del terreno</strong>, y requiere que estés en una zona que realmente corresponda a ese entorno.</p><p><strong>Alerta sobrenatural.</strong> Cuando tires iniciativa en ese terreno y al menos una criatura hostil del encuentro sea una aberración, hada o muerto viviente, o proceda de otro plano distinto del que ocupas, obtienes un bonificador de +2 a esa tirada. El bonificador se aplica una sola vez, aunque haya varias criaturas que cumplan la condición.</p><p><strong>Sentidos de guardia.</strong> Obtienes un bonificador de +2 a las pruebas de Sabiduría (Percepción), y a tu Percepción pasiva cuando corresponda, para detectar o localizar a esas criaturas si se esconden en el terreno elegido.</p><p><strong>Rastreo de lo antinatural.</strong> Fuera de combate, tienes ventaja en las pruebas de Sabiduría (Supervivencia) para seguir rastros o interpretar señales dejadas por esas criaturas en el terreno elegido. El DM comunica únicamente la información que los indicios permitan deducir: esta dote no revela por sí sola el número exacto, la identidad, la posición actual ni las intenciones de las criaturas.</p><p>La dote no detecta automáticamente criaturas invisibles, no atraviesa barreras ni planos y no concede visión especial, sorpresa o conocimiento de la presencia de un enemigo sin indicios que puedan percibirse.</p>"
+          },
+          "requirements": "Sabiduría 15, Pericia en Supervivencia y Vigía agreste.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "instinto-antinatural",
+              "version": 1
+            }
+          }
+        }
+      },
+      "requisitosTexto": "Sabiduría 15, Pericia en Supervivencia y Vigía agreste.",
+      "familia": "Exploración y supervivencia",
+      "etiquetas": [
+        "exploración",
+        "supervivencia",
+        "terreno",
+        "amenazas",
+        "percepción",
+        "rastreo"
+      ],
+      "fuente": "Ecos de la Frontera · dote original D&D 5e"
     }
   ]
 }

@@ -589,3 +589,15 @@ El catálogo jugable añade 21 dotes y clasifica las existentes por familias. La
 
 
 La revisión anatómica añade Uhrak como especie multibrazo y excluye las extremidades secundarias no manipuladoras. Se elimina la inferencia automática de alas por Animal volador, ya que el rasgo puede representar planeo o descenso controlado en lugar de vuelo con alas.
+
+
+## Actualización de cobertura · etapa 53 · 22-12-2026
+
+- El catálogo original D&D pasa de **142 a 144 dotes**.
+- **Avistador agreste** se reinterpreta como **Vigía agreste** (nivel 4), enlazado a Conocedor del terreno. Su terreno único habilita la sustitución de iniciativa y las pruebas de detección/desactivación de trampas naturales sencillas.
+- **¡Eso no es natural!** se reinterpreta como **Instinto antinatural** (nivel 8), que continúa Vigía agreste y aporta vigilancia e interpretación de rastros contra aberraciones, hadas, muertos vivientes y criaturas de otros planos.
+- Se descarta la parte de la dote fuente que modifica el uso de un ritual específico sin equivalencia general en D&D 5e. Tampoco se importan grados de competencia, bonificadores tipados ni selección repetible de terrenos.
+- Los IDs PF2e quedan registrados en `scripts/dotes-catalogo.js` para que la fuente no se ofrezca además de las fichas D&D originales.
+- La automatización queda limitada a la elegibilidad en el selector. Las pruebas y la resolución de iniciativa, Percepción o trampas son adjudicaciones manuales del DM descritas en las fichas; no se afirma que existan hooks automáticos.
+
+La etapa no cierra la auditoría general: el inventario de investigación de 6.469 dotes sigue pendiente de revisión individual.
