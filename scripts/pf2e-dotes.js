@@ -2,7 +2,7 @@ import {
   ID_EMPATIAVEGETAL_PF2E, ID_MEDICINA_BATALLA_PF2E,
   ID_MEDICINA_NATURAL_PF2E, ID_RECUPERACION_ROBUSTA_PF2E,
   ID_LUCHADOR_TITANICO_PF2E, ID_ESQUIVA_AGIL_PF2E,
-  puedeUsarEmpatiaVegetal, tieneDotePF2e
+  puedeUsarEmpatiaVegetal, tieneDotePF2e, tieneDoteOriginal, ID_APTITUD_POLIVALENTE
 } from "./dotes-habilidad.js";
 
 /**
@@ -1446,6 +1446,7 @@ const soyDM = () => game.users.activeGM ? game.users.activeGM.isSelf : game.user
 /** Detecta la dote directa y las dotes de especie/linaje que la conceden. */
 export function tieneDoteImprovisacionNoEntrenada(items) {
   const documentos = lista(items);
+  if (tieneDoteOriginal({ items: documentos }, ID_APTITUD_POLIVALENTE)) return true;
   if (tieneDotePF2e({ items: documentos }, ID_DOTE_IMPROVISACION_NO_ENTRENADA_PF2E)) return true;
   return documentos.some(item => {
     if (item?.type !== "feat") return false;
@@ -1721,7 +1722,7 @@ if (globalThis.Hooks) {
     if (!aplicarBonoTipadoHabilidadAConfig(config, adicional)) return;
 
     const nombreSkill = globalThis.CONFIG?.DND5E?.skills?.[skillId]?.label ?? skillId;
-    const nota = "<p><b>Bonificadores PF2e tipados:</b> " +
+    const nota = "<p><b>Bonificadores por tipo:</b> " +
       (adicional > 0 ? "+" : "") + adicional + " a " + nombreSkill +
       " (acumulación por tipo).</p>";
     if (message && typeof message === "object") {
