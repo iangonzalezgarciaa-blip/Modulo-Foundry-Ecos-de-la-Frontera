@@ -454,3 +454,14 @@ La adaptación de **Avistador agreste** se limita a un único terreno ya elegido
 Estas dotes se describen como capacidades pasivas adjudicadas por el DM: el selector valida nivel, Pericia en Supervivencia y prerrequisitos, pero esta etapa no añade automatización de iniciativa, Percepción ni desactivación de trampas al motor de Foundry. Se diferencian de **Vanguardia alerta**, que prepara a varios aliados para una emboscada, mientras estas dos especialidades refuerzan la vigilancia personal en un terreno concreto.
 
 El catálogo alcanza **144 dotes** (versión/etapa 53). La revisión individual de las 6.469 dotes fuente continúa abierta; estas dos adaptaciones no certifican el inventario completo.
+
+## Etapa 54 · comentarios, distracción y réplica mordaz
+
+**Comentario oportuno** se amplía sin crear una dote duplicada: ahora admite competencia en Persuasión o Interpretación. La primera usa una observación verbal enfrentada a Perspicacia; la segunda, una actuación visible o audible enfrentada a Percepción. Ambas permiten que un aliado se aparte de la atención del objetivo con ventaja en su siguiente prueba de Sigilo. Así se incorpora la idea de **Interpretación de distracción** sin copiar la acción ni las reglas de PF2e.
+
+- **Burla incisiva** (nivel 4): requiere Carisma 15, competencia en Persuasión o Interpretación y Comentario oportuno. Es una acción que enfrenta una prueba social con Perspicacia. En combate, perjudica la siguiente salvación de Sabiduría del objetivo antes del final de tu próximo turno; durante una interacción social, perjudica su siguiente prueba de Perspicacia para detectar una mentira o valorar un intento de Influir durante el próximo minuto. Una sola tirada puede verse afectada; uso una vez por Descanso Corto.
+- **Poderío intimidante** no genera una dote paralela: su concepto de respaldar una amenaza con fuerza física ya está representado por **Presencia intimidante**, que entrega un beneficio acotado tras una demostración real de fuerza. Se descarta la penalización por no compartir idioma, porque D&D 5e no tiene una penalización universal equivalente.
+
+La cadena queda breve y diferenciada: Comentario oportuno ayuda a un aliado a romper la atención de un observador; Burla incisiva abre una ventana táctica contra la voluntad del adversario y también sirve para debilitar su lectura de una negociación. Las reglas se expresan con pruebas enfrentadas, salvaciones y descansos de D&D 5e; no se importan penalizadores tipados ni grados de éxito de PF2e.
+
+El catálogo alcanza **145 dotes** (versión/etapa 54). La revisión individual del inventario fuente sigue abierta.

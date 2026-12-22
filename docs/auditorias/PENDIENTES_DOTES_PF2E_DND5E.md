@@ -601,3 +601,12 @@ La revisión anatómica añade Uhrak como especie multibrazo y excluye las extre
 - La automatización queda limitada a la elegibilidad en el selector. Las pruebas y la resolución de iniciativa, Percepción o trampas son adjudicaciones manuales del DM descritas en las fichas; no se afirma que existan hooks automáticos.
 
 La etapa no cierra la auditoría general: el inventario de investigación de 6.469 dotes sigue pendiente de revisión individual.
+
+## Actualización de cobertura · etapa 54 · 22-12-2026
+
+- El catálogo original D&D pasa de **144 a 145 dotes**.
+- **Comentario oportuno** admite Persuasión o Interpretación mediante requisitos alternativos. La opción de Interpretación incorpora el concepto de **Interpretación de distracción** (`4UXyMtXLaOxuH6Js`) a la dote existente, sin duplicar su función de ayudar a un aliado a ocultarse o apartarse de la atención.
+- **Burla incisiva** (`0GF2j54roPFIDmXf`, Comentario agudo / Bon Mot) crea una continuación de nivel 4 que sirve tanto en combate como en interacción social.
+- **Poderío intimidante** (`XFJiGllNZp8Xebda`) se considera cubierto por **Presencia intimidante**; se descarta el componente de penalización por idioma, que no tiene equivalente universal en D&D 5e.
+- Los tres IDs fuente quedan asociados a sus adaptaciones en `scripts/dotes-catalogo.js` para evitar duplicados.
+- Los requisitos de habilidades alternativas, la cadena y las fichas Foundry sincronizadas cuentan con pruebas nuevas. Las pruebas sociales y el efecto de combate se adjudican con reglas nativas; no se afirma automatización de estas tiradas.

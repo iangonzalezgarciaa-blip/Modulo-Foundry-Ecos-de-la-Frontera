@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 53,
+  "version": 54,
   "sistema": "dnd5e",
   "titulo": "Dotes menores y caminos de especialización",
-  "etapa": 53,
+  "etapa": 54,
   "politica": "Cada dote menor define una especialidad reconocible. Las dotes universales, de clase y de anatomía conservan requisitos verificables; las cadenas son breves, los efectos tienen límites de uso y cada camino ofrece aplicación en combate y fuera de él. Las opciones anatómicas solo se ofrecen cuando la especie posee el rasgo físico exigido.",
   "dotes": [
     {
@@ -2863,29 +2863,52 @@
       "clase": [],
       "ascendencia": [],
       "req": {
-        "pericias": [
-          {
-            "skill": "per",
-            "rango": 1
-          }
+        "pericias": [],
+        "periciasAlternativas": [
+          [
+            {
+              "skill": "per",
+              "rango": 1
+            },
+            {
+              "skill": "prf",
+              "rango": 1
+            }
+          ]
         ],
         "car": {
           "cha": 13
         },
         "otros": []
       },
-      "requisitosTexto": "Carisma 13 y competencia en Persuasión.",
+      "requisitosTexto": "Carisma 13 y competencia en Persuasión o Interpretación.",
       "accion": {
         "tipo": "action",
         "duracion": "una Acción"
       },
       "regla": {
-        "tipo": "distraccion-social",
-        "objetivo": "una criatura que te oiga y comprenda a 30 pies",
-        "beneficio": "un aliado tiene ventaja en la siguiente prueba de Destreza (Sigilo) para apartarse de la atención del objetivo",
-        "frecuencia": "una vez por Descanso Corto"
+        "tipo": "distraccion-social-y-escenica",
+        "objetivo": "una criatura a 30 pies que pueda percibir tu intervención",
+        "metodos": [
+          {
+            "habilidad": "Carisma (Persuasión)",
+            "oposicion": "Sabiduría (Perspicacia)",
+            "condicion": "comentario verbal que el objetivo pueda oír y comprender"
+          },
+          {
+            "habilidad": "Carisma (Interpretación)",
+            "oposicion": "Sabiduría (Percepción)",
+            "condicion": "gesto o actuación que el objetivo pueda ver u oír"
+          }
+        ],
+        "beneficio": "un aliado obtiene ventaja en la siguiente prueba de Destreza (Sigilo) antes del final de tu próximo turno para apartarse de la atención del objetivo",
+        "frecuencia": "una vez por Descanso Corto",
+        "limites": [
+          "no impone condiciones",
+          "no funciona si el objetivo ya conoce la maniobra"
+        ]
       },
-      "descripcion": "<p>Sabes interrumpir una conversación con una observación precisa y dirigir la atención hacia el detalle equivocado. Como Acción, elige una criatura a 30 pies o menos que pueda oírte y comprenderte. Haz una prueba de Carisma (Persuasión) enfrentada a Sabiduría (Perspicacia) del objetivo.</p><p>Si tienes éxito, elige un aliado que pueda verte u oírte: tiene ventaja en la siguiente prueba de Destreza (Sigilo) que haga antes del final de tu próximo turno para apartarse de la atención de esa criatura. Esta dote no impone condiciones ni funciona si el objetivo ya conoce la maniobra. Puedes usarla una vez por Descanso Corto.</p>",
+      "descripcion": "<p>Sabes interrumpir una conversación con una observación precisa o una actuación breve para dirigir la atención hacia otro detalle. Como Acción, elige una criatura a 30 pies o menos y decide cómo distraerla.</p><p><strong>Comentario verbal.</strong> Si utilizas una frase, la criatura debe poder oírte y comprenderte. Haz una prueba de Carisma (Persuasión) enfrentada a Sabiduría (Perspicacia) del objetivo.</p><p><strong>Interpretación.</strong> Si recurres a un gesto, una pequeña actuación o una maniobra escénica, la criatura debe poder verte u oírte. Haz una prueba de Carisma (Interpretación) enfrentada a Sabiduría (Percepción). Si tu actuación depende de palabras, el objetivo debe comprenderlas.</p><p>Si tienes éxito, elige un aliado que pueda percibirte: tiene ventaja en la siguiente prueba de Destreza (Sigilo) que haga antes del final de tu próximo turno para apartarse de la atención de esa criatura. Esta dote no impone condiciones ni funciona si el objetivo ya conoce la maniobra. Puedes usarla una vez por Descanso Corto.</p>",
       "img": "icons/svg/item-bag.svg",
       "item": {
         "_id": "e03x000000000008",
@@ -2894,9 +2917,9 @@
         "img": "icons/svg/item-bag.svg",
         "system": {
           "description": {
-            "value": "<p>Sabes interrumpir una conversación con una observación precisa y dirigir la atención hacia el detalle equivocado. Como Acción, elige una criatura a 30 pies o menos que pueda oírte y comprenderte. Haz una prueba de Carisma (Persuasión) enfrentada a Sabiduría (Perspicacia) del objetivo.</p><p>Si tienes éxito, elige un aliado que pueda verte u oírte: tiene ventaja en la siguiente prueba de Destreza (Sigilo) que haga antes del final de tu próximo turno para apartarse de la atención de esa criatura. Esta dote no impone condiciones ni funciona si el objetivo ya conoce la maniobra. Puedes usarla una vez por Descanso Corto.</p>"
+            "value": "<p>Sabes interrumpir una conversación con una observación precisa o una actuación breve para dirigir la atención hacia otro detalle. Como Acción, elige una criatura a 30 pies o menos y decide cómo distraerla.</p><p><strong>Comentario verbal.</strong> Si utilizas una frase, la criatura debe poder oírte y comprenderte. Haz una prueba de Carisma (Persuasión) enfrentada a Sabiduría (Perspicacia) del objetivo.</p><p><strong>Interpretación.</strong> Si recurres a un gesto, una pequeña actuación o una maniobra escénica, la criatura debe poder verte u oírte. Haz una prueba de Carisma (Interpretación) enfrentada a Sabiduría (Percepción). Si tu actuación depende de palabras, el objetivo debe comprenderlas.</p><p>Si tienes éxito, elige un aliado que pueda percibirte: tiene ventaja en la siguiente prueba de Destreza (Sigilo) que haga antes del final de tu próximo turno para apartarse de la atención de esa criatura. Esta dote no impone condiciones ni funciona si el objetivo ya conoce la maniobra. Puedes usarla una vez por Descanso Corto.</p>"
           },
-          "requirements": "Carisma 13 y competencia en Persuasión.",
+          "requirements": "Carisma 13 y competencia en Persuasión o Interpretación.",
           "type": {
             "value": "feat",
             "subtype": ""
@@ -2909,7 +2932,7 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "comentario-agudo",
-              "version": 3
+              "version": 4
             }
           }
         }
@@ -10683,6 +10706,105 @@
         "amenazas",
         "percepción",
         "rastreo"
+      ],
+      "fuente": "Ecos de la Frontera · dote original D&D 5e"
+    },
+    {
+      "id": "burla-incisiva",
+      "nombre": "Burla incisiva",
+      "categoria": "skill",
+      "nivel": 4,
+      "rareza": "common",
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [],
+        "periciasAlternativas": [
+          [
+            {
+              "skill": "per",
+              "rango": 1
+            },
+            {
+              "skill": "prf",
+              "rango": 1
+            }
+          ]
+        ],
+        "car": {
+          "cha": 15
+        },
+        "otros": []
+      },
+      "prerrequisitosDotes": [
+        "comentario-agudo"
+      ],
+      "nombresPrerrequisitos": [
+        "Comentario oportuno"
+      ],
+      "repetible": false,
+      "accion": {
+        "tipo": "action",
+        "duracion": "una Acción"
+      },
+      "regla": {
+        "tipo": "replica-que-desconcentra",
+        "objetivo": "una criatura a 30 pies que pueda oírte y comprenderte",
+        "prueba": "Carisma (Persuasión o Interpretación) enfrentada a Sabiduría (Perspicacia)",
+        "combate": {
+          "beneficio": "desventaja en la siguiente salvación de Sabiduría",
+          "duracion": "antes del final de tu próximo turno"
+        },
+        "social": {
+          "beneficio": "desventaja en la siguiente prueba de Sabiduría (Perspicacia) para detectar una mentira o valorar una acción Influir tuya o de un aliado",
+          "duracion": "1 minuto"
+        },
+        "frecuencia": "una vez por Descanso Corto",
+        "limites": [
+          "el efecto afecta a una sola tirada",
+          "no impone Asustado ni Hechizado",
+          "no interrumpe Concentración automáticamente",
+          "no obliga a obedecer"
+        ]
+      },
+      "descripcion": "<p>Has aprendido a convertir una observación mordaz en una presión psicológica que abre una oportunidad para tus aliados. Como Acción, elige una criatura a 30 pies o menos que pueda oírte y comprenderte. Haz una prueba de Carisma (Persuasión o Interpretación) enfrentada a Sabiduría (Perspicacia) del objetivo.</p><p><strong>Éxito.</strong> La criatura queda desconcentrada por tu réplica. Si estás en un encuentro, tiene desventaja en la siguiente salvación de Sabiduría que haga antes del final de tu próximo turno. Fuera de un encuentro, tiene desventaja en la siguiente prueba de Sabiduría (Perspicacia) que haga durante el próximo minuto para detectar una mentira o valorar un intento de Influir realizado por ti o por uno de tus aliados.</p><p>El efecto termina después de esa tirada o cuando vence su duración, lo que ocurra primero. No impone las condiciones Asustado o Hechizado, no interrumpe la Concentración automáticamente y no obliga al objetivo a obedecerte. Puedes usar esta dote una vez por Descanso Corto.</p>",
+      "img": "icons/svg/item-bag.svg",
+      "item": {
+        "_id": "e03x000000000145",
+        "name": "Burla incisiva",
+        "type": "feat",
+        "img": "icons/svg/item-bag.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a convertir una observación mordaz en una presión psicológica que abre una oportunidad para tus aliados. Como Acción, elige una criatura a 30 pies o menos que pueda oírte y comprenderte. Haz una prueba de Carisma (Persuasión o Interpretación) enfrentada a Sabiduría (Perspicacia) del objetivo.</p><p><strong>Éxito.</strong> La criatura queda desconcentrada por tu réplica. Si estás en un encuentro, tiene desventaja en la siguiente salvación de Sabiduría que haga antes del final de tu próximo turno. Fuera de un encuentro, tiene desventaja en la siguiente prueba de Sabiduría (Perspicacia) que haga durante el próximo minuto para detectar una mentira o valorar un intento de Influir realizado por ti o por uno de tus aliados.</p><p>El efecto termina después de esa tirada o cuando vence su duración, lo que ocurra primero. No impone las condiciones Asustado o Hechizado, no interrumpe la Concentración automáticamente y no obliga al objetivo a obedecerte. Puedes usar esta dote una vez por Descanso Corto.</p>"
+          },
+          "requirements": "Carisma 15, competencia en Persuasión o Interpretación y Comentario oportuno.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera · dote original"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "burla-incisiva",
+              "version": 1
+            }
+          }
+        }
+      },
+      "requisitosTexto": "Carisma 15, competencia en Persuasión o Interpretación y Comentario oportuno.",
+      "familia": "Influencia e intriga",
+      "etiquetas": [
+        "social",
+        "intriga",
+        "combate",
+        "persuasión",
+        "interpretación",
+        "desconcentrar"
       ],
       "fuente": "Ecos de la Frontera · dote original D&D 5e"
     }
