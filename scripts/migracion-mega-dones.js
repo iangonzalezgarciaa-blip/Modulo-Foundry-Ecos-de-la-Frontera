@@ -97,7 +97,7 @@ export function planificarMegaDote(actor, perfil) {
   if (conflictos.length) return { ok: false, reason: "hueco-ocupado", conflictos: conflictos.map(x => x.name) };
 
   const itemData = {
-    _id: perfil.megaDonId === "coloso-polimata" ? "clauMegaColoso01" : "odonMegaBrezal001",
+    _id: perfil.megaDonId === "coloso-polimata" ? "clauMegaColoso01" : "odonMegaBrezal01",
     name: perfil.nombre,
     type: "feat",
     img: "icons/svg/sword.svg",
