@@ -9,7 +9,7 @@ const feat = catalog.dotes.find(item => item.id === "mirada-intimidante");
 test("la etapa 48 completa Mirada intimidante sin duplicar su ficha D&D", () => {
   assert.ok(catalog.version >= 48);
   assert.ok(catalog.etapa >= 48);
-  assert.equal(catalog.dotes.length, 119);
+  assert.ok(catalog.dotes.length >= 119);
   assert.equal(new Set(catalog.dotes.map(item => item.id)).size, catalog.dotes.length);
   assert.equal(new Set(catalog.dotes.map(item => item.item._id)).size, catalog.dotes.length);
   assert.ok(feat);

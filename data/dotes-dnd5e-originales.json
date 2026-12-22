@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": 49,
+  "version": 50,
   "sistema": "dnd5e",
-  "titulo": "Dotes originales D&D 5e y adaptaciones PF2e aprobadas",
-  "etapa": 49,
-  "politica": "Las entradas jugables contienen diseño, nombres y redacción originales. El material de referencia externo no se copia ni se distribuye como regla de juego. La etapa 25 incorpora cinco adaptaciones nuevas de conceptos PF2e, reescritas como reglas D&D 5e y niveladas en el catálogo compartido. La etapa 26 añade cinco adaptaciones de rango avanzado (niveles D&D 8, 12 y 16), manteniendo sus prerrequisitos de característica, competencia, dotes previas e idiomas. La etapa 27 incorpora dos adaptaciones de utilidad narrativa de PF2e, reescritas con requisitos y límites propios de D&D 5e: Un hogar en cada puerto y Guía divina. La etapa 28 incorpora Entrenamiento fonético, una adaptación lingüística limitada a imitar y transcribir sonidos sin comprender el idioma. La etapa 29 añade Lengua de señas y Desactivación cautelosa, adaptaciones limitadas a comunicación visual y defensa ante trampas no mágicas. La etapa 34 añade Intimidación rápida y Conocedor de sociedades secretas, con reglas sociales D&D y requisitos verificables. La etapa 35 incorpora Especialidad artesana, limitada a una herramienta competente y una familia de objetos no mágicos; no altera tiempos, costes ni fabricación mágica. La etapa 36 añade Reparador de campo: +2 a pruebas de reparación mundana solicitadas por el DM cuando se usa una herramienta de artesano competente y adecuada, sin reducir tiempo/coste ni alterar el conjuro Remendar. La etapa 37 incorpora Remiendo provisional, una acción para recuperar temporalmente la función mundana básica de un objeto no mágico dañado pero no destruido; no restaura puntos de golpe ni piezas, y el arreglo termina al recibir daño o repararse normalmente. La etapa 38 completa la adaptación de Perspicacia forense (*Forensic Acumen*) mediante Examen forense: reduce el examen a 5 minutos y añade una prueba de seguimiento inmediata con +2, siempre limitada a la evidencia física disponible. La etapa 39 adapta All of the Animal como Aprovechamiento de la presa: una hora de trabajo sobre una Bestia Grande o mayor muerta en las últimas 24 horas proporciona alimento diario para el personaje y una criatura Mediana adicional, una sola vez por cadáver y sin generar materiales, botín ni conservación automática. La etapa 40 adapta Craft Facsimile como Facsímil de campo: permite crear en un minuto una imitación visual rudimentaria de un objeto mundano pequeño con herramientas de artesano competentes y materiales disponibles. No reproduce funciones, mecanismos, documentación, valores ni propiedades mágicas y se descubre al examinarla. La etapa 41 completa la cobertura de Group Coercion mediante la dote existente Intimidación colectiva: una sola prueba de Intimidación se compara con la CD individual de cada objetivo de un grupo que pueda ver y oír la advertencia. Se registra su ID PF2e para evitar una segunda entrada y se conservan los límites de D&D sobre miedo y obediencia. La etapa 42 completa Experienced Smuggler mediante Guardado discreto: para esconder un objeto Diminuto sobre la persona frente a observadores pasivos, el resultado del d20 tiene un mínimo de 10, o 15 si el personaje tiene Pericia en Juego de manos. Las búsquedas activas y la observación directa no reciben este beneficio. La etapa 43 completa Acrobatic Performer mediante Intérprete acrobático: permite usar Acrobacias para actuaciones físicas y añade +1 cuando el personaje también tiene competencia en Interpretación. Se conserva la ficha original y se registra la equivalencia PF2e para impedir duplicados. La etapa 44 completa Survey Wildlife mediante la dote existente Rastros del entorno: tras superar la inspección de señales, permite una segunda prueba de conocimiento con penalizador −2, anulado por Pericia en Supervivencia; no crea una dote nueva ni revela datos que los indicios no permitan sostener. La etapa 45 completa la equivalencia de Read Lips mediante la dote D&D existente Lectura labial: lectura automática en condiciones tranquilas y prueba de Sabiduría (Percepción) en encuentros o circunstancias difíciles; conserva la ficha y evita duplicados, sin trasladar condiciones PF2e que no existen en D&D 5e. La etapa 46 completa la equivalencia de Predict Weather mediante la dote D&D existente Pronóstico de intemperie: conserva su ficha, CD y alcance, añade un único intento cada 24 horas, ajustes de dificultad por visibilidad y una bonificación de preparación +1; adapta los grados de éxito PF2e a una resolución binaria D&D sin pronósticos falsos por fallo crítico. La etapa 46 completa Predict Weather mediante Pronóstico de intemperie: un intento cada 24 horas, ajustes por visibilidad, previsión natural en cinco millas y bonificación +1 a una única prueba preparatoria; no importa grados de éxito ni falsos pronósticos por fallo crítico. La etapa 47 completa Lie to Me mediante la dote D&D existente Ojo del embustero: permite usar una prueba activa de Carisma (Engaño) en lugar de Sabiduría (Perspicacia) para detectar una mentira deliberada durante un diálogo bilateral; se registra la equivalencia para evitar duplicados. La etapa 48 completa Intimidating Glare mediante la dote D&D existente Mirada intimidante: permite realizar una amenaza visual y no verbal sin compartir idioma cuando el objetivo pueda verla y comprenda la amenaza; no aplica estados de miedo ni concede obediencia. La etapa 49 completa Cat Fall mediante la dote D&D existente Descenso amortiguado: reduce pasivamente la distancia efectiva de cada caída en 10 pies, o 25 pies si el personaje tiene Pericia en Acrobacias; no importa rangos Maestro/Legendario ni consume Reacción o usos.",
+  "titulo": "Dotes menores y caminos de especialización",
+  "etapa": 50,
+  "politica": "Cada dote menor define una especialidad reconocible. Las dotes universales, de clase y de anatomía conservan requisitos verificables; las cadenas son breves, los efectos tienen límites de uso y cada camino ofrece aplicación en combate y fuera de él. Las opciones anatómicas solo se ofrecen cuando la especie posee el rasgo físico exigido.",
   "dotes": [
     {
       "id": "herbolaria-de-campana",
@@ -61,7 +61,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Exploración y supervivencia",
+      "etiquetas": [
+        "exploración",
+        "supervivencia",
+        "viaje"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "desvio-instintivo",
@@ -121,7 +128,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Combate y defensa",
+      "etiquetas": [
+        "combate",
+        "defensa",
+        "táctica"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "susurros-de-la-hojarasca",
@@ -186,7 +200,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Comunicación y señales",
+      "etiquetas": [
+        "comunicación",
+        "señales",
+        "idiomas"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "primeros-auxilios-tacticos",
@@ -250,7 +271,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Medicina y cuidado",
+      "etiquetas": [
+        "medicina",
+        "apoyo",
+        "salud"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "descenso-amortiguado",
@@ -316,7 +344,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Movimiento y acrobacia",
+      "etiquetas": [
+        "movilidad",
+        "acrobacia",
+        "exploración"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "equilibrio-sereno",
@@ -373,7 +408,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Movimiento y acrobacia",
+      "etiquetas": [
+        "movilidad",
+        "acrobacia",
+        "exploración"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "contorsionista-metodico",
@@ -434,7 +476,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Movimiento y acrobacia",
+      "etiquetas": [
+        "movilidad",
+        "acrobacia",
+        "exploración"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "escalada-fluida",
@@ -494,7 +543,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Movimiento y acrobacia",
+      "etiquetas": [
+        "movilidad",
+        "acrobacia",
+        "exploración"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "salto-medido",
@@ -553,7 +609,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Movimiento y acrobacia",
+      "etiquetas": [
+        "movilidad",
+        "acrobacia",
+        "exploración"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "rescate-vertical",
@@ -614,7 +677,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Movimiento y acrobacia",
+      "etiquetas": [
+        "movilidad",
+        "acrobacia",
+        "exploración"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "rastreador-persistente",
@@ -675,7 +745,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Exploración y supervivencia",
+      "etiquetas": [
+        "exploración",
+        "supervivencia",
+        "viaje"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "huellas-ocultas",
@@ -734,7 +811,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Exploración y supervivencia",
+      "etiquetas": [
+        "exploración",
+        "supervivencia",
+        "viaje"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "recolector-eficiente",
@@ -791,7 +875,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Exploración y supervivencia",
+      "etiquetas": [
+        "exploración",
+        "supervivencia",
+        "viaje"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "pronostico-de-intemperie",
@@ -884,7 +975,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Exploración y supervivencia",
+      "etiquetas": [
+        "exploración",
+        "supervivencia",
+        "viaje"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "cartografo-de-rutas",
@@ -945,7 +1043,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Exploración y supervivencia",
+      "etiquetas": [
+        "exploración",
+        "supervivencia",
+        "viaje"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "fogonero-de-campana",
@@ -1001,7 +1106,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Exploración y supervivencia",
+      "etiquetas": [
+        "exploración",
+        "supervivencia",
+        "viaje"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "naturalista-de-campo",
@@ -1057,7 +1169,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Exploración y supervivencia",
+      "etiquetas": [
+        "exploración",
+        "supervivencia",
+        "viaje"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "lectura-de-toxicidad",
@@ -1116,7 +1235,12 @@
             }
           }
         }
-      }
+      },
+      "familia": "Talentos de habilidad",
+      "etiquetas": [
+        "habilidad"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "amansador-paciente",
@@ -1178,7 +1302,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Exploración y supervivencia",
+      "etiquetas": [
+        "exploración",
+        "supervivencia",
+        "viaje"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "lector-de-fauna",
@@ -1236,7 +1367,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Exploración y supervivencia",
+      "etiquetas": [
+        "exploración",
+        "supervivencia",
+        "viaje"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "montura-serena",
@@ -1292,7 +1430,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Exploración y supervivencia",
+      "etiquetas": [
+        "exploración",
+        "supervivencia",
+        "viaje"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "triage-de-descanso",
@@ -1360,7 +1505,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Medicina y cuidado",
+      "etiquetas": [
+        "medicina",
+        "apoyo",
+        "salud"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "diagnostico-metodico",
@@ -1422,7 +1574,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Medicina y cuidado",
+      "etiquetas": [
+        "medicina",
+        "apoyo",
+        "salud"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "prevencion-de-campana",
@@ -1488,7 +1647,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Exploración y supervivencia",
+      "etiquetas": [
+        "exploración",
+        "supervivencia",
+        "viaje"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "archivista-de-campo",
@@ -1546,7 +1712,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Investigación y sentidos",
+      "etiquetas": [
+        "investigación",
+        "percepción",
+        "conocimiento"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "investigador-de-indicios",
@@ -1607,7 +1780,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Investigación y sentidos",
+      "etiquetas": [
+        "investigación",
+        "percepción",
+        "conocimiento"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "analista-de-mecanismos",
@@ -1669,7 +1849,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Investigación y sentidos",
+      "etiquetas": [
+        "investigación",
+        "percepción",
+        "conocimiento"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "memoria-de-testimonio",
@@ -1729,7 +1916,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Investigación y sentidos",
+      "etiquetas": [
+        "investigación",
+        "percepción",
+        "conocimiento"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "lectura-labial",
@@ -1806,7 +2000,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Investigación y sentidos",
+      "etiquetas": [
+        "investigación",
+        "percepción",
+        "conocimiento"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "vigia-meticuloso",
@@ -1868,7 +2069,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Investigación y sentidos",
+      "etiquetas": [
+        "investigación",
+        "percepción",
+        "conocimiento"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "interrogador-paciente",
@@ -1928,7 +2136,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Influencia e intriga",
+      "etiquetas": [
+        "social",
+        "intriga",
+        "engaño"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "negociador-sereno",
@@ -1990,7 +2205,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Influencia e intriga",
+      "etiquetas": [
+        "social",
+        "intriga",
+        "engaño"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "codigo-de-senales",
@@ -2058,7 +2280,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Comunicación y señales",
+      "etiquetas": [
+        "comunicación",
+        "señales",
+        "idiomas"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "red-de-senales",
@@ -2122,7 +2351,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Comunicación y señales",
+      "etiquetas": [
+        "comunicación",
+        "señales",
+        "idiomas"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "presa-de-coloso",
@@ -2185,7 +2421,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Exploración y supervivencia",
+      "etiquetas": [
+        "exploración",
+        "supervivencia",
+        "viaje"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "dominio-de-colosos",
@@ -2251,7 +2494,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Combate y defensa",
+      "etiquetas": [
+        "combate",
+        "defensa",
+        "táctica"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "protocolo-antitoxico",
@@ -2321,7 +2571,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Medicina y cuidado",
+      "etiquetas": [
+        "medicina",
+        "apoyo",
+        "salud"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "resistencia-antitoxica",
@@ -2384,7 +2641,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Medicina y cuidado",
+      "etiquetas": [
+        "medicina",
+        "apoyo",
+        "salud"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "interprete-acrobatico",
@@ -2443,7 +2707,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Comunicación y señales",
+      "etiquetas": [
+        "comunicación",
+        "señales",
+        "idiomas"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "tacticas-de-emboscada",
@@ -2505,7 +2776,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Combate y defensa",
+      "etiquetas": [
+        "combate",
+        "defensa",
+        "táctica"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "disfraz-de-reserva",
@@ -2567,7 +2845,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Influencia e intriga",
+      "etiquetas": [
+        "social",
+        "intriga",
+        "engaño"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "comentario-agudo",
@@ -2628,7 +2913,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Influencia e intriga",
+      "etiquetas": [
+        "social",
+        "intriga",
+        "engaño"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "planificador-de-batallas",
@@ -2690,7 +2982,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Combate y defensa",
+      "etiquetas": [
+        "combate",
+        "defensa",
+        "táctica"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "ojo-biografico",
@@ -2752,7 +3051,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Investigación y sentidos",
+      "etiquetas": [
+        "investigación",
+        "percepción",
+        "conocimiento"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "trepador-de-combate",
@@ -2813,7 +3119,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Movimiento y acrobacia",
+      "etiquetas": [
+        "movilidad",
+        "acrobacia",
+        "exploración"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "confabulador",
@@ -2874,7 +3187,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Influencia e intriga",
+      "etiquetas": [
+        "social",
+        "intriga",
+        "engaño"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "conexiones-criminales",
@@ -2935,7 +3255,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Influencia e intriga",
+      "etiquetas": [
+        "social",
+        "intriga",
+        "engaño"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "falsa-devocion",
@@ -2993,7 +3320,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Influencia e intriga",
+      "etiquetas": [
+        "social",
+        "intriga",
+        "engaño"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "indagacion-discreta",
@@ -3051,7 +3385,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Oficios y equipo",
+      "etiquetas": [
+        "oficio",
+        "herramientas",
+        "equipo"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "interpretacion-distractora",
@@ -3112,7 +3453,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Comunicación y señales",
+      "etiquetas": [
+        "comunicación",
+        "señales",
+        "idiomas"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "conocimiento-incierto",
@@ -3173,7 +3521,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Investigación y sentidos",
+      "etiquetas": [
+        "investigación",
+        "percepción",
+        "conocimiento"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "palabras-de-aliento",
@@ -3234,7 +3589,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Combate y defensa",
+      "etiquetas": [
+        "combate",
+        "defensa",
+        "táctica"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "impresion-colectiva",
@@ -3295,7 +3657,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Influencia e intriga",
+      "etiquetas": [
+        "social",
+        "intriga",
+        "engaño"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "intimidacion-colectiva",
@@ -3356,7 +3725,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Influencia e intriga",
+      "etiquetas": [
+        "social",
+        "intriga",
+        "engaño"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "confraternizador",
@@ -3414,7 +3790,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Influencia e intriga",
+      "etiquetas": [
+        "social",
+        "intriga",
+        "engaño"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "herramienta-improvisada",
@@ -3474,7 +3857,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Oficios y equipo",
+      "etiquetas": [
+        "oficio",
+        "herramientas",
+        "equipo"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "inoculacion-de-campana",
@@ -3546,7 +3936,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Exploración y supervivencia",
+      "etiquetas": [
+        "exploración",
+        "supervivencia",
+        "viaje"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "ojos-de-la-ciudad",
@@ -3606,7 +4003,12 @@
             }
           }
         }
-      }
+      },
+      "familia": "Talentos de habilidad",
+      "etiquetas": [
+        "habilidad"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "ojo-para-cantidades",
@@ -3663,7 +4065,12 @@
             }
           }
         }
-      }
+      },
+      "familia": "Talentos de habilidad",
+      "etiquetas": [
+        "habilidad"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "mirada-intimidante",
@@ -3720,7 +4127,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Influencia e intriga",
+      "etiquetas": [
+        "social",
+        "intriga",
+        "engaño"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "presencia-intimidante",
@@ -3780,7 +4194,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Influencia e intriga",
+      "etiquetas": [
+        "social",
+        "intriga",
+        "engaño"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "trepador-lider",
@@ -3841,7 +4262,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Movimiento y acrobacia",
+      "etiquetas": [
+        "movilidad",
+        "acrobacia",
+        "exploración"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "dado-fiable",
@@ -3902,7 +4330,12 @@
             }
           }
         }
-      }
+      },
+      "familia": "Versatilidad",
+      "etiquetas": [
+        "versatilidad"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "explorador-de-rutas",
@@ -3963,7 +4396,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Exploración y supervivencia",
+      "etiquetas": [
+        "exploración",
+        "supervivencia",
+        "viaje"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "aptitud-polivalente",
@@ -4016,7 +4456,12 @@
             }
           }
         }
-      }
+      },
+      "familia": "Versatilidad",
+      "etiquetas": [
+        "versatilidad"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "tratamiento-coordinado",
@@ -4081,7 +4526,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Exploración y supervivencia",
+      "etiquetas": [
+        "exploración",
+        "supervivencia",
+        "viaje"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "ascenso-experto",
@@ -4150,7 +4602,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Movimiento y acrobacia",
+      "etiquetas": [
+        "movilidad",
+        "acrobacia",
+        "exploración"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "salto-de-potencia",
@@ -4214,7 +4673,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Movimiento y acrobacia",
+      "etiquetas": [
+        "movilidad",
+        "acrobacia",
+        "exploración"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "guardado-discreto",
@@ -4278,7 +4744,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Oficios y equipo",
+      "etiquetas": [
+        "oficio",
+        "herramientas",
+        "equipo"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "lector-de-contratos",
@@ -4341,7 +4814,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Investigación y sentidos",
+      "etiquetas": [
+        "investigación",
+        "percepción",
+        "conocimiento"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "examen-forense",
@@ -4414,7 +4894,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Investigación y sentidos",
+      "etiquetas": [
+        "investigación",
+        "percepción",
+        "conocimiento"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "paso-de-incognito",
@@ -4488,7 +4975,12 @@
             }
           }
         }
-      }
+      },
+      "familia": "Talentos de habilidad",
+      "etiquetas": [
+        "habilidad"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "voz-serena",
@@ -4562,7 +5054,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Comunicación y señales",
+      "etiquetas": [
+        "comunicación",
+        "señales",
+        "idiomas"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "ojo-del-embustero",
@@ -4631,7 +5130,12 @@
             }
           }
         }
-      }
+      },
+      "familia": "Talentos de habilidad",
+      "etiquetas": [
+        "habilidad"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "montaje-veloz",
@@ -4702,7 +5206,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Movimiento y acrobacia",
+      "etiquetas": [
+        "movilidad",
+        "acrobacia",
+        "exploración"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "estilo-de-combate-acuatico",
@@ -4766,7 +5277,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Movimiento y acrobacia",
+      "etiquetas": [
+        "movilidad",
+        "acrobacia",
+        "exploración"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "rastros-del-entorno",
@@ -4849,7 +5367,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Exploración y supervivencia",
+      "etiquetas": [
+        "exploración",
+        "supervivencia",
+        "viaje"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "mimetismo-del-terreno",
@@ -4927,7 +5452,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Exploración y supervivencia",
+      "etiquetas": [
+        "exploración",
+        "supervivencia",
+        "viaje"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "mentira-cautivadora",
@@ -4996,7 +5528,12 @@
             }
           }
         }
-      }
+      },
+      "familia": "Talentos de habilidad",
+      "etiquetas": [
+        "habilidad"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "planificacion-previsora",
@@ -5075,7 +5612,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Oficios y equipo",
+      "etiquetas": [
+        "oficio",
+        "herramientas",
+        "equipo"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "aclimatacion-de-campana",
@@ -5148,7 +5692,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Exploración y supervivencia",
+      "etiquetas": [
+        "exploración",
+        "supervivencia",
+        "viaje"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "ojo-critico-del-comprador",
@@ -5229,7 +5780,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Investigación y sentidos",
+      "etiquetas": [
+        "investigación",
+        "percepción",
+        "conocimiento"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "lector-de-formaciones",
@@ -5306,7 +5864,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Investigación y sentidos",
+      "etiquetas": [
+        "investigación",
+        "percepción",
+        "conocimiento"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "artista-virtuoso",
@@ -5377,7 +5942,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Comunicación y señales",
+      "etiquetas": [
+        "comunicación",
+        "señales",
+        "idiomas"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "conocedor-del-terreno",
@@ -5446,7 +6018,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Exploración y supervivencia",
+      "etiquetas": [
+        "exploración",
+        "supervivencia",
+        "viaje"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "instinto-de-desactivacion",
@@ -5509,7 +6088,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Combate y defensa",
+      "etiquetas": [
+        "combate",
+        "defensa",
+        "táctica"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "recuperacion-comica",
@@ -5570,7 +6156,12 @@
             }
           }
         }
-      }
+      },
+      "familia": "Talentos de habilidad",
+      "etiquetas": [
+        "habilidad"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "escurrirse-con-agilidad",
@@ -5639,7 +6230,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Movimiento y acrobacia",
+      "etiquetas": [
+        "movilidad",
+        "acrobacia",
+        "exploración"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "discurso-cifrado",
@@ -5711,7 +6309,14 @@
           }
         }
       },
-      "repetible": true
+      "repetible": true,
+      "familia": "Comunicación y señales",
+      "etiquetas": [
+        "comunicación",
+        "señales",
+        "idiomas"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "adiestramiento-de-campo",
@@ -5791,7 +6396,12 @@
             }
           }
         }
-      }
+      },
+      "familia": "Talentos de habilidad",
+      "etiquetas": [
+        "habilidad"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "saliente-rapido",
@@ -5866,7 +6476,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Movimiento y acrobacia",
+      "etiquetas": [
+        "movilidad",
+        "acrobacia",
+        "exploración"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "radiestesia-de-campo",
@@ -5943,7 +6560,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Exploración y supervivencia",
+      "etiquetas": [
+        "exploración",
+        "supervivencia",
+        "viaje"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "bloqueo-reactivo",
@@ -6012,7 +6636,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Combate y defensa",
+      "etiquetas": [
+        "combate",
+        "defensa",
+        "táctica"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "paladar-experto",
@@ -6086,7 +6717,12 @@
             }
           }
         }
-      }
+      },
+      "familia": "Talentos de habilidad",
+      "etiquetas": [
+        "habilidad"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "escalada-magistral",
@@ -6161,7 +6797,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Movimiento y acrobacia",
+      "etiquetas": [
+        "movilidad",
+        "acrobacia",
+        "exploración"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "vanguardia-alerta",
@@ -6236,7 +6879,12 @@
             }
           }
         }
-      }
+      },
+      "familia": "Versatilidad",
+      "etiquetas": [
+        "versatilidad"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "lengua-franca",
@@ -6308,7 +6956,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Comunicación y señales",
+      "etiquetas": [
+        "comunicación",
+        "señales",
+        "idiomas"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "guia-del-horizonte",
@@ -6382,7 +7037,12 @@
             }
           }
         }
-      }
+      },
+      "familia": "Talentos de habilidad",
+      "etiquetas": [
+        "habilidad"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "hogar-en-cada-puerto",
@@ -6449,7 +7109,12 @@
             }
           }
         }
-      }
+      },
+      "familia": "Versatilidad",
+      "etiquetas": [
+        "versatilidad"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "guia-divina",
@@ -6521,7 +7186,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Exploración y supervivencia",
+      "etiquetas": [
+        "exploración",
+        "supervivencia",
+        "viaje"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "entrenamiento-fonetico",
@@ -6591,7 +7263,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Comunicación y señales",
+      "etiquetas": [
+        "comunicación",
+        "señales",
+        "idiomas"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "lengua-de-senas",
@@ -6662,7 +7341,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Comunicación y señales",
+      "etiquetas": [
+        "comunicación",
+        "señales",
+        "idiomas"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "desactivacion-cautelosa",
@@ -6738,7 +7424,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Combate y defensa",
+      "etiquetas": [
+        "combate",
+        "defensa",
+        "táctica"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "control-de-la-respiracion",
@@ -6808,7 +7501,12 @@
       "requirements": "Constitución 13 y competencia en Atletismo.",
       "source": {
         "custom": "Ecos de la Frontera · dote original D&D 5e"
-      }
+      },
+      "familia": "Talentos de habilidad",
+      "etiquetas": [
+        "habilidad"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "combate-subacuatico",
@@ -6877,7 +7575,14 @@
       "requirements": "Competencia en Atletismo.",
       "source": {
         "custom": "Ecos de la Frontera · dote original D&D 5e"
-      }
+      },
+      "familia": "Movimiento y acrobacia",
+      "etiquetas": [
+        "movilidad",
+        "acrobacia",
+        "exploración"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "sofocar-llamas",
@@ -6953,7 +7658,12 @@
       "requirements": "Competencia en Naturaleza o Supervivencia.",
       "source": {
         "custom": "Ecos de la Frontera · dote original D&D 5e"
-      }
+      },
+      "familia": "Talentos de habilidad",
+      "etiquetas": [
+        "habilidad"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "auxiliar-de-armaduras",
@@ -7020,7 +7730,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Oficios y equipo",
+      "etiquetas": [
+        "oficio",
+        "herramientas",
+        "equipo"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "charlatan-arcano",
@@ -7087,7 +7804,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Oficios y equipo",
+      "etiquetas": [
+        "oficio",
+        "herramientas",
+        "equipo"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "etiqueta-cortesana",
@@ -7152,7 +7876,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Investigación y sentidos",
+      "etiquetas": [
+        "investigación",
+        "percepción",
+        "conocimiento"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "carterista",
@@ -7218,7 +7949,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Oficios y equipo",
+      "etiquetas": [
+        "oficio",
+        "herramientas",
+        "equipo"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "sustraccion-sutil",
@@ -7287,7 +8025,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Oficios y equipo",
+      "etiquetas": [
+        "oficio",
+        "herramientas",
+        "equipo"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "disfraz-rapido",
@@ -7354,7 +8099,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Influencia e intriga",
+      "etiquetas": [
+        "social",
+        "intriga",
+        "engaño"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "intimidacion-rapida",
@@ -7421,7 +8173,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Influencia e intriga",
+      "etiquetas": [
+        "social",
+        "intriga",
+        "engaño"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "conocedor-sociedades-secretas",
@@ -7499,7 +8258,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Influencia e intriga",
+      "etiquetas": [
+        "social",
+        "intriga",
+        "engaño"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "especialidad-artesana",
@@ -7635,7 +8401,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Oficios y equipo",
+      "etiquetas": [
+        "oficio",
+        "herramientas",
+        "equipo"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "reparador-de-campo",
@@ -7772,7 +8545,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Oficios y equipo",
+      "etiquetas": [
+        "oficio",
+        "herramientas",
+        "equipo"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "remiendo-provisional",
@@ -7838,7 +8618,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Oficios y equipo",
+      "etiquetas": [
+        "oficio",
+        "herramientas",
+        "equipo"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "aprovechamiento-de-la-presa",
@@ -7916,7 +8703,14 @@
             }
           }
         }
-      }
+      },
+      "familia": "Exploración y supervivencia",
+      "etiquetas": [
+        "exploración",
+        "supervivencia",
+        "viaje"
+      ],
+      "fuente": "Ecos de la Frontera"
     },
     {
       "id": "facsimil-de-campo",
@@ -8058,6 +8852,1392 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "facsimil-de-campo",
+              "version": 1
+            }
+          }
+        }
+      },
+      "familia": "Oficios y equipo",
+      "etiquetas": [
+        "oficio",
+        "herramientas",
+        "equipo"
+      ],
+      "fuente": "Ecos de la Frontera"
+    },
+    {
+      "id": "vigia-de-la-vanguardia",
+      "nombre": "Vigía de la vanguardia",
+      "categoria": "general",
+      "nivel": 2,
+      "rareza": "common",
+      "familia": "Protección y resistencia",
+      "etiquetas": [
+        "tanque",
+        "vigilancia",
+        "protección"
+      ],
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [],
+        "car": {
+          "con": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Constitución 13.",
+      "accion": {
+        "tipo": "reaction",
+        "disparador": "una criatura visible ataca a un aliado a 5 pies o menos",
+        "frecuencia": "bonificador de competencia por Descanso Largo"
+      },
+      "regla": {
+        "tipo": "guardia-protectora",
+        "efectoCombate": "desventaja en un ataque contra un aliado",
+        "usos": "bonificador de competencia por Descanso Largo",
+        "efectoExploracion": "ventaja en la primera prueba de Percepción para detectar una aproximación durante una guardia de 8 horas"
+      },
+      "descripcion": "<p>No pierdes de vista a quienes dependen de ti. Cuando una criatura que puedas ver ataca a un aliado a 5 pies o menos de ti, puedes usar tu Reacción para imponer desventaja a esa tirada. Puedes usar esta reacción un número de veces igual a tu bonificador de competencia por Descanso Largo. Fuera de combate, si dedicas 1 minuto a organizar la guardia de un campamento o posición defendida, tienes ventaja en la primera prueba de Sabiduría (Percepción) que hagas para detectar una aproximación hostil durante las próximas 8 horas. La alerta solo cubre lo que puedas percibir.</p>",
+      "img": "icons/svg/shield.svg",
+      "fuente": "Ecos de la Frontera",
+      "item": {
+        "_id": "e03x000000000120",
+        "name": "Vigía de la vanguardia",
+        "type": "feat",
+        "img": "icons/svg/shield.svg",
+        "system": {
+          "description": {
+            "value": "<p>No pierdes de vista a quienes dependen de ti. Cuando una criatura que puedas ver ataca a un aliado a 5 pies o menos de ti, puedes usar tu Reacción para imponer desventaja a esa tirada. Puedes usar esta reacción un número de veces igual a tu bonificador de competencia por Descanso Largo. Fuera de combate, si dedicas 1 minuto a organizar la guardia de un campamento o posición defendida, tienes ventaja en la primera prueba de Sabiduría (Percepción) que hagas para detectar una aproximación hostil durante las próximas 8 horas. La alerta solo cubre lo que puedas percibir.</p>"
+          },
+          "requirements": "Constitución 13.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "vigia-de-la-vanguardia",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "muro-de-la-compania",
+      "nombre": "Muro de la compañía",
+      "categoria": "general",
+      "nivel": 6,
+      "rareza": "common",
+      "familia": "Protección y resistencia",
+      "etiquetas": [
+        "tanque",
+        "interposición",
+        "fortificación"
+      ],
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ath",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "con": 15
+        },
+        "otros": []
+      },
+      "prerrequisitosDotes": [
+        "vigia-de-la-vanguardia"
+      ],
+      "requisitosTexto": "Constitución 15, competencia en Atletismo y Vigía de la vanguardia.",
+      "accion": {
+        "tipo": "passive",
+        "frecuencia": "cada vez que activa Vigía de la vanguardia"
+      },
+      "regla": {
+        "tipo": "reduccion-dano-aliado",
+        "formula": "1d8 + bonificador de competencia",
+        "prerrequisito": "vigia-de-la-vanguardia",
+        "efectoExploracion": "ventaja en Atletismo para mantener barreras o apuntalar pasos"
+      },
+      "descripcion": "<p>Has aprendido a recibir el golpe sin abandonar tu posición. Si una criatura impacta a un aliado con el ataque contra el que has usado Vigía de la vanguardia, reduces el daño recibido por ese aliado en 1d8 + tu bonificador de competencia. No consume una Reacción adicional ni una carga distinta: utiliza la misma reacción de Vigía. Fuera de combate, tienes ventaja en las pruebas de Fuerza (Atletismo) para mantener cerrada una puerta, sostener un paso bloqueado o apuntalar una estructura no mágica durante el tiempo necesario para que tus compañeros crucen. El DM decide si el peso o la estructura superan tu capacidad.</p>",
+      "img": "icons/svg/shield.svg",
+      "fuente": "Ecos de la Frontera",
+      "item": {
+        "_id": "e03x000000000121",
+        "name": "Muro de la compañía",
+        "type": "feat",
+        "img": "icons/svg/shield.svg",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a recibir el golpe sin abandonar tu posición. Si una criatura impacta a un aliado con el ataque contra el que has usado Vigía de la vanguardia, reduces el daño recibido por ese aliado en 1d8 + tu bonificador de competencia. No consume una Reacción adicional ni una carga distinta: utiliza la misma reacción de Vigía. Fuera de combate, tienes ventaja en las pruebas de Fuerza (Atletismo) para mantener cerrada una puerta, sostener un paso bloqueado o apuntalar una estructura no mágica durante el tiempo necesario para que tus compañeros crucen. El DM decide si el peso o la estructura superan tu capacidad.</p>"
+          },
+          "requirements": "Constitución 15, competencia en Atletismo y Vigía de la vanguardia.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "muro-de-la-compania",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "bastion-de-ultima-hora",
+      "nombre": "Bastión de última hora",
+      "categoria": "general",
+      "nivel": 12,
+      "rareza": "common",
+      "familia": "Protección y resistencia",
+      "etiquetas": [
+        "tanque",
+        "sacrificio",
+        "aguante"
+      ],
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ath",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "con": 17
+        },
+        "otros": []
+      },
+      "prerrequisitosDotes": [
+        "muro-de-la-compania"
+      ],
+      "requisitosTexto": "Constitución 17, competencia en Atletismo y Muro de la compañía.",
+      "accion": {
+        "tipo": "reaction",
+        "disparador": "un aliado adyacente recibiría daño de un ataque que lo reduce a 0 PG",
+        "frecuencia": "una vez por Descanso Largo"
+      },
+      "regla": {
+        "tipo": "interposicion-sacrificial",
+        "objetivo": "un aliado a 5 pies",
+        "efecto": "el aliado queda a 1 PG y el daño se transfiere al personaje",
+        "frecuencia": "una vez por Descanso Largo",
+        "efectoExploracion": "ventaja en salvaciones de Constitución contra agotamiento por marcha forzada y clima extremo"
+      },
+      "descripcion": "<p>Te niegas a dejar caer a un compañero. Una vez por Descanso Largo, cuando un aliado a 5 pies o menos recibe daño de un ataque que lo reduciría a 0 puntos de golpe, puedes usar tu Reacción para recibir ese daño en su lugar. Tu aliado queda con 1 punto de golpe; resuelve el daño transferido contra ti aplicando tus propias resistencias, inmunidades y demás defensas. Si el daño te reduce a 0 puntos de golpe, sufres las consecuencias normales. Fuera de combate, tienes ventaja en las salvaciones de Constitución para resistir agotamiento por marcha forzada o condiciones ambientales extremas.</p>",
+      "img": "icons/svg/shield.svg",
+      "fuente": "Ecos de la Frontera",
+      "item": {
+        "_id": "e03x000000000122",
+        "name": "Bastión de última hora",
+        "type": "feat",
+        "img": "icons/svg/shield.svg",
+        "system": {
+          "description": {
+            "value": "<p>Te niegas a dejar caer a un compañero. Una vez por Descanso Largo, cuando un aliado a 5 pies o menos recibe daño de un ataque que lo reduciría a 0 puntos de golpe, puedes usar tu Reacción para recibir ese daño en su lugar. Tu aliado queda con 1 punto de golpe; resuelve el daño transferido contra ti aplicando tus propias resistencias, inmunidades y demás defensas. Si el daño te reduce a 0 puntos de golpe, sufres las consecuencias normales. Fuera de combate, tienes ventaja en las salvaciones de Constitución para resistir agotamiento por marcha forzada o condiciones ambientales extremas.</p>"
+          },
+          "requirements": "Constitución 17, competencia en Atletismo y Muro de la compañía.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "bastion-de-ultima-hora",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "agarre-de-luchador",
+      "nombre": "Agarre de luchador",
+      "categoria": "skill",
+      "nivel": 2,
+      "rareza": "common",
+      "familia": "Lucha libre",
+      "etiquetas": [
+        "agarre",
+        "lucha",
+        "control corporal"
+      ],
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ath",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "str": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Fuerza 13 y competencia en Atletismo.",
+      "accion": {
+        "tipo": "bonusAction",
+        "frecuencia": "una vez por turno"
+      },
+      "regla": {
+        "tipo": "agarre-tras-golpe",
+        "condiciones": [
+          "impactar con un ataque sin armas",
+          "mano manipuladora libre",
+          "máximo una categoría de tamaño mayor"
+        ],
+        "efectoExploracion": "ventaja en Atletismo para asegurar con cuerdas o grilletes"
+      },
+      "descripcion": "<p>Tu técnica convierte el contacto en control. Una vez por turno, cuando impactas a una criatura con un ataque sin armas, puedes intentar Agarrarla como Acción adicional. El objetivo no puede ser más de una categoría de tamaño mayor que tú y debes tener una mano manipuladora libre; resuelve el intento con las reglas normales de Agarrar de tu versión de D&D. Fuera de combate, tienes ventaja en las pruebas de Fuerza (Atletismo) para asegurar con cuerdas o grilletes a una criatura voluntaria, incapacitada o que ya tengas Agarrada.</p>",
+      "img": "icons/svg/punch.svg",
+      "fuente": "Ecos de la Frontera",
+      "item": {
+        "_id": "e03x000000000123",
+        "name": "Agarre de luchador",
+        "type": "feat",
+        "img": "icons/svg/punch.svg",
+        "system": {
+          "description": {
+            "value": "<p>Tu técnica convierte el contacto en control. Una vez por turno, cuando impactas a una criatura con un ataque sin armas, puedes intentar Agarrarla como Acción adicional. El objetivo no puede ser más de una categoría de tamaño mayor que tú y debes tener una mano manipuladora libre; resuelve el intento con las reglas normales de Agarrar de tu versión de D&D. Fuera de combate, tienes ventaja en las pruebas de Fuerza (Atletismo) para asegurar con cuerdas o grilletes a una criatura voluntaria, incapacitada o que ya tengas Agarrada.</p>"
+          },
+          "requirements": "Fuerza 13 y competencia en Atletismo.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "agarre-de-luchador",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "llave-articular",
+      "nombre": "Llave articular",
+      "categoria": "skill",
+      "nivel": 6,
+      "rareza": "common",
+      "familia": "Lucha libre",
+      "etiquetas": [
+        "agarre",
+        "desarme",
+        "derribo"
+      ],
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ath",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "str": 15
+        },
+        "otros": []
+      },
+      "prerrequisitosDotes": [
+        "agarre-de-luchador"
+      ],
+      "requisitosTexto": "Fuerza 15, Pericia en Atletismo y Agarre de luchador.",
+      "accion": {
+        "tipo": "bonusAction",
+        "frecuencia": "bonificador de competencia por Descanso Largo"
+      },
+      "regla": {
+        "tipo": "llave-de-lucha",
+        "salvacion": "Fuerza",
+        "cd": "8 + bonificador de competencia + modificador de Fuerza",
+        "efectoSiFalla": [
+          "suelta un objeto que sostiene",
+          "queda Derribada"
+        ],
+        "frecuencia": "bonificador de competencia por Descanso Largo"
+      },
+      "descripcion": "<p>Sabes convertir una presa en una llave que obliga al rival a ceder. Mientras tengas una criatura Agarrada, puedes usar una Acción adicional para forzarla a realizar una salvación de Fuerza contra una CD igual a 8 + tu bonificador de competencia + tu modificador de Fuerza. Si falla, elige soltar un objeto que sostenga y no esté sujeto firmemente, o quedar Derribada. Puedes usar esta técnica un número de veces igual a tu bonificador de competencia por Descanso Largo. Fuera de combate, una criatura ya sometida no puede impedir que revises o retires un objeto que tenga en la mano si falla esta misma salvación.</p>",
+      "img": "icons/svg/punch.svg",
+      "fuente": "Ecos de la Frontera",
+      "item": {
+        "_id": "e03x000000000124",
+        "name": "Llave articular",
+        "type": "feat",
+        "img": "icons/svg/punch.svg",
+        "system": {
+          "description": {
+            "value": "<p>Sabes convertir una presa en una llave que obliga al rival a ceder. Mientras tengas una criatura Agarrada, puedes usar una Acción adicional para forzarla a realizar una salvación de Fuerza contra una CD igual a 8 + tu bonificador de competencia + tu modificador de Fuerza. Si falla, elige soltar un objeto que sostenga y no esté sujeto firmemente, o quedar Derribada. Puedes usar esta técnica un número de veces igual a tu bonificador de competencia por Descanso Largo. Fuera de combate, una criatura ya sometida no puede impedir que revises o retires un objeto que tenga en la mano si falla esta misma salvación.</p>"
+          },
+          "requirements": "Fuerza 15, Pericia en Atletismo y Agarre de luchador.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "llave-articular",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "estrangulamiento-controlado",
+      "nombre": "Estrangulamiento controlado",
+      "categoria": "skill",
+      "nivel": 10,
+      "rareza": "common",
+      "familia": "Lucha libre",
+      "etiquetas": [
+        "agarre",
+        "silencio",
+        "captura"
+      ],
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ath",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "str": 15,
+          "con": 15
+        },
+        "otros": []
+      },
+      "prerrequisitosDotes": [
+        "llave-articular"
+      ],
+      "requisitosTexto": "Fuerza 15, Constitución 15, Pericia en Atletismo y Llave articular.",
+      "accion": {
+        "tipo": "action",
+        "frecuencia": "una vez por turno mientras mantengas el Agarre"
+      },
+      "regla": {
+        "tipo": "estrangulamiento-controlado",
+        "condiciones": [
+          "objetivo Agarrado por ti",
+          "objetivo necesita respirar",
+          "objetivo no supera en más de una categoría de tamaño"
+        ],
+        "efectos": [
+          "no puede hablar",
+          "no puede proporcionar componentes verbales",
+          "no puede tomar aire"
+        ],
+        "resolucion": "aplicar las reglas normales de aguantar la respiración y asfixia; sin daño inmediato",
+        "escape": "el objetivo puede gastar su Acción al final de cada turno para intentar escapar"
+      },
+      "descripcion": "<p>Sabes aplicar una llave al cuello sin perder el control de la presa. Como Acción, mientras tengas Agarrada a una criatura que respire y no sea más de una categoría de tamaño mayor que tú, puedes intentar un estrangulamiento. El objetivo realiza una prueba para escapar de tu Agarre con las reglas normales; si no logra liberarse, no puede hablar ni proporcionar componentes verbales y no puede tomar aire mientras mantengas la llave. La criatura sigue las reglas normales de aguantar la respiración y asfixia de D&D: esta dote no causa daño inmediato ni la deja inconsciente de forma automática. Al final de cada uno de sus turnos puede usar su Acción para intentar escapar; el efecto termina si se libera, si tú quedas Incapacitado o si sueltas la presa. Fuera de combate, permite una captura silenciosa sin matar ni silenciar mágicamente al objetivo.</p>",
+      "img": "icons/svg/punch.svg",
+      "fuente": "Ecos de la Frontera",
+      "item": {
+        "_id": "e03x000000000125",
+        "name": "Estrangulamiento controlado",
+        "type": "feat",
+        "img": "icons/svg/punch.svg",
+        "system": {
+          "description": {
+            "value": "<p>Sabes aplicar una llave al cuello sin perder el control de la presa. Como Acción, mientras tengas Agarrada a una criatura que respire y no sea más de una categoría de tamaño mayor que tú, puedes intentar un estrangulamiento. El objetivo realiza una prueba para escapar de tu Agarre con las reglas normales; si no logra liberarse, no puede hablar ni proporcionar componentes verbales y no puede tomar aire mientras mantengas la llave. La criatura sigue las reglas normales de aguantar la respiración y asfixia de D&D: esta dote no causa daño inmediato ni la deja inconsciente de forma automática. Al final de cada uno de sus turnos puede usar su Acción para intentar escapar; el efecto termina si se libera, si tú quedas Incapacitado o si sueltas la presa. Fuera de combate, permite una captura silenciosa sin matar ni silenciar mágicamente al objetivo.</p>"
+          },
+          "requirements": "Fuerza 15, Constitución 15, Pericia en Atletismo y Llave articular.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "estrangulamiento-controlado",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "aplastamiento-metodico",
+      "nombre": "Aplastamiento metódico",
+      "categoria": "skill",
+      "nivel": 12,
+      "rareza": "common",
+      "familia": "Lucha libre",
+      "etiquetas": [
+        "agarre",
+        "daño contundente",
+        "lucha en el suelo"
+      ],
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ath",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "str": 15
+        },
+        "otros": []
+      },
+      "prerrequisitosDotes": [
+        "llave-articular"
+      ],
+      "requisitosTexto": "Fuerza 15, Pericia en Atletismo y Llave articular.",
+      "accion": {
+        "tipo": "passive",
+        "frecuencia": "una vez por turno"
+      },
+      "regla": {
+        "tipo": "dano-adicional-lucha",
+        "dano": "1d6 contundente",
+        "condiciones": [
+          "objetivo Agarrado por ti",
+          "objetivo Derribado"
+        ],
+        "efectoExploracion": "ventaja para mantener inmovilizada a una criatura voluntaria o incapacitada"
+      },
+      "descripcion": "<p>Cuando controlas la posición del rival, sabes descargar el peso sin perder la presa. Una vez por turno, cuando impactas con un ataque sin armas a una criatura que tengas Agarrada y Derribada, infliges 1d6 de daño contundente adicional. Fuera de combate, tienes ventaja en las pruebas de Fuerza (Atletismo) para mantener inmovilizada una criatura voluntaria o incapacitada mientras otra persona la registra, cura o asegura; esta ventaja no se aplica a una criatura que todavía pueda luchar y resistirse.</p>",
+      "img": "icons/svg/punch.svg",
+      "fuente": "Ecos de la Frontera",
+      "item": {
+        "_id": "e03x000000000126",
+        "name": "Aplastamiento metódico",
+        "type": "feat",
+        "img": "icons/svg/punch.svg",
+        "system": {
+          "description": {
+            "value": "<p>Cuando controlas la posición del rival, sabes descargar el peso sin perder la presa. Una vez por turno, cuando impactas con un ataque sin armas a una criatura que tengas Agarrada y Derribada, infliges 1d6 de daño contundente adicional. Fuera de combate, tienes ventaja en las pruebas de Fuerza (Atletismo) para mantener inmovilizada una criatura voluntaria o incapacitada mientras otra persona la registra, cura o asegura; esta ventaja no se aplica a una criatura que todavía pueda luchar y resistirse.</p>"
+          },
+          "requirements": "Fuerza 15, Pericia en Atletismo y Llave articular.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "aplastamiento-metodico",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "presa-multiple",
+      "nombre": "Presa múltiple",
+      "categoria": "skill",
+      "nivel": 14,
+      "rareza": "common",
+      "familia": "Lucha libre",
+      "etiquetas": [
+        "brazos múltiples",
+        "agarre múltiple",
+        "rescate"
+      ],
+      "clase": [],
+      "ascendencia": [],
+      "req": {
+        "pericias": [
+          {
+            "skill": "ath",
+            "rango": 2
+          }
+        ],
+        "car": {
+          "str": 17
+        },
+        "otros": [],
+        "anatomia": [
+          "brazos-multiples"
+        ]
+      },
+      "prerrequisitosDotes": [
+        "agarre-de-luchador"
+      ],
+      "requisitosTexto": "Fuerza 17, Pericia en Atletismo, Agarre de luchador y cuatro brazos manipuladores.",
+      "accion": {
+        "tipo": "passive",
+        "frecuencia": "una segunda presa por Acción de Ataque"
+      },
+      "regla": {
+        "tipo": "agarre-multiple",
+        "objetivoExtra": "una segunda criatura como parte del mismo ataque",
+        "maxObjetivos": 4,
+        "manosPorObjetivo": 1,
+        "condiciones": [
+          "un brazo manipulador libre por criatura",
+          "objetivos dentro del alcance normal"
+        ],
+        "limites": [
+          "brazos ocupados no pueden manipular objetos",
+          "si pierdes el uso de un brazo sueltas una presa"
+        ]
+      },
+      "descripcion": "<p>Tu anatomía y tu entrenamiento te permiten controlar varias presas a la vez. Cuando realizas un intento de Agarrar como parte de la Acción de Ataque, puedes intentar Agarrar a una segunda criatura dentro de tu alcance como parte de ese mismo ataque, realizando una prueba independiente contra ella. Debes disponer de un brazo manipulador libre para cada criatura; puedes mantener hasta cuatro criaturas Agarradas simultáneamente, nunca más que el número de brazos manipuladores que tengas disponibles. Cada brazo ocupado queda inutilizado para empuñar armas, escudos, manipular objetos o sujetar a otra criatura. Si pierdes el uso de un brazo, debes soltar una presa a tu elección. Fuera de combate, puedes sujetar a varios compañeros que caen, controlar prisioneros o ayudar a varias criaturas a cruzar una zona peligrosa, siempre que tengas brazos libres para cada una.</p>",
+      "img": "icons/svg/punch.svg",
+      "fuente": "Ecos de la Frontera",
+      "item": {
+        "_id": "e03x000000000127",
+        "name": "Presa múltiple",
+        "type": "feat",
+        "img": "icons/svg/punch.svg",
+        "system": {
+          "description": {
+            "value": "<p>Tu anatomía y tu entrenamiento te permiten controlar varias presas a la vez. Cuando realizas un intento de Agarrar como parte de la Acción de Ataque, puedes intentar Agarrar a una segunda criatura dentro de tu alcance como parte de ese mismo ataque, realizando una prueba independiente contra ella. Debes disponer de un brazo manipulador libre para cada criatura; puedes mantener hasta cuatro criaturas Agarradas simultáneamente, nunca más que el número de brazos manipuladores que tengas disponibles. Cada brazo ocupado queda inutilizado para empuñar armas, escudos, manipular objetos o sujetar a otra criatura. Si pierdes el uso de un brazo, debes soltar una presa a tu elección. Fuera de combate, puedes sujetar a varios compañeros que caen, controlar prisioneros o ayudar a varias criaturas a cruzar una zona peligrosa, siempre que tengas brazos libres para cada una.</p>"
+          },
+          "requirements": "Fuerza 17, Pericia en Atletismo, Agarre de luchador y cuatro brazos manipuladores.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "presa-multiple",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "rugido-de-la-manada",
+      "nombre": "Rugido de la manada",
+      "categoria": "class",
+      "nivel": 4,
+      "rareza": "common",
+      "familia": "Clase · Bárbaro",
+      "etiquetas": [
+        "furia",
+        "liderazgo",
+        "intimidación"
+      ],
+      "clase": [
+        "barbarian"
+      ],
+      "ascendencia": [],
+      "req": {
+        "pericias": [],
+        "car": {
+          "str": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Nivel 4 de Bárbaro y Fuerza 13.",
+      "accion": {
+        "tipo": "passive",
+        "disparador": "al entrar en Furia",
+        "frecuencia": "una vez por Descanso Largo"
+      },
+      "regla": {
+        "tipo": "apoyo-de-furia",
+        "pgTemporales": "bonificador de competencia + modificador de Constitución",
+        "objetivos": "hasta el bonificador de competencia",
+        "radioPies": 15,
+        "efectoExploracion": "ventaja en Intimidación para disuadir a bestias o grupos poco organizados"
+      },
+      "descripcion": "<p>Cuando entras en Furia, elige hasta un número de aliados igual a tu bonificador de competencia que puedan oírte a 15 pies o menos. Cada uno obtiene puntos de golpe temporales iguales a tu bonificador de competencia + tu modificador de Constitución (mínimo 1). Puedes concederlos una vez por Descanso Largo. Fuera de combate, un minuto de cántico o rugido de guerra te concede ventaja en una prueba de Carisma (Intimidación) para disuadir a bestias o a un grupo poco organizado de acercarse. No impone la condición Asustado ni obliga a nadie a obedecerte.</p>",
+      "img": "icons/svg/book.svg",
+      "fuente": "Ecos de la Frontera",
+      "item": {
+        "_id": "e03x000000000128",
+        "name": "Rugido de la manada",
+        "type": "feat",
+        "img": "icons/svg/book.svg",
+        "system": {
+          "description": {
+            "value": "<p>Cuando entras en Furia, elige hasta un número de aliados igual a tu bonificador de competencia que puedan oírte a 15 pies o menos. Cada uno obtiene puntos de golpe temporales iguales a tu bonificador de competencia + tu modificador de Constitución (mínimo 1). Puedes concederlos una vez por Descanso Largo. Fuera de combate, un minuto de cántico o rugido de guerra te concede ventaja en una prueba de Carisma (Intimidación) para disuadir a bestias o a un grupo poco organizado de acercarse. No impone la condición Asustado ni obliga a nadie a obedecerte.</p>"
+          },
+          "requirements": "Nivel 4 de Bárbaro y Fuerza 13.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "rugido-de-la-manada",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "cadencia-de-avance",
+      "nombre": "Cadencia de avance",
+      "categoria": "class",
+      "nivel": 4,
+      "rareza": "common",
+      "familia": "Clase · Bardo",
+      "etiquetas": [
+        "inspiración",
+        "movimiento",
+        "actuación"
+      ],
+      "clase": [
+        "bard"
+      ],
+      "ascendencia": [],
+      "req": {
+        "pericias": [],
+        "car": {
+          "cha": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Nivel 4 de Bardo y Carisma 13.",
+      "accion": {
+        "tipo": "passive",
+        "frecuencia": "una vez por turno; actuación una vez por Descanso Largo"
+      },
+      "regla": {
+        "tipo": "inspiracion-movimiento",
+        "alcancePies": 60,
+        "movimientoGratisPies": 5,
+        "efectoExploracion": "ventaja en la siguiente prueba de Interpretación o Persuasión tras una actuación de 10 minutos",
+        "preparacion": "una vez por Descanso Largo"
+      },
+      "descripcion": "<p>Una vez por turno, cuando una criatura a 60 pies o menos usa uno de tus dados de Inspiración Bárdica en una tirada, puede moverse hasta 5 pies sin provocar ataques de oportunidad. Fuera de combate, tras actuar o cantar durante 10 minutos, elige hasta un número de aliados igual a tu bonificador de competencia que te hayan escuchado. Cada uno tiene ventaja en su siguiente prueba de Carisma (Interpretación o Persuasión) para actuar ante un público o influir en un grupo receptivo durante la próxima hora. Puedes preparar esta actuación una vez por Descanso Largo. Una criatura no puede aplicar este beneficio y un dado de Inspiración Bárdica a la misma prueba.</p>",
+      "img": "icons/svg/book.svg",
+      "fuente": "Ecos de la Frontera",
+      "item": {
+        "_id": "e03x000000000129",
+        "name": "Cadencia de avance",
+        "type": "feat",
+        "img": "icons/svg/book.svg",
+        "system": {
+          "description": {
+            "value": "<p>Una vez por turno, cuando una criatura a 60 pies o menos usa uno de tus dados de Inspiración Bárdica en una tirada, puede moverse hasta 5 pies sin provocar ataques de oportunidad. Fuera de combate, tras actuar o cantar durante 10 minutos, elige hasta un número de aliados igual a tu bonificador de competencia que te hayan escuchado. Cada uno tiene ventaja en su siguiente prueba de Carisma (Interpretación o Persuasión) para actuar ante un público o influir en un grupo receptivo durante la próxima hora. Puedes preparar esta actuación una vez por Descanso Largo. Una criatura no puede aplicar este beneficio y un dado de Inspiración Bárdica a la misma prueba.</p>"
+          },
+          "requirements": "Nivel 4 de Bardo y Carisma 13.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "cadencia-de-avance",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "refugio-compartido",
+      "nombre": "Refugio compartido",
+      "categoria": "class",
+      "nivel": 4,
+      "rareza": "common",
+      "familia": "Clase · Clérigo",
+      "etiquetas": [
+        "curación",
+        "protección",
+        "ritual"
+      ],
+      "clase": [
+        "cleric"
+      ],
+      "ascendencia": [],
+      "req": {
+        "pericias": [],
+        "car": {
+          "wis": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Nivel 4 de Clérigo y Sabiduría 13.",
+      "accion": {
+        "tipo": "passive",
+        "frecuencia": "una vez por turno"
+      },
+      "regla": {
+        "tipo": "curacion-compartida",
+        "pgTemporales": "bonificador de competencia",
+        "alcancePies": 10,
+        "efectoExploracion": "bendición de refugio de 10 minutos; ventaja en la primera salvación contra miedo o enfermedad no mágica"
+      },
+      "descripcion": "<p>Una vez por turno, cuando un conjuro de Clérigo de nivel 1 o superior restaura puntos de golpe a una criatura, elige a otro aliado a 10 pies o menos del objetivo. Ese segundo aliado obtiene puntos de golpe temporales iguales a tu bonificador de competencia. Fuera de combate, puedes dedicar 10 minutos a bendecir un campamento o refugio. Hasta el siguiente amanecer, cada aliado que haya participado tiene ventaja en su primera salvación contra la condición Asustado o contra una enfermedad no mágica. Una criatura solo puede beneficiarse de esta bendición una vez por Descanso Largo.</p>",
+      "img": "icons/svg/book.svg",
+      "fuente": "Ecos de la Frontera",
+      "item": {
+        "_id": "e03x000000000130",
+        "name": "Refugio compartido",
+        "type": "feat",
+        "img": "icons/svg/book.svg",
+        "system": {
+          "description": {
+            "value": "<p>Una vez por turno, cuando un conjuro de Clérigo de nivel 1 o superior restaura puntos de golpe a una criatura, elige a otro aliado a 10 pies o menos del objetivo. Ese segundo aliado obtiene puntos de golpe temporales iguales a tu bonificador de competencia. Fuera de combate, puedes dedicar 10 minutos a bendecir un campamento o refugio. Hasta el siguiente amanecer, cada aliado que haya participado tiene ventaja en su primera salvación contra la condición Asustado o contra una enfermedad no mágica. Una criatura solo puede beneficiarse de esta bendición una vez por Descanso Largo.</p>"
+          },
+          "requirements": "Nivel 4 de Clérigo y Sabiduría 13.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "refugio-compartido",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "sendero-de-raices",
+      "nombre": "Sendero de raíces",
+      "categoria": "class",
+      "nivel": 4,
+      "rareza": "common",
+      "familia": "Clase · Druida",
+      "etiquetas": [
+        "naturaleza",
+        "control del terreno",
+        "exploración"
+      ],
+      "clase": [
+        "druid"
+      ],
+      "ascendencia": [],
+      "req": {
+        "pericias": [],
+        "car": {
+          "wis": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Nivel 4 de Druida y Sabiduría 13.",
+      "accion": {
+        "tipo": "passive",
+        "disparador": "cuando lanzas un conjuro de Druida",
+        "frecuencia": "una vez por turno"
+      },
+      "regla": {
+        "tipo": "raices-de-control",
+        "area": "cuadrado de 10 pies",
+        "alcancePies": 30,
+        "duracion": "hasta el comienzo de tu siguiente turno",
+        "efectoExploracion": "asideros y lianas naturales para facilitar un cruce"
+      },
+      "descripcion": "<p>Una vez por turno, cuando lanzas un conjuro de Druida mientras estás sobre tierra natural o vegetación, puedes hacer brotar raíces en un cuadrado de 10 pies que puedas ver a 30 pies o menos. Hasta el comienzo de tu siguiente turno, el área es terreno difícil para tus enemigos y no afecta al movimiento de tus aliados. Fuera de combate, puedes dedicar 1 minuto a hacer crecer raíces, lianas o asideros que faciliten cruzar un tramo de terreno natural; tú y hasta un número de aliados igual a tu bonificador de competencia tenéis ventaja en la siguiente prueba de Fuerza (Atletismo) o Destreza (Acrobacias) para atravesarlo. No funciona sobre piedra desnuda ni crea un puente de gran tamaño.</p>",
+      "img": "icons/svg/book.svg",
+      "fuente": "Ecos de la Frontera",
+      "item": {
+        "_id": "e03x000000000131",
+        "name": "Sendero de raíces",
+        "type": "feat",
+        "img": "icons/svg/book.svg",
+        "system": {
+          "description": {
+            "value": "<p>Una vez por turno, cuando lanzas un conjuro de Druida mientras estás sobre tierra natural o vegetación, puedes hacer brotar raíces en un cuadrado de 10 pies que puedas ver a 30 pies o menos. Hasta el comienzo de tu siguiente turno, el área es terreno difícil para tus enemigos y no afecta al movimiento de tus aliados. Fuera de combate, puedes dedicar 1 minuto a hacer crecer raíces, lianas o asideros que faciliten cruzar un tramo de terreno natural; tú y hasta un número de aliados igual a tu bonificador de competencia tenéis ventaja en la siguiente prueba de Fuerza (Atletismo) o Destreza (Acrobacias) para atravesarlo. No funciona sobre piedra desnuda ni crea un puente de gran tamaño.</p>"
+          },
+          "requirements": "Nivel 4 de Druida y Sabiduría 13.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "sendero-de-raices",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "orden-de-vanguardia",
+      "nombre": "Orden de vanguardia",
+      "categoria": "class",
+      "nivel": 4,
+      "rareza": "common",
+      "familia": "Clase · Guerrero",
+      "etiquetas": [
+        "táctica",
+        "movimiento aliado",
+        "liderazgo"
+      ],
+      "clase": [
+        "fighter"
+      ],
+      "ascendencia": [],
+      "req": {
+        "pericias": [],
+        "car": {
+          "str": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Nivel 4 de Guerrero y Fuerza 13.",
+      "accion": {
+        "tipo": "bonusAction",
+        "frecuencia": "bonificador de competencia por Descanso Largo"
+      },
+      "regla": {
+        "tipo": "orden-tactica",
+        "alcancePies": 30,
+        "movimiento": "mitad de la velocidad sin ataques de oportunidad",
+        "usos": "bonificador de competencia por Descanso Largo",
+        "efectoExploracion": "bonificador de competencia a iniciativa tras instrucción de 10 minutos"
+      },
+      "descripcion": "<p>Como Acción adicional, eliges a un aliado a 30 pies o menos que pueda verte u oírte. Puede moverse hasta la mitad de su velocidad sin provocar ataques de oportunidad. Puedes dar esta orden un número de veces igual a tu bonificador de competencia por Descanso Largo. Fuera de combate, si dedicas 10 minutos a instruir a un grupo de hasta ese mismo número de aliados, todos los que participen suman tu bonificador de competencia a su siguiente prueba de iniciativa durante las próximas 8 horas. La instrucción termina si el grupo no puede seguir el plan acordado.</p>",
+      "img": "icons/svg/book.svg",
+      "fuente": "Ecos de la Frontera",
+      "item": {
+        "_id": "e03x000000000132",
+        "name": "Orden de vanguardia",
+        "type": "feat",
+        "img": "icons/svg/book.svg",
+        "system": {
+          "description": {
+            "value": "<p>Como Acción adicional, eliges a un aliado a 30 pies o menos que pueda verte u oírte. Puede moverse hasta la mitad de su velocidad sin provocar ataques de oportunidad. Puedes dar esta orden un número de veces igual a tu bonificador de competencia por Descanso Largo. Fuera de combate, si dedicas 10 minutos a instruir a un grupo de hasta ese mismo número de aliados, todos los que participen suman tu bonificador de competencia a su siguiente prueba de iniciativa durante las próximas 8 horas. La instrucción termina si el grupo no puede seguir el plan acordado.</p>"
+          },
+          "requirements": "Nivel 4 de Guerrero y Fuerza 13.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "orden-de-vanguardia",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "paso-de-la-corriente",
+      "nombre": "Paso de la corriente",
+      "categoria": "class",
+      "nivel": 4,
+      "rareza": "common",
+      "familia": "Clase · Monje",
+      "etiquetas": [
+        "movilidad",
+        "desarmado",
+        "acrobacia"
+      ],
+      "clase": [
+        "monk"
+      ],
+      "ascendencia": [],
+      "req": {
+        "pericias": [],
+        "car": {
+          "dex": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Nivel 4 de Monje y Destreza 13.",
+      "accion": {
+        "tipo": "passive",
+        "frecuencia": "una vez por turno"
+      },
+      "regla": {
+        "tipo": "paso-desarmado",
+        "movimientoPies": 5,
+        "evitaAtaquesDeOportunidad": true,
+        "efectoExploracion": "ventaja en Acrobacias para equilibrio y escape de ataduras no mágicas"
+      },
+      "descripcion": "<p>Una vez por turno, después de impactar a una criatura con un ataque sin armas, puedes moverte hasta 5 pies sin provocar ataques de oportunidad de esa criatura. Fuera de combate, tienes ventaja en las pruebas de Destreza (Acrobacias) para mantener el equilibrio sobre superficies estrechas, húmedas o inestables y para escapar de cuerdas o ataduras no mágicas. Esta ventaja no permite atravesar huecos demasiado pequeños ni romper ataduras mágicas.</p>",
+      "img": "icons/svg/book.svg",
+      "fuente": "Ecos de la Frontera",
+      "item": {
+        "_id": "e03x000000000133",
+        "name": "Paso de la corriente",
+        "type": "feat",
+        "img": "icons/svg/book.svg",
+        "system": {
+          "description": {
+            "value": "<p>Una vez por turno, después de impactar a una criatura con un ataque sin armas, puedes moverte hasta 5 pies sin provocar ataques de oportunidad de esa criatura. Fuera de combate, tienes ventaja en las pruebas de Destreza (Acrobacias) para mantener el equilibrio sobre superficies estrechas, húmedas o inestables y para escapar de cuerdas o ataduras no mágicas. Esta ventaja no permite atravesar huecos demasiado pequeños ni romper ataduras mágicas.</p>"
+          },
+          "requirements": "Nivel 4 de Monje y Destreza 13.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "paso-de-la-corriente",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "voto-de-amparo",
+      "nombre": "Voto de amparo",
+      "categoria": "class",
+      "nivel": 4,
+      "rareza": "common",
+      "familia": "Clase · Paladín",
+      "etiquetas": [
+        "juramento",
+        "protección",
+        "miedo"
+      ],
+      "clase": [
+        "paladin"
+      ],
+      "ascendencia": [],
+      "req": {
+        "pericias": [],
+        "car": {
+          "cha": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Nivel 4 de Paladín y Carisma 13.",
+      "accion": {
+        "tipo": "reaction",
+        "disparador": "una criatura visible ataca a un aliado a 10 pies o menos",
+        "frecuencia": "bonificador de competencia por Descanso Largo"
+      },
+      "regla": {
+        "tipo": "voto-protector",
+        "bonusCA": 2,
+        "alcancePies": 10,
+        "usos": "bonificador de competencia por Descanso Largo",
+        "efectoExploracion": "ventaja en la siguiente salvación contra Asustado tras un juramento"
+      },
+      "descripcion": "<p>Cuando una criatura que puedas ver ataca a un aliado a 10 pies o menos de ti, puedes usar tu Reacción para concederle +2 a la CA contra ese ataque. Puedes usar este beneficio un número de veces igual a tu bonificador de competencia por Descanso Largo. Fuera de combate, tras un minuto de oración o juramento solemne, elige hasta un número de aliados igual a tu bonificador de competencia que puedan escucharte. Tienen ventaja en su siguiente salvación para evitar o terminar la condición Asustado durante la próxima hora.</p>",
+      "img": "icons/svg/book.svg",
+      "fuente": "Ecos de la Frontera",
+      "item": {
+        "_id": "e03x000000000134",
+        "name": "Voto de amparo",
+        "type": "feat",
+        "img": "icons/svg/book.svg",
+        "system": {
+          "description": {
+            "value": "<p>Cuando una criatura que puedas ver ataca a un aliado a 10 pies o menos de ti, puedes usar tu Reacción para concederle +2 a la CA contra ese ataque. Puedes usar este beneficio un número de veces igual a tu bonificador de competencia por Descanso Largo. Fuera de combate, tras un minuto de oración o juramento solemne, elige hasta un número de aliados igual a tu bonificador de competencia que puedan escucharte. Tienen ventaja en su siguiente salvación para evitar o terminar la condición Asustado durante la próxima hora.</p>"
+          },
+          "requirements": "Nivel 4 de Paladín y Carisma 13.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "voto-de-amparo",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "marca-del-rastro",
+      "nombre": "Marca del rastro",
+      "categoria": "class",
+      "nivel": 4,
+      "rareza": "common",
+      "familia": "Clase · Explorador",
+      "etiquetas": [
+        "caza",
+        "rastreo",
+        "presa"
+      ],
+      "clase": [
+        "ranger"
+      ],
+      "ascendencia": [],
+      "req": {
+        "pericias": [],
+        "car": {
+          "wis": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Nivel 4 de Explorador y Sabiduría 13.",
+      "accion": {
+        "tipo": "bonusAction",
+        "frecuencia": "bonificador de competencia por Descanso Largo"
+      },
+      "regla": {
+        "tipo": "marca-de-presa",
+        "duracion": "1 hora",
+        "danoAdicional": "1d4 una vez por turno",
+        "efectoExploracion": "ventaja en Supervivencia para rastrear y Percepción para localizar señales",
+        "noAcumulaCon": "Marca del cazador"
+      },
+      "descripcion": "<p>Como Acción adicional, marcas a una criatura cuyas huellas hayas examinado durante al menos 1 minuto y que puedas identificar por sus señales. La marca dura 1 hora y puedes mantener una sola presa marcada. Una vez por turno, el primer ataque con arma que impacte a esa presa inflige 1d4 de daño adicional. Además, tienes ventaja en las pruebas de Sabiduría (Supervivencia) para seguir su rastro y en Sabiduría (Percepción) para localizar señales recientes que haya dejado. Puedes usar la marca un número de veces igual a tu bonificador de competencia por Descanso Largo. No se acumula con el daño adicional de Marca del cazador: utiliza solo el dado de mayor tamaño.</p>",
+      "img": "icons/svg/book.svg",
+      "fuente": "Ecos de la Frontera",
+      "item": {
+        "_id": "e03x000000000135",
+        "name": "Marca del rastro",
+        "type": "feat",
+        "img": "icons/svg/book.svg",
+        "system": {
+          "description": {
+            "value": "<p>Como Acción adicional, marcas a una criatura cuyas huellas hayas examinado durante al menos 1 minuto y que puedas identificar por sus señales. La marca dura 1 hora y puedes mantener una sola presa marcada. Una vez por turno, el primer ataque con arma que impacte a esa presa inflige 1d4 de daño adicional. Además, tienes ventaja en las pruebas de Sabiduría (Supervivencia) para seguir su rastro y en Sabiduría (Percepción) para localizar señales recientes que haya dejado. Puedes usar la marca un número de veces igual a tu bonificador de competencia por Descanso Largo. No se acumula con el daño adicional de Marca del cazador: utiliza solo el dado de mayor tamaño.</p>"
+          },
+          "requirements": "Nivel 4 de Explorador y Sabiduría 13.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "marca-del-rastro",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "deslizamiento-de-sombra",
+      "nombre": "Deslizamiento de sombra",
+      "categoria": "class",
+      "nivel": 4,
+      "rareza": "common",
+      "familia": "Clase · Pícaro",
+      "etiquetas": [
+        "sigilo",
+        "movilidad",
+        "juego de manos"
+      ],
+      "clase": [
+        "rogue"
+      ],
+      "ascendencia": [],
+      "req": {
+        "pericias": [],
+        "car": {
+          "dex": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Nivel 4 de Pícaro y Destreza 13.",
+      "accion": {
+        "tipo": "passive",
+        "frecuencia": "una vez por turno"
+      },
+      "regla": {
+        "tipo": "deslizamiento-tras-ataque-furtivo",
+        "movimientoPies": 10,
+        "evitaAtaquesDeOportunidadDelObjetivo": true,
+        "efectoExploracion": "ventaja en Juego de manos para ocultar o recuperar objetos Diminutos en una multitud distraída"
+      },
+      "descripcion": "<p>Una vez por turno, inmediatamente después de infligir Ataque furtivo a una criatura, puedes moverte hasta 10 pies sin provocar ataques de oportunidad de esa criatura. Fuera de combate, tienes ventaja en las pruebas de Destreza (Juego de manos) para ocultar o recuperar un objeto Diminuto mientras participas en una conversación o te mezclas con una multitud distraída. Una búsqueda activa o la atención directa del objetivo se resuelven normalmente.</p>",
+      "img": "icons/svg/book.svg",
+      "fuente": "Ecos de la Frontera",
+      "item": {
+        "_id": "e03x000000000136",
+        "name": "Deslizamiento de sombra",
+        "type": "feat",
+        "img": "icons/svg/book.svg",
+        "system": {
+          "description": {
+            "value": "<p>Una vez por turno, inmediatamente después de infligir Ataque furtivo a una criatura, puedes moverte hasta 10 pies sin provocar ataques de oportunidad de esa criatura. Fuera de combate, tienes ventaja en las pruebas de Destreza (Juego de manos) para ocultar o recuperar un objeto Diminuto mientras participas en una conversación o te mezclas con una multitud distraída. Una búsqueda activa o la atención directa del objetivo se resuelven normalmente.</p>"
+          },
+          "requirements": "Nivel 4 de Pícaro y Destreza 13.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "deslizamiento-de-sombra",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "eco-de-la-esencia",
+      "nombre": "Eco de la esencia",
+      "categoria": "class",
+      "nivel": 4,
+      "rareza": "common",
+      "familia": "Clase · Hechicero",
+      "etiquetas": [
+        "metamagia",
+        "resistencia",
+        "sentidos mágicos"
+      ],
+      "clase": [
+        "sorcerer"
+      ],
+      "ascendencia": [],
+      "req": {
+        "pericias": [],
+        "car": {
+          "cha": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Nivel 4 de Hechicero y Carisma 13.",
+      "accion": {
+        "tipo": "passive",
+        "frecuencia": "una vez por turno"
+      },
+      "regla": {
+        "tipo": "resonancia-metamagica",
+        "pgTemporales": "bonificador de competencia",
+        "efectoExploracion": "detectar rastros mágicos recientes gastando 1 Punto de Hechicería"
+      },
+      "descripcion": "<p>Una vez por turno, cuando gastas uno o más Puntos de Hechicería para aplicar una opción de Metamagia, obtienes puntos de golpe temporales iguales a tu bonificador de competencia. Fuera de combate, puedes gastar 1 Punto de Hechicería y dedicar 1 minuto a examinar un objeto o lugar que toques. Con una prueba de Inteligencia (Arcanos), el DM puede revelarte si allí se usó magia durante las últimas 24 horas y su escuela si la señal aún permanece. No identifica al lanzador, el conjuro exacto ni su propósito.</p>",
+      "img": "icons/svg/book.svg",
+      "fuente": "Ecos de la Frontera",
+      "item": {
+        "_id": "e03x000000000137",
+        "name": "Eco de la esencia",
+        "type": "feat",
+        "img": "icons/svg/book.svg",
+        "system": {
+          "description": {
+            "value": "<p>Una vez por turno, cuando gastas uno o más Puntos de Hechicería para aplicar una opción de Metamagia, obtienes puntos de golpe temporales iguales a tu bonificador de competencia. Fuera de combate, puedes gastar 1 Punto de Hechicería y dedicar 1 minuto a examinar un objeto o lugar que toques. Con una prueba de Inteligencia (Arcanos), el DM puede revelarte si allí se usó magia durante las últimas 24 horas y su escuela si la señal aún permanece. No identifica al lanzador, el conjuro exacto ni su propósito.</p>"
+          },
+          "requirements": "Nivel 4 de Hechicero y Carisma 13.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "eco-de-la-esencia",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "ojo-del-patron",
+      "nombre": "Ojo del patrón",
+      "categoria": "class",
+      "nivel": 4,
+      "rareza": "common",
+      "familia": "Clase · Brujo",
+      "etiquetas": [
+        "patrón",
+        "maldición",
+        "rastreo"
+      ],
+      "clase": [
+        "warlock"
+      ],
+      "ascendencia": [],
+      "req": {
+        "pericias": [],
+        "car": {
+          "cha": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Nivel 4 de Brujo y Carisma 13.",
+      "accion": {
+        "tipo": "passive",
+        "frecuencia": "una vez por turno"
+      },
+      "regla": {
+        "tipo": "vinculo-del-patron",
+        "alcanceMillas": 1,
+        "efectoCombate": "reduce velocidad en 10 pies si falla salvación de Sabiduría",
+        "efectoExploracion": "percibir dirección aproximada de la criatura maldita"
+      },
+      "descripcion": "<p>Cuando aplicas un efecto de maldición de Brujo a una criatura, puedes percibir la dirección aproximada hacia ella mientras permanezca en el mismo plano y a 1 milla o menos. Una vez por turno, cuando impactas a esa criatura con un ataque, su velocidad se reduce en 10 pies hasta el comienzo de tu siguiente turno si falla una salvación de Sabiduría contra tu CD de conjuros. Fuera de combate, el vínculo te ayuda a seguir a tu presa marcada aunque haya salido de tu línea de visión; no revela su ubicación exacta ni atraviesa otros planos.</p>",
+      "img": "icons/svg/book.svg",
+      "fuente": "Ecos de la Frontera",
+      "item": {
+        "_id": "e03x000000000138",
+        "name": "Ojo del patrón",
+        "type": "feat",
+        "img": "icons/svg/book.svg",
+        "system": {
+          "description": {
+            "value": "<p>Cuando aplicas un efecto de maldición de Brujo a una criatura, puedes percibir la dirección aproximada hacia ella mientras permanezca en el mismo plano y a 1 milla o menos. Una vez por turno, cuando impactas a esa criatura con un ataque, su velocidad se reduce en 10 pies hasta el comienzo de tu siguiente turno si falla una salvación de Sabiduría contra tu CD de conjuros. Fuera de combate, el vínculo te ayuda a seguir a tu presa marcada aunque haya salido de tu línea de visión; no revela su ubicación exacta ni atraviesa otros planos.</p>"
+          },
+          "requirements": "Nivel 4 de Brujo y Carisma 13.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "ojo-del-patron",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "runa-de-contingencia",
+      "nombre": "Runa de contingencia",
+      "categoria": "class",
+      "nivel": 4,
+      "rareza": "common",
+      "familia": "Clase · Mago",
+      "etiquetas": [
+        "runas",
+        "defensa arcana",
+        "alarma"
+      ],
+      "clase": [
+        "wizard"
+      ],
+      "ascendencia": [],
+      "req": {
+        "pericias": [],
+        "car": {
+          "int": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Nivel 4 de Mago y Inteligencia 13.",
+      "accion": {
+        "tipo": "passive",
+        "frecuencia": "una runa por Descanso Corto o Largo"
+      },
+      "regla": {
+        "tipo": "runa-de-contingencia",
+        "bonusCA": "bonificador de competencia contra un ataque",
+        "efectoAlternativo": "alarma mental al tocar o mover un objeto fijo",
+        "alcanceMillas": 1
+      },
+      "descripcion": "<p>Al terminar un Descanso Corto o Largo, inscribes una runa en ti, en un aliado voluntario o en un objeto fijo. Elige su función. Si está sobre una criatura, una vez antes del siguiente Descanso Largo puede usar su Reacción cuando la ataque una criatura visible para sumar tu bonificador de competencia a su CA contra ese ataque; la runa se consume. Si está sobre un objeto fijo, te envía una señal mental si alguien lo toca o desplaza mientras permanezcas en el mismo plano y a 1 milla o menos. Solo puedes mantener una runa activa a la vez.</p>",
+      "img": "icons/svg/book.svg",
+      "fuente": "Ecos de la Frontera",
+      "item": {
+        "_id": "e03x000000000139",
+        "name": "Runa de contingencia",
+        "type": "feat",
+        "img": "icons/svg/book.svg",
+        "system": {
+          "description": {
+            "value": "<p>Al terminar un Descanso Corto o Largo, inscribes una runa en ti, en un aliado voluntario o en un objeto fijo. Elige su función. Si está sobre una criatura, una vez antes del siguiente Descanso Largo puede usar su Reacción cuando la ataque una criatura visible para sumar tu bonificador de competencia a su CA contra ese ataque; la runa se consume. Si está sobre un objeto fijo, te envía una señal mental si alguien lo toca o desplaza mientras permanezcas en el mismo plano y a 1 milla o menos. Solo puedes mantener una runa activa a la vez.</p>"
+          },
+          "requirements": "Nivel 4 de Mago y Inteligencia 13.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "runa-de-contingencia",
               "version": 1
             }
           }

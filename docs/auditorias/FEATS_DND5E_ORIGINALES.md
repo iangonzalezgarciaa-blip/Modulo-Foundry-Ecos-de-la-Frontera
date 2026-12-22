@@ -770,3 +770,12 @@ Se completa la equivalencia de **Descenso amortiguado** con *Cat Fall* (PF2e ID 
 - **Límites:** la distancia efectiva no baja de 0 pies. No evita la caída, no cambia la posición final ni elimina otras consecuencias adjudicadas por el DM. No se importan las escalas Maestro/Legendario de PF2e, que no tienen equivalencia directa en la progresión de competencia D&D 5e.
 
 La conversión conserva la mecánica central de Cat Fall —acortar la distancia que cuenta para el daño— y traduce los grados de competencia a dos escalones D&D comprobables: competencia y Pericia en Acrobacias. Se registra el ID PF2e para ocultar la entrada fuente y evitar duplicados.
+
+
+## Etapa 50 · revisión de calidad y familias
+
+El catálogo jugable pasa de 119 a 139 dotes. Todas las fichas disponen ahora de una familia y etiquetas que alimentan el buscador. La revisión prioriza protección del grupo, control corporal, captura silenciosa, daño de lucha y especialidades de clase.
+
+Los 2.874 documentos pendientes de revisión no aparecen como opciones aprobadas por defecto. Se mantienen separadas las dotes cuyos efectos son realmente distintos aunque compartan nombre. Una opción de visión nocturna que exige poseer ya visión en la oscuridad y vuelve a conceder exactamente el mismo sentido se excluye del selector.
+
+Las cadenas nuevas tienen niveles y prerrequisitos explícitos. El selector comprueba clase, anatomía, competencia y dotes previas antes de permitir la elección. El estrangulamiento conserva el tiempo de respiración de las reglas normales y ofrece al objetivo oportunidades de escapar; no causa daño ni muerte inmediata.

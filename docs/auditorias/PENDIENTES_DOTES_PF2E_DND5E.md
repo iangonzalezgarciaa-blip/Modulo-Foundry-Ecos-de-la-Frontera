@@ -577,3 +577,12 @@ La conversión conserva la mecánica central de Cat Fall —acortar la distancia
 
 
 La equivalencia de *Cat Fall* (PF2e ID `LQw0yIMDUJJkq1nD`) queda completada en la **etapa 49** mediante la ficha D&D existente **Descenso amortiguado**. No se añade una dote adicional.
+
+
+## Revisión de calidad · 22-12-2026
+
+El inventario recibido contiene 2.874 opciones pendientes de validación individual y no debe aparecer como una lista aprobada por defecto. La búsqueda del selector trabaja sobre el índice completo, muestra un máximo de 120 resultados por render y permite filtrar por nombre, efecto, familia, clase, especie, etiquetas y requisitos.
+
+La auditoría de nombres encontró 13 grupos con nombres repetidos; algunos son mecánicamente distintos (por ejemplo, Derribar marcial frente a Derribar mediante conjuro), por lo que no se fusionan automáticamente. Se excluye la opción que exige visión en la oscuridad y solo vuelve a conceder esa misma visión. Las mejoras de oscuridad mágica, sentidos temporales, sentidos de clase y progresiones expresamente escalonadas se mantienen separadas.
+
+El catálogo jugable añade 20 dotes y clasifica las existentes por familias. Las nuevas fichas muestran únicamente requisitos y reglas de juego. La elegibilidad anatómica impide elegir presa múltiple sin brazos manipuladores y mantiene el vuelo condicionado a alas registradas.

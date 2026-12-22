@@ -385,3 +385,28 @@ Se completa la equivalencia de **Descenso amortiguado** con *Cat Fall* (PF2e ID 
 - **Límites:** la distancia efectiva no baja de 0 pies. No evita la caída, no cambia la posición final ni elimina otras consecuencias adjudicadas por el DM. No se importan las escalas Maestro/Legendario de PF2e, que no tienen equivalencia directa en la progresión de competencia D&D 5e.
 
 La conversión conserva la mecánica central de Cat Fall —acortar la distancia que cuenta para el daño— y traduce los grados de competencia a dos escalones D&D comprobables: competencia y Pericia en Acrobacias. Se registra el ID PF2e para ocultar la entrada fuente y evitar duplicados.
+
+
+## Etapa 50 · caminos de especialización
+
+Se reorganiza el catálogo para que cada elección describa una vocación del personaje, no una colección de incrementos numéricos. Las dotes existentes reciben una familia y etiquetas de búsqueda. Se añaden tres escalones de guardián, cinco técnicas de lucha y una especialidad propia para cada una de las doce clases.
+
+### Protección y resistencia
+
+- **Vigía de la vanguardia** (nivel 2): protege a un compañero mediante una Reacción limitada por competencia y permite organizar una guardia eficaz durante la exploración.
+- **Muro de la compañía** (nivel 6): mejora esa interposición con reducción de daño y sirve para sostener pasos, puertas o estructuras mientras el grupo cruza.
+- **Bastión de última hora** (nivel 12): puede recibir el daño de un ataque que derribaría a un aliado, una vez por Descanso Largo; también resiste la marcha forzada y el clima extremo.
+
+### Lucha libre y control corporal
+
+- **Agarre de luchador** (nivel 2): convierte un golpe desarmado en una oportunidad de agarrar y facilita asegurar prisioneros o criaturas voluntarias.
+- **Llave articular** (nivel 6): una presa permite desarmar o derribar con una maniobra limitada por competencia.
+- **Estrangulamiento controlado** (nivel 10): permite una captura silenciosa; aplica las reglas normales de aguantar la respiración y asfixia, nunca daño inmediato ni inconsciencia automática.
+- **Aplastamiento metódico** (nivel 12): añade daño limitado contra una criatura que ya esté Agarrada y Derribada; también permite mantener inmovilizado a un objetivo sometido mientras se le atiende.
+- **Presa múltiple** (nivel 14): requiere cuatro brazos manipuladores. Un brazo queda ocupado por cada criatura; permite una presa adicional como parte de la Acción de Ataque y un máximo de cuatro objetivos.
+
+### Dotes distintivas de clase
+
+Cada clase obtiene una dote de nivel 4 con una expresión propia en combate y en el mundo: Rugido de la manada (Bárbaro), Cadencia de avance (Bardo), Refugio compartido (Clérigo), Sendero de raíces (Druida), Orden de vanguardia (Guerrero), Paso de la corriente (Monje), Voto de amparo (Paladín), Marca del rastro (Explorador), Deslizamiento de sombra (Pícaro), Eco de la esencia (Hechicero), Ojo del patrón (Brujo) y Runa de contingencia (Mago).
+
+Las dotes de clase exigen niveles reales en la clase indicada. Presa múltiple exige anatomía multibrazo; no se puede seleccionar por ser insectoide, tener alas, una cola o extremidades que no manipulan. Las fichas muestran requisitos y reglas de juego.

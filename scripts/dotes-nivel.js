@@ -336,10 +336,9 @@ export function evaluarDote(f = {}, hueco = null, ctx = {}) {
     } else if (nivel > hueco.nivel) motivos.push(`es de nivel ${nivel}; este hueco es de nivel ${hueco.nivel}`);
     if (f.categoria === "ancestry") {
       const ascendencias = f.ascendencia ?? [];
-      if (ascendencias.length && !ascendencias.some(a => (ctx.especiesCompatibles ?? ctx.ascendencias ?? []).includes(a))) {
+      if (!ascendencias.length || !ascendencias.some(a => (ctx.especiesCompatibles ?? ctx.ascendencias ?? []).includes(a))) {
         return { ok: false, fuera: true, motivos: [], dudas: [] };
       }
-      if (!ascendencias.length) dudas.push("la dote no declara una especie compatible; confirma el DM");
     }
   } else if (nivel > (Number(ctx.nivel) || 20)) motivos.push(`es de nivel ${nivel}`);
   if (f.rareza && f.rareza !== "common" && !ctx.raras) motivos.push(f.rareza === "rare" ? "rara: con permiso del DM" : "poco común: con permiso del DM");
@@ -533,7 +532,7 @@ async function indiceDotesOriginales() {
 
 /**
  * Reúne el catálogo propio, las dotes presentes en los compendios D&D5e instalados
- * y conversiones PF2e aprobadas individualmente. Los libros no se copian al módulo:
+ * y dotes especiales revisadas por el DM. Los libros no se copian al módulo:
  * los documentos oficiales se leen directamente desde el compendio del mundo.
  */
 async function indiceDotesNativas() {
@@ -590,6 +589,8 @@ async function indiceDotesPF2eConRevision() {
     // el documento PF2e antiguo como una segunda dote seleccionable.
     if (esFeatPF2eYaConvertido(entry)) continue;
     const meta = entry.flags?.[MOD]?.pf2e ?? {};
+    // Esta opción exigía visión en la oscuridad y solo volvía a conceder el mismo sentido.
+    if (String(meta.id ?? entry._id) === "akCO62yBCJLjjCZJ") continue;
     const revision = meta.revisionIndividual ?? meta.adaptacion?.revisionIndividual;
     const compatibilidad = meta.compatibilidadDnd ?? meta.adaptacion?.compatibilidadDnd;
     const aprobada = ["aprobada", "approved"].includes(String(revision).toLowerCase())
@@ -766,7 +767,7 @@ function claseSelector() {
         <header class="ecos-sd-cab"><p class="ecos-sd-hueco">${textoHueco(this.actor, this.hueco)}</p>
           <div class="ecos-sd-filtros"><input type="search" name="texto" value="${esc(this.f.texto)}" placeholder="Buscar nombre, clase, especie, requisito o efecto…">
             ${cats}${libre ? "" : `<label><input type="checkbox" name="todas" ${this.f.todas ? "checked" : ""}> Ver también las que todavía no puedes tomar</label>`}
-            ${gm ? `<label class="ecos-sd-dm"><input type="checkbox" name="revisarPF2e" ${this.f.revisarPF2e ? "checked" : ""}> Mostrar conversiones pendientes para revisar</label>` : ""}
+            ${gm ? `<label class="ecos-sd-dm"><input type="checkbox" name="revisarPF2e" ${this.f.revisarPF2e ? "checked" : ""}> Mostrar opciones pendientes de revisión (solo DM)</label>` : ""}
             ${gm && !libre ? `<label class="ecos-sd-dm"><input type="checkbox" name="sinFiltros" ${this.f.sinFiltros ? "checked" : ""}> Sin filtros (DM)</label>` : ""}</div>
           <p class="ecos-sd-cuenta">${cuenta}</p></header>
         <div class="ecos-sd-cuerpo"><ol class="ecos-sd-lista">${visibles.map(fila).join("") || `<li class="ecos-sd-vacio">No hay ${this.hueco?.cat === "herencia" ? "linajes" : "dotes"} para este hueco con estos filtros.</li>`}</ol>
@@ -819,7 +820,7 @@ function claseSelector() {
       if (this.sel !== e._id) return;
       const pendientePF2e = e.origen === "pf2e" && e.f.revisionEstado === "pendiente";
       const aprobacion = pendientePF2e && game.user.isGM
-        ? '<section class="ecos-sd-dm"><p><b>Revisión pendiente.</b> Comprueba traducción a D&D 5e, costes, usos, alcance, duración, requisitos y potencia de esta dote.</p><button type="button" data-sd="aprobar-pf2e" data-id="' + esc(e._id) + '">Confirmar revisión individual y compatibilidad D&amp;D</button></section>'
+        ? '<section class="ecos-sd-dm"><p><b>Revisión pendiente.</b> Revisa el efecto, los costes, usos, alcance, duración, requisitos y equilibrio de esta opción.</p><button type="button" data-sd="aprobar-pf2e" data-id="' + esc(e._id) + '">Confirmar revisión individual y compatibilidad D&amp;D</button></section>'
         : e.origen === "pf2e" && e.f.revisionEstado === "aprobada"
           ? '<p class="ecos-sd-meta">Revisión individual aprobada · compatibilidad D&amp;D verificada.</p>' : "";
       aside.innerHTML = '<h3><img src="' + esc(e.img) + '" alt=""> ' + esc(e.name) + '</h3><p class="ecos-sd-meta">' + esc(metaDote(e.f)) + '</p>' + html + aprobacion;
@@ -975,7 +976,7 @@ async function clicPestana(ev, app) {
   if (accion === "clase") {
     const op = `<option value="">La de su hoja</option>${Object.entries(CLASE_ES).map(([k, n]) => `<option value="${k}" ${actor.getFlag(MOD, "dotesClase") === k ? "selected" : ""}>${n}</option>`).join("")}`;
     const r = await foundry.applications.api.DialogV2.prompt({ window: { title: `Clase para las dotes · ${actor.name}` }, rejectClose: false,
-      content: `<p>Para clases propias o que PF2e no tiene: elige de qué clase salen sus dotes de clase.</p><select name="v">${op}</select>`, ok: { label: "Guardar", callback: (_e, bt) => bt.form.elements.v.value } });
+      content: `<p>Para clases especiales de la campaña: elige de qué clase salen sus dotes de clase.</p><select name="v">${op}</select>`, ok: { label: "Guardar", callback: (_e, bt) => bt.form.elements.v.value } });
     if (r == null) return;
     return r ? actor.setFlag(MOD, "dotesClase", r) : actor.unsetFlag(MOD, "dotesClase");
   }
@@ -987,7 +988,7 @@ async function clicPestana(ev, app) {
     }
     const op = `<option value="">La de su especie</option>${Object.entries(nombres).sort((a, b) => a[1].localeCompare(b[1], "es")).map(([k, n]) => `<option value="${esc(k)}" ${actor.getFlag(MOD, "dotesAscendencia") === k ? "selected" : ""}>${esc(n)}</option>`).join("")}`;
     const r = await foundry.applications.api.DialogV2.prompt({ window: { title: `Compatibilidad de especie/linaje · ${actor.name}` }, rejectClose: false,
-      content: `<p>Para especies propias del mundo o equivalencias especiales: añade un linaje PF2e compatible. Se suma a los que ya concede la especie.</p><select name="v">${op}</select>`, ok: { label: "Guardar", callback: (_e, bt) => bt.form.elements.v.value } });
+      content: `<p>Para especies propias del mundo o equivalencias especiales: elige un linaje especial compatible. Se suma a los que ya concede la especie.</p><select name="v">${op}</select>`, ok: { label: "Guardar", callback: (_e, bt) => bt.form.elements.v.value } });
     if (r == null) return;
     return r ? actor.setFlag(MOD, "dotesAscendencia", r) : actor.unsetFlag(MOD, "dotesAscendencia");
   }

@@ -9,7 +9,7 @@ const feat = catalog.dotes.find(item => item.id === "descenso-amortiguado");
 test("la etapa 49 completa Descenso amortiguado sin duplicar su ficha D&D", () => {
   assert.ok(catalog.version >= 49);
   assert.ok(catalog.etapa >= 49);
-  assert.equal(catalog.dotes.length, 119);
+  assert.ok(catalog.dotes.length >= 119);
   assert.equal(new Set(catalog.dotes.map(item => item.id)).size, catalog.dotes.length);
   assert.equal(new Set(catalog.dotes.map(item => item.item._id)).size, catalog.dotes.length);
   assert.ok(feat);
