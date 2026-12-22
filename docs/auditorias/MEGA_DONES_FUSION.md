@@ -64,9 +64,9 @@ El resto de las dotes previas permanece en el catálogo histórico y puede asign
 | Mega-dones activos | 164 |
 | Solitarios | 122 (40 por clasificación más dos rasgos de preservación en combate) |
 | Encadenados | 42 (14 por clasificación) |
-| Opciones solitarias por nivel | 2 en cada una de las 3 clasificaciones |
+| Opciones solitarias por nivel | 2 por clasificación en niveles 2–20; 2 opciones adicionales de combate en nivel 1 |
 | Niveles cubiertos en el catálogo | 1–20 |
-| Huecos de personaje conservados | 14 |
+| Huecos de personaje | 15 (14 históricos + el nuevo nivel 1) |
 | Clases de D&D con especialidad propia de combate | 13 |
 
 En los niveles 2–20 se mantienen dos mega-dones solitarios por clasificación. El nivel 1 incorpora dos opciones de Oficio, dos Fuera de combate y cuatro de combate (incluye Coloso Polímata y Guardiana del Brezal, que preservan las elecciones históricas de Claudia y Odonata). En los 14 huecos originales de progresión existen tres eslabones encadenados, uno por clasificación.
