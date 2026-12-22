@@ -51,6 +51,7 @@ import "./reglas-dnd.js";
 import "./hoja-estilos.js";
 import "./pf2e-dotes.js";
 import "./dotes-nivel.js";
+import "./migracion-mega-dones.js";
 import { habilidadesTratamiento, habilidadTratamientoPredeterminada, puedeUsarMedicinaNatural, maxPacientesMedicoSala, puedeUsarBalsamoHerbolario, marcarBalsamoHerbolario } from "./dotes-habilidad.js";
 import "./dotes-habilidad-runtime.js";
 import "./medicina-batalla.js";
