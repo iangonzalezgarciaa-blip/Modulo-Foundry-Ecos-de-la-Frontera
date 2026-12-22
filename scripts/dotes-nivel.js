@@ -23,9 +23,9 @@ export const HUECOS_DOTE = Object.freeze([
   { nivel: 13, cat: "all" }, { nivel: 14, cat: "all" }, { nivel: 15, cat: "all" }, { nivel: 17, cat: "all" },
   { nivel: 18, cat: "all" }, { nivel: 20, cat: "all" }
 ]);
-export const NOMBRE_CAT = { all: "Dote a elegir", class: "De clase/combate", ancestry: "De especie/linaje", skill: "De habilidad", general: "General", herencia: "Linaje" };
-/** Los huecos all admiten todas las familias; las categorías heredadas siguen disponibles para compatibilidad. */
-export const CATS_HUECO = { all: ["class", "ancestry", "skill", "general"], class: ["class"], ancestry: ["ancestry"], skill: ["skill"], general: ["general"] };
+export const NOMBRE_CAT = { all: "Mega-don", oficio: "Oficios", fuera: "Fuera de combate", combate: "Dentro de combate", class: "De clase/combate", ancestry: "De especie/linaje", skill: "De habilidad", general: "General", herencia: "Linaje" };
+/** Cada hueco ordinario admite una sola elección entre las tres clasificaciones nuevas. */
+export const CATS_HUECO = { all: ["oficio", "fuera", "combate"], class: ["class"], ancestry: ["ancestry"], skill: ["skill"], general: ["general"] };
 export const CLASE_ES = { barbarian: "Bárbaro", bard: "Bardo", paladin: "Paladín", cleric: "Clérigo", druid: "Druida", fighter: "Guerrero", monk: "Monje",
   ranger: "Explorador", rogue: "Pícaro", sorcerer: "Hechicero", wizard: "Mago", warlock: "Brujo", artificer: "Artífice" };
 const NOMBRE_PERICIA = { acr: "Acrobacias", arc: "Arcanos", ath: "Atletismo", dec: "Engaño", per: "Persuasión", itm: "Intimidación", med: "Medicina",
@@ -329,7 +329,7 @@ export function evaluarDote(f = {}, hueco = null, ctx = {}) {
     if (hueco.cat === "class" && ctx.sinClase) cats = ["general", "skill"];
     if (hueco.cat === "ancestry" && (ctx.sinEspecieCompatible ?? ctx.sinAscendencia)) cats = ["general", "skill"];
     if (!cats.includes(f.categoria)) return { ok: false, fuera: true, motivos: [], dudas: [] };
-    if (f.categoria === "class" && (f.clase ?? []).length) {
+    if ((f.categoria === "class" || f.categoria === "combate") && (f.clase ?? []).length) {
       const nc = Math.max(0, ...(f.clase ?? []).map(c => Number(ctx.clases?.[c]) || 0));
       if (!nc) return { ok: false, fuera: true, motivos: [], dudas: [] };
       const tope = Math.min(hueco.nivel, nc);
@@ -625,6 +625,76 @@ async function indiceDotesPF2eConRevision() {
   return listaDotes;
 }
 
+function metadataMegaDon(d = {}, nombres = new Map()) {
+  const prerrequisitosDotes = [...(d.prerrequisitosDotes ?? [])];
+  return {
+    id: d.id, nombre: d.nombre, categoria: d.categoria, nivel: d.nivel,
+    familia: d.familia ?? "", oficio: d.oficio ?? "",
+    tipoMegaDon: d.tipo ?? "solitaria", megaDon: true,
+    clase: [...(d.clase ?? [])], req: d.req ?? { pericias: [], car: {}, otros: [] },
+    prerrequisitosDotes,
+    nombresPrerrequisitos: prerrequisitosDotes.map(id => nombres.get(id) ?? id),
+    aliases: [...(d.aliases ?? [])], rareza: "common", repetible: false,
+    tipo: "mega-don", adaptacion: { estado: "completa" }
+  };
+}
+
+/** En los huecos de progresión solo aparecen mega-dones. Las dotes antiguas se conservan para asignación manual del DM y compatibilidad. */
+async function indiceMegaDones() {
+  const cache = CACHE.megaDones;
+  if (cache?.hora > Date.now() - 5 * 60e3) return cache.lista;
+  const url = `modules/${MOD}/data/mega-dones.json`;
+  const response = await fetch(url, { cache: "no-store" });
+  if (!response.ok) throw new Error(`No se pudo leer el catálogo de mega-dones (${response.status}).`);
+  const catalogo = await response.json();
+  if (catalogo?.schemaVersion !== 1 || !Array.isArray(catalogo.megaDones)) {
+    throw new Error("El catálogo de mega-dones no tiene un esquema válido.");
+  }
+  const nombres = new Map(catalogo.megaDones.map(d => [d.id, d.nombre]));
+  const uid = value => {
+    let hash = 2166136261;
+    for (const char of String(value)) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619);
+    return (hash >>> 0).toString(16).padStart(8, "0").repeat(2).slice(0, 16);
+  };
+  const listaMega = catalogo.megaDones.map(d => {
+    const f = metadataMegaDon(d, nombres);
+    const requisitos = [
+      `Nivel ${d.nivel}`,
+      d.clase?.length ? `Nivel ${d.nivel} de ${d.clase.map(id => CLASE_ES[id] ?? id).join(" o ")}` : "",
+      d.prerrequisitosDotes?.length ? `Requiere: ${d.prerrequisitosDotes.map(id => nombres.get(id) ?? id).join(", ")}` : ""
+    ].filter(Boolean).join("; ");
+    const detalle = [
+      `<p><strong>Clasificación:</strong> ${esc(NOMBRE_CAT[d.categoria] ?? d.categoria)} · <strong>Nivel:</strong> ${d.nivel}</p>`,
+      `<p><strong>Camino:</strong> ${esc(d.familia ?? "Especialidad independiente")}</p>`,
+      `<p>${esc(d.descripcion)}</p>`,
+      d.oficio ? `<p><strong>Oficio elegido:</strong> ${esc(d.oficio)}. Los oficios derivados e inventados también son válidos cuando su práctica, materiales, coste y límites se acuerdan con el DM.</p>` : "",
+      d.prerrequisitosDotes?.length ? `<p><strong>Prerrequisito:</strong> ${esc(d.prerrequisitosDotes.map(id => nombres.get(id) ?? id).join(", "))}</p>` : "",
+      d.clase?.length ? `<p><strong>Especialidad de clase:</strong> ${esc(d.clase.map(id => CLASE_ES[id] ?? id).join(" o "))}.</p>` : "",
+      `<p><em>${d.tipo === "encadenada" ? "Camino encadenado: ocupa un hueco y exige haber elegido el eslabón anterior." : "Mega-don solitario: puedes elegirlo sin invertir elecciones anteriores."}</em></p>`
+    ].filter(Boolean).join("");
+    const item = {
+      _id: uid(d.id), name: d.nombre, type: "feat",
+      img: d.categoria === "oficio" ? "icons/svg/item-bag.svg" : d.categoria === "fuera" ? "icons/svg/book.svg" : "icons/svg/sword.svg",
+      system: {
+        description: { value: `<h3>${esc(d.nombre)}</h3>${detalle}` },
+        requirements: requisitos,
+        type: { value: "feat", subtype: "" },
+        source: { custom: "Ecos de la Frontera · mega-don original" }
+      },
+      flags: { [MOD]: {
+        doteOriginal: { id: d.id, aliases: [...(d.aliases ?? [])], version: 1 },
+        megaDon: { id: d.id, categoria: d.categoria, nivel: d.nivel, tipo: d.tipo, familia: d.familia ?? "", oficio: d.oficio ?? "" }
+      } }
+    };
+    return { _id: item._id, name: d.nombre, img: item.img, req: requisitos, descripcion: item.system.description.value, item, f, origen: "ecos" };
+  });
+  if (listaMega.length !== catalogo.totalSolitarios + catalogo.totalEncadenados) {
+    throw new Error("El total de mega-dones no coincide con el manifiesto del catálogo.");
+  }
+  CACHE.megaDones = { hora: Date.now(), lista: listaMega };
+  return listaMega;
+}
+
 async function indiceDotesUnificadas() {
   const cache = CACHE.dotesUnificadas;
   if (cache?.hora > Date.now() - 5 * 60e3) return cache.lista;
@@ -661,7 +731,9 @@ const SIN_DATOS = "No se pudo cargar el catálogo de feats originales incluido e
 
 function metaDote(f) {
   const p = [`Nivel ${f.nivel ?? 1}`, NOMBRE_CAT[f.categoria] ?? ""];
+  if (f.megaDon) p.push(f.tipoMegaDon === "encadenada" ? "Camino encadenado" : "Mega-don solitario");
   if (f.familia) p.push(f.familia);
+  if (f.oficio) p.push(`Oficio: ${f.oficio}`);
   if (f.etiquetas?.length) p.push(f.etiquetas.join(", "));
   if (f.req?.anatomia?.length) p.push("Anatomía: " + f.req.anatomia.map(r => r === "alas" ? "alas" : r === "brazos-multiples" ? "cuatro brazos manipuladores" : r).join(", "));
   if (f.fuenteDnd) p.push(`D&D ${f.fuenteDnd.reglas} · ${f.fuenteDnd.categoria}`);
@@ -686,7 +758,7 @@ function metaDote(f) {
 function textoHueco(actor, hueco) {
   if (!hueco) return `Asignar a mano a <b>${esc(actor.name)}</b>: cualquier feat original de D&D, sin hueco.`;
   if (hueco.cat === "herencia") return `<b>Linaje</b> de ${esc(actor.name)} (nivel 1): opciones ligadas a su especie y linajes versátiles.`;
-  return `Hueco de <b>nivel ${hueco.nivel}</b> · <b>${NOMBRE_CAT[hueco.cat]}</b> de ${esc(actor.name)}.`;
+  return `Hueco de <b>nivel ${hueco.nivel}</b> de ${esc(actor.name)} · elige <b>un solo mega-don</b> de Oficios, Fuera de combate o Dentro de combate.`;
 }
 
 /** Texto normalizado para buscar por nombre, clase, especie, familia, etiquetas, requisitos o descripción. */
@@ -775,13 +847,14 @@ function claseSelector() {
       };
       const familias = familiasDisponiblesDotes(this.datos.indice);
       const selectorFamilia = `<select name="familia" aria-label="Filtrar por camino u oficio"><option value="">Todos los caminos y oficios</option>${familias.map(familia => `<option value="${esc(familia)}" ${this.f.familia === familia ? "selected" : ""}>${esc(familia)}</option>`).join("")}</select>`;
-      const cats = `<select name="cat" aria-label="Filtrar por tipo de dote"><option value="">Todos los tipos de dote</option>${["class", "ancestry", "skill", "general"].map(c => `<option value="${c}" ${this.f.cat === c ? "selected" : ""}>${NOMBRE_CAT[c]}</option>`).join("")}</select>${selectorFamilia}${libre ? `<label>Hasta nivel <input type="number" name="nivel" aria-label="Nivel máximo" min="1" max="20" value="${esc(this.f.nivel)}" style="width:4em"></label>` : `<span>Opciones hasta nivel ${this.hueco.nivel}</span>`}`;
+      const categorias = this.hueco ? ["oficio", "fuera", "combate"] : ["class", "ancestry", "skill", "general"];
+      const cats = `<select name="cat" aria-label="Filtrar por clasificación"><option value="">Todas las clasificaciones</option>${categorias.map(c => `<option value="${c}" ${this.f.cat === c ? "selected" : ""}>${NOMBRE_CAT[c]}</option>`).join("")}</select>${selectorFamilia}${libre ? `<label>Hasta nivel <input type="number" name="nivel" aria-label="Nivel máximo" min="1" max="20" value="${esc(this.f.nivel)}" style="width:4em"></label>` : `<span>Mega-dones hasta nivel ${this.hueco.nivel}</span>`}`
       const cuenta = filas.length > limite
         ? `${filas.length} resultados · mostrando ${limite}; afina la búsqueda para localizar el resto.`
         : `${filas.length} ${filas.length === 1 ? "resultado" : "resultados"}`;
       return `<div class="ecos-sd">
         <header class="ecos-sd-cab"><p class="ecos-sd-hueco">${textoHueco(this.actor, this.hueco)}</p>
-          <div class="ecos-sd-filtros"><input type="search" name="texto" aria-label="Buscar dotes por nombre, oficio, especialidad, requisito o efecto" value="${esc(this.f.texto)}" placeholder="Buscar nombre, oficio, especialidad, requisito o efecto…">
+          <div class="ecos-sd-filtros"><input type="search" name="texto" aria-label="Buscar mega-dones por nombre, oficio, especialidad, requisito o efecto" value="${esc(this.f.texto)}" placeholder="Buscar mega-don, oficio, especialidad, requisito o efecto…">
             ${cats}${libre ? "" : `<label><input type="checkbox" name="todas" ${this.f.todas ? "checked" : ""}> Ver también las que todavía no puedes tomar</label>`}
             ${gm ? `<label class="ecos-sd-dm"><input type="checkbox" name="revisarPF2e" ${this.f.revisarPF2e ? "checked" : ""}> Mostrar opciones pendientes de revisión (solo DM)</label>` : ""}
             ${gm && !libre ? `<label class="ecos-sd-dm"><input type="checkbox" name="sinFiltros" ${this.f.sinFiltros ? "checked" : ""}> Sin filtros (DM)</label>` : ""}</div>
@@ -885,7 +958,7 @@ export async function abrirSelector(actor, hueco = null) {
   if (!actor?.isOwner) return null;
   const tipo = hueco?.cat === "herencia" ? "razas" : "dotes";
   let indice;
-  try { indice = await indicePF2e(tipo); }
+  try { indice = hueco && hueco.cat !== "herencia" ? await indiceMegaDones() : await indicePF2e(tipo); }
   catch (error) {
     console.error(`${MOD} | cargar feats originales`, error);
     ui.notifications.error(SIN_DATOS);
@@ -935,10 +1008,11 @@ export async function tomarDote(actor, hueco, entrada, { tipo = "dotes" } = {}) 
   }
   const [it] = await actor.createEmbeddedDocuments("Item", [data]);
   if (!it) return null;
-  const donde = hueco ? (hueco.cat === "herencia" ? "linaje" : `hueco de nivel ${hueco.nivel} · dote a elegir`) : "asignada a mano";
+  const donde = hueco ? (hueco.cat === "herencia" ? "linaje" : `hueco de nivel ${hueco.nivel} · mega-don`) : "asignada a mano";
+  const nombreEleccion = entrada?.f?.megaDon ? "un mega-don" : hueco?.cat === "herencia" ? "un linaje" : "una dote";
   await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), whisper: [...new Set([...game.users.filter(u => u.isGM).map(u => u.id), game.user.id])],
-    content: `<section class="ecos-dote-chat"><h3><i class="fa-solid fa-medal"></i> ${esc(actor.name)} toma ${hueco?.cat === "herencia" ? "un linaje" : "una dote"}</h3>
-      <p><b>${esc(it.name)}</b> · ${esc(donde)}</p><button type="button" data-ecos-dote-deshacer="${esc(it.uuid)}"><i class="fa-solid fa-rotate-left"></i> Deshacer</button></section>` });
+    content: `<section class="ecos-dote-chat"><h3><i class="fa-solid fa-medal"></i> ${esc(actor.name)} elige ${nombreEleccion}</h3>
+      <p><b>${esc(it.name)}</b> · ${esc(donde)}${entrada?.f?.megaDon ? ` · ${esc(NOMBRE_CAT[entrada.f.categoria])}` : ""}</p><button type="button" data-ecos-dote-deshacer="${esc(it.uuid)}"><i class="fa-solid fa-rotate-left"></i> Deshacer</button></section>` });
   ui.notifications.info(`${actor.name}: ${it.name}.`);
   return it;
 }
@@ -973,11 +1047,11 @@ function htmlPestana(actor) {
   };
   const sueltas = lista(actor.items).filter(i => (i.flags?.[MOD]?.dotePF2e || i.flags?.[MOD]?.doteOriginal || i.flags?.[MOD]?.doteDnd5e) && i.flags?.[MOD]?.huecoDote == null);
   const fl = actor.flags?.[MOD] ?? {};
-  return `<header class="ecos-dotes-cab"><h3><i class="fa-solid fa-medal"></i> Dotes menores</h3>
-    <p>La regla opcional de Ecos ofrece un hueco de dote en determinados niveles. En cada uno puedes elegir entre dotes oficiales de los compendios D&amp;D5e instalados, dotes originales de Ecos y dotes especiales revisadas por el DM. Se aplican el nivel mínimo y los prerrequisitos de cada opción; la categoría solo sirve para filtrar. Esta progresión adicional no forma parte de las reglas básicas de D&amp;D.</p>
+  return `<header class="ecos-dotes-cab"><h3><i class="fa-solid fa-medal"></i> Mega-dones</h3>
+    <p>Cada hueco concede una sola mejora: <b>un Oficio</b>, una capacidad <b>Fuera de combate</b> o una especialidad <b>Dentro de combate</b>. Los caminos encadenados exigen el mega-don anterior; las opciones solitarias pueden elegirse directamente. Los oficios tradicionales, derivados e inventados son válidos si tienen práctica, materiales, coste y límites acordados con el DM.</p>
     ${pend ? `<p class="ecos-dotes-pend"><i class="fa-solid fa-circle-exclamation"></i> ${pend} hueco${pend === 1 ? "" : "s"} por llenar.</p>` : ""}</header>
     <div class="ecos-dotes-huecos">${huecos.map(carta).join("")}</div>
-    ${sueltas.length ? `<div class="ecos-dotes-sueltas"><h4>Feats sin hueco (asignados por el DM)</h4><ul>${sueltas.map(i => `<li><img src="${esc(i.img)}" alt=""> ${esc(i.name)} <a data-ecos-dotes="ver" data-id="${i.id}"><i class="fa-solid fa-eye"></i></a>${duenio ? ` <a data-ecos-dotes="quitar" data-id="${i.id}"><i class="fa-solid fa-xmark"></i></a>` : ""}</li>`).join("")}</ul></div>` : ""}
+    ${sueltas.length ? `<div class="ecos-dotes-sueltas"><h4>Dotes heredadas sin hueco (asignadas por el DM)</h4><ul>${sueltas.map(i => `<li><img src="${esc(i.img)}" alt=""> ${esc(i.name)} <a data-ecos-dotes="ver" data-id="${i.id}"><i class="fa-solid fa-eye"></i></a>${duenio ? ` <a data-ecos-dotes="quitar" data-id="${i.id}"><i class="fa-solid fa-xmark"></i></a>` : ""}</li>`).join("")}</ul></div>` : ""}
     ${gm ? `<div class="ecos-dotes-dm"><b><i class="fa-solid fa-crown"></i> DM</b>
       <button type="button" data-ecos-dotes="libre"><i class="fa-solid fa-hand-holding-medical"></i> Asignar una dote a mano</button>
       <button type="button" data-ecos-dotes="clase">Clase para las dotes: ${esc(fl.dotesClase ? CLASE_ES[fl.dotesClase] ?? fl.dotesClase : "la de su hoja")}</button>
