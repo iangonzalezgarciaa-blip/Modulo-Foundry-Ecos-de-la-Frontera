@@ -64,13 +64,14 @@
         "calligrapher",
         "carpenter",
         "cartographer",
+        "cobbler",
         "cook",
         "glassblower",
-        "herbalism",
         "jeweler",
         "leatherworker",
         "mason",
-        "navigator",
+        "painter",
+        "potter",
         "smith",
         "tinker",
         "weaver",
@@ -618,7 +619,7 @@
       "aliases": [],
       "oficio": "Navegación y pilotaje",
       "herramientas": [
-        "navigator"
+        "cartographer"
       ],
       "herramientasPericia": []
     },
@@ -710,7 +711,7 @@
       ],
       "oficio": "Medicina práctica",
       "herramientas": [
-        "herbalism"
+        "alchemist"
       ],
       "herramientasPericia": []
     },
@@ -1093,7 +1094,7 @@
       "aliases": [],
       "oficio": "Botánica especializada",
       "herramientas": [
-        "herbalism"
+        "alchemist"
       ],
       "herramientasPericia": []
     },
@@ -1466,10 +1467,10 @@
       "aliases": [],
       "oficio": "Medicina estratégica",
       "herramientas": [
-        "herbalism"
+        "alchemist"
       ],
       "herramientasPericia": [
-        "herbalism"
+        "alchemist"
       ]
     },
     {
@@ -2651,7 +2652,7 @@
       "aliases": [],
       "oficio": "Herbolaria",
       "herramientas": [
-        "herbalism"
+        "alchemist"
       ]
     },
     {
@@ -2766,10 +2767,10 @@
       "aliases": [],
       "oficio": "Medicina de campaña",
       "herramientas": [
-        "herbalism"
+        "alchemist"
       ],
       "herramientasPericia": [
-        "herbalism"
+        "alchemist"
       ]
     },
     {
