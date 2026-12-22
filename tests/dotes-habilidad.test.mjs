@@ -8,11 +8,19 @@ import {
   puedeUsarProtocoloAntitoxico, puedeUsarResistenciaAntitoxica,
   limiteCategoriasTamanoManiobra, puedeManiobrarPorTamano, maxPacientesMedicoSala,
   objetivoEsVegetal, puedeUsarEmpatiaVegetal, resultadoMedicinaBatalla, bloqueoMedicinaBatallaActivo, habilidadesTratamiento,
-  habilidadTratamientoPredeterminada, actorEncumbrado, puedeEsquivaAgil, limiteImpresionGrupo,
+  habilidadTratamientoPredeterminada, actorEncumbrado, puedeEsquivaAgil, puedeUsarBalsamoHerbolario,
+  marcarBalsamoHerbolario, limiteImpresionGrupo,
   planObjetivosImpresionGrupo, limiteImpresionPerformance, planObjetivosInfluir, acConEsquivaAgil, esImpresionColectivaOriginal, objetivosMentiraCautivadoraUsados, puedeUsarMentiraCautivadora, siguienteActitudMentiraCautivadora, registrarObjetivoMentiraCautivadora
 } from "../scripts/dotes-habilidad.js";
 
 const MOD = "ecos-frontera";
+const mega = id => ({
+  type: "feat",
+  name: id,
+  flags: { [MOD]: { doteOriginal: { id, aliases: id === "coloso-polimata"
+    ? ["presa-de-coloso", "aptitud-polivalente"]
+    : ["desvio-instintivo", "herbolaria-de-campana"] } } }
+});
 function actor({ feats = [], med = 0, nat = 0, ath = 0, per = 0, prf = 0, hp = 20, size = "med", statuses = [], encumbrance = null } = {}) {
   return {
     items: feats.map(id => ({ type: "feat", flags: { [MOD]: { pf2e: { id } } } })),
@@ -388,4 +396,39 @@ test("Mentira cautivadora solo sube un escalón y registra objetivos sin duplica
   assert.deepEqual(registrarObjetivoMentiraCautivadora([], "guardia-1"), ["guardia-1"]);
   assert.deepEqual(registrarObjetivoMentiraCautivadora(["guardia-1"], "guardia-1"), ["guardia-1"]);
   assert.deepEqual(registrarObjetivoMentiraCautivadora(["guardia-1"], "mercader-2"), ["guardia-1", "mercader-2"]);
+});
+
+test("Coloso Polímata conserva la maniobra de tamaño y la aptitud versátil en una sola dote D&D", () => {
+  const actorBase = actor({ ath: 1 });
+  actorBase.items.push(mega("coloso-polimata"));
+  assert.equal(limiteCategoriasTamanoManiobra(actorBase), 2);
+  actorBase.system.skills.ath.value = 2;
+  assert.equal(limiteCategoriasTamanoManiobra(actorBase), 3);
+  assert.equal(tieneDoteOriginal(actorBase, "presa-de-coloso"), true);
+  assert.equal(tieneDoteOriginal(actorBase, "aptitud-polivalente"), true);
+});
+
+test("Guardiana del Brezal conserva evasión y Herbolaria y añade tratamiento conjunto", () => {
+  const odonata = actor({ nat: 2, encumbrance: { encumbered: true, value: 90, max: 60 } });
+  odonata.items.push(mega("guardiana-del-brezal"));
+  assert.equal(puedeEsquivaAgil(odonata), true, "la dote nueva mantiene el desvío aunque la ficha esté encumbrada");
+  assert.equal(puedeUsarMedicinaNatural(odonata), true);
+  assert.deepEqual(habilidadesTratamiento(odonata), ["nat"]);
+  assert.equal(maxPacientesMedicoSala(odonata, "nat"), 2, "Pericia en Naturaleza permite tratar dos pacientes con una prueba");
+  assert.equal(tieneDoteOriginal(odonata, "desvio-instintivo"), true);
+  assert.equal(tieneDoteOriginal(odonata, "herbolaria-de-campana"), true);
+});
+
+test("el cataplasma del Brezal solo puede gastarse una vez por día de campaña", async () => {
+  const odonata = actor({ nat: 1 });
+  odonata.items.push(mega("guardiana-del-brezal"));
+  odonata.flags = { [MOD]: {} };
+  odonata.setFlag = async (scope, key, value) => {
+    odonata.flags[scope] ??= {};
+    odonata.flags[scope][key] = value;
+  };
+  assert.equal(puedeUsarBalsamoHerbolario(odonata, 86400), true);
+  assert.equal(await marcarBalsamoHerbolario(odonata, 86400), true);
+  assert.equal(puedeUsarBalsamoHerbolario(odonata, 86400 + 3600), false);
+  assert.equal(puedeUsarBalsamoHerbolario(odonata, 172800), true);
 });
