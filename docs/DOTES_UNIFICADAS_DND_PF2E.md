@@ -1,3 +1,5 @@
+> **AVISO — SISTEMA HISTÓRICO, NO VIGENTE.** La progresión activa fue sustituida por el sistema de mega-dones de tres clasificaciones. La regla actual, los 14 huecos, las cadenas y el catálogo jugable están en [MEGA_DONES.md](MEGA_DONES.md) y en `data/mega-dones.json`. Este documento se conserva como referencia de auditoría y compatibilidad; no debe usarse para crear nuevas elecciones de personaje.
+
 # Catálogo unificado de dotes y progresión personal
 
 ## Objetivo
