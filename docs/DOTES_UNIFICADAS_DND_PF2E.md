@@ -209,3 +209,12 @@ Se incorpora **Sofocar llamas**, adaptación de *Stifle Flames*, como dote de ha
 La dote complementa **Fogonero de campaña**, que ayuda a encender y mantener fuegos; Sofocar llamas sirve para controlar o extinguir fuegos peligrosos. No se añade una automatización: el DM determina cuándo hay una prueba y qué medios son adecuados.
 
 El catálogo alcanza **106 dotes originales/adaptadas de Ecos**.
+
+
+## Búsqueda, lectura y anatomía
+
+El selector busca sobre el catálogo completo por nombre, clase, especie, familia, etiquetas, requisitos y texto descriptivo disponible. La lista visual limita el número de fichas renderizadas; al escribir, filtra el índice completo, no solo las filas que están en pantalla. El detalle conserva la ficha íntegra en un panel separado. En pantallas estrechas, la lista y el detalle pasan a columnas apiladas.
+
+Los requisitos anatómicos son excluyentes y se validan tanto al mostrar como al guardar una dote. No pueden saltarse con una asignación ordinaria del selector. La versión inicial reconoce alas en Dragoncito, Estrícido, Hada/Sprite, Aarakocra y Owlin, y cuatro brazos manipuladores en Thri-Kreen. La herencia Animal volador también registra alas. Otras anatomías requieren una marca explícita del DM en `flags.ecos-frontera.anatomia` del documento de especie; no se deducen por semejanza de nombre, colas, patas ni brazos auxiliares no manipuladores.
+
+Thri-Kreen no hereda dotes de Anadi, Kholo ni otras especies por una asociación temática. Su identidad se registra como especie propia y sus opciones multibrazo se desbloquean por anatomía. Las dotes que conceden vuelo desde el compendio heredado exigen alas; las mejoras de desplazamiento aéreo que no conceden velocidad de vuelo no reciben esa restricción.

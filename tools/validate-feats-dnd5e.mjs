@@ -10,6 +10,7 @@ const errors = [];
 const allowedCategories = new Set(["class", "ancestry", "skill", "general"]);
 const allowedActions = new Set(["passive", "action", "bonusAction", "reaction"]);
 const allowedTools = new Set(["thief", "alchemist", "brewer", "calligrapher", "carpenter", "cartographer", "cobbler", "cook", "glassblower", "jeweler", "leatherworker", "mason", "painter", "potter", "smith", "tinker", "weaver", "woodcarver"]);
+const allowedAnatomy = new Set(["alas", "brazos-multiples"]);
 const ids = new Set();
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const forbidden = [
@@ -73,6 +74,9 @@ for (const feat of catalog.dotes ?? []) {
     if (!slug.test(objeto?.id ?? "") || !Number.isInteger(objeto?.cargas ?? 1) || (objeto?.cargas ?? 1) < 1 || !objeto?.etiqueta) {
       errors.push(label + ": requisito de objeto/cargas inválido.");
     }
+  }
+  for (const rasgo of feat.req?.anatomia ?? []) {
+    if (!allowedAnatomy.has(rasgo)) errors.push(label + ": requisito anatómico desconocido: " + rasgo);
   }
   for (const prerequisite of feat.prerrequisitosDotes ?? []) {
     if (!slug.test(prerequisite)) errors.push(label + ": prerrequisito de feat inválido: " + prerequisite);

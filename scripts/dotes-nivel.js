@@ -108,18 +108,11 @@ export const ESPECIE_DND_A_LINAJES_PF2E = Object.freeze({
   warforged: ["automaton"], triton: ["azarketi"], owlin: ["strix"], shifter: ["beastkin"], fairy: ["sprite"],
   "air-genasi": ["sylph"], "earth-genasi": ["oread"], "fire-genasi": ["naari"], "water-genasi": ["undine"],
   aarakocra: ["strix"],
-  // El thri-kreen abre familias de dotes emparentadas, no una ascendencia única equivalente.
-  "thri-kreen": ["anadi", "kholo"]
+  // Thri-Kreen es una especie propia: no hereda dotes de Anadi, Kholo ni otras especies.
+  "thri-kreen": []
 });
-/** Familias adicionales que se desbloquean al avanzar de nivel como thri-kreen. */
-export const ESPECIE_DND_A_LINAJES_PF2E_POR_NIVEL = Object.freeze({
-  "thri-kreen": [
-    { nivel: 5, linajes: ["grippli"] },
-    { nivel: 9, linajes: ["lizardfolk"] }, // Iruxi: el identificador PF2e importado es lizardfolk.
-    { nivel: 13, linajes: ["vishkanya"] },
-    { nivel: 17, linajes: ["kashrishi"] }
-  ]
-});
+/** No se conceden familias de otras especies por progresar como Thri-Kreen. */
+export const ESPECIE_DND_A_LINAJES_PF2E_POR_NIVEL = Object.freeze({});
 // Alias histórico para consumidores externos; el contenido sigue siendo el inventario PF2e.
 export const ASC_DND = ESPECIE_DND_A_LINAJES_PF2E;
 const ASC_ES = Object.freeze({
@@ -151,6 +144,73 @@ export const NOMBRE_ASC = {
   duskwalker: "Linaje del umbral", fetchling: "Linaje sombrío"
 };
 
+/**
+ * Anatomía comprobada para dotes que dependen de alas o extremidades manipuladoras.
+ * Las especies no incluidas no reciben esos rasgos por semejanza narrativa o de nombre.
+ * El DM puede declararlos explícitamente en flags.ecos-frontera.anatomia de la especie.
+ */
+export const ANATOMIA_ESPECIE = Object.freeze({
+  "thri-kreen": ["brazos-multiples"],
+  dragonet: ["alas"],
+  strix: ["alas"],
+  sprite: ["alas"],
+  fairy: ["alas"],
+  owlin: ["alas"],
+  aarakocra: ["alas"],
+  "winged-tiefling": ["alas"]
+});
+const ANATOMIA_HERENCIA = Object.freeze({
+  "animal-volador": ["alas"]
+});
+const ANATOMIA_PF2E = Object.freeze({
+  "ER19TNTiYbNvkhw8": ["alas"], // Desplegar las alas
+  "FUOUyhHufNH4ri7H": ["alas"], // Alas de aire
+  "J2CPfHKPvu6RGfY6": ["alas"], // Completamente volado
+  "JrBqOxHZX20b8gTT": ["alas"], // Muñeco altísimo
+  "Tl8yckXeTCHnwrlM": ["alas"], // Vuelo altísimo
+  "UuVz1QY7QXD5cnLu": ["alas"], // Vuelo incipiente
+  "WZC2XXQo6Pu2GQeo": ["alas"], // Forma altísima
+  "XbsmAJ4fOCTVvrtf": ["alas"], // ¡Zas! ¡Zum!
+  "YgytD4HGjWNFwiev": ["alas"], // Propulsión arcana: no se ofrece como vuelo sin alas
+  "ZOlwVqWa4hfv44xX": ["alas"], // Alas de héroe
+  "agvMFNvvuQFAveP8": ["alas"], // Alzar el vuelo
+  "cmhfYMEM4uzrNIiV": ["alas"], // Energizar las alas
+  "eWQCoF7zeYSyLgB5": ["alas"], // Alas fuertes
+  "fhpCUQUKRNtJMnf6": ["alas"], // Hacia el cielo
+  "hNr4OrMdCMhQLbtB": ["alas"], // Vuelo del Wyrmling
+  "jXi4pZiYVakeqEXF": ["alas"], // Vuelo de dragón verdadero
+  "nN2zGODUOmkoxZgj": ["alas"], // Vuelo pleno
+  "pe6cHJzzMm5Tr25G": ["alas"], // Vuelo juvenil
+  "ryRpqixE7cN8svwB": ["alas"], // Alas evanescentes
+  "vtCrMziYxNyj8kP7": ["alas"], // Alas divinas
+  "zQgdTW7CPYw8km5F": ["alas"] // Vuelo del dragón
+});
+function anatomiaDeFicha(actor, raza, items) {
+  const anatomia = new Set();
+  const agregar = valores => {
+    for (const valor of Array.isArray(valores) ? valores : valores ? [valores] : []) {
+      const id = slug(valor);
+      if (id) anatomia.add(id);
+    }
+  };
+  const idsEspecie = [
+    raza?.system?.identifier,
+    raza?.name,
+    raza?.flags?.[MOD]?.pf2e?.slug
+  ].map(slug).filter(Boolean);
+  for (const id of idsEspecie) agregar(ANATOMIA_ESPECIE[id]);
+  agregar(raza?.flags?.[MOD]?.anatomia);
+  agregar(actor?.flags?.[MOD]?.anatomia);
+  for (const item of items) {
+    const meta = item.flags?.[MOD]?.pf2e ?? {};
+    const ids = [meta.slug, meta.nombre, item.system?.identifier, item.name].map(slug).filter(Boolean);
+    for (const id of ids) agregar(ANATOMIA_HERENCIA[id]);
+    agregar(item.flags?.[MOD]?.anatomia);
+    agregar(meta.anatomia);
+  }
+  return [...anatomia];
+}
+
 /** Devuelve los linajes PF2e compatibles con la especie D&D del actor y sus linajes versátiles. */
 export function slugsAscendencia({ raza = null, herencias = [], manual = null, nivel = 20 } = {}) {
   const s = new Set();
@@ -169,6 +229,7 @@ export function slugsAscendencia({ raza = null, herencias = [], manual = null, n
       : Object.hasOwn(ESPECIE_DND_A_LINAJES_PF2E, nombreSlug)
         ? nombreSlug
         : ASC_ES[nombre] ?? null;
+    if (claveEspecie) s.add(claveEspecie);
     for (const x of ESPECIE_DND_A_LINAJES_PF2E[claveEspecie] ?? []) s.add(x);
     for (const etapa of ESPECIE_DND_A_LINAJES_PF2E_POR_NIVEL[claveEspecie] ?? []) {
       if (nivelActual >= Number(etapa.nivel)) for (const x of etapa.linajes ?? []) s.add(x);
@@ -252,6 +313,11 @@ export function revisarRequisitos(req = {}, ctx = {}) {
 /** ¿Puede tomar esta dote en este hueco? `fuera`: no corresponde a este hueco; `motivos`: por qué todavía no. Puro. */
 export function evaluarDote(f = {}, hueco = null, ctx = {}) {
   if (ctx.tomadas?.has?.(f.id) && !f.repetible) return { ok: false, fuera: true, motivos: ["ya la tienes"], dudas: [] };
+  // La anatomía es un requisito excluyente: no se puede saltar con «Tomar igual» ni por ser DM.
+  const anatomiaRequerida = f.req?.anatomia ?? [];
+  if (anatomiaRequerida.some(rasgo => !(ctx.anatomia ?? []).includes(rasgo))) {
+    return { ok: false, fuera: true, motivos: [], dudas: [] };
+  }
   const motivos = [], dudas = [], nivel = Number(f.nivel) || 1;
   if (hueco) {
     let cats = hueco.cat === "all" ? CATS_HUECO.all : (CATS_HUECO[hueco.cat] ?? []);
@@ -392,9 +458,10 @@ export function contextoDe(actor, { conocidas = new Map(), raras = false } = {})
   const herencias = items.map(i => i.flags?.[MOD]?.pf2e).filter(p => p?.tipo === "herencia");
   const especiesCompatibles = slugsAscendencia({ raza: raza ? { identifier: raza.system?.identifier, name: raza.name, pf2e: raza.flags?.[MOD]?.pf2e?.slug } : null,
     herencias: herencias.map(h => ({ versatil: h.versatil, nombre: h.nombre })), manual: fl.dotesAscendencia, nivel });
+  const anatomia = anatomiaDeFicha(actor, raza, items);
   const tomadas = new Set(items.flatMap(i => [i.flags?.[MOD]?.pf2e?.id, i.flags?.[MOD]?.doteOriginal?.id, i.flags?.[MOD]?.doteDnd5e?.id]).filter(Boolean));
   const dotesTomadas = new Set(items.flatMap(i => [i.flags?.[MOD]?.pf2e?.nombre, i.flags?.[MOD]?.doteOriginal?.id, i.flags?.[MOD]?.doteDnd5e?.id, i.flags?.babele?.originalName, i.name]).filter(Boolean).map(s => String(s).toLowerCase().trim()));
-  return { nivel, clases, pericias, herramientas, arte, objetos, car, requisitosItems, idiomas, especiesCompatibles, ascendencias: especiesCompatibles,
+  return { nivel, clases, pericias, herramientas, arte, objetos, car, requisitosItems, idiomas, especiesCompatibles, ascendencias: especiesCompatibles, anatomia,
     sinClase: !Object.keys(clases).some(c => c in CLASE_ES), sinEspecieCompatible: !especiesCompatibles.length,
     sinAscendencia: !especiesCompatibles.length, tomadas, dotesTomadas, conocidas, raras };
 }
@@ -419,6 +486,8 @@ export function metadataDoteOriginal(item = {}, nombres = new Map()) {
     nombre: item.nombre,
     categoria: item.categoria,
     nivel: item.nivel,
+    familia: item.familia ?? "",
+    etiquetas: item.etiquetas ?? [],
     clase: item.clase ?? [],
     ascendencia: item.ascendencia ?? [],
     req: item.req ?? {},
@@ -525,9 +594,18 @@ async function indiceDotesPF2eConRevision() {
       && ["verificada", "verified"].includes(String(compatibilidad).toLowerCase());
     const categoria = ["class", "ancestry", "skill", "general"].includes(meta.categoria) ? meta.categoria : "general";
     const pendientes = aprobada ? [] : ["Pendiente de revisión individual y verificación de compatibilidad con D&D 5e."];
+    const idFuente = String(meta.id ?? entry._id);
+    const req = { ...(meta.req ?? {}) };
+    const requisitosDeAnatomia = ANATOMIA_PF2E[idFuente] ?? [];
+    if (requisitosDeAnatomia.length) req.anatomia = [...new Set([...(req.anatomia ?? []), ...requisitosDeAnatomia])];
+    const nombreAnatomia = rasgo => rasgo === "alas" ? "alas funcionales" : rasgo === "brazos-multiples" ? "cuatro brazos manipuladores" : rasgo;
+    const reqTexto = [
+      entry.system?.requirements ?? "",
+      ...requisitosDeAnatomia.map(nombreAnatomia)
+    ].filter(Boolean).join("; ");
     const f = {
       ...meta, id: meta.id ?? `pf2e-${entry._id}`, nombre: meta.nombre ?? entry.name,
-      categoria, nivel: Math.max(1, Number(meta.nivel) || 1), req: meta.req ?? {},
+      categoria, nivel: Math.max(1, Number(meta.nivel) || 1), req,
       prerrequisitosDotes: meta.prerrequisitosDotes ?? [], tipo: "dote",
       revisionEstado: aprobada ? "aprobada" : "pendiente",
       requisitosNativosPendientes: pendientes,
@@ -535,7 +613,7 @@ async function indiceDotesPF2eConRevision() {
     };
     listaDotes.push({
       _id: entry._id, name: entry.name, img: entry.img,
-      req: entry.system?.requirements ?? "", descripcion: "",
+      req: reqTexto, descripcion: "",
       item: null, f, origen: "pf2e", packCollection: pack.collection
     });
   }
@@ -579,6 +657,9 @@ const SIN_DATOS = "No se pudo cargar el catálogo de feats originales incluido e
 
 function metaDote(f) {
   const p = [`Nivel ${f.nivel ?? 1}`, NOMBRE_CAT[f.categoria] ?? ""];
+  if (f.familia) p.push(f.familia);
+  if (f.etiquetas?.length) p.push(f.etiquetas.join(", "));
+  if (f.req?.anatomia?.length) p.push("Anatomía: " + f.req.anatomia.map(r => r === "alas" ? "alas" : r === "brazos-multiples" ? "cuatro brazos manipuladores" : r).join(", "));
   if (f.fuenteDnd) p.push(`D&D ${f.fuenteDnd.reglas} · ${f.fuenteDnd.categoria}`);
   if (f.fuente) p.push(f.fuente);
   if (f.clase?.length) p.push(f.clase.map(c => CLASE_ES[c] ?? c).join(" / "));
@@ -604,6 +685,22 @@ function textoHueco(actor, hueco) {
   return `Hueco de <b>nivel ${hueco.nivel}</b> · <b>${NOMBRE_CAT[hueco.cat]}</b> de ${esc(actor.name)}.`;
 }
 
+/** Texto normalizado para buscar por nombre, clase, especie, familia, etiquetas, requisitos o descripción. */
+export function textoIndiceDote(entrada = {}) {
+  const f = entrada.f ?? entrada;
+  const valores = [
+    entrada.name, entrada.nombre, f.nombre, f.familia,
+    entrada.req, entrada.descripcion, f.descripcion,
+    f.fuente, f.clase?.join?.(" "), f.ascendencia?.join?.(" "),
+    f.etiquetas?.join?.(" "), f.rasgos?.join?.(" "),
+    typeof f.req === "string" ? f.req : JSON.stringify(f.req ?? {}),
+    f.prerrequisitosDotes?.join?.(" "),
+    (f.nombresPrerrequisitos ?? []).join?.(" "),
+    (f.requisitosNativosPendientes ?? []).join?.(" ")
+  ];
+  return sinTildes(valores.filter(Boolean).join(" "));
+}
+
 let Selector = null;
 function claseSelector() {
   if (Selector) return Selector;
@@ -612,6 +709,7 @@ function claseSelector() {
     constructor(actor, hueco, datos) {
       super({ id: `ecos-dotes-${actor.id}-${hueco?.clave ?? "libre"}`, window: { title: hueco ? `Elegir ${hueco.cat === "herencia" ? "linaje" : "dote"} · ${actor.name}` : `Sumar feats originales D&D · ${actor.name}` } });
       this.actor = actor; this.hueco = hueco; this.datos = datos;
+      this._buscarTimer = null;
       this.f = { texto: "", todas: false, sinFiltros: false, revisarPF2e: false, cat: "", nivel: hueco ? "" : String(contextoDe(actor).nivel) };
       this.sel = null;
     }
@@ -619,9 +717,11 @@ function claseSelector() {
       const ctxBase = contextoDe(this.actor, { conocidas: this.datos.conocidas, raras: leer("dotesRaras", false) || game.user.isGM });
       const ctx = contextoParaHueco(this.hueco, ctxBase, this.datos.indice.map(e => e.f));
       const herencia = this.hueco?.cat === "herencia", libre = !this.hueco || this.f.sinFiltros;
+      const consulta = sinTildes(this.f.texto ?? "");
       const out = [];
       for (const e of this.datos.indice) {
         if (herencia !== (e.f.tipo === "herencia")) continue;
+        if (consulta && !textoIndiceDote(e).includes(consulta)) continue;
         if (e.origen === "pf2e" && e.f.revisionEstado === "pendiente" && !(game.user.isGM && this.f.revisarPF2e)) continue;
         if (!herencia && this.f.cat && e.f.categoria !== this.f.cat) continue;
         let ev;
@@ -640,6 +740,8 @@ function claseSelector() {
     async _prepareContext() { return { filas: this.filas() }; }
     async _renderHTML({ filas }) {
       const gm = game.user.isGM, libre = !this.hueco;
+      const limite = 120;
+      const visibles = filas.slice(0, limite);
       const fila = ({ e, ev }) => {
         const puedeTomar = puedeTomarDoteComoJugador(ev);
         const pendientePF2e = e.origen === "pf2e" && e.f.revisionEstado === "pendiente";
@@ -652,27 +754,35 @@ function claseSelector() {
         <button type="button" data-sd="tomar" ${pendientePF2e ? (gm ? "" : "disabled") : puedeTomar || gm ? "" : "disabled"}>${nombreBoton}</button></li>`;
       };
       const cats = `<select name="cat"><option value="">Todas las familias</option>${["class", "ancestry", "skill", "general"].map(c => `<option value="${c}" ${this.f.cat === c ? "selected" : ""}>${NOMBRE_CAT[c]}</option>`).join("")}</select>${libre ? `<label>Hasta nivel <input type="number" name="nivel" min="1" max="20" value="${esc(this.f.nivel)}" style="width:4em"></label>` : `<span>Opciones hasta nivel ${this.hueco.nivel}</span>`}`;
+      const cuenta = filas.length > limite
+        ? `${filas.length} resultados · mostrando ${limite}; afina la búsqueda para localizar el resto.`
+        : `${filas.length} ${filas.length === 1 ? "resultado" : "resultados"}`;
       return `<div class="ecos-sd">
         <header class="ecos-sd-cab"><p class="ecos-sd-hueco">${textoHueco(this.actor, this.hueco)}</p>
-          <div class="ecos-sd-filtros"><input type="search" name="texto" value="${esc(this.f.texto)}" placeholder="Buscar por nombre o requisito…">
+          <div class="ecos-sd-filtros"><input type="search" name="texto" value="${esc(this.f.texto)}" placeholder="Buscar nombre, clase, especie, requisito o efecto…">
             ${cats}${libre ? "" : `<label><input type="checkbox" name="todas" ${this.f.todas ? "checked" : ""}> Ver también las que todavía no puedes tomar</label>`}
-            ${gm ? `<label class="ecos-sd-dm"><input type="checkbox" name="revisarPF2e" ${this.f.revisarPF2e ? "checked" : ""}> Mostrar conversiones PF2e pendientes para revisar</label>` : ""}
+            ${gm ? `<label class="ecos-sd-dm"><input type="checkbox" name="revisarPF2e" ${this.f.revisarPF2e ? "checked" : ""}> Mostrar conversiones pendientes para revisar</label>` : ""}
             ${gm && !libre ? `<label class="ecos-sd-dm"><input type="checkbox" name="sinFiltros" ${this.f.sinFiltros ? "checked" : ""}> Sin filtros (DM)</label>` : ""}</div>
-          <p class="ecos-sd-cuenta"></p></header>
-        <div class="ecos-sd-cuerpo"><ol class="ecos-sd-lista">${filas.map(fila).join("") || `<li class="ecos-sd-vacio">No hay ${this.hueco?.cat === "herencia" ? "linajes" : "dotes"} para este hueco con estos filtros.</li>`}</ol>
+          <p class="ecos-sd-cuenta">${cuenta}</p></header>
+        <div class="ecos-sd-cuerpo"><ol class="ecos-sd-lista">${visibles.map(fila).join("") || `<li class="ecos-sd-vacio">No hay ${this.hueco?.cat === "herencia" ? "linajes" : "dotes"} para este hueco con estos filtros.</li>`}</ol>
           <aside class="ecos-sd-detalle"><p class="ecos-sd-vacio">Toca ${this.hueco?.cat === "herencia" ? "un linaje" : "una dote"} para leerla entera.</p></aside></div></div>`;
     }
     _replaceHTML(html, contenido) {
       contenido.innerHTML = html;
       const buscar = contenido.querySelector('input[name="texto"]');
-      const filtrar = () => {
-        const q = sinTildes(buscar.value); this.f.texto = buscar.value;
-        let n = 0;
-        for (const li of contenido.querySelectorAll(".ecos-sd-fila")) { const ve = !q || li.dataset.texto.includes(q); li.hidden = !ve; if (ve) n++; }
-        const c = contenido.querySelector(".ecos-sd-cuenta"); if (c) c.textContent = `${n} ${n === 1 ? "opción" : "opciones"}`;
-      };
-      buscar?.addEventListener("input", filtrar);
-      filtrar();
+      buscar?.addEventListener("input", () => {
+        this.f.texto = buscar.value;
+        const posicion = buscar.selectionStart ?? buscar.value.length;
+        if (this._buscarTimer) clearTimeout(this._buscarTimer);
+        this._buscarTimer = setTimeout(() => {
+          this.render().then(() => {
+            const nuevo = this.element?.querySelector('input[name="texto"]');
+            if (!nuevo) return;
+            nuevo.focus();
+            nuevo.setSelectionRange?.(posicion, posicion);
+          }).catch(error => console.error(MOD + " | búsqueda de dotes", error));
+        }, 120);
+      });
       for (const inp of contenido.querySelectorAll('input[type="checkbox"], select, input[type="number"]'))
         inp.addEventListener("change", () => { this.f[inp.name] = inp.type === "checkbox" ? inp.checked : inp.value; if (inp.name === "revisarPF2e" && inp.checked) this.f.todas = true; this.render(); });
       contenido.querySelector(".ecos-sd-lista")?.addEventListener("click", ev => {
