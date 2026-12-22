@@ -35,16 +35,26 @@ test("la etapa 30 conserva sus dos dotes y el catálogo actual conserva al menos
   assert.equal(subacuatico.item.flags["ecos-frontera"].doteOriginal.id, subacuatico.id);
 });
 
-test("Combate subacuático se ofrece desde el hito 2 y exige competencia en Atletismo", () => {
+test("la progresión acuática exige aprender primero el estilo y después desbloquea la natación", () => {
   assert.equal(HUECOS_DOTE.some(hueco => hueco.nivel === 1), false);
   const contexto = contextoDe(actorBase());
-  assert.equal(evaluarDote(subacuatico, { cat: "skill", nivel: 2 }, contexto).ok, true);
-  assert.equal(evaluarDote(subacuatico, { cat: "skill", nivel: 3 }, contexto).ok, true);
+  const estilo = catalog.dotes.find(item => item.id === "estilo-de-combate-acuatico");
+  assert.ok(estilo);
+  assert.equal(evaluarDote(estilo, { cat: "skill", nivel: 2 }, contexto).ok, true);
+  assert.equal(evaluarDote(subacuatico, { cat: "skill", nivel: 2 }, contexto).ok, false);
+  assert.equal(evaluarDote(subacuatico, { cat: "skill", nivel: 3 }, contexto).ok, false);
+  const conEstilo = {
+    ...contexto,
+    tomadas: new Set(["estilo-de-combate-acuatico"]),
+    dotesTomadas: new Set(["estilo-de-combate-acuatico"])
+  };
+  assert.equal(evaluarDote(subacuatico, { cat: "skill", nivel: 3 }, conEstilo).ok, true);
   assert.equal(evaluarDote(subacuatico, { cat: "skill", nivel: 3 }, contextoDe(actorBase({ athletics: 0 }))).ok, false);
-  assert.equal(evaluarDote(subacuatico, { cat: "general", nivel: 3 }, contexto).fuera, true);
-  assert.match(subacuatico.descripcion, /armas contundentes o cortantes/i);
-  assert.match(subacuatico.descripcion, /no te concede velocidad de nado/i);
-  assert.match(subacuatico.descripcion, /cualquier otra fuente de desventaja/i);
+  assert.equal(evaluarDote(subacuatico, { cat: "general", nivel: 3 }, conEstilo).fuera, true);
+  assert.match(estilo.descripcion, /no sufres desventaja/i);
+  assert.match(subacuatico.descripcion, /velocidad de nado igual a tu velocidad caminando/i);
+  assert.match(subacuatico.descripcion, /no te permite respirar bajo el agua/i);
+  assert.deepEqual(subacuatico.prerrequisitosDotes, ["estilo-de-combate-acuatico"]);
 });
 
 test("Control de la respiración se ofrece desde el hito 5 y exige Atletismo y Constitución 13", () => {
