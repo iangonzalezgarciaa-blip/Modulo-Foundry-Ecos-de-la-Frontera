@@ -65,7 +65,9 @@
       "descripcion": "Elige un oficio concreto y una especialidad: herrería, cocina, medicina, navegación, ingeniería, tintorería o cualquier labor tradicional, derivada o inventada que tenga sentido en el mundo. Obtienes formación práctica y puedes producir trabajos sencillos de calidad fiable con herramientas apropiadas.",
       "clase": [],
       "prerrequisitosDotes": [],
-      "aliases": [],
+      "aliases": [
+        "especialidad-artesana"
+      ],
       "oficio": "Oficio universal"
     },
     {
@@ -104,7 +106,11 @@
       "descripcion": "Lees huellas, ramas, barro y señales del clima. Al estudiar un rastro durante un minuto, puedes estimar dirección, antigüedad aproximada y número de viajeros; además, sabes escoger un campamento discreto cuando el terreno ofrece un lugar razonable.",
       "clase": [],
       "prerrequisitosDotes": [],
-      "aliases": [],
+      "aliases": [
+        "rastreador-persistente",
+        "rastros-del-entorno",
+        "explorador-de-rutas"
+      ],
       "oficio": null
     },
     {
@@ -130,7 +136,9 @@
       "descripcion": "Elige un tipo de arma con la que seas competente. Una vez por turno, después de que una criatura falle un ataque cuerpo a cuerpo contra ti, puedes moverte 5 pies sin provocar ataques de oportunidad de esa criatura. También identificas posturas y alcances de combate al observar a un rival.",
       "clase": [],
       "prerrequisitosDotes": [],
-      "aliases": [],
+      "aliases": [
+        "desvio-instintivo"
+      ],
       "oficio": null
     },
     {
@@ -143,7 +151,11 @@
       "descripcion": "Puedes reparar equipo metálico dañado durante un descanso corto si dispones de herramientas y material adecuado. Al inspeccionar un arma o armadura, detectas defectos, reparaciones ocultas y señales de fabricación; puedes fabricar piezas sencillas, no objetos valiosos gratis.",
       "clase": [],
       "prerrequisitosDotes": [],
-      "aliases": [],
+      "aliases": [
+        "reparador-de-campo",
+        "remiendo-provisional",
+        "auxiliar-de-armaduras"
+      ],
       "oficio": "Metal y reparación"
     },
     {
@@ -182,7 +194,9 @@
       "descripcion": "Sabes bajar la tensión sin humillar a nadie. Una vez por Descanso Largo, tras hablar un minuto con criaturas que puedan entenderte, puedes conceder a un aliado ventaja en una prueba de Persuasión para detener una disputa no violenta.",
       "clase": [],
       "prerrequisitosDotes": [],
-      "aliases": [],
+      "aliases": [
+        "voz-serena"
+      ],
       "oficio": null
     },
     {
@@ -223,7 +237,9 @@
       "descripcion": "Puedes levantar mapas funcionales de una zona recorrida, marcar desniveles, rutas de agua y puntos de observación. Quien estudie tu mapa obtiene ventaja en el primer intento razonable de orientarse en esa zona; los mapas no revelan lugares que nunca has visto.",
       "clase": [],
       "prerrequisitosDotes": [],
-      "aliases": [],
+      "aliases": [
+        "cartografo-de-rutas"
+      ],
       "oficio": "Cartografía"
     },
     {
@@ -249,7 +265,10 @@
       "descripcion": "Conectas indicios que otros pasan por alto. Tras examinar una escena durante diez minutos, formula al DM dos preguntas concretas sobre rastros físicos, orden de acontecimientos o manipulación; obtendrás pistas verificables, nunca la solución automática.",
       "clase": [],
       "prerrequisitosDotes": [],
-      "aliases": [],
+      "aliases": [
+        "investigador-de-indicios",
+        "examen-forense"
+      ],
       "oficio": null
     },
     {
@@ -357,7 +376,9 @@
         "cleric"
       ],
       "prerrequisitosDotes": [],
-      "aliases": [],
+      "aliases": [
+        "refugio-compartido"
+      ],
       "oficio": null
     },
     {
@@ -623,7 +644,11 @@
       "descripcion": "Tratas heridas complejas, estabilizas pacientes y reconoces infecciones, hemorragias y fracturas. Con instrumental y tiempo, puedes atender a dos pacientes durante un descanso corto; una intervención urgente consume suministros y requiere una prueba de Medicina.",
       "clase": [],
       "prerrequisitosDotes": [],
-      "aliases": [],
+      "aliases": [
+        "primeros-auxilios-tacticos",
+        "tratamiento-coordinado",
+        "triage-de-descanso"
+      ],
       "oficio": "Medicina práctica"
     },
     {
@@ -729,7 +754,11 @@
       "descripcion": "Conoces pasos, vados y rutas seguras en terrenos hostiles. Cuando lideras un viaje y dispones de una hora para explorar, puedes elegir entre reducir el riesgo de perderse o hallar un refugio natural; el clima y los peligros reales no desaparecen.",
       "clase": [],
       "prerrequisitosDotes": [],
-      "aliases": [],
+      "aliases": [
+        "guia-del-horizonte",
+        "conocedor-del-terreno",
+        "vigia-agreste"
+      ],
       "oficio": null
     },
     {
@@ -757,7 +786,9 @@
         "ranger"
       ],
       "prerrequisitosDotes": [],
-      "aliases": [],
+      "aliases": [
+        "marca-del-rastro"
+      ],
       "oficio": null
     },
     {
@@ -770,7 +801,10 @@
       "descripcion": "Tus ataques contra criaturas de tamaño superior al tuyo pueden impedir que recuperen Reacciones hasta su próximo turno. Además, puedes usar Atletismo o Supervivencia para anticipar embestidas y movimientos de criaturas enormes.",
       "clase": [],
       "prerrequisitosDotes": [],
-      "aliases": [],
+      "aliases": [
+        "presa-de-coloso",
+        "dominio-de-colosos"
+      ],
       "oficio": null
     },
     {
@@ -822,7 +856,10 @@
       "descripcion": "Puedes captar la atención de una multitud y transmitir una idea sencilla sin gritar. Una vez por Descanso Largo, tras un minuto de discurso, conced es ventaja a un aliado en una prueba social ante ese grupo si el mensaje coincide con sus intereses.",
       "clase": [],
       "prerrequisitosDotes": [],
-      "aliases": [],
+      "aliases": [
+        "impresion-colectiva",
+        "intimidacion-colectiva"
+      ],
       "oficio": null
     },
     {
@@ -837,7 +874,9 @@
         "rogue"
       ],
       "prerrequisitosDotes": [],
-      "aliases": [],
+      "aliases": [
+        "deslizamiento-de-sombra"
+      ],
       "oficio": null
     },
     {
@@ -1023,7 +1062,12 @@
       "descripcion": "Preparas venenos, antídotos y pruebas de detección con componentes legales o disponibles en el mundo. Puedes reconocer una toxina conocida por sus síntomas y conservar una muestra; fabricar o aplicar sustancias peligrosas requiere coste, tiempo y aprobación del DM.",
       "clase": [],
       "prerrequisitosDotes": [],
-      "aliases": [],
+      "aliases": [
+        "protocolo-antitoxico",
+        "resistencia-antitoxica",
+        "lectura-de-toxicidad",
+        "inoculacion-de-campana"
+      ],
       "oficio": "Toxicología"
     },
     {
@@ -1250,7 +1294,9 @@
       "descripcion": "Como Acción adicional, ordenas a un aliado que pueda oírte a 30 pies que se mueva hasta 10 pies sin provocar ataques de oportunidad. Usos: bonificador de competencia por Descanso Largo; el aliado debe poder moverse.",
       "clase": [],
       "prerrequisitosDotes": [],
-      "aliases": [],
+      "aliases": [
+        "orden-de-vanguardia"
+      ],
       "oficio": null
     },
     {
@@ -1663,7 +1709,9 @@
         "oficio-maestro-iniciado"
       ],
       "clase": [],
-      "aliases": [],
+      "aliases": [
+        "especialidad-artesana"
+      ],
       "oficio": "Oficio elegido"
     },
     {
@@ -1783,7 +1831,9 @@
         "cadena-combate-3"
       ],
       "clase": [],
-      "aliases": [],
+      "aliases": [
+        "muro-de-la-compania"
+      ],
       "oficio": null
     },
     {
@@ -1798,7 +1848,9 @@
         "cadena-oficio-5"
       ],
       "clase": [],
-      "aliases": [],
+      "aliases": [
+        "reparador-de-campo"
+      ],
       "oficio": "Oficio elegido"
     },
     {
@@ -1918,7 +1970,9 @@
         "cadena-combate-7"
       ],
       "clase": [],
-      "aliases": [],
+      "aliases": [
+        "bastion-de-ultima-hora"
+      ],
       "oficio": null
     },
     {
@@ -1933,7 +1987,9 @@
         "cadena-oficio-9"
       ],
       "clase": [],
-      "aliases": [],
+      "aliases": [
+        "facsimil-de-campo"
+      ],
       "oficio": "Oficio elegido"
     },
     {
@@ -2038,7 +2094,9 @@
         "cadena-fuera-11"
       ],
       "clase": [],
-      "aliases": [],
+      "aliases": [
+        "vanguardia-alerta"
+      ],
       "oficio": null
     },
     {
@@ -2098,7 +2156,9 @@
         "cadena-combate-13"
       ],
       "clase": [],
-      "aliases": [],
+      "aliases": [
+        "baluarte-inamovible"
+      ],
       "oficio": null
     },
     {
