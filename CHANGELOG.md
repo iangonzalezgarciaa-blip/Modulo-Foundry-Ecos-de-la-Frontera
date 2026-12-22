@@ -1,3 +1,6 @@
+## 3.92.122 — 2026-12-22
+
+- Actualización automática de Ecos desde main (1da2a3a): feat: añadir catálogo fundido de mega-dones. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.121 — 2026-12-22
 
 - Actualización automática de Ecos desde main (b283d6d): feat(dotes): ampliar Comentario oportuno y añadir Burla incisiva (etapa 54). Consulta los commits incluidos para el detalle de los cambios.
