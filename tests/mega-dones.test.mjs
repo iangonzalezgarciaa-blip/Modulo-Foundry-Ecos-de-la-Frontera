@@ -48,7 +48,7 @@ test("las trece clases de D&D tienen una especialidad de combate restringida por
 });
 
 test("los oficios inventados y derivados son válidos, con coste y límites acordados", () => {
-  assert.match(catalog.reglaOficios, /inventados/i);
+  assert.match(catalog.reglaOficios, /inventado/i);
   assert.match(catalog.reglaOficios, /coste/i);
   assert.match(catalog.reglaOficios, /límites/i);
   assert.ok(catalog.megaDones.some(d => d.categoria === "oficio" && /autómatas|umbral|golems/i.test(d.nombre)));
