@@ -65,7 +65,12 @@ test("Animal volador no demuestra alas por sí solo; las especies aladas y multi
   assert.equal(contextoDe(dragoncito).anatomia.includes("alas"), true);
   assert.equal(contextoDe(uhrak).anatomia.includes("brazos-multiples"), true);
   assert.equal(contextoDe(actorConRaza("Thri-Kreen", "thri-kreen")).anatomia.includes("brazos-multiples"), true);
-  assert.equal(contextoDe(actorConRaza("Athamasi", "kashrishi")).anatomia.includes("brazos-multiples"), false);
+  const kashrishi = actorConRaza("Kashrishi", "kashrishi", [{
+    type: "feat",
+    name: "Athamasi",
+    flags: { "ecos-frontera": { pf2e: { tipo: "herencia", nombre: "Athamasi", slug: "athamasi" } } }
+  }]);
+  assert.equal(contextoDe(kashrishi).anatomia.includes("brazos-multiples"), false);
 });
 test("el buscador indexa nombre, clase, especie, etiquetas, requisitos y descripción", () => {
   const texto = textoIndiceDote({
