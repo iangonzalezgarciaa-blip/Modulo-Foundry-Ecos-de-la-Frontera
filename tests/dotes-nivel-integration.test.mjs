@@ -10,6 +10,8 @@ const catalog = JSON.parse(read("data/dotes-dnd5e-originales.json"));
 const main = read("scripts/main.js");
 const selector = read("scripts/dotes-nivel.js");
 const packager = read("tools/package.py");
+const migration = read("scripts/migracion-mega-dones.js");
+const common = read("scripts/acciones-comunes.js");
 
 test("la pestaña de dotes está conectada al módulo que Foundry carga", () => {
   assert.ok(manifest.esmodules.includes("scripts/main.js"), "module.json debe cargar main.js");
@@ -60,4 +62,18 @@ test("una dote que ocupa el hueco de nivel 2 permanece registrada en la hoja", (
   };
   const mapa = itemsPorHueco({ items: [elegida] });
   assert.equal(mapa.get("2"), elegida);
+});
+
+
+test("la migración de elecciones históricas se carga desde main y las maniobras usan Coloso Polímata", () => {
+  assert.match(main, /import\s+["']\.\/migracion-mega-dones\.js["'];/);
+  assert.match(migration, /Hooks\.once\(["']ready["']/);
+  assert.match(common, /Coloso Polímata/);
+  assert.match(common, /limiteCategoriasTamanoManiobra/);
+  assert.match(selector, /system\.attributes\.encumbrance\.multipliers\.overall/);
+});
+
+test("la ficha del módulo presenta la reserva como contenido original D&D 5e", () => {
+  assert.match(manifest.description, /mega-dones originales D&D 5e/i);
+  assert.doesNotMatch(manifest.description, /PF2e|Pathfinder|Paizo/i);
 });
