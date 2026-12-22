@@ -1684,7 +1684,7 @@ export function aplicarImprovisacionEnTirada(config, _dialog, message) {
     })[caracter]));
   if (message && typeof message === "object") {
     message.data ??= {};
-    const nota = "<p><b>Aptitud polivalente:</b> +" + adicional + " a " + escapar(nombreSkill) + " (sin competencia).</p>";
+    const nota = "<p><b>Aptitud versátil:</b> +" + adicional + " a " + escapar(nombreSkill) + " (sin competencia).</p>";
     message.data.flavor = [message.data.flavor, nota].filter(Boolean).join(" ");
   }
   return true;
