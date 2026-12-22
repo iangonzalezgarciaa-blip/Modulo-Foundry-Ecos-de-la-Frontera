@@ -4,6 +4,8 @@
  */
 const MOD = "ecos-frontera";
 export const ID_APTITUD_POLIVALENTE = "aptitud-polivalente";
+export const ID_COLOSO_POLIMATA = "coloso-polimata";
+export const ID_GUARDIANA_BREZAL = "guardiana-del-brezal";
 
 function itemsDe(actor) {
   const items = actor?.items;
@@ -178,8 +180,26 @@ export function planObjetivosImpresionGrupo(actor, tokens = []) {
 
 /** La dote solo habilita Nature en lugar de Medicine si Naturaleza está entrenada. */
 export function puedeUsarMedicinaNatural(actor) {
-  return tieneDotePF2e(actor, ID_MEDICINA_NATURAL_PF2E)
+  const megaDon = tieneDoteOriginal(actor, ID_GUARDIANA_BREZAL)
+    || tieneDoteOriginal(actor, "herbolaria-de-campana");
+  return (megaDon || tieneDotePF2e(actor, ID_MEDICINA_NATURAL_PF2E))
     && Number(actor?.system?.skills?.nat?.value) >= 1;
+}
+
+/** Cataplasma del Brezal: una preparación diaria para reforzar un tratamiento de heridas. */
+export function puedeUsarBalsamoHerbolario(actor, worldTime = globalThis.game?.time?.worldTime) {
+  if (!tieneDoteOriginal(actor, ID_GUARDIANA_BREZAL)) return false;
+  const dia = Math.floor(Math.max(0, Number(worldTime) || 0) / 86400);
+  const usado = Number(actor?.flags?.[MOD]?.balsamoHerbolarioDia);
+  return !Number.isFinite(usado) || usado !== dia;
+}
+
+/** Registra el uso diario después de que la tirada de tratamiento se haya resuelto. */
+export async function marcarBalsamoHerbolario(actor, worldTime = globalThis.game?.time?.worldTime) {
+  if (!actor?.setFlag || !puedeUsarBalsamoHerbolario(actor, worldTime)) return false;
+  const dia = Math.floor(Math.max(0, Number(worldTime) || 0) / 86400);
+  await actor.setFlag(MOD, "balsamoHerbolarioDia", dia);
+  return true;
 }
 
 /** Tratamiento coordinado exige Pericia en Medicina. Naturaleza no activa el beneficio. */
@@ -220,6 +240,8 @@ export function puedeUsarRecuperacionRobusta(actor) {
 /** Presa de coloso amplía Grapple/Shove; Dominio de colosos exige Atletismo experto. */
 export function limiteCategoriasTamanoManiobra(actor) {
   const atletismo = Number(actor?.system?.skills?.ath?.value) || 0;
+  const megaDon = tieneDoteOriginal(actor, ID_COLOSO_POLIMATA);
+  if (megaDon && atletismo >= 1) return atletismo >= 2 ? 3 : 2;
   const base = tieneDoteOriginal(actor, "presa-de-coloso");
   const avanzada = tieneDoteOriginal(actor, "dominio-de-colosos");
   if (base && avanzada && atletismo >= 2) return 3;
@@ -298,8 +320,10 @@ export function actorEncumbrado(actor) {
 
 /** Desvío instintivo aplica la regla D&D; la dote PF2e importada conserva la restricción de carga. */
 export function puedeEsquivaAgil(actor, turno = null) {
-  if (!tieneDotePF2e(actor, ID_ESQUIVA_AGIL_PF2E)) return false;
-  const tieneDesvioOriginal = itemsDe(actor).some(item =>
+  const megaDon = tieneDoteOriginal(actor, ID_GUARDIANA_BREZAL);
+  if (!megaDon && !tieneDotePF2e(actor, ID_ESQUIVA_AGIL_PF2E)
+      && !tieneDoteOriginal(actor, ID_DESVIO_INSTINTIVO)) return false;
+  const tieneDesvioOriginal = megaDon || itemsDe(actor).some(item =>
     item?.type === "feat" && item.flags?.[MOD]?.doteOriginal?.id === ID_DESVIO_INSTINTIVO
   );
   if (!tieneDesvioOriginal && actorEncumbrado(actor)) return false;
