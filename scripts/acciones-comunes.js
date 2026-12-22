@@ -277,7 +277,7 @@ function actividadDe(grupo, a, bonos = {}, tamanoManiobra = 1) {
 /** Descripción de un rasgo de características: cada acción con lo que pide y lo que hace. */
 export function descripcionGrupoHTML(g, tamanoManiobra = 1) {
   const notaTitan = tamanoManiobra > 1
-    ? `<p><strong>Presa de coloso:</strong> Atletismo entrenado permite Presa y Empujón (derribar o apartar) contra criaturas hasta ${tamanoManiobra} categorías de tamaño mayores. Dominio de colosos, con Pericia en Atletismo, amplía el límite a tres categorías.</p>`
+    ? `<p><strong>Coloso Polímata:</strong> con competencia en Atletismo puedes usar Presa y Empujón (derribar o apartar) contra criaturas hasta dos categorías de tamaño mayores. Con Pericia en Atletismo, el límite aumenta a tres categorías.</p>`
     : "";
   return `<p><em>Lo que cualquiera puede intentar con su ${NOMBRE_CAR[g.car]}. Las que ya están en el Manual se resuelven como en el Manual; las de Ecos se suman sin quitar nada. Las CD salen de tus números.</em></p>
 ${notaTitan}
@@ -285,7 +285,7 @@ ${notaTitan}
 }
 
 /**
- * Valida solo las maniobras cubiertas por Titan Wrestler. Las demás acciones conservan
+ * Valida solo las maniobras ampliadas por Coloso Polímata. Las demás acciones conservan
  * su resolución original y la regla base de tamaño que ya tengan.
  */
 const MANIOBRAS_COLOSO = new Set(["presa", "derribar", "apartar"]);
@@ -306,8 +306,8 @@ function validarTamanoEnUso(activity) {
   const limite = limiteCategoriasTamanoManiobra(activity.actor);
   const cantidad = limite === 1 ? "una categoría" : limite === 2 ? "dos categorías" : "tres categorías";
   const motivo = limite > 1
-    ? `Presa de coloso permite hasta ${cantidad} mayor(es) con tu Atletismo actual.`
-    : "Sin Presa de coloso y Atletismo entrenado, el límite base es una categoría de tamaño mayor.";
+    ? `Coloso Polímata permite hasta ${cantidad} mayor(es) con tu Atletismo actual.`
+    : "Sin Coloso Polímata, el límite base es una categoría de tamaño mayor.";
   ui.notifications.warn(`No puedes usar ${accion.nombre} contra una criatura de ese tamaño. ${motivo}`);
   return false;
 }
