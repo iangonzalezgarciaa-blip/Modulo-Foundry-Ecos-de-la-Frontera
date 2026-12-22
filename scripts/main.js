@@ -1344,7 +1344,7 @@ async function dialogoCurar(sanador) {
     ${puedeUsarBalsamoHerbolario(sanador) ? '<label class="ecos-check"><input type="checkbox" name="balsamo"> Preparar cataplasma del Brezal (+2 a Naturaleza; una vez por día)</label>' : ""}
     ${kit ? `<label class="ecos-check"><input type="checkbox" name="kit" ${comp ? "" : "checked disabled"}> Usar ${escH(kit.name)} al elegir Medicina (quedan ${usosRestantes(kit)}${comp ? "; opcional" : "; obligatorio para Medicina sin competencia"})</label>` : ""}
     ${estados}
-    <p class="ecos-nota">Una vez por día por herido (entre un descanso y el siguiente). El kit solo se consume si eliges Medicina y corresponde usarlo; al elegir Naturaleza mediante Herbolaria de campaña no se gasta una carga. Herbolaria de campaña permite usar Naturaleza en este tratamiento y nada más: no cambia estabilizar, diagnóstico ni otras pruebas de Medicina. Éxito: el día cuenta para Herida No Tratada, Malherido queda tratado y esa noche no empeora. Superar la CD por 5 o más cuenta dos días. Fallo: esa noche tira Constitución. 1 natural: la herida se infecta.</p>
+    <p class="ecos-nota">Una vez por día por herido (entre un descanso y el siguiente). El kit solo se consume si eliges Medicina y corresponde usarlo; al elegir Naturaleza mediante Herbolaria de campaña no se gasta una carga. El cataplasma aporta +2 una vez por día y sustituye el bono de entorno silvestre (no se acumulan). Herbolaria de campaña permite usar Naturaleza en este tratamiento y nada más: no cambia estabilizar, diagnóstico ni otras pruebas de Medicina. Éxito: el día cuenta para Herida No Tratada, Malherido queda tratado y esa noche no empeora. Superar la CD por 5 o más cuenta dos días. Fallo: esa noche tira Constitución. 1 natural: la herida se infecta.</p>
   </div>`;
   const r = await DialogV2.wait({
     window: { title: `Curar · ${sanador.name}`, icon: "fa-solid fa-kit-medical" },
@@ -1367,9 +1367,10 @@ async function dialogoCurar(sanador) {
   const solo = pacientes.some(p => p.id === sanador.id);
   const dc = Math.max(...pacientes.map(p => cdTratamiento(p)));
   const apoyoAplicable = habilidad === "med" ? apoyo : { bono: 0, ventaja: false, texto: "" };
-  const bonoSilvestre = habilidad === "nat" && !!r.silvestre ? 2 : 0;
   const usarBalsamo = habilidad === "nat" && !!r.balsamo;
   if (usarBalsamo && !puedeUsarBalsamoHerbolario(sanador)) return ui.notifications.warn("El cataplasma del Brezal ya se utilizó hoy.");
+  // El cataplasma sustituye el bono de entorno silvestre; las dos fuentes no se acumulan.
+  const bonoSilvestre = habilidad === "nat" && !!r.silvestre && !usarBalsamo ? 2 : 0;
   const bonoBalsamo = usarBalsamo ? 2 : 0;
   const bonos = [apoyoAplicable.bono, bonoSilvestre, bonoBalsamo].filter(n => Number(n) > 0);
   const extra = bonos.length ? { rolls: [{ parts: [bonos.map(String).join(" + ")] }] } : {};
