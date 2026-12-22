@@ -81,23 +81,19 @@ Las especialidades de clase se inspiran en el estilo de juego de las trece clase
 
 Las opciones universales de combate siguen disponibles para personajes de cualquier clase. Las opciones de clase, en cambio, exigen el nivel de clase indicado. Los usos limitados, reacciones y descansos se expresan en cada ficha para evitar acumulaciones implícitas o acciones gratuitas.
 
-## Fusión de D&D y Pathfinder
+## Diseño original D&D 5e
 
-La síntesis se alimenta de tres fuentes que ya estaban presentes en el proyecto:
+El catálogo activo está escrito para D&D 5e. Los nombres, descripciones, costes, acciones, reacciones, usos, requisitos, progresión y límites de cada mega-don son propios de Ecos de la Frontera. No se trasladan textos, bloques de reglas ni economías de acciones de otros juegos.
 
-- 145 dotes originales adaptadas a D&D 5e en el catálogo propio de Ecos.
-- 6.469 entradas auditadas de Pathfinder 2e: 4.386 de clase, 1.696 de especie/linaje, 347 de habilidades y 40 generales.
-- Los compendios oficiales de D&D instalados en cada mundo, que el módulo puede consultar dinámicamente.
-
-No se ofrece una conversión literal de miles de fichas ni se arrastran automáticamente las acciones, grados de éxito, economía de acciones o progresión de Pathfinder. Las ideas se agrupan por función y fantasía, se vuelven a redactar y se resuelven con lenguaje y límites de D&D 5e. El catálogo activo de mega-dones es el resultado jugable; los catálogos anteriores permanecen como archivo, referencia y compatibilidad.
+Las opciones se revisan para que puedan utilizarse en una ficha D&D: emplean sus características, habilidades, competencias, Pericia, CA, PG, Reacciones, Acciones y descansos. Cuando un beneficio depende de una regla casera de la campaña, su alcance queda descrito en el propio Item.
 
 ## Compatibilidad y migración
 
-- Los niveles de hueco, sus claves y los objetos ya elegidos se conservan. Ninguna elección antigua se elimina automáticamente.
-- Las dotes heredadas siguen disponibles para asignación manual del DM y para PNJ. Varias de sus funciones se enlazan mediante alias con mega-dones que contienen una adaptación compatible.
-- Las fichas con una dote antigua ocupando un hueco mantienen esa elección. Para adoptar el nuevo sistema, el jugador y el DM pueden retirar esa elección de forma voluntaria y escoger un mega-don en el hueco liberado.
-- Las cadenas verifican IDs persistentes, no coincidencias aproximadas por nombre.
-- Los efectos de los mega-dones están redactados en sus documentos de Item de Foundry. Las capacidades enlazadas a automatizaciones previas conservan sus alias; las nuevas reglas de oficio, investigación y combate que no tienen automatización específica se resuelven con el texto de la ficha y las reglas de la mesa.
+- Los niveles de hueco y sus claves se conservan; la progresión normal incluye una elección en nivel 1 y otra en nivel 3.
+- Las cuatro elecciones históricas de Claudia y Odonata se reúnen en sus mega-dones de nivel 1. Antes de retirar los Items anteriores, la migración guarda copias completas de sus datos, banderas y efectos dentro del nuevo Item.
+- Si el DM quita uno de esos mega-dones o pulsa «Deshacer» en el chat, el módulo restaura los Items históricos con sus identificadores y metadatos originales, y vuelve a ocupar sus huecos antiguos.
+- La migración no se ejecuta si falta una elección, hay duplicados o una tercera dote ocupa los huecos 1 o 3. En esos casos no modifica la ficha.
+- Los efectos de los mega-dones están definidos en sus documentos de Item y en las automatizaciones D&D del módulo. Los caminos verifican IDs propios persistentes, no coincidencias parciales por nombre.
 
 ## Fuente de datos
 

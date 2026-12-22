@@ -29,7 +29,14 @@ test("el catálogo integrado existe y el empaquetador incluye la carpeta data", 
     "el ZIP instalable debe incluir la carpeta data");
 });
 
-test("el hito universal de nivel 2 sigue visible y admite familias distintas sin ignorar requisitos", () => {
+test("los huecos universales de nivel 1, 2 y 3 están abiertos en sus niveles", () => {
+  const inicial = HUECOS_DOTE.find(item => item.nivel === 1);
+  const huecoTres = HUECOS_DOTE.find(item => item.nivel === 3);
+  assert.deepEqual(inicial, { nivel: 1, cat: "all" });
+  assert.deepEqual(huecoTres, { nivel: 3, cat: "all" });
+  assert.ok(huecosDe({ nivel: 1 }).some(item => item.clave === "1" && item.abierto));
+  assert.ok(huecosDe({ nivel: 3 }).some(item => item.clave === "3" && item.abierto));
+
   const hueco = HUECOS_DOTE.find(item => item.nivel === 2);
   assert.deepEqual(hueco, { nivel: 2, cat: "all" });
   assert.ok(huecosDe({ nivel: 2 }).some(item => item.clave === "2" && item.abierto));

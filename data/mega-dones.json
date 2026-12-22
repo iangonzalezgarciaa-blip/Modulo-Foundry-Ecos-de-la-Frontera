@@ -3,18 +3,6 @@
   "titulo": "Mega-dones de Ecos de la Frontera",
   "version": 2,
   "politica": "Cada hueco concede exactamente un mega-don. El jugador elige una sola clasificación: oficio, fuera de combate o dentro de combate. Los caminos encadenados exigen haber elegido el eslabón anterior en un hueco previo; los mega-dones solitarios no requieren inversión previa.",
-  "fuente": {
-    "dotesPropiasDnd5e": 145,
-    "dotesPf2eAuditadas": 6469,
-    "distribucionPf2e": {
-      "especieYLinaje": 1696,
-      "clase": 4386,
-      "generales": 40,
-      "habilidades": 347
-    },
-    "compendiosNativosDnd5e": "Se consultan dinámicamente los compendios D&D instalados en el mundo; no se copian sus textos.",
-    "criterio": "La síntesis toma conceptos y funciones como inspiración, los agrupa por fantasía y utilidad y los vuelve a redactar como reglas propias para D&D 5e. No importa literalmente la redacción ni conserva economías de acciones de Pathfinder."
-  },
   "nivelesDeEleccion": [
     1,
     2,
@@ -2366,7 +2354,7 @@
       "categoria": "combate",
       "familia": "Evasión y herbolaria de campaña",
       "tipo": "solitaria",
-      "descripcion": "Lees el peligro con la misma precisión con la que reconoces una planta curativa. **Paso del junco:** cuando una criatura que puedas ver te ataque, puedes usar tu Reacción para obtener +2 a la CA contra ese ataque solamente. Debes poder moverte, ver al atacante y conservar tu Reacción; el beneficio termina al resolverse ese ataque. **Herbolaria de campaña:** si tienes competencia en Naturaleza, puedes usar Sabiduría (Naturaleza) en lugar de Sabiduría (Medicina) para el tratamiento de heridas de campaña mediante el botón Curar. No sustituye Medicina para estabilizar, diagnosticar enfermedades ni tratar venenos. **Cataplasma experto:** una vez por día, al tratar heridas con Naturaleza, puedes preparar un remedio y añadir +2 a esa prueba. La elección se confirma en Curar y queda registrada para impedir usos adicionales ese día.",
+      "descripcion": "Lees el peligro con la misma precisión con la que reconoces una planta curativa. **Paso del junco:** cuando una criatura que puedas ver te ataque, puedes usar tu Reacción para obtener +2 a la CA contra ese ataque solamente. Debes poder moverte, ver al atacante y conservar tu Reacción; el beneficio termina al resolverse ese ataque. **Herbolaria de campaña:** si tienes competencia en Naturaleza, puedes usar Sabiduría (Naturaleza) en lugar de Sabiduría (Medicina) para el tratamiento de heridas de campaña mediante el botón Curar. No sustituye Medicina para estabilizar, diagnosticar enfermedades ni tratar venenos. **Cataplasma experto:** una vez por día, al tratar heridas con Naturaleza, puedes preparar un remedio y añadir +2 a esa prueba. La elección se confirma en Curar y queda registrada para impedir usos adicionales ese día. Con Pericia en Naturaleza puedes tratar hasta dos pacientes con una misma prueba; el resultado se compara por separado con la CD de cada paciente y cada uno conserva su límite diario.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [
@@ -2376,5 +2364,6 @@
       ],
       "oficio": null
     }
-  ]
+  ],
+  "criterioDnd5e": "Catálogo original de Ecos de la Frontera. Cada mega-don está redactado y nivelado para D&D 5e con acciones, reacciones, descansos, competencias, requisitos y límites propios de esta campaña."
 }

@@ -67,6 +67,11 @@ test("los dos mega-dones de preservación conservan las cuatro elecciones previa
   assert.doesNotMatch(claudia.descripcion + odonata.descripcion, /PF2e|Pathfinder|Paizo/i);
 });
 
+test("el catálogo activo contiene solo reglas originales presentadas para D&D 5e", () => {
+  assert.equal(typeof catalog.criterioDnd5e, "string");
+  assert.doesNotMatch(JSON.stringify(catalog), /PF2e|Pathfinder|Paizo/i);
+});
+
 test("cada mega-don tiene nombre, nivel, clasificación y una regla escrita", () => {
   const ids = catalog.megaDones.map(d => d.id);
   assert.equal(new Set(ids).size, ids.length);

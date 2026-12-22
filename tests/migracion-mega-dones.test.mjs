@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { MIGRACIONES_MEGA_DOTE, planificarMegaDote } from "../scripts/migracion-mega-dones.js";
+import { MIGRACIONES_MEGA_DOTE, planificarMegaDote, documentosLegadoPendientes } from "../scripts/migracion-mega-dones.js";
 
 const MOD = "ecos-frontera";
 const perfil = actor => MIGRACIONES_MEGA_DOTE.find(x => x.actor === actor);
@@ -29,6 +29,8 @@ test("Claudia reúne Luchador Titánico e Improvisación no entrenada en Coloso 
   assert.equal(plan.itemData.flags[MOD].megaDon.nivel, 1);
   assert.equal(plan.itemData._id.length, 16);
   assert.deepEqual(plan.eliminar, ["old-0", "old-1"]);
+  assert.equal(plan.itemData.flags[MOD].megaDon.legadoSnapshot.length, 2);
+  assert.deepEqual(plan.itemData.flags[MOD].megaDon.legadoSnapshot.map(item => item._id), ["old-0", "old-1"]);
   assert.match(plan.itemData.system.description.value, /Aptitud versátil/);
   assert.match(plan.itemData.system.description.value, /Agarre de coloso/);
   assert.ok(plan.itemData.effects.some(effect => effect.transfer && effect.changes.some(change =>
@@ -46,6 +48,8 @@ test("Odonata reúne Esquiva ágil y Medicina natural en Guardiana del Brezal de
   assert.equal(plan.itemData.flags[MOD].megaDon.nivel, 1);
   assert.equal(plan.itemData._id.length, 16);
   assert.deepEqual(plan.eliminar, ["old-0", "old-1"]);
+  assert.equal(plan.itemData.flags[MOD].megaDon.legadoSnapshot.length, 2);
+  assert.deepEqual(plan.itemData.flags[MOD].megaDon.legadoSnapshot.map(item => item._id), ["old-0", "old-1"]);
   assert.match(plan.itemData.system.description.value, /Paso del junco/);
   assert.match(plan.itemData.system.description.value, /Herbolaria de campaña/);
   assert.match(plan.itemData.system.description.value, /Cataplasma experto/);
@@ -58,6 +62,8 @@ test("la migración no ocupa nivel 3 y deja vacía esa casilla", () => {
   assert.equal(plan.ok, true);
   assert.equal(plan.itemData.flags[MOD].huecoDote, "1");
   assert.deepEqual(plan.eliminar, ["old-0", "old-1"]);
+  assert.equal(plan.itemData.flags[MOD].megaDon.legadoSnapshot.length, 2);
+  assert.deepEqual(plan.itemData.flags[MOD].megaDon.legadoSnapshot.map(item => item._id), ["old-0", "old-1"]);
   assert.notEqual(plan.itemData.flags[MOD].huecoDote, "3");
 });
 
@@ -94,4 +100,16 @@ test("no migra por un nombre de actor diferente ni si falta una elección hereda
   const incompleto = personaje("Odonata", p);
   incompleto.items.pop();
   assert.equal(planificarMegaDote(incompleto, p).reason, "falta-beneficio-heredado");
+});
+
+
+test("al deshacer una migración se restauran solo los Items antiguos que falten", () => {
+  const p = perfil("claudia");
+  const plan = planificarMegaDote(personaje("Claudia", p), p);
+  const actor = { items: [plan.itemData, plan.itemData.flags[MOD].megaDon.legadoSnapshot[0]] };
+  const pendientes = documentosLegadoPendientes(actor, plan.itemData);
+  assert.equal(pendientes.length, 1);
+  assert.equal(pendientes[0]._id, "old-1");
+  actor.items.push(pendientes[0]);
+  assert.deepEqual(documentosLegadoPendientes(actor, plan.itemData), [], "no debe duplicar un Item ya restaurado");
 });

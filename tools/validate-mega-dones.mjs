@@ -13,6 +13,8 @@ assert.equal(catalog.schemaVersion, 1);
 assert.equal(catalog.totalSolitarios, 122);
 assert.equal(catalog.totalEncadenados, 42);
 assert.equal(catalog.megaDones.length, 164);
+assert.doesNotMatch(JSON.stringify(catalog), /PF2e|Pathfinder|Paizo/i, "El catálogo jugable no debe publicar referencias de otros juegos.");
+assert.match(catalog.criterioDnd5e ?? "", /D&D 5e/);
 assert.equal(oldDnd.dotes.length, 145, "El catálogo D&D anterior se conserva intacto");
 
 const ids = catalog.megaDones.map(d => d.id);
