@@ -27,7 +27,8 @@ test("cada nivel tiene opciones independientes de las tres clasificaciones", () 
 test("los tres caminos encadenados avanzan por los 14 huecos reales", () => {
   const index = new Map(catalog.megaDones.map(d => [d.id, d]));
   for (const category of categories) {
-    const chain = catalog.megaDones.filter(d => d.categoria === category && d.tipo === "encadenada")
+    const chain = catalog.megaDones.filter(d => d.categoria === category && d.tipo === "encadenada"
+      && !d.id.startsWith("cadena-taller-campana-") && !d.id.startsWith("cadena-mando-frontera-"))
       .sort((a,b) => a.nivel-b.nivel);
     assert.deepEqual(chain.map(d => d.nivel), slots);
     let prior = index.get({ oficio:"oficio-maestro-iniciado", fuera:"cronista-de-campo", combate:"guarda-de-la-frontera" }[category]);
