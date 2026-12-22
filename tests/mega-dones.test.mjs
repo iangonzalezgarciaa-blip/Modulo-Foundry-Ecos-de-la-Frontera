@@ -5,20 +5,21 @@ import fs from "node:fs";
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/mega-dones.json", import.meta.url), "utf8"));
 const categories = ["oficio", "fuera", "combate"];
 const slots = [2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15, 17, 18, 20];
+const expansionLevels = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19];
 const classes = ["barbarian", "bard", "cleric", "druid", "fighter", "monk", "paladin", "ranger", "rogue", "sorcerer", "warlock", "wizard", "artificer"];
 
-test("el catálogo reúne 164 mega-dones, sin sustituir el inventario histórico", () => {
-  assert.equal(catalog.megaDones.length, 164);
-  assert.equal(catalog.totalSolitarios, 122);
-  assert.equal(catalog.totalEncadenados, 42);
+test("el catálogo reúne 214 mega-dones, sin sustituir el inventario histórico", () => {
+  assert.equal(catalog.megaDones.length, 214);
+  assert.equal(catalog.totalSolitarios, 152);
+  assert.equal(catalog.totalEncadenados, 62);
 });
 
 test("cada nivel tiene opciones independientes de las tres clasificaciones", () => {
   for (let level = 1; level <= 20; level++) {
     const rows = catalog.megaDones.filter(d => d.nivel === level && d.tipo === "solitaria");
-    assert.equal(rows.length, level === 1 ? 8 : 6, `nivel ${level}`);
+    assert.equal(rows.length, (level === 1 ? 8 : 6) + (expansionLevels.includes(level) ? 3 : 0), `nivel ${level}`);
     for (const category of categories) {
-      assert.equal(rows.filter(d => d.categoria === category).length, level === 1 && category === "combate" ? 4 : 2, `nivel ${level} · ${category}`);
+      assert.equal(rows.filter(d => d.categoria === category).length, (level === 1 && category === "combate" ? 4 : 2) + (expansionLevels.includes(level) ? 1 : 0), `nivel ${level} · ${category}`);
     }
   }
 });
@@ -38,6 +39,29 @@ test("los tres caminos encadenados avanzan por los 14 huecos reales", () => {
   }
 });
 
+test("cada hito alterno añade tres solitarios y dos caminos con prerrequisitos", () => {
+  assert.deepEqual(catalog.nivelesDeExpansion, expansionLevels);
+  for (const level of expansionLevels) {
+    const nodes = catalog.megaDones.filter(d => d.nivel === level && (d.id === "cadena-taller-campana-" + level || d.id === "cadena-mando-frontera-" + level));
+    assert.equal(nodes.length, 2, "nivel " + level);
+  }
+  for (const prefix of ["cadena-taller-campana", "cadena-mando-frontera"]) {
+    const chain = catalog.megaDones.filter(d => d.id.startsWith(prefix + "-")).sort((a,b) => a.nivel-b.nivel);
+    assert.deepEqual(chain.map(d => d.nivel), expansionLevels);
+    assert.deepEqual(chain[0].prerrequisitosDotes, []);
+    for (let i=1;i<chain.length;i++) assert.deepEqual(chain[i].prerrequisitosDotes, [chain[i-1].id]);
+  }
+});
+
+test("los Oficios conceden herramientas reales y una mejora utilizable", () => {
+  const office = catalog.megaDones.filter(d => d.categoria === "oficio");
+  assert.ok(office.length >= 70);
+  for (const d of office) {
+    assert.ok(d.herramientasElegibles?.length || d.herramientas?.length || d.herramientasPericia?.length, d.id);
+    assert.match(d.descripcion, /Foundry aplica|Foundry concede/);
+  }
+  assert.ok(office.filter(d => d.herramientasPericia?.length).length >= 12);
+});
 test("las trece clases de D&D tienen una especialidad de combate restringida por nivel de clase", () => {
   const coverage = new Set(catalog.megaDones.flatMap(d => d.clase ?? []));
   assert.deepEqual([...coverage].sort(), [...classes].sort());

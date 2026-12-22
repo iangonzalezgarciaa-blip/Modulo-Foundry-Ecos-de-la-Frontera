@@ -36,22 +36,21 @@ Un hueco de nivel N puede elegir mega-dones de nivel N o inferior, siempre que c
 
 ## Solitarios y caminos
 
-El catálogo contiene **164 mega-dones**:
+El catálogo contiene **214 mega-dones**: **152 solitarios** y **62 encadenados**. En los diez hitos alternos —niveles **1, 3, 5, 7, 9, 11, 13, 15, 17 y 19**— se añaden cinco opciones por nivel: tres solitarias (una por clasificación) y dos caminos encadenados. Los dos caminos nuevos empiezan en nivel 1 y cada eslabón posterior exige el anterior.
 
-- **122 solitarios:** dos alternativas por clasificación en los niveles 2–20, más dos mega-dones de combate de preservación en nivel 1.
-- **42 encadenados:** tres caminos de progresión —uno por clasificación— que tienen un eslabón en cada uno de los 14 niveles de elección.
-
-Los caminos encadenados son opcionales. Para tomar un eslabón hay que poseer el anterior; el selector oculta las opciones cuyos requisitos todavía no se cumplen. No se exige una secuencia de niveles en los que el sistema no concede hueco: los eslabones están colocados en los niveles reales de elección.
+Los caminos encadenados son opcionales. Para tomar un eslabón hay que poseer el anterior; el selector oculta las opciones cuyos requisitos todavía no se cumplen. Las elecciones antiguas y sus huecos no se modifican.
 
 Los tres caminos raíz son **Aprendiz de las Mil Manos** (Oficio), **Cronista de Campo** (Fuera de combate) y **Guarda de la Frontera** (Dentro de combate). El nivel 1 incorpora además dos mega-dones de preservación para personajes con elecciones históricas: **Coloso Polímata** y **Guardiana del Brezal**. Estos conservan las capacidades previas de Claudia y Odonata, respectivamente, sin ocupar el espacio de nivel 3. Elegir uno no obliga a continuar el camino, pero abre su cadena si se invierten futuras elecciones en ella.
 
 ## Oficios: una profesión que crece contigo
 
+Los Oficios ahora entregan beneficios mecánicos. Cada elección concede competencia o Pericia con las herramientas artesanales de su especialidad mediante un efecto transferible del Item. Aprendiz de las Mil Manos permite escoger la herramienta al tomarlo y la registra en la ficha. Las especialidades añaden un uso concreto —reparación, consumibles, refugios, dispositivos, medicina, maquinaria o trabajo de taller— con coste, tiempo, alcance y límites escritos en la descripción. Además, una vez por Descanso Largo puedes añadir 1d4 a una prueba con la herramienta del oficio después de tirar y antes de conocer el resultado.
+
 Son válidos los oficios tradicionales —herrería, carpintería, cocina, albañilería, sastrería, joyería, cartografía, navegación, cervecería, vidrio, peletería, caligrafía y medicina, entre otros— y también los derivados o inventados para el mundo: ingeniería de asedio, restauración de reliquias, mecánica de guerra, botánica arcana, construcción de autómatas, tejido de sellos, arqueotecnia o arquitectura de umbrales.
 
 Un oficio inventado **no es inferior ni inválido por no aparecer en un manual**. Para que tenga peso real debe definirse con el DM: qué problema resuelve, qué herramientas y materiales necesita, cuánto tarda, cuánto cuesta, qué riesgos tiene y qué no puede hacer. El oficio debe producir utilidad de juego y oportunidades narrativas, no recursos infinitos, objetos mágicos gratuitos ni una forma de eludir la economía.
 
-Cada mega-don de Oficio aporta una especialidad reconocible: fabricar, reparar, investigar materiales, dirigir un taller, organizar una cuadrilla, restaurar una pieza o establecer una reputación profesional. Las cadenas permiten convertir un aprendizaje en una firma, luego en un taller y finalmente en un legado.
+La cadena del Taller de Campaña pasa de taller portátil a reparaciones, herramientas maestras, brigadas, fortificaciones, gremio y obra maestra. Ningún oficio genera materiales, objetos mágicos o ingresos sin tiempo, coste y recursos reales.
 
 ## Fuera de combate: ser irrepetible sin tirar una espada
 
@@ -80,6 +79,12 @@ Las especialidades de clase se inspiran en el estilo de juego de las trece clase
 | Artífice | Dispositivos, preparación y apoyo técnico |
 
 Las opciones universales de combate siguen disponibles para personajes de cualquier clase. Las opciones de clase, en cambio, exigen el nivel de clase indicado. Los usos limitados, reacciones y descansos se expresan en cada ficha para evitar acumulaciones implícitas o acciones gratuitas.
+
+## Nuevos caminos encadenados
+
+**Taller de Campaña (Oficio):** diez hitos alternos, del nivel 1 al 19. Su progresión concede competencias y Pericia con herramientas, reparación, fabricación acotada, apoyo de cuadrillas y fortificaciones.
+
+**Mando de Frontera (Dentro de combate):** diez hitos alternos, del nivel 1 al 19. Sus señales coordinan iniciativa, reposicionamiento, defensa, presión y contraofensiva usando acciones y reacciones limitadas.
 
 ## Diseño original D&D 5e
 

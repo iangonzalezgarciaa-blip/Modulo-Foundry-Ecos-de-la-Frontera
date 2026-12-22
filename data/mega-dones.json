@@ -25,7 +25,7 @@
     "fuera": "Exploración, investigación, conocimiento, viaje, intriga, comunicación, diplomacia y vida social.",
     "combate": "Capacidad marcial, táctica, defensa, apoyo y especialización inspirada en las clases de D&D."
   },
-  "reglaOficios": "Cada mega-don de Oficio concede competencia o Pericia con su herramienta mediante un efecto activo del Item. La raíz de Aprendiz permite elegir una herramienta de artesano y registra la selección en la ficha. Cada oficio incorpora una técnica concreta con límites de descanso, tiempo, materiales y objetivos. La Técnica diestra permite añadir 1d4 a una prueba con la herramienta una vez por Descanso Largo. Las obras, consumibles y estructuras no crean magia ni recursos gratuitos.",
+  "reglaOficios": "Cada mega-don de Oficio concede competencia o Pericia con su herramienta mediante un efecto activo del Item. La raíz de Aprendiz permite elegir una herramienta de artesano y registra la selección en la ficha. Cada oficio incorpora una técnica concreta con límites de descanso, tiempo, materiales y objetivos. La Técnica diestra permite añadir 1d4 a una prueba con la herramienta una vez por Descanso Largo. Las obras, consumibles y estructuras no crean magia ni recursos gratuitos. Los oficios inventados también son válidos cuando se acuerdan sus herramientas, costes y límites.",
   "clasesAnalizadas": {
     "barbarian": "Bárbaro",
     "bard": "Bardo",

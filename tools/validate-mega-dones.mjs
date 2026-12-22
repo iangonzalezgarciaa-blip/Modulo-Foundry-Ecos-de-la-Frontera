@@ -7,12 +7,15 @@ const catalog = JSON.parse(read("data/mega-dones.json"));
 const oldDnd = JSON.parse(read("data/dotes-dnd5e-originales.json"));
 const categories = ["oficio", "fuera", "combate"];
 const slots = [2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15, 17, 18, 20];
+const expansionLevels = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19];
+const artisanTools = ["alchemist", "brewer", "calligrapher", "carpenter", "cartographer", "cobbler", "cook", "glassblower", "jeweler", "leatherworker", "mason", "painter", "potter", "smith", "tinker", "weaver", "woodcarver"];
 const classes = ["barbarian", "bard", "cleric", "druid", "fighter", "monk", "paladin", "ranger", "rogue", "sorcerer", "warlock", "wizard", "artificer"];
 
 assert.equal(catalog.schemaVersion, 1);
-assert.equal(catalog.totalSolitarios, 122);
-assert.equal(catalog.totalEncadenados, 42);
-assert.equal(catalog.megaDones.length, 164);
+assert.equal(catalog.totalSolitarios, 152);
+assert.equal(catalog.totalEncadenados, 62);
+assert.equal(catalog.megaDones.length, 214);
+assert.deepEqual(catalog.nivelesDeExpansion, expansionLevels);
 assert.doesNotMatch(JSON.stringify(catalog), /PF2e|Pathfinder|Paizo/i, "El catálogo jugable no debe publicar referencias de otros juegos.");
 assert.match(catalog.criterioDnd5e ?? "", /D&D 5e/);
 assert.equal(oldDnd.dotes.length, 145, "El catálogo D&D anterior se conserva intacto");
@@ -54,18 +57,20 @@ for (const d of catalog.megaDones) {
 }
 
 for (let level = 1; level <= 20; level++) {
-  assert.equal(countByLevel.get(level), level === 1 ? 8 : slots.includes(level) ? 9 : 6,
-    `Nivel ${level}: se esperan opciones suficientes y tres cadenas en los hitos`);
+  const base = level === 1 ? 8 : slots.includes(level) ? 9 : 6;
+  assert.equal(countByLevel.get(level), base + (expansionLevels.includes(level) ? 5 : 0),
+    `Nivel ${level}: cinco opciones adicionales en los hitos alternos`);
   const solitarias = catalog.megaDones.filter(d => d.nivel === level && d.tipo === "solitaria");
   for (const category of categories) {
-    assert.equal(solitarias.filter(d => d.categoria === category).length, level === 1 && category === "combate" ? 4 : 2,
-      `Nivel ${level}: deben existir dos opciones solitarias de ${category}`);
+    const baseSolitarias = level === 1 && category === "combate" ? 4 : 2;
+    assert.equal(solitarias.filter(d => d.categoria === category).length, baseSolitarias + (expansionLevels.includes(level) ? 1 : 0),
+      `Nivel ${level}: una opción solitaria adicional de ${category}`);
   }
 }
 
 for (const category of categories) {
-  assert.equal(countByCategory[category].solitaria, category === "combate" ? 42 : 40);
-  assert.equal(countByCategory[category].encadenada, 14);
+  assert.equal(countByCategory[category].solitaria, category === "combate" ? 52 : 50);
+  assert.equal(countByCategory[category].encadenada, category === "fuera" ? 14 : 24);
 }
 
 assert.deepEqual([...classCoverage].sort(), [...classes].sort(),
@@ -83,6 +88,39 @@ for (const category of categories) {
   }
 }
 
+for (const [prefix, category] of [["cadena-taller-campana", "oficio"], ["cadena-mando-frontera", "combate"]]) {
+  const chain = catalog.megaDones.filter(d => d.id.startsWith(prefix + "-")).sort((a, b) => a.nivel - b.nivel);
+  assert.deepEqual(chain.map(d => d.nivel), expansionLevels, prefix + ": debe avanzar cada dos niveles impares");
+  assert.deepEqual(chain[0].prerrequisitosDotes, [], prefix + ": la raíz se elige en nivel 1");
+  assert.equal(chain[0].categoria, category);
+  for (let i = 1; i < chain.length; i++) {
+    assert.deepEqual(chain[i].prerrequisitosDotes, [chain[i - 1].id], prefix + ": cada escalón exige el anterior");
+    assert.equal(chain[i].categoria, category);
+  }
+}
+for (const level of expansionLevels) {
+  const added = catalog.megaDones.filter(d => d.nivel === level && (
+    d.id === ({1:"boticario-de-marcha",3:"carpintero-de-guardia",5:"mecanicista-de-campo",7:"cocinero-de-compania",9:"curtidor-de-expedicion",11:"alquimista-de-campana",13:"maestro-de-monturas",15:"cirujano-de-vanguardia",17:"arquitecto-del-bastion",19:"forjador-de-obras-maestras"})[level]
+    || d.id === ({1:"voz-del-mercado",3:"rastreador-de-senales",5:"negociador-de-frontera",7:"analista-de-criaturas",9:"guia-de-expediciones",11:"perito-de-escenas",13:"mediador-de-crisis",15:"infiltrador-de-salones",17:"mentor-de-caravanas",19:"cronista-de-los-reinos"})[level]
+    || d.id === ({1:"guardia-del-companero",3:"tecnica-de-apertura",5:"paso-de-ruptura",7:"guardia-circular",9:"golpe-calculado",11:"llamada-a-las-armas",13:"contraataque-disciplinado",15:"cazador-de-conjuradores",17:"lider-de-formacion",19:"maestro-del-frente"})[level]
+    || d.id === "cadena-taller-campana-" + level
+    || d.id === "cadena-mando-frontera-" + level
+  ));
+  assert.equal(added.length, 5, "Nivel " + level + ": tres solitarios y dos encadenados nuevos");
+}
+for (const d of catalog.megaDones.filter(d => d.categoria === "oficio")) {
+  if (d.herramientasElegibles?.length) {
+    assert.ok(d.herramientasElegibles.length >= 15, d.id + ": debe ofrecer variedad de herramientas");
+    assert.ok(d.herramientasElegibles.every(tool => artisanTools.includes(tool)), d.id + ": herramienta desconocida");
+  } else {
+    const toolsForFeat = [...(d.herramientas ?? []), ...(d.herramientasPericia ?? [])];
+    assert.ok(toolsForFeat.length > 0, d.id + ": debe conceder dominio de una herramienta");
+    assert.ok(toolsForFeat.every(tool => artisanTools.includes(tool)), d.id + ": herramienta desconocida");
+  }
+  assert.ok(d.descripcion.includes("Foundry aplica") || d.descripcion.includes("Foundry concede"), d.id + ": dominio reflejado en la ficha");
+}
+
+assert.equal(catalog.reglaOficios.includes("herramienta"), true);
 assert.equal(catalog.reglaOficios.includes("inventado"), true);
 const claudia = byId.get("coloso-polimata");
 const odonata = byId.get("guardiana-del-brezal");
@@ -95,4 +133,4 @@ assert.ok(claudia.aliases.includes("presa-de-coloso") && claudia.aliases.include
 assert.ok(odonata.aliases.includes("desvio-instintivo") && odonata.aliases.includes("herbolaria-de-campana"));
 assert.doesNotMatch(claudia.descripcion + odonata.descripcion, /PF2e|Pathfinder|Paizo/i, "Los textos jugables son originales y D&D");
 
-console.log(`Mega-dones validados: ${catalog.megaDones.length} total · 122 solitarios · 42 encadenados · 13 clases · 20 niveles.`);
+console.log(`Mega-dones validados: ${catalog.megaDones.length} total · 152 solitarios · 62 encadenados · 13 clases · 20 niveles.`);

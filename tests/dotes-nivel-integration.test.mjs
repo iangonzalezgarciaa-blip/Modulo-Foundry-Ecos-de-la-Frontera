@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { HUECOS_DOTE, contextoDe, contextoParaHueco, evaluarDote, huecosDe, itemsPorHueco } from "../scripts/dotes-nivel.js";
+import { HUECOS_DOTE, contextoDe, contextoParaHueco, evaluarDote, huecosDe, itemsPorHueco, efectosHerramientasOficio } from "../scripts/dotes-nivel.js";
 
 const root = new URL("../", import.meta.url);
 const read = path => fs.readFileSync(new URL(path, root), "utf8");
@@ -85,6 +85,15 @@ test("el selector D&D no expone botones ni estados del flujo de revisión anteri
   assert.match(selector, /Diseño original D&amp;D 5e/);
 });
 
+test("los Oficios aplican competencia o Pericia transferible en herramientas D&D", () => {
+  const competencia = efectosHerramientasOficio({ id: "prueba-herrero", herramientas: ["smith"] });
+  assert.equal(competencia.length, 1);
+  assert.equal(competencia[0].transfer, true);
+  assert.deepEqual(competencia[0].changes[0], { key: "system.tools.smith.value", mode: 4, value: "1", priority: 20 });
+  const pericia = efectosHerramientasOficio({ id: "prueba-artifice", herramientasPericia: ["tinker"] });
+  assert.equal(pericia[0].changes[0].key, "system.tools.tinker.value");
+  assert.equal(pericia[0].changes[0].value, "2");
+});
 test("la ficha del módulo presenta la reserva como contenido original D&D 5e", () => {
   assert.match(manifest.description, /mega-dones originales D&D 5e/i);
   assert.doesNotMatch(manifest.description, /PF2e|Pathfinder|Paizo/i);
