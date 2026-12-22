@@ -9,6 +9,17 @@ const normalizar = value => String(value ?? "")
   .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
   .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
+function clonar(value) {
+  if (globalThis.foundry?.utils?.deepClone) return foundry.utils.deepClone(value);
+  return JSON.parse(JSON.stringify(value));
+}
+function listaItems(actor) {
+  return Array.from(actor?.items?.contents ?? actor?.items ?? []);
+}
+function documentoPlano(item) {
+  return clonar(typeof item?.toObject === "function" ? item.toObject() : item);
+}
+
 export const MIGRACIONES_MEGA_DOTE = Object.freeze([
   {
     actor: "claudia",
@@ -70,6 +81,33 @@ function identityMatches(item, legacy) {
   return names.some(name => expected.has(name));
 }
 
+function mismoDocumento(actual, snapshot) {
+  const id = String(snapshot?._id ?? snapshot?.id ?? "");
+  if (id && String(actual?.id ?? actual?._id ?? "") === id) return true;
+  const a = actual?.flags?.[MOD] ?? {};
+  const b = snapshot?.flags?.[MOD] ?? {};
+  const idsA = [a.pf2e?.id, a.doteOriginal?.id, a.doteDnd5e?.id, actual?.flags?.core?.sourceId].filter(Boolean).map(String);
+  const idsB = [b.pf2e?.id, b.doteOriginal?.id, b.doteDnd5e?.id, snapshot?.flags?.core?.sourceId].filter(Boolean).map(String);
+  if (idsA.some(value => idsB.includes(value))) return true;
+  return Boolean(snapshot?.name && normalizar(actual?.name) === normalizar(snapshot.name));
+}
+
+/** Devuelve solo los documentos guardados que todavía faltan en la hoja. */
+export function documentosLegadoPendientes(actor, megaDonItem) {
+  const snapshots = megaDonItem?.flags?.[MOD]?.megaDon?.legadoSnapshot;
+  if (!Array.isArray(snapshots)) return [];
+  const actuales = listaItems(actor);
+  return snapshots.filter(snapshot => !actuales.some(actual => mismoDocumento(actual, snapshot))).map(clonar);
+}
+
+/** Restaura las dotes consolidadas, preservando sus identificadores, banderas y efectos. */
+export async function restaurarMegaDonHeredado(actor, megaDonItem) {
+  if (!actor?.createEmbeddedDocuments) return [];
+  const pendientes = documentosLegadoPendientes(actor, megaDonItem);
+  if (!pendientes.length) return [];
+  return actor.createEmbeddedDocuments("Item", pendientes, { keepId: true });
+}
+
 export function planificarMegaDote(actor, perfil) {
   if (!actor || actor.type !== "character" || normalizar(actor.name) !== perfil.actor) {
     return { ok: false, reason: "actor-no-coincide" };
@@ -88,6 +126,7 @@ export function planificarMegaDote(actor, perfil) {
     }
     legacyItems.push(coincidencias[0]);
   }
+  const legacySnapshot = legacyItems.map(documentoPlano);
   const legacyIds = new Set(legacyItems.map(item => item.id ?? item._id));
   const conflictos = items.filter(item => {
     if (item.type !== "feat" || legacyIds.has(item.id ?? item._id)) return false;
@@ -124,7 +163,10 @@ export function planificarMegaDote(actor, perfil) {
       [MOD]: {
         huecoDote: "1",
         doteOriginal: { id: perfil.megaDonId, aliases: [...perfil.alias], version: 2 },
-        megaDon: { id: perfil.megaDonId, categoria: "combate", nivel: 1, tipo: "solitaria", legadoConservado: true },
+        megaDon: {
+          id: perfil.megaDonId, categoria: "combate", nivel: 1, tipo: "solitaria",
+          legadoConservado: true, legadoSnapshot
+        },
         migracionMegaDote: { version: 1, sello: perfil.megaDonId }
       }
     }
@@ -161,8 +203,17 @@ export async function migrarMegaDotesHeredados({ actors = globalThis.game?.actor
       await actor.deleteEmbeddedDocuments("Item", plan.eliminar);
       migrados.push({ actor: actor.name, megaDon: plan.nombre });
     } catch (error) {
-      for (const item of creados) await actor.deleteEmbeddedDocuments("Item", [item.id]).catch(() => null);
-      console.error(`${MOD} | migración de mega-dones para ${actor.name}`, error);
+      // Si la eliminación falló a mitad de camino, repone cualquier documento ausente.
+      // Si la restauración también falla, conserva el mega-don nuevo para no perder beneficios.
+      if (creados[0]) {
+        try {
+          await restaurarMegaDonHeredado(actor, creados[0]);
+          await actor.deleteEmbeddedDocuments("Item", [creados[0].id]);
+        } catch (rollbackError) {
+          console.error(MOD + " | restauración incompleta de " + actor.name + "; se conserva " + creados[0].name, rollbackError);
+        }
+      }
+      console.error(MOD + " | migración de mega-dones para " + actor.name, error);
       omitidos.push({ actor: actor.name, reason: "fallo-de-migracion" });
     }
   }
