@@ -1,5 +1,5 @@
 /**
- * Dotes menores por nivel · regla opcional de progresión de Ecos.
+ * Mega-dones por nivel · regla opcional de progresión de Ecos.
  * Los feats normales jugables se cargan desde data/dotes-dnd5e-originales.json,
  * incluido en el propio módulo y diseñado para D&D 5e. No depende de JSON locales.
  * La distribución por huecos es una regla de campaña, no la progresión básica de D&D.
@@ -1131,8 +1131,8 @@ function decorar(app) {
       b.dataset.tooltip = "Buscar feats originales de D&D 5e y sumarlos a este PNJ.";
       b.addEventListener("click", ev => { ev.preventDefault(); abrirSelector(actor, null).catch(err => console.error(`${MOD} | dotes`, err)); });
     } else {
-      b.innerHTML = '<i class="fa-solid fa-medal" inert></i> Dotes menores';
-      b.dataset.tooltip = "Ir a la pestaña Dotes: tus huecos por nivel.";
+      b.innerHTML = '<i class="fa-solid fa-medal" inert></i> Mega-dones';
+      b.dataset.tooltip = "Ir a la pestaña Mega-dones: tus elecciones por nivel.";
       b.addEventListener("click", ev => { ev.preventDefault(); try { app.changeTab(PESTANA, "primary"); } catch { abrirSelector(actor, null); } });
     }
     fila.append(b);
@@ -1184,7 +1184,7 @@ if (globalThis.Hooks) {
       scope: "world", config: true, type: Boolean, default: true, onChange: rehacer });
     game.settings.register(MOD, "dotesRaras", { name: "Dotes poco comunes y raras sin pedirlas", hint: "Si está apagado, los jugadores ven las dotes poco comunes y raras pero no las pueden tomar solos: el DM las asigna.",
       scope: "world", config: true, type: Boolean, default: false });
-    game.settings.register(MOD, "dotesAvisoNivel", { name: "Aviso de huecos de dote al subir de nivel", hint: "Al subir de nivel, un mensaje al jugador con un botón a la pestaña Dotes.", scope: "world", config: true, type: Boolean, default: true });
+    game.settings.register(MOD, "dotesAvisoNivel", { name: "Aviso de huecos de dote al subir de nivel", hint: "Al subir de nivel, un mensaje al jugador con un botón a la pestaña Mega-dones.", scope: "world", config: true, type: Boolean, default: true });
   });
   Hooks.once("setup", () => {
     const C = globalThis.dnd5e?.applications?.actor?.CharacterActorSheet;
@@ -1223,6 +1223,6 @@ if (globalThis.Hooks) {
   Hooks.once("ready", () => {
     const api = game.modules.get(MOD)?.api; if (api) api.dotesNivel = { selector: abrirSelector, pestana: abrirPestana, tomar: tomarDote, guia: guiaDotesHTML };
     if (game.user.isGM && (!game.users.activeGM || game.users.activeGM.isSelf) && activo())
-      import("./acciones-comunes.js").then(m => m.paginaReglas("guiaDotes", "17 · Dotes menores: cómo tomarlas", guiaDotesHTML())).catch(err => console.error(`${MOD} | guía de dotes`, err));
+      import("./acciones-comunes.js").then(m => m.paginaReglas("guiaDotes", "17 · Mega-dones: cómo elegirlos", guiaDotesHTML())).catch(err => console.error(`${MOD} | guía de dotes`, err));
   });
 }
