@@ -1,3 +1,6 @@
+## 3.92.120 — 2026-12-22
+
+- Actualización automática de Ecos desde main (52584fd): feat(dotes): añadir progresión Vigía agreste e Instinto antinatural (etapa 53). Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.119 — 2026-12-22
 
 - Actualización automática de Ecos desde main (974f1da): fix(dotes): diferenciar la progresión de combate acuático. Consulta los commits incluidos para el detalle de los cambios.
