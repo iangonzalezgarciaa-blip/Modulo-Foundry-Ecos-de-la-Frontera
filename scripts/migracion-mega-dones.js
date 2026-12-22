@@ -101,6 +101,19 @@ export function planificarMegaDote(actor, perfil) {
     name: perfil.nombre,
     type: "feat",
     img: "icons/svg/sword.svg",
+    effects: perfil.megaDonId === "coloso-polimata" ? [{
+      _id: "colosoPalanca001",
+      name: "Palanca poderosa",
+      img: "icons/svg/up.svg",
+      disabled: false,
+      transfer: true,
+      changes: [{
+        key: "system.attributes.encumbrance.multipliers.overall",
+        mode: 1,
+        value: "2",
+        priority: 20
+      }]
+    }] : [],
     system: {
       description: { value: perfil.descripcion },
       requirements: perfil.requisito,
