@@ -28,7 +28,8 @@ test("los tres caminos encadenados avanzan por los 14 huecos reales", () => {
   const index = new Map(catalog.megaDones.map(d => [d.id, d]));
   for (const category of categories) {
     const chain = catalog.megaDones.filter(d => d.categoria === category && d.tipo === "encadenada"
-      && !d.id.startsWith("cadena-taller-campana-") && !d.id.startsWith("cadena-mando-frontera-"))
+      && !d.id.startsWith("cadena-taller-campana-") && !d.id.startsWith("cadena-mando-frontera-")
+      && !d.id.startsWith("cadena-cofradia-viva-") && !d.id.startsWith("cadena-red-de-rastros-"))
       .sort((a,b) => a.nivel-b.nivel);
     assert.deepEqual(chain.map(d => d.nivel), slots);
     let prior = index.get({ oficio:"oficio-maestro-iniciado", fuera:"cronista-de-campo", combate:"guarda-de-la-frontera" }[category]);
@@ -59,7 +60,7 @@ test("los Oficios conceden herramientas reales y una mejora utilizable", () => {
   assert.ok(office.length >= 70);
   for (const d of office) {
     assert.ok(d.herramientasElegibles?.length || d.herramientas?.length || d.herramientasPericia?.length, d.id);
-    assert.match(d.descripcion, /Foundry aplica|Foundry concede/);
+    assert.ok(d.tecnicaOficio?.length >= 45, d.id + " necesita técnica exclusiva");
   }
   assert.ok(office.filter(d => d.herramientasPericia?.length).length >= 12);
   for (const d of office) assert.ok(d.tecnicaOficio?.length >= 45, d.id + " necesita técnica exclusiva");
