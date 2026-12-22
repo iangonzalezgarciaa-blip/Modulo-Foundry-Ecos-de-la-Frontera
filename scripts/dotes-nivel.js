@@ -7,6 +7,7 @@
  * Se revierte: «Quitar» en cada hueco o «Deshacer» en el chat; el ajuste del mundo apaga la pestaña.
  */
 import { PACKS } from "./pf2e-dotes.js";
+import { restaurarMegaDonHeredado } from "./migracion-mega-dones.js";
 import { esPackCandidatoDotes, metadataFeatNativo, claveDedupeFeat, esFeatPF2eYaConvertido } from "./dotes-catalogo.js";
 
 const MOD = "ecos-frontera";
@@ -828,7 +829,7 @@ function claseSelector() {
       super({ id: `ecos-dotes-${actor.id}-${hueco?.clave ?? "libre"}`, window: { title: hueco ? `Elegir ${hueco.cat === "herencia" ? "linaje" : "mega-don"} · ${actor.name}` : `Sumar dotes históricas · ${actor.name}` } });
       this.actor = actor; this.hueco = hueco; this.datos = datos;
       this._buscarTimer = null;
-      this.f = { texto: "", todas: false, sinFiltros: false, revisarPF2e: false, cat: "", familia: "", limite: 120, nivel: hueco ? "" : String(contextoDe(actor).nivel) };
+      this.f = { texto: "", todas: false, sinFiltros: false, cat: "", familia: "", limite: 120, nivel: hueco ? "" : String(contextoDe(actor).nivel) };
       this.sel = null;
     }
     filas() {
@@ -840,7 +841,6 @@ function claseSelector() {
       for (const e of this.datos.indice) {
         if (herencia !== (e.f.tipo === "herencia")) continue;
         if (consulta && !textoIndiceDote(e).includes(consulta)) continue;
-        if (e.origen === "pf2e" && e.f.revisionEstado === "pendiente" && !(game.user.isGM && this.f.revisarPF2e)) continue;
         if (!herencia && this.f.cat && e.f.categoria !== this.f.cat) continue;
         if (!coincideFamiliaDote(e, this.f.familia)) continue;
         let ev;
@@ -863,14 +863,13 @@ function claseSelector() {
       const visibles = filas.slice(0, limite);
       const fila = ({ e, ev }) => {
         const puedeTomar = puedeTomarDoteComoJugador(ev);
-        const pendientePF2e = e.origen === "pf2e" && e.f.revisionEstado === "pendiente";
-        const nombreBoton = pendientePF2e ? "Revisar" : puedeTomar ? "Tomar" : gm ? "Tomar igual" : ev.dudas?.length ? "Lo confirma el DM" : "No aún";
+        const nombreBoton = puedeTomar ? "Tomar" : gm ? "Tomar igual" : ev.dudas?.length ? "Lo confirma el DM" : "No aún";
         return `<li class="ecos-sd-fila ${ev.ok ? "ok" : "no"} ${this.sel === e._id ? "sel" : ""}" data-id="${e._id}" data-texto="${esc(sinTildes(`${e.name} ${e.f.nombre ?? ""} ${e.req}`))}">
         <img src="${esc(e.img || "icons/svg/book.svg")}" loading="lazy" alt="">
         <div class="ecos-sd-info" data-sd="ver"><b>${esc(e.name)}</b><span class="ecos-sd-meta">${esc(metaDote(e.f))}</span>
           ${e.req ? `<small>Requisitos: ${esc(e.req)}</small>` : ""}${ev.motivos.length ? `<small class="ecos-sd-falta">${esc(ev.motivos.join(" · "))}</small>` : ""}
           ${ev.dudas.length ? `<small class="ecos-sd-duda">Lo confirma el DM: ${esc(e.req || ev.dudas.join("; "))}</small>` : ""}</div>
-        <button type="button" data-sd="tomar" ${pendientePF2e ? (gm ? "" : "disabled") : puedeTomar || gm ? "" : "disabled"}>${nombreBoton}</button></li>`;
+        <button type="button" data-sd="tomar" ${puedeTomar || gm ? "" : "disabled"}>${nombreBoton}</button></li>`;
       };
       const familias = familiasDisponiblesDotes(this.datos.indice);
       const selectorFamilia = `<select name="familia" aria-label="Filtrar por camino u oficio"><option value="">Todos los caminos y oficios</option>${familias.map(familia => `<option value="${esc(familia)}" ${this.f.familia === familia ? "selected" : ""}>${esc(familia)}</option>`).join("")}</select>`;
@@ -883,7 +882,6 @@ function claseSelector() {
         <header class="ecos-sd-cab"><p class="ecos-sd-hueco">${textoHueco(this.actor, this.hueco)}</p>
           <div class="ecos-sd-filtros"><input type="search" name="texto" aria-label="Buscar mega-dones por nombre, oficio, especialidad, requisito o efecto" value="${esc(this.f.texto)}" placeholder="Buscar mega-don, oficio, especialidad, requisito o efecto…">
             ${cats}${libre ? "" : `<label><input type="checkbox" name="todas" ${this.f.todas ? "checked" : ""}> Ver también las que todavía no puedes tomar</label>`}
-            ${gm ? `<label class="ecos-sd-dm"><input type="checkbox" name="revisarPF2e" ${this.f.revisarPF2e ? "checked" : ""}> Mostrar opciones pendientes de revisión (solo DM)</label>` : ""}
             ${gm && !libre ? `<label class="ecos-sd-dm"><input type="checkbox" name="sinFiltros" ${this.f.sinFiltros ? "checked" : ""}> Sin filtros (DM)</label>` : ""}</div>
           <p class="ecos-sd-cuenta">${cuenta}</p></header>
         <div class="ecos-sd-cuerpo"><div class="ecos-sd-resultados"><ol class="ecos-sd-lista">${visibles.map(fila).join("") || `<li class="ecos-sd-vacio">No hay ${this.hueco?.cat === "herencia" ? "linajes" : "mega-dones"} para este hueco con estos filtros.</li>`}</ol>${filas.length > limite ? `<button type="button" class="ecos-sd-mas" data-sd="mas" aria-label="Mostrar siguientes 120 resultados">Mostrar ${Math.min(120, filas.length - limite)} más</button>` : ""}</div>
@@ -907,7 +905,7 @@ function claseSelector() {
         }, 120);
       });
       for (const inp of contenido.querySelectorAll('input[type="checkbox"], select, input[type="number"]'))
-        inp.addEventListener("change", () => { this.f[inp.name] = inp.type === "checkbox" ? inp.checked : inp.value; this.f.limite = 120; if (inp.name === "revisarPF2e" && inp.checked) this.f.todas = true; this.render(); });
+        inp.addEventListener("change", () => { this.f[inp.name] = inp.type === "checkbox" ? inp.checked : inp.value; this.f.limite = 120; this.render(); });
       contenido.querySelector('[data-sd="mas"]')?.addEventListener("click", () => {
         this.f.limite = (Number(this.f.limite) || 120) + 120;
         this.render();
@@ -915,7 +913,7 @@ function claseSelector() {
       contenido.querySelector(".ecos-sd-lista")?.addEventListener("click", ev => {
         const li = ev.target.closest(".ecos-sd-fila"); if (!li) return;
         const e = this.datos.indice.find(x => x._id === li.dataset.id); if (!e) return;
-        if (ev.target.closest('[data-sd="tomar"]')) { ev.preventDefault(); if (e.origen === "pf2e" && e.f.revisionEstado === "pendiente") this.ver(e, li); else this.tomar(e); return; }
+        if (ev.target.closest('[data-sd="tomar"]')) { ev.preventDefault(); this.tomar(e); return; }
         this.ver(e, li);
       });
       contenido.querySelector(".ecos-sd-detalle")?.addEventListener("click", ev => {
@@ -939,38 +937,7 @@ function claseSelector() {
       const descripcion = e.origen === "ecos" ? e.descripcion : (doc?.system?.description?.value ?? e.descripcion ?? "");
       const html = await TE.enrichHTML(descripcion, { relativeTo: doc?.uuid ? doc : null });
       if (this.sel !== e._id) return;
-      const pendientePF2e = e.origen === "pf2e" && e.f.revisionEstado === "pendiente";
-      const aprobacion = pendientePF2e && game.user.isGM
-        ? '<section class="ecos-sd-dm"><p><b>Revisión pendiente.</b> Revisa el efecto, los costes, usos, alcance, duración, requisitos y equilibrio de esta opción.</p><button type="button" data-sd="aprobar-pf2e" data-id="' + esc(e._id) + '">Confirmar revisión individual y compatibilidad D&amp;D</button></section>'
-        : e.origen === "pf2e" && e.f.revisionEstado === "aprobada"
-          ? '<p class="ecos-sd-meta">Revisión individual aprobada · compatibilidad D&amp;D verificada.</p>' : "";
-      aside.innerHTML = '<h3><img src="' + esc(e.img) + '" alt=""> ' + esc(e.name) + '</h3><p class="ecos-sd-meta">' + esc(metaDote(e.f)) + '</p>' + html + aprobacion;
-    }
-    async aprobarPF2e(e) {
-      if (!game.user.isGM || e?.origen !== "pf2e" || e.f?.revisionEstado !== "pendiente") return;
-      const confirmar = globalThis.confirm?.("¿Confirmas que revisaste individualmente «" + e.name + "» y verificaste que su adaptación es compatible y equilibrada con D&D 5e? Esta marca permitirá que los jugadores la elijan cuando cumplan sus requisitos.");
-      if (!confirmar) return;
-      try {
-        const doc = await game.packs.get(e.packCollection)?.getDocument(e._id);
-        if (!doc) throw new Error("No se encontró la dote en el compendio PF2e convertido.");
-        const meta = foundry.utils.deepClone(doc.flags?.[MOD]?.pf2e ?? {});
-        meta.revisionIndividual = "aprobada";
-        meta.compatibilidadDnd = "verificada";
-        meta.adaptacion = { ...(meta.adaptacion ?? {}), revisionIndividual: "aprobada", compatibilidadDnd: "verificada", revisadoPor: game.user.id, fechaRevision: Date.now() };
-        await doc.update({ ["flags." + MOD + ".pf2e"]: meta });
-        e.f.revisionIndividual = "aprobada";
-        e.f.compatibilidadDnd = "verificada";
-        e.f.revisionEstado = "aprobada";
-        e.f.requisitosNativosPendientes = [];
-        e.f.adaptacion = { ...(e.f.adaptacion ?? {}), revisionIndividual: "aprobada", compatibilidadDnd: "verificada" };
-        delete CACHE.dotesPF2eConRevision;
-        delete CACHE.dotesUnificadas;
-        ui.notifications.info("Revisión registrada para «" + e.name + "». La dote ya puede aparecer en las elecciones de los jugadores si cumple nivel y prerrequisitos.");
-        this.render();
-      } catch (error) {
-        console.error(MOD + " | no se pudo registrar la revisión PF2e", error);
-        ui.notifications.error("No se pudo guardar la revisión: " + (error.message ?? error));
-      }
+      aside.innerHTML = '<h3><img src="' + esc(e.img) + '" alt=""> ' + esc(e.name) + '</h3><p class="ecos-sd-meta">' + esc(metaDote(e.f)) + '</p>' + html;
     }
     async tomar(e) {
       const it = await tomarDote(this.actor, this.hueco, e, { tipo: this.datos.tipo });
@@ -1046,9 +1013,19 @@ export async function tomarDote(actor, hueco, entrada, { tipo = "dotes" } = {}) 
 export async function quitarDote(actor, item) {
   if (!actor?.isOwner || !item) return false;
   const DV = foundry.applications.api.DialogV2;
-  const ok = await DV.confirm({ window: { title: "Quitar dote" }, content: `<p>¿Quitar <b>${esc(item.name)}</b> de la hoja? El hueco queda libre para elegir otra.</p>`, rejectClose: false });
+  const snapshots = item.flags?.[MOD]?.megaDon?.legadoSnapshot;
+  const avisoRestauracion = Array.isArray(snapshots) && snapshots.length
+    ? " También se restaurarán las elecciones que este mega-don reunió, recuperando sus casillas originales."
+    : "";
+  const ok = await DV.confirm({ window: { title: "Quitar dote" }, content: `<p>¿Quitar <b>${esc(item.name)}</b> de la hoja? El hueco queda libre para elegir otra.${avisoRestauracion}</p>`, rejectClose: false });
   if (!ok) return false;
-  await item.delete();
+  const restaurados = await restaurarMegaDonHeredado(actor, item);
+  try {
+    await item.delete();
+  } catch (error) {
+    if (restaurados.length) await actor.deleteEmbeddedDocuments("Item", restaurados.map(doc => doc.id)).catch(() => null);
+    throw error;
+  }
   if (!game.user.isGM) ChatMessage.create({ whisper: game.users.filter(u => u.isGM).map(u => u.id), content: `<p>${esc(actor.name)} quitó la dote <b>${esc(item.name)}</b>.</p>` });
   return true;
 }
@@ -1188,9 +1165,9 @@ export function guiaDotesHTML() {
 <p><b>Un oficio inventado no es menos útil por no aparecer en una lista oficial.</b> Acuerda con el DM su trabajo concreto, herramientas, materiales, tiempo, coste, riesgos y límites. Un oficio puede crear utilidad y oportunidades, pero no recursos infinitos ni objetos mágicos gratuitos.</p>
 <h2>Combate y clases</h2>
 <p>Algunas opciones de combate requieren niveles en una clase concreta, no solo nivel total. Las trece clases tienen una especialidad propia; las opciones universales no exigen pertenecer a una clase. Se aplican los usos, acciones, reacciones y descansos que indique cada ficha.</p>
-<h2>Fusión de fuentes y compatibilidad</h2>
-<p>El catálogo reúne ideas de las dotes originales de Ecos, conceptos de D&amp;D y miles de opciones auditadas de Pathfinder 2e. No traslada literalmente sus reglas: las adapta al lenguaje, economía de acciones y límites de D&amp;D 5e.</p>
-<p>Las elecciones antiguas de fichas guardadas no se borran. Las dotes históricas siguen disponibles para el DM y para compatibilidad; los nuevos huecos ofrecen mega-dones. Las capacidades anteriores que tienen un alias compatible conservan su integración. Otras reglas se resuelven leyendo la ficha del mega-don.</p>
+<h2>Diseño original D&amp;D 5e</h2>
+<p>Los mega-dones activos están escritos para D&amp;D 5e: sus nombres, descripciones, acciones, reacciones, usos, requisitos y límites pertenecen a Ecos de la Frontera. Cada regla se resuelve con las pruebas, características, competencias, descansos y economía de acciones de D&amp;D.</p>
+<p>Las elecciones históricas de Claudia y Odonata quedan respaldadas dentro de sus mega-dones. Si el DM los quita o usa «Deshacer», las fichas originales se restauran y recuperan sus casillas. El resto de las elecciones antiguas se conserva para consulta y asignación manual del DM.</p>
 <p><em>La progresión de mega-dones es una regla opcional propia de Ecos de la Frontera, no una progresión básica de D&amp;D.</em></p></section>`;
 }
 if (globalThis.Hooks) {
@@ -1233,7 +1210,17 @@ if (globalThis.Hooks) {
       const it = await fromUuid(b.dataset.ecosDoteDeshacer);
       if (!it) return ui.notifications.info("Esa dote ya no está en la hoja.");
       if (!it.isOwner) return ui.notifications.warn("Solo el dueño de la hoja o el DM.");
-      await it.delete(); ui.notifications.info(`Quitada: ${it.name}.`);
+      const actor = it.parent;
+      const restaurados = await restaurarMegaDonHeredado(actor, it);
+      try {
+        await it.delete();
+      } catch (error) {
+        if (restaurados.length) await actor.deleteEmbeddedDocuments("Item", restaurados.map(doc => doc.id)).catch(() => null);
+        throw error;
+      }
+      ui.notifications.info(restaurados.length
+        ? `Quitado ${it.name}; se restauraron ${restaurados.length} elecciones anteriores y sus casillas.`
+        : `Quitada: ${it.name}.`);
     });
   });
   Hooks.once("ready", () => {
