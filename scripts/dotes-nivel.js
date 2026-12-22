@@ -18,7 +18,7 @@ export const slug = s => sinTildes(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$
 
 /** Cada hito abre una elección universal. Las categorías pasan a ser filtros, no bloqueos. */
 export const HUECOS_DOTE = Object.freeze([
-  { nivel: 2, cat: "all" }, { nivel: 3, cat: "all" }, { nivel: 5, cat: "all" }, { nivel: 6, cat: "all" },
+  { nivel: 1, cat: "all" }, { nivel: 2, cat: "all" }, { nivel: 3, cat: "all" }, { nivel: 5, cat: "all" }, { nivel: 6, cat: "all" },
   { nivel: 7, cat: "all" }, { nivel: 9, cat: "all" }, { nivel: 10, cat: "all" }, { nivel: 11, cat: "all" },
   { nivel: 13, cat: "all" }, { nivel: 14, cat: "all" }, { nivel: 15, cat: "all" }, { nivel: 17, cat: "all" },
   { nivel: 18, cat: "all" }, { nivel: 20, cat: "all" }
@@ -710,13 +710,13 @@ async function indiceMegaDones() {
 async function indiceDotesUnificadas() {
   const cache = CACHE.dotesUnificadas;
   if (cache?.hora > Date.now() - 5 * 60e3) return cache.lista;
-  const [propias, nativas, pf2e] = await Promise.all([
-    indiceDotesOriginales(), indiceDotesNativas(), indiceDotesPF2eConRevision()
+  // La reserva jugable se compone exclusivamente de Items originales compatibles con D&D 5e.
+  const [propias, nativas] = await Promise.all([
+    indiceDotesOriginales(), indiceDotesNativas()
   ]);
   const listaUnificada = [
     ...propias.map(e => ({ ...e, origen: "ecos" })),
-    ...nativas,
-    ...pf2e
+    ...nativas
   ];
   CACHE.dotesUnificadas = { hora: Date.now(), lista: listaUnificada };
   return listaUnificada;
