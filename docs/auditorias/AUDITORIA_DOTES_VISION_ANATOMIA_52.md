@@ -55,3 +55,28 @@ La anatomía es un requisito excluyente, comprobado al evaluar la dote:
 ## Pruebas
 
 Las pruebas de regresión cubren nombres e IDs únicos, progresión de requisitos, filtros por especialidad, Thri-Kreen/Uhrak frente a otras especies, vuelo condicionado por alas y restricciones de Aplastamiento simultáneo. La validación de CI sigue siendo el control de publicación.
+
+
+## Nombres repetidos en la exportación: equivalencias o variantes
+
+Se localizaron **13 grupos de nombres repetidos**. Compartir nombre no implica compartir mecánica; se revisaron sus requisitos, nivel, categoría, especie y efecto antes de decidir.
+
+| Nombre | Variantes encontradas | Decisión |
+|---|---|---|
+| Derribar | Guerrero nivel 4; Clérigo nivel 6 | Diferentes: maniobra tras impacto frente a efecto añadido a un conjuro de daño/curación. Mantener separado. |
+| Empatía vegetal | Druida nivel 1; Druida nivel 6, Orden de las hojas | Progresión legítima: comunicación básica y petición mejorada a plantas. Mantener como cadena. |
+| Grito de guerra | Ascendencia Hobgoblin nivel 17; habilidad nivel 7 | Diferentes: apoyo colectivo con PG temporales frente a Desmoralizar al iniciar/continuar combate. |
+| Presencia reconfortante | Ascendencia Anadi nivel 1; habilidad nivel 10 | Diferentes: ancla de calma para un aliado frente a absorber parte del miedo/confusión de aliados cercanos. |
+| Cavador | Shoony nivel 9; Shisk nivel 13 | **Mismo efecto base**: velocidad de excavación de 10 pies en tierra o suelo suelto. Mantener un único concepto, con desbloqueo por especie: Shoony requiere Cavar rápidamente; Shisk no tiene ese requisito. No ofrecer ambas fichas como poderes acumulables. |
+| Escabullirse | Fetchling nivel 1; Kashrishi nivel 1 | Diferentes: avance furtivo en penumbra frente a velocidad de trepar. |
+| Forma híbrida | Anadi nivel 5; Kitsune nivel 5 | Diferentes: combinar forma arácnida/humanoide frente a conservar rasgos kitsune al cambiar. |
+| Recuperación rápida | General nivel 1; Yaoguai nivel 9 | Diferentes: recuperación de PG y aflicciones frente a reducción puntual del estado Herido. |
+| Armamentos de brujo | Brujo nivel 1; Brujo nivel 6 | Progresión legítima: escoger un ataque natural y mejorar la elección. El escalón de nivel 6 exige el anterior. |
+| Energía abrumadora | Mago nivel 12; Druida/Hechicero/Mago nivel 10 | Diferentes: imponer debilidad temporal frente a ignorar resistencia a un tipo de energía. |
+| Lanzamiento amistoso | Bárbaro nivel 8; Minotauro nivel 9 | Variantes justificadas: lanzamiento con manos libres frente a lanzamiento con cuernos y daño asociado. |
+| Joya protectora | Sarangay nivel 5; Sarangay nivel 13 | Diferentes: resistencias pasivas frente a conjuro de protección/curación. |
+| Alma de humo | Sílfide nivel 1, dos registros | Diferentes: reacción de mezcla de humo frente a resistencia al veneno. El nombre es demasiado genérico; conviene renombrar según el efecto antes de aprobarlas. |
+
+**Resultado:** de los 13 grupos, solo Cavador repite el mismo beneficio mecánico central; dos grupos son progresiones explícitas (Empatía vegetal y Armamentos de brujo), y los restantes son homónimos con efectos distintos. Alma de humo necesita distinguirse por nombre para que el buscador no presente dos facultades sin explicar cuál se está eligiendo.
+
+La exportación permanece pendiente de revisión individual. Esta clasificación no publica automáticamente ninguna de estas variantes como dote jugable.
