@@ -73,6 +73,19 @@ test("una dote de cada una de las trece clases queda limitada a su clase",()=>{
  }
 });
 
+test("la progresión acuática ya no repite el beneficio de combate de la dote anterior",()=>{
+ const base=byId("estilo-de-combate-acuatico");
+ const advanced=byId("combate-subacuatico");
+ assert.equal(base.nivel,1);
+ assert.match(base.descripcion,/no sufres desventaja/i);
+ assert.equal(advanced.nivel,2);
+ assert.deepEqual(advanced.prerrequisitosDotes,["estilo-de-combate-acuatico"]);
+ assert.equal(advanced.regla.tipo,"velocidad-nado-condicionada");
+ assert.match(advanced.descripcion,/velocidad de nado igual a tu velocidad caminando/i);
+ assert.match(advanced.descripcion,/no te permite respirar bajo el agua/i);
+ assert.notEqual(base.regla.tipo,advanced.regla.tipo);
+});
+
 test("una dote de ascendencia sin especie compatible no se ofrece como universal",()=>{
  const ctx=contextoDe(actor("fighter",14));
  const invalid={id:"ancestry-sin-raza",categoria:"ancestry",nivel:1,ascendencia:[],req:{}};

@@ -419,3 +419,8 @@ Se incorpora **Calibración de campo** para Artífice (nivel 4, Inteligencia 13 
 El repertorio de clase cuenta ahora con una opción distintiva para las trece clases contempladas: las doce clases base y Artífice. Las opciones exigen niveles reales en su clase.
 
 La anatomía multibrazo se reconoce en Thri-Kreen y Uhrak. Las extremidades secundarias de Athamasi no cuentan como manos manipuladoras. Una herencia llamada Animal volador tampoco demuestra por sí sola que el personaje posea alas: planeadores y criaturas que ralentizan la caída requieren una declaración anatómica expresa antes de adquirir una dote de vuelo.
+
+
+## Revisión de continuidad acuática
+
+Se distingue entre la técnica que evita la desventaja de ataques contundentes/cortantes bajo el agua (**Estilo de combate acuático**, nivel 1) y su continuación (**Combate subacuático**, nivel 2). La segunda requiere la primera y concede velocidad de nado igual a la velocidad caminando mientras no se lleve armadura pesada, además de ventaja en Atletismo para resistir corrientes y maniobrar en agua agitada. Ya no repite el mismo beneficio de combate.

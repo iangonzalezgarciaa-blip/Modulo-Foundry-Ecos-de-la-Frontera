@@ -7523,27 +7523,31 @@
             "rango": 1
           }
         ],
-        "car": {},
+        "car": {
+          "con": 13
+        },
         "otros": []
       },
-      "prerrequisitosDotes": [],
+      "prerrequisitosDotes": [
+        "estilo-de-combate-acuatico"
+      ],
       "repetible": false,
       "accion": {
         "tipo": "passive"
       },
       "regla": {
-        "tipo": "combate-subacuatico",
-        "requiere": "el personaje y su objetivo están completamente sumergidos",
-        "beneficio": "ignora la desventaja causada exclusivamente por el combate subacuático al atacar cuerpo a cuerpo con armas contundentes o cortantes",
-        "limites": [
-          "solo se aplica si el personaje no tiene velocidad de nado",
-          "no elimina desventajas procedentes de otras fuentes",
-          "no concede velocidad de nado ni mejora el movimiento",
-          "no modifica alcance, visibilidad ni daño"
+        "tipo": "velocidad-nado-condicionada",
+        "velocidad": "igual a la velocidad caminando",
+        "condicion": "no llevar armadura pesada",
+        "ventajaPruebas": "Atletismo para resistir corrientes, mantener posición o nadar contra el flujo",
+        "noConcede": [
+          "respiración acuática",
+          "visión especial",
+          "inmunidad a peligros submarinos"
         ]
       },
-      "requisitosTexto": "Competencia en Atletismo.",
-      "descripcion": "<p>Has aprendido a combatir aprovechando la resistencia del agua. Si no tienes velocidad de nado y tú y tu objetivo estáis completamente sumergidos, no sufres la desventaja que el combate subacuático impone a tus ataques cuerpo a cuerpo con armas contundentes o cortantes.</p><p>Esto solo elimina la desventaja procedente de luchar bajo el agua: cualquier otra fuente de desventaja se aplica normalmente. La dote no te concede velocidad de nado, no mejora tu movimiento ni modifica el alcance, la visibilidad o el daño de tus ataques.</p>",
+      "requisitosTexto": "Constitución 13, competencia en Atletismo y Estilo de combate acuático.",
+      "descripcion": "<p>Has aprendido a moverte con soltura bajo el agua. Mientras no lleves armadura pesada, obtienes una velocidad de nado igual a tu velocidad caminando. Mientras nades, tienes ventaja en las pruebas de Fuerza (Atletismo) para resistir corrientes, mantener tu posición en agua agitada o avanzar contra el flujo.</p><p>Esta dote no te permite respirar bajo el agua ni altera tu visión. Conservas los beneficios de Estilo de combate acuático para las armas contundentes y cortantes; las demás restricciones del combate subacuático siguen aplicándose.</p>",
       "img": "icons/svg/book.svg",
       "item": {
         "_id": "e03x000000000105",
@@ -7552,9 +7556,9 @@
         "img": "icons/svg/book.svg",
         "system": {
           "description": {
-            "value": "<p>Has aprendido a combatir aprovechando la resistencia del agua. Si no tienes velocidad de nado y tú y tu objetivo estáis completamente sumergidos, no sufres la desventaja que el combate subacuático impone a tus ataques cuerpo a cuerpo con armas contundentes o cortantes.</p><p>Esto solo elimina la desventaja procedente de luchar bajo el agua: cualquier otra fuente de desventaja se aplica normalmente. La dote no te concede velocidad de nado, no mejora tu movimiento ni modifica el alcance, la visibilidad o el daño de tus ataques.</p>"
+            "value": "<p>Has aprendido a moverte con soltura bajo el agua. Mientras no lleves armadura pesada, obtienes una velocidad de nado igual a tu velocidad caminando. Mientras nades, tienes ventaja en las pruebas de Fuerza (Atletismo) para resistir corrientes, mantener tu posición en agua agitada o avanzar contra el flujo.</p><p>Esta dote no te permite respirar bajo el agua ni altera tu visión. Conservas los beneficios de Estilo de combate acuático para las armas contundentes y cortantes; las demás restricciones del combate subacuático siguen aplicándose.</p>"
           },
-          "requirements": "Competencia en Atletismo.",
+          "requirements": "Constitución 13, competencia en Atletismo y Estilo de combate acuático.",
           "type": {
             "value": "feat",
             "subtype": ""
@@ -7567,7 +7571,7 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "combate-subacuatico",
-              "version": 1
+              "version": 2
             }
           }
         }
@@ -7578,8 +7582,8 @@
       },
       "familia": "Movimiento y acrobacia",
       "etiquetas": [
-        "movilidad",
-        "acrobacia",
+        "natación",
+        "combate acuático",
         "exploración"
       ],
       "fuente": "Ecos de la Frontera"
