@@ -1,3 +1,6 @@
+## 3.92.126 — 2026-12-22
+
+- Actualización automática de Ecos desde main (c57f58d): feat(dotes): ampliar 50 mega-dones y reforzar profesiones. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.125 — 2026-12-22
 
 - Actualización automática de Ecos desde main (b3d3712): fix(dotes): respaldar y restaurar elecciones heredadas. Consulta los commits incluidos para el detalle de los cambios.
