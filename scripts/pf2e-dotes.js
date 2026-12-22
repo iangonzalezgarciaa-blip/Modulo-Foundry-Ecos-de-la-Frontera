@@ -1769,8 +1769,5 @@ if (globalThis.Hooks) {
   Hooks.once("init", () => game.settings.register(MOD, "pf2eImportado", { scope: "world", config: false, type: Object, default: {} }));
   Hooks.once("ready", () => {
     const api = game.modules.get(MOD)?.api; if (api) api.pf2eDotes = { importar: importarPF2e, importarTodo: importarTodoPF2e, packs: PACKS };
-    if (soyDM() && game.system.id === "dnd5e") setTimeout(() => importarTodoPF2e({ avisar: true }).then(r => {
-      for (const [t, x] of Object.entries(r)) if (x?.ok === false && !/No está/.test(x.motivo)) console.warn(`${MOD} | PF2e ${t}:`, x.motivo);
-    }).catch(err => console.error(`${MOD} | dotes de PF2e`, err)), 20000);
   });
 }
