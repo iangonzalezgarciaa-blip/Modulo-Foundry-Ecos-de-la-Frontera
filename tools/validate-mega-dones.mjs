@@ -81,5 +81,5 @@ for (const category of categories) {
   }
 }
 
-assert.equal(catalog.reglaOficios.includes("inventados"), true);
+assert.equal(catalog.reglaOficios.includes("inventado"), true);
 console.log(`Mega-dones validados: ${catalog.megaDones.length} total · 120 solitarios · 42 encadenados · 13 clases · 20 niveles.`);
