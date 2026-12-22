@@ -1,3 +1,6 @@
+## 3.92.117 — 2026-12-22
+
+- Actualización automática de Ecos desde main (884b117): feat(dotes): crear caminos de guardián, lucha libre y dones de clase. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.116 — 2026-12-21
 
 - Actualización automática de Ecos desde main (0df64ac): feat(lore): publicar revisión actualizada del panteón en diario DM. Consulta los commits incluidos para el detalle de los cambios.
