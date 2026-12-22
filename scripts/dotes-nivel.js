@@ -859,8 +859,8 @@ function claseSelector() {
       };
       const familias = familiasDisponiblesDotes(this.datos.indice);
       const selectorFamilia = `<select name="familia" aria-label="Filtrar por camino u oficio"><option value="">Todos los caminos y oficios</option>${familias.map(familia => `<option value="${esc(familia)}" ${this.f.familia === familia ? "selected" : ""}>${esc(familia)}</option>`).join("")}</select>`;
-      const categorias = this.hueco ? ["oficio", "fuera", "combate"] : ["class", "ancestry", "skill", "general"];
-      const cats = `<select name="cat" aria-label="Filtrar por clasificación"><option value="">Todas las clasificaciones</option>${categorias.map(c => `<option value="${c}" ${this.f.cat === c ? "selected" : ""}>${NOMBRE_CAT[c]}</option>`).join("")}</select>${selectorFamilia}${libre ? `<label>Hasta nivel <input type="number" name="nivel" aria-label="Nivel máximo" min="1" max="20" value="${esc(this.f.nivel)}" style="width:4em"></label>` : `<span>Mega-dones hasta nivel ${this.hueco.nivel}</span>`}`
+      const categorias = this.hueco?.cat === "herencia" ? [] : this.hueco ? ["oficio", "fuera", "combate"] : ["class", "ancestry", "skill", "general"];
+      const cats = `${categorias.length ? `<select name="cat" aria-label="Filtrar por clasificación"><option value="">Todas las clasificaciones</option>${categorias.map(c => `<option value="${c}" ${this.f.cat === c ? "selected" : ""}>${NOMBRE_CAT[c]}</option>`).join("")}</select>` : ""}${selectorFamilia}${libre ? `<label>Hasta nivel <input type="number" name="nivel" aria-label="Nivel máximo" min="1" max="20" value="${esc(this.f.nivel)}" style="width:4em"></label>` : this.hueco?.cat === "herencia" ? "" : `<span>Mega-dones hasta nivel ${this.hueco.nivel}</span>`}`
       const cuenta = filas.length > limite
         ? `${filas.length} resultados · mostrando ${limite}; afina la búsqueda para localizar el resto.`
         : `${filas.length} ${filas.length === 1 ? "resultado" : "resultados"}`;
@@ -871,8 +871,8 @@ function claseSelector() {
             ${gm ? `<label class="ecos-sd-dm"><input type="checkbox" name="revisarPF2e" ${this.f.revisarPF2e ? "checked" : ""}> Mostrar opciones pendientes de revisión (solo DM)</label>` : ""}
             ${gm && !libre ? `<label class="ecos-sd-dm"><input type="checkbox" name="sinFiltros" ${this.f.sinFiltros ? "checked" : ""}> Sin filtros (DM)</label>` : ""}</div>
           <p class="ecos-sd-cuenta">${cuenta}</p></header>
-        <div class="ecos-sd-cuerpo"><div class="ecos-sd-resultados"><ol class="ecos-sd-lista">${visibles.map(fila).join("") || `<li class="ecos-sd-vacio">No hay ${this.hueco?.cat === "herencia" ? "linajes" : "dotes"} para este hueco con estos filtros.</li>`}</ol>${filas.length > limite ? `<button type="button" class="ecos-sd-mas" data-sd="mas" aria-label="Mostrar siguientes 120 resultados">Mostrar ${Math.min(120, filas.length - limite)} más</button>` : ""}</div>
-          <aside class="ecos-sd-detalle"><p class="ecos-sd-vacio">Toca ${this.hueco?.cat === "herencia" ? "un linaje" : "una dote"} para leerla entera.</p></aside></div></div>`;
+        <div class="ecos-sd-cuerpo"><div class="ecos-sd-resultados"><ol class="ecos-sd-lista">${visibles.map(fila).join("") || `<li class="ecos-sd-vacio">No hay ${this.hueco?.cat === "herencia" ? "linajes" : "mega-dones"} para este hueco con estos filtros.</li>`}</ol>${filas.length > limite ? `<button type="button" class="ecos-sd-mas" data-sd="mas" aria-label="Mostrar siguientes 120 resultados">Mostrar ${Math.min(120, filas.length - limite)} más</button>` : ""}</div>
+          <aside class="ecos-sd-detalle"><p class="ecos-sd-vacio">Toca ${this.hueco?.cat === "herencia" ? "un linaje" : "un mega-don"} para leerla entera.</p></aside></div></div>`;
     }
     _replaceHTML(html, contenido) {
       contenido.innerHTML = html;
@@ -992,7 +992,7 @@ export async function tomarDote(actor, hueco, entrada, { tipo = "dotes" } = {}) 
   const doc = origen === "ecos"
     ? entrada?.item
     : await game.packs.get(origen === "compendium" ? entrada.packCollection : `world.${PACKS[tipo].name}`)?.getDocument(entrada._id);
-  if (!doc) { ui.notifications.warn(origen === "ecos" ? "No encontré ese feat en el catálogo integrado." : "No encontré la dote en su compendio de origen."); return null; }
+  if (!doc) { ui.notifications.warn(origen === "ecos" ? "No encontré ese mega-don en el catálogo integrado." : "No encontré la dote en su compendio de origen."); return null; }
   // La asignación se vuelve a validar al guardar: no dependemos solo del filtro visual del selector.
   if (hueco && !game.user.isGM) {
     const conocidas = entrada?.f?.megaDon ? new Map() : await conocidasPF2e();
