@@ -61,15 +61,15 @@ El resto de las dotes previas permanece en el catálogo histórico y puede asign
 
 | Medida | Resultado |
 |---|---:|
-| Mega-dones activos | 162 |
-| Solitarios | 120 (40 por clasificación) |
+| Mega-dones activos | 164 |
+| Solitarios | 122 (40 por clasificación más dos rasgos de preservación en combate) |
 | Encadenados | 42 (14 por clasificación) |
 | Opciones solitarias por nivel | 2 en cada una de las 3 clasificaciones |
 | Niveles cubiertos en el catálogo | 1–20 |
 | Huecos de personaje conservados | 14 |
 | Clases de D&D con especialidad propia de combate | 13 |
 
-En cada nivel del catálogo hay dos mega-dones solitarios de Oficio, dos Fuera de combate y dos Dentro de combate. En cada uno de los 14 niveles que concede una elección en la campaña existen además tres eslabones encadenados, uno por clasificación.
+En los niveles 2–20 se mantienen dos mega-dones solitarios por clasificación. El nivel 1 incorpora dos opciones de Oficio, dos Fuera de combate y cuatro de combate (incluye Coloso Polímata y Guardiana del Brezal, que preservan las elecciones históricas de Claudia y Odonata). En los 14 huecos originales de progresión existen tres eslabones encadenados, uno por clasificación.
 
 ## Criterios de calidad aplicados
 
@@ -88,3 +88,12 @@ El selector, los huecos, la búsqueda, la validación de nivel/clase y las caden
 ## Validación
 
 El validador `tools/validate-mega-dones.mjs` comprueba IDs, títulos, distribución por nivel, requisitos, cadenas, categorías y cobertura de las trece clases. Las pruebas se ejecutan con `npm test` y `npm run check`.
+
+
+## Mega-dones de preservación de nivel 1
+
+**Coloso Polímata** reúne Aptitud versátil (medio bonificador de competencia en habilidades no entrenadas) y Agarre de coloso (apresar o empujar objetivos de mayor tamaño, con progresión por competencia y Pericia en Atletismo). Añade Palanca poderosa como utilidad física.
+
+**Guardiana del Brezal** reúne Paso del junco (+2 CA contra un único ataque mediante Reacción) y Herbolaria de campaña (Naturaleza para tratamiento de heridas). Añade Cataplasma experto (+2 una vez por día) y, con Pericia en Naturaleza, tratamiento conjunto de dos pacientes.
+
+La migración asigna ambos Items al espacio de nivel 1, conserva los cuatro beneficios anteriores y deja el hueco de nivel 3 libre. Los textos jugables son originales y están escritos como reglas D&D 5e; las referencias antiguas se conservan únicamente como identificadores internos para migrar fichas sin perder capacidades.
