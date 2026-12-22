@@ -51,9 +51,11 @@ const DND5E_ORIGINALES_POR_PF2E = Object.freeze({
 /** Reconoce exclusivamente un feat original de Ecos por su ID persistente. */
 export function tieneDoteOriginal(actor, id) {
   if (!actor || !id) return false;
-  return itemsDe(actor).some(item => item?.type === "feat"
-    && (item.flags?.[MOD]?.doteOriginal?.id
-      ?? item.getFlag?.(MOD, "doteOriginal")?.id) === id);
+  return itemsDe(actor).some(item => {
+    if (item?.type !== "feat") return false;
+    const meta = item.flags?.[MOD]?.doteOriginal ?? item.getFlag?.(MOD, "doteOriginal") ?? {};
+    return meta.id === id || (Array.isArray(meta.aliases) && meta.aliases.includes(id));
+  });
 }
 
 export function tieneDotePF2e(actor, id) {
