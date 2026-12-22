@@ -585,4 +585,7 @@ El inventario recibido contiene 2.874 opciones pendientes de validación individ
 
 La auditoría de nombres encontró 13 grupos con nombres repetidos; algunos son mecánicamente distintos (por ejemplo, Derribar marcial frente a Derribar mediante conjuro), por lo que no se fusionan automáticamente. Se excluye la opción que exige visión en la oscuridad y solo vuelve a conceder esa misma visión. Las mejoras de oscuridad mágica, sentidos temporales, sentidos de clase y progresiones expresamente escalonadas se mantienen separadas.
 
-El catálogo jugable añade 20 dotes y clasifica las existentes por familias. Las nuevas fichas muestran únicamente requisitos y reglas de juego. La elegibilidad anatómica impide elegir presa múltiple sin brazos manipuladores y mantiene el vuelo condicionado a alas registradas.
+El catálogo jugable añade 21 dotes y clasifica las existentes por familias. Las nuevas fichas muestran únicamente requisitos y reglas de juego. La elegibilidad anatómica impide elegir presa múltiple sin brazos manipuladores y mantiene el vuelo condicionado a alas registradas.
+
+
+La revisión anatómica añade Uhrak como especie multibrazo y excluye las extremidades secundarias no manipuladoras. Se elimina la inferencia automática de alas por Animal volador, ya que el rasgo puede representar planeo o descenso controlado en lugar de vuelo con alas.

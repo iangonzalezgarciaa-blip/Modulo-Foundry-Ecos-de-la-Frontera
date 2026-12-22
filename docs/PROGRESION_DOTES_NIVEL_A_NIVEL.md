@@ -410,3 +410,12 @@ Se reorganiza el catálogo para que cada elección describa una vocación del pe
 Cada clase obtiene una dote de nivel 4 con una expresión propia en combate y en el mundo: Rugido de la manada (Bárbaro), Cadencia de avance (Bardo), Refugio compartido (Clérigo), Sendero de raíces (Druida), Orden de vanguardia (Guerrero), Paso de la corriente (Monje), Voto de amparo (Paladín), Marca del rastro (Explorador), Deslizamiento de sombra (Pícaro), Eco de la esencia (Hechicero), Ojo del patrón (Brujo) y Runa de contingencia (Mago).
 
 Las dotes de clase exigen niveles reales en la clase indicada. Presa múltiple exige anatomía multibrazo; no se puede seleccionar por ser insectoide, tener alas, una cola o extremidades que no manipulan. Las fichas muestran requisitos y reglas de juego.
+
+
+## Etapa 51 · ampliar especialidades de clase y anatomía
+
+Se incorpora **Calibración de campo** para Artífice (nivel 4, Inteligencia 13 y competencia con herramientas de hojalatero). En combate, permite proteger a un aliado o a sí mismo con un dispositivo defensivo limitado por bonificador de competencia. Fuera de combate, favorece la inspección de mecanismos, fallos y objetos no mágicos.
+
+El repertorio de clase cuenta ahora con una opción distintiva para las trece clases contempladas: las doce clases base y Artífice. Las opciones exigen niveles reales en su clase.
+
+La anatomía multibrazo se reconoce en Thri-Kreen y Uhrak. Las extremidades secundarias de Athamasi no cuentan como manos manipuladoras. Una herencia llamada Animal volador tampoco demuestra por sí sola que el personaje posea alas: planeadores y criaturas que ralentizan la caída requieren una declaración anatómica expresa antes de adquirir una dote de vuelo.

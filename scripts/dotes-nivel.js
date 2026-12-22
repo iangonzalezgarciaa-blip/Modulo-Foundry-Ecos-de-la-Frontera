@@ -27,7 +27,7 @@ export const NOMBRE_CAT = { all: "Dote a elegir", class: "De clase/combate", anc
 /** Los huecos all admiten todas las familias; las categorías heredadas siguen disponibles para compatibilidad. */
 export const CATS_HUECO = { all: ["class", "ancestry", "skill", "general"], class: ["class"], ancestry: ["ancestry"], skill: ["skill"], general: ["general"] };
 export const CLASE_ES = { barbarian: "Bárbaro", bard: "Bardo", paladin: "Paladín", cleric: "Clérigo", druid: "Druida", fighter: "Guerrero", monk: "Monje",
-  ranger: "Explorador", rogue: "Pícaro", sorcerer: "Hechicero", wizard: "Mago", warlock: "Brujo" };
+  ranger: "Explorador", rogue: "Pícaro", sorcerer: "Hechicero", wizard: "Mago", warlock: "Brujo", artificer: "Artífice" };
 const NOMBRE_PERICIA = { acr: "Acrobacias", arc: "Arcanos", ath: "Atletismo", dec: "Engaño", per: "Persuasión", itm: "Intimidación", med: "Medicina",
   nat: "Naturaleza", prf: "Interpretación", rel: "Religión", his: "Historia", ste: "Sigilo", sur: "Supervivencia", slt: "Juego de manos",
   prc: "Percepción", ins: "Perspicacia", inv: "Investigación", ani: "Trato con animales", crafting: "herramientas de artesano" };
@@ -152,6 +152,7 @@ export const NOMBRE_ASC = {
  */
 export const ANATOMIA_ESPECIE = Object.freeze({
   "thri-kreen": ["brazos-multiples"],
+  uhrak: ["brazos-multiples"],
   dragonet: ["alas"],
   strix: ["alas"],
   sprite: ["alas"],
@@ -161,7 +162,7 @@ export const ANATOMIA_ESPECIE = Object.freeze({
   "winged-tiefling": ["alas"]
 });
 const ANATOMIA_HERENCIA = Object.freeze({
-  "animal-volador": ["alas"]
+  // Las herencias que ralentizan una caída no prueban por sí solas que existan alas.
 });
 const ANATOMIA_PF2E = Object.freeze({
   "ER19TNTiYbNvkhw8": ["alas"], // Desplegar las alas

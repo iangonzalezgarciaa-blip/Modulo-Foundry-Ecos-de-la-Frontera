@@ -215,7 +215,7 @@ El catálogo alcanza **106 dotes originales/adaptadas de Ecos**.
 
 El selector busca sobre el catálogo completo por nombre, clase, especie, familia, etiquetas, requisitos y texto descriptivo disponible. La lista visual limita el número de fichas renderizadas; al escribir, filtra el índice completo, no solo las filas que están en pantalla. El detalle conserva la ficha íntegra en un panel separado. En pantallas estrechas, la lista y el detalle pasan a columnas apiladas.
 
-Los requisitos anatómicos son excluyentes y se validan tanto al mostrar como al guardar una dote. No pueden saltarse con una asignación ordinaria del selector. La versión inicial reconoce alas en Dragoncito, Estrícido, Hada/Sprite, Aarakocra y Owlin, y cuatro brazos manipuladores en Thri-Kreen. La herencia Animal volador también registra alas. Otras anatomías requieren una marca explícita del DM en `flags.ecos-frontera.anatomia` del documento de especie; no se deducen por semejanza de nombre, colas, patas ni brazos auxiliares no manipuladores.
+Los requisitos anatómicos son excluyentes y se validan tanto al mostrar como al guardar una dote. No pueden saltarse con una asignación ordinaria del selector. La versión inicial reconoce alas en Dragoncito, Estrícido, Hada/Sprite, Aarakocra y Owlin, y cuatro brazos manipuladores en Thri-Kreen y Uhrak. Animal volador no registra alas automáticamente: puede representar planeo o un descenso controlado. El DM debe declarar alas reales cuando corresponda. Otras anatomías requieren una marca explícita del DM en `flags.ecos-frontera.anatomia` del documento de especie; no se deducen por semejanza de nombre, colas, patas ni brazos auxiliares no manipuladores.
 
 Thri-Kreen no hereda dotes de Anadi, Kholo ni otras especies por una asociación temática. Su identidad se registra como especie propia y sus opciones multibrazo se desbloquean por anatomía. Las dotes que conceden vuelo desde el compendio heredado exigen alas; las mejoras de desplazamiento aéreo que no conceden velocidad de vuelo no reciben esa restricción.
 
@@ -225,3 +225,6 @@ Thri-Kreen no hereda dotes de Anadi, Kholo ni otras especies por una asociación
 Las dotes se presentan por familias y etiquetas: protección, lucha libre, exploración, medicina, intriga, señales, oficios, movilidad, clase y otras especialidades. El buscador consulta nombre, descripción, requisitos, especie, clase y etiquetas en el catálogo entero; para mantener la hoja ágil, limita a 120 fichas el render simultáneo y mantiene el panel de detalle separado.
 
 Las dotes nuevas muestran únicamente requisitos y reglas de juego. La elegibilidad depende de la clase real, nivel, dotes previas, competencias y anatomía declarada. Las dotes de vuelo exigen alas registradas; las de presa múltiple exigen brazos manipuladores.
+
+
+Artífice cuenta con Calibración de campo como dote de clase nivel 4. Las trece clases contempladas tienen una opción distintiva. Thri-Kreen y Uhrak se reconocen como especies multibrazo; Athamasi no desbloquea agarres múltiples porque sus brazos auxiliares no pueden manipular objetos.

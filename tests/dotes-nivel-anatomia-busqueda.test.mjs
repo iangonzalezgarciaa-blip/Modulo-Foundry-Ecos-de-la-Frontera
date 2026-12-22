@@ -53,18 +53,20 @@ test("el vuelo solo se ofrece a especies con alas registradas", () => {
   assert.equal(evaluarDote(dote, { nivel: 5, cat: "all" }, thriKreen).fuera, true);
 });
 
-test("la herencia Animal volador aporta alas; una herencia que solo suaviza caídas no", () => {
+test("Animal volador no demuestra alas por sí solo; las especies aladas y multibrazo sí se reconocen", () => {
   const animal = actorConRaza("Animal Despertado", "awakened-animal", [{
     type: "feat",
     name: "Animal volador",
     flags: { "ecos-frontera": { pf2e: { tipo: "herencia", nombre: "Animal volador", slug: "animal-volador" } } }
   }]);
-  const noVolador = actorConRaza("Dragoncito", "dragonet");
-  assert.equal(contextoDe(animal).anatomia.includes("alas"), true);
-  assert.equal(contextoDe(noVolador).anatomia.includes("alas"), true);
-  assert.equal(contextoDe(actorConRaza("Thri-Kreen", "thri-kreen")).anatomia.includes("alas"), false);
+  const uhrak = actorConRaza("Uhrak", "uhrak");
+  const dragoncito = actorConRaza("Dragoncito", "dragonet");
+  assert.equal(contextoDe(animal).anatomia.includes("alas"), false);
+  assert.equal(contextoDe(dragoncito).anatomia.includes("alas"), true);
+  assert.equal(contextoDe(uhrak).anatomia.includes("brazos-multiples"), true);
+  assert.equal(contextoDe(actorConRaza("Thri-Kreen", "thri-kreen")).anatomia.includes("brazos-multiples"), true);
+  assert.equal(contextoDe(actorConRaza("Athamasi", "kashrishi")).anatomia.includes("brazos-multiples"), false);
 });
-
 test("el buscador indexa nombre, clase, especie, etiquetas, requisitos y descripción", () => {
   const texto = textoIndiceDote({
     name: "Llave del guardián",

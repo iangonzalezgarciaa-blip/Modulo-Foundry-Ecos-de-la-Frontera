@@ -8,18 +8,18 @@ const byId=id=>catalog.dotes.find(d=>d.id===id);
 function actor(classId,level=14,anatomia=[]){
  return {
   name:"Especialista",
-  system:{details:{level},skills:{ath:{value:2},prc:{value:1}},abilities:{str:{value:17},dex:{value:15},con:{value:17},int:{value:14},wis:{value:15},cha:{value:15}},tools:{}},
+  system:{details:{level},skills:{ath:{value:2},prc:{value:1}},abilities:{str:{value:17},dex:{value:15},con:{value:17},int:{value:14},wis:{value:15},cha:{value:15}},tools:{tinker:{value:1}}},
   items:[{type:"class",name:classId,system:{identifier:classId,levels:level}},...(anatomia.length?[{type:"race",name:"Thri-Kreen",system:{identifier:"thri-kreen"},flags:{"ecos-frontera":{anatomia}}}]:[])],
   flags:{}
  };
 }
 
 test("etapa 50 añade 20 dotes distintas, ordenadas por familia y con IDs únicos",()=>{
- assert.equal(catalog.version,50);
- assert.equal(catalog.etapa,50);
- assert.equal(catalog.dotes.length,139);
- assert.equal(new Set(catalog.dotes.map(d=>d.id)).size,139);
- assert.equal(new Set(catalog.dotes.map(d=>d.item._id)).size,139);
+ assert.equal(catalog.version,51);
+ assert.equal(catalog.etapa,51);
+ assert.equal(catalog.dotes.length,140);
+ assert.equal(new Set(catalog.dotes.map(d=>d.id)).size,140);
+ assert.equal(new Set(catalog.dotes.map(d=>d.item._id)).size,140);
  for(const d of catalog.dotes){
   assert.equal(d.item.system.description.value,d.descripcion,d.id);
   assert.equal(d.item.system.requirements,d.requisitosTexto,d.id);
@@ -61,8 +61,8 @@ test("Presa múltiple solo está disponible con brazos manipuladores adicionales
  assert.equal(evaluarDote(dote,{cat:"all",nivel:14},humanoConBase).fuera,true);
 });
 
-test("una dote de cada una de las doce clases queda limitada a su clase",()=>{
- const specs=[["barbarian","rugido-de-la-manada"],["bard","cadencia-de-avance"],["cleric","refugio-compartido"],["druid","sendero-de-raices"],["fighter","orden-de-vanguardia"],["monk","paso-de-la-corriente"],["paladin","voto-de-amparo"],["ranger","marca-del-rastro"],["rogue","deslizamiento-de-sombra"],["sorcerer","eco-de-la-esencia"],["warlock","ojo-del-patron"],["wizard","runa-de-contingencia"]];
+test("una dote de cada una de las trece clases queda limitada a su clase",()=>{
+ const specs=[["barbarian","rugido-de-la-manada"],["bard","cadencia-de-avance"],["cleric","refugio-compartido"],["druid","sendero-de-raices"],["fighter","orden-de-vanguardia"],["monk","paso-de-la-corriente"],["paladin","voto-de-amparo"],["ranger","marca-del-rastro"],["rogue","deslizamiento-de-sombra"],["sorcerer","eco-de-la-esencia"],["warlock","ojo-del-patron"],["wizard","runa-de-contingencia"],["artificer","calibracion-de-campo"]];
  for(const [cls,id] of specs){
   const ctx=contextoDe(actor(cls,4)), feat=byId(id);
   assert.equal(feat.categoria,"class");

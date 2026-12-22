@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": 50,
+  "version": 51,
   "sistema": "dnd5e",
   "titulo": "Dotes menores y caminos de especialización",
-  "etapa": 50,
+  "etapa": 51,
   "politica": "Cada dote menor define una especialidad reconocible. Las dotes universales, de clase y de anatomía conservan requisitos verificables; las cadenas son breves, los efectos tienen límites de uso y cada camino ofrece aplicación en combate y fuera de él. Las opciones anatómicas solo se ofrecen cuando la especie posee el rasgo físico exigido.",
   "dotes": [
     {
@@ -10238,6 +10238,81 @@
           "ecos-frontera": {
             "doteOriginal": {
               "id": "runa-de-contingencia",
+              "version": 1
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "calibracion-de-campo",
+      "nombre": "Calibración de campo",
+      "categoria": "class",
+      "nivel": 4,
+      "rareza": "common",
+      "familia": "Clase · Artífice",
+      "etiquetas": [
+        "artificiero",
+        "artilugio",
+        "protección",
+        "reparación"
+      ],
+      "clase": [
+        "artificer"
+      ],
+      "ascendencia": [],
+      "req": {
+        "pericias": [],
+        "herramientas": [
+          {
+            "tool": "tinker",
+            "rango": 1
+          }
+        ],
+        "car": {
+          "int": 13
+        },
+        "otros": []
+      },
+      "requisitosTexto": "Nivel 4 de Artífice, Inteligencia 13 y competencia con herramientas de hojalatero.",
+      "accion": {
+        "tipo": "reaction",
+        "disparador": "una criatura visible ataca a un objetivo a 30 pies o menos",
+        "frecuencia": "bonificador de competencia por Descanso Largo"
+      },
+      "regla": {
+        "tipo": "calibracion-defensiva",
+        "bonusCA": 2,
+        "alcancePies": 30,
+        "usos": "bonificador de competencia por Descanso Largo",
+        "herramientas": "tinker",
+        "efectoExploracion": "ventaja en Investigación o Arcanos tras 1 minuto examinando un objeto no mágico"
+      },
+      "descripcion": "<p>Has aprendido a preparar un dispositivo que responde antes de que el golpe alcance a un aliado. Cuando una criatura que puedas ver a 30 pies o menos ataca a una criatura aliada o a ti, puedes usar tu Reacción para conceder al objetivo +2 a la CA contra ese ataque. Puedes usar este dispositivo un número de veces igual a tu bonificador de competencia por Descanso Largo. Fuera de combate, tras 1 minuto de inspección con herramientas de hojalatero, tienes ventaja en la siguiente prueba de Inteligencia (Investigación) o Inteligencia (Arcanos) para identificar el funcionamiento, fallo o mecanismo de un objeto no mágico. No revela automáticamente cómo reparar objetos destruidos ni desactiva mecanismos mágicos.</p>",
+      "img": "icons/tools/smithing/anvil.webp",
+      "fuente": "Ecos de la Frontera",
+      "item": {
+        "_id": "e03x000000000140",
+        "name": "Calibración de campo",
+        "type": "feat",
+        "img": "icons/tools/smithing/anvil.webp",
+        "system": {
+          "description": {
+            "value": "<p>Has aprendido a preparar un dispositivo que responde antes de que el golpe alcance a un aliado. Cuando una criatura que puedas ver a 30 pies o menos ataca a una criatura aliada o a ti, puedes usar tu Reacción para conceder al objetivo +2 a la CA contra ese ataque. Puedes usar este dispositivo un número de veces igual a tu bonificador de competencia por Descanso Largo. Fuera de combate, tras 1 minuto de inspección con herramientas de hojalatero, tienes ventaja en la siguiente prueba de Inteligencia (Investigación) o Inteligencia (Arcanos) para identificar el funcionamiento, fallo o mecanismo de un objeto no mágico. No revela automáticamente cómo reparar objetos destruidos ni desactiva mecanismos mágicos.</p>"
+          },
+          "requirements": "Nivel 4 de Artífice, Inteligencia 13 y competencia con herramientas de hojalatero.",
+          "type": {
+            "value": "feat",
+            "subtype": ""
+          },
+          "source": {
+            "custom": "Ecos de la Frontera"
+          }
+        },
+        "flags": {
+          "ecos-frontera": {
+            "doteOriginal": {
+              "id": "calibracion-de-campo",
               "version": 1
             }
           }

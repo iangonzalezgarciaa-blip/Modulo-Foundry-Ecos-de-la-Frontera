@@ -774,8 +774,15 @@ La conversión conserva la mecánica central de Cat Fall —acortar la distancia
 
 ## Etapa 50 · revisión de calidad y familias
 
-El catálogo jugable pasa de 119 a 139 dotes. Todas las fichas disponen ahora de una familia y etiquetas que alimentan el buscador. La revisión prioriza protección del grupo, control corporal, captura silenciosa, daño de lucha y especialidades de clase.
+El catálogo jugable pasa de 119 a 140 dotes. Todas las fichas disponen ahora de una familia y etiquetas que alimentan el buscador. La revisión prioriza protección del grupo, control corporal, captura silenciosa, daño de lucha y especialidades de clase.
 
 Los 2.874 documentos pendientes de revisión no aparecen como opciones aprobadas por defecto. Se mantienen separadas las dotes cuyos efectos son realmente distintos aunque compartan nombre. Una opción de visión nocturna que exige poseer ya visión en la oscuridad y vuelve a conceder exactamente el mismo sentido se excluye del selector.
 
 Las cadenas nuevas tienen niveles y prerrequisitos explícitos. El selector comprueba clase, anatomía, competencia y dotes previas antes de permitir la elección. El estrangulamiento conserva el tiempo de respiración de las reglas normales y ofrece al objetivo oportunidades de escapar; no causa daño ni muerte inmediata.
+
+
+## Etapa 51 · Artífice y anatomía precisa
+
+Se añade Calibración de campo (Artífice), con una reacción defensiva y una aplicación de diagnóstico técnico fuera de combate. La compatibilidad de clase incluye Artífice.
+
+Uhrak se registra como especie multibrazo. Athamasi no satisface el requisito de brazos manipuladores porque sus brazos secundarios no pueden sostener ni recuperar objetos. Animal volador no concede automáticamente alas, pues el concepto incluye criaturas planeadoras; el DM puede declarar alas reales mediante la anatomía de la ficha. La dote de vuelo no aparece solo por ralentizar caídas.
