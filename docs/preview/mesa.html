@@ -1059,7 +1059,14 @@ button.ecos-inspiracion { margin-top: 4px; background: linear-gradient(90deg, #f
 .ecos-sd-filtros input[type="search"] { flex: 1 1 260px; }
 .ecos-sd-filtros label { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
 .ecos-sd-dm { color: #8a6d3b; }
-.ecos-sd-cuenta { font-size: 0.8em; opacity: 0.7; }
+.ecos-sd-cuenta { font-size: 0.8em; opacity: 0.78; min-height: 1.2em; }
+.ecos-sd-filtros input[type="search"] { min-width: 220px; }
+@media (max-width: 760px) {
+  .ecos-selector-dotes { min-width: 0 !important; }
+  .ecos-sd-cuerpo { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(220px, 1fr) minmax(180px, 0.8fr); }
+  .ecos-sd-lista { border-right: 0; border-bottom: 1px solid var(--color-border-light-2, #999); }
+  .ecos-sd-filtros input[type="search"] { flex-basis: 100%; }
+}
 .ecos-sd-cuerpo { flex: 1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); min-height: 0; }
 .ecos-sd-lista { list-style: none; margin: 0; padding: 4px; overflow-y: auto; border-right: 1px solid var(--color-border-light-2, #999); }
 .ecos-sd-fila { display: flex; gap: 8px; align-items: flex-start; padding: 5px 6px; border-radius: 5px; cursor: pointer; }
