@@ -204,6 +204,11 @@ export async function marcarBalsamoHerbolario(actor, worldTime = globalThis.game
 
 /** Tratamiento coordinado exige Pericia en Medicina. Naturaleza no activa el beneficio. */
 export function maxPacientesMedicoSala(actor, habilidad = "med") {
+  if (habilidad === "nat") {
+    const herbolariaAvanzada = tieneDoteOriginal(actor, ID_GUARDIANA_BREZAL)
+      && Number(actor?.system?.skills?.nat?.value) >= 2;
+    return herbolariaAvanzada ? 2 : 1;
+  }
   if (habilidad !== "med" || Number(actor?.system?.skills?.med?.value) < 2) return 1;
   const original = tieneDoteOriginal(actor, ID_TRATAMIENTO_COORDINADO);
   const legado = tieneDotePF2e(actor, ID_MEDICO_SALA_PF2E);
