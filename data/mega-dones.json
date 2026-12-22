@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "titulo": "Mega-dones de Ecos de la Frontera",
-  "version": 2,
+  "version": 3,
   "politica": "Cada hueco concede exactamente un mega-don. El jugador elige una sola clasificación: oficio, fuera de combate o dentro de combate. Los caminos encadenados exigen haber elegido el eslabón anterior en un hueco previo; los mega-dones solitarios no requieren inversión previa.",
   "nivelesDeEleccion": [
     1,

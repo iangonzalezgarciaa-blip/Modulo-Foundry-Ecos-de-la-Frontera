@@ -8,7 +8,7 @@
  */
 import { PACKS } from "./pf2e-dotes.js";
 import { restaurarMegaDonHeredado } from "./migracion-mega-dones.js";
-import { esPackCandidatoDotes, metadataFeatNativo, claveDedupeFeat, esFeatPF2eYaConvertido } from "./dotes-catalogo.js";
+import { esPackCandidatoDotes, metadataFeatNativo, claveDedupeFeat } from "./dotes-catalogo.js";
 
 const MOD = "ecos-frontera";
 export const PESTANA = "ecosDotes";
@@ -164,29 +164,6 @@ export const ANATOMIA_ESPECIE = Object.freeze({
 });
 const ANATOMIA_HERENCIA = Object.freeze({
   // Las herencias que ralentizan una caída no prueban por sí solas que existan alas.
-});
-const ANATOMIA_PF2E = Object.freeze({
-  "ER19TNTiYbNvkhw8": ["alas"], // Desplegar las alas
-  "FUOUyhHufNH4ri7H": ["alas"], // Alas de aire
-  "J2CPfHKPvu6RGfY6": ["alas"], // Completamente volado
-  "JrBqOxHZX20b8gTT": ["alas"], // Muñeco altísimo
-  "Tl8yckXeTCHnwrlM": ["alas"], // Vuelo altísimo
-  "UuVz1QY7QXD5cnLu": ["alas"], // Vuelo incipiente
-  "WZC2XXQo6Pu2GQeo": ["alas"], // Forma altísima
-  "XbsmAJ4fOCTVvrtf": ["alas"], // ¡Zas! ¡Zum!
-  "YgytD4HGjWNFwiev": ["alas"], // Propulsión arcana: no se ofrece como vuelo sin alas
-  "ZOlwVqWa4hfv44xX": ["alas"], // Alas de héroe
-  "agvMFNvvuQFAveP8": ["alas"], // Alzar el vuelo
-  "cmhfYMEM4uzrNIiV": ["alas"], // Energizar las alas
-  "eWQCoF7zeYSyLgB5": ["alas"], // Alas fuertes
-  "fhpCUQUKRNtJMnf6": ["alas"], // Hacia el cielo
-  "hNr4OrMdCMhQLbtB": ["alas"], // Vuelo del Wyrmling
-  "jXi4pZiYVakeqEXF": ["alas"], // Vuelo de dragón verdadero
-  "nN2zGODUOmkoxZgj": ["alas"], // Vuelo pleno
-  "pe6cHJzzMm5Tr25G": ["alas"], // Vuelo juvenil
-  "ryRpqixE7cN8svwB": ["alas"], // Alas evanescentes
-  "vtCrMziYxNyj8kP7": ["alas"], // Alas divinas
-  "zQgdTW7CPYw8km5F": ["alas"] // Vuelo del dragón
 });
 function anatomiaDeFicha(actor, raza, items) {
   const anatomia = new Set();
@@ -590,54 +567,6 @@ async function indiceDotesNativas() {
   return resultado;
 }
 
-/** Indexa las conversiones PF2e y su estado de aprobación individual; las pendientes solo las ve el DM. */
-async function indiceDotesPF2eConRevision() {
-  const pack = game.packs.get(`world.${PACKS.dotes.name}`);
-  if (!pack) return [];
-  const cache = CACHE.dotesPF2eConRevision;
-  if (cache?.pack === pack && cache.hora > Date.now() - 5 * 60e3) return cache.lista;
-  const idx = await pack.getIndex({ fields: [`flags.${MOD}.pf2e`, "system.requirements"] });
-  const listaDotes = [];
-  for (const entry of lista(idx)) {
-    // Si su equivalente D&D ya está en el catálogo de Ecos, no ofrecer de nuevo
-    // el documento PF2e antiguo como una segunda dote seleccionable.
-    if (esFeatPF2eYaConvertido(entry)) continue;
-    const meta = entry.flags?.[MOD]?.pf2e ?? {};
-    // Esta opción exigía visión en la oscuridad y solo volvía a conceder el mismo sentido.
-    if (String(meta.id ?? entry._id) === "akCO62yBCJLjjCZJ") continue;
-    const revision = meta.revisionIndividual ?? meta.adaptacion?.revisionIndividual;
-    const compatibilidad = meta.compatibilidadDnd ?? meta.adaptacion?.compatibilidadDnd;
-    const aprobada = ["aprobada", "approved"].includes(String(revision).toLowerCase())
-      && ["verificada", "verified"].includes(String(compatibilidad).toLowerCase());
-    const categoria = ["class", "ancestry", "skill", "general"].includes(meta.categoria) ? meta.categoria : "general";
-    const pendientes = aprobada ? [] : ["Pendiente de revisión individual y verificación de compatibilidad con D&D 5e."];
-    const idFuente = String(meta.id ?? entry._id);
-    const req = { ...(meta.req ?? {}) };
-    const requisitosDeAnatomia = ANATOMIA_PF2E[idFuente] ?? [];
-    if (requisitosDeAnatomia.length) req.anatomia = [...new Set([...(req.anatomia ?? []), ...requisitosDeAnatomia])];
-    const nombreAnatomia = rasgo => rasgo === "alas" ? "alas funcionales" : rasgo === "brazos-multiples" ? "cuatro brazos manipuladores" : rasgo;
-    const reqTexto = [
-      entry.system?.requirements ?? "",
-      ...requisitosDeAnatomia.map(nombreAnatomia)
-    ].filter(Boolean).join("; ");
-    const f = {
-      ...meta, id: meta.id ?? `pf2e-${entry._id}`, nombre: meta.nombre ?? entry.name,
-      categoria, nivel: Math.max(1, Number(meta.nivel) || 1), req,
-      prerrequisitosDotes: meta.prerrequisitosDotes ?? [], tipo: "dote",
-      revisionEstado: aprobada ? "aprobada" : "pendiente",
-      requisitosNativosPendientes: pendientes,
-      adaptacion: { ...meta.adaptacion, estado: meta.adaptacion?.estado ?? "manual" }
-    };
-    listaDotes.push({
-      _id: entry._id, name: entry.name, img: entry.img,
-      req: reqTexto, descripcion: "",
-      item: null, f, origen: "pf2e", packCollection: pack.collection
-    });
-  }
-  CACHE.dotesPF2eConRevision = { pack, hora: Date.now(), lista: listaDotes };
-  return listaDotes;
-}
-
 function metadataMegaDon(d = {}, nombres = new Map()) {
   const prerrequisitosDotes = [...(d.prerrequisitosDotes ?? [])];
   return {
@@ -915,13 +844,6 @@ function claseSelector() {
         const e = this.datos.indice.find(x => x._id === li.dataset.id); if (!e) return;
         if (ev.target.closest('[data-sd="tomar"]')) { ev.preventDefault(); this.tomar(e); return; }
         this.ver(e, li);
-      });
-      contenido.querySelector(".ecos-sd-detalle")?.addEventListener("click", ev => {
-        const boton = ev.target.closest('[data-sd="aprobar-pf2e"]');
-        if (!boton) return;
-        ev.preventDefault();
-        const e = this.datos.indice.find(x => x._id === boton.dataset.id);
-        if (e) this.aprobarPF2e(e);
       });
       if (this.sel) { const li = contenido.querySelector(`.ecos-sd-fila[data-id="${this.sel}"]`); const e = this.datos.indice.find(x => x._id === this.sel); if (li && e) this.ver(e, li); }
       buscar?.focus();

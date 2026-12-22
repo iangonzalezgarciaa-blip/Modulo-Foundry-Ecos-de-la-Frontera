@@ -80,6 +80,11 @@ test("la migración de elecciones históricas se carga desde main y las maniobra
   assert.match(selector, /system\.attributes\.encumbrance\.multipliers\.overall/);
 });
 
+test("el selector D&D no expone botones ni estados del flujo de revisión anterior", () => {
+  assert.doesNotMatch(selector, /aprobarPF2e|revisarPF2e|aprobar-pf2e/);
+  assert.match(selector, /Diseño original D&amp;D 5e/);
+});
+
 test("la ficha del módulo presenta la reserva como contenido original D&D 5e", () => {
   assert.match(manifest.description, /mega-dones originales D&D 5e/i);
   assert.doesNotMatch(manifest.description, /PF2e|Pathfinder|Paizo/i);
