@@ -1,6 +1,11 @@
 ## 3.92.124 — 2026-12-22
 
-- Actualización automática de Ecos desde main (9d10cff): chore(dotes): usar nombre propio D&D para reacción evasiva. Consulta los commits incluidos para el detalle de los cambios.
+- Reserva de mega-dones original D&D 5e con tres caminos temáticos: Oficios, Fuera de combate y Dentro de combate.
+- Nuevo espacio de elección normal de nivel 1, manteniendo los hitos anteriores y sus cadenas.
+- Migración idempotente de las elecciones históricas de Claudia y Odonata a Coloso Polímata y Guardiana del Brezal; conserva sus beneficios y libera el espacio de nivel 3.
+- Herbolaria de campaña, Cataplasma experto, tratamiento conjunto, Paso del junco y maniobras de Coloso Polímata integrados en reglas y hojas D&D.
+- Se retira el importador externo de la interfaz y del inicio automático; los nuevos Items se presentan únicamente como opciones originales D&D 5e.
+- Se añaden pruebas de migración, de preservación de beneficios y de los huecos de nivel 1/3.
 ## 3.92.123 — 2026-12-22
 
 - Actualización automática de Ecos desde main (d7ba1b1): feat: usar mega-dones en la progresion de personajes. Consulta los commits incluidos para el detalle de los cambios.
