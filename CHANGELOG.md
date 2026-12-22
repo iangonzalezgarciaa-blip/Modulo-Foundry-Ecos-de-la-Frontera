@@ -1,3 +1,6 @@
+## 3.92.121 — 2026-12-22
+
+- Actualización automática de Ecos desde main (b283d6d): feat(dotes): ampliar Comentario oportuno y añadir Burla incisiva (etapa 54). Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.120 — 2026-12-22
 
 - Actualización automática de Ecos desde main (52584fd): feat(dotes): añadir progresión Vigía agreste e Instinto antinatural (etapa 53). Consulta los commits incluidos para el detalle de los cambios.
