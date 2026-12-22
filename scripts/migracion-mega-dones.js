@@ -165,7 +165,7 @@ export function planificarMegaDote(actor, perfil) {
         doteOriginal: { id: perfil.megaDonId, aliases: [...perfil.alias], version: 2 },
         megaDon: {
           id: perfil.megaDonId, categoria: "combate", nivel: 1, tipo: "solitaria",
-          legadoConservado: true, legadoSnapshot
+          legadoConservado: true, legadoSnapshot: legacySnapshot
         },
         migracionMegaDote: { version: 1, sello: perfil.megaDonId }
       }
