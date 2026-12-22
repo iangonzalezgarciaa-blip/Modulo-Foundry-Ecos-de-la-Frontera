@@ -31,6 +31,9 @@ test("Claudia reúne Luchador Titánico e Improvisación no entrenada en Coloso 
   assert.deepEqual(plan.eliminar, ["old-0", "old-1"]);
   assert.match(plan.itemData.system.description.value, /Aptitud versátil/);
   assert.match(plan.itemData.system.description.value, /Agarre de coloso/);
+  assert.ok(plan.itemData.effects.some(effect => effect.transfer && effect.changes.some(change =>
+    change.key === "system.attributes.encumbrance.multipliers.overall" && change.mode === 1 && change.value === "2"
+  )), "Palanca poderosa duplica los umbrales de carga D&D");
   assert.doesNotMatch(plan.itemData.system.description.value, /PF2e|Pathfinder|Paizo/i);
 });
 
