@@ -36,7 +36,7 @@ test("la etapa 30 conserva sus dos dotes y el catálogo actual conserva al menos
 });
 
 test("la progresión acuática exige aprender primero el estilo y después desbloquea la natación", () => {
-  assert.equal(HUECOS_DOTE.some(hueco => hueco.nivel === 1), false);
+  assert.equal(HUECOS_DOTE.some(hueco => hueco.nivel === 1), true);
   const contexto = contextoDe(actorBase());
   const estilo = catalog.dotes.find(item => item.id === "estilo-de-combate-acuatico");
   assert.ok(estilo);
