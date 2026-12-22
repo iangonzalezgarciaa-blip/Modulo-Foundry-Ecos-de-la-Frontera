@@ -14,12 +14,12 @@ function actor(classId,level=14,anatomia=[]){
  };
 }
 
-test("etapa 50 añade 20 dotes distintas, ordenadas por familia y con IDs únicos",()=>{
+test("etapa 52 conserva 142 dotes únicas, ordenadas por familia y con IDs únicos",()=>{
  assert.equal(catalog.version,52);
  assert.equal(catalog.etapa,52);
  assert.equal(catalog.dotes.length,142);
- assert.equal(new Set(catalog.dotes.map(d=>d.id)).size,140);
- assert.equal(new Set(catalog.dotes.map(d=>d.item._id)).size,140);
+ assert.equal(new Set(catalog.dotes.map(d=>d.id)).size,142);
+ assert.equal(new Set(catalog.dotes.map(d=>d.item._id)).size,142);
  for(const d of catalog.dotes){
   assert.equal(d.item.system.description.value,d.descripcion,d.id);
   assert.equal(d.item.system.requirements,d.requisitosTexto,d.id);
