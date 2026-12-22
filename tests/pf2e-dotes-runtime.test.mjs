@@ -808,7 +808,7 @@ test("el callback de habilidad aplica Aptitud polivalente a la tirada D&D y es i
   try {
     assert.equal(aplicarImprovisacionEnTirada(config, null, message), true);
     assert.equal(config.bonus, 4);
-    assert.match(message.data.flavor, /Aptitud polivalente/);
+    assert.match(message.data.flavor, /Aptitud versátil/);
     assert.match(message.data.flavor, /\+2 a Arcanos/);
     assert.equal(aplicarImprovisacionEnTirada(config, null, message), false);
     assert.equal(config.bonus, 4);
