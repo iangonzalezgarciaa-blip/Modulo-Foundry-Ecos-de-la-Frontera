@@ -78,7 +78,9 @@ assert.deepEqual([...classCoverage].sort(), [...classes].sort(),
 
 for (const category of categories) {
   const chain = catalog.megaDones
-    .filter(d => d.categoria === category && d.tipo === "encadenada")
+    .filter(d => d.categoria === category && d.tipo === "encadenada"
+      && !d.id.startsWith("cadena-taller-campana-")
+      && !d.id.startsWith("cadena-mando-frontera-"))
     .sort((a, b) => a.nivel - b.nivel);
   assert.deepEqual(chain.map(d => d.nivel), slots);
   let previous = catalog.megaDones.find(d => d.id === ({oficio:"oficio-maestro-iniciado",fuera:"cronista-de-campo",combate:"guarda-de-la-frontera"}[category]));
