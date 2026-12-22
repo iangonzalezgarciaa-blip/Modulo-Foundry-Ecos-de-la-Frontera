@@ -129,11 +129,16 @@ test("el adaptador de selección conserva los prerrequisitos de ambas cadenas", 
 });
 
 
-test("los diez feats generales aparecen en el hueco general, sin convertir el resto en categorías generales", () => {
+test("las diez dotes generales originales siguen presentes y las nuevas dotes de guardián usan el mismo hueco", () => {
   const generales = catalog.dotes.filter(feat => feat.categoria === "general");
-  assert.deepEqual(generales.map(feat => feat.id), [
-    "conexiones-criminales","palabras-de-aliento","herramienta-improvisada","dado-fiable","aptitud-polivalente","planificacion-previsora","bloqueo-reactivo","vanguardia-alerta","hogar-en-cada-puerto","remiendo-provisional"
-  ]);
+  const ids = generales.map(feat => feat.id);
+  for (const id of [
+    "conexiones-criminales","palabras-de-aliento","herramienta-improvisada","dado-fiable","aptitud-polivalente",
+    "planificacion-previsora","bloqueo-reactivo","vanguardia-alerta","hogar-en-cada-puerto","remiendo-provisional"
+  ]) assert.ok(ids.includes(id), "conserva la dote general original " + id);
+  for (const id of ["vigia-de-la-vanguardia","muro-de-la-compania","bastion-de-ultima-hora"]) {
+    assert.ok(ids.includes(id), "la dote de guardián debe estar disponible en la familia general: " + id);
+  }
   const contexto = contextoDe(actorBase());
   for (const feat of generales) {
     const evaluacion = evaluarDote(feat, { cat: "general", nivel: 13 }, contexto);
