@@ -2826,7 +2826,7 @@
     },
     {
       "id": "rastreador-de-senales",
-      "nombre": "Rastreador de Señales",
+      "nombre": "Rastreador de Terreno",
       "nivel": 3,
       "categoria": "fuera",
       "familia": "Rastreo y lectura del terreno",
@@ -2865,7 +2865,7 @@
     },
     {
       "id": "guia-de-expediciones",
-      "nombre": "Guía de Expediciones",
+      "nombre": "Guía de Rutas",
       "nivel": 9,
       "categoria": "fuera",
       "familia": "Rutas y logística",
@@ -2891,7 +2891,7 @@
     },
     {
       "id": "mediador-de-crisis",
-      "nombre": "Mediador de Crisis",
+      "nombre": "Mediador de Crisis Sociales",
       "nivel": 13,
       "categoria": "fuera",
       "familia": "Resolución de conflictos",
