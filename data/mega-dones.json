@@ -3507,7 +3507,10 @@
       "herramientas": [
         "alchemist"
       ],
-      "tecnicaOficio": "Con 10 minutos y 3 po de ingredientes preparas una dosis de bálsamo. Como Acción, una criatura obtiene 1d6 PG temporales y ventaja en su siguiente prueba para resistir una enfermedad mundana durante 8 horas."
+      "tecnicaOficio": "Con 10 minutos y 3 po de ingredientes preparas una dosis de bálsamo. Como Acción, una criatura obtiene 1d6 PG temporales y ventaja en su siguiente prueba para resistir una enfermedad mundana durante 8 horas.",
+      "prerrequisitosDotes": [],
+      "clase": [],
+      "aliases": []
     },
     {
       "id": "memoria-de-rostros",
@@ -3516,7 +3519,10 @@
       "categoria": "fuera",
       "familia": "Observación y memoria",
       "tipo": "solitaria",
-      "descripcion": "Tras observar a una persona durante un minuto recuerdas con precisión su rostro, voz, vestimenta, gestos y emblemas. Puedes describirla después de semanas sin confundirla con alguien parecido; no recuerdas conversaciones que no hayas escuchado ni detalles ocultos."
+      "descripcion": "Tras observar a una persona durante un minuto recuerdas con precisión su rostro, voz, vestimenta, gestos y emblemas. Puedes describirla después de semanas sin confundirla con alguien parecido; no recuerdas conversaciones que no hayas escuchado ni detalles ocultos.",
+      "prerrequisitosDotes": [],
+      "clase": [],
+      "aliases": []
     },
     {
       "id": "paso-del-escudo",
@@ -3525,7 +3531,10 @@
       "categoria": "combate",
       "familia": "Defensa reactiva",
       "tipo": "solitaria",
-      "descripcion": "Cuando una criatura que puedas ver a 5 pies de ti recibe un impacto, puedes usar tu Reacción para reducir el daño en 1d6 + tu bonificador de competencia. Debes llevar escudo o tener una mano libre para interponerte. Puedes hacerlo un número de veces igual a tu bonificador de competencia por Descanso Largo."
+      "descripcion": "Cuando una criatura que puedas ver a 5 pies de ti recibe un impacto, puedes usar tu Reacción para reducir el daño en 1d6 + tu bonificador de competencia. Debes llevar escudo o tener una mano libre para interponerte. Puedes hacerlo un número de veces igual a tu bonificador de competencia por Descanso Largo.",
+      "prerrequisitosDotes": [],
+      "clase": [],
+      "aliases": []
     },
     {
       "id": "oficio-alfarero-de-provisiones",
@@ -3539,7 +3548,10 @@
       "herramientas": [
         "potter"
       ],
-      "tecnicaOficio": "Con una hora y 5 po fabricas hasta tres recipientes sellados. Durante 24 horas conservan agua o alimentos sin contaminación mundana; cada recipiente puede contener hasta 4 litros y resiste una caída de 10 pies sin romperse."
+      "tecnicaOficio": "Con una hora y 5 po fabricas hasta tres recipientes sellados. Durante 24 horas conservan agua o alimentos sin contaminación mundana; cada recipiente puede contener hasta 4 litros y resiste una caída de 10 pies sin romperse.",
+      "prerrequisitosDotes": [],
+      "clase": [],
+      "aliases": []
     },
     {
       "id": "negociador-de-fogatas",
@@ -3548,7 +3560,10 @@
       "categoria": "fuera",
       "familia": "Diplomacia de viaje",
       "tipo": "solitaria",
-      "descripcion": "Sabes abrir conversaciones entre viajeros, grupos rivales y comunidades aisladas. Una vez que has compartido diez minutos de conversación tranquila, puedes identificar el interés común más evidente sin conocer pensamientos ni obligar a nadie a cooperar."
+      "descripcion": "Sabes abrir conversaciones entre viajeros, grupos rivales y comunidades aisladas. Una vez que has compartido diez minutos de conversación tranquila, puedes identificar el interés común más evidente sin conocer pensamientos ni obligar a nadie a cooperar.",
+      "prerrequisitosDotes": [],
+      "clase": [],
+      "aliases": []
     },
     {
       "id": "respuesta-veloz",
@@ -3557,7 +3572,10 @@
       "categoria": "combate",
       "familia": "Contraataque y movilidad",
       "tipo": "solitaria",
-      "descripcion": "Una vez por Descanso Corto, cuando una criatura que puedas ver falle un ataque cuerpo a cuerpo contra ti, puedes usar tu Reacción para moverte hasta 10 pies sin provocar ataques de oportunidad de esa criatura. Si terminas adyacente a ella, tienes ventaja en tu próximo ataque contra ella antes del final de tu siguiente turno."
+      "descripcion": "Una vez por Descanso Corto, cuando una criatura que puedas ver falle un ataque cuerpo a cuerpo contra ti, puedes usar tu Reacción para moverte hasta 10 pies sin provocar ataques de oportunidad de esa criatura. Si terminas adyacente a ella, tienes ventaja en tu próximo ataque contra ella antes del final de tu siguiente turno.",
+      "prerrequisitosDotes": [],
+      "clase": [],
+      "aliases": []
     },
     {
       "id": "oficio-ingeniero-de-travesia",
@@ -3571,7 +3589,10 @@
       "herramientas": [
         "tinker"
       ],
-      "tecnicaOficio": "Con 15 minutos y 10 po preparas un polipasto. Durante una escena permite levantar o bajar hasta 1.000 libras con seguridad y concede ventaja a una prueba de Fuerza para mover una carga; requiere anclaje firme y no arrastra criaturas contra su voluntad."
+      "tecnicaOficio": "Con 15 minutos y 10 po preparas un polipasto. Durante una escena permite levantar o bajar hasta 1.000 libras con seguridad y concede ventaja a una prueba de Fuerza para mover una carga; requiere anclaje firme y no arrastra criaturas contra su voluntad.",
+      "prerrequisitosDotes": [],
+      "clase": [],
+      "aliases": []
     },
     {
       "id": "investigador-de-siniestros",
@@ -3580,7 +3601,10 @@
       "categoria": "fuera",
       "familia": "Investigación forense",
       "tipo": "solitaria",
-      "descripcion": "Examinas derrumbes, incendios, sabotajes y escenas alteradas. Distingues daños accidentales de intervención deliberada y reconstruyes la secuencia probable de hechos a partir de vestigios materiales, sin revelar información que la escena no contenga."
+      "descripcion": "Examinas derrumbes, incendios, sabotajes y escenas alteradas. Distingues daños accidentales de intervención deliberada y reconstruyes la secuencia probable de hechos a partir de vestigios materiales, sin revelar información que la escena no contenga.",
+      "prerrequisitosDotes": [],
+      "clase": [],
+      "aliases": []
     },
     {
       "id": "quiebra-de-guardia",
@@ -3589,7 +3613,10 @@
       "categoria": "combate",
       "familia": "Presión ofensiva",
       "tipo": "solitaria",
-      "descripcion": "Una vez por Descanso Corto, cuando impactes a una criatura con un ataque de arma, puedes añadir 2d6 al daño y obligarla a superar una salvación de Fuerza CD 8 + tu bonificador de competencia + tu modificador de Fuerza o Destreza (a tu elección). Si falla, queda derribada o es empujada 10 pies, a tu elección."
+      "descripcion": "Una vez por Descanso Corto, cuando impactes a una criatura con un ataque de arma, puedes añadir 2d6 al daño y obligarla a superar una salvación de Fuerza CD 8 + tu bonificador de competencia + tu modificador de Fuerza o Destreza (a tu elección). Si falla, queda derribada o es empujada 10 pies, a tu elección.",
+      "prerrequisitosDotes": [],
+      "clase": [],
+      "aliases": []
     },
     {
       "id": "oficio-marinero-de-guardia",
@@ -3603,7 +3630,10 @@
       "herramientas": [
         "carpenter"
       ],
-      "tecnicaOficio": "Durante una travesía, una vez por Descanso Largo puedes estabilizar una embarcación durante una escena. La embarcación y su tripulación obtienen ventaja en la siguiente prueba para resistir una corriente, temporal o maniobra peligrosa; además evita que un fallo ordinario cause daño estructural."
+      "tecnicaOficio": "Durante una travesía, una vez por Descanso Largo puedes estabilizar una embarcación durante una escena. La embarcación y su tripulación obtienen ventaja en la siguiente prueba para resistir una corriente, temporal o maniobra peligrosa; además evita que un fallo ordinario cause daño estructural.",
+      "prerrequisitosDotes": [],
+      "clase": [],
+      "aliases": []
     },
     {
       "id": "guia-de-rutas-imposibles",
@@ -3612,7 +3642,10 @@
       "categoria": "fuera",
       "familia": "Exploración avanzada",
       "tipo": "solitaria",
-      "descripcion": "Encuentras pasos alternativos en montañas, ruinas, bosques densos y zonas urbanas laberínticas. Tras explorar diez minutos, señalas un trayecto practicable que evita el obstáculo mundano más evidente; no crea caminos ni sortea barreras mágicas."
+      "descripcion": "Encuentras pasos alternativos en montañas, ruinas, bosques densos y zonas urbanas laberínticas. Tras explorar diez minutos, señalas un trayecto practicable que evita el obstáculo mundano más evidente; no crea caminos ni sortea barreras mágicas.",
+      "prerrequisitosDotes": [],
+      "clase": [],
+      "aliases": []
     },
     {
       "id": "cazador-de-flancos",
@@ -3621,7 +3654,10 @@
       "categoria": "combate",
       "familia": "Presión coordinada",
       "tipo": "solitaria",
-      "descripcion": "Cuando atacas a una criatura que está a 5 pies de uno de tus aliados y ese aliado no está incapacitado, infliges daño adicional igual a tu bonificador de competencia una vez por turno. No se acumula con otra aplicación de este mega-don."
+      "descripcion": "Cuando atacas a una criatura que está a 5 pies de uno de tus aliados y ese aliado no está incapacitado, infliges daño adicional igual a tu bonificador de competencia una vez por turno. No se acumula con otra aplicación de este mega-don.",
+      "prerrequisitosDotes": [],
+      "clase": [],
+      "aliases": []
     },
     {
       "id": "oficio-ritualista-de-vidrio",
@@ -3635,7 +3671,10 @@
       "herramientas": [
         "glassblower"
       ],
-      "tecnicaOficio": "Con una hora y 15 po fabricas una lente de precisión. Durante 8 horas, quien la utilice obtiene ventaja en una prueba de Percepción o Investigación para distinguir detalles visuales a una distancia de hasta 120 pies; la lente no atraviesa oscuridad ni obstáculos."
+      "tecnicaOficio": "Con una hora y 15 po fabricas una lente de precisión. Durante 8 horas, quien la utilice obtiene ventaja en una prueba de Percepción o Investigación para distinguir detalles visuales a una distancia de hasta 120 pies; la lente no atraviesa oscuridad ni obstáculos.",
+      "prerrequisitosDotes": [],
+      "clase": [],
+      "aliases": []
     },
     {
       "id": "lector-de-ruinas",
@@ -3644,7 +3683,10 @@
       "categoria": "fuera",
       "familia": "Arqueología y memoria",
       "tipo": "solitaria",
-      "descripcion": "Reconoces patrones constructivos, marcas de uso, sistemas de escritura deteriorados y señales de ocupación antigua. Tras diez minutos de estudio puedes proponer la función original de una estancia u objeto y separar hechos observables de hipótesis."
+      "descripcion": "Reconoces patrones constructivos, marcas de uso, sistemas de escritura deteriorados y señales de ocupación antigua. Tras diez minutos de estudio puedes proponer la función original de una estancia u objeto y separar hechos observables de hipótesis.",
+      "prerrequisitosDotes": [],
+      "clase": [],
+      "aliases": []
     },
     {
       "id": "golpe-de-ruptura",
@@ -3653,7 +3695,10 @@
       "categoria": "combate",
       "familia": "Ruptura de defensa",
       "tipo": "solitaria",
-      "descripcion": "Una vez por Descanso Corto, cuando impactes a una criatura con un ataque cuerpo a cuerpo, puedes reducir su velocidad a la mitad hasta el inicio de tu siguiente turno. Si está concentrándose, tiene desventaja en la salvación de Constitución provocada por ese daño."
+      "descripcion": "Una vez por Descanso Corto, cuando impactes a una criatura con un ataque cuerpo a cuerpo, puedes reducir su velocidad a la mitad hasta el inicio de tu siguiente turno. Si está concentrándose, tiene desventaja en la salvación de Constitución provocada por ese daño.",
+      "prerrequisitosDotes": [],
+      "clase": [],
+      "aliases": []
     },
     {
       "id": "oficio-curtidor-de-guerra",
@@ -3667,7 +3712,10 @@
       "herramientas": [
         "leatherworker"
       ],
-      "tecnicaOficio": "Con una hora y 15 po equipas hasta tres monturas o criaturas de carga. Durante 24 horas, sus jinetes o cuidadores obtienen ventaja en la primera prueba para evitar una caída o pérdida de carga, y cada montura ignora los primeros 10 pies de terreno difícil no mágico de cada turno."
+      "tecnicaOficio": "Con una hora y 15 po equipas hasta tres monturas o criaturas de carga. Durante 24 horas, sus jinetes o cuidadores obtienen ventaja en la primera prueba para evitar una caída o pérdida de carga, y cada montura ignora los primeros 10 pies de terreno difícil no mágico de cada turno.",
+      "prerrequisitosDotes": [],
+      "clase": [],
+      "aliases": []
     },
     {
       "id": "diplomatico-de-fronteras",
@@ -3676,7 +3724,10 @@
       "categoria": "fuera",
       "familia": "Diplomacia regional",
       "tipo": "solitaria",
-      "descripcion": "Conoces protocolos de hospitalidad, agravios históricos y símbolos de autoridad entre comunidades. Cuando llegas a una región puedes identificar qué figura local tiene legitimidad para negociar y qué gesto evitaría una ofensa previsible."
+      "descripcion": "Conoces protocolos de hospitalidad, agravios históricos y símbolos de autoridad entre comunidades. Cuando llegas a una región puedes identificar qué figura local tiene legitimidad para negociar y qué gesto evitaría una ofensa previsible.",
+      "prerrequisitosDotes": [],
+      "clase": [],
+      "aliases": []
     },
     {
       "id": "disciplina-de-centinela",
@@ -3685,7 +3736,10 @@
       "categoria": "combate",
       "familia": "Vigilancia y control",
       "tipo": "solitaria",
-      "descripcion": "Mientras no estés incapacitado, una criatura hostil que entre en tu alcance cuerpo a cuerpo provoca una oportunidad de ataque incluso si utilizó Destrabarse. Puedes beneficiarte de esta regla una vez por ronda y no más de una vez contra la misma criatura durante su turno."
+      "descripcion": "Mientras no estés incapacitado, una criatura hostil que entre en tu alcance cuerpo a cuerpo provoca una oportunidad de ataque incluso si utilizó Destrabarse. Puedes beneficiarte de esta regla una vez por ronda y no más de una vez contra la misma criatura durante su turno.",
+      "prerrequisitosDotes": [],
+      "clase": [],
+      "aliases": []
     },
     {
       "id": "oficio-restaurador-de-campana",
@@ -3702,7 +3756,10 @@
       "herramientasPericia": [
         "jeweler"
       ],
-      "tecnicaOficio": "Una vez por Descanso Largo, durante una hora y aportando materiales por 25 po, restauras un objeto mundano roto de tamaño Grande o menor a su estado funcional. Si es una reliquia no mágica, conservas sus marcas, inscripciones y valor histórico; no recuperas poderes sobrenaturales."
+      "tecnicaOficio": "Una vez por Descanso Largo, durante una hora y aportando materiales por 25 po, restauras un objeto mundano roto de tamaño Grande o menor a su estado funcional. Si es una reliquia no mágica, conservas sus marcas, inscripciones y valor histórico; no recuperas poderes sobrenaturales.",
+      "prerrequisitosDotes": [],
+      "clase": [],
+      "aliases": []
     },
     {
       "id": "observador-de-conspiraciones",
@@ -3711,7 +3768,10 @@
       "categoria": "fuera",
       "familia": "Lectura de facciones",
       "tipo": "solitaria",
-      "descripcion": "Detectas patrones de coordinación entre actores, contradicciones de agenda y movimientos que no encajan con la versión pública. Tras observar una facción durante una escena, puedes formular dos hipótesis comprobables y señalar qué evidencia falta."
+      "descripcion": "Detectas patrones de coordinación entre actores, contradicciones de agenda y movimientos que no encajan con la versión pública. Tras observar una facción durante una escena, puedes formular dos hipótesis comprobables y señalar qué evidencia falta.",
+      "prerrequisitosDotes": [],
+      "clase": [],
+      "aliases": []
     },
     {
       "id": "protector-de-conjuros",
@@ -3720,7 +3780,10 @@
       "categoria": "combate",
       "familia": "Defensa arcana",
       "tipo": "solitaria",
-      "descripcion": "Cuando una criatura que puedas ver a 30 pies haga una salvación contra un conjuro, puedes usar tu Reacción para añadir tu bonificador de competencia a esa salvación. Puedes hacerlo un número de veces igual a tu bonificador de competencia por Descanso Largo."
+      "descripcion": "Cuando una criatura que puedas ver a 30 pies haga una salvación contra un conjuro, puedes usar tu Reacción para añadir tu bonificador de competencia a esa salvación. Puedes hacerlo un número de veces igual a tu bonificador de competencia por Descanso Largo.",
+      "prerrequisitosDotes": [],
+      "clase": [],
+      "aliases": []
     },
     {
       "id": "oficio-artesano-de-rescate",
@@ -3737,7 +3800,10 @@
       "herramientasPericia": [
         "tinker"
       ],
-      "tecnicaOficio": "Una vez por Descanso Largo, durante 10 minutos desmontas un mecanismo o estructura mundana averiada y recuperas materiales equivalentes al 50% de su coste de fabricación. No puedes obtener componentes mágicos ni objetos completos."
+      "tecnicaOficio": "Una vez por Descanso Largo, durante 10 minutos desmontas un mecanismo o estructura mundana averiada y recuperas materiales equivalentes al 50% de su coste de fabricación. No puedes obtener componentes mágicos ni objetos completos.",
+      "prerrequisitosDotes": [],
+      "clase": [],
+      "aliases": []
     },
     {
       "id": "maestro-de-mensajeros",
@@ -3746,7 +3812,10 @@
       "categoria": "fuera",
       "familia": "Comunicación y redes",
       "tipo": "solitaria",
-      "descripcion": "Organizas una red de mensajeros, códigos de verificación y rutas de relevo. En una región con caminos y asentamientos puedes entregar un mensaje fiable a un destino conocido sin exponer todo el contenido a un único portador."
+      "descripcion": "Organizas una red de mensajeros, códigos de verificación y rutas de relevo. En una región con caminos y asentamientos puedes entregar un mensaje fiable a un destino conocido sin exponer todo el contenido a un único portador.",
+      "prerrequisitosDotes": [],
+      "clase": [],
+      "aliases": []
     },
     {
       "id": "ofensiva-coordinada",
@@ -3755,7 +3824,10 @@
       "categoria": "combate",
       "familia": "Mando ofensivo",
       "tipo": "solitaria",
-      "descripcion": "Una vez por Descanso Largo, como Acción adicional designas a una criatura visible a 30 pies durante un asalto. La primera vez que hasta tres aliados impacten a ese objetivo antes del inicio de tu siguiente turno, cada impacto inflige daño adicional igual a tu bonificador de competencia."
+      "descripcion": "Una vez por Descanso Largo, como Acción adicional designas a una criatura visible a 30 pies durante un asalto. La primera vez que hasta tres aliados impacten a ese objetivo antes del inicio de tu siguiente turno, cada impacto inflige daño adicional igual a tu bonificador de competencia.",
+      "prerrequisitosDotes": [],
+      "clase": [],
+      "aliases": []
     },
     {
       "id": "oficio-maestro-de-puentes",
@@ -3772,7 +3844,10 @@
       "herramientasPericia": [
         "mason"
       ],
-      "tecnicaOficio": "Con cuatro horas, 100 po y seis ayudantes construyes un paso de hasta 30 pies sobre una grieta o cauce de hasta 20 pies de ancho. Soporta seis criaturas a la vez, tiene CA 17 y 50 PG por tramo de 5 pies; el DM fija si el terreno permite anclarlo."
+      "tecnicaOficio": "Con cuatro horas, 100 po y seis ayudantes construyes un paso de hasta 30 pies sobre una grieta o cauce de hasta 20 pies de ancho. Soporta seis criaturas a la vez, tiene CA 17 y 50 PG por tramo de 5 pies; el DM fija si el terreno permite anclarlo.",
+      "prerrequisitosDotes": [],
+      "clase": [],
+      "aliases": []
     },
     {
       "id": "navegante-de-destinos",
@@ -3781,7 +3856,10 @@
       "categoria": "fuera",
       "familia": "Rutas y planificación",
       "tipo": "solitaria",
-      "descripcion": "Calculas ventanas de viaje, reservas, clima y rutas alternativas con precisión extraordinaria. Una vez por Descanso Largo puedes planificar una jornada completa para un grupo; el DM debe indicar los riesgos visibles y tú eliges la ruta que mejor los gestione."
+      "descripcion": "Calculas ventanas de viaje, reservas, clima y rutas alternativas con precisión extraordinaria. Una vez por Descanso Largo puedes planificar una jornada completa para un grupo; el DM debe indicar los riesgos visibles y tú eliges la ruta que mejor los gestione.",
+      "prerrequisitosDotes": [],
+      "clase": [],
+      "aliases": []
     },
     {
       "id": "baluarte-viviente",
@@ -3790,7 +3868,10 @@
       "categoria": "combate",
       "familia": "Protección de formación",
       "tipo": "solitaria",
-      "descripcion": "Mientras no estés incapacitado, los aliados a 5 pies de ti obtienen +1 a la CA contra ataques de oportunidad y ventaja en pruebas o salvaciones para resistir ser empujados o derribados. El beneficio requiere que puedas moverte y defender el espacio."
+      "descripcion": "Mientras no estés incapacitado, los aliados a 5 pies de ti obtienen +1 a la CA contra ataques de oportunidad y ventaja en pruebas o salvaciones para resistir ser empujados o derribados. El beneficio requiere que puedas moverte y defender el espacio.",
+      "prerrequisitosDotes": [],
+      "clase": [],
+      "aliases": []
     },
     {
       "id": "oficio-arconte-de-taller",
@@ -3807,7 +3888,10 @@
       "herramientasPericia": [
         "tinker"
       ],
-      "tecnicaOficio": "Una vez por campaña, con una semana, un taller, 500 po y una cuadrilla, produces una obra maestra mundana de gran escala. Elige una función útil no mágica acordada con el DM; debe poder describirse mediante materiales, alcance, mantenimiento y límites verificables."
+      "tecnicaOficio": "Una vez por campaña, con una semana, un taller, 500 po y una cuadrilla, produces una obra maestra mundana de gran escala. Elige una función útil no mágica acordada con el DM; debe poder describirse mediante materiales, alcance, mantenimiento y límites verificables.",
+      "prerrequisitosDotes": [],
+      "clase": [],
+      "aliases": []
     },
     {
       "id": "cronista-de-epocas",
@@ -3816,7 +3900,10 @@
       "categoria": "fuera",
       "familia": "Historia viva",
       "tipo": "solitaria",
-      "descripcion": "Tu archivo personal reúne crónicas, mapas, genealogías y versiones enfrentadas de los grandes sucesos. Una vez por Descanso Largo puedes consultar tus registros y obtener una pista histórica fiable sobre un acontecimiento conocido, siempre que hayas tenido acceso previo a fuentes relacionadas."
+      "descripcion": "Tu archivo personal reúne crónicas, mapas, genealogías y versiones enfrentadas de los grandes sucesos. Una vez por Descanso Largo puedes consultar tus registros y obtener una pista histórica fiable sobre un acontecimiento conocido, siempre que hayas tenido acceso previo a fuentes relacionadas.",
+      "prerrequisitosDotes": [],
+      "clase": [],
+      "aliases": []
     },
     {
       "id": "voluntad-inquebrantable",
@@ -3825,7 +3912,10 @@
       "categoria": "combate",
       "familia": "Resolución legendaria",
       "tipo": "solitaria",
-      "descripcion": "Una vez por Descanso Largo, cuando falles una salvación, puedes repetirla y debes usar el nuevo resultado. Debes decidirlo antes de que se apliquen las consecuencias del fallo; no puedes usar esta facultad si estás incapacitado."
+      "descripcion": "Una vez por Descanso Largo, cuando falles una salvación, puedes repetirla y debes usar el nuevo resultado. Debes decidirlo antes de que se apliquen las consecuencias del fallo; no puedes usar esta facultad si estás incapacitado.",
+      "prerrequisitosDotes": [],
+      "clase": [],
+      "aliases": []
     },
     {
       "id": "cadena-cofradia-viva-1",
