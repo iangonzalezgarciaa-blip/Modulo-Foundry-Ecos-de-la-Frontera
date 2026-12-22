@@ -461,8 +461,20 @@ export function contextoDe(actor, { conocidas = new Map(), raras = false } = {})
   const especiesCompatibles = slugsAscendencia({ raza: raza ? { identifier: raza.system?.identifier, name: raza.name, pf2e: raza.flags?.[MOD]?.pf2e?.slug } : null,
     herencias: herencias.map(h => ({ versatil: h.versatil, nombre: h.nombre })), manual: fl.dotesAscendencia, nivel });
   const anatomia = anatomiaDeFicha(actor, raza, items);
-  const tomadas = new Set(items.flatMap(i => [i.flags?.[MOD]?.pf2e?.id, i.flags?.[MOD]?.doteOriginal?.id, i.flags?.[MOD]?.doteDnd5e?.id]).filter(Boolean));
-  const dotesTomadas = new Set(items.flatMap(i => [i.flags?.[MOD]?.pf2e?.nombre, i.flags?.[MOD]?.doteOriginal?.id, i.flags?.[MOD]?.doteDnd5e?.id, i.flags?.babele?.originalName, i.name]).filter(Boolean).map(s => String(s).toLowerCase().trim()));
+  const tomadas = new Set(items.flatMap(i => [
+    i.flags?.[MOD]?.pf2e?.id,
+    i.flags?.[MOD]?.doteOriginal?.id,
+    ...(i.flags?.[MOD]?.doteOriginal?.aliases ?? []),
+    i.flags?.[MOD]?.doteDnd5e?.id
+  ]).filter(Boolean));
+  const dotesTomadas = new Set(items.flatMap(i => [
+    i.flags?.[MOD]?.pf2e?.nombre,
+    i.flags?.[MOD]?.doteOriginal?.id,
+    ...(i.flags?.[MOD]?.doteOriginal?.aliases ?? []),
+    i.flags?.[MOD]?.doteDnd5e?.id,
+    i.flags?.babele?.originalName,
+    i.name
+  ]).filter(Boolean).map(s => String(s).toLowerCase().trim()));
   return { nivel, clases, pericias, herramientas, arte, objetos, car, requisitosItems, idiomas, especiesCompatibles, ascendencias: especiesCompatibles, anatomia,
     sinClase: !Object.keys(clases).some(c => c in CLASE_ES), sinEspecieCompatible: !especiesCompatibles.length,
     sinAscendencia: !especiesCompatibles.length, tomadas, dotesTomadas, conocidas, raras };
