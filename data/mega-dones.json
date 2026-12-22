@@ -1,0 +1,2285 @@
+{
+  "schemaVersion": 1,
+  "titulo": "Mega-dones de Ecos de la Frontera",
+  "version": 1,
+  "politica": "Cada hueco concede exactamente un mega-don. El jugador elige una sola clasificación: oficio, fuera de combate o dentro de combate. Los caminos encadenados exigen haber elegido el eslabón anterior en un hueco previo; los mega-dones solitarios no requieren inversión previa.",
+  "fuente": {
+    "dotesPropiasDnd5e": 145,
+    "dotesPf2eAuditadas": 6469,
+    "distribucionPf2e": {
+      "especieYLinaje": 1696,
+      "clase": 4386,
+      "generales": 40,
+      "habilidades": 347
+    },
+    "compendiosNativosDnd5e": "Se consultan dinámicamente los compendios D&D instalados en el mundo; no se copian sus textos.",
+    "criterio": "La síntesis toma conceptos y funciones como inspiración, los agrupa por fantasía y utilidad y los vuelve a redactar como reglas propias para D&D 5e. No importa literalmente la redacción ni conserva economías de acciones de Pathfinder."
+  },
+  "nivelesDeEleccion": [
+    2,
+    3,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    13,
+    14,
+    15,
+    17,
+    18,
+    20
+  ],
+  "clasificaciones": {
+    "oficio": "Tu profesión, taller, especialidad y legado productivo. Incluye oficios tradicionales, derivados e inventados.",
+    "fuera": "Exploración, investigación, conocimiento, viaje, intriga, comunicación, diplomacia y vida social.",
+    "combate": "Capacidad marcial, táctica, defensa, apoyo y especialización inspirada en las clases de D&D."
+  },
+  "reglaOficios": "Todo oficio tradicional, derivado o inventado es válido si tiene una práctica, herramientas, materiales, aprendizaje y utilidad reconocibles en el mundo. No necesita aparecer en una lista oficial. Un oficio inventado debe acordar con el DM su alcance, costes, límites y qué puede producir; no crea recursos ni objetos mágicos gratis.",
+  "clasesAnalizadas": {
+    "barbarian": "Bárbaro",
+    "bard": "Bardo",
+    "cleric": "Clérigo",
+    "druid": "Druida",
+    "fighter": "Guerrero",
+    "monk": "Monje",
+    "paladin": "Paladín",
+    "ranger": "Explorador",
+    "rogue": "Pícaro",
+    "sorcerer": "Hechicero",
+    "warlock": "Brujo",
+    "wizard": "Mago",
+    "artificer": "Artífice"
+  },
+  "totalSolitarios": 120,
+  "totalEncadenados": 42,
+  "megaDones": [
+    {
+      "id": "oficio-maestro-iniciado",
+      "nombre": "Aprendiz de las Mil Manos",
+      "nivel": 1,
+      "categoria": "oficio",
+      "familia": "Oficio universal",
+      "tipo": "solitaria",
+      "descripcion": "Elige un oficio concreto y una especialidad: herrería, cocina, medicina, navegación, ingeniería, tintorería o cualquier labor tradicional, derivada o inventada que tenga sentido en el mundo. Obtienes formación práctica y puedes producir trabajos sencillos de calidad fiable con herramientas apropiadas.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Oficio universal"
+    },
+    {
+      "id": "cocinero-de-marcha",
+      "nombre": "Cocinero de la Última Fogata",
+      "nivel": 1,
+      "categoria": "oficio",
+      "familia": "Gastronomía de campaña",
+      "tipo": "solitaria",
+      "descripcion": "Preparas raciones nutritivas, conservas y bebidas seguras con ingredientes corrientes. Durante un descanso, puedes preparar comida para un grupo y reconocer alimentos estropeados; quienes la consumen reciben una ventaja narrativa razonable frente al hambre y la fatiga del viaje, sin sustituir magia ni descanso.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Gastronomía de campaña"
+    },
+    {
+      "id": "cronista-de-campo",
+      "nombre": "Cronista de Campo",
+      "nivel": 1,
+      "categoria": "fuera",
+      "familia": "Memoria y observación",
+      "tipo": "solitaria",
+      "descripcion": "Tu memoria retiene rostros, emblemas, rutas y conversaciones breves. Tras observar o escuchar algo con atención durante un minuto, puedes reconstruir sus detalles esenciales más tarde; el DM puede pedir Inteligencia (Investigación) si hay presión, engaño o información incompleta.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "rastreador-de-senderos",
+      "nombre": "Hijo de los Senderos",
+      "nivel": 1,
+      "categoria": "fuera",
+      "familia": "Exploración",
+      "tipo": "solitaria",
+      "descripcion": "Lees huellas, ramas, barro y señales del clima. Al estudiar un rastro durante un minuto, puedes estimar dirección, antigüedad aproximada y número de viajeros; además, sabes escoger un campamento discreto cuando el terreno ofrece un lugar razonable.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "guarda-de-la-frontera",
+      "nombre": "Guarda de la Frontera",
+      "nivel": 1,
+      "categoria": "combate",
+      "familia": "Defensa y vigilancia",
+      "tipo": "solitaria",
+      "descripcion": "Cuando una criatura visible ataque a un aliado adyacente, puedes usar tu Reacción para imponer desventaja a esa tirada. Puedes hacerlo un número de veces igual a tu bonificador de competencia por Descanso Largo. Fuera de combate, reconoces posiciones defendibles y rutas de retirada.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "duelista-atento",
+      "nombre": "Duelista de Ojos Abiertos",
+      "nivel": 1,
+      "categoria": "combate",
+      "familia": "Duelo y lectura",
+      "tipo": "solitaria",
+      "descripcion": "Elige un tipo de arma con la que seas competente. Una vez por turno, después de que una criatura falle un ataque cuerpo a cuerpo contra ti, puedes moverte 5 pies sin provocar ataques de oportunidad de esa criatura. También identificas posturas y alcances de combate al observar a un rival.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "herrero-de-campana",
+      "nombre": "Herrero del Yunque Errante",
+      "nivel": 2,
+      "categoria": "oficio",
+      "familia": "Metal y reparación",
+      "tipo": "solitaria",
+      "descripcion": "Puedes reparar equipo metálico dañado durante un descanso corto si dispones de herramientas y material adecuado. Al inspeccionar un arma o armadura, detectas defectos, reparaciones ocultas y señales de fabricación; puedes fabricar piezas sencillas, no objetos valiosos gratis.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Metal y reparación"
+    },
+    {
+      "id": "cordelero-de-rutas",
+      "nombre": "Maestro de Cuerdas y Nudos",
+      "nivel": 2,
+      "categoria": "oficio",
+      "familia": "Cuerdas y aparejos",
+      "tipo": "solitaria",
+      "descripcion": "Fabricas redes, arneses, poleas y amarres seguros. Preparar un sistema de cuerdas reduce el tiempo de una maniobra de carga o ascenso; tus nudos resisten el uso ordinario y puedes detectar cuándo una cuerda fue manipulada.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Cuerdas y aparejos"
+    },
+    {
+      "id": "vigia-de-la-ruta",
+      "nombre": "Vigía de los Cuatro Horizontes",
+      "nivel": 2,
+      "categoria": "fuera",
+      "familia": "Alerta y viaje",
+      "tipo": "solitaria",
+      "descripcion": "Durante una guardia de diez minutos detectas señales evidentes de aproximación, campamentos recientes y rutas peligrosas. Si guías a un grupo que te sigue, el primer intento del día para evitar perderse se realiza con ventaja cuando el terreno ofrece referencias reconocibles.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "voz-conciliadora",
+      "nombre": "Voz que Desarma Tormentas",
+      "nivel": 2,
+      "categoria": "fuera",
+      "familia": "Influencia social",
+      "tipo": "solitaria",
+      "descripcion": "Sabes bajar la tensión sin humillar a nadie. Una vez por Descanso Largo, tras hablar un minuto con criaturas que puedan entenderte, puedes conceder a un aliado ventaja en una prueba de Persuasión para detener una disputa no violenta.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "corazon-de-la-tormenta",
+      "nombre": "Corazón de la Tormenta",
+      "nivel": 2,
+      "categoria": "combate",
+      "familia": "Especialidad: Bárbaro",
+      "tipo": "solitaria",
+      "descripcion": "Requiere niveles de Bárbaro. Mientras estás en Furia, una vez por turno al impactar con un ataque cuerpo a cuerpo puedes empujar al objetivo 5 pies o impedir que se acerque a un aliado hasta el inicio de tu siguiente turno. Tu presencia también intimida a quienes te ven resistir un golpe.",
+      "clase": [
+        "barbarian"
+      ],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "rompefilas",
+      "nombre": "Rompefilas",
+      "nivel": 2,
+      "categoria": "combate",
+      "familia": "Presión ofensiva",
+      "tipo": "solitaria",
+      "descripcion": "Una vez por turno, cuando impactas a una criatura que esté junto a un aliado, puedes elegir que no realice ataques de oportunidad contra ese aliado hasta el comienzo de tu siguiente turno. No afecta a criaturas inmunes a ser distraídas o que no puedan percibirte.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cartografo-de-campo",
+      "nombre": "Cartógrafo de Fronteras",
+      "nivel": 3,
+      "categoria": "oficio",
+      "familia": "Cartografía",
+      "tipo": "solitaria",
+      "descripcion": "Puedes levantar mapas funcionales de una zona recorrida, marcar desniveles, rutas de agua y puntos de observación. Quien estudie tu mapa obtiene ventaja en el primer intento razonable de orientarse en esa zona; los mapas no revelan lugares que nunca has visto.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Cartografía"
+    },
+    {
+      "id": "escriba-de-sellos",
+      "nombre": "Escriba de Sellos y Contratos",
+      "nivel": 3,
+      "categoria": "oficio",
+      "familia": "Escritura y autenticación",
+      "tipo": "solitaria",
+      "descripcion": "Copias documentos con precisión, preparas sellos y detectas inconsistencias de formato, tinta o firma. Puedes crear códigos administrativos y reconocer falsificaciones ordinarias; no reproduces firmas mágicas ni superas una inspección sobrenatural.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Escritura y autenticación"
+    },
+    {
+      "id": "detective-de-detalles",
+      "nombre": "Ojo del Investigador",
+      "nivel": 3,
+      "categoria": "fuera",
+      "familia": "Investigación",
+      "tipo": "solitaria",
+      "descripcion": "Conectas indicios que otros pasan por alto. Tras examinar una escena durante diez minutos, formula al DM dos preguntas concretas sobre rastros físicos, orden de acontecimientos o manipulación; obtendrás pistas verificables, nunca la solución automática.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "interprete-social",
+      "nombre": "Intérprete de Costumbres",
+      "nivel": 3,
+      "categoria": "fuera",
+      "familia": "Culturas e idiomas",
+      "tipo": "solitaria",
+      "descripcion": "Aprendes saludos, tabúes, jerarquías y gestos de una comunidad después de convivir una hora con ella. Puedes evitar errores culturales comunes y transmitir ideas simples aunque compartas solo una lengua aproximada.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "director-de-la-batalla",
+      "nombre": "Director de la Batalla",
+      "nivel": 3,
+      "categoria": "combate",
+      "familia": "Especialidad: Bardo",
+      "tipo": "solitaria",
+      "descripcion": "Requiere niveles de Bardo y dados de Inspiración Bárdica. Cuando un aliado usa uno de tus dados, puede desplazarse 5 pies sin provocar ataques de oportunidad. Una vez por Descanso Largo, puedes convertir una orden breve en una señal que coordine a varios aliados.",
+      "clase": [
+        "bard"
+      ],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "precision-de-batalla",
+      "nombre": "Precisión de Batalla",
+      "nivel": 3,
+      "categoria": "combate",
+      "familia": "Ataques calculados",
+      "tipo": "solitaria",
+      "descripcion": "Una vez por turno, cuando tienes ventaja en una tirada de ataque y ambos dados impactarían, puedes renunciar a esa ventaja para añadir tu bonificador de competencia al daño. Debes decidir antes de tirar el daño.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "carpintero-de-obras",
+      "nombre": "Maestro de la Madera y la Obra",
+      "nivel": 4,
+      "categoria": "oficio",
+      "familia": "Carpintería y construcción",
+      "tipo": "solitaria",
+      "descripcion": "Diseñas puertas, puentes pequeños, cobertizos, empalizadas y soportes seguros. Con herramientas y materiales, una jornada de trabajo crea una estructura útil de escala modesta; puedes evaluar la estabilidad de una construcción y señalar su punto débil.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Carpintería y construcción"
+    },
+    {
+      "id": "cervecero-de-viaje",
+      "nombre": "Maestro de Fermentos",
+      "nivel": 4,
+      "categoria": "oficio",
+      "familia": "Bebidas y conservación",
+      "tipo": "solitaria",
+      "descripcion": "Elaboras cerveza, vinagre, levaduras, conservas y fermentos medicinales sencillos. Reconoces contaminación, adulteración y procesos defectuosos, y puedes preservar alimentos para un viaje; los preparados no conceden curación ni efectos mágicos.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Bebidas y conservación"
+    },
+    {
+      "id": "explorador-urbano",
+      "nombre": "Cartógrafo de la Ciudad Viva",
+      "nivel": 4,
+      "categoria": "fuera",
+      "familia": "Exploración urbana",
+      "tipo": "solitaria",
+      "descripcion": "En una hora identificas mercados, rutas de tránsito, zonas vigiladas y lugares donde pedir ayuda. Una vez por asentamiento, puedes localizar un servicio corriente o un contacto plausible sin conocerlo de antemano, si realmente existe.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "confidente-de-taberna",
+      "nombre": "Confidente de las Mil Mesas",
+      "nivel": 4,
+      "categoria": "fuera",
+      "familia": "Rumores y redes",
+      "tipo": "solitaria",
+      "descripcion": "Sabes conversar sin parecer interrogador. Tras una hora en un lugar social, puedes obtener un rumor local reciente y una pista sobre quién podría confirmarlo; el rumor puede ser falso, pero el DM debe indicar su fiabilidad.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "baluarte-del-voto",
+      "nombre": "Baluarte del Santuario",
+      "nivel": 4,
+      "categoria": "combate",
+      "familia": "Especialidad: Clérigo",
+      "tipo": "solitaria",
+      "descripcion": "Requiere niveles de Clérigo y capacidad de canalizar energía divina. Una vez por turno, cuando un conjuro tuyo restaura PG a un aliado, otro aliado a 10 pies del objetivo obtiene PG temporales iguales a tu modificador de Sabiduría. No se acumulan entre sí.",
+      "clase": [
+        "cleric"
+      ],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "muro-de-escudos",
+      "nombre": "Muro de Escudos",
+      "nivel": 4,
+      "categoria": "combate",
+      "familia": "Protección de grupo",
+      "tipo": "solitaria",
+      "descripcion": "Mientras empuñas un escudo, los aliados adyacentes obtienen media cobertura contra ataques a distancia que crucen tu espacio. Puedes mantener esta protección mientras no estés incapacitado y no te alejes de ellos.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "alquimista-practico",
+      "nombre": "Alquimista de la Llama Azul",
+      "nivel": 5,
+      "categoria": "oficio",
+      "familia": "Alquimia mundana",
+      "tipo": "solitaria",
+      "descripcion": "Preparas reactivos, ungüentos, disolventes y antisépticos con ingredientes y recipientes adecuados. Durante un descanso largo puedes producir un lote de consumibles mundanos útiles; el DM fija coste y disponibilidad, y no creas pociones mágicas ni explosivos ilimitados.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Alquimia mundana"
+    },
+    {
+      "id": "joyero-minucioso",
+      "nombre": "Lapidario de las Siete Luces",
+      "nivel": 5,
+      "categoria": "oficio",
+      "familia": "Joyería y gemas",
+      "tipo": "solitaria",
+      "descripcion": "Identificas gemas, aleaciones, engastes y falsificaciones; puedes reparar joyas y fabricar cierres de precisión. Al estudiar una pieza durante diez minutos, reconoces su valor aproximado y señales de alteración, sin descubrir por sí sola propiedades mágicas.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Joyería y gemas"
+    },
+    {
+      "id": "rastreador-del-imposible",
+      "nombre": "Rastreador de lo Imposible",
+      "nivel": 5,
+      "categoria": "fuera",
+      "familia": "Supervivencia avanzada",
+      "tipo": "solitaria",
+      "descripcion": "Puedes seguir rastros interrumpidos por lluvia, multitudes o terreno alterado si quedan indicios suficientes. Una vez por Descanso Largo, reconstruyes el último tramo perdido de una ruta con una prueba de Supervivencia; el resultado ofrece una dirección y no una ubicación exacta.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "embajador-de-frontera",
+      "nombre": "Embajador de Fronteras",
+      "nivel": 5,
+      "categoria": "fuera",
+      "familia": "Diplomacia",
+      "tipo": "solitaria",
+      "descripcion": "Representas a tu grupo en reuniones formales. Tras estudiar una cultura durante una hora, puedes solicitar una audiencia razonable y evitar que un primer desacuerdo cierre automáticamente la negociación; no obliga a nadie a aceptar tus condiciones.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "piel-del-primordial",
+      "nombre": "Piel del Primordial",
+      "nivel": 5,
+      "categoria": "combate",
+      "familia": "Especialidad: Druida",
+      "tipo": "solitaria",
+      "descripcion": "Requiere niveles de Druida y Forma Salvaje. Mientras estás transformado, una vez por transformación puedes reducir el daño de un impacto en 1d8 + tu bonificador de competencia; además, tu forma deja señales naturales difíciles de interpretar para rastreadores.",
+      "clase": [
+        "druid"
+      ],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "control-del-terreno",
+      "nombre": "Señor del Terreno",
+      "nivel": 5,
+      "categoria": "combate",
+      "familia": "Posicionamiento",
+      "tipo": "solitaria",
+      "descripcion": "Una vez por Descanso Corto, como Acción puedes convertir un área de 10 pies de radio a 30 pies en terreno difícil hasta el comienzo de tu siguiente turno. El efecto debe apoyarse en el terreno, objetos o cobertura presentes.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "armero-de-campana",
+      "nombre": "Armero de la Compañía",
+      "nivel": 6,
+      "categoria": "oficio",
+      "familia": "Armería y mantenimiento",
+      "tipo": "solitaria",
+      "descripcion": "Ajustas armas, escudos y armaduras para que resistan jornadas de campaña. Al terminar un descanso largo puedes revisar el equipo de un número de aliados igual a tu bonificador de competencia: el primer fallo ordinario por desgaste de una pieza revisada se evita, a criterio del DM.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Armería y mantenimiento"
+    },
+    {
+      "id": "trampero-ingenioso",
+      "nombre": "Ingeniero de Trampas",
+      "nivel": 6,
+      "categoria": "oficio",
+      "familia": "Mecanismos y captura",
+      "tipo": "solitaria",
+      "descripcion": "Construyes alarmas, lazos, trampas de captura y mecanismos de aviso con materiales corrientes. Puedes preparar un dispositivo sencillo en diez minutos; el DM determina su CD y efecto según los materiales, tamaño y tiempo disponibles.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Mecanismos y captura"
+    },
+    {
+      "id": "observador-de-patrones",
+      "nombre": "Lector de Patrones",
+      "nivel": 6,
+      "categoria": "fuera",
+      "familia": "Análisis e investigación",
+      "tipo": "solitaria",
+      "descripcion": "Reconoces rutinas, turnos de guardia y hábitos repetidos. Tras observar un lugar durante diez minutos, puedes señalar una ventana probable de actividad o una contradicción en la rutina; una vez por Descanso Largo obtienes ventaja en la prueba para verificarla.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "guia-de-caravanas",
+      "nombre": "Guía de las Grandes Rutas",
+      "nivel": 6,
+      "categoria": "fuera",
+      "familia": "Logística y viajes",
+      "tipo": "solitaria",
+      "descripcion": "Organizas suministros, descansos y relevos para una caravana. Si dispones de mapas y provisiones suficientes, el grupo puede mantener el ritmo normal sin perder tiempo por errores de planificación ordinarios; las amenazas y el terreno extremo siguen teniendo efecto.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "maestria-de-armas-vivas",
+      "nombre": "Maestría de Armas Vivas",
+      "nivel": 6,
+      "categoria": "combate",
+      "familia": "Especialidad: Guerrero",
+      "tipo": "solitaria",
+      "descripcion": "Requiere niveles de Guerrero y competencia con el arma elegida. Una vez por turno, cuando impactas con esa arma, elige entre desplazar al objetivo 5 pies, reducir su velocidad 10 pies o conceder a un aliado adyacente +1 a su siguiente ataque contra él.",
+      "clase": [
+        "fighter"
+      ],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "rompeguardias",
+      "nombre": "Rompeguardias",
+      "nivel": 6,
+      "categoria": "combate",
+      "familia": "Apertura táctica",
+      "tipo": "solitaria",
+      "descripcion": "Cuando impactas a una criatura con un ataque cuerpo a cuerpo, puedes renunciar a parte de tu movimiento restante para impedir que use Reacciones hasta el inicio de tu siguiente turno. Usos: tu bonificador de competencia por Descanso Largo.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "navegante-de-rio",
+      "nombre": "Piloto de Corrientes",
+      "nivel": 7,
+      "categoria": "oficio",
+      "familia": "Navegación y pilotaje",
+      "tipo": "solitaria",
+      "descripcion": "Puedes dirigir embarcaciones fluviales y costeras pequeñas, leer corrientes y anticipar cambios de viento. En una jornada de navegación reduces el riesgo de retraso por errores de ruta; también sabes organizar reparaciones urgentes con la tripulación.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Navegación y pilotaje"
+    },
+    {
+      "id": "peletero-de-bestias",
+      "nombre": "Peletero de Bestias Extrañas",
+      "nivel": 7,
+      "categoria": "oficio",
+      "familia": "Curtido y materiales",
+      "tipo": "solitaria",
+      "descripcion": "Tratas pieles, escamas, plumas y fibras de criaturas sin desperdiciar sus partes útiles. Con herramientas y una presa apropiada puedes preparar materiales resistentes; las propiedades especiales requieren permiso del DM y nunca se obtienen automáticamente.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Curtido y materiales"
+    },
+    {
+      "id": "falsificador-de-identidades",
+      "nombre": "Artífice de Identidades",
+      "nivel": 7,
+      "categoria": "fuera",
+      "familia": "Disfraz e infiltración",
+      "tipo": "solitaria",
+      "descripcion": "Preparas identidades plausibles, vestuario, documentos corrientes y una historia de cobertura. Tras una hora de preparación, obtienes ventaja en una prueba de Engaño para sostener esa identidad ante una revisión superficial; una investigación profunda puede descubrirla.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "maestro-de-rumores",
+      "nombre": "Tejedor de Rumores",
+      "nivel": 7,
+      "categoria": "fuera",
+      "familia": "Información social",
+      "tipo": "solitaria",
+      "descripcion": "Sabes introducir una historia sin revelar su origen. En un asentamiento puedes difundir un rumor verosímil y averiguar si circula, pero no controlas quién lo cree; una vez por semana localizas un intermediario dispuesto a hablar.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cuerpo-que-no-se-quiebra",
+      "nombre": "Cuerpo que no se Quiebra",
+      "nivel": 7,
+      "categoria": "combate",
+      "familia": "Especialidad: Monje",
+      "tipo": "solitaria",
+      "descripcion": "Requiere niveles de Monje y Ki o disciplina equivalente. Cuando gastas Ki para usar Ráfaga de Golpes, puedes elegir que uno de los impactos que aciertes quite las Reacciones al objetivo hasta el comienzo de tu siguiente turno. Una vez por turno.",
+      "clase": [
+        "monk"
+      ],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "paso-relampago",
+      "nombre": "Paso Relámpago",
+      "nivel": 7,
+      "categoria": "combate",
+      "familia": "Movilidad marcial",
+      "tipo": "solitaria",
+      "descripcion": "Una vez por turno, después de impactar con un ataque cuerpo a cuerpo, puedes moverte 10 pies sin provocar ataques de oportunidad de la criatura impactada. No puedes atravesar espacios ocupados ni terreno que no puedas cruzar.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cirujano-de-campana",
+      "nombre": "Cirujano de Campaña",
+      "nivel": 8,
+      "categoria": "oficio",
+      "familia": "Medicina práctica",
+      "tipo": "solitaria",
+      "descripcion": "Tratas heridas complejas, estabilizas pacientes y reconoces infecciones, hemorragias y fracturas. Con instrumental y tiempo, puedes atender a dos pacientes durante un descanso corto; una intervención urgente consume suministros y requiere una prueba de Medicina.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Medicina práctica"
+    },
+    {
+      "id": "vidriero-de-pociones",
+      "nombre": "Maestro Vidriero",
+      "nivel": 8,
+      "categoria": "oficio",
+      "familia": "Vidrio y recipientes",
+      "tipo": "solitaria",
+      "descripcion": "Creas frascos resistentes, lentes, ampollas y recipientes de laboratorio. Puedes reparar recipientes rotos y fabricar lotes seguros para alquimia, venenos o perfumes; tus lentes mejoran una inspección visual cuando el DM considere que el detalle es observable.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Vidrio y recipientes"
+    },
+    {
+      "id": "naturalista-superior",
+      "nombre": "Naturalista de las Cuatro Estaciones",
+      "nivel": 8,
+      "categoria": "fuera",
+      "familia": "Fauna y flora",
+      "tipo": "solitaria",
+      "descripcion": "Reconoces especies, ciclos, rastros de alimentación y señales de enfermedad en plantas y animales. Una vez por Descanso Largo puedes determinar si un ecosistema está alterado, enfermo o sometido a una influencia no natural, siempre que tengas muestras o tiempo de observación.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "diplomatico-de-crisis",
+      "nombre": "Mediador de Crisis",
+      "nivel": 8,
+      "categoria": "fuera",
+      "familia": "Negociación de alto riesgo",
+      "tipo": "solitaria",
+      "descripcion": "Puedes mantener una negociación abierta bajo presión. Cuando una conversación amenaza con romperse, una vez por Descanso Largo puedes pedir al DM una oportunidad concreta para ganar tiempo o proponer una salida; no cambia la actitud de una criatura decidida a luchar.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "juramento-en-el-frente",
+      "nombre": "Juramento en el Frente",
+      "nivel": 8,
+      "categoria": "combate",
+      "familia": "Especialidad: Paladín",
+      "tipo": "solitaria",
+      "descripcion": "Requiere niveles de Paladín y aura o Imposición de Manos. Cuando una criatura que puedas ver ataque a un aliado a 10 pies, puedes usar tu Reacción para darle +2 a la CA contra ese ataque. Usos: bonificador de competencia por Descanso Largo.",
+      "clase": [
+        "paladin"
+      ],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "vanguardia-de-hierro",
+      "nombre": "Vanguardia de Hierro",
+      "nivel": 8,
+      "categoria": "combate",
+      "familia": "Defensa activa",
+      "tipo": "solitaria",
+      "descripcion": "Mientras estés consciente, los aliados a 5 pies de ti tienen ventaja en pruebas para resistir ser empujados o derribados. Una vez por Descanso Corto, puedes interponerte y convertir un desplazamiento forzado de un aliado en un desplazamiento de 5 pies menos.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "ingeniero-de-asedio",
+      "nombre": "Ingeniero de Asedios",
+      "nivel": 9,
+      "categoria": "oficio",
+      "familia": "Obra militar",
+      "tipo": "solitaria",
+      "descripcion": "Diseñas, evalúas y reparas arietes, torres, puentes levadizos y máquinas de asedio. Con equipo y una cuadrilla puedes acelerar una obra defensiva; identificas puntos de tensión, alcance y riesgos de una máquina sin obtener materiales gratuitos.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Obra militar"
+    },
+    {
+      "id": "restaurador-de-reliquias",
+      "nombre": "Restaurador de Reliquias",
+      "nivel": 9,
+      "categoria": "oficio",
+      "familia": "Conservación de artefactos",
+      "tipo": "solitaria",
+      "descripcion": "Restauras libros, armas antiguas, mosaicos y objetos dañados. Puedes detener el deterioro de una pieza y reconstruir su aspecto original; las funciones mágicas no se recuperan sin investigación, componentes y aprobación del DM.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Conservación de artefactos"
+    },
+    {
+      "id": "guia-del-desfiladero",
+      "nombre": "Guía del Desfiladero",
+      "nivel": 9,
+      "categoria": "fuera",
+      "familia": "Exploración extrema",
+      "tipo": "solitaria",
+      "descripcion": "Conoces pasos, vados y rutas seguras en terrenos hostiles. Cuando lideras un viaje y dispones de una hora para explorar, puedes elegir entre reducir el riesgo de perderse o hallar un refugio natural; el clima y los peligros reales no desaparecen.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "espia-de-salon",
+      "nombre": "Espía de Salón",
+      "nivel": 9,
+      "categoria": "fuera",
+      "familia": "Intriga y vigilancia",
+      "tipo": "solitaria",
+      "descripcion": "Lees alianzas, rivalidades y señales discretas en reuniones formales. Tras diez minutos en un evento, puedes identificar quién dirige la conversación, quién evita a quién y qué tema provoca tensión; una vez por Descanso Largo obtienes una oportunidad de acercamiento.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "ojo-del-cazador",
+      "nombre": "Ojo del Cazador",
+      "nivel": 9,
+      "categoria": "combate",
+      "familia": "Especialidad: Explorador",
+      "tipo": "solitaria",
+      "descripcion": "Requiere niveles de Explorador y una característica de marca o presa. Cuando impactas a tu objetivo marcado, puedes ignorar media cobertura o reducir su velocidad 10 pies hasta el inicio de tu siguiente turno. Solo una vez por turno; no añade daño adicional.",
+      "clase": [
+        "ranger"
+      ],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cazador-de-titanes",
+      "nombre": "Cazador de Titanes",
+      "nivel": 9,
+      "categoria": "combate",
+      "familia": "Caza de presas grandes",
+      "tipo": "solitaria",
+      "descripcion": "Tus ataques contra criaturas de tamaño superior al tuyo pueden impedir que recuperen Reacciones hasta su próximo turno. Además, puedes usar Atletismo o Supervivencia para anticipar embestidas y movimientos de criaturas enormes.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "orfebre-runico",
+      "nombre": "Orfebre de Runas",
+      "nivel": 10,
+      "categoria": "oficio",
+      "familia": "Joyería y símbolos arcanos",
+      "tipo": "solitaria",
+      "descripcion": "Inscribes marcas, sellos y patrones geométricos en objetos no mágicos. Una vez por Descanso Largo puedes preparar un sello de identificación o de autenticidad difícil de falsificar; no concede bonificadores mágicos ni replica objetos encantados.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Joyería y símbolos arcanos"
+    },
+    {
+      "id": "maestro-de-automatas",
+      "nombre": "Maestro de Autómatas",
+      "nivel": 10,
+      "categoria": "oficio",
+      "familia": "Mecánica fina",
+      "tipo": "solitaria",
+      "descripcion": "Construyes mecanismos de cuerda, asistentes no autónomos, cerraduras complejas y dispositivos de aviso. Un ayudante mecánico puede ejecutar una tarea sencilla y repetitiva; nunca combate ni toma decisiones por sí mismo.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Mecánica fina"
+    },
+    {
+      "id": "cartografo-del-secreto",
+      "nombre": "Cartógrafo de lo Oculto",
+      "nivel": 10,
+      "categoria": "fuera",
+      "familia": "Investigación de redes",
+      "tipo": "solitaria",
+      "descripcion": "Puedes trazar conexiones entre personas, lugares, pagos y sucesos. Tras reunir tres indicios, el DM te ofrece una hipótesis verificable y el siguiente paso razonable para comprobarla; la hipótesis puede ser incompleta.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "orador-de-multitudes",
+      "nombre": "Voz de la Asamblea",
+      "nivel": 10,
+      "categoria": "fuera",
+      "familia": "Oratoria pública",
+      "tipo": "solitaria",
+      "descripcion": "Puedes captar la atención de una multitud y transmitir una idea sencilla sin gritar. Una vez por Descanso Largo, tras un minuto de discurso, conced es ventaja a un aliado en una prueba social ante ese grupo si el mensaje coincide con sus intereses.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "paso-de-la-cuchilla",
+      "nombre": "Paso de la Cuchilla",
+      "nivel": 10,
+      "categoria": "combate",
+      "familia": "Especialidad: Pícaro",
+      "tipo": "solitaria",
+      "descripcion": "Requiere niveles de Pícaro y Ataque Furtivo. Una vez por turno, después de aplicar Ataque Furtivo, puedes moverte hasta 10 pies sin provocar ataques de oportunidad del objetivo. Si terminas oculto, tu posición exacta no queda revelada automáticamente.",
+      "clase": [
+        "rogue"
+      ],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "duelo-sombrio",
+      "nombre": "Duelista de la Sombra",
+      "nivel": 10,
+      "categoria": "combate",
+      "familia": "Precisión y retirada",
+      "tipo": "solitaria",
+      "descripcion": "Cuando impactas a un enemigo que no tenga aliados a 5 pies de él, puedes añadir tu bonificador de competencia al daño una vez por Descanso Corto. Después puedes Destrabarte como Acción adicional, si todavía no la usaste.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "constructor-naval",
+      "nombre": "Maestro de Astilleros",
+      "nivel": 11,
+      "categoria": "oficio",
+      "familia": "Construcción naval",
+      "tipo": "solitaria",
+      "descripcion": "Diriges reparaciones y construcción de embarcaciones pequeñas y medianas. Puedes reconocer daños estructurales, calcular carga y preparar una reparación segura; una cuadrilla y materiales adecuados permiten trabajar en embarcaciones de mayor tamaño.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Construcción naval"
+    },
+    {
+      "id": "agrimensor-fronterizo",
+      "nombre": "Agrimensor de Fronteras",
+      "nivel": 11,
+      "categoria": "oficio",
+      "familia": "Medición y catastro",
+      "tipo": "solitaria",
+      "descripcion": "Mides parcelas, pendientes, linderos y obras públicas con precisión. Puedes reconstruir límites de propiedad a partir de marcas y documentos, estimar cantidades de material y descubrir alteraciones recientes del terreno.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Medición y catastro"
+    },
+    {
+      "id": "historiador-de-ruinas",
+      "nombre": "Historiador de Civilizaciones Caídas",
+      "nivel": 11,
+      "categoria": "fuera",
+      "familia": "Historia y arqueología",
+      "tipo": "solitaria",
+      "descripcion": "Interpretas estratos, inscripciones, estilos y restos arquitectónicos. Tras una hora de estudio, puedes identificar época aproximada, uso y cambios visibles de una ruina; una vez por Descanso Largo, el DM puede ofrecer una pista sobre su función original.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "negociador-de-alto-riesgo",
+      "nombre": "Negociador de Alto Riesgo",
+      "nivel": 11,
+      "categoria": "fuera",
+      "familia": "Diplomacia avanzada",
+      "tipo": "solitaria",
+      "descripcion": "Puedes negociar cuando las partes desconfían entre sí. Tras escuchar a ambas durante diez minutos, identifica una concesión aceptable y un punto innegociable; la primera prueba de Persuasión para mantener la mesa abierta se realiza con ventaja.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "sangre-de-estallido",
+      "nombre": "Sangre de Estallido",
+      "nivel": 11,
+      "categoria": "combate",
+      "familia": "Especialidad: Hechicero",
+      "tipo": "solitaria",
+      "descripcion": "Requiere niveles de Hechicero y Metamagia. Cuando modificas un conjuro con Metamagia, puedes elegir una criatura aliada afectada o adyacente a la zona para protegerla del daño del conjuro. Usos: bonificador de competencia por Descanso Largo.",
+      "clase": [
+        "sorcerer"
+      ],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "canalizador-de-energia",
+      "nombre": "Canalizador de Energía",
+      "nivel": 11,
+      "categoria": "combate",
+      "familia": "Control arcano",
+      "tipo": "solitaria",
+      "descripcion": "Una vez por turno, al infligir daño con un conjuro, puedes cambiar un tipo de daño por otro tipo elemental que el conjuro ya pueda producir según su descripción. No aumenta el daño ni ignora resistencias.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "arquitecto-de-fortines",
+      "nombre": "Arquitecto de Fortines",
+      "nivel": 12,
+      "categoria": "oficio",
+      "familia": "Arquitectura defensiva",
+      "tipo": "solitaria",
+      "descripcion": "Diseñas refugios, fortalezas, puestos de observación y rutas de evacuación. Con planos, una cuadrilla y materiales adecuados, reduces el tiempo de una obra defensiva; puedes señalar un punto vulnerable y una mejora prioritaria.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Arquitectura defensiva"
+    },
+    {
+      "id": "botanico-arcano",
+      "nombre": "Botánico de Especies Imposibles",
+      "nivel": 12,
+      "categoria": "oficio",
+      "familia": "Botánica especializada",
+      "tipo": "solitaria",
+      "descripcion": "Cultivas plantas raras y estudias sus propiedades. Puedes mantener vivas muestras delicadas, identificar usos seguros y preparar extractos mundanos; cualquier efecto extraordinario exige que el DM establezca ingredientes, riesgo y coste.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Botánica especializada"
+    },
+    {
+      "id": "explorador-de-planos",
+      "nombre": "Viajero de Umbrales",
+      "nivel": 12,
+      "categoria": "fuera",
+      "familia": "Geografía sobrenatural",
+      "tipo": "solitaria",
+      "descripcion": "Reconoces señales de portales, fronteras mágicas y regiones alteradas. Tras observar un fenómeno diez minutos, puedes formular una hipótesis sobre su dirección, estabilidad o condición de acceso; no atraviesas barreras por conocerlas.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "investigador-magistral",
+      "nombre": "Investigador Magistral",
+      "nivel": 12,
+      "categoria": "fuera",
+      "familia": "Deducción",
+      "tipo": "solitaria",
+      "descripcion": "Puedes revisar un expediente, escena o conjunto de testimonios y separar hechos de inferencias. Una vez por Descanso Largo, pide al DM que identifique una contradicción objetiva o una pieza de información ausente que merezca investigarse.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "sello-del-pacto",
+      "nombre": "Sello del Pacto",
+      "nivel": 12,
+      "categoria": "combate",
+      "familia": "Especialidad: Brujo",
+      "tipo": "solitaria",
+      "descripcion": "Requiere niveles de Brujo y una característica de Pacto o maldición. Cuando impactas a tu criatura maldita, puedes elegir que no recupere PG hasta el comienzo de tu siguiente turno. Usos: bonificador de competencia por Descanso Largo; no afecta a regeneración legendaria.",
+      "clase": [
+        "warlock"
+      ],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "marca-de-cazador",
+      "nombre": "Marca de Caza Implacable",
+      "nivel": 12,
+      "categoria": "combate",
+      "familia": "Presión sostenida",
+      "tipo": "solitaria",
+      "descripcion": "Cuando dañas a una criatura que ya hayas dañado este combate, puedes marcarla hasta el inicio de tu siguiente turno. La primera vez que se aleje voluntariamente de ti, su movimiento se reduce 10 pies; una marca activa a la vez.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "maestro-de-venenos",
+      "nombre": "Maestro de Venenos y Antídotos",
+      "nivel": 13,
+      "categoria": "oficio",
+      "familia": "Toxicología",
+      "tipo": "solitaria",
+      "descripcion": "Preparas venenos, antídotos y pruebas de detección con componentes legales o disponibles en el mundo. Puedes reconocer una toxina conocida por sus síntomas y conservar una muestra; fabricar o aplicar sustancias peligrosas requiere coste, tiempo y aprobación del DM.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Toxicología"
+    },
+    {
+      "id": "mecanico-de-guerra",
+      "nombre": "Mecánico de Guerra",
+      "nivel": 13,
+      "categoria": "oficio",
+      "familia": "Ingeniería de campaña",
+      "tipo": "solitaria",
+      "descripcion": "Mantienes máquinas complejas, mecanismos de repetición y equipo de guerra. Puedes diagnosticar una avería en minutos y preparar una reparación temporal; con un taller y una cuadrilla puedes reconstruir una máquina común.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Ingeniería de campaña"
+    },
+    {
+      "id": "maestro-de-redes",
+      "nombre": "Maestro de Redes de Información",
+      "nivel": 13,
+      "categoria": "fuera",
+      "familia": "Contactos y espionaje",
+      "tipo": "solitaria",
+      "descripcion": "Has cultivado contactos en varios estratos sociales. En una ciudad donde hayas pasado un día, puedes localizar una fuente para una pregunta concreta; el DM decide cuánto sabe, cuánto pide y qué riesgo implica la información.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "guardian-de-archivos",
+      "nombre": "Guardián de los Archivos",
+      "nivel": 13,
+      "categoria": "fuera",
+      "familia": "Bibliotecas y secretos",
+      "tipo": "solitaria",
+      "descripcion": "Organizas bibliotecas, archivos y colecciones para recuperar información con rapidez. Una vez por asentamiento, puedes descubrir si un registro público existe y dónde consultar una copia; no obtienes acceso a archivos secretos sin permiso.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "arquitecto-de-runas",
+      "nombre": "Arquitecto de Runas",
+      "nivel": 13,
+      "categoria": "combate",
+      "familia": "Especialidad: Mago",
+      "tipo": "solitaria",
+      "descripcion": "Requiere niveles de Mago y Libro de Conjuros. Al terminar un descanso largo puedes preparar una runa defensiva en ti o un aliado voluntario. La primera vez que reciba daño antes del siguiente descanso largo, reduce ese daño en 1d8 + tu modificador de Inteligencia.",
+      "clase": [
+        "wizard"
+      ],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "contraconjuro-reflexivo",
+      "nombre": "Contraconjuro Reflexivo",
+      "nivel": 13,
+      "categoria": "combate",
+      "familia": "Defensa mágica",
+      "tipo": "solitaria",
+      "descripcion": "Cuando una criatura que puedas ver lanza un conjuro a 30 pies, puedes usar tu Reacción para conceder ventaja a una salvación de un aliado contra ese conjuro. Usos: bonificador de competencia por Descanso Largo; no cancela el conjuro.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "maestro-de-gremio",
+      "nombre": "Maestro de un Gremio",
+      "nivel": 14,
+      "categoria": "oficio",
+      "familia": "Dirección de oficios",
+      "tipo": "solitaria",
+      "descripcion": "Puedes fundar o dirigir un pequeño taller, cuadrilla o gremio. Contratas aprendices, calculas materiales y mantienes estándares; en asentamientos con mercado estable puedes conseguir encargos y mano de obra, pero los beneficios dependen del tiempo y la economía local.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Dirección de oficios"
+    },
+    {
+      "id": "forjador-de-reliquias",
+      "nombre": "Forjador de Reliquias",
+      "nivel": 14,
+      "categoria": "oficio",
+      "familia": "Artesanía excepcional",
+      "tipo": "solitaria",
+      "descripcion": "Puedes restaurar o fabricar una pieza maestra mundana con diseño propio, materiales adecuados y varios días de trabajo. La pieza puede ser memorable y valiosa, pero no obtiene propiedades mágicas ni bonificaciones de combate por su calidad estética.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Artesanía excepcional"
+    },
+    {
+      "id": "cronista-de-reinos",
+      "nombre": "Cronista de Reinos",
+      "nivel": 14,
+      "categoria": "fuera",
+      "familia": "Diplomacia e historia",
+      "tipo": "solitaria",
+      "descripcion": "Conoces genealogías, fronteras, tratados y rivalidades de las grandes casas. Una vez por región, puedes solicitar una audiencia formal o encontrar un antecedente legal relevante; el DM determina si la institución conserva registros.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "mediador-de-guerras",
+      "nombre": "Mediador de Guerras",
+      "nivel": 14,
+      "categoria": "fuera",
+      "familia": "Resolución de conflictos",
+      "tipo": "solitaria",
+      "descripcion": "Puedes diseñar treguas, intercambios de prisioneros y acuerdos de paso. Después de escuchar a las partes, identifica una propuesta concreta que ambas podrían considerar; no obliga a aceptar ni elimina agravios profundos.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "forja-andante",
+      "nombre": "Forja Andante",
+      "nivel": 14,
+      "categoria": "combate",
+      "familia": "Especialidad: Artífice",
+      "tipo": "solitaria",
+      "descripcion": "Requiere niveles de Artífice y capacidad de crear o mantener objetos mágicos. Una vez por Descanso Largo, cuando un aliado a 30 pies recibe daño, puedes activar un dispositivo preparado para reducirlo en 1d10 + tu bonificador de competencia. Requiere equipo visible y una mano libre.",
+      "clase": [
+        "artificer"
+      ],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "ingeniero-de-combate",
+      "nombre": "Ingeniero de Combate",
+      "nivel": 14,
+      "categoria": "combate",
+      "familia": "Gadgets tácticos",
+      "tipo": "solitaria",
+      "descripcion": "Al terminar un descanso corto, preparas un dispositivo de apoyo: humo, señal, gancho o cobertura ligera. Se usa una vez y no inflige daño directo; el DM determina sus límites a partir del equipo que realmente posees.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "constructor-de-golems",
+      "nombre": "Constructor de Guardianes",
+      "nivel": 15,
+      "categoria": "oficio",
+      "familia": "Ingeniería animada",
+      "tipo": "solitaria",
+      "descripcion": "Diseñas estructuras, marionetas mecánicas y guardianes inertes que obedecen una orden sencilla al activarse. Requieren materiales, un taller y supervisión; no son criaturas independientes ni reciben turnos de combate propios.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Ingeniería animada"
+    },
+    {
+      "id": "tejedor-de-sellos",
+      "nombre": "Tejedor de Sellos",
+      "nivel": 15,
+      "categoria": "oficio",
+      "familia": "Textiles y encantamiento artesanal",
+      "tipo": "solitaria",
+      "descripcion": "Combinas bordado, tintes y geometría para crear prendas resistentes, estandartes y sellos de identificación. Puedes producir una pieza ceremonial excepcional; cualquier propiedad sobrenatural debe proceder de un efecto mágico independiente.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Textiles y encantamiento artesanal"
+    },
+    {
+      "id": "cazador-de-secretos",
+      "nombre": "Cazador de Secretos",
+      "nivel": 15,
+      "categoria": "fuera",
+      "familia": "Espionaje e investigación",
+      "tipo": "solitaria",
+      "descripcion": "Puedes reconstruir una red clandestina a partir de sus intermediarios y señales. Una vez por Descanso Largo, si dispones de tres pistas independientes, puedes localizar el siguiente eslabón probable; no revela automáticamente la identidad del líder.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "maestro-de-lenguas",
+      "nombre": "Maestro de las Lenguas",
+      "nivel": 15,
+      "categoria": "fuera",
+      "familia": "Lingüística",
+      "tipo": "solitaria",
+      "descripcion": "Dominas traducción, dialectos y códigos sociales. Puedes comunicar conceptos complejos con hablantes de una lengua emparentada tras diez minutos, y detectar traducciones deliberadamente ambiguas; no comprendes idiomas sin ninguna conexión.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "campeon-de-la-furia",
+      "nombre": "Campeón de la Furia",
+      "nivel": 15,
+      "categoria": "combate",
+      "familia": "Especialidad: Bárbaro",
+      "tipo": "solitaria",
+      "descripcion": "Requiere niveles de Bárbaro y Furia. Una vez por Furia, cuando un ataque te dejaría por debajo de la mitad de tus PG, puedes reducir ese daño en 2d8 y avanzar hasta la mitad de tu velocidad hacia el atacante. No funciona si estás incapacitado.",
+      "clase": [
+        "barbarian"
+      ],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "comandante-de-vanguardia",
+      "nombre": "Comandante de Vanguardia",
+      "nivel": 15,
+      "categoria": "combate",
+      "familia": "Liderazgo de combate",
+      "tipo": "solitaria",
+      "descripcion": "Como Acción adicional, ordenas a un aliado que pueda oírte a 30 pies que se mueva hasta 10 pies sin provocar ataques de oportunidad. Usos: bonificador de competencia por Descanso Largo; el aliado debe poder moverse.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "maestro-de-asedio",
+      "nombre": "Maestro de las Máquinas de Asedio",
+      "nivel": 16,
+      "categoria": "oficio",
+      "familia": "Ingeniería mayor",
+      "tipo": "solitaria",
+      "descripcion": "Puedes diseñar y supervisar máquinas de asedio de gran escala. Una cuadrilla bajo tu dirección tarda menos en resolver averías complejas y puede adaptar una máquina a un obstáculo conocido; el coste de materiales y la logística siguen siendo reales.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Ingeniería mayor"
+    },
+    {
+      "id": "medico-de-guerra",
+      "nombre": "Médico de Guerra",
+      "nivel": 16,
+      "categoria": "oficio",
+      "familia": "Medicina estratégica",
+      "tipo": "solitaria",
+      "descripcion": "Organizas un puesto médico y protocolos para atender a una unidad. Tras un descanso largo, el grupo puede tratar a varios heridos con menos desperdicio de suministros; una vez por combate, puedes estabilizar a un aliado cercano como Acción.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Medicina estratégica"
+    },
+    {
+      "id": "viajero-sin-fronteras",
+      "nombre": "Viajero sin Fronteras",
+      "nivel": 16,
+      "categoria": "fuera",
+      "familia": "Viajes y culturas",
+      "tipo": "solitaria",
+      "descripcion": "Puedes organizar expediciones entre territorios de costumbres y climas distintos. En un viaje largo, el grupo reconoce antes los cambios de idioma, moneda y protocolo; una vez por región puedes encontrar una ruta comercial o comunitaria segura si existe.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "consejero-soberano",
+      "nombre": "Consejero de Soberanos",
+      "nivel": 16,
+      "categoria": "fuera",
+      "familia": "Estrategia política",
+      "tipo": "solitaria",
+      "descripcion": "Asesora a líderes sobre legitimidad, recursos y consecuencias. Tras estudiar una disputa, puedes formular dos cursos de acción con sus riesgos principales; el DM revela consecuencias plausibles, nunca garantiza resultados.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cadencia-de-la-inspiracion",
+      "nombre": "Cadencia de la Inspiración",
+      "nivel": 16,
+      "categoria": "combate",
+      "familia": "Especialidad: Bardo",
+      "tipo": "solitaria",
+      "descripcion": "Requiere niveles de Bardo e Inspiración Bárdica. Una vez por turno, cuando un aliado usa uno de tus dados, puede levantarse si está Derribado o moverse 10 pies sin provocar ataques de oportunidad. No concede ambas opciones en el mismo uso.",
+      "clase": [
+        "bard"
+      ],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "maestro-de-reacciones",
+      "nombre": "Maestro de las Reacciones",
+      "nivel": 16,
+      "categoria": "combate",
+      "familia": "Control táctico",
+      "tipo": "solitaria",
+      "descripcion": "Una vez por Descanso Corto, cuando un aliado a 30 pies falle una salvación, puedes usar tu Reacción para permitirle repetirla, quedándose con el nuevo resultado. Debes decidir antes de conocer consecuencias adicionales.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "inventor-transmutador",
+      "nombre": "Inventor Transmutador",
+      "nivel": 17,
+      "categoria": "oficio",
+      "familia": "Invención experimental",
+      "tipo": "solitaria",
+      "descripcion": "Creas prototipos de herramientas, dispositivos de medición y mecanismos que resuelven problemas muy específicos. Una vez por Descanso Largo puedes proponer al DM un prototipo mundano para una tarea; su alcance, coste y riesgo se acuerdan antes de usarlo.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Invención experimental"
+    },
+    {
+      "id": "arquitecto-de-portales",
+      "nombre": "Arquitecto de Umbrales",
+      "nivel": 17,
+      "categoria": "oficio",
+      "familia": "Geometría y transporte",
+      "tipo": "solitaria",
+      "descripcion": "Diseñas marcos, anclajes y sistemas de referencia para portales o puertas mágicas ya existentes. Puedes estabilizar su acceso mundano y documentar coordenadas; no creas portales ni atraviesas sellos por tu oficio.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Geometría y transporte"
+    },
+    {
+      "id": "ojo-del-mundo",
+      "nombre": "Ojo del Mundo",
+      "nivel": 17,
+      "categoria": "fuera",
+      "familia": "Observación legendaria",
+      "tipo": "solitaria",
+      "descripcion": "Puedes leer cambios en regiones enteras a partir de mapas, testimonios y patrones climáticos. Una vez por Descanso Largo, el DM te ofrece una tendencia relevante que afectará al área en las próximas semanas, si hay indicios suficientes.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "archivista-legendario",
+      "nombre": "Archivista de los Siglos",
+      "nivel": 17,
+      "categoria": "fuera",
+      "familia": "Memoria y saber",
+      "tipo": "solitaria",
+      "descripcion": "Recuerdas con exactitud un dato que hayas estudiado o registrado. Puedes consultar mentalmente información de un archivo al que tuviste acceso; para hechos que nunca aprendiste, aún necesitas investigación y pruebas.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "voto-de-la-corona",
+      "nombre": "Voto de la Corona",
+      "nivel": 17,
+      "categoria": "combate",
+      "familia": "Especialidad: Paladín",
+      "tipo": "solitaria",
+      "descripcion": "Requiere niveles de Paladín y aura de protección. Cuando un aliado dentro de tu aura falla una salvación, puedes usar tu Reacción para añadir tu modificador de Carisma al resultado. Usos: una vez por Descanso Largo; no se aplica a una tirada ya resuelta.",
+      "clase": [
+        "paladin"
+      ],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "baluarte-de-la-compania",
+      "nombre": "Baluarte de la Compañía",
+      "nivel": 17,
+      "categoria": "combate",
+      "familia": "Protección heroica",
+      "tipo": "solitaria",
+      "descripcion": "Una vez por Descanso Largo, cuando un aliado a 5 pies recibiría daño que lo reduciría a 0 PG, puedes usar tu Reacción para recibir la mitad de ese daño y que el aliado reciba la otra mitad. Debes estar consciente y no incapacitado.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "artifice-legendario",
+      "nombre": "Artífice Legendario",
+      "nivel": 18,
+      "categoria": "oficio",
+      "familia": "Artesanía arcana",
+      "tipo": "solitaria",
+      "descripcion": "Puedes diseñar un objeto maestro que combine tres funciones mundanas coherentes, siempre que dispongas de taller, planos y materiales. El objeto es excepcionalmente fiable, pero no concede conjuros, bonificadores mágicos ni efectos gratuitos.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Artesanía arcana"
+    },
+    {
+      "id": "restaurador-de-artefactos",
+      "nombre": "Restaurador de Artefactos",
+      "nivel": 18,
+      "categoria": "oficio",
+      "familia": "Arqueotecnia",
+      "tipo": "solitaria",
+      "descripcion": "Puedes reconstruir piezas complejas a partir de fragmentos y documentación. Una vez por proyecto, identificas qué componente falta y cómo sustituirlo; recuperar una función sobrenatural exige componentes y una fuente de magia.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Arqueotecnia"
+    },
+    {
+      "id": "tejedor-de-alianzas",
+      "nombre": "Tejedor de Alianzas",
+      "nivel": 18,
+      "categoria": "fuera",
+      "familia": "Diplomacia de gran escala",
+      "tipo": "solitaria",
+      "descripcion": "Has construido relaciones entre comunidades, casas y organizaciones. Una vez por región, puedes convocar una reunión entre dos grupos que tengan motivos para escucharse; no garantizas acuerdo ni apoyo militar.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "caminante-del-umbral",
+      "nombre": "Caminante del Umbral",
+      "nivel": 18,
+      "categoria": "fuera",
+      "familia": "Exploración sobrenatural",
+      "tipo": "solitaria",
+      "descripcion": "Puedes reconocer rutas que conectan lugares mediante fenómenos mágicos o geográficos extraños. Con una hora de estudio, estableces qué señales seguir y qué peligro esperar; no activas portales ni neutralizas barreras.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "forma-de-la-tormenta",
+      "nombre": "Forma de la Tormenta",
+      "nivel": 18,
+      "categoria": "combate",
+      "familia": "Especialidad: Druida",
+      "tipo": "solitaria",
+      "descripcion": "Requiere niveles de Druida y Forma Salvaje. Mientras estás transformado, una vez por Descanso Corto puedes convertir el espacio adyacente en terreno difícil durante un turno y desplazarte hasta 10 pies sin provocar ataques de oportunidad. El efecto debe tener una manifestación natural plausible.",
+      "clase": [
+        "druid"
+      ],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "señor-de-la-contramagia",
+      "nombre": "Señor de la Contramagia",
+      "nivel": 18,
+      "categoria": "combate",
+      "familia": "Defensa arcana superior",
+      "tipo": "solitaria",
+      "descripcion": "Cuando una criatura visible a 60 pies lanza un conjuro, puedes usar tu Reacción para conceder resistencia al daño de ese conjuro a un aliado afectado. Usos: bonificador de competencia por Descanso Largo; no interrumpe el lanzamiento.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "maestro-de-gremios",
+      "nombre": "Maestro de Gremios",
+      "nivel": 19,
+      "categoria": "oficio",
+      "familia": "Instituciones y producción",
+      "tipo": "solitaria",
+      "descripcion": "Puedes establecer una red de talleres con estándares, proveedores y aprendices. En una ciudad con recursos, consigues encargos complejos y coordinas la producción a escala; el DM determina plazos, costes y repercusiones políticas.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Instituciones y producción"
+    },
+    {
+      "id": "forjador-de-leyendas",
+      "nombre": "Forjador de Leyendas",
+      "nivel": 19,
+      "categoria": "oficio",
+      "familia": "Obra de autor",
+      "tipo": "solitaria",
+      "descripcion": "Tu oficio produce piezas reconocibles por su firma. Puedes crear una obra maestra con historia, marca y acabado singular; su prestigio facilita encargos y audiencias, pero su valor depende del mercado, no de una bonificación automática.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Obra de autor"
+    },
+    {
+      "id": "voz-de-la-historia",
+      "nombre": "Voz de la Historia",
+      "nivel": 19,
+      "categoria": "fuera",
+      "familia": "Influencia legendaria",
+      "tipo": "solitaria",
+      "descripcion": "Tu reputación y conocimiento te permiten hablar ante instituciones y pueblos. Una vez por campaña, si tus actos respaldan tu petición, puedes convocar una audiencia de alto nivel o evitar que un rumor menor destruya una negociación; no controlas el juicio de nadie.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "sabio-de-civilizaciones",
+      "nombre": "Sabio de Civilizaciones",
+      "nivel": 19,
+      "categoria": "fuera",
+      "familia": "Conocimiento enciclopédico",
+      "tipo": "solitaria",
+      "descripcion": "Puedes relacionar culturas, migraciones, religiones y tecnologías a través de siglos. Una vez por Descanso Largo, el DM puede ofrecerte una conexión histórica que oriente una investigación, basada en fuentes que razonablemente pudiste estudiar.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "veterano-de-las-eras",
+      "nombre": "Veterano de las Eras",
+      "nivel": 19,
+      "categoria": "combate",
+      "familia": "Especialidad: Guerrero",
+      "tipo": "solitaria",
+      "descripcion": "Requiere niveles de Guerrero y Acción Súbita. Cuando usas Acción Súbita, puedes elegir un aliado a 30 pies: ese aliado puede moverse 10 pies o ganar PG temporales iguales a tu bonificador de competencia. Una vez por Descanso Corto.",
+      "clase": [
+        "fighter"
+      ],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "maestro-del-asedio-vivo",
+      "nombre": "Maestro del Asedio Vivo",
+      "nivel": 19,
+      "categoria": "combate",
+      "familia": "Dominio marcial",
+      "tipo": "solitaria",
+      "descripcion": "Una vez por turno, cuando impactas a una criatura Grande o mayor, puedes reducir su velocidad a la mitad hasta el comienzo de tu siguiente turno. Si el objetivo ya está restringido, en su lugar puedes desplazarlo 5 pies.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "gran-maestro-de-oficios",
+      "nombre": "Gran Maestro de los Oficios",
+      "nivel": 20,
+      "categoria": "oficio",
+      "familia": "Maestría universal",
+      "tipo": "solitaria",
+      "descripcion": "Tu oficio principal alcanza una calidad irrepetible. Puedes dirigir una obra extraordinaria, formar maestros y producir una pieza de referencia histórica; requiere recursos reales, tiempo y una oportunidad apropiada. Elige una especialidad que defina tu legado.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Maestría universal"
+    },
+    {
+      "id": "artifice-singular",
+      "nombre": "Artífice Singular",
+      "nivel": 20,
+      "categoria": "oficio",
+      "familia": "Invención sin precedente",
+      "tipo": "solitaria",
+      "descripcion": "Has creado un método o herramienta que inaugura una nueva rama de trabajo. Define con el DM qué problema resuelve, qué materiales exige y qué límites tiene; el invento puede cambiar una comunidad, pero no rompe las reglas de magia o economía.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Invención sin precedente"
+    },
+    {
+      "id": "leyenda-viviente",
+      "nombre": "Leyenda Viviente",
+      "nivel": 20,
+      "categoria": "fuera",
+      "familia": "Reputación y memoria",
+      "tipo": "solitaria",
+      "descripcion": "Tu nombre tiene peso en regiones donde tus actos son conocidos. Puedes solicitar una audiencia, refugio o mediación de alto nivel cuando exista una razón para que te reciban; una vez por campaña, una comunidad puede actuar por iniciativa propia en tu favor.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "testigo-de-las-eras",
+      "nombre": "Testigo de las Eras",
+      "nivel": 20,
+      "categoria": "fuera",
+      "familia": "Memoria del mundo",
+      "tipo": "solitaria",
+      "descripcion": "Has reunido saberes de culturas que rara vez se encuentran. Una vez por campaña, puedes pedir al DM una verdad histórica importante relacionada con un lugar, linaje o institución que hayas investigado; no revela secretos que no tengan conexión con tus estudios.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "campeon-de-leyenda",
+      "nombre": "Campeón de Leyenda",
+      "nivel": 20,
+      "categoria": "combate",
+      "familia": "Especialidad: universal",
+      "tipo": "solitaria",
+      "descripcion": "Elige una de tus capacidades de combate que se recargue con Descanso Corto o Largo. Una vez por Descanso Largo puedes usarla sin consumir uno de sus usos, o recuperar un uso inmediatamente después de emplearla. No funciona con rasgos legendarios, objetos únicos ni capacidades de nivel 9 o superior.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "ultimo-bastion",
+      "nombre": "Último Bastión",
+      "nivel": 20,
+      "categoria": "combate",
+      "familia": "Defensa definitiva",
+      "tipo": "solitaria",
+      "descripcion": "Una vez por Descanso Largo, cuando tú o un aliado a 10 pies fuerais a caer a 0 PG por daño, podéis quedar a 1 PG en su lugar y ganar resistencia a todo daño hasta el final del turno actual. No funciona contra muerte instantánea ni si el objetivo está incapacitado.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cadena-oficio-2",
+      "nombre": "Oficial del Gremio",
+      "nivel": 2,
+      "categoria": "oficio",
+      "familia": "Camino de Oficio",
+      "tipo": "encadenada",
+      "descripcion": "Tu aprendizaje deja de ser improvisación: eliges un procedimiento propio y puedes enseñar sus pasos a un aprendiz. Tus trabajos habituales requieren menos correcciones y puedes dirigir una pequeña tarea de taller.",
+      "prerrequisitosDotes": [
+        "oficio-maestro-iniciado"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": "Oficio elegido"
+    },
+    {
+      "id": "cadena-fuera-2",
+      "nombre": "Observador Entrenado",
+      "nivel": 2,
+      "categoria": "fuera",
+      "familia": "Camino de Explorador",
+      "tipo": "encadenada",
+      "descripcion": "Tu observación se vuelve metódica. Una vez por Descanso Largo puedes pedir al DM que distinga qué detalle de una escena parece deliberado y cuál encaja con el desgaste normal.",
+      "prerrequisitosDotes": [
+        "cronista-de-campo"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cadena-combate-2",
+      "nombre": "Defensor de Línea",
+      "nivel": 2,
+      "categoria": "combate",
+      "familia": "Camino Marcial",
+      "tipo": "encadenada",
+      "descripcion": "Lees la intención del rival antes de que se comprometa. Una vez por turno, cuando una criatura falle un ataque contra ti, puedes señalarla: el siguiente aliado que la ataque antes de tu próximo turno obtiene +1 a la tirada.",
+      "prerrequisitosDotes": [
+        "guarda-de-la-frontera"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cadena-oficio-3",
+      "nombre": "Marca Registrada",
+      "nivel": 3,
+      "categoria": "oficio",
+      "familia": "Camino de Oficio",
+      "tipo": "encadenada",
+      "descripcion": "Registras una firma profesional y un estándar de calidad. Tus clientes reconocen tu trabajo y puedes detectar imitaciones de tu estilo; los encargos complejos justifican mejores contratos, no ingresos automáticos.",
+      "prerrequisitosDotes": [
+        "cadena-oficio-2"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": "Oficio elegido"
+    },
+    {
+      "id": "cadena-fuera-3",
+      "nombre": "Ojo de Investigador",
+      "nivel": 3,
+      "categoria": "fuera",
+      "familia": "Camino de Explorador",
+      "tipo": "encadenada",
+      "descripcion": "Aprendes a cruzar testimonios sin confundir coincidencia con prueba. Tras comparar dos fuentes independientes, obtienes ventaja en una prueba para detectar contradicciones concretas.",
+      "prerrequisitosDotes": [
+        "cadena-fuera-2"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cadena-combate-3",
+      "nombre": "Veterano de Escaramuza",
+      "nivel": 3,
+      "categoria": "combate",
+      "familia": "Camino Marcial",
+      "tipo": "encadenada",
+      "descripcion": "Aprendes a combatir con un compañero. Si tú y un aliado amenazáis al mismo enemigo, una vez por turno uno de los dos puede moverse 5 pies después de impactar sin provocar ataques de oportunidad de ese objetivo.",
+      "prerrequisitosDotes": [
+        "cadena-combate-2"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cadena-oficio-5",
+      "nombre": "Taller Reconocido",
+      "nivel": 5,
+      "categoria": "oficio",
+      "familia": "Camino de Oficio",
+      "tipo": "encadenada",
+      "descripcion": "Tu taller adquiere reputación local. Puedes organizar una cuadrilla y dividir un proyecto en etapas verificables; el DM puede tratar tu oficio como contacto fiable en asentamientos donde exista demanda.",
+      "prerrequisitosDotes": [
+        "cadena-oficio-3"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": "Oficio elegido"
+    },
+    {
+      "id": "cadena-fuera-5",
+      "nombre": "Rastreador de Señales",
+      "nivel": 5,
+      "categoria": "fuera",
+      "familia": "Camino de Explorador",
+      "tipo": "encadenada",
+      "descripcion": "Puedes mantener un registro de rastros, símbolos y hábitos. Si estudias una pista durante diez minutos, no pierdes sus detalles esenciales aunque debas abandonar el lugar.",
+      "prerrequisitosDotes": [
+        "cadena-fuera-3"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cadena-combate-5",
+      "nombre": "Táctico de Compañía",
+      "nivel": 5,
+      "categoria": "combate",
+      "familia": "Camino Marcial",
+      "tipo": "encadenada",
+      "descripcion": "Organizas una formación. Al comenzar un combate puedes designar hasta tantos aliados como tu bonificador de competencia; el primero que resista un empujón o derribo durante el combate puede repetir la prueba.",
+      "prerrequisitosDotes": [
+        "cadena-combate-3"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cadena-oficio-6",
+      "nombre": "Maestro de Especialidad",
+      "nivel": 6,
+      "categoria": "oficio",
+      "familia": "Camino de Oficio",
+      "tipo": "encadenada",
+      "descripcion": "Perfeccionas una técnica que antes requería varios artesanos. Puedes resolver una reparación o encargo especializado con menos herramientas, siempre que tengas material apropiado y tiempo razonable.",
+      "prerrequisitosDotes": [
+        "cadena-oficio-5"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": "Oficio elegido"
+    },
+    {
+      "id": "cadena-fuera-6",
+      "nombre": "Lector de Contextos",
+      "nivel": 6,
+      "categoria": "fuera",
+      "familia": "Camino de Explorador",
+      "tipo": "encadenada",
+      "descripcion": "Comprendes cómo el contexto cambia el significado de una frase, un gesto o una norma. Una vez por asentamiento puedes identificar un malentendido cultural antes de que escale.",
+      "prerrequisitosDotes": [
+        "cadena-fuera-5"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cadena-combate-6",
+      "nombre": "Maestro de Arma",
+      "nivel": 6,
+      "categoria": "combate",
+      "familia": "Camino Marcial",
+      "tipo": "encadenada",
+      "descripcion": "Tu arma se convierte en una extensión de tu criterio. Elige un arma competente: una vez por turno, al impactar, puedes elegir entre empujar 5 pies o reducir 10 pies la velocidad del objetivo hasta tu próximo turno.",
+      "prerrequisitosDotes": [
+        "cadena-combate-5"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cadena-oficio-7",
+      "nombre": "Patente del Oficio",
+      "nivel": 7,
+      "categoria": "oficio",
+      "familia": "Camino de Oficio",
+      "tipo": "encadenada",
+      "descripcion": "Tu especialidad se convierte en referencia regional. Puedes enseñar a otros a producir una pieza funcional y supervisar una obra compleja sin perder de vista materiales, seguridad y plazos.",
+      "prerrequisitosDotes": [
+        "cadena-oficio-6"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": "Oficio elegido"
+    },
+    {
+      "id": "cadena-fuera-7",
+      "nombre": "Conocedor de Redes",
+      "nivel": 7,
+      "categoria": "fuera",
+      "familia": "Camino de Explorador",
+      "tipo": "encadenada",
+      "descripcion": "Has creado contactos en profesiones distintas. En un asentamiento donde pases al menos una hora, puedes localizar a alguien que conozca un oficio, institución o rumor relevante.",
+      "prerrequisitosDotes": [
+        "cadena-fuera-6"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cadena-combate-7",
+      "nombre": "Capitán de Combate",
+      "nivel": 7,
+      "categoria": "combate",
+      "familia": "Camino Marcial",
+      "tipo": "encadenada",
+      "descripcion": "Puedes coordinar una retirada o avance. Como Acción adicional, un aliado que pueda oírte se mueve 5 pies sin provocar ataques de oportunidad; usos igual a tu bonificador de competencia por Descanso Largo.",
+      "prerrequisitosDotes": [
+        "cadena-combate-6"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cadena-oficio-9",
+      "nombre": "Casa de Producción",
+      "nivel": 9,
+      "categoria": "oficio",
+      "familia": "Camino de Oficio",
+      "tipo": "encadenada",
+      "descripcion": "Estableces una casa de producción con proveedores y aprendices. En mercados activos puedes encargar materiales raros y negociar condiciones profesionales; las deudas, impuestos y riesgos siguen existiendo.",
+      "prerrequisitosDotes": [
+        "cadena-oficio-7"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": "Oficio elegido"
+    },
+    {
+      "id": "cadena-fuera-9",
+      "nombre": "Investigador Mayor",
+      "nivel": 9,
+      "categoria": "fuera",
+      "familia": "Camino de Explorador",
+      "tipo": "encadenada",
+      "descripcion": "Puedes dirigir una investigación con varios participantes. Divide una pregunta en tareas y cada colaborador obtiene una pista distinta; el DM determina el tiempo y la disponibilidad.",
+      "prerrequisitosDotes": [
+        "cadena-fuera-7"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cadena-combate-9",
+      "nombre": "Héroe de Primera Línea",
+      "nivel": 9,
+      "categoria": "combate",
+      "familia": "Camino Marcial",
+      "tipo": "encadenada",
+      "descripcion": "Cuando un enemigo intenta atravesar tu posición, puedes usar tu Reacción para reducir su movimiento a 0 hasta el final de ese movimiento si falla una salvación de Fuerza contra CD 8 + tu competencia + tu modificador físico pertinente.",
+      "prerrequisitosDotes": [
+        "cadena-combate-7"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cadena-oficio-10",
+      "nombre": "Maestro de Maestros",
+      "nivel": 10,
+      "categoria": "oficio",
+      "familia": "Camino de Oficio",
+      "tipo": "encadenada",
+      "descripcion": "Puedes diseñar variantes propias de tus productos y justificar su fabricación. Una vez por proyecto, sustituyes un material difícil por otro equivalente sin degradar la función principal.",
+      "prerrequisitosDotes": [
+        "cadena-oficio-9"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": "Oficio elegido"
+    },
+    {
+      "id": "cadena-fuera-10",
+      "nombre": "Voz de Confianza",
+      "nivel": 10,
+      "categoria": "fuera",
+      "familia": "Camino de Explorador",
+      "tipo": "encadenada",
+      "descripcion": "Tu palabra inspira confianza entre quienes conocen tu trabajo. Una vez por Descanso Largo puedes pedir que una criatura neutral escuche una propuesta antes de decidir su respuesta.",
+      "prerrequisitosDotes": [
+        "cadena-fuera-9"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cadena-combate-10",
+      "nombre": "Campeón de la Guardia",
+      "nivel": 10,
+      "categoria": "combate",
+      "familia": "Camino Marcial",
+      "tipo": "encadenada",
+      "descripcion": "Puedes proteger a dos aliados adyacentes mientras mantengas tu posición. Una vez por Descanso Corto, reduce en 1d8 + tu bonificador de competencia el daño de un ataque que impacte a uno de ellos.",
+      "prerrequisitosDotes": [
+        "cadena-combate-9"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cadena-oficio-11",
+      "nombre": "Patrono de la Obra",
+      "nivel": 11,
+      "categoria": "oficio",
+      "familia": "Camino de Oficio",
+      "tipo": "encadenada",
+      "descripcion": "Tu nombre atrae encargos de instituciones. Puedes solicitar acceso a un taller, archivo o proveedor profesional cuando presentes un proyecto concreto y una garantía razonable.",
+      "prerrequisitosDotes": [
+        "cadena-oficio-10"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": "Oficio elegido"
+    },
+    {
+      "id": "cadena-fuera-11",
+      "nombre": "Guía de Expediciones",
+      "nivel": 11,
+      "categoria": "fuera",
+      "familia": "Camino de Explorador",
+      "tipo": "encadenada",
+      "descripcion": "Organizas expediciones y rutas alternativas. Cuando un viaje se interrumpe, puedes proponer una ruta secundaria viable con los mapas y recursos disponibles.",
+      "prerrequisitosDotes": [
+        "cadena-fuera-10"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cadena-combate-11",
+      "nombre": "Comandante de Asalto",
+      "nivel": 11,
+      "categoria": "combate",
+      "familia": "Camino Marcial",
+      "tipo": "encadenada",
+      "descripcion": "Al iniciar una maniobra, tus aliados reconocen la señal. Una vez por Descanso Largo, hasta tres aliados pueden moverse hasta 10 pies como Reacción cuando tú impactes o fuerces a un enemigo a fallar una salvación.",
+      "prerrequisitosDotes": [
+        "cadena-combate-10"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cadena-oficio-13",
+      "nombre": "Legado del Taller",
+      "nivel": 13,
+      "categoria": "oficio",
+      "familia": "Camino de Oficio",
+      "tipo": "encadenada",
+      "descripcion": "Conservas técnicas que de otro modo se perderían. Puedes reconstruir un procedimiento a partir de una pieza terminada, muestras y herramientas, si el proceso no depende de magia desconocida.",
+      "prerrequisitosDotes": [
+        "cadena-oficio-11"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": "Oficio elegido"
+    },
+    {
+      "id": "cadena-fuera-13",
+      "nombre": "Maestro de Información",
+      "nivel": 13,
+      "categoria": "fuera",
+      "familia": "Camino de Explorador",
+      "tipo": "encadenada",
+      "descripcion": "Separas información útil de propaganda. Tras revisar documentos o testimonios, puedes pedir una evaluación de fiabilidad y el indicio más importante que falta.",
+      "prerrequisitosDotes": [
+        "cadena-fuera-11"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cadena-combate-13",
+      "nombre": "Maestro de Guerra",
+      "nivel": 13,
+      "categoria": "combate",
+      "familia": "Camino Marcial",
+      "tipo": "encadenada",
+      "descripcion": "Lees el campo como un sistema. Una vez por turno, cuando un enemigo falle una salvación contra una maniobra tuya, puedes conceder a un aliado ventaja en su siguiente ataque contra ese objetivo.",
+      "prerrequisitosDotes": [
+        "cadena-combate-11"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cadena-oficio-14",
+      "nombre": "Gremio Propio",
+      "nivel": 14,
+      "categoria": "oficio",
+      "familia": "Camino de Oficio",
+      "tipo": "encadenada",
+      "descripcion": "Diriges varios especialistas y coordinas producción a escala. El DM puede permitir que tu gremio resuelva una necesidad material local durante una temporada con coste y consecuencias apropiadas.",
+      "prerrequisitosDotes": [
+        "cadena-oficio-13"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": "Oficio elegido"
+    },
+    {
+      "id": "cadena-fuera-14",
+      "nombre": "Consejero de Reinos",
+      "nivel": 14,
+      "categoria": "fuera",
+      "familia": "Camino de Explorador",
+      "tipo": "encadenada",
+      "descripcion": "Tu criterio es solicitado por autoridades. Puedes conseguir una audiencia formal o participar como asesor cuando el asunto afecte a una región que hayas estudiado.",
+      "prerrequisitosDotes": [
+        "cadena-fuera-13"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cadena-combate-14",
+      "nombre": "Bastión Viviente",
+      "nivel": 14,
+      "categoria": "combate",
+      "familia": "Camino Marcial",
+      "tipo": "encadenada",
+      "descripcion": "Tu presencia sostiene la línea. Mientras estés consciente, los aliados a 5 pies de ti tienen ventaja en pruebas para resistir ser empujados; además, puedes levantarte de Derribado usando solo 5 pies de movimiento.",
+      "prerrequisitosDotes": [
+        "cadena-combate-13"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cadena-oficio-15",
+      "nombre": "Obra Irrepetible",
+      "nivel": 15,
+      "categoria": "oficio",
+      "familia": "Camino de Oficio",
+      "tipo": "encadenada",
+      "descripcion": "Tu obra se reconoce por una solución que nadie más ofrece. Puedes proponer un producto o proceso original y establecer con el DM sus límites, coste, mantenimiento y utilidad.",
+      "prerrequisitosDotes": [
+        "cadena-oficio-14"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": "Oficio elegido"
+    },
+    {
+      "id": "cadena-fuera-15",
+      "nombre": "Custodio de Secretos",
+      "nivel": 15,
+      "categoria": "fuera",
+      "familia": "Camino de Explorador",
+      "tipo": "encadenada",
+      "descripcion": "Sabes proteger fuentes y archivos. Puedes conservar una información sensible sin que una revisión ordinaria la encuentre, siempre que tengas medios físicos para ocultarla.",
+      "prerrequisitosDotes": [
+        "cadena-fuera-14"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cadena-combate-15",
+      "nombre": "Leyenda Marcial",
+      "nivel": 15,
+      "categoria": "combate",
+      "familia": "Camino Marcial",
+      "tipo": "encadenada",
+      "descripcion": "Cuando gastas un recurso de clase para una acción de combate, puedes permitir que un aliado a 30 pies se reposicione 5 pies. Una vez por turno y sin conceder acciones adicionales.",
+      "prerrequisitosDotes": [
+        "cadena-combate-14"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cadena-oficio-17",
+      "nombre": "Círculo de Maestros",
+      "nivel": 17,
+      "categoria": "oficio",
+      "familia": "Camino de Oficio",
+      "tipo": "encadenada",
+      "descripcion": "Formas a otros maestros y evalúas su trabajo. Puedes certificar calidad, mediar disputas técnicas y detectar fraudes profesionales que no dependan de magia o engaños sobrenaturales.",
+      "prerrequisitosDotes": [
+        "cadena-oficio-15"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": "Oficio elegido"
+    },
+    {
+      "id": "cadena-fuera-17",
+      "nombre": "Arquitecto de Alianzas",
+      "nivel": 17,
+      "categoria": "fuera",
+      "familia": "Camino de Explorador",
+      "tipo": "encadenada",
+      "descripcion": "Construyes acuerdos entre facciones que no confían entre sí. Una vez por campaña puedes conseguir una reunión segura si ambas partes tienen una razón creíble para asistir.",
+      "prerrequisitosDotes": [
+        "cadena-fuera-15"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cadena-combate-17",
+      "nombre": "Vanguardia Mítica",
+      "nivel": 17,
+      "categoria": "combate",
+      "familia": "Camino Marcial",
+      "tipo": "encadenada",
+      "descripcion": "Una vez por Descanso Largo puedes convertir un fallo de salvación tuyo en éxito, siempre que no sea una salvación contra muerte. Tras usarlo, no puedes usar Reacciones hasta el inicio de tu siguiente turno.",
+      "prerrequisitosDotes": [
+        "cadena-combate-15"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cadena-oficio-18",
+      "nombre": "Nombre de una Era",
+      "nivel": 18,
+      "categoria": "oficio",
+      "familia": "Camino de Oficio",
+      "tipo": "encadenada",
+      "descripcion": "Tu legado profesional es conocido fuera de tu región. Puedes conseguir audiencia con una institución interesada en tu obra y obtener acceso a materiales o encargos excepcionales, si existen.",
+      "prerrequisitosDotes": [
+        "cadena-oficio-17"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": "Oficio elegido"
+    },
+    {
+      "id": "cadena-fuera-18",
+      "nombre": "Sabio de Fronteras",
+      "nivel": 18,
+      "categoria": "fuera",
+      "familia": "Camino de Explorador",
+      "tipo": "encadenada",
+      "descripcion": "Puedes reconocer patrones que atraviesan fronteras y generaciones. El DM te ofrece una conexión histórica o geográfica plausible cuando hayas reunido pruebas suficientes.",
+      "prerrequisitosDotes": [
+        "cadena-fuera-17"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cadena-combate-18",
+      "nombre": "Señor del Campo",
+      "nivel": 18,
+      "categoria": "combate",
+      "familia": "Camino Marcial",
+      "tipo": "encadenada",
+      "descripcion": "Cuando un enemigo que puedas ver impacta a un aliado a 30 pies, puedes usar tu Reacción para reducir el daño en 2d8 + tu bonificador de competencia. Usos: uno por Descanso Corto.",
+      "prerrequisitosDotes": [
+        "cadena-combate-17"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cadena-oficio-20",
+      "nombre": "Oficio Imposible",
+      "nivel": 20,
+      "categoria": "oficio",
+      "familia": "Camino de Oficio",
+      "tipo": "encadenada",
+      "descripcion": "Has llevado tu oficio al límite de lo conocido. Una vez por campaña puedes completar o restaurar una obra de importancia histórica, siempre con recursos, tiempo y apoyo suficientes.",
+      "prerrequisitosDotes": [
+        "cadena-oficio-18"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": "Oficio elegido"
+    },
+    {
+      "id": "cadena-fuera-20",
+      "nombre": "Testigo Legendario",
+      "nivel": 20,
+      "categoria": "fuera",
+      "familia": "Camino de Explorador",
+      "tipo": "encadenada",
+      "descripcion": "Tu testimonio puede cambiar la dirección de una investigación pública. Una vez por campaña puedes presentar una síntesis de pruebas ante una institución y exigir que sea evaluada formalmente.",
+      "prerrequisitosDotes": [
+        "cadena-fuera-18"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": null
+    },
+    {
+      "id": "cadena-combate-20",
+      "nombre": "Campeón de Leyenda",
+      "nivel": 20,
+      "categoria": "combate",
+      "familia": "Camino Marcial",
+      "tipo": "encadenada",
+      "descripcion": "Tu nombre se convierte en una promesa en el campo de batalla. Una vez por Descanso Largo, durante un turno obtienes resistencia al daño contundente, perforante y cortante y ventaja en pruebas para resistir desplazamientos; no anula condiciones ni efectos.",
+      "prerrequisitosDotes": [
+        "cadena-combate-18"
+      ],
+      "clase": [],
+      "aliases": [],
+      "oficio": null
+    }
+  ]
+}
