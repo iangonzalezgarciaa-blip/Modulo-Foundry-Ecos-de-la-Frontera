@@ -10,9 +10,9 @@ const slots = [2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15, 17, 18, 20];
 const classes = ["barbarian", "bard", "cleric", "druid", "fighter", "monk", "paladin", "ranger", "rogue", "sorcerer", "warlock", "wizard", "artificer"];
 
 assert.equal(catalog.schemaVersion, 1);
-assert.equal(catalog.totalSolitarios, 120);
+assert.equal(catalog.totalSolitarios, 122);
 assert.equal(catalog.totalEncadenados, 42);
-assert.equal(catalog.megaDones.length, 162);
+assert.equal(catalog.megaDones.length, 164);
 assert.equal(oldDnd.dotes.length, 145, "El catálogo D&D anterior se conserva intacto");
 
 const ids = catalog.megaDones.map(d => d.id);
@@ -52,17 +52,17 @@ for (const d of catalog.megaDones) {
 }
 
 for (let level = 1; level <= 20; level++) {
-  assert.equal(countByLevel.get(level), level === 2 || slots.includes(level) ? (slots.includes(level) ? 9 : 6) : 6,
+  assert.equal(countByLevel.get(level), level === 1 ? 8 : slots.includes(level) ? 9 : 6,
     `Nivel ${level}: se esperan opciones suficientes y tres cadenas en los hitos`);
   const solitarias = catalog.megaDones.filter(d => d.nivel === level && d.tipo === "solitaria");
   for (const category of categories) {
-    assert.equal(solitarias.filter(d => d.categoria === category).length, 2,
+    assert.equal(solitarias.filter(d => d.categoria === category).length, level === 1 && category === "combate" ? 4 : 2,
       `Nivel ${level}: deben existir dos opciones solitarias de ${category}`);
   }
 }
 
 for (const category of categories) {
-  assert.equal(countByCategory[category].solitaria, 40);
+  assert.equal(countByCategory[category].solitaria, category === "combate" ? 42 : 40);
   assert.equal(countByCategory[category].encadenada, 14);
 }
 
@@ -82,4 +82,15 @@ for (const category of categories) {
 }
 
 assert.equal(catalog.reglaOficios.includes("inventado"), true);
-console.log(`Mega-dones validados: ${catalog.megaDones.length} total · 120 solitarios · 42 encadenados · 13 clases · 20 niveles.`);
+const claudia = byId.get("coloso-polimata");
+const odonata = byId.get("guardiana-del-brezal");
+assert.ok(claudia && odonata, "Deben existir los dos mega-dones de preservación");
+assert.equal(claudia.nivel, 1);
+assert.equal(odonata.nivel, 1);
+assert.equal(claudia.categoria, "combate");
+assert.equal(odonata.categoria, "combate");
+assert.ok(claudia.aliases.includes("presa-de-coloso") && claudia.aliases.includes("aptitud-polivalente"));
+assert.ok(odonata.aliases.includes("desvio-instintivo") && odonata.aliases.includes("herbolaria-de-campana"));
+assert.doesNotMatch(claudia.descripcion + odonata.descripcion, /PF2e|Pathfinder|Paizo/i, "Los textos jugables son originales y D&D");
+
+console.log(`Mega-dones validados: ${catalog.megaDones.length} total · 122 solitarios · 42 encadenados · 13 clases · 20 niveles.`);
