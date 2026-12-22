@@ -306,8 +306,8 @@ function validarTamanoEnUso(activity) {
   const limite = limiteCategoriasTamanoManiobra(activity.actor);
   const cantidad = limite === 1 ? "una categoría" : limite === 2 ? "dos categorías" : "tres categorías";
   const motivo = limite > 1
-    ? `Coloso Polímata permite hasta ${cantidad} mayor(es) con tu Atletismo actual.`
-    : "Sin Coloso Polímata, el límite base es una categoría de tamaño mayor.";
+    ? `Coloso Polímata permite apresar o empujar criaturas hasta ${cantidad} de tamaño mayores que tú.`
+    : "La regla normal permite apresar o empujar criaturas hasta una categoría de tamaño mayor que tú.";
   ui.notifications.warn(`No puedes usar ${accion.nombre} contra una criatura de ese tamaño. ${motivo}`);
   return false;
 }
