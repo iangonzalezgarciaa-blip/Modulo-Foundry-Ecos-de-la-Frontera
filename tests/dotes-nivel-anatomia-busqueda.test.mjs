@@ -98,3 +98,12 @@ test("el selector permite filtrar directamente por camino u oficio",()=>{
  assert.equal(coincideFamiliaDote({f:{familia:"Oficios y equipo"}},"Lucha libre"),false);
  assert.equal(coincideFamiliaDote({f:{familia:"Oficios y equipo"}},""),true);
 });
+
+test("los controles del buscador tienen etiquetas accesibles",()=>{
+ const ui=fs.readFileSync(new URL("../scripts/dotes-nivel.js",import.meta.url),"utf8");
+ assert.match(ui,/aria-label="Buscar dotes por nombre, oficio, especialidad, requisito o efecto"/);
+ assert.match(ui,/aria-label="Filtrar por camino u oficio"/);
+ assert.match(ui,/aria-label="Filtrar por tipo de dote"/);
+ assert.match(ui,/aria-label="Nivel máximo"/);
+ assert.match(ui,/aria-label="Mostrar siguientes 120 resultados"/);
+});

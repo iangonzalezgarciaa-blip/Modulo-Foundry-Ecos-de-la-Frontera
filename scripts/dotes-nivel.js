@@ -774,19 +774,19 @@ function claseSelector() {
         <button type="button" data-sd="tomar" ${pendientePF2e ? (gm ? "" : "disabled") : puedeTomar || gm ? "" : "disabled"}>${nombreBoton}</button></li>`;
       };
       const familias = familiasDisponiblesDotes(this.datos.indice);
-      const selectorFamilia = `<select name="familia"><option value="">Todos los caminos y oficios</option>${familias.map(familia => `<option value="${esc(familia)}" ${this.f.familia === familia ? "selected" : ""}>${esc(familia)}</option>`).join("")}</select>`;
-      const cats = `<select name="cat"><option value="">Todos los tipos de dote</option>${["class", "ancestry", "skill", "general"].map(c => `<option value="${c}" ${this.f.cat === c ? "selected" : ""}>${NOMBRE_CAT[c]}</option>`).join("")}</select>${selectorFamilia}${libre ? `<label>Hasta nivel <input type="number" name="nivel" min="1" max="20" value="${esc(this.f.nivel)}" style="width:4em"></label>` : `<span>Opciones hasta nivel ${this.hueco.nivel}</span>`}`;
+      const selectorFamilia = `<select name="familia" aria-label="Filtrar por camino u oficio"><option value="">Todos los caminos y oficios</option>${familias.map(familia => `<option value="${esc(familia)}" ${this.f.familia === familia ? "selected" : ""}>${esc(familia)}</option>`).join("")}</select>`;
+      const cats = `<select name="cat" aria-label="Filtrar por tipo de dote"><option value="">Todos los tipos de dote</option>${["class", "ancestry", "skill", "general"].map(c => `<option value="${c}" ${this.f.cat === c ? "selected" : ""}>${NOMBRE_CAT[c]}</option>`).join("")}</select>${selectorFamilia}${libre ? `<label>Hasta nivel <input type="number" name="nivel" aria-label="Nivel máximo" min="1" max="20" value="${esc(this.f.nivel)}" style="width:4em"></label>` : `<span>Opciones hasta nivel ${this.hueco.nivel}</span>`}`;
       const cuenta = filas.length > limite
         ? `${filas.length} resultados · mostrando ${limite}; afina la búsqueda para localizar el resto.`
         : `${filas.length} ${filas.length === 1 ? "resultado" : "resultados"}`;
       return `<div class="ecos-sd">
         <header class="ecos-sd-cab"><p class="ecos-sd-hueco">${textoHueco(this.actor, this.hueco)}</p>
-          <div class="ecos-sd-filtros"><input type="search" name="texto" value="${esc(this.f.texto)}" placeholder="Buscar nombre, oficio, especialidad, requisito o efecto…">
+          <div class="ecos-sd-filtros"><input type="search" name="texto" aria-label="Buscar dotes por nombre, oficio, especialidad, requisito o efecto" value="${esc(this.f.texto)}" placeholder="Buscar nombre, oficio, especialidad, requisito o efecto…">
             ${cats}${libre ? "" : `<label><input type="checkbox" name="todas" ${this.f.todas ? "checked" : ""}> Ver también las que todavía no puedes tomar</label>`}
             ${gm ? `<label class="ecos-sd-dm"><input type="checkbox" name="revisarPF2e" ${this.f.revisarPF2e ? "checked" : ""}> Mostrar opciones pendientes de revisión (solo DM)</label>` : ""}
             ${gm && !libre ? `<label class="ecos-sd-dm"><input type="checkbox" name="sinFiltros" ${this.f.sinFiltros ? "checked" : ""}> Sin filtros (DM)</label>` : ""}</div>
           <p class="ecos-sd-cuenta">${cuenta}</p></header>
-        <div class="ecos-sd-cuerpo"><div class="ecos-sd-resultados"><ol class="ecos-sd-lista">${visibles.map(fila).join("") || `<li class="ecos-sd-vacio">No hay ${this.hueco?.cat === "herencia" ? "linajes" : "dotes"} para este hueco con estos filtros.</li>`}</ol>${filas.length > limite ? `<button type="button" class="ecos-sd-mas" data-sd="mas">Mostrar ${Math.min(120, filas.length - limite)} más</button>` : ""}</div>
+        <div class="ecos-sd-cuerpo"><div class="ecos-sd-resultados"><ol class="ecos-sd-lista">${visibles.map(fila).join("") || `<li class="ecos-sd-vacio">No hay ${this.hueco?.cat === "herencia" ? "linajes" : "dotes"} para este hueco con estos filtros.</li>`}</ol>${filas.length > limite ? `<button type="button" class="ecos-sd-mas" data-sd="mas" aria-label="Mostrar siguientes 120 resultados">Mostrar ${Math.min(120, filas.length - limite)} más</button>` : ""}</div>
           <aside class="ecos-sd-detalle"><p class="ecos-sd-vacio">Toca ${this.hueco?.cat === "herencia" ? "un linaje" : "una dote"} para leerla entera.</p></aside></div></div>`;
     }
     _replaceHTML(html, contenido) {
