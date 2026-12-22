@@ -24,8 +24,8 @@ export const HUECOS_DOTE = Object.freeze([
   { nivel: 18, cat: "all" }, { nivel: 20, cat: "all" }
 ]);
 export const NOMBRE_CAT = { all: "Mega-don", oficio: "Oficios", fuera: "Fuera de combate", combate: "Dentro de combate", class: "De clase/combate", ancestry: "De especie/linaje", skill: "De habilidad", general: "General", herencia: "Linaje" };
-/** Cada hueco ordinario admite una sola elección entre las tres clasificaciones nuevas. */
-export const CATS_HUECO = { all: ["oficio", "fuera", "combate"], class: ["class"], ancestry: ["ancestry"], skill: ["skill"], general: ["general"] };
+/** Compatibilidad histórica: las dotes antiguas mantienen sus categorías; los huecos nuevos cargan un catálogo exclusivo de mega-dones. */
+export const CATS_HUECO = { all: ["class", "ancestry", "skill", "general"], class: ["class"], ancestry: ["ancestry"], skill: ["skill"], general: ["general"] };
 export const CLASE_ES = { barbarian: "Bárbaro", bard: "Bardo", paladin: "Paladín", cleric: "Clérigo", druid: "Druida", fighter: "Guerrero", monk: "Monje",
   ranger: "Explorador", rogue: "Pícaro", sorcerer: "Hechicero", wizard: "Mago", warlock: "Brujo", artificer: "Artífice" };
 const NOMBRE_PERICIA = { acr: "Acrobacias", arc: "Arcanos", ath: "Atletismo", dec: "Engaño", per: "Persuasión", itm: "Intimidación", med: "Medicina",
