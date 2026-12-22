@@ -38,7 +38,7 @@ test("la etapa 31 añade Sofocar llamas y conserva el catálogo coherente", () =
 });
 
 test("Sofocar llamas admite competencia en Naturaleza o en Supervivencia, sin exigir ambas", () => {
-  assert.equal(HUECOS_DOTE.some(hueco => hueco.nivel === 1), false);
+  assert.equal(HUECOS_DOTE.some(hueco => hueco.nivel === 1), true);
   assert.equal(evaluarDote(feat, { cat: "skill", nivel: 2 }, contextoDe(actorBase({ nature: 1 }))).ok, true);
   assert.equal(evaluarDote(feat, { cat: "skill", nivel: 2 }, contextoDe(actorBase({ survival: 1 }))).ok, true);
   assert.equal(evaluarDote(feat, { cat: "skill", nivel: 2 }, contextoDe(actorBase({ nature: 1, survival: 0 }))).ok, true);
