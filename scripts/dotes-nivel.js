@@ -810,7 +810,7 @@ function claseSelector() {
   Selector = class SelectorDotes extends foundry.applications.api.ApplicationV2 {
     static DEFAULT_OPTIONS = { classes: ["ecos-selector-dotes"], window: { icon: "fa-solid fa-medal", resizable: true }, position: { width: 880, height: 680 } };
     constructor(actor, hueco, datos) {
-      super({ id: `ecos-dotes-${actor.id}-${hueco?.clave ?? "libre"}`, window: { title: hueco ? `Elegir ${hueco.cat === "herencia" ? "linaje" : "dote"} · ${actor.name}` : `Sumar feats originales D&D · ${actor.name}` } });
+      super({ id: `ecos-dotes-${actor.id}-${hueco?.clave ?? "libre"}`, window: { title: hueco ? `Elegir ${hueco.cat === "herencia" ? "linaje" : "mega-don"} · ${actor.name}` : `Sumar dotes históricas · ${actor.name}` } });
       this.actor = actor; this.hueco = hueco; this.datos = datos;
       this._buscarTimer = null;
       this.f = { texto: "", todas: false, sinFiltros: false, revisarPF2e: false, cat: "", familia: "", limite: 120, nivel: hueco ? "" : String(contextoDe(actor).nivel) };
@@ -977,7 +977,7 @@ export async function abrirSelector(actor, hueco = null) {
     return null;
   }
   if (!indice) { ui.notifications.warn(SIN_DATOS); return null; }
-  const datos = { tipo, indice, conocidas: await conocidasPF2e() };
+  const datos = { tipo, indice, conocidas: hueco && hueco.cat !== "herencia" ? new Map() : await conocidasPF2e() };
   const C = claseSelector();
   const ya = foundry.applications.instances?.get?.(`ecos-dotes-${actor.id}-${hueco?.clave ?? "libre"}`);
   if (ya) { ya.datos = datos; return ya.render({ force: true }); }
@@ -995,7 +995,7 @@ export async function tomarDote(actor, hueco, entrada, { tipo = "dotes" } = {}) 
   if (!doc) { ui.notifications.warn(origen === "ecos" ? "No encontré ese feat en el catálogo integrado." : "No encontré la dote en su compendio de origen."); return null; }
   // La asignación se vuelve a validar al guardar: no dependemos solo del filtro visual del selector.
   if (hueco && !game.user.isGM) {
-    const conocidas = await conocidasPF2e();
+    const conocidas = entrada?.f?.megaDon ? new Map() : await conocidasPF2e();
     const ctx = contextoDe(actor, { conocidas, raras: leer("dotesRaras", false) });
     const meta = entrada?.f ?? (doc.flags?.[MOD]?.pf2e ?? {});
     const ev = hueco.cat === "herencia" ? evaluarHerencia(meta, ctx) : evaluarDote(meta, hueco, ctx);
@@ -1148,38 +1148,39 @@ async function avisarNivel(actor, antes, ahora) {
   const duenos = game.users.filter(u => u.isGM || actor.testUserPermission?.(u, "OWNER")).map(u => u.id);
   await ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), whisper: duenos,
     content: `<section class="ecos-dote-chat"><h3><i class="fa-solid fa-medal"></i> ${esc(actor.name)} · nivel ${ahora}</h3>
-      <p>Hueco${nuevos.length === 1 ? "" : "s"} de dote menor: ${nuevos.map(h => `<b>${NOMBRE_CAT[h.cat]}</b> (nivel ${h.nivel})`).join(", ")}.</p>
-      <button type="button" data-ecos-dotes-abrir="${esc(actor.uuid)}"><i class="fa-solid fa-medal"></i> Elegir en la pestaña Dotes</button></section>` });
+      <p>Nuevo hueco de mega-don: ${nuevos.map(h => `<b>${NOMBRE_CAT[h.cat]}</b> (nivel ${h.nivel})`).join(", ")}. Elige un único Oficio, don Fuera de combate o especialidad Dentro de combate.</p>
+      <button type="button" data-ecos-dotes-abrir="${esc(actor.uuid)}"><i class="fa-solid fa-medal"></i> Elegir en la pestaña Mega-dones</button></section>` });
 }
 
 /** Guía para los jugadores (página de las reglas de la casa). Pura. */
 export function guiaDotesHTML() {
-  const fila = h => `<tr><td>${h.nivel}</td><td>Elección universal</td></tr>`;
-  return `<section class="mcp-journal"><h1>Dotes: progresión y elecciones</h1>
-<p><em>Las elecciones de dote de Ecos son una regla opcional de campaña. El objetivo es que cada personaje construya una combinación propia de talentos sin quedar encerrado en una categoría.</em></p>
-<h2>Cuándo recibes una elección</h2>
+  const fila = h => `<tr><td>${h.nivel}</td><td>Un mega-don: elige una de las tres clasificaciones</td></tr>`;
+  return `<section class="mcp-journal"><h1>Mega-dones: forja tu identidad</h1>
+<p><em>Un mega-don debe distinguir a tu personaje. Cada elección representa una especialidad importante, no un pequeño bono intercambiable.</em></p>
+<h2>Las tres clasificaciones</h2>
+<ul>
+<li><b>Oficios:</b> tu profesión, herramientas, producción, especialidad y legado. Incluye oficios tradicionales, derivados e inventados.</li>
+<li><b>Fuera de combate:</b> exploración, investigación, conocimiento, viaje, supervivencia, diplomacia, comunicación e intriga.</li>
+<li><b>Dentro de combate:</b> técnicas marciales, defensa, apoyo, control, movilidad y especialidades inspiradas en las trece clases de D&amp;D.</li>
+</ul>
+<p>En cada hueco eliges <b>solo una</b> clasificación y un único mega-don. No puedes dividir una elección entre dos caminos. Los mega-dones solitarios no exigen invertir en una cadena; los encadenados requieren poseer el eslabón anterior.</p>
+<h2>Niveles de elección</h2>
 <table><thead><tr><th>Nivel</th><th>Elección</th></tr></thead><tbody>${HUECOS_DOTE.map(fila).join("")}</tbody></table>
-<p>Cada hito permite elegir una opción de cualquier familia disponible. La categoría (Origen, General, Estilo de combate, Don épico, clase, especie/linaje o habilidad) es un filtro de búsqueda, no una restricción del hueco.</p>
-<h2>De dónde salen las dotes</h2>
-<ul><li><b>D&amp;D 5e nativo:</b> se leen directamente los compendios de dotes que tenga instalados el mundo. Se conservan las reglas 2014 y 2024 como versiones distintas cuando sus efectos no coinciden.</li>
-<li><b>Dotes originales de Ecos:</b> talentos propios diseñados para D&amp;D5e.</li>
-<li><b>Conversiones de PF2e:</b> solo se ofrecen cuando su compatibilidad y revisión individual constan como aprobadas. Una dote automática o parcialmente automatizada no se considera equilibrada por ese solo hecho.</li></ul>
-<h2>Cómo se nivelan</h2>
-<ul><li>Una dote no se ofrece antes de su nivel mínimo. Las dotes generales de D&amp;D 2024 respetan su requisito de nivel 4; los dones épicos, nivel 19; las dotes de Origen, nivel 1.</li>
-<li>Los requisitos de clase y especie siguen aplicándose cuando la dote los declara. También se revisan características, competencias, pericias y dotes previas.</li>
-<li>Los prerrequisitos que el sistema no puede comprobar quedan señalados para confirmación del DM; no se ignoran en silencio.</li>
-<li>Las opciones poco comunes y raras siguen bajo control del DM. Las dotes repetibles solo se pueden volver a elegir cuando su regla lo permite. «Pericia» duplica el bonificador por competencia en D&amp;D.</li></ul>
-<h2>Paso a paso</h2><ol><li>Abre tu hoja: pestaña <b>Dotes</b>.</li><li>Toca el hito disponible, filtra por familia o busca por nombre, y lee la ficha completa.</li><li>El botón de elección queda habilitado cuando cumples todos los requisitos automáticos.</li><li>La elección se registra en la hoja y en el chat; puedes deshacerla o retirarla desde la ficha.</li></ol>
-<p>El hueco independiente de <b>Linaje</b> de nivel 1 se conserva para las opciones expresamente habilitadas.</p>
-<p>Las opciones con requisitos que el selector no pueda comprobar muestran <b>Lo confirma el DM</b> y no se pueden tomar directamente por un jugador.</p>
-<p>Para revertir una elección, usa <b>Deshacer</b> en el chat o retira la dote desde su hueco.</p>
-<p><em>Una selección con requisitos complejos o pendientes necesita confirmación del DM.</em></p></section>`;
+<p>El nivel del mega-don es su nivel mínimo. Un hueco de nivel superior puede elegir un mega-don de nivel inferior si cumple sus requisitos. El hueco independiente de Linaje de nivel 1 se mantiene separado.</p>
+<h2>Tu oficio puede ser único</h2>
+<p>Herrería, cocina, medicina, navegación, carpintería y joyería son válidos. También lo son las profesiones derivadas o inventadas: ingeniería de asedio, botánica arcana, restauración de reliquias, mecánica de guerra, construcción de autómatas o arquitectura de umbrales.</p>
+<p><b>Un oficio inventado no es menos útil por no aparecer en una lista oficial.</b> Acuerda con el DM su trabajo concreto, herramientas, materiales, tiempo, coste, riesgos y límites. Un oficio puede crear utilidad y oportunidades, pero no recursos infinitos ni objetos mágicos gratuitos.</p>
+<h2>Combate y clases</h2>
+<p>Algunas opciones de combate requieren niveles en una clase concreta, no solo nivel total. Las trece clases tienen una especialidad propia; las opciones universales no exigen pertenecer a una clase. Se aplican los usos, acciones, reacciones y descansos que indique cada ficha.</p>
+<h2>Fusión de fuentes y compatibilidad</h2>
+<p>El catálogo reúne ideas de las dotes originales de Ecos, conceptos de D&amp;D y miles de opciones auditadas de Pathfinder 2e. No traslada literalmente sus reglas: las adapta al lenguaje, economía de acciones y límites de D&amp;D 5e.</p>
+<p>Las elecciones antiguas de fichas guardadas no se borran. Las dotes históricas siguen disponibles para el DM y para compatibilidad; los nuevos huecos ofrecen mega-dones. Las capacidades anteriores que tienen un alias compatible conservan su integración. Otras reglas se resuelven leyendo la ficha del mega-don.</p>
+<p><em>La progresión de mega-dones es una regla opcional propia de Ecos de la Frontera, no una progresión básica de D&amp;D.</em></p></section>`;
 }
-
 if (globalThis.Hooks) {
   Hooks.once("init", () => {
     const rehacer = () => { for (const a of foundry.applications.instances?.values?.() ?? []) if (a.document instanceof Actor && a.rendered) a.render(); };
-    game.settings.register(MOD, "dotesPorNivel", { name: "Dotes menores por nivel (regla opcional de Ecos)", hint: "Pestaña «Dotes» en las hojas de PJ con huecos adicionales de feats en determinados niveles. Es una regla de progresión de campaña, no una regla básica de D&D. Apágalo para quitar la pestaña (los feats ya tomados se quedan en la hoja).",
+    game.settings.register(MOD, "dotesPorNivel", { name: "Mega-dones por nivel (regla opcional de Ecos)", hint: "Pestaña «Mega-dones» en las hojas de PJ. Cada hueco permite elegir un único Oficio, don Fuera de combate o especialidad Dentro de combate. Apágalo para quitar la pestaña (las elecciones ya guardadas permanecen en la hoja).",
       scope: "world", config: true, type: Boolean, default: true, onChange: rehacer });
     game.settings.register(MOD, "dotesRaras", { name: "Dotes poco comunes y raras sin pedirlas", hint: "Si está apagado, los jugadores ven las dotes poco comunes y raras pero no las pueden tomar solos: el DM las asigna.",
       scope: "world", config: true, type: Boolean, default: false });
@@ -1189,7 +1190,7 @@ if (globalThis.Hooks) {
     const C = globalThis.dnd5e?.applications?.actor?.CharacterActorSheet;
     if (!C?.TABS || !C.PARTS || C.TABS.some(t => t.tab === PESTANA)) return;
     const i = C.TABS.findIndex(t => t.tab === "features");
-    C.TABS.splice(i >= 0 ? i + 1 : C.TABS.length, 0, { tab: PESTANA, label: "Dotes", icon: "fa-solid fa-medal", condition: () => activo() });
+    C.TABS.splice(i >= 0 ? i + 1 : C.TABS.length, 0, { tab: PESTANA, label: "Mega-dones", icon: "fa-solid fa-medal", condition: () => activo() });
     C.PARTS[PESTANA] = { container: { classes: ["tab-body"], id: "tabs" }, template: `modules/${MOD}/templates/dotes-pestana.hbs`, scrollable: [""] };
   });
   Hooks.on("renderActorSheetV2", decorar);
