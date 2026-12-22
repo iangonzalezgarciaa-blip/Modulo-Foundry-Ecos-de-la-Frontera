@@ -36,7 +36,7 @@ test("Lengua de señas se ofrece desde el hito 2 y exige Perspicacia e idioma re
   assert.ok(senas);
   const contexto = contextoDe(actorBase());
   assert.equal(evaluarDote(senas, { cat: "skill", nivel: 2 }, contexto).ok, true);
-  assert.equal(HUECOS_DOTE.some(hueco => hueco.nivel === 1), false, "el primer hueco adicional de Ecos es el nivel 2");
+  assert.equal(HUECOS_DOTE.some(hueco => hueco.nivel === 1), true, "el primer hueco normal permite un mega-don de nivel 1");
   assert.equal(evaluarDote(senas, { cat: "general", nivel: 2 }, contexto).fuera, true);
 
   assert.equal(evaluarDote(senas, { cat: "skill", nivel: 2 }, contextoDe(actorBase({ insight: 0 }))).ok, false);
