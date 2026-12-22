@@ -1166,7 +1166,7 @@ export function guiaDotesHTML() {
 <p>En cada hueco eliges <b>solo una</b> clasificación y un único mega-don. No puedes dividir una elección entre dos caminos. Los mega-dones solitarios no exigen invertir en una cadena; los encadenados requieren poseer el eslabón anterior.</p>
 <h2>Niveles de elección</h2>
 <table><thead><tr><th>Nivel</th><th>Elección</th></tr></thead><tbody>${HUECOS_DOTE.map(fila).join("")}</tbody></table>
-<p>El nivel del mega-don es su nivel mínimo. Un hueco de nivel superior puede elegir un mega-don de nivel inferior si cumple sus requisitos. El hueco independiente de Linaje de nivel 1 se mantiene separado. Las dotes históricas conservan sus registros y siguen disponibles para el DM.</p>
+<p>El nivel del mega-don es su nivel mínimo. Un hueco de nivel superior puede elegir un mega-don de nivel inferior si cumple sus requisitos. El hueco independiente de Linaje de nivel 1 se mantiene separado. Dotes históricas anteriores conservan sus registros y siguen disponibles para el DM.</p>
 <p>Se respetan los requisitos de clase, especie, anatomía, característica, competencia y Pericia, además de los prerrequisitos de cada camino. Cuando una condición no pueda comprobarse en la ficha aparecerá como <b>Lo confirma el DM</b>; no significa que el requisito desaparezca. El jugador puede usar <b>Quitar</b> o <b>Deshacer</b> para liberar una elección y corregirla con el DM.</p>
 <h2>Tu oficio puede ser único</h2>
 <p>Herrería, cocina, medicina, navegación, carpintería y joyería son válidos. También lo son las profesiones derivadas o inventadas: ingeniería de asedio, botánica arcana, restauración de reliquias, mecánica de guerra, construcción de autómatas o arquitectura de umbrales.</p>
