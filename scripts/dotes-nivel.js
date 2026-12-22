@@ -684,9 +684,24 @@ async function indiceMegaDones() {
       d.clase?.length ? `<p><strong>Especialidad de clase:</strong> ${esc(d.clase.map(id => CLASE_ES[id] ?? id).join(" o "))}.</p>` : "",
       `<p><em>${d.tipo === "encadenada" ? "Camino encadenado: ocupa un hueco y exige haber elegido el eslabón anterior." : "Mega-don solitario: puedes elegirlo sin invertir elecciones anteriores."}</em></p>`
     ].filter(Boolean).join("");
+    const efectos = d.id === "coloso-polimata" ? [{
+      _id: "colosoPalanca001",
+      name: "Palanca poderosa",
+      img: "icons/svg/up.svg",
+      origin: null,
+      disabled: false,
+      transfer: true,
+      changes: [{
+        key: "system.attributes.encumbrance.multipliers.overall",
+        mode: 1,
+        value: "2",
+        priority: 20
+      }]
+    }] : [];
     const item = {
       _id: uid(d.id), name: d.nombre, type: "feat",
       img: d.categoria === "oficio" ? "icons/svg/item-bag.svg" : d.categoria === "fuera" ? "icons/svg/book.svg" : "icons/svg/sword.svg",
+      effects: efectos,
       system: {
         description: { value: `<h3>${esc(d.nombre)}</h3>${detalle}` },
         requirements: requisitos,
