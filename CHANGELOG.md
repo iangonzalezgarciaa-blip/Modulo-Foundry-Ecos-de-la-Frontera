@@ -1,3 +1,6 @@
+## 3.92.123 — 2026-12-22
+
+- Actualización automática de Ecos desde main (d7ba1b1): feat: usar mega-dones en la progresion de personajes. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.122 — 2026-12-22
 
 - Actualización automática de Ecos desde main (1da2a3a): feat: añadir catálogo fundido de mega-dones. Consulta los commits incluidos para el detalle de los cambios.
