@@ -1,3 +1,6 @@
+## 3.92.125 — 2026-12-22
+
+- Actualización automática de Ecos desde main (b3d3712): fix(dotes): respaldar y restaurar elecciones heredadas. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.124 — 2026-12-22
 
 - Reserva de mega-dones original D&D 5e con tres caminos temáticos: Oficios, Fuera de combate y Dentro de combate.
