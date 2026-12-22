@@ -12,9 +12,9 @@ const artisanTools = ["alchemist", "brewer", "calligrapher", "carpenter", "carto
 const classes = ["barbarian", "bard", "cleric", "druid", "fighter", "monk", "paladin", "ranger", "rogue", "sorcerer", "warlock", "wizard", "artificer"];
 
 assert.equal(catalog.schemaVersion, 1);
-assert.equal(catalog.totalSolitarios, 152);
-assert.equal(catalog.totalEncadenados, 62);
-assert.equal(catalog.megaDones.length, 214);
+assert.equal(catalog.totalSolitarios, 182);
+assert.equal(catalog.totalEncadenados, 82);
+assert.equal(catalog.megaDones.length, 264);
 assert.deepEqual(catalog.nivelesDeExpansion, expansionLevels);
 assert.doesNotMatch(JSON.stringify(catalog), /PF2e|Pathfinder|Paizo/i, "El catálogo jugable no debe publicar referencias de otros juegos.");
 assert.match(catalog.criterioDnd5e ?? "", /D&D 5e/);
@@ -58,19 +58,19 @@ for (const d of catalog.megaDones) {
 
 for (let level = 1; level <= 20; level++) {
   const base = level === 1 ? 8 : slots.includes(level) ? 9 : 6;
-  assert.equal(countByLevel.get(level), base + (expansionLevels.includes(level) ? 5 : 0),
+  assert.equal(countByLevel.get(level), base + (expansionLevels.includes(level) ? 10 : 0),
     `Nivel ${level}: cinco opciones adicionales en los hitos alternos`);
   const solitarias = catalog.megaDones.filter(d => d.nivel === level && d.tipo === "solitaria");
   for (const category of categories) {
     const baseSolitarias = level === 1 && category === "combate" ? 4 : 2;
-    assert.equal(solitarias.filter(d => d.categoria === category).length, baseSolitarias + (expansionLevels.includes(level) ? 1 : 0),
+    assert.equal(solitarias.filter(d => d.categoria === category).length, baseSolitarias + (expansionLevels.includes(level) ? 2 : 0),
       `Nivel ${level}: una opción solitaria adicional de ${category}`);
   }
 }
 
 for (const category of categories) {
-  assert.equal(countByCategory[category].solitaria, category === "combate" ? 52 : 50);
-  assert.equal(countByCategory[category].encadenada, category === "fuera" ? 14 : 24);
+  assert.equal(countByCategory[category].solitaria, category === "combate" ? 62 : 60);
+  assert.equal(countByCategory[category].encadenada, category === "oficio" ? 34 : 24);
 }
 
 assert.deepEqual([...classCoverage].sort(), [...classes].sort(),
@@ -80,7 +80,9 @@ for (const category of categories) {
   const chain = catalog.megaDones
     .filter(d => d.categoria === category && d.tipo === "encadenada"
       && !d.id.startsWith("cadena-taller-campana-")
-      && !d.id.startsWith("cadena-mando-frontera-"))
+      && !d.id.startsWith("cadena-mando-frontera-")
+      && !d.id.startsWith("cadena-cofradia-viva-")
+      && !d.id.startsWith("cadena-red-de-rastros-"))
     .sort((a, b) => a.nivel - b.nivel);
   assert.deepEqual(chain.map(d => d.nivel), slots);
   let previous = catalog.megaDones.find(d => d.id === ({oficio:"oficio-maestro-iniciado",fuera:"cronista-de-campo",combate:"guarda-de-la-frontera"}[category]));
@@ -90,7 +92,7 @@ for (const category of categories) {
   }
 }
 
-for (const [prefix, category] of [["cadena-taller-campana", "oficio"], ["cadena-mando-frontera", "combate"]]) {
+for (const [prefix, category] of [["cadena-taller-campana", "oficio"], ["cadena-mando-frontera", "combate"], ["cadena-cofradia-viva", "oficio"], ["cadena-red-de-rastros", "fuera"]]) {
   const chain = catalog.megaDones.filter(d => d.id.startsWith(prefix + "-")).sort((a, b) => a.nivel - b.nivel);
   assert.deepEqual(chain.map(d => d.nivel), expansionLevels, prefix + ": debe avanzar cada dos niveles impares");
   assert.deepEqual(chain[0].prerrequisitosDotes, [], prefix + ": la raíz se elige en nivel 1");
@@ -119,10 +121,12 @@ for (const d of catalog.megaDones.filter(d => d.categoria === "oficio")) {
     assert.ok(toolsForFeat.length > 0, d.id + ": debe conceder dominio de una herramienta");
     assert.ok(toolsForFeat.every(tool => artisanTools.includes(tool)), d.id + ": herramienta desconocida");
   }
-  assert.ok(d.descripcion.includes("Foundry aplica") || d.descripcion.includes("Foundry concede"), d.id + ": dominio reflejado en la ficha");
+  assert.ok(typeof d.tecnicaOficio === "string" && d.tecnicaOficio.length >= 45, d.id + ": técnica profesional concreta");
 }
 
 assert.equal(catalog.reglaOficios.includes("herramienta"), true);
+assert.equal(catalog.reglaOficios.includes("1d6"), true);
+assert.equal(catalog.reglaOficios.includes("Descanso Corto"), true);
 assert.equal(catalog.reglaOficios.includes("inventado"), true);
 const claudia = byId.get("coloso-polimata");
 const odonata = byId.get("guardiana-del-brezal");

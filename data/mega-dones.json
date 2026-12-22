@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "titulo": "Mega-dones de Ecos de la Frontera",
-  "version": 4,
+  "version": 5,
   "politica": "Cada hueco concede exactamente un mega-don. El jugador elige una sola clasificación: oficio, fuera de combate o dentro de combate. Los caminos encadenados exigen haber elegido el eslabón anterior en un hueco previo; los mega-dones solitarios no requieren inversión previa.",
   "nivelesDeEleccion": [
     1,
@@ -25,7 +25,7 @@
     "fuera": "Exploración, investigación, conocimiento, viaje, intriga, comunicación, diplomacia y vida social.",
     "combate": "Capacidad marcial, táctica, defensa, apoyo y especialización inspirada en las clases de D&D."
   },
-  "reglaOficios": "Cada mega-don de Oficio concede competencia o Pericia con su herramienta mediante un efecto activo del Item. La raíz de Aprendiz permite elegir una herramienta de artesano y registra la selección en la ficha. Cada oficio incorpora una técnica concreta con límites de descanso, tiempo, materiales y objetivos. La Técnica diestra permite añadir 1d4 a una prueba con la herramienta una vez por Descanso Largo. Las obras, consumibles y estructuras no crean magia ni recursos gratuitos. Los oficios inventados también son válidos cuando se acuerdan sus herramientas, costes y límites.",
+  "reglaOficios": "Cada mega-don de Oficio concede competencia o Pericia con su herramienta mediante un efecto activo del Item. Aprendiz de las Mil Manos permite elegir una herramienta y Foundry registra esa competencia en la ficha. Todos los Oficios incluyen una Técnica exclusiva con acción, duración, objetivo y coste o límite definido. Además, una vez por Descanso Corto, al hacer una prueba con una herramienta concedida por un Oficio, puedes añadir un dado profesional: 1d6; aumenta a 1d8 al nivel total 9 y a 1d10 al nivel total 17. Solo puedes añadir un dado profesional a cada prueba, aunque tengas varios mega-dones de Oficio. Las técnicas no crean magia, objetos gratuitos ni recursos infinitos; sus materiales, salarios, riesgos y plazos siguen siendo reales.",
   "clasesAnalizadas": {
     "barbarian": "Bárbaro",
     "bard": "Bardo",
@@ -41,8 +41,8 @@
     "wizard": "Mago",
     "artificer": "Artífice"
   },
-  "totalSolitarios": 152,
-  "totalEncadenados": 62,
+  "totalSolitarios": 182,
+  "totalEncadenados": 82,
   "megaDones": [
     {
       "id": "oficio-maestro-iniciado",
@@ -51,7 +51,7 @@
       "categoria": "oficio",
       "familia": "Oficio universal",
       "tipo": "solitaria",
-      "descripcion": "Elige un oficio concreto y una especialidad: herrería, cocina, medicina, navegación, ingeniería, tintorería o cualquier labor tradicional, derivada o inventada que tenga sentido en el mundo. Obtienes formación práctica y puedes producir trabajos sencillos de calidad fiable con herramientas apropiadas. **Especialidad funcional:** al elegir este mega-don seleccionas una herramienta de artesano y Foundry aplica competencia en tu ficha. Una vez por Descanso Largo puedes añadir 1d4 a una prueba con ella después de tirar y antes del resultado. Durante un Descanso Corto, con materiales apropiados, reparas un objeto sencillo o fabricas un componente de hasta 10 po.",
+      "descripcion": "Elige un oficio concreto y una especialidad tradicional, derivada o inventada que tenga sentido en el mundo. Foundry te permite escoger una herramienta de artesano y aplica su competencia en tu ficha. Puedes producir trabajos sencillos de calidad fiable y reconocer materiales, técnicas y defectos propios de tu especialidad.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [
@@ -76,7 +76,8 @@
         "tinker",
         "weaver",
         "woodcarver"
-      ]
+      ],
+      "tecnicaOficio": "Una vez por Descanso Largo, durante 10 minutos y aportando materiales por al menos una cuarta parte del valor, produces un componente mundano de hasta 10 po o reparas una pieza pequeña. Puedes elegir la herramienta de artesano al tomar este mega-don."
     },
     {
       "id": "cocinero-de-marcha",
@@ -85,7 +86,7 @@
       "categoria": "oficio",
       "familia": "Gastronomía de campaña",
       "tipo": "solitaria",
-      "descripcion": "Preparas raciones nutritivas, conservas y bebidas seguras con ingredientes corrientes. Durante un descanso, puedes preparar comida para un grupo y reconocer alimentos estropeados; quienes la consumen reciben una ventaja narrativa razonable frente al hambre y la fatiga del viaje, sin sustituir magia ni descanso. **Dominio profesional:** Foundry aplica competencia con utensilios de cocinero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Preparas raciones nutritivas, conservas y bebidas seguras con ingredientes corrientes. Durante un descanso, puedes preparar comida para un grupo y reconocer alimentos estropeados; quienes la consumen reciben una ventaja narrativa razonable frente al hambre y la fatiga del viaje, sin sustituir magia ni descanso.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -93,7 +94,8 @@
       "herramientas": [
         "cook"
       ],
-      "herramientasPericia": []
+      "herramientasPericia": [],
+      "tecnicaOficio": "Al terminar un Descanso Largo preparas comida para hasta tu bonificador de competencia de criaturas por 1 po cada una. Durante las siguientes 8 horas, cada comensal obtiene PG temporales iguales a tu bonificador de competencia y ventaja en su primera salvación contra agotamiento causado por marcha o clima."
     },
     {
       "id": "cronista-de-campo",
@@ -160,7 +162,7 @@
       "categoria": "oficio",
       "familia": "Metal y reparación",
       "tipo": "solitaria",
-      "descripcion": "Puedes reparar equipo metálico dañado durante un descanso corto si dispones de herramientas y material adecuado. Al inspeccionar un arma o armadura, detectas defectos, reparaciones ocultas y señales de fabricación; puedes fabricar piezas sencillas, no objetos valiosos gratis. **Dominio profesional:** Foundry aplica competencia con herramientas de herrero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Puedes reparar equipo metálico dañado durante un descanso corto si dispones de herramientas y material adecuado. Al inspeccionar un arma o armadura, detectas defectos, reparaciones ocultas y señales de fabricación; puedes fabricar piezas sencillas, no objetos valiosos gratis.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [
@@ -172,7 +174,8 @@
       "herramientas": [
         "smith"
       ],
-      "herramientasPericia": []
+      "herramientasPericia": [],
+      "tecnicaOficio": "Tras 10 minutos de trabajo y 2 po en materiales, ajustas un arma o escudo no mágico. Antes de tu próximo Descanso Largo, su portador puede añadir tu bonificador de competencia a una tirada de daño o a una prueba para resistir que lo desarmen; el beneficio se consume al usarlo."
     },
     {
       "id": "cordelero-de-rutas",
@@ -181,7 +184,7 @@
       "categoria": "oficio",
       "familia": "Cuerdas y aparejos",
       "tipo": "solitaria",
-      "descripcion": "Fabricas redes, arneses, poleas y amarres seguros. Preparar un sistema de cuerdas reduce el tiempo de una maniobra de carga o ascenso; tus nudos resisten el uso ordinario y puedes detectar cuándo una cuerda fue manipulada. **Dominio profesional:** Foundry aplica competencia con herramientas de tejedor. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Fabricas redes, arneses, poleas y amarres seguros. Preparar un sistema de cuerdas reduce el tiempo de una maniobra de carga o ascenso; tus nudos resisten el uso ordinario y puedes detectar cuándo una cuerda fue manipulada.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -189,7 +192,8 @@
       "herramientas": [
         "weaver"
       ],
-      "herramientasPericia": []
+      "herramientasPericia": [],
+      "tecnicaOficio": "Preparas una línea de seguridad de hasta 30 pies. Una vez antes del próximo Descanso Largo, puedes usar tu Reacción para reducir en 1d6 + tu bonificador de competencia el daño por caída de una criatura conectada a la línea y a 15 pies de ti."
     },
     {
       "id": "vigia-de-la-ruta",
@@ -254,7 +258,7 @@
       "categoria": "oficio",
       "familia": "Cartografía",
       "tipo": "solitaria",
-      "descripcion": "Puedes levantar mapas funcionales de una zona recorrida, marcar desniveles, rutas de agua y puntos de observación. Quien estudie tu mapa obtiene ventaja en el primer intento razonable de orientarse en esa zona; los mapas no revelan lugares que nunca has visto. **Dominio profesional:** Foundry aplica competencia con herramientas de cartógrafo. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Puedes levantar mapas funcionales de una zona recorrida, marcar desniveles, rutas de agua y puntos de observación. Quien estudie tu mapa obtiene ventaja en el primer intento razonable de orientarse en esa zona; los mapas no revelan lugares que nunca has visto.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [
@@ -264,7 +268,8 @@
       "herramientas": [
         "cartographer"
       ],
-      "herramientasPericia": []
+      "herramientasPericia": [],
+      "tecnicaOficio": "Tras 10 minutos cartografiando una zona que hayas recorrido, tú y hasta tu bonificador de competencia de compañeros obtenéis +1d4 a la primera prueba grupal de Supervivencia para orientaros allí. Durante 8 horas, viajar por la ruta marcada aumenta un 20% la distancia recorrida sin acelerar el ritmo de marcha."
     },
     {
       "id": "escriba-de-sellos",
@@ -273,7 +278,7 @@
       "categoria": "oficio",
       "familia": "Escritura y autenticación",
       "tipo": "solitaria",
-      "descripcion": "Copias documentos con precisión, preparas sellos y detectas inconsistencias de formato, tinta o firma. Puedes crear códigos administrativos y reconocer falsificaciones ordinarias; no reproduces firmas mágicas ni superas una inspección sobrenatural. **Dominio profesional:** Foundry aplica competencia con suministros de calígrafo. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Copias documentos con precisión, preparas sellos y detectas inconsistencias de formato, tinta o firma. Puedes crear códigos administrativos y reconocer falsificaciones ordinarias; no reproduces firmas mágicas ni superas una inspección sobrenatural.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -281,7 +286,8 @@
       "herramientas": [
         "calligrapher"
       ],
-      "herramientasPericia": []
+      "herramientasPericia": [],
+      "tecnicaOficio": "En 10 minutos preparas un documento, salvoconducto o sello mundano coherente con una autoridad que conozcas. Una vez por Descanso Largo obtienes ventaja en una prueba de Investigación, Engaño o Persuasión relacionada con ese documento; no supera verificaciones mágicas ni crea autoridad inexistente."
     },
     {
       "id": "detective-de-detalles",
@@ -347,7 +353,7 @@
       "categoria": "oficio",
       "familia": "Carpintería y construcción",
       "tipo": "solitaria",
-      "descripcion": "Diseñas puertas, puentes pequeños, cobertizos, empalizadas y soportes seguros. Con herramientas y materiales, una jornada de trabajo crea una estructura útil de escala modesta; puedes evaluar la estabilidad de una construcción y señalar su punto débil. **Dominio profesional:** Foundry aplica competencia con herramientas de carpintero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Diseñas puertas, puentes pequeños, cobertizos, empalizadas y soportes seguros. Con herramientas y materiales, una jornada de trabajo crea una estructura útil de escala modesta; puedes evaluar la estabilidad de una construcción y señalar su punto débil.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -355,7 +361,8 @@
       "herramientas": [
         "carpenter"
       ],
-      "herramientasPericia": []
+      "herramientasPericia": [],
+      "tecnicaOficio": "Con una hora, herramientas y 10 po levantas una barricada de 10 pies. Proporciona media cobertura (+2 a CA y salvaciones de Destreza), tiene CA 15 y 20 PG por cada tramo de 5 pies; desmontarla requiere 10 minutos."
     },
     {
       "id": "cervecero-de-viaje",
@@ -364,7 +371,7 @@
       "categoria": "oficio",
       "familia": "Bebidas y conservación",
       "tipo": "solitaria",
-      "descripcion": "Elaboras cerveza, vinagre, levaduras, conservas y fermentos medicinales sencillos. Reconoces contaminación, adulteración y procesos defectuosos, y puedes preservar alimentos para un viaje; los preparados no conceden curación ni efectos mágicos. **Dominio profesional:** Foundry aplica competencia con suministros de cervecero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Elaboras cerveza, vinagre, levaduras, conservas y fermentos medicinales sencillos. Reconoces contaminación, adulteración y procesos defectuosos, y puedes preservar alimentos para un viaje; los preparados no conceden curación ni efectos mágicos.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -372,7 +379,8 @@
       "herramientas": [
         "brewer"
       ],
-      "herramientasPericia": []
+      "herramientasPericia": [],
+      "tecnicaOficio": "Al terminar un Descanso Largo preparas una bebida segura para hasta tu bonificador de competencia de criaturas. Cada persona que la beba obtiene ventaja en su siguiente salvación contra veneno o enfermedad mundana durante las próximas 8 horas; el lote cuesta 2 po por comensal."
     },
     {
       "id": "explorador-urbano",
@@ -437,7 +445,7 @@
       "categoria": "oficio",
       "familia": "Alquimia mundana",
       "tipo": "solitaria",
-      "descripcion": "Preparas reactivos, ungüentos, disolventes y antisépticos con ingredientes y recipientes adecuados. Durante un descanso largo puedes producir un lote de consumibles mundanos útiles; el DM fija coste y disponibilidad, y no creas pociones mágicas ni explosivos ilimitados. **Dominio profesional:** Foundry aplica competencia con suministros de alquimista. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Preparas reactivos, ungüentos, disolventes y antisépticos con ingredientes y recipientes adecuados. Durante un descanso largo puedes producir un lote de consumibles mundanos útiles; el DM fija coste y disponibilidad, y no creas pociones mágicas ni explosivos ilimitados.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -445,7 +453,8 @@
       "herramientas": [
         "alchemist"
       ],
-      "herramientasPericia": []
+      "herramientasPericia": [],
+      "tecnicaOficio": "Al terminar un Descanso Largo preparas una dosis de antiséptico o reactivo neutralizador por 5 po. Como Acción, una criatura obtiene ventaja en su siguiente salvación contra veneno o enfermedad mundana durante la próxima hora; no elimina condiciones por sí sola."
     },
     {
       "id": "joyero-minucioso",
@@ -454,7 +463,7 @@
       "categoria": "oficio",
       "familia": "Joyería y gemas",
       "tipo": "solitaria",
-      "descripcion": "Identificas gemas, aleaciones, engastes y falsificaciones; puedes reparar joyas y fabricar cierres de precisión. Al estudiar una pieza durante diez minutos, reconoces su valor aproximado y señales de alteración, sin descubrir por sí sola propiedades mágicas. **Dominio profesional:** Foundry aplica competencia con herramientas de joyero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Identificas gemas, aleaciones, engastes y falsificaciones; puedes reparar joyas y fabricar cierres de precisión. Al estudiar una pieza durante diez minutos, reconoces su valor aproximado y señales de alteración, sin descubrir por sí sola propiedades mágicas.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -462,7 +471,8 @@
       "herramientas": [
         "jeweler"
       ],
-      "herramientasPericia": []
+      "herramientasPericia": [],
+      "tecnicaOficio": "Tras estudiar una gema, joya o engaste durante 10 minutos, detectas imitaciones mundanas, sustituciones y daños. Una vez por Descanso Largo añades el doble de tu bonificador de competencia a una prueba de Investigación para tasar, autenticar o negociar por esa pieza."
     },
     {
       "id": "rastreador-del-imposible",
@@ -525,7 +535,7 @@
       "categoria": "oficio",
       "familia": "Armería y mantenimiento",
       "tipo": "solitaria",
-      "descripcion": "Ajustas armas, escudos y armaduras para que resistan jornadas de campaña. Al terminar un descanso largo puedes revisar el equipo de un número de aliados igual a tu bonificador de competencia: el primer fallo ordinario por desgaste de una pieza revisada se evita, a criterio del DM. **Dominio profesional:** Foundry aplica competencia con herramientas de herrero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Ajustas armas, escudos y armaduras para que resistan jornadas de campaña. Al terminar un descanso largo puedes revisar el equipo de un número de aliados igual a tu bonificador de competencia: el primer fallo ordinario por desgaste de una pieza revisada se evita, a criterio del DM.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -533,7 +543,8 @@
       "herramientas": [
         "smith"
       ],
-      "herramientasPericia": []
+      "herramientasPericia": [],
+      "tecnicaOficio": "Al terminar un Descanso Largo ajustas el equipo de hasta tu bonificador de competencia de aliados. La primera vez que cada uno reciba daño contundente, cortante o perforante antes del siguiente Descanso Largo, reduce ese daño en una cantidad igual a tu bonificador de competencia."
     },
     {
       "id": "trampero-ingenioso",
@@ -542,7 +553,7 @@
       "categoria": "oficio",
       "familia": "Mecanismos y captura",
       "tipo": "solitaria",
-      "descripcion": "Construyes alarmas, lazos, trampas de captura y mecanismos de aviso con materiales corrientes. Puedes preparar un dispositivo sencillo en diez minutos; el DM determina su CD y efecto según los materiales, tamaño y tiempo disponibles. **Dominio profesional:** Foundry aplica competencia con herramientas de hojalatero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Construyes alarmas, lazos, trampas de captura y mecanismos de aviso con materiales corrientes. Puedes preparar un dispositivo sencillo en diez minutos; el DM determina su CD y efecto según los materiales, tamaño y tiempo disponibles.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -550,7 +561,8 @@
       "herramientas": [
         "tinker"
       ],
-      "herramientasPericia": []
+      "herramientasPericia": [],
+      "tecnicaOficio": "Con 10 minutos y 5 po preparas una trampa mundana de captura en un espacio de 5 pies. La primera criatura que la active debe superar una salvación de Destreza CD 8 + tu bonificador de competencia + tu modificador de Inteligencia o queda apresada; escapar requiere una Acción y una prueba de Fuerza contra esa CD."
     },
     {
       "id": "observador-de-patrones",
@@ -613,7 +625,7 @@
       "categoria": "oficio",
       "familia": "Navegación y pilotaje",
       "tipo": "solitaria",
-      "descripcion": "Puedes dirigir embarcaciones fluviales y costeras pequeñas, leer corrientes y anticipar cambios de viento. En una jornada de navegación reduces el riesgo de retraso por errores de ruta; también sabes organizar reparaciones urgentes con la tripulación. **Dominio profesional:** Foundry aplica competencia con herramientas de navegante. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Puedes dirigir embarcaciones fluviales y costeras pequeñas, leer corrientes y anticipar cambios de viento. En una jornada de navegación reduces el riesgo de retraso por errores de ruta; también sabes organizar reparaciones urgentes con la tripulación.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -621,7 +633,8 @@
       "herramientas": [
         "cartographer"
       ],
-      "herramientasPericia": []
+      "herramientasPericia": [],
+      "tecnicaOficio": "Al comienzo de una travesía acuática eliges una embarcación y hasta seis tripulantes. Durante 8 horas, la embarcación ignora el primer retraso por corriente o maniobra ordinaria y el piloto añade 1d6 a una prueba de herramientas o característica para evitar un peligro de navegación."
     },
     {
       "id": "peletero-de-bestias",
@@ -630,7 +643,7 @@
       "categoria": "oficio",
       "familia": "Curtido y materiales",
       "tipo": "solitaria",
-      "descripcion": "Tratas pieles, escamas, plumas y fibras de criaturas sin desperdiciar sus partes útiles. Con herramientas y una presa apropiada puedes preparar materiales resistentes; las propiedades especiales requieren permiso del DM y nunca se obtienen automáticamente. **Dominio profesional:** Foundry aplica competencia con herramientas de peletero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Tratas pieles, escamas, plumas y fibras de criaturas sin desperdiciar sus partes útiles. Con herramientas y una presa apropiada puedes preparar materiales resistentes; las propiedades especiales requieren permiso del DM y nunca se obtienen automáticamente.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -638,7 +651,8 @@
       "herramientas": [
         "leatherworker"
       ],
-      "herramientasPericia": []
+      "herramientasPericia": [],
+      "tecnicaOficio": "Con una hora, una piel apropiada y 5 po preparas equipo contra el clima para hasta tu bonificador de competencia de criaturas. Durante 8 horas, cada portador tiene ventaja en su primera prueba o salvación para resistir frío, lluvia o viento extremos no mágicos."
     },
     {
       "id": "falsificador-de-identidades",
@@ -701,7 +715,7 @@
       "categoria": "oficio",
       "familia": "Medicina práctica",
       "tipo": "solitaria",
-      "descripcion": "Tratas heridas complejas, estabilizas pacientes y reconoces infecciones, hemorragias y fracturas. Con instrumental y tiempo, puedes atender a dos pacientes durante un descanso corto; una intervención urgente consume suministros y requiere una prueba de Medicina. **Dominio profesional:** Foundry aplica competencia con kit de herborista. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Tratas heridas complejas, estabilizas pacientes y reconoces infecciones, hemorragias y fracturas. Con instrumental y tiempo, puedes atender a dos pacientes durante un descanso corto; una intervención urgente consume suministros y requiere una prueba de Medicina.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [
@@ -713,7 +727,8 @@
       "herramientas": [
         "alchemist"
       ],
-      "herramientasPericia": []
+      "herramientasPericia": [],
+      "tecnicaOficio": "Durante un Descanso Corto, cuando una criatura gaste uno o más Dados de Golpe y tengas un kit médico o suministros de alquimista, puede recuperar 1d6 + tu bonificador de competencia PG adicionales. Una criatura solo recibe este beneficio una vez por Descanso Largo."
     },
     {
       "id": "vidriero-de-pociones",
@@ -722,7 +737,7 @@
       "categoria": "oficio",
       "familia": "Vidrio y recipientes",
       "tipo": "solitaria",
-      "descripcion": "Creas frascos resistentes, lentes, ampollas y recipientes de laboratorio. Puedes reparar recipientes rotos y fabricar lotes seguros para alquimia, venenos o perfumes; tus lentes mejoran una inspección visual cuando el DM considere que el detalle es observable. **Dominio profesional:** Foundry aplica competencia con herramientas de soplador de vidrio. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Creas frascos resistentes, lentes, ampollas y recipientes de laboratorio. Puedes reparar recipientes rotos y fabricar lotes seguros para alquimia, venenos o perfumes; tus lentes mejoran una inspección visual cuando el DM considere que el detalle es observable.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -730,7 +745,8 @@
       "herramientas": [
         "glassblower"
       ],
-      "herramientasPericia": []
+      "herramientasPericia": [],
+      "tecnicaOficio": "Con 10 minutos y 5 po fabricas una lente de observación o un frasco resistente. Una vez antes de tu próximo Descanso Largo, la lente concede ventaja en una prueba de Percepción o Investigación basada en distinguir detalles visuales a través de luz o cristal."
     },
     {
       "id": "naturalista-superior",
@@ -793,7 +809,7 @@
       "categoria": "oficio",
       "familia": "Obra militar",
       "tipo": "solitaria",
-      "descripcion": "Diseñas, evalúas y reparas arietes, torres, puentes levadizos y máquinas de asedio. Con equipo y una cuadrilla puedes acelerar una obra defensiva; identificas puntos de tensión, alcance y riesgos de una máquina sin obtener materiales gratuitos. **Dominio profesional:** Foundry aplica competencia con herramientas de carpintero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Diseñas, evalúas y reparas arietes, torres, puentes levadizos y máquinas de asedio. Con equipo y una cuadrilla puedes acelerar una obra defensiva; identificas puntos de tensión, alcance y riesgos de una máquina sin obtener materiales gratuitos.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -801,7 +817,8 @@
       "herramientas": [
         "carpenter"
       ],
-      "herramientasPericia": []
+      "herramientasPericia": [],
+      "tecnicaOficio": "Tras 10 minutos calibrando una máquina de asedio, su siguiente ataque antes de tu próximo Descanso Largo añade tu bonificador de competencia a la tirada de ataque y al daño. El beneficio se consume aunque el ataque falle."
     },
     {
       "id": "restaurador-de-reliquias",
@@ -810,7 +827,7 @@
       "categoria": "oficio",
       "familia": "Conservación de artefactos",
       "tipo": "solitaria",
-      "descripcion": "Restauras libros, armas antiguas, mosaicos y objetos dañados. Puedes detener el deterioro de una pieza y reconstruir su aspecto original; las funciones mágicas no se recuperan sin investigación, componentes y aprobación del DM. **Dominio profesional:** Foundry aplica competencia con herramientas de joyero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Restauras libros, armas antiguas, mosaicos y objetos dañados. Puedes detener el deterioro de una pieza y reconstruir su aspecto original; las funciones mágicas no se recuperan sin investigación, componentes y aprobación del DM.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -818,7 +835,8 @@
       "herramientas": [
         "jeweler"
       ],
-      "herramientasPericia": []
+      "herramientasPericia": [],
+      "tecnicaOficio": "Al estudiar una pieza no mágica durante 10 minutos, identificas época aproximada, técnica, reparaciones anteriores y el deterioro más urgente. Obtienes ventaja en tu siguiente prueba de Historia o Investigación para determinar procedencia o reconstruir su función."
     },
     {
       "id": "guia-del-desfiladero",
@@ -890,7 +908,7 @@
       "categoria": "oficio",
       "familia": "Joyería y símbolos arcanos",
       "tipo": "solitaria",
-      "descripcion": "Inscribes marcas, sellos y patrones geométricos en objetos no mágicos. Una vez por Descanso Largo puedes preparar un sello de identificación o de autenticidad difícil de falsificar; no concede bonificadores mágicos ni replica objetos encantados. **Dominio profesional:** Foundry aplica competencia con herramientas de joyero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Inscribes marcas, sellos y patrones geométricos en objetos no mágicos. Una vez por Descanso Largo puedes preparar un sello de identificación o de autenticidad difícil de falsificar; no concede bonificadores mágicos ni replica objetos encantados.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -898,7 +916,8 @@
       "herramientas": [
         "jeweler"
       ],
-      "herramientasPericia": []
+      "herramientasPericia": [],
+      "tecnicaOficio": "En 10 minutos grabas un sello de autenticidad en una pieza mundana. Durante 24 horas, quien la examine tiene desventaja para falsificarla y tú obtienes ventaja en una prueba para detectar una copia; el sello no resiste magia que altere la materia o la memoria."
     },
     {
       "id": "maestro-de-automatas",
@@ -907,7 +926,7 @@
       "categoria": "oficio",
       "familia": "Mecánica fina",
       "tipo": "solitaria",
-      "descripcion": "Construyes mecanismos de cuerda, asistentes no autónomos, cerraduras complejas y dispositivos de aviso. Un ayudante mecánico puede ejecutar una tarea sencilla y repetitiva; nunca combate ni toma decisiones por sí mismo. **Dominio profesional:** Foundry aplica competencia con herramientas de hojalatero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Construyes mecanismos de cuerda, asistentes no autónomos, cerraduras complejas y dispositivos de aviso. Un ayudante mecánico puede ejecutar una tarea sencilla y repetitiva; nunca combate ni toma decisiones por sí mismo.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -915,7 +934,8 @@
       "herramientas": [
         "tinker"
       ],
-      "herramientasPericia": []
+      "herramientasPericia": [],
+      "tecnicaOficio": "Con 10 po y una hora construyes un mensajero mecánico diminuto. Durante 8 horas puede recorrer una ruta conocida de hasta una milla, transportar un objeto de 1 libra y ejecutar una instrucción sencilla; no combate, no abre cerraduras ni toma decisiones."
     },
     {
       "id": "cartografo-del-secreto",
@@ -983,7 +1003,7 @@
       "categoria": "oficio",
       "familia": "Construcción naval",
       "tipo": "solitaria",
-      "descripcion": "Diriges reparaciones y construcción de embarcaciones pequeñas y medianas. Puedes reconocer daños estructurales, calcular carga y preparar una reparación segura; una cuadrilla y materiales adecuados permiten trabajar en embarcaciones de mayor tamaño. **Dominio profesional:** Foundry aplica competencia con herramientas de carpintero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Diriges reparaciones y construcción de embarcaciones pequeñas y medianas. Puedes reconocer daños estructurales, calcular carga y preparar una reparación segura; una cuadrilla y materiales adecuados permiten trabajar en embarcaciones de mayor tamaño.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -991,7 +1011,8 @@
       "herramientas": [
         "carpenter"
       ],
-      "herramientasPericia": []
+      "herramientasPericia": [],
+      "tecnicaOficio": "Durante una parada de 10 minutos reparas una embarcación no mágica y eliges casco, vela o timón. La primera prueba de navegación o salvación de la embarcación para evitar daño estructural antes del siguiente Descanso Largo obtiene +1d6."
     },
     {
       "id": "agrimensor-fronterizo",
@@ -1000,7 +1021,7 @@
       "categoria": "oficio",
       "familia": "Medición y catastro",
       "tipo": "solitaria",
-      "descripcion": "Mides parcelas, pendientes, linderos y obras públicas con precisión. Puedes reconstruir límites de propiedad a partir de marcas y documentos, estimar cantidades de material y descubrir alteraciones recientes del terreno. **Dominio profesional:** Foundry aplica competencia con herramientas de cartógrafo. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Mides parcelas, pendientes, linderos y obras públicas con precisión. Puedes reconstruir límites de propiedad a partir de marcas y documentos, estimar cantidades de material y descubrir alteraciones recientes del terreno.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -1008,7 +1029,8 @@
       "herramientas": [
         "cartographer"
       ],
-      "herramientasPericia": []
+      "herramientasPericia": [],
+      "tecnicaOficio": "Tras una hora midiendo un área de hasta una milla cuadrada, identificas pendientes, lindes, desniveles, pasos practicables y alteraciones recientes. Tú y hasta seis aliados obtenéis ventaja en la primera prueba grupal para evitar perderse o atravesar terreno inestable allí."
     },
     {
       "id": "historiador-de-ruinas",
@@ -1071,7 +1093,7 @@
       "categoria": "oficio",
       "familia": "Arquitectura defensiva",
       "tipo": "solitaria",
-      "descripcion": "Diseñas refugios, fortalezas, puestos de observación y rutas de evacuación. Con planos, una cuadrilla y materiales adecuados, reduces el tiempo de una obra defensiva; puedes señalar un punto vulnerable y una mejora prioritaria. **Dominio profesional:** Foundry aplica competencia con herramientas de albañil. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Diseñas refugios, fortalezas, puestos de observación y rutas de evacuación. Con planos, una cuadrilla y materiales adecuados, reduces el tiempo de una obra defensiva; puedes señalar un punto vulnerable y una mejora prioritaria.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -1079,7 +1101,8 @@
       "herramientas": [
         "mason"
       ],
-      "herramientasPericia": []
+      "herramientasPericia": [],
+      "tecnicaOficio": "Con una hora, materiales por 25 po y una cuadrilla, preparas un campamento para seis criaturas. Sus ocupantes cuentan con media cobertura mientras permanezcan dentro del perímetro y quienes monten guardia obtienen +1d4 a su primera prueba de Percepción antes del siguiente Descanso Largo."
     },
     {
       "id": "botanico-arcano",
@@ -1088,7 +1111,7 @@
       "categoria": "oficio",
       "familia": "Botánica especializada",
       "tipo": "solitaria",
-      "descripcion": "Cultivas plantas raras y estudias sus propiedades. Puedes mantener vivas muestras delicadas, identificar usos seguros y preparar extractos mundanos; cualquier efecto extraordinario exige que el DM establezca ingredientes, riesgo y coste. **Dominio profesional:** Foundry aplica competencia con kit de herborista. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Cultivas plantas raras y estudias sus propiedades. Puedes mantener vivas muestras delicadas, identificar usos seguros y preparar extractos mundanos; cualquier efecto extraordinario exige que el DM establezca ingredientes, riesgo y coste.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -1096,7 +1119,8 @@
       "herramientas": [
         "alchemist"
       ],
-      "herramientasPericia": []
+      "herramientasPericia": [],
+      "tecnicaOficio": "Al terminar un Descanso Largo y con 5 po de ingredientes preparas una dosis botánica. Como Acción, una criatura obtiene PG temporales iguales a 1d6 + tu bonificador de competencia y ventaja en su siguiente salvación contra enfermedad mundana durante 8 horas."
     },
     {
       "id": "explorador-de-planos",
@@ -1159,7 +1183,7 @@
       "categoria": "oficio",
       "familia": "Toxicología",
       "tipo": "solitaria",
-      "descripcion": "Preparas venenos, antídotos y pruebas de detección con componentes legales o disponibles en el mundo. Puedes reconocer una toxina conocida por sus síntomas y conservar una muestra; fabricar o aplicar sustancias peligrosas requiere coste, tiempo y aprobación del DM. **Dominio profesional:** Foundry aplica Pericia con suministros de alquimista. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Preparas venenos, antídotos y pruebas de detección con componentes legales o disponibles en el mundo. Puedes reconocer una toxina conocida por sus síntomas y conservar una muestra; fabricar o aplicar sustancias peligrosas requiere coste, tiempo y aprobación del DM.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [
@@ -1174,7 +1198,8 @@
       ],
       "herramientasPericia": [
         "alchemist"
-      ]
+      ],
+      "tecnicaOficio": "Con 10 po y 10 minutos preparas un antídoto específico para una toxina que hayas analizado. Como Acción, el paciente puede repetir con ventaja una salvación contra ese veneno; si tiene la condición Envenenado por esa misma toxina y supera la prueba, la condición termina."
     },
     {
       "id": "mecanico-de-guerra",
@@ -1183,7 +1208,7 @@
       "categoria": "oficio",
       "familia": "Ingeniería de campaña",
       "tipo": "solitaria",
-      "descripcion": "Mantienes máquinas complejas, mecanismos de repetición y equipo de guerra. Puedes diagnosticar una avería en minutos y preparar una reparación temporal; con un taller y una cuadrilla puedes reconstruir una máquina común. **Dominio profesional:** Foundry aplica Pericia con herramientas de hojalatero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Mantienes máquinas complejas, mecanismos de repetición y equipo de guerra. Puedes diagnosticar una avería en minutos y preparar una reparación temporal; con un taller y una cuadrilla puedes reconstruir una máquina común.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -1193,7 +1218,8 @@
       ],
       "herramientasPericia": [
         "tinker"
-      ]
+      ],
+      "tecnicaOficio": "Una vez por Descanso Largo, tras 10 minutos de trabajo y 10 po en piezas, reparas un mecanismo, arma de asedio o dispositivo mundano averiado y lo dejas funcional durante 24 horas. No repara constructos conscientes ni restaura efectos mágicos."
     },
     {
       "id": "maestro-de-redes",
@@ -1256,7 +1282,7 @@
       "categoria": "oficio",
       "familia": "Dirección de oficios",
       "tipo": "solitaria",
-      "descripcion": "Puedes fundar o dirigir un pequeño taller, cuadrilla o gremio. Contratas aprendices, calculas materiales y mantienes estándares; en asentamientos con mercado estable puedes conseguir encargos y mano de obra, pero los beneficios dependen del tiempo y la economía local. **Dominio profesional:** Foundry aplica Pericia con suministros de calígrafo. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Puedes fundar o dirigir un pequeño taller, cuadrilla o gremio. Contratas aprendices, calculas materiales y mantienes estándares; en asentamientos con mercado estable puedes conseguir encargos y mano de obra, pero los beneficios dependen del tiempo y la economía local.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -1266,7 +1292,8 @@
       ],
       "herramientasPericia": [
         "calligrapher"
-      ]
+      ],
+      "tecnicaOficio": "En un asentamiento con mercado, una vez por semana reúnes hasta tu bonificador de competencia de ayudantes profesionales. Durante una jornada reducen en un 25% el tiempo de un proyecto mundano; debes pagar sus salarios y materiales."
     },
     {
       "id": "forjador-de-reliquias",
@@ -1275,7 +1302,7 @@
       "categoria": "oficio",
       "familia": "Artesanía excepcional",
       "tipo": "solitaria",
-      "descripcion": "Puedes restaurar o fabricar una pieza maestra mundana con diseño propio, materiales adecuados y varios días de trabajo. La pieza puede ser memorable y valiosa, pero no obtiene propiedades mágicas ni bonificaciones de combate por su calidad estética. **Dominio profesional:** Foundry aplica Pericia con herramientas de herrero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Puedes restaurar o fabricar una pieza maestra mundana con diseño propio, materiales adecuados y varios días de trabajo. La pieza puede ser memorable y valiosa, pero no obtiene propiedades mágicas ni bonificaciones de combate por su calidad estética.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -1285,7 +1312,8 @@
       ],
       "herramientasPericia": [
         "smith"
-      ]
+      ],
+      "tecnicaOficio": "Tras varios días y materiales por al menos 100 po fabricas una pieza maestra mundana. Su propietario puede añadir 1d6 a una prueba relacionada con utilizar, reparar o reconocer esa pieza una vez por Descanso Largo; no mejora ataques, CA ni propiedades mágicas."
     },
     {
       "id": "cronista-de-reinos",
@@ -1348,7 +1376,7 @@
       "categoria": "oficio",
       "familia": "Ingeniería animada",
       "tipo": "solitaria",
-      "descripcion": "Diseñas estructuras, marionetas mecánicas y guardianes inertes que obedecen una orden sencilla al activarse. Requieren materiales, un taller y supervisión; no son criaturas independientes ni reciben turnos de combate propios. **Dominio profesional:** Foundry aplica Pericia con herramientas de hojalatero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Diseñas estructuras, marionetas mecánicas y guardianes inertes que obedecen una orden sencilla al activarse. Requieren materiales, un taller y supervisión; no son criaturas independientes ni reciben turnos de combate propios.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -1358,7 +1386,8 @@
       ],
       "herramientasPericia": [
         "tinker"
-      ]
+      ],
+      "tecnicaOficio": "Con un taller, 100 po y ocho horas construyes un guardián inerte de tamaño Pequeño o Mediano. Durante 24 horas puede cargar hasta 300 libras, sostener una puerta o repetir una instrucción de trabajo; tiene CA 13 y PG iguales a cinco veces tu nivel, no ataca ni obtiene turno."
     },
     {
       "id": "tejedor-de-sellos",
@@ -1367,7 +1396,7 @@
       "categoria": "oficio",
       "familia": "Textiles y encantamiento artesanal",
       "tipo": "solitaria",
-      "descripcion": "Combinas bordado, tintes y geometría para crear prendas resistentes, estandartes y sellos de identificación. Puedes producir una pieza ceremonial excepcional; cualquier propiedad sobrenatural debe proceder de un efecto mágico independiente. **Dominio profesional:** Foundry aplica Pericia con herramientas de tejedor. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Combinas bordado, tintes y geometría para crear prendas resistentes, estandartes y sellos de identificación. Puedes producir una pieza ceremonial excepcional; cualquier propiedad sobrenatural debe proceder de un efecto mágico independiente.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -1377,7 +1406,8 @@
       ],
       "herramientasPericia": [
         "weaver"
-      ]
+      ],
+      "tecnicaOficio": "Tras 10 minutos bordas un estandarte o distintivo para hasta seis aliados. Durante las próximas 8 horas, cada portador obtiene ventaja en su primera salvación para evitar o terminar la condición Asustado."
     },
     {
       "id": "cazador-de-secretos",
@@ -1442,7 +1472,7 @@
       "categoria": "oficio",
       "familia": "Ingeniería mayor",
       "tipo": "solitaria",
-      "descripcion": "Puedes diseñar y supervisar máquinas de asedio de gran escala. Una cuadrilla bajo tu dirección tarda menos en resolver averías complejas y puede adaptar una máquina a un obstáculo conocido; el coste de materiales y la logística siguen siendo reales. **Dominio profesional:** Foundry aplica Pericia con herramientas de herrero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Puedes diseñar y supervisar máquinas de asedio de gran escala. Una cuadrilla bajo tu dirección tarda menos en resolver averías complejas y puede adaptar una máquina a un obstáculo conocido; el coste de materiales y la logística siguen siendo reales.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -1452,7 +1482,8 @@
       ],
       "herramientasPericia": [
         "smith"
-      ]
+      ],
+      "tecnicaOficio": "Una vez por Descanso Largo, calibras una máquina de asedio durante 10 minutos. Su operador añade tu bonificador de competencia a una tirada de ataque o a la CD de una maniobra de asedio que realice antes del próximo Descanso Largo."
     },
     {
       "id": "medico-de-guerra",
@@ -1461,7 +1492,7 @@
       "categoria": "oficio",
       "familia": "Medicina estratégica",
       "tipo": "solitaria",
-      "descripcion": "Organizas un puesto médico y protocolos para atender a una unidad. Tras un descanso largo, el grupo puede tratar a varios heridos con menos desperdicio de suministros; una vez por combate, puedes estabilizar a un aliado cercano como Acción. **Dominio profesional:** Foundry aplica Pericia con kit de herborista. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Organizas un puesto médico y protocolos para atender a una unidad. Tras un descanso largo, el grupo puede tratar a varios heridos con menos desperdicio de suministros; una vez por combate, puedes estabilizar a un aliado cercano como Acción.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -1471,7 +1502,8 @@
       ],
       "herramientasPericia": [
         "alchemist"
-      ]
+      ],
+      "tecnicaOficio": "Una vez por Descanso Corto, puedes usar una Acción adicional para estabilizar a una criatura a 5 pies de ti o permitirle recuperar 1d8 + tu bonificador de competencia PG. Requiere suministros de alquimista o kit médico y no funciona en una criatura muerta."
     },
     {
       "id": "viajero-sin-fronteras",
@@ -1534,7 +1566,7 @@
       "categoria": "oficio",
       "familia": "Invención experimental",
       "tipo": "solitaria",
-      "descripcion": "Creas prototipos de herramientas, dispositivos de medición y mecanismos que resuelven problemas muy específicos. Una vez por Descanso Largo puedes proponer al DM un prototipo mundano para una tarea; su alcance, coste y riesgo se acuerdan antes de usarlo. **Dominio profesional:** Foundry aplica Pericia con herramientas de hojalatero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Creas prototipos de herramientas, dispositivos de medición y mecanismos que resuelven problemas muy específicos. Una vez por Descanso Largo puedes proponer al DM un prototipo mundano para una tarea; su alcance, coste y riesgo se acuerdan antes de usarlo.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -1544,7 +1576,8 @@
       ],
       "herramientasPericia": [
         "tinker"
-      ]
+      ],
+      "tecnicaOficio": "Una vez por Descanso Largo, con una hora y 25 po fabricas un prototipo mundano para una función concreta: elevar 300 libras, medir una distancia, iluminar una estancia, sujetar una puerta o abrir un mecanismo sencillo. Dura una escena y no reproduce magia."
     },
     {
       "id": "arquitecto-de-portales",
@@ -1553,7 +1586,7 @@
       "categoria": "oficio",
       "familia": "Geometría y transporte",
       "tipo": "solitaria",
-      "descripcion": "Diseñas marcos, anclajes y sistemas de referencia para portales o puertas mágicas ya existentes. Puedes estabilizar su acceso mundano y documentar coordenadas; no creas portales ni atraviesas sellos por tu oficio. **Dominio profesional:** Foundry aplica Pericia con herramientas de albañil. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Diseñas marcos, anclajes y sistemas de referencia para portales o puertas mágicas ya existentes. Puedes estabilizar su acceso mundano y documentar coordenadas; no creas portales ni atraviesas sellos por tu oficio.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -1563,7 +1596,8 @@
       ],
       "herramientasPericia": [
         "mason"
-      ]
+      ],
+      "tecnicaOficio": "Al estudiar durante 10 minutos un portal o umbral mágico ya existente, reconoces sus anclajes, dirección y señales de inestabilidad mundana. Una vez por Descanso Largo, tú y hasta seis aliados obtenéis ventaja en la primera salvación para resistir un peligro ambiental durante su tránsito."
     },
     {
       "id": "ojo-del-mundo",
@@ -1626,7 +1660,7 @@
       "categoria": "oficio",
       "familia": "Artesanía arcana",
       "tipo": "solitaria",
-      "descripcion": "Puedes diseñar un objeto maestro que combine tres funciones mundanas coherentes, siempre que dispongas de taller, planos y materiales. El objeto es excepcionalmente fiable, pero no concede conjuros, bonificadores mágicos ni efectos gratuitos. **Dominio profesional:** Foundry aplica Pericia con herramientas de hojalatero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Puedes diseñar un objeto maestro que combine tres funciones mundanas coherentes, siempre que dispongas de taller, planos y materiales. El objeto es excepcionalmente fiable, pero no concede conjuros, bonificadores mágicos ni efectos gratuitos.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -1636,7 +1670,8 @@
       ],
       "herramientasPericia": [
         "tinker"
-      ]
+      ],
+      "tecnicaOficio": "Tras varios días y 250 po creas un objeto mundano con tres funciones físicas coherentes. Una vez por Descanso Largo, su usuario puede añadir 1d8 a una prueba que aproveche una de esas funciones; el objeto no concede conjuros, bonificadores a ataques ni CA."
     },
     {
       "id": "restaurador-de-artefactos",
@@ -1645,7 +1680,7 @@
       "categoria": "oficio",
       "familia": "Arqueotecnia",
       "tipo": "solitaria",
-      "descripcion": "Puedes reconstruir piezas complejas a partir de fragmentos y documentación. Una vez por proyecto, identificas qué componente falta y cómo sustituirlo; recuperar una función sobrenatural exige componentes y una fuente de magia. **Dominio profesional:** Foundry aplica Pericia con herramientas de joyero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Puedes reconstruir piezas complejas a partir de fragmentos y documentación. Una vez por proyecto, identificas qué componente falta y cómo sustituirlo; recuperar una función sobrenatural exige componentes y una fuente de magia.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -1655,7 +1690,8 @@
       ],
       "herramientasPericia": [
         "jeweler"
-      ]
+      ],
+      "tecnicaOficio": "Una vez por proyecto, al examinar un artefacto averiado durante una hora identificas el componente ausente, el orden de reparación y un sustituto mundano compatible. Obtienes ventaja en la prueba necesaria para restaurar su estructura, pero las propiedades sobrenaturales requieren una fuente de magia."
     },
     {
       "id": "tejedor-de-alianzas",
@@ -1718,7 +1754,7 @@
       "categoria": "oficio",
       "familia": "Instituciones y producción",
       "tipo": "solitaria",
-      "descripcion": "Puedes establecer una red de talleres con estándares, proveedores y aprendices. En una ciudad con recursos, consigues encargos complejos y coordinas la producción a escala; el DM determina plazos, costes y repercusiones políticas. **Dominio profesional:** Foundry aplica Pericia con suministros de calígrafo. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Puedes establecer una red de talleres con estándares, proveedores y aprendices. En una ciudad con recursos, consigues encargos complejos y coordinas la producción a escala; el DM determina plazos, costes y repercusiones políticas.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -1728,7 +1764,8 @@
       ],
       "herramientasPericia": [
         "calligrapher"
-      ]
+      ],
+      "tecnicaOficio": "En una ciudad donde tu nombre sea conocido, una vez por semana consigues acceso a un taller, archivo o proveedor profesional y una cuadrilla de hasta seis especialistas. El servicio se paga a precio normal y no puede obtener objetos únicos ni recursos inexistentes."
     },
     {
       "id": "forjador-de-leyendas",
@@ -1737,7 +1774,7 @@
       "categoria": "oficio",
       "familia": "Obra de autor",
       "tipo": "solitaria",
-      "descripcion": "Tu oficio produce piezas reconocibles por su firma. Puedes crear una obra maestra con historia, marca y acabado singular; su prestigio facilita encargos y audiencias, pero su valor depende del mercado, no de una bonificación automática. **Dominio profesional:** Foundry aplica Pericia con herramientas de herrero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Tu oficio produce piezas reconocibles por su firma. Puedes crear una obra maestra con historia, marca y acabado singular; su prestigio facilita encargos y audiencias, pero su valor depende del mercado, no de una bonificación automática.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -1747,7 +1784,8 @@
       ],
       "herramientasPericia": [
         "smith"
-      ]
+      ],
+      "tecnicaOficio": "Tu firma artesanal es reconocida. Una vez por Descanso Largo, al presentar una obra propia ante un gremio, autoridad o comprador, obtienes ventaja en una prueba de Persuasión para conseguir audiencia, encargo o tasación; no fuerza una compra ni altera el valor real."
     },
     {
       "id": "voz-de-la-historia",
@@ -1810,7 +1848,7 @@
       "categoria": "oficio",
       "familia": "Maestría universal",
       "tipo": "solitaria",
-      "descripcion": "Tu oficio principal alcanza una calidad irrepetible. Puedes dirigir una obra extraordinaria, formar maestros y producir una pieza de referencia histórica; requiere recursos reales, tiempo y una oportunidad apropiada. Elige una especialidad que defina tu legado. **Dominio profesional:** Foundry aplica Pericia con herramientas de herrero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Tu oficio principal alcanza una calidad irrepetible. Puedes dirigir una obra extraordinaria, formar maestros y producir una pieza de referencia histórica; requiere recursos reales, tiempo y una oportunidad apropiada. Elige una especialidad que defina tu legado.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -1820,7 +1858,8 @@
       ],
       "herramientasPericia": [
         "smith"
-      ]
+      ],
+      "tecnicaOficio": "Una vez por campaña diriges una obra mundana de importancia regional. Si aportas planos, materiales, cuadrilla y una semana de trabajo, puedes construir o restaurar una obra pública; el DM fija su escala y consecuencias, pero no puede producir magia ni riqueza automática."
     },
     {
       "id": "artifice-singular",
@@ -1829,7 +1868,7 @@
       "categoria": "oficio",
       "familia": "Invención sin precedente",
       "tipo": "solitaria",
-      "descripcion": "Has creado un método o herramienta que inaugura una nueva rama de trabajo. Define con el DM qué problema resuelve, qué materiales exige y qué límites tiene; el invento puede cambiar una comunidad, pero no rompe las reglas de magia o economía. **Dominio profesional:** Foundry aplica Pericia con herramientas de hojalatero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Has creado un método o herramienta que inaugura una nueva rama de trabajo. Define con el DM qué problema resuelve, qué materiales exige y qué límites tiene; el invento puede cambiar una comunidad, pero no rompe las reglas de magia o economía.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -1839,7 +1878,8 @@
       ],
       "herramientasPericia": [
         "tinker"
-      ]
+      ],
+      "tecnicaOficio": "Una vez por Descanso Largo preparas un prototipo que resuelve una tarea mundana concreta acordada con el DM. Debe tener una función, un coste y un límite claros; puede conceder ventaja a una prueba apropiada o sustituir una herramienta corriente durante una escena, nunca replicar un conjuro."
     },
     {
       "id": "leyenda-viviente",
@@ -1900,7 +1940,7 @@
       "categoria": "oficio",
       "familia": "Camino de Oficio",
       "tipo": "encadenada",
-      "descripcion": "Tu aprendizaje deja de ser improvisación: eliges un procedimiento propio y puedes enseñar sus pasos a un aprendiz. Tus trabajos habituales requieren menos correcciones y puedes dirigir una pequeña tarea de taller. **Dominio profesional:** Foundry aplica competencia con herramientas de carpintero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Tu aprendizaje deja de ser improvisación: eliges un procedimiento propio y puedes enseñar sus pasos a un aprendiz. Tus trabajos habituales requieren menos correcciones y puedes dirigir una pequeña tarea de taller.",
       "prerrequisitosDotes": [
         "oficio-maestro-iniciado"
       ],
@@ -1912,7 +1952,8 @@
       "herramientas": [
         "carpenter"
       ],
-      "herramientasPericia": []
+      "herramientasPericia": [],
+      "tecnicaOficio": "Durante un Descanso Corto puedes dirigir a un ayudante. Si dispone de la herramienta apropiada, te concede la acción Ayudar en una prueba de fabricación o reparación aunque no sea competente; no puede ayudarte bajo peligro inmediato."
     },
     {
       "id": "cadena-fuera-2",
@@ -1951,7 +1992,7 @@
       "categoria": "oficio",
       "familia": "Camino de Oficio",
       "tipo": "encadenada",
-      "descripcion": "Registras una firma profesional y un estándar de calidad. Tus clientes reconocen tu trabajo y puedes detectar imitaciones de tu estilo; los encargos complejos justifican mejores contratos, no ingresos automáticos. **Dominio profesional:** Foundry aplica competencia con suministros de calígrafo. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Registras una firma profesional y un estándar de calidad. Tus clientes reconocen tu trabajo y puedes detectar imitaciones de tu estilo; los encargos complejos justifican mejores contratos, no ingresos automáticos.",
       "prerrequisitosDotes": [
         "cadena-oficio-2"
       ],
@@ -1961,7 +2002,8 @@
       "herramientas": [
         "calligrapher"
       ],
-      "herramientasPericia": []
+      "herramientasPericia": [],
+      "tecnicaOficio": "Al terminar un trabajo, marcas la pieza con una firma difícil de imitar. Durante 30 días, obtienes ventaja para autenticarla y el comprador obtiene una prueba clara de procedencia; una falsificación requiere herramientas y tiempo."
     },
     {
       "id": "cadena-fuera-3",
@@ -2000,7 +2042,7 @@
       "categoria": "oficio",
       "familia": "Camino de Oficio",
       "tipo": "encadenada",
-      "descripcion": "Tu taller adquiere reputación local. Puedes organizar una cuadrilla y dividir un proyecto en etapas verificables; el DM puede tratar tu oficio como contacto fiable en asentamientos donde exista demanda. **Dominio profesional:** Foundry aplica competencia con herramientas de carpintero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Tu taller adquiere reputación local. Puedes organizar una cuadrilla y dividir un proyecto en etapas verificables; el DM puede tratar tu oficio como contacto fiable en asentamientos donde exista demanda.",
       "prerrequisitosDotes": [
         "cadena-oficio-3"
       ],
@@ -2010,7 +2052,8 @@
       "herramientas": [
         "carpenter"
       ],
-      "herramientasPericia": []
+      "herramientasPericia": [],
+      "tecnicaOficio": "En un taller, una vez por Descanso Largo puedes dividir un proyecto en etapas y reducir en un 25% el tiempo de trabajo de una cuadrilla de hasta seis personas, sin reducir el coste de materiales ni salarios."
     },
     {
       "id": "cadena-fuera-5",
@@ -2051,7 +2094,7 @@
       "categoria": "oficio",
       "familia": "Camino de Oficio",
       "tipo": "encadenada",
-      "descripcion": "Perfeccionas una técnica que antes requería varios artesanos. Puedes resolver una reparación o encargo especializado con menos herramientas, siempre que tengas material apropiado y tiempo razonable. **Dominio profesional:** Foundry aplica competencia con herramientas de herrero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Perfeccionas una técnica que antes requería varios artesanos. Puedes resolver una reparación o encargo especializado con menos herramientas, siempre que tengas material apropiado y tiempo razonable.",
       "prerrequisitosDotes": [
         "cadena-oficio-5"
       ],
@@ -2063,7 +2106,8 @@
       "herramientas": [
         "smith"
       ],
-      "herramientasPericia": []
+      "herramientasPericia": [],
+      "tecnicaOficio": "Una vez por Descanso Corto, durante 10 minutos reparas un objeto mundano averiado de tamaño Grande o menor si tienes acceso a sus piezas. Si es un arma, escudo o armadura, también eliminas una penalización por deterioro no mágico."
     },
     {
       "id": "cadena-fuera-6",
@@ -2102,7 +2146,7 @@
       "categoria": "oficio",
       "familia": "Camino de Oficio",
       "tipo": "encadenada",
-      "descripcion": "Tu especialidad se convierte en referencia regional. Puedes enseñar a otros a producir una pieza funcional y supervisar una obra compleja sin perder de vista materiales, seguridad y plazos. **Dominio profesional:** Foundry aplica competencia con herramientas de hojalatero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Tu especialidad se convierte en referencia regional. Puedes enseñar a otros a producir una pieza funcional y supervisar una obra compleja sin perder de vista materiales, seguridad y plazos.",
       "prerrequisitosDotes": [
         "cadena-oficio-6"
       ],
@@ -2112,7 +2156,8 @@
       "herramientas": [
         "tinker"
       ],
-      "herramientasPericia": []
+      "herramientasPericia": [],
+      "tecnicaOficio": "Al diseñar una herramienta o procedimiento, eliges una mejora mundana entre menor peso, montaje rápido o mantenimiento sencillo. La mejora se aplica a un objeto o kit y dura hasta que se destruya o se modifique."
     },
     {
       "id": "cadena-fuera-7",
@@ -2151,7 +2196,7 @@
       "categoria": "oficio",
       "familia": "Camino de Oficio",
       "tipo": "encadenada",
-      "descripcion": "Estableces una casa de producción con proveedores y aprendices. En mercados activos puedes encargar materiales raros y negociar condiciones profesionales; las deudas, impuestos y riesgos siguen existiendo. **Dominio profesional:** Foundry aplica competencia con herramientas de carpintero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Estableces una casa de producción con proveedores y aprendices. En mercados activos puedes encargar materiales raros y negociar condiciones profesionales; las deudas, impuestos y riesgos siguen existiendo.",
       "prerrequisitosDotes": [
         "cadena-oficio-7"
       ],
@@ -2161,7 +2206,8 @@
       "herramientas": [
         "carpenter"
       ],
-      "herramientasPericia": []
+      "herramientasPericia": [],
+      "tecnicaOficio": "Una vez por semana puedes organizar una producción de hasta seis artesanos. El grupo fabrica en una jornada el doble de unidades de un objeto común que normalmente produciría, pagando todos los materiales y salarios."
     },
     {
       "id": "cadena-fuera-9",
@@ -2202,7 +2248,7 @@
       "categoria": "oficio",
       "familia": "Camino de Oficio",
       "tipo": "encadenada",
-      "descripcion": "Puedes diseñar variantes propias de tus productos y justificar su fabricación. Una vez por proyecto, sustituyes un material difícil por otro equivalente sin degradar la función principal. **Dominio profesional:** Foundry aplica competencia con herramientas de hojalatero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Puedes diseñar variantes propias de tus productos y justificar su fabricación. Una vez por proyecto, sustituyes un material difícil por otro equivalente sin degradar la función principal.",
       "prerrequisitosDotes": [
         "cadena-oficio-9"
       ],
@@ -2214,7 +2260,8 @@
       "herramientas": [
         "tinker"
       ],
-      "herramientasPericia": []
+      "herramientasPericia": [],
+      "tecnicaOficio": "Una vez por proyecto sustituyes un material escaso por otro mundano de función equivalente sin aumentar el coste ni perder calidad, siempre que el sustituto exista y el DM confirme que soporta el uso previsto."
     },
     {
       "id": "cadena-fuera-10",
@@ -2253,7 +2300,7 @@
       "categoria": "oficio",
       "familia": "Camino de Oficio",
       "tipo": "encadenada",
-      "descripcion": "Tu nombre atrae encargos de instituciones. Puedes solicitar acceso a un taller, archivo o proveedor profesional cuando presentes un proyecto concreto y una garantía razonable. **Dominio profesional:** Foundry aplica competencia con suministros de calígrafo. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Tu nombre atrae encargos de instituciones. Puedes solicitar acceso a un taller, archivo o proveedor profesional cuando presentes un proyecto concreto y una garantía razonable.",
       "prerrequisitosDotes": [
         "cadena-oficio-10"
       ],
@@ -2263,7 +2310,8 @@
       "herramientas": [
         "calligrapher"
       ],
-      "herramientasPericia": []
+      "herramientasPericia": [],
+      "tecnicaOficio": "En una ciudad con instituciones, una vez por Descanso Largo puedes conseguir acceso temporal a un taller, archivo o proveedor profesional para un proyecto concreto; debes dejar garantía, pagar materiales y respetar sus reglas."
     },
     {
       "id": "cadena-fuera-11",
@@ -2302,7 +2350,7 @@
       "categoria": "oficio",
       "familia": "Camino de Oficio",
       "tipo": "encadenada",
-      "descripcion": "Conservas técnicas que de otro modo se perderían. Puedes reconstruir un procedimiento a partir de una pieza terminada, muestras y herramientas, si el proceso no depende de magia desconocida. **Dominio profesional:** Foundry aplica Pericia con herramientas de joyero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Conservas técnicas que de otro modo se perderían. Puedes reconstruir un procedimiento a partir de una pieza terminada, muestras y herramientas, si el proceso no depende de magia desconocida.",
       "prerrequisitosDotes": [
         "cadena-oficio-11"
       ],
@@ -2314,7 +2362,8 @@
       ],
       "herramientasPericia": [
         "jeweler"
-      ]
+      ],
+      "tecnicaOficio": "Al examinar una pieza terminada durante una hora, puedes deducir su secuencia de fabricación y reproducir una versión mundana si dispones de herramientas y materiales. No revela fórmulas mágicas ni técnicas que dependan de un secreto sobrenatural."
     },
     {
       "id": "cadena-fuera-13",
@@ -2355,7 +2404,7 @@
       "categoria": "oficio",
       "familia": "Camino de Oficio",
       "tipo": "encadenada",
-      "descripcion": "Diriges varios especialistas y coordinas producción a escala. El DM puede permitir que tu gremio resuelva una necesidad material local durante una temporada con coste y consecuencias apropiadas. **Dominio profesional:** Foundry aplica Pericia con suministros de calígrafo. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Diriges varios especialistas y coordinas producción a escala. El DM puede permitir que tu gremio resuelva una necesidad material local durante una temporada con coste y consecuencias apropiadas.",
       "prerrequisitosDotes": [
         "cadena-oficio-13"
       ],
@@ -2367,7 +2416,8 @@
       ],
       "herramientasPericia": [
         "calligrapher"
-      ]
+      ],
+      "tecnicaOficio": "Diriges hasta seis especialistas durante una jornada. Cada ayudante competente cuenta como si hubiera aportado la acción Ayudar a una etapa distinta de la misma obra; no se suman varias ventajas a una sola prueba."
     },
     {
       "id": "cadena-fuera-14",
@@ -2408,7 +2458,7 @@
       "categoria": "oficio",
       "familia": "Camino de Oficio",
       "tipo": "encadenada",
-      "descripcion": "Tu obra se reconoce por una solución que nadie más ofrece. Puedes proponer un producto o proceso original y establecer con el DM sus límites, coste, mantenimiento y utilidad. **Dominio profesional:** Foundry aplica Pericia con herramientas de herrero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Tu obra se reconoce por una solución que nadie más ofrece. Puedes proponer un producto o proceso original y establecer con el DM sus límites, coste, mantenimiento y utilidad.",
       "prerrequisitosDotes": [
         "cadena-oficio-14"
       ],
@@ -2420,7 +2470,8 @@
       ],
       "herramientasPericia": [
         "smith"
-      ]
+      ],
+      "tecnicaOficio": "Una vez por Descanso Largo, una pieza maestra tuya concede a su usuario ventaja en una prueba relacionada con su función. La ventaja se consume al utilizarla y no afecta ataques, daño, CA ni salvaciones."
     },
     {
       "id": "cadena-fuera-15",
@@ -2459,7 +2510,7 @@
       "categoria": "oficio",
       "familia": "Camino de Oficio",
       "tipo": "encadenada",
-      "descripcion": "Formas a otros maestros y evalúas su trabajo. Puedes certificar calidad, mediar disputas técnicas y detectar fraudes profesionales que no dependan de magia o engaños sobrenaturales. **Dominio profesional:** Foundry aplica Pericia con suministros de calígrafo. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Formas a otros maestros y evalúas su trabajo. Puedes certificar calidad, mediar disputas técnicas y detectar fraudes profesionales que no dependan de magia o engaños sobrenaturales.",
       "prerrequisitosDotes": [
         "cadena-oficio-15"
       ],
@@ -2471,7 +2522,8 @@
       ],
       "herramientasPericia": [
         "calligrapher"
-      ]
+      ],
+      "tecnicaOficio": "Tras 10 minutos de inspección certificas la calidad de una obra mundana y detectas el defecto técnico más importante. Tú y hasta tres aprendices obtenéis ventaja en la siguiente prueba para repararla o verificarla."
     },
     {
       "id": "cadena-fuera-17",
@@ -2510,7 +2562,7 @@
       "categoria": "oficio",
       "familia": "Camino de Oficio",
       "tipo": "encadenada",
-      "descripcion": "Tu legado profesional es conocido fuera de tu región. Puedes conseguir audiencia con una institución interesada en tu obra y obtener acceso a materiales o encargos excepcionales, si existen. **Dominio profesional:** Foundry aplica Pericia con herramientas de joyero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Tu legado profesional es conocido fuera de tu región. Puedes conseguir audiencia con una institución interesada en tu obra y obtener acceso a materiales o encargos excepcionales, si existen.",
       "prerrequisitosDotes": [
         "cadena-oficio-17"
       ],
@@ -2522,7 +2574,8 @@
       ],
       "herramientasPericia": [
         "jeweler"
-      ]
+      ],
+      "tecnicaOficio": "En regiones donde tu obra sea conocida, una vez por semana puedes solicitar audiencia con una institución o acceso a materiales comunes de calidad superior; el favor exige una contraprestación equivalente."
     },
     {
       "id": "cadena-fuera-18",
@@ -2561,7 +2614,7 @@
       "categoria": "oficio",
       "familia": "Camino de Oficio",
       "tipo": "encadenada",
-      "descripcion": "Has llevado tu oficio al límite de lo conocido. Una vez por campaña puedes completar o restaurar una obra de importancia histórica, siempre con recursos, tiempo y apoyo suficientes. **Dominio profesional:** Foundry aplica Pericia con herramientas de herrero. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado. Durante un Descanso Corto, con materiales apropiados, puedes reparar un objeto mundano sencillo o fabricar un componente de hasta 10 po.",
+      "descripcion": "Has llevado tu oficio al límite de lo conocido. Una vez por campaña puedes completar o restaurar una obra de importancia histórica, siempre con recursos, tiempo y apoyo suficientes.",
       "prerrequisitosDotes": [
         "cadena-oficio-18"
       ],
@@ -2573,7 +2626,8 @@
       ],
       "herramientasPericia": [
         "smith"
-      ]
+      ],
+      "tecnicaOficio": "Una vez por campaña puedes restaurar o crear una obra mundana de importancia histórica. Necesitas una semana, materiales raros, taller y ayudantes; la obra puede cambiar una comunidad, pero no crea magia ni concede riqueza automática."
     },
     {
       "id": "cadena-fuera-20",
@@ -2646,14 +2700,15 @@
       "categoria": "oficio",
       "familia": "Herbolaria",
       "tipo": "solitaria",
-      "descripcion": "Una vez por Descanso Largo y con 5 po de hierbas, preparas un cataplasma. Una criatura puede aplicárselo como Acción y gana PG temporales iguales a 1d6 + competencia durante una hora; no se acumulan. **Dominio profesional:** Foundry aplica competencia con suministros de alquimista y lo registra en tu ficha. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado.",
+      "descripcion": "Una vez por Descanso Largo y con 5 po de hierbas, preparas un cataplasma. Una criatura puede aplicárselo como Acción y gana PG temporales iguales a 1d6 + competencia durante una hora; no se acumulan.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
       "oficio": "Herbolaria",
       "herramientas": [
         "alchemist"
-      ]
+      ],
+      "tecnicaOficio": "Al terminar un Descanso Largo preparas hasta dos cataplasmas por 5 po cada una. Como Acción, cada cataplasma concede 1d6 + tu bonificador de competencia PG temporales durante una hora; no se acumulan."
     },
     {
       "id": "carpintero-de-guardia",
@@ -2662,14 +2717,15 @@
       "categoria": "oficio",
       "familia": "Carpintería de campaña",
       "tipo": "solitaria",
-      "descripcion": "Con una hora y 10 po levantas una barricada de 10 pies. Proporciona media cobertura (+2 a CA y salvaciones de Destreza); tiene CA 15 y 20 PG por tramo de 5 pies. **Dominio profesional:** Foundry aplica competencia con herramientas de carpintero y lo registra en tu ficha. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado.",
+      "descripcion": "Con una hora y 10 po levantas una barricada de 10 pies. Proporciona media cobertura (+2 a CA y salvaciones de Destreza); tiene CA 15 y 20 PG por tramo de 5 pies.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
       "oficio": "Carpintería de campaña",
       "herramientas": [
         "carpenter"
-      ]
+      ],
+      "tecnicaOficio": "Con una hora y 10 po levantas una barricada de 10 pies. Proporciona media cobertura (+2 a CA y salvaciones de Destreza), tiene CA 15 y 20 PG por tramo de 5 pies; puedes desmontarla en 10 minutos."
     },
     {
       "id": "mecanicista-de-campo",
@@ -2678,14 +2734,15 @@
       "categoria": "oficio",
       "familia": "Mecanismos portátiles",
       "tipo": "solitaria",
-      "descripcion": "En una hora y por 10 po construyes una alarma audible a 300 pies, una cuña para una puerta ordinaria o una trampa de captura. Esta última exige salvación de Destreza CD 8 + competencia + Inteligencia o deja apresado al objetivo; no afecta mecanismos mágicos. **Dominio profesional:** Foundry aplica competencia con herramientas de hojalatero y lo registra en tu ficha. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado.",
+      "descripcion": "En una hora y por 10 po construyes una alarma audible a 300 pies, una cuña para una puerta ordinaria o una trampa de captura. Esta última exige salvación de Destreza CD 8 + competencia + Inteligencia o deja apresado al objetivo; no afecta mecanismos mágicos.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
       "oficio": "Mecanismos portátiles",
       "herramientas": [
         "tinker"
-      ]
+      ],
+      "tecnicaOficio": "Con 10 minutos y 10 po construyes una alarma audible a 300 pies, una cuña para una puerta ordinaria o una trampa de captura. Esta última exige salvación de Destreza CD 8 + competencia + Inteligencia o deja apresado al objetivo hasta que use una Acción para escapar."
     },
     {
       "id": "cocinero-de-compania",
@@ -2694,14 +2751,15 @@
       "categoria": "oficio",
       "familia": "Gastronomía y moral",
       "tipo": "solitaria",
-      "descripcion": "Al terminar un Descanso Largo cocinas para hasta tu bonificador de competencia de criaturas, con ingredientes de 2 po por comensal. Cada una gana PG temporales iguales a competencia y ventaja en su primera salvación contra agotamiento por marcha forzada o clima extremo antes del próximo descanso. **Dominio profesional:** Foundry aplica competencia con utensilios de cocinero y lo registra en tu ficha. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado.",
+      "descripcion": "Al terminar un Descanso Largo cocinas para hasta tu bonificador de competencia de criaturas, con ingredientes de 2 po por comensal. Cada una gana PG temporales iguales a competencia y ventaja en su primera salvación contra agotamiento por marcha forzada o clima extremo antes del próximo descanso.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
       "oficio": "Gastronomía y moral",
       "herramientas": [
         "cook"
-      ]
+      ],
+      "tecnicaOficio": "Al terminar un Descanso Largo cocinas para hasta tu bonificador de competencia de criaturas, con ingredientes de 2 po por comensal. Cada una gana PG temporales iguales a tu competencia y ventaja en su primera salvación contra agotamiento por marcha forzada durante 24 horas."
     },
     {
       "id": "curtidor-de-expedicion",
@@ -2710,14 +2768,15 @@
       "categoria": "oficio",
       "familia": "Pieles y equipo de viaje",
       "tipo": "solitaria",
-      "descripcion": "Con una hora, una piel adecuada y 10 po fabricas un arnés o prenda resistente. Quien lo lleve tiene ventaja en su primera prueba para escapar de una presa o atadura mundana durante el día. **Dominio profesional:** Foundry aplica competencia con herramientas de peletero y lo registra en tu ficha. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado.",
+      "descripcion": "Con una hora, una piel adecuada y 10 po fabricas un arnés o prenda resistente. Quien lo lleve tiene ventaja en su primera prueba para escapar de una presa o atadura mundana durante el día.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
       "oficio": "Pieles y equipo de viaje",
       "herramientas": [
         "leatherworker"
-      ]
+      ],
+      "tecnicaOficio": "Con una hora, una piel adecuada y 10 po fabricas un arnés o prenda resistente. Quien lo lleve tiene ventaja en su primera prueba para escapar de una presa o atadura mundana durante el día y reduce en 1d6 el primer daño por caída que reciba."
     },
     {
       "id": "alquimista-de-campana",
@@ -2726,14 +2785,15 @@
       "categoria": "oficio",
       "familia": "Reactivos y disolventes",
       "tipo": "solitaria",
-      "descripcion": "Al terminar un Descanso Largo y con 15 po preparas un disolvente o sellador. Durante una hora concede ventaja a una prueba para abrir, limpiar o reparar un mecanismo mundano; no crea explosivos, venenos ni pociones mágicas. **Dominio profesional:** Foundry aplica competencia con suministros de alquimista y lo registra en tu ficha. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado.",
+      "descripcion": "Al terminar un Descanso Largo y con 15 po preparas un disolvente o sellador. Durante una hora concede ventaja a una prueba para abrir, limpiar o reparar un mecanismo mundano; no crea explosivos, venenos ni pociones mágicas.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
       "oficio": "Reactivos y disolventes",
       "herramientas": [
         "alchemist"
-      ]
+      ],
+      "tecnicaOficio": "Al terminar un Descanso Largo y con 15 po preparas un disolvente o sellador. Durante una hora concede ventaja a una prueba para abrir, limpiar o reparar un mecanismo mundano; también puede neutralizar una sustancia corrosiva no mágica."
     },
     {
       "id": "maestro-de-monturas",
@@ -2742,7 +2802,7 @@
       "categoria": "oficio",
       "familia": "Guarnicionería y transporte",
       "tipo": "solitaria",
-      "descripcion": "Con una hora ajustas los arreos de una montura. Hasta tu próximo Descanso Largo, ignora terreno difícil no mágico en sus primeros 10 pies de movimiento de cada turno y su jinete tiene ventaja en la primera prueba para evitar ser desmontado. **Dominio profesional:** Foundry aplica Pericia con herramientas de peletero y lo registra en tu ficha. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado.",
+      "descripcion": "Con una hora ajustas los arreos de una montura. Hasta tu próximo Descanso Largo, ignora terreno difícil no mágico en sus primeros 10 pies de movimiento de cada turno y su jinete tiene ventaja en la primera prueba para evitar ser desmontado.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -2752,7 +2812,8 @@
       ],
       "herramientasPericia": [
         "leatherworker"
-      ]
+      ],
+      "tecnicaOficio": "Con una hora ajustas los arreos de una montura. Hasta tu próximo Descanso Largo, ignora terreno difícil no mágico en sus primeros 10 pies de movimiento de cada turno y su jinete tiene ventaja en la primera prueba para evitar ser desmontado."
     },
     {
       "id": "cirujano-de-vanguardia",
@@ -2761,7 +2822,7 @@
       "categoria": "oficio",
       "familia": "Medicina de campaña",
       "tipo": "solitaria",
-      "descripcion": "Una vez por Descanso Largo, durante un Descanso Corto, gastas un uso de kit de sanador: una criatura recupera PG adicionales iguales a 2d6 + competencia. No recibe este beneficio otra vez hasta completar un Descanso Largo. **Dominio profesional:** Foundry aplica Pericia con suministros de alquimista y lo registra en tu ficha. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado.",
+      "descripcion": "Una vez por Descanso Largo, durante un Descanso Corto, gastas un uso de kit de sanador: una criatura recupera PG adicionales iguales a 2d6 + competencia. No recibe este beneficio otra vez hasta completar un Descanso Largo.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -2771,7 +2832,8 @@
       ],
       "herramientasPericia": [
         "alchemist"
-      ]
+      ],
+      "tecnicaOficio": "Una vez por Descanso Largo, durante un Descanso Corto, gastas un uso de kit médico: una criatura recupera PG adicionales iguales a 2d6 + competencia. Una criatura no recibe de nuevo este beneficio hasta completar un Descanso Largo."
     },
     {
       "id": "arquitecto-del-bastion",
@@ -2780,7 +2842,7 @@
       "categoria": "oficio",
       "familia": "Fortificación avanzada",
       "tipo": "solitaria",
-      "descripcion": "Con una hora, 50 po y una cuadrilla construyes una posición para seis criaturas. Proporciona tres cuartos de cobertura (+5 a CA y salvaciones de Destreza), tiene CA 17 y 40 PG por tramo de 5 pies. **Dominio profesional:** Foundry aplica Pericia con herramientas de albañil y lo registra en tu ficha. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado.",
+      "descripcion": "Con una hora, 50 po y una cuadrilla construyes una posición para seis criaturas. Proporciona tres cuartos de cobertura (+5 a CA y salvaciones de Destreza), tiene CA 17 y 40 PG por tramo de 5 pies.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -2790,7 +2852,8 @@
       ],
       "herramientasPericia": [
         "mason"
-      ]
+      ],
+      "tecnicaOficio": "Con una hora, 50 po y una cuadrilla construyes una posición para seis criaturas. Proporciona tres cuartos de cobertura (+5 a CA y salvaciones de Destreza), tiene CA 17 y 40 PG por tramo de 5 pies; levantarla requiere una hora y herramientas."
     },
     {
       "id": "forjador-de-obras-maestras",
@@ -2799,7 +2862,7 @@
       "categoria": "oficio",
       "familia": "Artesanía legendaria",
       "tipo": "solitaria",
-      "descripcion": "En ocho horas y con 250 po creas un arma, armadura o herramienta mundana excepcional. Elige una propiedad no mágica: pesa 25% menos, resiste corrosión y clima, o posee un compartimento oculto. Su propietario añade 1d6 a una prueba relacionada una vez por Descanso Largo; no concede bonificadores a ataques ni CA. **Dominio profesional:** Foundry aplica Pericia con herramientas de herrero y lo registra en tu ficha. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado.",
+      "descripcion": "En ocho horas y con 250 po creas un arma, armadura o herramienta mundana excepcional. Elige una propiedad no mágica: pesa 25% menos, resiste corrosión y clima, o posee un compartimento oculto. Su propietario añade 1d6 a una prueba relacionada una vez por Descanso Largo; no concede bonificadores a ataques ni CA.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
@@ -2809,7 +2872,8 @@
       ],
       "herramientasPericia": [
         "smith"
-      ]
+      ],
+      "tecnicaOficio": "En ocho horas y con 250 po creas un arma, armadura o herramienta mundana excepcional. Elige una propiedad no mágica: pesa 25% menos, resiste corrosión y clima, o posee un compartimento oculto. Su propietario añade 1d6 a una prueba relacionada una vez por Descanso Largo."
     },
     {
       "id": "voz-del-mercado",
@@ -3078,14 +3142,15 @@
       "categoria": "oficio",
       "familia": "Camino del Taller de Campaña",
       "tipo": "encadenada",
-      "descripcion": "Abres taller portátil y obtienes competencia con herramientas de hojalatero. Una vez por Descanso Largo ensamblas una cuña, polea o soporte de carga por 5 po; permite superar una prueba mundana apropiada con ventaja. **Dominio profesional:** Foundry aplica competencia con herramientas de hojalatero y lo registra en tu ficha. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado.",
+      "descripcion": "Abres taller portátil y obtienes competencia con herramientas de hojalatero. Una vez por Descanso Largo ensamblas una cuña, polea o soporte de carga por 5 po; permite superar una prueba mundana apropiada con ventaja.",
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": [],
       "oficio": "Ingeniería de campaña",
       "herramientas": [
         "tinker"
-      ]
+      ],
+      "tecnicaOficio": "Con 5 po y 10 minutos montas un banco portátil, una cuña, una polea o un soporte de carga. Una vez antes del próximo Descanso Largo, una criatura que use tu montaje obtiene ventaja en una prueba de Fuerza o herramienta para mover, sujetar o asegurar una carga mundana."
     },
     {
       "id": "cadena-taller-campana-3",
@@ -3094,7 +3159,7 @@
       "categoria": "oficio",
       "familia": "Camino del Taller de Campaña",
       "tipo": "encadenada",
-      "descripcion": "Reparas un objeto mundano roto durante un Descanso Corto con materiales por el 10% de su valor. Una vez por Descanso Largo refuerzas un escudo o armadura: su portador reduce en competencia el primer daño físico que reciba antes del siguiente descanso. **Dominio profesional:** Foundry aplica competencia con herramientas de hojalatero y lo registra en tu ficha. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado.",
+      "descripcion": "Reparas un objeto mundano roto durante un Descanso Corto con materiales por el 10% de su valor. Una vez por Descanso Largo refuerzas un escudo o armadura: su portador reduce en competencia el primer daño físico que reciba antes del siguiente descanso.",
       "clase": [],
       "prerrequisitosDotes": [
         "cadena-taller-campana-1"
@@ -3103,7 +3168,8 @@
       "oficio": "Ingeniería de campaña",
       "herramientas": [
         "tinker"
-      ]
+      ],
+      "tecnicaOficio": "Durante un Descanso Corto reparas un objeto mundano roto con materiales por el 10% de su valor. Una vez por Descanso Largo refuerzas un escudo o armadura: su portador reduce en tu bonificador de competencia el primer daño físico que reciba antes del siguiente descanso."
     },
     {
       "id": "cadena-taller-campana-5",
@@ -3124,7 +3190,8 @@
       ],
       "herramientasPericia": [
         "tinker"
-      ]
+      ],
+      "tecnicaOficio": "Al fabricar un dispositivo mundano reduces a la mitad el tiempo, no el coste. Una vez por Descanso Corto añades 1d8 a una prueba con herramientas después de tirar y antes de conocer el resultado."
     },
     {
       "id": "cadena-taller-campana-7",
@@ -3133,7 +3200,7 @@
       "categoria": "oficio",
       "familia": "Camino del Taller de Campaña",
       "tipo": "encadenada",
-      "descripcion": "Con una hora y 15 po organizas una cuadrilla para construir una barricada de 15 pies. Proporciona media cobertura a seis criaturas y tiene CA 15 y 30 PG por tramo de 5 pies. **Dominio profesional:** Foundry aplica Pericia con herramientas de hojalatero y lo registra en tu ficha. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado.",
+      "descripcion": "Con una hora y 15 po organizas una cuadrilla para construir una barricada de 15 pies. Proporciona media cobertura a seis criaturas y tiene CA 15 y 30 PG por tramo de 5 pies.",
       "clase": [],
       "prerrequisitosDotes": [
         "cadena-taller-campana-5"
@@ -3145,7 +3212,8 @@
       ],
       "herramientasPericia": [
         "tinker"
-      ]
+      ],
+      "tecnicaOficio": "Con una hora y 15 po organizas una cuadrilla para construir una barricada de 15 pies. Proporciona media cobertura a seis criaturas y tiene CA 15 y 30 PG por tramo de 5 pies."
     },
     {
       "id": "cadena-taller-campana-9",
@@ -3154,7 +3222,7 @@
       "categoria": "oficio",
       "familia": "Camino del Taller de Campaña",
       "tipo": "encadenada",
-      "descripcion": "Al terminar un Descanso Largo eliges hasta competencia aliados: cada uno añade 1d4 a su primera prueba de herramientas, reparación o logística durante las siguientes 24 horas. **Dominio profesional:** Foundry aplica Pericia con herramientas de hojalatero y lo registra en tu ficha. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado.",
+      "descripcion": "Al terminar un Descanso Largo eliges hasta competencia aliados: cada uno añade 1d4 a su primera prueba de herramientas, reparación o logística durante las siguientes 24 horas.",
       "clase": [],
       "prerrequisitosDotes": [
         "cadena-taller-campana-7"
@@ -3166,7 +3234,8 @@
       ],
       "herramientasPericia": [
         "tinker"
-      ]
+      ],
+      "tecnicaOficio": "Al terminar un Descanso Largo eliges hasta tu bonificador de competencia de aliados; cada uno añade 1d4 a su primera prueba de herramientas, reparación o logística durante las siguientes 24 horas."
     },
     {
       "id": "cadena-taller-campana-11",
@@ -3187,7 +3256,8 @@
       ],
       "herramientasPericia": [
         "tinker"
-      ]
+      ],
+      "tecnicaOficio": "Al supervisar una obra mundana trabajas con seis personas y reduces un tercio el tiempo necesario; el coste no cambia. Una vez por Descanso Largo, evita además que un error de coordinación arruine una etapa ya completada."
     },
     {
       "id": "cadena-taller-campana-13",
@@ -3196,7 +3266,7 @@
       "categoria": "oficio",
       "familia": "Camino del Taller de Campaña",
       "tipo": "encadenada",
-      "descripcion": "Con una hora, 50 po y una cuadrilla construyes una posición defensiva para seis criaturas. Proporciona tres cuartos de cobertura (+5 CA y salvaciones de Destreza), CA 17 y 40 PG por tramo de 5 pies. **Dominio profesional:** Foundry aplica Pericia con herramientas de hojalatero y lo registra en tu ficha. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado.",
+      "descripcion": "Con una hora, 50 po y una cuadrilla construyes una posición defensiva para seis criaturas. Proporciona tres cuartos de cobertura (+5 CA y salvaciones de Destreza), CA 17 y 40 PG por tramo de 5 pies.",
       "clase": [],
       "prerrequisitosDotes": [
         "cadena-taller-campana-11"
@@ -3208,7 +3278,8 @@
       ],
       "herramientasPericia": [
         "tinker"
-      ]
+      ],
+      "tecnicaOficio": "Con una hora, 50 po y una cuadrilla construyes una posición defensiva para seis criaturas. Proporciona tres cuartos de cobertura (+5 a CA y salvaciones de Destreza), CA 17 y 40 PG por tramo de 5 pies."
     },
     {
       "id": "cadena-taller-campana-15",
@@ -3229,7 +3300,8 @@
       ],
       "herramientasPericia": [
         "tinker"
-      ]
+      ],
+      "tecnicaOficio": "Una vez por Descanso Largo diseñas un artilugio mundano que sujeta, eleva, mide o abre un mecanismo no mágico durante una escena. Cuesta 25 po y no puede atacar, conceder magia ni sustituir una llave única."
     },
     {
       "id": "cadena-taller-campana-17",
@@ -3238,7 +3310,7 @@
       "categoria": "oficio",
       "familia": "Camino del Taller de Campaña",
       "tipo": "encadenada",
-      "descripcion": "Fundas una red de seis artesanos no combatientes donde haya taller o mercado. Una vez por semana solicitas una reparación compleja o fabricas un objeto común a precio de coste; requiere materiales, salario y una jornada. **Dominio profesional:** Foundry aplica Pericia con herramientas de hojalatero y lo registra en tu ficha. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado.",
+      "descripcion": "Fundas una red de seis artesanos no combatientes donde haya taller o mercado. Una vez por semana solicitas una reparación compleja o fabricas un objeto común a precio de coste; requiere materiales, salario y una jornada.",
       "clase": [],
       "prerrequisitosDotes": [
         "cadena-taller-campana-15"
@@ -3250,7 +3322,8 @@
       ],
       "herramientasPericia": [
         "tinker"
-      ]
+      ],
+      "tecnicaOficio": "Fundas una red de seis artesanos no combatientes donde haya taller o mercado. Una vez por semana solicitas una reparación compleja o fabricas un objeto común a precio de coste; requiere materiales, salario y una jornada."
     },
     {
       "id": "cadena-taller-campana-19",
@@ -3259,7 +3332,7 @@
       "categoria": "oficio",
       "familia": "Camino del Taller de Campaña",
       "tipo": "encadenada",
-      "descripcion": "Durante una semana y con 500 po fabricas una herramienta, arma, armadura o máquina mundana de autor. Su propietario añade 1d8 a una prueba relacionada una vez por Descanso Largo. No concede bonificadores a ataques, CA ni magia. **Dominio profesional:** Foundry aplica Pericia con herramientas de hojalatero y lo registra en tu ficha. Una vez por Descanso Largo, añade 1d4 a una prueba con esa herramienta después de tirar y antes de conocer el resultado.",
+      "descripcion": "Durante una semana y con 500 po fabricas una herramienta, arma, armadura o máquina mundana de autor. Su propietario añade 1d8 a una prueba relacionada una vez por Descanso Largo. No concede bonificadores a ataques, CA ni magia.",
       "clase": [],
       "prerrequisitosDotes": [
         "cadena-taller-campana-17"
@@ -3271,7 +3344,8 @@
       ],
       "herramientasPericia": [
         "tinker"
-      ]
+      ],
+      "tecnicaOficio": "Durante una semana y con 500 po fabricas una herramienta, arma, armadura o máquina mundana de autor. Su propietario añade 1d8 a una prueba relacionada una vez por Descanso Largo; no concede bonificadores a ataques, CA ni magia."
     },
     {
       "id": "cadena-mando-frontera-1",
@@ -3420,6 +3494,688 @@
       ],
       "aliases": [],
       "oficio": null
+    },
+    {
+      "id": "oficio-herbolario-de-senda",
+      "nombre": "Herbolario de la Senda",
+      "nivel": 1,
+      "categoria": "oficio",
+      "familia": "Botánica de viaje",
+      "tipo": "solitaria",
+      "descripcion": "Reconoces plantas útiles, especies tóxicas y ciclos de recolección. Durante una expedición puedes preparar ungüentos y mezclas de conservación sin depender de un laboratorio; nunca produces efectos mágicos ni ingredientes que no existan en la zona.",
+      "oficio": "Herbolaria de campo",
+      "herramientas": [
+        "alchemist"
+      ],
+      "tecnicaOficio": "Con 10 minutos y 3 po de ingredientes preparas una dosis de bálsamo. Como Acción, una criatura obtiene 1d6 PG temporales y ventaja en su siguiente prueba para resistir una enfermedad mundana durante 8 horas."
+    },
+    {
+      "id": "memoria-de-rostros",
+      "nombre": "Memoria de Rostros",
+      "nivel": 1,
+      "categoria": "fuera",
+      "familia": "Observación y memoria",
+      "tipo": "solitaria",
+      "descripcion": "Tras observar a una persona durante un minuto recuerdas con precisión su rostro, voz, vestimenta, gestos y emblemas. Puedes describirla después de semanas sin confundirla con alguien parecido; no recuerdas conversaciones que no hayas escuchado ni detalles ocultos."
+    },
+    {
+      "id": "paso-del-escudo",
+      "nombre": "Paso del Escudo",
+      "nivel": 1,
+      "categoria": "combate",
+      "familia": "Defensa reactiva",
+      "tipo": "solitaria",
+      "descripcion": "Cuando una criatura que puedas ver a 5 pies de ti recibe un impacto, puedes usar tu Reacción para reducir el daño en 1d6 + tu bonificador de competencia. Debes llevar escudo o tener una mano libre para interponerte. Puedes hacerlo un número de veces igual a tu bonificador de competencia por Descanso Largo."
+    },
+    {
+      "id": "oficio-alfarero-de-provisiones",
+      "nombre": "Alfarero de Provisiones",
+      "nivel": 3,
+      "categoria": "oficio",
+      "familia": "Cerámica y almacenamiento",
+      "tipo": "solitaria",
+      "descripcion": "Fabricas recipientes de viaje, filtros, sellos y piezas cerámicas resistentes. Sabes reconocer fallos de cocción y reparar recipientes que protegen agua, medicinas y materiales delicados.",
+      "oficio": "Alfarería de expedición",
+      "herramientas": [
+        "potter"
+      ],
+      "tecnicaOficio": "Con una hora y 5 po fabricas hasta tres recipientes sellados. Durante 24 horas conservan agua o alimentos sin contaminación mundana; cada recipiente puede contener hasta 4 litros y resiste una caída de 10 pies sin romperse."
+    },
+    {
+      "id": "negociador-de-fogatas",
+      "nombre": "Negociador de Fogatas",
+      "nivel": 3,
+      "categoria": "fuera",
+      "familia": "Diplomacia de viaje",
+      "tipo": "solitaria",
+      "descripcion": "Sabes abrir conversaciones entre viajeros, grupos rivales y comunidades aisladas. Una vez que has compartido diez minutos de conversación tranquila, puedes identificar el interés común más evidente sin conocer pensamientos ni obligar a nadie a cooperar."
+    },
+    {
+      "id": "respuesta-veloz",
+      "nombre": "Respuesta Veloz",
+      "nivel": 3,
+      "categoria": "combate",
+      "familia": "Contraataque y movilidad",
+      "tipo": "solitaria",
+      "descripcion": "Una vez por Descanso Corto, cuando una criatura que puedas ver falle un ataque cuerpo a cuerpo contra ti, puedes usar tu Reacción para moverte hasta 10 pies sin provocar ataques de oportunidad de esa criatura. Si terminas adyacente a ella, tienes ventaja en tu próximo ataque contra ella antes del final de tu siguiente turno."
+    },
+    {
+      "id": "oficio-ingeniero-de-travesia",
+      "nombre": "Ingeniero de Travesía",
+      "nivel": 5,
+      "categoria": "oficio",
+      "familia": "Mecánica de campaña",
+      "tipo": "solitaria",
+      "descripcion": "Preparas mecanismos de carga, soportes, poleas y puentes portátiles. Puedes evaluar el peso, tensión y estabilidad de una estructura improvisada y detectar cuándo un sistema fallará antes de que alguien dependa de él.",
+      "oficio": "Ingeniería de expedición",
+      "herramientas": [
+        "tinker"
+      ],
+      "tecnicaOficio": "Con 15 minutos y 10 po preparas un polipasto. Durante una escena permite levantar o bajar hasta 1.000 libras con seguridad y concede ventaja a una prueba de Fuerza para mover una carga; requiere anclaje firme y no arrastra criaturas contra su voluntad."
+    },
+    {
+      "id": "investigador-de-siniestros",
+      "nombre": "Investigador de Siniestros",
+      "nivel": 5,
+      "categoria": "fuera",
+      "familia": "Investigación forense",
+      "tipo": "solitaria",
+      "descripcion": "Examinas derrumbes, incendios, sabotajes y escenas alteradas. Distingues daños accidentales de intervención deliberada y reconstruyes la secuencia probable de hechos a partir de vestigios materiales, sin revelar información que la escena no contenga."
+    },
+    {
+      "id": "quiebra-de-guardia",
+      "nombre": "Quiebra de Guardia",
+      "nivel": 5,
+      "categoria": "combate",
+      "familia": "Presión ofensiva",
+      "tipo": "solitaria",
+      "descripcion": "Una vez por Descanso Corto, cuando impactes a una criatura con un ataque de arma, puedes añadir 2d6 al daño y obligarla a superar una salvación de Fuerza CD 8 + tu bonificador de competencia + tu modificador de Fuerza o Destreza (a tu elección). Si falla, queda derribada o es empujada 10 pies, a tu elección."
+    },
+    {
+      "id": "oficio-marinero-de-guardia",
+      "nombre": "Marinero de Guardia",
+      "nivel": 7,
+      "categoria": "oficio",
+      "familia": "Mantenimiento naval",
+      "tipo": "solitaria",
+      "descripcion": "Conoces maniobras de amarre, balanceo, velas, lastre y respuesta a temporales. Puedes dirigir una tripulación pequeña bajo presión y reconocer señales de fatiga estructural antes de que una embarcación quede comprometida.",
+      "oficio": "Marinería y aparejos",
+      "herramientas": [
+        "carpenter"
+      ],
+      "tecnicaOficio": "Durante una travesía, una vez por Descanso Largo puedes estabilizar una embarcación durante una escena. La embarcación y su tripulación obtienen ventaja en la siguiente prueba para resistir una corriente, temporal o maniobra peligrosa; además evita que un fallo ordinario cause daño estructural."
+    },
+    {
+      "id": "guia-de-rutas-imposibles",
+      "nombre": "Guía de Rutas Imposibles",
+      "nivel": 7,
+      "categoria": "fuera",
+      "familia": "Exploración avanzada",
+      "tipo": "solitaria",
+      "descripcion": "Encuentras pasos alternativos en montañas, ruinas, bosques densos y zonas urbanas laberínticas. Tras explorar diez minutos, señalas un trayecto practicable que evita el obstáculo mundano más evidente; no crea caminos ni sortea barreras mágicas."
+    },
+    {
+      "id": "cazador-de-flancos",
+      "nombre": "Cazador de Flancos",
+      "nivel": 7,
+      "categoria": "combate",
+      "familia": "Presión coordinada",
+      "tipo": "solitaria",
+      "descripcion": "Cuando atacas a una criatura que está a 5 pies de uno de tus aliados y ese aliado no está incapacitado, infliges daño adicional igual a tu bonificador de competencia una vez por turno. No se acumula con otra aplicación de este mega-don."
+    },
+    {
+      "id": "oficio-ritualista-de-vidrio",
+      "nombre": "Vidriero de Precisión",
+      "nivel": 9,
+      "categoria": "oficio",
+      "familia": "Óptica y laboratorio",
+      "tipo": "solitaria",
+      "descripcion": "Construyes lentes, prismas, frascos de presión y recipientes capaces de soportar procesos delicados. Puedes corregir distorsiones ópticas y fabricar material de laboratorio específico para una investigación.",
+      "oficio": "Vidriería técnica",
+      "herramientas": [
+        "glassblower"
+      ],
+      "tecnicaOficio": "Con una hora y 15 po fabricas una lente de precisión. Durante 8 horas, quien la utilice obtiene ventaja en una prueba de Percepción o Investigación para distinguir detalles visuales a una distancia de hasta 120 pies; la lente no atraviesa oscuridad ni obstáculos."
+    },
+    {
+      "id": "lector-de-ruinas",
+      "nombre": "Lector de Ruinas",
+      "nivel": 9,
+      "categoria": "fuera",
+      "familia": "Arqueología y memoria",
+      "tipo": "solitaria",
+      "descripcion": "Reconoces patrones constructivos, marcas de uso, sistemas de escritura deteriorados y señales de ocupación antigua. Tras diez minutos de estudio puedes proponer la función original de una estancia u objeto y separar hechos observables de hipótesis."
+    },
+    {
+      "id": "golpe-de-ruptura",
+      "nombre": "Golpe de Ruptura",
+      "nivel": 9,
+      "categoria": "combate",
+      "familia": "Ruptura de defensa",
+      "tipo": "solitaria",
+      "descripcion": "Una vez por Descanso Corto, cuando impactes a una criatura con un ataque cuerpo a cuerpo, puedes reducir su velocidad a la mitad hasta el inicio de tu siguiente turno. Si está concentrándose, tiene desventaja en la salvación de Constitución provocada por ese daño."
+    },
+    {
+      "id": "oficio-curtidor-de-guerra",
+      "nombre": "Guarnicionero de Guerra",
+      "nivel": 11,
+      "categoria": "oficio",
+      "familia": "Arneses y monturas",
+      "tipo": "solitaria",
+      "descripcion": "Fabricas correajes, cinchas, fundas y arneses para jinetes, exploradores y animales de carga. Reconoces puntos de presión y ajustas equipo para evitar heridas, pérdida de carga y roturas durante marchas largas.",
+      "oficio": "Guarnicionería militar",
+      "herramientas": [
+        "leatherworker"
+      ],
+      "tecnicaOficio": "Con una hora y 15 po equipas hasta tres monturas o criaturas de carga. Durante 24 horas, sus jinetes o cuidadores obtienen ventaja en la primera prueba para evitar una caída o pérdida de carga, y cada montura ignora los primeros 10 pies de terreno difícil no mágico de cada turno."
+    },
+    {
+      "id": "diplomatico-de-fronteras",
+      "nombre": "Diplomático de Fronteras",
+      "nivel": 11,
+      "categoria": "fuera",
+      "familia": "Diplomacia regional",
+      "tipo": "solitaria",
+      "descripcion": "Conoces protocolos de hospitalidad, agravios históricos y símbolos de autoridad entre comunidades. Cuando llegas a una región puedes identificar qué figura local tiene legitimidad para negociar y qué gesto evitaría una ofensa previsible."
+    },
+    {
+      "id": "disciplina-de-centinela",
+      "nombre": "Disciplina de Centinela",
+      "nivel": 11,
+      "categoria": "combate",
+      "familia": "Vigilancia y control",
+      "tipo": "solitaria",
+      "descripcion": "Mientras no estés incapacitado, una criatura hostil que entre en tu alcance cuerpo a cuerpo provoca una oportunidad de ataque incluso si utilizó Destrabarse. Puedes beneficiarte de esta regla una vez por ronda y no más de una vez contra la misma criatura durante su turno."
+    },
+    {
+      "id": "oficio-restaurador-de-campana",
+      "nombre": "Restaurador de Campaña",
+      "nivel": 13,
+      "categoria": "oficio",
+      "familia": "Conservación de equipo",
+      "tipo": "solitaria",
+      "descripcion": "Restauras equipo, herramientas, documentos y piezas de valor afectadas por humedad, corrosión o uso prolongado. Distingues un daño superficial de uno que compromete la función y puedes organizar reparaciones con recursos de campaña.",
+      "oficio": "Restauración de campo",
+      "herramientas": [
+        "jeweler"
+      ],
+      "herramientasPericia": [
+        "jeweler"
+      ],
+      "tecnicaOficio": "Una vez por Descanso Largo, durante una hora y aportando materiales por 25 po, restauras un objeto mundano roto de tamaño Grande o menor a su estado funcional. Si es una reliquia no mágica, conservas sus marcas, inscripciones y valor histórico; no recuperas poderes sobrenaturales."
+    },
+    {
+      "id": "observador-de-conspiraciones",
+      "nombre": "Observador de Conspiraciones",
+      "nivel": 13,
+      "categoria": "fuera",
+      "familia": "Lectura de facciones",
+      "tipo": "solitaria",
+      "descripcion": "Detectas patrones de coordinación entre actores, contradicciones de agenda y movimientos que no encajan con la versión pública. Tras observar una facción durante una escena, puedes formular dos hipótesis comprobables y señalar qué evidencia falta."
+    },
+    {
+      "id": "protector-de-conjuros",
+      "nombre": "Protector de Conjuros",
+      "nivel": 13,
+      "categoria": "combate",
+      "familia": "Defensa arcana",
+      "tipo": "solitaria",
+      "descripcion": "Cuando una criatura que puedas ver a 30 pies haga una salvación contra un conjuro, puedes usar tu Reacción para añadir tu bonificador de competencia a esa salvación. Puedes hacerlo un número de veces igual a tu bonificador de competencia por Descanso Largo."
+    },
+    {
+      "id": "oficio-artesano-de-rescate",
+      "nombre": "Artesano de Rescate",
+      "nivel": 15,
+      "categoria": "oficio",
+      "familia": "Salvamento y recuperación",
+      "tipo": "solitaria",
+      "descripcion": "Recuperas piezas útiles de maquinaria, armaduras y estructuras dañadas sin agravar el riesgo. Sabes identificar qué puede reutilizarse, cómo desmontarlo y qué debe dejarse intacto para evitar un derrumbe o una reacción peligrosa.",
+      "oficio": "Salvamento técnico",
+      "herramientas": [
+        "tinker"
+      ],
+      "herramientasPericia": [
+        "tinker"
+      ],
+      "tecnicaOficio": "Una vez por Descanso Largo, durante 10 minutos desmontas un mecanismo o estructura mundana averiada y recuperas materiales equivalentes al 50% de su coste de fabricación. No puedes obtener componentes mágicos ni objetos completos."
+    },
+    {
+      "id": "maestro-de-mensajeros",
+      "nombre": "Maestro de Mensajeros",
+      "nivel": 15,
+      "categoria": "fuera",
+      "familia": "Comunicación y redes",
+      "tipo": "solitaria",
+      "descripcion": "Organizas una red de mensajeros, códigos de verificación y rutas de relevo. En una región con caminos y asentamientos puedes entregar un mensaje fiable a un destino conocido sin exponer todo el contenido a un único portador."
+    },
+    {
+      "id": "ofensiva-coordinada",
+      "nombre": "Ofensiva Coordinada",
+      "nivel": 15,
+      "categoria": "combate",
+      "familia": "Mando ofensivo",
+      "tipo": "solitaria",
+      "descripcion": "Una vez por Descanso Largo, como Acción adicional designas a una criatura visible a 30 pies durante un asalto. La primera vez que hasta tres aliados impacten a ese objetivo antes del inicio de tu siguiente turno, cada impacto inflige daño adicional igual a tu bonificador de competencia."
+    },
+    {
+      "id": "oficio-maestro-de-puentes",
+      "nombre": "Maestro de Puentes",
+      "nivel": 17,
+      "categoria": "oficio",
+      "familia": "Obra e ingeniería mayor",
+      "tipo": "solitaria",
+      "descripcion": "Diseñas pasos elevados, pasarelas, soportes y cruces temporales para grupos y caravanas. Evalúas el terreno, distribuyes el peso y diriges una cuadrilla para levantar una solución segura sobre obstáculos conocidos.",
+      "oficio": "Ingeniería de puentes",
+      "herramientas": [
+        "mason"
+      ],
+      "herramientasPericia": [
+        "mason"
+      ],
+      "tecnicaOficio": "Con cuatro horas, 100 po y seis ayudantes construyes un paso de hasta 30 pies sobre una grieta o cauce de hasta 20 pies de ancho. Soporta seis criaturas a la vez, tiene CA 17 y 50 PG por tramo de 5 pies; el DM fija si el terreno permite anclarlo."
+    },
+    {
+      "id": "navegante-de-destinos",
+      "nombre": "Navegante de Destinos",
+      "nivel": 17,
+      "categoria": "fuera",
+      "familia": "Rutas y planificación",
+      "tipo": "solitaria",
+      "descripcion": "Calculas ventanas de viaje, reservas, clima y rutas alternativas con precisión extraordinaria. Una vez por Descanso Largo puedes planificar una jornada completa para un grupo; el DM debe indicar los riesgos visibles y tú eliges la ruta que mejor los gestione."
+    },
+    {
+      "id": "baluarte-viviente",
+      "nombre": "Baluarte Viviente",
+      "nivel": 17,
+      "categoria": "combate",
+      "familia": "Protección de formación",
+      "tipo": "solitaria",
+      "descripcion": "Mientras no estés incapacitado, los aliados a 5 pies de ti obtienen +1 a la CA contra ataques de oportunidad y ventaja en pruebas o salvaciones para resistir ser empujados o derribados. El beneficio requiere que puedas moverte y defender el espacio."
+    },
+    {
+      "id": "oficio-arconte-de-taller",
+      "nombre": "Arconte de Taller",
+      "nivel": 19,
+      "categoria": "oficio",
+      "familia": "Maestría artesanal",
+      "tipo": "solitaria",
+      "descripcion": "Tu autoridad técnica te permite dirigir proyectos complejos y evaluar métodos de fabricación que otros especialistas no pueden coordinar. Puedes transformar un taller local en una referencia profesional y dejar procedimientos que sobrevivan a tu ausencia.",
+      "oficio": "Dirección de obra maestra",
+      "herramientas": [
+        "tinker"
+      ],
+      "herramientasPericia": [
+        "tinker"
+      ],
+      "tecnicaOficio": "Una vez por campaña, con una semana, un taller, 500 po y una cuadrilla, produces una obra maestra mundana de gran escala. Elige una función útil no mágica acordada con el DM; debe poder describirse mediante materiales, alcance, mantenimiento y límites verificables."
+    },
+    {
+      "id": "cronista-de-epocas",
+      "nombre": "Cronista de Épocas",
+      "nivel": 19,
+      "categoria": "fuera",
+      "familia": "Historia viva",
+      "tipo": "solitaria",
+      "descripcion": "Tu archivo personal reúne crónicas, mapas, genealogías y versiones enfrentadas de los grandes sucesos. Una vez por Descanso Largo puedes consultar tus registros y obtener una pista histórica fiable sobre un acontecimiento conocido, siempre que hayas tenido acceso previo a fuentes relacionadas."
+    },
+    {
+      "id": "voluntad-inquebrantable",
+      "nombre": "Voluntad Inquebrantable",
+      "nivel": 19,
+      "categoria": "combate",
+      "familia": "Resolución legendaria",
+      "tipo": "solitaria",
+      "descripcion": "Una vez por Descanso Largo, cuando falles una salvación, puedes repetirla y debes usar el nuevo resultado. Debes decidirlo antes de que se apliquen las consecuencias del fallo; no puedes usar esta facultad si estás incapacitado."
+    },
+    {
+      "id": "cadena-cofradia-viva-1",
+      "nombre": "Aprendiz de la Cofradía",
+      "nivel": 1,
+      "categoria": "oficio",
+      "familia": "Cofradía Viva · camino de oficio",
+      "tipo": "encadenada",
+      "descripcion": "Con una jornada y 10 po estableces una estación de trabajo en un asentamiento. Obtienes un espacio seguro para guardar herramientas y hasta dos ayudantes pueden realizar tareas sencillas bajo tu supervisión.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Administración de talleres",
+      "herramientas": [
+        "tinker"
+      ],
+      "herramientasPericia": [],
+      "tecnicaOficio": "Con una jornada y 10 po estableces una estación de trabajo en un asentamiento. Obtienes un espacio seguro para guardar herramientas y hasta dos ayudantes pueden realizar tareas sencillas bajo tu supervisión."
+    },
+    {
+      "id": "cadena-red-de-rastros-1",
+      "nombre": "Informante de Camino",
+      "nivel": 1,
+      "categoria": "fuera",
+      "familia": "Red de Rastros · camino de información",
+      "tipo": "encadenada",
+      "descripcion": "En cada asentamiento donde pases un día puedes establecer un contacto local. Una vez por Descanso Largo puedes solicitarle un rumor concreto; el contacto solo conoce lo que razonablemente haya podido observar.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": []
+    },
+    {
+      "id": "cadena-cofradia-viva-3",
+      "nombre": "Encargado de Suministros",
+      "nivel": 3,
+      "categoria": "oficio",
+      "familia": "Cofradía Viva · camino de oficio",
+      "tipo": "encadenada",
+      "descripcion": "Una vez por Descanso Largo, cuando trabajes en un asentamiento, localizas materiales mundanos comunes y reduces en un 10% su coste total para un proyecto de hasta 100 po; no generas existencias ni descuentos mágicos.",
+      "clase": [],
+      "prerrequisitosDotes": [
+        "cadena-cofradia-viva-1"
+      ],
+      "aliases": [],
+      "oficio": "Administración de talleres",
+      "herramientas": [
+        "tinker"
+      ],
+      "herramientasPericia": [],
+      "tecnicaOficio": "Una vez por Descanso Largo, cuando trabajes en un asentamiento, localizas materiales mundanos comunes y reduces en un 10% su coste total para un proyecto de hasta 100 po; no generas existencias ni descuentos mágicos."
+    },
+    {
+      "id": "cadena-red-de-rastros-3",
+      "nombre": "Red de Posadas",
+      "nivel": 3,
+      "categoria": "fuera",
+      "familia": "Red de Rastros · camino de información",
+      "tipo": "encadenada",
+      "descripcion": "Conoces posaderos, carreteros y comerciantes. Durante un viaje puedes conseguir alojamiento seguro y una ruta alternativa en una región habitada, pagando los precios normales.",
+      "clase": [],
+      "prerrequisitosDotes": [
+        "cadena-red-de-rastros-1"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "cadena-cofradia-viva-5",
+      "nombre": "Maestro de Procesos",
+      "nivel": 5,
+      "categoria": "oficio",
+      "familia": "Cofradía Viva · camino de oficio",
+      "tipo": "encadenada",
+      "descripcion": "Cuando diriges una obra, divides el trabajo en tres etapas verificables. Una vez por Descanso Corto puedes repetir una prueba de herramienta fallida de uno de tus ayudantes; debe usar el nuevo resultado.",
+      "clase": [],
+      "prerrequisitosDotes": [
+        "cadena-cofradia-viva-3"
+      ],
+      "aliases": [],
+      "oficio": "Administración de talleres",
+      "herramientas": [
+        "tinker"
+      ],
+      "herramientasPericia": [],
+      "tecnicaOficio": "Cuando diriges una obra, divides el trabajo en tres etapas verificables. Una vez por Descanso Corto puedes repetir una prueba de herramienta fallida de uno de tus ayudantes; debe usar el nuevo resultado."
+    },
+    {
+      "id": "cadena-red-de-rastros-5",
+      "nombre": "Voces del Mercado",
+      "nivel": 5,
+      "categoria": "fuera",
+      "familia": "Red de Rastros · camino de información",
+      "tipo": "encadenada",
+      "descripcion": "Tras una hora recopilando conversaciones, obtienes dos rumores locales: uno fiable y otro incompleto o sesgado. El DM distingue qué información está confirmada y quién podría verificarla.",
+      "clase": [],
+      "prerrequisitosDotes": [
+        "cadena-red-de-rastros-3"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "cadena-cofradia-viva-7",
+      "nombre": "Taller Itinerante",
+      "nivel": 7,
+      "categoria": "oficio",
+      "familia": "Cofradía Viva · camino de oficio",
+      "tipo": "encadenada",
+      "descripcion": "Con una hora y 25 po montas un taller portátil. Durante 8 horas puedes reparar objetos mundanos de tamaño Mediano o menor sin desplazarte a una ciudad, si cuentas con piezas y herramientas.",
+      "clase": [],
+      "prerrequisitosDotes": [
+        "cadena-cofradia-viva-5"
+      ],
+      "aliases": [],
+      "oficio": "Administración de talleres",
+      "herramientas": [
+        "tinker"
+      ],
+      "herramientasPericia": [
+        "tinker"
+      ],
+      "tecnicaOficio": "Con una hora y 25 po montas un taller portátil. Durante 8 horas puedes reparar objetos mundanos de tamaño Mediano o menor sin desplazarte a una ciudad, si cuentas con piezas y herramientas."
+    },
+    {
+      "id": "cadena-red-de-rastros-7",
+      "nombre": "Corresponsales de Región",
+      "nivel": 7,
+      "categoria": "fuera",
+      "familia": "Red de Rastros · camino de información",
+      "tipo": "encadenada",
+      "descripcion": "Mantienes contactos en hasta tres asentamientos. Una vez por semana puedes recibir un mensaje sobre cambios importantes ocurridos allí, si existe una vía de comunicación viable.",
+      "clase": [],
+      "prerrequisitosDotes": [
+        "cadena-red-de-rastros-5"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "cadena-cofradia-viva-9",
+      "nombre": "Jefe de Producción",
+      "nivel": 9,
+      "categoria": "oficio",
+      "familia": "Cofradía Viva · camino de oficio",
+      "tipo": "encadenada",
+      "descripcion": "Una vez por Descanso Largo, una cuadrilla de hasta seis artesanos reduce a la mitad el tiempo de una reparación o fabricación mundana; los costes, salarios y riesgos permanecen.",
+      "clase": [],
+      "prerrequisitosDotes": [
+        "cadena-cofradia-viva-7"
+      ],
+      "aliases": [],
+      "oficio": "Administración de talleres",
+      "herramientas": [
+        "tinker"
+      ],
+      "herramientasPericia": [
+        "tinker"
+      ],
+      "tecnicaOficio": "Una vez por Descanso Largo, una cuadrilla de hasta seis artesanos reduce a la mitad el tiempo de una reparación o fabricación mundana; los costes, salarios y riesgos permanecen."
+    },
+    {
+      "id": "cadena-red-de-rastros-9",
+      "nombre": "Archivo de Rumores",
+      "nivel": 9,
+      "categoria": "fuera",
+      "familia": "Red de Rastros · camino de información",
+      "tipo": "encadenada",
+      "descripcion": "Tras estudiar tus notas durante 10 minutos, obtienes ventaja en una prueba de Investigación o Perspicacia para conectar dos rumores documentados; no deduces datos que nunca fueron registrados.",
+      "clase": [],
+      "prerrequisitosDotes": [
+        "cadena-red-de-rastros-7"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "cadena-cofradia-viva-11",
+      "nombre": "Red de Artesanos",
+      "nivel": 11,
+      "categoria": "oficio",
+      "familia": "Cofradía Viva · camino de oficio",
+      "tipo": "encadenada",
+      "descripcion": "En una región donde tengas taller puedes solicitar una reparación, herramienta común o proveedor fiable. Una vez por semana el DM debe ofrecer una alternativa realista, con precio y plazo.",
+      "clase": [],
+      "prerrequisitosDotes": [
+        "cadena-cofradia-viva-9"
+      ],
+      "aliases": [],
+      "oficio": "Administración de talleres",
+      "herramientas": [
+        "tinker"
+      ],
+      "herramientasPericia": [
+        "tinker"
+      ],
+      "tecnicaOficio": "En una región donde tengas taller puedes solicitar una reparación, herramienta común o proveedor fiable. Una vez por semana el DM debe ofrecer una alternativa realista, con precio y plazo."
+    },
+    {
+      "id": "cadena-red-de-rastros-11",
+      "nombre": "Enlaces de Frontera",
+      "nivel": 11,
+      "categoria": "fuera",
+      "familia": "Red de Rastros · camino de información",
+      "tipo": "encadenada",
+      "descripcion": "Puedes organizar una reunión neutral entre dos grupos que estén dispuestos a hablar. Cada parte conserva sus decisiones y puede retirarse; tú obtienes ventaja en la primera prueba de Persuasión para fijar el encuentro.",
+      "clase": [],
+      "prerrequisitosDotes": [
+        "cadena-red-de-rastros-9"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "cadena-cofradia-viva-13",
+      "nombre": "Ingenio Patentado",
+      "nivel": 13,
+      "categoria": "oficio",
+      "familia": "Cofradía Viva · camino de oficio",
+      "tipo": "encadenada",
+      "descripcion": "Diseñas una mejora mundana para un equipo: menor peso, cierre rápido, mantenimiento sencillo o resistencia climática. Una vez por Descanso Largo la aplicas a un objeto común sin convertirlo en mágico.",
+      "clase": [],
+      "prerrequisitosDotes": [
+        "cadena-cofradia-viva-11"
+      ],
+      "aliases": [],
+      "oficio": "Administración de talleres",
+      "herramientas": [
+        "tinker"
+      ],
+      "herramientasPericia": [
+        "tinker"
+      ],
+      "tecnicaOficio": "Diseñas una mejora mundana para un equipo: menor peso, cierre rápido, mantenimiento sencillo o resistencia climática. Una vez por Descanso Largo la aplicas a un objeto común sin convertirlo en mágico."
+    },
+    {
+      "id": "cadena-red-de-rastros-13",
+      "nombre": "Red de Inteligencia",
+      "nivel": 13,
+      "categoria": "fuera",
+      "familia": "Red de Rastros · camino de información",
+      "tipo": "encadenada",
+      "descripcion": "Una vez por Descanso Largo puedes pedir a tus contactos que investiguen un lugar, persona o facción en una región donde tengas presencia. Recibes una pista verificable en un plazo razonable, no una respuesta omnisciente.",
+      "clase": [],
+      "prerrequisitosDotes": [
+        "cadena-red-de-rastros-11"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "cadena-cofradia-viva-15",
+      "nombre": "Casa de Oficios",
+      "nivel": 15,
+      "categoria": "oficio",
+      "familia": "Cofradía Viva · camino de oficio",
+      "tipo": "encadenada",
+      "descripcion": "Diriges una casa con hasta doce especialistas. Una vez por semana puedes encargar un proyecto mundano que normalmente requeriría una cuadrilla; pagas el coste completo y recibes avances verificables.",
+      "clase": [],
+      "prerrequisitosDotes": [
+        "cadena-cofradia-viva-13"
+      ],
+      "aliases": [],
+      "oficio": "Administración de talleres",
+      "herramientas": [
+        "tinker"
+      ],
+      "herramientasPericia": [
+        "tinker"
+      ],
+      "tecnicaOficio": "Diriges una casa con hasta doce especialistas. Una vez por semana puedes encargar un proyecto mundano que normalmente requeriría una cuadrilla; pagas el coste completo y recibes avances verificables."
+    },
+    {
+      "id": "cadena-red-de-rastros-15",
+      "nombre": "Consejo de Contactos",
+      "nivel": 15,
+      "categoria": "fuera",
+      "familia": "Red de Rastros · camino de información",
+      "tipo": "encadenada",
+      "descripcion": "Cuando llegues a un asentamiento con aliados, puedes convocar hasta tres contactos para comparar versiones. Obtienes ventaja en una prueba de Historia, Investigación o Perspicacia relativa al asunto tratado.",
+      "clase": [],
+      "prerrequisitosDotes": [
+        "cadena-red-de-rastros-13"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "cadena-cofradia-viva-17",
+      "nombre": "Colegio de Maestros",
+      "nivel": 17,
+      "categoria": "oficio",
+      "familia": "Cofradía Viva · camino de oficio",
+      "tipo": "encadenada",
+      "descripcion": "Formas a tres aprendices para una especialidad concreta. Durante un proyecto, sus pruebas de herramienta no pueden sufrir desventaja por falta de instrucción o coordinación si disponen del equipo apropiado.",
+      "clase": [],
+      "prerrequisitosDotes": [
+        "cadena-cofradia-viva-15"
+      ],
+      "aliases": [],
+      "oficio": "Administración de talleres",
+      "herramientas": [
+        "tinker"
+      ],
+      "herramientasPericia": [
+        "tinker"
+      ],
+      "tecnicaOficio": "Formas a tres aprendices para una especialidad concreta. Durante un proyecto, sus pruebas de herramienta no pueden sufrir desventaja por falta de instrucción o coordinación si disponen del equipo apropiado."
+    },
+    {
+      "id": "cadena-red-de-rastros-17",
+      "nombre": "Voz Entre Reinos",
+      "nivel": 17,
+      "categoria": "fuera",
+      "familia": "Red de Rastros · camino de información",
+      "tipo": "encadenada",
+      "descripcion": "Tus mensajes llegan a una red de contactos en regiones distantes en un plazo de 1d4 días, si existe una ruta de comunicación. Puedes enviar una pregunta concreta y recibir una respuesta breve, no transportar objetos ni transmitir conjuros.",
+      "clase": [],
+      "prerrequisitosDotes": [
+        "cadena-red-de-rastros-15"
+      ],
+      "aliases": []
+    },
+    {
+      "id": "cadena-cofradia-viva-19",
+      "nombre": "Gran Cofradía",
+      "nivel": 19,
+      "categoria": "oficio",
+      "familia": "Cofradía Viva · camino de oficio",
+      "tipo": "encadenada",
+      "descripcion": "Una vez por campaña reúnes una red regional de talleres para una obra pública mundana de importancia. Aportas financiación, materiales y una semana de coordinación; el DM define alcance y repercusiones.",
+      "clase": [],
+      "prerrequisitosDotes": [
+        "cadena-cofradia-viva-17"
+      ],
+      "aliases": [],
+      "oficio": "Administración de talleres",
+      "herramientas": [
+        "tinker"
+      ],
+      "herramientasPericia": [
+        "tinker"
+      ],
+      "tecnicaOficio": "Una vez por campaña reúnes una red regional de talleres para una obra pública mundana de importancia. Aportas financiación, materiales y una semana de coordinación; el DM define alcance y repercusiones."
+    },
+    {
+      "id": "cadena-red-de-rastros-19",
+      "nombre": "Memoria de la Frontera",
+      "nivel": 19,
+      "categoria": "fuera",
+      "familia": "Red de Rastros · camino de información",
+      "tipo": "encadenada",
+      "descripcion": "Una vez por campaña puedes activar tu red para reunir testimonios de un suceso regional conocido. El DM entrega una cronología con hechos corroborados, contradicciones y vacíos; no revela secretos sobrenaturales ni fuentes que no existan.",
+      "clase": [],
+      "prerrequisitosDotes": [
+        "cadena-red-de-rastros-17"
+      ],
+      "aliases": []
     }
   ],
   "criterioDnd5e": "Catálogo original de Ecos de la Frontera. Cada mega-don está redactado y nivelado para D&D 5e con acciones, reacciones, descansos, competencias, herramientas, Pericia, requisitos y límites propios de esta campaña.",

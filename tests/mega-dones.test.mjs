@@ -8,18 +8,18 @@ const slots = [2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15, 17, 18, 20];
 const expansionLevels = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19];
 const classes = ["barbarian", "bard", "cleric", "druid", "fighter", "monk", "paladin", "ranger", "rogue", "sorcerer", "warlock", "wizard", "artificer"];
 
-test("el catálogo reúne 214 mega-dones, sin sustituir el inventario histórico", () => {
-  assert.equal(catalog.megaDones.length, 214);
-  assert.equal(catalog.totalSolitarios, 152);
-  assert.equal(catalog.totalEncadenados, 62);
+test("el catálogo reúne 264 mega-dones, sin sustituir el inventario histórico", () => {
+  assert.equal(catalog.megaDones.length, 264);
+  assert.equal(catalog.totalSolitarios, 182);
+  assert.equal(catalog.totalEncadenados, 82);
 });
 
 test("cada nivel tiene opciones independientes de las tres clasificaciones", () => {
   for (let level = 1; level <= 20; level++) {
     const rows = catalog.megaDones.filter(d => d.nivel === level && d.tipo === "solitaria");
-    assert.equal(rows.length, (level === 1 ? 8 : 6) + (expansionLevels.includes(level) ? 3 : 0), `nivel ${level}`);
+    assert.equal(rows.length, (level === 1 ? 8 : 6) + (expansionLevels.includes(level) ? 6 : 0), `nivel ${level}`);
     for (const category of categories) {
-      assert.equal(rows.filter(d => d.categoria === category).length, (level === 1 && category === "combate" ? 4 : 2) + (expansionLevels.includes(level) ? 1 : 0), `nivel ${level} · ${category}`);
+      assert.equal(rows.filter(d => d.categoria === category).length, (level === 1 && category === "combate" ? 4 : 2) + (expansionLevels.includes(level) ? 2 : 0), `nivel ${level} · ${category}`);
     }
   }
 });
@@ -46,7 +46,7 @@ test("cada hito alterno añade tres solitarios y dos caminos con prerrequisitos"
     const nodes = catalog.megaDones.filter(d => d.nivel === level && (d.id === "cadena-taller-campana-" + level || d.id === "cadena-mando-frontera-" + level));
     assert.equal(nodes.length, 2, "nivel " + level);
   }
-  for (const prefix of ["cadena-taller-campana", "cadena-mando-frontera"]) {
+  for (const prefix of ["cadena-taller-campana", "cadena-mando-frontera", "cadena-cofradia-viva", "cadena-red-de-rastros"]) {
     const chain = catalog.megaDones.filter(d => d.id.startsWith(prefix + "-")).sort((a,b) => a.nivel-b.nivel);
     assert.deepEqual(chain.map(d => d.nivel), expansionLevels);
     assert.deepEqual(chain[0].prerrequisitosDotes, []);
@@ -62,6 +62,9 @@ test("los Oficios conceden herramientas reales y una mejora utilizable", () => {
     assert.match(d.descripcion, /Foundry aplica|Foundry concede/);
   }
   assert.ok(office.filter(d => d.herramientasPericia?.length).length >= 12);
+  for (const d of office) assert.ok(d.tecnicaOficio?.length >= 45, d.id + " necesita técnica exclusiva");
+  assert.match(catalog.reglaOficios, /1d6/);
+  assert.match(catalog.reglaOficios, /Descanso Corto/);
 });
 test("las trece clases de D&D tienen una especialidad de combate restringida por nivel de clase", () => {
   const coverage = new Set(catalog.megaDones.flatMap(d => d.clase ?? []));
@@ -105,5 +108,27 @@ test("cada mega-don tiene nombre, nivel, clasificación y una regla escrita", ()
     assert.ok(Number.isInteger(d.nivel) && d.nivel >= 1 && d.nivel <= 20);
     assert.ok(categories.includes(d.categoria));
     assert.ok(d.descripcion.length >= 100);
+  }
+});
+
+test("la segunda ampliación añade cinco opciones por hito impar", () => {
+  const lvls = [1,3,5,7,9,11,13,15,17,19];
+  const solo = [
+    {1:"oficio-herbolario-de-senda",3:"oficio-alfarero-de-provisiones",5:"oficio-ingeniero-de-travesia",7:"oficio-marinero-de-guardia",9:"oficio-ritualista-de-vidrio",11:"oficio-curtidor-de-guerra",13:"oficio-restaurador-de-campana",15:"oficio-artesano-de-rescate",17:"oficio-maestro-de-puentes",19:"oficio-arconte-de-taller"},
+    {1:"memoria-de-rostros",3:"negociador-de-fogatas",5:"investigador-de-siniestros",7:"guia-de-rutas-imposibles",9:"lector-de-ruinas",11:"diplomatico-de-fronteras",13:"observador-de-conspiraciones",15:"maestro-de-mensajeros",17:"navegante-de-destinos",19:"cronista-de-epocas"},
+    {1:"paso-del-escudo",3:"respuesta-veloz",5:"quiebra-de-guardia",7:"cazador-de-flancos",9:"golpe-de-ruptura",11:"disciplina-de-centinela",13:"protector-de-conjuros",15:"ofensiva-coordinada",17:"baluarte-viviente",19:"voluntad-inquebrantable"}
+  ];
+  for (const level of lvls) {
+    const options = solo.map(map => catalog.megaDones.find(d => d.id === map[level]));
+    assert.equal(options.filter(Boolean).length, 3);
+    assert.deepEqual(options.map(d => d.categoria).sort(), ["combate","fuera","oficio"]);
+    assert.ok(catalog.megaDones.some(d => d.id === "cadena-cofradia-viva-" + level));
+    assert.ok(catalog.megaDones.some(d => d.id === "cadena-red-de-rastros-" + level));
+  }
+  for (const prefix of ["cadena-cofradia-viva","cadena-red-de-rastros"]) {
+    const chain = catalog.megaDones.filter(d=>d.id.startsWith(prefix+"-")).sort((a,b)=>a.nivel-b.nivel);
+    assert.deepEqual(chain.map(d=>d.nivel), lvls);
+    assert.deepEqual(chain[0].prerrequisitosDotes, []);
+    for(let i=1;i<chain.length;i++) assert.deepEqual(chain[i].prerrequisitosDotes,[chain[i-1].id]);
   }
 });

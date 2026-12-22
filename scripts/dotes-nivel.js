@@ -611,6 +611,7 @@ function metadataMegaDon(d = {}, nombres = new Map()) {
     familia: d.familia ?? "", oficio: d.oficio ?? "",
     herramientas: [...(d.herramientas ?? [])], herramientasPericia: [...(d.herramientasPericia ?? [])],
     herramientasElegibles: [...(d.herramientasElegibles ?? [])],
+    tecnicaOficio: d.tecnicaOficio ?? "",
     tipoMegaDon: d.tipo ?? "solitaria", megaDon: true,
     clase: [...(d.clase ?? [])], req: d.req ?? { pericias: [], car: {}, otros: [] },
     prerrequisitosDotes,
@@ -649,6 +650,8 @@ async function indiceMegaDones() {
       `<p><strong>Camino:</strong> ${esc(d.familia ?? "Especialidad independiente")}</p>`,
       `<p>${esc(d.descripcion)}</p>`,
       d.oficio ? `<p><strong>Oficio elegido:</strong> ${esc(d.oficio)}. Los oficios derivados e inventados también son válidos cuando su práctica, materiales, coste y límites se acuerdan con el DM.</p>` : "",
+      d.categoria === "oficio" ? `<p><strong>Impulso profesional:</strong> una vez por Descanso Corto, al realizar una prueba con una herramienta concedida por un Oficio, puedes añadir 1d6 después de tirar y antes de conocer el resultado. El dado aumenta a 1d8 al nivel total 9 y 1d10 al nivel total 17. Solo se aplica un dado profesional por prueba.</p>` : "",
+      d.tecnicaOficio ? `<p><strong>Técnica exclusiva:</strong> ${esc(d.tecnicaOficio)}</p>` : "",
       d.prerrequisitosDotes?.length ? `<p><strong>Prerrequisito:</strong> ${esc(d.prerrequisitosDotes.map(id => nombres.get(id) ?? id).join(", "))}</p>` : "",
       d.clase?.length ? `<p><strong>Especialidad de clase:</strong> ${esc(d.clase.map(id => CLASE_ES[id] ?? id).join(" o "))}.</p>` : "",
       `<p><em>${d.tipo === "encadenada" ? "Camino encadenado: ocupa un hueco y exige haber elegido el eslabón anterior." : "Mega-don solitario: puedes elegirlo sin invertir elecciones anteriores."}</em></p>`
@@ -682,7 +685,7 @@ async function indiceMegaDones() {
       },
       flags: { [MOD]: {
         doteOriginal: { id: d.id, aliases: [...(d.aliases ?? [])], version: 1 },
-        megaDon: { id: d.id, categoria: d.categoria, nivel: d.nivel, tipo: d.tipo, familia: d.familia ?? "", oficio: d.oficio ?? "", herramientas: [...(d.herramientas ?? [])], herramientasPericia: [...(d.herramientasPericia ?? [])] }
+        megaDon: { id: d.id, categoria: d.categoria, nivel: d.nivel, tipo: d.tipo, familia: d.familia ?? "", oficio: d.oficio ?? "", herramientas: [...(d.herramientas ?? [])], herramientasPericia: [...(d.herramientasPericia ?? [])], tecnicaOficio: d.tecnicaOficio ?? "" }
       } }
     };
     return { _id: item._id, name: d.nombre, img: item.img, req: requisitos, descripcion: item.system.description.value, item, f, origen: "ecos" };

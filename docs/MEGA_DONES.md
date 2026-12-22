@@ -36,7 +36,7 @@ Un hueco de nivel N puede elegir mega-dones de nivel N o inferior, siempre que c
 
 ## Solitarios y caminos
 
-El catálogo contiene **214 mega-dones**: **152 solitarios** y **62 encadenados**. En los diez hitos alternos —niveles **1, 3, 5, 7, 9, 11, 13, 15, 17 y 19**— se añaden cinco opciones por nivel: tres solitarias (una por clasificación) y dos caminos encadenados. Los dos caminos nuevos empiezan en nivel 1 y cada eslabón posterior exige el anterior.
+El catálogo contiene **264 mega-dones**: **182 solitarios** y **82 encadenados**. En los diez hitos alternos —niveles **1, 3, 5, 7, 9, 11, 13, 15, 17 y 19**— se incorporan dos tandas de expansión. Cada tanda añade cinco opciones por nivel: tres solitarias (una por clasificación) y dos eslabones encadenados. La segunda tanda suma otros 50 mega-dones: 30 solitarios y dos caminos completos de diez eslabones. Los nuevos caminos son Cofradía Viva (Oficio) y Red de Rastros (Fuera de combate); cada eslabón posterior exige el anterior.
 
 Los caminos encadenados son opcionales. Para tomar un eslabón hay que poseer el anterior; el selector oculta las opciones cuyos requisitos todavía no se cumplen. Las elecciones antiguas y sus huecos no se modifican.
 
@@ -44,13 +44,13 @@ Los tres caminos raíz son **Aprendiz de las Mil Manos** (Oficio), **Cronista de
 
 ## Oficios: una profesión que crece contigo
 
-Los Oficios ahora entregan beneficios mecánicos. Cada elección concede competencia o Pericia con las herramientas artesanales de su especialidad mediante un efecto transferible del Item. Aprendiz de las Mil Manos permite escoger la herramienta al tomarlo y la registra en la ficha. Las especialidades añaden un uso concreto —reparación, consumibles, refugios, dispositivos, medicina, maquinaria o trabajo de taller— con coste, tiempo, alcance y límites escritos en la descripción. Además, una vez por Descanso Largo puedes añadir 1d4 a una prueba con la herramienta del oficio después de tirar y antes de conocer el resultado.
+Los Oficios entregan beneficios mecánicos y ya no repiten una reparación menor ni un 1d4 diario. Cada elección concede competencia o Pericia con las herramientas artesanales de su especialidad mediante un efecto transferible del Item. Aprendiz de las Mil Manos permite escoger la herramienta al tomarlo y la registra en la ficha. Todos los Oficios incluyen una técnica exclusiva con acción, duración, objetivo, coste y límite definidos. Además, una vez por Descanso Corto puedes añadir 1d6 a una prueba con la herramienta del oficio; aumenta a 1d8 al nivel total 9 y 1d10 al nivel total 17. Solo se aplica un dado profesional por prueba, aunque tengas varios mega-dones de Oficio.
 
 Son válidos los oficios tradicionales —herrería, carpintería, cocina, albañilería, sastrería, joyería, cartografía, navegación, cervecería, vidrio, peletería, caligrafía y medicina, entre otros— y también los derivados o inventados para el mundo: ingeniería de asedio, restauración de reliquias, mecánica de guerra, botánica arcana, construcción de autómatas, tejido de sellos, arqueotecnia o arquitectura de umbrales.
 
 Un oficio inventado **no es inferior ni inválido por no aparecer en un manual**. Para que tenga peso real debe definirse con el DM: qué problema resuelve, qué herramientas y materiales necesita, cuánto tarda, cuánto cuesta, qué riesgos tiene y qué no puede hacer. El oficio debe producir utilidad de juego y oportunidades narrativas, no recursos infinitos, objetos mágicos gratuitos ni una forma de eludir la economía.
 
-La cadena del Taller de Campaña pasa de taller portátil a reparaciones, herramientas maestras, brigadas, fortificaciones, gremio y obra maestra. Ningún oficio genera materiales, objetos mágicos o ingresos sin tiempo, coste y recursos reales.
+Las cadenas del Taller de Campaña y la Cofradía Viva desarrollan la producción, dirección de cuadrillas, talleres y obras maestras. Ningún oficio genera materiales, objetos mágicos o ingresos sin tiempo, coste y recursos reales.
 
 ## Fuera de combate: ser irrepetible sin tirar una espada
 
@@ -84,6 +84,10 @@ Las opciones universales de combate siguen disponibles para personajes de cualqu
 
 **Taller de Campaña (Oficio):** diez hitos alternos, del nivel 1 al 19. Su progresión concede competencias y Pericia con herramientas, reparación, fabricación acotada, apoyo de cuadrillas y fortificaciones.
 
+**Cofradía Viva (Oficio):** diez hitos alternos para pasar de estación de trabajo a red regional, casa de oficios y grandes obras.
+
+**Red de Rastros (Fuera de combate):** diez hitos de contactos, posadas, informantes, rumores, corresponsales y archivos regionales; la información depende de fuentes y comunicaciones plausibles.
+
 **Mando de Frontera (Dentro de combate):** diez hitos alternos, del nivel 1 al 19. Sus señales coordinan iniciativa, reposicionamiento, defensa, presión y contraofensiva usando acciones y reacciones limitadas.
 
 ## Diseño original D&D 5e
@@ -98,7 +102,7 @@ Las opciones se revisan para que puedan utilizarse en una ficha D&D: emplean sus
 - Las cuatro elecciones históricas de Claudia y Odonata se reúnen en sus mega-dones de nivel 1. Antes de retirar los Items anteriores, la migración guarda copias completas de sus datos, banderas y efectos dentro del nuevo Item.
 - Si el DM quita uno de esos mega-dones o pulsa «Deshacer» en el chat, el módulo restaura los Items históricos con sus identificadores y metadatos originales, y vuelve a ocupar sus huecos antiguos.
 - La migración no se ejecuta si falta una elección, hay duplicados o una tercera dote ocupa los huecos 1 o 3. En esos casos no modifica la ficha.
-- Los efectos de los mega-dones están definidos en sus documentos de Item y en las automatizaciones D&D del módulo. Los caminos verifican IDs propios persistentes, no coincidencias parciales por nombre.
+- Los beneficios de herramienta y Pericia se aplican en los documentos de Item; las técnicas de Oficio se muestran separadas de la descripción y sus usos respetan los límites escritos. Los caminos verifican IDs propios persistentes, no coincidencias parciales por nombre.
 
 ## Fuente de datos
 
