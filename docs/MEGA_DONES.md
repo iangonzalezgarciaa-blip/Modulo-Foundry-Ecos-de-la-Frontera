@@ -16,6 +16,7 @@ Se conservan los 14 niveles de elección ya utilizados por el módulo y sus fich
 
 | Nivel del personaje | Elección |
 |---:|---|
+| 1 | Un mega-don |
 | 2 | Un mega-don |
 | 3 | Un mega-don |
 | 5 | Un mega-don |
@@ -35,14 +36,14 @@ Un hueco de nivel N puede elegir mega-dones de nivel N o inferior, siempre que c
 
 ## Solitarios y caminos
 
-El catálogo contiene **162 mega-dones**:
+El catálogo contiene **164 mega-dones**:
 
-- **120 solitarios:** dos alternativas independientes por clasificación y por cada nivel del 1 al 20.
+- **122 solitarios:** dos alternativas independientes por clasificación y por cada nivel del 1 al 20.
 - **42 encadenados:** tres caminos de progresión —uno por clasificación— que tienen un eslabón en cada uno de los 14 niveles de elección.
 
 Los caminos encadenados son opcionales. Para tomar un eslabón hay que poseer el anterior; el selector oculta las opciones cuyos requisitos todavía no se cumplen. No se exige una secuencia de niveles en los que el sistema no concede hueco: los eslabones están colocados en los niveles reales de elección.
 
-Los tres caminos raíz son **Aprendiz de las Mil Manos** (Oficio), **Cronista de Campo** (Fuera de combate) y **Guarda de la Frontera** (Dentro de combate). Elegir uno no obliga a continuar el camino, pero abre su cadena si se invierten futuras elecciones en ella.
+Los tres caminos raíz son **Aprendiz de las Mil Manos** (Oficio), **Cronista de Campo** (Fuera de combate) y **Guarda de la Frontera** (Dentro de combate). El nivel 1 incorpora además dos mega-dones de preservación para personajes con elecciones históricas: **Coloso Polímata** y **Guardiana del Brezal**. Estos conservan las capacidades previas de Claudia y Odonata, respectivamente, sin ocupar el espacio de nivel 3. Elegir uno no obliga a continuar el camino, pero abre su cadena si se invierten futuras elecciones en ella.
 
 ## Oficios: una profesión que crece contigo
 
@@ -101,3 +102,13 @@ No se ofrece una conversión literal de miles de fichas ni se arrastran automát
 ## Fuente de datos
 
 El catálogo activo está en `data/mega-dones.json`. Su verificador es `tools/validate-mega-dones.mjs`, y sus pruebas están en `tests/mega-dones.test.mjs`. El selector de personajes carga este catálogo para los 14 huecos; la asignación manual de dotes heredadas sigue usando el catálogo anterior.
+
+
+## Protección de elecciones heredadas
+
+La primera elección normal de nivel 1 se ha añadido sin retirar los hitos previos. La migración automática solo se ejecuta como DM y solo cuando reconoce exactamente las dos elecciones históricas de cada personaje:
+
+- **Claudia:** Coloso Polímata reúne la versatilidad para pruebas de habilidad sin competencia y el dominio de maniobras contra criaturas mayores. Añade Palanca poderosa, resuelta con las reglas de carga de D&D.
+- **Odonata:** Guardiana del Brezal reúne la reacción Paso del junco y Herbolaria de campaña. Añade Cataplasma experto, con +2 una vez por día, y tratamiento conjunto de dos pacientes al alcanzar Pericia en Naturaleza.
+
+El nuevo Item queda asignado al hueco `1`; las dos fichas antiguas se sustituyen únicamente después de crear correctamente el nuevo Item. El hueco `3` queda vacío para una elección distinta. Si falta una dote original, hay duplicados o existe una dote no relacionada ocupando nivel 1 o 3, la migración se omite sin alterar la ficha. La operación es idempotente.
