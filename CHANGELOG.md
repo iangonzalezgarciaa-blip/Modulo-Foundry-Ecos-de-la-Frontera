@@ -1,3 +1,6 @@
+## 3.92.118 — 2026-12-22
+
+- Actualización automática de Ecos desde main (ff86ac6): fix(dotes): completar Artífice y validar anatomía alada y multibrazo. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.117 — 2026-12-22
 
 - Actualización automática de Ecos desde main (884b117): feat(dotes): crear caminos de guardián, lucha libre y dones de clase. Consulta los commits incluidos para el detalle de los cambios.
