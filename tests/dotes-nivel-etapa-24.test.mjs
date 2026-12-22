@@ -29,8 +29,8 @@ test("Escurrirse con agilidad puede elegirse en cualquier hito y sigue exigiendo
   assert.equal(evaluarDote(feat, { cat: "general", nivel: 7 }, contextoDe(actorBase())).fuera, true);
 });
 
-test("la progresión conserva los catorce niveles y todos los hitos son elecciones universales", () => {
-  assert.deepEqual(HUECOS_DOTE.map(item => item.nivel), [2,3,5,6,7,9,10,11,13,14,15,17,18,20]);
+test("la progresión conserva los niveles normales y abre la primera elección en nivel 1", () => {
+  assert.deepEqual(HUECOS_DOTE.map(item => item.nivel), [1,2,3,5,6,7,9,10,11,13,14,15,17,18,20]);
   assert.ok(HUECOS_DOTE.every(item => item.cat === "all"));
   const contexto = contextoDe(actorBase());
   const origen = { id: "origen", categoria: "general", nivel: 1, req: {} };
@@ -39,7 +39,7 @@ test("la progresión conserva los catorce niveles y todos los hitos son eleccion
   const claseAjena = { id: "clase-ajena", categoria: "class", nivel: 1, clase: ["fighter"], req: {} };
   const primerHito = HUECOS_DOTE[0];
   assert.equal(evaluarDote(origen, primerHito, contexto).ok, true);
-  assert.equal(evaluarDote(general, primerHito, contexto).ok, false, "una dote general de nivel 4 no puede tomarse en nivel 2");
+  assert.equal(evaluarDote(general, primerHito, contexto).ok, false, "una dote general de nivel 4 no puede tomarse en nivel 1");
   assert.equal(evaluarDote(habilidad, primerHito, contexto).ok, true);
   assert.equal(evaluarDote(claseAjena, primerHito, contexto).ok, false, "los prerrequisitos de clase no deben ignorarse");
 });
