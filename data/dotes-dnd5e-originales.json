@@ -286,8 +286,7 @@
           "no evita que la criatura caiga",
           "no cambia su posición final",
           "no elimina consecuencias adicionales adjudicadas por el DM"
-        ],
-        "traduccionPF2e": "competencia en Acrobacias equivale a 10 pies; Pericia en Acrobacias equivale a 25 pies; no se trasladan los rangos Maestro y Legendario"
+        ]
       },
       "descripcion": "<p>Tu control corporal te permite amortiguar las caídas. Cuando calcules el daño de una caída, trata la distancia como si fuera 10 pies menor. Si tienes Pericia en Acrobacias, reduce la distancia en 25 pies en lugar de 10.</p><p>Este beneficio es pasivo y se aplica en cada caída; no consume una Reacción ni tiene usos por descanso. La distancia efectiva nunca puede ser inferior a 0 pies. Aterrizas y sufres las demás consecuencias de la caída conforme a las reglas normales de la campaña.</p><p>Esta dote no evita que caigas, no cambia tu posición final ni elimina daño o efectos adicionales causados por criaturas, trampas u otras fuentes. La progresión avanzada de la fuente original para los rangos Maestro y Legendario no se incorpora: en D&D 5e, la progresión correspondiente se representa mediante Pericia en Acrobacias.</p>",
       "img": "icons/svg/item-bag.svg",

@@ -72,7 +72,7 @@ test("el buscador indexa nombre, clase, especie, etiquetas, requisitos y descrip
     descripcion: "Controla una presa y protege a un aliado.",
     f: { familia: "Lucha libre", clase: ["fighter"], ascendencia: ["thri-kreen"], etiquetas: ["agarre", "tanque"], req: { car: { str: 15 } } }
   });
-  for (const termino of ["llave", "atletismo", "protege", "lucha libre", "fighter", "thri-kreen", "agarre", "fuerza"]) {
+  for (const termino of ["llave", "atletismo", "protege", "lucha libre", "guerrero", "thri-kreen", "agarre", "fuerza"]) {
     assert.ok(texto.includes(termino), "el buscador debe indexar " + termino);
   }
 });

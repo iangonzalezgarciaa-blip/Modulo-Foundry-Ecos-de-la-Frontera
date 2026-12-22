@@ -109,7 +109,8 @@ export const ESPECIE_DND_A_LINAJES_PF2E = Object.freeze({
   "air-genasi": ["sylph"], "earth-genasi": ["oread"], "fire-genasi": ["naari"], "water-genasi": ["undine"],
   aarakocra: ["strix"],
   // Thri-Kreen es una especie propia: no hereda dotes de Anadi, Kholo ni otras especies.
-  "thri-kreen": []
+  "thri-kreen": [],
+  strix: ["strix"]
 });
 /** No se conceden familias de otras especies por progresar como Thri-Kreen. */
 export const ESPECIE_DND_A_LINAJES_PF2E_POR_NIVEL = Object.freeze({});
@@ -229,8 +230,9 @@ export function slugsAscendencia({ raza = null, herencias = [], manual = null, n
       : Object.hasOwn(ESPECIE_DND_A_LINAJES_PF2E, nombreSlug)
         ? nombreSlug
         : ASC_ES[nombre] ?? null;
-    if (claveEspecie) s.add(claveEspecie);
-    for (const x of ESPECIE_DND_A_LINAJES_PF2E[claveEspecie] ?? []) s.add(x);
+    const familiasCompatibles = ESPECIE_DND_A_LINAJES_PF2E[claveEspecie] ?? [];
+    if (claveEspecie && familiasCompatibles.length === 0) s.add(claveEspecie);
+    for (const x of familiasCompatibles) s.add(x);
     for (const etapa of ESPECIE_DND_A_LINAJES_PF2E_POR_NIVEL[claveEspecie] ?? []) {
       if (nivelActual >= Number(etapa.nivel)) for (const x of etapa.linajes ?? []) s.add(x);
     }
@@ -688,12 +690,15 @@ function textoHueco(actor, hueco) {
 /** Texto normalizado para buscar por nombre, clase, especie, familia, etiquetas, requisitos o descripción. */
 export function textoIndiceDote(entrada = {}) {
   const f = entrada.f ?? entrada;
+  const nombresCar = { str: "Fuerza", dex: "Destreza", con: "Constitución", int: "Inteligencia", wis: "Sabiduría", cha: "Carisma" };
+  const clases = (f.clase ?? []).map(id => CLASE_ES[id] ?? id);
+  const atributos = Object.keys(f.req?.car ?? {}).map(id => nombresCar[id] ?? id);
   const valores = [
-    entrada.name, entrada.nombre, f.nombre, f.familia,
+    entrada.name, entrada.nombre, f.nombre, f.familia, NOMBRE_CAT[f.categoria],
     entrada.req, entrada.descripcion, f.descripcion,
-    f.fuente, f.clase?.join?.(" "), f.ascendencia?.join?.(" "),
+    f.fuente, clases.join(" "), (f.clase ?? []).join(" "), f.ascendencia?.join?.(" "),
     f.etiquetas?.join?.(" "), f.rasgos?.join?.(" "),
-    typeof f.req === "string" ? f.req : JSON.stringify(f.req ?? {}),
+    atributos.join(" "), typeof f.req === "string" ? f.req : JSON.stringify(f.req ?? {}),
     f.prerrequisitosDotes?.join?.(" "),
     (f.nombresPrerrequisitos ?? []).join?.(" "),
     (f.requisitosNativosPendientes ?? []).join?.(" ")
