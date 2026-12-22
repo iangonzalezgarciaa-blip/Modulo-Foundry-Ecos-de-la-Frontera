@@ -1,6 +1,6 @@
 {
   "name": "ecos-frontera",
-  "version": "3.92.123",
+  "version": "3.92.124",
   "private": true,
   "type": "module",
   "description": "Herramientas de validación del módulo de Foundry VTT",

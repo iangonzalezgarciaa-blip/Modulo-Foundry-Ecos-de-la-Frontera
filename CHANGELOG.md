@@ -1,3 +1,6 @@
+## 3.92.124 — 2026-12-22
+
+- Actualización automática de Ecos desde main (9d10cff): chore(dotes): usar nombre propio D&D para reacción evasiva. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.123 — 2026-12-22
 
 - Actualización automática de Ecos desde main (d7ba1b1): feat: usar mega-dones en la progresion de personajes. Consulta los commits incluidos para el detalle de los cambios.
