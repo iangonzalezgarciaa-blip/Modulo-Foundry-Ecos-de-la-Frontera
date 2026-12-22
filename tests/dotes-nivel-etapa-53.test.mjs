@@ -23,17 +23,17 @@ function actor(level = 9, wisdom = 16, survival = 2) {
 }
 const conDotes = (ctx, ids) => ({...ctx,tomadas:new Set(ids),dotesTomadas:new Set(ids)});
 
-test("etapa 53 integra Vigía agreste e Instinto antinatural con IDs únicos", () => {
-  assert.equal(catalog.version,53);
-  assert.equal(catalog.etapa,53);
-  assert.equal(catalog.dotes.length,144);
+test("etapa 53 conserva Vigía agreste e Instinto antinatural en el catálogo actual", () => {
+  assert.ok(catalog.version >= 53);
+  assert.ok(catalog.etapa >= 53);
+  assert.ok(catalog.dotes.length >= 144);
   const vigia=byId("vigia-agreste"), instinto=byId("instinto-antinatural");
   assert.ok(vigia);
   assert.ok(instinto);
   assert.equal(vigia.item._id.length,16);
   assert.equal(instinto.item._id.length,16);
-  assert.equal(new Set(catalog.dotes.map(feat=>feat.id)).size,144);
-  assert.equal(new Set(catalog.dotes.map(feat=>feat.item._id)).size,144);
+  assert.equal(new Set(catalog.dotes.map(feat=>feat.id)).size,catalog.dotes.length);
+  assert.equal(new Set(catalog.dotes.map(feat=>feat.item._id)).size,catalog.dotes.length);
   assert.equal(vigia.item.system.description.value,vigia.descripcion);
   assert.equal(instinto.item.system.description.value,instinto.descripcion);
 });

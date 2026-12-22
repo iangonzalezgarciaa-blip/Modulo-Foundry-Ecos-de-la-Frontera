@@ -607,6 +607,6 @@ La etapa no cierra la auditoría general: el inventario de investigación de 6.4
 - El catálogo original D&D pasa de **144 a 145 dotes**.
 - **Comentario oportuno** admite Persuasión o Interpretación mediante requisitos alternativos. La opción de Interpretación incorpora el concepto de **Interpretación de distracción** (`4UXyMtXLaOxuH6Js`) a la dote existente, sin duplicar su función de ayudar a un aliado a ocultarse o apartarse de la atención.
 - **Burla incisiva** (`0GF2j54roPFIDmXf`, Comentario agudo / Bon Mot) crea una continuación de nivel 4 que sirve tanto en combate como en interacción social.
-- **Poderío intimidante** (`XFJiGllNZp8Xebda`) se considera cubierto por **Presencia intimidante**; se descarta el componente de penalización por idioma, que no tiene equivalente universal en D&D 5e.
-- Los tres IDs fuente quedan asociados a sus adaptaciones en `scripts/dotes-catalogo.js` para evitar duplicados.
+- **Poderío intimidante** (`XFJiGllNZp8Xebda`) permanece sin adaptar y sin mapear: no se oculta como duplicado, porque su bonificador pasivo y el efecto ligado al idioma no son equivalentes a **Presencia intimidante**.
+- Los dos IDs fuente ya adaptados quedan asociados a sus dotes en `scripts/dotes-catalogo.js`; Poderío intimidante permanece visible hasta que tenga una conversión propia.
 - Los requisitos de habilidades alternativas, la cadena y las fichas Foundry sincronizadas cuentan con pruebas nuevas. Las pruebas sociales y el efecto de combate se adjudican con reglas nativas; no se afirma automatización de estas tiradas.

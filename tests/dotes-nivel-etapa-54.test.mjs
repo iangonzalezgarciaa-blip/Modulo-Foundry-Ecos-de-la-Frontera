@@ -68,8 +68,8 @@ test("Burla incisiva tiene un efecto limitado para combate y otro para interacci
   assert.match(feat.descripcion,/no obliga al objetivo a obedecerte/i);
 });
 
-test("las fuentes adaptadas de comentario y presencia intimidante no se ofrecen como copias PF2e",()=>{
+test("las adaptaciones de comentario no ocultan dotes intimidantes vecinas",()=>{
   assert.equal(esFeatPF2eYaConvertido({_id:"4UXyMtXLaOxuH6Js"}),true);
   assert.equal(esFeatPF2eYaConvertido({_id:"0GF2j54roPFIDmXf"}),true);
-  assert.equal(esFeatPF2eYaConvertido({_id:"XFJiGllNZp8Xebda"}),true);
+  assert.equal(esFeatPF2eYaConvertido({_id:"XFJiGllNZp8Xebda",name:"Intimidating Prowess"}),false);
 });
