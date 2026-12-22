@@ -12,7 +12,7 @@ La elección es excluyente: un hueco no puede dividirse ni combinar dos clasific
 
 ## Huecos conservados
 
-Se conservan los 14 niveles de elección ya utilizados por el módulo y sus fichas guardadas:
+Se conservan los 14 hitos históricos de elección y se añade el nuevo espacio inicial de nivel 1:
 
 | Nivel del personaje | Elección |
 |---:|---|
@@ -38,7 +38,7 @@ Un hueco de nivel N puede elegir mega-dones de nivel N o inferior, siempre que c
 
 El catálogo contiene **164 mega-dones**:
 
-- **122 solitarios:** dos alternativas independientes por clasificación y por cada nivel del 1 al 20.
+- **122 solitarios:** dos alternativas por clasificación en los niveles 2–20, más dos mega-dones de combate de preservación en nivel 1.
 - **42 encadenados:** tres caminos de progresión —uno por clasificación— que tienen un eslabón en cada uno de los 14 niveles de elección.
 
 Los caminos encadenados son opcionales. Para tomar un eslabón hay que poseer el anterior; el selector oculta las opciones cuyos requisitos todavía no se cumplen. No se exige una secuencia de niveles en los que el sistema no concede hueco: los eslabones están colocados en los niveles reales de elección.
@@ -101,7 +101,7 @@ No se ofrece una conversión literal de miles de fichas ni se arrastran automát
 
 ## Fuente de datos
 
-El catálogo activo está en `data/mega-dones.json`. Su verificador es `tools/validate-mega-dones.mjs`, y sus pruebas están en `tests/mega-dones.test.mjs`. El selector de personajes carga este catálogo para los 14 huecos; la asignación manual de dotes heredadas sigue usando el catálogo anterior.
+El catálogo activo está en `data/mega-dones.json`. Su verificador es `tools/validate-mega-dones.mjs`, y sus pruebas están en `tests/mega-dones.test.mjs`. El selector de personajes carga este catálogo para los 15 huecos; la asignación manual de dotes heredadas sigue usando el catálogo anterior.
 
 
 ## Protección de elecciones heredadas
