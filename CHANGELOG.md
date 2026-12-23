@@ -1,3 +1,6 @@
+## 3.92.141 — 2026-12-23
+
+- Actualización automática de Ecos desde main (b972193): fix: dejar de recomendar Seasons & Stars, que no es compatible con Foundry 14. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.140 — 2026-12-23
 
 - Actualización automática de Ecos desde main (6de4dba): fix: no preguntar el bando en fichas creadas por el módulo ni en escenas calladas. Consulta los commits incluidos para el detalle de los cambios.
