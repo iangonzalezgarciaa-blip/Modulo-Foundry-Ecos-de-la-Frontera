@@ -57,7 +57,8 @@ async function alUsar(activity) {
   const idAccion = activity.item?.flags?.[MOD]?.accionComun ? Object.entries(VERBO).find(([k]) => (activity.name ?? "").toLowerCase().includes(k.split("-")[0]))?.[0] : null;
   // 3.70: con la resolución automática, el daño de una técnica se tira una vez aquí y llega con la defensa (mitad si se salva).
   let dano = null;
-  if (item?.flags?.[MOD]?.verbe?.id && activity.damage?.parts?.length && resolucionActiva()) {
+  // Con midi-qol activo el daño lo tira y aplica midi: hacerlo también aquí lo duplicaba.
+  if (item?.flags?.[MOD]?.verbe?.id && activity.damage?.parts?.length && resolucionActiva() && !game.modules.get("midi-qol")?.active) {
     const { descripcionesDano } = await import("./resolucion-auto.js");
     const dr = await activity.rollDamage({}, { configure: false }, {}).catch(err => { console.error(`${MOD} | defensa`, err); return null; });
     dano = { danos: descripcionesDano(dr).map(x => ({ ...x, properties: [...x.properties] })), onSave: activity.damage?.onSave ?? "half" };
