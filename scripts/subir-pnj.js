@@ -107,7 +107,7 @@ export async function nivelPNJ(actor, dir = 1, veces = 1) {
   await actor.update(upd);
   const datosAE = { changes: e.ca ? [{ key: "system.attributes.ac.bonus", mode: CONST.ACTIVE_EFFECT_MODES.ADD, value: `+${e.ca}` }] : [], [`flags.${MOD}.nivelPNJ`]: { ca: e.ca } };
   const cambios = [{ uuid: actor.uuid, antes }], borrar = [];
-  if (ae) { cambios.push({ uuid: ae.uuid, antes: { changes: foundry.utils.deepClone(ae._source.changes), [`flags.${MOD}.nivelPNJ`]: ae.getFlag(MOD, "nivelPNJ") } }); await ae.update(datosAE); }
+  if (ae) { cambios.push({ uuid: ae.uuid, antes: { ...fotoCambios(ae._source), [`flags.${MOD}.nivelPNJ`]: ae.getFlag(MOD, "nivelPNJ") } }); await ae.update(datosAE); }
   else if (e.ca) {
     const [nuevo] = await actor.createEmbeddedDocuments("ActiveEffect", [{ name: "Nivel ganado (Ecos)", img: "icons/svg/upgrade.svg", transfer: false, disabled: false,
       description: "<p>Lo que el PNJ ganó al subir de nivel con «Nivel PNJ» (la CA). Lo demás está en su hoja.</p>", ...foundry.utils.expandObject(datosAE) }]);
@@ -156,4 +156,10 @@ if (globalThis.Hooks) {
   };
   Hooks.on("renderActorSheetV2", poner);
   Hooks.on("renderActorSheet", poner);
+}
+
+/** Foundry 14 guarda los cambios de un efecto en `system.changes`; antes, en `changes`. Puro. */
+export function fotoCambios(fuente) {
+  const v14 = fuente?.system?.changes;
+  return v14 ? { "system.changes": structuredClone(v14) } : { changes: structuredClone(fuente?.changes ?? []) };
 }
