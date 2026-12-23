@@ -46,7 +46,12 @@ jobs:
           git add module.json package.json tools/text-baseline.json CHANGELOG.md docs/COBERTURA_CATALOGO.md docs/PRUEBAS_REALES_3.4.md
           if ! git diff --cached --quiet; then
             git commit -m "chore(release): preparar versión automática para Foundry [skip ci]"
-            git push origin HEAD:main
+            # main puede avanzar mientras corre el flujo (otro push o el catálogo PF2e): integrar y reintentar.
+            for intento in 1 2 3; do
+              git push origin HEAD:main && break
+              [ "$intento" = 3 ] && exit 1
+              git pull --rebase origin main
+            done
           fi
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - run: npm run catalog:expand
@@ -75,7 +80,12 @@ jobs:
           git add docs/preview/mesa.html
           if ! git diff --cached --quiet; then
             git commit -m "docs: refrescar vista de Mesa generada [skip ci]"
-            git push origin HEAD:main
+            # main puede avanzar mientras corre el flujo (otro push o el catálogo PF2e): integrar y reintentar.
+            for intento in 1 2 3; do
+              git push origin HEAD:main && break
+              [ "$intento" = 3 ] && exit 1
+              git pull --rebase origin main
+            done
           fi
       - name: Guardar informes regenerados de auditoría y cobertura
         if: steps.prepare.outputs.release == 'true'
@@ -85,7 +95,12 @@ jobs:
           git add docs/AUDITORIA_3.1.md docs/COBERTURA_CATALOGO.md
           if ! git diff --cached --quiet; then
             git commit -m "docs: versionar auditoría y cobertura regeneradas [skip ci]"
-            git push origin HEAD:main
+            # main puede avanzar mientras corre el flujo (otro push o el catálogo PF2e): integrar y reintentar.
+            for intento in 1 2 3; do
+              git push origin HEAD:main && break
+              [ "$intento" = 3 ] && exit 1
+              git pull --rebase origin main
+            done
           fi
       - run: git diff --exit-code -- data/verbe.txt data/reliquias.txt docs/ ':(exclude)docs/preview/interfaz.html'
         if: steps.prepare.outputs.release == 'true'
@@ -100,7 +115,12 @@ jobs:
           git add -A releases/
           if ! git diff --cached --quiet; then
             git commit -m "chore(release): adjuntar paquete v${RELEASE_VERSION} [skip ci]"
-            git push origin HEAD:main
+            # main puede avanzar mientras corre el flujo (otro push o el catálogo PF2e): integrar y reintentar.
+            for intento in 1 2 3; do
+              git push origin HEAD:main && break
+              [ "$intento" = 3 ] && exit 1
+              git pull --rebase origin main
+            done
           fi
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Comprobar el paquete versionado

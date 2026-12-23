@@ -828,6 +828,15 @@ Hooks.on("dnd5e.postUseActivity",activity=>{
   ctx.invocador.update({[`flags.${MOD}.${F}`]:e},{ecosPactoAccion:true})
     .catch(err=>console.error(`${MOD} | acción compartida de Pacto`,err));
 });
+/** Auditoría 23-dic: sincronizar la ficha del compañero no pisa el retrato ni el token que puso el DM. */
+function conservarArteCompanero(datos,companion){
+  if(!companion||!datos)return datos;
+  const propio=src=>src&&!/mystery-man|icons\/svg\//.test(String(src));
+  if(propio(companion.img))datos.img=companion.img;
+  const tex=companion.prototypeToken?.texture?.src;
+  if(propio(tex)&&datos.prototypeToken){datos.prototypeToken.texture={...(datos.prototypeToken.texture??{}),src:tex};}
+  return datos;
+}
 const cambioRutaRecurso = (cambios, ruta) => Object.keys(cambios ?? {}).some(k => k === ruta || k.startsWith(`${ruta}.`))
   || foundry.utils.getProperty(cambios, ruta) !== undefined;
 const cambioRecursoActor = cambios => cambioRutaRecurso(cambios, "system.spells") || cambioRutaRecurso(cambios, "system.resources");
@@ -1996,6 +2005,10 @@ function fichaCompaneroVigente(actor,companion,huella) {
 }
 async function crearTokenPacto(scene,actor,companion,animalId,tipoVinculo="pacto",vinculoId=animalId) {
   if(!scene||!actor||!companion)return null;
+  // Auditoría 23-dic: si el invocador no está en la escena destino no se toca nada (antes se borraba el compañero
+  // de las demás escenas y luego no se creaba en ninguna).
+  const yaAqui=[...(scene.tokens?.contents??scene.tokens??[])];
+  if(!yaAqui.some(t=>String(t.actorId??t.actor?.id)===String(actor.id)))return yaAqui.find(t=>String(t.actorId??t.actor?.id)===String(companion.id))??null;
   const todasLasEscenas=[...(game.scenes?.contents??game.scenes??[])];
   let existente=null;
   for(const esc of todasLasEscenas){
@@ -2070,6 +2083,7 @@ export async function asegurarFichaPactoAnimal(actor,{sceneId=null}={}) {
       pgMaxAnterior:companion?.system?.attributes?.hp?.max??null,
       modulo:MOD
     });
+    conservarArteCompanero(datos,companion);
     const meta=datos.flags[MOD].pactoCompanero;
     if(!companion){
       const [created]=await Actor.createDocuments([datos]);
@@ -2140,6 +2154,7 @@ export async function asegurarFichaNinken(actor,{sceneId=null}={}) {
     const propietarios=propietariosPacto(actor);
     let companion=ninkenDe(actor);
     const datos=datosFichaCompanero({animal,perfil,invocadorUuid:actor.uuid,invocadorNombre:actor.name,folderId:carpeta?.id??companion?.folder?.id??null,propietarios,img:"icons/svg/mystery-man.svg",pgActual:companion?.system?.attributes?.hp?.value??null,pgMaxAnterior:companion?.system?.attributes?.hp?.max??null,modulo:MOD,tipoVinculo:"ninken",vinculoId:"inuzuka"});
+    conservarArteCompanero(datos,companion);
     const meta=datos.flags[MOD].pactoCompanero;
     if(!companion){
       const [created]=await Actor.createDocuments([datos]);
@@ -4634,7 +4649,7 @@ export async function olvidar(actor) {
   const efs = actor.effects.filter(x => x.getFlag(MOD, F)).map(x => x.id);
   if (efs.length) await actor.deleteEmbeddedDocuments("ActiveEffect", efs, { ecosSinCierre: true });
   await actor.update({ ...Object.fromEntries([quitar(`flags.${MOD}.${F}`)]), ...sistema.datosControl({ rango: 0, bono: 0 }) });
-  paneles.get(actor.id)?.close();
+  { const k = clavePanelVerbe(actor); paneles.get(k)?.close(); paneles.delete(k); } // auditoría 23-dic: la clave es el uuid
   await asegurarGuia();
   aviso(`${actor.name} ya no tiene el Verbe.`);
 }
@@ -5659,7 +5674,7 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
     const paso = pasoInicial({ naturalezas: [...natsDe(a)], principal: e.principal, tecnicas, natOculta: modoNaturaleza(e) !== "visible" });
     const titulos = ["", "¿Qué elemento responde a ti?", "¿Cómo quieres usar tu poder?", "Aprende tu primera técnica", "Ya puedes entrar en acción"];
     let contenido;
-    if (paso === 1) contenido = `<p>Elige el primer elemento que manejará tu personaje. Aquí «naturaleza» significa elemento. Funciona con cualquier especialidad y no te enseña técnicas por sí solo. Verás una confirmación antes de guardarlo.</p><div class="ev-elecciones">${Object.entries(NATS).map(([n, nombre]) => `<button type="button" class="ev-eleccion ${n}" data-action="elegir" data-campo="nat" data-valor="${n}"><span class="ev-elemento" aria-hidden="true">${({ fuego: "✦", agua: "≈", viento: "≋", tierra: "◆", rayo: "ϟ" })[n]}</span><strong>${nombre}</strong><small>${escH(ESTADOS[ESTADO_NAT[n][0]].texto)}</small><span>Elegir ${nombre} →</span></button>`).join("")}</div>`;
+    if (paso === 1) contenido = `<p>Elige el primer elemento que manejará tu personaje. Aquí «naturaleza» significa elemento. Funciona con cualquier especialidad y no te enseña técnicas por sí solo. Verás una confirmación antes de guardarlo.</p><div class="ev-elecciones">${Object.entries(NATS).map(([n, nombre]) => `<button type="button" class="ev-eleccion ${n}" data-action="elegir" data-campo="nat" data-valor="${n}"><span class="ev-elemento" aria-hidden="true">${({ fuego: "✦", agua: "≈", viento: "≋", tierra: "◆", rayo: "ϟ", madera: "❦" })[n] ?? "✧"}</span><strong>${nombre}</strong><small>${escH(ESTADOS[ESTADO_NAT[n][0]].texto)}</small><span>Elegir ${nombre} →</span></button>`).join("")}</div>`;
     else if (paso === 2) contenido = `<p>Tu especialidad se llama <b>rama principal</b>. Empiezas con el rango Entrenado sin gastar Trazos. Este rango amplía qué técnicas puedes aprender; las técnicas se compran por separado.</p>\n      ${ramasOcultasHTML(escH)}\n      <div class="ev-elecciones ramas">${ramasLibres().filter(([id]) => talentoDe(e.talentos, id) > 0).map(([id, nombre]) => {
       const [icon, rol, desc] = ROLES_RAMA[id] ?? ["sparkles", nombre, "Explora sus técnicas."];
       return `<button type="button" class="ev-eleccion" data-action="elegir" data-campo="principal" data-valor="${id}"><i class="fa-solid fa-${icon}" aria-hidden="true"></i><strong>${nombre}</strong><b>${rol}</b><small>${desc}</small><span>Elegir ${nombre} →</span></button>`;
@@ -5865,9 +5880,9 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
           : "<p class=\"ecos-nota\">Tradición Inuzuka activa. Pide al DM que registre a tu ninken y cree su ficha de compañero.</p>";
       const bloqueDespertarAnimal = r.id !== "pacto" ? "" : animalVinculado
         ? `<div class="ev-pacto-animal"><b>Tu compañero de nacimiento:</b> ${escH(animalVinculado.nombre)} · d100 ${e.pactoAnimal?.d100 ?? "vínculo ya concedido"}<br><span class="ecos-nota">Santuario: ${escH(animalVinculado.santuario)} · Modo Sabio: ${escH(animalVinculado.modo)}.</span>
-          <p><b>Vínculo ${perfilAnimal.hito}/5 · ${escH(perfilAnimal.nombre)}</b> — nivel del invocador ${perfilAnimal.nivel}/20.</p>
+          ${perfilAnimal ? `<p><b>Vínculo ${perfilAnimal.hito}/5 · ${escH(perfilAnimal.nombre)}</b> — nivel del invocador ${perfilAnimal.nivel}/20.</p>
           <p><b>Perfil de compañero:</b> ${perfilAnimal.pg} PG · CA ${perfilAnimal.ca} · ataque +${perfilAnimal.ataque} · daño ${escH(perfilAnimal.dano)} · salvaciones +${perfilAnimal.salvaciones} · CD ${perfilAnimal.cd}.</p>
-          <p class="ecos-nota">Una acción de compañero por ronda en tu iniciativa. ${perfilAnimal.entrenamiento.vigor?"Vigor":""}${perfilAnimal.entrenamiento.guardia?" · Guardia":""}${perfilAnimal.entrenamiento.instinto?" · Instinto":""}${perfilAnimal.entrenamiento.fuerza?" · Fuerza":""}${Object.values(perfilAnimal.entrenamiento).some(Boolean)?" entrenados.":"Sin adiestramientos comprados todavía."}</p>
+          <p class="ecos-nota">Una acción de compañero por ronda en tu iniciativa. ${perfilAnimal.entrenamiento.vigor?"Vigor":""}${perfilAnimal.entrenamiento.guardia?" · Guardia":""}${perfilAnimal.entrenamiento.instinto?" · Instinto":""}${perfilAnimal.entrenamiento.fuerza?" · Fuerza":""}${Object.values(perfilAnimal.entrenamiento).some(Boolean)?" entrenados.":"Sin adiestramientos comprados todavía."}</p>` : `<p class="ecos-nota">Vínculo concedido por el DM: el perfil de compañero aparece cuando tenga su tirada de vínculo.</p>`}
           <p class="ecos-nota">Su progreso aumenta automáticamente al subir de nivel. Las técnicas «Comunión natural», «Llamada del compañero», «Orden coordinada» y «Adiestramiento» son comunes a todas las especies y no requieren Modo Sabio.</p>${botonFichaCompanero}</div>`
         : talento >= 15
           ? `<div class="ev-pacto-animal"><p><b>Despertar animal opcional disponible.</b> Tu Talento Pacto es ${talento}/20. Un d100 elegirá una especie de nacimiento; el vínculo será permanente y la transposición inversa te llevará automáticamente a su santuario.</p><button type="button" data-action="despertarPactoAnimal"><i class="fa-solid fa-paw"></i> Despertar mi Pacto natural · d100</button></div>`
