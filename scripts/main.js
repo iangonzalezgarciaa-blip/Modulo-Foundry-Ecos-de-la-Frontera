@@ -5961,10 +5961,15 @@ async function aplicarActor(e, version) {
       texture: { src: ficha }, randomImg: false
     }, { inplace: false });
     foundry.utils.setProperty(data, `flags.${MOD}.clave`, e.clave);
+    if (e.base) foundry.utils.setProperty(data, `flags.${MOD}.baseAplicada`, e.base);
     foundry.utils.setProperty(data, "system.details.biography", { value: enlazar(e.bio ?? ""), public: "" });
     actor = await Actor.create(data);
     nuevo = true;
-  } else if (base && (actor.type === "npc")) {
+  } else if (base && (actor.type === "npc") && actor.getFlag(MOD, "baseAplicada") === undefined) {
+    // Auditoría 23-dic: hojas que ya existían antes de esta marca: se da por aplicada su base y no se pisa lo del DM.
+    await actor.setFlag(MOD, "baseAplicada", e.base);
+  } else if (base && (actor.type === "npc") && actor.getFlag(MOD, "baseAplicada") !== e.base) {
+    // Solo se rehace la ficha cuando el contenido le cambia la base; las armas, rasgos y PG que puso el DM se respetan.
     const s = base.toObject().system;
     await actor.update({
       "system.abilities": s.abilities, "system.attributes": s.attributes, "system.skills": s.skills,
@@ -5977,6 +5982,7 @@ async function aplicarActor(e, version) {
     if (borrar.length) await actor.deleteEmbeddedDocuments("Item", borrar);
     const its = base.items.map(sinId);
     if (its.length) await actor.createEmbeddedDocuments("Item", its);
+    await actor.setFlag(MOD, "baseAplicada", e.base);
   }
   if (!actor) return null;
   if (carpeta && (actor.folder?.id !== carpeta.id)) await actor.update({ folder: carpeta.id });

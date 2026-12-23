@@ -133,7 +133,7 @@ export async function despuesReliquia(activity,config){
  if(m.ritual)await item.update({[`flags.${MOD}.reliquia.permisoRitual`]:false});
  const fuentes=(item.effects??[]).filter(e=>(e.getFlag?.(MOD,'reliquiaEfecto')??e.flags?.[MOD]?.reliquiaEfecto));
  for(const fuente of fuentes){const data=fuente.toObject?fuente.toObject():foundry.utils.deepClone(fuente);delete data._id;
-  for(const c of data.changes)if(/^system\.attributes\.movement\./.test(c.key)&&sistema.velocidad(actor).pies)c.value=String(Number(c.value)/.3);
+  for(const c of (data.changes??data.system?.changes??[]))if(/^system\.attributes\.movement\./.test(c.key)&&sistema.velocidad(actor).pies)c.value=String(Number(c.value)/.3);
   const viejos=actor.effects.filter(e=>e.getFlag(MOD,'reliquiaEfecto')?.familia===m.familia);for(const ef of viejos)await ef.delete();
   const segundos=segundosDuracion(data.duration);marcarInicio(data,{tiempo:game.time.worldTime,combate:game.combat?.id??null,ronda:game.combat?.round,turno:game.combat?.turn,generacion:game.release?.generation??0});data.flags[MOD].reliquiaEfecto.hasta=game.time.worldTime+segundos;
   await actor.createEmbeddedDocuments('ActiveEffect',[data]);

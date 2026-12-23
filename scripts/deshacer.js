@@ -151,8 +151,11 @@ async function deshacerTodo(msg, d) {
   await msg.update({ content: `${msg.content}<p><i>Deshecho por el DM.</i></p>`, [`flags.${MOD}.deshecho`]: true });
 }
 if (globalThis.Hooks) Hooks.on("renderChatMessageHTML", (msg, html) => {
-  const b = html.querySelector?.("[data-ecos-deshacer]");
-  if (!b) return;
-  if (!game.user.isGM || msg.getFlag(MOD, "deshecho")) return b.closest("p")?.remove() ?? b.remove();
-  b.addEventListener("click", ev => { ev.preventDefault(); deshacer(msg).catch(err => console.error(`${MOD} | deshacer`, err)); });
+  const botones = [...(html.querySelectorAll?.("[data-ecos-deshacer]") ?? [])];
+  if (!botones.length) return;
+  // Una tarjeta puede acabar con dos (p. ej. «A mano» tras un Deshacer): solo se deja el último activo.
+  const quitarBoton = b => b.closest("p")?.remove() ?? b.remove();
+  if (!game.user.isGM || msg.getFlag(MOD, "deshecho")) return botones.forEach(quitarBoton);
+  botones.slice(0, -1).forEach(quitarBoton);
+  botones.at(-1).addEventListener("click", ev => { ev.preventDefault(); deshacer(msg).catch(err => console.error(`${MOD} | deshacer`, err)); });
 });

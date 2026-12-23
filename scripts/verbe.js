@@ -5444,7 +5444,6 @@ export class PanelVerbe extends foundry.applications.api.ApplicationV2 {
       },
       diarioLinaje() { abrirSangre("linaje", valorDe(this, "linaje"), this.actor); },
       diarioFamilia(ev, t) { abrirFamilia(t?.dataset?.familia || valorDe(this, "familia")); },
-      familia() { correr(this, concederShinobi(this.actor, "familia", valorDe(this, "familia"))); },
       linaje() {
         const c = conflictoSangre(this.actor, { linaje: valorDe(this, "linaje") });
         if (c) return rechazar(c, "warn");
