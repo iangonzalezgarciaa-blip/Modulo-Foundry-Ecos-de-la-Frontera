@@ -1,3 +1,6 @@
+## 3.92.142 — 2026-12-23
+
+- Actualización automática de Ecos desde main (5c12ab3): fix: aclarar cuando las fichas de un encuentro ya estaban ocultas o visibles. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.141 — 2026-12-23
 
 - Actualización automática de Ecos desde main (b972193): fix: dejar de recomendar Seasons & Stars, que no es compatible con Foundry 14. Consulta los commits incluidos para el detalle de los cambios.
