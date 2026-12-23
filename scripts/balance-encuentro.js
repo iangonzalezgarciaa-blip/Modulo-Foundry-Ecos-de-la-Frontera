@@ -63,6 +63,16 @@ export function sugerir({ xpActual = 0, objetivo = 0, candidatos = [], nPJ = 1, 
   return mejor ? { falta, n: mejor.n, candidato: mejor.candidato, xpFinal: mejor.xpFinal } : { falta, n: 0, candidato: null };
 }
 
+/** Junta lo que llega seguido (una colocación múltiple) y lo entrega de una vez. */
+export function agruparSeguidos(entregar, ms = 250) {
+  let pendientes = [], reloj = null;
+  return item => {
+    pendientes.push(item);
+    clearTimeout(reloj);
+    reloj = setTimeout(() => { const lote = pendientes; pendientes = []; entregar(lote); }, ms);
+  };
+}
+
 /* ---------------- Foundry ---------------- */
 const ETIQUETA = { trivial: "Trivial", bajo: "Bajo", moderado: "Moderado", alto: "Alto", letal: "LETAL", "sin grupo": "Elige el grupo" };
 const crDe = a => Number(a?.system?.details?.cr ?? 0) || 0;
@@ -270,16 +280,51 @@ if (globalThis.Hooks) {
     await sincronizarBandoActor(tokenDoc.actor, bando);
     return bando;
   }
-  Hooks.on("createToken", (doc, opts, userId) => {
+  async function ofrecerBalance(doc, opts) {
+    if (opts?.ecosSinBalance || !game.settings.get(MOD, "balanceAlArrastrar") || doc.parent?.getFlag(MOD, "balanceCallar")) return;
+    if (abrirBalance._abierto) return;
+    abrirBalance._abierto = true;
+    try { await abrirBalance({ token: doc, scene: doc.parent }); }
+    catch (err) { console.error(`${MOD} | balance`, err); }
+    finally { abrirBalance._abierto = false; }
+  }
+  /** Varios tokens a la vez: una sola ventana, con la opción de ir uno por uno. */
+  async function preguntarBandoLote(docs) {
+    const DialogV2 = foundry.applications.api.DialogV2;
+    const nombres = docs.map(d => esc(d.name)).join(", ");
+    const r = await DialogV2.wait({ window: { title: `Clasificar ${docs.length} tokens`, icon: "fa-solid fa-people-arrows-left-right" }, position: { width: 460 },
+      content: `<div class="ecos-dialogo"><p>Acabas de colocar <b>${docs.length} tokens</b>: ${nombres}.</p><p>¿Qué papel tendrán? Cancelar los deja como están.</p><label class="ecos-check"><input type="checkbox" name="ocultar"> Ocultarlos todos</label></div>`,
+      buttons: [
+        ...[["aliado", "Todos aliados", "fa-shield-heart"], ["neutral", "Todos neutrales", "fa-hand"], ["enemigo", "Todos enemigos", "fa-skull-crossbones"], ["uno", "Uno por uno", "fa-list-ol"]]
+          .map(([action, label, icon]) => ({ action, label, icon: `fa-solid ${icon}`, callback: (_ev, btn) => ({ ...new foundry.applications.ux.FormDataExtended(btn.form).object, bando: action }) })),
+        { action: "cancelar", label: "Cancelar", icon: "fa-solid fa-xmark" }
+      ], rejectClose: false });
+    if (r?.bando === "uno") return "uno";
+    const bando = normalizarBando(r?.bando);
+    if (!bando) return null;
+    for (const doc of docs) {
+      await doc.update(datosColocacion(bando, r.ocultar || doc.hidden));
+      await sincronizarBandoActor(doc.actor, bando);
+    }
+    return bando;
+  }
+  async function clasificarLote(lote) {
+    const vivos = lote.filter(x => x.doc.parent?.tokens?.has(x.doc.id));
+    if (!vivos.length) return;
+    let unoPorUno = vivos.length === 1;
+    if (!unoPorUno) {
+      const r = await preguntarBandoLote(vivos.map(x => x.doc));
+      if (r === "uno") unoPorUno = true;
+      else if (r) return ofrecerBalance(vivos.at(-1).doc, vivos.at(-1).opts);
+      else return;
+    }
+    for (const { doc, opts } of vivos) if (await preguntarBando(doc)) await ofrecerBalance(doc, opts);
+  }
+  const anotar = agruparSeguidos(lote => {
+    colaClasificacion = colaClasificacion.then(() => clasificarLote(lote)).catch(err => console.error(`${MOD} | clasificar token`, err));
+  });
+  Hooks.on("createToken", (doc, opts) => {
     if (!game.user.isGM || game.users.activeGM?.isSelf === false || !doc.actor) return;
-    colaClasificacion = colaClasificacion.then(async () => {
-      const bando = await preguntarBando(doc);
-      if (!bando || opts?.ecosSinBalance || !game.settings.get(MOD, "balanceAlArrastrar") || doc.parent?.getFlag(MOD, "balanceCallar")) return;
-      if (abrirBalance._abierto) return;
-      abrirBalance._abierto = true;
-      try { await abrirBalance({ token: doc, scene: doc.parent }); }
-      catch (err) { console.error(`${MOD} | balance`, err); }
-      finally { abrirBalance._abierto = false; }
-    }).catch(err => console.error(`${MOD} | clasificar token`, err));
+    anotar({ doc, opts });
   });
 }
