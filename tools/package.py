@@ -7,6 +7,11 @@ ROOT = Path(__file__).resolve().parents[1]
 version = json.loads((ROOT / 'module.json').read_text())['version']
 destination = ROOT / 'releases' / f'ecos-frontera-{version}.zip'
 destination.parent.mkdir(exist_ok=True)
+# Regla del autor (AGENTS.md): en releases/ solo queda el ZIP de la versión actual; los anteriores viven en sus
+# GitHub Releases y en el historial de git.
+for viejo in destination.parent.glob('ecos-frontera-*.zip'):
+    if viejo != destination:
+        viejo.unlink()
 with zipfile.ZipFile(destination, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
     files = [ROOT / 'module.json', ROOT / 'README.md']
     for folder in ['data', 'icons', 'scripts', 'styles', 'templates']:

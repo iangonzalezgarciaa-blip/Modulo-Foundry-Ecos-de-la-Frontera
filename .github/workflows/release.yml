@@ -97,7 +97,7 @@ jobs:
         env:
           RELEASE_VERSION: ${{ steps.prepare.outputs.version }}
         run: |
-          git add "releases/ecos-frontera-${RELEASE_VERSION}.zip"
+          git add -A releases/
           if ! git diff --cached --quiet; then
             git commit -m "chore(release): adjuntar paquete v${RELEASE_VERSION} [skip ci]"
             git push origin HEAD:main
