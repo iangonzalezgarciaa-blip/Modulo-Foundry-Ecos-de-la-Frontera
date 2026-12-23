@@ -1,6 +1,6 @@
 # Ecos de la Frontera · Programa de tareas
 
-*Plan del 1 de noviembre de 2026, preparado para Ian (autor del módulo). Está escrito para que cualquier IA o persona lo retome sin más contexto.*
+*Plan del 1 de noviembre de 2026, preparado para Ian (autor del módulo). Está escrito para que cualquier persona lo retome sin más contexto.*
 
 ## Estado actualizado · 10-dic-2026
 
@@ -305,89 +305,89 @@ Respuestas del autor del 3 de noviembre de 2026 (ya no están abiertas):
 
 ## Registro de progreso
 
-| Fecha | Tarea | IA o persona | Resultado | Versión |
+| Fecha | Tarea | Responsable | Resultado | Versión |
 |-------|-------|--------------|-----------|---------|
-| 3-nov-2026 | 0.2, 0.3 | Claude | Línea base y guía del catálogo; decisiones 1–4, 7 y 8 respondidas | 3.4.1 (sin versión nueva) |
-| 3-nov-2026 | 1.1, 1.2 | Claude | Validador (860 técnicas, 0 errores, 0 avisos tras corregir 79) y plantillas convertidas a la escena | Sin publicar (3.5.0) |
-| 3-nov-2026 | 1.3–1.8 y pendientes de 2.7 | Claude | Editor del DM y capa de ediciones; ventaja, estados, moneda, devolver Verbe; descanso corto, naturaleza −1, defensas fuera de combate. Getsuga localizada (la borra el autor) | Sin publicar (3.5.0) |
-| 3-nov-2026 | 1.9 | Claude | Release v3.5.0 publicado por el flujo (ZIP, module.json, Ecos-Actualizar.ps1, .bat) | 3.5.0 |
-| 3-nov-2026 | 2.1–2.7 | Claude | Etapas, naturaleza oculta, ramas, reserva por dados, sangre única, oponentes, curación. Release v3.6.0 | 3.6.0 |
-| 3-nov-2026 | 3.1–3.6 | Claude | Choque en cualquier rama, defensas del catálogo, 18 contratécnicas, Canalizando y 27 cargadas, clones con ficha; corrección del alcance en pies (Cuerpo), ventanas y nombres ocultos. Release v3.7.0 | 3.7.0 |
-| 3-nov-2026 | 4.1–4.8 | Claude | Conjuros en el choque, 20 formas puras, 10 plantillas de NPC, iconos, reglas y macro de PF2e; borrador de lore 4.1a para aprobar. Release v3.8.0 | 3.8.0 |
-| 3-nov-2026 | 5.1a–c, 5.2a | Claude | Música de YouTube sincronizada con el reproductor oficial (cola, volumen por equipo); inventario de acoplamiento a dnd5e. 5.2b espera la aprobación del autor. Release v3.9.0 | 3.9.0 |
-| 3-nov-2026 | Actualizaciones | Claude | El autor hizo público el repositorio: manifiesto y descarga nativos de Foundry; se retira el actualizador de Windows. Release v3.9.1 | 3.9.1 |
-| 3-nov-2026 | Compatibilidad | Claude | Foundry 14.370 y dnd5e 6.0.6 revisados con el mundo abierto: mensajes del chat, modos, efectos, estados, taller de NPC; panel del Verbe con filtros, favoritas y paso a paso; repetir canción. Release v3.10.0 | 3.10.0 |
-| 4-nov-2026 | 4.1a, 4.2a–b, 4.4, 4.5, 5.2b | Claude | Lore de la magia aprobado y escrito; 2 017 conjuros de PF2e exportados y 1 386 únicos tras el filtro (en el mundo del autor); panteón en los diarios; inventario de diarios y compendios del Verbe; diseño del adaptador PF2e; prueba en vivo de 3.10; alias para adv-reminder; limpieza del actualizador de Windows. Release v3.11.0 | 3.11.0 |
-| 4-nov-2026 | Pedidos del autor | Claude | Acciones de cualquiera en todas las hojas; el 20 ya no duplica el daño y el 20 y el 1 traen efectos; técnicas con arma, manos libres y preparación; choque solo con Verbe; Monedas por Trazos y mercader extraño; sangre que responde = Sangre Antigua; nombres de tu mundo; README para usuarios. 5.2b aprobada. Propuestas tácticas y de lore PF2e esperando al autor (docs/COMBATE_TACTICO.md). Release v3.12.0 | 3.12.0 |
-| 4-nov-2026 | Pedidos del autor | Claude | Las diez reglas de combate táctico aprobadas, con bandos e interruptor global en la Mesa; Interponerse; diarios del DM ordenados; borrador de deidades PF2e en el mundo del autor. Release v3.13.0 | 3.13.0 |
-| 4-nov-2026 | Pedido del autor | Claude | D&D primero: vuelve el crítico del Manual; las acciones del Manual se resuelven como en el Manual y las de Ecos usan la pericia; Ponerse a cubierto sube la cobertura; Rodear cede al flanqueo de la Guía del DM. Release v3.14.0 | 3.14.0 |
-| 4-nov-2026 | 4.2d y pedidos del autor | Claude | 1.386 conjuros de PF2e al compendio del mundo con listas de clase; lupa de conjuros en las hojas (mago según el Manual); dote Resonancia del Verbe. Release v3.15.0 | 3.15.0 |
-| 4-nov-2026 | Pedido del autor | Claude | Resonancia del Verbe: curación afín +1 PG por dado (Agua o Pulso); elementos de PF2e para los conjuros sin daño. Release v3.16.0 | 3.16.0 |
-| 4-nov-2026 | Corrección | Claude | Monedas por Trazos con la regla de la guía (1 por 1, 2 por nivel). Release v3.17.0 | 3.17.0 |
-| 4-nov-2026 | 4.2e | Claude | Biblioteca de conjuros de PF2e por nivel, escuela y tipo. Página «Monedas Antiguas» del mundo al día; borrador de pueblos en PF2e (Mundo 4 · 7). Release v3.18.0 | 3.18.0 |
-| 4-nov-2026 | 5.2c (inicio) | Claude | Capa del sistema (dnd5e y lecturas de PF2e) con pruebas; mercader y combate táctico pasan por ella sin cambiar nada en la mesa. Release v3.19.0 | 3.19.0 |
-| 4-nov-2026 | 5.2c (segundo paso) | Claude | verbe.js y las heridas y los descansos de main.js pasan por la capa; corregido el botón «Cambiar Monedas» del panel del Verbe (1 Moneda = 1 Trazo). Release v3.20.0 | 3.20.0 |
-| 5-nov-2026 | 5.2c (tercer paso) | Claude | El resto de main.js pasa por la capa (Estabilizar, Eco, Estado de los PJ, Oficios, Monedas en las tiradas, Vorrh, Golpes que cuentan, vigilia, tope de Malherido). Release v3.21.0 | 3.21.0 |
-| 5-nov-2026 | 5.2c (cuarto paso) | Claude | Mesa, azar, reliquias y combate táctico pasan por la capa; todas las lecturas simples de la ficha quedan detrás de ella. Release v3.22.0 | 3.22.0 |
-| 5-nov-2026 | 5.2c (quinto paso) | Claude | Los 33 ganchos dnd5e.* pasan por sistema.gancho con nombres de Ecos; textos de Secuela, 3 fallos y CD de las acciones más claros. Release v3.23.0 | 3.23.0 |
-| 10-nov-2026 | Corrección | Claude | Nombres genéricos de token tras la migración a dnd5e 6 (93 tokens, 21 fichas): arreglo al cargar y ganchos para que no vuelva. Release v3.24.0 | 3.24.0 |
-| 10-nov-2026 | Mejora | Claude | Reproductor de música de YouTube: se mueve, cambia de tamaño (esquina, − y +, doble clic) y recuerda su lugar en cada equipo; nunca menor que 200 × 200. Release v3.25.0 | 3.25.0 |
-| 10-nov-2026 | Mejora | Claude | Ventana del diario de cada sangre al elegir linaje u ojo; la sangre del ojo de vidrio sostiene ante el daño masivo sin tocar la Barrera; el pase del DM antes de que una acción afecte a otra criatura; botón «Aprender conjuros» y guía para jugadores; PF2e en pausa salvo los conjuros. Release v3.26.0 | 3.26.0 |
-| 10-nov-2026 | Corrección | Claude | La ventana del linaje del ojo de vidrio dice que su sangre sostiene ante el daño masivo, sin Barrera ni Eco (comprobado en el mundo: ventana, diario y botón de conjuros). Release v3.26.1 | 3.26.1 |
-| 10-nov-2026 | Mantenimiento | Claude | La 3.27.1, hecha e instalada fuera del repositorio, entra al repo con pruebas al día y nuevas; descarga corregida. Release v3.27.2 | 3.27.2 |
-| 11-nov-2026 | Mejora | Claude | Ruptura: defensas de la campaña (Coraza, Fortaleza, Cuerpo sordo), Brecha, Grieta y Quebrado, sinergias de elementos, 24 técnicas y 15 dotes de ruptura, técnicas pesadas, dos acciones de cualquiera, defensa a pedido y recuperación con más Constitución. Release v3.28.0 | 3.28.0 |
-| 11-nov-2026 | Mejora | Claude | Lo que deja un choque: explosión, terreno vivo y contragolpe (Mano rota). Release v3.29.0 | 3.29.0 |
-| 11-nov-2026 | Mejora | Claude | Re-nivelado táctico: 218 técnicas con −30 % de dados y su ruptura por lógica de elementos. Release v3.30.0 | 3.30.0 |
-| 11-nov-2026 | Mejora | Claude | Legados de las 21 sangres con árboles y destinos; familias fundidas en su dios; Despertador y Maestro del Verbe; cada desplegable y cada etapa explicados; la rama antes que las técnicas. Release v3.31.0 | 3.31.0 |
-| 11-nov-2026 | Mejora | Claude | Lo propio es tuyo (sin pase ni efecto en el marcado), Recuperar el control, estados explicados, «Caído» a 0 PG, Estabilizar para otros, Descanso Largo sin PG gratis, scroll del panel y títulos más grandes. Release v3.32.0 | 3.32.0 |
-| 11-nov-2026 | Mejora | Claude | Turno a la vista: movimiento restante y acciones (D&D y Verbe), ataques de oportunidad con menú de desenganche, levantarse, Correr, Esquivar e iniciativa con ventaja. Release v3.33.0 | 3.33.0 |
-| 11-nov-2026 | Mejora | Claude | Forzarse con aviso, grado 0 a negativo y daño cuesta ≥1, manos/movimiento ocupados al canalizar, Sustitución y Sombra que mueven, 13 escapes, Moneda al Verbe, efectos al ganar choques y arreglo de defensas duplicadas. Release v3.34.0 | 3.34.0 |
-| 11-nov-2026 | Mejora | Claude | A 0 PG con acciones básicas y sin reacciones, salvación extra con la acción, precio de volver con CON (20 natural: −1 Agotamiento y actúa), descansos a la intemperie más duros. Release v3.35.0 | 3.35.0 |
-| 11-nov-2026 | Mejora | Claude | Acción estándar en cada hoja, daño de caída e indirecto, +2 de CD por clase, acciones de cualquiera de un turno y volumen de YouTube para todos. Release v3.36.0 | 3.36.0 |
-| 11-nov-2026 | Mejora | Claude | Almacén de reliquias por etapas en Objetos, aprender y quitar conjuros (también PNJ), conjuros PF2e nivelados a D&D y subir de nivel guiado. Release v3.37.0 | 3.37.0 |
-| 11-nov-2026 | Mejora | Claude | Tutorial del Verbe, Choca/No choca, dotes de elemento ocultas, Control explicado, auditoría de dotes automáticas y fama con proezas. Release v3.38.0 | 3.38.0 |
-| 11-nov-2026 | Mejora | Claude | Clones que entrenan, arreglos de la barra del turno y de la salvación a 0 PG, nivelado de legados y auditoría. Release v3.39.0 | 3.39.0 |
-| 11-nov-2026 | Mejora | Claude | Arreglo del estado «Muerto» duplicado y auditoría con los registros de Foundry. Release v3.40.0 | 3.40.0 |
-| 11-nov-2026 | Mejora | Claude | Capas del Abismo con su cobro automático y traducir fichas al español. Release v3.41.0 | 3.41.0 |
-| 11-nov-2026 | Mejora | Claude | Suceso del día automático y botones Deshacer en lo automático. Release v3.42.0 | 3.42.0 |
-| 11-nov-2026 | Mejora | Claude | Relojes de facción, defensa a la vista, tokens a silueta y viajes por zonas. Release v3.43.0 | 3.43.0 |
-| 11-nov-2026 | Mejora | Claude | Balance del encuentro al arrastrar criaturas, con recomendación interesante, trivial y alta. Release v3.44.0 | 3.44.0 |
-| 11-nov-2026 | Mejora | Claude | Panel de acciones a la izquierda, ventanas redimensionables con rueda, reliquias en dos carpetas y arreglos. Release v3.45.0 | 3.45.0 |
-| 12-nov-2026 | Mejora | Claude | Ventaja por estados, Ayudar/Esconderse, reacciones del Verbe en alcance, botón de acciones y reliquias con aspecto. Release v3.46.0 | 3.46.0 |
-| 12-nov-2026 | Mejora | Claude | Festejo del 20 natural a pantalla completa (propio). Release v3.47.0 | 3.47.0 |
-| 12-nov-2026 | Mejora | Claude | Relojes: el conteo por días parte del valor inicial. Release v3.48.0 | 3.48.0 |
-| 12-nov-2026 | Mejora | Claude | Festejo del 20 al estilo anime de acción, con fuente propia. Release v3.49.0 | 3.49.0 |
-| 12-nov-2026 | Mejora | Claude | Las 10 propuestas de D&D: cobertura, terreno, saltar, interacción, un conjuro por turno, preparar, influir, inspiración y arrastre. Release v3.50.0 | 3.50.0 |
-| 12-nov-2026 | Mejora | Claude | Estilos de hoja (cinco para PJ, Tinta para PNJ) y traducción solo de lo que sigue en inglés, con Deshacer. Release v3.51.0 | 3.51.0 |
-| 12-nov-2026 | Mejora | Claude | PF2e a D&D fase 1: dotes, especies, herencias y objetos nivelados. Release v3.52.0 | 3.52.0 |
-| 12-nov-2026 | Mejora | Claude | Dotes menores por nivel: pestaña con huecos, lista de elegibles, herencia, PNJ. Release v3.53.0 | 3.53.0 |
-| 12-nov-2026 | Mejora | Claude | Conjuros por huecos (trucos, preparados, libro del mago) con buscador D&D+PF2e. Release v3.54.0 | 3.54.0 |
-| 12-nov-2026 | Mejora | Claude | Venenos por etapas automáticos y Taller de fabricación. Release v3.55.0 | 3.55.0 |
-| 12-nov-2026 | Mejora | Claude | Arreglos: acción gastada en dnd5e 6, actitud por token, scroll de diálogos, iniciativa con ventaja. Release v3.56.0 | 3.56.0 |
-| 12-nov-2026 | Mejora | Claude | Menú de acciones con pestañas, barra del turno movible, movimiento en vivo y bloqueo, Sorpresa. Release v3.57.0 | 3.57.0 |
-| 12-nov-2026 | Mejora | Claude | Festejo del enemigo: terror con su 20, burla con su 1. Release v3.58.0 | 3.58.0 |
-| 12-nov-2026 | Mejora | Claude | Asistente de combate: escenario por escena, bandos, balance con aliados y sucesos por turno. Release v3.59.0 | 3.59.0 |
-| 12-nov-2026 | Mejora | Claude | Estilos de hoja oscuros con textura y filigrana. Release v3.60.0 | 3.60.0 |
-| 12-nov-2026 | Mejora | Claude | Información oculta, Escuchar el cuerpo y estados enlazados al diario. Release v3.61.0 | 3.61.0 |
-| 12-nov-2026 | Mejora | Claude | Reliquias en etapa 0 con Estudiar e historias secretas; Nivel PNJ. Release v3.62.0 | 3.62.0 |
-| 12-nov-2026 | Mejora | Claude | Armas legendarias con etapas, reliquias menores y objetos del Verbe. Release v3.63.0 | 3.63.0 |
-| 12-nov-2026 | Mejora | Claude | Dado de control, dotes entrenadas, pestaña Entrenando, crecer en Trazos, Guardia de Verbe y plan del sensei. Release v3.64.0 | 3.64.0 |
-| 12-nov-2026 | Mejora | Claude | Familia = linaje, naturaleza por dado, Control con INT y dotes de instinto/presencia, ramas cerradas, árbol de Control. Release v3.65.0 | 3.65.0 |
-| 12-nov-2026 | Mejora | Claude | Rangos y Control se entrenan, técnicas mundanas retiradas, Papel que estalla, Liberar el Velo, mejoras de 0 Verbe. Release v3.66.0 | 3.66.0 |
-| 12-nov-2026 | Mejora | Claude | Auditoría de técnicas (Qué es/Aspecto, Sello sin choques, Velo doble uso, Quietud, Hilo con herramientas). Release v3.67.0 | 3.67.0 |
-| 12-nov-2026 | Mejora | Claude | Estilos de rama: 36 dotes (estilo, estilo mayor y oficio por rama). Release v3.68.0 | 3.68.0 |
-| 12-nov-2026 | Mejora | Claude | Hilo: la herramienta se busca solo en el inventario. Release v3.69.0 | 3.69.0 |
-| 12-nov-2026 | Mejora | Claude | Resolución automática de técnicas con Deshacer y A mano. Release v3.70.0 | 3.70.0 |
-| 12-nov-2026 | Mejora | Claude | Arreglos de la prueba de uso: golpe siguiente, identificadores, estados repetidos, Deshacer por suma. Release v3.71.0 | 3.71.0 |
-| 12-nov-2026 | Mejora | Claude | Arreglos de la segunda prueba de uso en el mundo (efectos de 31 técnicas en Foundry 14 y Deshacer). Release v3.72.0 | 3.72.0 |
-| 13-nov-2026 | Mejora | Claude | Estilos de combate automáticos con Deshacer y A mano. Release v3.73.0 | 3.73.0 |
-| 13-nov-2026 | Mejora | Claude | Aspecto propio por técnica y dotes con «Qué es» y «Cómo se usa». Release v3.74.0 | 3.74.0 |
-| 13-nov-2026 | Mejora | Claude | Reacciones de estilo con aviso: Leer el golpe, Contragolpe y Cambio de lugar. Release v3.75.0 | 3.75.0 |
-| 13-nov-2026 | Mejora | Claude | Tarjeta clara en cada acción del menú y lista alineada. Release v3.76.0 | 3.76.0 |
-| 13-nov-2026 | Mejora | Claude | Arreglo del aviso de reacciones de alcance (pies) tras la prueba con jugadores. Release v3.77.0 | 3.77.0 |
-| 13-nov-2026 | Mejora | Claude | Arreglos de la prueba combinada: estados dobles, notas repetidas y aviso de ascensión. Release v3.78.0 | 3.78.0 |
-| 13-nov-2026 | Mejora | Claude | Derroche según el Control del Verbe y Ejercicio de control. Release v3.79.0 | 3.79.0 |
-| 13-nov-2026 | Mejora | Claude | Icono de las reliquias corregido; prueba combinada 450 de 450. Release v3.80.0 | 3.80.0 |
+| 3-nov-2026 | 0.2, 0.3 | Ian | Línea base y guía del catálogo; decisiones 1–4, 7 y 8 respondidas | 3.4.1 (sin versión nueva) |
+| 3-nov-2026 | 1.1, 1.2 | Ian | Validador (860 técnicas, 0 errores, 0 avisos tras corregir 79) y plantillas convertidas a la escena | Sin publicar (3.5.0) |
+| 3-nov-2026 | 1.3–1.8 y pendientes de 2.7 | Ian | Editor del DM y capa de ediciones; ventaja, estados, moneda, devolver Verbe; descanso corto, naturaleza −1, defensas fuera de combate. Getsuga localizada (la borra el autor) | Sin publicar (3.5.0) |
+| 3-nov-2026 | 1.9 | Ian | Release v3.5.0 publicado por el flujo (ZIP, module.json, Ecos-Actualizar.ps1, .bat) | 3.5.0 |
+| 3-nov-2026 | 2.1–2.7 | Ian | Etapas, naturaleza oculta, ramas, reserva por dados, sangre única, oponentes, curación. Release v3.6.0 | 3.6.0 |
+| 3-nov-2026 | 3.1–3.6 | Ian | Choque en cualquier rama, defensas del catálogo, 18 contratécnicas, Canalizando y 27 cargadas, clones con ficha; corrección del alcance en pies (Cuerpo), ventanas y nombres ocultos. Release v3.7.0 | 3.7.0 |
+| 3-nov-2026 | 4.1–4.8 | Ian | Conjuros en el choque, 20 formas puras, 10 plantillas de NPC, iconos, reglas y macro de PF2e; borrador de lore 4.1a para aprobar. Release v3.8.0 | 3.8.0 |
+| 3-nov-2026 | 5.1a–c, 5.2a | Ian | Música de YouTube sincronizada con el reproductor oficial (cola, volumen por equipo); inventario de acoplamiento a dnd5e. 5.2b espera la aprobación del autor. Release v3.9.0 | 3.9.0 |
+| 3-nov-2026 | Actualizaciones | Ian | El autor hizo público el repositorio: manifiesto y descarga nativos de Foundry; se retira el actualizador de Windows. Release v3.9.1 | 3.9.1 |
+| 3-nov-2026 | Compatibilidad | Ian | Foundry 14.370 y dnd5e 6.0.6 revisados con el mundo abierto: mensajes del chat, modos, efectos, estados, taller de NPC; panel del Verbe con filtros, favoritas y paso a paso; repetir canción. Release v3.10.0 | 3.10.0 |
+| 4-nov-2026 | 4.1a, 4.2a–b, 4.4, 4.5, 5.2b | Ian | Lore de la magia aprobado y escrito; 2 017 conjuros de PF2e exportados y 1 386 únicos tras el filtro (en el mundo del autor); panteón en los diarios; inventario de diarios y compendios del Verbe; diseño del adaptador PF2e; prueba en vivo de 3.10; alias para adv-reminder; limpieza del actualizador de Windows. Release v3.11.0 | 3.11.0 |
+| 4-nov-2026 | Pedidos del autor | Ian | Acciones de cualquiera en todas las hojas; el 20 ya no duplica el daño y el 20 y el 1 traen efectos; técnicas con arma, manos libres y preparación; choque solo con Verbe; Monedas por Trazos y mercader extraño; sangre que responde = Sangre Antigua; nombres de tu mundo; README para usuarios. 5.2b aprobada. Propuestas tácticas y de lore PF2e esperando al autor (docs/COMBATE_TACTICO.md). Release v3.12.0 | 3.12.0 |
+| 4-nov-2026 | Pedidos del autor | Ian | Las diez reglas de combate táctico aprobadas, con bandos e interruptor global en la Mesa; Interponerse; diarios del DM ordenados; borrador de deidades PF2e en el mundo del autor. Release v3.13.0 | 3.13.0 |
+| 4-nov-2026 | Pedido del autor | Ian | D&D primero: vuelve el crítico del Manual; las acciones del Manual se resuelven como en el Manual y las de Ecos usan la pericia; Ponerse a cubierto sube la cobertura; Rodear cede al flanqueo de la Guía del DM. Release v3.14.0 | 3.14.0 |
+| 4-nov-2026 | 4.2d y pedidos del autor | Ian | 1.386 conjuros de PF2e al compendio del mundo con listas de clase; lupa de conjuros en las hojas (mago según el Manual); dote Resonancia del Verbe. Release v3.15.0 | 3.15.0 |
+| 4-nov-2026 | Pedido del autor | Ian | Resonancia del Verbe: curación afín +1 PG por dado (Agua o Pulso); elementos de PF2e para los conjuros sin daño. Release v3.16.0 | 3.16.0 |
+| 4-nov-2026 | Corrección | Ian | Monedas por Trazos con la regla de la guía (1 por 1, 2 por nivel). Release v3.17.0 | 3.17.0 |
+| 4-nov-2026 | 4.2e | Ian | Biblioteca de conjuros de PF2e por nivel, escuela y tipo. Página «Monedas Antiguas» del mundo al día; borrador de pueblos en PF2e (Mundo 4 · 7). Release v3.18.0 | 3.18.0 |
+| 4-nov-2026 | 5.2c (inicio) | Ian | Capa del sistema (dnd5e y lecturas de PF2e) con pruebas; mercader y combate táctico pasan por ella sin cambiar nada en la mesa. Release v3.19.0 | 3.19.0 |
+| 4-nov-2026 | 5.2c (segundo paso) | Ian | verbe.js y las heridas y los descansos de main.js pasan por la capa; corregido el botón «Cambiar Monedas» del panel del Verbe (1 Moneda = 1 Trazo). Release v3.20.0 | 3.20.0 |
+| 5-nov-2026 | 5.2c (tercer paso) | Ian | El resto de main.js pasa por la capa (Estabilizar, Eco, Estado de los PJ, Oficios, Monedas en las tiradas, Vorrh, Golpes que cuentan, vigilia, tope de Malherido). Release v3.21.0 | 3.21.0 |
+| 5-nov-2026 | 5.2c (cuarto paso) | Ian | Mesa, azar, reliquias y combate táctico pasan por la capa; todas las lecturas simples de la ficha quedan detrás de ella. Release v3.22.0 | 3.22.0 |
+| 5-nov-2026 | 5.2c (quinto paso) | Ian | Los 33 ganchos dnd5e.* pasan por sistema.gancho con nombres de Ecos; textos de Secuela, 3 fallos y CD de las acciones más claros. Release v3.23.0 | 3.23.0 |
+| 10-nov-2026 | Corrección | Ian | Nombres genéricos de token tras la migración a dnd5e 6 (93 tokens, 21 fichas): arreglo al cargar y ganchos para que no vuelva. Release v3.24.0 | 3.24.0 |
+| 10-nov-2026 | Mejora | Ian | Reproductor de música de YouTube: se mueve, cambia de tamaño (esquina, − y +, doble clic) y recuerda su lugar en cada equipo; nunca menor que 200 × 200. Release v3.25.0 | 3.25.0 |
+| 10-nov-2026 | Mejora | Ian | Ventana del diario de cada sangre al elegir linaje u ojo; la sangre del ojo de vidrio sostiene ante el daño masivo sin tocar la Barrera; el pase del DM antes de que una acción afecte a otra criatura; botón «Aprender conjuros» y guía para jugadores; PF2e en pausa salvo los conjuros. Release v3.26.0 | 3.26.0 |
+| 10-nov-2026 | Corrección | Ian | La ventana del linaje del ojo de vidrio dice que su sangre sostiene ante el daño masivo, sin Barrera ni Eco (comprobado en el mundo: ventana, diario y botón de conjuros). Release v3.26.1 | 3.26.1 |
+| 10-nov-2026 | Mantenimiento | Ian | La 3.27.1, hecha e instalada fuera del repositorio, entra al repo con pruebas al día y nuevas; descarga corregida. Release v3.27.2 | 3.27.2 |
+| 11-nov-2026 | Mejora | Ian | Ruptura: defensas de la campaña (Coraza, Fortaleza, Cuerpo sordo), Brecha, Grieta y Quebrado, sinergias de elementos, 24 técnicas y 15 dotes de ruptura, técnicas pesadas, dos acciones de cualquiera, defensa a pedido y recuperación con más Constitución. Release v3.28.0 | 3.28.0 |
+| 11-nov-2026 | Mejora | Ian | Lo que deja un choque: explosión, terreno vivo y contragolpe (Mano rota). Release v3.29.0 | 3.29.0 |
+| 11-nov-2026 | Mejora | Ian | Re-nivelado táctico: 218 técnicas con −30 % de dados y su ruptura por lógica de elementos. Release v3.30.0 | 3.30.0 |
+| 11-nov-2026 | Mejora | Ian | Legados de las 21 sangres con árboles y destinos; familias fundidas en su dios; Despertador y Maestro del Verbe; cada desplegable y cada etapa explicados; la rama antes que las técnicas. Release v3.31.0 | 3.31.0 |
+| 11-nov-2026 | Mejora | Ian | Lo propio es tuyo (sin pase ni efecto en el marcado), Recuperar el control, estados explicados, «Caído» a 0 PG, Estabilizar para otros, Descanso Largo sin PG gratis, scroll del panel y títulos más grandes. Release v3.32.0 | 3.32.0 |
+| 11-nov-2026 | Mejora | Ian | Turno a la vista: movimiento restante y acciones (D&D y Verbe), ataques de oportunidad con menú de desenganche, levantarse, Correr, Esquivar e iniciativa con ventaja. Release v3.33.0 | 3.33.0 |
+| 11-nov-2026 | Mejora | Ian | Forzarse con aviso, grado 0 a negativo y daño cuesta ≥1, manos/movimiento ocupados al canalizar, Sustitución y Sombra que mueven, 13 escapes, Moneda al Verbe, efectos al ganar choques y arreglo de defensas duplicadas. Release v3.34.0 | 3.34.0 |
+| 11-nov-2026 | Mejora | Ian | A 0 PG con acciones básicas y sin reacciones, salvación extra con la acción, precio de volver con CON (20 natural: −1 Agotamiento y actúa), descansos a la intemperie más duros. Release v3.35.0 | 3.35.0 |
+| 11-nov-2026 | Mejora | Ian | Acción estándar en cada hoja, daño de caída e indirecto, +2 de CD por clase, acciones de cualquiera de un turno y volumen de YouTube para todos. Release v3.36.0 | 3.36.0 |
+| 11-nov-2026 | Mejora | Ian | Almacén de reliquias por etapas en Objetos, aprender y quitar conjuros (también PNJ), conjuros PF2e nivelados a D&D y subir de nivel guiado. Release v3.37.0 | 3.37.0 |
+| 11-nov-2026 | Mejora | Ian | Tutorial del Verbe, Choca/No choca, dotes de elemento ocultas, Control explicado, auditoría de dotes automáticas y fama con proezas. Release v3.38.0 | 3.38.0 |
+| 11-nov-2026 | Mejora | Ian | Clones que entrenan, arreglos de la barra del turno y de la salvación a 0 PG, nivelado de legados y auditoría. Release v3.39.0 | 3.39.0 |
+| 11-nov-2026 | Mejora | Ian | Arreglo del estado «Muerto» duplicado y auditoría con los registros de Foundry. Release v3.40.0 | 3.40.0 |
+| 11-nov-2026 | Mejora | Ian | Capas del Abismo con su cobro automático y traducir fichas al español. Release v3.41.0 | 3.41.0 |
+| 11-nov-2026 | Mejora | Ian | Suceso del día automático y botones Deshacer en lo automático. Release v3.42.0 | 3.42.0 |
+| 11-nov-2026 | Mejora | Ian | Relojes de facción, defensa a la vista, tokens a silueta y viajes por zonas. Release v3.43.0 | 3.43.0 |
+| 11-nov-2026 | Mejora | Ian | Balance del encuentro al arrastrar criaturas, con recomendación interesante, trivial y alta. Release v3.44.0 | 3.44.0 |
+| 11-nov-2026 | Mejora | Ian | Panel de acciones a la izquierda, ventanas redimensionables con rueda, reliquias en dos carpetas y arreglos. Release v3.45.0 | 3.45.0 |
+| 12-nov-2026 | Mejora | Ian | Ventaja por estados, Ayudar/Esconderse, reacciones del Verbe en alcance, botón de acciones y reliquias con aspecto. Release v3.46.0 | 3.46.0 |
+| 12-nov-2026 | Mejora | Ian | Festejo del 20 natural a pantalla completa (propio). Release v3.47.0 | 3.47.0 |
+| 12-nov-2026 | Mejora | Ian | Relojes: el conteo por días parte del valor inicial. Release v3.48.0 | 3.48.0 |
+| 12-nov-2026 | Mejora | Ian | Festejo del 20 al estilo anime de acción, con fuente propia. Release v3.49.0 | 3.49.0 |
+| 12-nov-2026 | Mejora | Ian | Las 10 propuestas de D&D: cobertura, terreno, saltar, interacción, un conjuro por turno, preparar, influir, inspiración y arrastre. Release v3.50.0 | 3.50.0 |
+| 12-nov-2026 | Mejora | Ian | Estilos de hoja (cinco para PJ, Tinta para PNJ) y traducción solo de lo que sigue en inglés, con Deshacer. Release v3.51.0 | 3.51.0 |
+| 12-nov-2026 | Mejora | Ian | PF2e a D&D fase 1: dotes, especies, herencias y objetos nivelados. Release v3.52.0 | 3.52.0 |
+| 12-nov-2026 | Mejora | Ian | Dotes menores por nivel: pestaña con huecos, lista de elegibles, herencia, PNJ. Release v3.53.0 | 3.53.0 |
+| 12-nov-2026 | Mejora | Ian | Conjuros por huecos (trucos, preparados, libro del mago) con buscador D&D+PF2e. Release v3.54.0 | 3.54.0 |
+| 12-nov-2026 | Mejora | Ian | Venenos por etapas automáticos y Taller de fabricación. Release v3.55.0 | 3.55.0 |
+| 12-nov-2026 | Mejora | Ian | Arreglos: acción gastada en dnd5e 6, actitud por token, scroll de diálogos, iniciativa con ventaja. Release v3.56.0 | 3.56.0 |
+| 12-nov-2026 | Mejora | Ian | Menú de acciones con pestañas, barra del turno movible, movimiento en vivo y bloqueo, Sorpresa. Release v3.57.0 | 3.57.0 |
+| 12-nov-2026 | Mejora | Ian | Festejo del enemigo: terror con su 20, burla con su 1. Release v3.58.0 | 3.58.0 |
+| 12-nov-2026 | Mejora | Ian | Asistente de combate: escenario por escena, bandos, balance con aliados y sucesos por turno. Release v3.59.0 | 3.59.0 |
+| 12-nov-2026 | Mejora | Ian | Estilos de hoja oscuros con textura y filigrana. Release v3.60.0 | 3.60.0 |
+| 12-nov-2026 | Mejora | Ian | Información oculta, Escuchar el cuerpo y estados enlazados al diario. Release v3.61.0 | 3.61.0 |
+| 12-nov-2026 | Mejora | Ian | Reliquias en etapa 0 con Estudiar e historias secretas; Nivel PNJ. Release v3.62.0 | 3.62.0 |
+| 12-nov-2026 | Mejora | Ian | Armas legendarias con etapas, reliquias menores y objetos del Verbe. Release v3.63.0 | 3.63.0 |
+| 12-nov-2026 | Mejora | Ian | Dado de control, dotes entrenadas, pestaña Entrenando, crecer en Trazos, Guardia de Verbe y plan del sensei. Release v3.64.0 | 3.64.0 |
+| 12-nov-2026 | Mejora | Ian | Familia = linaje, naturaleza por dado, Control con INT y dotes de instinto/presencia, ramas cerradas, árbol de Control. Release v3.65.0 | 3.65.0 |
+| 12-nov-2026 | Mejora | Ian | Rangos y Control se entrenan, técnicas mundanas retiradas, Papel que estalla, Liberar el Velo, mejoras de 0 Verbe. Release v3.66.0 | 3.66.0 |
+| 12-nov-2026 | Mejora | Ian | Auditoría de técnicas (Qué es/Aspecto, Sello sin choques, Velo doble uso, Quietud, Hilo con herramientas). Release v3.67.0 | 3.67.0 |
+| 12-nov-2026 | Mejora | Ian | Estilos de rama: 36 dotes (estilo, estilo mayor y oficio por rama). Release v3.68.0 | 3.68.0 |
+| 12-nov-2026 | Mejora | Ian | Hilo: la herramienta se busca solo en el inventario. Release v3.69.0 | 3.69.0 |
+| 12-nov-2026 | Mejora | Ian | Resolución automática de técnicas con Deshacer y A mano. Release v3.70.0 | 3.70.0 |
+| 12-nov-2026 | Mejora | Ian | Arreglos de la prueba de uso: golpe siguiente, identificadores, estados repetidos, Deshacer por suma. Release v3.71.0 | 3.71.0 |
+| 12-nov-2026 | Mejora | Ian | Arreglos de la segunda prueba de uso en el mundo (efectos de 31 técnicas en Foundry 14 y Deshacer). Release v3.72.0 | 3.72.0 |
+| 13-nov-2026 | Mejora | Ian | Estilos de combate automáticos con Deshacer y A mano. Release v3.73.0 | 3.73.0 |
+| 13-nov-2026 | Mejora | Ian | Aspecto propio por técnica y dotes con «Qué es» y «Cómo se usa». Release v3.74.0 | 3.74.0 |
+| 13-nov-2026 | Mejora | Ian | Reacciones de estilo con aviso: Leer el golpe, Contragolpe y Cambio de lugar. Release v3.75.0 | 3.75.0 |
+| 13-nov-2026 | Mejora | Ian | Tarjeta clara en cada acción del menú y lista alineada. Release v3.76.0 | 3.76.0 |
+| 13-nov-2026 | Mejora | Ian | Arreglo del aviso de reacciones de alcance (pies) tras la prueba con jugadores. Release v3.77.0 | 3.77.0 |
+| 13-nov-2026 | Mejora | Ian | Arreglos de la prueba combinada: estados dobles, notas repetidas y aviso de ascensión. Release v3.78.0 | 3.78.0 |
+| 13-nov-2026 | Mejora | Ian | Derroche según el Control del Verbe y Ejercicio de control. Release v3.79.0 | 3.79.0 |
+| 13-nov-2026 | Mejora | Ian | Icono de las reliquias corregido; prueba combinada 450 de 450. Release v3.80.0 | 3.80.0 |
 
 ## Pedidos futuros del autor · 6-dic-2026 (registrados; no iniciados)
 

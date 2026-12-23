@@ -26,7 +26,7 @@ de macros («Ecos · Autoprueba»), que avisa con la ventana «Prueba terminada�
 - Gestor de mapa y gestor de paredes automáticas (definir alcance antes).
 - Animaciones de técnicas, conjuros y habilidades de PNJ (evaluar tamaño antes).
 - Más estilos de color y diseño de hojas.
-- Automatizar proyectos para cuando no esté Claude (definir qué corre solo).
+- Automatizar proyectos para que corran solos (definir qué corre solo).
 
 Regla para todo: cada automatización trae al lado un botón para revertirla, otro para asignarla a mano y una
 confirmación de lo hecho por si se apretó por error.

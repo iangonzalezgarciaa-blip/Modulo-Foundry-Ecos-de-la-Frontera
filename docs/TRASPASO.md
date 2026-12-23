@@ -1,6 +1,6 @@
-# Traspaso · cómo seguir sin Claude (13-nov-2026, versión 3.80.0)
+# Traspaso · cómo seguir (13-nov-2026, versión 3.80.0)
 
-Guía para Ian y para cualquier IA que le ayude. Úsala como contexto: pégale este archivo al empezar.
+Guía para Ian y para quien le ayude. Úsala como contexto: pégale este archivo al empezar.
 
 ## Estado
 - Última versión publicada: **3.80.0** (Release en GitHub con ZIP y module.json). Prueba en el mundo (3.79): 450/450 técnicas con requisito, estilos de combate bien, mesa 12/13 (el fallo era de la prueba).
@@ -34,7 +34,7 @@ Guía para Ian y para cualquier IA que le ayude. Úsala como contexto: pégale e
 7. Gestor de mapas y muros, animaciones, estilos de ficha (definir alcance antes).
 8. **Despertar · nivel (pedido 13-nov):** al despertar, cuando pregunta el nivel/etapa, ofrecer calcularlo **por CR si es un PNJ** o **por nivel si es un jugador** (el diálogo está en `dialogoDespertar` de `scripts/verbe.js`; para PNJ hay escala de CR en `scripts/subir-pnj.js`).
 9. **Naturaleza de elemento como requisito (pedido 13-nov):** las dotes y técnicas de un elemento piden tener desbloqueada al menos la **primera naturaleza de ese elemento**. Si el DM la dio desde el inicio (al despertar), cuenta como desbloqueada. Revisar requisitos en el catálogo (`tools/ajustes-*.mjs` → `npm run catalog:expand`) y la comprobación de requisitos en `scripts/verbe.js`; añadir prueba en `tests/`.
-10. Automatizar proyectos para cuando no haya IA; traducir/animar técnicas importadas de D&D/PF2e (evaluar tamaño).
+10. Automatizar proyectos para que corran solos; traducir/animar técnicas importadas de D&D/PF2e (evaluar tamaño).
 
 ## Proyecto cerrado
 Cerrado el 13-nov-2026 hasta nueva apertura. Al volver: «retoma desde TRASPASO.md».

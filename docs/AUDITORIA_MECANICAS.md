@@ -14,10 +14,10 @@ Esta revisión documenta el núcleo del Verbe y sus conexiones con heridas, desc
 
 | Fuente | Uso en la revisión |
 |---|---|
-| [Atlas y manual del jugador](https://chatgpt.com/library?file_id=libfile_db0304daf9e881918776f3226f75a0d2&account_id=personal), pp. 13–17 y 26–33 | Intención de supervivencia, recuperación, ramas, grados, estados y progresión |
-| [Compendio universal del DM](https://chatgpt.com/library?file_id=libfile_5e3f2ba998c4819197b445c2fea423ca&account_id=personal), pp. 2–3 y 129–132 | Alcance mundial, procedencia y concesión narrativa de herencias, Miradas y Pactos |
-| [Libro completo de Ecos, DM](https://chatgpt.com/library?file_id=libfile_d1b58affadf48191b12f08c91206f16d&account_id=personal), pp. 395–399 | Contraste de la transcripción de reglas del Verbe con el manual general |
-| [Estudio de Naruto y Shippuden](https://chatgpt.com/library?file_id=libfile_4c2bf60012388191b61b98b3200aaa0a&account_id=personal), pp. 7–12 | Forma, naturaleza, control, sustitución, clones y diferencia entre dificultad y potencia |
+| Atlas y manual del jugador, pp. 13–17 y 26–33 | Intención de supervivencia, recuperación, ramas, grados, estados y progresión |
+| Compendio universal del DM, pp. 2–3 y 129–132 | Alcance mundial, procedencia y concesión narrativa de herencias, Miradas y Pactos |
+| Libro completo de Ecos, DM, pp. 395–399 | Contraste de la transcripción de reglas del Verbe con el manual general |
+| Estudio de Naruto y Shippuden, pp. 7–12 | Forma, naturaleza, control, sustitución, clones y diferencia entre dificultad y potencia |
 | `scripts/verbe.js`, `scripts/main.js`, datos de `data/verbe.txt`, `module.json` y README | Comportamiento implementado, contenido del catálogo e integración |
 
 Los PDF expresan reglas y contexto; el código permite comprobar cómo se ejecutan. Una discrepancia debe resolverse según la decisión del autor. La inspiración de Naruto no reemplaza el canon de Nimerios. Las reglas del mundo deben poder funcionar en cualquier región: el Mercadillo de Arcegris y sus PNJ son contenido local.
