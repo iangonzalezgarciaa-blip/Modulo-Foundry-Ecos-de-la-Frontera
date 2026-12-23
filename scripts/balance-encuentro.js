@@ -82,6 +82,9 @@ export const BANDOS_TOKEN = Object.freeze({ aliado: 1, neutral: 0, enemigo: -1 }
 const flagDe = (doc, clave) => doc?.getFlag?.(MOD, clave) ?? doc?.flags?.[MOD]?.[clave] ?? null;
 // La clasificación del Actor es la fuente canónica; las flags del token quedan como copia para la escena.
 const bandoMarcado = t => normalizarBando(flagDe(t?.actor, "balanceBando")) ?? normalizarBando(flagDe(t, "balanceBando")) ?? null;
+/** ¿Hay que preguntar el bando de una ficha recién creada? No si la puso el módulo o la escena está callada. Puro. */
+export const debePreguntarBando = (doc, opts) => !!doc?.actor && !opts?.ecosSinBalance && !doc.parent?.getFlag?.(MOD, "balanceCallar");
+
 export function normalizarBando(valor) {
   return ["aliado", "neutral", "enemigo"].includes(valor) ? valor : null;
 }
@@ -324,7 +327,7 @@ if (globalThis.Hooks) {
     colaClasificacion = colaClasificacion.then(() => clasificarLote(lote)).catch(err => console.error(`${MOD} | clasificar token`, err));
   });
   Hooks.on("createToken", (doc, opts) => {
-    if (!game.user.isGM || game.users.activeGM?.isSelf === false || !doc.actor) return;
+    if (!game.user.isGM || game.users.activeGM?.isSelf === false || !debePreguntarBando(doc, opts)) return;
     anotar({ doc, opts });
   });
 }
