@@ -30,6 +30,7 @@ import { aplicarNombresMundo, nombresDelMundo } from "./nombres-mundo.js";
 import { tramoReserva, tramoFuerza, tramoVida, queVe } from "./verbe-lectura.js";
 import { cargaDe, bonoCarga, cdInterrupcion, textoCarga } from "./verbe-canalizar.js";
 import { botonDeshacer } from "./deshacer.js";
+import { revertirRama, revertirNaturaleza, fotoNaturaleza } from "./deshacer-compra.js";
 import { clonDe, limitesClones, repartoClones, progresionClon, valorRecursoCompartido, usosCompartidos, creditoEntrenamiento, usarBancoClones, HORAS_DIA_ENTRENO, estadoAccionesCompartidasClon, puedeUsarAccionCompartidaClon, consumirAccionCompartidaClon } from "./verbe-clones.js";
 import { iconoTecnica, iconoDote, esGenerico } from "./verbe-iconos.js";
 import { ventanaLinaje, linajeDeEleccion, pasosOjo, rotuloLinaje, descripcionBreveLinaje, opcionLinajeTexto } from "./linaje-diario.js";
@@ -3718,7 +3719,7 @@ async function resolverEntreno(actor, total) {
     texto = `Descubre su segunda naturaleza: ${NATS[ocultaDe(actor)] ?? "—"}`;
   }
   cambios.historial = hist(e, `${texto} (${total} contra CD ${en.cd}${en.trazos ? `, ${en.trazos} Trazos` : ""})`);
-  if (en.trazos) cambios.compras = compra(e, "naturaleza", { tipo: en.tipo }, en.trazos, texto);
+  if (en.trazos) cambios.compras = compra(e, "naturaleza", { tipo: en.tipo, antes: fotoNaturaleza(e) }, en.trazos, texto);
   await guardar(actor, cambios);
   aLaMesa(actor, "✦ El Verbe responde", `<p>${escH(actor.name)} saca ${total} contra CD ${en.cd}. ${cambios.tirarNat ? "Su Verbe se abre a un elemento: <b>tira tu dado de naturaleza en tu panel</b> (Inicio)." : cambios.elegirNat ? "Su Verbe se abre a un elemento: <b>elígelo en su panel</b> (Mejorar → Tus elementos)." : escH(texto) + "."}</p>`, { soloDueno: true });
   await asegurarRasgos(actor);
@@ -4699,6 +4700,12 @@ export async function deshacer(actor, cid, { forzar = false } = {}) {
     if (e.cultivos?.[d.id]) borrar.push(`cultivos.${d.id}`);
     if (e.infusiones?.[d.id]) borrar.push(`infusiones.${d.id}`);
     if (e.estudios?.[d.id]) borrar.push(`estudios.${d.id}`);
+  } else if (c.tipo === "rama" || c.tipo === "naturaleza") {
+    const r = c.tipo === "rama" ? revertirRama(e, c) : revertirNaturaleza(e, c);
+    if (r.error && no(r.error)) return;
+    Object.assign(cambios, r.cambios ?? {});
+    borrar.push(...(r.borrar ?? []));
+    if (r.aviso) aviso(r.aviso, "warn");
   } else if (c.tipo === "rango") {
     if (rangoDe(actor, d.rama) !== d.a && no(`Primero deshaz el rango más alto de ${nombreRama(d.rama)}.`)) return;
     cambios.rangos = { [d.rama]: d.a - 1 };
