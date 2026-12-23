@@ -1,3 +1,6 @@
+## 3.92.134 — 2026-12-23
+
+- Actualización automática de Ecos desde main (ebbb038): fix: el menú de acciones deja usar todos los ataques de Ataque Extra y Multiataque. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.133 — 2026-12-23
 
 - Actualización automática de Ecos desde main (bd4d9da): fix: una sola ventana de bando al colocar varios tokens a la vez. Consulta los commits incluidos para el detalle de los cambios.
