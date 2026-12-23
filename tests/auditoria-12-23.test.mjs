@@ -27,3 +27,12 @@ test('auditoría 23-dic: Deshacer borra de verdad las claves que ya no están (s
   assert.ok(/c1$/.test(borra), 'c1 se borra');
   assert.ok(/-=c1$/.test(borra) || u[borra] !== undefined, 'con «-=» o con el operador de borrado de Foundry 14');
 });
+
+test('auditoría 23-dic: Leer el golpe / Cambio de lugar deshacen solo lo de su objetivo', async () => {
+  const { separarParte } = await import('../scripts/deshacer.js');
+  const d = { cambios: [], sumar: [{ uuid: 'Actor.a', sumar: {} }, { uuid: 'Actor.b', sumar: {} }], borrar: ['Actor.a.ActiveEffect.x', 'Actor.b.ActiveEffect.y', 'Actor.ab.ActiveEffect.z'] };
+  const { parte, resto } = separarParte(d, 'Actor.a');
+  assert.deepEqual(parte.sumar.map(x => x.uuid), ['Actor.a']);
+  assert.deepEqual(parte.borrar, ['Actor.a.ActiveEffect.x'], 'Actor.ab no es Actor.a');
+  assert.deepEqual(resto.borrar, ['Actor.b.ActiveEffect.y', 'Actor.ab.ActiveEffect.z']);
+});

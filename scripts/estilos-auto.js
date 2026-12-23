@@ -25,7 +25,7 @@
  * de resolución. A mano: ajuste «Estilos de combate» (automático · solo recordatorio · no); en recordatorio, el chat trae
  * «Aplicar» para que el DM lo ponga cuando quiera, y «A mano» de la resolución fija el daño.
  */
-import { botonDeshacer, deshacer as deshacerMensaje } from "./deshacer.js";
+import { botonDeshacer, deshacerParte } from "./deshacer.js";
 
 const MOD = "ecos-frontera", F = "verbe", AJ = "estilosCombate";
 export const MODOS_ESTILOS = { auto: "Automático (con Deshacer)", recordatorio: "Solo recordatorio en el chat (el DM pulsa «Aplicar»)", no: "No" };
@@ -251,7 +251,9 @@ async function usarReaccionEstilo(msg) {
   if (msg.getFlag(MOD, "estiloReaccionUsada")) return ui.notifications.warn("Esa reacción ya se usó.");
   const reactor = await fromUuid(d.reactor); if (!reactor?.isOwner) return ui.notifications.warn("Solo su dueño o el DM la puede usar.");
   if (!reaccionLibre(reactor)) return ui.notifications.warn(`${reactor.name} ya gastó su Reacción Verbe.`);
-  await msg.update({ [`flags.${MOD}.estiloReaccionUsada`]: true });
+  // Auditoría 23-dic: un jugador no puede editar un mensaje del DM; entonces lo marca el DM por socket.
+  if (msg.canUserModify?.(game.user, "update") ?? msg.isOwner) await msg.update({ [`flags.${MOD}.estiloReaccionUsada`]: true });
+  else pedirAlDM({ estilos: "marcar", msg: msg.id });
   if (d.tipo === "leer") {
     await gastarReaccion(reactor);
     const r = await new Roll("1d20").evaluate();
@@ -282,9 +284,10 @@ function pedirAlDM(datos) {
 }
 /** Lado del DM: anular el golpe (Leer el golpe) o pasárselo a quien se interpone (Cambio de lugar). */
 async function alDM(d) {
+  if (d.estilos === "marcar") return game.messages.get(d.msg)?.update({ [`flags.${MOD}.estiloReaccionUsada`]: true });
   const tarjeta = tarjetaDe(d.actividad, d.uuid);
   if (d.estilos === "anular") {
-    if (tarjeta) await deshacerMensaje(tarjeta);
+    if (tarjeta) await deshacerParte(tarjeta, d.uuid); // solo lo de ese objetivo
     return;
   }
   if (d.estilos === "cambio") {
@@ -297,7 +300,7 @@ async function alDM(d) {
       cambios.push({ uuid: tokR.document.uuid, antes: pr }, { uuid: tokB.document.uuid, antes: pb });
     }
     const dato = (tarjeta?.getFlag(MOD, "resolucionAuto")?.danos ?? []).find(x => x.uuid === d.uuid);
-    if (tarjeta) await deshacerMensaje(tarjeta);
+    if (tarjeta) await deshacerParte(tarjeta, d.uuid); // solo lo de ese objetivo
     const sumar = [];
     if (dato?.danos?.length) {
       const antes = { v: Number(reactor.system?.attributes?.hp?.value) || 0, t: Number(reactor.system?.attributes?.hp?.temp) || 0 };

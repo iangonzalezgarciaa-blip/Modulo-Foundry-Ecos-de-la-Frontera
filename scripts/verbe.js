@@ -3510,7 +3510,9 @@ export function cancelarEntrenoDote(actor, id) { return serializarActor(actor, a
   if (!ent) return false;
   await actor.update(Object.fromEntries([quitar(`flags.${MOD}.${F}.entrenosDote.${id}`)]));
   const e2 = estado(actor);
-  await guardar(actor, { gastados: Math.max(0, (Number(e2.gastados) || 0) - (Number(ent.trazos) || 0)), historial: hist(e2, `Deja de entrenar ${dote?.nombre ?? id} (devuelve ${ent.trazos} Trazos)`) });
+  // Auditoría 23-dic: la compra del entrenamiento sale de la lista; si no, «Deshacer» devolvía los Trazos otra vez.
+  const compras = (e2.compras ?? []).filter(c => !(c.datos?.id === id && !(e2.dotes ?? []).includes(id)));
+  await guardar(actor, { gastados: Math.max(0, (Number(e2.gastados) || 0) - (Number(ent.trazos) || 0)), compras, historial: hist(e2, `Deja de entrenar ${dote?.nombre ?? id} (devuelve ${ent.trazos} Trazos)`) });
   refrescarPanel(actor.id);
   return true;
 }); }
@@ -4667,6 +4669,8 @@ export async function deshacer(actor, cid, { forzar = false } = {}) {
   const no = m => { if (!forzar) aviso(m, "warn"); return !forzar; };
   const borrar = [];
   const cambios = {};
+  // Auditoría 23-dic: deshacer una compra que aún se entrena quita también el entrenamiento (si no, salía gratis).
+  if (d.id && e.entrenosDote?.[d.id]) borrar.push(`entrenosDote.${d.id}`);
   if (c.tipo === "tecnica") {
     cambios.poderesLegados=(e.poderesLegados??[]).filter(id=>id!==d.id);
     await quitarItems(actor, i => i.getFlag(MOD, F)?.id === d.id);
@@ -4745,7 +4749,7 @@ export async function rehacer(actor, { nat = false, principal = false } = {}) {
   const quedan = (e.compras ?? []).filter(c => ["ojo", "moneda"].includes(c.tipo));
   const pr = principal ? null : e.principal;
   Object.assign(e, { rangos: pr ? { [pr]: 1 } : {}, ordenRamas: pr ? [pr] : [], principal: pr, dotes: [], afinidad: {}, cultivos: {}, infusiones: {},
-    cerrojos: 0, maestria: null, segunda: null, reserva: null, reservaUsada: false, compras: quedan,
+    cerrojos: 0, maestria: null, segunda: null, reserva: null, reservaUsada: false, compras: quedan, entrenosDote: {}, estudios: {},
     gastados: quedan.reduce((t, c) => t + c.trazos, 0), nats: nat ? [] : e.nats,
     historial: hist(e, `El DM rehace desde cero${nat ? ", con naturaleza nueva" : ""}${principal ? ", con rama principal nueva" : ""}`) });
   await reemplazar(actor, e);
@@ -7377,6 +7381,10 @@ Hooks.on("updateItem", (item, cambios) => {
   if (!activo() || item.type !== "class" || !foundry.utils.hasProperty(cambios, "system.levels")) return;
   const actor = item.actor;
   if (estado(actor)?.pactoAnimal?.id) refrescarPanel(actor.id);
+  // Auditoría 23-dic: en un PJ el nivel sube en la clase (system.levels), no en details.level: la reserva por dados
+  // tira aquí su dado nuevo.
+  if (soyGM() && actor && modoReserva(estado(actor)) === "dados")
+    asegurarTiradasVerbe(actor).catch(err => console.error(`${MOD} | reserva por dados`, err));
   if (!despierto(actor) || !actor.isOwner) return;
   // Lo rearma un solo cliente: el jugador dueño si está conectado; si no, el DM.
   const jugador = game.users.find(u => u.active && !u.isGM && actor.testUserPermission(u, "OWNER"));

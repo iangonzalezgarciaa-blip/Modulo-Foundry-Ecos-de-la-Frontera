@@ -161,13 +161,20 @@ async function aMano(msg) {
   const v = await DialogV2.wait({ window: { title: "Resolución a mano" }, content: `<p>Daño a sumar (positivo) o cura (negativo) para cada uno. Lo de antes no se toca: usa «Deshacer» si quieres empezar de cero.</p>${filas}`,
     buttons: [{ action: "ok", label: "Aplicar", default: true, callback: (_e, b) => new foundry.applications.ux.FormDataExtended(b.form).object }, { action: "no", label: "Cancelar" }], rejectClose: false });
   if (!v || v === "no") return;
-  const lineas = [];
+  const lineas = [], sumar = [];
   for (const [i, a] of actores.entries()) {
     const n = Math.trunc(Number(v[`a${i}`]) || 0); if (!n) continue;
     const antes = pg(a); await a.applyDamage([{ value: Math.abs(n), type: n > 0 ? "none" : "healing" }]);
-    lineas.push(`${esc(a.name)}: ${n > 0 ? `${n} de daño` : `${-n} de cura`} (${antes.value} → ${pg(a).value})`);
+    const despues = pg(a);
+    // Auditoría 23-dic: lo puesto a mano también entra en el Deshacer de la tarjeta (antes quedaba fuera).
+    sumar.push({ uuid: a.uuid, sumar: { "system.attributes.hp.value": antes.value - despues.value, "system.attributes.hp.temp": (antes.temp ?? 0) - (despues.temp ?? 0) } });
+    lineas.push(`${esc(a.name)}: ${n > 0 ? `${n} de daño` : `${-n} de cura`} (${antes.value} → ${despues.value})`);
   }
-  if (lineas.length) await msg.update({ content: `${msg.content}<p><i>A mano: ${lineas.join("; ")}.</i></p>` });
+  if (!lineas.length) return;
+  const yaDeshecho = !!msg.getFlag(MOD, "deshecho");
+  const previo = yaDeshecho ? { cambios: [], sumar: [], borrar: [] } : (msg.getFlag(MOD, "deshacer") ?? { cambios: [], sumar: [], borrar: [] });
+  await msg.update({ content: `${msg.content}<p><i>A mano: ${lineas.join("; ")}.</i></p>${yaDeshecho || !/data-ecos-deshacer/.test(msg.content) ? botonDeshacer() : ""}`,
+    [`flags.${MOD}.deshacer`]: { ...previo, sumar: [...(previo.sumar ?? []), ...sumar] }, [`flags.${MOD}.deshecho`]: false });
 }
 /** «Aplicar el daño» (modo solo tirar). */
 async function aplicarPendientes(msg) {
@@ -194,6 +201,8 @@ if (globalThis.Hooks) {
   sistema.gancho("alUsar", (activity, usage, results) => {
     try {
       if (modo() === "no" || !esTecnica(activity?.item) || !resolvible(activity)) return;
+      // Auditoría 23-dic: el uso interno de un ataque de escuadra ya se resuelve en su tarjeta.
+      if (results?.message?.getFlag?.(MOD, "ataqueColectivoInterno")) return;
       const actor = activity.actor;
       const tokens = [...(game.user.targets ?? [])].filter(t => t.actor && t.actor !== actor && t.document?.uuid);
       if (!tokens.length) return;

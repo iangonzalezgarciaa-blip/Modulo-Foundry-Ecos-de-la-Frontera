@@ -71,3 +71,9 @@ test('buscar por tablero: un tablero enlazado que aún no existe como escena ya 
   assert.ok(ids.has('a5'), 'la nutria de «Pantano y Agua» sale por «pantano combat» sin escena');
   assert.ok(MAPA_INICIAL['montana combat'] && MAPA_INICIAL['cementerio combat']);
 });
+
+test('buscar por tablero: el enlace propio del tablero manda sobre el de su carpeta', () => {
+  const mapa = { caminos: { carpetas: ['Caminos y forasteros', 'Bestias del valle'] }, 'relevo quemado': { actores: ['Breck Sallow'] } };
+  assert.deepEqual([...actoresDeConsulta('relevo quemado', escenas, mapa, actores)], ['a4']);
+  assert.ok(actoresDeConsulta('caminos', escenas, mapa, actores).has('a3'), 'la carpeta sigue sirviendo para sus otros tableros');
+});

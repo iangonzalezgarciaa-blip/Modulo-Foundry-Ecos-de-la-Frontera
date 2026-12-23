@@ -37,7 +37,7 @@ export const MAPA_INICIAL = {
   "baboon maps": { carpetas: ["El Nido Alto", "Los Uhrak del Nido Alto"] },
   "galerias": { carpetas: ["Bajo tierra", "Cavernas y Subsuelo"] },
   "canteras; galerias profundas y vetas": { carpetas: ["La cantera del noroeste", "Bajo tierra", "Cavernas y Subsuelo"] },
-  "caminos": { carpetas: ["Caminos y forasteros", "Gente peligrosa", "Los bordes del valle"] },
+  "caminos": { carpetas: ["Caminos y forasteros", "Gente peligrosa"] },
   "remanso del cambista": { carpetas: ["Mercadillo de Arcegris", "Caminos y forasteros"] },
   "cuevas subterraneas": { carpetas: ["Cavernas y Subsuelo", "Bajo tierra"] },
   // Tableros de combate por crear (el DM los nombra así cuando los haga; la búsqueda ya los conoce).
@@ -76,7 +76,10 @@ export function actoresDeConsulta(consulta, escenas, mapa, actores) {
   if (q.length < MIN_CONSULTA) return ids;
   const carpetas = new Set(), sueltos = new Set();
   for (const e of escenasQueCoinciden(consulta, escenas)) {
-    for (const clave of [norm(e.name), norm(e.carpeta)]) {
+    // 23-dic: si el tablero tiene su propio enlace, manda ese; el de su carpeta solo cubre los tableros sin enlace propio
+    // (antes «relevo quemado» sumaba todo lo de la carpeta «caminos»).
+    const propia = mapa?.[norm(e.name)];
+    for (const clave of propia ? [norm(e.name)] : [norm(e.carpeta)]) {
       const m = clave && mapa?.[clave];
       for (const c of m?.carpetas ?? []) carpetas.add(norm(c));
       for (const a of m?.actores ?? []) sueltos.add(norm(a));

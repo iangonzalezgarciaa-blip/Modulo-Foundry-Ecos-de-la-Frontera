@@ -74,7 +74,8 @@ export async function deshacer(msg) {
   EN_CURSO.add(msg.id);
   try { await deshacerTodo(msg, d); } finally { EN_CURSO.delete(msg.id); }
 }
-async function deshacerTodo(msg, d) {
+/** Lo básico de un Deshacer: valores anteriores, PG sumados y efectos creados. */
+async function aplicarBasico(d) {
   for (const e of d.cambios ?? []) { const doc = await fromUuid(e.uuid).catch(() => null); if (doc) await doc.update(updateDeshacer(e.antes)).catch(err => console.error(`${MOD} | deshacer`, err)); }
   for (const e of d.sumar ?? []) {
     const doc = await fromUuid(e.uuid).catch(() => null); if (!doc) continue;
@@ -82,6 +83,29 @@ async function deshacerTodo(msg, d) {
     await doc.update(updateSumar(actual, e.sumar, doc.system?.attributes?.hp?.max)).catch(err => console.error(`${MOD} | deshacer`, err));
   }
   for (const u of d.borrar ?? []) await (await fromUuid(u).catch(() => null))?.delete().catch(() => null);
+}
+/** Separa lo de un objetivo (su uuid y lo que cuelga de él) del resto de la tarjeta. Puro. */
+export function separarParte(d, uuid) {
+  const suyo = u => u === uuid || String(u ?? "").startsWith(`${uuid}.`);
+  const parte = { cambios: (d?.cambios ?? []).filter(e => suyo(e.uuid)), sumar: (d?.sumar ?? []).filter(e => suyo(e.uuid)), borrar: (d?.borrar ?? []).filter(suyo) };
+  const resto = { ...d, cambios: (d?.cambios ?? []).filter(e => !suyo(e.uuid)), sumar: (d?.sumar ?? []).filter(e => !suyo(e.uuid)), borrar: (d?.borrar ?? []).filter(u => !suyo(u)) };
+  return { parte, resto };
+}
+/**
+ * Auditoría 23-dic: deshacer solo lo de un objetivo (Leer el golpe, Cambio de lugar) en una tarjeta con varios. Si no
+ * queda nada más que lo suyo, es un Deshacer completo.
+ */
+export async function deshacerParte(msg, uuid) {
+  const d = msg.getFlag(MOD, "deshacer");
+  if (!game.user.isGM || !d || msg.getFlag(MOD, "deshecho")) return;
+  const { parte, resto } = separarParte(d, uuid);
+  const quedaAlgo = resto.cambios.length || resto.sumar.length || resto.borrar.length || resto.devolver?.length || resto.restaurarItems?.length || resto.unidad;
+  if (!quedaAlgo) return deshacer(msg);
+  await aplicarBasico(parte);
+  await msg.update({ [`flags.${MOD}.deshacer`]: resto, content: `${msg.content}<p><i>Deshecho para un objetivo.</i></p>` });
+}
+async function deshacerTodo(msg, d) {
+  await aplicarBasico(d);
   for (const r of d.restaurarItems ?? []) {
     const actor = await fromUuid(r.actor).catch(() => null);
     if (!actor) continue;

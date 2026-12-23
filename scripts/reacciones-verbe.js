@@ -143,6 +143,8 @@ function usuarioPuedeElegir(actor) {
 export function pedirAtaqueOportunidad(combatantIds = [], objetivoUuid) {
   if (!objetivoUuid || !combatantIds.length) return;
   game.socket.emit(`module.${MOD}`, { ecosOportunidad: { combatantIds, objetivoUuid } });
+  // Auditoría 23-dic: el socket no vuelve a quien lo emite; si elige este mismo cliente (el DM con sus PNJ), se pregunta aquí.
+  ejecutarOportunidad({ combatantIds, objetivoUuid }).catch(err => console.error(`${MOD} | oportunidad`, err));
 }
 async function ejecutarOportunidad(datos) {
   const combat = game.combat;
@@ -239,6 +241,7 @@ async function mostrarPopupReaccion(datos) {
 function solicitarPopup(actor, datos) {
   if (!actor) return;
   game.socket.emit(`module.${MOD}`, { ecosReaccionPopup: { ...datos, actorUuid: actor.uuid } });
+  mostrarPopupReaccion({ ...datos, actorUuid: actor.uuid }).catch(err => console.error(`${MOD} | popup reacción`, err)); // ídem
 }
 async function avisarReacciones(atacante, blancos, actividad) {
   const combat = game.combat;
