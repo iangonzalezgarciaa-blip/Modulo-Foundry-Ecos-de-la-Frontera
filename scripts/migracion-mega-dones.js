@@ -101,8 +101,11 @@ export function documentosLegadoPendientes(actor, megaDonItem) {
 }
 
 /** Restaura las dotes consolidadas, preservando sus identificadores, banderas y efectos. */
-export async function restaurarMegaDonHeredado(actor, megaDonItem) {
+export async function restaurarMegaDonHeredado(actor, megaDonItem, { marcar = false } = {}) {
   if (!actor?.createEmbeddedDocuments) return [];
+  // Auditoría 23-dic: si el DM o el jugador lo quitan, la migración del arranque no vuelve a fusionarlo.
+  const idMega = megaDonItem?.flags?.[MOD]?.megaDon?.id ?? megaDonItem?.flags?.[MOD]?.doteOriginal?.id;
+  if (marcar && idMega && actor.setFlag) await actor.setFlag(MOD, `megaDonRevertido.${idMega}`, true).catch(() => null);
   const pendientes = documentosLegadoPendientes(actor, megaDonItem);
   if (!pendientes.length) return [];
   return actor.createEmbeddedDocuments("Item", pendientes, { keepId: true });
@@ -112,6 +115,7 @@ export function planificarMegaDote(actor, perfil) {
   if (!actor || actor.type !== "character" || normalizar(actor.name) !== perfil.actor) {
     return { ok: false, reason: "actor-no-coincide" };
   }
+  if (actor.flags?.[MOD]?.megaDonRevertido?.[perfil.megaDonId]) return { ok: false, reason: "revertido-a-mano" };
   const items = Array.from(actor.items?.contents ?? actor.items ?? []);
   if (items.some(item => item.type === "feat"
     && (item.flags?.[MOD]?.megaDon?.id === perfil.megaDonId

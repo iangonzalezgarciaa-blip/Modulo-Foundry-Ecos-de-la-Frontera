@@ -806,11 +806,13 @@ Hooks.on("dnd5e.preUseActivity",activity=>{
   const guardado=estadoAccionPacto(estado(ctx.invocador)?.[ctx.campoEstado]?.acciones,{combate,ronda});
   const memo=ACCIONES_COMPANERO_PACTO.get(ctx.invocador.uuid);
   const actual=memo?.combate===combate&&memo?.ronda===ronda?memo:guardado;
-  if(actual.usada||actual.pendiente){
+  // Auditoría 23-dic: si se cerró la ventana de uso, postUseActivity no llega; la marca pendiente caduca al minuto.
+  const pendienteVivo=actual.pendiente&&(Date.now()-(Number(actual.pendienteDesde)||0))<60000;
+  if(actual.usada||pendienteVivo){
     ui.notifications?.warn?.("El compañero ya gastó su única acción de esta ronda junto a su invocador.");
     return false;
   }
-  ACCIONES_COMPANERO_PACTO.set(ctx.invocador.uuid,{...actual,pendiente:true});
+  ACCIONES_COMPANERO_PACTO.set(ctx.invocador.uuid,{...actual,pendiente:true,pendienteDesde:Date.now()});
   ACTIVIDAD_PACTO_PENDIENTE.set(activity,{...ctx,combate,ronda});
 });
 Hooks.on("dnd5e.postUseActivity",activity=>{
@@ -886,7 +888,10 @@ async function sincronizarUsosLimitadosClon(actor, cambios) {
 async function sincronizarUsosItemClon(item, cambios) {
   if (!activo() || !item?.actor || DESCANSO_CLON_PENDIENTE.has(item.actor.uuid) || !sincronizadorClones(item.actor)) return;
   const campos = [];
-  if (item.system?.uses?.value != null && cambioRutaRecurso(cambios, "system.uses.value"))
+  // Auditoría 23-dic: en dnd5e 5/6 lo guardado es system.uses.spent (uses.value se calcula); el gasto compartido es el mayor.
+  if (item.system?.uses?.spent != null && cambioRutaRecurso(cambios, "system.uses.spent"))
+    campos.push("system.uses.spent");
+  else if (item.system?.uses?.value != null && cambioRutaRecurso(cambios, "system.uses.value"))
     campos.push("system.uses.value");
   if (item.system?.quantity != null && cambioRutaRecurso(cambios, "system.quantity"))
     campos.push("system.quantity");
@@ -904,7 +909,8 @@ async function sincronizarUsosItemClon(item, cambios) {
   try {
     for (const ruta of campos) {
       const valores = docs.map(x => Number(foundry.utils.getProperty(x, ruta)));
-      const comun = valorRecursoCompartido(valores);
+      const finitos = valores.filter(Number.isFinite);
+      const comun = ruta === "system.uses.spent" ? (finitos.length ? Math.max(...finitos) : null) : valorRecursoCompartido(valores);
       if (comun == null) continue;
       for (const doc of docs) {
         const actual = Number(foundry.utils.getProperty(doc, ruta));
@@ -945,15 +951,16 @@ async function sincronizarGrupoTrasDescanso(actor) {
       }
     }
     for (const item of actor.items ?? []) {
-      if (item.system?.uses?.value == null) continue;
+      const ruta = item.system?.uses?.spent != null ? "system.uses.spent" : item.system?.uses?.value != null ? "system.uses.value" : null;
+      if (!ruta) continue;
       const origenId = String(item.id);
       for (const clon of grupo.slice(1)) {
         const copia = clon.items?.find?.(it => String(it.getFlag?.(MOD, F)?.clonOrigenItemId ?? "") === origenId)
           ?? clon.items?.get?.(item.id);
-        if (!copia || copia.system?.uses?.value == null) continue;
-        const valor = Number(item.system.uses.value);
-        if (Number.isFinite(valor) && Number(copia.system.uses.value) !== valor)
-          await copia.update({ "system.uses.value": valor });
+        if (!copia || foundry.utils.getProperty(copia, ruta) == null) continue;
+        const valor = Number(foundry.utils.getProperty(item, ruta));
+        if (Number.isFinite(valor) && Number(foundry.utils.getProperty(copia, ruta)) !== valor)
+          await copia.update({ [ruta]: valor });
       }
     }
   } finally { SINCRONIZANDO_RECURSOS_CLON.delete(clave); }

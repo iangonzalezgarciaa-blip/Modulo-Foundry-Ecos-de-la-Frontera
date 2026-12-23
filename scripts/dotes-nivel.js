@@ -1000,7 +1000,7 @@ export async function quitarDote(actor, item) {
     : "";
   const ok = await DV.confirm({ window: { title: "Quitar dote" }, content: `<p>¿Quitar <b>${esc(item.name)}</b> de la hoja? El hueco queda libre para elegir otra.${avisoRestauracion}</p>`, rejectClose: false });
   if (!ok) return false;
-  const restaurados = await restaurarMegaDonHeredado(actor, item);
+  const restaurados = await restaurarMegaDonHeredado(actor, item, { marcar: true });
   try {
     await item.delete();
   } catch (error) {
@@ -1192,7 +1192,7 @@ if (globalThis.Hooks) {
       if (!it) return ui.notifications.info("Esa dote ya no está en la hoja.");
       if (!it.isOwner) return ui.notifications.warn("Solo el dueño de la hoja o el DM.");
       const actor = it.parent;
-      const restaurados = await restaurarMegaDonHeredado(actor, it);
+      const restaurados = await restaurarMegaDonHeredado(actor, it, { marcar: true });
       try {
         await it.delete();
       } catch (error) {
