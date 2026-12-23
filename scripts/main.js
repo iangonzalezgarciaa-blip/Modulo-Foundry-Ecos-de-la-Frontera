@@ -61,6 +61,7 @@ import "./sorpresa.js";
 import "./escenarios.js";
 import "./estados-enlaces.js";
 import "./mesa-escenas.js";
+import "./luces-escena.js";
 import "./info-oculta.js";
 import { precioVolver335, TEXTO_ACECHADO } from "./muerte-335.js";
 import { explicarEstado, explicarEfecto } from "./estados-explicados.js";
@@ -9007,6 +9008,9 @@ const MEGA_HERRAMIENTAS = {
   ecosMenu: "Menú de Ecos para los jugadores: jornada de trabajo, mercadillo, calendario y toda la barra explicada.",
   ecosPanel: "Menú del DM: todo Ecos, las hojas, toda la barra izquierda y los ajustes, cada botón explicado.",
   ecosPlantillas: "Quitar plantillas: lista las plantillas de área de la escena (en Foundry 14 son regiones) y quita las marcadas o todas.",
+  ecosLuzSube: "Sube la luz de la escena que estás viendo (DM).",
+  ecosLuzBaja: "Baja la luz de la escena que estás viendo (DM).",
+  ecosLuces: "Luces (DM): elige cualquier escena, pon la luz a mano o deshaz el último cambio.",
   ecosVerbe: "Verbe: tus técnicas en una ventana, con lo que gasta cada una (acción o reacción Verbe), alcance y duración.",
   ecosSorpresa: "Sorpresa (DM): a los tokens elegidos o marcados; sin reacciones y atacados con ventaja hasta el final de su primer turno.",
   ecosAcciones: "Acciones disponibles: muestra u oculta el panel con tu turno y las acciones estándar de la ficha seleccionada (Mayús+clic: todas las de su hoja).",
