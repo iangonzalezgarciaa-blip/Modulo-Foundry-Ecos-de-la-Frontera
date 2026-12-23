@@ -1,3 +1,6 @@
+## 3.92.138 — 2026-12-23
+
+- Actualización automática de Ecos desde main (7bed3c8): feat: combates no letales por escena, con deshacer y a mano. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.137 — 2026-12-23
 
 - Actualización automática de Ecos desde main (67382f4): feat: botones en diarios para ver y mostrar escenas y revelar, saltar o deshacer encuentros. Consulta los commits incluidos para el detalle de los cambios.
