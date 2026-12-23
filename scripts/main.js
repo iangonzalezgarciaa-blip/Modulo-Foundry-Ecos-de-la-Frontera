@@ -2781,6 +2781,9 @@ async function dialogoNuevoOficio(actor) {
     ]
   });
   if (!r || (typeof r === "string") || !String(r.nombre ?? "").trim()) return null;
+  // Auditoría 23-dic: lo que escribe un jugador se pinta luego como HTML en hojas y tarjetas del DM: sin «<» ni «>».
+  for (const c of ["nombre", "patron", "jefe"]) if (typeof r[c] === "string") r[c] = r[c].replace(/[<>]/g, "");
+  if (!r.nombre.trim()) return null;
   const datos = oficioDe(actor);
   const key = `p-${slug(r.nombre)}`;
   const patronKey = `x-${slug(r.patron || r.nombre)}`;
@@ -3449,7 +3452,7 @@ async function localizarTokens() {
 }
 
 /*
- * Arte de las fichas desde el contenido (lo usa Claude para poner imágenes en lote). Cada fuente puede ser:
+ * Arte de las fichas desde el contenido (para poner imágenes en lote). Cada fuente puede ser:
  *   "XMM/Bandit Captain"         token de 5etools (se baja una vez a assets/srd5e/…/tokens)
  *   "arte:XMM/Bandit Captain"    ilustración grande de 5etools (assets/srd5e/img/bestiary/…)
  *   "https://…/imagen.webp"      cualquier imagen de internet (se baja a assets/ecos-frontera/arte)
@@ -4024,14 +4027,19 @@ async function sincronizarDescuentos() {
     const actor = actorTienda(T.id);
     if (!actor) continue;
     const previo = actor.getFlag("item-piles", "data")?.actorPriceModifiers ?? [];
-    const propios = new Set(pjs.map(a => a.uuid));
+    // Auditoría 23-dic: también se quitan los que puso el módulo a hojas que ya no son PJ (antes quedaban para siempre).
+    const puestosAntes = new Set(actor.getFlag(MOD, "descuentosPuestos") ?? []);
+    const propios = new Set([...pjs.map(a => a.uuid), ...puestosAntes]);
     const lista = previo.filter(m => !propios.has(m.actorUuid));
+    const puestos = [];
     for (const a of pjs) {
       const pres = Number(a.getFlag(MOD, "oficio")?.prestigio?.[T.patron] ?? 0);
       const m = rangoPrestigio(pres).tienda ?? 1;
-      if (m !== 1) lista.push({ actorUuid: a.uuid, buyPriceModifier: m, sellPriceModifier: 1, override: false });
+      if (m !== 1) { lista.push({ actorUuid: a.uuid, buyPriceModifier: m, sellPriceModifier: 1, override: false }); puestos.push(a.uuid); }
     }
-    if (JSON.stringify(lista) !== JSON.stringify(previo)) await actor.update({ "flags.item-piles.data.actorPriceModifiers": lista });
+    const cambiaPuestos = JSON.stringify([...puestosAntes].sort()) !== JSON.stringify([...puestos].sort());
+    if ((JSON.stringify(lista) !== JSON.stringify(previo)) || cambiaPuestos)
+      await actor.update({ "flags.item-piles.data.actorPriceModifiers": lista, [`flags.${MOD}.descuentosPuestos`]: puestos });
   }
 }
 const sincronizarDescuentosLuego = foundry.utils.debounce(() => sincronizarDescuentos().catch(err => console.error(`${MOD} |`, err)), 1500);
@@ -4348,7 +4356,7 @@ function htmlPrestigioHoja(actor) {
   const filas = patronesDeHoja(d).map(k => {
     const v = d.prestigio[k] ?? 0;
     const rp = rangoPrestigio(v);
-    const nombre = infoPatron(d, k).nombre;
+    const nombre = escH(infoPatron(d, k).nombre); // auditoría 23-dic: nombres escritos por jugadores
     const valor = gm
       ? `<button type="button" class="ecos-pres-btn" data-patron="${k}" data-delta="-1" data-tooltip="−1">−</button><input type="number" class="ecos-pres-val" data-patron="${k}" value="${v}" step="1"><button type="button" class="ecos-pres-btn" data-patron="${k}" data-delta="1" data-tooltip="+1">+</button>`
       : `<b class="ecos-pres-num">${v}</b>`;
@@ -4356,10 +4364,10 @@ function htmlPrestigioHoja(actor) {
   }).join("");
   const libres = Object.entries({ ...PATRONES, ...d.patronesExtra }).filter(([k]) => !patronesDeHoja(d).includes(k));
   const anadir = (gm && libres.length)
-    ? `<select class="ecos-pres-nuevo"><option value="">＋ Patrón…</option>${libres.map(([k, p]) => `<option value="${k}">${p.nombre}</option>`).join("")}</select>`
+    ? `<select class="ecos-pres-nuevo"><option value="">＋ Patrón…</option>${libres.map(([k, p]) => `<option value="${escH(k)}">${escH(p.nombre)}</option>`).join("")}</select>`
     : "";
   const ofi = Object.entries(d.pericia).filter(([, xp]) => xp > 0).sort((a, b) => b[1] - a[1]).slice(0, 3)
-    .map(([k, xp]) => `${infoOficio(d, k)?.nombre ?? k} · ${rangoPericia(xp).nombre}`).join("<br>");
+    .map(([k, xp]) => `${escH(infoOficio(d, k)?.nombre ?? k)} · ${rangoPericia(xp).nombre}`).join("<br>");
   return `<section class="ecos-prestigio">
     <h4><i class="fa-solid fa-medal"></i> Prestigio</h4>
     ${filas ? `<ul>${filas}</ul>` : "<p class=\"ecos-nota\">Todavía nadie lo conoce en el pueblo.</p>"}
@@ -5191,6 +5199,8 @@ Hooks.on("preUpdateActor", (actor, changes, options) => {
 });
 
 Hooks.on("updateActor", (actor, changes, options) => {
+  // Auditoría 23-dic: al apagar las reglas de PJ de una hoja también se recalculan los descuentos de las tiendas.
+  if (soyGM() && foundry.utils.hasProperty(changes, `flags.${MOD}.pj`)) sincronizarDescuentosLuego();
   if (!soyGM() || !esPJ(actor)) return;
   if (afectaPaginaEstadoActor(changes, MOD)) actualizarEstado();
   if (foundry.utils.hasProperty(changes, `flags.${MOD}.oficio`)) sincronizarDescuentosLuego();
@@ -5485,7 +5495,9 @@ async function anunciarDia() {
   }
   if (dm.length) susurrarDM(`Notas del DM · ${textoFecha(d)}`, dm);
   await climaDelDia().catch(err => console.warn(`${MOD} | clima`, err));
-  if (game.settings.get(MOD, "sucesoDiario")) await sacarSuceso()?.catch?.(err => console.warn(`${MOD} | suceso`, err));
+  // Auditoría 23-dic: si ya tira el suceso de la estación (sucesos-dia.js), no se tira además el del mes: uno por día.
+  const sucesoEstacion = !!(leerAjuste("sucesoDiaAuto", false) && game.journal?.find(j => j.getFlag(MOD, "sucesosDia")));
+  if (game.settings.get(MOD, "sucesoDiario") && !sucesoEstacion) await sacarSuceso()?.catch?.(err => console.warn(`${MOD} | suceso`, err));
 }
 
 /** Abre o cierra el calendario grande de Seasons & Stars (el botón suyo vive en el grupo de notas, que la barra compacta esconde). */
@@ -6967,6 +6979,9 @@ Hooks.on("updateActor", (actor, changes, options) => {
 
 Hooks.on("combatTurnChange", (combat, prior, current) => {
   if (!soyGM()) return;
+  // Auditoría 23-dic: «turno anterior» no levanta al Eco del Vorrh (igual que las salvaciones automáticas).
+  const avanza = !prior || (current.round > prior.round) || ((current.round === prior.round) && (current.turn > prior.turn));
+  if (!avanza) return;
   const c = (current?.combatantId ? combat.combatants.get(current.combatantId) : null) ?? combat.combatant;
   const actor = c?.actor;
   if (!actor?.statuses?.has("ecosRecomponiendo")) return;
@@ -7501,7 +7516,7 @@ async function escribirClima(escena, lote) {
 
 /** Las peticiones que llegan juntas (un cambio de clima) se escriben de una vez. Sin nada (null): el clima se quitó. */
 function pedirClima(dato) {
-  if (!game.user?.isGM) return;
+  if (!soyGM()) return;
   climaFX.lote ??= [];
   if (dato?.type) climaFX.lote.push({ type: dato.type, options: dato.options ?? {} });
   clearTimeout(climaFX.timer);
@@ -7530,7 +7545,7 @@ function pedirClima(dato) {
 })();
 // Cuando Simple Weather apaga su clima (día despejado, o los efectos desactivados), vacía su lista: se quita lo que había.
 Hooks.on("updateSetting", s => {
-  if ((s?.key !== "simple-weather.activeFXMParticleEffects") || !game.user?.isGM || !game.modules.get("fxmaster")?.active) return;
+  if ((s?.key !== "simple-weather.activeFXMParticleEffects") || !soyGM() || !game.modules.get("fxmaster")?.active) return;
   const v = game.settings.get("simple-weather", "activeFXMParticleEffects");
   if (Array.isArray(v) && !v.length) pedirClima(null);
 });
@@ -7722,7 +7737,11 @@ async function dialogoDescansoDG(actor, tipo, config = {}) {
       { action: "cancelar", label: "Cancelar", icon: "fa-solid fa-xmark" }
     ]
   });
-  if (!r || (typeof r === "string")) return;
+  if (!r || (typeof r === "string")) {
+    // Auditoría 23-dic: cancelar no deja abierta la ventana para gastar Dados de Golpe fuera de un descanso.
+    if (!largo) EN_DESCANSO_CORTO.delete(actor.uuid);
+    return;
+  }
   const ecos = { ...(config.ecos ?? {}), listo: true };
   if (largo) {
     return actor.longRest({ ...config, dialog: false, newDay: !!r.nuevoDia, maxHitDice: Math.clamp(Number(r.dg ?? 0) || 0, 0, maxRec), ecos });
@@ -9099,7 +9118,7 @@ Hooks.once("ready", () => setTimeout(() => barraBasicaV272().catch(err => consol
 
 /* 2.7.2 · Todo va hoja por hoja (botón Ecos). Lo que hoy usa cada PJ (por la carpeta de antes) queda encendido en su hoja. */
 async function migrarHojas272() {
-  if (!game.user.isGM || leerAjuste("hojasV272", false)) return;
+  if (!soyGM() || leerAjuste("hojasV272", false)) return;
   const d = game.settings.get(MOD, "descansos") ?? {};
   const regla = d.regla ?? "pj";
   const pjAntes = a => {
@@ -10502,7 +10521,7 @@ Hooks.once("ready", () => {
 Hooks.on("updateWorldTime", () => refrescarPanel());
 Hooks.on("updateSetting", setting => {
   if ([`${MOD}.santuario`, `${MOD}.relojBarrera`].includes(setting.key)) refrescarPanel();
-  if ((setting.key === `${MOD}.relojBarrera`) && game.user?.isGM) {
+  if ((setting.key === `${MOD}.relojBarrera`) && soyGM()) {
     escribirReloj("Barrera", Number(game.settings.get(MOD, "relojBarrera")) || 0).catch(err => console.warn(`${MOD} | relojes`, err));
     refrescarRelojes();
   }

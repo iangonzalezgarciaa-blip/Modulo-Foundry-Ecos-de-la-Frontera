@@ -226,7 +226,8 @@ export async function migrarMegaDotesHeredados({ actors = globalThis.game?.actor
 
 if (globalThis.Hooks) {
   Hooks.once("ready", () => {
-    if (!game.user?.isGM) return;
+    // Auditoría 23-dic: con dos DM (o un asistente) solo migra el DM activo; si no, se duplicaban los mega-dones.
+    if (!game.user?.isGM || (game.users?.activeGM && !game.users.activeGM.isSelf)) return;
     migrarMegaDotesHeredados().catch(error => console.error(`${MOD} | migración de mega-dones`, error));
   });
 }

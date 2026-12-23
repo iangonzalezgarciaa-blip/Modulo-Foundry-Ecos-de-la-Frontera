@@ -137,7 +137,14 @@ export async function trabajar(actor, id, n = 1) {
   if (p.hechos < p.dias) return guardar(actor, l);
   return terminar(actor, id);
 }
+const TERMINANDO = new Set(); // auditoría 23-dic: un doble clic en el último día no crea el objeto dos veces
 export async function terminar(actor, id) {
+  const llave = `${actor?.id}:${id}`;
+  if (TERMINANDO.has(llave)) return;
+  TERMINANDO.add(llave);
+  try { return await terminarUno(actor, id); } finally { TERMINANDO.delete(llave); }
+}
+async function terminarUno(actor, id) {
   const l = proyectos(actor), p = l.find(x => x.id === id); if (!p) return;
   const doc = await fromUuid(p.uuid);
   if (!doc) return ui.notifications.error("No encontré el objeto en su compendio.");

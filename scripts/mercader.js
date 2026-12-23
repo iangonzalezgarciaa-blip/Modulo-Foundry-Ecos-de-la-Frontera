@@ -87,6 +87,9 @@ export async function sortearMercader() {
   return msg;
 }
 
+// Auditoría 23-dic: las compras pasan de una en una; dos clics casi juntos ya no venden dos veces lo mismo.
+let colaCompras = Promise.resolve();
+const enCola = tarea => (colaCompras = colaCompras.then(tarea, tarea).catch(err => console.error(`${MOD} | mercader`, err)));
 async function comprar(msg, i, actor, usuario) {
   const surtido = foundry.utils.deepClone(msg.getFlag(MOD, "mercader")), x = surtido?.items?.[i];
   if (!x || x.vendido) return aviso(usuario, "Ya no está: alguien lo compró antes.");
@@ -126,7 +129,7 @@ async function alDM(datos) {
 async function procesar({ op, msgId, i, actorUuid, itemId, n, usuario }) {
   const actor = await fromUuid(actorUuid), user = game.users.get(usuario);
   if (!actor || !user || !(user.isGM || actor.testUserPermission(user, "OWNER"))) return;
-  if (op === "comprar") { const msg = game.messages.get(msgId); if (msg?.getFlag(MOD, "mercader")) return comprar(msg, Number(i), actor, usuario); }
+  if (op === "comprar") { const msg = game.messages.get(msgId); if (msg?.getFlag(MOD, "mercader")) return enCola(() => comprar(msg, Number(i), actor, usuario)); }
   if (op === "vender") return vender(actor, itemId, usuario);
   if (op === "trazos") return trazos(actor, n, usuario);
 }

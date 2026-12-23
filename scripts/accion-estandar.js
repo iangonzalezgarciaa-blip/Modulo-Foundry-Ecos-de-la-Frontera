@@ -267,7 +267,7 @@ export const filtroGuardado = (clave = "aeFiltro") => leerLS(clave, null);
 /** Una acción de cualquiera: la hace el módulo si sabe; si no, gasta la acción (en combate) y lo anuncia. */
 export async function usarBasica(actor, id) {
   const a = ACCIONES_BASICAS.find(x => x.id === id); if (!a) return;
-  if (a.auto) { const { accionEstandar } = await import("./turno-tracker.js"); return accionEstandar(actor, a.auto, { adicional }); }
+  if (a.auto) { const { accionEstandar } = await import("./turno-tracker.js"); return accionEstandar(actor, a.auto, { adicional: a.tipo === "bonus" }); }
   if (a.id === "ayudar") { const { ayudar } = await import("./ventaja-estados.js"); return ayudar(actor, { gastar: true }); }
   if (a.id === "esconderse") { const { esconderse } = await import("./ventaja-estados.js"); return esconderse(actor, { gastar: true }); }
   if (a.id === "preparar") { const { preparar } = await import("./reglas-dnd.js"); return preparar(actor); }

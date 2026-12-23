@@ -937,12 +937,11 @@ function registrarAjustes() {
 function instalar() {
   if (!globalThis.Hooks) return;
   Hooks.once("init", registrarAjustes);
-  Hooks.on("preCreateToken", (_doc, data) => {
+  Hooks.on("preCreateToken", (doc, data) => {
     if (game.settings.get(MOD, "orientacionCombate") === false) return;
-    data.flags ??= {};
-    data.flags[MOD] ??= {};
-    data.flags[MOD].orientacionLockOriginal = data.lockRotation === true;
-    data.lockRotation = true;
+    // Auditoría 23-dic: en Foundry 13–14 cambiar `data` aquí no llega al documento; hay que usar updateSource.
+    const original = (data?.lockRotation ?? doc.lockRotation) === true;
+    doc.updateSource({ lockRotation: true, [`flags.${MOD}.orientacionLockOriginal`]: original });
   });
   Hooks.on("preUpdateToken", (_doc, cambios) => {
     if (game.settings.get(MOD, "orientacionCombate") !== false
@@ -1072,7 +1071,7 @@ function instalar() {
       const token = actual.token?.object ?? tokenDeActor(actual.actor, combat);
       doc = getDoc(token);
       const fijo = doc?.getFlag?.(MOD, "objetivoFijadoTurno");
-      if (fijo?.combatantId === actual.id && doc) {
+      if (fijo?.combatantId === actual.id && doc && esGMActivo()) {
         // Evita que una limpieza asíncrona borre la nueva marca del turno recién iniciado.
         await doc.unsetFlag(MOD, "objetivoFijadoTurno").catch(() => null);
         await doc.unsetFlag(MOD, "objetivoFijado").catch(() => null);
@@ -1088,6 +1087,8 @@ function instalar() {
       }
     }
 
+    // Auditoría 23-dic: borrar efectos solo lo hace el DM activo (antes competían todos los clientes con permiso).
+    if (!esGMActivo()) return;
     // Incluir Actors sintéticos de tokens no vinculados al expirar la protección.
     const actores = new Set([
       ...(game.actors ?? []),

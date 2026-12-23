@@ -1,0 +1,29 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import './helpers/foundry.mjs';
+
+test('auditoría 23-dic: Correr, Desengancharse y Esquivar desde el menú no fallan (variable «adicional» indefinida)', async () => {
+  const { usarBasica } = await import('../scripts/accion-estandar.js');
+  const mensajes = [];
+  const prev = { ChatMessage: globalThis.ChatMessage, combat: globalThis.game?.combat, combats: globalThis.game?.combats };
+  globalThis.ChatMessage = { create: async d => { mensajes.push(d); return d; }, getSpeaker: () => ({}) };
+  game.combat = null;
+  const estados = [];
+  const actor = { id: 'a1', name: 'Prueba', system: { attributes: { movement: { walk: 30 } } }, items: [], toggleStatusEffect: async (id, o) => estados.push([id, o?.active]) };
+  try {
+    for (const id of ['correr', 'desenganche', 'esquivar']) assert.notEqual(await usarBasica(actor, id), false, id);
+    assert.equal(mensajes.length, 3, 'cada acción anuncia en el chat');
+    assert.ok(mensajes.every(m => /Acción\)/.test(m.content)), 'gasta la Acción, no la adicional');
+  } finally {
+    globalThis.ChatMessage = prev.ChatMessage; game.combat = prev.combat;
+  }
+});
+
+test('auditoría 23-dic: Deshacer borra de verdad las claves que ya no están (setFlag fusionaba)', async () => {
+  const { updateMapa } = await import('../scripts/deshacer.js');
+  const u = updateMapa('flags.ecos-frontera.turnoDnD', { c2: { accion: true } }, { c1: { accion: true }, c2: {} });
+  assert.deepEqual(u['flags.ecos-frontera.turnoDnD.c2'], { accion: true });
+  const borra = Object.keys(u).find(k => k !== 'flags.ecos-frontera.turnoDnD.c2');
+  assert.ok(/c1$/.test(borra), 'c1 se borra');
+  assert.ok(/-=c1$/.test(borra) || u[borra] !== undefined, 'con «-=» o con el operador de borrado de Foundry 14');
+});

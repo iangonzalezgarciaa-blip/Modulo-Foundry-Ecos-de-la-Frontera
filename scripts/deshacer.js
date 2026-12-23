@@ -1,3 +1,4 @@
+import { quitar } from "./compat.js";
 /**
  * 3.42 · Deshacer (regla del autor para todo el módulo: lo automático trae al lado un botón para revertirlo). Un mensaje
  * del chat puede llevar en su bandera `deshacer` lo que había antes de un cambio automático; el DM ve un botón
@@ -50,10 +51,30 @@ export function updateSumar(actual, sumar, max = Infinity) {
   }
   return u;
 }
+/**
+ * Auditoría 23-dic: `setFlag` fusiona objetos, así que una clave borrada del mapa (un combatiente sin turno previo, una
+ * ronda vacía) seguía en el combate. Esto arma un update que fija las claves nuevas y borra de verdad las que faltan. Puro.
+ */
+export function updateMapa(ruta, nuevo, anterior) {
+  const u = {};
+  for (const k of Object.keys(anterior ?? {})) if (!(k in (nuevo ?? {}))) { const [r, v] = quitar(`${ruta}.${k}`); u[r] = v; }
+  for (const [k, v] of Object.entries(nuevo ?? {})) u[`${ruta}.${k}`] = v;
+  return u;
+}
+async function escribirMapa(doc, clave, nuevo) {
+  const limpio = Object.fromEntries(Object.entries(nuevo ?? {}).filter(([, v]) => !(Array.isArray(v) && !v.length)));
+  if (!Object.keys(limpio).length) return doc.unsetFlag(MOD, clave).catch(() => null);
+  return doc.update(updateMapa(`flags.${MOD}.${clave}`, limpio, doc.getFlag(MOD, clave) ?? {})).catch(err => console.error(`${MOD} | deshacer`, err));
+}
+const EN_CURSO = new Set(); // un doble clic en «Deshacer» no devuelve dos veces
 /** 3.75: también lo usan las reacciones de estilo (Leer el golpe, Cambio de lugar) para anular una resolución. */
 export async function deshacer(msg) {
   const d = msg.getFlag(MOD, "deshacer");
-  if (!game.user.isGM || !d || msg.getFlag(MOD, "deshecho")) return;
+  if (!game.user.isGM || !d || msg.getFlag(MOD, "deshecho") || EN_CURSO.has(msg.id)) return;
+  EN_CURSO.add(msg.id);
+  try { await deshacerTodo(msg, d); } finally { EN_CURSO.delete(msg.id); }
+}
+async function deshacerTodo(msg, d) {
   for (const e of d.cambios ?? []) { const doc = await fromUuid(e.uuid).catch(() => null); if (doc) await doc.update(updateDeshacer(e.antes)).catch(err => console.error(`${MOD} | deshacer`, err)); }
   for (const e of d.sumar ?? []) {
     const doc = await fromUuid(e.uuid).catch(() => null); if (!doc) continue;
@@ -84,7 +105,7 @@ export async function deshacer(msg) {
         if (anterior === null) delete turnos[cid];
         else turnos[cid] = anterior;
       }
-      await combat.setFlag(MOD, "turnoDnD", turnos).catch(() => null);
+      await escribirMapa(combat, "turnoDnD", turnos);
 
       const acciones = foundry.utils.deepClone(combat.getFlag(MOD, "unidadesAcciones") ?? {});
       const ronda = String(msg.getFlag(MOD, "resolucionUnidad")?.ronda ?? combat.round);
@@ -92,9 +113,7 @@ export async function deshacer(msg) {
       for (const cid of Object.keys(flags.turnosPrevios ?? {})) actuales.delete(cid);
       for (const cid of flags.bloqueadosPrevios ?? []) actuales.add(cid);
       acciones[ronda] = [...actuales];
-      if (acciones[ronda].length) await combat.setFlag(MOD, "unidadesAcciones", acciones).catch(() => null);
-      else if (!Object.keys(acciones).some(k => k !== ronda && acciones[k]?.length)) await combat.unsetFlag(MOD, "unidadesAcciones").catch(() => null);
-      else { delete acciones[ronda]; await combat.setFlag(MOD, "unidadesAcciones", acciones).catch(() => null); }
+      await escribirMapa(combat, "unidadesAcciones", acciones);
 
       const ordenes = foundry.utils.deepClone(combat.getFlag(MOD, "unidadesOrdenes") ?? {});
       const marcadas = new Set(Array.isArray(ordenes[ronda]) ? ordenes[ronda] : []);
@@ -102,9 +121,7 @@ export async function deshacer(msg) {
       if (flags.ordenYaUsada && unidadId) marcadas.add(unidadId);
       else if (unidadId) marcadas.delete(unidadId);
       ordenes[ronda] = [...marcadas];
-      if (ordenes[ronda].length) await combat.setFlag(MOD, "unidadesOrdenes", ordenes).catch(() => null);
-      else if (!Object.keys(ordenes).some(k => k !== ronda && ordenes[k]?.length)) await combat.unsetFlag(MOD, "unidadesOrdenes").catch(() => null);
-      else { delete ordenes[ronda]; await combat.setFlag(MOD, "unidadesOrdenes", ordenes).catch(() => null); }
+      await escribirMapa(combat, "unidadesOrdenes", ordenes);
     }
   }
   await msg.update({ content: `${msg.content}<p><i>Deshecho por el DM.</i></p>`, [`flags.${MOD}.deshecho`]: true });

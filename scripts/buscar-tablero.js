@@ -165,15 +165,8 @@ export async function editarTableros() {
     <div data-carpetas style="max-height:260px;overflow:auto;border:1px solid var(--color-border-light-2,#888);padding:4px 8px"></div>
     <p><label>NPC sueltos (uno por línea, nombre exacto):<br><textarea name="actores" rows="3" style="width:100%"></textarea></label></p>
     <p data-estado style="opacity:.8"></p></div>`;
-  const dlg = new foundry.applications.api.DialogV2({
-    window: { title: "Tableros y NPC", resizable: true },
-    position: { width: 560 },
-    content: contenido,
-    buttons: [
-      { action: "guardar", label: "Guardar", icon: "fa-solid fa-floppy-disk", default: true },
-      { action: "cerrar", label: "Cerrar sin guardar" }
-    ],
-    render: (_ev, dialog) => {
+  // Auditoría 23-dic: «render» solo es opción de DialogV2.wait; con «new DialogV2» se engancha como evento.
+  const iniciar = dialog => {
       const el = dialog.element;
       const sel = el.querySelector("[name=clave]"), caja = el.querySelector("[data-carpetas]"), ta = el.querySelector("[name=actores]"), estado = el.querySelector("[data-estado]");
       let clave = sel.value;
@@ -216,13 +209,22 @@ export async function editarTableros() {
       });
       volcar();
       dialog._ecosRecoger = recoger;
-    },
+  };
+  const dlg = new foundry.applications.api.DialogV2({
+    window: { title: "Tableros y NPC", resizable: true },
+    position: { width: 560 },
+    content: contenido,
+    buttons: [
+      { action: "guardar", label: "Guardar", icon: "fa-solid fa-floppy-disk", default: true },
+      { action: "cerrar", label: "Cerrar sin guardar" }
+    ],
     submit: async (resultado, dialog) => {
       if (resultado !== "guardar") return;
       dialog._ecosRecoger?.();
       await guardar(trabajo, original);
     }
   });
+  dlg.addEventListener("render", () => iniciar(dlg), { once: true });
   await dlg.render({ force: true });
 }
 

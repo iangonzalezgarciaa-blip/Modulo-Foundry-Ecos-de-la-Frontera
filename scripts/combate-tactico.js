@@ -19,7 +19,7 @@
  *  9. Terreno vivo: regiones de la escena llamadas «Terreno vivo: …»; «Aprovechar el terreno» las revela.
  * 10. Evaluar automático: al Evaluar a un blanco marcado, el jugador recibe lo que ganó.
  */
-import { objetivosMensaje } from "./compat.js";
+import { objetivosMensaje, infoTirada } from "./compat.js";
 import { sistema } from "./sistema/index.js";
 const MOD = "ecos-frontera";
 const lista = x => Array.from(x?.contents ?? x ?? []);
@@ -229,7 +229,7 @@ async function alCrearMensaje(m) {
   if (!accion) return;
   const roll = m.rolls?.[0], total = Number(roll?.total);
   const tirador = m.getAssociatedActor?.() ?? ChatMessage.getSpeakerActor(m.speaker);
-  if (regla("engano") && ["Distraer", "Fintar"].includes(accion) && m.type === "save") {
+  if (regla("engano") && ["Distraer", "Fintar"].includes(accion) && infoTirada(m)?.tipo === "save") {
     const cd = act.save?.dc?.value, autor = origen.getAssociatedActor?.();
     if (tirador && autor && falloPorCinco(total, cd)) {
       const c = game.combat;
@@ -324,7 +324,7 @@ async function alAplicarDano(actor, cantidad, opciones) {
 
 /* 9: terreno vivo. «Aprovechar el terreno» con éxito (CD 12) revela las regiones cercanas y deja usarlas. */
 async function revelarTerreno(m) {
-  if (!soyDM() || !regla("terreno") || m.type !== "check") return;
+  if (!soyDM() || !regla("terreno") || !["skill", "tool", "ability"].includes(infoTirada(m)?.tipo)) return; // dnd5e 5 (flags) y 6 (tipo)
   const origen = m.getOriginatingMessage?.(), act = origen && origen !== m ? origen.getAssociatedActivity?.() : null;
   if (act?.name !== "Aprovechar el terreno" || !(Number(m.rolls?.[0]?.total) >= 12)) return;
   const actor = m.getAssociatedActor?.(), tok = tokenDe(actor), escena = canvas?.scene;

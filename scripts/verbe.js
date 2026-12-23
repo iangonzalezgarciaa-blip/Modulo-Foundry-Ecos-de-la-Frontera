@@ -608,7 +608,14 @@ async function crearClones(creador, d) {
     if (x.prototypeToken) { x.prototypeToken.name = x.name; x.prototypeToken.actorLink = true; delete x.prototypeToken.actorId; }
     return x;
   });
-  const creados = await Actor.createDocuments(datos);
+  let creados;
+  try { creados = await Actor.createDocuments(datos); }
+  catch (err) {
+    // Auditoría 23-dic: si Foundry no crea los clones, el Verbe cobrado vuelve al creador.
+    const ahora = estado(creador);
+    await guardar(creador, { valor: (Number(ahora.valor) || 0) + ok.total, historial: hist(ahora, `Clones no creados: vuelven ${ok.total} Verbe`) });
+    throw err;
+  }
   const tok = creador.getActiveTokens?.()[0]?.document ?? creador.token ?? null, escena = tok?.parent ?? canvas?.scene;
   if (escena && tok) {
     const g = escena.grid?.size ?? 100, pasos = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]];
@@ -7186,6 +7193,8 @@ Hooks.once("ready", async () => {
     deshacer, rehacer, ajustar, darTrazos, recuperar: recuperarVerbe, devolverVerbe, disiparClon, canalizar, liberarCanalizada, interrumpirCanal, rangoDe, tieneDote, lecturaDe, leerObjetivos, variarReservaNpc, asegurarTiradasVerbe, cambiarModoReserva, sangreDe, conflictoSangre, activarFamilia, cambiarEtapa, estadoDescubrimiento, pedirDescubrimiento, pruebaEntreno, terminarEntrenoYa, guia: abrirGuia, asegurarGuia, asegurarCompendios, modo: () => MODO, ajusteClima, gradoCriatura, extraContraFuerte,
     marcarMetal: (documento, metal = true) => game.user.isGM && ["Item", "Actor"].includes(documento?.documentName)
       ? documento.setFlag(MOD, "metal", !!metal) : false };
+  // Auditoría 23-dic: el «ready» de verbe-334.js corría antes que este (asíncrono) y la API quedaba sin esta función.
+  api.verbe.recargarConMoneda ??= actor => import("./verbe-334.js").then(m => m.recargarConMoneda(actor));
   game.socket.on(`module.${MOD}`, d => {
     if (d?.pactoAnimalResultado && d.para === game.user.id) {
       const escena = game.scenes?.get?.(d.sceneId);
@@ -7414,8 +7423,9 @@ Hooks.on("updateItem", (item, cambios) => {
   if (!activo() || !item.actor?.isOwner || item.type !== "equipment" || !despierto(item.actor)) return;
   if (foundry.utils.hasProperty(cambios, "system.equipped")) asegurarAEDotes(item.actor).catch(err => console.error(`${MOD} | beneficios`, err));
 });
-Hooks.on("updateCombat", (combat, cambios) => {
-  if (!activo() || !soyGM() || !combat.started || !("turn" in cambios || "round" in cambios)) return;
+Hooks.on("updateCombat", (combat, cambios, opciones) => {
+  // Auditoría 23-dic: «turno anterior» no repite Ardiendo, PG de Cerrojos, carga ni reacciones.
+  if (!activo() || !soyGM() || !combat.started || !("turn" in cambios || "round" in cambios) || Number(opciones?.direction) < 0) return;
   inicioDeTurno(combat).catch(err => console.error(`${MOD} | capa V`, err));
 });
 /**
