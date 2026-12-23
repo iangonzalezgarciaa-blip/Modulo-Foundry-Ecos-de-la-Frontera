@@ -27,6 +27,15 @@ export function cambiosEncuentro(fichas = [], clave, accion) {
 
 const boton = (accion, clave, icono, texto) => `<button type="button" class="ecos-mesa-btn" data-ecos-mesa="${accion}" data-clave="${esc(clave)}"><i class="fa-solid ${icono}"></i> ${texto}</button>`;
 
+/** Aviso tras un botón de encuentro: `n` fichas cambiadas de `total` marcadas. Puro. */
+export function textoEncuentro(clave, accion, n, total) {
+  const nombre = `Encuentro <b>${clave}</b>`;
+  if (!total) return `${nombre}: no hay fichas marcadas con esa clave.`;
+  if (!n) return `${nombre}: ${{ revelar: "las fichas ya estaban visibles", saltar: "las fichas ya estaban ocultas", deshacer: "no hay nada que deshacer" }[accion]}.`;
+  const hecho = { revelar: "revelado", saltar: "saltado (fichas ocultas)", deshacer: "deshecho" }[accion];
+  return `${nombre} ${hecho}: ${n} ficha${n === 1 ? "" : "s"}.`;
+}
+
 /** HTML de la fila de botones. Puro. */
 export function filaMesa(tipo, clave, nombre) {
   const botones = {
@@ -80,13 +89,14 @@ async function pulsar(accion, clave) {
     await s.activate();
     return susurrar(`De vuelta a <b>${esc(s.name)}</b>.`);
   }
-  let n = 0;
+  let n = 0, total = 0;
   for (const scene of game.scenes) {
-    const cambios = cambiosEncuentro(Array.from(scene.tokens), clave, accion);
+    const fichas = Array.from(scene.tokens);
+    total += fichas.filter(t => t.flags?.[MOD]?.encuentro === clave).length;
+    const cambios = cambiosEncuentro(fichas, clave, accion);
     if (cambios.length) { await scene.updateEmbeddedDocuments("Token", cambios); n += cambios.length; }
   }
-  const hecho = { revelar: "revelado", saltar: "saltado (fichas ocultas)", deshacer: "deshecho" }[accion];
-  return susurrar(n ? `Encuentro <b>${esc(clave)}</b> ${hecho}: ${n} ficha${n === 1 ? "" : "s"}.` : `Encuentro <b>${esc(clave)}</b>: no había fichas que cambiar.`);
+  return susurrar(textoEncuentro(esc(clave), accion, n, total));
 }
 
 if (globalThis.Hooks) {

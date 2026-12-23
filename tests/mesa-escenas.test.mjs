@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cambiosEncuentro, debeEstabilizar, filaMesa } from "../scripts/mesa-escenas.js";
+import { cambiosEncuentro, debeEstabilizar, filaMesa, textoEncuentro } from "../scripts/mesa-escenas.js";
 
 const ficha = (id, hidden, flags) => ({ id, hidden, flags: { "ecos-frontera": flags } });
 
@@ -22,4 +22,13 @@ test("no letal solo estabiliza personajes caídos en escenas marcadas", () => {
   const base = { noLetal: true, tipo: "character", pg: 0, exitos: 0 };
   assert.equal(debeEstabilizar(base), true);
   for (const x of [{ noLetal: false }, { tipo: "npc" }, { pg: 4 }, { exitos: 3 }]) assert.equal(debeEstabilizar({ ...base, ...x }), false);
+});
+
+test("sin cambios distingue fichas ya ocultas de encuentro sin fichas", () => {
+  assert.match(textoEncuentro("A1", "saltar", 0, 4), /ya estaban ocultas/);
+  assert.match(textoEncuentro("A1", "revelar", 0, 4), /ya estaban visibles/);
+  assert.match(textoEncuentro("A1", "deshacer", 0, 4), /nada que deshacer/);
+  assert.match(textoEncuentro("A1", "saltar", 0, 0), /no hay fichas marcadas/);
+  assert.match(textoEncuentro("A1", "revelar", 1, 4), /revelado: 1 ficha\./);
+  assert.match(textoEncuentro("A1", "saltar", 4, 4), /saltado \(fichas ocultas\): 4 fichas\./);
 });
