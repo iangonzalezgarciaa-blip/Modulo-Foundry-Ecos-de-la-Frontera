@@ -9,3 +9,9 @@ test("tras descansar, los clones se sincronizan en la cola del creador, después
   assert.match(trozo, /enSerie\(claveActor\(actor\), \(\) => sincronizarGrupoTrasDescanso\(actor\)\)/);
   assert.match(trozo, /\.finally\(\(\) => DESCANSO_CLON_PENDIENTE\.delete/);
 });
+
+test("Sustitución: quien espera aguanta más que la ventana (28 s) y la respuesta del DM (12 s) juntas", () => {
+  const trozo = fuente.slice(fuente.indexOf("async function preguntarSustitucion("), fuente.indexOf("export function defensasDisponibles("));
+  assert.ok(Number(trozo.match(/resolve\(null\);\},(\d+)\)/)[1]) > 28000 + 12000);
+  assert.match(fuente, /No usar Sustitución",default:true\}\],render:/);
+});

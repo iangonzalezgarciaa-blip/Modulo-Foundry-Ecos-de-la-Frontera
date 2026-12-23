@@ -6476,7 +6476,7 @@ async function elegirSustitucion(actor,info) {
  <label>Destino <select name="casilla">${opciones}</select></label></div>`;
  const r=await foundry.applications.api.DialogV2.wait({window:{title:`Sustitución · ${actor.name}`,resizable:true},content:html,
   buttons:[{action:"usar",label:`Sustituirme · ${evaluacion.costo} Verbe`,callback:(_e,b)=>b.form.elements.casilla.value},
-   {action:"no",label:"No usar Sustitución",default:true}],rejectClose:false});
+   {action:"no",label:"No usar Sustitución",default:true}],render:(ev,d)=>{setTimeout(()=>{try{(d??ev?.target)?.close?.();}catch{/* ya cerró */}},28000);},rejectClose:false});
  if(!r||r==="no")return null;
  const [x,y]=String(r).split(",").map(Number);
  const resultado=await serializarActor(actor,()=>solicitarSustitucionEnGM(actor,info.targetTokenId,{x,y},info));
@@ -6489,7 +6489,8 @@ async function preguntarSustitucion(actor,info) {
  if(!quien)return null;if(quien.isSelf)return elegirSustitucion(actor,info);
  const id=foundry.utils.randomID(),{roll,...infoSocket}=info;
  return new Promise(resolve=>{
-  const timeout=setTimeout(()=>{ESPERAS.delete(id);resolve(null);},32000);
+  // La ventana se cierra a los 28 s y el DM tiene hasta 12 s más para materializarla: esperar menos cobraba Verbe y además aplicaba el golpe.
+  const timeout=setTimeout(()=>{ESPERAS.delete(id);resolve(null);},45000);
   ESPERAS.set(id,{quien:quien.id,res:v=>{clearTimeout(timeout);resolve(v??null);}});
   game.socket.emit(`module.${MOD}`,{capaV:true,accion:"capaVDefensa",id,para:quien.id,de:game.user.id,actorId:actor.id,info:{...infoSocket,sustitucion:true}});
  });
