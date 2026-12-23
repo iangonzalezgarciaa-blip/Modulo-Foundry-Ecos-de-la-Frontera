@@ -1,3 +1,6 @@
+## 3.92.136 — 2026-12-23
+
+- Actualización automática de Ecos desde main (6702b9e): fix: no preguntar el lugar al crear portadas, telones o escenas ya etiquetadas. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.135 — 2026-12-23
 
 - Actualización automática de Ecos desde main (b69ac22): feat: hueco de dote en nivel 19, para elegir los mega-dones de ese nivel. Consulta los commits incluidos para el detalle de los cambios.
