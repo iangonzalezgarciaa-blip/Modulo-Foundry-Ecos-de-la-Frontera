@@ -1,3 +1,6 @@
+## 3.92.133 — 2026-12-23
+
+- Actualización automática de Ecos desde main (bd4d9da): fix: una sola ventana de bando al colocar varios tokens a la vez. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.132 — 2026-12-23
 
 - Actualización automática de Ecos desde main (a93353e): fix: activeOwner (no existe en Foundry 14) para reacciones y defensas; Deshacer en tácticas, choque y estados confirmados. Consulta los commits incluidos para el detalle de los cambios.
