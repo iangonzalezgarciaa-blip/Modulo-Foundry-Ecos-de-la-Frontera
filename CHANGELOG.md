@@ -1,3 +1,6 @@
+## 3.92.131 — 2026-12-23
+
+- Actualización automática de Ecos desde main (d44e26c): fix: el contenido no vuelve a pisar las fichas de PNJ del DM; Deshacer con varios botones; reliquias con efectos defensivas; limpieza de manejador muerto. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.130 — 2026-12-23
 
 - Actualización automática de Ecos desde main (bbbb79d): fix: compañeros de Pacto conservan su arte y su token; panel del Verbe sin errores con vínculo concedido. Consulta los commits incluidos para el detalle de los cambios.
