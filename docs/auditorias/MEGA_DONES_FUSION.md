@@ -61,7 +61,7 @@ El resto de las dotes previas permanece en el catálogo histórico y puede asign
 
 | Medida | Resultado |
 |---|---:|
-| Mega-dones activos | 164 |
+| Mega-dones activos | 264 |
 | Solitarios | 122 (40 por clasificación más dos rasgos de preservación en combate) |
 | Encadenados | 42 (14 por clasificación) |
 | Opciones solitarias por nivel | 2 por clasificación en niveles 2–20; 2 opciones adicionales de combate en nivel 1 |

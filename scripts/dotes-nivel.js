@@ -59,7 +59,7 @@ export const HUECOS_DOTE = Object.freeze([
   { nivel: 1, cat: "all" }, { nivel: 2, cat: "all" }, { nivel: 3, cat: "all" }, { nivel: 5, cat: "all" }, { nivel: 6, cat: "all" },
   { nivel: 7, cat: "all" }, { nivel: 9, cat: "all" }, { nivel: 10, cat: "all" }, { nivel: 11, cat: "all" },
   { nivel: 13, cat: "all" }, { nivel: 14, cat: "all" }, { nivel: 15, cat: "all" }, { nivel: 17, cat: "all" },
-  { nivel: 18, cat: "all" }, { nivel: 20, cat: "all" }
+  { nivel: 18, cat: "all" }, { nivel: 19, cat: "all" }, { nivel: 20, cat: "all" }
 ]);
 export const NOMBRE_CAT = { all: "Mega-don", oficio: "Oficios", fuera: "Fuera de combate", combate: "Dentro de combate", class: "De clase/combate", ancestry: "De especie/linaje", skill: "De habilidad", general: "General", herencia: "Linaje" };
 /** Compatibilidad histórica: las dotes antiguas mantienen sus categorías; los huecos nuevos cargan un catálogo exclusivo de mega-dones. */

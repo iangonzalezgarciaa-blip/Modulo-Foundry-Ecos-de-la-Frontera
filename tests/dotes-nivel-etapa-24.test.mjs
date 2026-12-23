@@ -30,7 +30,7 @@ test("Escurrirse con agilidad puede elegirse en cualquier hito y sigue exigiendo
 });
 
 test("la progresión conserva los niveles normales y abre la primera elección en nivel 1", () => {
-  assert.deepEqual(HUECOS_DOTE.map(item => item.nivel), [1,2,3,5,6,7,9,10,11,13,14,15,17,18,20]);
+  assert.deepEqual(HUECOS_DOTE.map(item => item.nivel), [1,2,3,5,6,7,9,10,11,13,14, 15, 17, 18, 19, 20]);
   assert.ok(HUECOS_DOTE.every(item => item.cat === "all"));
   const contexto = contextoDe(actorBase());
   const origen = { id: "origen", categoria: "general", nivel: 1, req: {} };
