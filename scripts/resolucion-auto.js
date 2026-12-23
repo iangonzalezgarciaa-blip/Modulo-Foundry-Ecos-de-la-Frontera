@@ -22,6 +22,8 @@ export const MODOS_RESOLUCION = { todo: "Tirar y aplicar (con Deshacer y A mano)
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 /* ---------------- Reglas puras ---------------- */
+/** ¿Tira el módulo? Con midi-qol activo no: midi ya tira y aplica, y el módulo lo repetía. Puro. */
+export const tocaResolver = (modoActual, midiActivo) => modoActual !== "no" && !midiActivo;
 /** ¿Acierta? 20 natural siempre; 1 natural nunca; si no, total contra CA. Puro. */
 export function acierta({ total, natural = null, ca }) {
   if (Number(natural) === 20) return { impacta: true, critico: true };
@@ -200,7 +202,7 @@ if (globalThis.Hooks) {
   });
   sistema.gancho("alUsar", (activity, usage, results) => {
     try {
-      if (modo() === "no" || !esTecnica(activity?.item) || !resolvible(activity)) return;
+      if (!tocaResolver(modo(), !!game.modules.get("midi-qol")?.active) || !esTecnica(activity?.item) || !resolvible(activity)) return;
       // Auditoría 23-dic: el uso interno de un ataque de escuadra ya se resuelve en su tarjeta.
       if (results?.message?.getFlag?.(MOD, "ataqueColectivoInterno")) return;
       const actor = activity.actor;

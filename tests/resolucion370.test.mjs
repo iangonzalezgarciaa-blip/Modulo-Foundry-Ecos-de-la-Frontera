@@ -35,3 +35,10 @@ test('3.70 · qué se resuelve solo y cómo se lee', () => {
   assert.match(lineaResultado({ nombre: 'Orco', salvacion: { total: 16 }, cd: 15, salvado: true, dano: 0 }), /se salva · sin daño/);
   assert.deepEqual(Object.keys(MODOS_RESOLUCION), ['todo', 'tirar', 'no']);
 });
+
+test('con midi-qol activo el módulo no tira ni aplica por su cuenta', async () => {
+  const { tocaResolver } = await import('../scripts/resolucion-auto.js');
+  assert.equal(tocaResolver('todo', true), false);
+  assert.equal(tocaResolver('todo', false), true);
+  assert.equal(tocaResolver('no', false), false);
+});
