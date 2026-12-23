@@ -7304,8 +7304,11 @@ Hooks.on("dnd5e.preRestCompleted", actor => {
   if (grupo.length > 1 && grupo[0] === actor) DESCANSO_CLON_PENDIENTE.add(actor.uuid);
 });
 Hooks.on("dnd5e.restCompleted", actor => {
-  DESCANSO_CLON_PENDIENTE.delete(actor?.uuid);
-  if (activo()) sincronizarGrupoTrasDescanso(actor).catch(err => console.error(`${MOD} | descanso de clones`, err));
+  if (!activo() || !actor) return DESCANSO_CLON_PENDIENTE.delete(actor?.uuid);
+  // Espera a que «alDescansar» (encolado antes) recargue los usos; si no, los clones conservaban lo gastado y lo devolvían.
+  enSerie(claveActor(actor), () => sincronizarGrupoTrasDescanso(actor))
+    .catch(err => console.error(`${MOD} | descanso de clones`, err))
+    .finally(() => DESCANSO_CLON_PENDIENTE.delete(actor.uuid));
 });
 sistema.gancho("antesDadoDeGolpe", config => {
   try {
