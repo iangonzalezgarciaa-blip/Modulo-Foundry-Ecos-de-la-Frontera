@@ -2,6 +2,7 @@
  * Botones de mesa dentro de los diarios (y por tanto en cualquier pantalla del DM que los muestre):
  *  @EcosEscena[idEscena]{Nombre}       → Ver (solo el DM) · Mostrar a los jugadores · Volver a la anterior.
  *  @EcosEncuentro[clave]{Nombre}       → Revelar · Saltar · Deshacer, sobre las fichas marcadas con esa clave.
+ *  @EcosNoLetal[idEscena]{Nombre}      → en esa escena, un PJ que cae a 0 PG queda estable (o vuelve a ser letal).
  * A mano: activar la escena o ocultar las fichas con los controles de Foundry.
  */
 const MOD = "ecos-frontera";
@@ -28,15 +29,43 @@ const boton = (accion, clave, icono, texto) => `<button type="button" class="eco
 
 /** HTML de la fila de botones. Puro. */
 export function filaMesa(tipo, clave, nombre) {
-  const botones = tipo === "Escena"
-    ? [["ver", "fa-eye", "Ver"], ["mostrar", "fa-users-viewfinder", "Mostrar"], ["volver", "fa-rotate-left", "Volver"]]
-    : [["revelar", "fa-eye", "Revelar"], ["saltar", "fa-forward", "Saltar"], ["deshacer", "fa-rotate-left", "Deshacer"]];
+  const botones = {
+    Escena: [["ver", "fa-eye", "Ver"], ["mostrar", "fa-users-viewfinder", "Mostrar"], ["volver", "fa-rotate-left", "Volver"]],
+    Encuentro: [["revelar", "fa-eye", "Revelar"], ["saltar", "fa-forward", "Saltar"], ["deshacer", "fa-rotate-left", "Deshacer"]],
+    NoLetal: [["noletal", "fa-heart", "Nadie muere"], ["letal", "fa-skull", "Volver a letal"]]
+  }[tipo] ?? [];
   return `<b>${esc(nombre)}</b> ${botones.map(([a, i, t]) => boton(a, clave, i, t)).join(" ")}`;
+}
+
+/** ¿Este cambio deja estable al PJ? Puro. */
+export function debeEstabilizar({ noLetal, tipo, pg, exitos }) {
+  return !!noLetal && tipo === "character" && pg <= 0 && exitos < 3;
+}
+
+async function alCambiarActor(actor, cambios) {
+  if (game.users.activeGM?.id !== game.user.id) return;
+  if (foundry.utils.getProperty(cambios, "system.attributes.hp.value") === undefined) return;
+  const escena = game.scenes.active;
+  if (!escena?.tokens.some(t => t.actorId === actor.id)) return;
+  const datos = { noLetal: escena.getFlag(MOD, "noLetal"), tipo: actor.type, pg: actor.system.attributes.hp.value, exitos: actor.system.attributes.death?.success ?? 0 };
+  if (!debeEstabilizar(datos)) return;
+  await actor.update({ "system.attributes.death.success": 3 });
+  await ChatMessage.create({ whisper: [game.user.id], content: `<p><b>${esc(actor.name)}</b> cae, pero queda <b>estable</b> (combate no letal).</p><p>${boton("salvaciones", actor.uuid, "fa-rotate-left", "Deshacer")} ${boton("estabilizar", actor.uuid, "fa-heart", "Estabilizar a mano")}</p>` });
 }
 
 async function pulsar(accion, clave) {
   if (!game.user.isGM) return;
   const susurrar = texto => ChatMessage.create({ whisper: [game.user.id], content: `<p>${texto}</p>` });
+  if (accion === "salvaciones" || accion === "estabilizar") {
+    const a = await fromUuid(clave); if (!a) return;
+    await a.update({ "system.attributes.death.success": accion === "estabilizar" ? 3 : 0 });
+    return susurrar(`<b>${esc(a.name)}</b>: ${accion === "estabilizar" ? "estable" : "vuelve a tirar salvaciones de muerte"}.`);
+  }
+  if (accion === "noletal" || accion === "letal") {
+    const s = game.scenes.get(clave); if (!s) return ui.notifications.warn("Esa escena ya no existe.");
+    await s.setFlag(MOD, "noLetal", accion === "noletal");
+    return susurrar(`<b>${esc(s.name)}</b>: ${accion === "noletal" ? "nadie muere" : "combate letal normal"}.`);
+  }
   if (accion === "ver") return game.scenes.get(clave)?.view();
   if (accion === "mostrar") {
     const s = game.scenes.get(clave); if (!s) return ui.notifications.warn("Esa escena ya no existe.");
@@ -61,8 +90,9 @@ async function pulsar(accion, clave) {
 }
 
 if (globalThis.Hooks) {
+  Hooks.on("updateActor", (actor, cambios) => { alCambiarActor(actor, cambios).catch(err => console.error(`${MOD} | no letal`, err)); });
   Hooks.once("init", () => {
-    CONFIG.TextEditor.enrichers.push({ id: "ecosMesa", pattern: /@Ecos(Escena|Encuentro)\[([\w-]{1,32})\]\{([^}]{1,80})\}/g, enricher: async m => {
+    CONFIG.TextEditor.enrichers.push({ id: "ecosMesa", pattern: /@Ecos(Escena|Encuentro|NoLetal)\[([\w-]{1,32})\]\{([^}]{1,80})\}/g, enricher: async m => {
       const el = document.createElement("span"); el.className = "ecos-mesa";
       if (game.user?.isGM) el.innerHTML = filaMesa(m[1], m[2], m[3]); else el.textContent = m[3];
       return el;

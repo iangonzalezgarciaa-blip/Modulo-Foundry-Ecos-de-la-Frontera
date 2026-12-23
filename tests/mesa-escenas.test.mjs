@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cambiosEncuentro, filaMesa } from "../scripts/mesa-escenas.js";
+import { cambiosEncuentro, debeEstabilizar, filaMesa } from "../scripts/mesa-escenas.js";
 
 const ficha = (id, hidden, flags) => ({ id, hidden, flags: { "ecos-frontera": flags } });
 
@@ -16,4 +16,10 @@ test("la fila trae revertir en escenas y encuentros, y escapa el nombre", () => 
   assert.match(filaMesa("Escena", "abc", "Telón"), /data-ecos-mesa="volver"/);
   assert.match(filaMesa("Encuentro", "A1", "<x>"), /&lt;x&gt;/);
   assert.match(filaMesa("Encuentro", "A1", "x"), /data-ecos-mesa="deshacer"/);
+});
+
+test("no letal solo estabiliza personajes caídos en escenas marcadas", () => {
+  const base = { noLetal: true, tipo: "character", pg: 0, exitos: 0 };
+  assert.equal(debeEstabilizar(base), true);
+  for (const x of [{ noLetal: false }, { tipo: "npc" }, { pg: 4 }, { exitos: 3 }]) assert.equal(debeEstabilizar({ ...base, ...x }), false);
 });
