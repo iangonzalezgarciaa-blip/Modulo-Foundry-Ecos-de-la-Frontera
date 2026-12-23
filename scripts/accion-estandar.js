@@ -193,6 +193,7 @@ export function entradasHoja(actor) {
         UNIDAD[tipo] ? `${act.activation?.value ?? 1} ${UNIDAD[tipo][Number(act.activation?.value) === 1 ? 0 : 1]}` : ""].filter(Boolean).join(" · ");
       out.push({ id: `${it.id}.${act.id}`, nombre: varias ? `${it.name}: ${act.name || act.type}` : it.name, img: it.img, eco, comun: !!comun,
         mov: !!comun && DURANTE_MOVIMIENTO.has(String(act.name ?? "").trim()),
+        ataque: act.type === "attack" && (it.type === "weapon" || (actor?.type === "npc" && it.type === "feat")),
         grupo: act.type === "attack" || it.type === "weapon" ? "atacar" : esConjuro ? "magia" : "otras",
         disponible, motivo, meta, texto: plano(it.system?.description?.value).slice(0, 240), tarjeta: tarjetaHTML(datosTarjeta(actor, it, act, varias ? `${it.name}: ${act.name || act.type}` : it.name)) });
     }
@@ -211,12 +212,13 @@ export function htmlAcciones(actor, { filtro = null, turno = null, enCombate = f
   const pestanas = ["accion", "adicional", "reaccion", ...(n.legendaria ? ["legendaria"] : []), "fuera"];
   const f = pestanas.includes(filtro) ? filtro : (enCombate ? "accion" : "fuera");
   const gastada = k => enCombate && turno?.[k];
+  const bloqueada = e => enCombate && !!turno?.[e.eco] && !(e.ataque && e.eco === "accion" && Number(turno.ataques) > 0);
   const chip = k => `<button type="button" class="ecos-ae-chip ${k === f ? "activo" : ""} ${gastada(k) ? "gastada" : ""}" data-eco="${k}" data-tooltip="${esc(`${gastada(k) ? `Ya gastaste tu ${NOMBRE_ECONOMIA[k]} este turno. ` : ""}${TEXTO_PESTANA[k] ?? NOMBRE_ECONOMIA[k]}`)}">${NOMBRE_ECONOMIA[k]} <small>${n[k] ?? 0}</small></button>`;
-  const fila = e => `<button type="button" class="ecos-ae-e ${e.disponible && !(enCombate && turno?.[e.eco]) ? "" : "no"}" ${(!e.disponible || (enCombate && turno?.[e.eco]) || e.ritual) ? 'disabled aria-disabled="true"' : ""} data-usar="${esc(e.ritual ? "" : e.id)}" ${e.tarjeta ? `data-tooltip-html="${esc(e.tarjeta)}" data-tooltip-class="ecos-tt-caja" data-tooltip-direction="RIGHT"` : `data-tooltip="${esc(e.texto || e.nombre)}"`}><img src="${esc(e.img)}" alt=""><span><b>${esc(e.nombre)}</b>${e.meta || e.motivo ? `<small>${esc([e.meta, e.motivo].filter(Boolean).join(" · "))}</small>` : ""}</span></button>`;
+  const fila = e => `<button type="button" class="ecos-ae-e ${e.disponible && !bloqueada(e) ? "" : "no"}" ${(!e.disponible || bloqueada(e) || e.ritual) ? 'disabled aria-disabled="true"' : ""} data-usar="${esc(e.ritual ? "" : e.id)}" ${e.tarjeta ? `data-tooltip-html="${esc(e.tarjeta)}" data-tooltip-class="ecos-tt-caja" data-tooltip-direction="RIGHT"` : `data-tooltip="${esc(e.texto || e.nombre)}"`}><img src="${esc(e.img)}" alt=""><span><b>${esc(e.nombre)}</b>${e.meta || e.motivo ? `<small>${esc([e.meta, e.motivo].filter(Boolean).join(" · "))}</small>` : ""}</span></button>`;
   const basica = a => `<button type="button" class="ecos-ae-e basica ${enCombate && turno?.[a.tipo === "reaction" ? "reaccion" : "accion"] ? "no" : ""}" ${enCombate && turno?.[a.tipo === "reaction" ? "reaccion" : "accion"] ? 'disabled aria-disabled="true" title="Ya gastada en este turno o ronda."' : ""} data-basica="${a.id}" data-tooltip-html="${esc(tarjetaBasica(a))}" data-tooltip-class="ecos-tt-caja" data-tooltip-direction="RIGHT"><i class="fa-solid ${ICONO_BASICA[a.id] ?? "fa-circle"}"></i><span><b>${esc(a.n)}</b><small>${esc(a.que.length > 70 ? `${a.que.slice(0, 68)}…` : a.que)}</small></span></button>`;
   const sec = (t, html, vacio = "") => (html ? `<h4>${t}</h4><div class="ecos-ae-l">${html}</div>` : vacio ? `<p class="ecos-ae-vacio">${vacio}</p>` : "");
   let cuerpo = "";
-  if (f === "accion") cuerpo = (gastada("accion") ? `<p class="ecos-ae-aviso">Ya gastaste tu Acción este turno.</p>` : "")
+  if (f === "accion") cuerpo = (gastada("accion") ? `<p class="ecos-ae-aviso">${Number(turno.ataques) > 0 ? `Acción Atacar en curso: te quedan ${turno.ataques} ataque(s).` : "Ya gastaste tu Acción este turno."}</p>` : "")
     + sec("Atacar", c.accion.atacar.map(fila).join(""), "Sin armas en la hoja: un golpe sin armas o agarrar/empujar están en «De cualquiera».")
     + sec("Magia", c.accion.magia.map(fila).join("")) + sec("De tu hoja", c.accion.otras.map(fila).join(""))
     + sec("De cualquiera", [...c.accion.comun.map(fila), ...basicas.filter(a => a.tipo === "action").map(basica)].join(""))
@@ -239,13 +241,13 @@ export async function usarActividadMenu(actor, itemId, activityId) {
   const activity = item?.system?.activities?.get?.(activityId);
   if (!activity) return;
   if (activity.canUse === false) return ui.notifications.warn("Esta actividad no está disponible para usar ahora.");
-  const { combateActivo, datosTurno, turnoVacio, tipoActivacion, ACCIONES_DND } = await import("./turno-tracker.js");
+  const { combateActivo, datosTurno, turnoVacio, tipoActivacion, ACCIONES_DND, bloqueadoPorTurno, esAtaqueDeAccion } = await import("./turno-tracker.js");
   const combat = combateActivo();
   const c = combat?.combatants?.find?.(x => x.actor === actor || x.actorId === actor.id);
   const clave = tipoActivacion(activity.activation?.type ?? item.system?.activation?.type);
   if (c && clave) {
     const turno = datosTurno(combat, c.id) ?? turnoVacio(combat.round, combat.turn);
-    if (turno[clave]) return ui.notifications.warn(`${actor.name} ya gastó su ${ACCIONES_DND[clave]}.`);
+    if (bloqueadoPorTurno(turno, clave, { ataque: esAtaqueDeAccion(actor, item, activity) })) return ui.notifications.warn(`${actor.name} ya gastó su ${ACCIONES_DND[clave]}.`);
   }
   // El flujo nativo abre la configuración y descuenta los recursos. El tracker registra el gasto
   // al crear la tarjeta de uso; no se cobra aquí para evitar un doble descuento.

@@ -26,7 +26,7 @@ export const ACCIONES_VERBE = { vAccion: "Acción Verbe", vAdicional: "Adicional
 export const DESENGANCHE_ADICIONAL = /acci[oó]n astuta|cunning action|escape [aá]gil|nimble escape|paso del viento|step of the wind|desenganche r[aá]pido/i;
 
 /* ---------------- Puro ---------------- */
-export const turnoVacio = (ronda = 0, turno = 0) => ({ ronda, turno, usado: 0, extra: 0, hist: [], accion: false, adicional: false, reaccion: false, interaccion: false, levantado: false });
+export const turnoVacio = (ronda = 0, turno = 0) => ({ ronda, turno, usado: 0, extra: 0, hist: [], accion: false, adicional: false, reaccion: false, interaccion: false, levantado: false, ataques: 0 });
 /** Lo que le queda de movimiento. */
 export function movimientoRestante(t, velocidad) {
   return Math.max(0, (Number(velocidad) || 0) + (Number(t?.extra) || 0) - (Number(t?.usado) || 0));
@@ -124,7 +124,11 @@ export function aplicarCambio(t, cambio, vacio = turnoVacio()) {
   const x = { ...vacio, ...(t ?? {}), hist: [...(t?.hist ?? [])] };
   if (typeof cambio === "function") return cambio(x);
   switch (cambio?.op) {
-    case "alternar": return ACCIONES_DND[cambio.clave] ? { ...x, [cambio.clave]: !x[cambio.clave] } : x;
+    case "alternar": return ACCIONES_DND[cambio.clave] ? { ...x, [cambio.clave]: !x[cambio.clave], ...(cambio.clave === "accion" ? { ataques: 0 } : {}) } : x;
+    case "atacar": {
+      if (!x.accion) return { ...x, accion: true, ataques: Math.max(0, (Number(cambio.total) || 1) - 1) };
+      return { ...x, ataques: Math.max(0, (Number(x.ataques) || 0) - 1) };
+    }
     case "gastar": return ACCIONES_DND[cambio.clave] ? { ...x, [cambio.clave]: true, extra: (Number(x.extra) || 0) + (Number(cambio.extra) || 0) } : x;
     case "mover": { const p = Math.max(0, Number(cambio.pies) || 0); return { ...x, usado: (Number(x.usado) || 0) + p, hist: [...x.hist, p].slice(-10), ...(cambio.levantado ? { levantado: true } : {}) }; }
     case "devolver": { const u = x.hist.pop() ?? 0; return { ...x, usado: Math.max(0, (Number(x.usado) || 0) - u) }; }
@@ -132,6 +136,33 @@ export function aplicarCambio(t, cambio, vacio = turnoVacio()) {
     case "reiniciar": return { ...vacio };
     default: return cambio && typeof cambio === "object" ? { ...x, ...cambio } : x;
   }
+}
+const CUENTA = { dos: 2, two: 2, tres: 3, three: 3, cuatro: 4, four: 4, cinco: 5, five: 5 };
+const llano = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+/** Cuántos ataques da la acción Atacar (Ataque Extra) o Multiataque. Puro. */
+export function ataquesPorAccion(actor) {
+  let n = 1;
+  for (const it of actor?.items ?? []) {
+    if (it?.type !== "feat") continue;
+    const id = String(it.system?.identifier ?? ""), nombre = llano(it.name);
+    if (id === "three-extra-attacks" || /^(tres ataques extra|three extra attacks)$/.test(nombre)) n = Math.max(n, 4);
+    else if (id === "two-extra-attacks" || /^(dos ataques extra|two extra attacks)$/.test(nombre)) n = Math.max(n, 3);
+    else if (id === "extra-attack" || /^(ataque extra|ataque adicional|extra attack)$/.test(nombre)) n = Math.max(n, 2);
+    else if (id === "multiattack" || /^(multiataque|multiattack)$/.test(nombre)) {
+      const m = llano(String(it.system?.description?.value ?? "").replace(/<[^>]+>/g, " ")).match(/\b(dos|two|tres|three|cuatro|four|cinco|five|[2-5])\b[^.]{0,30}?\b(ataques|attacks)\b/);
+      n = Math.max(n, m ? (CUENTA[m[1]] ?? Number(m[1])) : 2);
+    }
+  }
+  return n;
+}
+/** ¿Es un ataque que entra en la acción Atacar? Armas; en PNJ, también sus rasgos de ataque. */
+export function esAtaqueDeAccion(actor, item, act) {
+  return act?.type === "attack" && (item?.type === "weapon" || (actor?.type === "npc" && item?.type === "feat"));
+}
+/** ¿Está ya gastado este tipo de acción para lo que se quiere usar? Con ataques pendientes, atacar sigue libre. */
+export function bloqueadoPorTurno(t, eco, { ataque = false } = {}) {
+  if (!t?.[eco]) return false;
+  return !(ataque && eco === "accion" && Number(t.ataques) > 0);
 }
 /** Actualiza un combatiente sin borrar los registros de turno de los demás. Función pura. */
 export function actualizarMapaTurnos(turnos, cid, cambio, vacio = turnoVacio()) {
@@ -549,7 +580,9 @@ if (globalThis.Hooks) {
     if (!act || act.item?.flags?.[MOD]?.verbe || msg.getFlag?.(MOD, "ataqueOportunidad")) return;
     const k = tipoActivacion(act.activation?.type ?? act.item?.system?.activation?.type);
     const c = combat.combatants.find(x => x.actor === act.actor || x.actorId === act.actor?.id);
-    if (k && c) cambiarTurno(c.id, { op: "gastar", clave: k }).catch(() => null);
+    if (!k || !c) return;
+    const cambio = k === "accion" && esAtaqueDeAccion(act.actor, act.item, act) ? { op: "atacar", total: ataquesPorAccion(act.actor) } : { op: "gastar", clave: k };
+    cambiarTurno(c.id, cambio).catch(() => null);
   });
   // Iniciativa: preguntar al jugador al entrar al combate y aplicarlo al tirar.
   Hooks.on("createCombatant", (combatant, opciones, userId) => {
