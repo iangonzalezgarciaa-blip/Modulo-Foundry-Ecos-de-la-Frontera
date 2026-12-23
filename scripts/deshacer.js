@@ -44,6 +44,8 @@ export function registroDeshacer() {
 const hayAlgo = d => !!(d?.sumar?.length || d?.borrar?.length || d?.cambios?.length);
 export const botonSiHay = d => hayAlgo(d) ? botonDeshacer() : "";
 export const botonDeshacer = () => `<p><button type="button" data-ecos-deshacer><i class="fa-solid fa-rotate-left"></i> Deshacer</button></p>`;
+/** «A mano»: abre la ficha para que el DM ponga el valor que quiera. */
+export const botonAMano = uuid => `<p><button type="button" data-ecos-ficha="${uuid}"><i class="fa-solid fa-hand"></i> A mano</button></p>`;
 /**
  * 3.71 (prueba en el mundo): los PG se deshacen sumando lo que se quitó, no volviendo a un valor fijo: si entre medio
  * otra cosa cambió los PG (un estado que quema, otra técnica), «Deshacer» solo devuelve lo suyo. Puro.
@@ -174,6 +176,10 @@ async function deshacerTodo(msg, d) {
   await msg.update({ content: `${msg.content}<p><i>Deshecho por el DM.</i></p>`, [`flags.${MOD}.deshecho`]: true });
 }
 if (globalThis.Hooks) Hooks.on("renderChatMessageHTML", (msg, html) => {
+  for (const b of html.querySelectorAll?.("[data-ecos-ficha]") ?? []) {
+    if (!game.user.isGM) { b.closest("p")?.remove(); continue; }
+    b.addEventListener("click", ev => { ev.preventDefault(); fromUuid(b.dataset.ecosFicha).then(a => a?.sheet?.render(true)); });
+  }
   const botones = [...(html.querySelectorAll?.("[data-ecos-deshacer]") ?? [])];
   if (!botones.length) return;
   // Una tarjeta puede acabar con dos (p. ej. «A mano» tras un Deshacer): solo se deja el último activo.

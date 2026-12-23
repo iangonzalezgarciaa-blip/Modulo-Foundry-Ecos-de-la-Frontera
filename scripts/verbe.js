@@ -29,7 +29,7 @@ import { compendioJugadoresHTML, compendioDMHTML } from "./verbe-compendio.js";
 import { aplicarNombresMundo, nombresDelMundo } from "./nombres-mundo.js";
 import { tramoReserva, tramoFuerza, tramoVida, queVe } from "./verbe-lectura.js";
 import { cargaDe, bonoCarga, cdInterrupcion, textoCarga } from "./verbe-canalizar.js";
-import { botonDeshacer } from "./deshacer.js";
+import { botonDeshacer, botonAMano, registroDeshacer } from "./deshacer.js";
 import { revertirRama, revertirNaturaleza, fotoNaturaleza } from "./deshacer-compra.js";
 import { clonDe, limitesClones, repartoClones, progresionClon, valorRecursoCompartido, usosCompartidos, creditoEntrenamiento, usarBancoClones, HORAS_DIA_ENTRENO, estadoAccionesCompartidasClon, puedeUsarAccionCompartidaClon, consumirAccionCompartidaClon } from "./verbe-clones.js";
 import { iconoTecnica, iconoDote, esGenerico } from "./verbe-iconos.js";
@@ -4538,6 +4538,8 @@ async function inicioDeTurno(combat) {
   if (!actor) return;
   if (efectoCanal(actor)) await subirCarga(actor);
   if (despierto(actor)) await guardar(actor, { reaccionUsada: false, accionReplicaUsada:false,turnoTecnicas:{combate:game.combat?.id??"combate",acciones:0,adicionales:0,mayores:0} });
+  const registro = registroDeshacer();
+  registro.foto(actor);
   for (const ef of actor.effects.filter(x => { const fl = x.getFlag(MOD, F);
     return fl && !fl.herencia && !fl.dotesAE && duracionFinita(x); })) {
     const r = ef.duration?.remaining;
@@ -4555,6 +4557,11 @@ async function inicioDeTurno(combat) {
     await roll.toMessage({ speaker: ChatMessage.getSpeaker({ actor }), flavor: `${escH(actor.name)} arde: ${roll.total} de fuego` });
   }
   for (const ef of actor.effects) { const rg = ef.getFlag(MOD,F)?.regenera; if (ef.disabled || !rg || sistema.pg(actor).valor <= 0) continue; const roll = await new Roll(rg).evaluate(); await sistema.curar(actor, roll.total); }
+  const cambiosPg = registro.datos();
+  if (cambiosPg.sumar.length) {
+    const pgAhora = sistema.pg(actor).valor;
+    aLaMesa(actor, "Inicio de turno", `<p>${escH(actor.name)} empieza su turno con <b>${pgAhora} PG</b> tras los efectos automáticos.</p>${botonDeshacer()}${botonAMano(actor.uuid)}`, { soloDueno: true, flags: { [MOD]: { deshacer: cambiosPg } } });
+  }
   const regen = efectoV(actor, "despertar") ? herenciaDe(actor)?.despertar?.regen : null;
   if (regen && despierto(actor)) {
     const roll = await new Roll(regen).evaluate();
