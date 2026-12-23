@@ -63,6 +63,9 @@ export function recomendaciones({ clase, nPJ = 0, nAliados = 0, nHostiles = 0, s
   return r;
 }
 
+/** ¿Se pregunta el lugar al crear esta escena? No en las sin cuadrícula (portadas, telones) ni en las que ya traen etiqueta. Puro. */
+export const preguntarEtiqueta = scene => !!scene && Number(scene.grid?.type ?? 1) !== 0 && !scene.flags?.["ecos-frontera"]?.escenario;
+
 /* ---------------- Foundry ---------------- */
 const leer = (k, d) => { try { return game.settings.get(MOD, k); } catch { return d; } };
 const soyDM = () => !!game.user?.isGM && (game.users?.activeGM ? game.users.activeGM.isSelf : true);
@@ -208,10 +211,10 @@ async function deshacerSuceso(msg) {
 if (globalThis.Hooks) {
   Hooks.once("init", () => {
     game.settings.register(MOD, "asistenteCombate", { name: "Asistente al empezar un combate", hint: "Al empezar un combate: escenario, quién es aliado/neutral/hostil (todas las fichas del tablero), balance con aliados, consejos y sucesos del escenario por turno.", scope: "world", config: true, type: Boolean, default: true });
-    game.settings.register(MOD, "etiquetarEscenas", { name: "Etiquetar cada escena nueva", hint: "Al crear una escena, pregunta qué escenario es (bosque, cueva, taberna…).", scope: "world", config: true, type: Boolean, default: true });
+    game.settings.register(MOD, "etiquetarEscenas", { name: "Etiquetar cada escena nueva", hint: "Al crear una escena con cuadrícula, pregunta qué escenario es (bosque, cueva, taberna…). En portadas y telones (sin cuadrícula) se etiqueta a mano desde su configuración.", scope: "world", config: true, type: Boolean, default: true });
   });
   Hooks.on("combatStart", combat => { if (soyDM() && leer("asistenteCombate", true)) asistenteCombate(combat).catch(err => console.error(`${MOD} | asistente`, err)); });
-  Hooks.on("createScene", (scene, _o, userId) => { if (userId === game.user.id && game.user.isGM && leer("etiquetarEscenas", true)) setTimeout(() => etiquetarEscena(scene).catch(() => null), 400); });
+  Hooks.on("createScene", (scene, _o, userId) => { if (userId === game.user.id && game.user.isGM && leer("etiquetarEscenas", true) && preguntarEtiqueta(scene)) setTimeout(() => etiquetarEscena(scene).catch(() => null), 400); });
   // En cada turno: 1d20 contra el umbral; si sale, un suceso.
   Hooks.on("updateCombat", (combat, cambios) => {
     if (!soyDM() || !combat.started || !("turn" in cambios || "round" in cambios)) return;
