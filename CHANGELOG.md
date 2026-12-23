@@ -1,3 +1,6 @@
+## 3.92.135 — 2026-12-23
+
+- Actualización automática de Ecos desde main (b69ac22): feat: hueco de dote en nivel 19, para elegir los mega-dones de ese nivel. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.134 — 2026-12-23
 
 - Actualización automática de Ecos desde main (ebbb038): fix: el menú de acciones deja usar todos los ataques de Ataque Extra y Multiataque. Consulta los commits incluidos para el detalle de los cambios.
