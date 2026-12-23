@@ -1,3 +1,6 @@
+## 3.92.130 — 2026-12-23
+
+- Actualización automática de Ecos desde main (bbbb79d): fix: compañeros de Pacto conservan su arte y su token; panel del Verbe sin errores con vínculo concedido. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.129 — 2026-12-23
 
 - Actualización automática de Ecos desde main (9b5ccc7): fix: auditoría 23-dic, segunda tanda (reacciones, Verbe, deshacer). Consulta los commits incluidos para el detalle de los cambios.
