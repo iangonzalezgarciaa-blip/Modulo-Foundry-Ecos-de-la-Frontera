@@ -1,3 +1,6 @@
+## 3.92.129 — 2026-12-23
+
+- Actualización automática de Ecos desde main (9b5ccc7): fix: auditoría 23-dic, segunda tanda (reacciones, Verbe, deshacer). Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.128 — 2026-12-23
 
 - Actualización automática de Ecos desde main (03d2dd9): fix: auditoría 23-dic de combate, Verbe, descansos y tiendas. Consulta los commits incluidos para el detalle de los cambios.
