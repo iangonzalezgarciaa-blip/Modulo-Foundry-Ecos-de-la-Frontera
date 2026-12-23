@@ -1,3 +1,6 @@
+## 3.92.140 — 2026-12-23
+
+- Actualización automática de Ecos desde main (6de4dba): fix: no preguntar el bando en fichas creadas por el módulo ni en escenas calladas. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.139 — 2026-12-23
 
 - Actualización automática de Ecos desde main (42b5dd8): feat: botones de luces en la barra de Tokens, con ventana por escena, a mano y deshacer. Consulta los commits incluidos para el detalle de los cambios.
