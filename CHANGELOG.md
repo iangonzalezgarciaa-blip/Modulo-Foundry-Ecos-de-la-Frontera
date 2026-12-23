@@ -1,3 +1,6 @@
+## 3.92.132 — 2026-12-23
+
+- Actualización automática de Ecos desde main (a93353e): fix: activeOwner (no existe en Foundry 14) para reacciones y defensas; Deshacer en tácticas, choque y estados confirmados. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.131 — 2026-12-23
 
 - Actualización automática de Ecos desde main (d44e26c): fix: el contenido no vuelve a pisar las fichas de PNJ del DM; Deshacer con varios botones; reliquias con efectos defensivas; limpieza de manejador muerto. Consulta los commits incluidos para el detalle de los cambios.
