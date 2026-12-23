@@ -41,7 +41,7 @@ import { ESTADOS_RUPTURA, DEFENSAS, defensaDe, ponerDefensa, bonoDefensa, defens
 import { DADOS_VERBE, dadoNivel, modoReserva, reservaBase, nivelesSinTirar } from "./verbe-reserva.js";
 import { RAMAS_TALENTO_IDS, normalizarTalentos, talentosDesdeResultados, talentoDesdeD20, ajustarPlanPorTalento, talentoDe, caracteristicaTecnicaCuerpo, NOMBRE_CARACTERISTICA_CUERPO } from "./verbe-talento.js";
 import { animalPorD100, TALENTO_MINIMO_DESPERTAR_PACTO, puedeDespertarPactoAnimal, progresionVinculoAnimal, progresionNinken } from "./pacto-animals-core.js";
-import { datosFichaCompanero, estadoAccionPacto, consumirAccionPacto } from "./pacto-companero.js";
+import { datosFichaCompanero, conservarEdicionesDM, estadoAccionPacto, consumirAccionPacto } from "./pacto-companero.js";
 import { ETAPAS, ETAPA_MAX, etapaDe, datosEtapa, permisoEtapa, DESCUBRIR, MODOS_NATURALEZA, MODOS_SEGUNDA, modoSegunda, modoNaturaleza, siguienteDescubrimiento, requisitoDescubrir, diasRestantes } from "./verbe-etapas.js";
 import { CAMPOS_TECNICA, CAMPOS_DOTE, leerCamposTecnica, leerCamposDote, diferencias, aplicarEdicionTecnica, catalogoConEdiciones } from "./verbe-ediciones.js";
 import { MEJORAS, opcionesCultivo, aplicarCultivoUtilidad } from "./verbe-training.js";
@@ -2084,7 +2084,7 @@ export async function asegurarFichaPactoAnimal(actor,{sceneId=null}={}) {
       pgMaxAnterior:companion?.system?.attributes?.hp?.max??null,
       modulo:MOD
     });
-    conservarArteCompanero(datos,companion);
+    conservarEdicionesDM(conservarArteCompanero(datos,companion),companion);
     const meta=datos.flags[MOD].pactoCompanero;
     if(!companion){
       const [created]=await Actor.createDocuments([datos]);
@@ -2155,7 +2155,7 @@ export async function asegurarFichaNinken(actor,{sceneId=null}={}) {
     const propietarios=propietariosPacto(actor);
     let companion=ninkenDe(actor);
     const datos=datosFichaCompanero({animal,perfil,invocadorUuid:actor.uuid,invocadorNombre:actor.name,folderId:carpeta?.id??companion?.folder?.id??null,propietarios,img:"icons/svg/mystery-man.svg",pgActual:companion?.system?.attributes?.hp?.value??null,pgMaxAnterior:companion?.system?.attributes?.hp?.max??null,modulo:MOD,tipoVinculo:"ninken",vinculoId:"inuzuka"});
-    conservarArteCompanero(datos,companion);
+    conservarEdicionesDM(conservarArteCompanero(datos,companion),companion);
     const meta=datos.flags[MOD].pactoCompanero;
     if(!companion){
       const [created]=await Actor.createDocuments([datos]);

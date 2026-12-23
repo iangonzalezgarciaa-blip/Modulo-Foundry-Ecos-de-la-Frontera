@@ -62,6 +62,30 @@ export function huellaFichaCompanero(animalId, perfil) {
 }
 const escapar = value => String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
+const FIN_BIOGRAFIA = "editar sus estadísticas.</p>";
+const NOMBRE_PROPIO_DEL_MODULO = /^(Ninken Inuzuka|Compañero de Pacto) · /;
+
+/** Al resincronizar la ficha no se pisa lo que el DM puso a mano: un nombre propio, el bando del token y las notas
+ *  escritas debajo de la biografía generada. */
+export function conservarEdicionesDM(datos, companion) {
+  if (!companion || !datos) return datos;
+  const nombre = String(companion.name ?? "");
+  if (nombre && !NOMBRE_PROPIO_DEL_MODULO.test(nombre)) {
+    datos.name = nombre;
+    if (datos.prototypeToken) datos.prototypeToken.name = companion.prototypeToken?.name || nombre;
+  }
+  const bando = companion.prototypeToken?.disposition;
+  if (datos.prototypeToken && Number.isFinite(bando)) datos.prototypeToken.disposition = bando;
+  const bio = datos.system?.details?.biography;
+  for (const campo of ["value", "public"]) {
+    const antes = String(companion.system?.details?.biography?.[campo] ?? "");
+    const corte = antes.indexOf(FIN_BIOGRAFIA);
+    const notas = corte < 0 ? "" : antes.slice(corte + FIN_BIOGRAFIA.length).trim();
+    if (bio && notas) bio[campo] = `${bio[campo]}\n${notas}`;
+  }
+  return datos;
+}
+
 export function datosFichaCompanero({
   animal, perfil, invocadorUuid, invocadorNombre, folderId=null,
   propietarios=[], img="icons/svg/mystery-man.svg", modulo="ecos-frontera",
