@@ -1,3 +1,6 @@
+## 3.92.128 — 2026-12-23
+
+- Actualización automática de Ecos desde main (03d2dd9): fix: auditoría 23-dic de combate, Verbe, descansos y tiendas. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.127 — 2026-12-22
 
 - Actualización automática de Ecos desde main (4f06a40): feat(mega-dones): ampliar reserva y reforzar oficios. Consulta los commits incluidos para el detalle de los cambios.
