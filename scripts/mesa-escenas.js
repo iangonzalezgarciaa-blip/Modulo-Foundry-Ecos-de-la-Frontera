@@ -1,0 +1,76 @@
+/**
+ * Botones de mesa dentro de los diarios (y por tanto en cualquier pantalla del DM que los muestre):
+ *  @EcosEscena[idEscena]{Nombre}       → Ver (solo el DM) · Mostrar a los jugadores · Volver a la anterior.
+ *  @EcosEncuentro[clave]{Nombre}       → Revelar · Saltar · Deshacer, sobre las fichas marcadas con esa clave.
+ * A mano: activar la escena o ocultar las fichas con los controles de Foundry.
+ */
+const MOD = "ecos-frontera";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+/** Cambios de fichas para un encuentro. `accion`: "revelar", "saltar" o "deshacer". Puro. */
+export function cambiosEncuentro(fichas = [], clave, accion) {
+  const out = [];
+  for (const t of fichas) {
+    const f = t.flags?.[MOD] ?? {};
+    if (f.encuentro !== clave) continue;
+    if (accion === "deshacer") {
+      if (typeof f.ocultoAntes === "boolean") out.push({ _id: t.id, hidden: f.ocultoAntes, [`flags.${MOD}.ocultoAntes`]: null });
+      continue;
+    }
+    const hidden = accion === "saltar";
+    if (!!t.hidden === hidden) continue;
+    out.push({ _id: t.id, hidden, [`flags.${MOD}.ocultoAntes`]: !!t.hidden });
+  }
+  return out;
+}
+
+const boton = (accion, clave, icono, texto) => `<button type="button" class="ecos-mesa-btn" data-ecos-mesa="${accion}" data-clave="${esc(clave)}"><i class="fa-solid ${icono}"></i> ${texto}</button>`;
+
+/** HTML de la fila de botones. Puro. */
+export function filaMesa(tipo, clave, nombre) {
+  const botones = tipo === "Escena"
+    ? [["ver", "fa-eye", "Ver"], ["mostrar", "fa-users-viewfinder", "Mostrar"], ["volver", "fa-rotate-left", "Volver"]]
+    : [["revelar", "fa-eye", "Revelar"], ["saltar", "fa-forward", "Saltar"], ["deshacer", "fa-rotate-left", "Deshacer"]];
+  return `<b>${esc(nombre)}</b> ${botones.map(([a, i, t]) => boton(a, clave, i, t)).join(" ")}`;
+}
+
+async function pulsar(accion, clave) {
+  if (!game.user.isGM) return;
+  const susurrar = texto => ChatMessage.create({ whisper: [game.user.id], content: `<p>${texto}</p>` });
+  if (accion === "ver") return game.scenes.get(clave)?.view();
+  if (accion === "mostrar") {
+    const s = game.scenes.get(clave); if (!s) return ui.notifications.warn("Esa escena ya no existe.");
+    const antes = game.scenes.active?.id;
+    if (antes && antes !== s.id) await game.user.setFlag(MOD, "escenaAnterior", antes);
+    await s.activate();
+    return susurrar(`Los jugadores ven <b>${esc(s.name)}</b>.`);
+  }
+  if (accion === "volver") {
+    const s = game.scenes.get(game.user.getFlag(MOD, "escenaAnterior"));
+    if (!s) return ui.notifications.warn("No hay escena anterior guardada.");
+    await s.activate();
+    return susurrar(`De vuelta a <b>${esc(s.name)}</b>.`);
+  }
+  let n = 0;
+  for (const scene of game.scenes) {
+    const cambios = cambiosEncuentro(Array.from(scene.tokens), clave, accion);
+    if (cambios.length) { await scene.updateEmbeddedDocuments("Token", cambios); n += cambios.length; }
+  }
+  const hecho = { revelar: "revelado", saltar: "saltado (fichas ocultas)", deshacer: "deshecho" }[accion];
+  return susurrar(n ? `Encuentro <b>${esc(clave)}</b> ${hecho}: ${n} ficha${n === 1 ? "" : "s"}.` : `Encuentro <b>${esc(clave)}</b>: no había fichas que cambiar.`);
+}
+
+if (globalThis.Hooks) {
+  Hooks.once("init", () => {
+    CONFIG.TextEditor.enrichers.push({ id: "ecosMesa", pattern: /@Ecos(Escena|Encuentro)\[([\w-]{1,32})\]\{([^}]{1,80})\}/g, enricher: async m => {
+      const el = document.createElement("span"); el.className = "ecos-mesa";
+      if (game.user?.isGM) el.innerHTML = filaMesa(m[1], m[2], m[3]); else el.textContent = m[3];
+      return el;
+    } });
+    document.addEventListener("click", ev => {
+      const b = ev.target.closest?.(".ecos-mesa-btn"); if (!b) return;
+      ev.preventDefault(); ev.stopPropagation();
+      pulsar(b.dataset.ecosMesa, b.dataset.clave).catch(err => console.error(`${MOD} | mesa`, err));
+    }, true);
+  });
+}

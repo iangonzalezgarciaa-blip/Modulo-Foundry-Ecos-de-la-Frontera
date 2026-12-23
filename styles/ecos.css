@@ -1561,3 +1561,7 @@ a.ecos-estado-link:hover { color: #b8862b; text-decoration-style: solid; }
 .ecos-unidades-combate .ecos-uc-unidad[hidden] { display:none !important; }
 .ecos-unidades-combate .ecos-uc-sin-resultados { padding:9px; border:1px dashed rgba(180,155,98,.35); border-radius:5px; color:var(--color-text-secondary,#aaa); }
 @media (max-width:720px) { .ecos-unidades-combate .ecos-uc-filtro { align-items:stretch; flex-direction:column; } .ecos-unidades-combate .ecos-uc-acciones { justify-content:flex-start; } }
+
+/* Botones de mesa en diarios */
+.ecos-mesa { display: inline-flex; flex-wrap: wrap; gap: .3em; align-items: center; }
+.ecos-mesa .ecos-mesa-btn { width: auto; flex: 0 0 auto; line-height: 1.6; padding: 0 .6em; }
