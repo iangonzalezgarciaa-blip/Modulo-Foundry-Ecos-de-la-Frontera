@@ -65,6 +65,7 @@ import { precioVolver335, TEXTO_ACECHADO } from "./muerte-335.js";
 import { explicarEstado, explicarEfecto } from "./estados-explicados.js";
 import { TIENDAS } from "./catalogo.js";
 import { CALENDARIO, eventosDelDia, faseLunar, diaCampana, sumarDias, mesPrimerAno } from "./calendario.js";
+import "./propietario-activo.js";
 import "./verbe.js";
 import "./mesa.js";
 import "./azar.js";

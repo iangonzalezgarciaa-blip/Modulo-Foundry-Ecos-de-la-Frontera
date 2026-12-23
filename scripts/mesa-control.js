@@ -7,6 +7,7 @@
  * Cada cosa tiene su ajuste de mundo para apagarla.
  */
 import { sistema } from "./sistema/index.js";
+import { botonDeshacer } from "./deshacer.js";
 const CREANDO = new Set(); // 3.78: estados que se están creando ahora (actor:estado), para no crearlos dos veces.
 const FIJOS = new Set(); // 3.79: efectos de id fijo (dnd5eprone000000…) que se están creando ahora (actor:id).
 const MOD = "ecos-frontera";
@@ -146,7 +147,7 @@ async function resolverGrupo(g) {
       content: `<div class="ecos-card"><h3>✦ ${esc(g.nombre)}</h3>${textoPregunta(g)}<p>${esc(o.actor.name)}: el DM decide si se aplica.</p></div>` }).catch(() => null);
   }
   const si = await preguntar(g.atacante, info);
-  const aplicados = [], negados = [];
+  const aplicados = [], negados = [], creados = [];
   for (const [i, o] of g.objetivos.entries()) {
     if (si?.[i]) {
       // 3.71 (prueba en el mundo): si ya lo tiene (el mismo efecto o el mismo estado), no se vuelve a crear: Foundry fallaba con «_id already exists».
@@ -155,12 +156,15 @@ async function resolverGrupo(g) {
       const claves = [o.data?._id, ...st].filter(Boolean).map(x => `${o.actor.uuid}:${x}`);
       if ((o.data?._id && o.actor.effects.has(o.data._id)) || (st.length && st.every(x => o.actor.statuses?.has?.(x))) || claves.some(k => CREANDO.has(k))) { aplicados.push(`${o.actor.name} (ya lo tenía)`); continue; }
       claves.forEach(k => CREANDO.add(k));
-      try { await o.actor.createEmbeddedDocuments("ActiveEffect", [o.data], { ecosAprobado: true, ...(o.data?._id ? { keepId: true } : {}) }); aplicados.push(o.actor.name); }
+      try { const hechos = await o.actor.createEmbeddedDocuments("ActiveEffect", [o.data], { ecosAprobado: true, ...(o.data?._id ? { keepId: true } : {}) }); aplicados.push(o.actor.name); creados.push(...(hechos ?? []).map(e => e.uuid)); }
       catch (err) { if (/already exists/i.test(err?.message ?? "")) aplicados.push(`${o.actor.name} (ya lo tenía)`); else throw err; }
       finally { setTimeout(() => claves.forEach(k => CREANDO.delete(k)), 1500); }
     }
     else negados.push(o.actor.name);
   }
+  // Auditoría 23-dic: lo confirmado se crea aquí, fuera de la tarjeta que lo pidió; esta nota trae su propio «Deshacer».
+  if (creados.length) ChatMessage.create({ whisper: game.users.filter(u => u.isGM).map(u => u.id), flags: { [MOD]: { deshacer: { cambios: [], sumar: [], borrar: creados } } },
+    content: `<div class="ecos-card"><p>${esc(g.nombre)} aplicado a ${aplicados.map(esc).join(", ")}.</p>${botonDeshacer()}</div>` }).catch(() => null);
   if (negados.length && !si) ChatMessage.create({ whisper: game.users.filter(u => u.isGM).map(u => u.id), content: `<div class="ecos-card"><p>${esc(g.nombre)} no se aplicó a ${negados.map(esc).join(", ")}: nadie respondió. Si correspondía, ponlo a mano.</p></div>` }).catch(() => null);
   return { aplicados, negados };
 }

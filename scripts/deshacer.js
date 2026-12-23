@@ -20,6 +20,29 @@ export function updateDeshacer(antes) {
   }
   return u;
 }
+/**
+ * Auditoría 23-dic: registro para automatizaciones que tocan a varios (daño, estados): foto antes, diferencia después.
+ * `foto(actor)` antes de cambiarlo; `datos()` devuelve el Deshacer (PG devueltos y efectos nuevos borrados).
+ */
+export function registroDeshacer() {
+  const fotos = new Map(), extra = [];
+  const pg = a => ({ v: Number(a?.system?.attributes?.hp?.value) || 0, t: Number(a?.system?.attributes?.hp?.temp) || 0 });
+  return {
+    foto(a) { if (a?.uuid && !fotos.has(a.uuid)) fotos.set(a.uuid, { a, pg: pg(a), efs: new Set([...(a.effects ?? [])].map(e => e.id)) }); },
+    borrar(uuid) { if (uuid) extra.push(uuid); },
+    datos() {
+      const sumar = [], borrar = [...extra];
+      for (const { a, pg: antes, efs } of fotos.values()) {
+        const ahora = pg(a);
+        if (ahora.v !== antes.v || ahora.t !== antes.t) sumar.push({ uuid: a.uuid, sumar: { "system.attributes.hp.value": antes.v - ahora.v, "system.attributes.hp.temp": antes.t - ahora.t } });
+        for (const e of a.effects ?? []) if (!efs.has(e.id)) borrar.push(e.uuid);
+      }
+      return { cambios: [], sumar, borrar };
+    }
+  };
+}
+const hayAlgo = d => !!(d?.sumar?.length || d?.borrar?.length || d?.cambios?.length);
+export const botonSiHay = d => hayAlgo(d) ? botonDeshacer() : "";
 export const botonDeshacer = () => `<p><button type="button" data-ecos-deshacer><i class="fa-solid fa-rotate-left"></i> Deshacer</button></p>`;
 /**
  * 3.71 (prueba en el mundo): los PG se deshacen sumando lo que se quitó, no volviendo a un valor fijo: si entre medio

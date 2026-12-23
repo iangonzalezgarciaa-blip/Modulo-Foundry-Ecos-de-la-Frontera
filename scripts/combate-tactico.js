@@ -20,6 +20,7 @@
  * 10. Evaluar automático: al Evaluar a un blanco marcado, el jugador recibe lo que ganó.
  */
 import { objetivosMensaje, infoTirada } from "./compat.js";
+import { registroDeshacer, botonSiHay } from "./deshacer.js";
 import { sistema } from "./sistema/index.js";
 const MOD = "ecos-frontera";
 const lista = x => Array.from(x?.contents ?? x ?? []);
@@ -288,16 +289,18 @@ async function revisarMoral(actor) {
   if (!motivo) { if (!estado[bando]) await combate.setFlag(MOD, "moral", { ...estado, [bando]: e }); return; }
   e.usados = [...e.usados, motivo];
   await combate.setFlag(MOD, "moral", { ...estado, [bando]: e });
-  const filas = [];
+  const filas = [], reg = registroDeshacer();
   for (const c of miembros.filter(c => !caido(c.actor))) {
     const a = c.actor, ci = a.system?.traits?.ci?.value;
+    reg.foto(a);
     if (sinMoral({ tipo: a.system?.details?.type?.value, inmuneMiedo: ci?.has?.("frightened") })) { filas.push(`${esc(c.name)}: no huye (no siente miedo).`); continue; }
     const r = await new Roll("1d20 + @s", { s: salvacion(a, "wis") }).evaluate();
     const falla = r.total < 10;
     if (falla) await a.toggleStatusEffect?.(DESMORALIZADO, { active: true });
     filas.push(`${esc(c.name)}: ${r.total} — ${falla ? "<b>Desmoralizado</b>" : "aguanta"}.`);
   }
-  ChatMessage.create({ whisper: dmIds(), content: `<section class="ecos-moral"><h3>Moral · ${esc(NOMBRE_BANDO_BASE[bando] ?? bando)}</h3><p>${motivo === "lider" ? "Su líder cayó." : "Cayó la mitad de los que empezaron."} Cada uno salva SAB CD 10.</p><ul>${filas.map(f => `<li>${f}</li>`).join("")}</ul><p>Desmoralizado: en su turno usa Correr para alejarse de sus enemigos por la ruta más segura. Si no puede alejarse, se rinde: suelta lo que tiene en las manos y no ataca. Dura hasta el final del combate, o hasta que un aliado use una acción para Arengarlo.</p></section>` });
+  const dMoral = reg.datos();
+  ChatMessage.create({ whisper: dmIds(), flags: { [MOD]: { deshacer: dMoral } }, content: `${botonSiHay(dMoral)}<section class="ecos-moral"><h3>Moral · ${esc(NOMBRE_BANDO_BASE[bando] ?? bando)}</h3><p>${motivo === "lider" ? "Su líder cayó." : "Cayó la mitad de los que empezaron."} Cada uno salva SAB CD 10.</p><ul>${filas.map(f => `<li>${f}</li>`).join("")}</ul><p>Desmoralizado: en su turno usa Correr para alejarse de sus enemigos por la ruta más segura. Si no puede alejarse, se rinde: suelta lo que tiene en las manos y no ataca. Dura hasta el final del combate, o hasta que un aliado use una acción para Arengarlo.</p></section>` });
 }
 
 /* 7: técnicas combinadas. Se anota la última técnica del Verbe que dañó a cada blanco. */
@@ -316,10 +319,12 @@ async function alAplicarDano(actor, cantidad, opciones) {
   if (!combo) return;
   const [nombre, tipo, estados] = DATOS_COMBO[combo];
   const r = await new Roll(`2d6[${tipo}]`).evaluate();
+  const reg = registroDeshacer(); reg.foto(actor);
   await sistema.danar(actor, r.total, tipo);
   for (const s of estados) await actor.toggleStatusEffect?.(s, { active: true });
   await actor.unsetFlag(MOD, "ultimaTecnica");
-  ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: autor }), rolls: [r], content: `<section class="ecos-combinada"><h3>Técnica combinada · ${nombre}</h3><p>${esc(autor.name)} remata la técnica de su aliado sobre <b>${esc(actor.name)}</b>: ${r.total} de daño (${esc(CONFIG.DND5E?.damageTypes?.[tipo]?.label ?? tipo)}) y queda ${estados.map(s => esc(CONFIG.statusEffects?.find?.(x => x.id === s)?.name ?? s)).join(" y ")}.</p></section>` });
+  const dCombo = reg.datos();
+  ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: autor }), rolls: [r], flags: { [MOD]: { deshacer: dCombo } }, content: `${botonSiHay(dCombo)}<section class="ecos-combinada"><h3>Técnica combinada · ${nombre}</h3><p>${esc(autor.name)} remata la técnica de su aliado sobre <b>${esc(actor.name)}</b>: ${r.total} de daño (${esc(CONFIG.DND5E?.damageTypes?.[tipo]?.label ?? tipo)}) y queda ${estados.map(s => esc(CONFIG.statusEffects?.find?.(x => x.id === s)?.name ?? s)).join(" y ")}.</p></section>` });
 }
 
 /* 9: terreno vivo. «Aprovechar el terreno» con éxito (CD 12) revela las regiones cercanas y deja usarlas. */
@@ -344,15 +349,17 @@ async function usarTerreno(uuidRegion, actor) {
   if (!region || !e) return;
   const cd = sistema.cdCaracteristica(actor, "int");
   const dentro = lista(region.tokens).map(t => t.actor).filter(Boolean);
-  const filas = [];
+  const filas = [], reg = registroDeshacer();
   for (const a of dentro) {
+    reg.foto(a);
     let falla = true;
     if (e.salv) { const r = await new Roll("1d20 + @s", { s: salvacion(a, e.salv) }).evaluate(); falla = r.total < cd; filas.push(`${esc(a.name)}: ${r.total} — ${falla ? "falla" : "supera"}`); }
     if (!falla) continue;
     if (e.dano) { const d = await new Roll(`${e.dano[0]}d${e.dano[1]}`).evaluate(); await sistema.danar(a, d.total, e.dano[2]); filas.push(`${esc(a.name)} recibe ${d.total}`); }
     for (const s of e.estados ?? []) await a.toggleStatusEffect?.(s, { active: true });
   }
-  ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<section class="ecos-terreno"><h3>${esc(actor.name)} usa ${esc(e.etiqueta)}</h3><p>${esc(e.texto)} CD ${cd}.</p><ul>${filas.map(f => `<li>${f}</li>`).join("") || "<li>No había nadie dentro.</li>"}</ul></section>` });
+  const dTerreno = reg.datos();
+  ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), flags: { [MOD]: { deshacer: dTerreno } }, content: `${botonSiHay(dTerreno)}<section class="ecos-terreno"><h3>${esc(actor.name)} usa ${esc(e.etiqueta)}</h3><p>${esc(e.texto)} CD ${cd}.</p><ul>${filas.map(f => `<li>${f}</li>`).join("") || "<li>No había nadie dentro.</li>"}</ul></section>` });
 }
 
 /** «14 · Combate táctico», la regla escrita para todos. */

@@ -36,3 +36,12 @@ test('auditoría 23-dic: Leer el golpe / Cambio de lugar deshacen solo lo de su 
   assert.deepEqual(parte.borrar, ['Actor.a.ActiveEffect.x'], 'Actor.ab no es Actor.a');
   assert.deepEqual(resto.borrar, ['Actor.b.ActiveEffect.y', 'Actor.ab.ActiveEffect.z']);
 });
+
+test('auditoría 23-dic: activeOwner (no existe en Foundry 14) = jugador conectado con permiso de dueño', async () => {
+  const { propietarioActivoDe, instalarPropietarioActivo } = await import('../scripts/propietario-activo.js');
+  const dueño = { id: 'p1', active: true, isGM: false }, otro = { id: 'p2', active: true, isGM: false }, dm = { id: 'g', active: true, isGM: true };
+  const actor = { testUserPermission: u => u.id === 'p1' };
+  assert.equal(propietarioActivoDe(actor, [dm, otro, dueño]), dueño);
+  assert.equal(propietarioActivoDe(actor, [dm, { ...dueño, active: false }]), null, 'sin jugador conectado decide el DM');
+  class A {} ; assert.equal(instalarPropietarioActivo(A), true); assert.equal(instalarPropietarioActivo(A), false, 'no pisa uno existente');
+});

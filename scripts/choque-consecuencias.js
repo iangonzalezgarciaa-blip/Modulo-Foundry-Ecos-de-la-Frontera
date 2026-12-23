@@ -11,6 +11,7 @@
  */
 import { sistema } from "./sistema/index.js";
 
+import { botonDeshacer } from "./deshacer.js";
 const MOD = "ecos-frontera";
 export const MANO_ROTA = "ecosManoRota";
 export const IMPETU = "ecosImpetu";
@@ -84,9 +85,16 @@ export async function consecuenciasDelChoque(A, B, gana, ciclo = 0) {
 async function aplicar(actorA, actorB, c, nombres) {
   const filas = textoConsecuencias(c, nombres);
   const centro = tokenDe(actorB) ?? tokenDe(actorA);
+  // Auditoría 23-dic (regla del módulo: lo automático se deshace): foto de PG y efectos antes de tocar a nadie.
+  const pgDe = a => ({ v: Number(a?.system?.attributes?.hp?.value) || 0, t: Number(a?.system?.attributes?.hp?.temp) || 0 });
+  const fotos = new Map();
+  const foto = a => { if (a?.uuid && !fotos.has(a.uuid)) fotos.set(a.uuid, { a, pg: pgDe(a), efs: new Set((a.effects ?? []).map(e => e.id)) }); };
+  const borrar = [];
+  foto(actorA); foto(actorB);
   if (c.explosion && centro && canvas?.scene) {
     const px = canvas.grid.size / (canvas.scene.grid.distance || 5) * c.explosion.radioPies * (canvas.scene.grid.units === "m" ? 0.3 : 1);
     const dentro = canvas.tokens.placeables.filter(t => t.actor && Math.hypot(t.center.x - centro.center.x, t.center.y - centro.center.y) <= px + 1);
+    dentro.forEach(t => foto(t.actor));
     const tirada = await new Roll(c.explosion.dados).evaluate();
     const res = [];
     for (const t of dentro) {
@@ -97,8 +105,9 @@ async function aplicar(actorA, actorB, c, nombres) {
     }
     filas.push(`Daño de la explosión ${tirada.total}. ${res.join(" · ") || "No había nadie más cerca."}`);
     try {
-      await canvas.scene.createEmbeddedDocuments("Region", [{ name: c.terreno.nombre, color: "#b5651d",
+      const [region] = await canvas.scene.createEmbeddedDocuments("Region", [{ name: c.terreno.nombre, color: "#b5651d",
         shapes: [{ type: "circle", x: centro.center.x, y: centro.center.y, radius: px }], flags: { [MOD]: { choque: true } } }]);
+      if (region?.uuid) borrar.push(region.uuid);
     } catch (err) { filas.push("(No pude dibujar la región: márcala a mano con ese nombre para usarla.)"); console.warn(`${MOD} | región del choque`, err); }
   }
   if (c.contragolpe) {
@@ -116,8 +125,15 @@ async function aplicar(actorA, actorB, c, nombres) {
     await de(c.ganador.quien)?.toggleStatusEffect?.(c.ganador.estado, { active: true }).catch(() => null);
     await de(c.perdedor.quien)?.toggleStatusEffect?.(c.perdedor.estado, { active: true }).catch(() => null);
   }
-  await ChatMessage.create({ speaker: { alias: "Choque de técnicas" }, flags: { [MOD]: { choqueConsecuencias: true } },
-    content: `<section class="ecos-choque-consecuencias"><h3>Lo que deja el choque</h3>${filas.map(f => `<p>${f}</p>`).join("")}</section>` });
+  const sumar = [];
+  for (const { a, pg, efs } of fotos.values()) {
+    const ahora = pgDe(a);
+    if (ahora.v !== pg.v || ahora.t !== pg.t) sumar.push({ uuid: a.uuid, sumar: { "system.attributes.hp.value": pg.v - ahora.v, "system.attributes.hp.temp": pg.t - ahora.t } });
+    for (const e of a.effects ?? []) if (!efs.has(e.id)) borrar.push(e.uuid);
+  }
+  const deshacer = { cambios: [], sumar, borrar };
+  await ChatMessage.create({ speaker: { alias: "Choque de técnicas" }, flags: { [MOD]: { choqueConsecuencias: true, deshacer } },
+    content: `<section class="ecos-choque-consecuencias"><h3>Lo que deja el choque</h3>${filas.map(f => `<p>${f}</p>`).join("")}${(sumar.length || borrar.length) ? botonDeshacer() : ""}</section>` });
 }
 
 if (globalThis.Hooks) {
