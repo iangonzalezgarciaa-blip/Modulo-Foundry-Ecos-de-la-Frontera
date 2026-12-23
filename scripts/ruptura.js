@@ -1,3 +1,4 @@
+import { mismosCambios } from "./compat.js";
 /**
  * 3.80.2 · La ruptura (pedido del autor). En la campaña, las criaturas de VD ½ o más tienen una defensa altísima de un tipo:
  *  - Coraza: CA muy alta. La baja la Brecha (−2 CA cada una, hasta 3).
@@ -203,7 +204,7 @@ async function sincronizarDefensasInterno(actor) {
     if (quebrado) datos.changes = [];
     if (!ef) { nuevos.push(datos); continue; }
     const igual = ef.name === datos.name && ef.img === datos.img && !!ef.disabled === datos.disabled
-      && JSON.stringify(ef.changes) === JSON.stringify(datos.changes)
+      && mismosCambios(ef.changes, datos.changes)
       && actual?.interruptorInicializado === true;
     if (!igual) {
       await ef.update({ name: datos.name, img: datos.img, changes: datos.changes, disabled: datos.disabled, description: datos.description, flags: datos.flags });

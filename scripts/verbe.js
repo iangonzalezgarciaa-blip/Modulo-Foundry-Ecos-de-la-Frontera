@@ -22,7 +22,7 @@ import { VERSION_SHINOBI, accesoShinobi, dividirReserva, depositoReserva } from 
 import { asegurarHerenciaSenju, tecnicaSanguineaVisible } from "./linajes-shinobi.js";
 import { FORMULARIO_UNIVERSAL, validarUniversal } from "./verbe-authoring.js";
 import { plantillaEnEscena } from "./verbe-plantillas.js";
-import { objetivosMensaje, filtrarObjetivosMensaje, consumoMensaje, duracionFinita, quitar, marcarInicio } from "./compat.js";
+import { objetivosMensaje, filtrarObjetivosMensaje, consumoMensaje, duracionFinita, quitar, marcarInicio, mismosCambios } from "./compat.js";
 import { cifrasActividad, pasosUso, chipsCifras, tipoUso, actividadDe, TIPOS_USO } from "./verbe-cifras.js";
 import { problemasTecnica } from "./verbe-validate.js";
 import { compendioJugadoresHTML, compendioDMHTML } from "./verbe-compendio.js";
@@ -2681,7 +2681,7 @@ export async function asegurarAEDotes(actor) {
   }
   const ef = actor.effects.find(x => x.getFlag(MOD, F)?.dotesAE);
   if (!changes.length) { if (ef) await ef.delete(); return; }
-  if (ef) { if (JSON.stringify(ef.changes) !== JSON.stringify(changes)) await ef.update({ changes }); return; }
+  if (ef) { if (!mismosCambios(ef.changes, changes)) await ef.update({ changes }); return; }
   await actor.createEmbeddedDocuments("ActiveEffect", [{ name: "Beneficios del Verbe", img: "systems/dnd5e/icons/svg/items/feature.svg", changes,
     transfer: false, flags: { [MOD]: { [F]: { dotesAE: true } } } }]);
 }

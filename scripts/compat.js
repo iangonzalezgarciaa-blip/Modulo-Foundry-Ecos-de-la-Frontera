@@ -160,3 +160,8 @@ export function segundosDuracion(d, porDefecto = 60) {
   if (Number(d?.rounds) > 0) return Number(d.rounds) * 6;
   return porDefecto;
 }
+
+const TIPOS_CAMBIO = ["custom", "multiply", "add", "downgrade", "upgrade", "override"];
+const claveCambio = c => `${c?.key}|${c?.type ?? TIPOS_CAMBIO[Number(c?.mode)] ?? "add"}|${String(c?.value ?? "")}`;
+/** ¿Dos listas de cambios de efecto dicen lo mismo? Foundry 14 devuelve `type` donde antes había `mode`. Puro. */
+export const mismosCambios = (a, b) => (a?.length ?? 0) === (b?.length ?? 0) && (a ?? []).every((c, i) => claveCambio(c) === claveCambio(b[i]));
