@@ -1,3 +1,6 @@
+## 3.92.143 — 2026-12-24
+
+- Actualización automática de Ecos desde main (525d61c): feat: Forma salvaje ofrece solo las formas elegidas de cada druida, las pide al subir de nivel y los jugadores pueden cambiar su token. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.142 — 2026-12-23
 
 - Actualización automática de Ecos desde main (5c12ab3): fix: aclarar cuando las fichas de un encuentro ya estaban ocultas o visibles. Consulta los commits incluidos para el detalle de los cambios.
