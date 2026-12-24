@@ -55,12 +55,8 @@ const sinTildes = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").
 export const slug = s => sinTildes(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 /** Cada hito abre una elección universal. Las categorías pasan a ser filtros, no bloqueos. */
-export const HUECOS_DOTE = Object.freeze([
-  { nivel: 1, cat: "all" }, { nivel: 2, cat: "all" }, { nivel: 3, cat: "all" }, { nivel: 5, cat: "all" }, { nivel: 6, cat: "all" },
-  { nivel: 7, cat: "all" }, { nivel: 9, cat: "all" }, { nivel: 10, cat: "all" }, { nivel: 11, cat: "all" },
-  { nivel: 13, cat: "all" }, { nivel: 14, cat: "all" }, { nivel: 15, cat: "all" }, { nivel: 17, cat: "all" },
-  { nivel: 18, cat: "all" }, { nivel: 19, cat: "all" }, { nivel: 20, cat: "all" }
-]);
+/** Huecos de mega-don (regla del 24-dic-2026): 1, 2 y 3; luego 5 y cada tres niveles (8, 11, 14, 17 y 20). */
+export const HUECOS_DOTE = Object.freeze([1, 2, 3, 5, 8, 11, 14, 17, 20].map(nivel => ({ nivel, cat: "all" })));
 export const NOMBRE_CAT = { all: "Mega-don", oficio: "Oficios", fuera: "Fuera de combate", combate: "Dentro de combate", class: "De clase/combate", ancestry: "De especie/linaje", skill: "De habilidad", general: "General", herencia: "Linaje" };
 /** Compatibilidad histórica: las dotes antiguas mantienen sus categorías; los huecos nuevos cargan un catálogo exclusivo de mega-dones. */
 export const CATS_HUECO = { all: ["class", "ancestry", "skill", "general"], class: ["class"], ancestry: ["ancestry"], skill: ["skill"], general: ["general"] };
@@ -109,8 +105,14 @@ function inventarioRequisitos(items) {
 }
 
 /** Los huecos de una hoja de nivel `nivel`; `abierto` si ya llegó a ese nivel. Puro. */
-export function huecosDe({ nivel = 1, herencia = false } = {}) {
+export function huecosDe({ nivel = 1, herencia = false, llenos = null } = {}) {
   const l = HUECOS_DOTE.map(h => ({ clave: String(h.nivel), nivel: h.nivel, cat: h.cat, abierto: nivel >= h.nivel }));
+  // Mega-dones elegidos en huecos que la regla actual ya no tiene: se conservan como huecos antiguos.
+  for (const clave of llenos?.keys?.() ?? []) {
+    const n = Number(clave);
+    if (Number.isInteger(n) && n >= 1 && n <= 20 && !l.some(h => h.clave === String(n))) l.push({ clave: String(n), nivel: n, cat: "all", abierto: true, antiguo: true });
+  }
+  l.sort((a, b) => a.nivel - b.nivel);
   if (herencia) l.unshift({ clave: "herencia", nivel: 1, cat: "herencia", abierto: true });
   return l;
 }
@@ -1019,15 +1021,15 @@ export async function abrirPestana(actor) {
 /* -------- La pestaña -------- */
 function htmlPestana(actor) {
   const nivel = Number(actor.system?.details?.level) || 1, gm = game.user.isGM, duenio = actor.isOwner;
-  const huecos = huecosDe({ nivel, herencia: tieneHuecoHerencia(actor) }), llenos = itemsPorHueco(actor);
+  const llenos = itemsPorHueco(actor), huecos = huecosDe({ nivel, herencia: tieneHuecoHerencia(actor), llenos });
   const pend = huecos.filter(h => h.abierto && !llenos.has(h.clave)).length;
   const carta = h => {
     const it = llenos.get(h.clave), vacio = !it && h.abierto && duenio;
     const estado = it ? "lleno" : h.abierto ? "vacio pendiente" : "cerrado";
     return `<div class="ecos-hueco ${estado} cat-${h.cat}" data-clave="${h.clave}" ${vacio ? 'data-ecos-dotes="elegir" role="button" tabindex="0"' : ""}
-      data-tooltip="${esc(it ? "Tu dote de este hueco" : h.abierto ? "Toca para elegir" : `Se abre al nivel ${h.nivel}`)}">
+      data-tooltip="${esc(it ? (h.antiguo ? "Elegido con la regla anterior: se conserva. Si lo quitas, este hueco desaparece." : "Tu dote de este hueco") : h.abierto ? "Toca para elegir" : `Se abre al nivel ${h.nivel}`)}">
       <span class="ecos-hueco-nv">${h.nivel}</span>
-      <span class="ecos-hueco-txt"><small>${NOMBRE_CAT[h.cat]}</small><b>${it ? esc(it.name) : h.abierto ? (duenio ? "Elegir…" : "Vacío") : `Nivel ${h.nivel}`}</b></span>
+      <span class="ecos-hueco-txt"><small>${NOMBRE_CAT[h.cat]}${h.antiguo ? " · hueco anterior" : ""}</small><b>${it ? esc(it.name) : h.abierto ? (duenio ? "Elegir…" : "Vacío") : `Nivel ${h.nivel}`}</b></span>
       ${it ? `<img src="${esc(it.img)}" alt=""><a data-ecos-dotes="ver" data-id="${it.id}" data-tooltip="Leer la dote"><i class="fa-solid fa-eye"></i></a>${duenio ? `<a data-ecos-dotes="quitar" data-id="${it.id}" data-tooltip="Quitar (deja el hueco libre)"><i class="fa-solid fa-xmark"></i></a>` : ""}` : ""}</div>`;
   };
   const sueltas = lista(actor.items).filter(i => (i.flags?.[MOD]?.dotePF2e || i.flags?.[MOD]?.doteOriginal || i.flags?.[MOD]?.doteDnd5e) && i.flags?.[MOD]?.huecoDote == null);
@@ -1139,6 +1141,7 @@ export function guiaDotesHTML() {
 <p>En cada hueco eliges <b>solo una</b> clasificación y un único mega-don. No puedes dividir una elección entre dos caminos. Los mega-dones solitarios no exigen invertir en una cadena; los encadenados requieren poseer el eslabón anterior.</p>
 <h2>Niveles de elección</h2>
 <table><thead><tr><th>Nivel</th><th>Elección</th></tr></thead><tbody>${HUECOS_DOTE.map(fila).join("")}</tbody></table>
+<p>Los mega-dones elegidos antes de esta progresión en niveles que ya no tienen hueco se conservan en la hoja como <b>hueco anterior</b>.</p>
 <p>El nivel del mega-don es su nivel mínimo. Un hueco de nivel superior puede elegir un mega-don de nivel inferior si cumple sus requisitos. El hueco independiente de Linaje de nivel 1 se mantiene separado. Dotes históricas anteriores conservan sus registros y siguen disponibles para el DM.</p>
 <p>Se respetan los requisitos de clase, especie, anatomía, característica, competencia y Pericia, además de los prerrequisitos de cada camino. Cuando una condición no pueda comprobarse en la ficha aparecerá como <b>Lo confirma el DM</b>; no significa que el requisito desaparezca. El jugador puede usar <b>Quitar</b> o <b>Deshacer</b> para liberar una elección y corregirla con el DM.</p>
 <h2>Tu oficio puede ser único</h2>

@@ -36,9 +36,9 @@ test("Lector de formaciones es una dote D&D sincronizada con nivel y requisitos 
 
 test("Lector de formaciones está disponible en hitos universales cuando alcanza su nivel y requisitos", () => {
   const contexto = contextoDe(actorBase());
-  const hueco = HUECOS_DOTE.find(item => item.nivel === 7);
-  assert.deepEqual(hueco, { nivel: 7, cat: "all" });
-  assert.ok(huecosDe({ nivel: 7 }).some(item => item.clave === "7" && item.abierto));
+  const hueco = HUECOS_DOTE.find(item => item.nivel === 8);
+  assert.deepEqual(hueco, { nivel: 8, cat: "all" });
+  assert.ok(huecosDe({ nivel: 8 }).some(item => item.clave === "8" && item.abierto));
   assert.equal(evaluarDote(feat, hueco, contexto).ok, true);
   assert.equal(evaluarDote(feat, { cat: "all", nivel: 3 }, contexto).ok, false);
   assert.equal(evaluarDote(feat, { cat: "all", nivel: 8 }, contexto).ok, true);

@@ -22,15 +22,15 @@ function actorBase(acrobacias = 1) {
 
 test("Escurrirse con agilidad puede elegirse en cualquier hito y sigue exigiendo Acrobacias competente", () => {
   assert.ok(feat);
-  const hueco = HUECOS_DOTE.find(item => item.nivel === 7);
-  assert.deepEqual(hueco, { nivel: 7, cat: "all" });
+  const hueco = HUECOS_DOTE.find(item => item.nivel === 8);
+  assert.deepEqual(hueco, { nivel: 8, cat: "all" });
   assert.equal(evaluarDote(feat, hueco, contextoDe(actorBase())).ok, true);
   assert.equal(evaluarDote(feat, hueco, contextoDe(actorBase(0))).ok, false);
   assert.equal(evaluarDote(feat, { cat: "general", nivel: 7 }, contextoDe(actorBase())).fuera, true);
 });
 
 test("la progresión conserva los niveles normales y abre la primera elección en nivel 1", () => {
-  assert.deepEqual(HUECOS_DOTE.map(item => item.nivel), [1,2,3,5,6,7,9,10,11,13,14, 15, 17, 18, 19, 20]);
+  assert.deepEqual(HUECOS_DOTE.map(item => item.nivel), [1, 2, 3, 5, 8, 11, 14, 17, 20]);
   assert.ok(HUECOS_DOTE.every(item => item.cat === "all"));
   const contexto = contextoDe(actorBase());
   const origen = { id: "origen", categoria: "general", nivel: 1, req: {} };

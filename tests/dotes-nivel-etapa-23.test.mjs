@@ -22,8 +22,8 @@ function actorBase(interpretacion = 2) {
 
 test("Recuperación cómica se puede elegir en cualquier hito y exige Interpretación competente", () => {
   assert.ok(feat);
-  const hueco = HUECOS_DOTE.find(item => item.nivel === 7);
-  assert.deepEqual(hueco, { nivel: 7, cat: "all" });
+  const hueco = HUECOS_DOTE.find(item => item.nivel === 8);
+  assert.deepEqual(hueco, { nivel: 8, cat: "all" });
   assert.equal(evaluarDote(feat, hueco, contextoDe(actorBase())).ok, true);
   assert.equal(evaluarDote(feat, { cat: "all", nivel: 1 }, contextoDe(actorBase())).ok, true);
   assert.equal(evaluarDote(feat, hueco, contextoDe(actorBase(0))).ok, false);

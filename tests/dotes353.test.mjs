@@ -4,14 +4,25 @@ import './helpers/foundry.mjs';
 import { MockActor } from './helpers/foundry.mjs';
 const D = await import('../scripts/dotes-nivel.js');
 
-test('3.53 · un hueco en cada nivel sin Mejora de característica, abiertos según el nivel', () => {
-  assert.deepEqual(D.HUECOS_DOTE.map(h => h.nivel), [1, 2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15, 17, 18, 19, 20]);
-  for (const n of [4, 8, 12, 16]) assert.ok(!D.HUECOS_DOTE.some(h => h.nivel === n), `nivel ${n} es de Mejora`);
-  const h6 = D.huecosDe({ nivel: 6 });
-  assert.equal(h6.filter(h => h.abierto).length, 5); // 1, 2, 3, 5 y 6: cinco elecciones normales al nivel 6
+test('24-dic · huecos de mega-don en 1, 2, 3, 5, 8, 11, 14, 17 y 20, abiertos según el nivel', () => {
+  assert.deepEqual(D.HUECOS_DOTE.map(h => h.nivel), [1, 2, 3, 5, 8, 11, 14, 17, 20]);
+  for (const n of [4, 6, 7, 9, 10, 12, 13, 15, 16, 18, 19]) assert.ok(!D.HUECOS_DOTE.some(h => h.nivel === n), `nivel ${n} sin hueco`);
+  const h8 = D.huecosDe({ nivel: 8 });
+  assert.equal(h8.filter(h => h.abierto).length, 5); // 1, 2, 3, 5 y 8
+  assert.equal(D.huecosDe({ nivel: 7 }).filter(h => h.abierto).length, 4);
   assert.equal(D.huecosDe({ nivel: 1, herencia: true })[0].clave, 'herencia');
-  assert.deepEqual(D.huecosNuevos(5, 7).map(h => h.nivel), [6, 7]);
+  assert.deepEqual(D.huecosNuevos(5, 8).map(h => h.nivel), [8]);
+  assert.deepEqual(D.huecosNuevos(5, 7), []);
   assert.deepEqual(D.huecosNuevos(3, 4), []);
+});
+
+test('24-dic · los mega-dones ya elegidos en huecos antiguos se conservan', () => {
+  const llenos = new Map([['1', {}], ['6', {}], ['7', {}]]);
+  const h = D.huecosDe({ nivel: 7, herencia: true, llenos });
+  assert.deepEqual(h.map(x => x.clave), ['herencia', '1', '2', '3', '5', '6', '7', '8', '11', '14', '17', '20']);
+  assert.ok(h.filter(x => x.antiguo).every(x => x.abierto && ['6', '7'].includes(x.clave)));
+  assert.equal(h.filter(x => x.antiguo).length, 2);
+  assert.ok(!D.huecosDe({ nivel: 7 }).some(x => x.clave === '6'));
 });
 
 test('3.53 · especies de D&D y de PF2e → ascendencias de PF2e', () => {

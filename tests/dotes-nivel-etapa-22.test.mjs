@@ -6,7 +6,7 @@ import { HUECOS_DOTE, contextoDe, evaluarDote, revisarRequisitos } from "../scri
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/dotes-dnd5e-originales.json", import.meta.url), "utf8"));
 const terreno = catalog.dotes.find(item => item.id === "conocedor-del-terreno");
 const trampa = catalog.dotes.find(item => item.id === "instinto-de-desactivacion");
-const huecoHabilidad = HUECOS_DOTE.find(item => item.nivel === 7);
+const huecoHabilidad = HUECOS_DOTE.find(item => item.nivel === 8);
 
 function actorBase({ supervivencia = 1, ladron = 2 } = {}) {
   const skills = Object.fromEntries(
@@ -29,7 +29,7 @@ function actorBase({ supervivencia = 1, ladron = 2 } = {}) {
 
 test("Conocedor del terreno se puede elegir en cualquier hito y exige Supervivencia competente", () => {
   assert.ok(terreno);
-  assert.deepEqual(huecoHabilidad, { nivel: 7, cat: "all" });
+  assert.deepEqual(huecoHabilidad, { nivel: 8, cat: "all" });
   assert.equal(evaluarDote(terreno, huecoHabilidad, contextoDe(actorBase())).ok, true);
   assert.equal(evaluarDote(terreno, { cat: "all", nivel: 1 }, contextoDe(actorBase())).ok, true);
   assert.equal(evaluarDote(terreno, huecoHabilidad, contextoDe(actorBase({ supervivencia: 0 }))).ok, false);
