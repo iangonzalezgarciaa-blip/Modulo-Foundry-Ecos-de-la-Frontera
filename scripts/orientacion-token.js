@@ -22,6 +22,43 @@ export function rotacionOrientacion(tokenDoc) {
   return normalizarAngulo(guardado ?? doc?.rotation ?? 0);
 }
 
+/** Grosor del anillo de orientación (ajuste del mundo). 1,35 = trazo fino original. */
+export function grosorMarcas() {
+  try {
+    const v = Number(game.settings.get(MOD, "grosorMarcasOrientacion"));
+    return Number.isFinite(v) ? Math.max(1, Math.min(10, v)) : 4;
+  } catch { return 4; }
+}
+
+/** El cono de visión sigue la mirada táctica (flag), no la rotación de la miniatura. */
+export function visionSigueMirada() {
+  try {
+    return game.settings.get(MOD, "orientacionCombate") !== false
+      && game.settings.get(MOD, "visionSigueMirada") !== false;
+  } catch { return false; }
+}
+
+function instalarVisionPorMirada() {
+  const TokenClass = globalThis.foundry?.canvas?.placeables?.Token ?? globalThis.Token;
+  const proto = TokenClass?.prototype;
+  if (!proto?._getVisionSourceData || proto._ecosVisionMirada) return;
+  const original = proto._getVisionSourceData;
+  proto._getVisionSourceData = function (...args) {
+    const data = original.apply(this, args);
+    if (data && visionSigueMirada()) data.rotation = rotacionOrientacion(this.document);
+    return data;
+  };
+  proto._ecosVisionMirada = true;
+}
+
+function refrescarVision(token) {
+  try {
+    if (!token?.initializeVisionSource) return;
+    token.initializeVisionSource();
+    canvas?.perception?.update?.({ refreshVision: true, refreshLighting: true });
+  } catch (error) { console.debug(MOD + " | visión por mirada", error); }
+}
+
 const COLA_GIRO_MIRADA = new WeakMap();
 /** Gira solo la mirada táctica; nunca cambia rotation, x o y del TokenDocument. */
 export async function girarMirada(tokenDoc, deltaY, { paso = 15 } = {}) {
@@ -402,18 +439,22 @@ export function dibujarMarcaOrientacion(token) {
     posicionarMarcaOrientacion(token, g);
     const w = Number(token.w) || 0, h = Number(token.h) || 0;
     const cx = w / 2, cy = h / 2;
-    const r = Math.min(w, h) / 2 + 3;
+    const grosor = grosorMarcas();
+    const r = Math.min(w, h) / 2 + 3 + grosor;
     const hex = !!(canvas.grid?.isHexagonal || canvas.grid?.grid?.isHexagonal);
     const orientacion = rotacionOrientacion(doc);
-    const geometria = [w, h, orientacion, hex ? 1 : 0].join(":");
+    const geometria = [w, h, orientacion, hex ? 1 : 0, grosor].join(":");
 
     // La posición se sincroniza durante el movimiento; los arcos solo se reconstruyen si cambia la geometría.
     if (g._ecosGeometria !== geometria) {
       const half = (hex ? 30 : 67.5) * Math.PI / 180;
       const front = (90 + orientacion) * Math.PI / 180;
       g.clear();
+      // Grosor configurable: con el valor 1,35 se vuelve al trazo fino original.
+      const visible = grosor > 1.35;
       const arc = (a, b, color, alpha) => {
-        g.lineStyle(1.35, color, alpha);
+        if (visible) { g.lineStyle(grosor + 2, 0x000000, Math.min(0.55, alpha + 0.15)); g.arc(cx, cy, r, a, b); }
+        g.lineStyle(grosor, color, visible ? Math.min(0.95, alpha * 2.1) : alpha);
         g.arc(cx, cy, r, a, b);
       };
       arc(front - half, front + half, 0x62c9c5, 0.40);
@@ -421,9 +462,9 @@ export function dibujarMarcaOrientacion(token) {
       arc(front + Math.PI - half, front + Math.PI + half, 0xd77b79, 0.36);
       const leftStart = front + Math.PI + half, leftEnd = front + 2 * Math.PI - half;
       if (leftEnd - leftStart > 0) arc(leftStart, leftEnd, 0xc5b178, 0.26);
-      g.lineStyle(1.6, 0x75d5d0, 0.43);
-      g.moveTo(cx + Math.cos(front) * (r - 4), cy + Math.sin(front) * (r - 4));
-      g.lineTo(cx + Math.cos(front) * (r + 2), cy + Math.sin(front) * (r + 2));
+      g.lineStyle(Math.max(1.6, grosor), 0x75d5d0, visible ? 0.9 : 0.43);
+      g.moveTo(cx + Math.cos(front) * (r - 4 - grosor), cy + Math.sin(front) * (r - 4 - grosor));
+      g.lineTo(cx + Math.cos(front) * (r + 2 + grosor), cy + Math.sin(front) * (r + 2 + grosor));
       g._ecosGeometria = geometria;
     }
     g.visible = true;
@@ -926,6 +967,10 @@ function registrarAjustes() {
           instalarSincronizadorMarcasOrientacion();
         }
       } }],
+    ["grosorMarcasOrientacion", { name: "Grosor del anillo de orientación", hint: "Ancho del anillo alrededor del token (1 a 10). Predeterminado: 4. Pon 1.35 para volver al trazo fino original.", scope: "world", config: true, type: Number, default: 4,
+      onChange: () => (canvas?.tokens?.placeables ?? []).forEach(dibujarMarcaOrientacion) }],
+    ["visionSigueMirada", { name: "La visión sigue la mirada", hint: "El cono de visión del token gira junto con el anillo (T, Ctrl + rueda). Desactívalo para que la visión use la rotación normal del token.", scope: "world", config: true, type: Boolean, default: true,
+      onChange: () => (canvas?.tokens?.placeables ?? []).forEach(refrescarVision) }],
     ["penalizacionFlanco", { name: "Penalización desde el flanco", hint: "Puntos que pierde la CA frente a ataques desde el flanco. Predeterminado: 2.", scope: "world", config: true, type: Number, default: 2 }],
     ["penalizacionEspalda", { name: "Penalización desde la espalda", hint: "Puntos que pierde la CA frente a ataques desde la espalda. Predeterminado: 5.", scope: "world", config: true, type: Number, default: 5 }]
   ];
@@ -937,6 +982,7 @@ function registrarAjustes() {
 function instalar() {
   if (!globalThis.Hooks) return;
   Hooks.once("init", registrarAjustes);
+  Hooks.once("setup", instalarVisionPorMirada);
   Hooks.on("preCreateToken", (doc, data) => {
     if (game.settings.get(MOD, "orientacionCombate") === false) return;
     // Auditoría 23-dic: en Foundry 13–14 cambiar `data` aquí no llega al documento; hay que usar updateSource.
@@ -948,8 +994,9 @@ function instalar() {
       && Object.prototype.hasOwnProperty.call(cambios ?? {}, "rotation")) cambios.lockRotation = true;
   });
   Hooks.on("refreshToken", dibujarMarcaOrientacion);
-  Hooks.on("updateToken", doc => {
+  Hooks.on("updateToken", (doc, cambios) => {
     if (doc?.object) dibujarMarcaOrientacion(doc.object);
+    if (doc?.object && cambios?.flags?.[MOD] && "orientacionMirada" in cambios.flags[MOD]) refrescarVision(doc.object);
   });
   Hooks.on("deleteToken", doc => quitarDibujo(doc?.object ?? doc));
   Hooks.on("canvasTearDown", () => {

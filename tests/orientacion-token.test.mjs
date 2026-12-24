@@ -419,7 +419,7 @@ test("las marcas de orientación usan ControlsLayer y nunca contaminan TokenLaye
     assert.equal(controlsLayer.children.length, 1);
     assert.equal(graphics.x, 125);
     assert.equal(graphics.y, 240);
-    assert.deepEqual(graphics.arcs[0].slice(0, 3), [50, 40, 43],
+    assert.deepEqual(graphics.arcs[0].slice(0, 3), [50, 40, 47],
       "la geometría usa el centro local del token, no coordenadas globales duplicadas");
 
     // El ticker acompaña el token durante el arrastre sin dejar una copia en su posición anterior.
@@ -544,4 +544,14 @@ test("si ControlsLayer no está disponible, las marcas se omiten sin usar TokenL
     assert.equal(token.ecosOrientacion, undefined);
     assert.deepEqual(tokenLayer.children, [token]);
   });
+});
+
+test("el grosor del anillo es configurable y el valor fino original sigue disponible", async () => {
+  const mod = await import("../scripts/orientacion-token.js");
+  const prev = globalThis.game;
+  globalThis.game = { ...(prev ?? {}), settings: { get: (_m, k) => (k === "grosorMarcasOrientacion" ? 1.35 : undefined) } };
+  assert.equal(mod.grosorMarcas(), 1.35);
+  globalThis.game = { ...(prev ?? {}), settings: { get: (_m, k) => (k === "grosorMarcasOrientacion" ? 99 : undefined) } };
+  assert.equal(mod.grosorMarcas(), 10);
+  globalThis.game = prev;
 });
