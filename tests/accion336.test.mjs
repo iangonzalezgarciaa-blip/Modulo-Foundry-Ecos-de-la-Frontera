@@ -75,14 +75,46 @@ test('3.81 · la munición solo se repara si el descuento nativo no ocurrió', a
 });
 
 
-test('3.92 · el menú del DM reúne los controles nativos del Canvas y activa sus herramientas reales', async () => {
+test('3.93 · el menú del DM conserva todos los controles nativos y los clasifica por función', async () => {
   const { readFile } = await import('node:fs/promises');
   const main = await readFile(new URL('../scripts/main.js', import.meta.url), 'utf8');
-  assert.match(main, /\["canvas", "Canvas", "fa-map", "Controles reales de Foundry y dnd5e/);
-  assert.match(main, /canvas:\s*`<section><h3>Controles nativos del lienzo<\/h3>[\s\S]*?\$\{htmlBarra\(\)\}`/,
-    'la pestaña Canvas presenta todas las secciones reales de la barra');
-  assert.match(main, /const controles = ui\.controls\?\.controls \?\? \{\}/,
-    'la lista se obtiene de los controles registrados en Foundry');
+
+  assert.match(main, /function capturarControlesNativos\(controls = \{\}\)/,
+    'se conserva una copia independiente del registro nativo de controles');
+  assert.match(main, /function ocultarBarra\(controls\) \{\s*capturarControlesNativos\(controls\)/,
+    'el registro se captura antes de compactar u ocultar grupos');
+  assert.match(main, /function controlesParaMenu\(\)[\s\S]*?CONTROLES_NATIVOS[\s\S]*?ui\.controls\?\.controls/,
+    'el menú tiene como fuente el registro completo y usa ui.controls como respaldo');
+  assert.match(main, /function htmlBarra\(soloSeccion = null\) \{\s*const controles = controlesParaMenu\(\)/,
+    'las tarjetas leen el registro completo, no solo las capas visibles');
+  assert.match(main, /async function usarHerramienta\(g, h\) \{[\s\S]*?const ctrl = controlesParaMenu\(\)\[g\]/,
+    'se pueden activar herramientas aunque la barra compacta las haya ocultado');
+
+  for (const [grupo, seccion] of [
+    ['walls', 'paredes'], ['lighting', 'luces'], ['tiles', 'mapa'],
+    ['drawings', 'mapa'], ['notes', 'mapa'], ['sounds', 'ambiente'],
+    ['regions', 'areas'], ['templates', 'areas'], ['tokens', 'jugar']
+  ]) {
+    assert.match(main, new RegExp(`\\b${grupo}: \\{ s: "${seccion}"`),
+      `el grupo nativo ${grupo} se clasifica en ${seccion}`);
+  }
+
+  for (const tab of ['tiempo', 'grupo', 'mundo', 'escenas', 'mesa', 'contenido',
+    'combate', 'hojas', 'jugar', 'areas', 'paredes', 'luces', 'mapa', 'ambiente', 'modulos', 'ajustes']) {
+    assert.match(main, new RegExp(`\\["${tab}",`), `existe la pestaña ${tab}`);
+  }
+
+  const opsBlock = main.match(/const OPS_PANEL = \\[([\\s\\S]*?)\\n\\];\\n\\nconst OPS_POR_PESTANA/)?.[1];
+  const mapBlock = main.match(/const OPS_POR_PESTANA = \\{([\\s\\S]*?)\\n\\};/)?.[1];
+  assert.ok(opsBlock && mapBlock, 'están definidas las funciones y su clasificación');
+  const ops = [...opsBlock.matchAll(/^\\s+\\["([^"]+)",/gm)]
+    .map(match => match[1])
+    .filter(id => !['Tiempo', 'Grupo', 'Mundo', 'Mesa'].includes(id));
+  assert.equal(ops.length, 39, 'se conservan las 39 acciones previas del DM');
+  for (const op of ops) {
+    assert.match(mapBlock, new RegExp(`["']${op}["']`), `la acción ${op} sigue asignada a una pestaña`);
+  }
+
   assert.match(main, /await ui\.controls\.activate\(\{ control: g, \.\.\.\(h \? \{ tool: h \} : \{\}\) \}\)/,
     'el botón activa la capa y herramienta nativas, sin recrearlas');
   assert.match(main, /if \(usado && this\.id === "ecos-panel-dm"\) return this\.close\(\)/,
