@@ -1,3 +1,6 @@
+## 3.92.146 — 2026-12-24
+
+- Actualización automática de Ecos desde main (7107fe0): feat: huecos de mega-don solo en niveles 1, 2, 3, 5, 8, 11, 14, 17 y 20; los ya elegidos se conservan como hueco anterior. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.145 — 2026-12-24
 
 - Actualización automática de Ecos desde main (7c3f7c3): fix: Forma salvaje transforma directo en una forma concreta y no pone anillo sobre el arte hecho a mano. Consulta los commits incluidos para el detalle de los cambios.
