@@ -47,10 +47,11 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "chore(release): preparar versión automática para Foundry [skip ci]"
             # main puede avanzar mientras corre el flujo (otro push o el catálogo PF2e): integrar y reintentar.
-            for intento in 1 2 3; do
+            # --autostash: los pasos previos dejan archivos generados sin preparar que bloqueaban el rebase.
+            for intento in 1 2 3 4 5; do
               git push origin HEAD:main && break
-              [ "$intento" = 3 ] && exit 1
-              git pull --rebase origin main
+              [ "$intento" = 5 ] && exit 1
+              sleep $((intento * 3)); git pull --rebase --autostash origin main
             done
           fi
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
@@ -81,10 +82,11 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "docs: refrescar vista de Mesa generada [skip ci]"
             # main puede avanzar mientras corre el flujo (otro push o el catálogo PF2e): integrar y reintentar.
-            for intento in 1 2 3; do
+            # --autostash: los pasos previos dejan archivos generados sin preparar que bloqueaban el rebase.
+            for intento in 1 2 3 4 5; do
               git push origin HEAD:main && break
-              [ "$intento" = 3 ] && exit 1
-              git pull --rebase origin main
+              [ "$intento" = 5 ] && exit 1
+              sleep $((intento * 3)); git pull --rebase --autostash origin main
             done
           fi
       - name: Guardar informes regenerados de auditoría y cobertura
@@ -96,10 +98,11 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "docs: versionar auditoría y cobertura regeneradas [skip ci]"
             # main puede avanzar mientras corre el flujo (otro push o el catálogo PF2e): integrar y reintentar.
-            for intento in 1 2 3; do
+            # --autostash: los pasos previos dejan archivos generados sin preparar que bloqueaban el rebase.
+            for intento in 1 2 3 4 5; do
               git push origin HEAD:main && break
-              [ "$intento" = 3 ] && exit 1
-              git pull --rebase origin main
+              [ "$intento" = 5 ] && exit 1
+              sleep $((intento * 3)); git pull --rebase --autostash origin main
             done
           fi
       - run: git diff --exit-code -- data/verbe.txt data/reliquias.txt docs/ ':(exclude)docs/preview/interfaz.html'
@@ -116,10 +119,11 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "chore(release): adjuntar paquete v${RELEASE_VERSION} [skip ci]"
             # main puede avanzar mientras corre el flujo (otro push o el catálogo PF2e): integrar y reintentar.
-            for intento in 1 2 3; do
+            # --autostash: los pasos previos dejan archivos generados sin preparar que bloqueaban el rebase.
+            for intento in 1 2 3 4 5; do
               git push origin HEAD:main && break
-              [ "$intento" = 3 ] && exit 1
-              git pull --rebase origin main
+              [ "$intento" = 5 ] && exit 1
+              sleep $((intento * 3)); git pull --rebase --autostash origin main
             done
           fi
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
