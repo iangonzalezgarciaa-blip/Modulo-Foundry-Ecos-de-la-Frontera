@@ -5022,7 +5022,7 @@ Hooks.on("getSceneControlButtons", controls => {
   if (!tokens?.tools) return;
   tokens.tools.ecosPanel = {
     name: "ecosPanel",
-    title: "Menú del DM: todo Ecos (día, clima, relojes, descansos, encuentros…), las hojas, toda la barra izquierda y los ajustes, cada botón explicado (Mayús+M)",
+    title: "Menú del DM: Ecos, hojas, controles nativos del Canvas (luces, paredes, puertas, teselas, sonidos…), herramientas y ajustes (Mayús+M)",
     icon: "fa-solid fa-mountain-sun",
     button: true,
     visible: game.user.isGM,
@@ -9174,18 +9174,20 @@ Hooks.once("ready", () => {
 /** Activa un grupo o una herramienta de la barra, aunque esté escondido. */
 async function usarHerramienta(g, h) {
   const ctrl = ui.controls?.controls?.[g];
-  if (!ctrl) return;
+  if (!ctrl) return false;
   const tool = h ? ctrl.tools?.[h] : null;
+  if (h && !tool) return false;
   const accion = tool && (tool.button || tool.toggle);
   MEGA_FORZADO = g;
   MEGA_HERR = (h && !accion) ? `${g}.${h}` : null;
   MEGA_USANDO = true;
   try {
-    // Primero se rehace la barra con el grupo (y la herramienta) a la vista; después se activa.
+    // Activa el control real de Foundry: su capa, herramienta, toggle o acción nativa.
     await ui.controls.render({ reset: true });
     if (accion) {
       if (ui.controls.control?.name !== g) await ui.controls.activate({ control: g });
       const t = ui.controls.controls?.[g]?.tools?.[h] ?? tool;
+      if (!t) return false;
       if (t.toggle) {
         const nuevo = !t.active;
         t.active = nuevo;
@@ -9194,8 +9196,10 @@ async function usarHerramienta(g, h) {
     } else {
       await ui.controls.activate({ control: g, ...(h ? { tool: h } : {}) });
     }
+    return true;
   } catch (err) {
     console.warn(`${MOD} | mega menú`, err);
+    return false;
   } finally {
     await ui.controls.render({ reset: true });
     MEGA_USANDO = false;
@@ -9264,7 +9268,9 @@ function htmlBarra(soloSeccion = null) {
 /** Las acciones de la barra, iguales en el Menú del DM y en el de los jugadores. */
 const ACCIONES_BARRA = {
   async usar(event, target) {
-    await usarHerramienta(target.dataset.g, target.dataset.h || null);
+    const usado = await usarHerramienta(target.dataset.g, target.dataset.h || null);
+    // El lienzo queda libre para dibujar, poner luces, editar paredes o mover fichas.
+    if (usado && this.id === "ecos-panel-dm") return this.close();
     this.render();
   },
   async fijar(event, target) {
@@ -9496,10 +9502,7 @@ const PESTANAS_PANEL = [
   ["ecos", "Ecos", "fa-mountain-sun", "El día, el grupo, el mundo y la mesa."],
   ["combate", "Combate", "fa-people-group", "Escuadras, unidades e iniciativa compartida de PNJ."],
   ["hojas", "Hojas", "fa-users", "Qué tiene encendido cada hoja (PJ y PNJ)."],
-  ["jugar", "En la partida", "fa-chess-pawn", "Tokens, regiones y plantillas, y notas del mapa."],
-  ["mapa", "Preparar el mapa", "fa-map", "Paredes, luces, teselas, dibujos, regiones y pisos."],
-  ["ambiente", "Ambiente", "fa-cloud-sun", "Sonidos y efectos de la escena."],
-  ["modulos", "Módulos", "fa-puzzle-piece", "Lo que agregan los módulos instalados."],
+  ["canvas", "Canvas", "fa-map", "Controles reales de Foundry y dnd5e: tokens, medición, paredes, puertas, luces, teselas, dibujos, regiones, sonidos y herramientas de módulos."],
   ["ajustes", "Ajustes", "fa-gear", "La barra, los descansos y los ajustes del módulo."]
 ];
 
@@ -9580,10 +9583,7 @@ class PanelDM extends foundry.applications.api.ApplicationV2 {
       ecos,
       combate: `<section><h3>Unidades de combate</h3><p class="ecos-nota">Agrupa tokens PNJ sin borrar sus combatientes nativos. Desde la tarjeta de Acciones puedes asignar cada PNJ; aquí administras integrantes, líder y una iniciativa compartida por escuadra.</p><div class="ecos-botones"><button type="button" data-action="unidades"><i class="fa-solid fa-people-group"></i> Abrir gestor de unidades</button></div><p class="ecos-nota">La iniciativa se tira una vez con el líder y se copia a los miembros que ya están en el Combat Tracker. En esta primera etapa, los turnos de sus integrantes siguen siendo individuales.</p></section>`,
       hojas: `<section>${htmlHojas(this._filtroHojas ?? "personajes")}</section>`,
-      jugar: htmlBarra("jugar"),
-      mapa: htmlBarra("mapa"),
-      ambiente: htmlBarra("ambiente"),
-      modulos: htmlBarra("modulos"),
+      canvas: `<section><h3>Controles nativos del lienzo</h3><p class="ecos-nota">Estos son los controles que Foundry, dnd5e y los módulos activos registran para esta escena. No son imitaciones: cada botón activa su capa, herramienta, interruptor o acción nativa.</p><p class="ecos-nota">Elige una herramienta para entrar al lienzo. El menú se cerrará automáticamente y dejará visibles los controles que necesites usar.</p></section>${htmlBarra()}`,
       ajustes
     };
     const nav = PESTANAS_PANEL.map(([k, et, ic, tip]) => `<button type="button" data-action="pestanaPanel" data-p="${k}" class="${this._tab === k ? "activo" : ""}" data-tooltip="${escH(tip)}"><i class="fa-solid ${ic}"></i> ${et}</button>`).join("");

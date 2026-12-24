@@ -73,3 +73,18 @@ test('3.81 · la munición solo se repara si el descuento nativo no ocurrió', a
   assert.deepEqual(ajusteFaltanteMunicion({ antes: 1, actual: 1, destruir: true }), { eliminar: true });
   assert.equal(ajusteFaltanteMunicion({ antes: 1, actual: undefined, destruir: true }), null, 'ya se eliminó');
 });
+
+
+test('3.92 · el menú del DM reúne los controles nativos del Canvas y activa sus herramientas reales', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const main = await readFile(new URL('../scripts/main.js', import.meta.url), 'utf8');
+  assert.match(main, /\["canvas", "Canvas", "fa-map", "Controles reales de Foundry y dnd5e/);
+  assert.match(main, /canvas:\s*`<section><h3>Controles nativos del lienzo<\/h3>[\s\S]*?\$\{htmlBarra\(\)\}`/,
+    'la pestaña Canvas presenta todas las secciones reales de la barra');
+  assert.match(main, /const controles = ui\.controls\?\.controls \?\? \{\}/,
+    'la lista se obtiene de los controles registrados en Foundry');
+  assert.match(main, /await ui\.controls\.activate\(\{ control: g, \.\.\.\(h \? \{ tool: h \} : \{\}\) \}\)/,
+    'el botón activa la capa y herramienta nativas, sin recrearlas');
+  assert.match(main, /if \(usado && this\.id === "ecos-panel-dm"\) return this\.close\(\)/,
+    'al seleccionar una herramienta se libera el espacio del lienzo');
+});
