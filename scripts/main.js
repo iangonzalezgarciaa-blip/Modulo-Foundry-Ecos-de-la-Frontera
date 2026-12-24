@@ -62,6 +62,7 @@ import "./escenarios.js";
 import "./estados-enlaces.js";
 import "./mesa-escenas.js";
 import "./luces-escena.js";
+import "./formas-salvajes.js";
 import "./info-oculta.js";
 import { precioVolver335, TEXTO_ACECHADO } from "./muerte-335.js";
 import { explicarEstado, explicarEfecto } from "./estados-explicados.js";
@@ -10489,7 +10490,7 @@ async function migrar() {
 Hooks.once("ready", () => {
   RELOJ_PREVIO = game.settings.get(MOD, "relojBarrera");
   game.socket.on(`module.${MOD}`, d => {
-    if (d?.ctl || d?.pase || d?.defensa || d?.choqueCons || d?.turno) return; // control del jugador (mesa-control.js), pase del DM (pase-dm.js) y defensa a pedido (defensa-pedida.js)
+    if (d?.ctl || d?.pase || d?.defensa || d?.choqueCons || d?.turno || d?.formas) return; // control del jugador (mesa-control.js), pase del DM (pase-dm.js) y defensa a pedido (defensa-pedida.js)
     if (!manejarSoulSocket(d)) manejarSocket(d);
   });
   try {

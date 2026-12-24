@@ -1565,3 +1565,17 @@ a.ecos-estado-link:hover { color: #b8862b; text-decoration-style: solid; }
 /* Botones de mesa en diarios */
 .ecos-mesa { display: inline-flex; flex-wrap: wrap; gap: .3em; align-items: center; }
 .ecos-mesa .ecos-mesa-btn { width: auto; flex: 0 0 auto; line-height: 1.6; padding: 0 .6em; }
+
+/* Formas salvajes del druida */
+.ecos-fs-motivo { padding: 4px 8px; border-left: 3px solid #8fb0ff; background: rgba(143, 176, 255, 0.12); }
+.ecos-fs-lista { list-style: none; margin: 6px 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.ecos-fs-f { display: flex; align-items: center; gap: 8px; padding: 3px 6px; border: 1px solid rgba(127, 127, 127, 0.3); border-radius: 6px; }
+.ecos-fs-f img { width: 36px; height: 36px; border: 0; border-radius: 50%; object-fit: cover; }
+.ecos-fs-f span { flex: 1; display: flex; flex-direction: column; }
+.ecos-fs-f small, .ecos-fs-carta small { opacity: 0.75; }
+.ecos-fs-f button { flex: 0 0 auto; width: 28px; }
+.ecos-fs-f.no, .ecos-fs-carta.no { opacity: 0.5; }
+.ecos-fs-cartas { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin: 6px 0; }
+.ecos-fs-carta { display: flex; flex-direction: column; align-items: center; gap: 2px; height: auto; padding: 8px 4px; border-radius: 8px; line-height: 1.2; }
+.ecos-fs-carta img { width: 64px; height: 64px; border: 0; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px #cfe0ff, 0 0 10px #6f8fd8; }
+.ecos-fs-carta:not(.no):hover img { box-shadow: 0 0 0 2px #fff, 0 0 14px #9fbaff; }
