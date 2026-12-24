@@ -1,3 +1,6 @@
+## 3.92.151 — 2026-12-24
+
+- Actualización automática de Ecos desde main (be4bdb7): fix(dm): conservar y clasificar todos los controles nativos. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.150 — 2026-12-24
 
 - Actualización automática de Ecos desde main (d4cad88): feat(dm): integrar controles nativos del canvas en el menú. Consulta los commits incluidos para el detalle de los cambios.
