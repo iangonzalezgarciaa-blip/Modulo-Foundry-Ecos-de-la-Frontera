@@ -1,3 +1,6 @@
+## 3.92.147 — 2026-12-24
+
+- Actualización automática de Ecos desde main (fd8b9df): feat: los caminos de mega-dones tienen ocho eslabones principales que caben en los huecos; el resto pasa a ramas opcionales. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.146 — 2026-12-24
 
 - Actualización automática de Ecos desde main (7107fe0): feat: huecos de mega-don solo en niveles 1, 2, 3, 5, 8, 11, 14, 17 y 20; los ya elegidos se conservan como hueco anterior. Consulta los commits incluidos para el detalle de los cambios.
