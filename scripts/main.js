@@ -8978,28 +8978,34 @@ const fijosIniciales = () => (game.user?.isGM ? FIJOS_DM : FIJOS_JUGADOR);
 
 /** Secciones del mega menú, en orden. Cada grupo de la barra va a una. */
 const MEGA_SECCIONES = [
-  ["jugar", "En la partida", "Lo que se usa con los jugadores sentados a la mesa."],
-  ["mapa", "Preparar el mapa", "Para armar una escena antes de jugar: paredes, luces, teselas, dibujos, regiones y pisos."],
-  ["ambiente", "Ambiente", "Sonido, clima y efectos sobre la escena."],
-  ["modulos", "Herramientas de módulos", "Botones que agregan los módulos instalados."]
+  ["jugar", "Tokens y medición", "Selección, apuntado, movimiento y medición durante la partida."],
+  ["areas", "Áreas y regiones", "Plantillas de área de D&D 5e y regiones nativas del lienzo."],
+  ["paredes", "Paredes y puertas", "Dibujo, selección, tipos de pared, puertas y ventanas."],
+  ["luces", "Luces y visión", "Fuentes de luz, día/noche, oscuridad y visión de la escena."],
+  ["mapa", "Mapa, notas y niveles", "Teselas, dibujos, notas, pisos y elementos colocados en el mapa."],
+  ["ambiente", "Audio y ambiente", "Sonidos ambientales, clima visual y efectos de escena."],
+  ["modulos", "Módulos y extensiones", "Controles añadidos por módulos activos y otros sistemas."]
 ];
 const MEGA_GRUPOS = {
-  tokens: { s: "jugar", d: "Lo de la partida: seleccionar y mover tokens, y medir (apuntar: tecla T sobre un token). De Ecos hay un solo botón: el Menú del DM (la montaña) o, para los jugadores, la brújula.", c: "Siempre: es el modo normal de juego." },
-  templates: { s: "jugar", d: "Plantillas de área (círculo, cono, rectángulo, línea) para conjuros, alientos y explosiones. En Foundry 14 ya no existe este grupo: las plantillas son regiones (ver Regiones) y se quitan con la goma de la barra de Tokens.", c: "En combate, cuando alguien pone un área a mano. dnd5e la pone sola al usar el conjuro desde la hoja." },
-  notes: { s: "jugar", d: "Notas del mapa: chinchetas que abren un diario o una página (una casa, una tienda, una pista). Aquí están también el calendario y el clima.", c: "Para marcar lugares en mapas de exploración y del pueblo." },
-  walls: { s: "mapa", d: "Paredes, puertas y ventanas: bloquean la vista, el paso, la luz y el sonido.", c: "Solo en mapas donde los tokens se mueven con visión y niebla de guerra (tableros y mazmorras). En los telones narrados no hacen falta." },
-  lighting: { s: "mapa", d: "Luces fijas (fogatas, faroles, ventanas iluminadas) y el paso del día a la noche en la escena.", c: "En mapas con visión: sin luces ni paredes, la escena se ve entera o no se ve. También para pasar a noche con un clic." },
-  tiles: { s: "mapa", d: "Teselas: imágenes encima del mapa (objetos, techos, carteles). Con Monk's Active Tiles pueden hacer cosas al pisarlas o clicarlas.", c: "Al preparar escenas: techos que se ocultan al entrar, objetos que se mueven, trampas." },
-  drawings: { s: "mapa", d: "Dibujos y textos a mano alzada sobre el mapa: rectángulos, elipses, polígonos y etiquetas.", c: "Para marcar algo rápido en mesa (una zona, una flecha, un nombre) o escribir sobre un mapa mudo." },
-  regions: { s: "jugar", d: "Regiones: zonas con comportamientos (terreno difícil, daño, teletransporte, cambiar de escena, ejecutar un macro). En Foundry 14 también son las plantillas de área de conjuros y técnicas: para quitarlas sin buscar aquí, usa la goma (Quitar plantillas) de la barra de Tokens.", c: "Al preparar escenas con reglas: una escalera que lleva a otro piso, una zona de daño, una salida a otra escena." },
-  levels: { s: "mapa", d: "Levels: pisos y alturas (sótanos, segundo piso, escaleras, puentes).", c: "Solo en mapas de varios pisos, como el Veth Solaan o una torre." },
-  sounds: { s: "ambiente", d: "Sonidos ambiente colocados en el mapa (río, taberna, viento, fragua) que se oyen al acercarse.", c: "Para dar vida a una escena: el agua del vado, el ruido del Roble." },
-  effects: { s: "ambiente", d: "FXMaster: lluvia, nieve, niebla, hojas y filtros de color sobre la escena.", c: "Cuando quieras un clima concreto a mano. El clima de cada día ya lo pone Simple Weather solo." },
-  sequencer: { s: "modulos", d: "Sequencer: buscar, probar y quitar animaciones (JB2A).", c: "Casi nunca: las animaciones las lanza el módulo solo." },
-  "token-attacher": { s: "modulos", d: "Token Attacher: pegar luces, paredes o teselas a un token para que se muevan juntos.", c: "Para un carro, un barco o un farol que alguien lleva." },
-  multiTokenEdit: { s: "modulos", d: "Mass Edit: editar muchos tokens, luces o paredes a la vez y guardar presets.", c: "Al preparar: cambiar de golpe la visión o el tamaño de varios tokens." },
-  moulinette: { s: "modulos", d: "Moulinette: buscador de mapas, imágenes y sonidos de tu disco y de creadores.", c: "Al preparar: encontrar un mapa o un token sin salir de Foundry." },
-  "monks-active-tiles": { s: "modulos", d: "Monk's Active Tiles: teselas que disparan acciones (abrir una puerta, cambiar de escena, tirar un dado).", c: "Al preparar trampas, puertas secretas y eventos." }
+  tokens: { s: "jugar", d: "Controles básicos de actores y tokens: seleccionar, mover, apuntar, medir y herramientas de D&D 5e.", c: "Durante la partida y al preparar el movimiento de los personajes." },
+  token: { s: "jugar", d: "Controles básicos de tokens (alias usado por algunas versiones o extensiones).", c: "Durante la partida." },
+  measure: { s: "jugar", d: "Herramientas de medición del lienzo.", c: "Para medir distancias y recorridos." },
+  measurement: { s: "jugar", d: "Herramientas de medición del lienzo.", c: "Para medir distancias y recorridos." },
+  templates: { s: "areas", d: "Plantillas medidas de área de Foundry 13: círculo, cono, rectángulo y línea. En Foundry 14 fueron integradas en Regiones.", c: "Para representar el área de conjuros, alientos y explosiones." },
+  regions: { s: "areas", d: "Regiones nativas: formas, áreas medidas y comportamientos de escena. En Foundry 14 también sustituyen a las plantillas medidas.", c: "Para áreas de conjuros y zonas con reglas especiales." },
+  walls: { s: "paredes", d: "Paredes, puertas y ventanas: bloquean o regulan visión, movimiento, luz y sonido.", c: "Al construir interiores, mazmorras y límites de terreno." },
+  lighting: { s: "luces", d: "Capa nativa de iluminación: colocar y editar luces, pasar a día o noche y gestionar la oscuridad.", c: "Al iluminar mapas y configurar la visión de los tokens." },
+  tiles: { s: "mapa", d: "Teselas: imágenes y objetos superpuestos al mapa, incluidos techos y elementos de primer plano.", c: "Al preparar el escenario y colocar objetos visuales." },
+  drawings: { s: "mapa", d: "Dibujos, formas y textos superpuestos al mapa.", c: "Para marcar zonas, rutas, notas visuales y referencias." },
+  notes: { s: "mapa", d: "Notas del mapa: marcadores vinculados a diarios y páginas.", c: "Para señalar lugares, pistas y puntos de interés." },
+  levels: { s: "mapa", d: "Niveles y alturas de escenas con varios pisos.", c: "En mapas con sótanos, torres, puentes y plantas superpuestas." },
+  sounds: { s: "ambiente", d: "Emisores de sonido ambiental colocados en el mapa.", c: "Para ríos, tabernas, viento, fragua y otros sonidos por proximidad." },
+  effects: { s: "ambiente", d: "FXMaster: efectos visuales y clima sobre la escena.", c: "Para lluvia, nieve, niebla, hojas y filtros." },
+  sequencer: { s: "modulos", d: "Sequencer: buscar, probar y quitar animaciones.", c: "Para revisar efectos visuales instalados." },
+  "token-attacher": { s: "modulos", d: "Token Attacher: unir luces, paredes o teselas a un token para que se muevan juntos.", c: "Para objetos transportados, vehículos y elementos móviles." },
+  multiTokenEdit: { s: "modulos", d: "Mass Edit: editar varios tokens, luces o paredes y guardar presets.", c: "Para cambios simultáneos en muchos objetos." },
+  moulinette: { s: "modulos", d: "Moulinette: buscador de mapas, imágenes y sonidos.", c: "Para localizar recursos dentro de Foundry." },
+  "monks-active-tiles": { s: "modulos", d: "Monk's Active Tiles: teselas que ejecutan acciones.", c: "Para trampas, puertas secretas y eventos automatizados." }
 };
 const MEGA_HERRAMIENTAS = {
   select: "Seleccionar y mover. Arrastra un rectángulo para seleccionar varios.",
@@ -9069,6 +9075,8 @@ const OCULTO_POR_ECOS = new Set();
 let MEGA_FORZADO = null; // grupo que se muestra porque se está usando
 let MEGA_HERR = null; // herramienta de Tokens que se muestra porque se está usando ("tokens.x")
 let MEGA_USANDO = false;
+// Copia del registro completo recibido por getSceneControlButtons, antes de que la barra compacta oculte capas.
+let CONTROLES_NATIVOS = {};
 
 const leerAjuste = (k, d) => {
   try {
@@ -9081,9 +9089,30 @@ const ocultos = () => leerAjuste("barraOculta", []);
 const fijos = () => new Set(leerAjuste("barraFija", fijosIniciales()));
 const compacta = () => !!leerAjuste("barraCompacta", true);
 
+/** Conserva el registro completo que Foundry entrega a getSceneControlButtons.
+ * La copia se toma antes de cambiar visible=false: en v13 algunos controles ocultos dejan de aparecer en ui.controls.controls.
+ */
+function capturarControlesNativos(controls = {}) {
+  CONTROLES_NATIVOS = Object.fromEntries(
+    Object.entries(controls ?? {}).map(([clave, grupo]) => [
+      clave,
+      {
+        ...grupo,
+        tools: Object.fromEntries(
+          Object.entries(grupo?.tools ?? {}).map(([nombre, herramienta]) => [nombre, { ...herramienta }])
+        )
+      }
+    ])
+  );
+}
+function controlesParaMenu() {
+  return Object.keys(CONTROLES_NATIVOS).length ? CONTROLES_NATIVOS : (ui.controls?.controls ?? {});
+}
+
 /** Esconde de la barra lo que no está fijado (barra compacta) o lo que el usuario ocultó. No borra nada: todo se puede usar desde el mega menú. */
 const NUNCA_OCULTAR = new Set(["tokens.unconstrainedMovement"]);
 function ocultarBarra(controls) {
+  capturarControlesNativos(controls);
   OCULTO_POR_ECOS.clear();
   const activo = MEGA_FORZADO ?? ui.controls?.control?.name;
   const herrActiva = ui.controls?.tool?.name;
@@ -9173,7 +9202,8 @@ Hooks.once("ready", () => {
 
 /** Activa un grupo o una herramienta de la barra, aunque esté escondido. */
 async function usarHerramienta(g, h) {
-  const ctrl = ui.controls?.controls?.[g];
+  // Validar contra el registro completo: la capa puede estar oculta en la barra compacta.
+  const ctrl = controlesParaMenu()[g];
   if (!ctrl) return false;
   const tool = h ? ctrl.tools?.[h] : null;
   if (h && !tool) return false;
@@ -9186,7 +9216,7 @@ async function usarHerramienta(g, h) {
     await ui.controls.render({ reset: true });
     if (accion) {
       if (ui.controls.control?.name !== g) await ui.controls.activate({ control: g });
-      const t = ui.controls.controls?.[g]?.tools?.[h] ?? tool;
+      const t = ui.controls.controls?.[g]?.tools?.[h] ?? CONTROLES_NATIVOS[g]?.tools?.[h] ?? tool;
       if (!t) return false;
       if (t.toggle) {
         const nuevo = !t.active;
@@ -9230,7 +9260,7 @@ Hooks.on("renderSceneControls", app => {
 
 /** Las tarjetas de la barra: un grupo por tarjeta, con cada herramienta explicada y lista para usar. */
 function htmlBarra(soloSeccion = null) {
-  const controles = ui.controls?.controls ?? {};
+  const controles = controlesParaMenu();
   const loc = x => (x ? game.i18n.localize(x) : "");
   const f = fijos();
   const comp = compacta();
@@ -9432,7 +9462,7 @@ function abrirMenuJugador() {
 
 /** El atajo Mayús+M y el viejo «mega menú»: ahora abren el menú de cada uno, en la barra. */
 function abrirMegaMenu() {
-  return game.user.isGM ? abrirPanelDM("jugar") : abrirMenuJugador();
+  return game.user.isGM ? abrirPanelDM("tiempo") : abrirMenuJugador();
 }
 
 /* ---------- La ventana del panel ---------- */
@@ -9486,6 +9516,15 @@ const OPS_PANEL = [
   ]]
 ];
 
+const OPS_POR_PESTANA = {
+  tiempo: ["diaSiguiente", "diaNoche", "luzHora", "hora", "calendario"],
+  grupo: ["santuario", "descansos", "estado", "tirada", "xp"],
+  mundo: ["rumor", "encuentro", "relojes", "suceso", "clima", "anunciar", "relojesFaccion", "sucesoDia", "proeza"],
+  escenas: ["siluetas", "balance", "viaje", "capasAbismo", "asistente", "sucesoAhora", "etiquetaEscena", "venenos", "danoIndirecto"],
+  mesa: ["jornada", "mercadillo", "pantalla", "plantillas", "choqueVerbe", "festejo", "recuperar"],
+  contenido: ["traducirFichas", "almacenReliquias", "reliquiasMenores", "quitarMenores"]
+};
+
 function textoEstadoPanel() {
   const d = hoyArcegris();
   const s = segundosDelDia();
@@ -9497,12 +9536,23 @@ function textoEstadoPanel() {
   return `${fecha ? `${escH(fecha)} · ` : ""}${hh}:${mm} · ${santo} · Barrera ${Number(game.settings.get(MOD, "relojBarrera")) || 0}/10${vig}`;
 }
 
-/** Las pestañas del Menú del DM: todo lo de Ecos, las hojas, la barra izquierda entera y los ajustes. */
+/** Pestañas del Menú del DM: funciones de campaña y cada familia de controles nativos por separado. */
 const PESTANAS_PANEL = [
-  ["ecos", "Ecos", "fa-mountain-sun", "El día, el grupo, el mundo y la mesa."],
+  ["tiempo", "Tiempo", "fa-clock", "Día, noche, reloj y calendario."],
+  ["grupo", "Grupo", "fa-users", "Descansos, estado, tiradas y experiencia del grupo."],
+  ["mundo", "Mundo", "fa-globe", "Rumores, encuentros, clima, relojes y sucesos del valle."],
+  ["escenas", "Escenas", "fa-mountain-sun", "Viajes, balance, asistentes, peligros y herramientas de cada escenario."],
+  ["mesa", "Mesa", "fa-dice-d20", "Herramientas que se usan durante una sesión."],
+  ["contenido", "Contenido", "fa-book-open", "Catálogos, traducción y gestión de objetos."],
   ["combate", "Combate", "fa-people-group", "Escuadras, unidades e iniciativa compartida de PNJ."],
   ["hojas", "Hojas", "fa-users", "Qué tiene encendido cada hoja (PJ y PNJ)."],
-  ["canvas", "Canvas", "fa-map", "Controles reales de Foundry y dnd5e: tokens, medición, paredes, puertas, luces, teselas, dibujos, regiones, sonidos y herramientas de módulos."],
+  ["jugar", "Tokens", "fa-hand-pointer", "Controles nativos de selección, movimiento, apuntado y medición."],
+  ["areas", "Áreas", "fa-shapes", "Plantillas de área y regiones nativas."],
+  ["paredes", "Paredes", "fa-door-closed", "Paredes, puertas y ventanas nativas."],
+  ["luces", "Luces", "fa-lightbulb", "Fuentes de luz, oscuridad y visión."],
+  ["mapa", "Mapa", "fa-map", "Teselas, dibujos, notas y niveles."],
+  ["ambiente", "Ambiente", "fa-volume-high", "Audio y efectos ambientales."],
+  ["modulos", "Módulos", "fa-puzzle-piece", "Herramientas aportadas por módulos y extensiones."],
   ["ajustes", "Ajustes", "fa-gear", "La barra, los descansos y los ajustes del módulo."]
 ];
 
@@ -9558,7 +9608,7 @@ class PanelDM extends foundry.applications.api.ApplicationV2 {
   }
 
   async _renderHTML() {
-    this._tab ??= "ecos";
+    this._tab ??= "tiempo";
     const santo = game.settings.get(MOD, "santuario");
     const boton = ([op, et, ic, tip]) => {
       const activo = (op === "santuario") && santo;
@@ -9566,7 +9616,11 @@ class PanelDM extends foundry.applications.api.ApplicationV2 {
       return `<button type="button" data-action="ecos" data-op="${op}" class="ecos-buscable ${activo ? "activo" : ""}" data-tooltip="${escH(tip)}" data-texto="${escH(`${et} ${tip}`.toLowerCase())}"><i class="fa-solid ${ic}"></i><span class="ecos-panel-et"><b>${etiqueta}</b><small>${escH(tip)}</small></span></button>`;
     };
     const taller = verbeApi() ? `<section><h3>Catálogo del Verbe</h3><p>Crea y publica técnicas universales sin seleccionar una hoja ni gastar sus Trazos.</p><button type="button" data-action="editorVerbe">Abrir taller del DM</button></section>` : "";
-    const ecos = taller + OPS_PANEL.map(([titulo, ops]) => `<section><h3>${titulo}</h3><div class="ecos-panel-botones">${ops.map(boton).join("")}</div></section>`).join("");
+    const htmlOps = (clave, titulo) => {
+      const ids = new Set(OPS_POR_PESTANA[clave] ?? []);
+      const ops = OPS_PANEL.flatMap(([, lista]) => lista).filter(([op]) => ids.has(op));
+      return `<section><h3>${titulo}</h3><div class="ecos-panel-botones">${ops.map(boton).join("")}</div></section>`;
+    };
     const comp = compacta();
     const ajustes = `<section><h3>La barra izquierda</h3>
         <p class="ecos-nota">Con la <b>barra compacta</b>, a la izquierda quedan solo Seleccionar, Regla y este menú; todo lo demás está en las pestañas de este menú (al usar un grupo, aparece a la izquierda mientras lo uses). La chincheta de cada tarjeta lo deja fijo. Cada usuario tiene su propia barra.</p>
@@ -9580,16 +9634,27 @@ class PanelDM extends foundry.applications.api.ApplicationV2 {
       <section><h3>Foundry</h3><p class="ecos-nota">La configuración de Foundry y de los demás módulos.</p>
         <div class="ecos-botones"><button type="button" data-action="configFoundry"><i class="fa-solid fa-gears"></i> Abrir la configuración de Foundry</button></div></section>`;
     const contenido = {
-      ecos,
+      tiempo: htmlOps("tiempo", "Tiempo y calendario"),
+      grupo: htmlOps("grupo", "Grupo y descansos"),
+      mundo: htmlOps("mundo", "Mundo y acontecimientos"),
+      escenas: htmlOps("escenas", "Escenas y viajes"),
+      mesa: htmlOps("mesa", "Herramientas de mesa"),
+      contenido: `${taller}${htmlOps("contenido", "Contenido y catálogos")}`,
       combate: `<section><h3>Unidades de combate</h3><p class="ecos-nota">Agrupa tokens PNJ sin borrar sus combatientes nativos. Desde la tarjeta de Acciones puedes asignar cada PNJ; aquí administras integrantes, líder y una iniciativa compartida por escuadra.</p><div class="ecos-botones"><button type="button" data-action="unidades"><i class="fa-solid fa-people-group"></i> Abrir gestor de unidades</button></div><p class="ecos-nota">La iniciativa se tira una vez con el líder y se copia a los miembros que ya están en el Combat Tracker. En esta primera etapa, los turnos de sus integrantes siguen siendo individuales.</p></section>`,
       hojas: `<section>${htmlHojas(this._filtroHojas ?? "personajes")}</section>`,
-      canvas: `<section><h3>Controles nativos del lienzo</h3><p class="ecos-nota">Estos son los controles que Foundry, dnd5e y los módulos activos registran para esta escena. No son imitaciones: cada botón activa su capa, herramienta, interruptor o acción nativa.</p><p class="ecos-nota">Elige una herramienta para entrar al lienzo. El menú se cerrará automáticamente y dejará visibles los controles que necesites usar.</p></section>${htmlBarra()}`,
+      jugar: `<section><p class="ecos-nota">Controles nativos de Foundry y dnd5e para seleccionar y mover tokens, apuntar objetivos y medir distancias. Aquí aparecen también las herramientas adicionales del grupo de tokens.</p></section>${htmlBarra("jugar")}`,
+      areas: `<section><p class="ecos-nota">En Foundry 13 se muestran las plantillas medidas. En Foundry 14 las áreas de conjuros se gestionan con Regiones; el menú conserva todas las herramientas que registre la versión instalada.</p></section>${htmlBarra("areas")}`,
+      paredes: `<section><p class="ecos-nota">Herramientas nativas para seleccionar y dibujar paredes, cambiar su tipo, colocar puertas y ventanas y editar sus propiedades.</p></section>${htmlBarra("paredes")}`,
+      luces: `<section><p class="ecos-nota">Herramientas nativas para colocar y editar fuentes de luz, cambiar la escena entre día y noche y gestionar la oscuridad o la exploración de visión.</p></section>${htmlBarra("luces")}`,
+      mapa: `<section><p class="ecos-nota">Herramientas de teselas, dibujos, notas del mapa y niveles. Cada botón abre la capa o acción original de Foundry o del módulo que la aporta.</p></section>${htmlBarra("mapa")}`,
+      ambiente: `<section><p class="ecos-nota">Sonidos ambientales y efectos visuales registrados por Foundry o por los módulos activos.</p></section>${htmlBarra("ambiente")}`,
+      modulos: `<section><p class="ecos-nota">Controles aportados por extensiones instaladas. Los controles nativos tienen sus pestañas propias.</p></section>${htmlBarra("modulos")}`,
       ajustes
     };
     const nav = PESTANAS_PANEL.map(([k, et, ic, tip]) => `<button type="button" data-action="pestanaPanel" data-p="${k}" class="${this._tab === k ? "activo" : ""}" data-tooltip="${escH(tip)}"><i class="fa-solid ${ic}"></i> ${et}</button>`).join("");
     const panes = PESTANAS_PANEL.map(([k]) => `<div class="ecos-pestana" data-pestana="${k}" ${this._tab === k ? "" : "hidden"}>${contenido[k] || `<p class="ecos-nota">Nada por aquí.</p>`}</div>`).join("");
     return `<div class="ecos-mega-barra">
-        <input type="search" class="ecos-buscar" placeholder="Buscar en todo el menú (puerta, luz, clima, descanso, Claudia…)" autocomplete="off">
+        <input type="search" class="ecos-buscar" placeholder="Buscar en todo el menú (pared, luz, puerta, región, token, viaje…)" autocomplete="off">
       </div>
       <nav class="ecos-pestanas">${nav}</nav>
       <p class="ecos-panel-estado">${textoEstadoPanel()}</p>
@@ -9779,7 +9844,10 @@ function abrirPanelDM(tab = null) {
   if (!game.user.isGM) return;
   panelDM ??= new PanelDM();
   if (typeof tab === "string") {
-    panelDM._tab = tab;
+    // Compatibilidad con las pestañas antiguas de api.panelDM("ecos"|"canvas"|"jugar").
+    const alias = { ecos: "tiempo", canvas: "jugar" };
+    const destino = alias[tab] ?? tab;
+    if (PESTANAS_PANEL.some(([clave]) => clave === destino)) panelDM._tab = destino;
     panelDM._busqueda = "";
   }
   return panelDM.render({ force: true });
