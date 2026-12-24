@@ -1,3 +1,6 @@
+## 3.92.145 — 2026-12-24
+
+- Actualización automática de Ecos desde main (7c3f7c3): fix: Forma salvaje transforma directo en una forma concreta y no pone anillo sobre el arte hecho a mano. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.144 — 2026-12-24
 
 - Actualización automática de Ecos desde main (4ff23c6): fix: el Release reintenta la subida aunque queden archivos generados sin preparar. Consulta los commits incluidos para el detalle de los cambios.
