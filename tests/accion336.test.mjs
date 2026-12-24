@@ -104,8 +104,12 @@ test('3.93 · el menú del DM conserva todos los controles nativos y los clasifi
     assert.match(main, new RegExp(`\\["${tab}",`), `existe la pestaña ${tab}`);
   }
 
-  const opsBlock = main.match(/const OPS_PANEL = \\[([\\s\\S]*?)\\n\\];\\n\\nconst OPS_POR_PESTANA/)?.[1];
-  const mapBlock = main.match(/const OPS_POR_PESTANA = \\{([\\s\\S]*?)\\n\\};/)?.[1];
+  const opsStart = main.indexOf('const OPS_PANEL = [');
+  const mapStart = main.indexOf('const OPS_POR_PESTANA = {', opsStart);
+  const opsEnd = main.indexOf("\n];", opsStart);
+  const mapEnd = main.indexOf("\n};", mapStart);
+  const opsBlock = main.slice(opsStart, opsEnd);
+  const mapBlock = main.slice(mapStart, mapEnd);
   assert.ok(opsBlock && mapBlock, 'están definidas las funciones y su clasificación');
   const ops = [...opsBlock.matchAll(/^\\s+\\["([^"]+)",/gm)]
     .map(match => match[1])
