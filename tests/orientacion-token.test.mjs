@@ -365,13 +365,14 @@ class MockOrientationGraphics {
     this.destroyed = false;
     this.visible = true;
     this.arcs = [];
+    this.commands = [];
     this.position = { set: (x, y) => { this.x = x; this.y = y; } };
   }
-  clear() { this.arcs = []; return this; }
-  lineStyle(...args) { this.lastLineStyle = args; return this; }
-  arc(...args) { this.arcs.push(args); return this; }
-  moveTo(...args) { this.lastMoveTo = args; return this; }
-  lineTo(...args) { this.lastLineTo = args; return this; }
+  clear() { this.arcs = []; this.commands = []; return this; }
+  lineStyle(...args) { this.lastLineStyle = args; this.commands.push(["lineStyle", ...args]); return this; }
+  arc(...args) { this.arcs.push(args); this.commands.push(["arc", ...args]); return this; }
+  moveTo(...args) { this.lastMoveTo = args; this.commands.push(["moveTo", ...args]); return this; }
+  lineTo(...args) { this.lastLineTo = args; this.commands.push(["lineTo", ...args]); return this; }
   destroy() {
     this.parent?.removeChild?.(this);
     this.destroyed = true;
@@ -419,8 +420,19 @@ test("las marcas de orientación usan ControlsLayer y nunca contaminan TokenLaye
     assert.equal(controlsLayer.children.length, 1);
     assert.equal(graphics.x, 125);
     assert.equal(graphics.y, 240);
-    assert.deepEqual(graphics.arcs[0].slice(0, 3), [50, 40, 47],
+    assert.deepEqual(graphics.arcs[0].slice(0, 2), [50, 40],
       "la geometría usa el centro local del token, no coordenadas globales duplicadas");
+    assert.ok(Math.abs(graphics.arcs[0][2] - 49.4) < 1e-9,
+      "el anillo queda separado del borde del token");
+    const indicesArco = graphics.commands.map((c, i) => c[0] === "arc" ? i : -1).filter(i => i >= 0);
+    assert.equal(indicesArco.length, graphics.arcs.length);
+    assert.ok(indicesArco.every(i => graphics.commands[i - 1]?.[0] === "moveTo"),
+      "cada arco empieza una subruta: no hay cuerdas que atraviesen el retrato");
+    const flecha = graphics.commands.slice(-3);
+    assert.deepEqual(flecha.map(c => c[0]), ["moveTo", "lineTo", "lineTo"],
+      "la dirección se representa con una punta exterior");
+    assert.ok(flecha.every(c => Math.hypot(c[1] - 50, c[2] - 40) >= 51.4),
+      "ningún punto de la flecha invade la ilustración del token");
 
     // El ticker acompaña el token durante el arrastre sin dejar una copia en su posición anterior.
     const geometriaInicial = JSON.stringify(graphics.arcs);

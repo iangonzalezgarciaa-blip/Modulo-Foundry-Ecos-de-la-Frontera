@@ -26,8 +26,8 @@ export function rotacionOrientacion(tokenDoc) {
 export function grosorMarcas() {
   try {
     const v = Number(game.settings.get(MOD, "grosorMarcasOrientacion"));
-    return Number.isFinite(v) ? Math.max(1, Math.min(10, v)) : 4;
-  } catch { return 4; }
+    return Number.isFinite(v) ? Math.max(1, Math.min(10, v)) : 2.5;
+  } catch { return 2.5; }
 }
 
 /** El cono de visión sigue la mirada táctica (flag), no la rotación de la miniatura. */
@@ -440,7 +440,9 @@ export function dibujarMarcaOrientacion(token) {
     const w = Number(token.w) || 0, h = Number(token.h) || 0;
     const cx = w / 2, cy = h / 2;
     const grosor = grosorMarcas();
-    const r = Math.min(w, h) / 2 + 3 + grosor;
+    // Deja un margen real entre el borde del token y el trazo, incluido su contorno oscuro.
+    const separacion = Math.max(5, Math.min(10, Math.min(w, h) * 0.08));
+    const r = Math.min(w, h) / 2 + separacion + (grosor + 1.6) / 2;
     const hex = !!(canvas.grid?.isHexagonal || canvas.grid?.grid?.isHexagonal);
     const orientacion = rotacionOrientacion(doc);
     const geometria = [w, h, orientacion, hex ? 1 : 0, grosor].join(":");
@@ -452,19 +454,36 @@ export function dibujarMarcaOrientacion(token) {
       g.clear();
       // Grosor configurable: con el valor 1,35 se vuelve al trazo fino original.
       const visible = grosor > 1.35;
+      const gap = (hex ? 3 : 2.5) * Math.PI / 180;
+      const inicioArco = angulo => ({
+        x: cx + Math.cos(angulo) * r,
+        y: cy + Math.sin(angulo) * r
+      });
       const arc = (a, b, color, alpha) => {
-        if (visible) { g.lineStyle(grosor + 2, 0x000000, Math.min(0.55, alpha + 0.15)); g.arc(cx, cy, r, a, b); }
-        g.lineStyle(grosor, color, visible ? Math.min(0.95, alpha * 2.1) : alpha);
+        const inicio = inicioArco(a);
+        // Cada sector es una subruta independiente: evita cuerdas diagonales sobre el retrato.
+        if (visible) {
+          g.lineStyle(grosor + 1.6, 0x111111, 0.72);
+          g.moveTo(inicio.x, inicio.y);
+          g.arc(cx, cy, r, a, b);
+        }
+        g.lineStyle(grosor, color, visible ? 0.96 : alpha);
+        g.moveTo(inicio.x, inicio.y);
         g.arc(cx, cy, r, a, b);
       };
-      arc(front - half, front + half, 0x62c9c5, 0.40);
-      arc(front + half, front + Math.PI - half, 0xc5b178, 0.26);
-      arc(front + Math.PI - half, front + Math.PI + half, 0xd77b79, 0.36);
+      arc(front - half + gap, front + half - gap, 0x62c9c5, 0.40);
+      arc(front + half + gap, front + Math.PI - half - gap, 0xc5b178, 0.26);
+      arc(front + Math.PI - half + gap, front + Math.PI + half - gap, 0xd77b79, 0.36);
       const leftStart = front + Math.PI + half, leftEnd = front + 2 * Math.PI - half;
-      if (leftEnd - leftStart > 0) arc(leftStart, leftEnd, 0xc5b178, 0.26);
-      g.lineStyle(Math.max(1.6, grosor), 0x75d5d0, visible ? 0.9 : 0.43);
-      g.moveTo(cx + Math.cos(front) * (r - 4 - grosor), cy + Math.sin(front) * (r - 4 - grosor));
-      g.lineTo(cx + Math.cos(front) * (r + 2 + grosor), cy + Math.sin(front) * (r + 2 + grosor));
+      if (leftEnd - leftStart > 2 * gap) arc(leftStart + gap, leftEnd - gap, 0xc5b178, 0.26);
+
+      // Punta de orientación exterior: marca el frente sin introducir una línea en el token.
+      const ux = Math.cos(front), uy = Math.sin(front), tx = -uy, ty = ux;
+      const baseR = r + 3, tipR = r + 11, halfWidth = Math.max(3.5, grosor * 1.2);
+      g.lineStyle(Math.max(2, grosor * 0.9), 0x75d5d0, 0.98);
+      g.moveTo(cx + ux * baseR + tx * halfWidth, cy + uy * baseR + ty * halfWidth);
+      g.lineTo(cx + ux * tipR, cy + uy * tipR);
+      g.lineTo(cx + ux * baseR - tx * halfWidth, cy + uy * baseR - ty * halfWidth);
       g._ecosGeometria = geometria;
     }
     g.visible = true;
@@ -967,7 +986,7 @@ function registrarAjustes() {
           instalarSincronizadorMarcasOrientacion();
         }
       } }],
-    ["grosorMarcasOrientacion", { name: "Grosor del anillo de orientación", hint: "Ancho del anillo alrededor del token (1 a 10). Predeterminado: 4. Pon 1.35 para volver al trazo fino original.", scope: "world", config: true, type: Number, default: 4,
+    ["grosorMarcasOrientacion", { name: "Grosor del anillo de orientación", hint: "Ancho del anillo exterior (1 a 10). Predeterminado recomendado: 2,5; 1,35 conserva un trazo muy fino.", scope: "world", config: true, type: Number, default: 2.5,
       onChange: () => (canvas?.tokens?.placeables ?? []).forEach(dibujarMarcaOrientacion) }],
     ["visionSigueMirada", { name: "La visión sigue la mirada", hint: "El cono de visión del token gira junto con el anillo (T, Ctrl + rueda). Desactívalo para que la visión use la rotación normal del token.", scope: "world", config: true, type: Boolean, default: true,
       onChange: () => (canvas?.tokens?.placeables ?? []).forEach(refrescarVision) }],
