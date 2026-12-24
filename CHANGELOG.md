@@ -1,3 +1,6 @@
+## 3.92.148 — 2026-12-24
+
+- Actualización automática de Ecos desde main (05021b6): feat: el cono de visión gira con el anillo de orientación y el anillo es más grueso y visible (ajustes para volver atrás). Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.147 — 2026-12-24
 
 - Actualización automática de Ecos desde main (fd8b9df): feat: los caminos de mega-dones tienen ocho eslabones principales que caben en los huecos; el resto pasa a ramas opcionales. Consulta los commits incluidos para el detalle de los cambios.
