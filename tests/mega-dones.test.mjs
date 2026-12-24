@@ -5,6 +5,11 @@ import fs from "node:fs";
 const catalog = JSON.parse(fs.readFileSync(new URL("../data/mega-dones.json", import.meta.url), "utf8"));
 const categories = ["oficio", "fuera", "combate"];
 const slots = [2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15, 17, 18, 20];
+// Columna de cada camino (cabe en los huecos 2, 3, 5, 8, 11, 14, 17 y 20) y ramas opcionales.
+const mainSpine = [2, 3, 5, 7, 11, 14, 17, 20];
+const mainBranches = { 6: 5, 9: 7, 10: 7, 13: 11, 15: 14, 18: 17 };
+const expansionSpine = [1, 3, 5, 7, 11, 13, 17, 19];
+const expansionBranches = { 9: 7, 15: 13 };
 const expansionLevels = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19];
 const classes = ["barbarian", "bard", "cleric", "druid", "fighter", "monk", "paladin", "ranger", "rogue", "sorcerer", "warlock", "wizard", "artificer"];
 
@@ -24,7 +29,7 @@ test("cada nivel tiene opciones independientes de las tres clasificaciones", () 
   }
 });
 
-test("los tres caminos encadenados avanzan por los 14 huecos reales", () => {
+test("los tres caminos encadenados tienen una columna de ocho eslabones y ramas opcionales", () => {
   const index = new Map(catalog.megaDones.map(d => [d.id, d]));
   for (const category of categories) {
     const chain = catalog.megaDones.filter(d => d.categoria === category && d.tipo === "encadenada"
@@ -33,11 +38,14 @@ test("los tres caminos encadenados avanzan por los 14 huecos reales", () => {
       .sort((a,b) => a.nivel-b.nivel);
     assert.deepEqual(chain.map(d => d.nivel), slots);
     let prior = index.get({ oficio:"oficio-maestro-iniciado", fuera:"cronista-de-campo", combate:"guarda-de-la-frontera" }[category]);
-    for (const node of chain) {
-      assert.deepEqual(node.prerrequisitosDotes, [prior.id]);
+    const byLevel = new Map(chain.map(d => [d.nivel, d]));
+    for (const level of mainSpine) {
+      const node = byLevel.get(level);
+      assert.deepEqual(node.prerrequisitosDotes, [prior.id], node.id);
       assert.ok(node.nivel > prior.nivel);
       prior = node;
     }
+    for (const [level, from] of Object.entries(mainBranches)) assert.deepEqual(byLevel.get(Number(level)).prerrequisitosDotes, [byLevel.get(from).id]);
   }
 });
 
@@ -51,7 +59,8 @@ test("cada hito alterno añade tres solitarios y dos caminos con prerrequisitos"
     const chain = catalog.megaDones.filter(d => d.id.startsWith(prefix + "-")).sort((a,b) => a.nivel-b.nivel);
     assert.deepEqual(chain.map(d => d.nivel), expansionLevels);
     assert.deepEqual(chain[0].prerrequisitosDotes, []);
-    for (let i=1;i<chain.length;i++) assert.deepEqual(chain[i].prerrequisitosDotes, [chain[i-1].id]);
+    for (let i=1;i<expansionSpine.length;i++) assert.deepEqual(chain.find(d => d.nivel === expansionSpine[i]).prerrequisitosDotes, [prefix + "-" + expansionSpine[i-1]]);
+    for (const [level, from] of Object.entries(expansionBranches)) assert.deepEqual(chain.find(d => d.nivel === Number(level)).prerrequisitosDotes, [prefix + "-" + from]);
   }
 });
 
@@ -130,6 +139,6 @@ test("la segunda ampliación añade cinco opciones por hito impar", () => {
     const chain = catalog.megaDones.filter(d=>d.id.startsWith(prefix+"-")).sort((a,b)=>a.nivel-b.nivel);
     assert.deepEqual(chain.map(d=>d.nivel), lvls);
     assert.deepEqual(chain[0].prerrequisitosDotes, []);
-    for(let i=1;i<chain.length;i++) assert.deepEqual(chain[i].prerrequisitosDotes,[chain[i-1].id]);
+    for(let i=1;i<expansionSpine.length;i++) assert.deepEqual(chain.find(d => d.nivel === expansionSpine[i]).prerrequisitosDotes,[prefix + "-" + expansionSpine[i-1]]);
   }
 });

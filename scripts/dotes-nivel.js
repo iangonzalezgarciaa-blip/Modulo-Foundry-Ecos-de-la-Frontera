@@ -1141,6 +1141,7 @@ export function guiaDotesHTML() {
 <p>En cada hueco eliges <b>solo una</b> clasificación y un único mega-don. No puedes dividir una elección entre dos caminos. Los mega-dones solitarios no exigen invertir en una cadena; los encadenados requieren poseer el eslabón anterior.</p>
 <h2>Niveles de elección</h2>
 <table><thead><tr><th>Nivel</th><th>Elección</th></tr></thead><tbody>${HUECOS_DOTE.map(fila).join("")}</tbody></table>
+<p>Cada camino encadenado tiene <b>ocho eslabones principales</b> que caben en tus huecos; sus demás eslabones son <b>ramas opcionales</b> que exigen el eslabón principal anterior.</p>
 <p>Los mega-dones elegidos antes de esta progresión en niveles que ya no tienen hueco se conservan en la hoja como <b>hueco anterior</b>.</p>
 <p>El nivel del mega-don es su nivel mínimo. Un hueco de nivel superior puede elegir un mega-don de nivel inferior si cumple sus requisitos. El hueco independiente de Linaje de nivel 1 se mantiene separado. Dotes históricas anteriores conservan sus registros y siguen disponibles para el DM.</p>
 <p>Se respetan los requisitos de clase, especie, anatomía, característica, competencia y Pericia, además de los prerrequisitos de cada camino. Cuando una condición no pueda comprobarse en la ficha aparecerá como <b>Lo confirma el DM</b>; no significa que el requisito desaparezca. El jugador puede usar <b>Quitar</b> o <b>Deshacer</b> para liberar una elección y corregirla con el DM.</p>

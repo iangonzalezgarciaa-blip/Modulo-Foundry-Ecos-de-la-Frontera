@@ -2,22 +2,16 @@
   "schemaVersion": 1,
   "titulo": "Mega-dones de Ecos de la Frontera",
   "version": 5,
-  "politica": "Cada hueco concede exactamente un mega-don. El jugador elige una sola clasificación: oficio, fuera de combate o dentro de combate. Los caminos encadenados exigen haber elegido el eslabón anterior en un hueco previo; los mega-dones solitarios no requieren inversión previa.",
+  "politica": "Cada hueco concede exactamente un mega-don. El jugador elige una sola clasificación: oficio, fuera de combate o dentro de combate. Los caminos encadenados exigen haber elegido el eslabón anterior en un hueco previo; los mega-dones solitarios no requieren inversión previa. Cada camino tiene una columna de ocho eslabones que cabe en los huecos de mega-don; los demás eslabones son ramas opcionales que exigen el eslabón de la columna anterior a su nivel.",
   "nivelesDeEleccion": [
     1,
     2,
     3,
     5,
-    6,
-    7,
-    9,
-    10,
+    8,
     11,
-    13,
     14,
-    15,
     17,
-    18,
     20
   ],
   "clasificaciones": {
@@ -2148,7 +2142,7 @@
       "tipo": "encadenada",
       "descripcion": "Tu especialidad se convierte en referencia regional. Puedes enseñar a otros a producir una pieza funcional y supervisar una obra compleja sin perder de vista materiales, seguridad y plazos.",
       "prerrequisitosDotes": [
-        "cadena-oficio-6"
+        "cadena-oficio-5"
       ],
       "clase": [],
       "aliases": [],
@@ -2168,7 +2162,7 @@
       "tipo": "encadenada",
       "descripcion": "Has creado contactos en profesiones distintas. En un asentamiento donde pases al menos una hora, puedes localizar a alguien que conozca un oficio, institución o rumor relevante.",
       "prerrequisitosDotes": [
-        "cadena-fuera-6"
+        "cadena-fuera-5"
       ],
       "clase": [],
       "aliases": [],
@@ -2183,7 +2177,7 @@
       "tipo": "encadenada",
       "descripcion": "Puedes coordinar una retirada o avance. Como Acción adicional, un aliado que pueda oírte se mueve 5 pies sin provocar ataques de oportunidad; usos igual a tu bonificador de competencia por Descanso Largo.",
       "prerrequisitosDotes": [
-        "cadena-combate-6"
+        "cadena-combate-5"
       ],
       "clase": [],
       "aliases": [],
@@ -2250,7 +2244,7 @@
       "tipo": "encadenada",
       "descripcion": "Puedes diseñar variantes propias de tus productos y justificar su fabricación. Una vez por proyecto, sustituyes un material difícil por otro equivalente sin degradar la función principal.",
       "prerrequisitosDotes": [
-        "cadena-oficio-9"
+        "cadena-oficio-7"
       ],
       "clase": [],
       "aliases": [
@@ -2272,7 +2266,7 @@
       "tipo": "encadenada",
       "descripcion": "Tu palabra inspira confianza entre quienes conocen tu trabajo. Una vez por Descanso Largo puedes pedir que una criatura neutral escuche una propuesta antes de decidir su respuesta.",
       "prerrequisitosDotes": [
-        "cadena-fuera-9"
+        "cadena-fuera-7"
       ],
       "clase": [],
       "aliases": [],
@@ -2287,7 +2281,7 @@
       "tipo": "encadenada",
       "descripcion": "Puedes proteger a dos aliados adyacentes mientras mantengas tu posición. Una vez por Descanso Corto, reduce en 1d8 + tu bonificador de competencia el daño de un ataque que impacte a uno de ellos.",
       "prerrequisitosDotes": [
-        "cadena-combate-9"
+        "cadena-combate-7"
       ],
       "clase": [],
       "aliases": [],
@@ -2302,7 +2296,7 @@
       "tipo": "encadenada",
       "descripcion": "Tu nombre atrae encargos de instituciones. Puedes solicitar acceso a un taller, archivo o proveedor profesional cuando presentes un proyecto concreto y una garantía razonable.",
       "prerrequisitosDotes": [
-        "cadena-oficio-10"
+        "cadena-oficio-7"
       ],
       "clase": [],
       "aliases": [],
@@ -2322,7 +2316,7 @@
       "tipo": "encadenada",
       "descripcion": "Organizas expediciones y rutas alternativas. Cuando un viaje se interrumpe, puedes proponer una ruta secundaria viable con los mapas y recursos disponibles.",
       "prerrequisitosDotes": [
-        "cadena-fuera-10"
+        "cadena-fuera-7"
       ],
       "clase": [],
       "aliases": [],
@@ -2337,7 +2331,7 @@
       "tipo": "encadenada",
       "descripcion": "Al iniciar una maniobra, tus aliados reconocen la señal. Una vez por Descanso Largo, hasta tres aliados pueden moverse hasta 10 pies como Reacción cuando tú impactes o fuerces a un enemigo a fallar una salvación.",
       "prerrequisitosDotes": [
-        "cadena-combate-10"
+        "cadena-combate-7"
       ],
       "clase": [],
       "aliases": [],
@@ -2406,7 +2400,7 @@
       "tipo": "encadenada",
       "descripcion": "Diriges varios especialistas y coordinas producción a escala. El DM puede permitir que tu gremio resuelva una necesidad material local durante una temporada con coste y consecuencias apropiadas.",
       "prerrequisitosDotes": [
-        "cadena-oficio-13"
+        "cadena-oficio-11"
       ],
       "clase": [],
       "aliases": [],
@@ -2428,7 +2422,7 @@
       "tipo": "encadenada",
       "descripcion": "Tu criterio es solicitado por autoridades. Puedes conseguir una audiencia formal o participar como asesor cuando el asunto afecte a una región que hayas estudiado.",
       "prerrequisitosDotes": [
-        "cadena-fuera-13"
+        "cadena-fuera-11"
       ],
       "clase": [],
       "aliases": [],
@@ -2443,7 +2437,7 @@
       "tipo": "encadenada",
       "descripcion": "Tu presencia sostiene la línea. Mientras estés consciente, los aliados a 5 pies de ti tienen ventaja en pruebas para resistir ser empujados; además, puedes levantarte de Derribado usando solo 5 pies de movimiento.",
       "prerrequisitosDotes": [
-        "cadena-combate-13"
+        "cadena-combate-11"
       ],
       "clase": [],
       "aliases": [
@@ -2512,7 +2506,7 @@
       "tipo": "encadenada",
       "descripcion": "Formas a otros maestros y evalúas su trabajo. Puedes certificar calidad, mediar disputas técnicas y detectar fraudes profesionales que no dependan de magia o engaños sobrenaturales.",
       "prerrequisitosDotes": [
-        "cadena-oficio-15"
+        "cadena-oficio-14"
       ],
       "clase": [],
       "aliases": [],
@@ -2534,7 +2528,7 @@
       "tipo": "encadenada",
       "descripcion": "Construyes acuerdos entre facciones que no confían entre sí. Una vez por campaña puedes conseguir una reunión segura si ambas partes tienen una razón creíble para asistir.",
       "prerrequisitosDotes": [
-        "cadena-fuera-15"
+        "cadena-fuera-14"
       ],
       "clase": [],
       "aliases": [],
@@ -2549,7 +2543,7 @@
       "tipo": "encadenada",
       "descripcion": "Una vez por Descanso Largo puedes convertir un fallo de salvación tuyo en éxito, siempre que no sea una salvación contra muerte. Tras usarlo, no puedes usar Reacciones hasta el inicio de tu siguiente turno.",
       "prerrequisitosDotes": [
-        "cadena-combate-15"
+        "cadena-combate-14"
       ],
       "clase": [],
       "aliases": [],
@@ -2616,7 +2610,7 @@
       "tipo": "encadenada",
       "descripcion": "Has llevado tu oficio al límite de lo conocido. Una vez por campaña puedes completar o restaurar una obra de importancia histórica, siempre con recursos, tiempo y apoyo suficientes.",
       "prerrequisitosDotes": [
-        "cadena-oficio-18"
+        "cadena-oficio-17"
       ],
       "clase": [],
       "aliases": [],
@@ -2638,7 +2632,7 @@
       "tipo": "encadenada",
       "descripcion": "Tu testimonio puede cambiar la dirección de una investigación pública. Una vez por campaña puedes presentar una síntesis de pruebas ante una institución y exigir que sea evaluada formalmente.",
       "prerrequisitosDotes": [
-        "cadena-fuera-18"
+        "cadena-fuera-17"
       ],
       "clase": [],
       "aliases": [],
@@ -2653,7 +2647,7 @@
       "tipo": "encadenada",
       "descripcion": "Tu nombre se convierte en una promesa en el campo de batalla. Una vez por Descanso Largo, durante un turno obtienes resistencia al daño contundente, perforante y cortante y ventaja en pruebas para resistir desplazamientos; no anula condiciones ni efectos.",
       "prerrequisitosDotes": [
-        "cadena-combate-18"
+        "cadena-combate-17"
       ],
       "clase": [],
       "aliases": [],
@@ -3247,7 +3241,7 @@
       "descripcion": "Foundry concede Pericia con herramientas de carpintero. Al supervisar una obra mundana trabajas con seis personas y reduces un tercio el tiempo necesario; el coste no cambia.",
       "clase": [],
       "prerrequisitosDotes": [
-        "cadena-taller-campana-9"
+        "cadena-taller-campana-7"
       ],
       "aliases": [],
       "oficio": "Ingeniería de campaña",
@@ -3313,7 +3307,7 @@
       "descripcion": "Fundas una red de seis artesanos no combatientes donde haya taller o mercado. Una vez por semana solicitas una reparación compleja o fabricas un objeto común a precio de coste; requiere materiales, salario y una jornada.",
       "clase": [],
       "prerrequisitosDotes": [
-        "cadena-taller-campana-15"
+        "cadena-taller-campana-13"
       ],
       "aliases": [],
       "oficio": "Ingeniería de campaña",
@@ -3430,7 +3424,7 @@
       "descripcion": "Una vez por Descanso Largo, como Acción adicional eliges hasta competencia aliados a 30 pies. Cada uno obtiene +1 CA contra el siguiente ataque antes de tu próximo turno.",
       "clase": [],
       "prerrequisitosDotes": [
-        "cadena-mando-frontera-9"
+        "cadena-mando-frontera-7"
       ],
       "aliases": [],
       "oficio": null
@@ -3475,7 +3469,7 @@
       "descripcion": "Una vez por Descanso Largo, cuando un aliado a 30 pies queda Derribado, Agarrado o Asustado, usas tu Reacción para permitir que hasta competencia aliados se desplacen 10 pies sin provocar ataques de oportunidad.",
       "clase": [],
       "prerrequisitosDotes": [
-        "cadena-mando-frontera-15"
+        "cadena-mando-frontera-13"
       ],
       "aliases": [],
       "oficio": null
@@ -4097,7 +4091,7 @@
       "descripcion": "En una región donde tengas taller puedes solicitar una reparación, herramienta común o proveedor fiable. Una vez por semana el DM debe ofrecer una alternativa realista, con precio y plazo.",
       "clase": [],
       "prerrequisitosDotes": [
-        "cadena-cofradia-viva-9"
+        "cadena-cofradia-viva-7"
       ],
       "aliases": [],
       "oficio": "Administración de talleres",
@@ -4119,7 +4113,7 @@
       "descripcion": "Puedes organizar una reunión neutral entre dos grupos que estén dispuestos a hablar. Cada parte conserva sus decisiones y puede retirarse; tú obtienes ventaja en la primera prueba de Persuasión para fijar el encuentro.",
       "clase": [],
       "prerrequisitosDotes": [
-        "cadena-red-de-rastros-9"
+        "cadena-red-de-rastros-7"
       ],
       "aliases": []
     },
@@ -4205,7 +4199,7 @@
       "descripcion": "Formas a tres aprendices para una especialidad concreta. Durante un proyecto, sus pruebas de herramienta no pueden sufrir desventaja por falta de instrucción o coordinación si disponen del equipo apropiado.",
       "clase": [],
       "prerrequisitosDotes": [
-        "cadena-cofradia-viva-15"
+        "cadena-cofradia-viva-13"
       ],
       "aliases": [],
       "oficio": "Administración de talleres",
@@ -4227,7 +4221,7 @@
       "descripcion": "Tus mensajes llegan a una red de contactos en regiones distantes en un plazo de 1d4 días, si existe una ruta de comunicación. Puedes enviar una pregunta concreta y recibir una respuesta breve, no transportar objetos ni transmitir conjuros.",
       "clase": [],
       "prerrequisitosDotes": [
-        "cadena-red-de-rastros-15"
+        "cadena-red-de-rastros-13"
       ],
       "aliases": []
     },

@@ -7,6 +7,12 @@ const catalog = JSON.parse(read("data/mega-dones.json"));
 const oldDnd = JSON.parse(read("data/dotes-dnd5e-originales.json"));
 const categories = ["oficio", "fuera", "combate"];
 const slots = [2, 3, 5, 6, 7, 9, 10, 11, 13, 14, 15, 17, 18, 20];
+// Columna de cada camino (cabe en los huecos 2, 3, 5, 8, 11, 14, 17 y 20) y ramas opcionales.
+const mainSpine = [2, 3, 5, 7, 11, 14, 17, 20];
+const mainBranches = { 6: 5, 9: 7, 10: 7, 13: 11, 15: 14, 18: 17 };
+const expansionSpine = [1, 3, 5, 7, 11, 13, 17, 19];
+const expansionBranches = { 9: 7, 15: 13 };
+const byIdLevel = (chain, level) => chain.find(d => d.nivel === level);
 const expansionLevels = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19];
 const artisanTools = ["alchemist", "brewer", "calligrapher", "carpenter", "cartographer", "cobbler", "cook", "glassblower", "jeweler", "leatherworker", "mason", "painter", "potter", "smith", "tinker", "weaver", "woodcarver"];
 const classes = ["barbarian", "bard", "cleric", "druid", "fighter", "monk", "paladin", "ranger", "rogue", "sorcerer", "warlock", "wizard", "artificer"];
@@ -86,10 +92,14 @@ for (const category of categories) {
     .sort((a, b) => a.nivel - b.nivel);
   assert.deepEqual(chain.map(d => d.nivel), slots);
   let previous = catalog.megaDones.find(d => d.id === ({oficio:"oficio-maestro-iniciado",fuera:"cronista-de-campo",combate:"guarda-de-la-frontera"}[category]));
-  for (const step of chain) {
+  const byLevel = new Map(chain.map(d => [d.nivel, d]));
+  for (const level of mainSpine) {
+    const step = byLevel.get(level);
     assert.deepEqual(step.prerrequisitosDotes, [previous.id], `${step.id}: eslabón incorrecto`);
     previous = step;
   }
+  for (const [level, from] of Object.entries(mainBranches))
+    assert.deepEqual(byLevel.get(Number(level)).prerrequisitosDotes, [byLevel.get(from).id], `rama de nivel ${level}: debe exigir el eslabón de nivel ${from}`);
 }
 
 for (const [prefix, category] of [["cadena-taller-campana", "oficio"], ["cadena-mando-frontera", "combate"], ["cadena-cofradia-viva", "oficio"], ["cadena-red-de-rastros", "fuera"]]) {
@@ -97,10 +107,11 @@ for (const [prefix, category] of [["cadena-taller-campana", "oficio"], ["cadena-
   assert.deepEqual(chain.map(d => d.nivel), expansionLevels, prefix + ": debe avanzar cada dos niveles impares");
   assert.deepEqual(chain[0].prerrequisitosDotes, [], prefix + ": la raíz se elige en nivel 1");
   assert.equal(chain[0].categoria, category);
-  for (let i = 1; i < chain.length; i++) {
-    assert.deepEqual(chain[i].prerrequisitosDotes, [chain[i - 1].id], prefix + ": cada escalón exige el anterior");
-    assert.equal(chain[i].categoria, category);
-  }
+  for (let i = 1; i < chain.length; i++) assert.equal(chain[i].categoria, category);
+  for (let i = 1; i < expansionSpine.length; i++)
+    assert.deepEqual(byIdLevel(chain, expansionSpine[i]).prerrequisitosDotes, [prefix + "-" + expansionSpine[i - 1]], prefix + ": cada escalón de la columna exige el anterior");
+  for (const [level, from] of Object.entries(expansionBranches))
+    assert.deepEqual(byIdLevel(chain, Number(level)).prerrequisitosDotes, [prefix + "-" + from], prefix + ": rama opcional");
 }
 for (const level of expansionLevels) {
   const added = catalog.megaDones.filter(d => d.nivel === level && (
