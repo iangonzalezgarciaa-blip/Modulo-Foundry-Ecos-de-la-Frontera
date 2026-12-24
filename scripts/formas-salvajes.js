@@ -183,7 +183,7 @@ function dueñosDe(actor) {
   return own;
 }
 
-const artePropio = src => /^(worlds\/|tokenizer\/|assets\/ecos-frontera\/arte)/.test(String(src ?? ""));
+const artePropio = src => /^(worlds\/|tokenizer\/|ecos-arte\/|assets\/ecos-frontera\/arte)/.test(String(src ?? ""));
 const imagenVacia = src => !src || /icons\/svg\/mystery-man\.svg$/.test(src);
 
 /** Anillo lunar en el token de la forma. No toca el arte propio; guarda lo de antes para deshacer. Solo DM. */
@@ -192,6 +192,8 @@ export async function embellecerForma(doc) {
   const pt = doc.prototypeToken;
   if (pt?.ring?.enabled) return false;
   const tex = pt?.texture?.src ?? "";
+  // El arte hecho a mano (como las formas lunares de Blake) se deja tal cual.
+  if (artePropio(tex)) return false;
   let nueva = tex;
   if (imagenVacia(tex)) {
     const ingles = doc.flags?.babele?.originalName ?? null;
@@ -402,7 +404,9 @@ function parchearTransform() {
   const usar = proto.use, finalizar = proto._finalizeUsage, ocultar = proto.shouldHideChatButton;
   proto.use = async function (usage = {}, dialog = {}, message = {}) {
     if (!aplica(this) || SIN_FORMAS.has(claveAct(this))) { SIN_FORMAS.delete(claveAct(this)); return usar.call(this, usage, dialog, message); }
-    const uuid = await antesDeUsar(this);
+    // Una actividad que ya apunta a una forma concreta («Forma: Perro lunar») transforma directo en ella.
+    const directa = !this.transform?.mode && this.availableProfiles?.length === 1 ? this.availableProfiles[0].uuid : null;
+    const uuid = directa || await antesDeUsar(this);
     if (!uuid) return null;
     if (uuid === "otra") return usar.call(this, usage, dialog, message);
     ELEGIDAS.set(claveAct(this), uuid);
