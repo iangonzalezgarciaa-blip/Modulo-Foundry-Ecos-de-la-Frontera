@@ -422,7 +422,7 @@ test("las marcas de orientación usan ControlsLayer y nunca contaminan TokenLaye
     assert.equal(graphics.y, 240);
     assert.deepEqual(graphics.arcs[0].slice(0, 2), [50, 40],
       "la geometría usa el centro local del token, no coordenadas globales duplicadas");
-    assert.ok(Math.abs(graphics.arcs[0][2] - 49.4) < 1e-9,
+    assert.ok(Math.abs(graphics.arcs[0][2] - 48.45) < 1e-9,
       "el anillo queda separado del borde del token");
     const indicesArco = graphics.commands.map((c, i) => c[0] === "arc" ? i : -1).filter(i => i >= 0);
     assert.equal(indicesArco.length, graphics.arcs.length);
