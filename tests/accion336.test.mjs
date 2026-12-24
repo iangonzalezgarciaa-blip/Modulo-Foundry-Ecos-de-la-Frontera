@@ -111,7 +111,7 @@ test('3.93 · el menú del DM conserva todos los controles nativos y los clasifi
   const opsBlock = main.slice(opsStart, opsEnd);
   const mapBlock = main.slice(mapStart, mapEnd);
   assert.ok(opsBlock && mapBlock, 'están definidas las funciones y su clasificación');
-  const ops = [...opsBlock.matchAll(/^\\s+\\["([^"]+)",/gm)]
+  const ops = [...opsBlock.matchAll(/^\s+\["([^"]+)",/gm)]
     .map(match => match[1])
     .filter(id => !['Tiempo', 'Grupo', 'Mundo', 'Mesa'].includes(id));
   assert.equal(ops.length, 39, 'se conservan las 39 acciones previas del DM');
