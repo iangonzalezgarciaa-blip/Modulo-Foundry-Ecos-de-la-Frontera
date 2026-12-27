@@ -14,17 +14,17 @@ const expansionLevels = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19];
 const classes = ["barbarian", "bard", "cleric", "druid", "fighter", "monk", "paladin", "ranger", "rogue", "sorcerer", "warlock", "wizard", "artificer"];
 
 test("el catálogo reúne 264 mega-dones, sin sustituir el inventario histórico", () => {
-  assert.equal(catalog.megaDones.length, 264);
-  assert.equal(catalog.totalSolitarios, 182);
+  assert.equal(catalog.megaDones.length, 294);
+  assert.equal(catalog.totalSolitarios, 212);
   assert.equal(catalog.totalEncadenados, 82);
 });
 
 test("cada nivel tiene opciones independientes de las tres clasificaciones", () => {
   for (let level = 1; level <= 20; level++) {
     const rows = catalog.megaDones.filter(d => d.nivel === level && d.tipo === "solitaria");
-    assert.equal(rows.length, (level === 1 ? 8 : 6) + (expansionLevels.includes(level) ? 6 : 0), `nivel ${level}`);
+    assert.equal(rows.length, (level === 1 ? 8 : 6) + (expansionLevels.includes(level) ? 9 : 0), `nivel ${level}`);
     for (const category of categories) {
-      assert.equal(rows.filter(d => d.categoria === category).length, (level === 1 && category === "combate" ? 4 : 2) + (expansionLevels.includes(level) ? 2 : 0), `nivel ${level} · ${category}`);
+      assert.equal(rows.filter(d => d.categoria === category).length, (level === 1 && category === "combate" ? 4 : 2) + (expansionLevels.includes(level) ? 3 : 0), `nivel ${level} · ${category}`);
     }
   }
 });
@@ -140,5 +140,15 @@ test("la segunda ampliación añade cinco opciones por hito impar", () => {
     assert.deepEqual(chain.map(d=>d.nivel), lvls);
     assert.deepEqual(chain[0].prerrequisitosDotes, []);
     for(let i=1;i<expansionSpine.length;i++) assert.deepEqual(chain.find(d => d.nivel === expansionSpine[i]).prerrequisitosDotes,[prefix + "-" + expansionSpine[i-1]]);
+  }
+});
+
+
+test("la expansión de vida comunitaria cubre los diez hitos con tres mega-dones originales por nivel", () => {
+  const levels = [1,3,5,7,9,11,13,15,17,19];
+  for (const level of levels) {
+    const rows = catalog.megaDones.filter(d => d.nivel === level && ["despensa-viviente","voz-del-vecindario","defensor-de-civiles","maestro-de-aprendices","educador-popular","evacuacion-disciplinada","constructor-de-pozos","jurista-de-frontera","custodio-de-prisioneros","guardián-de-graneros","mediador-de-familias","rescate-bajo-fuego","tasador-de-mercados","diplomatico-de-comunidades","circulo-de-proteccion-civil","conservador-de-archivos","investigador-de-linajes","mando-de-refugio","ingeniero-de-acueductos","mediador-de-conflictos-publicos","escolta-de-lideres","fundador-de-gremio","consejero-de-sucesion","retirada-de-compania","arquitecto-de-refugios","veedor-de-instituciones","baluarte-de-refugiados","maestro-de-obras-publicas","estadista-de-frontera","ultima-linea-de-evacuacion"].includes(d.id));
+    assert.equal(rows.length, 3, "nivel " + level);
+    assert.deepEqual(rows.map(d => d.categoria).sort(), ["combate","fuera","oficio"]);
   }
 });
