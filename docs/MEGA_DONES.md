@@ -36,7 +36,7 @@ Un hueco de nivel N puede elegir mega-dones de nivel N o inferior, siempre que c
 
 ## Solitarios y caminos
 
-El catálogo contiene **264 mega-dones**: **182 solitarios** y **82 encadenados**. En los diez hitos alternos —niveles **1, 3, 5, 7, 9, 11, 13, 15, 17 y 19**— se incorporan dos tandas de expansión. Cada tanda añade cinco opciones por nivel: tres solitarias (una por clasificación) y dos eslabones encadenados. La segunda tanda suma otros 50 mega-dones: 30 solitarios y dos caminos completos de diez eslabones. Los nuevos caminos son Cofradía Viva (Oficio) y Red de Rastros (Fuera de combate); cada eslabón posterior exige el anterior.
+El catálogo contiene **294 mega-dones**: **212 solitarios** y **82 encadenados**. La expansión de vida comunitaria añade 30 opciones originales, diez por clasificación, centradas en abastecimiento, educación, justicia, salud pública, mediación, patrimonio y protección de civiles. En los diez hitos alternos —niveles **1, 3, 5, 7, 9, 11, 13, 15, 17 y 19**— se incorporan dos tandas de expansión. Cada tanda añade cinco opciones por nivel: tres solitarias (una por clasificación) y dos eslabones encadenados. La segunda tanda suma otros 50 mega-dones: 30 solitarios y dos caminos completos de diez eslabones. Los nuevos caminos son Cofradía Viva (Oficio) y Red de Rastros (Fuera de combate); cada eslabón posterior exige el anterior.
 
 Los caminos encadenados son opcionales. Para tomar un eslabón hay que poseer el anterior; el selector oculta las opciones cuyos requisitos todavía no se cumplen. Las elecciones antiguas y sus huecos no se modifican.
 
@@ -117,3 +117,8 @@ La primera elección normal de nivel 1 se ha añadido sin retirar los hitos prev
 - **Odonata:** Guardiana del Brezal reúne la reacción Paso del junco y Herbolaria de campaña. Añade Cataplasma experto, con +2 una vez por día, y tratamiento conjunto de dos pacientes al alcanzar Pericia en Naturaleza.
 
 El nuevo Item queda asignado al hueco `1`; las dos fichas antiguas se sustituyen únicamente después de crear correctamente el nuevo Item. El hueco `3` queda vacío para una elección distinta. Si falta una dote original, hay duplicados o existe una dote no relacionada ocupando nivel 1 o 3, la migración se omite sin alterar la ficha. La operación es idempotente.
+
+
+## Expansión temática: vida comunitaria e instituciones
+
+Se incorporan treinta mega-dones solitarios repartidos entre los hitos impares del nivel 1 al 19. Cada hito recibe una opción de Oficio, una de Fuera de combate y una de Dentro de combate. Los temas incluyen abastecimiento y conservación, formación de aprendices, agua y saneamiento, archivos, comercio, gremios, obras públicas, mediación familiar, educación, justicia, genealogía, diplomacia comunitaria y evacuación de civiles. Son capacidades útiles en la vida cotidiana y en la campaña; no generan recursos, autoridad, información ni obediencia de forma gratuita. Las obras requieren materiales, trabajadores, financiación y tiempo; las capacidades sociales respetan la voluntad de los PNJ; las opciones tácticas usan acciones, reacciones y límites explícitos.
