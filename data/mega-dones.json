@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "titulo": "Mega-dones de Ecos de la Frontera",
-  "version": 5,
+  "version": 6,
   "politica": "Cada hueco concede exactamente un mega-don. El jugador elige una sola clasificación: oficio, fuera de combate o dentro de combate. Los caminos encadenados exigen haber elegido el eslabón anterior en un hueco previo; los mega-dones solitarios no requieren inversión previa. Cada camino tiene una columna de ocho eslabones que cabe en los huecos de mega-don; los demás eslabones son ramas opcionales que exigen el eslabón de la columna anterior a su nivel.",
   "nivelesDeEleccion": [
     1,
@@ -35,7 +35,7 @@
     "wizard": "Mago",
     "artificer": "Artífice"
   },
-  "totalSolitarios": 182,
+  "totalSolitarios": 212,
   "totalEncadenados": 82,
   "megaDones": [
     {
@@ -4259,6 +4259,426 @@
       "prerrequisitosDotes": [
         "cadena-red-de-rastros-17"
       ],
+      "aliases": []
+    },
+    {
+      "id": "despensa-viviente",
+      "nombre": "Administrador de Abastos",
+      "nivel": 1,
+      "categoria": "oficio",
+      "familia": "Vida material y comunidad",
+      "tipo": "solitaria",
+      "descripcion": "Organizas raciones, reservas y conservación para una comunidad pequeña. Al terminar un Descanso Largo, si cuentas con cocina, recipientes e ingredientes pagados, preparas provisiones seguras para hasta diez criaturas durante tres días; el DM determina disponibilidad y coste según el asentamiento.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Vida material y comunidad",
+      "herramientas": [
+        "cook"
+      ],
+      "herramientasPericia": [],
+      "tecnicaOficio": "Una vez por Descanso Largo, preparas un lote de comida para hasta diez criaturas. Cuesta 1 po por criatura y evita que una ración común se estropee durante tres días; no crea alimento ni sustituye necesidades especiales."
+    },
+    {
+      "id": "voz-del-vecindario",
+      "nombre": "Voz del Vecindario",
+      "nivel": 1,
+      "categoria": "fuera",
+      "familia": "Instituciones, vínculos y cultura",
+      "tipo": "solitaria",
+      "descripcion": "Aprendes a escuchar las necesidades de una comunidad sin confundir rumores con hechos. Tras una hora conversando con residentes, identificas dos preocupaciones compartidas, una persona con autoridad informal y una vía razonable para solicitar ayuda; nadie queda obligado a colaborar.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": []
+    },
+    {
+      "id": "defensor-de-civiles",
+      "nombre": "Defensor de Civiles",
+      "nivel": 1,
+      "categoria": "combate",
+      "familia": "Protección de la comunidad",
+      "tipo": "solitaria",
+      "descripcion": "Sabes proteger a quienes no están preparados para luchar. Cuando una criatura voluntaria de tu tamaño o menor esté adyacente a ti, puedes usar tu Reacción para permitirle retirarse 5 pies sin provocar ataques de oportunidad de una criatura que puedas ver. Usos iguales a tu bonificador de competencia por Descanso Largo.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": []
+    },
+    {
+      "id": "maestro-de-aprendices",
+      "nombre": "Maestro de Aprendices",
+      "nivel": 3,
+      "categoria": "oficio",
+      "familia": "Vida material y comunidad",
+      "tipo": "solitaria",
+      "descripcion": "Puedes enseñar una tarea profesional sencilla y llevar registros claros del trabajo. Tras una jornada de instrucción, hasta tres aprendices competentes en potencia pueden colaborar en una labor mundana; el DM determina el tiempo ahorrado y exige herramientas, materiales y salarios reales.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Vida material y comunidad",
+      "herramientas": [
+        "calligrapher"
+      ],
+      "herramientasPericia": [],
+      "tecnicaOficio": "Durante una jornada puedes instruir hasta tres aprendices en una tarea relacionada con tu oficio. En el siguiente proyecto conjunto, una prueba de herramienta puede recibir ventaja si todos tienen materiales y equipo adecuados; una vez por Descanso Largo."
+    },
+    {
+      "id": "educador-popular",
+      "nombre": "Educador Popular",
+      "nivel": 3,
+      "categoria": "fuera",
+      "familia": "Instituciones, vínculos y cultura",
+      "tipo": "solitaria",
+      "descripcion": "Sabes convertir conocimientos difíciles en instrucciones comprensibles. Tras una hora de enseñanza, un grupo de hasta seis personas puede aprender una tarea básica o recordar información práctica; no concede competencias, idiomas ni niveles, pero facilita entrenamiento y transmisión de saberes.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": []
+    },
+    {
+      "id": "evacuacion-disciplinada",
+      "nombre": "Evacuación Disciplinada",
+      "nivel": 3,
+      "categoria": "combate",
+      "familia": "Protección de la comunidad",
+      "tipo": "solitaria",
+      "descripcion": "Cuando uses la acción Ayudar para que una criatura escape de un agarre o peligro físico, también puedes moverte hasta la mitad de tu velocidad sin provocar ataques de oportunidad de la criatura de la que huye. Una vez por turno; fuera de combate organizas retiradas ordenadas sin abandonar equipo esencial.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": []
+    },
+    {
+      "id": "constructor-de-pozos",
+      "nombre": "Constructor de Pozos y Canales",
+      "nivel": 5,
+      "categoria": "oficio",
+      "familia": "Vida material y comunidad",
+      "tipo": "solitaria",
+      "descripcion": "Con herramientas de albañil puedes evaluar, reparar y planificar pozos, drenajes, cisternas y canales sencillos. Una inspección de una hora revela defectos visibles y riesgos de contaminación estructural; las obras requieren terreno, permisos, materiales, mano de obra y tiempo reales.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Vida material y comunidad",
+      "herramientas": [
+        "mason"
+      ],
+      "herramientasPericia": [],
+      "tecnicaOficio": "Una vez por Descanso Largo, inspeccionas una fuente o conducción de agua durante una hora y determinas si presenta fallos físicos evidentes. Con materiales y una cuadrilla puedes dirigir una reparación mundana; el DM fija coste y duración."
+    },
+    {
+      "id": "jurista-de-frontera",
+      "nombre": "Jurista de Frontera",
+      "nivel": 5,
+      "categoria": "fuera",
+      "familia": "Instituciones, vínculos y cultura",
+      "tipo": "solitaria",
+      "descripcion": "Conoces procedimientos, contratos y costumbres legales de las regiones que has estudiado. Puedes detectar cláusulas contradictorias y preparar una reclamación razonada; para ejercer autoridad, representar a alguien o conocer una ley local específica necesitas fuentes y jurisdicción reales.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": []
+    },
+    {
+      "id": "custodio-de-prisioneros",
+      "nombre": "Custodio de Prisioneros",
+      "nivel": 5,
+      "categoria": "combate",
+      "familia": "Protección de la comunidad",
+      "tipo": "solitaria",
+      "descripcion": "Tienes práctica para reducir riesgos al capturar y custodiar adversarios. Tienes ventaja en pruebas para atar, registrar o vigilar a una criatura incapacitada o voluntariamente rendida. No impide escapar por magia, fuerza superior, ayuda externa ni reemplaza una guardia adecuada.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": []
+    },
+    {
+      "id": "guardián-de-graneros",
+      "nombre": "Guardián de Graneros",
+      "nivel": 7,
+      "categoria": "oficio",
+      "familia": "Vida material y comunidad",
+      "tipo": "solitaria",
+      "descripcion": "Diseñas almacenamientos resistentes a humedad, plagas y accidentes. Al inspeccionar un depósito durante una hora, identificas fallos de ventilación, cierres y estructura; puedes dirigir mejoras mundanas con materiales y trabajadores disponibles, sin crear suministros ni evitar catástrofes mágicas.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Vida material y comunidad",
+      "herramientas": [
+        "carpenter"
+      ],
+      "herramientasPericia": [],
+      "tecnicaOficio": "Una vez por semana, tras una inspección de una hora, puedes diseñar una mejora para conservar alimentos o proteger mercancías. Si se construye con materiales y mano de obra, reduce a la mitad las pérdidas ordinarias por almacenamiento durante un mes."
+    },
+    {
+      "id": "mediador-de-familias",
+      "nombre": "Mediador de Familias y Casas",
+      "nivel": 7,
+      "categoria": "fuera",
+      "familia": "Instituciones, vínculos y cultura",
+      "tipo": "solitaria",
+      "descripcion": "Sabes intervenir en disputas entre parientes, socios o miembros de una misma casa. Tras escuchar por separado a las partes, puedes identificar intereses compartidos y proponer un acuerdo verificable; obtienes ventaja en una prueba de Persuasión para facilitar el diálogo, no para imponer reconciliación.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": []
+    },
+    {
+      "id": "rescate-bajo-fuego",
+      "nombre": "Rescate Bajo Fuego",
+      "nivel": 7,
+      "categoria": "combate",
+      "familia": "Protección de la comunidad",
+      "tipo": "solitaria",
+      "descripcion": "Puedes arrastrar a una criatura voluntaria o incapacitada de tu tamaño o menor sin reducir adicionalmente tu velocidad por terreno difícil causado por escombros. Mientras la transportas no puedes usar ambas manos para atacar; una vez por Descanso Corto puedes concederle cobertura media hasta el inicio de tu siguiente turno.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": []
+    },
+    {
+      "id": "tasador-de-mercados",
+      "nombre": "Tasador de Mercados",
+      "nivel": 9,
+      "categoria": "oficio",
+      "familia": "Vida material y comunidad",
+      "tipo": "solitaria",
+      "descripcion": "Evalúas mercancías, gemas, metales y objetos manufacturados con criterio comercial. Tras diez minutos de examen, distingues falsificaciones mundanas, daños ocultos y variaciones de calidad; el precio final sigue dependiendo de la oferta, la demanda y la negociación.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Vida material y comunidad",
+      "herramientas": [
+        "jeweler"
+      ],
+      "herramientasPericia": [],
+      "tecnicaOficio": "Una vez por Descanso Largo, añade el doble de tu bonificador de competencia a una prueba de Investigación para tasar, autenticar o negociar por una mercancía que hayas examinado durante diez minutos."
+    },
+    {
+      "id": "diplomatico-de-comunidades",
+      "nombre": "Diplomático de Comunidades",
+      "nivel": 9,
+      "categoria": "fuera",
+      "familia": "Instituciones, vínculos y cultura",
+      "tipo": "solitaria",
+      "descripcion": "Puedes representar a un grupo ante autoridades civiles, gremios y comunidades. Tras estudiar sus costumbres, preparas una audiencia y presentas peticiones con orden; una vez por asentamiento obtienes ventaja en la primera prueba de Persuasión para abrir una negociación formal.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": []
+    },
+    {
+      "id": "circulo-de-proteccion-civil",
+      "nombre": "Círculo de Protección Civil",
+      "nivel": 9,
+      "categoria": "combate",
+      "familia": "Protección de la comunidad",
+      "tipo": "solitaria",
+      "descripcion": "Al inicio de un combate, puedes elegir hasta tres aliados voluntarios a 10 pies. Hasta el final de tu primer turno, esos aliados pueden moverse 5 pies cuando uses una Reacción para proteger a uno de ellos. Una vez por Descanso Largo; no concede acciones ni movimiento fuera de su turno.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": []
+    },
+    {
+      "id": "conservador-de-archivos",
+      "nombre": "Conservador de Archivos",
+      "nivel": 11,
+      "categoria": "oficio",
+      "familia": "Vida material y comunidad",
+      "tipo": "solitaria",
+      "descripcion": "Puedes organizar registros, testimonios, mapas y documentos para que sobrevivan al tiempo y puedan consultarse. Con una jornada de trabajo y materiales apropiados, creas un archivo indexado; encontrar un dato registrado requiere minutos en vez de horas, salvo que esté oculto o cifrado.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Vida material y comunidad",
+      "herramientas": [
+        "calligrapher"
+      ],
+      "herramientasPericia": [],
+      "tecnicaOficio": "Una vez por semana, puedes preservar y ordenar hasta cien páginas o documentos pequeños. Quien consulte tu archivo obtiene ventaja en una prueba de Investigación para localizar un dato que esté realmente registrado."
+    },
+    {
+      "id": "investigador-de-linajes",
+      "nombre": "Investigador de Linajes y Herencias",
+      "nivel": 11,
+      "categoria": "fuera",
+      "familia": "Instituciones, vínculos y cultura",
+      "tipo": "solitaria",
+      "descripcion": "Reconstruyes parentescos, sucesiones, adopciones y vínculos entre casas a partir de registros y testimonios. Puedes detectar lagunas o contradicciones y formular hipótesis; nunca confirmas filiación sobrenatural ni secretos sin pruebas verificables.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": []
+    },
+    {
+      "id": "mando-de-refugio",
+      "nombre": "Mando de Refugio",
+      "nivel": 11,
+      "categoria": "combate",
+      "familia": "Protección de la comunidad",
+      "tipo": "solitaria",
+      "descripcion": "Como Acción, organizas a aliados a 30 pies que puedan oírte para establecer una defensa alrededor de civiles, heridos o un punto vulnerable. Hasta el inicio de tu siguiente turno, la primera criatura hostil que entre en el área protegida provoca que un aliado elegido pueda usar su Reacción para moverse 5 pies; una vez por Descanso Corto.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": []
+    },
+    {
+      "id": "ingeniero-de-acueductos",
+      "nombre": "Ingeniero de Acueductos",
+      "nivel": 13,
+      "categoria": "oficio",
+      "familia": "Vida material y comunidad",
+      "tipo": "solitaria",
+      "descripcion": "Planificas sistemas de agua, drenaje y saneamiento para asentamientos. Puedes diagnosticar problemas de flujo y diseñar una solución mundana viable; la construcción exige permisos, materiales, trabajadores, financiación y tiempo acordes con la escala de la obra.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Vida material y comunidad",
+      "herramientas": [
+        "mason"
+      ],
+      "herramientasPericia": [],
+      "tecnicaOficio": "Una vez por semana, elaboras un plan técnico para mejorar agua o saneamiento de un barrio o instalación. Si se financia y construye, reduce enfermedades y pérdidas por contaminación ordinaria según adjudicación del DM; no neutraliza plagas mágicas."
+    },
+    {
+      "id": "mediador-de-conflictos-publicos",
+      "nombre": "Mediador de Conflictos Públicos",
+      "nivel": 13,
+      "categoria": "fuera",
+      "familia": "Instituciones, vínculos y cultura",
+      "tipo": "solitaria",
+      "descripcion": "Puedes facilitar negociaciones entre grupos enfrentados cuando ambos aceptan conversar. Preparas reglas de turno, identificas puntos no negociables y registras compromisos; una vez por Descanso Largo, una prueba de Persuasión exitosa evita que una disputa verbal escale inmediatamente a violencia, sin desarmar ni controlar a nadie.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": []
+    },
+    {
+      "id": "escolta-de-lideres",
+      "nombre": "Escolta de Líderes",
+      "nivel": 13,
+      "categoria": "combate",
+      "familia": "Protección de la comunidad",
+      "tipo": "solitaria",
+      "descripcion": "Cuando una criatura que proteges a 5 pies sea objetivo de un ataque, puedes usar tu Reacción para intercambiar posiciones con ella si ambas casillas están libres y puedes moverte. El ataque conserva su objetivo original y se resuelve contra ti. Usos iguales a tu bonificador de competencia por Descanso Largo.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": []
+    },
+    {
+      "id": "fundador-de-gremio",
+      "nombre": "Fundador de Gremio",
+      "nivel": 15,
+      "categoria": "oficio",
+      "familia": "Vida material y comunidad",
+      "tipo": "solitaria",
+      "descripcion": "Puedes establecer normas de calidad, turnos, formación y reparto de encargos para un gremio pequeño. Con financiación y miembros voluntarios, una vez por mes coordinas un proyecto de varios oficios y recibes un informe de costes, plazos, riesgos y avances verificables.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Vida material y comunidad",
+      "herramientas": [
+        "tinker"
+      ],
+      "herramientasPericia": [],
+      "tecnicaOficio": "Una vez por mes, coordinas hasta tres talleres o cuadrillas para un proyecto mundano. Si aportas financiación y materiales, reduces en una cuarta parte el tiempo de coordinación; no reduce el tiempo mínimo de fabricación ni el coste."
+    },
+    {
+      "id": "consejero-de-sucesion",
+      "nombre": "Consejero de Sucesión",
+      "nivel": 15,
+      "categoria": "fuera",
+      "familia": "Instituciones, vínculos y cultura",
+      "tipo": "solitaria",
+      "descripcion": "Comprendes la legitimidad, las alianzas y los riesgos de una transición de autoridad. Tras estudiar documentos y escuchar a las partes, puedes presentar un mapa de apoyos y objeciones; el DM debe distinguir hechos probados, rumores y vacíos de información.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": []
+    },
+    {
+      "id": "retirada-de-compania",
+      "nombre": "Retirada de Compañía",
+      "nivel": 15,
+      "categoria": "combate",
+      "familia": "Protección de la comunidad",
+      "tipo": "solitaria",
+      "descripcion": "Cuando una criatura aliada a 10 pies quede a la mitad de sus PG o menos, puedes usar tu Reacción para permitir que se mueva hasta 10 pies sin provocar ataques de oportunidad de criaturas que puedas ver. Usos iguales a tu bonificador de competencia por Descanso Largo.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": []
+    },
+    {
+      "id": "arquitecto-de-refugios",
+      "nombre": "Arquitecto de Refugios",
+      "nivel": 17,
+      "categoria": "oficio",
+      "familia": "Vida material y comunidad",
+      "tipo": "solitaria",
+      "descripcion": "Diseñas refugios colectivos, hospitales de campaña y alojamientos temporales para condiciones difíciles. Con una cuadrilla y materiales adecuados puedes convertir una estructura existente en un refugio funcional; el alcance depende del edificio y no crea inmunidad frente a amenazas extraordinarias.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Vida material y comunidad",
+      "herramientas": [
+        "carpenter"
+      ],
+      "herramientasPericia": [],
+      "tecnicaOficio": "Una vez por semana, diriges la adaptación de un edificio existente para alojar con seguridad hasta veinte personas durante una estación. Requiere materiales, trabajadores y aprobación del DM según clima y amenazas."
+    },
+    {
+      "id": "veedor-de-instituciones",
+      "nombre": "Veedor de Instituciones",
+      "nivel": 17,
+      "categoria": "fuera",
+      "familia": "Instituciones, vínculos y cultura",
+      "tipo": "solitaria",
+      "descripcion": "Puedes auditar el funcionamiento de una casa noble, gremio, guarnición o administración a partir de registros y entrevistas. En una jornada identificas tres riesgos concretos de corrupción, desabastecimiento o abuso, siempre que existan indicios accesibles.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": []
+    },
+    {
+      "id": "baluarte-de-refugiados",
+      "nombre": "Baluarte de Refugiados",
+      "nivel": 17,
+      "categoria": "combate",
+      "familia": "Protección de la comunidad",
+      "tipo": "solitaria",
+      "descripcion": "Mientras mantienes una posición junto a criaturas civiles o incapacitadas, los aliados a 5 pies de ti obtienen media cobertura contra ataques a distancia que crucen tu espacio. No se acumula con otra cobertura y termina si quedas incapacitado o te desplazas.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": []
+    },
+    {
+      "id": "maestro-de-obras-publicas",
+      "nombre": "Maestro de Obras Públicas",
+      "nivel": 19,
+      "categoria": "oficio",
+      "familia": "Vida material y comunidad",
+      "tipo": "solitaria",
+      "descripcion": "Puedes dirigir una obra pública compleja —puente, muralla, canal, hospital o mercado— mediante especialistas contratados. Una vez por campaña, presentas un proyecto con planos, fases, financiación y riesgos; su ejecución requiere recursos y semanas o meses de trabajo.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Vida material y comunidad",
+      "herramientas": [
+        "mason"
+      ],
+      "herramientasPericia": [],
+      "tecnicaOficio": "Una vez por campaña, puedes coordinar una obra pública de gran escala. El DM establece coste, duración, permisos y consecuencias políticas; tu especialidad evita errores ordinarios de planificación, pero no abarata materiales ni sustituye trabajadores."
+    },
+    {
+      "id": "estadista-de-frontera",
+      "nombre": "Estadista de Frontera",
+      "nivel": 19,
+      "categoria": "fuera",
+      "familia": "Instituciones, vínculos y cultura",
+      "tipo": "solitaria",
+      "descripcion": "Eres capaz de comprender cómo se relacionan las leyes, recursos, culturas y facciones de una región. Tras una semana de investigación, preparas un informe que separa intereses, dependencias, tensiones y posibles acuerdos; no predice decisiones individuales ni revela información inaccesible.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": []
+    },
+    {
+      "id": "ultima-linea-de-evacuacion",
+      "nombre": "Última Línea de Evacuación",
+      "nivel": 19,
+      "categoria": "combate",
+      "familia": "Protección de la comunidad",
+      "tipo": "solitaria",
+      "descripcion": "Una vez por Descanso Largo, cuando tú o un aliado visible a 10 pies quede reducido a 0 PG, puedes usar tu Reacción para permitir que hasta tres aliados voluntarios a 10 pies se muevan hasta la mitad de su velocidad sin provocar ataques de oportunidad. No evita el daño ni estabiliza a la criatura caída.",
+      "clase": [],
+      "prerrequisitosDotes": [],
       "aliases": []
     }
   ],
