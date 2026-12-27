@@ -18,9 +18,9 @@ const artisanTools = ["alchemist", "brewer", "calligrapher", "carpenter", "carto
 const classes = ["barbarian", "bard", "cleric", "druid", "fighter", "monk", "paladin", "ranger", "rogue", "sorcerer", "warlock", "wizard", "artificer"];
 
 assert.equal(catalog.schemaVersion, 1);
-assert.equal(catalog.totalSolitarios, 182);
+assert.equal(catalog.totalSolitarios, 212);
 assert.equal(catalog.totalEncadenados, 82);
-assert.equal(catalog.megaDones.length, 264);
+assert.equal(catalog.megaDones.length, 294);
 assert.deepEqual(catalog.nivelesDeExpansion, expansionLevels);
 assert.doesNotMatch(JSON.stringify(catalog), /PF2e|Pathfinder|Paizo/i, "El catálogo jugable no debe publicar referencias de otros juegos.");
 assert.match(catalog.criterioDnd5e ?? "", /D&D 5e/);
@@ -64,18 +64,18 @@ for (const d of catalog.megaDones) {
 
 for (let level = 1; level <= 20; level++) {
   const base = level === 1 ? 8 : slots.includes(level) ? 9 : 6;
-  assert.equal(countByLevel.get(level), base + (expansionLevels.includes(level) ? 10 : 0),
+  assert.equal(countByLevel.get(level), base + (expansionLevels.includes(level) ? 13 : 0),
     `Nivel ${level}: cinco opciones adicionales en los hitos alternos`);
   const solitarias = catalog.megaDones.filter(d => d.nivel === level && d.tipo === "solitaria");
   for (const category of categories) {
     const baseSolitarias = level === 1 && category === "combate" ? 4 : 2;
-    assert.equal(solitarias.filter(d => d.categoria === category).length, baseSolitarias + (expansionLevels.includes(level) ? 2 : 0),
+    assert.equal(solitarias.filter(d => d.categoria === category).length, baseSolitarias + (expansionLevels.includes(level) ? 3 : 0),
       `Nivel ${level}: una opción solitaria adicional de ${category}`);
   }
 }
 
 for (const category of categories) {
-  assert.equal(countByCategory[category].solitaria, category === "combate" ? 62 : 60);
+  assert.equal(countByCategory[category].solitaria, category === "combate" ? 72 : 70);
   assert.equal(countByCategory[category].encadenada, category === "oficio" ? 34 : 24);
 }
 
@@ -150,4 +150,4 @@ assert.ok(claudia.aliases.includes("presa-de-coloso") && claudia.aliases.include
 assert.ok(odonata.aliases.includes("desvio-instintivo") && odonata.aliases.includes("herbolaria-de-campana"));
 assert.doesNotMatch(claudia.descripcion + odonata.descripcion, /PF2e|Pathfinder|Paizo/i, "Los textos jugables son originales y D&D");
 
-console.log(`Mega-dones validados: ${catalog.megaDones.length} total · 152 solitarios · 62 encadenados · 13 clases · 20 niveles.`);
+console.log(`Mega-dones validados: ${catalog.megaDones.length} total · 212 solitarios · 82 encadenados · 13 clases · 20 niveles.`);
