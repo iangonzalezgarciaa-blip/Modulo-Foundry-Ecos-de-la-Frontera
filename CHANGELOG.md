@@ -1603,3 +1603,11 @@ La migración no borra compras ni técnicas propias del mundo. Reinicia una vez 
 ## 2.7.5 — Referencia importada
 
 Archivo original del autor, preservado en el commit `1219db85892189ca61656893e035ba8c40791094`. Auditoría inicial añadida después, sin alterar entonces el módulo.
+
+
+## 3.92.152 · Expansión de vida comunitaria
+
+- Se amplía el catálogo de 264 a 294 mega-dones originales: 212 solitarios y 82 encadenados.
+- Se añaden 30 mega-dones (10 por clasificación) en niveles 1, 3, 5, 7, 9, 11, 13, 15, 17 y 19.
+- Nuevos temas: abastecimiento, educación, justicia, agua y saneamiento, archivos, mediación familiar, genealogía, diplomacia comunitaria, gremios, obras públicas, rescate y protección de civiles.
+- Se amplían las pruebas del catálogo y los recuentos por nivel y clasificación.
