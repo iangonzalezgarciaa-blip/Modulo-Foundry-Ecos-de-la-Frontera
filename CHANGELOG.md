@@ -1,3 +1,6 @@
+## 3.92.153 — 2026-12-29
+
+- Actualización automática de Ecos desde main (b2d958a): feat(puertas): puertas de paso entre escenas, botón Cruzar y penumbra tras el cono. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.151 — 2026-12-24
 
 - Actualización automática de Ecos desde main (be4bdb7): fix(dm): conservar y clasificar todos los controles nativos. Consulta los commits incluidos para el detalle de los cambios.
