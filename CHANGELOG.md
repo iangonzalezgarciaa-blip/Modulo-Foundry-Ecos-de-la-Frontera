@@ -1,3 +1,6 @@
+## 3.92.156 — 2026-12-29
+
+- Actualización automática de Ecos desde main (59eea63): feat(tactil): menú «Mi ficha» para jugadores con tablet o pantalla táctil. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.155 — 2026-12-29
 
 - Actualización automática de Ecos desde main (4c1cdcf): feat(mega-dones): validar la frase de resumen. Consulta los commits incluidos para el detalle de los cambios.
