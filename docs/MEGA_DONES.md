@@ -10,9 +10,9 @@ La progresión deja de ofrecer una colección de pequeñas dotes independientes.
 
 La elección es excluyente: un hueco no puede dividirse ni combinar dos clasificaciones. El personaje puede diversificarse en huecos posteriores, pero cada elección concreta consume su propio espacio de progresión.
 
-## Huecos conservados
+## Huecos de elección
 
-Se conservan los 14 hitos históricos de elección y se añade el nuevo espacio inicial de nivel 1:
+Desde el 24-dic-2026 los huecos de mega-don se abren solo en estos niveles; las elecciones hechas con la regla anterior se conservan como «hueco anterior»:
 
 | Nivel del personaje | Elección |
 |---:|---|
@@ -20,23 +20,17 @@ Se conservan los 14 hitos históricos de elección y se añade el nuevo espacio 
 | 2 | Un mega-don |
 | 3 | Un mega-don |
 | 5 | Un mega-don |
-| 6 | Un mega-don |
-| 7 | Un mega-don |
-| 9 | Un mega-don |
-| 10 | Un mega-don |
+| 8 | Un mega-don |
 | 11 | Un mega-don |
-| 13 | Un mega-don |
 | 14 | Un mega-don |
-| 15 | Un mega-don |
 | 17 | Un mega-don |
-| 18 | Un mega-don |
 | 20 | Un mega-don |
 
 Un hueco de nivel N puede elegir mega-dones de nivel N o inferior, siempre que cumpla sus requisitos. El hueco de linaje de nivel 1 se mantiene separado y no se mezcla con estas tres clasificaciones.
 
 ## Solitarios y caminos
 
-El catálogo contiene **294 mega-dones**: **212 solitarios** y **82 encadenados**. La expansión de vida comunitaria añade 30 opciones originales, diez por clasificación, centradas en abastecimiento, educación, justicia, salud pública, mediación, patrimonio y protección de civiles. En los diez hitos alternos —niveles **1, 3, 5, 7, 9, 11, 13, 15, 17 y 19**— se incorporan dos tandas de expansión. Cada tanda añade cinco opciones por nivel: tres solitarias (una por clasificación) y dos eslabones encadenados. La segunda tanda suma otros 50 mega-dones: 30 solitarios y dos caminos completos de diez eslabones. Los nuevos caminos son Cofradía Viva (Oficio) y Red de Rastros (Fuera de combate); cada eslabón posterior exige el anterior.
+El catálogo contiene **321 mega-dones**: **239 solitarios** y **82 encadenados**. La expansión de vida comunitaria añade 30 opciones originales, diez por clasificación, centradas en abastecimiento, educación, justicia, salud pública, mediación, patrimonio y protección de civiles. En los diez hitos alternos —niveles **1, 3, 5, 7, 9, 11, 13, 15, 17 y 19**— se incorporan dos tandas de expansión. Cada tanda añade cinco opciones por nivel: tres solitarias (una por clasificación) y dos eslabones encadenados. La segunda tanda suma otros 50 mega-dones: 30 solitarios y dos caminos completos de diez eslabones. Los nuevos caminos son Cofradía Viva (Oficio) y Red de Rastros (Fuera de combate); cada eslabón posterior exige el anterior.
 
 Los caminos encadenados son opcionales. Para tomar un eslabón hay que poseer el anterior; el selector oculta las opciones cuyos requisitos todavía no se cumplen. Las elecciones antiguas y sus huecos no se modifican.
 
@@ -122,3 +116,26 @@ El nuevo Item queda asignado al hueco `1`; las dos fichas antiguas se sustituyen
 ## Expansión temática: vida comunitaria e instituciones
 
 Se incorporan treinta mega-dones solitarios repartidos entre los hitos impares del nivel 1 al 19. Cada hito recibe una opción de Oficio, una de Fuera de combate y una de Dentro de combate. Los temas incluyen abastecimiento y conservación, formación de aprendices, agua y saneamiento, archivos, comercio, gremios, obras públicas, mediación familiar, educación, justicia, genealogía, diplomacia comunitaria y evacuación de civiles. Son capacidades útiles en la vida cotidiana y en la campaña; no generan recursos, autoridad, información ni obediencia de forma gratuita. Las obras requieren materiales, trabajadores, financiación y tiempo; las capacidades sociales respetan la voluntad de los PNJ; las opciones tácticas usan acciones, reacciones y límites explícitos.
+
+## Resumen en una frase
+
+Cada mega-don incluye un campo `resumen`: una sola frase que dice a grandes rasgos lo que permite hacer. El selector la muestra bajo el nombre de cada opción, el detalle la abre con «En una frase» y la hoja del personaje la enseña al pasar el ratón por un hueco lleno. La regla completa sigue en la descripción; si hay diferencias, manda la descripción.
+
+## Tercera ampliación: un solitario por clasificación en cada nivel de elección
+
+Se añaden 27 mega-dones solitarios, uno de Oficio, uno de Fuera de combate y uno de Dentro de combate en cada nivel de elección (1, 2, 3, 5, 8, 11, 14, 17 y 20):
+
+| Nivel | Oficio | Fuera de combate | Dentro de combate |
+|---:|---|---|---|
+| 1 | Remendón de Caminos | Lector del Cielo | Reflejos de Centinela |
+| 2 | Pintor de Señales y Camuflaje | Lengua de Señas de Frontera | Piel Curtida |
+| 3 | Flechero de la Marca | Amigo de las Bestias | Presa de Hierro |
+| 5 | Calígrafo de Cifras | Jugador de Ventaja | Desvío de Proyectiles |
+| 8 | Tejedor de Velas y Lonas | Ojo de Contrabandista | Mente Templada |
+| 11 | Maestro Fundidor | Caminante de Nieves y Arenas | Torbellino de Acero |
+| 14 | Destilador de Esencias | Confesor de Viajeros | Aliento de Hierro |
+| 17 | Ceramista de Hornos Altos | Memoria de Mil Mapas | Impulso del Vencedor |
+| 20 | Gran Relojero | Conocido en Todas Partes | Inmortal del Frente |
+
+Automatización: los Oficios conceden su herramienta con un efecto del Item, como el resto. Además, nueve de estos mega-dones llevan un efecto de Foundry propio (campo `efectos` del catálogo): competencia en Supervivencia, Trato con animales, Perspicacia o Juego de manos; competencia en salvaciones de Sabiduría; bonificador de competencia a la iniciativa; +1 PG por nivel; y +1 a la CA. Para revertirlo basta con «Deshacer» en el mensaje del chat al tomarlo, quitar el mega-don de su hueco o desactivar el efecto en el Item. Para asignarlo a mano, el DM abre el hueco y marca «Sin filtros (DM)».
+
