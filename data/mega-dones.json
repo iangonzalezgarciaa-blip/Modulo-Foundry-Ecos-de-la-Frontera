@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "titulo": "Mega-dones de Ecos de la Frontera",
-  "version": 6,
+  "version": 7,
   "politica": "Cada hueco concede exactamente un mega-don. El jugador elige una sola clasificación: oficio, fuera de combate o dentro de combate. Los caminos encadenados exigen haber elegido el eslabón anterior en un hueco previo; los mega-dones solitarios no requieren inversión previa. Cada camino tiene una columna de ocho eslabones que cabe en los huecos de mega-don; los demás eslabones son ramas opcionales que exigen el eslabón de la columna anterior a su nivel.",
   "nivelesDeEleccion": [
     1,
@@ -35,12 +35,13 @@
     "wizard": "Mago",
     "artificer": "Artífice"
   },
-  "totalSolitarios": 212,
+  "totalSolitarios": 239,
   "totalEncadenados": 82,
   "megaDones": [
     {
       "id": "oficio-maestro-iniciado",
       "nombre": "Aprendiz de las Mil Manos",
+      "resumen": "Eliges un oficio y una herramienta de artesano, y fabricas o reparas piezas sencillas de calidad fiable.",
       "nivel": 1,
       "categoria": "oficio",
       "familia": "Oficio universal",
@@ -76,6 +77,7 @@
     {
       "id": "cocinero-de-marcha",
       "nombre": "Cocinero de la Última Fogata",
+      "resumen": "Cocinas raciones y bebidas seguras para el grupo y detectas comida en mal estado.",
       "nivel": 1,
       "categoria": "oficio",
       "familia": "Gastronomía de campaña",
@@ -94,6 +96,7 @@
     {
       "id": "cronista-de-campo",
       "nombre": "Cronista de Campo",
+      "resumen": "Recuerdas con detalle rostros, emblemas, rutas y conversaciones que observaste con atención.",
       "nivel": 1,
       "categoria": "fuera",
       "familia": "Memoria y observación",
@@ -107,6 +110,7 @@
     {
       "id": "rastreador-de-senderos",
       "nombre": "Hijo de los Senderos",
+      "resumen": "Lees un rastro para saber hacia dónde va, cuánto tiene y cuántos viajeros lo dejaron.",
       "nivel": 1,
       "categoria": "fuera",
       "familia": "Exploración",
@@ -124,6 +128,7 @@
     {
       "id": "guarda-de-la-frontera",
       "nombre": "Guarda de la Frontera",
+      "resumen": "Usas tu Reacción para dar desventaja a un ataque contra un aliado que está a tu lado.",
       "nivel": 1,
       "categoria": "combate",
       "familia": "Defensa y vigilancia",
@@ -137,6 +142,7 @@
     {
       "id": "duelista-atento",
       "nombre": "Duelista de Ojos Abiertos",
+      "resumen": "Cuando fallan un ataque cuerpo a cuerpo contra ti, te mueves 5 pies sin provocar ataques de oportunidad.",
       "nivel": 1,
       "categoria": "combate",
       "familia": "Duelo y lectura",
@@ -152,6 +158,7 @@
     {
       "id": "herrero-de-campana",
       "nombre": "Herrero del Yunque Errante",
+      "resumen": "Reparas armas y armaduras de metal en un descanso corto y detectas sus defectos ocultos.",
       "nivel": 2,
       "categoria": "oficio",
       "familia": "Metal y reparación",
@@ -174,6 +181,7 @@
     {
       "id": "cordelero-de-rutas",
       "nombre": "Maestro de Cuerdas y Nudos",
+      "resumen": "Fabricas cuerdas, redes, poleas y amarres seguros que agilizan cargas y escaladas.",
       "nivel": 2,
       "categoria": "oficio",
       "familia": "Cuerdas y aparejos",
@@ -192,6 +200,7 @@
     {
       "id": "vigia-de-la-ruta",
       "nombre": "Vigía de los Cuatro Horizontes",
+      "resumen": "Detectas amenazas en tus guardias y guías al grupo con ventaja para no perderse.",
       "nivel": 2,
       "categoria": "fuera",
       "familia": "Alerta y viaje",
@@ -205,6 +214,7 @@
     {
       "id": "voz-conciliadora",
       "nombre": "Voz que Desarma Tormentas",
+      "resumen": "Calmas una disputa sin violencia y das ventaja a un aliado para cerrarla con Persuasión.",
       "nivel": 2,
       "categoria": "fuera",
       "familia": "Influencia social",
@@ -220,6 +230,7 @@
     {
       "id": "corazon-de-la-tormenta",
       "nombre": "Corazón de la Tormenta",
+      "resumen": "En Furia, tus golpes empujan al enemigo o le impiden acercarse a un aliado.",
       "nivel": 2,
       "categoria": "combate",
       "familia": "Especialidad: Bárbaro",
@@ -235,6 +246,7 @@
     {
       "id": "rompefilas",
       "nombre": "Rompefilas",
+      "resumen": "Al golpear a un enemigo junto a un aliado, ese enemigo no puede hacerle ataques de oportunidad.",
       "nivel": 2,
       "categoria": "combate",
       "familia": "Presión ofensiva",
@@ -248,6 +260,7 @@
     {
       "id": "cartografo-de-campo",
       "nombre": "Cartógrafo de Fronteras",
+      "resumen": "Trazas mapas de zonas recorridas que dan ventaja a quien los usa para orientarse.",
       "nivel": 3,
       "categoria": "oficio",
       "familia": "Cartografía",
@@ -268,6 +281,7 @@
     {
       "id": "escriba-de-sellos",
       "nombre": "Escriba de Sellos y Contratos",
+      "resumen": "Copias documentos, preparas sellos y descubres falsificaciones corrientes.",
       "nivel": 3,
       "categoria": "oficio",
       "familia": "Escritura y autenticación",
@@ -286,6 +300,7 @@
     {
       "id": "detective-de-detalles",
       "nombre": "Ojo del Investigador",
+      "resumen": "Examinas una escena y haces al DM dos preguntas concretas que te dan pistas reales.",
       "nivel": 3,
       "categoria": "fuera",
       "familia": "Investigación",
@@ -302,6 +317,7 @@
     {
       "id": "interprete-social",
       "nombre": "Intérprete de Costumbres",
+      "resumen": "Aprendes en una hora las costumbres de una comunidad y te haces entender sin dominar su idioma.",
       "nivel": 3,
       "categoria": "fuera",
       "familia": "Culturas e idiomas",
@@ -315,6 +331,7 @@
     {
       "id": "director-de-la-batalla",
       "nombre": "Director de la Batalla",
+      "resumen": "Tus dados de Inspiración Bárdica también dejan moverse a los aliados sin provocar ataques.",
       "nivel": 3,
       "categoria": "combate",
       "familia": "Especialidad: Bardo",
@@ -330,6 +347,7 @@
     {
       "id": "precision-de-batalla",
       "nombre": "Precisión de Batalla",
+      "resumen": "Cambias una ventaja que ya acertaría por sumar tu bonificador de competencia al daño.",
       "nivel": 3,
       "categoria": "combate",
       "familia": "Ataques calculados",
@@ -343,6 +361,7 @@
     {
       "id": "carpintero-de-obras",
       "nombre": "Maestro de la Madera y la Obra",
+      "resumen": "Construyes puentes, cobertizos y empalizadas en una jornada y encuentras el punto débil de una obra.",
       "nivel": 4,
       "categoria": "oficio",
       "familia": "Carpintería y construcción",
@@ -361,6 +380,7 @@
     {
       "id": "cervecero-de-viaje",
       "nombre": "Maestro de Fermentos",
+      "resumen": "Elaboras fermentos y conservas para el viaje y detectas bebidas adulteradas o contaminadas.",
       "nivel": 4,
       "categoria": "oficio",
       "familia": "Bebidas y conservación",
@@ -379,6 +399,7 @@
     {
       "id": "explorador-urbano",
       "nombre": "Cartógrafo de la Ciudad Viva",
+      "resumen": "En una hora conoces una ciudad: mercados, rutas, zonas vigiladas y dónde pedir ayuda.",
       "nivel": 4,
       "categoria": "fuera",
       "familia": "Exploración urbana",
@@ -392,6 +413,7 @@
     {
       "id": "confidente-de-taberna",
       "nombre": "Confidente de las Mil Mesas",
+      "resumen": "Charlando en un local consigues un rumor reciente y una pista sobre quién lo confirma.",
       "nivel": 4,
       "categoria": "fuera",
       "familia": "Rumores y redes",
@@ -405,6 +427,7 @@
     {
       "id": "baluarte-del-voto",
       "nombre": "Baluarte del Santuario",
+      "resumen": "Cuando curas con un conjuro, otro aliado cercano recibe PG temporales.",
       "nivel": 4,
       "categoria": "combate",
       "familia": "Especialidad: Clérigo",
@@ -422,6 +445,7 @@
     {
       "id": "muro-de-escudos",
       "nombre": "Muro de Escudos",
+      "resumen": "Con escudo, los aliados a tu lado tienen media cobertura contra ataques a distancia.",
       "nivel": 4,
       "categoria": "combate",
       "familia": "Protección de grupo",
@@ -435,6 +459,7 @@
     {
       "id": "alquimista-practico",
       "nombre": "Alquimista de la Llama Azul",
+      "resumen": "Preparas reactivos, ungüentos y antisépticos mundanos durante un descanso largo.",
       "nivel": 5,
       "categoria": "oficio",
       "familia": "Alquimia mundana",
@@ -453,6 +478,7 @@
     {
       "id": "joyero-minucioso",
       "nombre": "Lapidario de las Siete Luces",
+      "resumen": "Tasas gemas y joyas, detectas falsificaciones y reparas piezas finas.",
       "nivel": 5,
       "categoria": "oficio",
       "familia": "Joyería y gemas",
@@ -471,6 +497,7 @@
     {
       "id": "rastreador-del-imposible",
       "nombre": "Rastreador de lo Imposible",
+      "resumen": "Sigues rastros borrados por lluvia o multitudes y recuperas un tramo perdido de la ruta.",
       "nivel": 5,
       "categoria": "fuera",
       "familia": "Supervivencia avanzada",
@@ -484,6 +511,7 @@
     {
       "id": "embajador-de-frontera",
       "nombre": "Embajador de Fronteras",
+      "resumen": "Consigues audiencias formales y evitas que un primer desacuerdo rompa una negociación.",
       "nivel": 5,
       "categoria": "fuera",
       "familia": "Diplomacia",
@@ -497,6 +525,7 @@
     {
       "id": "piel-del-primordial",
       "nombre": "Piel del Primordial",
+      "resumen": "En Forma Salvaje reduces el daño de un golpe y tu rastro confunde a los rastreadores.",
       "nivel": 5,
       "categoria": "combate",
       "familia": "Especialidad: Druida",
@@ -512,6 +541,7 @@
     {
       "id": "control-del-terreno",
       "nombre": "Señor del Terreno",
+      "resumen": "Conviertes una zona de 10 pies de radio en terreno difícil usando lo que hay alrededor.",
       "nivel": 5,
       "categoria": "combate",
       "familia": "Posicionamiento",
@@ -525,6 +555,7 @@
     {
       "id": "armero-de-campana",
       "nombre": "Armero de la Compañía",
+      "resumen": "Revisas el equipo de tus aliados para que no falle por desgaste en la jornada.",
       "nivel": 6,
       "categoria": "oficio",
       "familia": "Armería y mantenimiento",
@@ -543,6 +574,7 @@
     {
       "id": "trampero-ingenioso",
       "nombre": "Ingeniero de Trampas",
+      "resumen": "Montas alarmas, lazos y trampas de captura en diez minutos con materiales corrientes.",
       "nivel": 6,
       "categoria": "oficio",
       "familia": "Mecanismos y captura",
@@ -561,6 +593,7 @@
     {
       "id": "observador-de-patrones",
       "nombre": "Lector de Patrones",
+      "resumen": "Estudias un lugar y descubres turnos de guardia, rutinas y el mejor momento para actuar.",
       "nivel": 6,
       "categoria": "fuera",
       "familia": "Análisis e investigación",
@@ -574,6 +607,7 @@
     {
       "id": "guia-de-caravanas",
       "nombre": "Guía de las Grandes Rutas",
+      "resumen": "Organizas caravanas para que el grupo viaje sin perder tiempo por mala planificación.",
       "nivel": 6,
       "categoria": "fuera",
       "familia": "Logística y viajes",
@@ -587,6 +621,7 @@
     {
       "id": "maestria-de-armas-vivas",
       "nombre": "Maestría de Armas Vivas",
+      "resumen": "Con tu arma elegida, cada impacto empuja, frena al enemigo o ayuda a un aliado a acertar.",
       "nivel": 6,
       "categoria": "combate",
       "familia": "Especialidad: Guerrero",
@@ -602,6 +637,7 @@
     {
       "id": "rompeguardias",
       "nombre": "Rompeguardias",
+      "resumen": "Gastas movimiento al golpear para que el enemigo no pueda usar Reacciones.",
       "nivel": 6,
       "categoria": "combate",
       "familia": "Apertura táctica",
@@ -615,6 +651,7 @@
     {
       "id": "navegante-de-rio",
       "nombre": "Piloto de Corrientes",
+      "resumen": "Pilotas barcas de río y costa, lees corrientes y vientos, y organizas reparaciones urgentes.",
       "nivel": 7,
       "categoria": "oficio",
       "familia": "Navegación y pilotaje",
@@ -633,6 +670,7 @@
     {
       "id": "peletero-de-bestias",
       "nombre": "Peletero de Bestias Extrañas",
+      "resumen": "Aprovechas pieles, escamas y plumas de criaturas para hacer materiales resistentes.",
       "nivel": 7,
       "categoria": "oficio",
       "familia": "Curtido y materiales",
@@ -651,6 +689,7 @@
     {
       "id": "falsificador-de-identidades",
       "nombre": "Artífice de Identidades",
+      "resumen": "Preparas una identidad falsa con documentos y disfraz, con ventaja para sostenerla.",
       "nivel": 7,
       "categoria": "fuera",
       "familia": "Disfraz e infiltración",
@@ -664,6 +703,7 @@
     {
       "id": "maestro-de-rumores",
       "nombre": "Tejedor de Rumores",
+      "resumen": "Difundes rumores sin que sepan de dónde salen y encuentras intermediarios que hablen.",
       "nivel": 7,
       "categoria": "fuera",
       "familia": "Información social",
@@ -677,6 +717,7 @@
     {
       "id": "cuerpo-que-no-se-quiebra",
       "nombre": "Cuerpo que no se Quiebra",
+      "resumen": "Tu Ráfaga de Golpes puede dejar al enemigo sin Reacciones.",
       "nivel": 7,
       "categoria": "combate",
       "familia": "Especialidad: Monje",
@@ -692,6 +733,7 @@
     {
       "id": "paso-relampago",
       "nombre": "Paso Relámpago",
+      "resumen": "Después de golpear cuerpo a cuerpo te mueves 10 pies sin provocar ataques de oportunidad.",
       "nivel": 7,
       "categoria": "combate",
       "familia": "Movilidad marcial",
@@ -705,6 +747,7 @@
     {
       "id": "cirujano-de-campana",
       "nombre": "Cirujano de Campaña",
+      "resumen": "Tratas heridas graves, fracturas e infecciones y atiendes a dos pacientes por descanso corto.",
       "nivel": 8,
       "categoria": "oficio",
       "familia": "Medicina práctica",
@@ -727,6 +770,7 @@
     {
       "id": "vidriero-de-pociones",
       "nombre": "Maestro Vidriero",
+      "resumen": "Fabricas frascos, lentes y material de laboratorio, y reparas recipientes rotos.",
       "nivel": 8,
       "categoria": "oficio",
       "familia": "Vidrio y recipientes",
@@ -745,6 +789,7 @@
     {
       "id": "naturalista-superior",
       "nombre": "Naturalista de las Cuatro Estaciones",
+      "resumen": "Identificas plantas y animales y detectas si un ecosistema está enfermo o alterado por algo antinatural.",
       "nivel": 8,
       "categoria": "fuera",
       "familia": "Fauna y flora",
@@ -758,6 +803,7 @@
     {
       "id": "diplomatico-de-crisis",
       "nombre": "Mediador de Crisis",
+      "resumen": "Mantienes viva una negociación a punto de romperse y ganas tiempo para buscar una salida.",
       "nivel": 8,
       "categoria": "fuera",
       "familia": "Negociación de alto riesgo",
@@ -771,6 +817,7 @@
     {
       "id": "juramento-en-el-frente",
       "nombre": "Juramento en el Frente",
+      "resumen": "Usas tu Reacción para dar +2 a la CA de un aliado cercano que van a atacar.",
       "nivel": 8,
       "categoria": "combate",
       "familia": "Especialidad: Paladín",
@@ -786,6 +833,7 @@
     {
       "id": "vanguardia-de-hierro",
       "nombre": "Vanguardia de Hierro",
+      "resumen": "Tus aliados cercanos resisten mejor los empujones y derribos, y puedes frenar un desplazamiento forzado.",
       "nivel": 8,
       "categoria": "combate",
       "familia": "Defensa activa",
@@ -799,6 +847,7 @@
     {
       "id": "ingeniero-de-asedio",
       "nombre": "Ingeniero de Asedios",
+      "resumen": "Diseñas y reparas máquinas de asedio y aceleras obras defensivas con una cuadrilla.",
       "nivel": 9,
       "categoria": "oficio",
       "familia": "Obra militar",
@@ -817,6 +866,7 @@
     {
       "id": "restaurador-de-reliquias",
       "nombre": "Restaurador de Reliquias",
+      "resumen": "Restauras libros, armas antiguas y objetos dañados, y frenas su deterioro.",
       "nivel": 9,
       "categoria": "oficio",
       "familia": "Conservación de artefactos",
@@ -835,6 +885,7 @@
     {
       "id": "guia-del-desfiladero",
       "nombre": "Guía del Desfiladero",
+      "resumen": "Guías al grupo por terreno hostil para no perderse o para encontrar refugio.",
       "nivel": 9,
       "categoria": "fuera",
       "familia": "Exploración extrema",
@@ -852,6 +903,7 @@
     {
       "id": "espia-de-salon",
       "nombre": "Espía de Salón",
+      "resumen": "En una reunión formal descubres quién manda, quién se evita y qué tema incomoda.",
       "nivel": 9,
       "categoria": "fuera",
       "familia": "Intriga y vigilancia",
@@ -865,6 +917,7 @@
     {
       "id": "ojo-del-cazador",
       "nombre": "Ojo del Cazador",
+      "resumen": "Al golpear a tu presa marcada ignoras media cobertura o le reduces la velocidad.",
       "nivel": 9,
       "categoria": "combate",
       "familia": "Especialidad: Explorador",
@@ -882,6 +935,7 @@
     {
       "id": "cazador-de-titanes",
       "nombre": "Cazador de Titanes",
+      "resumen": "Tus golpes a criaturas más grandes que tú les quitan las Reacciones y anticipas sus embestidas.",
       "nivel": 9,
       "categoria": "combate",
       "familia": "Caza de presas grandes",
@@ -898,6 +952,7 @@
     {
       "id": "orfebre-runico",
       "nombre": "Orfebre de Runas",
+      "resumen": "Grabas marcas y sellos de autenticidad casi imposibles de falsificar.",
       "nivel": 10,
       "categoria": "oficio",
       "familia": "Joyería y símbolos arcanos",
@@ -916,6 +971,7 @@
     {
       "id": "maestro-de-automatas",
       "nombre": "Maestro de Autómatas",
+      "resumen": "Construyes mecanismos de cuerda y ayudantes mecánicos para tareas sencillas y repetitivas.",
       "nivel": 10,
       "categoria": "oficio",
       "familia": "Mecánica fina",
@@ -934,6 +990,7 @@
     {
       "id": "cartografo-del-secreto",
       "nombre": "Cartógrafo de lo Oculto",
+      "resumen": "Conectas personas, pagos y sucesos, y con tres indicios el DM te da una hipótesis comprobable.",
       "nivel": 10,
       "categoria": "fuera",
       "familia": "Investigación de redes",
@@ -947,6 +1004,7 @@
     {
       "id": "orador-de-multitudes",
       "nombre": "Voz de la Asamblea",
+      "resumen": "Captas la atención de una multitud y das ventaja social a un aliado frente a ella.",
       "nivel": 10,
       "categoria": "fuera",
       "familia": "Oratoria pública",
@@ -963,6 +1021,7 @@
     {
       "id": "paso-de-la-cuchilla",
       "nombre": "Paso de la Cuchilla",
+      "resumen": "Después de tu Ataque Furtivo te mueves 10 pies sin provocar ataques de oportunidad.",
       "nivel": 10,
       "categoria": "combate",
       "familia": "Especialidad: Pícaro",
@@ -980,6 +1039,7 @@
     {
       "id": "duelo-sombrio",
       "nombre": "Duelista de la Sombra",
+      "resumen": "Haces daño extra a un enemigo aislado y luego te destrabas como Acción adicional.",
       "nivel": 10,
       "categoria": "combate",
       "familia": "Precisión y retirada",
@@ -993,6 +1053,7 @@
     {
       "id": "constructor-naval",
       "nombre": "Maestro de Astilleros",
+      "resumen": "Diriges reparaciones y construcción de barcos pequeños y medianos.",
       "nivel": 11,
       "categoria": "oficio",
       "familia": "Construcción naval",
@@ -1011,6 +1072,7 @@
     {
       "id": "agrimensor-fronterizo",
       "nombre": "Agrimensor de Fronteras",
+      "resumen": "Mides terrenos y linderos con precisión y descubres alteraciones recientes del suelo.",
       "nivel": 11,
       "categoria": "oficio",
       "familia": "Medición y catastro",
@@ -1029,6 +1091,7 @@
     {
       "id": "historiador-de-ruinas",
       "nombre": "Historiador de Civilizaciones Caídas",
+      "resumen": "Estudias una ruina para saber su época, uso y función original.",
       "nivel": 11,
       "categoria": "fuera",
       "familia": "Historia y arqueología",
@@ -1042,6 +1105,7 @@
     {
       "id": "negociador-de-alto-riesgo",
       "nombre": "Negociador de Alto Riesgo",
+      "resumen": "En negociaciones tensas encuentras qué cede cada parte y qué no, con ventaja para seguir hablando.",
       "nivel": 11,
       "categoria": "fuera",
       "familia": "Diplomacia avanzada",
@@ -1055,6 +1119,7 @@
     {
       "id": "sangre-de-estallido",
       "nombre": "Sangre de Estallido",
+      "resumen": "Al usar Metamagia proteges a un aliado del daño de tu propio conjuro.",
       "nivel": 11,
       "categoria": "combate",
       "familia": "Especialidad: Hechicero",
@@ -1070,6 +1135,7 @@
     {
       "id": "canalizador-de-energia",
       "nombre": "Canalizador de Energía",
+      "resumen": "Cambias el tipo de daño elemental de tu conjuro por otro que el conjuro ya permita.",
       "nivel": 11,
       "categoria": "combate",
       "familia": "Control arcano",
@@ -1083,6 +1149,7 @@
     {
       "id": "arquitecto-de-fortines",
       "nombre": "Arquitecto de Fortines",
+      "resumen": "Diseñas refugios y fortines más rápido y señalas su punto débil y la mejor mejora.",
       "nivel": 12,
       "categoria": "oficio",
       "familia": "Arquitectura defensiva",
@@ -1101,6 +1168,7 @@
     {
       "id": "botanico-arcano",
       "nombre": "Botánico de Especies Imposibles",
+      "resumen": "Cultivas plantas raras, conservas muestras y preparas extractos mundanos seguros.",
       "nivel": 12,
       "categoria": "oficio",
       "familia": "Botánica especializada",
@@ -1119,6 +1187,7 @@
     {
       "id": "explorador-de-planos",
       "nombre": "Viajero de Umbrales",
+      "resumen": "Reconoces portales y zonas alteradas por la magia y deduces cómo funcionan.",
       "nivel": 12,
       "categoria": "fuera",
       "familia": "Geografía sobrenatural",
@@ -1132,6 +1201,7 @@
     {
       "id": "investigador-magistral",
       "nombre": "Investigador Magistral",
+      "resumen": "Separas hechos de suposiciones y el DM te señala una contradicción o un dato que falta.",
       "nivel": 12,
       "categoria": "fuera",
       "familia": "Deducción",
@@ -1145,6 +1215,7 @@
     {
       "id": "sello-del-pacto",
       "nombre": "Sello del Pacto",
+      "resumen": "Al golpear a tu enemigo maldito le impides recuperar PG por un turno.",
       "nivel": 12,
       "categoria": "combate",
       "familia": "Especialidad: Brujo",
@@ -1160,6 +1231,7 @@
     {
       "id": "marca-de-cazador",
       "nombre": "Marca de Caza Implacable",
+      "resumen": "Marcas a un enemigo herido para que pierda velocidad si intenta huir de ti.",
       "nivel": 12,
       "categoria": "combate",
       "familia": "Presión sostenida",
@@ -1173,6 +1245,7 @@
     {
       "id": "maestro-de-venenos",
       "nombre": "Maestro de Venenos y Antídotos",
+      "resumen": "Preparas venenos y antídotos, y reconoces toxinas por sus síntomas.",
       "nivel": 13,
       "categoria": "oficio",
       "familia": "Toxicología",
@@ -1198,6 +1271,7 @@
     {
       "id": "mecanico-de-guerra",
       "nombre": "Mecánico de Guerra",
+      "resumen": "Diagnosticas averías de máquinas complejas en minutos y haces reparaciones de emergencia.",
       "nivel": 13,
       "categoria": "oficio",
       "familia": "Ingeniería de campaña",
@@ -1218,6 +1292,7 @@
     {
       "id": "maestro-de-redes",
       "nombre": "Maestro de Redes de Información",
+      "resumen": "Tras un día en una ciudad encuentras a alguien que sabe la respuesta a tu pregunta.",
       "nivel": 13,
       "categoria": "fuera",
       "familia": "Contactos y espionaje",
@@ -1231,6 +1306,7 @@
     {
       "id": "guardian-de-archivos",
       "nombre": "Guardián de los Archivos",
+      "resumen": "Encuentras rápido registros públicos y sabes dónde consultar una copia.",
       "nivel": 13,
       "categoria": "fuera",
       "familia": "Bibliotecas y secretos",
@@ -1244,6 +1320,7 @@
     {
       "id": "arquitecto-de-runas",
       "nombre": "Arquitecto de Runas",
+      "resumen": "Preparas una runa que reduce el primer daño que recibe un aliado antes del siguiente descanso largo.",
       "nivel": 13,
       "categoria": "combate",
       "familia": "Especialidad: Mago",
@@ -1259,6 +1336,7 @@
     {
       "id": "contraconjuro-reflexivo",
       "nombre": "Contraconjuro Reflexivo",
+      "resumen": "Usas tu Reacción para dar ventaja a un aliado en la salvación contra un conjuro enemigo.",
       "nivel": 13,
       "categoria": "combate",
       "familia": "Defensa mágica",
@@ -1272,6 +1350,7 @@
     {
       "id": "maestro-de-gremio",
       "nombre": "Maestro de un Gremio",
+      "resumen": "Fundas o diriges un taller o gremio con aprendices, encargos y mano de obra.",
       "nivel": 14,
       "categoria": "oficio",
       "familia": "Dirección de oficios",
@@ -1292,6 +1371,7 @@
     {
       "id": "forjador-de-reliquias",
       "nombre": "Forjador de Reliquias",
+      "resumen": "Fabricas o restauras una obra maestra mundana, valiosa y memorable.",
       "nivel": 14,
       "categoria": "oficio",
       "familia": "Artesanía excepcional",
@@ -1312,6 +1392,7 @@
     {
       "id": "cronista-de-reinos",
       "nombre": "Cronista de Reinos",
+      "resumen": "Conoces linajes y tratados de las grandes casas, y consigues audiencias o antecedentes legales.",
       "nivel": 14,
       "categoria": "fuera",
       "familia": "Diplomacia e historia",
@@ -1325,6 +1406,7 @@
     {
       "id": "mediador-de-guerras",
       "nombre": "Mediador de Guerras",
+      "resumen": "Diseñas treguas, canjes de prisioneros y acuerdos que ambos bandos podrían aceptar.",
       "nivel": 14,
       "categoria": "fuera",
       "familia": "Resolución de conflictos",
@@ -1338,6 +1420,7 @@
     {
       "id": "forja-andante",
       "nombre": "Forja Andante",
+      "resumen": "Activas un dispositivo que reduce el daño que recibe un aliado cercano.",
       "nivel": 14,
       "categoria": "combate",
       "familia": "Especialidad: Artífice",
@@ -1353,6 +1436,7 @@
     {
       "id": "ingeniero-de-combate",
       "nombre": "Ingeniero de Combate",
+      "resumen": "Preparas en cada descanso corto un dispositivo de humo, señal, gancho o cobertura.",
       "nivel": 14,
       "categoria": "combate",
       "familia": "Gadgets tácticos",
@@ -1366,6 +1450,7 @@
     {
       "id": "constructor-de-golems",
       "nombre": "Constructor de Guardianes",
+      "resumen": "Construyes guardianes y marionetas mecánicas que cumplen una orden sencilla.",
       "nivel": 15,
       "categoria": "oficio",
       "familia": "Ingeniería animada",
@@ -1386,6 +1471,7 @@
     {
       "id": "tejedor-de-sellos",
       "nombre": "Tejedor de Sellos",
+      "resumen": "Creas prendas resistentes, estandartes y sellos de identificación de gran calidad.",
       "nivel": 15,
       "categoria": "oficio",
       "familia": "Textiles y encantamiento artesanal",
@@ -1406,6 +1492,7 @@
     {
       "id": "cazador-de-secretos",
       "nombre": "Cazador de Secretos",
+      "resumen": "Con tres pistas encuentras el siguiente eslabón de una red clandestina.",
       "nivel": 15,
       "categoria": "fuera",
       "familia": "Espionaje e investigación",
@@ -1419,6 +1506,7 @@
     {
       "id": "maestro-de-lenguas",
       "nombre": "Maestro de las Lenguas",
+      "resumen": "Te haces entender en lenguas emparentadas y detectas traducciones ambiguas a propósito.",
       "nivel": 15,
       "categoria": "fuera",
       "familia": "Lingüística",
@@ -1432,6 +1520,7 @@
     {
       "id": "campeon-de-la-furia",
       "nombre": "Campeón de la Furia",
+      "resumen": "Una vez por Furia reduces un golpe fuerte y avanzas contra quien te lo dio.",
       "nivel": 15,
       "categoria": "combate",
       "familia": "Especialidad: Bárbaro",
@@ -1447,6 +1536,7 @@
     {
       "id": "comandante-de-vanguardia",
       "nombre": "Comandante de Vanguardia",
+      "resumen": "Como Acción adicional ordenas a un aliado moverse 10 pies sin provocar ataques.",
       "nivel": 15,
       "categoria": "combate",
       "familia": "Liderazgo de combate",
@@ -1462,6 +1552,7 @@
     {
       "id": "maestro-de-asedio",
       "nombre": "Maestro de las Máquinas de Asedio",
+      "resumen": "Diriges máquinas de asedio grandes, resuelves averías y las adaptas a un obstáculo.",
       "nivel": 16,
       "categoria": "oficio",
       "familia": "Ingeniería mayor",
@@ -1482,6 +1573,7 @@
     {
       "id": "medico-de-guerra",
       "nombre": "Médico de Guerra",
+      "resumen": "Montas un puesto médico que ahorra suministros y estabilizas a un aliado como Acción.",
       "nivel": 16,
       "categoria": "oficio",
       "familia": "Medicina estratégica",
@@ -1502,6 +1594,7 @@
     {
       "id": "viajero-sin-fronteras",
       "nombre": "Viajero sin Fronteras",
+      "resumen": "Organizas viajes largos entre culturas y encuentras rutas comerciales seguras.",
       "nivel": 16,
       "categoria": "fuera",
       "familia": "Viajes y culturas",
@@ -1515,6 +1608,7 @@
     {
       "id": "consejero-soberano",
       "nombre": "Consejero de Soberanos",
+      "resumen": "Aconsejas a líderes con dos planes posibles y sus riesgos principales.",
       "nivel": 16,
       "categoria": "fuera",
       "familia": "Estrategia política",
@@ -1528,6 +1622,7 @@
     {
       "id": "cadencia-de-la-inspiracion",
       "nombre": "Cadencia de la Inspiración",
+      "resumen": "Tu Inspiración Bárdica permite a un aliado levantarse o moverse sin provocar ataques.",
       "nivel": 16,
       "categoria": "combate",
       "familia": "Especialidad: Bardo",
@@ -1543,6 +1638,7 @@
     {
       "id": "maestro-de-reacciones",
       "nombre": "Maestro de las Reacciones",
+      "resumen": "Usas tu Reacción para que un aliado repita una salvación fallida.",
       "nivel": 16,
       "categoria": "combate",
       "familia": "Control táctico",
@@ -1556,6 +1652,7 @@
     {
       "id": "inventor-transmutador",
       "nombre": "Inventor Transmutador",
+      "resumen": "Inventas un prototipo mundano a medida para resolver un problema concreto.",
       "nivel": 17,
       "categoria": "oficio",
       "familia": "Invención experimental",
@@ -1576,6 +1673,7 @@
     {
       "id": "arquitecto-de-portales",
       "nombre": "Arquitecto de Umbrales",
+      "resumen": "Estabilizas y documentas portales mágicos que ya existen.",
       "nivel": 17,
       "categoria": "oficio",
       "familia": "Geometría y transporte",
@@ -1596,6 +1694,7 @@
     {
       "id": "ojo-del-mundo",
       "nombre": "Ojo del Mundo",
+      "resumen": "Lees mapas, rumores y clima para prever lo que pasará en una región en las próximas semanas.",
       "nivel": 17,
       "categoria": "fuera",
       "familia": "Observación legendaria",
@@ -1609,6 +1708,7 @@
     {
       "id": "archivista-legendario",
       "nombre": "Archivista de los Siglos",
+      "resumen": "Recuerdas con exactitud cualquier dato que hayas estudiado o registrado.",
       "nivel": 17,
       "categoria": "fuera",
       "familia": "Memoria y saber",
@@ -1622,6 +1722,7 @@
     {
       "id": "voto-de-la-corona",
       "nombre": "Voto de la Corona",
+      "resumen": "Usas tu Reacción para sumar tu Carisma a la salvación fallida de un aliado dentro de tu aura.",
       "nivel": 17,
       "categoria": "combate",
       "familia": "Especialidad: Paladín",
@@ -1637,6 +1738,7 @@
     {
       "id": "baluarte-de-la-compania",
       "nombre": "Baluarte de la Compañía",
+      "resumen": "Recibes la mitad del golpe que iba a dejar a un aliado cercano a 0 PG.",
       "nivel": 17,
       "categoria": "combate",
       "familia": "Protección heroica",
@@ -1650,6 +1752,7 @@
     {
       "id": "artifice-legendario",
       "nombre": "Artífice Legendario",
+      "resumen": "Diseñas un objeto maestro que reúne tres funciones mundanas y nunca falla.",
       "nivel": 18,
       "categoria": "oficio",
       "familia": "Artesanía arcana",
@@ -1670,6 +1773,7 @@
     {
       "id": "restaurador-de-artefactos",
       "nombre": "Restaurador de Artefactos",
+      "resumen": "Reconstruyes objetos complejos desde fragmentos y sabes qué pieza falta y cómo reemplazarla.",
       "nivel": 18,
       "categoria": "oficio",
       "familia": "Arqueotecnia",
@@ -1690,6 +1794,7 @@
     {
       "id": "tejedor-de-alianzas",
       "nombre": "Tejedor de Alianzas",
+      "resumen": "Reúnes a dos comunidades o facciones que tengan motivos para escucharse.",
       "nivel": 18,
       "categoria": "fuera",
       "familia": "Diplomacia de gran escala",
@@ -1703,6 +1808,7 @@
     {
       "id": "caminante-del-umbral",
       "nombre": "Caminante del Umbral",
+      "resumen": "Encuentras rutas que unen lugares por fenómenos extraños y sabes qué peligros esperar en ellas.",
       "nivel": 18,
       "categoria": "fuera",
       "familia": "Exploración sobrenatural",
@@ -1716,6 +1822,7 @@
     {
       "id": "forma-de-la-tormenta",
       "nombre": "Forma de la Tormenta",
+      "resumen": "En Forma Salvaje vuelves difícil el terreno a tu alrededor y te mueves sin provocar ataques.",
       "nivel": 18,
       "categoria": "combate",
       "familia": "Especialidad: Druida",
@@ -1731,6 +1838,7 @@
     {
       "id": "señor-de-la-contramagia",
       "nombre": "Señor de la Contramagia",
+      "resumen": "Usas tu Reacción para dar resistencia a un aliado contra el daño de un conjuro enemigo.",
       "nivel": 18,
       "categoria": "combate",
       "familia": "Defensa arcana superior",
@@ -1744,6 +1852,7 @@
     {
       "id": "maestro-de-gremios",
       "nombre": "Maestro de Gremios",
+      "resumen": "Creas una red de talleres y coordinas producción a gran escala en una ciudad.",
       "nivel": 19,
       "categoria": "oficio",
       "familia": "Instituciones y producción",
@@ -1764,6 +1873,7 @@
     {
       "id": "forjador-de-leyendas",
       "nombre": "Forjador de Leyendas",
+      "resumen": "Creas obras maestras con tu firma, cuya fama te abre encargos y audiencias.",
       "nivel": 19,
       "categoria": "oficio",
       "familia": "Obra de autor",
@@ -1784,6 +1894,7 @@
     {
       "id": "voz-de-la-historia",
       "nombre": "Voz de la Historia",
+      "resumen": "Tu fama te consigue audiencias de alto nivel y frena rumores que dañan una negociación.",
       "nivel": 19,
       "categoria": "fuera",
       "familia": "Influencia legendaria",
@@ -1797,6 +1908,7 @@
     {
       "id": "sabio-de-civilizaciones",
       "nombre": "Sabio de Civilizaciones",
+      "resumen": "Relacionas culturas y épocas, y el DM te da una conexión histórica que guía tu investigación.",
       "nivel": 19,
       "categoria": "fuera",
       "familia": "Conocimiento enciclopédico",
@@ -1810,6 +1922,7 @@
     {
       "id": "veterano-de-las-eras",
       "nombre": "Veterano de las Eras",
+      "resumen": "Tu Acción Súbita también deja moverse a un aliado o le da PG temporales.",
       "nivel": 19,
       "categoria": "combate",
       "familia": "Especialidad: Guerrero",
@@ -1825,6 +1938,7 @@
     {
       "id": "maestro-del-asedio-vivo",
       "nombre": "Maestro del Asedio Vivo",
+      "resumen": "Tus golpes reducen a la mitad la velocidad de criaturas Grandes o mayores.",
       "nivel": 19,
       "categoria": "combate",
       "familia": "Dominio marcial",
@@ -1838,6 +1952,7 @@
     {
       "id": "gran-maestro-de-oficios",
       "nombre": "Gran Maestro de los Oficios",
+      "resumen": "Diriges una obra extraordinaria, formas maestros y creas una pieza que pasará a la historia.",
       "nivel": 20,
       "categoria": "oficio",
       "familia": "Maestría universal",
@@ -1858,6 +1973,7 @@
     {
       "id": "artifice-singular",
       "nombre": "Artífice Singular",
+      "resumen": "Inventas un método o herramienta nueva, acordada con el DM, que puede cambiar a una comunidad.",
       "nivel": 20,
       "categoria": "oficio",
       "familia": "Invención sin precedente",
@@ -1878,6 +1994,7 @@
     {
       "id": "leyenda-viviente",
       "nombre": "Leyenda Viviente",
+      "resumen": "Tu nombre te abre audiencias, refugio o mediación, y una comunidad puede actuar por ti.",
       "nivel": 20,
       "categoria": "fuera",
       "familia": "Reputación y memoria",
@@ -1891,6 +2008,7 @@
     {
       "id": "testigo-de-las-eras",
       "nombre": "Testigo de las Eras",
+      "resumen": "Una vez por campaña el DM te revela una verdad histórica importante sobre algo que investigaste.",
       "nivel": 20,
       "categoria": "fuera",
       "familia": "Memoria del mundo",
@@ -1904,6 +2022,7 @@
     {
       "id": "campeon-de-leyenda",
       "nombre": "Campeón de Leyenda",
+      "resumen": "Usas una de tus capacidades de combate con recarga sin gastar uno de sus usos.",
       "nivel": 20,
       "categoria": "combate",
       "familia": "Especialidad: universal",
@@ -1917,6 +2036,7 @@
     {
       "id": "ultimo-bastion",
       "nombre": "Último Bastión",
+      "resumen": "Tú o un aliado cercano quedáis a 1 PG en vez de caer, con resistencia a todo daño ese turno.",
       "nivel": 20,
       "categoria": "combate",
       "familia": "Defensa definitiva",
@@ -1930,6 +2050,7 @@
     {
       "id": "cadena-oficio-2",
       "nombre": "Oficial del Gremio",
+      "resumen": "Creas un procedimiento propio de taller, lo enseñas a un aprendiz y diriges tareas pequeñas.",
       "nivel": 2,
       "categoria": "oficio",
       "familia": "Camino de Oficio",
@@ -1952,6 +2073,7 @@
     {
       "id": "cadena-fuera-2",
       "nombre": "Observador Entrenado",
+      "resumen": "El DM te dice qué detalle de una escena parece puesto a propósito y cuál es desgaste normal.",
       "nivel": 2,
       "categoria": "fuera",
       "familia": "Camino de Explorador",
@@ -1967,6 +2089,7 @@
     {
       "id": "cadena-combate-2",
       "nombre": "Defensor de Línea",
+      "resumen": "Cuando un enemigo falla contra ti, el siguiente aliado que lo ataque recibe +1.",
       "nivel": 2,
       "categoria": "combate",
       "familia": "Camino Marcial",
@@ -1982,6 +2105,7 @@
     {
       "id": "cadena-oficio-3",
       "nombre": "Marca Registrada",
+      "resumen": "Registras tu firma de artesano, detectas imitaciones y consigues mejores contratos.",
       "nivel": 3,
       "categoria": "oficio",
       "familia": "Camino de Oficio",
@@ -2002,6 +2126,7 @@
     {
       "id": "cadena-fuera-3",
       "nombre": "Ojo de Investigador",
+      "resumen": "Comparas dos fuentes y tienes ventaja para encontrar contradicciones entre ellas.",
       "nivel": 3,
       "categoria": "fuera",
       "familia": "Camino de Explorador",
@@ -2017,6 +2142,7 @@
     {
       "id": "cadena-combate-3",
       "nombre": "Veterano de Escaramuza",
+      "resumen": "Si tú y un aliado atacáis al mismo enemigo, uno se mueve 5 pies tras golpear sin provocar ataques.",
       "nivel": 3,
       "categoria": "combate",
       "familia": "Camino Marcial",
@@ -2032,6 +2158,7 @@
     {
       "id": "cadena-oficio-5",
       "nombre": "Taller Reconocido",
+      "resumen": "Tu taller gana fama local y organizas cuadrillas para proyectos por etapas.",
       "nivel": 5,
       "categoria": "oficio",
       "familia": "Camino de Oficio",
@@ -2052,6 +2179,7 @@
     {
       "id": "cadena-fuera-5",
       "nombre": "Rastreador de Señales",
+      "resumen": "Guardas el registro de cualquier pista que estudies y no olvidas sus detalles.",
       "nivel": 5,
       "categoria": "fuera",
       "familia": "Camino de Explorador",
@@ -2067,6 +2195,7 @@
     {
       "id": "cadena-combate-5",
       "nombre": "Táctico de Compañía",
+      "resumen": "Organizas una formación y tus aliados repiten la primera prueba fallida contra empujones o derribos.",
       "nivel": 5,
       "categoria": "combate",
       "familia": "Camino Marcial",
@@ -2084,6 +2213,7 @@
     {
       "id": "cadena-oficio-6",
       "nombre": "Maestro de Especialidad",
+      "resumen": "Resuelves encargos especializados con menos herramientas de lo normal.",
       "nivel": 6,
       "categoria": "oficio",
       "familia": "Camino de Oficio",
@@ -2106,6 +2236,7 @@
     {
       "id": "cadena-fuera-6",
       "nombre": "Lector de Contextos",
+      "resumen": "Detectas un malentendido cultural antes de que se convierta en un problema.",
       "nivel": 6,
       "categoria": "fuera",
       "familia": "Camino de Explorador",
@@ -2121,6 +2252,7 @@
     {
       "id": "cadena-combate-6",
       "nombre": "Maestro de Arma",
+      "resumen": "Con tu arma elegida, cada impacto empuja 5 pies o frena al enemigo.",
       "nivel": 6,
       "categoria": "combate",
       "familia": "Camino Marcial",
@@ -2136,6 +2268,7 @@
     {
       "id": "cadena-oficio-7",
       "nombre": "Patente del Oficio",
+      "resumen": "Tu especialidad es referencia en la región y supervisas obras complejas.",
       "nivel": 7,
       "categoria": "oficio",
       "familia": "Camino de Oficio",
@@ -2156,6 +2289,7 @@
     {
       "id": "cadena-fuera-7",
       "nombre": "Conocedor de Redes",
+      "resumen": "En cualquier pueblo encuentras en una hora a alguien que sabe del tema que buscas.",
       "nivel": 7,
       "categoria": "fuera",
       "familia": "Camino de Explorador",
@@ -2171,6 +2305,7 @@
     {
       "id": "cadena-combate-7",
       "nombre": "Capitán de Combate",
+      "resumen": "Como Acción adicional haces que un aliado se mueva 5 pies sin provocar ataques.",
       "nivel": 7,
       "categoria": "combate",
       "familia": "Camino Marcial",
@@ -2186,6 +2321,7 @@
     {
       "id": "cadena-oficio-9",
       "nombre": "Casa de Producción",
+      "resumen": "Montas una casa de producción con proveedores y consigues materiales raros.",
       "nivel": 9,
       "categoria": "oficio",
       "familia": "Camino de Oficio",
@@ -2206,6 +2342,7 @@
     {
       "id": "cadena-fuera-9",
       "nombre": "Investigador Mayor",
+      "resumen": "Diriges una investigación en equipo donde cada colaborador consigue una pista distinta.",
       "nivel": 9,
       "categoria": "fuera",
       "familia": "Camino de Explorador",
@@ -2221,6 +2358,7 @@
     {
       "id": "cadena-combate-9",
       "nombre": "Héroe de Primera Línea",
+      "resumen": "Usas tu Reacción para frenar en seco a un enemigo que intenta pasar por tu lado.",
       "nivel": 9,
       "categoria": "combate",
       "familia": "Camino Marcial",
@@ -2238,6 +2376,7 @@
     {
       "id": "cadena-oficio-10",
       "nombre": "Maestro de Maestros",
+      "resumen": "Diseñas variantes de tus productos y sustituyes un material difícil sin perder calidad.",
       "nivel": 10,
       "categoria": "oficio",
       "familia": "Camino de Oficio",
@@ -2260,6 +2399,7 @@
     {
       "id": "cadena-fuera-10",
       "nombre": "Voz de Confianza",
+      "resumen": "Consigues que una criatura neutral escuche tu propuesta antes de decidir.",
       "nivel": 10,
       "categoria": "fuera",
       "familia": "Camino de Explorador",
@@ -2275,6 +2415,7 @@
     {
       "id": "cadena-combate-10",
       "nombre": "Campeón de la Guardia",
+      "resumen": "Proteges a dos aliados a tu lado y reduces el daño de un golpe contra uno de ellos.",
       "nivel": 10,
       "categoria": "combate",
       "familia": "Camino Marcial",
@@ -2290,6 +2431,7 @@
     {
       "id": "cadena-oficio-11",
       "nombre": "Patrono de la Obra",
+      "resumen": "Las instituciones te dan acceso a talleres, archivos o proveedores para tus proyectos.",
       "nivel": 11,
       "categoria": "oficio",
       "familia": "Camino de Oficio",
@@ -2310,6 +2452,7 @@
     {
       "id": "cadena-fuera-11",
       "nombre": "Guía de Expediciones",
+      "resumen": "Cuando un viaje se corta, propones una ruta alternativa viable.",
       "nivel": 11,
       "categoria": "fuera",
       "familia": "Camino de Explorador",
@@ -2325,6 +2468,7 @@
     {
       "id": "cadena-combate-11",
       "nombre": "Comandante de Asalto",
+      "resumen": "Cuando aciertas, hasta tres aliados se mueven 10 pies con su Reacción.",
       "nivel": 11,
       "categoria": "combate",
       "familia": "Camino Marcial",
@@ -2340,6 +2484,7 @@
     {
       "id": "cadena-oficio-13",
       "nombre": "Legado del Taller",
+      "resumen": "Reconstruyes técnicas perdidas a partir de una pieza terminada.",
       "nivel": 13,
       "categoria": "oficio",
       "familia": "Camino de Oficio",
@@ -2362,6 +2507,7 @@
     {
       "id": "cadena-fuera-13",
       "nombre": "Maestro de Información",
+      "resumen": "Separas información de propaganda y sabes qué dato clave falta.",
       "nivel": 13,
       "categoria": "fuera",
       "familia": "Camino de Explorador",
@@ -2379,6 +2525,7 @@
     {
       "id": "cadena-combate-13",
       "nombre": "Maestro de Guerra",
+      "resumen": "Cuando un enemigo falla la salvación contra tu maniobra, un aliado lo ataca con ventaja.",
       "nivel": 13,
       "categoria": "combate",
       "familia": "Camino Marcial",
@@ -2394,6 +2541,7 @@
     {
       "id": "cadena-oficio-14",
       "nombre": "Gremio Propio",
+      "resumen": "Tu gremio produce a gran escala y puede cubrir una necesidad material de la zona.",
       "nivel": 14,
       "categoria": "oficio",
       "familia": "Camino de Oficio",
@@ -2416,6 +2564,7 @@
     {
       "id": "cadena-fuera-14",
       "nombre": "Consejero de Reinos",
+      "resumen": "Las autoridades te piden consejo y te dan audiencia en asuntos de regiones que estudiaste.",
       "nivel": 14,
       "categoria": "fuera",
       "familia": "Camino de Explorador",
@@ -2431,6 +2580,7 @@
     {
       "id": "cadena-combate-14",
       "nombre": "Bastión Viviente",
+      "resumen": "Tus aliados cercanos resisten mejor los empujones y te levantas usando solo 5 pies.",
       "nivel": 14,
       "categoria": "combate",
       "familia": "Camino Marcial",
@@ -2448,6 +2598,7 @@
     {
       "id": "cadena-oficio-15",
       "nombre": "Obra Irrepetible",
+      "resumen": "Creas con el DM un producto o proceso original que nadie más ofrece.",
       "nivel": 15,
       "categoria": "oficio",
       "familia": "Camino de Oficio",
@@ -2470,6 +2621,7 @@
     {
       "id": "cadena-fuera-15",
       "nombre": "Custodio de Secretos",
+      "resumen": "Escondes información sensible para que una revisión normal no la encuentre.",
       "nivel": 15,
       "categoria": "fuera",
       "familia": "Camino de Explorador",
@@ -2485,6 +2637,7 @@
     {
       "id": "cadena-combate-15",
       "nombre": "Leyenda Marcial",
+      "resumen": "Al gastar un recurso de clase en combate, un aliado cercano se reposiciona 5 pies.",
       "nivel": 15,
       "categoria": "combate",
       "familia": "Camino Marcial",
@@ -2500,6 +2653,7 @@
     {
       "id": "cadena-oficio-17",
       "nombre": "Círculo de Maestros",
+      "resumen": "Formas y certificas a otros maestros y detectas fraudes profesionales.",
       "nivel": 17,
       "categoria": "oficio",
       "familia": "Camino de Oficio",
@@ -2522,6 +2676,7 @@
     {
       "id": "cadena-fuera-17",
       "nombre": "Arquitecto de Alianzas",
+      "resumen": "Consigues una reunión segura entre facciones que no se fían entre sí.",
       "nivel": 17,
       "categoria": "fuera",
       "familia": "Camino de Explorador",
@@ -2537,6 +2692,7 @@
     {
       "id": "cadena-combate-17",
       "nombre": "Vanguardia Mítica",
+      "resumen": "Conviertes una salvación fallida tuya en éxito una vez por Descanso Largo.",
       "nivel": 17,
       "categoria": "combate",
       "familia": "Camino Marcial",
@@ -2552,6 +2708,7 @@
     {
       "id": "cadena-oficio-18",
       "nombre": "Nombre de una Era",
+      "resumen": "Tu fama profesional cruza fronteras y te abre encargos y materiales excepcionales.",
       "nivel": 18,
       "categoria": "oficio",
       "familia": "Camino de Oficio",
@@ -2574,6 +2731,7 @@
     {
       "id": "cadena-fuera-18",
       "nombre": "Sabio de Fronteras",
+      "resumen": "Con pruebas suficientes, el DM te da una conexión histórica o geográfica entre regiones.",
       "nivel": 18,
       "categoria": "fuera",
       "familia": "Camino de Explorador",
@@ -2589,6 +2747,7 @@
     {
       "id": "cadena-combate-18",
       "nombre": "Señor del Campo",
+      "resumen": "Usas tu Reacción para reducir mucho el daño de un golpe contra un aliado cercano.",
       "nivel": 18,
       "categoria": "combate",
       "familia": "Camino Marcial",
@@ -2604,6 +2763,7 @@
     {
       "id": "cadena-oficio-20",
       "nombre": "Oficio Imposible",
+      "resumen": "Una vez por campaña completas o restauras una obra de importancia histórica.",
       "nivel": 20,
       "categoria": "oficio",
       "familia": "Camino de Oficio",
@@ -2626,6 +2786,7 @@
     {
       "id": "cadena-fuera-20",
       "nombre": "Testigo Legendario",
+      "resumen": "Presentas tus pruebas ante una institución y la obligas a evaluarlas formalmente.",
       "nivel": 20,
       "categoria": "fuera",
       "familia": "Camino de Explorador",
@@ -2641,6 +2802,7 @@
     {
       "id": "cadena-combate-20",
       "nombre": "Campeón de las Eras",
+      "resumen": "Durante un turno resistes el daño de armas y casi nadie puede moverte.",
       "nivel": 20,
       "categoria": "combate",
       "familia": "Camino Marcial",
@@ -2656,6 +2818,7 @@
     {
       "id": "coloso-polimata",
       "nombre": "Coloso Polímata",
+      "resumen": "Sumas media competencia a pruebas sin competencia y cargas el doble de peso.",
       "nivel": 1,
       "categoria": "combate",
       "familia": "Fuerza, agarre y versatilidad",
@@ -2673,6 +2836,7 @@
     {
       "id": "guardiana-del-brezal",
       "nombre": "Guardiana del Brezal",
+      "resumen": "Usas tu Reacción para ganar +2 a la CA contra un ataque y dominas la herbolaria de campaña.",
       "nivel": 1,
       "categoria": "combate",
       "familia": "Evasión y herbolaria de campaña",
@@ -2690,6 +2854,7 @@
     {
       "id": "boticario-de-marcha",
       "nombre": "Boticario de Marcha",
+      "resumen": "Preparas un cataplasma que da PG temporales durante una hora.",
       "nivel": 1,
       "categoria": "oficio",
       "familia": "Herbolaria",
@@ -2707,6 +2872,7 @@
     {
       "id": "carpintero-de-guardia",
       "nombre": "Carpintero de Guardia",
+      "resumen": "Levantas en una hora una barricada de 10 pies que da media cobertura.",
       "nivel": 3,
       "categoria": "oficio",
       "familia": "Carpintería de campaña",
@@ -2724,6 +2890,7 @@
     {
       "id": "mecanicista-de-campo",
       "nombre": "Mecanicista de Campo",
+      "resumen": "Construyes en una hora una alarma, una cuña para puertas o una trampa que apresa.",
       "nivel": 5,
       "categoria": "oficio",
       "familia": "Mecanismos portátiles",
@@ -2741,6 +2908,7 @@
     {
       "id": "cocinero-de-compania",
       "nombre": "Cocinero de Compañía",
+      "resumen": "Cocinas para el grupo y cada comensal gana PG temporales y ventaja contra el agotamiento.",
       "nivel": 7,
       "categoria": "oficio",
       "familia": "Gastronomía y moral",
@@ -2758,6 +2926,7 @@
     {
       "id": "curtidor-de-expedicion",
       "nombre": "Curtidor de Expedición",
+      "resumen": "Fabricas un arnés o prenda que da ventaja para escapar de presas y ataduras.",
       "nivel": 9,
       "categoria": "oficio",
       "familia": "Pieles y equipo de viaje",
@@ -2775,6 +2944,7 @@
     {
       "id": "alquimista-de-campana",
       "nombre": "Alquimista de Campaña",
+      "resumen": "Preparas un disolvente o sellador que da ventaja para abrir o reparar mecanismos.",
       "nivel": 11,
       "categoria": "oficio",
       "familia": "Reactivos y disolventes",
@@ -2792,6 +2962,7 @@
     {
       "id": "maestro-de-monturas",
       "nombre": "Maestro de Monturas",
+      "resumen": "Ajustas los arreos para que tu montura ignore terreno difícil y su jinete no caiga.",
       "nivel": 13,
       "categoria": "oficio",
       "familia": "Guarnicionería y transporte",
@@ -2812,6 +2983,7 @@
     {
       "id": "cirujano-de-vanguardia",
       "nombre": "Cirujano de Vanguardia",
+      "resumen": "En un descanso corto haces que un herido recupere PG extra con el kit de sanador.",
       "nivel": 15,
       "categoria": "oficio",
       "familia": "Medicina de campaña",
@@ -2832,6 +3004,7 @@
     {
       "id": "arquitecto-del-bastion",
       "nombre": "Arquitecto del Bastión",
+      "resumen": "Construyes en una hora una posición para seis que da tres cuartos de cobertura.",
       "nivel": 17,
       "categoria": "oficio",
       "familia": "Fortificación avanzada",
@@ -2852,6 +3025,7 @@
     {
       "id": "forjador-de-obras-maestras",
       "nombre": "Forjador de Obras Maestras",
+      "resumen": "Forjas un arma, armadura o herramienta excepcional con una propiedad especial no mágica.",
       "nivel": 19,
       "categoria": "oficio",
       "familia": "Artesanía legendaria",
@@ -2872,6 +3046,7 @@
     {
       "id": "voz-del-mercado",
       "nombre": "Voz del Mercado",
+      "resumen": "Regateas con ventaja para conseguir descuentos en compras mundanas.",
       "nivel": 1,
       "categoria": "fuera",
       "familia": "Negociación cotidiana",
@@ -2885,6 +3060,7 @@
     {
       "id": "rastreador-de-senales",
       "nombre": "Rastreador de Terreno",
+      "resumen": "Sigues rastros con ventaja y sabes dirección, antigüedad y número de viajeros.",
       "nivel": 3,
       "categoria": "fuera",
       "familia": "Rastreo y lectura del terreno",
@@ -2898,6 +3074,7 @@
     {
       "id": "negociador-de-frontera",
       "nombre": "Negociador de Frontera",
+      "resumen": "Das ventaja a un aliado para negociar una tregua entre dos partes enfrentadas.",
       "nivel": 5,
       "categoria": "fuera",
       "familia": "Diplomacia y mediación",
@@ -2911,6 +3088,7 @@
     {
       "id": "analista-de-criaturas",
       "nombre": "Analista de Criaturas",
+      "resumen": "Observas una criatura y el DM te revela un dato útil sobre su conducta o defensas.",
       "nivel": 7,
       "categoria": "fuera",
       "familia": "Bestiario práctico",
@@ -2924,6 +3102,7 @@
     {
       "id": "guia-de-expediciones",
       "nombre": "Guía de Rutas",
+      "resumen": "Guías a tus aliados en la jornada con ventaja para no perderse.",
       "nivel": 9,
       "categoria": "fuera",
       "familia": "Rutas y logística",
@@ -2937,6 +3116,7 @@
     {
       "id": "perito-de-escenas",
       "nombre": "Perito de Escenas",
+      "resumen": "Examinas una escena con ventaja y haces al DM dos preguntas que dan pistas reales.",
       "nivel": 11,
       "categoria": "fuera",
       "familia": "Investigación física",
@@ -2950,6 +3130,7 @@
     {
       "id": "mediador-de-crisis",
       "nombre": "Mediador de Crisis Sociales",
+      "resumen": "Calmas una disputa y ayudas a que una provocación no la reavive durante una hora.",
       "nivel": 13,
       "categoria": "fuera",
       "familia": "Resolución de conflictos",
@@ -2963,6 +3144,7 @@
     {
       "id": "infiltrador-de-salones",
       "nombre": "Infiltrador de Salones",
+      "resumen": "Preparas una identidad social y la mantienes con ventaja durante una escena.",
       "nivel": 15,
       "categoria": "fuera",
       "familia": "Cobertura e identidades",
@@ -2976,6 +3158,7 @@
     {
       "id": "mentor-de-caravanas",
       "nombre": "Mentor de Caravanas",
+      "resumen": "Organizas a tus aliados y cada uno suma 1d4 a su primera prueba de la tarea común.",
       "nivel": 17,
       "categoria": "fuera",
       "familia": "Liderazgo civil",
@@ -2989,6 +3172,7 @@
     {
       "id": "cronista-de-los-reinos",
       "nombre": "Cronista de los Reinos",
+      "resumen": "Consultas tus notas y el DM responde con una pista fiable a una pregunta histórica.",
       "nivel": 19,
       "categoria": "fuera",
       "familia": "Memoria e investigación histórica",
@@ -3002,6 +3186,7 @@
     {
       "id": "guardia-del-companero",
       "nombre": "Guardia del Compañero",
+      "resumen": "Usas tu Reacción para dar +2 a la CA de un aliado a tu lado que van a atacar.",
       "nivel": 1,
       "categoria": "combate",
       "familia": "Protección inmediata",
@@ -3015,6 +3200,7 @@
     {
       "id": "tecnica-de-apertura",
       "nombre": "Técnica de Apertura",
+      "resumen": "Al golpear cuerpo a cuerpo puedes empujar al enemigo 5 pies.",
       "nivel": 3,
       "categoria": "combate",
       "familia": "Presión y posicionamiento",
@@ -3028,6 +3214,7 @@
     {
       "id": "paso-de-ruptura",
       "nombre": "Paso de Ruptura",
+      "resumen": "Después de golpear cuerpo a cuerpo te mueves 5 pies sin provocar ataques de oportunidad.",
       "nivel": 5,
       "categoria": "combate",
       "familia": "Movilidad ofensiva",
@@ -3041,6 +3228,7 @@
     {
       "id": "guardia-circular",
       "nombre": "Guardia Circular",
+      "resumen": "Usas tu Reacción para reducir el daño de un golpe contra un aliado a tu lado.",
       "nivel": 7,
       "categoria": "combate",
       "familia": "Defensa de formación",
@@ -3054,6 +3242,7 @@
     {
       "id": "golpe-calculado",
       "nombre": "Golpe Calculado",
+      "resumen": "Sumas tu competencia al daño contra un enemigo sin aliados a su lado.",
       "nivel": 9,
       "categoria": "combate",
       "familia": "Precisión de combate",
@@ -3067,6 +3256,7 @@
     {
       "id": "llamada-a-las-armas",
       "nombre": "Llamada a las Armas",
+      "resumen": "Como Acción adicional das PG temporales a varios aliados que te oyen.",
       "nivel": 11,
       "categoria": "combate",
       "familia": "Moral y resistencia",
@@ -3080,6 +3270,7 @@
     {
       "id": "contraataque-disciplinado",
       "nombre": "Contraataque Disciplinado",
+      "resumen": "Cuando fallan un ataque cuerpo a cuerpo contra ti, contraatacas con tu Reacción.",
       "nivel": 13,
       "categoria": "combate",
       "familia": "Reacción ofensiva",
@@ -3093,6 +3284,7 @@
     {
       "id": "cazador-de-conjuradores",
       "nombre": "Cazador de Conjuradores",
+      "resumen": "Cuando alguien lanza un conjuro cerca, te mueves hacia él y tienes ventaja para apresarlo.",
       "nivel": 15,
       "categoria": "combate",
       "familia": "Presión contra la magia",
@@ -3106,6 +3298,7 @@
     {
       "id": "lider-de-formacion",
       "nombre": "Líder de Formación",
+      "resumen": "Al tirar iniciativa, varios aliados suman 1d4 a la suya.",
       "nivel": 17,
       "categoria": "combate",
       "familia": "Coordinación de escuadra",
@@ -3119,6 +3312,7 @@
     {
       "id": "maestro-del-frente",
       "nombre": "Maestro del Frente",
+      "resumen": "Haces que varios aliados se muevan media velocidad con su Reacción sin provocar ataques.",
       "nivel": 19,
       "categoria": "combate",
       "familia": "Dominio del campo",
@@ -3132,6 +3326,7 @@
     {
       "id": "cadena-taller-campana-1",
       "nombre": "Taller de Campaña",
+      "resumen": "Abres un taller portátil con herramientas de hojalatero y armas cuñas, poleas y soportes.",
       "nivel": 1,
       "categoria": "oficio",
       "familia": "Camino del Taller de Campaña",
@@ -3149,6 +3344,7 @@
     {
       "id": "cadena-taller-campana-3",
       "nombre": "Reparador de Campaña",
+      "resumen": "Reparas objetos rotos en un descanso corto y refuerzas escudos o armaduras.",
       "nivel": 3,
       "categoria": "oficio",
       "familia": "Camino del Taller de Campaña",
@@ -3168,6 +3364,7 @@
     {
       "id": "cadena-taller-campana-5",
       "nombre": "Herramienta Maestra",
+      "resumen": "Ganas Pericia con herramientas de hojalatero y fabricas dispositivos en la mitad del tiempo.",
       "nivel": 5,
       "categoria": "oficio",
       "familia": "Camino del Taller de Campaña",
@@ -3190,6 +3387,7 @@
     {
       "id": "cadena-taller-campana-7",
       "nombre": "Jefe de Brigada",
+      "resumen": "Organizas una cuadrilla que levanta una barricada de 15 pies para seis criaturas.",
       "nivel": 7,
       "categoria": "oficio",
       "familia": "Camino del Taller de Campaña",
@@ -3212,6 +3410,7 @@
     {
       "id": "cadena-taller-campana-9",
       "nombre": "Taller Móvil",
+      "resumen": "Tras un descanso largo, tus aliados suman 1d4 a su primera prueba de herramientas o logística.",
       "nivel": 9,
       "categoria": "oficio",
       "familia": "Camino del Taller de Campaña",
@@ -3234,6 +3433,7 @@
     {
       "id": "cadena-taller-campana-11",
       "nombre": "Maestro de Producción",
+      "resumen": "Ganas Pericia con herramientas de carpintero y reduces un tercio el tiempo de una obra.",
       "nivel": 11,
       "categoria": "oficio",
       "familia": "Camino del Taller de Campaña",
@@ -3256,6 +3456,7 @@
     {
       "id": "cadena-taller-campana-13",
       "nombre": "Ingeniero de Fortificaciones",
+      "resumen": "Construyes con una cuadrilla una posición para seis que da tres cuartos de cobertura.",
       "nivel": 13,
       "categoria": "oficio",
       "familia": "Camino del Taller de Campaña",
@@ -3278,6 +3479,7 @@
     {
       "id": "cadena-taller-campana-15",
       "nombre": "Patente de Inventor",
+      "resumen": "Ganas Pericia de hojalatero y diseñas un artilugio que sujeta, eleva, mide o abre durante una escena.",
       "nivel": 15,
       "categoria": "oficio",
       "familia": "Camino del Taller de Campaña",
@@ -3300,6 +3502,7 @@
     {
       "id": "cadena-taller-campana-17",
       "nombre": "Gremio de Campaña",
+      "resumen": "Fundas una red de seis artesanos que repara cosas complejas o fabrica objetos a precio de coste.",
       "nivel": 17,
       "categoria": "oficio",
       "familia": "Camino del Taller de Campaña",
@@ -3322,6 +3525,7 @@
     {
       "id": "cadena-taller-campana-19",
       "nombre": "Obra Maestra de Frontera",
+      "resumen": "Fabricas en una semana una pieza de autor que suma 1d8 a una prueba relacionada.",
       "nivel": 19,
       "categoria": "oficio",
       "familia": "Camino del Taller de Campaña",
@@ -3344,6 +3548,7 @@
     {
       "id": "cadena-mando-frontera-1",
       "nombre": "Capitán de Patrulla",
+      "resumen": "Al tirar iniciativa, un aliado que te oye suma 1d4 a la suya.",
       "nivel": 1,
       "categoria": "combate",
       "familia": "Camino del Mando de Frontera",
@@ -3357,6 +3562,7 @@
     {
       "id": "cadena-mando-frontera-3",
       "nombre": "Señal de Avance",
+      "resumen": "Como Acción adicional haces que un aliado se mueva 10 pies con su Reacción sin provocar ataques.",
       "nivel": 3,
       "categoria": "combate",
       "familia": "Camino del Mando de Frontera",
@@ -3372,6 +3578,7 @@
     {
       "id": "cadena-mando-frontera-5",
       "nombre": "Cubrir la Brecha",
+      "resumen": "Usas tu Reacción para reducir el daño que recibe un aliado a tu lado.",
       "nivel": 5,
       "categoria": "combate",
       "familia": "Camino del Mando de Frontera",
@@ -3387,6 +3594,7 @@
     {
       "id": "cadena-mando-frontera-7",
       "nombre": "Cambio de Línea",
+      "resumen": "Cuando golpeas, un aliado puede reposicionarse 5 pies sin provocar ataques de ese enemigo.",
       "nivel": 7,
       "categoria": "combate",
       "familia": "Camino del Mando de Frontera",
@@ -3402,6 +3610,7 @@
     {
       "id": "cadena-mando-frontera-9",
       "nombre": "Orden de Presión",
+      "resumen": "Cuando un aliado golpea a quien tú golpeaste, suma tu competencia al daño.",
       "nivel": 9,
       "categoria": "combate",
       "familia": "Camino del Mando de Frontera",
@@ -3417,6 +3626,7 @@
     {
       "id": "cadena-mando-frontera-11",
       "nombre": "Defensa Coordinada",
+      "resumen": "Como Acción adicional das +1 a la CA de varios aliados contra el siguiente ataque.",
       "nivel": 11,
       "categoria": "combate",
       "familia": "Camino del Mando de Frontera",
@@ -3432,6 +3642,7 @@
     {
       "id": "cadena-mando-frontera-13",
       "nombre": "Punta de Lanza",
+      "resumen": "Al tirar iniciativa, varios aliados suman 1d4 a un ataque en el primer asalto.",
       "nivel": 13,
       "categoria": "combate",
       "familia": "Camino del Mando de Frontera",
@@ -3447,6 +3658,7 @@
     {
       "id": "cadena-mando-frontera-15",
       "nombre": "Contraofensiva de Unidad",
+      "resumen": "Cuando fallan un ataque contra un aliado a tu lado, ese aliado se mueve y contraataca.",
       "nivel": 15,
       "categoria": "combate",
       "familia": "Camino del Mando de Frontera",
@@ -3462,6 +3674,7 @@
     {
       "id": "cadena-mando-frontera-17",
       "nombre": "Mando de Compañía",
+      "resumen": "Cuando derriban, agarran o asustan a un aliado, varios aliados se reposicionan sin provocar ataques.",
       "nivel": 17,
       "categoria": "combate",
       "familia": "Camino del Mando de Frontera",
@@ -3477,6 +3690,7 @@
     {
       "id": "cadena-mando-frontera-19",
       "nombre": "Estratega de Guerra",
+      "resumen": "Varios aliados se mueven media velocidad con su Reacción y suman 1d6 a su siguiente daño.",
       "nivel": 19,
       "categoria": "combate",
       "familia": "Camino del Mando de Frontera",
@@ -3492,6 +3706,7 @@
     {
       "id": "oficio-herbolario-de-senda",
       "nombre": "Herbolario de la Senda",
+      "resumen": "Reconoces plantas útiles y tóxicas y preparas ungüentos en plena expedición.",
       "nivel": 1,
       "categoria": "oficio",
       "familia": "Botánica de viaje",
@@ -3509,6 +3724,7 @@
     {
       "id": "memoria-de-rostros",
       "nombre": "Memoria de Rostros",
+      "resumen": "Recuerdas durante semanas la cara, voz y ropa de cualquiera que observaste un minuto.",
       "nivel": 1,
       "categoria": "fuera",
       "familia": "Observación y memoria",
@@ -3521,6 +3737,7 @@
     {
       "id": "paso-del-escudo",
       "nombre": "Paso del Escudo",
+      "resumen": "Usas tu Reacción para reducir el daño de un golpe contra una criatura a tu lado.",
       "nivel": 1,
       "categoria": "combate",
       "familia": "Defensa reactiva",
@@ -3533,6 +3750,7 @@
     {
       "id": "oficio-alfarero-de-provisiones",
       "nombre": "Alfarero de Provisiones",
+      "resumen": "Fabricas y reparas recipientes, filtros y sellos de cerámica resistentes para el viaje.",
       "nivel": 3,
       "categoria": "oficio",
       "familia": "Cerámica y almacenamiento",
@@ -3550,6 +3768,7 @@
     {
       "id": "negociador-de-fogatas",
       "nombre": "Negociador de Fogatas",
+      "resumen": "Tras una charla tranquila descubres el interés común entre grupos que desconfían.",
       "nivel": 3,
       "categoria": "fuera",
       "familia": "Diplomacia de viaje",
@@ -3562,6 +3781,7 @@
     {
       "id": "respuesta-veloz",
       "nombre": "Respuesta Veloz",
+      "resumen": "Cuando fallan un ataque cuerpo a cuerpo contra ti, te alejas 10 pies sin provocar ataques.",
       "nivel": 3,
       "categoria": "combate",
       "familia": "Contraataque y movilidad",
@@ -3574,6 +3794,7 @@
     {
       "id": "oficio-ingeniero-de-travesia",
       "nombre": "Ingeniero de Travesía",
+      "resumen": "Montas poleas, soportes y puentes portátiles y sabes cuándo una estructura va a fallar.",
       "nivel": 5,
       "categoria": "oficio",
       "familia": "Mecánica de campaña",
@@ -3591,6 +3812,7 @@
     {
       "id": "investigador-de-siniestros",
       "nombre": "Investigador de Siniestros",
+      "resumen": "Investigas derrumbes, incendios y sabotajes y distingues accidente de intención.",
       "nivel": 5,
       "categoria": "fuera",
       "familia": "Investigación forense",
@@ -3603,6 +3825,7 @@
     {
       "id": "quiebra-de-guardia",
       "nombre": "Quiebra de Guardia",
+      "resumen": "Haces 2d6 de daño extra y puedes derribar o empujar 10 pies al enemigo.",
       "nivel": 5,
       "categoria": "combate",
       "familia": "Presión ofensiva",
@@ -3615,6 +3838,7 @@
     {
       "id": "oficio-marinero-de-guardia",
       "nombre": "Marinero de Guardia",
+      "resumen": "Diriges una tripulación pequeña en temporales y detectas cuándo el barco empieza a fallar.",
       "nivel": 7,
       "categoria": "oficio",
       "familia": "Mantenimiento naval",
@@ -3632,6 +3856,7 @@
     {
       "id": "guia-de-rutas-imposibles",
       "nombre": "Guía de Rutas Imposibles",
+      "resumen": "Encuentras un paso alternativo en montañas, ruinas, bosques o ciudades laberínticas.",
       "nivel": 7,
       "categoria": "fuera",
       "familia": "Exploración avanzada",
@@ -3644,6 +3869,7 @@
     {
       "id": "cazador-de-flancos",
       "nombre": "Cazador de Flancos",
+      "resumen": "Haces daño extra a enemigos que están junto a uno de tus aliados.",
       "nivel": 7,
       "categoria": "combate",
       "familia": "Presión coordinada",
@@ -3656,6 +3882,7 @@
     {
       "id": "oficio-ritualista-de-vidrio",
       "nombre": "Vidriero de Precisión",
+      "resumen": "Fabricas lentes, prismas y material de laboratorio de alta precisión.",
       "nivel": 9,
       "categoria": "oficio",
       "familia": "Óptica y laboratorio",
@@ -3673,6 +3900,7 @@
     {
       "id": "lector-de-ruinas",
       "nombre": "Lector de Ruinas",
+      "resumen": "Deduces la función original de una estancia u objeto antiguo en diez minutos.",
       "nivel": 9,
       "categoria": "fuera",
       "familia": "Arqueología y memoria",
@@ -3685,6 +3913,7 @@
     {
       "id": "golpe-de-ruptura",
       "nombre": "Golpe de Ruptura",
+      "resumen": "Tu golpe reduce a la mitad la velocidad del enemigo y le dificulta mantener la concentración.",
       "nivel": 9,
       "categoria": "combate",
       "familia": "Ruptura de defensa",
@@ -3697,6 +3926,7 @@
     {
       "id": "oficio-curtidor-de-guerra",
       "nombre": "Guarnicionero de Guerra",
+      "resumen": "Fabricas correajes, arneses y fundas que evitan heridas y roturas en marchas largas.",
       "nivel": 11,
       "categoria": "oficio",
       "familia": "Arneses y monturas",
@@ -3714,6 +3944,7 @@
     {
       "id": "diplomatico-de-fronteras",
       "nombre": "Diplomático de Fronteras",
+      "resumen": "Al llegar a una región sabes quién manda de verdad y qué gesto evitar.",
       "nivel": 11,
       "categoria": "fuera",
       "familia": "Diplomacia regional",
@@ -3726,6 +3957,7 @@
     {
       "id": "disciplina-de-centinela",
       "nombre": "Disciplina de Centinela",
+      "resumen": "Los enemigos que entran en tu alcance provocan tu ataque de oportunidad aunque se hayan destrabado.",
       "nivel": 11,
       "categoria": "combate",
       "familia": "Vigilancia y control",
@@ -3738,6 +3970,7 @@
     {
       "id": "oficio-restaurador-de-campana",
       "nombre": "Restaurador de Campaña",
+      "resumen": "Restauras equipo, documentos y piezas dañadas por humedad, corrosión o uso.",
       "nivel": 13,
       "categoria": "oficio",
       "familia": "Conservación de equipo",
@@ -3758,6 +3991,7 @@
     {
       "id": "observador-de-conspiraciones",
       "nombre": "Observador de Conspiraciones",
+      "resumen": "Observas una facción y formulas dos hipótesis comprobables sobre lo que trama.",
       "nivel": 13,
       "categoria": "fuera",
       "familia": "Lectura de facciones",
@@ -3770,6 +4004,7 @@
     {
       "id": "protector-de-conjuros",
       "nombre": "Protector de Conjuros",
+      "resumen": "Usas tu Reacción para sumar tu competencia a la salvación de un aliado contra un conjuro.",
       "nivel": 13,
       "categoria": "combate",
       "familia": "Defensa arcana",
@@ -3782,6 +4017,7 @@
     {
       "id": "oficio-artesano-de-rescate",
       "nombre": "Artesano de Rescate",
+      "resumen": "Recuperas piezas útiles de máquinas y estructuras dañadas sin provocar derrumbes.",
       "nivel": 15,
       "categoria": "oficio",
       "familia": "Salvamento y recuperación",
@@ -3802,6 +4038,7 @@
     {
       "id": "maestro-de-mensajeros",
       "nombre": "Maestro de Mensajeros",
+      "resumen": "Organizas una red de mensajeros y códigos para entregar mensajes fiables en la región.",
       "nivel": 15,
       "categoria": "fuera",
       "familia": "Comunicación y redes",
@@ -3814,6 +4051,7 @@
     {
       "id": "ofensiva-coordinada",
       "nombre": "Ofensiva Coordinada",
+      "resumen": "Marcas un enemigo y los golpes de hasta tres aliados contra él hacen daño extra.",
       "nivel": 15,
       "categoria": "combate",
       "familia": "Mando ofensivo",
@@ -3826,6 +4064,7 @@
     {
       "id": "oficio-maestro-de-puentes",
       "nombre": "Maestro de Puentes",
+      "resumen": "Diseñas pasarelas y puentes temporales y diriges a la cuadrilla que los levanta.",
       "nivel": 17,
       "categoria": "oficio",
       "familia": "Obra e ingeniería mayor",
@@ -3846,6 +4085,7 @@
     {
       "id": "navegante-de-destinos",
       "nombre": "Navegante de Destinos",
+      "resumen": "Planificas una jornada de viaje completa y el DM te avisa de los riesgos visibles.",
       "nivel": 17,
       "categoria": "fuera",
       "familia": "Rutas y planificación",
@@ -3858,6 +4098,7 @@
     {
       "id": "baluarte-viviente",
       "nombre": "Baluarte Viviente",
+      "resumen": "Tus aliados cercanos ganan +1 a la CA contra ataques de oportunidad y resisten empujones y derribos.",
       "nivel": 17,
       "categoria": "combate",
       "familia": "Protección de formación",
@@ -3870,6 +4111,7 @@
     {
       "id": "oficio-arconte-de-taller",
       "nombre": "Arconte de Taller",
+      "resumen": "Diriges proyectos técnicos complejos y conviertes un taller local en referencia profesional.",
       "nivel": 19,
       "categoria": "oficio",
       "familia": "Maestría artesanal",
@@ -3890,6 +4132,7 @@
     {
       "id": "cronista-de-epocas",
       "nombre": "Cronista de Épocas",
+      "resumen": "Consultas tu archivo personal y obtienes una pista histórica fiable.",
       "nivel": 19,
       "categoria": "fuera",
       "familia": "Historia viva",
@@ -3902,6 +4145,7 @@
     {
       "id": "voluntad-inquebrantable",
       "nombre": "Voluntad Inquebrantable",
+      "resumen": "Repites una salvación fallida una vez por Descanso Largo.",
       "nivel": 19,
       "categoria": "combate",
       "familia": "Resolución legendaria",
@@ -3914,6 +4158,7 @@
     {
       "id": "cadena-cofradia-viva-1",
       "nombre": "Aprendiz de la Cofradía",
+      "resumen": "Montas una estación de trabajo segura con dos ayudantes en un asentamiento.",
       "nivel": 1,
       "categoria": "oficio",
       "familia": "Cofradía Viva · camino de oficio",
@@ -3932,6 +4177,7 @@
     {
       "id": "cadena-red-de-rastros-1",
       "nombre": "Informante de Camino",
+      "resumen": "Haces un contacto en cada pueblo donde pasas un día y le pides rumores.",
       "nivel": 1,
       "categoria": "fuera",
       "familia": "Red de Rastros · camino de información",
@@ -3944,6 +4190,7 @@
     {
       "id": "cadena-cofradia-viva-3",
       "nombre": "Encargado de Suministros",
+      "resumen": "Encuentras materiales comunes y rebajas un 10% el coste de un proyecto.",
       "nivel": 3,
       "categoria": "oficio",
       "familia": "Cofradía Viva · camino de oficio",
@@ -3964,6 +4211,7 @@
     {
       "id": "cadena-red-de-rastros-3",
       "nombre": "Red de Posadas",
+      "resumen": "Conoces posaderos y carreteros que te dan alojamiento seguro y rutas alternativas.",
       "nivel": 3,
       "categoria": "fuera",
       "familia": "Red de Rastros · camino de información",
@@ -3978,6 +4226,7 @@
     {
       "id": "cadena-cofradia-viva-5",
       "nombre": "Maestro de Procesos",
+      "resumen": "Organizas obras por etapas y haces repetir una prueba fallida a un ayudante.",
       "nivel": 5,
       "categoria": "oficio",
       "familia": "Cofradía Viva · camino de oficio",
@@ -3998,6 +4247,7 @@
     {
       "id": "cadena-red-de-rastros-5",
       "nombre": "Voces del Mercado",
+      "resumen": "En una hora de escuchar consigues dos rumores y sabes cuál es fiable.",
       "nivel": 5,
       "categoria": "fuera",
       "familia": "Red de Rastros · camino de información",
@@ -4012,6 +4262,7 @@
     {
       "id": "cadena-cofradia-viva-7",
       "nombre": "Taller Itinerante",
+      "resumen": "Montas un taller portátil para reparar objetos sin ir a una ciudad.",
       "nivel": 7,
       "categoria": "oficio",
       "familia": "Cofradía Viva · camino de oficio",
@@ -4034,6 +4285,7 @@
     {
       "id": "cadena-red-de-rastros-7",
       "nombre": "Corresponsales de Región",
+      "resumen": "Tus contactos en tres pueblos te avisan cada semana de los cambios importantes.",
       "nivel": 7,
       "categoria": "fuera",
       "familia": "Red de Rastros · camino de información",
@@ -4048,6 +4300,7 @@
     {
       "id": "cadena-cofradia-viva-9",
       "nombre": "Jefe de Producción",
+      "resumen": "Tu cuadrilla de seis artesanos hace una reparación o fabricación en la mitad del tiempo.",
       "nivel": 9,
       "categoria": "oficio",
       "familia": "Cofradía Viva · camino de oficio",
@@ -4070,6 +4323,7 @@
     {
       "id": "cadena-red-de-rastros-9",
       "nombre": "Archivo de Rumores",
+      "resumen": "Revisas tus notas y conectas dos rumores con ventaja.",
       "nivel": 9,
       "categoria": "fuera",
       "familia": "Red de Rastros · camino de información",
@@ -4084,6 +4338,7 @@
     {
       "id": "cadena-cofradia-viva-11",
       "nombre": "Red de Artesanos",
+      "resumen": "Tu red de artesanos te consigue reparaciones, herramientas o proveedores fiables.",
       "nivel": 11,
       "categoria": "oficio",
       "familia": "Cofradía Viva · camino de oficio",
@@ -4106,6 +4361,7 @@
     {
       "id": "cadena-red-de-rastros-11",
       "nombre": "Enlaces de Frontera",
+      "resumen": "Organizas una reunión neutral entre dos grupos con ventaja para fijarla.",
       "nivel": 11,
       "categoria": "fuera",
       "familia": "Red de Rastros · camino de información",
@@ -4120,6 +4376,7 @@
     {
       "id": "cadena-cofradia-viva-13",
       "nombre": "Ingenio Patentado",
+      "resumen": "Mejoras un objeto común para que pese menos, cierre rápido o aguante el clima.",
       "nivel": 13,
       "categoria": "oficio",
       "familia": "Cofradía Viva · camino de oficio",
@@ -4142,6 +4399,7 @@
     {
       "id": "cadena-red-de-rastros-13",
       "nombre": "Red de Inteligencia",
+      "resumen": "Tus contactos investigan un lugar, persona o facción y te traen una pista verificable.",
       "nivel": 13,
       "categoria": "fuera",
       "familia": "Red de Rastros · camino de información",
@@ -4156,6 +4414,7 @@
     {
       "id": "cadena-cofradia-viva-15",
       "nombre": "Casa de Oficios",
+      "resumen": "Diriges una casa de doce especialistas que hace proyectos grandes cada semana.",
       "nivel": 15,
       "categoria": "oficio",
       "familia": "Cofradía Viva · camino de oficio",
@@ -4178,6 +4437,7 @@
     {
       "id": "cadena-red-de-rastros-15",
       "nombre": "Consejo de Contactos",
+      "resumen": "Reúnes a tres contactos para comparar versiones y ganas ventaja sobre el asunto.",
       "nivel": 15,
       "categoria": "fuera",
       "familia": "Red de Rastros · camino de información",
@@ -4192,6 +4452,7 @@
     {
       "id": "cadena-cofradia-viva-17",
       "nombre": "Colegio de Maestros",
+      "resumen": "Formas a tres aprendices que trabajan sin desventaja por falta de instrucción.",
       "nivel": 17,
       "categoria": "oficio",
       "familia": "Cofradía Viva · camino de oficio",
@@ -4214,6 +4475,7 @@
     {
       "id": "cadena-red-de-rastros-17",
       "nombre": "Voz Entre Reinos",
+      "resumen": "Envías preguntas a contactos lejanos y recibes respuesta en pocos días.",
       "nivel": 17,
       "categoria": "fuera",
       "familia": "Red de Rastros · camino de información",
@@ -4228,6 +4490,7 @@
     {
       "id": "cadena-cofradia-viva-19",
       "nombre": "Gran Cofradía",
+      "resumen": "Una vez por campaña reúnes los talleres de la región para levantar una gran obra pública.",
       "nivel": 19,
       "categoria": "oficio",
       "familia": "Cofradía Viva · camino de oficio",
@@ -4250,6 +4513,7 @@
     {
       "id": "cadena-red-de-rastros-19",
       "nombre": "Memoria de la Frontera",
+      "resumen": "Una vez por campaña tu red reúne testimonios y el DM te da la cronología de un suceso.",
       "nivel": 19,
       "categoria": "fuera",
       "familia": "Red de Rastros · camino de información",
@@ -4264,6 +4528,7 @@
     {
       "id": "despensa-viviente",
       "nombre": "Administrador de Abastos",
+      "resumen": "Preparas provisiones seguras para diez personas durante tres días.",
       "nivel": 1,
       "categoria": "oficio",
       "familia": "Vida material y comunidad",
@@ -4282,6 +4547,7 @@
     {
       "id": "voz-del-vecindario",
       "nombre": "Voz del Vecindario",
+      "resumen": "Escuchas a un barrio y descubres sus preocupaciones y quién manda de verdad.",
       "nivel": 1,
       "categoria": "fuera",
       "familia": "Instituciones, vínculos y cultura",
@@ -4294,6 +4560,7 @@
     {
       "id": "defensor-de-civiles",
       "nombre": "Defensor de Civiles",
+      "resumen": "Usas tu Reacción para que una criatura a tu lado se retire sin provocar ataques.",
       "nivel": 1,
       "categoria": "combate",
       "familia": "Protección de la comunidad",
@@ -4306,6 +4573,7 @@
     {
       "id": "maestro-de-aprendices",
       "nombre": "Maestro de Aprendices",
+      "resumen": "Enseñas en una jornada a tres aprendices para que te ayuden en trabajos sencillos.",
       "nivel": 3,
       "categoria": "oficio",
       "familia": "Vida material y comunidad",
@@ -4324,6 +4592,7 @@
     {
       "id": "educador-popular",
       "nombre": "Educador Popular",
+      "resumen": "Enseñas en una hora una tarea básica o información práctica a un grupo de seis.",
       "nivel": 3,
       "categoria": "fuera",
       "familia": "Instituciones, vínculos y cultura",
@@ -4336,6 +4605,7 @@
     {
       "id": "evacuacion-disciplinada",
       "nombre": "Evacuación Disciplinada",
+      "resumen": "Al ayudar a alguien a escapar de un agarre o peligro, te mueves con él sin provocar ataques.",
       "nivel": 3,
       "categoria": "combate",
       "familia": "Protección de la comunidad",
@@ -4348,6 +4618,7 @@
     {
       "id": "constructor-de-pozos",
       "nombre": "Constructor de Pozos y Canales",
+      "resumen": "Revisas y reparas pozos, canales y cisternas, y detectas riesgos de contaminación.",
       "nivel": 5,
       "categoria": "oficio",
       "familia": "Vida material y comunidad",
@@ -4366,6 +4637,7 @@
     {
       "id": "jurista-de-frontera",
       "nombre": "Jurista de Frontera",
+      "resumen": "Detectas cláusulas contradictorias en contratos y preparas reclamaciones legales.",
       "nivel": 5,
       "categoria": "fuera",
       "familia": "Instituciones, vínculos y cultura",
@@ -4378,6 +4650,7 @@
     {
       "id": "custodio-de-prisioneros",
       "nombre": "Custodio de Prisioneros",
+      "resumen": "Tienes ventaja para atar, registrar y vigilar a prisioneros.",
       "nivel": 5,
       "categoria": "combate",
       "familia": "Protección de la comunidad",
@@ -4390,6 +4663,7 @@
     {
       "id": "guardián-de-graneros",
       "nombre": "Guardián de Graneros",
+      "resumen": "Diseñas almacenes que resisten humedad y plagas y detectas sus fallos.",
       "nivel": 7,
       "categoria": "oficio",
       "familia": "Vida material y comunidad",
@@ -4408,6 +4682,7 @@
     {
       "id": "mediador-de-familias",
       "nombre": "Mediador de Familias y Casas",
+      "resumen": "Resuelves disputas entre parientes o socios con un acuerdo que se puede comprobar.",
       "nivel": 7,
       "categoria": "fuera",
       "familia": "Instituciones, vínculos y cultura",
@@ -4420,6 +4695,7 @@
     {
       "id": "rescate-bajo-fuego",
       "nombre": "Rescate Bajo Fuego",
+      "resumen": "Arrastras a un herido entre escombros sin perder velocidad extra.",
       "nivel": 7,
       "categoria": "combate",
       "familia": "Protección de la comunidad",
@@ -4432,6 +4708,7 @@
     {
       "id": "tasador-de-mercados",
       "nombre": "Tasador de Mercados",
+      "resumen": "Tasas mercancías y gemas, y detectas falsificaciones y daños ocultos.",
       "nivel": 9,
       "categoria": "oficio",
       "familia": "Vida material y comunidad",
@@ -4450,6 +4727,7 @@
     {
       "id": "diplomatico-de-comunidades",
       "nombre": "Diplomático de Comunidades",
+      "resumen": "Representas a un grupo ante autoridades y gremios con ventaja en la primera petición.",
       "nivel": 9,
       "categoria": "fuera",
       "familia": "Instituciones, vínculos y cultura",
@@ -4462,6 +4740,7 @@
     {
       "id": "circulo-de-proteccion-civil",
       "nombre": "Círculo de Protección Civil",
+      "resumen": "Al empezar el combate, proteges a tres aliados que se mueven cuando usas tu Reacción por ellos.",
       "nivel": 9,
       "categoria": "combate",
       "familia": "Protección de la comunidad",
@@ -4474,6 +4753,7 @@
     {
       "id": "conservador-de-archivos",
       "nombre": "Conservador de Archivos",
+      "resumen": "Organizas documentos en un archivo indexado donde encuentras rápido cualquier dato registrado.",
       "nivel": 11,
       "categoria": "oficio",
       "familia": "Vida material y comunidad",
@@ -4492,6 +4772,7 @@
     {
       "id": "investigador-de-linajes",
       "nombre": "Investigador de Linajes y Herencias",
+      "resumen": "Reconstruyes parentescos y herencias a partir de registros y testimonios.",
       "nivel": 11,
       "categoria": "fuera",
       "familia": "Instituciones, vínculos y cultura",
@@ -4504,6 +4785,7 @@
     {
       "id": "mando-de-refugio",
       "nombre": "Mando de Refugio",
+      "resumen": "Organizas a tus aliados para defender a civiles o heridos y reaccionar al primer enemigo que entre.",
       "nivel": 11,
       "categoria": "combate",
       "familia": "Protección de la comunidad",
@@ -4516,6 +4798,7 @@
     {
       "id": "ingeniero-de-acueductos",
       "nombre": "Ingeniero de Acueductos",
+      "resumen": "Diagnosticas y diseñas sistemas de agua y drenaje para un asentamiento.",
       "nivel": 13,
       "categoria": "oficio",
       "familia": "Vida material y comunidad",
@@ -4534,6 +4817,7 @@
     {
       "id": "mediador-de-conflictos-publicos",
       "nombre": "Mediador de Conflictos Públicos",
+      "resumen": "Diriges negociaciones entre grupos enfrentados con reglas, límites y compromisos claros.",
       "nivel": 13,
       "categoria": "fuera",
       "familia": "Instituciones, vínculos y cultura",
@@ -4546,6 +4830,7 @@
     {
       "id": "escolta-de-lideres",
       "nombre": "Escolta de Líderes",
+      "resumen": "Usas tu Reacción para cambiar de lugar con la persona que proteges cuando la atacan.",
       "nivel": 13,
       "categoria": "combate",
       "familia": "Protección de la comunidad",
@@ -4558,6 +4843,7 @@
     {
       "id": "fundador-de-gremio",
       "nombre": "Fundador de Gremio",
+      "resumen": "Fundas un gremio pequeño y coordinas un proyecto de varios oficios cada mes.",
       "nivel": 15,
       "categoria": "oficio",
       "familia": "Vida material y comunidad",
@@ -4576,6 +4862,7 @@
     {
       "id": "consejero-de-sucesion",
       "nombre": "Consejero de Sucesión",
+      "resumen": "Analizas una sucesión de poder y presentas quién apoya y quién se opone.",
       "nivel": 15,
       "categoria": "fuera",
       "familia": "Instituciones, vínculos y cultura",
@@ -4588,6 +4875,7 @@
     {
       "id": "retirada-de-compania",
       "nombre": "Retirada de Compañía",
+      "resumen": "Usas tu Reacción para que un aliado malherido se retire 10 pies sin provocar ataques.",
       "nivel": 15,
       "categoria": "combate",
       "familia": "Protección de la comunidad",
@@ -4600,6 +4888,7 @@
     {
       "id": "arquitecto-de-refugios",
       "nombre": "Arquitecto de Refugios",
+      "resumen": "Conviertes un edificio en refugio colectivo u hospital de campaña.",
       "nivel": 17,
       "categoria": "oficio",
       "familia": "Vida material y comunidad",
@@ -4618,6 +4907,7 @@
     {
       "id": "veedor-de-instituciones",
       "nombre": "Veedor de Instituciones",
+      "resumen": "Auditas una institución y descubres tres riesgos de corrupción o abuso.",
       "nivel": 17,
       "categoria": "fuera",
       "familia": "Instituciones, vínculos y cultura",
@@ -4630,6 +4920,7 @@
     {
       "id": "baluarte-de-refugiados",
       "nombre": "Baluarte de Refugiados",
+      "resumen": "Junto a civiles o heridos, das media cobertura a tus aliados contra ataques a distancia.",
       "nivel": 17,
       "categoria": "combate",
       "familia": "Protección de la comunidad",
@@ -4642,6 +4933,7 @@
     {
       "id": "maestro-de-obras-publicas",
       "nombre": "Maestro de Obras Públicas",
+      "resumen": "Diriges una gran obra pública con especialistas, planos y financiación.",
       "nivel": 19,
       "categoria": "oficio",
       "familia": "Vida material y comunidad",
@@ -4660,6 +4952,7 @@
     {
       "id": "estadista-de-frontera",
       "nombre": "Estadista de Frontera",
+      "resumen": "Tras una semana investigando, preparas un informe de intereses, tensiones y acuerdos de una región.",
       "nivel": 19,
       "categoria": "fuera",
       "familia": "Instituciones, vínculos y cultura",
@@ -4672,6 +4965,7 @@
     {
       "id": "ultima-linea-de-evacuacion",
       "nombre": "Última Línea de Evacuación",
+      "resumen": "Cuando alguien cae a 0 PG, hasta tres aliados se mueven sin provocar ataques para rescatarlo.",
       "nivel": 19,
       "categoria": "combate",
       "familia": "Protección de la comunidad",
@@ -4680,6 +4974,510 @@
       "clase": [],
       "prerrequisitosDotes": [],
       "aliases": []
+    },
+    {
+      "id": "oficio-remendon-de-caminos",
+      "nombre": "Remendón de Caminos",
+      "resumen": "Refuerzas el calzado del grupo para que aguante mejor las marchas forzadas.",
+      "nivel": 1,
+      "categoria": "oficio",
+      "familia": "Calzado y marcha",
+      "tipo": "solitaria",
+      "descripcion": "Fabricas y reparas botas, sandalias y polainas pensadas para jornadas largas. Reconoces de un vistazo el calzado que va a provocar ampollas o caídas y sabes ajustarlo con cuero, clavos y cordones corrientes; no evitas el cansancio de una marcha imposible.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Zapatería de marcha",
+      "tecnicaOficio": "Una vez por Descanso Largo, con una hora de trabajo y 2 po de material, refuerzas el calzado de hasta tu bonificador de competencia de criaturas. Durante las siguientes 24 horas tienen ventaja en su primera salvación de Constitución contra el agotamiento por marcha forzada.",
+      "herramientas": [
+        "cobbler"
+      ],
+      "herramientasPericia": []
+    },
+    {
+      "id": "oficio-pintor-de-senales",
+      "nombre": "Pintor de Señales y Camuflaje",
+      "resumen": "Camuflas el equipo de tres compañeros para que se escondan mejor en un terreno elegido.",
+      "nivel": 2,
+      "categoria": "oficio",
+      "familia": "Pintura de campaña",
+      "tipo": "solitaria",
+      "descripcion": "Preparas pigmentos con tierra, ceniza y resinas para marcar rutas, falsificar señales de paso o cubrir equipo y rostros con los colores del entorno. Sabes leer marcas pintadas por otros grupos y reconocer cuándo una señal fue alterada.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Pintura y pigmentos",
+      "tecnicaOficio": "Una vez por Descanso Largo, con 10 minutos y 1 po de pigmentos, camuflas el equipo de hasta tres criaturas para un tipo de terreno. Durante 8 horas tienen ventaja en su primera prueba de Destreza (Sigilo) para esconderse en ese terreno.",
+      "herramientas": [
+        "painter"
+      ],
+      "herramientasPericia": []
+    },
+    {
+      "id": "oficio-flechero-de-la-marca",
+      "nombre": "Flechero de la Marca",
+      "resumen": "Fabricas flechas especiales de señal, de cuerda o de humo.",
+      "nivel": 3,
+      "categoria": "oficio",
+      "familia": "Tallado y munición",
+      "tipo": "solitaria",
+      "descripcion": "Tallas astiles, emplumas flechas y preparas virotes equilibrados. Además de la munición corriente, fabricas piezas especiales para el viaje y la exploración; ninguna de ellas añade daño mágico ni sustituye a un conjuro.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Flechería y tallado",
+      "tecnicaOficio": "Una vez por Descanso Largo, con una hora y 1 po por pieza, fabricas hasta tu bonificador de competencia de flechas o virotes especiales: de señal (silbido audible a 600 pies), de cabo (arrastra 50 pies de cordel fino) o de humo (oscurece ligeramente un cubo de 5 pies durante 1 asalto).",
+      "herramientas": [
+        "woodcarver"
+      ],
+      "herramientasPericia": []
+    },
+    {
+      "id": "oficio-caligrafo-de-cifras",
+      "nombre": "Calígrafo de Cifras",
+      "resumen": "Escribes mensajes cifrados que casi nadie puede leer sin la clave.",
+      "nivel": 5,
+      "categoria": "oficio",
+      "familia": "Escritura cifrada",
+      "tipo": "solitaria",
+      "descripcion": "Dominas tintas invisibles, alfabetos de sustitución y claves pactadas. Puedes escribir mensajes que pasan por cartas corrientes y reconocer cuándo un texto oculta un cifrado, aunque romperlo siga exigiendo tiempo y pistas.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Caligrafía y criptografía",
+      "tecnicaOficio": "En 10 minutos cifras un mensaje de hasta una página. Quien no tenga la clave necesita una hora y una prueba de Inteligencia (Investigación) contra CD 8 + tu bonificador de competencia + tu modificador de Inteligencia para leerlo; con un fallo, debe esperar un día para volver a intentarlo.",
+      "herramientas": [],
+      "herramientasPericia": [
+        "calligrapher"
+      ]
+    },
+    {
+      "id": "oficio-tejedor-de-lonas",
+      "nombre": "Tejedor de Velas y Lonas",
+      "resumen": "Montas un campamento de lonas que protege a ocho personas del frío o el calor extremos.",
+      "nivel": 8,
+      "categoria": "oficio",
+      "familia": "Telares de campaña",
+      "tipo": "solitaria",
+      "descripcion": "Tejes y reparas lonas, velas, tiendas y toldos capaces de soportar viento, nieve y arena. Sabes elegir dónde plantar un campamento de tela para que aguante una tormenta y remendar una vela rota en plena travesía.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Tejeduría de lonas",
+      "tecnicaOficio": "Una vez por Descanso Largo, con una hora y 10 po de lona, montas un campamento para hasta ocho criaturas. Quienes descansen dentro hasta el amanecer tienen ventaja en las salvaciones contra el frío o el calor extremos de origen no mágico.",
+      "herramientas": [
+        "weaver"
+      ],
+      "herramientasPericia": []
+    },
+    {
+      "id": "oficio-maestro-fundidor",
+      "nombre": "Maestro Fundidor",
+      "resumen": "Fundes rejas, anclas o bisagras de hierro el doble de resistentes de lo normal.",
+      "nivel": 11,
+      "categoria": "oficio",
+      "familia": "Fundición pesada",
+      "tipo": "solitaria",
+      "descripcion": "Trabajas piezas de metal que una herrería corriente no puede fundir: rejas, bisagras de portón, anclas, campanas y cadenas de puerto. Calculas temperaturas, moldes y aleaciones, y detectas las burbujas o grietas que harían fallar una pieza grande.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Fundición y herrería",
+      "tecnicaOficio": "Una vez por Descanso Largo, con 4 horas, una fragua grande y 50 po de metal, fundes una pieza de hierro de tamaño Grande o menor. La pieza tiene CA 19 y el doble de los PG normales para un objeto de su tamaño.",
+      "herramientas": [],
+      "herramientasPericia": [
+        "smith"
+      ]
+    },
+    {
+      "id": "oficio-destilador-de-esencias",
+      "nombre": "Destilador de Esencias",
+      "resumen": "Preparas sales que despiertan a un dormido o ayudan a sacudirse el miedo.",
+      "nivel": 14,
+      "categoria": "oficio",
+      "familia": "Destilación y perfumería",
+      "tipo": "solitaria",
+      "descripcion": "Destilas aceites, perfumes y sales aromáticas con alambiques y recipientes que tú mismo preparas. Reconoces aromas adulterados y sabes qué esencias despejan la mente o tapan un olor; no fabricas pociones mágicas.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Destilación",
+      "tecnicaOficio": "Una vez por Descanso Largo, con 25 po de esencias, preparas una dosis de sales de despertar. Como Acción, aplicas las sales a una criatura a 5 pies: si está Asustada, repite la salvación con ventaja; si está dormida por medios no mágicos, despierta.",
+      "herramientas": [
+        "alchemist",
+        "glassblower"
+      ],
+      "herramientasPericia": []
+    },
+    {
+      "id": "oficio-ceramista-de-hornos-altos",
+      "nombre": "Ceramista de Hornos Altos",
+      "resumen": "Levantas un horno alto que acelera una cuarta parte la fabricación en un taller.",
+      "nivel": 17,
+      "categoria": "oficio",
+      "familia": "Hornos y refractarios",
+      "tipo": "solitaria",
+      "descripcion": "Construyes hornos, crisoles y moldes refractarios que soportan el calor de la fundición y del vidrio fino. Un taller con tus hornos trabaja más rápido y con menos piezas perdidas; el combustible, los materiales y los salarios siguen costando lo mismo.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Cerámica refractaria",
+      "tecnicaOficio": "Una vez por semana, con 8 horas y 100 po, levantas un horno alto en un taller. Durante esa semana, quienes trabajen allí reducen en una cuarta parte el tiempo necesario para fabricar objetos mundanos de metal, vidrio o cerámica.",
+      "herramientas": [
+        "glassblower"
+      ],
+      "herramientasPericia": [
+        "potter"
+      ]
+    },
+    {
+      "id": "oficio-gran-relojero",
+      "nombre": "Gran Relojero",
+      "resumen": "Programas cerraduras, alarmas y trampas con un retraso exacto y casi nadie puede forzar tus mecanismos.",
+      "nivel": 20,
+      "categoria": "oficio",
+      "familia": "Relojería y mecanismos",
+      "tipo": "solitaria",
+      "descripcion": "Has llevado la mecánica fina hasta un punto que otros consideran imposible sin magia. Construyes relojes, cerraduras y mecanismos de tiempo exacto, y lees cualquier artefacto mundano como si fuera un libro abierto.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "oficio": "Relojería",
+      "tecnicaOficio": "Una vez por Descanso Largo, con un minuto de trabajo, ajustas un mecanismo mundano que puedas tocar (cerradura, alarma, trampa o compuerta) para que se active con un retraso exacto de hasta 24 horas. Desactivar o forzar un mecanismo tuyo exige superar CD 13 + tu bonificador de competencia + tu modificador de Inteligencia.",
+      "herramientas": [],
+      "herramientasPericia": [
+        "tinker"
+      ]
+    },
+    {
+      "id": "lector-del-cielo",
+      "nombre": "Lector del Cielo",
+      "resumen": "Predices el tiempo de las próximas 24 horas y ganas competencia en Supervivencia.",
+      "nivel": 1,
+      "categoria": "fuera",
+      "familia": "Clima y viaje",
+      "tipo": "solitaria",
+      "descripcion": "Lees nubes, viento, presión y comportamiento de los animales para anticipar el tiempo. Ganas competencia en Supervivencia (la aplica Foundry). Tras observar el cielo durante 10 minutos, predices con fiabilidad el clima de las próximas 24 horas en esa zona, salvo que intervenga la magia.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "efectos": [
+        {
+          "nombre": "Lector del Cielo: Supervivencia",
+          "cambios": [
+            {
+              "key": "system.skills.sur.value",
+              "mode": 4,
+              "value": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lengua-de-senas-de-frontera",
+      "nombre": "Lengua de Señas de Frontera",
+      "resumen": "Enseñas a tus aliados un lenguaje de señas para hablar en silencio a distancia.",
+      "nivel": 2,
+      "categoria": "fuera",
+      "familia": "Comunicación silenciosa",
+      "tipo": "solitaria",
+      "descripcion": "Conoces y has ampliado un sistema de señas usado por cazadores y patrullas. Durante un Descanso Largo puedes enseñarlo a hasta tu bonificador de competencia de aliados; quienes lo conocen intercambian mensajes sencillos sin sonido a 60 pies si pueden verse.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": []
+    },
+    {
+      "id": "amigo-de-las-bestias",
+      "nombre": "Amigo de las Bestias",
+      "resumen": "Calmas a una bestia para que se aparte o te siga y ganas competencia en Trato con animales.",
+      "nivel": 3,
+      "categoria": "fuera",
+      "familia": "Trato animal",
+      "tipo": "solitaria",
+      "descripcion": "Entiendes las señales de miedo, hambre y territorio de los animales. Ganas competencia en Trato con animales (la aplica Foundry). Una vez por Descanso Largo, tras un minuto de calma, puedes conseguir que una bestia no hostil y no entrenada para atacar se retire o te siga sin agredir durante una hora.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "efectos": [
+        {
+          "nombre": "Amigo de las Bestias: Trato con animales",
+          "cambios": [
+            {
+              "key": "system.skills.ani.value",
+              "mode": 4,
+              "value": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jugador-de-ventaja",
+      "nombre": "Jugador de Ventaja",
+      "resumen": "Descubres trampas en el juego y mentiras sobre precios o tratos, y ganas competencia en Perspicacia.",
+      "nivel": 5,
+      "categoria": "fuera",
+      "familia": "Juego y faroles",
+      "tipo": "solitaria",
+      "descripcion": "Has vivido de los dados, las cartas y las apuestas de taberna. Ganas competencia en Perspicacia (la aplica Foundry) y tienes ventaja para descubrir trampas en un juego. Una vez por Descanso Largo, tienes ventaja en Perspicacia para saber si alguien miente sobre una cantidad, un precio o un trato.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "efectos": [
+        {
+          "nombre": "Jugador de Ventaja: Perspicacia",
+          "cambios": [
+            {
+              "key": "system.skills.ins.value",
+              "mode": 4,
+              "value": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ojo-de-contrabandista",
+      "nombre": "Ojo de Contrabandista",
+      "resumen": "Encuentras y escondes compartimentos ocultos con ventaja y ganas competencia en Juego de manos.",
+      "nivel": 8,
+      "categoria": "fuera",
+      "familia": "Contrabando y ocultación",
+      "tipo": "solitaria",
+      "descripcion": "Conoces dobles fondos, rutas sin aduana y los sitios donde un guardia nunca mira. Ganas competencia en Juego de manos (la aplica Foundry). Tienes ventaja para encontrar compartimentos ocultos en vehículos, muebles y equipaje, y para esconder un objeto pequeño ante un registro ordinario.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "efectos": [
+        {
+          "nombre": "Ojo de Contrabandista: Juego de manos",
+          "cambios": [
+            {
+              "key": "system.skills.slt.value",
+              "mode": 4,
+              "value": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "caminante-de-nieves-y-arenas",
+      "nombre": "Caminante de Nieves y Arenas",
+      "resumen": "Llevas al grupo por nieve o desierto a ritmo normal y sin agotarse por el clima.",
+      "nivel": 11,
+      "categoria": "fuera",
+      "familia": "Viaje extremo",
+      "tipo": "solitaria",
+      "descripcion": "Has cruzado desiertos y pasos nevados donde otros se perdieron. Tu grupo viaja a ritmo normal sobre nieve, arena o hielo no mágicos. Una vez por Descanso Largo, tú y hasta tu bonificador de competencia de aliados ignoráis durante 8 horas el agotamiento causado por el clima extremo no mágico.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": []
+    },
+    {
+      "id": "confesor-de-viajeros",
+      "nombre": "Confesor de Viajeros",
+      "resumen": "Tras una charla privada, alguien no hostil te confía una preocupación o un secreto menor.",
+      "nivel": 14,
+      "categoria": "fuera",
+      "familia": "Confianza y secretos",
+      "tipo": "solitaria",
+      "descripcion": "La gente te cuenta lo que no le diría a nadie más. Una vez por Descanso Largo, tras 10 minutos de conversación privada con una criatura no hostil, esta te confía una preocupación o un secreto menor que no la ponga en peligro. No funciona con quien te sabe enemigo.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": []
+    },
+    {
+      "id": "memoria-de-mil-mapas",
+      "nombre": "Memoria de Mil Mapas",
+      "resumen": "Nunca te pierdes y guías al grupo por el camino más corto a cualquier lugar que ya visitaste.",
+      "nivel": 17,
+      "categoria": "fuera",
+      "familia": "Orientación absoluta",
+      "tipo": "solitaria",
+      "descripcion": "Siempre sabes dónde está el norte y recuerdas cada recorrido que has hecho. No puedes perderte por medios no mágicos. Una vez por Descanso Largo, guías al grupo hasta un lugar que ya visitaste por el camino más corto que conozcas, evitando los peligros que hayas visto en él.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": []
+    },
+    {
+      "id": "conocido-en-todas-partes",
+      "nombre": "Conocido en Todas Partes",
+      "resumen": "En cualquier lugar declaras que conoces a alguien útil y el DM decide quién es.",
+      "nivel": 20,
+      "categoria": "fuera",
+      "familia": "Contactos legendarios",
+      "tipo": "solitaria",
+      "descripcion": "Has viajado tanto que en cualquier lugar aparece alguien que te debe un favor. Una vez por Descanso Largo, al llegar a un asentamiento o institución, declaras que conoces a una persona útil allí; el DM decide quién es, qué puede hacer y qué espera a cambio.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": []
+    },
+    {
+      "id": "reflejos-de-centinela",
+      "nombre": "Reflejos de Centinela",
+      "resumen": "Sumas tu competencia a la iniciativa y puedes cambiar tu turno con un aliado.",
+      "nivel": 1,
+      "categoria": "combate",
+      "familia": "Iniciativa y alerta",
+      "tipo": "solitaria",
+      "descripcion": "Duermes con un ojo abierto y reaccionas antes que nadie. Sumas tu bonificador de competencia a la iniciativa (lo aplica Foundry). Además, al tirar iniciativa puedes intercambiar tu resultado con el de un aliado voluntario que pueda verte, siempre que ninguno de los dos esté incapacitado.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "efectos": [
+        {
+          "nombre": "Reflejos de Centinela: iniciativa",
+          "cambios": [
+            {
+              "key": "system.attributes.init.bonus",
+              "mode": 2,
+              "value": "@prof"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "piel-curtida",
+      "nombre": "Piel Curtida",
+      "resumen": "Ganas 1 PG máximo extra por cada nivel de personaje.",
+      "nivel": 2,
+      "categoria": "combate",
+      "familia": "Resistencia física",
+      "tipo": "solitaria",
+      "descripcion": "Has encajado golpes, frío y hambre durante años. Tus PG máximos aumentan en 1 por cada nivel de personaje (lo aplica Foundry) y siguen aumentando cada vez que subes de nivel, sin depender de tu clase ni de tu Constitución.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "efectos": [
+        {
+          "nombre": "Piel Curtida: PG por nivel",
+          "cambios": [
+            {
+              "key": "system.attributes.hp.bonuses.level",
+              "mode": 2,
+              "value": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "presa-de-hierro",
+      "nombre": "Presa de Hierro",
+      "resumen": "Tus agarres son más difíciles de escapar y haces daño extra a quien sujetas.",
+      "nivel": 3,
+      "categoria": "combate",
+      "familia": "Lucha y agarre",
+      "tipo": "solitaria",
+      "descripcion": "Cuando agarras, no sueltas. La CD para escapar de tus agarres aumenta en 2. Una vez por turno, cuando impactas con un ataque cuerpo a cuerpo a la criatura que tienes Agarrada, infliges 1d4 de daño contundente adicional.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": []
+    },
+    {
+      "id": "desvio-de-proyectiles",
+      "nombre": "Desvío de Proyectiles",
+      "resumen": "Usas tu Reacción para reducir mucho el daño de flechas y otros proyectiles.",
+      "nivel": 5,
+      "categoria": "combate",
+      "familia": "Defensa a distancia",
+      "tipo": "solitaria",
+      "descripcion": "Con un escudo, un arma o la mano desnuda apartas flechas y virotes en el aire. Cuando te impacta un ataque con arma a distancia, puedes usar tu Reacción para reducir ese daño en 1d10 + tu modificador de Destreza + tu bonificador de competencia. Usos: tu bonificador de competencia por Descanso Largo.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": []
+    },
+    {
+      "id": "mente-templada",
+      "nombre": "Mente Templada",
+      "resumen": "Ganas competencia en salvaciones de Sabiduría y resistes mejor el miedo y los hechizos de control.",
+      "nivel": 8,
+      "categoria": "combate",
+      "familia": "Voluntad",
+      "tipo": "solitaria",
+      "descripcion": "El miedo y las voces ajenas encuentran tu mente cerrada. Ganas competencia en las salvaciones de Sabiduría (la aplica Foundry) y tienes ventaja en las salvaciones para no quedar Asustado o Hechizado.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "efectos": [
+        {
+          "nombre": "Mente Templada: salvación de Sabiduría",
+          "cambios": [
+            {
+              "key": "system.abilities.wis.proficient",
+              "mode": 4,
+              "value": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "torbellino-de-acero",
+      "nombre": "Torbellino de Acero",
+      "resumen": "Una vez por descanso corto atacas a todos los enemigos que tienes a tu alcance.",
+      "nivel": 11,
+      "categoria": "combate",
+      "familia": "Ataque en área",
+      "tipo": "solitaria",
+      "descripcion": "Giras con tu arma y alcanzas a todos los que te rodean. Una vez por Descanso Corto, como Acción, haces un ataque cuerpo a cuerpo con arma contra cada criatura que elijas a tu alcance, con una tirada de ataque distinta para cada una.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": []
+    },
+    {
+      "id": "aliento-de-hierro",
+      "nombre": "Aliento de Hierro",
+      "resumen": "Malherido, ganas PG temporales y te sacudes el miedo o el veneno.",
+      "nivel": 14,
+      "categoria": "combate",
+      "familia": "Recuperación en combate",
+      "tipo": "solitaria",
+      "descripcion": "Cuando el combate se pone feo, encuentras fuerzas donde no las había. Una vez por Descanso Corto, al inicio de tu turno, si tienes la mitad de tus PG o menos, ganas PG temporales iguales a 2d8 + tu modificador de Constitución y terminas en ti un efecto de Asustado o Envenenado.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": []
+    },
+    {
+      "id": "impulso-del-vencedor",
+      "nombre": "Impulso del Vencedor",
+      "resumen": "Cuando derribas a un enemigo, avanzas y atacas a otro en la misma acción.",
+      "nivel": 17,
+      "categoria": "combate",
+      "familia": "Ofensiva encadenada",
+      "tipo": "solitaria",
+      "descripcion": "Cada enemigo que cae te empuja hacia el siguiente. Cuando reduces a una criatura a 0 PG con un ataque, puedes moverte hasta la mitad de tu velocidad sin provocar ataques de oportunidad y hacer un ataque con arma como parte de la misma acción. Una vez por turno; usos: tu bonificador de competencia por Descanso Largo.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": []
+    },
+    {
+      "id": "inmortal-del-frente",
+      "nombre": "Inmortal del Frente",
+      "resumen": "Ganas +1 a la CA y atacas con ventaja a quien te falla.",
+      "nivel": 20,
+      "categoria": "combate",
+      "familia": "Defensa legendaria",
+      "tipo": "solitaria",
+      "descripcion": "Has sobrevivido a guerras que borraron ejércitos enteros. Ganas +1 a la CA (lo aplica Foundry). Además, una vez por turno, cuando una criatura falla un ataque contra ti, tu siguiente tirada de ataque contra ella antes del final de tu próximo turno tiene ventaja.",
+      "clase": [],
+      "prerrequisitosDotes": [],
+      "aliases": [],
+      "efectos": [
+        {
+          "nombre": "Inmortal del Frente: CA",
+          "cambios": [
+            {
+              "key": "system.attributes.ac.bonus",
+              "mode": 2,
+              "value": "1"
+            }
+          ]
+        }
+      ]
     }
   ],
   "criterioDnd5e": "Catálogo original de Ecos de la Frontera. Cada mega-don está redactado y nivelado para D&D 5e con acciones, reacciones, descansos, competencias, herramientas, Pericia, requisitos y límites propios de esta campaña.",
@@ -4694,5 +5492,17 @@
     15,
     17,
     19
-  ]
+  ],
+  "nivelesTerceraAmpliacion": [
+    1,
+    2,
+    3,
+    5,
+    8,
+    11,
+    14,
+    17,
+    20
+  ],
+  "reglaResumen": "Cada mega-don incluye un resumen de una sola frase que dice a grandes rasgos lo que permite hacer; la regla completa sigue en su descripción."
 }
