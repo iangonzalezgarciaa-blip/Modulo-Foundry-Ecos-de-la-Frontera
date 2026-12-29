@@ -28,6 +28,22 @@ function idEfectoOficio(value) {
 }
 
 /** Efectos D&D transferibles para competencia o Pericia con herramientas de artesano. */
+export function efectosPropiosMegaDon(d = {}) {
+  return (d.efectos ?? []).filter(e => Array.isArray(e?.cambios) && e.cambios.length).map((e, i) => ({
+    _id: idEfectoOficio(String(d.id ?? "mega-don") + "-efecto-" + i),
+    name: e.nombre ?? d.nombre ?? "Mega-don",
+    img: d.categoria === "fuera" ? "icons/svg/book.svg" : "icons/svg/sword.svg",
+    disabled: false,
+    transfer: true,
+    changes: e.cambios.map(c => ({ key: c.key, mode: Number(c.mode) || 2, value: String(c.value), priority: 20 }))
+  }));
+}
+
+/** Resumen de una frase de un mega-don (lo que permite hacer a grandes rasgos). */
+export function resumenMegaDon(d = {}) {
+  return String(d.resumen ?? "").trim();
+}
+
 export function efectosHerramientasOficio(d = {}) {
   const tools = [...new Set([...(d.herramientas ?? []), ...(d.herramientasPericia ?? [])])];
   const expertise = new Set(d.herramientasPericia ?? []);
@@ -613,7 +629,7 @@ function metadataMegaDon(d = {}, nombres = new Map()) {
     familia: d.familia ?? "", oficio: d.oficio ?? "",
     herramientas: [...(d.herramientas ?? [])], herramientasPericia: [...(d.herramientasPericia ?? [])],
     herramientasElegibles: [...(d.herramientasElegibles ?? [])],
-    tecnicaOficio: d.tecnicaOficio ?? "",
+    tecnicaOficio: d.tecnicaOficio ?? "", resumen: resumenMegaDon(d),
     tipoMegaDon: d.tipo ?? "solitaria", megaDon: true,
     clase: [...(d.clase ?? [])], req: d.req ?? { pericias: [], car: {}, otros: [] },
     prerrequisitosDotes,
@@ -648,6 +664,7 @@ async function indiceMegaDones() {
       d.prerrequisitosDotes?.length ? `Requiere: ${d.prerrequisitosDotes.map(id => nombres.get(id) ?? id).join(", ")}` : ""
     ].filter(Boolean).join("; ");
     const detalle = [
+      resumenMegaDon(d) ? `<p class="ecos-md-resumen"><strong>En una frase:</strong> ${esc(resumenMegaDon(d))}</p>` : "",
       `<p><strong>Clasificación:</strong> ${esc(NOMBRE_CAT[d.categoria] ?? d.categoria)} · <strong>Nivel:</strong> ${d.nivel}</p>`,
       `<p><strong>Camino:</strong> ${esc(d.familia ?? "Especialidad independiente")}</p>`,
       `<p>${esc(d.descripcion)}</p>`,
@@ -660,6 +677,7 @@ async function indiceMegaDones() {
     ].filter(Boolean).join("");
     const efectos = [
       ...efectosHerramientasOficio(d),
+      ...efectosPropiosMegaDon(d),
       ...(d.id === "coloso-polimata" ? [{
         _id: "colosoPalanca001",
         name: "Palanca poderosa",
@@ -772,7 +790,7 @@ export function textoIndiceDote(entrada = {}) {
   const clases = (f.clase ?? []).map(id => CLASE_ES[id] ?? id);
   const atributos = Object.keys(f.req?.car ?? {}).map(id => nombresCar[id] ?? id);
   const valores = [
-    entrada.name, entrada.nombre, f.nombre, f.familia, NOMBRE_CAT[f.categoria],
+    entrada.name, entrada.nombre, f.nombre, f.resumen, f.familia, NOMBRE_CAT[f.categoria],
     entrada.req, entrada.descripcion, f.descripcion,
     f.fuente, clases.join(" "), (f.clase ?? []).join(" "), f.ascendencia?.join?.(" "),
     f.etiquetas?.join?.(" "), f.rasgos?.join?.(" "),
@@ -843,6 +861,7 @@ function claseSelector() {
         return `<li class="ecos-sd-fila ${ev.ok ? "ok" : "no"} ${this.sel === e._id ? "sel" : ""}" data-id="${e._id}" data-texto="${esc(sinTildes(`${e.name} ${e.f.nombre ?? ""} ${e.req}`))}">
         <img src="${esc(e.img || "icons/svg/book.svg")}" loading="lazy" alt="">
         <div class="ecos-sd-info" data-sd="ver"><b>${esc(e.name)}</b><span class="ecos-sd-meta">${esc(metaDote(e.f))}</span>
+          ${e.f.resumen ? `<span class="ecos-sd-resumen">${esc(e.f.resumen)}</span>` : ""}
           ${e.req ? `<small>Requisitos: ${esc(e.req)}</small>` : ""}${ev.motivos.length ? `<small class="ecos-sd-falta">${esc(ev.motivos.join(" · "))}</small>` : ""}
           ${ev.dudas.length ? `<small class="ecos-sd-duda">Lo confirma el DM: ${esc(e.req || ev.dudas.join("; "))}</small>` : ""}</div>
         <button type="button" data-sd="tomar" ${puedeTomar || gm ? "" : "disabled"}>${nombreBoton}</button></li>`;
@@ -1019,6 +1038,13 @@ export async function abrirPestana(actor) {
 }
 
 /* -------- La pestaña -------- */
+/** Frase de resumen de un mega-don ya tomado, leída del catálogo en caché (vacía si aún no se cargó). */
+function resumenDeItem(it) {
+  const id = it?.flags?.[MOD]?.megaDon?.id ?? it?.flags?.[MOD]?.doteOriginal?.id;
+  if (!id) return "";
+  return CACHE.megaDones?.lista?.find(e => e.f?.id === id)?.f?.resumen ?? "";
+}
+
 function htmlPestana(actor) {
   const nivel = Number(actor.system?.details?.level) || 1, gm = game.user.isGM, duenio = actor.isOwner;
   const llenos = itemsPorHueco(actor), huecos = huecosDe({ nivel, herencia: tieneHuecoHerencia(actor), llenos });
@@ -1027,7 +1053,7 @@ function htmlPestana(actor) {
     const it = llenos.get(h.clave), vacio = !it && h.abierto && duenio;
     const estado = it ? "lleno" : h.abierto ? "vacio pendiente" : "cerrado";
     return `<div class="ecos-hueco ${estado} cat-${h.cat}" data-clave="${h.clave}" ${vacio ? 'data-ecos-dotes="elegir" role="button" tabindex="0"' : ""}
-      data-tooltip="${esc(it ? (h.antiguo ? "Elegido con la regla anterior: se conserva. Si lo quitas, este hueco desaparece." : "Tu dote de este hueco") : h.abierto ? "Toca para elegir" : `Se abre al nivel ${h.nivel}`)}">
+      data-tooltip="${esc(it ? [resumenDeItem(it), h.antiguo ? "Elegido con la regla anterior: se conserva. Si lo quitas, este hueco desaparece." : "Tu dote de este hueco"].filter(Boolean).join(" · ") : h.abierto ? "Toca para elegir" : `Se abre al nivel ${h.nivel}`)}">
       <span class="ecos-hueco-nv">${h.nivel}</span>
       <span class="ecos-hueco-txt"><small>${NOMBRE_CAT[h.cat]}${h.antiguo ? " · hueco anterior" : ""}</small><b>${it ? esc(it.name) : h.abierto ? (duenio ? "Elegir…" : "Vacío") : `Nivel ${h.nivel}`}</b></span>
       ${it ? `<img src="${esc(it.img)}" alt=""><a data-ecos-dotes="ver" data-id="${it.id}" data-tooltip="Leer la dote"><i class="fa-solid fa-eye"></i></a>${duenio ? `<a data-ecos-dotes="quitar" data-id="${it.id}" data-tooltip="Quitar (deja el hueco libre)"><i class="fa-solid fa-xmark"></i></a>` : ""}` : ""}</div>`;
@@ -1087,6 +1113,7 @@ function decorar(app) {
       const cuerpo = el.querySelector(`.tab[data-tab="${PESTANA}"] .ecos-dotes-cuerpo`);
       if (cuerpo) {
         cuerpo.innerHTML = htmlPestana(actor);
+        if (!CACHE.megaDones) indiceMegaDones().then(() => { if (cuerpo.isConnected) cuerpo.innerHTML = htmlPestana(actor); }).catch(() => {});
         if (!cuerpo.dataset.ecosEnlazado) {
           cuerpo.dataset.ecosEnlazado = "1";
           cuerpo.addEventListener("click", ev => clicPestana(ev, app).catch(err => console.error(`${MOD} | dotes`, err)));
