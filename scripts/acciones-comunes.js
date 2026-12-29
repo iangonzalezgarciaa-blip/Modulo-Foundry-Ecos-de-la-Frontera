@@ -13,7 +13,7 @@ import { cambio } from "./compat.js";
 import { limiteCategoriasTamanoManiobra, puedeManiobrarPorTamano } from "./dotes-habilidad.js";
 
 const MOD = "ecos-frontera";
-export const VERSION_ACCIONES = 13; // Migra acciones y reacciones nuevas de orientación en fichas existentes.
+export const VERSION_ACCIONES = 14; // 14: las acciones propias sin alcance apuntan a uno mismo.
 const DESPREVENIDO = "ecosDesprevenido";
 const S = "systems/dnd5e/icons/svg/";
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -262,7 +262,9 @@ function actividadDe(grupo, a, bonos = {}, tamanoManiobra = 1) {
     activation: { type: a.act, value: a.act === "special" ? null : 1, condition: a.act === "reaction" ? texto : "", override: true },
     description: { chatFlavor: texto + (bono ? ` Tu clase ya lo hace (${bono.motivo}): +${bono.cd} a la CD.` : "") },
     range: a.alcance ? { override: true, units: "ft", value: String(a.alcance), special: "" } : { override: false },
-    target: a.tipo === "utility" && !a.alcance ? { override: false } : { override: true, affects: { count: "1", type: "creature", choice: false, special: "" }, prompt: false },
+    // 26-dic (pedido del autor): las reacciones que te protegen a ti (Defensa improvisada, Aferrar el arma…) se aplican
+    // siempre a quien las usa, aunque tenga otro token como objetivo; antes el efecto caía en el objetivo marcado.
+    target: a.tipo === "utility" && !a.alcance ? { override: true, affects: { count: "", type: "self", choice: false, special: "" }, prompt: false } : { override: true, affects: { count: "1", type: "creature", choice: false, special: "" }, prompt: false },
     effects: ef ? [{ _id: ef._id, onSave: false }] : [] };
   if (a.tipo === "save") Object.assign(base, {
     save: { ability: a.salv, dc: bono ? { calculation: "", formula: `${a.cdPericia ? formulaCdPericia(a.cdPericia) : `8 + @prof + @abilities.${a.cd}.mod`} + ${bono.cd}` }

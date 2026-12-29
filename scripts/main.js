@@ -64,6 +64,8 @@ import "./mesa-escenas.js";
 import "./luces-escena.js";
 import "./puertas-paso.js";
 import "./formas-salvajes.js";
+import "./cancion-espada.js";
+import "./inmovilizar-salvacion.js";
 import "./info-oculta.js";
 import { precioVolver335, TEXTO_ACECHADO } from "./muerte-335.js";
 import { explicarEstado, explicarEfecto } from "./estados-explicados.js";

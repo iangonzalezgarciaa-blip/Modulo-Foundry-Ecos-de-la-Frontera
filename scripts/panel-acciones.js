@@ -26,7 +26,16 @@ const PIP_TEXTO = { accion: "Acción: una por turno (atacar, lanzar un conjuro, 
 function tokenActual() { return canvas?.tokens?.controlled?.[0] ?? null; }
 function actorActual() {
   const t = tokenActual();
-  return t?.actor ?? game.user.character ?? null;
+  const actor = t?.actor ?? game.user.character ?? null;
+  return verMenuDe(actor, game.user, game.users) ? actor : (game.user.character ?? null);
+}
+/**
+ * 26-dic (pedido del autor): ver el menú de acciones de otra ficha es solo del DM. Un jugador no ve el de la ficha que
+ * es personaje asignado de otro jugador, aunque también sea dueño. Puro.
+ */
+export function verMenuDe(actor, user, users = []) {
+  if (!actor || !user || user.isGM) return true;
+  return ![...(users ?? [])].some(u => u && u.id !== user.id && !u.isGM && (u.character?.id ?? u.character) === actor.id);
 }
 function html(actor) {
   const experiencia = game.user?.isGM ? htmlContadorExperiencia(combateActivo()) : "";

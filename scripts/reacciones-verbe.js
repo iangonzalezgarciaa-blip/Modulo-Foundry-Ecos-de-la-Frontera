@@ -124,11 +124,24 @@ export function reaccionesDndDe(actor, contexto = null) {
       const idComun = item.flags?.[MOD]?.accionComun ? ID_COMUN_POR_ACTIVIDAD.get(act.id) : null;
       if (idComun && contexto && !reaccionComunApta(idComun, contexto)) continue;
       const condicion = act.activation?.condition || act.description?.chatFlavor || item.system?.description?.value || "";
-      out.push({ id: `${item.id}.${act.id}`, itemId: item.id, activityId: act.id, n: item.system?.activities?.size > 1 ? `${item.name}: ${act.name || act.type}` : item.name,
+      out.push({ id: `${item.id}.${act.id}`, itemId: item.id, activityId: act.id, comun: !!item.flags?.[MOD]?.accionComun, n: item.system?.activities?.size > 1 ? `${item.name}: ${act.name || act.type}` : item.name,
         texto: String(condicion).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 260), tipo: "dnd", actividad: act });
     }
   }
   return out;
+}
+/** Qué reacciones de la hoja ofrece el aviso: las de cualquiera siempre; las propias solo al atacado y si Midi no las pregunta. Puro. */
+export function filtrarReaccionesDnd(lista, { esBlanco = false, midiPregunta = false } = {}) {
+  return (lista ?? []).filter(o => o.comun || (esBlanco && !midiPregunta));
+}
+/** ¿Midi QOL ya le pregunta sus reacciones a esta ficha? */
+function midiPreguntaReacciones(actor) {
+  try {
+    if (!game.modules.get("midi-qol")?.active) return false;
+    const cs = game.settings.get("midi-qol", "ConfigSettings") ?? {};
+    const modo = actor?.hasPlayerOwner ? cs.doReactions : cs.gmDoReactions;
+    return !!modo && modo !== "none";
+  } catch { return false; }
 }
 const POPUPS = new Set();
 const REACCIONES_EN_COLA = new Map();
@@ -215,7 +228,9 @@ async function mostrarPopupReaccion(datos) {
   const distBlanco = tokenActor && validoTargets.length ? Math.min(...validoTargets.map(t => distanciaCasillas(casillas(tokenActor), casillas(t), pasos()))) : null;
   const distAtacante = tokenActor && tokenAtacante?.document ? distanciaCasillas(casillas(tokenActor), casillas(tokenAtacante), pasos()) : null;
   const esBlanco = validoTargets.some(t => t.actor === actor);
-  const dnd = reaccionesDndDe(actor, datos.contexto ?? null);
+  // 26-dic (prueba con jugadores): Escudo y Reprensión infernal salían ante cualquier ataque aunque no fuera contra ella.
+  // Las reacciones propias de la hoja (conjuros, rasgos) solo se ofrecen al atacado y solo si Midi no las pregunta ya.
+  const dnd = filtrarReaccionesDnd(reaccionesDndDe(actor, datos.contexto ?? null), { esBlanco, midiPregunta: midiPreguntaReacciones(actor) });
   const verbe = api?.despierto?.(actor) && (turno?.reaccionLibre ?? true) ? tecnicasDe(actor) : [];
   const verbeEnRango = reaccionesEnAlcance({ tecnicas: verbe, esBlanco, distBlanco, distAtacante,
     yaPreguntadas: new Set(Object.keys(api?.datos?.()?.defensas ?? {})) });

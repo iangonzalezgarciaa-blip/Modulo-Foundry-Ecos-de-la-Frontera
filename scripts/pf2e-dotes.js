@@ -1690,6 +1690,14 @@ export function aplicarImprovisacionEnTirada(config, _dialog, message) {
   return true;
 }
 
+/**
+ * Lo que se registra en los hooks preRollSkill. Un hook preRoll que devuelve false
+ * cancela la tirada, así que nunca se propaga el false de «no aplica».
+ */
+export function hookImprovisacionEnTirada(config, dialog, message) {
+  aplicarImprovisacionEnTirada(config, dialog, message);
+}
+
 if (globalThis.Hooks) {
   const aplicarEmpatiaVegetalEnTirada = (config, _dialog, message) => {
     const actor = config?.subject?.actor ?? config?.subject;
@@ -1732,8 +1740,8 @@ if (globalThis.Hooks) {
   };
 
   // V1 cubre dnd5e 5.2; V2 cubre 6.x. Ambos hooks son idempotentes por tirada.
-  Hooks.on("dnd5e.preRollSkill", aplicarImprovisacionEnTirada);
-  Hooks.on("dnd5e.preRollSkillV2", aplicarImprovisacionEnTirada);
+  Hooks.on("dnd5e.preRollSkill", hookImprovisacionEnTirada);
+  Hooks.on("dnd5e.preRollSkillV2", hookImprovisacionEnTirada);
   Hooks.on("dnd5e.preRollSkill", aplicarBonosTipadosEnTirada);
   Hooks.on("dnd5e.preRollSkillV2", aplicarBonosTipadosEnTirada);
   Hooks.on("dnd5e.preRollSkill", aplicarNotasHabilidadEnTirada);
