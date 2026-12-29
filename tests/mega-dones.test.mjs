@@ -11,20 +11,22 @@ const mainBranches = { 6: 5, 9: 7, 10: 7, 13: 11, 15: 14, 18: 17 };
 const expansionSpine = [1, 3, 5, 7, 11, 13, 17, 19];
 const expansionBranches = { 9: 7, 15: 13 };
 const expansionLevels = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19];
+const thirdLevels = [1, 2, 3, 5, 8, 11, 14, 17, 20];
+const extra = level => thirdLevels.includes(level) ? 1 : 0;
 const classes = ["barbarian", "bard", "cleric", "druid", "fighter", "monk", "paladin", "ranger", "rogue", "sorcerer", "warlock", "wizard", "artificer"];
 
-test("el catálogo reúne 264 mega-dones, sin sustituir el inventario histórico", () => {
-  assert.equal(catalog.megaDones.length, 294);
-  assert.equal(catalog.totalSolitarios, 212);
+test("el catálogo reúne 321 mega-dones, sin sustituir el inventario histórico", () => {
+  assert.equal(catalog.megaDones.length, 321);
+  assert.equal(catalog.totalSolitarios, 239);
   assert.equal(catalog.totalEncadenados, 82);
 });
 
 test("cada nivel tiene opciones independientes de las tres clasificaciones", () => {
   for (let level = 1; level <= 20; level++) {
     const rows = catalog.megaDones.filter(d => d.nivel === level && d.tipo === "solitaria");
-    assert.equal(rows.length, (level === 1 ? 8 : 6) + (expansionLevels.includes(level) ? 9 : 0), `nivel ${level}`);
+    assert.equal(rows.length, (level === 1 ? 8 : 6) + (expansionLevels.includes(level) ? 9 : 0) + 3 * extra(level), `nivel ${level}`);
     for (const category of categories) {
-      assert.equal(rows.filter(d => d.categoria === category).length, (level === 1 && category === "combate" ? 4 : 2) + (expansionLevels.includes(level) ? 3 : 0), `nivel ${level} · ${category}`);
+      assert.equal(rows.filter(d => d.categoria === category).length, (level === 1 && category === "combate" ? 4 : 2) + (expansionLevels.includes(level) ? 3 : 0) + extra(level), `nivel ${level} · ${category}`);
     }
   }
 });
@@ -151,4 +153,33 @@ test("la expansión de vida comunitaria cubre los diez hitos con tres mega-dones
     assert.equal(rows.length, 3, "nivel " + level);
     assert.deepEqual(rows.map(d => d.categoria).sort(), ["combate","fuera","oficio"]);
   }
+});
+
+test("cada mega-don dice en una frase lo que permite hacer", () => {
+  for (const d of catalog.megaDones) {
+    assert.equal(typeof d.resumen, "string", d.id);
+    assert.ok(d.resumen.length >= 25 && d.resumen.length <= 120, d.id);
+    assert.ok(d.resumen.endsWith("."), d.id);
+    assert.doesNotMatch(d.resumen.slice(0, -1), /\. /, d.id + " tiene más de una frase");
+  }
+  assert.equal(new Set(catalog.megaDones.map(d => d.resumen)).size, catalog.megaDones.length, "no se repiten resúmenes");
+});
+
+test("la tercera ampliación añade un solitario por clasificación en cada nivel de elección", () => {
+  const nuevos = ["oficio-remendon-de-caminos","oficio-pintor-de-senales","oficio-flechero-de-la-marca","oficio-caligrafo-de-cifras","oficio-tejedor-de-lonas","oficio-maestro-fundidor","oficio-destilador-de-esencias","oficio-ceramista-de-hornos-altos","oficio-gran-relojero",
+    "lector-del-cielo","lengua-de-senas-de-frontera","amigo-de-las-bestias","jugador-de-ventaja","ojo-de-contrabandista","caminante-de-nieves-y-arenas","confesor-de-viajeros","memoria-de-mil-mapas","conocido-en-todas-partes",
+    "reflejos-de-centinela","piel-curtida","presa-de-hierro","desvio-de-proyectiles","mente-templada","torbellino-de-acero","aliento-de-hierro","impulso-del-vencedor","inmortal-del-frente"];
+  const rows = nuevos.map(id => catalog.megaDones.find(d => d.id === id));
+  assert.ok(rows.every(Boolean));
+  assert.deepEqual(catalog.nivelesTerceraAmpliacion, thirdLevels);
+  for (const level of thirdLevels) {
+    assert.deepEqual(rows.filter(d => d.nivel === level).map(d => d.categoria).sort(), ["combate", "fuera", "oficio"], "nivel " + level);
+  }
+  for (const d of rows) {
+    assert.equal(d.tipo, "solitaria");
+    assert.deepEqual(d.prerrequisitosDotes, []);
+  }
+  const automaticos = rows.filter(d => d.efectos?.length);
+  assert.ok(automaticos.length >= 8, "los nuevos que pueden automatizarse llevan su efecto de Foundry");
+  for (const d of automaticos) assert.match(d.descripcion, /Foundry/, d.id + " avisa de que Foundry lo aplica");
 });
