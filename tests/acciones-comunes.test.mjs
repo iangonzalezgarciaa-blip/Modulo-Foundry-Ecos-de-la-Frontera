@@ -76,7 +76,7 @@ test('3.14: lo que ya es de D&D se resuelve como en el Manual y lo de Ecos usa l
 });
 
 test('3.85 · crecen solo las acciones adicionales y las reacciones, con efectos enlazados', () => {
-  assert.equal(VERSION_ACCIONES, 13);
+  assert.equal(VERSION_ACCIONES, 14);
   assert.equal(ACCIONES_PLANAS.filter(a => a.act === 'bonus').length, 8);
   assert.equal(ACCIONES_PLANAS.filter(a => a.act === 'reaction').length, 15);
   const ids = ['preparar-esfuerzo', 'guardia-cerrada', 'vigilar-flanco', 'desviar-proyectil', 'aferrar-arma', 'mantener-concentracion', 'instinto-protector'];
@@ -94,7 +94,7 @@ test('3.85 · crecen solo las acciones adicionales y las reacciones, con efectos
 });
 
 test('3.81 · el repertorio universal sube de versión para migrar también las hojas antiguas', () => {
-  assert.equal(VERSION_ACCIONES, 13);
+  assert.equal(VERSION_ACCIONES, 14);
 });
 
 test('3.94 · compatibilidad de Titan Wrestler heredado: solo Grapple y Shove', () => {
@@ -146,7 +146,7 @@ test('3.94 · compatibilidad de Titan Wrestler heredado: solo Grapple y Shove', 
   }));
   const migrada = planAcciones(vieja, {}, legado);
   assert.equal(migrada.actualizar.length, 7, 'migra los seis rasgos y el golpe sin armas');
-  assert.equal(VERSION_ACCIONES, 13);
+  assert.equal(VERSION_ACCIONES, 14);
 });
 
 
@@ -316,11 +316,23 @@ test('3.96 · el hook de actividad bloquea solo Presa y Empujón cuando exceden 
 
 test('3.95 · las nuevas reacciones de orientación están en Destreza y conservan Interponerse como reacción', () => {
   const por = id => ACCIONES_PLANAS.find(a => a.id === id);
-  assert.equal(VERSION_ACCIONES, 13);
+  assert.equal(VERSION_ACCIONES, 14);
   assert.equal(ACCIONES_PLANAS.filter(a => a.act === 'reaction').length, 15);
   assert.equal(por('interponerse').act, 'reaction');
   assert.match(por('interponerse').texto, /movimiento suficiente para alcanzar/);
   assert.match(por('cubrir-aliado').texto, /Desengancharse o Esquivar/);
   assert.match(por('cubrir-aliado').texto, /sin gastar su Acción ni su propia reacción/);
   assert.match(por('cambiar-objetivo-fijado').texto, /gastar tu reacción/);
+});
+
+test("26-dic · las acciones propias sin alcance (Defensa improvisada) se aplican a quien las usa", async () => {
+  const { datosRasgosComunes } = await import("../scripts/acciones-comunes.js");
+  const acts = datosRasgosComunes().flatMap(it => Object.values(it.system.activities));
+  const defensa = acts.find(a => a.name === "Defensa improvisada");
+  assert.equal(defensa.target.affects.type, "self");
+  const propias = acts.filter(a => a.type === "utility" && a.range?.override === false);
+  assert.ok(propias.length > 0);
+  assert.ok(propias.every(a => a.target.affects?.type === "self"));
+  const advertir = acts.find(a => a.name === "Advertir al aliado");
+  assert.equal(advertir.target.affects.type, "creature");
 });

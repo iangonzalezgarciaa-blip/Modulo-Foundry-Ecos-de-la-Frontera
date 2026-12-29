@@ -14,6 +14,7 @@ import {
   sumarBonoExtraHabilidad,
   aplicarBonoImprovisacionAConfig,
   aplicarImprovisacionEnTirada,
+  hookImprovisacionEnTirada,
   resistenciasPlanasPF2eDeItems,
   aplicarResistenciasPlanasPF2e,
   inmunidadesPlanasPF2eDeItems,
@@ -1270,4 +1271,14 @@ test("Coloso Polímata activa Aptitud versátil D&D sin mostrar referencias de o
   assert.equal(config.bonus, 1);
   assert.match(message.data.flavor, /Aptitud versátil/);
   assert.doesNotMatch(message.data.flavor, /PF2e|Pathfinder|Paizo|Improvisación no entrenada/i);
+});
+
+test("el hook de Aptitud versátil nunca cancela una tirada de habilidad sin la dote", () => {
+  const actor = { items: [], system: { attributes: { prof: 2 }, skills: { prc: { value: 1, ability: "wis" } } } };
+  const config = { subject: { actor }, skill: "prc", bonus: "" };
+  const message = { data: { flavor: "Prueba de Percepción." } };
+  assert.equal(aplicarImprovisacionEnTirada(config, null, message), false);
+  assert.notEqual(hookImprovisacionEnTirada(config, null, message), false);
+  assert.equal(config.bonus, "");
+  assert.equal(message.data.flavor, "Prueba de Percepción.");
 });
