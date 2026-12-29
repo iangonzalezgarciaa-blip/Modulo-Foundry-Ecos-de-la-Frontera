@@ -1,3 +1,6 @@
+## 3.92.155 — 2026-12-29
+
+- Actualización automática de Ecos desde main (4c1cdcf): feat(mega-dones): validar la frase de resumen. Consulta los commits incluidos para el detalle de los cambios.
 ## 3.92.154 — 2026-12-29
 
 - Actualización automática de Ecos desde main (75821cd): fix: tiradas de habilidad, Canción de la espada, reacciones propias, menú del DM e Inmovilizar persona. Consulta los commits incluidos para el detalle de los cambios.
